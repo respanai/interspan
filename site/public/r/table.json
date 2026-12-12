@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-table",
   "type": "registry:component",
-  "title": "Paper table",
+  "title": "Interspan table",
   "dependencies": [],
   "registryDependencies": [
     "https://design.respan.ai/r/base.json"

@@ -31,6 +31,7 @@ export const GROUPS: NavGroup[] = [
     items: [
       { name: "Overview", href: "/pages/" },
       { name: "Install", href: "/pages/install/" },
+      { name: "Changelog", href: "/pages/changelog/" },
     ],
   },
   {

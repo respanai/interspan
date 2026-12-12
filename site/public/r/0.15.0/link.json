@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-link",
+  "type": "registry:component",
+  "title": "Interspan link",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.15.0/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/pages/src/link.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/link.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type LinkVariant = \"inline\" | \"standalone\" | \"subtle\";\n\n/**\n * inline: inside a sentence, on a hairline underline.\n * standalone: on its own line, the action of a section.\n * subtle: on its own line, soft, for navigation.\n * A link that leaves the site says so with an arrow.\n */\nexport function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <a className=\"interspan-link\" data-variant={props.variant} href={props.href} rel={external ? \"noreferrer\" : undefined} target={external ? \"_blank\" : undefined}>\n      {props.children}\n      {external && props.variant !== \"inline\" ? \" ↗\" : null}\n    </a>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/link.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/link.css",
+      "content": "/* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */\n.interspan-link {\n  color: var(--interspan-color-ink);\n  text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition:\n    text-decoration-color var(--interspan-duration-fast),\n    color var(--interspan-duration-fast);\n}\n.interspan-link:is([data-variant=\"standalone\"], [data-variant=\"subtle\"]) {\n  position: relative;\n  display: block;\n  width: fit-content;\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  text-box: trim-both cap alphabetic;\n  white-space: nowrap;\n}\n.interspan-link:is([data-variant=\"standalone\"], [data-variant=\"subtle\"])::after {\n  content: \"\";\n  position: absolute;\n  inset-inline: calc(var(--interspan-space-8) * -1);\n  inset-block: calc((1cap - var(--interspan-size-target)) / 2);\n}\n.interspan-link[data-variant=\"standalone\"] {\n  font-weight: var(--interspan-font-weight-strong);\n  text-decoration-color: transparent;\n  text-underline-offset: 0.3em;\n}\n.interspan-link[data-variant=\"subtle\"] {\n  color: var(--interspan-color-ink-soft);\n  text-decoration: none;\n}\n@media (hover: hover) {\n  .interspan-link:hover {\n    text-decoration-color: currentColor;\n  }\n  .interspan-link[data-variant=\"subtle\"]:hover {\n    color: var(--interspan-color-ink);\n  }\n}\n@media (hover: none) {\n  .interspan-link:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n"
+    }
+  ]
+}

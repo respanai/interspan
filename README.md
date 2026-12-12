@@ -53,6 +53,18 @@ npm run check     build, lint, typecheck and measure
 4. A docs page uses components only: no `className`, no `style`.
 5. What the browser renders equals the token. `measure.mjs` checks sizes, spacing and alignment at five widths.
 
+## Versions
+
+Semantic versions, one for the whole package. The changes live in `CHANGELOG.md`, the one source; the site's Changelog page and footer read it.
+
+| Change | Version |
+| --- | --- |
+| A token, prop, class or component renamed or removed | Major (minor before 1.0) |
+| A new component, token, variant or prop | Minor |
+| A fix that changes no name | Patch |
+
+To release: add the notes at the top of `CHANGELOG.md`, set the same version in `packages/pages/package.json`, open a pull request named `Release x.y.z`, merge it, then tag the merge `vx.y.z`. Vercel deploys main.
+
 ## Adding a component
 
 1. Give it the fewest props it can have. Options are unions of token names, never free strings or numbers.

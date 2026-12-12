@@ -7,6 +7,7 @@ import { examples, type ExampleName } from "@/examples";
 import { GROUPS } from "./nav";
 import { SiteSearch } from "./search";
 import { searchItems } from "./search-index";
+import { current } from "@/changelog";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
 const HOME = {
@@ -22,6 +23,7 @@ const LINKS = [
   { name: "Overview", href: "/pages/" },
   { name: "Install", href: "/pages/install/" },
   { name: "Craft", href: "/craft/" },
+  { name: "Changelog", href: "/pages/changelog/" },
   { name: "respan.ai", href: "https://respan.ai" },
 ];
 
@@ -35,7 +37,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       home="/"
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       search={<SiteSearch items={searchItems} />}
-      footer={<Footer note="Interspan is the Respan design system. MIT license." links={LINKS} />}
+      footer={<Footer note={`Interspan ${current} is the Respan design system. MIT license.`} links={LINKS} />}
     >
       {props.children}
     </Page>
