@@ -6,6 +6,16 @@ body {
   margin: 0;
 }
 /* The stage: a specimen alone in the middle of a quiet field, the way it would sit on a page. */
+/* An example: one frame, the Preview and Code switch on its top edge, the specimen or its code under it. */
+.example {
+  border: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.example > .interspan-tabs > .interspan-tabs-list {
+  padding-inline: var(--interspan-space-16);
+}
+.example .example-stage {
+  outline: 0;
+}
 .example-stage {
   display: flex;
   flex-wrap: wrap;
@@ -86,7 +96,7 @@ body {
 }
 .typeface-head {
   display: flex;
-  align-items: center;
+  align-items: last baseline;
   justify-content: space-between;
   gap: var(--interspan-space-16);
 }

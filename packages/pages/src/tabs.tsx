@@ -10,8 +10,12 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
   End: (_, count) => count - 1,
 };
 
-/** Views of one thing, one open at a time. Arrow keys, Home and End move between the names. */
-export function Tabs(props: { label: string; tabs: TabItem[] }) {
+/**
+ * Views of one thing, one open at a time. Arrow keys, Home and End move between the names.
+ * line: names over a hairline, the open one underlined. For parts of a page.
+ * switch: names alone, the open one in ink. For views of one thing, such as a preview and its code.
+ */
+export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: TabItem[] }) {
   const id = useId();
   const [open, setOpen] = useState(0);
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -23,7 +27,7 @@ export function Tabs(props: { label: string; tabs: TabItem[] }) {
     e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   };
   return (
-    <div className="interspan-tabs">
+    <div className="interspan-tabs" data-variant={props.variant}>
       <div className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.tabs.map((tab, i) => (
           <button

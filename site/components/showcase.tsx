@@ -39,6 +39,7 @@ export function Showcase() {
     <div className="showcase">
       <Tabs
         label="Examples"
+        variant="line"
         tabs={[
           { name: "Article", content: stage(<Article />) },
           { name: "Pricing", content: stage(<Pricing />) },

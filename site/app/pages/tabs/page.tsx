@@ -1,4 +1,4 @@
-import { Code, Table, Tabs, Text } from "interspan/pages";
+import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
@@ -6,16 +6,19 @@ export const metadata = { title: "Tabs" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/tabs/" name="Tabs" lead="Views of one thing, one open at a time. The open name is in ink on a line of its own.">
-      <Section name="Tabs">
+    <Doc path="/pages/tabs/" name="Tabs" lead="Views of one thing, one open at a time.">
+      <Section name="Line">
         <Example name="tabs/basic" />
-        <Text size="body">Left and right arrows move between the names. Use tabs for the same thing in other forms, not for steps.</Text>
+      </Section>
+      <Section name="Switch">
+        <Example name="tabs/switch" />
       </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="1" copy>label</Code>, "What the tabs are views of, for a screen reader.", "Required"],
+            [<Code key="3" copy>variant</Code>, "line for parts of a page, switch for views of one thing.", "Required"],
             [<Code key="2" copy>tabs</Code>, "A name and its content for each.", "Required"],
           ]}
         />

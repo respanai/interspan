@@ -28,6 +28,7 @@ import rows_basic from "./rows/basic";
 import sidenote_basic from "./sidenote/basic";
 import table_basic from "./table/basic";
 import tabs_basic from "./tabs/basic";
+import tabs_switch from "./tabs/switch";
 import theme_dark from "./theme/dark";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
@@ -62,6 +63,7 @@ export const examples = {
   "sidenote/basic": sidenote_basic,
   "table/basic": table_basic,
   "tabs/basic": tabs_basic,
+  "tabs/switch": tabs_switch,
   "theme/dark": theme_dark,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,

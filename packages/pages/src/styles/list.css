@@ -25,10 +25,13 @@
 .interspan-list[data-variant="number"] li {
   counter-increment: interspan-list;
 }
+/* The number is trimmed to its capitals like the line beside it, so both stand on one baseline. */
 .interspan-list[data-variant="number"] li::before {
   content: counter(interspan-list);
   position: absolute;
+  top: 0;
   inset-inline-start: 0;
+  text-box: trim-both cap alphabetic;
   color: var(--interspan-color-ink-soft);
   font-variant-numeric: tabular-nums;
 }
