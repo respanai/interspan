@@ -39,13 +39,9 @@
   rotate: 45deg;
   pointer-events: none;
 }
-/* Focus: the system's ring, from the keyboard only. */
+/* Focus: the system's ring, from the keyboard only, around the label and the line together, like a Field. */
 .interspan-select select:focus-visible {
   outline: none;
-}
-.interspan-select[data-keyboard-focus] select:focus {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: var(--interspan-space-4);
 }
 .interspan-select[data-invalid] select {
   border-bottom-color: var(--interspan-color-error);
