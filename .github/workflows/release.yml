@@ -1,0 +1,35 @@
+# Tags and publishes a release when main carries a version that has no tag yet.
+# The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md.
+# Releases made before this workflow are listed in scripts/release-history.txt and tagged once.
+name: release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag earlier releases
+        run: |
+          while read -r tag sha; do
+            if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              git tag "$tag" "$sha"
+              git push origin "$tag"
+            fi
+          done < scripts/release-history.txt
+      - name: Release this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./packages/pages/package.json').version")
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released"
+            exit 0
+          fi
+          awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md
