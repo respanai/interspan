@@ -7,12 +7,13 @@
   "registryDependencies": [
     "https://design.respan.ai/r/base.json"
   ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/text.css.",
   "files": [
     {
       "path": "packages/pages/src/text.tsx",
       "type": "registry:file",
       "target": "components/interspan/text.tsx",
-      "content": "import type { ReactNode } from \"react\";\nimport type { FontName } from \"./tokens\";\n\n/** Every font token but code, which Code and CodeBlock set. */\nexport type TextSize = Exclude<FontName, \"code\">;\n/** ink is the default. soft is secondary text. faint is for marks and placeholders, never for words that must be read. */\nexport type TextTone = \"ink\" | \"soft\" | \"faint\";\n\n/** Every piece of text on a page. The size carries its own weight, line height and letter spacing. */\nexport function Text(props: {\n  size: TextSize;\n  as?: \"p\" | \"h1\" | \"h2\" | \"h3\" | \"span\" | \"div\";\n  tone?: TextTone;\n  id?: string;\n  children: ReactNode;\n}) {\n  const Tag = props.as ?? \"p\";\n  return (\n    <Tag className=\"interspan-text\" data-size={props.size} data-tone={props.tone ?? \"ink\"} id={props.id}>\n      {props.children}\n    </Tag>\n  );\n}\n"
+      "content": "import type { ReactNode, Ref } from \"react\";\nimport type { FontName } from \"./tokens\";\n\n/** Every font token but code, which Code and CodeBlock set. */\nexport type TextSize = Exclude<FontName, \"code\">;\n/** ink is the default. soft is secondary text. faint is for marks and placeholders, never for words that must be read. */\nexport type TextTone = \"ink\" | \"soft\" | \"faint\";\n\n/** Every piece of text on a page. The size carries its own weight, line height and letter spacing. `ref` reaches the element (React 19). */\nexport function Text(props: {\n  size: TextSize;\n  as?: \"p\" | \"h1\" | \"h2\" | \"h3\" | \"span\" | \"div\";\n  tone?: TextTone;\n  id?: string;\n  ref?: Ref<HTMLElement>;\n  children: ReactNode;\n}) {\n  const Tag = props.as ?? \"p\";\n  return (\n    // Every tag Text can be is an HTMLElement, so one ref type serves them all.\n    <Tag ref={props.ref as Ref<never>} className=\"interspan-text\" data-size={props.size} data-tone={props.tone ?? \"ink\"} id={props.id}>\n      {props.children}\n    </Tag>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/text.css",

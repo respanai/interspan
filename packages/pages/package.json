@@ -18,6 +18,7 @@
     "@fontsource-variable/roboto-mono": "^5"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=19",
+    "react-dom": ">=19"
   }
 }

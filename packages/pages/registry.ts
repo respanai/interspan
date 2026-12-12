@@ -34,7 +34,7 @@ export const registry = {
   tabs: { files: ["tabs.tsx", "styles/tabs.css"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
   dialog: { files: ["dialog.tsx", "styles/dialog.css"], needs: ["text"] },
-  mode: { files: ["mode.tsx", "mode-switch.tsx", "styles/mode.css"] },
+  mode: { files: ["mode.tsx", "mode-switch.tsx", "styles/mode.css"], needs: ["link"] },
   prose: { files: ["prose.tsx", "styles/prose.css"] },
   rows: { files: ["rows.tsx", "styles/rows.css"] },
   figures: { files: ["figures.tsx", "styles/figures.css"] },

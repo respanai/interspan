@@ -8,6 +8,7 @@
     "https://design.respan.ai/r/base.json",
     "https://design.respan.ai/r/tooltip.json"
   ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/code.css.",
   "files": [
     {
       "path": "packages/pages/src/code.tsx",
