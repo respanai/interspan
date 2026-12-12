@@ -1,0 +1,45 @@
+import { Code, Table } from "interspan/pages";
+import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
+
+export const metadata = { title: "OneTimeCode" };
+
+export default function Page() {
+  return (
+    <Doc path="/pages/onetimecode/" name="OneTimeCode" lead="A code sent by email or text, one box per character.">
+      <Section name="OneTimeCode">
+        <Example name="onetimecode/basic" />
+      </Section>
+      <Section name="Letters and digits">
+        <Example name="onetimecode/letters" />
+      </Section>
+      <Section name="Error">
+        <Example name="onetimecode/error" />
+      </Section>
+      <Section name="Props">
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [<Code key="1" copy>label</Code>, "What the code is for.", "Required"],
+            [<Code key="2" copy>name</Code>, "The form field's name.", "Required"],
+            [<Code key="3" copy>length</Code>, "4, 6, 8", "6"],
+            [<Code key="6" copy>characters</Code>, "digits, letters and digits", "digits"],
+            [<Code key="4" copy>onComplete</Code>, "Runs with the code once every box is filled.", "None"],
+            [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
+          ]}
+        />
+      </Section>
+      <Section name="Keyboard">
+        <Table
+          columns={[{ name: "Key", nowrap: true }, { name: "Does" }]}
+          rows={[
+            ["A digit or letter", "Fills the next box."],
+            ["Backspace", "Clears the last box."],
+            ["Paste", "Fills every box at once."],
+          ]}
+        />
+      </Section>
+      <Source name="one-time-code" />
+    </Doc>
+  );
+}

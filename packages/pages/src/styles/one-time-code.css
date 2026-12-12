@@ -1,0 +1,62 @@
+/* OneTimeCode: a label, then one box per digit on the field's hairline. The boxes are drawn; the input under them is real.
+   Each box is a large control square, so the row never moves while a code is typed, pasted or cleared. */
+.interspan-one-time-code {
+  display: flex;
+  flex-direction: column;
+}
+.interspan-one-time-code label {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-one-time-code-boxes {
+  position: relative;
+  display: flex;
+  gap: var(--interspan-space-8);
+  width: fit-content;
+}
+/* The real input covers the boxes, unseen: a click anywhere on the row focuses it. */
+.interspan-one-time-code input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font-size: var(--interspan-size-input-phone);
+  letter-spacing: 0;
+  opacity: 0;
+  outline: 0;
+  cursor: text;
+}
+.interspan-one-time-code-box {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--interspan-control-large-height);
+  height: var(--interspan-control-large-height);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--interspan-color-ink);
+  transition: border-color var(--interspan-duration-fast);
+}
+/* A filled box and the box being written in take an ink rule. Only the color changes, never the weight. */
+.interspan-one-time-code-box:is([data-filled], [data-current]) {
+  border-bottom-color: var(--interspan-color-ink);
+}
+.interspan-one-time-code[data-invalid] .interspan-one-time-code-box {
+  border-bottom-color: var(--interspan-color-error);
+}
+.interspan-one-time-code-error {
+  margin-top: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-error);
+  text-box: trim-both cap alphabetic;
+}

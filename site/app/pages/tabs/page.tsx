@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="1" copy>label</Code>, "What the tabs are views of, for a screen reader.", "Required"],
             [<Code key="3" copy>variant</Code>, "line for parts of a page, switch for views of one thing.", "Required"],
