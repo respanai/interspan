@@ -1,9 +1,16 @@
-/* Tabs: names on one line, the open one in ink. A hairline runs under the names. */
+/* Tabs: names on one line, the open one in ink. A hairline runs under the names.
+   The row scrolls when the names don't fit, and a scroller clips what is outside it, so the row reaches out by the
+   focus ring's width on both sides and draws its hairline back on the column. */
 @layer interspan.components {
 .interspan-tabs-list {
+  --interspan-tabs-reach: var(--interspan-space-8);
   display: flex;
   gap: var(--interspan-space-24);
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  margin-inline: calc(var(--interspan-tabs-reach) * -1);
+  padding-inline: var(--interspan-tabs-reach);
+  padding-bottom: var(--interspan-size-line);
+  background: linear-gradient(var(--interspan-color-line), var(--interspan-color-line)) no-repeat
+    var(--interspan-tabs-reach) 100% / calc(100% - var(--interspan-tabs-reach) * 2) var(--interspan-size-line);
   overflow-x: auto;
 }
 .interspan-tab {
@@ -29,18 +36,17 @@
   height: var(--interspan-size-line);
   background: var(--interspan-color-ink);
 }
-/* Focus moves the rule: the tab in focus is underlined at the ring's weight. */
+/* Focus: the system's ring, around the name. */
 .interspan-tab:focus-visible {
   outline: none;
-  color: var(--interspan-color-ink);
 }
-.interspan-tab:focus-visible::after {
+.interspan-tab:focus-visible::before {
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: 0;
-  height: var(--interspan-size-outline);
-  background: var(--interspan-color-focus);
+  inset-block: calc((100% - 1lh) / 2);
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-space-4);
 }
 @media (hover: hover) {
   .interspan-tab:hover {
@@ -62,7 +68,8 @@
    Child selectors only, so a Tabs nested inside a switch keeps its own variant. */
 .interspan-tabs[data-variant="switch"] > .interspan-tabs-list {
   gap: var(--interspan-space-16);
-  border-bottom: 0;
+  padding-bottom: 0;
+  background: none;
 }
 .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab {
   font: var(--interspan-font-label);
