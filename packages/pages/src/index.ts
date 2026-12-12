@@ -23,4 +23,5 @@ export { Figures, type FigureItem } from "./figures";
 export { Sidenote } from "./sidenote";
 export type { ColorName, ControlSize, FontName, MonoName, Space, ThemeName } from "./tokens";
 export { useCopy } from "./copy-button";
-export { ThemeSwitch, MonoSwitch, chooseMono, useMono, themeScript } from "./theme-switch";
+export { ThemeSwitch, MonoSwitch, chooseMono, chooseTheme, useMono, useTheme, themeScript } from "./theme-switch";
+export { Command, type CommandItem } from "./command";

@@ -3,32 +3,39 @@ import { useRef, useState, type ReactNode } from "react";
 import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
 
-/** Copies text, then holds a "copied" state for a moment. */
-export function useCopy(text: string) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const done = () => {
-    clearTimeout(timer.current);
-    setCopied(true);
-    timer.current = setTimeout(() => setCopied(false), 1200);
-  };
-  // Where the clipboard API is refused (an insecure page, a frame without permission), the older selection copy still works.
-  const fallback = () => {
+/**
+ * Copies text. Where the clipboard API is refused (an insecure page, a frame without permission), the older
+ * selection copy still works. Inside an open dialog the helper sits in the dialog, since the page behind is inert.
+ */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.position = "fixed";
     area.style.opacity = "0";
-    document.body.append(area);
+    (document.activeElement?.closest("dialog") ?? document.body).append(area);
     area.select();
     const isCopied = document.execCommand("copy");
     area.remove();
-    if (isCopied) done();
-  };
-  const copy = () => {
-    if (!navigator.clipboard) return fallback();
-    navigator.clipboard.writeText(text).then(done, fallback);
-  };
+    return isCopied;
+  }
+}
+
+/** Copies text, then holds a "copied" state for a moment. */
+export function useCopy(text: string) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const copy = () =>
+    copyText(text).then((isCopied) => {
+      if (!isCopied) return;
+      clearTimeout(timer.current);
+      setCopied(true);
+      timer.current = setTimeout(() => setCopied(false), 1200);
+    });
   return [copied, copy] as const;
 }
 

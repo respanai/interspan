@@ -1,0 +1,182 @@
+/* Command: a quiet trigger in the header, then a card high on the page with a field and the answers under it. */
+.interspan-command-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  height: var(--interspan-control-small-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-command-trigger:hover {
+    color: var(--interspan-color-ink);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-command-trigger .interspan-kbd {
+    display: none;
+  }
+}
+
+/* The card sits a fifth of the way down, so the answers have room to grow under the field without it moving. */
+.interspan-command {
+  margin: 20dvh auto auto;
+  width: calc(100% - var(--interspan-layout-margin) * 2);
+  max-width: calc(var(--interspan-size-measure) + var(--interspan-space-168));
+  padding: 0;
+  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-paper);
+  color: var(--interspan-color-ink);
+  opacity: 0;
+  translate: 0 var(--interspan-travel);
+  transition:
+    opacity var(--interspan-duration-leave) var(--interspan-ease-leave),
+    translate var(--interspan-duration-leave) var(--interspan-ease-leave),
+    overlay var(--interspan-duration-leave) allow-discrete,
+    display var(--interspan-duration-leave) allow-discrete;
+}
+.interspan-command::backdrop {
+  background: var(--interspan-color-shade);
+  opacity: 0;
+  transition: inherit;
+}
+.interspan-command[open] {
+  opacity: 1;
+  translate: 0;
+  transition-duration: var(--interspan-duration-arrive);
+  transition-timing-function: var(--interspan-ease-arrive);
+}
+.interspan-command[open]::backdrop {
+  opacity: var(--interspan-opacity-veil);
+}
+@starting-style {
+  .interspan-command[open] {
+    opacity: 0;
+    translate: 0 var(--interspan-travel);
+  }
+  .interspan-command[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (max-width: 639px) {
+  .interspan-command {
+    margin-top: var(--interspan-space-16);
+  }
+}
+
+.interspan-command-input {
+  display: block;
+  width: 100%;
+  height: var(--interspan-control-large-height);
+  padding-inline: var(--interspan-space-16);
+  border: 0;
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  background: none;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  outline: none;
+}
+.interspan-command-input::placeholder {
+  color: var(--interspan-color-ink-faint);
+}
+@media (max-width: 639px) {
+  .interspan-command-input {
+    font-size: var(--interspan-size-input-phone);
+  }
+}
+
+/* Answers scroll inside the card; the page behind stays put. */
+.interspan-command-list {
+  max-height: 50dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--interspan-color-line) transparent;
+  padding-block: var(--interspan-space-8);
+}
+.interspan-command-group + .interspan-command-group {
+  margin-top: var(--interspan-space-8);
+}
+.interspan-command-group-name {
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+/* A line: the title, what it is, and on the chosen line what Enter does. Typed letters are ink, the rest soft. */
+.interspan-command-item {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  height: var(--interspan-control-small-height);
+  padding-inline: var(--interspan-space-16);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  cursor: pointer;
+}
+.interspan-command-item[aria-selected="true"] {
+  background: var(--interspan-color-wash);
+}
+.interspan-command-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interspan-command-input:not(:placeholder-shown) ~ .interspan-command-list .interspan-command-title {
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-command-title mark {
+  background: none;
+  color: var(--interspan-color-ink);
+}
+.interspan-command-trail {
+  flex: none;
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-ink-soft);
+}
+/* What Enter does keeps its room on every line, so the trail never moves as the choice moves. */
+.interspan-command-does {
+  flex: none;
+  width: var(--interspan-space-40);
+  text-align: end;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  visibility: hidden;
+}
+.interspan-command-item[aria-selected="true"] .interspan-command-does {
+  visibility: visible;
+}
+.interspan-command-empty {
+  padding: var(--interspan-space-16);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-command-keys {
+  display: flex;
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-command-keys .interspan-kbd + .interspan-kbd {
+  margin-inline-start: var(--interspan-space-4);
+}
+@media (max-width: 639px), (pointer: coarse) {
+  .interspan-command-keys {
+    display: none;
+  }
+}

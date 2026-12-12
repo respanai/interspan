@@ -5,59 +5,24 @@ import { CodeBlock, Page, Stack, Tabs, Text, type NavGroup, type Space } from "i
 
 import { examples, type ExampleName } from "@/examples";
 import { Wordmark } from "./wordmark";
+import { GROUPS } from "./nav";
+import { SiteSearch } from "./search";
+import { searchItems } from "./search-index";
 
 const BRAND = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
 
-/** Every component with a page of its own. */
-export const COMPONENTS = [
-  "Accordion",
-  "Button",
-  "Callout",
-  "Code",
-  "Contents",
-  "Dialog",
-  "Field",
-  "Figure",
-  "Figures",
-  "Link",
-  "List",
-  "Prose",
-  "Quote",
-  "Rows",
-  "Sidenote",
-  "Table",
-  "Tabs",
-  "Tooltip",
-];
-
-const page = (name: string) => ({ name, href: `/pages/${name.toLowerCase()}/` });
-
-const GROUPS: NavGroup[] = [
-  {
-    name: "Start",
-    items: [
-      { name: "Overview", href: "/pages/" },
-      { name: "Install", href: "/pages/install/" },
-    ],
-  },
-  {
-    name: "Craft",
-    items: [
-      { name: "Rules", href: "/craft/" },
-      ...["Set", "Mean", "Move", "Respond", "Hold"].map((name) => ({ name, href: `/craft/${name.toLowerCase()}/` })),
-    ],
-  },
-  { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Motion", "Theme"].map(page) },
-  {
-    name: "Components",
-    items: COMPONENTS.map(page),
-  },
-];
+export { COMPONENTS } from "./nav";
 
 /** The docs site's shell: header, nav and footer around a page. */
 export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
   return (
-    <Page brand={BRAND} home="/" name="Interspan" nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}>
+    <Page
+      brand={BRAND}
+      home="/"
+      name="Interspan"
+      nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
+      search={<SiteSearch items={searchItems} />}
+    >
       {props.children}
     </Page>
   );
