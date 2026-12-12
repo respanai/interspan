@@ -21,6 +21,7 @@ export const COMPONENTS = [
   "Sidenote",
   "Table",
   "Tabs",
+  "Tiles",
   "Tooltip",
 ];
 

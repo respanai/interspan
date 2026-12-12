@@ -29,6 +29,7 @@ export const registry = {
   quote: { files: ["quote.tsx", "styles/quote.css"] },
   callout: { files: ["callout.tsx", "styles/callout.css"] },
   figure: { files: ["figure.tsx", "styles/figure.css"] },
+  tiles: { files: ["tiles.tsx", "styles/tiles.css"], needs: ["figure"] },
   field: { files: ["field.tsx", "styles/field.css"] },
   "one-time-code": { files: ["one-time-code.tsx", "styles/one-time-code.css"] },
   tabs: { files: ["tabs.tsx", "styles/tabs.css"] },

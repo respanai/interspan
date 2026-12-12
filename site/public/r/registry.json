@@ -355,6 +355,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-tiles",
+      "type": "registry:component",
+      "title": "Interspan tiles",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/figure.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/tiles.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tiles.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/tiles.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tiles.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-field",
       "type": "registry:component",
       "title": "Interspan field",
