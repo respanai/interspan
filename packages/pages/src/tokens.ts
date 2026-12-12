@@ -104,20 +104,25 @@ export const toHex = (color: { l: number; c: number; h: number }) =>
     .map((x) => Math.round(Math.min(1, Math.max(0, x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)) * 255).toString(16).padStart(2, "0"))
     .join("");
 
-// Steps 0.5 1 2 3 5 8 13 21 of an 8px unit. A token is named by its size.
-export const space = [4, 8, 16, 24, 40, 64, 104, 168] as const;
+// One unit sets every space, size and type step. It grows with the window on a desktop, so a wide screen reads at the
+// same proportion as a laptop, and stays 8 on touch screens and tablets. Values in this file are written at 8, a 1440 window.
+export const unit = { value: 8, min: 6.4, max: 10, vw: 0.5556, touch: 8 } as const;
 
-// [size, line height] in px, tracking in em. Phone sizes apply under breakpoint.phone.
+// Steps 0.5 1 1.5 2 3 5 8 13 21 of the unit. A token is named by its size at 1440.
+export const space = [4, 8, 12, 16, 24, 40, 64, 104, 168] as const;
+
+// [size, line height] at 1440. On a desktop the size follows the unit but never goes under its floor; the line height
+// keeps its ratio. Under the desktop width the size is fixed at touch.
 export const font = {
-  display: { weight: 500, desktop: [36, 42], phone: [30, 35], tracking: -0.022, use: "Page title" },
-  title: { weight: 500, desktop: [26, 34], phone: [23, 30], tracking: -0.016, use: "Statement" },
-  heading: { weight: 500, desktop: [19, 25], phone: [18, 24], tracking: -0.012, use: "Section heading" },
-  lead: { weight: 400, desktop: [19, 27], phone: [18, 26], tracking: -0.01, use: "Opening line" },
-  reading: { weight: 400, desktop: [15, 24], phone: [15, 24], tracking: -0.009, use: "Long reading: posts and documents" },
-  body: { weight: 400, desktop: [14, 21], phone: [14, 21], tracking: -0.006, use: "Text" },
-  label: { weight: 400, desktop: [12, 18], phone: [12, 18], tracking: -0.006, use: "Tables, buttons, notes" },
-  overline: { weight: 400, desktop: [11, 16], phone: [11, 16], tracking: 0.1, use: "Capital labels", family: "mono" },
-  code: { weight: 400, desktop: [12, 20], phone: [12, 20], tracking: -0.04, use: "Code", family: "mono" },
+  display: { weight: 500, desktop: [36, 42], floor: 30, touch: 28, tracking: -0.022, use: "Page title" },
+  title: { weight: 500, desktop: [26, 34], floor: 23, touch: 22, tracking: -0.016, use: "Statement" },
+  heading: { weight: 500, desktop: [19, 25], floor: 18, touch: 18, tracking: -0.012, use: "Section heading" },
+  lead: { weight: 400, desktop: [19, 27], floor: 18, touch: 18, tracking: -0.01, use: "Opening line" },
+  reading: { weight: 400, desktop: [14, 22.75], floor: 14, touch: 15, tracking: -0.006, use: "Paragraphs of a post or document" },
+  body: { weight: 400, desktop: [14, 21], floor: 14, touch: 15, tracking: -0.006, use: "Text" },
+  label: { weight: 400, desktop: [12, 18], floor: 12, touch: 13, tracking: -0.006, use: "Tables, buttons, notes" },
+  overline: { weight: 400, desktop: [11, 16], floor: 11, touch: 12, tracking: 0.1, use: "Capital labels", family: "mono" },
+  code: { weight: 400, desktop: [12, 20], floor: 12, touch: 13, tracking: -0.04, use: "Code", family: "mono" },
 } as const;
 
 export const fontWeight = { regular: 400, strong: 500 } as const;
@@ -136,19 +141,20 @@ export const fontFamily = {
   mono: mono.respan.family,
 } as const;
 
-// Everything pressed or typed into shares these two heights. The side padding is a step of the space scale.
+// Everything pressed or typed into shares these two heights, at 1440. Large is never under a finger's height; small
+// draws 32 and takes a finger's height for its tap. Both grow with the unit, and with their label.
 export const control = {
-  small: { height: 32, padding: 16, font: "label" },
-  large: { height: 44, padding: 16, font: "body" },
-} as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string }>;
+  small: { height: 32, padding: 12, font: "label", em: { height: 2.286, padding: 0.857 } },
+  large: { height: 44, padding: 24, font: "body", em: null },
+} as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string; em: { height: number; padding: number } | null }>;
 
 export const size = {
   target: { value: 44, use: "Least height a finger presses" },
   line: { value: 1, use: "Every rule and border" },
   outline: { value: 2, use: "Focus outline" },
-  header: { value: 64, use: "Header height" },
-  measure: { value: 440, use: "Longest line of text" },
-  "measure-reading": { value: 600, use: "Longest line of long reading" },
+  header: { value: 64, fluid: true, use: "Header height" },
+  measure: { value: 440, fluid: true, use: "Longest line of text" },
+  "measure-reading": { value: 600, css: "68ch", use: "Longest line of a post or document: 68 characters" },
   logo: { value: 15, use: "Height of the logo in the header" },
   "logo-large": { value: 20, use: "Height of a wordmark logo in the header, with logoSize large" },
   mark: { value: 12, use: "A drawn mark: the close cross" },
@@ -187,10 +193,11 @@ export const container = { table: 560 } as const;
 export const columns = 4;
 
 // Page layout per window width.
+// Desktop values follow the unit; tablet and phone values are fixed.
 export const layout = {
   desktop: { margin: 64, gutter: 24, section: 104 },
   tablet: { margin: 40, gutter: 24, section: 104 },
-  phone: { margin: 16, gutter: 16, section: 64 },
+  phone: { margin: 24, gutter: 16, section: 104 },
 } as const;
 
 export type ColorName = keyof typeof color;

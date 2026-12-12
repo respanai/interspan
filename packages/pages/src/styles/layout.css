@@ -31,6 +31,9 @@
 :is(.interspan-stack, .interspan-row)[data-gap="8"] {
   gap: var(--interspan-space-8);
 }
+:is(.interspan-stack, .interspan-row)[data-gap="12"] {
+  gap: var(--interspan-space-12);
+}
 :is(.interspan-stack, .interspan-row)[data-gap="16"] {
   gap: var(--interspan-space-16);
 }

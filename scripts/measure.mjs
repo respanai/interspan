@@ -41,12 +41,26 @@ const eq = (what, got, want, tol = 0.51) => {
   if (Math.abs(got - want) > tol) fails.push(`${what}: ${got} (want ${want})`);
 };
 
+// What a token is at a window width: the unit follows the window on a desktop and is fixed under it.
+const unitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Math.max(t.unit.min, (w * t.unit.vw) / 100)) : t.unit.touch);
+const fontAt = (name, w) => {
+  const f = t.font[name];
+  return w >= t.breakpoint.desktop ? Math.max(f.floor, (f.desktop[0] / t.unit.value) * unitAt(w)) : f.touch;
+};
+const spaceAt = (n, w) => (n / t.unit.value) * unitAt(w);
+const controlAt = (k, w) => {
+  const c = t.control[k];
+  const label = fontAt(c.font, w);
+  return c.em
+    ? { height: Math.max(spaceAt(c.height, w), c.em.height * label), padding: Math.max(spaceAt(c.padding, w), c.em.padding * label), font: label }
+    : { height: Math.max(c.height, spaceAt(40, w)), padding: spaceAt(c.padding, w), font: label };
+};
+
 const b = await chromium.launch();
-for (const width of [1440, 1100, 768, 390, 320]) {
+for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 } });
   const p = await ctx.newPage();
   const mode = width >= t.breakpoint.desktop ? "desktop" : width >= t.breakpoint.phone ? "tablet" : "phone";
-  const typeKey = mode === "phone" ? "phone" : "desktop";
   for (const path of pages) {
     await p.goto(base + path);
     await p.evaluate(() => document.fonts.ready);
@@ -83,8 +97,8 @@ for (const width of [1440, 1100, 768, 390, 320]) {
       };
     });
     eq(`${at} sideways overflow`, m.overflow, 0);
-    const L = t.layout[mode];
-    eq(`${at} bar height`, m.bar, t.size.header.value);
+    const L = mode === "desktop" ? Object.fromEntries(Object.entries(t.layout.desktop).map(([k, v]) => [k, spaceAt(v, width)])) : t.layout[mode];
+    eq(`${at} bar height`, m.bar, spaceAt(t.size.header.value, width));
     if (m.wide) {
       eq(`${at} page starts on the margin`, m.mainLeft, L.margin);
       eq(`${at} page ends on the margin`, width - m.mainRight, L.margin);
@@ -95,25 +109,25 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     } else {
       eq(`${at} margin`, m.mainLeft, L.margin);
     }
-    eq(`${at} head size`, m.h1.size, t.font.display[typeKey][0]);
+    eq(`${at} head size`, m.h1.size, fontAt("display", width));
     eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
-    eq(`${at} lead size`, m.leadSize, t.font.lead[typeKey][0]);
-    eq(`${at} head to lead`, m.leadTop - m.h1.bottom, 24);
-    if (m.h2Size) eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
-    if (!m.wide && m.h2Size) eq(`${at} section gap`, m.sectionGap, 64);
-    if (m.h2Size) eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
+    eq(`${at} lead size`, m.leadSize, fontAt("lead", width));
+    eq(`${at} head to lead`, m.leadTop - m.h1.bottom, spaceAt(24, width));
+    if (m.h2Size) eq(`${at} section heading size`, m.h2Size, fontAt("heading", width));
+    if (!m.wide && m.h2Size) eq(`${at} section gap`, m.sectionGap, spaceAt(64, width));
+    if (m.h2Size) eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, spaceAt(24, width));
     eq(`${at} name centered in the header`, (m.headerTop + m.headerBottom) / 2 - (m.nameTop + m.nameBottom) / 2, 0);
     for (const [i, bn] of m.buttons.entries()) {
-      const c = t.control[bn.size];
-      eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.01);
-      eq(`${at} button ${i} padding`, bn.pad, c.padding, 0.01);
-      eq(`${at} button ${i} padding right`, bn.padR, c.padding, 0.01);
-      eq(`${at} button ${i} label size`, bn.font, t.font[c.font].desktop[0], 0.01);
+      const c = controlAt(bn.size, width);
+      eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.05);
+      eq(`${at} button ${i} padding`, bn.pad, c.padding, 0.05);
+      eq(`${at} button ${i} padding right`, bn.padR, c.padding, 0.05);
+      eq(`${at} button ${i} label size`, bn.font, c.font, 0.05);
       eq(`${at} button ${i} weight`, bn.weight, 500, 0);
       eq(`${at} button ${i} corner`, bn.radius, 0, 0);
-      eq(`${at} button ${i} touch target`, bn.tap, t.size.target.value, 0.01);
+      eq(`${at} button ${i} touch target`, bn.tap, Math.max(t.size.target.value, c.height), 0.05);
     }
-    for (const h of m.inputs) eq(`${at} input height`, h, t.control.large.height, 0.01);
+    for (const h of m.inputs) eq(`${at} input height`, h, controlAt("large", width).height, 0.05);
     for (const h of m.tabs) eq(`${at} tab height`, h, t.size.target.value, 0.01);
     for (const w of m.rules) eq(`${at} rule weight`, w, t.size.line.value, 0.01);
   }
