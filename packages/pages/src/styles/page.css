@@ -62,6 +62,10 @@
   width: auto;
   overflow: visible;
 }
+/* With no name, the logo stands alone: no hairline. */
+.interspan-header-home:not(:has(a + a))::before {
+  display: none;
+}
 .interspan-header-home::before {
   content: "";
   order: 1;
@@ -185,6 +189,17 @@
   grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
   gap: var(--interspan-space-40) var(--interspan-layout-gutter);
   padding-block: var(--interspan-space-64) var(--interspan-space-40);
+}
+.interspan-footer-logo {
+  align-self: start;
+  justify-self: start;
+  color: var(--interspan-color-ink-soft);
+  transition: color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-footer-logo:hover {
+    color: var(--interspan-color-ink);
+  }
 }
 .interspan-footer-groups {
   grid-column: 2/-1;

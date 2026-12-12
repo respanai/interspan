@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
+import { CodeBlock, Footer, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
 import { Wordmark } from "./wordmark";
@@ -9,7 +9,34 @@ import { GROUPS } from "./nav";
 import { SiteSearch } from "./search";
 import { searchItems } from "./search-index";
 
-const BRAND = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
+/** The site's own name in the header. Respan, who makes it, signs the footer. */
+const HOME = {
+  logo: (
+    <Text as="span" size="heading">
+      Interspan
+    </Text>
+  ),
+  href: "/",
+  label: "Interspan",
+};
+const MAKER = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
+const FOOT: NavGroup[] = [
+  {
+    name: "Interspan",
+    items: [
+      { name: "Overview", href: "/pages/" },
+      { name: "Install", href: "/pages/install/" },
+      { name: "Craft", href: "/craft/" },
+    ],
+  },
+  {
+    name: "Respan",
+    items: [
+      { name: "respan.ai", href: "https://respan.ai" },
+      { name: "Research", href: "https://respan.ai/blog/research" },
+    ],
+  },
+];
 
 export { COMPONENTS } from "./nav";
 
@@ -17,11 +44,11 @@ export { COMPONENTS } from "./nav";
 export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
   return (
     <Page
-      brand={BRAND}
+      brand={HOME}
       home="/"
-      name="Interspan"
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       search={<SiteSearch items={searchItems} />}
+      footer={<Footer brand={MAKER} groups={FOOT} note="Interspan is the Respan design system. Open source under the MIT license." />}
     >
       {props.children}
     </Page>

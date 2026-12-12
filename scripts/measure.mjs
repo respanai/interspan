@@ -58,7 +58,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
       const lead = h1.nextElementSibling;
       const wide = main.hasAttribute("data-wide");
       const h2 = document.querySelector("section > h2");
-      const mark = document.querySelector(".interspan-header-home svg");
+      const header = document.querySelector(".interspan-header");
       const name = document.querySelector(".interspan-header-home .interspan-text");
       return {
         wide,
@@ -70,7 +70,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
           h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.interspan-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
           sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
         } : {}),
-        markTop: r(mark).top, nameTop: r(name).top, markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
+        headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
           size: el.dataset.size, h: r(el).height, pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
@@ -101,8 +101,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     if (m.h2Size) eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
     if (!m.wide && m.h2Size) eq(`${at} section gap`, m.sectionGap, 64);
     if (m.h2Size) eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
-    eq(`${at} name centered on the logo`, (m.markTop + m.markBottom) / 2 - (m.nameTop + m.nameBottom) / 2, 0);
-    eq(`${at} wordmark cap height`, m.markH, t.size.logo.value);
+    eq(`${at} name centered in the header`, (m.headerTop + m.headerBottom) / 2 - (m.nameTop + m.nameBottom) / 2, 0);
     for (const [i, bn] of m.buttons.entries()) {
       const c = t.control[bn.size];
       eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.01);
