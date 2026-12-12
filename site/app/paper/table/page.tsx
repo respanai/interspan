@@ -17,7 +17,7 @@ export default function Page() {
   ]}
   rows={[
     ["Small", "32px", "12px"],
-    ["Large", "44px", "24px"],
+    ["Large", "44px", "16px"],
   ]}
 />`}
         >
@@ -25,20 +25,20 @@ export default function Page() {
             columns={[{ name: "Size" }, { name: "Height", align: "end" }, { name: "Side padding", align: "end" }]}
             rows={[
               ["Small", "32px", "12px"],
-              ["Large", "44px", "24px"],
+              ["Large", "44px", "16px"],
             ]}
           />
         </Example>
         <Text size="body">
-          The only lines are the ones between rows. Column names are gray. Digits are the same width, so numbers line up.
+          The only lines are the ones between rows. Column names are soft. Digits are the same width, so numbers line up.
           A table wider than a phone scrolls sideways inside itself.
         </Text>
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray", fit: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">columns</Code>, "A name for each column. align end for numbers, tone gray for a quiet column, nowrap to keep it on one line.", "Required"],
+            [<Code key="1">columns</Code>, "A name for each column. align end for numbers, tone soft for a quiet column, narrow for a mark or one word, nowrap to keep it on one line.", "Required"],
             [<Code key="2">rows</Code>, "One cell per column, in order.", "Required"],
           ]}
         />

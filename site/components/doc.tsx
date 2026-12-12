@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { CodeBlock, Frame, Stack, Text, type ColorName, type NavGroup, type Space } from "@respan/paper";
+import { CodeBlock, Page, Stack, Text, type ColorName, type NavGroup, type Space } from "@respan/paper";
+
+const page = (name: string) => ({ name, href: `/paper/${name.toLowerCase()}/` });
 
 const GROUPS: NavGroup[] = [
   {
@@ -9,49 +11,37 @@ const GROUPS: NavGroup[] = [
       { name: "Paper", href: "/paper/" },
     ],
   },
-  {
-    name: "Foundations",
-    items: [
-      { name: "Color", href: "/paper/color/" },
-      { name: "Type", href: "/paper/type/" },
-      { name: "Space", href: "/paper/space/" },
-    ],
-  },
+  { name: "Foundations", items: ["Color", "Type", "Space", "Layout"].map(page) },
   {
     name: "Components",
-    items: [
-      { name: "Button", href: "/paper/button/" },
-      { name: "Link", href: "/paper/link/" },
-      { name: "Table", href: "/paper/table/" },
-      { name: "Code", href: "/paper/code/" },
-    ],
+    items: ["Accordion", "Button", "Callout", "Code", "Dialog", "Field", "Figure", "Link", "List", "Quote", "Table", "Tabs"].map(page),
   },
 ];
 
-/** One docs page: the frame, the page's name and its one opening line, then its sections. */
+/** One docs page: the page shell, its name and its one opening line, then its sections. */
 export function Doc(props: { path: string; name: string; lead: string; children: ReactNode }) {
   return (
-    <Frame home="/" name="Design" groups={GROUPS} current={props.path}>
+    <Page home="/" name="Design" groups={GROUPS} current={props.path}>
       <Stack gap={64}>
         <Stack gap={24} as="header">
-          <Text as="h1" size="head">
+          <Text as="h1" size="display">
             {props.name}
           </Text>
-          <Text size="lead" tone="gray">
+          <Text size="lead" tone="soft">
             {props.lead}
           </Text>
         </Stack>
         {props.children}
       </Stack>
-    </Frame>
+    </Page>
   );
 }
 
-/** A part of a page under its own heading. */
+/** A part of a docs page under its own heading. */
 export function Section(props: { name: string; children: ReactNode }) {
   return (
     <Stack gap={24} as="section">
-      <Text as="h2" size="sub">
+      <Text as="h2" size="heading">
         {props.name}
       </Text>
       {props.children}
@@ -81,7 +71,7 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
       </div>
       <div>
         <div className="example-stage">{props.bad}</div>
-        <Text size="label" tone="gray">
+        <Text size="label" tone="soft">
           Don’t. {props.badNote}
         </Text>
       </div>
@@ -91,10 +81,15 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
 
 /** A color token, drawn. */
 export function Swatch(props: { name: ColorName }) {
-  return <div className="swatch" style={{ background: `var(--paper-${props.name})` }} />;
+  return <div className="swatch" style={{ background: `var(--paper-color-${props.name})` }} />;
 }
 
 /** A space token, drawn at its own length. */
 export function Ruler(props: { px: Space }) {
   return <div className="ruler" style={{ width: `var(--paper-space-${props.px})` }} />;
+}
+
+/** A column of the grid, drawn. */
+export function Column(props: { children: ReactNode }) {
+  return <div className="column">{props.children}</div>;
 }

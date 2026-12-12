@@ -1,4 +1,4 @@
-import { Code, CodeBlock, Table, Text } from "@respan/paper";
+import { Code, CodeBlock, Kbd, Table, Text } from "@respan/paper";
 import { Doc, Example, Section } from "@/components/doc";
 
 export const metadata = { title: "Code" };
@@ -20,7 +20,14 @@ export default function Page() {
       </Section>
       <Section name="Block">
         <CodeBlock code={SAMPLE} />
-        <Text size="body">A long line scrolls sideways. It never wraps.</Text>
+        <Text size="body">A long line scrolls sideways. It never wraps. Copy shows under a pointer, on focus and always on a touch screen.</Text>
+      </Section>
+      <Section name="Key">
+        <Example code={`<Text size="body">Press <Kbd>Esc</Kbd> to close.</Text>`}>
+          <Text size="body">
+            Press <Kbd>Esc</Kbd> to close.
+          </Text>
+        </Example>
       </Section>
       <Section name="Props">
         <Table
@@ -28,6 +35,7 @@ export default function Page() {
           rows={[
             [<Code key="1">Code</Code>, "children", "The name, as text."],
             [<Code key="2">CodeBlock</Code>, <Code key="c">code</Code>, "The lines, as one string."],
+            [<Code key="3">Kbd</Code>, "children", "The key, as text."],
           ]}
         />
       </Section>

@@ -292,7 +292,7 @@
       },
       "padding": {
         "$value": {
-          "value": 24,
+          "value": 16,
           "unit": "px"
         }
       }

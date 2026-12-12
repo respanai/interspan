@@ -46,7 +46,7 @@ export const fontFamily = {
 // Everything pressed or typed into shares these two heights.
 export const control = {
   small: { height: 32, padding: 12, font: "label" },
-  large: { height: 44, padding: 24, font: "body" },
+  large: { height: 44, padding: 16, font: "body" },
 } as const;
 
 export const size = {
