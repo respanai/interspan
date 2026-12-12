@@ -6,18 +6,28 @@ import { Wordmark } from "./wordmark";
 
 export type NavGroup = { name: string; items: { name: string; href: string }[] };
 
-/** The top of every page: the wordmark, what this site is, and what sits on the right. */
+/** Where the wordmark leads: the company's own site. */
+const BRAND_HOME = "https://respan.ai";
+
+/**
+ * The top of every page: the wordmark, what this site is, and what sits on the right.
+ * The wordmark leads to respan.ai and the name to this site's home. The name is centered on the wordmark's capitals.
+ */
 export function Header(props: { home: string; name?: string; children?: ReactNode }) {
   return (
     <header className="paper-header">
-      <a className="paper-header-home" href={props.home} aria-label={props.name ? `Respan ${props.name}` : "Respan"}>
-        <Wordmark />
+      <div className="paper-header-home">
+        <a href={BRAND_HOME} aria-label="Respan">
+          <Wordmark />
+        </a>
         {props.name ? (
-          <Text as="span" size="body" tone="soft">
-            {props.name}
-          </Text>
+          <a href={props.home}>
+            <Text as="span" size="body" tone="soft">
+              {props.name}
+            </Text>
+          </a>
         ) : null}
-      </a>
+      </div>
       {props.children}
     </header>
   );

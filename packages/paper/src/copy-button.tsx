@@ -1,9 +1,10 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
+import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
 
 /** Copies text, then holds a "copied" state for a moment. */
-function useCopy(text: string) {
+export function useCopy(text: string) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = () => {
@@ -26,15 +27,14 @@ export function CopyButton(props: { text: string }) {
   );
 }
 
-/** Code that copies itself on a click. It turns to ink for a moment and keeps its size. */
+/** Code that copies itself on a click. A tooltip says so; once copied it says "Copied" and the chip turns to ink for a moment. */
 export function CopyCode(props: { text: string; children: ReactNode }) {
   const [copied, copy] = useCopy(props.text);
   return (
-    <button className="paper-code" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy} aria-label={`Copy ${props.text}`}>
-      {props.children}
-      <span className="paper-visually-hidden" aria-live="polite">
-        {copied ? "Copied" : ""}
-      </span>
-    </button>
+    <Tooltip content={copied ? "Copied" : "Copy"} open={copied || undefined}>
+      <button className="paper-code" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
+        {props.children}
+      </button>
+    </Tooltip>
   );
 }

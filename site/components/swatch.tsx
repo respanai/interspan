@@ -1,23 +1,13 @@
 "use client";
-import { useState } from "react";
-import type { ColorName } from "@respan/paper";
+import { Tooltip, useCopy, type ColorName } from "@respan/paper";
 
+/** A color chip that copies its variable. */
 export function Swatch(props: { name: ColorName }) {
-  const [copied, setCopied] = useState(false);
   const text = `var(--paper-color-${props.name})`;
+  const [copied, copy] = useCopy(text);
   return (
-    <button
-      type="button"
-      className="swatch"
-      data-copied={copied ? "" : undefined}
-      aria-label={`Copy ${text}`}
-      style={{ background: `var(--paper-color-${props.name})` }}
-      onClick={() =>
-        void navigator.clipboard.writeText(text).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1200);
-        })
-      }
-    />
+    <Tooltip content={copied ? "Copied" : "Copy"} open={copied || undefined}>
+      <button type="button" className="swatch" data-copied={copied ? "" : undefined} aria-label={text} style={{ background: text }} onClick={copy} />
+    </Tooltip>
   );
 }

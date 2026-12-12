@@ -1,0 +1,44 @@
+/* Tooltip and HoverCard float above the page, fixed to the window and placed by script beside their anchor.
+   The anchor wrapper takes no box, so wrapping a thing never moves it. */
+.paper-floating-anchor {
+  display: contents;
+}
+:is(.paper-tooltip, .paper-hover-card) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  min-height: 0;
+  animation: paper-float-in var(--paper-duration-fast) both;
+}
+/* Tooltip: a label in ink. It never takes the pointer. */
+.paper-tooltip {
+  padding: var(--paper-space-4) var(--paper-space-8);
+  background: var(--paper-color-ink);
+  color: var(--paper-color-on-ink);
+  font: var(--paper-font-label);
+  letter-spacing: var(--paper-tracking-label);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* HoverCard: a small sheet of paper on a hairline. */
+.paper-hover-card {
+  width: max-content;
+  max-width: calc(100vw - var(--paper-layout-margin) * 2);
+  padding: var(--paper-space-24);
+  outline: var(--paper-size-line) solid var(--paper-color-line);
+  outline-offset: calc(var(--paper-size-line) * -1);
+}
+.paper-hover-card > * {
+  max-inline-size: var(--paper-size-measure);
+}
+@keyframes paper-float-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.paper-tooltip, .paper-hover-card) {
+    animation: none;
+  }
+}

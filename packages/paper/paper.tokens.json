@@ -592,6 +592,13 @@
       },
       "$description": "Capital height of the wordmark"
     },
+    "lockup": {
+      "$value": {
+        "value": 20.6,
+        "unit": "px"
+      },
+      "$description": "Type size of the site name beside the wordmark"
+    },
     "mark": {
       "$value": {
         "value": 12,

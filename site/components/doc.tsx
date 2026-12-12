@@ -19,7 +19,7 @@ const GROUPS: NavGroup[] = [
   { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Theme"].map(page) },
   {
     name: "Components",
-    items: ["Accordion", "Button", "Callout", "Code", "Contents", "Dialog", "Field", "Figure", "Link", "List", "Prose", "Quote", "Rows", "Table", "Tabs"].map(page),
+    items: ["Accordion", "Button", "Callout", "Code", "Contents", "Dialog", "Field", "Figure", "Link", "List", "Prose", "Quote", "Rows", "Table", "Tabs", "Tooltip"].map(page),
   },
 ];
 

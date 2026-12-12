@@ -25,6 +25,8 @@ import rows_basic from "./rows/basic";
 import table_basic from "./table/basic";
 import tabs_basic from "./tabs/basic";
 import theme_dark from "./theme/dark";
+import tooltip_basic from "./tooltip/basic";
+import tooltip_hover_card from "./tooltip/hover-card";
 
 export const examples = {
   "accordion/basic": accordion_basic,
@@ -53,6 +55,8 @@ export const examples = {
   "table/basic": table_basic,
   "tabs/basic": tabs_basic,
   "theme/dark": theme_dark,
+  "tooltip/basic": tooltip_basic,
+  "tooltip/hover-card": tooltip_hover_card,
 };
 
 export type ExampleName = keyof typeof examples;
