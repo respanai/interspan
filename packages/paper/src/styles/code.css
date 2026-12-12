@@ -28,7 +28,7 @@ button.paper-code {
   border-radius: var(--paper-radius);
   color: inherit;
   white-space: nowrap;
-  cursor: copy;
+  cursor: pointer;
   transition:
     background-color var(--paper-duration-fast),
     color var(--paper-duration-fast);

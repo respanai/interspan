@@ -49,7 +49,7 @@ body {
   height: 1cap;
   border: 0;
   outline: var(--paper-size-line) solid var(--paper-color-line);
-  cursor: copy;
+  cursor: pointer;
   transition: outline-color var(--paper-duration-fast);
 }
 .swatch[data-copied] {
