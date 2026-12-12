@@ -24,7 +24,7 @@ export default function Page() {
       <Section name="Why OKLCH">
         <Text size="body">
           OKLCH writes a color as lightness, chroma and hue, and its lightness matches what the eye sees. So every gray
-          shares one hue and steps in lightness only, the four meaning colors share one lightness, and a hover is one
+          shares one hue and steps in lightness only, error, success and focus share one lightness, warning sits lighter so it stays orange, and a hover is one
           fixed step. The build fails if a color cannot be shown on an sRGB screen or if text drops under 4.5 to 1 on
           its ground. Hex is listed for tools that cannot read OKLCH.
         </Text>

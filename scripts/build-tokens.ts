@@ -67,10 +67,12 @@ for (const [theme, set] of [["light", t.color], ["dark", t.colorDark]] as const)
   for (const [name, v] of Object.entries(set)) {
     if (t.toLinearRgb(v).some((x) => x < -0.002 || x > 1.002)) problems.push(`${theme} ${name} ${v.value} is outside sRGB`);
   }
-  for (const [text, ground] of t.readable) {
-    const [hi, lo] = [luminance(set[text]), luminance(set[ground])].sort((x, y) => y - x);
-    const ratio = (hi + 0.05) / (lo + 0.05);
-    if (ratio < 4.5) problems.push(`${theme} ${text} on ${ground} is ${ratio.toFixed(2)} to 1, under 4.5`);
+  for (const [pairs, least] of [[t.readable, 4.5], [t.visible, 3]] as const) {
+    for (const [text, ground] of pairs) {
+      const [hi, lo] = [luminance(set[text]), luminance(set[ground])].sort((x, y) => y - x);
+      const ratio = (hi + 0.05) / (lo + 0.05);
+      if (ratio < least) problems.push(`${theme} ${text} on ${ground} is ${ratio.toFixed(2)} to 1, under ${least}`);
+    }
   }
 }
 if (problems.length) {

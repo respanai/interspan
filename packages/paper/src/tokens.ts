@@ -36,7 +36,8 @@ export const color = {
   "wash-hover": oklch(0.961 - HOVER, TINT, HUE, "Secondary button under a pointer"),
   focus: oklch(0.53, 0.17, MEANING.focus, "Keyboard focus"),
   error: oklch(0.53, 0.17, MEANING.error, "Failed"),
-  warning: oklch(0.53, 0.13, MEANING.warning, "Warning"),
+  // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
+  warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
 };
 
@@ -65,9 +66,11 @@ export const readable = [
   ["ink-soft", "wash"],
   ["on-ink", "ink"],
   ["error", "paper"],
-  ["warning", "paper"],
   ["success", "paper"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
+
+// Marks that must be seen but are not body text: at least 3 to 1.
+export const visible = [["warning", "paper"], ["focus", "paper"]] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 /** A color as linear sRGB, each channel 0 to 1. Outside that range the color cannot be shown on an sRGB screen. */
 export const toLinearRgb = ({ l, c, h }: { l: number; c: number; h: number }) => {
