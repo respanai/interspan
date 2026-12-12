@@ -43,12 +43,13 @@
 .interspan-field :is(input, textarea)::placeholder {
   color: var(--interspan-color-ink-muted);
 }
-/* Writing in it: the rule turns ink. Reached from the keyboard, it also takes the system's focus ring. A text field
-   matches :focus-visible on a click as well, so Field marks keyboard focus itself (data-keyboard-focus). */
+/* Writing in it: the rule turns ink. Reached from the keyboard, the field takes the system's focus ring around its label
+   and its line, so the ring never crosses the label. A text field matches :focus-visible on a click as well, so Field
+   marks keyboard focus itself (data-keyboard-focus). Select shares the ring. */
 .interspan-field :is(input, textarea):focus {
   border-bottom-color: var(--interspan-color-ink);
 }
-.interspan-field[data-keyboard-focus] :is(input, textarea):focus {
+.interspan-field[data-keyboard-focus]:focus-within {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
   outline-offset: var(--interspan-space-4);
 }
