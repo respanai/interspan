@@ -5,13 +5,14 @@ html {
 body {
   margin: 0;
 }
-/* The stage: a specimen alone in the middle of a quiet field, the way it would sit on a page. */
+/* The stage: a specimen alone in a quiet field, on the page's left edge, the way it would sit on a page. */
 /* An example: one frame, the Preview and Code switch on its top edge, the specimen or its code under it. */
 .example {
   border: var(--interspan-size-line) solid var(--interspan-color-line);
 }
+/* The Preview and Code names start on the same edge as the specimen under them: both are inset by the stage's padding. */
 .example > .interspan-tabs > .interspan-tabs-list {
-  padding-inline: var(--interspan-space-16);
+  padding-inline: var(--interspan-space-24);
 }
 .example .example-stage {
   outline: 0;
@@ -24,7 +25,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--interspan-space-16);
   min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
   padding: var(--interspan-space-40) var(--interspan-space-24);
@@ -71,6 +72,13 @@ body {
   position: absolute;
   inset-inline: 0;
   inset-block: calc((100% - var(--interspan-space-24)) / 2);
+}
+/* On a touch screen the press area is a full target, the chip stays small. */
+@media (pointer: coarse) {
+  .swatch::after {
+    inset-block: calc((100% - var(--interspan-size-target)) / 2);
+    inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  }
 }
 .swatch[data-copied] {
   outline-color: var(--interspan-color-ink);

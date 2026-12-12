@@ -48,6 +48,15 @@ button.interspan-code {
     background-color var(--interspan-duration-fast),
     color var(--interspan-duration-fast);
 }
+/* On a touch screen a chip's press area reaches the touch target above, below and, for a short one, beside it. */
+@media (pointer: coarse) {
+  button.interspan-code::after {
+    content: "";
+    position: absolute;
+    inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+    inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  }
+}
 button.interspan-code[data-copied] {
   background: var(--interspan-color-ink);
   color: var(--interspan-color-on-ink);
