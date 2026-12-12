@@ -1,5 +1,5 @@
 import { Code, Table } from "interspan/pages";
-import { breakpoint, control, layout, size, space } from "interspan/pages/tokens";
+import { breakpoint, control, layout, size, space, unit } from "interspan/pages/tokens";
 import { Doc, Ruler, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 
@@ -22,6 +22,17 @@ export default function Page() {
           ])}
         />
       </Section>
+      <Section name="Unit">
+        <Table
+          columns={[{ name: "Window" }, { name: "Unit", align: "end" }]}
+          rows={[
+            [`${breakpoint.desktop} and wider`, <Code key="u" copy="var(--interspan-unit)">{`clamp(${unit.min}px, ${unit.vw}vw, ${unit.max}px)`}</Code>],
+            ["1440", value(px(unit.value))],
+            [`${Math.round(unit.max / (unit.vw / 100))} and wider`, value(px(unit.max))],
+            [`Under ${breakpoint.desktop}`, value(px(unit.touch))],
+          ]}
+        />
+      </Section>
       <Section name="Page">
         <Table
           columns={[
@@ -32,7 +43,7 @@ export default function Page() {
           ]}
           rows={[
             [
-              `Desktop, ${breakpoint.desktop} and wider`,
+              `Desktop, at 1440`,
               value(px(layout.desktop.margin)),
               value(px(layout.desktop.gutter)),
               value(px(layout.desktop.section)),
