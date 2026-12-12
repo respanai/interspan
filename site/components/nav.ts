@@ -19,6 +19,7 @@ export const COMPONENTS = [
   "Figures",
   "Link",
   "LinkCard",
+  "LinkRow",
   "List",
   "OneTimeCode",
   "Page",
