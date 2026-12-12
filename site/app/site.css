@@ -77,3 +77,69 @@ body {
     width: var(--paper-space-24);
   }
 }
+/* Typeface specimens on the Type page */
+.typeface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--paper-space-24);
+  padding-block: var(--paper-space-24);
+  border-top: var(--paper-size-line) solid var(--paper-color-line);
+}
+.typeface-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--paper-space-16);
+}
+.typeface[data-family="mono"] :is(.typeface-sample, .typeface-set, .typeface-weight),
+.typeface-pair [data-family="mono"] {
+  font-family: var(--paper-font-family-mono);
+  letter-spacing: var(--paper-tracking-code);
+}
+.typeface-sample {
+  font: var(--paper-font-display);
+  font-weight: 400;
+  text-box: trim-both cap alphabetic;
+}
+.typeface[data-family="mono"] .typeface-sample {
+  font-family: var(--paper-font-family-mono);
+}
+.typeface-set {
+  font: var(--paper-font-body);
+  color: var(--paper-color-ink-soft);
+  overflow-wrap: anywhere;
+  max-inline-size: var(--paper-size-measure);
+}
+.typeface[data-family="mono"] .typeface-set {
+  font-family: var(--paper-font-family-mono);
+}
+.typeface-weights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--paper-layout-gutter);
+}
+.typeface-weight {
+  font: var(--paper-font-lead);
+  text-box: trim-both cap alphabetic;
+}
+.typeface[data-family="mono"] .typeface-weight {
+  font-family: var(--paper-font-family-mono);
+}
+.typeface-weight[data-weight="500"] {
+  font-weight: 500;
+}
+.typeface-weight[data-weight="600"] {
+  font-weight: 600;
+}
+.typeface-weight[data-weight="700"] {
+  font-weight: 700;
+}
+.typeface-pair {
+  font: var(--paper-font-lead);
+}
+@media (max-width: 639px) {
+  .typeface-weights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--paper-space-24);
+  }
+}
