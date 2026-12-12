@@ -20,14 +20,16 @@
   --interspan-color-warning: oklch(0.64 0.14 55);
   --interspan-color-success: oklch(0.53 0.15 147);
 
-  --interspan-space-4: 4px;
-  --interspan-space-8: 8px;
-  --interspan-space-16: 16px;
-  --interspan-space-24: 24px;
-  --interspan-space-40: 40px;
-  --interspan-space-64: 64px;
-  --interspan-space-104: 104px;
-  --interspan-space-168: 168px;
+  --interspan-unit: clamp(6.4px, 0.5556vw, 10px);
+  --interspan-space-4: calc(var(--interspan-unit) * 0.5);
+  --interspan-space-8: calc(var(--interspan-unit) * 1);
+  --interspan-space-12: calc(var(--interspan-unit) * 1.5);
+  --interspan-space-16: calc(var(--interspan-unit) * 2);
+  --interspan-space-24: calc(var(--interspan-unit) * 3);
+  --interspan-space-40: calc(var(--interspan-unit) * 5);
+  --interspan-space-64: calc(var(--interspan-unit) * 8);
+  --interspan-space-104: calc(var(--interspan-unit) * 13);
+  --interspan-space-168: calc(var(--interspan-unit) * 21);
 
   --interspan-font-family-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --interspan-font-family-mono: "Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -37,22 +39,22 @@
   --interspan-tracking-title: -0.016em;
   --interspan-tracking-heading: -0.012em;
   --interspan-tracking-lead: -0.01em;
-  --interspan-tracking-reading: -0.009em;
+  --interspan-tracking-reading: -0.006em;
   --interspan-tracking-body: -0.006em;
   --interspan-tracking-label: -0.006em;
   --interspan-tracking-overline: 0.1em;
   --interspan-tracking-code: -0.04em;
 
-  --interspan-control-small-height: 32px;
-  --interspan-control-small-padding: 16px;
-  --interspan-control-large-height: 44px;
-  --interspan-control-large-padding: 16px;
+  --interspan-control-small-height: max(calc(var(--interspan-unit) * 4), 2.286em);
+  --interspan-control-small-padding: max(calc(var(--interspan-unit) * 1.5), 0.857em);
+  --interspan-control-large-height: max(44px, calc(var(--interspan-unit) * 5));
+  --interspan-control-large-padding: calc(var(--interspan-unit) * 3);
   --interspan-size-target: 44px;
   --interspan-size-line: 1px;
   --interspan-size-outline: 2px;
-  --interspan-size-header: 64px;
-  --interspan-size-measure: 440px;
-  --interspan-size-measure-reading: 600px;
+  --interspan-size-header: calc(var(--interspan-unit) * 8);
+  --interspan-size-measure: calc(var(--interspan-unit) * 55);
+  --interspan-size-measure-reading: 68ch;
   --interspan-size-logo: 15px;
   --interspan-size-logo-large: 20px;
   --interspan-size-mark: 12px;
@@ -69,22 +71,22 @@
   --interspan-opacity-veil: 0.24;
 
   --interspan-layout-columns: 4;
-  --interspan-layout-margin: 64px;
-  --interspan-layout-gutter: 24px;
-  --interspan-layout-section: 104px;
+  --interspan-layout-margin: calc(var(--interspan-unit) * 8);
+  --interspan-layout-gutter: calc(var(--interspan-unit) * 3);
+  --interspan-layout-section: calc(var(--interspan-unit) * 13);
 }
 /* The font tokens resolve again at every .interspan root, so a family set on body or any element around it is used. */
 :root,
 .interspan {
-  --interspan-font-display: 500 36px/42px var(--interspan-font-family-sans);
-  --interspan-font-title: 500 26px/34px var(--interspan-font-family-sans);
-  --interspan-font-heading: 500 19px/25px var(--interspan-font-family-sans);
-  --interspan-font-lead: 400 19px/27px var(--interspan-font-family-sans);
-  --interspan-font-reading: 400 15px/24px var(--interspan-font-family-sans);
-  --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
-  --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
-  --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
-  --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
+  --interspan-font-display: 500 max(30px, calc(var(--interspan-unit) * 4.5))/1.1667 var(--interspan-font-family-sans);
+  --interspan-font-title: 500 max(23px, calc(var(--interspan-unit) * 3.25))/1.3077 var(--interspan-font-family-sans);
+  --interspan-font-heading: 500 max(18px, calc(var(--interspan-unit) * 2.375))/1.3158 var(--interspan-font-family-sans);
+  --interspan-font-lead: 400 max(18px, calc(var(--interspan-unit) * 2.375))/1.4211 var(--interspan-font-family-sans);
+  --interspan-font-reading: 400 max(14px, calc(var(--interspan-unit) * 1.75))/1.625 var(--interspan-font-family-sans);
+  --interspan-font-body: 400 max(14px, calc(var(--interspan-unit) * 1.75))/1.5 var(--interspan-font-family-sans);
+  --interspan-font-label: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.5 var(--interspan-font-family-sans);
+  --interspan-font-overline: 400 max(11px, calc(var(--interspan-unit) * 1.375))/1.4545 var(--interspan-font-family-mono);
+  --interspan-font-code: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.6667 var(--interspan-font-family-mono);
 }
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
@@ -149,29 +151,31 @@
   --interspan-color-success: oklch(0.53 0.15 147);
   color-scheme: light;
 }
+/* Under the desktop width the unit is fixed and so is the type. */
 @media (max-width: 1099px) {
   :root {
+    --interspan-unit: 8px;
     --interspan-layout-margin: 40px;
     --interspan-layout-gutter: 24px;
     --interspan-layout-section: 104px;
   }
+  :root,
+  .interspan {
+    --interspan-font-display: 500 28px/1.1667 var(--interspan-font-family-sans);
+    --interspan-font-title: 500 22px/1.3077 var(--interspan-font-family-sans);
+    --interspan-font-heading: 500 18px/1.3158 var(--interspan-font-family-sans);
+    --interspan-font-lead: 400 18px/1.4211 var(--interspan-font-family-sans);
+    --interspan-font-reading: 400 15px/1.625 var(--interspan-font-family-sans);
+    --interspan-font-body: 400 15px/1.5 var(--interspan-font-family-sans);
+    --interspan-font-label: 400 13px/1.5 var(--interspan-font-family-sans);
+    --interspan-font-overline: 400 12px/1.4545 var(--interspan-font-family-mono);
+    --interspan-font-code: 400 13px/1.6667 var(--interspan-font-family-mono);
+  }
 }
 @media (max-width: 639px) {
   :root {
-    --interspan-layout-margin: 16px;
+    --interspan-layout-margin: 24px;
     --interspan-layout-gutter: 16px;
-    --interspan-layout-section: 64px;
-  }
-  :root,
-  .interspan {
-    --interspan-font-display: 500 30px/35px var(--interspan-font-family-sans);
-    --interspan-font-title: 500 23px/30px var(--interspan-font-family-sans);
-    --interspan-font-heading: 500 18px/24px var(--interspan-font-family-sans);
-    --interspan-font-lead: 400 18px/26px var(--interspan-font-family-sans);
-    --interspan-font-reading: 400 15px/24px var(--interspan-font-family-sans);
-    --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
-    --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
-    --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
-    --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
+    --interspan-layout-section: 104px;
   }
 }

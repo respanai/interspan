@@ -1,5 +1,5 @@
 import { Code, Table, Text, type TextSize, type TextTone, type FontName } from "interspan/pages";
-import { color, font } from "interspan/pages/tokens";
+import { color, font, unit } from "interspan/pages/tokens";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
@@ -63,10 +63,16 @@ export default function Page() {
           ])}
         />
       </Section>
-      <Section name="On a phone">
+      <Section name="By window">
         <Table
-          columns={[{ name: "Name" }, { name: "Desktop", align: "end" }, { name: "Phone", align: "end" }]}
-          rows={STEPPED.map((s) => [<Code key="n" copy={`var(--interspan-font-${s})`}>{s}</Code>, `${font[s].desktop[0]} / ${font[s].desktop[1]}`, `${font[s].phone[0]} / ${font[s].phone[1]}`])}
+          columns={[{ name: "Name" }, { name: "Least", align: "end" }, { name: "1440", align: "end" }, { name: "1920", align: "end" }, { name: "Under 1100", align: "end" }]}
+          rows={SIZES.map((s) => [
+            <Code key="n" copy={`var(--interspan-font-${s})`}>{s}</Code>,
+            String(font[s].floor),
+            String(font[s].desktop[0]),
+            String(Math.max(font[s].floor, (font[s].desktop[0] / unit.value) * unit.max)),
+            String(font[s].touch),
+          ])}
         />
       </Section>
       <Section name="Tokens">
