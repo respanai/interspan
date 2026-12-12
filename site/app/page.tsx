@@ -6,7 +6,7 @@ import { Index, Showcase } from "@/components/showcase";
 export const metadata = {
   title: "Interspan",
   description:
-    "An open source design system. Square, flat and typeset. Add a component with one command and own its source.",
+    "Interspan, the Respan design system. Open source components for sites, docs and writing.",
 };
 
 export default function Page() {
@@ -45,9 +45,6 @@ export default function Page() {
         <Section name="Components">
           <Index names={COMPONENTS} />
         </Section>
-        <Text size="label" tone="soft">
-          Open source under the MIT license.
-        </Text>
       </Stack>
     </Site>
   );

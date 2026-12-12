@@ -1,29 +1,59 @@
-import { CodeBlock, Table } from "interspan/pages";
-import { Doc, Section } from "@/components/doc";
+import { Button, Cell, CodeBlock, Grid, Link, Row, Stack, Text } from "interspan/pages";
+import { site } from "interspan/pages/registry";
+import { Section, Site } from "@/components/doc";
+import { Showcase } from "@/components/showcase";
 
 export const metadata = { title: "Overview" };
 
-const USE = `npx shadcn@latest add https://design.respan.ai/r/button.json`;
+const TRAITS = [
+  { name: "Opinionated", text: "Two sizes, one line, square corners. Decided for you." },
+  { name: "Aligned", text: "Text shares its lines on every page. Checked on every build." },
+  { name: "Yours", text: "One file and one stylesheet each, in your repo." },
+];
 
 export default function Page() {
   return (
-    <Doc path="/pages/" name="Interspan" lead="Small type, square corners, one value for each thing.">
-      <Section name="Principles">
-        <Table
-          columns={[{ name: "Rule", nowrap: true }, { name: "What it means" }]}
-          rows={[
-            ["One source", "Every size, space and color is a token. A page never writes its own value."],
-            ["Components own their size", "A button comes in two heights. Nothing outside it can make a third."],
-            ["Small type", "The largest size on a page is 2.6 times its body."],
-            ["Space before size", "Hierarchy comes from place, space and tone before it comes from size."],
-            ["Color means something", "Red failed. Orange warns. Green is good. Everything else is paper and ink."],
-            ["Square and flat", "One line weight. No radius, shadow or gradient."],
-          ]}
-        />
-      </Section>
-      <Section name="Use">
-        <CodeBlock code={USE} />
-      </Section>
-    </Doc>
+    <Site path="/pages/" nav>
+      <Stack gap={64}>
+        <Stack gap={24} as="header">
+          <Text as="h1" size="display">
+            Interspan
+          </Text>
+          <Text size="lead" tone="soft">
+            The{" "}
+            <Link href="https://respan.ai" variant="inline">
+              Respan
+            </Link>{" "}
+            design system. Small, opinionated components for sites, docs and writing. Install one and own its source.
+          </Text>
+        </Stack>
+        <Grid>
+          {TRAITS.map((t) => (
+            <Cell key={t.name} span={1}>
+              <Stack gap={8}>
+                <Text as="h2" size="body">
+                  {t.name}
+                </Text>
+                <Text size="body" tone="soft">
+                  {t.text}
+                </Text>
+              </Stack>
+            </Cell>
+          ))}
+        </Grid>
+        <Showcase />
+        <Section name="Install">
+          <CodeBlock code={`npx shadcn@latest add ${site}/r/button.json`} />
+          <Row gap={8} align="center">
+            <Button size="small" variant="primary" href="/pages/install/">
+              Install
+            </Button>
+            <Button size="small" variant="secondary" href="/craft/">
+              Craft
+            </Button>
+          </Row>
+        </Section>
+      </Stack>
+    </Site>
   );
 }

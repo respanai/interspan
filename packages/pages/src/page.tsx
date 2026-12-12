@@ -63,7 +63,9 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
 export function Footer(props: { brand: Brand; groups: NavGroup[]; note: string }) {
   return (
     <footer className="interspan-footer">
-      <div className="interspan-footer-logo">{props.brand.logo}</div>
+      <a className="interspan-footer-logo" href={props.brand.href} aria-label={props.brand.label}>
+        {props.brand.logo}
+      </a>
       <div className="interspan-footer-groups">
         {props.groups.map((g) => (
           <div key={g.name}>
@@ -104,6 +106,8 @@ export function Page(props: {
   theme?: ThemeName;
   /** A Command for the header, before the theme switch. */
   search?: ReactNode;
+  /** A Footer, under the page. */
+  footer?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -131,6 +135,7 @@ export function Page(props: {
           </div>
         ) : null}
       </div>
+      {props.footer}
     </div>
   );
 }

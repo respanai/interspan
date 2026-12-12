@@ -10,7 +10,7 @@ import "./site.css";
 
 export const metadata: Metadata = {
   title: { default: "Interspan", template: "%s · Interspan" },
-  description: "An open source design system for sites, docs and writing. Add a component with one command and own its source.",
+  description: "Interspan, the Respan design system. Open source components for sites, docs and writing.",
   robots: { index: false },
 };
 
