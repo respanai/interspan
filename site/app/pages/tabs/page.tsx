@@ -19,7 +19,10 @@ export default function Page() {
           rows={[
             [<Code key="1" copy>label</Code>, "What the tabs are views of, for a screen reader.", "Required"],
             [<Code key="3" copy>variant</Code>, "line for parts of a page, switch for views of one thing.", "Required"],
-            [<Code key="2" copy>tabs</Code>, "A name and its content for each.", "Required"],
+            [<Code key="2" copy>tabs</Code>, "A name and its content for each. Names must differ.", "Required"],
+            [<Code key="4" copy>defaultValue</Code>, "The name of the tab open at first.", "The first"],
+            [<Code key="5" copy>value</Code>, "The open tab's name, when the page holds it. Give onValueChange with it.", "None"],
+            [<Code key="6" copy>onValueChange</Code>, "Runs with the name of the tab chosen.", "None"],
           ]}
         />
       </Section>
