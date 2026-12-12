@@ -9,10 +9,11 @@ export function Code(props: { children: string; copy?: true | string }) {
   return <code className="interspan-code">{props.children}</code>;
 }
 
-/** Lines of code on a wash, with a button that copies them. */
-export function CodeBlock(props: { code: string }) {
+/** Lines of code on a wash, with a button that copies them. A `title` names the file they belong in. */
+export function CodeBlock(props: { code: string; title?: string }) {
   return (
-    <div className="interspan-code-block">
+    <div className="interspan-code-block" data-titled={props.title ? "" : undefined}>
+      {props.title ? <div className="interspan-code-title">{props.title}</div> : null}
       <pre>
         <code>{props.code}</code>
       </pre>

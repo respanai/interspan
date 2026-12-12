@@ -4,6 +4,7 @@ export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, type LinkVariant } from "./link";
 export { Table, type TableColumn } from "./table";
 export { Code, CodeBlock } from "./code";
+export { CodeGroup, type CodeGroupItem } from "./code-group";
 export { Kbd } from "./kbd";
 export { List } from "./list";
 export { Quote } from "./quote";

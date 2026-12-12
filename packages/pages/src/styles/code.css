@@ -92,3 +92,30 @@ button.interspan-code[data-copied] {
     color: var(--interspan-color-ink);
   }
 }
+
+/* A block with a title: the file name and Copy share the first line, in the same font, and a hairline runs under them. */
+.interspan-code-block:is([data-titled], .interspan-code-group) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "title copy" "code code";
+}
+.interspan-code-title {
+  grid-area: title;
+  min-width: 0;
+  padding: var(--interspan-space-16) 0 var(--interspan-space-16) var(--interspan-space-16);
+  overflow: hidden;
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.interspan-code-block:is([data-titled], .interspan-code-group) pre {
+  grid-area: code;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-code-block:is([data-titled], .interspan-code-group) .interspan-code-copy {
+  grid-area: copy;
+  padding-bottom: var(--interspan-space-16);
+}

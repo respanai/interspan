@@ -23,6 +23,7 @@ export const registry = {
   table: { files: ["table.tsx", "styles/table.css"] },
   tooltip: { files: ["tooltip.tsx", "styles/tooltip.css"] },
   code: { files: ["code.tsx", "copy-button.tsx", "styles/code.css"], needs: ["tooltip"] },
+  "code-group": { files: ["code-group.tsx", "styles/code-group.css"], needs: ["code"] },
   kbd: { files: ["kbd.tsx", "styles/kbd.css"] },
   command: { files: ["command.tsx", "styles/command.css"], needs: ["kbd", "code"] },
   list: { files: ["list.tsx", "styles/list.css"] },
