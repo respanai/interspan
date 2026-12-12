@@ -8,7 +8,7 @@ const wrong = { fontFamily: "inherit" } as const;
 
 export const parts: { name: string; lead: string; rules: Rule[] }[] = [
   {
-    name: "Set",
+    name: "Typography",
     lead: "Type, measure and alignment.",
     rules: [
       {
@@ -72,7 +72,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
     ],
   },
   {
-    name: "Mean",
+    name: "Emphasis",
     lead: "Color, emphasis and words.",
     rules: [
       {
@@ -134,7 +134,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
     ],
   },
   {
-    name: "Move",
+    name: "Motion",
     lead: "Motion.",
     rules: [
       {
@@ -169,7 +169,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
     ],
   },
   {
-    name: "Respond",
+    name: "Interaction",
     lead: "States, touch and the keyboard.",
     rules: [
       {
@@ -207,7 +207,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
     ],
   },
   {
-    name: "Hold",
+    name: "Stability",
     lead: "Stability and structure.",
     rules: [
       {

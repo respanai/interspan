@@ -172,7 +172,7 @@ body {
 }
 .stage {
   min-height: calc(var(--interspan-space-104) * 5);
-  padding: var(--interspan-space-64) var(--interspan-space-40);
+  padding: var(--interspan-space-64);
   background: var(--interspan-color-paper);
   color: var(--interspan-color-ink);
   border: var(--interspan-size-line) solid var(--interspan-color-line);
