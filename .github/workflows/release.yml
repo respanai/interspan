@@ -19,7 +19,7 @@ jobs:
           while read -r tag sha; do
             if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
               git tag "$tag" "$sha"
-              git push origin "$tag"
+              git push origin "$tag" || echo "could not tag $tag"
             fi
           done < scripts/release-history.txt
       - name: Release this version
