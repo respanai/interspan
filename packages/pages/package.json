@@ -1,0 +1,23 @@
+{
+  "name": "interspan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interspan: a design system. Pages is its system for pages and documents.",
+  "type": "module",
+  "exports": {
+    "./pages": "./src/index.ts",
+    "./pages/tokens": "./src/tokens.ts",
+    "./pages/tokens.css": "./src/tokens.css",
+    "./pages/interspan.css": "./src/interspan.css",
+    "./pages/fonts.css": "./src/fonts.css",
+    "./pages/registry": "./registry.ts",
+    "./pages/fonts-roboto-mono.css": "./src/fonts-roboto-mono.css"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/roboto-mono": "^5"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CodeBlock, Tabs, Text } from "@respan/paper";
-import { registry, site, target, type RegistryItem, type RegistryName } from "@respan/paper/registry";
+import { CodeBlock, Tabs, Text } from "interspan/pages";
+import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/pages/registry";
 import { Section } from "./doc";
 
-const src = join(process.cwd(), "../packages/paper/src");
+const src = join(process.cwd(), "../packages/pages/src");
 const read = (file: string) => readFileSync(join(src, file), "utf8").trimEnd();
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 

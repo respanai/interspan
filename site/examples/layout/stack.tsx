@@ -1,4 +1,4 @@
-import { Button, Row, Stack, Text } from "@respan/paper";
+import { Button, Row, Stack, Text } from "interspan/pages";
 
 export default function LayoutStack() {
   return (

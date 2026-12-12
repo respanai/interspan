@@ -2,10 +2,11 @@
 // 1. a raw px, color or duration in a stylesheet (every value is a token)
 // 2. a query width that is not a breakpoint token
 // 3. a token with no rule in the styles (a new space, type size or control size must reach its component)
-// 4. a class name or style on a docs page (pages are built from components only)
+// 4. motion outside the rules: something that grows or shrinks, a transition on everything, an easing that is not a token
+// 5. a class name or style on a docs page (pages are built from components only)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import * as t from "../packages/paper/src/tokens.ts";
+import * as t from "../packages/pages/src/tokens.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const walk = (dir) =>
@@ -16,7 +17,7 @@ const walk = (dir) =>
   });
 
 const problems = [];
-const styles = walk(join(root, "packages/paper/src/styles")).filter((f) => f.endsWith(".css"));
+const styles = walk(join(root, "packages/pages/src/styles")).filter((f) => f.endsWith(".css"));
 const css = [...styles, ...walk(join(root, "site/app")).filter((f) => f.endsWith(".css"))];
 for (const file of css) {
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {
@@ -29,6 +30,9 @@ for (const file of css) {
       [/\b(rgba?|hsla?|oklch)\(/, "raw color"],
       [/(?<![\w-])\d*\.?\d+m?s\b/, "raw duration"],
       [/(?<![\w-])\d*\.?\d+rem\b/, "raw rem"],
+      [/(^|[\s;{])scale\s*:|scale\(/, "motion that grows or shrinks"],
+      [/transition(-property)?\s*:\s*all\b/, "transition on everything"],
+      [/\b(ease|ease-in|ease-out|ease-in-out|linear)\b(?![-\w])|cubic-bezier\(/, "easing that is not a token"],
     ]) {
       if (re.test(body)) problems.push(`${file.replace(root, "")}:${i + 1} ${what}: ${line.trim().slice(0, 90)}`);
     }
@@ -37,11 +41,11 @@ for (const file of css) {
 const paper = styles.map((f) => readFileSync(f, "utf8")).join("\n");
 const needs = [
   ...t.space.map((n) => `[data-gap="${n}"]`),
-  ...Array.from({ length: t.columns }, (_, i) => `.paper-cell[data-span="${i + 1}"]`),
-  ...Object.keys(t.font).filter((n) => n !== "code").map((n) => `.paper-text[data-size="${n}"]`),
-  ...Object.keys(t.control).map((n) => `.paper-button[data-size="${n}"]`),
+  ...Array.from({ length: t.columns }, (_, i) => `.interspan-cell[data-span="${i + 1}"]`),
+  ...Object.keys(t.font).filter((n) => n !== "code").map((n) => `.interspan-text[data-size="${n}"]`),
+  ...Object.keys(t.control).map((n) => `.interspan-button[data-size="${n}"]`),
 ];
-for (const rule of needs) if (!paper.includes(rule)) problems.push(`packages/paper/src/styles has no rule for ${rule}`);
+for (const rule of needs) if (!paper.includes(rule)) problems.push(`packages/pages/src/styles has no rule for ${rule}`);
 
 for (const file of walk(join(root, "site/app")).filter((f) => f.endsWith(".tsx") && !f.endsWith("layout.tsx"))) {
   // Code samples sit in template strings; what is inside one is text, not the page.

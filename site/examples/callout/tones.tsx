@@ -1,4 +1,4 @@
-import { Callout, Stack, Text } from "@respan/paper";
+import { Callout, Stack, Text } from "interspan/pages";
 
 export default function CalloutTones() {
   return (

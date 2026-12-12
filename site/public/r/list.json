@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "paper-list",
+  "name": "interspan-list",
   "type": "registry:component",
   "title": "Paper list",
   "dependencies": [],
@@ -9,16 +9,16 @@
   ],
   "files": [
     {
-      "path": "packages/paper/src/list.tsx",
+      "path": "packages/pages/src/list.tsx",
       "type": "registry:file",
-      "target": "components/paper/list.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\n/** bullet for things in no order, number for steps. */\nexport function List(props: { variant: \"bullet\" | \"number\"; items: ReactNode[] }) {\n  const Tag = props.variant === \"number\" ? \"ol\" : \"ul\";\n  return (\n    <Tag className=\"paper-list\" data-variant={props.variant}>\n      {props.items.map((item, i) => (\n        <li key={i}>{item}</li>\n      ))}\n    </Tag>\n  );\n}\n"
+      "target": "components/interspan/list.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** bullet for things in no order, number for steps. */\nexport function List(props: { variant: \"bullet\" | \"number\"; items: ReactNode[] }) {\n  const Tag = props.variant === \"number\" ? \"ol\" : \"ul\";\n  return (\n    <Tag className=\"interspan-list\" data-variant={props.variant}>\n      {props.items.map((item, i) => (\n        <li key={i}>{item}</li>\n      ))}\n    </Tag>\n  );\n}\n"
     },
     {
-      "path": "packages/paper/src/styles/list.css",
+      "path": "packages/pages/src/styles/list.css",
       "type": "registry:file",
-      "target": "components/paper/styles/list.css",
-      "content": "/* List: a marker in the gutter, the text on the measure. */\n.paper-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--paper-space-16);\n  max-inline-size: var(--paper-size-measure);\n  list-style: none;\n  counter-reset: paper-list;\n}\n.paper-list li {\n  position: relative;\n  padding-inline-start: var(--paper-space-24);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n.paper-list[data-variant=\"bullet\"] li::before {\n  content: \"\";\n  position: absolute;\n  inset-inline-start: 0;\n  top: calc(0.5cap - var(--paper-space-4) / 2);\n  width: var(--paper-space-4);\n  height: var(--paper-space-4);\n  background: var(--paper-color-ink-faint);\n}\n.paper-list[data-variant=\"number\"] li {\n  counter-increment: paper-list;\n}\n.paper-list[data-variant=\"number\"] li::before {\n  content: counter(paper-list);\n  position: absolute;\n  inset-inline-start: 0;\n  color: var(--paper-color-ink-soft);\n  font-variant-numeric: tabular-nums;\n}\n"
+      "target": "components/interspan/styles/list.css",
+      "content": "/* List: a marker in the gutter, the text on the measure. */\n.interspan-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  max-inline-size: var(--interspan-size-measure);\n  list-style: none;\n  counter-reset: interspan-list;\n}\n.interspan-list li {\n  position: relative;\n  padding-inline-start: var(--interspan-space-24);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n.interspan-list[data-variant=\"bullet\"] li::before {\n  content: \"\";\n  position: absolute;\n  inset-inline-start: 0;\n  top: calc(0.5cap - var(--interspan-space-4) / 2);\n  width: var(--interspan-space-4);\n  height: var(--interspan-space-4);\n  background: var(--interspan-color-ink-faint);\n}\n.interspan-list[data-variant=\"number\"] li {\n  counter-increment: interspan-list;\n}\n.interspan-list[data-variant=\"number\"] li::before {\n  content: counter(interspan-list);\n  position: absolute;\n  inset-inline-start: 0;\n  color: var(--interspan-color-ink-soft);\n  font-variant-numeric: tabular-nums;\n}\n"
     }
   ]
 }

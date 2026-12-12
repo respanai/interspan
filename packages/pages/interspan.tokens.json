@@ -1,0 +1,737 @@
+{
+  "color": {
+    "$type": "color",
+    "paper": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.991,
+          0.002,
+          90
+        ],
+        "hex": "#fdfcfb"
+      },
+      "$description": "Page"
+    },
+    "wash": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.961,
+          0.004,
+          90
+        ],
+        "hex": "#f3f2ef"
+      },
+      "$description": "Quiet fill: secondary button, code"
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.9,
+          0.004,
+          90
+        ],
+        "hex": "#dfdedb"
+      },
+      "$description": "Rules and borders"
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.226,
+          0.004,
+          90
+        ],
+        "hex": "#1d1c1a"
+      },
+      "$description": "Text, primary button"
+    },
+    "ink-soft": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.004,
+          90
+        ],
+        "hex": "#6d6c69"
+      },
+      "$description": "Secondary text"
+    },
+    "ink-faint": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.767,
+          0.004,
+          90
+        ],
+        "hex": "#b4b3b0"
+      },
+      "$description": "Placeholders, markers, inline underlines"
+    },
+    "on-ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text on ink"
+    },
+    "ink-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.346,
+          0.004,
+          90
+        ],
+        "hex": "#3a3937"
+      },
+      "$description": "Primary button under a pointer"
+    },
+    "wash-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.921,
+          0.004,
+          90
+        ],
+        "hex": "#e6e5e2"
+      },
+      "$description": "Secondary button under a pointer"
+    },
+    "ink-press": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.266,
+          0.004,
+          90
+        ],
+        "hex": "#262523"
+      },
+      "$description": "Primary button held down"
+    },
+    "wash-press": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.881,
+          0.004,
+          90
+        ],
+        "hex": "#d9d8d5"
+      },
+      "$description": "Secondary button held down"
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.226,
+          0.004,
+          90
+        ],
+        "hex": "#1d1c1a"
+      },
+      "$description": "Keyboard focus: you are here, in ink"
+    },
+    "select": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.89,
+          0.004,
+          90
+        ],
+        "hex": "#dcdbd8"
+      },
+      "$description": "Selected text, and a focused link or row"
+    },
+    "error": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.17,
+          28
+        ],
+        "hex": "#ba362e"
+      },
+      "$description": "Failed"
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.64,
+          0.14,
+          55
+        ],
+        "hex": "#cb7229"
+      },
+      "$description": "Warning"
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.15,
+          147
+        ],
+        "hex": "#138231"
+      },
+      "$description": "Good outcome"
+    }
+  },
+  "colorDark": {
+    "$type": "color",
+    "paper": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.14,
+          0.002,
+          90
+        ],
+        "hex": "#090908"
+      }
+    },
+    "wash": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.21,
+          0.004,
+          90
+        ],
+        "hex": "#191816"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.28,
+          0.004,
+          90
+        ],
+        "hex": "#2a2927"
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.98,
+          0.002,
+          90
+        ],
+        "hex": "#f9f8f7"
+      }
+    },
+    "ink-soft": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.74,
+          0.004,
+          90
+        ],
+        "hex": "#acaba8"
+      }
+    },
+    "ink-faint": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.45,
+          0.004,
+          90
+        ],
+        "hex": "#565553"
+      }
+    },
+    "on-ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.14,
+          0.002,
+          90
+        ],
+        "hex": "#090908"
+      }
+    },
+    "ink-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.86,
+          0.004,
+          90
+        ],
+        "hex": "#d2d1ce"
+      }
+    },
+    "wash-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.25,
+          0.004,
+          90
+        ],
+        "hex": "#22221f"
+      }
+    },
+    "ink-press": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.94,
+          0.004,
+          90
+        ],
+        "hex": "#ecebe8"
+      }
+    },
+    "wash-press": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.29,
+          0.004,
+          90
+        ],
+        "hex": "#2c2b29"
+      }
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.98,
+          0.002,
+          90
+        ],
+        "hex": "#f9f8f7"
+      }
+    },
+    "select": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.34,
+          0.004,
+          90
+        ],
+        "hex": "#393836"
+      }
+    },
+    "error": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.15,
+          28
+        ],
+        "hex": "#f47c6e"
+      }
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.15,
+          55
+        ],
+        "hex": "#eb883b"
+      }
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.15,
+          147
+        ],
+        "hex": "#5cbd6a"
+      }
+    }
+  },
+  "space": {
+    "4": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "64": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "104": {
+      "$value": {
+        "value": 104,
+        "unit": "px"
+      }
+    },
+    "168": {
+      "$value": {
+        "value": 168,
+        "unit": "px"
+      }
+    },
+    "$type": "dimension"
+  },
+  "font": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "lineHeight": 1.1666666666666667,
+        "letterSpacing": {
+          "value": -0.022,
+          "unit": "em"
+        }
+      },
+      "$description": "Page title"
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 26,
+          "unit": "px"
+        },
+        "lineHeight": 1.3076923076923077,
+        "letterSpacing": {
+          "value": -0.016,
+          "unit": "em"
+        }
+      },
+      "$description": "Statement"
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 19,
+          "unit": "px"
+        },
+        "lineHeight": 1.3157894736842106,
+        "letterSpacing": {
+          "value": -0.012,
+          "unit": "em"
+        }
+      },
+      "$description": "Section heading"
+    },
+    "lead": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 19,
+          "unit": "px"
+        },
+        "lineHeight": 1.4210526315789473,
+        "letterSpacing": {
+          "value": -0.01,
+          "unit": "em"
+        }
+      },
+      "$description": "Opening line"
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": -0.006,
+          "unit": "em"
+        }
+      },
+      "$description": "Text"
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": -0.006,
+          "unit": "em"
+        }
+      },
+      "$description": "Tables, buttons, notes"
+    },
+    "overline": {
+      "$value": {
+        "fontFamily": "{fontFamily.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "lineHeight": 1.4545454545454546,
+        "letterSpacing": {
+          "value": 0.1,
+          "unit": "em"
+        }
+      },
+      "$description": "Capital labels"
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{fontFamily.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.6666666666666667,
+        "letterSpacing": {
+          "value": -0.04,
+          "unit": "em"
+        }
+      },
+      "$description": "Code"
+    }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Inter Variable",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Respan Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "strong": {
+      "$value": 500
+    }
+  },
+  "control": {
+    "small": {
+      "$type": "dimension",
+      "height": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "padding": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "large": {
+      "$type": "dimension",
+      "height": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "padding": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "target": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Least height a finger presses"
+    },
+    "line": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Every rule and border"
+    },
+    "outline": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Focus outline"
+    },
+    "header": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Header height"
+    },
+    "measure": {
+      "$value": {
+        "value": 440,
+        "unit": "px"
+      },
+      "$description": "Longest line of text"
+    },
+    "logo": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "Height of the logo in the header"
+    },
+    "mark": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "A drawn mark: the close cross"
+    },
+    "input-phone": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Input text on a phone, so the page does not zoom"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0,
+      "unit": "px"
+    },
+    "$description": "Every corner"
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "Color under the pointer"
+    },
+    "arrive": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Something appears"
+    },
+    "leave": {
+      "$value": {
+        "value": 140,
+        "unit": "ms"
+      },
+      "$description": "Something goes"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "pressed": {
+      "$value": 0.64,
+      "$description": "A press on a touch screen"
+    },
+    "veil": {
+      "$value": 0.24,
+      "$description": "The veil behind a dialog"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "phone": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      }
+    },
+    "desktop": {
+      "$value": {
+        "value": 1100,
+        "unit": "px"
+      }
+    }
+  }
+}

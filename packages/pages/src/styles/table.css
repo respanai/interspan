@@ -1,0 +1,89 @@
+/* Table: rows on hairlines, numbers to the right.
+   With room, the columns are set by rule and not by what they hold, so tables line up with each other:
+   the first is 168, a number or narrow column is 104, the rest share what is left.
+   Without room a table is as wide as its words, and on a phone it scrolls to the window's edge. */
+/* The wrap clips what it scrolls, so it keeps room above the trimmed column names for their ascenders. */
+.interspan-table-wrap {
+  overflow-x: auto;
+  container-type: inline-size;
+  padding-top: var(--interspan-space-4);
+  margin-top: calc(var(--interspan-space-4) * -1);
+}
+.interspan-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.interspan-table :is(th, td) {
+  padding-block: var(--interspan-space-16);
+  padding-inline: var(--interspan-space-24) 0;
+  text-align: start;
+  vertical-align: baseline;
+  font-weight: var(--interspan-font-weight-regular);
+  color: var(--interspan-color-ink);
+}
+.interspan-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+.interspan-table :is(th, td)[data-narrow] {
+  width: 0;
+  white-space: nowrap;
+}
+/* Column names are trimmed at the top like any text, so the gap above a table is measured from their capitals. */
+.interspan-table thead th {
+  padding-top: 0;
+  color: var(--interspan-color-ink-soft);
+  vertical-align: bottom;
+  text-box: trim-start cap alphabetic;
+}
+.interspan-table tbody :is(th, td) {
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-table tbody tr:last-child :is(th, td) {
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-table [data-align="end"] {
+  text-align: end;
+  white-space: nowrap;
+}
+.interspan-table [data-tone="soft"] {
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-table [data-nowrap] {
+  white-space: nowrap;
+}
+@container (min-width:560px) {
+  .interspan-table {
+    table-layout: fixed;
+  }
+  .interspan-table th:first-child {
+    width: var(--interspan-space-168);
+  }
+  .interspan-table th:is([data-narrow], [data-align="end"]) {
+    width: var(--interspan-space-104);
+  }
+  .interspan-table th[data-narrow]:first-child {
+    width: var(--interspan-space-40);
+  }
+  /* When every other column is narrow, the first takes what is left. */
+  .interspan-table:not(:has(th:not(:first-child, [data-narrow], [data-align="end"]))) th:first-child {
+    width: auto;
+  }
+}
+@media (max-width: 639px) {
+  .interspan-table-wrap {
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+    padding-inline: var(--interspan-layout-margin);
+  }
+  .interspan-table :is(th, td):not(:first-child) {
+    padding-inline-start: var(--interspan-layout-gutter);
+  }
+}
+/* Numbers in a column take equal widths, so their digits line up. */
+.interspan-table :is(th, td)[data-align="end"] {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,4 +1,4 @@
-import { Figure } from "@respan/paper";
+import { Figure } from "interspan/pages";
 
 export default function FigureBasic() {
   return (

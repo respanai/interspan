@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@respan/paper/fonts.css";
-import "@respan/paper/fonts-roboto-mono.css";
-import "@respan/paper/tokens.css";
-import "@respan/paper/paper.css";
+import "interspan/pages/fonts.css";
+import "interspan/pages/fonts-roboto-mono.css";
+import "interspan/pages/tokens.css";
+import "interspan/pages/interspan.css";
 import Script from "next/script";
-import { themeScript } from "@respan/paper";
+import { themeScript } from "interspan/pages";
 import "./site.css";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Script id="paper-theme" strategy="beforeInteractive">
+        <Script id="interspan-theme" strategy="beforeInteractive">
           {themeScript}
         </Script>
         {children}

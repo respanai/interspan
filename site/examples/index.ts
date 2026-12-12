@@ -13,15 +13,19 @@ import dialog_basic from "./dialog/basic";
 import field_basic from "./field/basic";
 import field_error from "./field/error";
 import figure_basic from "./figure/basic";
+import figures_basic from "./figures/basic";
 import layout_grid from "./layout/grid";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
 import link_variants from "./link/variants";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
+import motion_press from "./motion/press";
+import motion_row from "./motion/row";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import rows_basic from "./rows/basic";
+import sidenote_basic from "./sidenote/basic";
 import table_basic from "./table/basic";
 import tabs_basic from "./tabs/basic";
 import theme_dark from "./theme/dark";
@@ -43,15 +47,19 @@ export const examples = {
   "field/basic": field_basic,
   "field/error": field_error,
   "figure/basic": figure_basic,
+  "figures/basic": figures_basic,
   "layout/grid": layout_grid,
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
   "link/variants": link_variants,
   "list/bullet": list_bullet,
   "list/number": list_number,
+  "motion/press": motion_press,
+  "motion/row": motion_row,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "rows/basic": rows_basic,
+  "sidenote/basic": sidenote_basic,
   "table/basic": table_basic,
   "tabs/basic": tabs_basic,
   "theme/dark": theme_dark,

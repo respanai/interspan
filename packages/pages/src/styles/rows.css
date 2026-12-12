@@ -1,0 +1,61 @@
+/* Rows: one ruled line per thing. The lead is a fixed column so titles start on one edge. The title underlines under a pointer. */
+.interspan-rows {
+  list-style: none;
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-rows li {
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-rows a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--interspan-space-24);
+  padding-block: var(--interspan-space-24);
+  color: var(--interspan-color-ink);
+  text-decoration: none;
+}
+.interspan-rows span {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-rows-lead {
+  flex: none;
+  width: var(--interspan-space-104);
+  color: var(--interspan-color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-rows-title {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+.interspan-rows-trail {
+  flex: none;
+  color: var(--interspan-color-ink-soft);
+}
+@media (hover: hover) {
+  .interspan-rows a:hover .interspan-rows-title {
+    text-decoration-color: currentColor;
+  }
+}
+@media (hover: none) {
+  .interspan-rows a:active {
+    opacity: var(--interspan-opacity-pressed);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-rows a {
+    flex-wrap: wrap;
+    gap: var(--interspan-space-16);
+  }
+  .interspan-rows-lead {
+    width: auto;
+    flex: 1;
+  }
+  .interspan-rows-title {
+    order: 1;
+    flex-basis: 100%;
+  }
+}

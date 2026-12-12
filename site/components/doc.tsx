@@ -1,35 +1,72 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock, Page, Stack, Tabs, Text, type NavGroup, type Space } from "@respan/paper";
+import { CodeBlock, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
 import { Wordmark } from "./wordmark";
 
 const BRAND = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
 
-const page = (name: string) => ({ name, href: `/paper/${name.toLowerCase()}/` });
+/** Every component with a page of its own. */
+export const COMPONENTS = [
+  "Accordion",
+  "Button",
+  "Callout",
+  "Code",
+  "Contents",
+  "Dialog",
+  "Field",
+  "Figure",
+  "Figures",
+  "Link",
+  "List",
+  "Prose",
+  "Quote",
+  "Rows",
+  "Sidenote",
+  "Table",
+  "Tabs",
+  "Tooltip",
+];
+
+const page = (name: string) => ({ name, href: `/pages/${name.toLowerCase()}/` });
 
 const GROUPS: NavGroup[] = [
   {
     name: "Design",
     items: [
-      { name: "Systems", href: "/" },
-      { name: "Paper", href: "/paper/" },
-      { name: "Install", href: "/paper/install/" },
+      { name: "Paper", href: "/pages/" },
+      { name: "Install", href: "/pages/install/" },
     ],
   },
-  { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Theme"].map(page) },
+  {
+    name: "Craft",
+    items: [
+      { name: "Rules", href: "/craft/" },
+      ...["Set", "Mean", "Move", "Respond", "Hold"].map((name) => ({ name, href: `/craft/${name.toLowerCase()}/` })),
+    ],
+  },
+  { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Motion", "Theme"].map(page) },
   {
     name: "Components",
-    items: ["Accordion", "Button", "Callout", "Code", "Contents", "Dialog", "Field", "Figure", "Link", "List", "Prose", "Quote", "Rows", "Table", "Tabs", "Tooltip"].map(page),
+    items: COMPONENTS.map(page),
   },
 ];
+
+/** The docs site's shell: header, nav and footer around a page. */
+export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
+  return (
+    <Page brand={BRAND} home="/" name="Design" nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}>
+      {props.children}
+    </Page>
+  );
+}
 
 /** One docs page: the page shell, its name and its one opening line, then its sections. */
 export function Doc(props: { path: string; name: string; lead: string; children: ReactNode }) {
   return (
-    <Page brand={BRAND} home="/" name="Design" groups={GROUPS} current={props.path}>
+    <Site path={props.path} nav>
       <Stack gap={64}>
         <Stack gap={24} as="header">
           <Text as="h1" size="display">
@@ -41,7 +78,7 @@ export function Doc(props: { path: string; name: string; lead: string; children:
         </Stack>
         {props.children}
       </Stack>
-    </Page>
+    </Site>
   );
 }
 
@@ -102,7 +139,7 @@ export { Swatch } from "./swatch";
 
 /** A space token, drawn at its own length. */
 export function Ruler(props: { px: Space }) {
-  return <div className="ruler" style={{ width: `var(--paper-space-${props.px})` }} />;
+  return <div className="ruler" style={{ width: `var(--interspan-space-${props.px})` }} />;
 }
 
 /** A column of the grid, drawn. */

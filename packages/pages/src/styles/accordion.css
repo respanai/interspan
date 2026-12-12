@@ -1,0 +1,43 @@
+/* Accordion: questions on hairlines. A plus turns to a minus when one is open. */
+.interspan-accordion {
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-accordion details {
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-24);
+  min-height: var(--interspan-size-target);
+  padding-block: var(--interspan-space-16);
+  font-weight: var(--interspan-font-weight-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.interspan-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.interspan-accordion summary::after {
+  content: "+";
+  flex: none;
+  color: var(--interspan-color-ink-soft);
+  font-weight: var(--interspan-font-weight-regular);
+}
+.interspan-accordion details[open] summary::after {
+  content: "\2212";
+}
+/* A question in focus takes the selection tint across its line, like a focused link. */
+.interspan-accordion summary:focus-visible {
+  outline: none;
+  background: var(--interspan-color-select);
+}
+/* An answer opens at its full height at once and its words arrive; nothing on the page slides. */
+.interspan-accordion-body {
+  padding-bottom: var(--interspan-space-24);
+}
+.interspan-accordion details[open] .interspan-accordion-body {
+  animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
+  --interspan-from: 0 calc(var(--interspan-travel) * -1);
+}

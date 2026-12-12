@@ -1,0 +1,11 @@
+/* Kbd: a key to press. */
+.interspan-kbd {
+  display: inline-block;
+  min-width: calc(1lh + var(--interspan-space-4));
+  padding-inline: var(--interspan-space-4);
+  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  text-align: center;
+  color: var(--interspan-color-ink-soft);
+}

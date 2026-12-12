@@ -1,0 +1,156 @@
+/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
+:root {
+  --interspan-color-paper: oklch(0.991 0.002 90);
+  --interspan-color-wash: oklch(0.961 0.004 90);
+  --interspan-color-line: oklch(0.9 0.004 90);
+  --interspan-color-ink: oklch(0.226 0.004 90);
+  --interspan-color-ink-soft: oklch(0.53 0.004 90);
+  --interspan-color-ink-faint: oklch(0.767 0.004 90);
+  --interspan-color-on-ink: oklch(1 0 90);
+  --interspan-color-ink-hover: oklch(0.346 0.004 90);
+  --interspan-color-wash-hover: oklch(0.921 0.004 90);
+  --interspan-color-ink-press: oklch(0.266 0.004 90);
+  --interspan-color-wash-press: oklch(0.881 0.004 90);
+  --interspan-color-focus: oklch(0.226 0.004 90);
+  --interspan-color-select: oklch(0.89 0.004 90);
+  --interspan-color-error: oklch(0.53 0.17 28);
+  --interspan-color-warning: oklch(0.64 0.14 55);
+  --interspan-color-success: oklch(0.53 0.15 147);
+
+  --interspan-space-4: 4px;
+  --interspan-space-8: 8px;
+  --interspan-space-16: 16px;
+  --interspan-space-24: 24px;
+  --interspan-space-40: 40px;
+  --interspan-space-64: 64px;
+  --interspan-space-104: 104px;
+  --interspan-space-168: 168px;
+
+  --interspan-font-family-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --interspan-font-family-mono: "Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --interspan-font-weight-regular: 400;
+  --interspan-font-weight-strong: 500;
+  --interspan-font-display: 500 36px/42px var(--interspan-font-family-sans);
+  --interspan-font-title: 500 26px/34px var(--interspan-font-family-sans);
+  --interspan-font-heading: 500 19px/25px var(--interspan-font-family-sans);
+  --interspan-font-lead: 400 19px/27px var(--interspan-font-family-sans);
+  --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
+  --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
+  --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
+  --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
+  --interspan-tracking-display: -0.022em;
+  --interspan-tracking-title: -0.016em;
+  --interspan-tracking-heading: -0.012em;
+  --interspan-tracking-lead: -0.01em;
+  --interspan-tracking-body: -0.006em;
+  --interspan-tracking-label: -0.006em;
+  --interspan-tracking-overline: 0.1em;
+  --interspan-tracking-code: -0.04em;
+
+  --interspan-control-small-height: 32px;
+  --interspan-control-small-padding: 12px;
+  --interspan-control-large-height: 44px;
+  --interspan-control-large-padding: 16px;
+  --interspan-size-target: 44px;
+  --interspan-size-line: 1px;
+  --interspan-size-outline: 2px;
+  --interspan-size-header: 64px;
+  --interspan-size-measure: 440px;
+  --interspan-size-logo: 15px;
+  --interspan-size-mark: 12px;
+  --interspan-size-input-phone: 16px;
+  --interspan-radius: 0;
+
+  --interspan-duration-fast: 150ms;
+  --interspan-duration-arrive: 200ms;
+  --interspan-duration-leave: 140ms;
+  --interspan-ease-arrive: cubic-bezier(0.2, 0, 0, 1);
+  --interspan-ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --interspan-travel: 4px;
+  --interspan-opacity-pressed: 0.64;
+  --interspan-opacity-veil: 0.24;
+
+  --interspan-layout-columns: 4;
+  --interspan-layout-margin: 64px;
+  --interspan-layout-gutter: 24px;
+  --interspan-layout-section: 104px;
+}
+.interspan[data-theme="dark"],
+:root[data-theme="dark"] .interspan:not([data-theme]) {
+  --interspan-color-paper: oklch(0.14 0.002 90);
+  --interspan-color-wash: oklch(0.21 0.004 90);
+  --interspan-color-line: oklch(0.28 0.004 90);
+  --interspan-color-ink: oklch(0.98 0.002 90);
+  --interspan-color-ink-soft: oklch(0.74 0.004 90);
+  --interspan-color-ink-faint: oklch(0.45 0.004 90);
+  --interspan-color-on-ink: oklch(0.14 0.002 90);
+  --interspan-color-ink-hover: oklch(0.86 0.004 90);
+  --interspan-color-wash-hover: oklch(0.25 0.004 90);
+  --interspan-color-ink-press: oklch(0.94 0.004 90);
+  --interspan-color-wash-press: oklch(0.29 0.004 90);
+  --interspan-color-focus: oklch(0.98 0.002 90);
+  --interspan-color-select: oklch(0.34 0.004 90);
+  --interspan-color-error: oklch(0.72 0.15 28);
+  --interspan-color-warning: oklch(0.72 0.15 55);
+  --interspan-color-success: oklch(0.72 0.15 147);
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --interspan-travel: 0px;
+  }
+}
+/* A theme switch changes every color at once, without a transition. */
+:root[data-switching] *,
+:root[data-switching] *::before,
+:root[data-switching] *::after {
+  transition: none !important;
+}
+:root[data-mono="roboto"] {
+  --interspan-font-family-mono: "Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:root[data-theme="dark"] {
+  background: oklch(0.14 0.002 90);
+  color-scheme: dark;
+}
+.interspan[data-theme="light"] {
+  --interspan-color-paper: oklch(0.991 0.002 90);
+  --interspan-color-wash: oklch(0.961 0.004 90);
+  --interspan-color-line: oklch(0.9 0.004 90);
+  --interspan-color-ink: oklch(0.226 0.004 90);
+  --interspan-color-ink-soft: oklch(0.53 0.004 90);
+  --interspan-color-ink-faint: oklch(0.767 0.004 90);
+  --interspan-color-on-ink: oklch(1 0 90);
+  --interspan-color-ink-hover: oklch(0.346 0.004 90);
+  --interspan-color-wash-hover: oklch(0.921 0.004 90);
+  --interspan-color-ink-press: oklch(0.266 0.004 90);
+  --interspan-color-wash-press: oklch(0.881 0.004 90);
+  --interspan-color-focus: oklch(0.226 0.004 90);
+  --interspan-color-select: oklch(0.89 0.004 90);
+  --interspan-color-error: oklch(0.53 0.17 28);
+  --interspan-color-warning: oklch(0.64 0.14 55);
+  --interspan-color-success: oklch(0.53 0.15 147);
+  color-scheme: light;
+}
+@media (max-width: 1099px) {
+  :root {
+    --interspan-layout-margin: 40px;
+    --interspan-layout-gutter: 24px;
+    --interspan-layout-section: 104px;
+  }
+}
+@media (max-width: 639px) {
+  :root {
+    --interspan-font-display: 500 30px/35px var(--interspan-font-family-sans);
+    --interspan-font-title: 500 23px/30px var(--interspan-font-family-sans);
+    --interspan-font-heading: 500 18px/24px var(--interspan-font-family-sans);
+    --interspan-font-lead: 400 18px/26px var(--interspan-font-family-sans);
+    --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
+    --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
+    --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
+    --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
+    --interspan-layout-margin: 16px;
+    --interspan-layout-gutter: 16px;
+    --interspan-layout-section: 64px;
+  }
+}

@@ -16,6 +16,6 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       # tokens.css is generated. A change to tokens.ts must be committed with it.
-      - run: git diff --exit-code packages/paper/src/tokens.css
+      - run: git diff --exit-code packages/pages/src/tokens.css
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - run: npm run measure

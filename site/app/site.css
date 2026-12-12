@@ -1,7 +1,6 @@
 /* Parts only the docs need. Tokens only, like everything else. */
 html {
-  background: var(--paper-color-paper);
-  scroll-behavior: smooth;
+  background: var(--interspan-color-paper);
 }
 body {
   margin: 0;
@@ -12,11 +11,11 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--paper-space-16);
-  min-height: calc(var(--paper-space-104) * 2);
-  padding: var(--paper-space-40) var(--paper-space-24);
-  outline: var(--paper-size-line) solid var(--paper-color-line);
-  outline-offset: calc(var(--paper-size-line) * -1);
+  gap: var(--interspan-space-16);
+  min-height: calc(var(--interspan-space-104) * 2);
+  padding: var(--interspan-space-40) var(--interspan-space-24);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  outline-offset: calc(var(--interspan-size-line) * -1);
 }
 .example-stage > * {
   min-width: 0;
@@ -24,20 +23,20 @@ body {
 /* Anything that is not a control takes a line of its own, as wide as a line of text. A grid takes the whole stage. */
 .example-stage > :not(button, a, kbd, code) {
   flex-basis: 100%;
-  max-inline-size: var(--paper-size-measure);
+  max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.paper-grid, .paper-theme) {
+.example-stage > :is(.interspan-grid, .interspan-theme) {
   max-inline-size: none;
 }
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--paper-layout-gutter);
+  gap: var(--interspan-layout-gutter);
 }
 .pair > div {
   display: flex;
   flex-direction: column;
-  gap: var(--paper-space-16);
+  gap: var(--interspan-space-16);
 }
 .pair .example-stage {
   flex: 1;
@@ -45,85 +44,85 @@ body {
 /* a swatch and a ruler are as high as a capital letter and stand on the row's baseline */
 .swatch {
   display: block;
-  width: var(--paper-space-40);
+  width: var(--interspan-space-40);
   height: 1cap;
   border: 0;
-  outline: var(--paper-size-line) solid var(--paper-color-line);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
   cursor: pointer;
-  transition: outline-color var(--paper-duration-fast);
+  transition: outline-color var(--interspan-duration-fast);
 }
 .swatch[data-copied] {
-  outline-color: var(--paper-color-ink);
+  outline-color: var(--interspan-color-ink);
 }
 @media (hover: hover) {
   .swatch:hover {
-    outline-color: var(--paper-color-ink-soft);
+    outline-color: var(--interspan-color-ink-soft);
   }
 }
 .ruler {
   height: 1cap;
-  background: var(--paper-color-ink);
+  background: var(--interspan-color-ink);
 }
 .column {
-  padding: var(--paper-space-16) var(--paper-space-8);
-  background: var(--paper-color-wash);
+  padding: var(--interspan-space-16) var(--interspan-space-8);
+  background: var(--interspan-color-wash);
 }
 @media (max-width: 639px) {
   .pair {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--paper-space-24);
+    gap: var(--interspan-space-24);
   }
   .swatch {
-    width: var(--paper-space-24);
+    width: var(--interspan-space-24);
   }
 }
 /* Typeface specimens on the Type page */
 .typeface {
   display: flex;
   flex-direction: column;
-  gap: var(--paper-space-24);
-  padding-block: var(--paper-space-24);
-  border-top: var(--paper-size-line) solid var(--paper-color-line);
+  gap: var(--interspan-space-24);
+  padding-block: var(--interspan-space-24);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
 .typeface-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--paper-space-16);
+  gap: var(--interspan-space-16);
 }
 .typeface[data-family="mono"] :is(.typeface-sample, .typeface-set, .typeface-weight),
 .typeface-pair [data-family="mono"] {
-  font-family: var(--paper-font-family-mono);
-  letter-spacing: var(--paper-tracking-code);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
 }
 .typeface-sample {
-  font: var(--paper-font-display);
+  font: var(--interspan-font-display);
   font-weight: 400;
   text-box: trim-both cap alphabetic;
 }
 .typeface[data-family="mono"] .typeface-sample {
-  font-family: var(--paper-font-family-mono);
+  font-family: var(--interspan-font-family-mono);
 }
 .typeface-set {
-  font: var(--paper-font-body);
-  color: var(--paper-color-ink-soft);
+  font: var(--interspan-font-body);
+  color: var(--interspan-color-ink-soft);
   overflow-wrap: anywhere;
-  max-inline-size: var(--paper-size-measure);
+  max-inline-size: var(--interspan-size-measure);
 }
 .typeface[data-family="mono"] .typeface-set {
-  font-family: var(--paper-font-family-mono);
+  font-family: var(--interspan-font-family-mono);
 }
 .typeface-weights {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--paper-layout-gutter);
+  gap: var(--interspan-layout-gutter);
 }
 .typeface-weight {
-  font: var(--paper-font-lead);
+  font: var(--interspan-font-lead);
   text-box: trim-both cap alphabetic;
 }
 .typeface[data-family="mono"] .typeface-weight {
-  font-family: var(--paper-font-family-mono);
+  font-family: var(--interspan-font-family-mono);
 }
 .typeface-weight[data-weight="500"] {
   font-weight: 500;
@@ -135,11 +134,113 @@ body {
   font-weight: 700;
 }
 .typeface-pair {
-  font: var(--paper-font-lead);
+  font: var(--interspan-font-lead);
 }
 @media (max-width: 639px) {
   .typeface-weights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--paper-space-24);
+    row-gap: var(--interspan-space-24);
   }
+}
+/* Home: a page set in the system on its own stage, and the system's numbers in one row */
+.board {
+  padding: var(--interspan-space-40);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--interspan-space-24) var(--interspan-layout-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 639px) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .board {
+    padding: var(--interspan-space-24) var(--interspan-space-16);
+  }
+}
+/* Craft: numbered rules. The number in the first column, the rule and where it is kept beside it, then yes and no. */
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.rules > li {
+  display: grid;
+  grid-template-columns: var(--interspan-space-104) minmax(0, 1fr);
+  gap: var(--interspan-space-16);
+  padding-block: var(--interspan-space-24);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+}
+.rule-number {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+  padding-top: var(--interspan-space-4);
+}
+.rule-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  min-width: 0;
+}
+.rule-kept {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+}
+.rule-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--interspan-space-16);
+  padding-top: var(--interspan-space-8);
+}
+.rule-pair figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  margin: 0;
+}
+.rule-pair figcaption {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+.rule-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--interspan-space-8);
+  min-height: var(--interspan-space-104);
+  padding: var(--interspan-space-24) var(--interspan-space-16);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  outline-offset: calc(var(--interspan-size-line) * -1);
+}
+.rule-stage > :is(.interspan-table-wrap, .interspan-field) {
+  flex: 1;
+}
+@media (max-width: 639px) {
+  .rules > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--interspan-space-8);
+  }
+  .rule-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On a stage there is no margin column: a sidenote follows its paragraph. */
+.interspan-page-main:not([data-wide]) .example-stage .interspan-sidenote-note {
+  position: static;
+  width: auto;
+  margin-top: var(--interspan-space-16);
 }

@@ -1,0 +1,49 @@
+// What each component is made of. The docs show these files as its source, and scripts/build-registry.ts
+// turns them into a shadcn registry, so a component can be added to any project with its styles and what it needs.
+
+export type RegistryItem = {
+  /** Component files, in src. The first is the one a page imports. */
+  files: string[];
+  /** Other items this one needs. Every item needs "base". */
+  needs?: string[];
+  /** npm packages it needs. */
+  packages?: string[];
+};
+
+export const registry = {
+  base: {
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "styles/base.css"],
+    packages: ["@fontsource-variable/inter"],
+  },
+  "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
+  text: { files: ["text.tsx", "styles/text.css"] },
+  layout: { files: ["layout.tsx", "styles/layout.css"] },
+  button: { files: ["button.tsx", "styles/button.css"] },
+  link: { files: ["link.tsx", "styles/link.css"] },
+  table: { files: ["table.tsx", "styles/table.css"] },
+  tooltip: { files: ["tooltip.tsx", "styles/tooltip.css"] },
+  code: { files: ["code.tsx", "copy-button.tsx", "styles/code.css"], needs: ["tooltip"] },
+  kbd: { files: ["kbd.tsx", "styles/kbd.css"] },
+  list: { files: ["list.tsx", "styles/list.css"] },
+  quote: { files: ["quote.tsx", "styles/quote.css"] },
+  callout: { files: ["callout.tsx", "styles/callout.css"] },
+  figure: { files: ["figure.tsx", "styles/figure.css"] },
+  field: { files: ["field.tsx", "styles/field.css"] },
+  tabs: { files: ["tabs.tsx", "styles/tabs.css"] },
+  accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
+  dialog: { files: ["dialog.tsx", "styles/dialog.css"], needs: ["text"] },
+  theme: { files: ["theme.tsx", "theme-switch.tsx", "styles/theme.css"] },
+  prose: { files: ["prose.tsx", "styles/prose.css"] },
+  rows: { files: ["rows.tsx", "styles/rows.css"] },
+  figures: { files: ["figures.tsx", "styles/figures.css"] },
+  sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
+  contents: { files: ["contents.tsx", "styles/contents.css"] },
+  page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "theme"] },
+} as const satisfies Record<string, RegistryItem>;
+
+export type RegistryName = keyof typeof registry;
+
+/** Where the docs are served. Registry addresses are built from it. */
+export const site = "https://design.respan.ai";
+/** Where a project keeps the files. */
+export const target = "components/interspan";

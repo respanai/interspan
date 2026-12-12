@@ -1,0 +1,45 @@
+/* Tooltip and HoverCard float above the page, fixed to the window and placed by script beside their anchor.
+   The anchor wrapper takes no box, so wrapping a thing never moves it. */
+.interspan-floating-anchor {
+  display: contents;
+}
+:is(.interspan-tooltip, .interspan-hover-card) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  min-height: 0;
+  animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
+}
+/* The next one opened while another was open arrives at once: moving along a row of tips is reading, not waiting. */
+:is(.interspan-tooltip, .interspan-hover-card)[data-instant] {
+  animation: none;
+}
+/* Tooltip: a label in ink. It never takes the pointer. */
+.interspan-tooltip {
+  padding: var(--interspan-space-4) var(--interspan-space-8);
+  background: var(--interspan-color-ink);
+  color: var(--interspan-color-on-ink);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* HoverCard: a small sheet of paper on a hairline. */
+.interspan-hover-card {
+  width: max-content;
+  max-width: calc(100vw - var(--interspan-layout-margin) * 2);
+  padding: var(--interspan-space-24);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  outline-offset: calc(var(--interspan-size-line) * -1);
+}
+.interspan-hover-card > * {
+  max-inline-size: var(--interspan-size-measure);
+}
+/* Arrives from its anchor: a tip above comes down to its place, a card beside comes in from the side. */
+.interspan-tooltip {
+  --interspan-from: 0 var(--interspan-travel);
+}
+.interspan-hover-card {
+  --interspan-from: calc(var(--interspan-travel) * -1) 0;
+}

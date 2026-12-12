@@ -1,4 +1,4 @@
-import { Separator, Stack, Text } from "@respan/paper";
+import { Separator, Stack, Text } from "interspan/pages";
 
 export default function LayoutSeparator() {
   return (

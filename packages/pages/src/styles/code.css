@@ -1,0 +1,87 @@
+/* Code: Respan Mono on a wash. In a sentence it takes the size of the text around it, since Respan Mono is drawn to Inter's heights. */
+.interspan-code {
+  padding: 0.1em 0.3em;
+  background: var(--interspan-color-wash);
+  font-family: var(--interspan-font-family-mono);
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: var(--interspan-tracking-code);
+}
+/* A block is the code and its Copy side by side on one wash. Only the code scrolls, so a long line is never hidden under Copy. */
+.interspan-code-block {
+  display: flex;
+  align-items: flex-start;
+  background: var(--interspan-color-wash);
+}
+.interspan-code-block pre {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--interspan-color-line) transparent;
+  padding: var(--interspan-space-16);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  white-space: pre;
+  tab-size: 2;
+}
+.interspan-code-block code {
+  font: inherit;
+}
+/* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
+button.interspan-code {
+  position: relative;
+  border: 0;
+  border-radius: var(--interspan-radius);
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--interspan-duration-fast),
+    color var(--interspan-duration-fast);
+}
+button.interspan-code[data-copied] {
+  background: var(--interspan-color-ink);
+  color: var(--interspan-color-on-ink);
+}
+@media (hover: hover) {
+  button.interspan-code:not([data-copied]):hover {
+    background: var(--interspan-color-wash-hover);
+  }
+}
+
+/* Copy stands beside the code on its first line: same font, same line, same top inset. It is as wide as "Copied", so the word changes and nothing moves, and the code keeps a gap from it. Its press area reaches the touch target past the letters. */
+.interspan-code-copy {
+  position: relative;
+  flex: none;
+  box-sizing: content-box;
+  width: 6ch;
+  padding: var(--interspan-space-16) var(--interspan-space-16) 0 var(--interspan-space-8);
+  text-align: end;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-code-copy::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--interspan-space-16) + (1lh - var(--interspan-size-target)) / 2);
+  height: var(--interspan-size-target);
+}
+.interspan-code-copy[data-copied] {
+  color: var(--interspan-color-ink);
+}
+.interspan-code-copy:focus-visible {
+  outline-offset: calc(var(--interspan-size-outline) * -1);
+}
+@media (hover: hover) {
+  .interspan-code-copy:hover {
+    color: var(--interspan-color-ink);
+  }
+}

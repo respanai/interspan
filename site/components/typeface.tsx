@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
-import { Button, CodeBlock, MonoSwitch, Stack, Text, useMono, type MonoName } from "@respan/paper";
-import { site } from "@respan/paper/registry";
+import { Button, CodeBlock, MonoSwitch, Stack, Text, useMono, type MonoName } from "interspan/pages";
+import { site } from "interspan/pages/registry";
 
 const WEIGHTS = [
   [400, "Regular"],

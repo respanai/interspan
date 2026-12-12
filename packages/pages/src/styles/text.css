@@ -1,0 +1,44 @@
+/* Text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters. */
+.interspan-text {
+  color: var(--interspan-color-ink);
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.interspan-text[data-size="display"] {
+  font: var(--interspan-font-display);
+  letter-spacing: var(--interspan-tracking-display);
+}
+.interspan-text[data-size="title"] {
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+}
+.interspan-text[data-size="heading"] {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+}
+.interspan-text[data-size="lead"] {
+  font: var(--interspan-font-lead);
+  letter-spacing: var(--interspan-tracking-lead);
+}
+.interspan-text[data-size="body"] {
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-text[data-size="label"] {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-text[data-size="overline"] {
+  font: var(--interspan-font-overline);
+  letter-spacing: var(--interspan-tracking-overline);
+  text-transform: uppercase;
+}
+.interspan-text:is([data-size="lead"], [data-size="body"], [data-size="label"]) {
+  max-inline-size: var(--interspan-size-measure);
+}
+.interspan-text[data-tone="soft"] {
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-text[data-tone="faint"] {
+  color: var(--interspan-color-ink-faint);
+}

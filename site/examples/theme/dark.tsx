@@ -1,4 +1,4 @@
-import { Button, Callout, Row, Stack, Text, Theme } from "@respan/paper";
+import { Button, Callout, Row, Stack, Text, Theme } from "interspan/pages";
 
 export default function ThemeDark() {
   return (

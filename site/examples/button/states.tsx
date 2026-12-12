@@ -1,4 +1,4 @@
-import { Button } from "@respan/paper";
+import { Button } from "interspan/pages";
 
 export default function ButtonStates() {
   return (

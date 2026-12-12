@@ -1,0 +1,136 @@
+/* Prose: plain HTML on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
+.interspan-prose {
+  display: flow-root;
+  max-inline-size: var(--interspan-size-measure);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink);
+}
+.interspan-prose > * {
+  margin-block: var(--interspan-space-24) 0;
+}
+.interspan-prose > :first-child {
+  margin-top: 0;
+}
+.interspan-prose :is(h2, h3, p, li, blockquote, figcaption) {
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.interspan-prose h2 {
+  margin-top: var(--interspan-space-40);
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+}
+.interspan-prose h3 {
+  margin-top: var(--interspan-space-40);
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-prose :is(h2, h3) {
+  break-after: avoid;
+  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+}
+.interspan-prose strong {
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-prose a {
+  color: inherit;
+  text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-prose a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.interspan-prose :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  list-style: none;
+  counter-reset: interspan-prose;
+}
+.interspan-prose li {
+  position: relative;
+  padding-inline-start: var(--interspan-space-24);
+}
+.interspan-prose ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(0.5cap - var(--interspan-space-4) / 2);
+  width: var(--interspan-space-4);
+  height: var(--interspan-space-4);
+  background: var(--interspan-color-ink-faint);
+}
+.interspan-prose ol > li {
+  counter-increment: interspan-prose;
+}
+.interspan-prose ol > li::before {
+  content: counter(interspan-prose);
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--interspan-color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-prose blockquote {
+  font: var(--interspan-font-lead);
+  letter-spacing: var(--interspan-tracking-lead);
+}
+.interspan-prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--interspan-color-wash);
+  font: var(--interspan-font-code);
+  line-height: 1;
+  letter-spacing: var(--interspan-tracking-code);
+}
+.interspan-prose pre {
+  overflow-x: auto;
+  padding: var(--interspan-space-16);
+  background: var(--interspan-color-wash);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  tab-size: 2;
+}
+.interspan-prose :is(img, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.interspan-prose figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+.interspan-prose figcaption {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-prose hr {
+  border: 0;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-prose :is(th, td) {
+  padding-block: var(--interspan-space-16);
+  padding-inline: var(--interspan-space-24) 0;
+  text-align: start;
+  vertical-align: baseline;
+  font-weight: var(--interspan-font-weight-regular);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-prose :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+.interspan-prose th {
+  padding-top: 0;
+  color: var(--interspan-color-ink-soft);
+}

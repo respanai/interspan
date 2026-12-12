@@ -1,0 +1,21 @@
+/* Sidenote: the note leaves the column and stands in the margin column, one gutter away, on the paragraph's first line. */
+.interspan-sidenote {
+  position: relative;
+}
+.interspan-sidenote-note {
+  margin-top: var(--interspan-space-16);
+  padding-inline-start: var(--interspan-space-16);
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-line);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+@media (min-width: 1100px) {
+  .interspan-page-main:not([data-wide]) .interspan-sidenote-note {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--interspan-layout-gutter));
+    width: calc((100% - var(--interspan-layout-gutter)) / 2);
+    margin-top: 0;
+  }
+}
