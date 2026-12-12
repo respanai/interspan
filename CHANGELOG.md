@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.23.0 (2026-12-12)
+
+- Prose and Clauses are set for long reading: new font token `reading` (15/24) on a new 600 measure, `measure-reading`. Clause headings follow the text's size. Pages set in Prose or Clauses get longer, looser lines.
+- Contents takes `rail`: a list beside the text that stays under the header while the text scrolls, 12 high rows 20 apart that close up on a short window so the whole list stays in view. On a phone it is a plain list.
+
 ## 0.22.1 (2026-12-12)
 
 - A ruled List in two columns has the same rules as one column: a rule above the first row, a step of space under every row, and a rule under both items of the last row.
