@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-kbd",
+  "type": "registry:component",
+  "title": "Interspan kbd",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.15.0/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/pages/src/kbd.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/kbd.tsx",
+      "content": "/** A key to press. */\nexport function Kbd(props: { children: string }) {\n  return <kbd className=\"interspan-kbd\">{props.children}</kbd>;\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/kbd.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/kbd.css",
+      "content": "/* Kbd: a key to press. */\n.interspan-kbd {\n  display: inline-block;\n  min-width: calc(1lh + var(--interspan-space-4));\n  padding-inline: var(--interspan-space-4);\n  border: var(--interspan-size-line) solid var(--interspan-color-line);\n  font: var(--interspan-font-code);\n  letter-spacing: var(--interspan-tracking-code);\n  text-align: center;\n  color: var(--interspan-color-ink-soft);\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-figure",
+  "type": "registry:component",
+  "title": "Interspan figure",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.15.0/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/pages/src/figure.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/figure.tsx",
+      "content": "export type FigureRatio = \"16:9\" | \"3:2\" | \"1:1\";\n\n/** A picture at a set shape, with words for people who cannot see it and an optional caption. */\nexport function Figure(props: { src: string; alt: string; ratio: FigureRatio; caption?: string }) {\n  return (\n    <figure className=\"interspan-figure\" data-ratio={props.ratio}>\n      <img src={props.src} alt={props.alt} loading=\"lazy\" decoding=\"async\" />\n      {props.caption ? <figcaption>{props.caption}</figcaption> : null}\n    </figure>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/figure.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/figure.css",
+      "content": "/* Figure: a picture at a set shape, its caption under. */\n.interspan-figure {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n}\n.interspan-figure :is(img, video) {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: var(--interspan-color-wash);\n}\n.interspan-figure[data-ratio=\"16:9\"] :is(img, video) {\n  aspect-ratio: 16/9;\n}\n.interspan-figure[data-ratio=\"3:2\"] :is(img, video) {\n  aspect-ratio: 3/2;\n}\n.interspan-figure[data-ratio=\"1:1\"] :is(img, video) {\n  aspect-ratio: 1;\n}\n.interspan-figure figcaption {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-ink-soft);\n  text-box: trim-both cap alphabetic;\n  max-inline-size: var(--interspan-size-measure);\n}\n"
+    }
+  ]
+}

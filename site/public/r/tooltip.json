@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-tooltip",
   "type": "registry:component",
-  "title": "Paper tooltip",
+  "title": "Interspan tooltip",
   "dependencies": [],
   "registryDependencies": [
     "https://design.respan.ai/r/base.json"

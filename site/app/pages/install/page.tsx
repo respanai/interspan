@@ -2,6 +2,7 @@ import { Code, CodeBlock, HoverCard, Link, List, Table, Text } from "interspan/p
 import { registry, site, target, type RegistryItem } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
 import { examples, type ExampleName } from "@/examples";
+import { current } from "@/changelog";
 
 export const metadata = { title: "Install" };
 
@@ -71,6 +72,12 @@ export default function Page() {
         <CodeBlock code={add("button")} />
         <Text size="body">
           The files land in <Code copy>{target}</Code>. Without the CLI, copy them from the Source section of any component page.
+        </Text>
+      </Section>
+      <Section name="Pin a version">
+        <CodeBlock code={`npx shadcn@latest add ${site}/r/${current}/button.json`} />
+        <Text size="body">
+          A versioned address never changes. Without one you get the latest.
         </Text>
       </Section>
       <Section name="3. Load the styles">

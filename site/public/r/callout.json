@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-callout",
   "type": "registry:component",
-  "title": "Paper callout",
+  "title": "Interspan callout",
   "dependencies": [],
   "registryDependencies": [
     "https://design.respan.ai/r/base.json"
