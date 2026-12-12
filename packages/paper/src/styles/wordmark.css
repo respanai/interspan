@@ -1,2 +1,7 @@
 /* The wordmark is cut to the capital height and baseline of its letters, so it stands on the baseline of the text beside it. */
-.paper-wordmark{display:block;height:var(--paper-size-wordmark);width:auto;overflow:visible}
+.paper-wordmark {
+  display: block;
+  height: var(--paper-size-wordmark);
+  width: auto;
+  overflow: visible;
+}

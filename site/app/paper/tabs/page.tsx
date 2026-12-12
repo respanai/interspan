@@ -1,4 +1,4 @@
-import { Code, CodeBlock, Table, Tabs, Text } from "@respan/paper";
+import { Code, Table, Tabs, Text } from "@respan/paper";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
@@ -8,24 +8,7 @@ export default function Page() {
   return (
     <Doc path="/paper/tabs/" name="Tabs" lead="Views of one thing, one open at a time. The open name is in ink on a line of its own.">
       <Section name="Tabs">
-        <Example
-          stack
-          code={`<Tabs
-  label="Install"
-  tabs={[
-    { name: "Python", content: <CodeBlock code="pip install respan" /> },
-    { name: "TypeScript", content: <CodeBlock code="npm install respan" /> },
-  ]}
-/>`}
-        >
-          <Tabs
-            label="Install"
-            tabs={[
-              { name: "Python", content: <CodeBlock code="pip install respan" /> },
-              { name: "TypeScript", content: <CodeBlock code="npm install respan" /> },
-            ]}
-          />
-        </Example>
+        <Example name="tabs/basic" />
         <Text size="body">Left and right arrows move between the names. Use tabs for the same thing in other forms, not for steps.</Text>
       </Section>
       <Section name="Props">

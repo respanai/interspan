@@ -8,9 +8,7 @@ export default function Page() {
   return (
     <Doc path="/paper/quote/" name="Quote" lead="Someone’s words at lead size, who said them under. No marks, no rule, no box.">
       <Section name="Quote">
-        <Example stack code={`<Quote by="Name, role at Company">We ask the camera a question and it answers.</Quote>`}>
-          <Quote by="Name, role at Company">We ask the camera a question and it answers.</Quote>
-        </Example>
+        <Example name="quote/basic" />
       </Section>
       <Section name="Props">
         <Table

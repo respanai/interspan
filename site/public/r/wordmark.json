@@ -18,7 +18,7 @@
       "path": "packages/paper/src/styles/wordmark.css",
       "type": "registry:file",
       "target": "components/paper/styles/wordmark.css",
-      "content": "/* The wordmark is cut to the capital height and baseline of its letters, so it stands on the baseline of the text beside it. */\n.paper-wordmark{display:block;height:var(--paper-size-wordmark);width:auto;overflow:visible}\n"
+      "content": "/* The wordmark is cut to the capital height and baseline of its letters, so it stands on the baseline of the text beside it. */\n.paper-wordmark {\n  display: block;\n  height: var(--paper-size-wordmark);\n  width: auto;\n  overflow: visible;\n}\n"
     }
   ]
 }

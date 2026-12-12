@@ -8,24 +8,7 @@ export default function Page() {
   return (
     <Doc path="/paper/contents/" name="Contents" lead="The parts of the page you are reading, as links to them. Small, soft, no numbers.">
       <Section name="Contents">
-        <Example
-          stack
-          code={`<Contents
-  items={[
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Results", href: "#results" },
-    { name: "Get access", href: "#get-access" },
-  ]}
-/>`}
-        >
-          <Contents
-            items={[
-              { name: "How it works", href: "#contents" },
-              { name: "Results", href: "#contents" },
-              { name: "Get access", href: "#contents" },
-            ]}
-          />
-        </Example>
+        <Example name="contents/basic" />
         <Text size="body">Put it beside a long post or over a legal document. A page with fewer than three parts does not need one.</Text>
       </Section>
       <Section name="Props">

@@ -1,0 +1,14 @@
+import { Table } from "@respan/paper";
+
+export default function TableBasic() {
+  return (
+    <Table
+      columns={[{ name: "Name" }, { name: "Status", tone: "soft" }, { name: "Count", align: "end" }]}
+      rows={[
+        ["Alpha", "Active", "1,204"],
+        ["Beta", "Paused", "86"],
+        ["Gamma", "Active", "12"],
+      ]}
+    />
+  );
+}

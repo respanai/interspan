@@ -18,7 +18,7 @@
       "path": "packages/paper/src/styles/figure.css",
       "type": "registry:file",
       "target": "components/paper/styles/figure.css",
-      "content": "/* Figure: a picture at a set shape, its caption under. */\n.paper-figure{display:flex;flex-direction:column;gap:var(--paper-space-16)}\n.paper-figure :is(img,video){display:block;width:100%;height:auto;object-fit:cover;background:var(--paper-color-wash)}\n.paper-figure[data-ratio=\"16:9\"] :is(img,video){aspect-ratio:16/9}\n.paper-figure[data-ratio=\"3:2\"] :is(img,video){aspect-ratio:3/2}\n.paper-figure[data-ratio=\"1:1\"] :is(img,video){aspect-ratio:1}\n.paper-figure figcaption{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-ink-soft);text-box:trim-both cap alphabetic;max-inline-size:var(--paper-size-measure)}\n"
+      "content": "/* Figure: a picture at a set shape, its caption under. */\n.paper-figure {\n  display: flex;\n  flex-direction: column;\n  gap: var(--paper-space-16);\n}\n.paper-figure :is(img, video) {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: var(--paper-color-wash);\n}\n.paper-figure[data-ratio=\"16:9\"] :is(img, video) {\n  aspect-ratio: 16/9;\n}\n.paper-figure[data-ratio=\"3:2\"] :is(img, video) {\n  aspect-ratio: 3/2;\n}\n.paper-figure[data-ratio=\"1:1\"] :is(img, video) {\n  aspect-ratio: 1;\n}\n.paper-figure figcaption {\n  font: var(--paper-font-label);\n  letter-spacing: var(--paper-tracking-label);\n  color: var(--paper-color-ink-soft);\n  text-box: trim-both cap alphabetic;\n  max-inline-size: var(--paper-size-measure);\n}\n"
     }
   ]
 }

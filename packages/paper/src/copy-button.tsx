@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
+import { flag } from "./flag";
 
 /** Copies text, then holds a "copied" state for a moment. */
 function useCopy(text: string) {
@@ -29,7 +30,7 @@ export function CopyButton(props: { text: string }) {
 export function CopyCode(props: { text: string; children: ReactNode }) {
   const [copied, copy] = useCopy(props.text);
   return (
-    <button className="paper-code" type="button" data-copy={props.text} data-copied={copied ? "" : undefined} onClick={copy} aria-label={`Copy ${props.text}`}>
+    <button className="paper-code" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy} aria-label={`Copy ${props.text}`}>
       {props.children}
       <span className="paper-visually-hidden" aria-live="polite">
         {copied ? "Copied" : ""}

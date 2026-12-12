@@ -29,12 +29,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.226,
+          0.9,
           0.004,
           90
         ],
-        "alpha": 0.1,
-        "hex": "#1d1c1a"
+        "hex": "#dfdedb"
       },
       "$description": "Rules and borders"
     },
@@ -187,12 +186,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.98,
+          0.28,
           0.004,
           90
         ],
-        "alpha": 0.12,
-        "hex": "#f9f8f5"
+        "hex": "#2a2927"
       }
     },
     "ink": {
@@ -593,6 +591,20 @@
         "unit": "px"
       },
       "$description": "Capital height of the wordmark"
+    },
+    "mark": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "A drawn mark: the close cross"
+    },
+    "input-phone": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Input text on a phone, so the page does not zoom"
     }
   },
   "radius": {
@@ -625,6 +637,10 @@
     "pressed": {
       "$value": 0.64,
       "$description": "A press on a touch screen"
+    },
+    "veil": {
+      "$value": 0.24,
+      "$description": "The veil behind a dialog"
     }
   },
   "breakpoint": {

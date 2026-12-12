@@ -6,8 +6,8 @@ export type AccordionItem = { name: string; content: ReactNode };
 export function Accordion(props: { items: AccordionItem[] }) {
   return (
     <div className="paper-accordion">
-      {props.items.map((item, i) => (
-        <details key={i}>
+      {props.items.map((item) => (
+        <details key={item.name}>
           <summary>{item.name}</summary>
           <div className="paper-accordion-body">{item.content}</div>
         </details>

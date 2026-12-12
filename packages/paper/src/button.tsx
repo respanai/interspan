@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ControlSize } from "./tokens";
+import { flag } from "./flag";
 
 export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "bracket";
@@ -36,7 +37,7 @@ export function Button(props: AsLink | AsButton) {
     className: "paper-button",
     "data-size": props.size,
     "data-variant": props.variant,
-    "data-full-width": props.fullWidth ? "" : undefined,
+    "data-full-width": flag(props.fullWidth),
   };
   if (props.href !== undefined) {
     return props.disabled ? (

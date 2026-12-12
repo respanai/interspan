@@ -1,0 +1,23 @@
+import { Cell, Grid, Text } from "@respan/paper";
+
+export default function LayoutGrid() {
+  return (
+    <Grid>
+      <Cell span={1}>
+        <Text size="label" tone="soft">
+          Column 1
+        </Text>
+      </Cell>
+      <Cell span={2}>
+        <Text size="label" tone="soft">
+          Columns 2 to 3
+        </Text>
+      </Cell>
+      <Cell span={1}>
+        <Text size="label" tone="soft">
+          Column 4
+        </Text>
+      </Cell>
+    </Grid>
+  );
+}

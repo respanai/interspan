@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { flag } from "./flag";
 
 export type TableColumn = {
   name: string;
@@ -18,7 +19,7 @@ export function Table(props: { columns: TableColumn[]; rows: ReactNode[][] }) {
         <thead>
           <tr>
             {props.columns.map((c, j) => (
-              <th key={j} scope="col" data-align={c.align ?? "start"} data-narrow={c.narrow ? "" : undefined}>
+              <th key={j} scope="col" data-align={c.align ?? "start"} data-narrow={flag(c.narrow)}>
                 {c.name}
               </th>
             ))}
@@ -32,8 +33,8 @@ export function Table(props: { columns: TableColumn[]; rows: ReactNode[][] }) {
                   key={j}
                   data-align={c.align ?? "start"}
                   data-tone={c.tone ?? "ink"}
-                  data-nowrap={c.nowrap ? "" : undefined}
-                  data-narrow={c.narrow ? "" : undefined}
+                  data-nowrap={flag(c.nowrap)}
+                  data-narrow={flag(c.narrow)}
                 >
                   {row[j]}
                 </td>

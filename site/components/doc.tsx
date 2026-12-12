@@ -1,5 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock, Page, Stack, Text, type NavGroup, type Space } from "@respan/paper";
+import { CodeBlock, Page, Stack, Tabs, Text, type NavGroup, type Space } from "@respan/paper";
+
+import { examples, type ExampleName } from "@/examples";
 
 const page = (name: string) => ({ name, href: `/paper/${name.toLowerCase()}/` });
 
@@ -50,15 +54,25 @@ export function Section(props: { name: string; children: ReactNode }) {
   );
 }
 
-/** A live component on a stage, with the code that makes it directly under. */
-export function Example(props: { code?: string; stack?: boolean; children: ReactNode }) {
+/** A specimen on a stage, and the file that makes it. Both come from site/examples/<name>.tsx, so they cannot drift. */
+export function Example(props: { name: ExampleName }) {
+  const Specimen = examples[props.name];
+  const source = readFileSync(join(process.cwd(), "examples", `${props.name}.tsx`), "utf8").trimEnd();
   return (
-    <div>
-      <div className="example-stage" data-stack={props.stack ? "" : undefined}>
-        {props.children}
-      </div>
-      {props.code ? <CodeBlock code={props.code} /> : null}
-    </div>
+    <Tabs
+      label="Example"
+      tabs={[
+        {
+          name: "Preview",
+          content: (
+            <div className="example-stage">
+              <Specimen />
+            </div>
+          ),
+        },
+        { name: "Code", content: <CodeBlock code={source} /> },
+      ]}
+    />
   );
 }
 

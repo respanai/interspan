@@ -10,7 +10,7 @@ export { Quote } from "./quote";
 export { Callout, type CalloutTone } from "./callout";
 export { Figure, type FigureRatio } from "./figure";
 export { Field } from "./field";
-export { Tabs, type Tab } from "./tabs";
+export { Tabs, type TabItem } from "./tabs";
 export { Accordion, type AccordionItem } from "./accordion";
 export { Dialog } from "./dialog";
 export { Page, Header, Nav, Footer, type NavGroup } from "./page";

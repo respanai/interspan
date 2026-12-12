@@ -8,14 +8,10 @@ export default function Page() {
   return (
     <Doc path="/paper/list/" name="List" lead="A marker in the margin, the text on the measure. Bullets for things in no order, numbers for steps.">
       <Section name="Bullet">
-        <Example stack code={`<List variant="bullet" items={["Streaming video in", "Answers in plain language", "Memory without a limit"]} />`}>
-          <List variant="bullet" items={["Streaming video in", "Answers in plain language", "Memory without a limit"]} />
-        </Example>
+        <Example name="list/bullet" />
       </Section>
       <Section name="Number">
-        <Example stack code={`<List variant="number" items={["Create an API key", "Point Span-03 at a stream", "Ask a question"]} />`}>
-          <List variant="number" items={["Create an API key", "Point Span-03 at a stream", "Ask a question"]} />
-        </Example>
+        <Example name="list/number" />
       </Section>
       <Section name="Props">
         <Table
