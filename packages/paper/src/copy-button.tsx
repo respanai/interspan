@@ -17,11 +17,11 @@ export function useCopy(text: string) {
   return [copied, copy] as const;
 }
 
-/** The Copy button in a CodeBlock's corner. */
+/** The Copy button in a CodeBlock's corner, on the first line of code. It says "Copied" for a moment after a click. */
 export function CopyButton(props: { text: string }) {
   const [copied, copy] = useCopy(props.text);
   return (
-    <button className="paper-code-copy" type="button" data-copy={props.text} onClick={copy}>
+    <button className="paper-code-copy" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );
