@@ -1,5 +1,5 @@
 {
-  "name": "respan-design",
+  "name": "interspan-workspace",
   "private": true,
   "workspaces": [
     "packages/*",
