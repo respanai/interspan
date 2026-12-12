@@ -1,0 +1,16 @@
+/* Parts only the docs need. Tokens only, like everything else. */
+html{background:var(--paper-paper);scroll-behavior:smooth}
+body{margin:0}
+.example-stage{display:flex;flex-wrap:wrap;align-items:center;gap:var(--paper-space-24);padding:var(--paper-space-40);border:var(--paper-rule) solid var(--paper-line)}
+.example-stage[data-stack]{flex-direction:column;align-items:stretch}
+.example-stage > *{min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--paper-gutter)}
+.pair > div{display:flex;flex-direction:column;gap:var(--paper-space-16)}
+.pair .example-stage{flex:1}
+/* a swatch and a ruler are as high as a capital letter and stand on the row's baseline */
+.swatch{width:var(--paper-space-40);height:1cap;outline:var(--paper-rule) solid var(--paper-line)}
+.ruler{height:1cap;background:var(--paper-ink)}
+@media (max-width:639px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .example-stage{padding:var(--paper-space-24)}
+}
