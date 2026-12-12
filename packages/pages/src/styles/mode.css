@@ -1,4 +1,4 @@
-/* Mode: a part of a page in the other mode. It pads itself, since its ground differs from the page around it. */
+/* Mode: a part of a page, or the whole page, in a mode. It adds no padding, so it can be the page root. */
 /* ModeSwitch: a subtle link that is a toggle button. It stays hidden until it knows the mode, so it never shows the wrong word. */
 @layer interspan.components {
 .interspan-mode-switch {
@@ -14,9 +14,6 @@
 /* Pressed while the page is dark: the word turns ink, like the open one of a switch. */
 .interspan-mode-switch[aria-pressed="true"] {
   color: var(--interspan-color-ink);
-}
-.interspan-mode {
-  padding: var(--interspan-space-24) var(--interspan-space-16);
 }
 /* MonoSwitch: two names in the type around it. The one in use is ink, the other faint until pointed at. */
 .interspan-mono-switch {

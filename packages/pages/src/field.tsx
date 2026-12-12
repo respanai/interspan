@@ -23,7 +23,7 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; ref?: Ref<HT
  * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
  * not start with a press on the field draws the heavier rule.
  */
-export function Field(props: Common & (Line | Lines)) {
+export function Field({ ref, ...props }: Common & (Line | Lines)) {
   const id = useId();
   const isPressing = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
@@ -53,9 +53,9 @@ export function Field(props: Common & (Line | Lines)) {
     >
       <label htmlFor={id}>{props.label}</label>
       {props.multiline ? (
-        <textarea {...shared} ref={props.ref} rows={1} />
+        <textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} rows={1} />
       ) : (
-        <input {...shared} ref={props.ref} type={props.type ?? "text"} autoComplete={props.autoComplete} />
+        <input {...shared} ref={ref as Ref<HTMLInputElement>} type={props.type ?? "text"} autoComplete={props.autoComplete} />
       )}
       {props.error ? (
         <p className="interspan-field-error" id={errorId} role="alert">

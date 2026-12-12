@@ -12,7 +12,8 @@ const WARM = 300;
  * so the line it came from stays readable.
  */
 function useFloating(delays: { open: number; close: number }, forced: boolean | undefined, side: "top" | "bottom") {
-  const anchor = useRef<HTMLSpanElement>(null);
+  // The anchor is kept in state, so what is read from it while rendering (its mode, its dialog) is current.
+  const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
   const floating = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [hovered, setHovered] = useState(false);
@@ -26,15 +27,16 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     }, wait);
   };
   // Opened while another had just closed: it skips the wait and arrives without moving.
-  const instant = useRef(false);
+  const [isInstant, setIsInstant] = useState(false);
   const show = (now = false) => {
-    instant.current = Date.now() - lastClosed < WARM;
-    later(true, now || instant.current ? 0 : delays.open);
+    const isWarm = Date.now() - lastClosed < WARM;
+    setIsInstant(isWarm);
+    later(true, now || isWarm ? 0 : delays.open);
   };
   const hide = () => later(false, delays.close);
 
   useLayoutEffect(() => {
-    const a = anchor.current;
+    const a = anchor;
     const f = floating.current;
     if (!open || !a || !f) return;
     // A popover sits in the top layer, so it shows above an open modal dialog as well as the page.
@@ -61,7 +63,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
     };
-  }, [open]);
+  }, [open, anchor, side]);
 
   useEffect(() => {
     if (!open) return;
@@ -73,31 +75,28 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const anchorProps = {
-    ref: anchor,
+    ref: setAnchor,
     onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
     onPointerLeave: hide,
     onFocus: () => show(true),
     onBlur: hide,
   };
   // A floating thing leaves the page's flow, so it takes the mode of where it was anchored.
-  const mode = () => anchor.current?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
+  const mode = anchor?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
   // Inside an open modal dialog everything outside it is inert, so the floating thing goes into the dialog.
-  const portal = (node: ReactNode) =>
-    open && typeof document !== "undefined"
-      ? createPortal(node, anchor.current?.closest<HTMLElement>("dialog[open]") ?? document.body)
-      : null;
-  return { anchorProps, floating, show, hide, mode, portal, isOpen: open, instant: instant.current ? "" : undefined };
+  const container = open && typeof document !== "undefined" ? (anchor?.closest<HTMLElement>("dialog[open]") ?? document.body) : null;
+  return { anchor, anchorProps, floating, show, hide, mode, container, isOpen: open, instant: isInstant ? "" : undefined };
 }
 
 /** A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also describe it to a screen reader. */
 export function Tooltip(props: { content: string; open?: boolean; children: ReactNode }) {
   const id = useId();
-  const f = useFloating({ open: 400, close: 0 }, props.open, "top");
+  const { anchor, anchorProps, floating, mode, container, isOpen, instant } = useFloating({ open: 400, close: 0 }, props.open, "top");
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
   // thing inside changes, and when the tooltip goes, so it never points at nothing.
   useEffect(() => {
-    const target = f.anchorProps.ref.current?.firstElementChild;
-    if (!target || !f.isOpen) return;
+    const target = anchor?.firstElementChild;
+    if (!target || !isOpen) return;
     target.setAttribute("aria-describedby", id);
     return () => {
       if (target.getAttribute("aria-describedby") === id) target.removeAttribute("aria-describedby");
@@ -105,31 +104,37 @@ export function Tooltip(props: { content: string; open?: boolean; children: Reac
   });
   return (
     <>
-      <span className="interspan-floating-anchor" {...f.anchorProps}>
+      <span className="interspan-floating-anchor" {...anchorProps}>
         {props.children}
       </span>
-      {f.portal(
-        <div ref={f.floating} id={id} role="tooltip" popover="manual" className="interspan interspan-tooltip" data-mode={f.mode()} data-instant={f.instant}>
-          {props.content}
-        </div>,
-      )}
+      {container
+        ? createPortal(
+            <div ref={floating} id={id} role="tooltip" popover="manual" className="interspan interspan-tooltip" data-mode={mode} data-instant={instant}>
+              {props.content}
+            </div>,
+            container,
+          )
+        : null}
     </>
   );
 }
 
 /** A look at what a link leads to, beside it, before you follow it. The card stays open while the pointer is on it. */
 export function HoverCard(props: { content: ReactNode; children: ReactNode }) {
-  const f = useFloating({ open: 300, close: 150 }, undefined, "bottom");
+  const { anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "bottom");
   return (
     <>
-      <span className="interspan-floating-anchor" {...f.anchorProps}>
+      <span className="interspan-floating-anchor" {...anchorProps}>
         {props.children}
       </span>
-      {f.portal(
-        <div ref={f.floating} popover="manual" className="interspan interspan-hover-card" data-mode={f.mode()} data-instant={f.instant} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
-          {props.content}
-        </div>,
-      )}
+      {container
+        ? createPortal(
+            <div ref={floating} popover="manual" className="interspan interspan-hover-card" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
+              {props.content}
+            </div>,
+            container,
+          )
+        : null}
     </>
   );
 }

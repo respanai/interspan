@@ -40,6 +40,9 @@
 .interspan-text[data-tone="soft"] {
   color: var(--interspan-color-ink-soft);
 }
+.interspan-text[data-tone="muted"] {
+  color: var(--interspan-color-ink-muted);
+}
 .interspan-text[data-tone="faint"] {
   color: var(--interspan-color-ink-faint);
 }

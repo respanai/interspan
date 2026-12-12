@@ -6,7 +6,7 @@ export const metadata = { title: "LinkCard" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/linkcard/" name="LinkCard" lead="A link to one thing elsewhere: its logo, its name and one line. The whole box is the link.">
+    <Doc path="/pages/link-card/" name="LinkCard" lead="A link to one thing elsewhere: its logo, its name and one line. The whole box is the link.">
       <Section name="LinkCard">
         <Example name="linkcard/basic" />
       </Section>

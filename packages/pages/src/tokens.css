@@ -5,6 +5,7 @@
   --interspan-color-line: oklch(0.9 0.004 90);
   --interspan-color-ink: oklch(0.226 0.004 90);
   --interspan-color-ink-soft: oklch(0.53 0.004 90);
+  --interspan-color-ink-muted: oklch(0.555 0.004 90);
   --interspan-color-ink-faint: oklch(0.767 0.004 90);
   --interspan-color-on-ink: oklch(1 0 90);
   --interspan-color-ink-hover: oklch(0.346 0.004 90);
@@ -27,18 +28,10 @@
   --interspan-space-104: 104px;
   --interspan-space-168: 168px;
 
-  --interspan-font-family-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --interspan-font-family-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --interspan-font-family-mono: "Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --interspan-font-weight-regular: 400;
   --interspan-font-weight-strong: 500;
-  --interspan-font-display: 500 36px/42px var(--interspan-font-family-sans);
-  --interspan-font-title: 500 26px/34px var(--interspan-font-family-sans);
-  --interspan-font-heading: 500 19px/25px var(--interspan-font-family-sans);
-  --interspan-font-lead: 400 19px/27px var(--interspan-font-family-sans);
-  --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
-  --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
-  --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
-  --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
   --interspan-tracking-display: -0.022em;
   --interspan-tracking-title: -0.016em;
   --interspan-tracking-heading: -0.012em;
@@ -76,6 +69,18 @@
   --interspan-layout-gutter: 24px;
   --interspan-layout-section: 104px;
 }
+/* The font tokens resolve again at every .interspan root, so a family set on body or any element around it is used. */
+:root,
+.interspan {
+  --interspan-font-display: 500 36px/42px var(--interspan-font-family-sans);
+  --interspan-font-title: 500 26px/34px var(--interspan-font-family-sans);
+  --interspan-font-heading: 500 19px/25px var(--interspan-font-family-sans);
+  --interspan-font-lead: 400 19px/27px var(--interspan-font-family-sans);
+  --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
+  --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
+  --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
+  --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
+}
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
   --interspan-color-paper: oklch(0.14 0.002 90);
@@ -83,6 +88,7 @@
   --interspan-color-line: oklch(0.28 0.004 90);
   --interspan-color-ink: oklch(0.98 0.002 90);
   --interspan-color-ink-soft: oklch(0.74 0.004 90);
+  --interspan-color-ink-muted: oklch(0.61 0.004 90);
   --interspan-color-ink-faint: oklch(0.45 0.004 90);
   --interspan-color-on-ink: oklch(0.14 0.002 90);
   --interspan-color-ink-hover: oklch(0.86 0.004 90);
@@ -121,6 +127,7 @@
   --interspan-color-line: oklch(0.9 0.004 90);
   --interspan-color-ink: oklch(0.226 0.004 90);
   --interspan-color-ink-soft: oklch(0.53 0.004 90);
+  --interspan-color-ink-muted: oklch(0.555 0.004 90);
   --interspan-color-ink-faint: oklch(0.767 0.004 90);
   --interspan-color-on-ink: oklch(1 0 90);
   --interspan-color-ink-hover: oklch(0.346 0.004 90);
@@ -144,6 +151,12 @@
 }
 @media (max-width: 639px) {
   :root {
+    --interspan-layout-margin: 16px;
+    --interspan-layout-gutter: 16px;
+    --interspan-layout-section: 64px;
+  }
+  :root,
+  .interspan {
     --interspan-font-display: 500 30px/35px var(--interspan-font-family-sans);
     --interspan-font-title: 500 23px/30px var(--interspan-font-family-sans);
     --interspan-font-heading: 500 18px/24px var(--interspan-font-family-sans);
@@ -152,8 +165,5 @@
     --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
     --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
     --interspan-font-code: 400 12px/20px var(--interspan-font-family-mono);
-    --interspan-layout-margin: 16px;
-    --interspan-layout-gutter: 16px;
-    --interspan-layout-section: 64px;
   }
 }

@@ -30,6 +30,7 @@ export const color = {
   line: oklch(0.9, TINT, HUE, "Rules and borders"),
   ink: oklch(0.226, TINT, HUE, "Text, primary button"),
   "ink-soft": oklch(0.53, TINT, HUE, "Secondary text"),
+  "ink-muted": oklch(0.555, TINT, HUE, "Counts, times and meta"),
   "ink-faint": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
   "on-ink": oklch(1, 0, HUE, "Text on ink"),
   "ink-hover": oklch(0.226 + HOVER * 3, TINT, HUE, "Primary button under a pointer"),
@@ -52,6 +53,7 @@ export const colorDark: Record<keyof typeof color, Color> = {
   line: oklch(0.28, TINT, HUE),
   ink: oklch(0.98, 0.002, HUE),
   "ink-soft": oklch(0.74, TINT, HUE),
+  "ink-muted": oklch(0.61, TINT, HUE),
   "ink-faint": oklch(0.45, TINT, HUE),
   "on-ink": oklch(0.14, 0.002, HUE),
   "ink-hover": oklch(0.98 - HOVER * 3, TINT, HUE),
@@ -73,6 +75,7 @@ export const readable = [
   ["ink", "select"],
   ["ink-soft", "paper"],
   ["ink-soft", "wash"],
+  ["ink-muted", "paper"],
   ["on-ink", "ink"],
   ["error", "paper"],
   ["success", "paper"],
@@ -124,8 +127,9 @@ export const mono = {
 } as const;
 export type MonoName = keyof typeof mono;
 
+// Set --interspan-font-family-sans on body, or on any element around .interspan, to use your own sans.
 export const fontFamily = {
-  sans: '"Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
+  sans: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   mono: mono.respan.family,
 } as const;
 
