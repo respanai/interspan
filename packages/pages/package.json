@@ -2,7 +2,7 @@
   "name": "interspan",
   "version": "0.18.0",
   "private": true,
-  "description": "Interspan: a design system. Pages is its system for pages and documents.",
+  "description": "Open source React design system by Respan. Components, tokens and an agent skill.",
   "type": "module",
   "exports": {
     "./pages": "./src/index.ts",
