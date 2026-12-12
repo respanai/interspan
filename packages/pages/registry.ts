@@ -48,6 +48,6 @@ export type RegistryName = keyof typeof registry;
 /** Where the docs are served. Registry addresses are built from it. */
 export const site = "https://design.respan.ai";
 /** The GitHub repository the agent skill installs from. */
-export const repo = "Andydy25/respan-design";
+export const repo = "respanai/interspan";
 /** Where a project keeps the files. */
 export const target = "components/interspan";
