@@ -4,14 +4,14 @@ Two design systems, kept apart on purpose.
 
 | System | For | Package | Status |
 | --- | --- | --- | --- |
-| Paper | Pages and documents | `interspan/pages` | First components |
+| Interspan | Pages and documents | `interspan/pages` | First components |
 | Ink | Apps and tools | `@respan/ink` | Not started |
 
-`site/` is the documentation. It is built from Paper components and nothing else.
+`site/` is the documentation. It is built from Interspan components and nothing else.
 
 ## Use it in a project
 
-Paper is source you copy, the way shadcn/ui is. A component is one file and one stylesheet.
+Interspan is source you copy, the way shadcn/ui is. A component is one file and one stylesheet.
 
 ```
 npx shadcn@latest add https://design.respan.ai/r/button.json

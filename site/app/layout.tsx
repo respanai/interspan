@@ -9,7 +9,7 @@ import { themeScript } from "interspan/pages";
 import "./site.css";
 
 export const metadata: Metadata = {
-  title: { default: "Respan Design", template: "%s · Respan Design" },
+  title: { default: "Interspan", template: "%s · Interspan" },
   description: "The design systems Respan builds with.",
   robots: { index: false },
 };

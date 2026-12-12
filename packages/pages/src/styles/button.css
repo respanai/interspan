@@ -48,9 +48,11 @@
   background-color: var(--interspan-color-wash);
   color: var(--interspan-color-ink);
 }
+/* Full width stops where a field stops, so a form's button and its lines end together. */
 .interspan-button[data-full-width] {
   display: flex;
   width: 100%;
+  max-inline-size: var(--interspan-size-measure);
 }
 .interspan-button:is(:disabled, [aria-disabled="true"]) {
   cursor: default;

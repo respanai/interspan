@@ -235,16 +235,17 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
 ];
 
 export const learnedFrom = [
-  { name: "Emil Kowalski, animations.dev", href: "https://animations.dev" },
-  { name: "Apple Human Interface Guidelines", href: "https://developer.apple.com/design/human-interface-guidelines" },
-  { name: "Material Design, motion", href: "https://m3.material.io/styles/motion/overview" },
-  { name: "IBM Carbon", href: "https://carbondesignsystem.com" },
-  { name: "Shopify Polaris", href: "https://polaris.shopify.com" },
-  { name: "GitHub Primer", href: "https://primer.style" },
-  { name: "Vercel Web Interface Guidelines", href: "https://vercel.com/design/guidelines" },
+  { name: "Emil Kowalski, animations.dev", topic: "Motion", href: "https://animations.dev" },
+  { name: "Apple Human Interface Guidelines", topic: "Platform", href: "https://developer.apple.com/design/human-interface-guidelines" },
+  { name: "Material Design, motion", topic: "Motion", href: "https://m3.material.io/styles/motion/overview" },
+  { name: "IBM Carbon", topic: "Tokens", href: "https://carbondesignsystem.com" },
+  { name: "Shopify Polaris", topic: "Content", href: "https://polaris.shopify.com" },
+  { name: "GitHub Primer", topic: "Access", href: "https://primer.style" },
+  { name: "Vercel Web Interface Guidelines", topic: "Web defaults", href: "https://vercel.com/design/guidelines" },
   {
     name: "Robert Bringhurst, The Elements of Typographic Style",
+    topic: "Type",
     href: "https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style",
   },
-  { name: "Matthew Butterick, Practical Typography", href: "https://practicaltypography.com" },
+  { name: "Matthew Butterick, Practical Typography", topic: "Type", href: "https://practicaltypography.com" },
 ];

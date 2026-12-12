@@ -54,7 +54,7 @@ const USE = `import { Button } from "@/${target}/button";
 
 export default function Page() {
   return (
-    <Doc path="/pages/install/" name="Install" lead="Paper is source you copy. A component is one file and one stylesheet, and both live in your project.">
+    <Doc path="/pages/install/" name="Install" lead="Interspan is source you copy. A component is one file and one stylesheet, and both live in your project.">
       <Section name="Needs">
         <List variant="bullet" items={["React 18 or newer", "A bundler that loads CSS files: Next.js, Vite, Remix", "No Tailwind, no CSS-in-JS, no runtime"]} />
       </Section>
