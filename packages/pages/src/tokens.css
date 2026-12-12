@@ -5,6 +5,7 @@
   --interspan-color-line: oklch(0.9 0.004 90);
   --interspan-color-ink: oklch(0.226 0.004 90);
   --interspan-color-ink-soft: oklch(0.53 0.004 90);
+  --interspan-color-ink-muted: oklch(0.555 0.004 90);
   --interspan-color-ink-faint: oklch(0.767 0.004 90);
   --interspan-color-on-ink: oklch(1 0 90);
   --interspan-color-ink-hover: oklch(0.346 0.004 90);
@@ -87,6 +88,7 @@
   --interspan-color-line: oklch(0.28 0.004 90);
   --interspan-color-ink: oklch(0.98 0.002 90);
   --interspan-color-ink-soft: oklch(0.74 0.004 90);
+  --interspan-color-ink-muted: oklch(0.61 0.004 90);
   --interspan-color-ink-faint: oklch(0.45 0.004 90);
   --interspan-color-on-ink: oklch(0.14 0.002 90);
   --interspan-color-ink-hover: oklch(0.86 0.004 90);
@@ -125,6 +127,7 @@
   --interspan-color-line: oklch(0.9 0.004 90);
   --interspan-color-ink: oklch(0.226 0.004 90);
   --interspan-color-ink-soft: oklch(0.53 0.004 90);
+  --interspan-color-ink-muted: oklch(0.555 0.004 90);
   --interspan-color-ink-faint: oklch(0.767 0.004 90);
   --interspan-color-on-ink: oklch(1 0 90);
   --interspan-color-ink-hover: oklch(0.346 0.004 90);
