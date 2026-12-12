@@ -20,22 +20,11 @@ const HOME = {
   label: "Interspan",
 };
 const MAKER = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
-const FOOT: NavGroup[] = [
-  {
-    name: "Interspan",
-    items: [
-      { name: "Overview", href: "/pages/" },
-      { name: "Install", href: "/pages/install/" },
-      { name: "Craft", href: "/craft/" },
-    ],
-  },
-  {
-    name: "Respan",
-    items: [
-      { name: "respan.ai", href: "https://respan.ai" },
-      { name: "Research", href: "https://respan.ai/blog/research" },
-    ],
-  },
+const LINKS = [
+  { name: "Overview", href: "/pages/" },
+  { name: "Install", href: "/pages/install/" },
+  { name: "Craft", href: "/craft/" },
+  { name: "respan.ai", href: "https://respan.ai" },
 ];
 
 export { COMPONENTS } from "./nav";
@@ -48,7 +37,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       home="/"
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       search={<SiteSearch items={searchItems} />}
-      footer={<Footer brand={MAKER} groups={FOOT} note="Interspan is the Respan design system. Open source under the MIT license." />}
+      footer={<Footer brand={MAKER} note="Interspan is the Respan design system. MIT license." links={LINKS} />}
     >
       {props.children}
     </Page>
