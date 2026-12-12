@@ -1,4 +1,5 @@
 "use client";
+import { passThrough, type PassThroughProps } from "./flag";
 import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from "react";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
@@ -32,10 +33,10 @@ export function Anchor(props: AnchorProps) {
  * subtle: on its own line, soft, for navigation.
  * A link that leaves the site says so with an arrow.
  */
-export function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {
+export function Link(props: { href: string; variant: LinkVariant; children: ReactNode } & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
-    <Anchor className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
+    <Anchor {...passThrough(props)} className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
       {props.children}
       {external && props.variant !== "inline" ? " ↗" : null}
     </Anchor>
