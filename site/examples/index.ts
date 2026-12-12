@@ -6,6 +6,7 @@ import button_sizes from "./button/sizes";
 import button_states from "./button/states";
 import button_variants from "./button/variants";
 import callout_tones from "./callout/tones";
+import calltoaction_basic from "./calltoaction/basic";
 import checkbox_basic from "./checkbox/basic";
 import checkbox_error from "./checkbox/error";
 import clauses_basic from "./clauses/basic";
@@ -30,6 +31,7 @@ import layout_section from "./layout/section";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
 import link_variants from "./link/variants";
+import linkcard_basic from "./linkcard/basic";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
 import mode_dark from "./mode/dark";
@@ -64,6 +66,7 @@ export const examples = {
   "button/states": button_states,
   "button/variants": button_variants,
   "callout/tones": callout_tones,
+  "calltoaction/basic": calltoaction_basic,
   "checkbox/basic": checkbox_basic,
   "checkbox/error": checkbox_error,
   "clauses/basic": clauses_basic,
@@ -88,6 +91,7 @@ export const examples = {
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
   "link/variants": link_variants,
+  "linkcard/basic": linkcard_basic,
   "list/bullet": list_bullet,
   "list/number": list_number,
   "mode/dark": mode_dark,

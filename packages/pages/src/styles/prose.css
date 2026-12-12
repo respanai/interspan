@@ -33,14 +33,15 @@
 .interspan-prose strong {
   font-weight: var(--interspan-font-weight-strong);
 }
-.interspan-prose a {
+/* A link written in the text. A component placed in Prose (a Button, a LinkCard) keeps its own look. */
+.interspan-prose a:not([class]) {
   color: inherit;
   text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
 @media (hover: hover) {
-  .interspan-prose a:hover {
+  .interspan-prose a:not([class]):hover {
     text-decoration-color: currentColor;
   }
 }

@@ -35,3 +35,5 @@ export { Steps, type StepItem } from "./steps";
 export { Clauses, type ClauseItem } from "./clauses";
 export { Pager, type PagerLink } from "./pager";
 export { Breadcrumb, type BreadcrumbItem } from "./breadcrumb";
+export { CallToAction } from "./call-to-action";
+export { LinkCard } from "./link-card";
