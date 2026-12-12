@@ -24,6 +24,8 @@ export default function Page() {
             [<Code key="2" copy>name</Code>, "The form field's name.", "Required"],
             [<Code key="3" copy>length</Code>, "4, 6, 8", "6"],
             [<Code key="6" copy>characters</Code>, "digits, letters and digits", "digits"],
+            [<Code key="7" copy>value</Code>, "The code, when the page holds it: to clear it after a wrong code.", "Its own"],
+            [<Code key="8" copy>onChange</Code>, "Runs with the cleaned code on every change.", "None"],
             [<Code key="4" copy>onComplete</Code>, "Runs with the code once every box is filled.", "None"],
             [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
           ]}

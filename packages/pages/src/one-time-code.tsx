@@ -1,11 +1,12 @@
 "use client";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { flag } from "./flag";
 
 /**
  * A code sent by email or text, one box per character.
  * One real input sits under the boxes, so typing, pasting, deleting and the phone's own code suggestion all work as in
- * any field. `onComplete` runs once every box is filled.
+ * any field. `onComplete` runs once every box is filled. Spaces and dashes in a pasted code are dropped.
+ * Leave `value` out and it keeps its own code; give `value` and `onChange` to hold it, for example to clear it after a wrong code.
  */
 export function OneTimeCode(props: {
   label: string;
@@ -14,6 +15,10 @@ export function OneTimeCode(props: {
   length?: 4 | 6 | 8;
   /** What a code is made of. Letters are shown as capitals. */
   characters?: "digits" | "letters and digits";
+  /** The code so far, when the page holds it. */
+  value?: string;
+  /** Every change, with the code cleaned: digits only, or capitals and digits. */
+  onChange?: (code: string) => void;
   onComplete?: (code: string) => void;
   /** What is wrong, in a few words. It turns the boxes red and is read out. */
   error?: string;
@@ -23,12 +28,16 @@ export function OneTimeCode(props: {
   const id = useId();
   const errorId = `${id}-error`;
   const input = useRef<HTMLInputElement>(null);
-  const [code, setCode] = useState("");
+  const clean = (raw: string) => (hasLetters ? raw.toUpperCase().replace(/[^A-Z0-9]/g, "") : raw.replace(/\D/g, "")).slice(0, length);
+  const [ownCode, setOwnCode] = useState("");
+  const code = props.value === undefined ? ownCode : clean(props.value);
   const [isFocused, setIsFocused] = useState(false);
 
   const change = (raw: string) => {
-    const next = (hasLetters ? raw.toUpperCase().replace(/[^A-Z0-9]/g, "") : raw.replace(/\D/g, "")).slice(0, length);
-    setCode(next);
+    // No maxLength on the input: a pasted "123 456" arrives whole, and only then loses its space.
+    const next = clean(raw);
+    if (props.value === undefined) setOwnCode(next);
+    if (next !== code) props.onChange?.(next);
     if (next.length === length && next !== code) props.onComplete?.(next);
   };
 
@@ -38,7 +47,7 @@ export function OneTimeCode(props: {
   return (
     <div className="interspan-one-time-code" data-invalid={flag(!!props.error)}>
       <label htmlFor={id}>{props.label}</label>
-      <div className="interspan-one-time-code-boxes">
+      <div className="interspan-one-time-code-boxes" style={{ "--interspan-code-length": length } as CSSProperties}>
         <input
           ref={input}
           id={id}
@@ -56,7 +65,6 @@ export function OneTimeCode(props: {
           autoCapitalize={hasLetters ? "characters" : undefined}
           autoComplete="one-time-code"
           pattern={hasLetters ? "[A-Za-z0-9]*" : "[0-9]*"}
-          maxLength={length}
           spellCheck={false}
           aria-invalid={props.error ? true : undefined}
           aria-describedby={props.error ? errorId : undefined}
