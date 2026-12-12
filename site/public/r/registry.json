@@ -740,6 +740,50 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-pager",
+      "type": "registry:component",
+      "title": "Interspan pager",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/pager.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/pager.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/pager.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/pager.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-breadcrumb",
+      "type": "registry:component",
+      "title": "Interspan breadcrumb",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/breadcrumb.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/breadcrumb.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/breadcrumb.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-page",
       "type": "registry:component",
       "title": "Interspan page",

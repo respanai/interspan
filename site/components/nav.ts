@@ -3,6 +3,7 @@ import type { NavGroup } from "interspan/pages";
 /** Every component with a page of its own. */
 export const COMPONENTS = [
   "Accordion",
+  "Breadcrumb",
   "Button",
   "Callout",
   "Checkbox",
@@ -17,6 +18,7 @@ export const COMPONENTS = [
   "Link",
   "List",
   "OneTimeCode",
+  "Pager",
   "Prose",
   "Quote",
   "RadioGroup",

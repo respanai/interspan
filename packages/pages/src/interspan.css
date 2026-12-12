@@ -1,6 +1,7 @@
 /* Every style in the system. Load tokens.css before it. */
 @import "./styles/base.css";
 @import "./styles/accordion.css";
+@import "./styles/breadcrumb.css";
 @import "./styles/button.css";
 @import "./styles/callout.css";
 @import "./styles/choice.css";
@@ -18,6 +19,7 @@
 @import "./styles/list.css";
 @import "./styles/one-time-code.css";
 @import "./styles/page.css";
+@import "./styles/pager.css";
 @import "./styles/prose.css";
 @import "./styles/quote.css";
 @import "./styles/rows.css";
