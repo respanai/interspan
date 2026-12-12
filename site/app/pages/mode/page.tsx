@@ -1,19 +1,22 @@
 import { Code, Table, Mode, type ColorName } from "interspan/pages";
 import { color, colorDark } from "interspan/pages/tokens";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Mode" };
+const LEAD = "Light and dark. A mode changes the colors and nothing else.";
+
+export const metadata = docMetadata("Mode", LEAD, "/pages/mode/");
 
 const names = Object.keys(color) as ColorName[];
 
 export default function Page() {
   return (
-    <Doc path="/pages/mode/" name="Mode" lead="Light and dark. A mode changes the colors and nothing else.">
+    <Doc path="/pages/mode/" name="Mode" lead={LEAD}>
       <Section name="Dark">
         <Example name="mode/dark" />
       </Section>
-      <Section name="Values">
+      <Section name="Tokens">
         <Table
           columns={[
             { name: "Token", nowrap: true },

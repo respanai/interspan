@@ -1,13 +1,16 @@
 import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "OneTimeCode" };
+const LEAD = "One box per character.";
+
+export const metadata = docMetadata("One-time code", LEAD, "/pages/one-time-code/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/onetimecode/" name="OneTimeCode" lead="A code sent by email or text, one box per character.">
-      <Section name="OneTimeCode">
+    <Doc path="/pages/one-time-code/" name="One-time code" lead={LEAD}>
+      <Section name="Example">
         <Example name="onetimecode/basic" />
       </Section>
       <Section name="Letters and digits">

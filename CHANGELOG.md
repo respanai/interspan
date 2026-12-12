@@ -1,10 +1,10 @@
 # Changelog
 
-Interspan follows semantic versioning. Until 1.0, a minor version can break: read its notes before you update.
+Semantic versions. Before 1.0, a minor can break.
 
 ## 0.18.0 (2026-12-12)
 
-- New: OneTimeCode, one box per character for codes sent by email or text, digits only or letters and digits. Typing, pasting, deleting and the phone's code suggestion work as in any field.
+- New: OneTimeCode, one box per character for codes sent by email or text, digits only or letters and digits.
 - Kbd is a small square cap on the wash, and takes keys by name: Enter shows ↵, Command ⌘, Escape esc, read out by name.
 - Field is exactly one control high and its focus changes only the rule's color, so nothing moves on hover, focus, typing or autofill.
 - Docs site: every props table names each optional prop's default.
