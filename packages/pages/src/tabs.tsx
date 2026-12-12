@@ -18,16 +18,22 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
 export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: TabItem[] }) {
   const id = useId();
   const [open, setOpen] = useState(0);
+  // Panels arrive only once someone switches: nothing moves when the page loads.
+  const [hasSwitched, setHasSwitched] = useState(false);
+  const choose = (i: number) => {
+    setOpen(i);
+    setHasSwitched(true);
+  };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const move = MOVE[e.key];
     if (!move) return;
     e.preventDefault();
     const next = move(open, props.tabs.length);
-    setOpen(next);
+    choose(next);
     e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   };
   return (
-    <div className="interspan-tabs" data-variant={props.variant}>
+    <div className="interspan-tabs" data-variant={props.variant} data-switched={hasSwitched ? "" : undefined}>
       <div className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.tabs.map((tab, i) => (
           <button
@@ -39,7 +45,7 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
             aria-selected={i === open}
             aria-controls={`${id}-panel-${i}`}
             tabIndex={i === open ? 0 : -1}
-            onClick={() => setOpen(i)}
+            onClick={() => choose(i)}
           >
             {tab.name}
           </button>

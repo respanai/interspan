@@ -36,6 +36,11 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       brand={HOME}
       home="/"
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
+      links={[
+        { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") },
+        { name: "Components", href: "/#components" },
+        { name: "Craft", href: "/craft/", current: props.path.startsWith("/craft/") },
+      ]}
       search={<SiteSearch items={searchItems} />}
       footer={<Footer note={`Interspan ${current} is the Respan design system. MIT license.`} links={LINKS} />}
     >
@@ -64,10 +69,10 @@ export function Doc(props: { path: string; name: string; lead: string; children:
 }
 
 /** A part of a docs page under its own heading. */
-export function Section(props: { name: string; children: ReactNode }) {
+export function Section(props: { name: string; id?: string; children: ReactNode }) {
   return (
     <Stack gap={24} as="section">
-      <Text as="h2" size="heading">
+      <Text as="h2" size="heading" id={props.id}>
         {props.name}
       </Text>
       {props.children}

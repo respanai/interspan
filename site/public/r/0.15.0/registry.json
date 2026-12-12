@@ -444,28 +444,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "interspan-theme",
+      "name": "interspan-mode",
       "type": "registry:component",
-      "title": "Interspan theme",
+      "title": "Interspan mode",
       "dependencies": [],
       "registryDependencies": [
         "https://design.respan.ai/r/0.15.0/base.json"
       ],
       "files": [
         {
-          "path": "packages/pages/src/theme.tsx",
+          "path": "packages/pages/src/mode.tsx",
           "type": "registry:file",
-          "target": "components/interspan/theme.tsx"
+          "target": "components/interspan/mode.tsx"
         },
         {
-          "path": "packages/pages/src/theme-switch.tsx",
+          "path": "packages/pages/src/mode-switch.tsx",
           "type": "registry:file",
-          "target": "components/interspan/theme-switch.tsx"
+          "target": "components/interspan/mode-switch.tsx"
         },
         {
-          "path": "packages/pages/src/styles/theme.css",
+          "path": "packages/pages/src/styles/mode.css",
           "type": "registry:file",
-          "target": "components/interspan/styles/theme.css"
+          "target": "components/interspan/styles/mode.css"
         }
       ]
     },
@@ -589,7 +589,7 @@
         "https://design.respan.ai/r/0.15.0/base.json",
         "https://design.respan.ai/r/0.15.0/text.json",
         "https://design.respan.ai/r/0.15.0/link.json",
-        "https://design.respan.ai/r/0.15.0/theme.json"
+        "https://design.respan.ai/r/0.15.0/mode.json"
       ],
       "files": [
         {

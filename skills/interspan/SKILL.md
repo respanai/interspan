@@ -37,7 +37,7 @@ Motion.
 - Leaving is faster than arriving. Kept in: `--interspan-duration-arrive`, `--interspan-duration-leave`, `--interspan-ease-arrive`, `--interspan-ease-leave`.
 - What is used many times a minute does not move: tabs, keys, the next tip along a row. Kept in: `Tabs`, `Tooltip`.
 - Asked for less motion, things fade in place. Color still changes. Kept in: `prefers-reduced-motion`, `--interspan-travel: 0px`.
-- A theme switch changes every color at once. Kept in: `ThemeSwitch`.
+- A mode switch changes every color at once. Kept in: `ModeSwitch`.
 
 ## Respond
 

@@ -1,17 +1,17 @@
-import { Code, Table, Theme, type ColorName } from "interspan/pages";
+import { Code, Table, Mode, type ColorName } from "interspan/pages";
 import { color, colorDark } from "interspan/pages/tokens";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Theme" };
+export const metadata = { title: "Mode" };
 
 const names = Object.keys(color) as ColorName[];
 
 export default function Page() {
   return (
-    <Doc path="/pages/theme/" name="Theme" lead="Light and dark. A theme changes the colors and nothing else.">
+    <Doc path="/pages/mode/" name="Mode" lead="Light and dark. A mode changes the colors and nothing else.">
       <Section name="Dark">
-        <Example name="theme/dark" />
+        <Example name="mode/dark" />
       </Section>
       <Section name="Values">
         <Table
@@ -33,7 +33,7 @@ export default function Page() {
           ])}
         />
       </Section>
-      <Source name="theme" />
+      <Source name="mode" />
     </Doc>
   );
 }

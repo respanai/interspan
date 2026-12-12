@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "./link";
-import type { ThemeName } from "./tokens";
+import type { ModeName } from "./tokens";
 import { Text } from "./text";
-import { ThemeSwitch } from "./theme-switch";
+import { ModeSwitch } from "./mode-switch";
 
 export type NavGroup = { name: string; items: { name: string; href: string }[] };
 
@@ -82,22 +82,24 @@ export function Footer(props: { note: string; links: { name: string; href: strin
 /**
  * A page: the header, then the page. With `nav`, its contents sit fixed beside the text in column 1 and the page takes columns 2 to 3;
  * on a narrow window the contents follow the page and the header links to them. Without `nav` the page takes all four columns.
- * Without a fixed theme the header carries a light and dark switch.
+ * Without a fixed mode the header carries a light and dark switch.
  */
 export function Page(props: {
   brand: Brand;
   home: string;
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
-  theme?: ThemeName;
-  /** A Command for the header, before the theme switch. */
+  mode?: ModeName;
+  /** The site's main places, on the right of the header. Hidden on a phone, where the contents carry them. */
+  links?: { name: string; href: string; current?: boolean }[];
+  /** A Command for the header, before the mode switch. */
   search?: ReactNode;
   /** A Footer, under the page. */
   footer?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="interspan interspan-page" data-theme={props.theme}>
+    <div className="interspan interspan-page" data-mode={props.mode}>
       <Header brand={props.brand} home={props.home} name={props.name}>
         <div className="interspan-header-end">
           {props.nav ? (
@@ -107,8 +109,17 @@ export function Page(props: {
               </Link>
             </div>
           ) : null}
+          {props.links ? (
+            <nav className="interspan-header-links" aria-label="Site">
+              {props.links.map((l) => (
+                <a key={l.href} href={l.href} aria-current={l.current ? "page" : undefined}>
+                  {l.name}
+                </a>
+              ))}
+            </nav>
+          ) : null}
           {props.search}
-          {props.theme ? null : <ThemeSwitch />}
+          {props.mode ? null : <ModeSwitch />}
         </div>
       </Header>
       <div className="interspan-page-body">

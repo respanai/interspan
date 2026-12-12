@@ -109,6 +109,37 @@
     gap: var(--interspan-space-16);
   }
 }
+.interspan-header-links {
+  display: flex;
+  gap: var(--interspan-space-24);
+}
+.interspan-header-links a {
+  position: relative;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-header-links a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-8) * -1);
+  inset-block: calc((1lh - var(--interspan-size-target)) / 2);
+}
+.interspan-header-links a[aria-current="page"] {
+  color: var(--interspan-color-ink);
+}
+@media (hover: hover) {
+  .interspan-header-links a:hover {
+    color: var(--interspan-color-ink);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-header-links {
+    display: none;
+  }
+}
 .interspan-header-contents {
   display: none;
 }
