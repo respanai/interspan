@@ -19,6 +19,7 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
       <Section name="Install">
         <Tabs
           label="Install"
+          variant="switch"
           tabs={[
             { name: "CLI", content: <CodeBlock code={`npx shadcn@latest add ${site}/r/${props.name}.json`} /> },
             {
@@ -31,7 +32,7 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
         <CodeBlock code={setup} />
       </Section>
       <Section name="Source">
-        <Tabs label="Source" tabs={item.files.map((file) => ({ name: file.replace("styles/", ""), content: <CodeBlock code={read(file)} /> }))} />
+        <Tabs label="Source" variant="switch" tabs={item.files.map((file) => ({ name: file.replace("styles/", ""), content: <CodeBlock code={read(file)} /> }))} />
       </Section>
     </>
   );

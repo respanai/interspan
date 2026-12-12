@@ -99,20 +99,23 @@ export function Example(props: { name: ExampleName }) {
   const Specimen = examples[props.name];
   const source = readFileSync(join(process.cwd(), "examples", `${props.name}.tsx`), "utf8").trimEnd();
   return (
-    <Tabs
-      label="Example"
-      tabs={[
-        {
-          name: "Preview",
-          content: (
-            <div className="example-stage">
-              <Specimen />
-            </div>
-          ),
-        },
-        { name: "Code", content: <CodeBlock code={source} /> },
-      ]}
-    />
+    <div className="example">
+      <Tabs
+        label="Example"
+        variant="switch"
+        tabs={[
+          {
+            name: "Preview",
+            content: (
+              <div className="example-stage">
+                <Specimen />
+              </div>
+            ),
+          },
+          { name: "Code", content: <CodeBlock code={source} /> },
+        ]}
+      />
+    </div>
   );
 }
 
