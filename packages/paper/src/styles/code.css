@@ -1,0 +1,16 @@
+/* Code: Roboto Mono on a wash. */
+.paper-code{padding:.1em .3em;background:var(--paper-color-wash);font:var(--paper-font-code);line-height:1;letter-spacing:var(--paper-tracking-code)}
+.paper-code-block{position:relative}
+.paper-code-block pre{overflow-x:auto;padding:var(--paper-space-24);background:var(--paper-color-wash);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);white-space:pre;tab-size:2}
+.paper-code-block code{font:inherit}
+/* Copy sits in the block's top corner and shows when the block is under a pointer or holds focus. A finger always sees it. */
+.paper-code-copy{position:absolute;top:0;right:0;height:var(--paper-size-target);padding-inline:var(--paper-space-16);border:0;background:var(--paper-color-wash);color:var(--paper-color-ink-soft);font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);cursor:pointer;opacity:0;transition:opacity var(--paper-duration-fast),color var(--paper-duration-fast)}
+.paper-code-copy:focus-visible{opacity:1;outline-offset:calc(var(--paper-size-outline)*-1)}
+@media (hover:hover){
+  .paper-code-block:hover .paper-code-copy{opacity:1}
+  .paper-code-copy:hover{color:var(--paper-color-ink)}
+}
+@media (hover:none){.paper-code-copy{opacity:1}}
+
+/* Kbd: a key to press. */
+.paper-kbd{display:inline-block;min-width:calc(1lh + var(--paper-space-4));padding-inline:var(--paper-space-4);border:var(--paper-size-line) solid var(--paper-color-line);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);text-align:center;color:var(--paper-color-ink-soft)}

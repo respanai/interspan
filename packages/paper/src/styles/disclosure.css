@@ -1,0 +1,27 @@
+/* Tabs: names on one line, the open one in ink. A hairline runs under the names. */
+.paper-tabs-list{display:flex;gap:var(--paper-space-24);border-bottom:var(--paper-size-line) solid var(--paper-color-line);overflow-x:auto}
+.paper-tab{position:relative;flex:none;height:var(--paper-size-target);border:0;background:none;color:var(--paper-color-ink-soft);font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body);cursor:pointer;transition:color var(--paper-duration-fast)}
+.paper-tab[aria-selected="true"]{color:var(--paper-color-ink)}
+.paper-tab[aria-selected="true"]::after{content:"";position:absolute;inset-inline:0;bottom:0;height:var(--paper-size-line);background:var(--paper-color-ink)}
+.paper-tab:focus-visible{outline-offset:calc(var(--paper-size-outline)*-1)}
+@media (hover:hover){.paper-tab:hover{color:var(--paper-color-ink)}}
+.paper-tab-panel{padding-top:var(--paper-space-24)}
+.paper-tab-panel[hidden]{display:none}
+
+/* Accordion: questions on hairlines. A plus turns to a minus when one is open. */
+.paper-accordion{border-top:var(--paper-size-line) solid var(--paper-color-line)}
+.paper-accordion details{border-bottom:var(--paper-size-line) solid var(--paper-color-line)}
+.paper-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:var(--paper-space-24);min-height:var(--paper-size-target);padding-block:var(--paper-space-16);font-weight:var(--paper-font-weight-strong);cursor:pointer;list-style:none}
+.paper-accordion summary::-webkit-details-marker{display:none}
+.paper-accordion summary::after{content:"+";flex:none;color:var(--paper-color-ink-soft);font-weight:var(--paper-font-weight-regular)}
+.paper-accordion details[open] summary::after{content:"\2212"}
+.paper-accordion summary:focus-visible{outline-offset:calc(var(--paper-size-outline)*-1)}
+.paper-accordion-body{padding-bottom:var(--paper-space-24)}
+
+/* Dialog: a square card of paper on a flat veil. Never full screen, no shadow. Closes on Escape and on a press of the veil. */
+.paper-dialog{margin:auto;width:calc(100% - var(--paper-layout-margin)*2);max-width:var(--paper-size-measure);padding:var(--paper-space-24);border:0;border-radius:var(--paper-radius);background:var(--paper-color-paper);color:var(--paper-color-ink)}
+.paper-dialog::backdrop{background:var(--paper-color-ink);opacity:.24}
+.paper-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--paper-space-24);margin-bottom:var(--paper-space-24)}
+.paper-dialog-close{position:relative;flex:none;border:0;background:none;color:var(--paper-color-ink-soft);font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);text-box:trim-both cap alphabetic;cursor:pointer;transition:color var(--paper-duration-fast)}
+.paper-dialog-close::after{content:"";position:absolute;inset:calc((1cap - var(--paper-size-target))/2) calc(var(--paper-space-8)*-1)}
+@media (hover:hover){.paper-dialog-close:hover{color:var(--paper-color-ink)}}

@@ -1,0 +1,24 @@
+/* Button: two sizes, three variants. The size is the button's own; nothing outside may change it. */
+.paper-button{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;border:0;border-radius:var(--paper-radius);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background-color var(--paper-duration-fast)}
+.paper-button[data-size="small"]{height:var(--paper-control-small-height);padding-inline:var(--paper-control-small-padding);font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label)}
+.paper-button[data-size="large"]{height:var(--paper-control-large-height);padding-inline:var(--paper-control-large-padding);font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body)}
+.paper-button[data-size]{font-weight:var(--paper-font-weight-strong)}
+/* A small button still gives a finger the full target, without taking the room. */
+.paper-button[data-size="small"]::after{content:"";position:absolute;inset-inline:0;inset-block:calc((var(--paper-control-small-height) - var(--paper-size-target))/2)}
+.paper-button-label{text-box:trim-both cap alphabetic}
+.paper-button:is([data-variant="primary"],[data-variant="bracket"]){background-color:var(--paper-color-ink);color:var(--paper-color-on-ink)}
+.paper-button[data-variant="secondary"]{background-color:var(--paper-color-wash);color:var(--paper-color-ink)}
+.paper-button[data-full-width]{display:flex;width:100%}
+.paper-button:is(:disabled,[aria-disabled="true"]){cursor:default}
+.paper-button:is([data-variant="primary"],[data-variant="bracket"]):is(:disabled,[aria-disabled="true"]){background-color:var(--paper-color-ink-soft)}
+.paper-button[data-variant="secondary"]:is(:disabled,[aria-disabled="true"]){color:var(--paper-color-ink-faint)}
+/* The bracket variant carries the Respan mark: its brackets open around the words. The button widens and never moves up or down. */
+.paper-button-bracket{max-width:0;overflow:hidden;text-box:trim-both cap alphabetic;transition:max-width var(--paper-duration-slow),margin var(--paper-duration-slow)}
+@media (hover:hover){
+  .paper-button[data-variant="primary"]:not(:disabled,[aria-disabled="true"]):hover{background-color:var(--paper-color-ink-hover)}
+  .paper-button[data-variant="secondary"]:not(:disabled,[aria-disabled="true"]):hover{background-color:var(--paper-color-wash-hover)}
+  .paper-button[data-variant="bracket"]:hover:not(:active) .paper-button-bracket{max-width:1em}
+  .paper-button[data-variant="bracket"]:hover:not(:active) .paper-button-bracket:first-child{margin-inline-end:var(--paper-space-4)}
+  .paper-button[data-variant="bracket"]:hover:not(:active) .paper-button-bracket:last-child{margin-inline-start:var(--paper-space-4)}
+}
+@media (hover:none){.paper-button:active{opacity:var(--paper-opacity-pressed)}}
