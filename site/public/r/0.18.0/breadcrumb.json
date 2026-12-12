@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-breadcrumb",
+  "type": "registry:component",
+  "title": "Interspan breadcrumb",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.18.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/breadcrumb.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/breadcrumb.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/breadcrumb.tsx",
+      "content": "export type BreadcrumbItem = { name: string; href: string };\n\n/** Where a page sits, from the top down to it. The last is this page: ink, and marked as current. */\nexport function Breadcrumb(props: { items: BreadcrumbItem[] }) {\n  return (\n    <nav className=\"interspan-breadcrumb\" aria-label=\"Breadcrumb\">\n      <ol>\n        {props.items.map((item, i) => (\n          <li key={item.href}>\n            <a href={item.href} aria-current={i === props.items.length - 1 ? \"page\" : undefined}>\n              {item.name}\n            </a>\n          </li>\n        ))}\n      </ol>\n    </nav>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/breadcrumb.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/breadcrumb.css",
+      "content": "/* Breadcrumb: small and soft, a faint slash between. The page you are on is ink. */\n.interspan-breadcrumb ol {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: var(--interspan-space-8);\n  list-style: none;\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n}\n.interspan-breadcrumb li {\n  display: flex;\n  align-items: baseline;\n  gap: var(--interspan-space-8);\n  min-width: 0;\n  text-box: trim-both cap alphabetic;\n}\n.interspan-breadcrumb li + li::before {\n  content: \"/\";\n  color: var(--interspan-color-ink-faint);\n}\n.interspan-breadcrumb a {\n  position: relative;\n  color: var(--interspan-color-ink-soft);\n  text-decoration: none;\n  transition: color var(--interspan-duration-fast);\n}\n/* A press area a finger high, centered on the words. */\n.interspan-breadcrumb a::after {\n  content: \"\";\n  position: absolute;\n  inset-inline: calc(var(--interspan-space-4) * -1);\n  inset-block: calc((100% - var(--interspan-size-target)) / 2);\n}\n.interspan-breadcrumb a[aria-current=\"page\"] {\n  color: var(--interspan-color-ink);\n}\n@media (hover: hover) {\n  .interspan-breadcrumb a:hover {\n    color: var(--interspan-color-ink);\n  }\n}\n"
+    }
+  ]
+}
