@@ -51,11 +51,14 @@ button.paper-code[data-copied] {
   }
 }
 
-/* Copy stands beside the code on its first line: same font, same line, same top inset. Its press area reaches the touch target past the letters. */
+/* Copy stands beside the code on its first line: same font, same line, same top inset. It is as wide as "Copied", so the word changes and nothing moves, and the code keeps a gap from it. Its press area reaches the touch target past the letters. */
 .paper-code-copy {
   position: relative;
   flex: none;
-  padding: var(--paper-space-16) var(--paper-space-16) 0 0;
+  box-sizing: content-box;
+  width: 6ch;
+  padding: var(--paper-space-16) var(--paper-space-16) 0 var(--paper-space-8);
+  text-align: end;
   border: 0;
   background: none;
   color: var(--paper-color-ink-soft);
@@ -67,7 +70,7 @@ button.paper-code[data-copied] {
 .paper-code-copy::after {
   content: "";
   position: absolute;
-  inset-inline: calc(var(--paper-space-8) * -1) 0;
+  inset-inline: 0;
   top: calc(var(--paper-space-16) + (1lh - var(--paper-size-target)) / 2);
   height: var(--paper-size-target);
 }
