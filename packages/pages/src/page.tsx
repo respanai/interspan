@@ -59,36 +59,27 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
   );
 }
 
-/** The foot of a page: the logo, link groups and one closing line. */
-export function Footer(props: { brand: Brand; groups: NavGroup[]; note: string }) {
+/** The foot of a page, on one line: who makes it and a closing note, then a few links. */
+export function Footer(props: { brand: Brand; note: string; links: { name: string; href: string }[] }) {
   return (
     <footer className="interspan-footer">
-      <a className="interspan-footer-logo" href={props.brand.href} aria-label={props.brand.label}>
-        {props.brand.logo}
-      </a>
-      <div className="interspan-footer-groups">
-        {props.groups.map((g) => (
-          <div key={g.name}>
-            <Text as="div" size="label" tone="soft">
-              {g.name}
-            </Text>
-            <ul>
-              {g.items.map((i) => (
-                <li key={i.href}>
-                  <Link href={i.href} variant="subtle">
-                    {i.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="interspan-footer-note">
+      <div className="interspan-footer-start">
+        <a className="interspan-footer-logo" href={props.brand.href} aria-label={props.brand.label}>
+          {props.brand.logo}
+        </a>
         <Text size="label" tone="soft">
           {props.note}
         </Text>
       </div>
+      <ul className="interspan-footer-links">
+        {props.links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} variant="subtle">
+              {l.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </footer>
   );
 }
