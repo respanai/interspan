@@ -12,4 +12,5 @@ body{margin:0}
 .ruler{height:1cap;background:var(--paper-ink)}
 @media (max-width:639px){
   .pair{grid-template-columns:minmax(0,1fr);gap:var(--paper-space-24)}
+  .swatch{width:var(--paper-space-24)}
 }

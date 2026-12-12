@@ -4,7 +4,7 @@
   --paper-ink: #1c1c1c;
   --paper-gray: #74726c;
   --paper-mute: #b6b3ab;
-  --paper-line: rgba(28,28,28,.1);
+  --paper-line: rgb(28 28 28 / 0.1);
   --paper-wash: #f3f2ef;
   --paper-ink-hover: #404040;
   --paper-wash-hover: #e2e1de;

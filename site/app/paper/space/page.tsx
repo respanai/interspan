@@ -4,16 +4,16 @@ import { Doc, Ruler, Section } from "@/components/doc";
 
 export const metadata = { title: "Space" };
 
-const STEP = [0.5, 1, 2, 3, 5, 8, 13, 21];
 const px = (n: number) => `${n}px`;
 
 export default function Page() {
   return (
     <Doc path="/paper/space/" name="Space" lead="One scale of eight steps. Every gap, padding and margin is one of them.">
       <Section name="Scale">
+        <Text size="body">The steps are 0.5, 1, 2, 3, 5, 8, 13 and 21 units of 8px. Each token is named by its size.</Text>
         <Table
-          columns={[{ name: "" }, { name: "Token", nowrap: true }, { name: "Size", align: "end" }, { name: "Units of 8", align: "end", tone: "gray" }]}
-          rows={space.map((n, i) => [<Ruler key={n} px={n} />, <Code key="c">{`--paper-space-${n}`}</Code>, px(n), String(STEP[i])])}
+          columns={[{ name: "" }, { name: "Token", nowrap: true }]}
+          rows={space.map((n) => [<Ruler key={n} px={n} />, <Code key="c">{`--paper-space-${n}`}</Code>])}
         />
       </Section>
       <Section name="Page">
