@@ -1,43 +1,52 @@
-# Respan Design
+# Interspan
 
-Two design systems, kept apart on purpose.
+A design system for pages that last. React components, tokens and an agent skill, by Respan.
 
-| System | For | Package | Status |
-| --- | --- | --- | --- |
-| Interspan | Pages and documents | `interspan/pages` | First components |
-| Ink | Apps and tools | `@respan/ink` | Not started |
+[Docs](https://design.respan.ai) · [Install](https://design.respan.ai/pages/install/) · [Components](https://design.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
 
-`site/` is the documentation. It is built from Interspan components and nothing else.
+## Install
 
-## Use it in a project
-
-Interspan is source you copy, the way shadcn/ui is. A component is one file and one stylesheet.
+Add a component with the shadcn CLI. It brings the base (tokens, fonts and reset) with it.
 
 ```
 npx shadcn@latest add https://design.respan.ai/r/button.json
 ```
 
-The files land in `components/interspan`. The Install page of the docs has the rest.
-
-## Layout
+Or start with the base alone.
 
 ```
-packages/pages
-  registry.ts      what each component is made of
-  src/tokens.ts    every value, written once
-  src/tokens.css   generated from tokens.ts (do not edit)
-  src/styles/      one stylesheet per component, tokens only
-  src/*.tsx        one file per component
-site/              the docs (Next.js, static export)
-site/public/r      the shadcn registry, generated
-scripts/
-  build-tokens.ts    tokens.ts -> tokens.css and interspan.tokens.json
-  build-registry.ts  registry.ts -> site/public/r
-  lint-values.mjs    fails on a value written outside tokens.ts
-  measure.mjs        measures the built site in a browser against the tokens
+npx shadcn@latest add https://design.respan.ai/r/base.json
 ```
 
-## Commands
+One file and one stylesheet per component, copied into `components/interspan`. Plain CSS on tokens, light and dark. React 18 or newer.
+
+Pin a version with its number in the address: `https://design.respan.ai/r/0.18.0/button.json`.
+
+## Components
+
+Accordion, Button, Callout, Code, Command, Contents, Dialog, Field, Figure, Figures, Link, List, One-time code, Prose, Quote, Rows, Sidenote, Table, Tabs, Tooltip. Text, Layout, Kbd, Mode and Page install the same way.
+
+Each has a page with examples, props and source at [design.respan.ai/pages/components](https://design.respan.ai/pages/components/).
+
+## Agent skill
+
+The Interspan rules as one `SKILL.md`. Start a request with `/interspan`.
+
+```
+npx skills add respanai/interspan
+```
+
+For Claude Code alone:
+
+```
+mkdir -p .claude/skills/interspan && curl -fsSL https://design.respan.ai/skills/interspan/SKILL.md -o .claude/skills/interspan/SKILL.md
+```
+
+## Type
+
+Inter for text. Respan Mono for code and numbers: Roboto Mono tuned to sit level with Inter. Download it from the [Type page](https://design.respan.ai/pages/type/), or use Roboto Mono with `data-mono="roboto"` on `html`. Both fonts are under the SIL Open Font License 1.1.
+
+## Develop
 
 ```
 npm install
@@ -45,29 +54,34 @@ npm run dev       docs on localhost:3220
 npm run check     build, lint, typecheck and measure
 ```
 
-## Rules the build enforces
+```
+packages/pages
+  registry.ts      what each component is made of
+  src/tokens.ts    every value, written once
+  src/tokens.css   generated from tokens.ts
+  src/styles/      one stylesheet per component, tokens only
+  src/*.tsx        one file per component
+site/              the docs (Next.js, static export)
+site/public/r      the shadcn registry, generated
+scripts/           tokens, registry, value lint and measure
+```
 
-1. A stylesheet holds no raw px, color or duration. Add the value to `tokens.ts` and use its variable.
-2. A query width is a breakpoint token.
-3. Every space, type size and control size in `tokens.ts` has its rule in `src/styles`.
-4. A docs page uses components only: no `className`, no `style`.
-5. What the browser renders equals the token. `measure.mjs` checks sizes, spacing and alignment at five widths.
+The build fails when:
+
+1. A stylesheet holds a raw px, color or duration. Values live in `tokens.ts`.
+2. A query width is not a breakpoint token.
+3. A space, type size or control size in `tokens.ts` has no rule in `src/styles`.
+4. A docs page uses `className` or `style`.
+5. What the browser renders differs from the token. `measure.mjs` checks five widths.
+
+A new component has the fewest props it can, takes no `className` or `style`, is styled with tokens only, is exported from `src/index.ts`, and gets a docs page and its measures.
 
 ## Versions
 
-Semantic versions, one for the whole package. The changes live in `CHANGELOG.md`, the one source; the site's Changelog page and footer read it.
+Semantic versions, one for the whole package. Before 1.0, a minor can break. Notes live in [CHANGELOG.md](CHANGELOG.md).
 
-| Change | Version |
-| --- | --- |
-| A token, prop, class or component renamed or removed | Major (minor before 1.0) |
-| A new component, token, variant or prop | Minor |
-| A fix that changes no name | Patch |
+To release, add the notes to `CHANGELOG.md`, set the same version in `packages/pages/package.json` and merge a pull request named `Release x.y.z`. The release workflow tags it and publishes the notes.
 
-To release: add the notes at the top of `CHANGELOG.md`, set the same version in `packages/pages/package.json`, open a pull request named `Release x.y.z` and merge it. The release workflow tags the merge `vx.y.z` and publishes the notes; Vercel deploys main.
+## License
 
-## Adding a component
-
-1. Give it the fewest props it can have. Options are unions of token names, never free strings or numbers.
-2. It takes no `className` and no `style`. A component owns its size.
-3. Style it in `interspan.css` under a `.interspan-<name>` class, with tokens only.
-4. Export it from `src/index.ts`, give it a page in `site/app/pages/`, and add its measures to `measure.mjs`.
+MIT. Copyright Respan.
