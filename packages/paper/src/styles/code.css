@@ -43,38 +43,36 @@ button.paper-code[data-copied] {
   }
 }
 
-/* Copy sits in the block's top corner and shows when the block is under a pointer or holds focus. A finger always sees it. */
+/* Copy stands in the block's top right corner, always shown, on the first line of code: same font, same line, same inset as the code.
+   Its press area reaches the touch target past the letters. */
 .paper-code-copy {
   position: absolute;
-  top: 0;
+  top: var(--paper-space-16);
   right: 0;
-  height: var(--paper-size-target);
   padding-inline: var(--paper-space-16);
   border: 0;
   background: var(--paper-color-wash);
   color: var(--paper-color-ink-soft);
-  font: var(--paper-font-label);
-  letter-spacing: var(--paper-tracking-label);
+  font: var(--paper-font-code);
+  letter-spacing: var(--paper-tracking-code);
   cursor: pointer;
-  opacity: 0;
-  transition:
-    opacity var(--paper-duration-fast),
-    color var(--paper-duration-fast);
+  transition: color var(--paper-duration-fast);
+}
+.paper-code-copy::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((1lh - var(--paper-size-target)) / 2);
+}
+.paper-code-copy[data-copied] {
+  color: var(--paper-color-ink);
 }
 .paper-code-copy:focus-visible {
-  opacity: 1;
   outline-offset: calc(var(--paper-size-outline) * -1);
 }
 @media (hover: hover) {
-  .paper-code-block:hover .paper-code-copy {
-    opacity: 1;
-  }
   .paper-code-copy:hover {
     color: var(--paper-color-ink);
-  }
+    }
 }
-@media (hover: none) {
-  .paper-code-copy {
-    opacity: 1;
-  }
-}
+
