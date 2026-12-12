@@ -35,6 +35,7 @@ import sidenote_basic from "./sidenote/basic";
 import table_basic from "./table/basic";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
+import tiles_basic from "./tiles/basic";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 
@@ -75,6 +76,7 @@ export const examples = {
   "table/basic": table_basic,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
+  "tiles/basic": tiles_basic,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
 };

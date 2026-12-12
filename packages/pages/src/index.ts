@@ -9,6 +9,7 @@ export { List } from "./list";
 export { Quote } from "./quote";
 export { Callout, type CalloutTone } from "./callout";
 export { Figure, type FigureRatio } from "./figure";
+export { Tiles, type TileItem } from "./tiles";
 export { Field } from "./field";
 export { OneTimeCode } from "./one-time-code";
 export { Tabs, type TabItem } from "./tabs";
