@@ -1,0 +1,55 @@
+import { useId } from "react";
+import { flag } from "./flag";
+
+export type RadioOption = { value: string; label: string };
+
+/**
+ * A label over a few choices, one of which is picked, and a place for one error. Each whole line is pressed.
+ * Arrow keys move the choice, as browsers do. Give `value` and `onChange` to own it, or `defaultValue` to let the group keep it.
+ */
+export function RadioGroup(
+  props: {
+    label: string;
+    name: string;
+    options: RadioOption[];
+    required?: boolean;
+    /** What is wrong, in a few words. It turns the circles red and is read out. */
+    error?: string;
+  } & (
+    | { value: string; onChange: (value: string) => void; defaultValue?: never }
+    | { value?: never; onChange?: never; defaultValue?: string }
+  ),
+) {
+  const id = useId();
+  const errorId = `${id}-error`;
+  return (
+    <fieldset
+      className="interspan-choice"
+      role="radiogroup"
+      data-invalid={flag(!!props.error)}
+      aria-invalid={props.error ? true : undefined}
+      aria-describedby={props.error ? errorId : undefined}
+    >
+      <legend>{props.label}</legend>
+      {props.options.map((option) => (
+        <label key={option.value} className="interspan-choice-option">
+          <input
+            type="radio"
+            name={props.name}
+            value={option.value}
+            required={props.required}
+            checked={props.value === undefined ? undefined : props.value === option.value}
+            defaultChecked={props.value === undefined ? props.defaultValue === option.value : undefined}
+            onChange={props.onChange && ((e) => e.currentTarget.checked && props.onChange?.(option.value))}
+          />
+          <span>{option.label}</span>
+        </label>
+      ))}
+      {props.error ? (
+        <p className="interspan-field-error" id={errorId} role="alert">
+          {props.error}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}

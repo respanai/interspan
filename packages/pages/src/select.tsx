@@ -1,0 +1,60 @@
+import { useId } from "react";
+import { flag } from "./flag";
+
+export type SelectOption = { value: string; label: string };
+
+/**
+ * A label, one choice from a list and a place for one error, on the same line as a Field.
+ * Give `value` and `onChange` to own the choice, or `defaultValue` to let the select keep it.
+ * With a `placeholder` nothing is chosen at first, and the placeholder shows faint.
+ */
+export function Select(
+  props: {
+    label: string;
+    name: string;
+    options: SelectOption[];
+    placeholder?: string;
+    required?: boolean;
+    /** What is wrong, in a few words. It turns the line red and is read out. */
+    error?: string;
+  } & (
+    | { value: string; onChange: (value: string) => void; defaultValue?: never }
+    | { value?: never; onChange?: never; defaultValue?: string }
+  ),
+) {
+  const id = useId();
+  const errorId = `${id}-error`;
+  return (
+    <div className="interspan-field interspan-select" data-invalid={flag(!!props.error)}>
+      <label htmlFor={id}>{props.label}</label>
+      <span className="interspan-select-control">
+        <select
+          id={id}
+          name={props.name}
+          required={props.required}
+          value={props.value}
+          defaultValue={props.value === undefined ? (props.defaultValue ?? (props.placeholder ? "" : undefined)) : undefined}
+          onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.value))}
+          aria-invalid={props.error ? true : undefined}
+          aria-describedby={props.error ? errorId : undefined}
+        >
+          {props.placeholder ? (
+            <option value="" disabled>
+              {props.placeholder}
+            </option>
+          ) : null}
+          {props.options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </span>
+      {props.error ? (
+        <p className="interspan-field-error" id={errorId} role="alert">
+          {props.error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

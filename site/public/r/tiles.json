@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-tiles",
+  "type": "registry:component",
+  "title": "Interspan tiles",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json",
+    "https://design.respan.ai/r/figure.json"
+  ],
+  "files": [
+    {
+      "path": "packages/pages/src/tiles.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/tiles.tsx",
+      "content": "import type { FigureRatio } from \"./figure\";\n\nexport type TileItem = {\n  href: string;\n  /** The picture. The title names the link, so the picture needs no words of its own. */\n  src: string;\n  title: string;\n  /** What follows the title: a client, a year. */\n  meta?: string;\n};\n\n/** Pictures that open something, each over its title: work, projects, posts. Two to four to a row, one on a phone. */\nexport function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: FigureRatio }) {\n  return (\n    <ul className=\"interspan-tiles\" data-columns={props.columns} data-ratio={props.ratio}>\n      {props.items.map((item) => (\n        <li key={item.href}>\n          <a href={item.href}>\n            <img src={item.src} alt=\"\" loading=\"lazy\" decoding=\"async\" />\n            <span className=\"interspan-tiles-title\">{item.title}</span>\n            {item.meta ? <span className=\"interspan-tiles-meta\">{item.meta}</span> : null}\n          </a>\n        </li>\n      ))}\n    </ul>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/tiles.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/tiles.css",
+      "content": "/* Tiles: a picture at a set shape, its title under it and the meta under that. The title underlines under a pointer. */\n.interspan-tiles {\n  display: grid;\n  gap: var(--interspan-space-40) var(--interspan-layout-gutter);\n  list-style: none;\n}\n.interspan-tiles[data-columns=\"2\"] {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\n.interspan-tiles[data-columns=\"3\"] {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n.interspan-tiles[data-columns=\"4\"] {\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n}\n.interspan-tiles a {\n  display: flex;\n  flex-direction: column;\n  color: var(--interspan-color-ink);\n  text-decoration: none;\n}\n.interspan-tiles img {\n  display: block;\n  width: 100%;\n  height: auto;\n  margin-bottom: var(--interspan-space-16);\n  object-fit: cover;\n  background: var(--interspan-color-wash);\n}\n.interspan-tiles[data-ratio=\"16:9\"] img {\n  aspect-ratio: 16/9;\n}\n.interspan-tiles[data-ratio=\"3:2\"] img {\n  aspect-ratio: 3/2;\n}\n.interspan-tiles[data-ratio=\"1:1\"] img {\n  aspect-ratio: 1;\n}\n.interspan-tiles span {\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n.interspan-tiles-title {\n  text-decoration: underline transparent var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition: text-decoration-color var(--interspan-duration-fast);\n}\n.interspan-tiles-meta {\n  margin-top: var(--interspan-space-8);\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-ink-soft);\n}\n@media (hover: hover) {\n  .interspan-tiles a:hover .interspan-tiles-title {\n    text-decoration-color: currentColor;\n  }\n}\n@media (hover: none) {\n  .interspan-tiles a:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n/* Between a phone and a desktop, three and four become two. */\n@media (max-width: 1099px) {\n  .interspan-tiles:is([data-columns=\"3\"], [data-columns=\"4\"]) {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n@media (max-width: 639px) {\n  .interspan-tiles[data-columns] {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n"
+    }
+  ]
+}

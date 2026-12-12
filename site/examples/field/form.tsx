@@ -1,0 +1,24 @@
+import { Button, Checkbox, Field, Select, Stack } from "interspan/pages";
+
+export default function FieldForm() {
+  return (
+    <form action="#">
+      <Stack gap={24}>
+        <Field label="Email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required />
+        <Select
+          label="Role"
+          name="role"
+          placeholder="Choose a role"
+          options={[
+            { value: "design", label: "Design" },
+            { value: "engineering", label: "Engineering" },
+          ]}
+        />
+        <Checkbox label="Email me a weekly summary" name="summary" />
+        <Button size="large" variant="primary" type="submit" fullWidth>
+          Button
+        </Button>
+      </Stack>
+    </form>
+  );
+}

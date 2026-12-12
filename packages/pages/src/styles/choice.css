@@ -1,0 +1,79 @@
+/* Checkbox and RadioGroup: a mark beside its words. Each line is a finger high and pressed whole.
+   The label over a group and the error under it are a Field's. */
+.interspan-choice {
+  display: flex;
+  flex-direction: column;
+  max-inline-size: var(--interspan-size-measure);
+  min-width: 0;
+  border: 0;
+}
+.interspan-choice legend {
+  float: left;
+  width: 100%;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-choice-option {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-height: var(--interspan-size-target);
+  width: fit-content;
+  cursor: pointer;
+}
+.interspan-choice-option span {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-choice-option input {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: var(--interspan-space-16);
+  height: var(--interspan-space-16);
+  border: var(--interspan-size-line) solid var(--interspan-color-ink-soft);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-paper);
+  cursor: pointer;
+  transition:
+    background-color var(--interspan-duration-fast),
+    border-color var(--interspan-duration-fast);
+}
+/* A radio is round: the one shape that says "one of these". */
+.interspan-choice-option input[type="radio"] {
+  border-radius: 50%;
+}
+.interspan-choice-option input:checked {
+  border-color: var(--interspan-color-ink);
+  background: var(--interspan-color-ink);
+}
+/* The tick: two strokes in the color on ink, turned. */
+.interspan-choice-option input[type="checkbox"]:checked::after {
+  content: "";
+  width: var(--interspan-space-4);
+  height: var(--interspan-space-8);
+  margin-top: calc(var(--interspan-size-line) * -2);
+  border-inline-end: var(--interspan-size-outline) solid var(--interspan-color-on-ink);
+  border-bottom: var(--interspan-size-outline) solid var(--interspan-color-on-ink);
+  rotate: 45deg;
+}
+.interspan-choice-option input[type="radio"]:checked {
+  background: var(--interspan-color-paper);
+}
+.interspan-choice-option input[type="radio"]:checked::after {
+  content: "";
+  width: var(--interspan-space-8);
+  height: var(--interspan-space-8);
+  border-radius: 50%;
+  background: var(--interspan-color-ink);
+}
+.interspan-choice[data-invalid] .interspan-choice-option input:not(:checked) {
+  border-color: var(--interspan-color-error);
+}
+@media (hover: hover) {
+  .interspan-choice-option:hover input:not(:checked) {
+    border-color: var(--interspan-color-ink);
+  }
+}

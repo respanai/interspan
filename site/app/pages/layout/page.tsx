@@ -17,6 +17,9 @@ export default function Page() {
       <Section name="Stack and Row">
         <Example name="layout/stack" />
       </Section>
+      <Section name="Named section">
+        <Example name="layout/section" />
+      </Section>
       <Section name="Separator">
         <Example name="layout/separator" />
       </Section>
@@ -49,8 +52,8 @@ export default function Page() {
               <Code key="4" copy>
                 Section
               </Code>,
-              "id",
-              "Parts of a page, one section gap apart.",
+              "id, name",
+              "name heads column 1, the part fills 2 to 4.",
             ],
           ]}
         />
