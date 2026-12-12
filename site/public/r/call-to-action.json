@@ -8,6 +8,7 @@
     "https://design.respan.ai/r/base.json",
     "https://design.respan.ai/r/button.json"
   ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/call-to-action.css.",
   "files": [
     {
       "path": "packages/pages/src/call-to-action.tsx",

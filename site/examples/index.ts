@@ -30,6 +30,7 @@ import layout_grid from "./layout/grid";
 import layout_section from "./layout/section";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
+import link_provider from "./link/provider";
 import link_variants from "./link/variants";
 import linkcard_basic from "./linkcard/basic";
 import list_bullet from "./list/bullet";
@@ -40,6 +41,9 @@ import motion_row from "./motion/row";
 import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
+import page_actions from "./page/actions";
+import page_footer from "./page/footer";
+import page_header from "./page/header";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import prose_basic from "./prose/basic";
@@ -90,6 +94,7 @@ export const examples = {
   "layout/section": layout_section,
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
+  "link/provider": link_provider,
   "link/variants": link_variants,
   "linkcard/basic": linkcard_basic,
   "list/bullet": list_bullet,
@@ -100,6 +105,9 @@ export const examples = {
   "onetimecode/basic": onetimecode_basic,
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
+  "page/actions": page_actions,
+  "page/footer": page_footer,
+  "page/header": page_header,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "prose/basic": prose_basic,

@@ -239,6 +239,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/code.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/code-group.css.",
       "files": [
         {
           "path": "packages/pages/src/code-group.tsx",
@@ -402,6 +403,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/figure.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tiles.css.",
       "files": [
         {
           "path": "packages/pages/src/tiles.tsx",
@@ -448,6 +450,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/field.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/select.css.",
       "files": [
         {
           "path": "packages/pages/src/select.tsx",
@@ -471,6 +474,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/field.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css.",
       "files": [
         {
           "path": "packages/pages/src/checkbox.tsx",
@@ -494,6 +498,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/field.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css.",
       "files": [
         {
           "path": "packages/pages/src/radio-group.tsx",
@@ -754,6 +759,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/steps.css.",
       "files": [
         {
           "path": "packages/pages/src/steps.tsx",
@@ -776,6 +782,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/clauses.css.",
       "files": [
         {
           "path": "packages/pages/src/clauses.tsx",
@@ -798,6 +805,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/pager.css.",
       "files": [
         {
           "path": "packages/pages/src/pager.tsx",
@@ -820,6 +828,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/breadcrumb.css.",
       "files": [
         {
           "path": "packages/pages/src/breadcrumb.tsx",
@@ -843,6 +852,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/button.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/call-to-action.css.",
       "files": [
         {
           "path": "packages/pages/src/call-to-action.tsx",
@@ -865,6 +875,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/link-card.css.",
       "files": [
         {
           "path": "packages/pages/src/link-card.tsx",
