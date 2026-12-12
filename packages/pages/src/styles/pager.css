@@ -1,0 +1,52 @@
+/* Pager: two halves on one hairline. The label is small and soft, the title under it is ink and underlines under a pointer. */
+.interspan-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--interspan-layout-gutter);
+  padding-top: var(--interspan-space-24);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-pager a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+  color: var(--interspan-color-ink);
+  text-decoration: none;
+}
+/* The press area reaches a finger's height past the two short lines. */
+.interspan-pager a::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-8) * -1) 0;
+}
+.interspan-pager a[data-direction="next"] {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: end;
+}
+.interspan-pager span {
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.interspan-pager-label {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-pager-title {
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-pager a:hover .interspan-pager-title {
+    text-decoration-color: currentColor;
+  }
+}
+@media (hover: none) {
+  .interspan-pager a:active {
+    opacity: var(--interspan-opacity-pressed);
+  }
+}
