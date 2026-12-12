@@ -1,5 +1,6 @@
 /* OneTimeCode: a label, then one box per digit on the field's hairline. The boxes are drawn; the input under them is real.
    Each box is a large control square, so the row never moves while a code is typed, pasted or cleared. */
+@layer interspan.components {
 .interspan-one-time-code {
   display: flex;
   flex-direction: column;
@@ -62,4 +63,5 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-error);
   text-box: trim-both cap alphabetic;
+}
 }

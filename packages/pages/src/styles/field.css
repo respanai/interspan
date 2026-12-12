@@ -1,6 +1,7 @@
 /* Field: a label, an input on a hairline, and one line for an error. No box.
    The input is a control: as high as a large button, so a finger can press it. Its text is body size, and one step larger
    on a phone so iOS does not zoom. */
+@layer interspan.components {
 .interspan-field {
   display: flex;
   flex-direction: column;
@@ -69,4 +70,5 @@
   .interspan-field :is(input, textarea) {
     font-size: var(--interspan-size-input-phone);
   }
+}
 }

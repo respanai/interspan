@@ -1,4 +1,8 @@
 /* Base: what every element inside .interspan starts from. The reset has no weight (:where), so any component rule wins. */
+/* Interspan sits in two cascade layers, so any style of yours that is not in a layer wins over it, whatever its weight.
+   With Tailwind, declare `@layer theme, base, interspan, components, utilities;` first, so utilities win too. */
+@layer interspan.base, interspan.components;
+@layer interspan.base {
 .interspan {
   background: var(--interspan-color-paper);
   color: var(--interspan-color-ink);
@@ -131,4 +135,5 @@
   :where(.interspan) :is(h1, h2, h3) {
     break-after: avoid;
   }
+}
 }

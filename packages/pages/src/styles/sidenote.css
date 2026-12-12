@@ -1,4 +1,5 @@
 /* Sidenote: the note leaves the column and stands in the margin column, one gutter away, on the paragraph's first line. */
+@layer interspan.components {
 .interspan-sidenote {
   position: relative;
 }
@@ -18,4 +19,5 @@
     width: calc((100% - var(--interspan-layout-gutter)) / 2);
     margin-top: 0;
   }
+}
 }

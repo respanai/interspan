@@ -1,5 +1,6 @@
 /* Mode: a part of a page in the other mode. It pads itself, since its ground differs from the page around it. */
 /* ModeSwitch: a subtle link that is a toggle button. It stays hidden until it knows the mode, so it never shows the wrong word. */
+@layer interspan.components {
 .interspan-mode-switch {
   padding: 0;
   border: 0;
@@ -44,4 +45,5 @@
   .interspan-mono-switch button[aria-pressed="false"]:hover {
     color: var(--interspan-color-ink-soft);
   }
+}
 }

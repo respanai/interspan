@@ -1,4 +1,5 @@
 /* Text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters. */
+@layer interspan.components {
 .interspan-text {
   color: var(--interspan-color-ink);
   text-box: trim-both cap alphabetic;
@@ -41,4 +42,5 @@
 }
 .interspan-text[data-tone="faint"] {
   color: var(--interspan-color-ink-faint);
+}
 }

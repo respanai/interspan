@@ -3,6 +3,7 @@
    the first is 168, a number or narrow column is 104, the rest share what is left.
    Without room a table is as wide as its words, and on a phone it scrolls to the window's edge. */
 /* The wrap clips what it scrolls, so it keeps room above the trimmed column names for their ascenders. */
+@layer interspan.components {
 .interspan-table-wrap {
   overflow-x: auto;
   container-type: inline-size;
@@ -128,6 +129,7 @@
     --interspan-table-fade-start: var(--interspan-space-40);
     --interspan-table-fade-end: 0;
   }
+}
 }
 @property --interspan-table-fade-start {
   syntax: "<length>";

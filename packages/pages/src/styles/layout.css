@@ -1,4 +1,5 @@
 /* Stack and Row: the only way space is put between things. */
+@layer interspan.components {
 .interspan-stack {
   display: flex;
   flex-direction: column;
@@ -99,4 +100,5 @@
 .interspan-separator {
   border: 0;
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
 }

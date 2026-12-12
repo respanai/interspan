@@ -1,4 +1,5 @@
 /* Dialog: a square card of paper on a flat veil. Never full screen, no shadow. Closes on Escape, on the cross and on a press of the veil. */
+@layer interspan.components {
 .interspan-dialog {
   margin: auto;
   width: calc(100% - var(--interspan-layout-margin) * 2);
@@ -90,4 +91,5 @@
   .interspan-dialog-close:hover {
     color: var(--interspan-color-ink);
   }
+}
 }
