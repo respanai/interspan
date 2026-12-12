@@ -6,7 +6,7 @@ export const metadata = { title: "Tiles" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/tiles/" name="Tiles" lead="Pictures that open something, each over its title. Two to four to a row, one on a phone.">
+    <Doc path="/pages/tiles/" name="Tiles" lead="Pictures that open something, each over its title.">
       <Section name="Tiles">
         <Example name="tiles/basic" />
       </Section>

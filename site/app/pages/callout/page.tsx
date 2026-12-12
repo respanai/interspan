@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "A note beside the text, named by one word in its tone’s color.";
+const LEAD = "A note beside the text.";
 
 export const metadata = docMetadata("Callout", LEAD, "/pages/callout/");
 
