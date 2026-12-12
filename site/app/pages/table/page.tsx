@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Example">
         <Example name="table/basic" />
       </Section>
+      <Section name="No header">
+        <Example name="table/no-header" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
@@ -30,6 +33,13 @@ export default function Page() {
               </Code>,
               "One cell per column, in order.",
               "Required",
+            ],
+            [
+              <Code key="3" copy>
+                header
+              </Code>,
+              "false hides the column names. A screen reader still reads them.",
+              "true",
             ],
           ]}
         />

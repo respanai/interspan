@@ -711,6 +711,13 @@
       },
       "$description": "Height of the logo in the header"
     },
+    "logo-large": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Height of a wordmark logo in the header, with logoSize large"
+    },
     "mark": {
       "$value": {
         "value": 12,

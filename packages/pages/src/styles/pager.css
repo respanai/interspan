@@ -1,4 +1,5 @@
 /* Pager: two halves on one hairline. The label is small and soft, the title under it is ink and underlines under a pointer. */
+@layer interspan.components {
 .interspan-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -49,4 +50,5 @@
   .interspan-pager a:active {
     opacity: var(--interspan-opacity-pressed);
   }
+}
 }

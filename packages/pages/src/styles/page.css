@@ -54,9 +54,15 @@
   align-items: center;
   gap: var(--interspan-space-16);
 }
-.interspan-header-home svg {
+.interspan-header-home {
+  --interspan-header-logo: var(--interspan-size-logo);
+}
+.interspan-header-home[data-logo="large"] {
+  --interspan-header-logo: var(--interspan-size-logo-large);
+}
+.interspan-header-home :is(svg, img) {
   display: block;
-  height: var(--interspan-size-logo);
+  height: var(--interspan-header-logo);
   width: auto;
   overflow: visible;
 }
@@ -68,7 +74,7 @@
   content: "";
   order: 1;
   width: var(--interspan-size-line);
-  height: var(--interspan-size-logo);
+  height: var(--interspan-header-logo);
   background: var(--interspan-color-line);
 }
 .interspan-header-home a {
@@ -246,10 +252,24 @@
   .interspan-menu-phone {
     display: block;
   }
+  /* Actions in the menu are rows a finger high and as wide as the menu. Plain ones start on the menu's edge like the links above,
+     and the rows reach half a target past the words above and below, so the words keep the links' rhythm. */
   .interspan-menu-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--interspan-space-8);
+    flex-direction: column;
+    font: var(--interspan-font-body);
+    margin-block: calc((1cap - var(--interspan-size-target)) / 2);
+  }
+  .interspan-menu-actions > .interspan-button[data-size] {
+    width: 100%;
+    height: var(--interspan-size-target);
+    justify-content: flex-start;
+    font: var(--interspan-font-body);
+    font-weight: var(--interspan-font-weight-strong);
+    letter-spacing: var(--interspan-tracking-body);
+  }
+  .interspan-menu-actions > .interspan-button[data-variant="plain"] {
+    padding-inline: 0;
   }
   .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]) {
     display: none;
@@ -352,10 +372,44 @@
   gap: var(--interspan-space-40) var(--interspan-layout-gutter);
 }
 .interspan-footer-brand {
-  grid-column: 1/-1;
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-16);
+}
+/* The groups share columns 2 to 4: up to three on the page's columns, four in four even parts. */
+.interspan-footer-groups {
+  grid-column: 2/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--interspan-space-40) var(--interspan-layout-gutter);
+}
+.interspan-footer-groups[data-groups="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Under the desktop width the note takes its own line and the groups the page's four columns under it. */
+@media (max-width: 1099px) {
+  .interspan-footer-brand,
+  .interspan-footer-groups {
+    grid-column: 1/-1;
+  }
+  .interspan-footer-groups,
+  .interspan-footer-groups[data-groups="4"] {
+    grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  }
+}
+/* A button on the closing line looks like the links beside it. */
+.interspan-footer-links button.interspan-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* A count after a social link: muted, one small step after the name. */
+.interspan-footer-count {
+  margin-inline-start: var(--interspan-space-8);
+  color: var(--interspan-color-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 .interspan-footer .interspan-footer-logo svg {
   height: var(--interspan-size-logo);
@@ -415,9 +469,11 @@
 }
 .interspan-footer-social a[data-icon] {
   display: flex;
+  align-items: center;
 }
 @media (max-width: 639px) {
-  .interspan-footer-top {
+  .interspan-footer-groups,
+  .interspan-footer-groups[data-groups="4"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .interspan-footer-bottom {

@@ -48,6 +48,10 @@
   vertical-align: bottom;
   text-box: trim-start cap alphabetic;
 }
+/* With no header the names stay for a screen reader and take no room: the first rule is the table's top. */
+.interspan-table thead[data-hidden] th {
+  padding-block: 0;
+}
 .interspan-table tbody :is(th, td) {
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }

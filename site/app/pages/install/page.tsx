@@ -80,6 +80,16 @@ const HTML = `<link rel="stylesheet" href="${target}/tokens.css" />
   <p class="interspan-text" data-size="label" data-tone="muted">12 min ago</p>
 </body>`;
 
+const RESETS = `/* Name your layers first, yours before Interspan's, so Interspan wins over your reset. */
+@layer app, interspan;
+
+@layer app {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}`;
+
 const USE = `import { Button } from "@/${target}/button";
 
 <Button size="small" variant="primary">Save</Button>`;
@@ -113,6 +123,10 @@ export default function Page() {
       </Section>
       <Section name="5. Use it">
         <CodeBlock code={USE} />
+      </Section>
+      <Section name="Your resets">
+        <Text size="body">Styles outside a layer beat Interspan’s, so an unlayered reset undoes its spacing. Put yours in a layer named before Interspan.</Text>
+        <CodeBlock title="app/globals.css" code={RESETS} />
       </Section>
       <Section name="Pin a version">
         <CodeBlock code={`npx shadcn@latest add ${site}/r/${current}/button.json`} />

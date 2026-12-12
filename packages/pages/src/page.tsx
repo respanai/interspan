@@ -10,11 +10,17 @@ export type NavGroup = { name: string; items: { name: string; href: string }[] }
 /** One of the site's main places, on the right of the header. */
 export type HeaderLink = { name: string; href: string; current?: boolean };
 
-/** The logo and where it leads: usually the owner's main site. The logo sits at the header's logo height and on the name's baseline. */
-export type Brand = { logo: ReactNode; href: string; label: string };
+/** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
+export type LogoSize = "regular" | "large";
 
-/** One social link at the foot. With an icon it shows the icon alone and reads out the name. */
-export type FooterSocial = { name: string; href: string; icon?: ReactNode };
+/** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
+export type Brand = { logo: ReactNode; href: string; label: string; logoSize?: LogoSize };
+
+/** One social link at the foot. With an icon it shows the icon alone and reads out the name. A count follows it, muted: GitHub stars, "1.2K". */
+export type FooterSocial = { name: string; href: string; icon?: ReactNode; count?: string };
+
+/** A link on the foot's closing line, or with onClick a button in the same style: "Cookie settings". */
+export type FooterLink = { name: string; href: string; onClick?: never } | { name: string; onClick: () => void; href?: never };
 
 // The menu takes over from the side contents under the desktop width, and from the header's links under the phone width.
 // CSS cannot read a variable in a query, so these follow breakpoint in tokens.ts.
@@ -99,7 +105,7 @@ export function Header(props: {
   return (
     <>
       <header className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
-        <div className="interspan-header-home">
+        <div className="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
           <Anchor href={props.brand.href} aria-label={props.brand.label}>
             {props.brand.logo}
           </Anchor>
@@ -202,29 +208,39 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
 
 /**
  * The foot of a page. With only a note and links it is one line.
- * With groups it is a site's foot: the logo and the note, up to four groups of links in columns, then a line with the legal note and social links.
+ * With groups it is a site's foot: the logo and the note in column 1, up to four groups of links across columns 2 to 4,
+ * then a line with the legal note, the links and social links. On a phone the note stands over the groups.
  * A logo in the note sits at the note's capital height.
  */
 export function Footer(props: {
   note: ReactNode;
-  links?: { name: string; href: string }[];
+  /** Links on the note's line, or on the closing line with groups. A link with onClick is a button that looks the same. */
+  links?: FooterLink[];
   /** The logo above the note, at the header's logo height. */
   logo?: ReactNode;
   /** Up to four groups of links, each in its own column. */
   groups?: NavGroup[];
-  /** The copyright line. */
+  /** The copyright line. For an action beside it, such as cookie settings, give a link with onClick. */
   legal?: ReactNode;
   social?: FooterSocial[];
 }) {
   const links = props.links?.length ? (
     <ul className="interspan-footer-links">
-      {props.links.map((l) => (
-        <li key={l.href}>
-          <Link href={l.href} variant="subtle">
-            {l.name}
-          </Link>
-        </li>
-      ))}
+      {props.links.map((l) =>
+        l.onClick ? (
+          <li key={l.name}>
+            <button className="interspan-link" data-variant="subtle" type="button" onClick={l.onClick}>
+              {l.name}
+            </button>
+          </li>
+        ) : (
+          <li key={l.href}>
+            <Link href={l.href} variant="subtle">
+              {l.name}
+            </Link>
+          </li>
+        ),
+      )}
     </ul>
   ) : null;
   if (!props.groups && !props.logo && !props.legal && !props.social) {
@@ -246,20 +262,24 @@ export function Footer(props: {
             {props.note}
           </Text>
         </div>
-        {props.groups?.slice(0, 4).map((g) => (
-          <div key={g.name} className="interspan-footer-group">
-            <Text as="div" size="label">
-              {g.name}
-            </Text>
-            <ul>
-              {g.items.map((i) => (
-                <li key={i.href}>
-                  <Anchor href={i.href}>{i.name}</Anchor>
-                </li>
-              ))}
-            </ul>
+        {props.groups?.length ? (
+          <div className="interspan-footer-groups" data-groups={Math.min(props.groups.length, 4)}>
+            {props.groups.slice(0, 4).map((g) => (
+              <div key={g.name} className="interspan-footer-group">
+                <Text as="div" size="label">
+                  {g.name}
+                </Text>
+                <ul>
+                  {g.items.map((i) => (
+                    <li key={i.href}>
+                      <Anchor href={i.href}>{i.name}</Anchor>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
+        ) : null}
       </div>
       <div className="interspan-footer-bottom">
         {props.legal ? (
@@ -272,8 +292,9 @@ export function Footer(props: {
           <ul className="interspan-footer-social">
             {props.social.map((s) => (
               <li key={s.href}>
-                <Anchor href={s.href} aria-label={s.icon ? s.name : undefined} data-icon={s.icon ? "" : undefined}>
+                <Anchor href={s.href} aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined} data-icon={s.icon ? "" : undefined}>
                   {s.icon ?? s.name}
+                  {s.count ? <span className="interspan-footer-count">{s.count}</span> : null}
                 </Anchor>
               </li>
             ))}
