@@ -63,7 +63,7 @@ Semantic versions, one for the whole package. The changes live in `CHANGELOG.md`
 | A new component, token, variant or prop | Minor |
 | A fix that changes no name | Patch |
 
-To release: add the notes at the top of `CHANGELOG.md`, set the same version in `packages/pages/package.json`, open a pull request named `Release x.y.z`, merge it, then tag the merge `vx.y.z`. Vercel deploys main.
+To release: add the notes at the top of `CHANGELOG.md`, set the same version in `packages/pages/package.json`, open a pull request named `Release x.y.z` and merge it. The release workflow tags the merge `vx.y.z` and publishes the notes; Vercel deploys main.
 
 ## Adding a component
 
