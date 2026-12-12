@@ -1,11 +1,37 @@
-// Measures the built site in a browser and fails when a rendered value is not the token.
-// Run: npm run build && npx serve site/out -l 3220 & node scripts/measure.mjs
+// Measures the built site in a browser and fails when a rendered value is not its token.
+// It serves site/out itself. Run `npm run measure` after a build.
+import { createServer } from "node:http";
+import { execSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import * as t from "../packages/paper/src/tokens.mjs";
-const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+import { extname, join } from "node:path";
+import * as t from "../packages/paper/src/tokens.ts";
 
-const base = process.env.SITE ?? "http://localhost:3220";
+// Playwright comes from the project when installed there, otherwise from the machine.
+const require = createRequire(import.meta.url);
+const load = () => {
+  try {
+    return require("playwright");
+  } catch {
+    return require(join(execSync("npm root -g").toString().trim(), "playwright"));
+  }
+};
+const { chromium } = load();
+
+const out = new URL("../site/out", import.meta.url).pathname;
+const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+const server = createServer(async (req, res) => {
+  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  const file = join(out, path.endsWith("/") ? path + "index.html" : path);
+  try {
+    res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" }).end(await readFile(file));
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((done) => server.listen(0, done));
+const base = `http://localhost:${server.address().port}`;
+
 const pages = ["/", "/paper/", "/paper/color/", "/paper/type/", "/paper/space/", "/paper/button/", "/paper/link/", "/paper/table/", "/paper/code/"];
 const fails = [];
 let checks = 0;
@@ -83,6 +109,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
   await ctx.close();
 }
 await b.close();
+server.close();
 if (fails.length) {
   console.error(fails.join("\n"));
   console.error(`\n${fails.length} of ${checks} measures are off.`);

@@ -10,15 +10,15 @@ export type Column = {
   fit?: boolean;
 };
 
-/** Rows on hairlines. Each row has one cell per column, in order. */
+/** Rows on hairlines. The columns decide the shape: each row gives one cell per column, in order. */
 export function Table(props: { columns: Column[]; rows: ReactNode[][] }) {
   return (
     <div className="paper-table-wrap">
       <table className="paper-table">
         <thead>
           <tr>
-            {props.columns.map((c) => (
-              <th key={c.name} scope="col" data-align={c.align ?? "start"} data-fit={c.fit ? "" : undefined}>
+            {props.columns.map((c, j) => (
+              <th key={j} scope="col" data-align={c.align ?? "start"} data-fit={c.fit ? "" : undefined}>
                 {c.name}
               </th>
             ))}
@@ -27,14 +27,11 @@ export function Table(props: { columns: Column[]; rows: ReactNode[][] }) {
         <tbody>
           {props.rows.map((row, i) => (
             <tr key={i}>
-              {row.map((cell, j) => {
-                const c = props.columns[j];
-                return (
-                  <td key={j} data-align={c?.align ?? "start"} data-tone={c?.tone ?? "ink"} data-nowrap={c?.nowrap ? "" : undefined} data-fit={c?.fit ? "" : undefined}>
-                    {cell}
-                  </td>
-                );
-              })}
+              {props.columns.map((c, j) => (
+                <td key={j} data-align={c.align ?? "start"} data-tone={c.tone ?? "ink"} data-nowrap={c.nowrap ? "" : undefined} data-fit={c.fit ? "" : undefined}>
+                  {row[j]}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>

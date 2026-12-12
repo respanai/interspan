@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CodeBlock, Frame, Row, Stack, Text, type NavGroup } from "@respan/paper";
+import { CodeBlock, Frame, Stack, Text, type ColorName, type NavGroup, type Space } from "@respan/paper";
 
 const GROUPS: NavGroup[] = [
   {
@@ -47,6 +47,7 @@ export function Doc(props: { path: string; name: string; lead: string; children:
   );
 }
 
+/** A part of a page under its own heading. */
 export function Section(props: { name: string; children: ReactNode }) {
   return (
     <Stack gap={24} as="section">
@@ -71,15 +72,6 @@ export function Example(props: { code?: string; stack?: boolean; children: React
 }
 
 /** A right use beside a wrong one, each a real example with one line under it. */
-/** Examples on one line inside a stacked stage. */
-Example.Line = function Line(props: { children: ReactNode }) {
-  return (
-    <Row gap={24} align="center">
-      {props.children}
-    </Row>
-  );
-};
-
 export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode; badNote: string }) {
   return (
     <div className="pair">
@@ -97,10 +89,12 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
   );
 }
 
-export function Swatch(props: { name: string }) {
+/** A color token, drawn. */
+export function Swatch(props: { name: ColorName }) {
   return <div className="swatch" style={{ background: `var(--paper-${props.name})` }} />;
 }
 
-export function Ruler(props: { px: number }) {
+/** A space token, drawn at its own length. */
+export function Ruler(props: { px: Space }) {
   return <div className="ruler" style={{ width: `var(--paper-space-${props.px})` }} />;
 }

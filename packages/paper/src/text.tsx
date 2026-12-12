@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import type { TypeName } from "./tokens";
 
-export type TextSize = "head" | "title" | "sub" | "lead" | "body" | "label" | "mono";
+/** Every type token but code, which Code and CodeBlock set. */
+export type TextSize = Exclude<TypeName, "code">;
 export type Tone = "ink" | "gray" | "mute";
 
 /** Every piece of text on a page. The size carries its own weight, line height and letter spacing. */

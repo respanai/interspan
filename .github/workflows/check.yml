@@ -1,0 +1,21 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      # tokens.css is generated. A change to tokens.ts must be committed with it.
+      - run: git diff --exit-code packages/paper/src/tokens.css
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run measure

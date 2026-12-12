@@ -1,12 +1,12 @@
-import { Code, Table, Text } from "@respan/paper";
+import { Code, Table, Text, type ColorName } from "@respan/paper";
 import { color } from "@respan/paper/tokens";
 import { Doc, Section, Swatch } from "@/components/doc";
 
 export const metadata = { title: "Color" };
 
-const SURFACE = ["paper", "ink", "gray", "mute", "line", "wash", "ink-hover", "wash-hover", "on"];
-const MEANING = ["bad", "warn", "good", "focus"];
-const rows = (names: string[]) =>
+const SURFACE: ColorName[] = ["paper", "ink", "gray", "mute", "line", "wash", "ink-hover", "wash-hover", "on"];
+const MEANING: ColorName[] = ["bad", "warn", "good", "focus"];
+const rows = (names: ColorName[]) =>
   names.map((n) => [<Swatch key={n} name={n} />, <Code key="c">{`--paper-${n}`}</Code>, color[n].value, color[n].use]);
 const columns = [{ name: "", fit: true }, { name: "Token", nowrap: true }, { name: "Value", tone: "gray" as const }, { name: "Use" }];
 

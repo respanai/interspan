@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-
-export type Space = 4 | 8 | 16 | 24 | 40 | 64 | 104 | 168;
+import type { Space } from "./tokens";
 
 /** Things one under another, a step of the scale apart. */
 export function Stack(props: { gap: Space; as?: "div" | "section" | "header" | "main"; children: ReactNode }) {

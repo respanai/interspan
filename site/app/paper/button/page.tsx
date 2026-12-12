@@ -1,4 +1,4 @@
-import { Button, Code, Stack, Table, Text } from "@respan/paper";
+import { Button, Code, Row, Stack, Table, Text } from "@respan/paper";
 import { control, size, type } from "@respan/paper/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
 
@@ -59,14 +59,14 @@ export default function Page() {
 <Button size="small" kind="soft" disabled>Done</Button>
 <Button size="small" kind="primary" fill>Join waitlist</Button>`}
         >
-          <Example.Line>
+          <Row gap={24} align="center">
             <Button size="small" kind="primary" disabled>
               Joining
             </Button>
             <Button size="small" kind="soft" disabled>
               Done
             </Button>
-          </Example.Line>
+          </Row>
           <Button size="small" kind="primary" fill>
             Join waitlist
           </Button>

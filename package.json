@@ -1,11 +1,21 @@
 {
   "name": "respan-design",
   "private": true,
-  "workspaces": ["packages/*", "site"],
+  "workspaces": [
+    "packages/*",
+    "site"
+  ],
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
-    "lint:values": "node scripts/lint-values.mjs",
+    "tokens": "node scripts/build-tokens.ts",
+    "lint": "node scripts/lint-values.mjs",
+    "typecheck": "tsc -p packages/paper && tsc -p site",
     "dev": "npm run tokens && npm run dev -w site",
-    "build": "npm run tokens && npm run lint:values && npm run build -w site"
-  }
+    "build": "npm run tokens && npm run lint && npm run build -w site",
+    "measure": "node scripts/measure.mjs",
+    "check": "npm run build && npm run typecheck && npm run measure"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module"
 }
