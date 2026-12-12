@@ -7,15 +7,19 @@ export type TableColumn = {
   align?: "start" | "end";
   tone?: "ink" | "soft";
   nowrap?: boolean;
-  /** A mark or one word: the column is 104 wide. */
+  /** A mark or a few words: the column is 104 wide, and longer words wrap inside it. */
   narrow?: boolean;
 };
 
-/** Rows on hairlines. The columns decide the shape: each row gives one cell per column, in order. */
-export function Table(props: { columns: TableColumn[]; rows: ReactNode[][] }) {
+/**
+ * Rows on hairlines. The columns decide the shape: each row gives one cell per column, in order.
+ * caption: what the table holds, shown above it. Without one, give `label`, so a screen reader can name the table.
+ */
+export function Table(props: { columns: TableColumn[]; rows: ReactNode[][]; caption?: string; label?: string }) {
   return (
     <div className="interspan-table-wrap">
-      <table className="interspan-table">
+      <table className="interspan-table" aria-label={props.caption ? undefined : props.label}>
+        {props.caption ? <caption>{props.caption}</caption> : null}
         <thead>
           <tr>
             {props.columns.map((c, j) => (
