@@ -14,6 +14,7 @@ import dialog_basic from "./dialog/basic";
 import field_basic from "./field/basic";
 import field_error from "./field/error";
 import figure_basic from "./figure/basic";
+import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import layout_grid from "./layout/grid";
 import layout_separator from "./layout/separator";
@@ -53,6 +54,7 @@ export const examples = {
   "field/basic": field_basic,
   "field/error": field_error,
   "figure/basic": figure_basic,
+  "figure/video": figure_video,
   "figures/basic": figures_basic,
   "layout/grid": layout_grid,
   "layout/separator": layout_separator,

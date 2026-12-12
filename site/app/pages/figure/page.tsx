@@ -9,10 +9,13 @@ export default function Page() {
     <Doc
       path="/pages/figure/"
       name="Figure"
-      lead="A picture at a set shape, its caption under. Three shapes, so pictures line up across a page."
+      lead="A picture or a silent loop at a set shape, its caption under. Three shapes, so pictures line up across a page."
     >
       <Section name="Figure">
         <Example name="figure/basic" />
+      </Section>
+      <Section name="Video">
+        <Example name="figure/video" />
       </Section>
       <Section name="Props">
         <Table
@@ -23,7 +26,7 @@ export default function Page() {
                 src
               </Code>,
               "The picture.",
-              "Required",
+              "Required, or video",
             ],
             [
               <Code key="2" copy>
@@ -38,6 +41,27 @@ export default function Page() {
               </Code>,
               "16:9, 3:2, 1:1",
               "Required",
+            ],
+            [
+              <Code key="5" copy>
+                video
+              </Code>,
+              "A short loop: no sound, no controls.",
+              "None",
+            ],
+            [
+              <Code key="6" copy>
+                poster
+              </Code>,
+              "The still shown before the loop plays.",
+              "Required with video",
+            ],
+            [
+              <Code key="7" copy>
+                priority
+              </Code>,
+              "Loads at once, for the first thing a page shows.",
+              "false",
             ],
             [
               <Code key="4" copy>
