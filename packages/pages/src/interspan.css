@@ -3,6 +3,7 @@
 @import "./styles/accordion.css";
 @import "./styles/button.css";
 @import "./styles/callout.css";
+@import "./styles/choice.css";
 @import "./styles/code-group.css";
 @import "./styles/code.css";
 @import "./styles/command.css";
@@ -20,6 +21,7 @@
 @import "./styles/prose.css";
 @import "./styles/quote.css";
 @import "./styles/rows.css";
+@import "./styles/select.css";
 @import "./styles/sidenote.css";
 @import "./styles/steps.css";
 @import "./styles/table.css";

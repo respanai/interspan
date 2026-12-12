@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Error">
         <Example name="field/error" />
       </Section>
+      <Section name="Form">
+        <Example name="field/form" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
