@@ -13,4 +13,5 @@ export const releases: Release[] = readFileSync(join(process.cwd(), "..", "CHANG
     return { version, date, notes: lines.filter((l) => l.startsWith("- ")).map((l) => l.slice(2)) };
   });
 
-export const current = releases[0]?.version ?? "";
+/** The newest release out. A section still being written says "unreleased" in place of its date. */
+export const current = releases.find((r) => r.date !== "unreleased")?.version ?? "";

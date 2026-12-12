@@ -6,7 +6,7 @@ export const metadata = { title: "Checkbox" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/checkbox/" name="Checkbox" lead="A box to tick beside what it means. The whole line is pressed.">
+    <Doc path="/pages/checkbox/" name="Checkbox" lead="A box to tick beside what it means.">
       <Section name="Checkbox">
         <Example name="checkbox/basic" />
       </Section>

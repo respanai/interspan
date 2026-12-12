@@ -80,24 +80,14 @@
   box-shadow: inset 0 0 0 100vmax var(--interspan-color-paper);
 }
 
-/* Focus, from the keyboard only. A control gets a square ink ring one step off its edge; the page shows through the gap,
-   so the ring reads on paper, on wash and around an ink button alike.
-   A link has no ring: it takes the selection tint behind it, and a link in a sentence also takes a heavier rule. */
+/* Focus, from the keyboard only, and one mark for everything: a 2px ink ring a step off the edge. The page shows
+   through the gap, so it reads on paper, on wash and around an ink button alike. A click shows nothing extra. */
 :where(.interspan) :focus {
   outline: none;
 }
 :where(.interspan) :focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: var(--interspan-size-outline);
-}
-:where(.interspan) a:focus-visible:not(.interspan-button) {
-  outline: none;
-  background: var(--interspan-color-select);
-  box-decoration-break: clone;
-}
-:where(.interspan) :is(.interspan-link[data-variant="inline"], .interspan-prose a):focus-visible {
-  text-decoration-color: var(--interspan-color-focus);
-  text-decoration-thickness: var(--interspan-size-outline);
+  outline-offset: var(--interspan-space-4);
 }
 
 /* Selection: a gray wash, and the text keeps its own color. It reaches the whole page, not only the system's part. */

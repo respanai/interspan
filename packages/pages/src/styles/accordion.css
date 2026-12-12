@@ -29,15 +29,6 @@
 .interspan-accordion details[open] summary::after {
   content: "\2212";
 }
-/* A question in focus takes the selection tint across its line, like a focused link. The tint reaches a step past the
-   row on both sides, so the words sit inset in it the way they sit in the row, and nothing moves. */
-.interspan-accordion summary:focus-visible {
-  outline: none;
-  background: var(--interspan-color-select);
-  box-shadow:
-    calc(var(--interspan-space-8) * -1) 0 0 var(--interspan-color-select),
-    var(--interspan-space-8) 0 0 var(--interspan-color-select);
-}
 /* An answer opens at its full height at once and its words arrive; nothing on the page slides. */
 .interspan-accordion-body {
   padding-bottom: var(--interspan-space-24);

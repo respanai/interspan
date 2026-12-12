@@ -5,11 +5,11 @@ import { Source } from "@/components/source";
 
 const LEAD = "One box per character.";
 
-export const metadata = docMetadata("One-time code", LEAD, "/pages/one-time-code/");
+export const metadata = docMetadata("OneTimeCode", LEAD, "/pages/one-time-code/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/one-time-code/" name="One-time code" lead={LEAD}>
+    <Doc path="/pages/one-time-code/" name="OneTimeCode" lead={LEAD}>
       <Section name="Example">
         <Example name="onetimecode/basic" />
       </Section>

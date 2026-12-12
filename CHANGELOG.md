@@ -13,8 +13,15 @@ Semantic versions. Before 1.0, a minor can break.
 - New: LinkRow, a row of links with the page you are on marked, for the categories of an index.
 - List: new `ruled` variant, a hairline between items, and `columns` 1 or 2.
 - Table takes `header={false}` for rows with no column names. A screen reader still reads them.
-- Every stylesheet but Select's sits in `interspan.components`.
+- Every component stylesheet sits in `interspan.components`.
 - Docs site: Install says how to keep an unlayered reset from beating Interspan.
+- One focus mark: a 2px ring a step off the edge, from the keyboard only, on links, tabs, controls and rows. Select tells a click from the keyboard, like Field.
+- New color `edge`: the line under Field, Select and OneTimeCode, 3:1 on paper. Placeholders are `ink-muted`.
+- Figure: a loop has a Pause and Play control.
+- Prose inline code and Field's textarea padding are on the space scale.
+- Docs site: a skip link, one name per page in the header, nav, menu and search, and component names as you import them.
+- Docs site: Install uses Steps, the Docs demo Pager and CodeGroup. The components index lists each lead.
+- Docs site: the home showcase reads straight down on phones, with 44 tap areas under it.
 
 ## 0.20.0 (2026-12-12)
 

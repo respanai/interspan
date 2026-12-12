@@ -6,7 +6,7 @@ export const metadata = { title: "Clauses" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/clauses/" name="Clauses" lead="The clauses of a legal page, numbered as written. The numbers hang in the gutter, and each heading is an anchor.">
+    <Doc path="/pages/clauses/" name="Clauses" lead="The clauses of a legal page, numbered as written.">
       <Section name="Clauses">
         <Example name="clauses/basic" />
       </Section>

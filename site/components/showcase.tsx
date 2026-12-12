@@ -25,7 +25,7 @@ import {
   Text,
 } from "interspan/pages";
 import { examples, type ExampleName } from "@/examples";
-import { hrefOf, labelOf } from "./nav";
+import { hrefOf } from "./nav";
 
 /** The components each example is made of, in the order they matter. Each name opens its page. */
 const MADE_OF: Record<string, string[]> = {
@@ -41,7 +41,7 @@ export function Showcase() {
   const stage = (name: string, content: ReactNode) => (
     <Stack gap={16}>
       <div className="stage">{content}</div>
-      <Row gap={8} align="center">
+      <Row gap={16} align="center">
         <Text size="label" tone="soft">
           Made with
         </Text>
@@ -94,7 +94,7 @@ function Article() {
                 Research · December 7, 2026
               </Text>
               <Text as="p" size="display">
-                Introducing Span-03
+                Introducing Span‑03
               </Text>
               <Text size="lead" tone="soft">
                 The first stateful perception model. It watches a live stream, remembers what it has seen and answers
@@ -317,7 +317,7 @@ export function Index(props: { names: string[] }) {
         const page = name.toLowerCase();
         const link = (
           <Link href={hrefOf(name)} variant="subtle">
-            {labelOf(name)}
+            {name}
           </Link>
         );
         const pick =
