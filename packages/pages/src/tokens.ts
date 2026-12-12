@@ -146,6 +146,7 @@ export const size = {
   header: { value: 64, use: "Header height" },
   measure: { value: 440, use: "Longest line of text" },
   logo: { value: 15, use: "Height of the logo in the header" },
+  "logo-large": { value: 20, use: "Height of a wordmark logo in the header, with logoSize large" },
   mark: { value: 12, use: "A drawn mark: the close cross" },
   "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
 } as const;

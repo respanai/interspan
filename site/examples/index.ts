@@ -47,6 +47,7 @@ import onetimecode_letters from "./onetimecode/letters";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
 import page_header from "./page/header";
+import page_logo from "./page/logo";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import prose_basic from "./prose/basic";
@@ -114,6 +115,7 @@ export const examples = {
   "page/actions": page_actions,
   "page/footer": page_footer,
   "page/header": page_header,
+  "page/logo": page_logo,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "prose/basic": prose_basic,

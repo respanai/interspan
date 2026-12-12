@@ -20,6 +20,9 @@ export default function Page() {
       <Section name="Header">
         <Example name="page/header" />
       </Section>
+      <Section name="Logo size">
+        <Example name="page/logo" />
+      </Section>
       <Section name="Actions">
         <Example name="page/actions" />
       </Section>
@@ -30,7 +33,7 @@ export default function Page() {
             ["Links", "Menu", "Header"],
             ["Search", "Menu", "Header"],
             ["Mode switch", "Menu", "Header"],
-            ["Actions", "Menu, but one primary", "Header"],
+            ["Actions", "Menu, as full-width rows, but one primary", "Header"],
             ["Contents", "Menu", "Menu"],
           ]}
         />
@@ -43,6 +46,7 @@ export default function Page() {
           columns={PROPS}
           rows={[
             prop("brand", "The logo, where it leads and its label.", "Required"),
+            prop("brand.logoSize", "regular (15 high), large (20 high).", "regular"),
             prop("home", "Where the name leads.", "Required"),
             prop("name", "The site's name beside the logo.", "None"),
             prop("links", "The site's main places.", "None"),
@@ -65,11 +69,11 @@ export default function Page() {
           columns={[{ name: "Footer", nowrap: true }, PROPS[1], PROPS[2]]}
           rows={[
             prop("note", "One line.", "Required"),
-            prop("links", "Links on the note's line.", "None"),
+            prop("links", "Links on the note's line, or the closing line with groups. onClick in place of href makes a button: Cookie settings.", "None"),
             prop("logo", "Above the note.", "None"),
-            prop("groups", "Up to four groups of links.", "None"),
+            prop("groups", "Up to four groups of links, on columns 2 to 4.", "None"),
             prop("legal", "The copyright line.", "None"),
-            prop("social", "Name, href and an optional icon.", "None"),
+            prop("social", "Name, href, an optional icon and an optional count: 1.2K.", "None"),
           ]}
         />
       </Section>
