@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="Two columns">
         <Example name="contents/columns" />
       </Section>
+      <Section name="Rail">
+        <Example name="contents/rail" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
@@ -33,6 +36,13 @@ export default function Page() {
               </Code>,
               "1, 2",
               "1",
+            ],
+            [
+              <Code key="3" copy>
+                rail
+              </Code>,
+              "Beside the text, in view while it scrolls. Not with columns.",
+              "false",
             ],
           ]}
         />
