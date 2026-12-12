@@ -8,6 +8,7 @@ import button_variants from "./button/variants";
 import callout_tones from "./callout/tones";
 import checkbox_basic from "./checkbox/basic";
 import checkbox_error from "./checkbox/error";
+import clauses_basic from "./clauses/basic";
 import code_block from "./code/block";
 import code_inline from "./code/inline";
 import code_kbd from "./code/kbd";
@@ -16,6 +17,7 @@ import codegroup_basic from "./codegroup/basic";
 import codegroup_synced from "./codegroup/synced";
 import command_basic from "./command/basic";
 import contents_basic from "./contents/basic";
+import contents_columns from "./contents/columns";
 import dialog_basic from "./dialog/basic";
 import field_basic from "./field/basic";
 import field_error from "./field/error";
@@ -64,6 +66,7 @@ export const examples = {
   "callout/tones": callout_tones,
   "checkbox/basic": checkbox_basic,
   "checkbox/error": checkbox_error,
+  "clauses/basic": clauses_basic,
   "code/block": code_block,
   "code/inline": code_inline,
   "code/kbd": code_kbd,
@@ -72,6 +75,7 @@ export const examples = {
   "codegroup/synced": codegroup_synced,
   "command/basic": command_basic,
   "contents/basic": contents_basic,
+  "contents/columns": contents_columns,
   "dialog/basic": dialog_basic,
   "field/basic": field_basic,
   "field/error": field_error,

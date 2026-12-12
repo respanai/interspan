@@ -32,5 +32,6 @@ export { useCopy } from "./copy-button";
 export { ModeSwitch, MonoSwitch, chooseMono, chooseMode, useMono, useMode, modeScript } from "./mode-switch";
 export { Command, type CommandItem } from "./command";
 export { Steps, type StepItem } from "./steps";
+export { Clauses, type ClauseItem } from "./clauses";
 export { Pager, type PagerLink } from "./pager";
 export { Breadcrumb, type BreadcrumbItem } from "./breadcrumb";
