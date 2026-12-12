@@ -12,7 +12,7 @@
       "path": "packages/pages/src/sidenote.tsx",
       "type": "registry:file",
       "target": "components/interspan/sidenote.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\n/**\n * A note in the margin beside the paragraph it belongs to, the way a printed book keeps an aside out of the line of reading.\n * On a page with contents beside it, the note sits in the fourth column, level with the paragraph's first line.\n * Narrower, it follows the paragraph on a hairline.\n */\nexport function Sidenote(props: { note: ReactNode; children: ReactNode }) {\n  return (\n    <div className=\"interspan-sidenote\">\n      {props.children}\n      <aside className=\"interspan-sidenote-note\">{props.note}</aside>\n    </div>\n  );\n}\n"
+      "content": "import type { ReactNode } from \"react\";\n\n/**\n * A note in the margin beside the paragraph it belongs to, the way a printed book keeps an aside out of the line of reading.\n * On a page with contents beside it, the note sits in the fourth column, level with the paragraph's first line.\n * Narrower, it follows the paragraph on a hairline.\n */\nexport function Sidenote(props: { note: ReactNode; children: ReactNode }) {\n  return (\n    <div className=\"interspan-sidenote\">\n      {props.children}\n      <div className=\"interspan-sidenote-note\" role=\"note\">\n        {props.note}\n      </div>\n    </div>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/sidenote.css",

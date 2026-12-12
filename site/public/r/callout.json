@@ -12,7 +12,7 @@
       "path": "packages/pages/src/callout.tsx",
       "type": "registry:file",
       "target": "components/interspan/callout.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\nexport type CalloutTone = \"note\" | \"warning\" | \"error\" | \"success\";\nconst CALLOUT_KIND: Record<CalloutTone, string> = { note: \"Note\", warning: \"Warning\", error: \"Error\", success: \"Good to know\" };\n\n/** A note beside the text. One word says what kind it is, in the color of its meaning. */\nexport function Callout(props: { tone: CalloutTone; children: ReactNode }) {\n  return (\n    <aside className=\"interspan-callout\" data-tone={props.tone}>\n      <div className=\"interspan-callout-kind\">{CALLOUT_KIND[props.tone]}</div>\n      {props.children}\n    </aside>\n  );\n}\n"
+      "content": "import type { ReactNode } from \"react\";\n\nexport type CalloutTone = \"note\" | \"warning\" | \"error\" | \"success\";\nconst CALLOUT_KIND: Record<CalloutTone, string> = { note: \"Note\", warning: \"Warning\", error: \"Error\", success: \"Good to know\" };\n\n/** A note beside the text. One word says what kind it is, in the color of its meaning. It is a note, not a landmark: role=\"note\". */\nexport function Callout(props: { tone: CalloutTone; children: ReactNode }) {\n  return (\n    <div className=\"interspan-callout\" role=\"note\" data-tone={props.tone}>\n      <div className=\"interspan-callout-kind\">{CALLOUT_KIND[props.tone]}</div>\n      {props.children}\n    </div>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/callout.css",
