@@ -12,7 +12,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="1" copy>by</Code>, "Who said it and where they work.", "Required"],
             [<Code key="2" copy>children</Code>, "The words, without quote marks.", "Required"],

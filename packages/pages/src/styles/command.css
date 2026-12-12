@@ -19,7 +19,7 @@
   }
 }
 @media (max-width: 639px) {
-  .interspan-command-trigger .interspan-kbd {
+  .interspan-command-trigger-keys {
     display: none;
   }
 }
@@ -171,9 +171,6 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
-}
-.interspan-command-keys .interspan-kbd + .interspan-kbd {
-  margin-inline-start: var(--interspan-space-4);
 }
 @media (max-width: 639px), (pointer: coarse) {
   .interspan-command-keys {

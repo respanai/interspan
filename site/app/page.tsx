@@ -19,8 +19,7 @@ export default function Page() {
                 A design system for pages that last.
               </Text>
               <Text size="lead" tone="soft">
-                Most libraries give you every option. Interspan gives you the right ones: one type scale, two button
-                sizes, color only where it means something. Calm, precise and built to age well.
+                One type scale, two button sizes, color only where it means something. Every value is a token and every page is measured on each build. Calm, precise and built to age well.
               </Text>
             </Stack>
             <Row gap={8} align="center">

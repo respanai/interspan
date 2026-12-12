@@ -14,6 +14,7 @@ export const COMPONENTS = [
   "Figures",
   "Link",
   "List",
+  "OneTimeCode",
   "Prose",
   "Quote",
   "Rows",

@@ -24,6 +24,9 @@ import list_number from "./list/number";
 import mode_dark from "./mode/dark";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
+import onetimecode_basic from "./onetimecode/basic";
+import onetimecode_error from "./onetimecode/error";
+import onetimecode_letters from "./onetimecode/letters";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import rows_basic from "./rows/basic";
@@ -60,6 +63,9 @@ export const examples = {
   "mode/dark": mode_dark,
   "motion/press": motion_press,
   "motion/row": motion_row,
+  "onetimecode/basic": onetimecode_basic,
+  "onetimecode/error": onetimecode_error,
+  "onetimecode/letters": onetimecode_letters,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "rows/basic": rows_basic,

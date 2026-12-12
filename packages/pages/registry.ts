@@ -30,6 +30,7 @@ export const registry = {
   callout: { files: ["callout.tsx", "styles/callout.css"] },
   figure: { files: ["figure.tsx", "styles/figure.css"] },
   field: { files: ["field.tsx", "styles/field.css"] },
+  "one-time-code": { files: ["one-time-code.tsx", "styles/one-time-code.css"] },
   tabs: { files: ["tabs.tsx", "styles/tabs.css"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
   dialog: { files: ["dialog.tsx", "styles/dialog.css"], needs: ["text"] },
