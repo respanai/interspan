@@ -63,13 +63,18 @@ function Title(props: { hit: Hit }) {
   );
 }
 
-/**
- * Search over a fixed list: a trigger in the header, then a card over the page. ⌘K, Ctrl K or / opens it.
- * Arrow keys move, Enter opens or copies, Escape closes. With nothing typed it lists the first group.
- */
 /** The keys belong to the first menu on the page; any other opens from its button. */
 const owners: object[] = [];
 
+/** Whether the keyboard has a Command key. Undefined until the page runs in a browser. */
+const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+
+/**
+ * Search over a fixed list: a trigger in the header, then a card over the page. ⌘K, Ctrl K or / opens it.
+ * Arrow keys move, Enter opens or copies, Escape closes. With nothing typed it lists the first group.
+ * A line that opens a page is a real link: a middle click or ⌘-click opens it in a new tab.
+ * Groups whose best answer matches by name come before groups that match only by value or hidden words.
+ */
 export function Command(props: { items: CommandItem[]; placeholder: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -79,16 +84,25 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
+  const isPressOnVeil = useRef(false);
+  // The trigger names the platform's key: ⌘ on Apple keyboards, Ctrl elsewhere. Hidden until known, so it never shows the wrong one.
+  const [hasCommandKey, setHasCommandKey] = useState<boolean | undefined>(undefined);
+  useEffect(() => setHasCommandKey(isApplePlatform()), []);
 
   const groups = useMemo(() => {
     const hits = query.trim()
       ? props.items.map((item) => match(item, query.trim())).filter((h): h is Hit => h !== null)
       : props.items.filter((item) => item.group === props.items[0]?.group).map((item) => ({ item, score: 0, at: -1, length: 0 }));
     const order = [...new Set(props.items.map((i) => i.group))];
-    // Groups keep their order; inside a group the best answer comes first.
+    // Inside a group the best answer comes first. Groups keep their order, except that a group whose best answer
+    // matches by name comes before one that matches only by a value or a hidden word.
     return order
       .map((name) => ({ name, hits: hits.filter((h) => h.item.group === name).sort((a, b) => b.score - a.score).slice(0, 8) }))
-      .filter((g) => g.hits.length);
+      .filter((g) => g.hits.length)
+      .map((g, at) => ({ ...g, at, best: Math.min(g.hits[0]?.score ?? 0, 2) }))
+      .sort((a, b) => b.best - a.best || a.at - b.at);
   }, [props.items, query]);
   const flat = groups.flatMap((g) => g.hits);
 
@@ -125,10 +139,14 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
-  const choose = (hit: Hit | undefined) => {
+  const choose = (hit: Hit | undefined, isNewTab = false) => {
     if (!hit) return;
     const { item } = hit;
     if (item.href !== undefined) {
+      if (isNewTab) {
+        window.open(item.href, "_blank", "noopener");
+        return;
+      }
       setOpen(false);
       location.assign(item.href);
       return;
@@ -140,8 +158,9 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     }
     copyText(item.copy).then((isCopied) => {
       if (!isCopied) return;
+      clearTimeout(copiedTimer.current);
       setCopied(item.copy);
-      setTimeout(() => setCopied(null), 1200);
+      copiedTimer.current = setTimeout(() => setCopied(null), 1200);
     });
   };
 
@@ -153,7 +172,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     }
     if (e.key === "Enter") {
       e.preventDefault();
-      choose(flat[active]);
+      choose(flat[active], e.metaKey || e.ctrlKey);
     }
   };
 
@@ -163,21 +182,46 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     const i = index;
     const value = hit.item.copy;
     const does = hit.item.copy !== undefined ? "Copy" : hit.item.run ? "Run" : "Open";
-    return (
-      <div
-        key={`${hit.item.group}-${hit.item.title}`}
-        id={`${id}-${i}`}
-        className="interspan-command-item"
-        role="option"
-        aria-selected={i === active}
-        onPointerMove={() => i !== active && setActive(i)}
-        onClick={() => choose(hit)}
-      >
+    const isCopied = value !== undefined && copied === value;
+    const shared = {
+      id: `${id}-${i}`,
+      className: "interspan-command-item",
+      role: "option",
+      "aria-selected": i === active,
+      onPointerMove: () => i !== active && setActive(i),
+    };
+    const content = (
+      <>
         <span className="interspan-command-title">
           <Title hit={hit} />
         </span>
         {hit.item.trail ? <span className="interspan-command-trail">{hit.item.trail}</span> : null}
-        <span className="interspan-command-does">{value !== undefined && copied === value ? "Copied" : does}</span>
+        <span className="interspan-command-does" data-copied={isCopied ? "" : undefined}>
+          {isCopied ? "Copied" : does}
+        </span>
+      </>
+    );
+    const key = `${hit.item.group}-${hit.item.title}`;
+    // A page is a real link, so the browser's own ways to open it (middle click, ⌘ or Ctrl click) all work.
+    // A plain click follows it and closes the card; a click that opens a new tab leaves the card open.
+    if (hit.item.href !== undefined)
+      return (
+        <a
+          key={key}
+          {...shared}
+          href={hit.item.href}
+          tabIndex={-1}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            setOpen(false);
+          }}
+        >
+          {content}
+        </a>
+      );
+    return (
+      <div key={key} {...shared} onClick={() => choose(hit)}>
+        {content}
       </div>
     );
   };
@@ -186,8 +230,8 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     <>
       <button className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
         Search
-        <span className="interspan-command-trigger-keys">
-          <Kbd>Command</Kbd>
+        <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
+          {hasCommandKey === false ? <kbd className="interspan-kbd">Ctrl</kbd> : <Kbd>Command</Kbd>}
           <Kbd>K</Kbd>
         </span>
       </button>
@@ -199,7 +243,12 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
           setOpen(false);
           setQuery("");
         }}
-        onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+        // Only a press that starts and ends on the veil closes it: selecting the query and letting go outside keeps it open.
+        onPointerDown={(e) => (isPressOnVeil.current = e.target === e.currentTarget)}
+        onClick={(e) => {
+          if (isPressOnVeil.current && e.target === e.currentTarget) setOpen(false);
+          isPressOnVeil.current = false;
+        }}
       >
         <input
           ref={input}

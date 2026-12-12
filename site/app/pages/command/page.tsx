@@ -1,13 +1,16 @@
 import { Code, Kbd, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Command" };
+const LEAD = "Site search. Opens pages, copies values, runs actions.";
+
+export const metadata = docMetadata("Command", LEAD, "/pages/command/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/command/" name="Command" lead="Search for a site. Opens pages, copies values, runs actions.">
-      <Section name="Command">
+    <Doc path="/pages/command/" name="Command" lead={LEAD}>
+      <Section name="Example">
         <Example name="command/basic" />
       </Section>
       <Section name="Props">
@@ -19,11 +22,11 @@ export default function Page() {
           ]}
         />
       </Section>
-      <Section name="Keys">
+      <Section name="Keyboard">
         <Table
           columns={[{ name: "Key", nowrap: true }, { name: "Does" }]}
           rows={[
-            [<span key="1"><Kbd>Command</Kbd><Kbd>K</Kbd></span>, "Opens and closes. Ctrl K elsewhere."],
+            [<span key="1"><Kbd>Command</Kbd><Kbd>K</Kbd></span>, "Opens and closes. Ctrl K on Windows and Linux."],
             [<Kbd key="2">/</Kbd>, "Opens, unless a field has focus."],
             [<span key="3"><Kbd>ArrowUp</Kbd><Kbd>ArrowDown</Kbd></span>, "Moves. Wraps at the ends."],
             [<Kbd key="4">Enter</Kbd>, "Opens, copies or runs."],

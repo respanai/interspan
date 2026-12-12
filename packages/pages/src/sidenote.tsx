@@ -9,7 +9,9 @@ export function Sidenote(props: { note: ReactNode; children: ReactNode }) {
   return (
     <div className="interspan-sidenote">
       {props.children}
-      <aside className="interspan-sidenote-note">{props.note}</aside>
+      <div className="interspan-sidenote-note" role="note">
+        {props.note}
+      </div>
     </div>
   );
 }

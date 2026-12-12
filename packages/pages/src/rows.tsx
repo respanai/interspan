@@ -1,3 +1,5 @@
+import { Anchor } from "./link";
+
 export type RowItem = {
   href: string;
   title: string;
@@ -13,11 +15,11 @@ export function Rows(props: { items: RowItem[] }) {
     <ul className="interspan-rows">
       {props.items.map((item) => (
         <li key={item.href}>
-          <a href={item.href}>
+          <Anchor href={item.href}>
             {item.lead ? <span className="interspan-rows-lead">{item.lead}</span> : null}
             <span className="interspan-rows-title">{item.title}</span>
             {item.trail ? <span className="interspan-rows-trail">{item.trail}</span> : null}
-          </a>
+          </Anchor>
         </li>
       ))}
     </ul>

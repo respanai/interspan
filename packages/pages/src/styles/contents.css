@@ -1,4 +1,5 @@
 /* Contents: the parts of this page, small and soft, no numbers. The one you are reading is ink. */
+@layer interspan.components {
 .interspan-contents ol {
   display: flex;
   flex-direction: column;
@@ -29,4 +30,15 @@
   .interspan-contents a:hover {
     color: var(--interspan-color-ink);
   }
+}
+/* Two columns: down the first, then down the second, a gutter apart. */
+@media (min-width: 640px) {
+  .interspan-contents ol[data-columns="2"] {
+    display: grid;
+    grid-template-rows: repeat(var(--interspan-contents-rows), auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--interspan-space-16) var(--interspan-layout-gutter);
+  }
+}
 }

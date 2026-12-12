@@ -7,6 +7,7 @@
   "registryDependencies": [
     "https://design.respan.ai/r/base.json"
   ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/list.css.",
   "files": [
     {
       "path": "packages/pages/src/list.tsx",
@@ -18,7 +19,7 @@
       "path": "packages/pages/src/styles/list.css",
       "type": "registry:file",
       "target": "components/interspan/styles/list.css",
-      "content": "/* List: a marker in the gutter, the text on the measure. */\n.interspan-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  max-inline-size: var(--interspan-size-measure);\n  list-style: none;\n  counter-reset: interspan-list;\n}\n.interspan-list li {\n  position: relative;\n  padding-inline-start: var(--interspan-space-24);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n/* A bullet is a small mark, so it sits closer than a number. */\n.interspan-list[data-variant=\"bullet\"] li {\n  padding-inline-start: var(--interspan-space-16);\n}\n.interspan-list[data-variant=\"bullet\"] li::before {\n  content: \"\";\n  position: absolute;\n  inset-inline-start: 0;\n  top: calc(0.5cap - var(--interspan-space-4) / 2);\n  width: var(--interspan-space-4);\n  height: var(--interspan-space-4);\n  background: var(--interspan-color-ink-faint);\n}\n.interspan-list[data-variant=\"number\"] li {\n  counter-increment: interspan-list;\n}\n/* The number is trimmed to its capitals like the line beside it, so both stand on one baseline. */\n.interspan-list[data-variant=\"number\"] li::before {\n  content: counter(interspan-list);\n  position: absolute;\n  top: 0;\n  inset-inline-start: 0;\n  text-box: trim-both cap alphabetic;\n  color: var(--interspan-color-ink-soft);\n  font-variant-numeric: tabular-nums;\n}\n"
+      "content": "/* List: a marker in the gutter, the text on the measure. */\n@layer interspan.components {\n.interspan-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  max-inline-size: var(--interspan-size-measure);\n  list-style: none;\n  counter-reset: interspan-list;\n}\n.interspan-list li {\n  position: relative;\n  padding-inline-start: var(--interspan-space-24);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n/* A bullet is a small mark, so it sits closer than a number. */\n.interspan-list[data-variant=\"bullet\"] li {\n  padding-inline-start: var(--interspan-space-16);\n}\n.interspan-list[data-variant=\"bullet\"] li::before {\n  content: \"\";\n  position: absolute;\n  inset-inline-start: 0;\n  top: calc(0.5cap - var(--interspan-space-4) / 2);\n  width: var(--interspan-space-4);\n  height: var(--interspan-space-4);\n  background: var(--interspan-color-ink-faint);\n}\n.interspan-list[data-variant=\"number\"] li {\n  counter-increment: interspan-list;\n}\n/* The number is trimmed to its capitals like the line beside it, so both stand on one baseline. */\n.interspan-list[data-variant=\"number\"] li::before {\n  content: counter(interspan-list);\n  position: absolute;\n  top: 0;\n  inset-inline-start: 0;\n  text-box: trim-both cap alphabetic;\n  color: var(--interspan-color-ink-soft);\n  font-variant-numeric: tabular-nums;\n}\n}\n"
     }
   ]
 }

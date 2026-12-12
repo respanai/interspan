@@ -1,0 +1,42 @@
+/* Breadcrumb: small and soft, a faint slash between. The page you are on is ink. */
+.interspan-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+  list-style: none;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-breadcrumb li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-breadcrumb li + li::before {
+  content: "/";
+  color: var(--interspan-color-ink-faint);
+}
+.interspan-breadcrumb a {
+  position: relative;
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
+/* A press area a finger high, centered on the words. */
+.interspan-breadcrumb a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-4) * -1);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+}
+.interspan-breadcrumb a[aria-current="page"] {
+  color: var(--interspan-color-ink);
+}
+@media (hover: hover) {
+  .interspan-breadcrumb a:hover {
+    color: var(--interspan-color-ink);
+  }
+}

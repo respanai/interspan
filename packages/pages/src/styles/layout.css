@@ -1,4 +1,5 @@
 /* Stack and Row: the only way space is put between things. */
+@layer interspan.components {
 .interspan-stack {
   display: flex;
   flex-direction: column;
@@ -94,9 +95,33 @@
 .interspan-section + .interspan-section {
   margin-top: var(--interspan-layout-section);
 }
+/* A named section: the name in the first column, the part across the other three, both from the same cap line. */
+.interspan-section[data-named] {
+  display: grid;
+  grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  gap: var(--interspan-space-24) var(--interspan-layout-gutter);
+  align-items: start;
+}
+.interspan-section-name {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  text-box: trim-both cap alphabetic;
+  text-wrap: balance;
+}
+.interspan-section-content {
+  grid-column: 2 / -1;
+  min-width: 0;
+}
+@media (max-width: 1099px) {
+  .interspan-section-name,
+  .interspan-section-content {
+    grid-column: 1 / -1;
+  }
+}
 
 /* Separator: a hairline. Use it only where the structure needs one. */
 .interspan-separator {
   border: 0;
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
 }

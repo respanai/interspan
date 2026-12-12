@@ -1,15 +1,18 @@
 import { Code, Table } from "interspan/pages";
 import { duration, ease, travel } from "interspan/pages/tokens";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 
-export const metadata = { title: "Motion" };
+const LEAD = "Motion only on action. Leaving is faster than arriving.";
+
+export const metadata = docMetadata("Motion", LEAD, "/pages/motion/");
 
 const token = (name: string) => <Code copy={`var(--interspan-${name})`}>{name}</Code>;
 const value = (v: string) => <Code copy>{v}</Code>;
 
 export default function Page() {
   return (
-    <Doc path="/pages/motion/" name="Motion" lead="Things move only when someone acts. Nothing grows. Leaving is faster than arriving.">
+    <Doc path="/pages/motion/" name="Motion" lead={LEAD}>
       <Section name="Arrive and leave">
         <Example name="dialog/basic" />
       </Section>

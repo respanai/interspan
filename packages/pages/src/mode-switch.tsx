@@ -28,16 +28,29 @@ export function chooseMode(name: ModeName) {
   root.dataset.switching = "";
   requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.switching));
   root.dataset.mode = name;
-  localStorage.setItem(MODE_KEY, name);
+  // Storage can be refused (private windows, blocked cookies): the mode still changes, it is only not remembered.
+  try {
+    localStorage.setItem(MODE_KEY, name);
+  } catch {}
 }
 
-/** Switches the whole site between light and dark. It names the mode a click turns on. */
+/**
+ * Switches the whole site between light and dark. It is one toggle named Dark: pressed, in ink, while the page is dark;
+ * soft while it is light. The word never changes, so it never reads as the mode a click would turn on.
+ */
 export function ModeSwitch() {
   const mode = useMode();
-  const next: ModeName = mode === "dark" ? "light" : "dark";
   return (
-    <button type="button" className="interspan-link interspan-mode-switch" data-variant="subtle" data-ready={mode ? "" : undefined} onClick={() => chooseMode(next)}>
-      {next === "dark" ? "Dark" : "Light"}
+    <button
+      type="button"
+      className="interspan-link interspan-mode-switch"
+      data-variant="subtle"
+      data-ready={mode ? "" : undefined}
+      aria-pressed={mode ? mode === "dark" : undefined}
+      aria-label="Dark mode"
+      onClick={() => chooseMode(mode === "dark" ? "light" : "dark")}
+    >
+      Dark
     </button>
   );
 }
@@ -52,7 +65,9 @@ export function useMono(): MonoName | undefined {
 /** Sets the whole site in one mono typeface and remembers the choice. Load fonts-roboto-mono.css before offering Roboto Mono. */
 export function chooseMono(name: MonoName) {
   document.documentElement.dataset.mono = name;
-  localStorage.setItem(MONO_KEY, name);
+  try {
+    localStorage.setItem(MONO_KEY, name);
+  } catch {}
 }
 
 /** The two mono typefaces by name, the one in use in ink. Takes the size of the text around it. */

@@ -1,0 +1,34 @@
+import { Code, Table } from "interspan/pages";
+import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
+
+export const metadata = { title: "Select" };
+
+export default function Page() {
+  return (
+    <Doc path="/pages/select/" name="Select" lead="A label, one choice from a list and a place for one error.">
+      <Section name="Select">
+        <Example name="select/basic" />
+      </Section>
+      <Section name="Error">
+        <Example name="select/error" />
+      </Section>
+      <Section name="Props">
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],
+            [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
+            [<Code key="2" copy>options</Code>, "value, label", "Required"],
+            [<Code key="3" copy>value, onChange</Code>, "The choice, owned by the page.", "None"],
+            [<Code key="4" copy>defaultValue</Code>, "The first choice, kept by the select.", "None"],
+            [<Code key="5" copy>placeholder</Code>, "Shown faint until something is chosen.", "None"],
+            [<Code key="6" copy>required</Code>, "true, false", "false"],
+            [<Code key="7" copy>error</Code>, "What is wrong.", "None"],
+          ]}
+        />
+      </Section>
+      <Source name="select" />
+    </Doc>
+  );
+}

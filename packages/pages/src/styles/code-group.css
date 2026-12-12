@@ -1,0 +1,45 @@
+/* CodeGroup: a CodeBlock whose first line holds the names. The open one is ink and stands on the hairline in ink. */
+.interspan-code-group-list {
+  grid-area: title;
+  display: flex;
+  min-width: 0;
+  padding-inline-start: var(--interspan-space-8);
+}
+.interspan-code-group-list [role="tab"] {
+  position: relative;
+  flex: none;
+  padding: var(--interspan-space-16) var(--interspan-space-8);
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-code-group-list [role="tab"][aria-selected="true"] {
+  color: var(--interspan-color-ink);
+}
+.interspan-code-group-list [role="tab"][aria-selected="true"]::after,
+.interspan-code-group-list [role="tab"]:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--interspan-space-8);
+  bottom: calc(var(--interspan-size-line) * -1);
+  height: var(--interspan-size-line);
+  background: var(--interspan-color-ink);
+}
+/* From the keyboard the rule takes the ring's weight, like Tabs. */
+.interspan-code-group-list [role="tab"]:focus-visible {
+  outline: none;
+  color: var(--interspan-color-ink);
+}
+.interspan-code-group-list [role="tab"]:focus-visible::after {
+  height: var(--interspan-size-outline);
+  background: var(--interspan-color-focus);
+}
+@media (hover: hover) {
+  .interspan-code-group-list [role="tab"]:hover {
+    color: var(--interspan-color-ink);
+  }
+}

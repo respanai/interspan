@@ -1,0 +1,54 @@
+/* Steps: a heading per step on the text's left edge, its number in the gutter on the same baseline, then what to do. */
+.interspan-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-40);
+  list-style: none;
+}
+.interspan-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+.interspan-steps h3 {
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+  text-box: trim-both cap alphabetic;
+  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+}
+/* The number stands where a list's number stands: at the start of a gutter as wide as a list's. */
+.interspan-steps-number {
+  position: absolute;
+  inset-inline-start: calc(var(--interspan-space-24) * -1);
+  color: var(--interspan-color-ink-soft);
+  font-weight: var(--interspan-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-steps h3 a {
+  color: inherit;
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-steps h3 a:hover {
+    text-decoration-color: var(--interspan-color-ink-faint);
+  }
+}
+.interspan-steps-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  min-width: 0;
+}
+/* A phone has no gutter to spare: the step moves in by one, like a list. */
+@media (max-width: 639px) {
+  .interspan-steps li {
+    padding-inline-start: var(--interspan-space-24);
+  }
+  .interspan-steps-number {
+    inset-inline-start: 0;
+  }
+}

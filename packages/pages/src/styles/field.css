@@ -1,6 +1,7 @@
 /* Field: a label, an input on a hairline, and one line for an error. No box.
    The input is a control: as high as a large button, so a finger can press it. Its text is body size, and one step larger
    on a phone so iOS does not zoom. */
+@layer interspan.components {
 .interspan-field {
   display: flex;
   flex-direction: column;
@@ -17,8 +18,6 @@
   width: 100%;
   box-sizing: border-box;
   min-height: var(--interspan-control-large-height);
-  padding-block: calc((var(--interspan-control-large-height) - 1lh - var(--interspan-size-line)) / 2)
-    calc((var(--interspan-control-large-height) - 1lh - var(--interspan-size-line)) / 2);
   border: 0;
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
   border-radius: var(--interspan-radius);
@@ -30,23 +29,32 @@
   resize: none;
   transition: border-color var(--interspan-duration-fast);
 }
-/* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it. */
+/* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it.
+   The browser centers its one line, so it needs no padding. */
 .interspan-field input {
   height: var(--interspan-control-large-height);
+  padding-block: 0;
 }
-/* Only many lines grow, with the text. */
+/* Only many lines grow, with the text. The first line sits where a one-line field's would. */
 .interspan-field textarea {
   field-sizing: content;
+  padding-block: calc((var(--interspan-control-large-height) - 1lh - var(--interspan-size-line)) / 2);
 }
 .interspan-field :is(input, textarea)::placeholder {
   color: var(--interspan-color-ink-faint);
 }
-/* Writing in it: the rule turns ink. From the keyboard: the focus color. Only the color changes, never the weight. */
+/* Writing in it: the rule turns ink. Reached from the keyboard, the rule also takes the focus ring's weight, drawn under
+   the hairline, so it reads as focus without a box and nothing above it moves. A text field matches :focus-visible on
+   a click as well, so Field marks keyboard focus itself (data-keyboard-focus). */
 .interspan-field :is(input, textarea):focus {
   border-bottom-color: var(--interspan-color-ink);
 }
-.interspan-field :is(input, textarea):focus-visible {
+.interspan-field[data-keyboard-focus] :is(input, textarea):focus {
   border-bottom-color: var(--interspan-color-focus);
+  box-shadow: 0 calc(var(--interspan-size-outline) - var(--interspan-size-line)) 0 var(--interspan-color-focus);
+}
+.interspan-field[data-invalid][data-keyboard-focus] :is(input, textarea):focus {
+  box-shadow: 0 calc(var(--interspan-size-outline) - var(--interspan-size-line)) 0 var(--interspan-color-error);
 }
 .interspan-field[data-invalid] :is(input, textarea) {
   border-bottom-color: var(--interspan-color-error);
@@ -62,4 +70,5 @@
   .interspan-field :is(input, textarea) {
     font-size: var(--interspan-size-input-phone);
   }
+}
 }

@@ -33,11 +33,11 @@ export function Rules(props: { part: string; rules: Rule[] }) {
               <div className="rule-pair">
                 <figure>
                   <div className="rule-stage">{r.yes}</div>
-                  <figcaption>Yes</figcaption>
+                  <figcaption>Do</figcaption>
                 </figure>
                 <figure>
                   <div className="rule-stage">{r.no}</div>
-                  <figcaption>No</figcaption>
+                  <figcaption>Don’t</figcaption>
                 </figure>
               </div>
             ) : null}

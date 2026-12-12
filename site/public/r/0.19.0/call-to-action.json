@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-call-to-action",
+  "type": "registry:component",
+  "title": "Interspan call-to-action",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.19.0/base.json",
+    "https://design.respan.ai/r/0.19.0/button.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/call-to-action.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/call-to-action.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/call-to-action.tsx",
+      "content": "import { Button } from \"./button\";\n\n/** The close of a page or a post: one line and the one action it leads to, between two hairlines. */\nexport function CallToAction(props: { text: string; action: string; href: string }) {\n  return (\n    <aside className=\"interspan-call-to-action\">\n      <p>{props.text}</p>\n      <Button size=\"large\" variant=\"primary\" href={props.href}>\n        {props.action}\n      </Button>\n    </aside>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/call-to-action.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/call-to-action.css",
+      "content": "/* CallToAction: a line and a button between two hairlines. The line takes what room there is; the button keeps its own. */\n.interspan-call-to-action {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--interspan-space-16) var(--interspan-space-24);\n  padding-block: var(--interspan-space-24);\n  border-block: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-call-to-action p {\n  flex: 1 1 0;\n  min-width: min(100%, calc(var(--interspan-size-measure) / 2));\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n/* In Prose it ends the text, a heading's distance after it. */\n.interspan-prose > .interspan-call-to-action {\n  margin-top: var(--interspan-space-40);\n}\n"
+    }
+  ]
+}
