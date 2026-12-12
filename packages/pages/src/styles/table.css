@@ -18,6 +18,13 @@
   font-variant-numeric: tabular-nums;
   text-wrap: pretty;
 }
+/* A caption sits above, in the column names' voice, one step from them. */
+.interspan-table caption {
+  padding-bottom: var(--interspan-space-16);
+  caption-side: top;
+  text-align: start;
+  color: var(--interspan-color-ink-soft);
+}
 .interspan-table :is(th, td) {
   padding-block: var(--interspan-space-16);
   padding-inline: var(--interspan-space-24) 0;
@@ -69,6 +76,10 @@
   .interspan-table th[data-narrow]:first-child {
     width: var(--interspan-space-40);
   }
+  /* A column set by rule wraps what it holds: words break onto the next line, never past the edge. */
+  .interspan-table :is(th, td):is([data-narrow], [data-nowrap]) {
+    white-space: normal;
+  }
   /* When every other column is narrow, the first takes what is left. */
   .interspan-table:not(:has(th:not(:first-child, [data-narrow], [data-align="end"]))) th:first-child {
     width: auto;
@@ -79,6 +90,21 @@
     margin-inline: calc(var(--interspan-layout-margin) * -1);
     padding-inline: var(--interspan-layout-margin);
   }
+  /* A table wider than the window fades out at the edge it continues past, so it reads as more to swipe to.
+     The fade follows the scroll; a table that fits has no scroll to follow, and no fade. */
+  @supports (animation-timeline: scroll()) {
+    .interspan-table-wrap {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--interspan-table-fade-start),
+        black calc(100% - var(--interspan-table-fade-end)),
+        transparent
+      );
+      animation: interspan-table-fade both;
+      animation-timeline: scroll(self inline);
+    }
+  }
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-layout-gutter);
   }
@@ -86,4 +112,30 @@
 /* Numbers in a column take equal widths, so their digits line up. */
 .interspan-table :is(th, td)[data-align="end"] {
   font-variant-numeric: tabular-nums;
+}
+@keyframes interspan-table-fade {
+  0% {
+    --interspan-table-fade-start: 0;
+    --interspan-table-fade-end: var(--interspan-space-40);
+  }
+  10% {
+    --interspan-table-fade-start: var(--interspan-space-40);
+  }
+  90% {
+    --interspan-table-fade-end: var(--interspan-space-40);
+  }
+  100% {
+    --interspan-table-fade-start: var(--interspan-space-40);
+    --interspan-table-fade-end: 0;
+  }
+}
+@property --interspan-table-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --interspan-table-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
 }
