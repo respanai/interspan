@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CodeBlock, Page, Stack, Text, type ColorName, type NavGroup, type Space } from "@respan/paper";
+import { CodeBlock, Page, Stack, Text, type NavGroup, type Space } from "@respan/paper";
 
 const page = (name: string) => ({ name, href: `/paper/${name.toLowerCase()}/` });
 
@@ -80,10 +80,8 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
   );
 }
 
-/** A color token, drawn. */
-export function Swatch(props: { name: ColorName }) {
-  return <div className="swatch" style={{ background: `var(--paper-color-${props.name})` }} />;
-}
+/** A color token, drawn. A click copies its variable, like the token beside it. */
+export { Swatch } from "./swatch";
 
 /** A space token, drawn at its own length. */
 export function Ruler(props: { px: Space }) {

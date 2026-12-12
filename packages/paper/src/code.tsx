@@ -1,7 +1,11 @@
-import { CopyButton } from "./copy-button";
+import { CopyButton, CopyCode } from "./copy-button";
 
-/** A name from code inside a sentence. */
-export function Code(props: { children: string }) {
+/**
+ * A name from code inside a sentence.
+ * With `copy` a click copies it: `copy` alone copies what is shown, a string copies that string instead.
+ */
+export function Code(props: { children: string; copy?: true | string }) {
+  if (props.copy) return <CopyCode text={props.copy === true ? props.children : props.copy}>{props.children}</CopyCode>;
   return <code className="paper-code">{props.children}</code>;
 }
 

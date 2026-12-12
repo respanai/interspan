@@ -78,11 +78,11 @@ export default function Page() {
         <Table
           columns={[{ name: "" }, { name: "Small", align: "end" }, { name: "Large", align: "end" }]}
           rows={[
-            ["Height", px(control.small.height), px(control.large.height)],
-            ["Side padding", px(control.small.padding), px(control.large.padding)],
-            ["Label", label("small"), label("large")],
-            ["Touch target", px(size.target.value), px(size.target.value)],
-            ["Corner", px(radius.value), px(radius.value)],
+            ["Height", <Code key="a" copy>{px(control.small.height)}</Code>, <Code key="b" copy>{px(control.large.height)}</Code>],
+            ["Side padding", <Code key="a" copy>{px(control.small.padding)}</Code>, <Code key="b" copy>{px(control.large.padding)}</Code>],
+            ["Label", <Code key="a" copy>{label("small")}</Code>, <Code key="b" copy>{label("large")}</Code>],
+            ["Touch target", <Code key="a" copy>{px(size.target.value)}</Code>, <Code key="b" copy>{px(size.target.value)}</Code>],
+            ["Corner", <Code key="a" copy>{px(radius.value)}</Code>, <Code key="b" copy>{px(radius.value)}</Code>],
           ]}
         />
       </Section>
@@ -132,11 +132,11 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">size</Code>, "small, large", "Required"],
-            [<Code key="2">variant</Code>, "primary, secondary, bracket", "Required"],
-            [<Code key="3">href</Code>, "A link. Without it the button is a button.", ""],
-            [<Code key="4">fullWidth</Code>, "As wide as its container.", ""],
-            [<Code key="5">disabled</Code>, "Cannot be pressed.", ""],
+            [<Code key="1" copy>size</Code>, "small, large", "Required"],
+            [<Code key="2" copy>variant</Code>, "primary, secondary, bracket", "Required"],
+            [<Code key="3" copy>href</Code>, "A link. Without it the button is a button.", ""],
+            [<Code key="4" copy>fullWidth</Code>, "As wide as its container.", ""],
+            [<Code key="5" copy>disabled</Code>, "Cannot be pressed.", ""],
           ]}
         />
         <Text size="body">It takes no class name and no style.</Text>

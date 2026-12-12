@@ -26,9 +26,9 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">open</Code>, "The page owns this.", "Required"],
-            [<Code key="2">onClose</Code>, "Called when it asks to close.", "Required"],
-            [<Code key="3">title</Code>, "What the task is.", "Required"],
+            [<Code key="1" copy>open</Code>, "The page owns this.", "Required"],
+            [<Code key="2" copy>onClose</Code>, "Called when it asks to close.", "Required"],
+            [<Code key="3" copy>title</Code>, "What the task is.", "Required"],
           ]}
         />
       </Section>

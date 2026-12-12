@@ -3,6 +3,11 @@
 .paper-code-block{position:relative}
 .paper-code-block pre{overflow-x:auto;padding:var(--paper-space-16);background:var(--paper-color-wash);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);white-space:pre;tab-size:2}
 .paper-code-block code{font:inherit}
+/* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
+button.paper-code{position:relative;border:0;border-radius:var(--paper-radius);color:inherit;white-space:nowrap;cursor:copy;transition:background-color var(--paper-duration-fast),color var(--paper-duration-fast)}
+button.paper-code[data-copied]{background:var(--paper-color-ink);color:var(--paper-color-on-ink)}
+@media (hover:hover){button.paper-code:not([data-copied]):hover{background:var(--paper-color-wash-hover)}}
+
 /* Copy sits in the block's top corner and shows when the block is under a pointer or holds focus. A finger always sees it. */
 .paper-code-copy{position:absolute;top:0;right:0;height:var(--paper-size-target);padding-inline:var(--paper-space-16);border:0;background:var(--paper-color-wash);color:var(--paper-color-ink-soft);font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);cursor:pointer;opacity:0;transition:opacity var(--paper-duration-fast),color var(--paper-duration-fast)}
 .paper-code-copy:focus-visible{opacity:1;outline-offset:calc(var(--paper-size-outline)*-1)}

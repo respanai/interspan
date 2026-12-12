@@ -42,7 +42,7 @@ export default function Page() {
           </Theme>
         </Example>
         <Text size="body">
-          A whole page takes a theme with <Code>theme</Code> on Page. A part of a page takes one with Theme.
+          A whole page takes a theme with <Code copy>theme</Code> on Page. A part of a page takes one with Theme.
         </Text>
       </Section>
       <Section name="Which one">
@@ -57,7 +57,11 @@ export default function Page() {
       <Section name="Values">
         <Table
           columns={[{ name: "Token", nowrap: true }, { name: "Light", tone: "soft", nowrap: true }, { name: "Dark", tone: "soft", nowrap: true }]}
-          rows={names.map((n) => [<Code key={n}>{n}</Code>, color[n].value, colorDark[n].value])}
+          rows={names.map((n) => [
+            <Code key={n} copy={`var(--paper-color-${n})`}>{n}</Code>,
+            <Code key="l" copy>{color[n].value}</Code>,
+            <Code key="d" copy>{colorDark[n].value}</Code>,
+          ])}
         />
       </Section>
       <Source name="theme" />

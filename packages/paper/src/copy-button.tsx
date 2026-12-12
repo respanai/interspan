@@ -1,22 +1,39 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
-/** Copies text and says so for a moment. Part of CodeBlock. */
-export function CopyButton(props: { text: string }) {
+/** Copies text, then holds a "copied" state for a moment. */
+function useCopy(text: string) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const copy = () => {
+    void navigator.clipboard.writeText(text).then(() => {
+      clearTimeout(timer.current);
+      setCopied(true);
+      timer.current = setTimeout(() => setCopied(false), 1200);
+    });
+  };
+  return [copied, copy] as const;
+}
+
+/** The Copy button in a CodeBlock's corner. */
+export function CopyButton(props: { text: string }) {
+  const [copied, copy] = useCopy(props.text);
   return (
-    <button
-      className="paper-code-copy"
-      type="button"
-      data-copy={props.text}
-      onClick={() => {
-        void navigator.clipboard.writeText(props.text).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1600);
-        });
-      }}
-    >
+    <button className="paper-code-copy" type="button" data-copy={props.text} onClick={copy}>
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+    </button>
+  );
+}
+
+/** Code that copies itself on a click. It turns to ink for a moment and keeps its size. */
+export function CopyCode(props: { text: string; children: ReactNode }) {
+  const [copied, copy] = useCopy(props.text);
+  return (
+    <button className="paper-code" type="button" data-copy={props.text} data-copied={copied ? "" : undefined} onClick={copy} aria-label={`Copy ${props.text}`}>
+      {props.children}
+      <span className="paper-visually-hidden" aria-live="polite">
+        {copied ? "Copied" : ""}
+      </span>
     </button>
   );
 }

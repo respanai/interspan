@@ -32,8 +32,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">label</Code>, "What the tabs are views of, for a screen reader.", "Required"],
-            [<Code key="2">tabs</Code>, "A name and its content for each.", "Required"],
+            [<Code key="1" copy>label</Code>, "What the tabs are views of, for a screen reader.", "Required"],
+            [<Code key="2" copy>tabs</Code>, "A name and its content for each.", "Required"],
           ]}
         />
       </Section>

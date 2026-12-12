@@ -39,8 +39,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">columns</Code>, "A name for each column. align end for numbers, tone soft for a quiet column, narrow for a mark or one word, nowrap to keep it on one line.", "Required"],
-            [<Code key="2">rows</Code>, "One cell per column, in order.", "Required"],
+            [<Code key="1" copy>columns</Code>, "A name for each column. align end for numbers, tone soft for a quiet column, narrow for a mark or one word, nowrap to keep it on one line.", "Required"],
+            [<Code key="2" copy>rows</Code>, "One cell per column, in order.", "Required"],
           ]}
         />
       </Section>

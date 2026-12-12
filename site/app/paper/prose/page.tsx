@@ -37,7 +37,7 @@ export default function Page() {
           </Prose>
         </Example>
         <Text size="body">
-          Blocks sit 24 apart. A heading takes 40 above. Use Prose only for text you do not write as components. It takes <Code>h2</Code>, <Code>h3</Code>, paragraphs, lists, links, quotes, code, tables, pictures and rules.
+          Blocks sit 24 apart. A heading takes 40 above. Use Prose only for text you do not write as components. It takes <Code copy>h2</Code>, <Code copy>h3</Code>, paragraphs, lists, links, quotes, code, tables, pictures and rules.
         </Text>
       </Section>
       <Source name="prose" />

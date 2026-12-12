@@ -30,12 +30,12 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">label</Code>, "What to write. Always shown.", "Required"],
-            [<Code key="2">name</Code>, "The name the form sends.", "Required"],
-            [<Code key="3">type</Code>, "text, email, url, search", ""],
-            [<Code key="4">multiline</Code>, "Grows with what is written.", ""],
-            [<Code key="5">error</Code>, "What is wrong.", ""],
-            [<Code key="6">placeholder</Code>, "An example, never the label.", ""],
+            [<Code key="1" copy>label</Code>, "What to write. Always shown.", "Required"],
+            [<Code key="2" copy>name</Code>, "The name the form sends.", "Required"],
+            [<Code key="3" copy>type</Code>, "text, email, url, search", ""],
+            [<Code key="4" copy>multiline</Code>, "Grows with what is written.", ""],
+            [<Code key="5" copy>error</Code>, "What is wrong.", ""],
+            [<Code key="6" copy>placeholder</Code>, "An example, never the label.", ""],
           ]}
         />
       </Section>

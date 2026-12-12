@@ -29,7 +29,7 @@ export default function Page() {
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
-          rows={[[<Code key="1">items</Code>, "A name and its content for each.", "Required"]]}
+          rows={[[<Code key="1" copy>items</Code>, "A name and its content for each.", "Required"]]}
         />
       </Section>
       <Source name="accordion" />

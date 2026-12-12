@@ -26,7 +26,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Name", nowrap: true }, { name: "Sample" }, { name: "Size / line", align: "end" }]}
           rows={SIZES.map((s) => [
-            s,
+            <Code key="n" copy={`var(--paper-font-${s})`}>{s}</Code>,
             <Text key={s} as="span" size={s}>
               {SAMPLE[s]}
             </Text>,
@@ -34,20 +34,20 @@ export default function Page() {
           ])}
         />
         <Text size="body">
-          Code is set in <Code>code</Code>: Roboto Mono {font.code.desktop[0]} / {font.code.desktop[1]}.
+          Code is set in <Code copy>code</Code>: Roboto Mono {font.code.desktop[0]} / {font.code.desktop[1]}.
         </Text>
       </Section>
       <Section name="On a phone">
         <Text size="body">Under 640 wide the four largest sizes step down. Body and below stay as they are.</Text>
         <Table
           columns={[{ name: "Name" }, { name: "Desktop", align: "end" }, { name: "Phone", align: "end" }]}
-          rows={STEPPED.map((s) => [s, `${font[s].desktop[0]} / ${font[s].desktop[1]}`, `${font[s].phone[0]} / ${font[s].phone[1]}`])}
+          rows={STEPPED.map((s) => [<Code key="n" copy={`var(--paper-font-${s})`}>{s}</Code>, `${font[s].desktop[0]} / ${font[s].desktop[1]}`, `${font[s].phone[0]} / ${font[s].phone[1]}`])}
         />
       </Section>
       <Section name="Use">
         <Table
           columns={[{ name: "Name", nowrap: true }, { name: "For" }, { name: "Weight", align: "end" }, { name: "Spacing", align: "end" }]}
-          rows={ALL.map((s) => [s, font[s].use, String(font[s].weight), track(font[s].tracking)])}
+          rows={ALL.map((s) => [<Code key="n" copy={`var(--paper-font-${s})`}>{s}</Code>, font[s].use, String(font[s].weight), track(font[s].tracking)])}
         />
         <Text size="body">
           Weight 500 belongs to display, title, heading and anything pressed. Everything else is 400. Text boxes

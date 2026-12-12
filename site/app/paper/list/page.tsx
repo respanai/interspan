@@ -21,8 +21,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">variant</Code>, "bullet, number", "Required"],
-            [<Code key="2">items</Code>, "One entry per line.", "Required"],
+            [<Code key="1" copy>variant</Code>, "bullet, number", "Required"],
+            [<Code key="2" copy>items</Code>, "One entry per line.", "Required"],
           ]}
         />
       </Section>

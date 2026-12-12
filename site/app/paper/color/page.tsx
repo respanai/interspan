@@ -7,7 +7,13 @@ export const metadata = { title: "Color" };
 const SURFACE: ColorName[] = ["paper", "wash", "line", "ink", "ink-soft", "ink-faint", "on-ink", "ink-hover", "wash-hover"];
 const MEANING: ColorName[] = ["error", "warning", "success", "focus"];
 const rows = (names: ColorName[]) =>
-  names.map((n) => [<Swatch key={n} name={n} />, <Code key="c">{n}</Code>, color[n].value, toHex(color[n]), color[n].use]);
+  names.map((n) => [
+    <Swatch key={n} name={n} />,
+    <Code key="c" copy={`var(--paper-color-${n})`}>{n}</Code>,
+    <Code key="o" copy>{color[n].value}</Code>,
+    <Code key="h" copy>{toHex(color[n])}</Code>,
+    color[n].use,
+  ]);
 const columns = [{ name: "", narrow: true }, { name: "Token", nowrap: true }, { name: "OKLCH", nowrap: true }, { name: "Hex", tone: "soft" as const, narrow: true }, { name: "Use" }];
 
 export default function Page() {
@@ -18,7 +24,7 @@ export default function Page() {
       </Section>
       <Section name="In CSS">
         <Text size="body">
-          Each token is a variable: <Code>--paper-color-ink-soft</Code>. A component names the token, never the value.
+          Click any token or value to copy it. A token copies as its variable, <Code copy>var(--paper-color-ink-soft)</Code>. A component names the token, never the value.
         </Text>
       </Section>
       <Section name="Why OKLCH">

@@ -67,7 +67,7 @@ export default function Page() {
           </Stack>
         </Example>
         <Text size="body">
-          <Code>gap</Code> takes a step of the space scale and nothing else. Text is trimmed to its letters, so a gap of 16 is 16 from capital to baseline.
+          <Code copy>gap</Code> takes a step of the space scale and nothing else. Text is trimmed to its letters, so a gap of 16 is 16 from capital to baseline.
         </Text>
       </Section>
       <Section name="Separator">
@@ -80,10 +80,10 @@ export default function Page() {
         <Table
           columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values" }]}
           rows={[
-            [<Code key="1">Stack</Code>, "gap", "4, 8, 16, 24, 40, 64, 104, 168"],
-            [<Code key="2">Row</Code>, "gap, align, spread", "align: center, baseline, start"],
-            [<Code key="3">Cell</Code>, "span, start", "1 to 4"],
-            [<Code key="4">Section</Code>, "id", "Parts of a page, one section gap apart."],
+            [<Code key="1" copy>Stack</Code>, "gap", "4, 8, 16, 24, 40, 64, 104, 168"],
+            [<Code key="2" copy>Row</Code>, "gap, align, spread", "align: center, baseline, start"],
+            [<Code key="3" copy>Cell</Code>, "span, start", "1 to 4"],
+            [<Code key="4" copy>Section</Code>, "id", "Parts of a page, one section gap apart."],
           ]}
         />
       </Section>
