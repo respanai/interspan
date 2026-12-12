@@ -10,6 +10,7 @@ import calltoaction_basic from "./calltoaction/basic";
 import checkbox_basic from "./checkbox/basic";
 import checkbox_error from "./checkbox/error";
 import clauses_basic from "./clauses/basic";
+import clauses_numbered from "./clauses/numbered";
 import code_block from "./code/block";
 import code_inline from "./code/inline";
 import code_kbd from "./code/kbd";
@@ -74,6 +75,7 @@ export const examples = {
   "checkbox/basic": checkbox_basic,
   "checkbox/error": checkbox_error,
   "clauses/basic": clauses_basic,
+  "clauses/numbered": clauses_numbered,
   "code/block": code_block,
   "code/inline": code_inline,
   "code/kbd": code_kbd,
