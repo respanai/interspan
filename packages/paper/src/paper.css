@@ -63,11 +63,14 @@
 .paper-nav a::after{content:"";position:absolute;inset-inline:calc(var(--paper-space-8)*-1);inset-block:calc(var(--paper-space-8)*-1)}
 .paper-nav a[aria-current="page"]{color:var(--paper-ink)}
 @media (hover:hover){.paper-nav a:hover{color:var(--paper-ink)}}
+/* under the document the contents are a row of groups on the page's columns, each line a full touch target */
 @media (max-width:1099px){
+  .paper-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--paper-space-40) var(--paper-gutter)}
   .paper-nav ul{gap:calc(var(--paper-tap) - 1cap)}
   .paper-nav-name{margin-bottom:calc(var(--paper-tap) - 1cap)}
   .paper-nav a::after{inset-block:calc((1cap - var(--paper-tap))/2)}
 }
+@media (max-width:639px){.paper-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* link */
 .paper-link{color:var(--paper-ink);text-decoration:underline var(--paper-mute) var(--paper-rule);text-underline-offset:.2em;transition:text-decoration-color var(--paper-fast),color var(--paper-fast)}
@@ -106,21 +109,37 @@
 }
 @media (hover:none){.paper-button:active{opacity:var(--paper-pressed)}}
 
-/* table: rows on hairlines, numbers to the right */
-.paper-table-wrap{overflow-x:auto}
-.paper-table{width:100%;border-collapse:collapse;border-spacing:0;font:var(--paper-type-label);letter-spacing:var(--paper-tracking-label);font-variant-numeric:tabular-nums}
+/* table: rows on hairlines, numbers to the right.
+   With room, the columns are set by rule and not by what they hold, so tables line up with each other:
+   the first is 168, a number or fit column is 104, the rest share what is left.
+   Without room a table is as wide as its words, and on a phone it scrolls to the window's edge. */
+/* the wrap clips what it scrolls, so it keeps room above the trimmed column names for their ascenders */
+.paper-table-wrap{overflow-x:auto;container-type:inline-size;padding-top:var(--paper-space-4);margin-top:calc(var(--paper-space-4)*-1)}
+.paper-table{width:100%;border-collapse:collapse;border-spacing:0;font:var(--paper-type-label);letter-spacing:var(--paper-tracking-label);font-variant-numeric:tabular-nums;text-wrap:pretty}
 .paper-table :is(th,td){padding-block:var(--paper-space-16);padding-inline:var(--paper-space-24) 0;text-align:start;vertical-align:baseline;font-weight:var(--paper-regular);color:var(--paper-ink)}
 .paper-table :is(th,td):first-child{padding-inline-start:0}
-@media (min-width:640px){.paper-table :is(th,td):first-child{width:var(--paper-space-168)}}
 .paper-table :is(th,td)[data-fit]{width:0;white-space:nowrap}
-.paper-table thead th{padding-top:0;color:var(--paper-gray);vertical-align:bottom}
+/* column names are trimmed at the top like any text, so the gap above a table is measured from their capitals */
+.paper-table thead th{padding-top:0;color:var(--paper-gray);vertical-align:bottom;text-box:trim-start cap alphabetic}
 .paper-table tbody :is(th,td){border-top:var(--paper-rule) solid var(--paper-line)}
 .paper-table tbody tr:last-child :is(th,td){border-bottom:var(--paper-rule) solid var(--paper-line)}
 .paper-table [data-align="end"]{text-align:end;white-space:nowrap}
 .paper-table [data-tone="gray"]{color:var(--paper-gray)}
 .paper-table [data-nowrap]{white-space:nowrap}
+@container (min-width:560px){
+  .paper-table{table-layout:fixed}
+  .paper-table th:first-child{width:var(--paper-space-168)}
+  .paper-table th:is([data-fit],[data-align="end"]){width:var(--paper-space-104)}
+  .paper-table th[data-fit]:first-child{width:var(--paper-space-40)}
+  /* when every other column is narrow, the first takes what is left */
+  .paper-table:not(:has(th:not(:first-child,[data-fit],[data-align="end"]))) th:first-child{width:auto}
+}
+@media (max-width:639px){
+  .paper-table-wrap{margin-inline:calc(var(--paper-margin)*-1);padding-inline:var(--paper-margin)}
+  .paper-table :is(th,td):not(:first-child){padding-inline-start:var(--paper-gutter)}
+}
 
 /* code */
-.paper-code{padding:.1em .3em;background:var(--paper-wash);font:var(--paper-type-code);letter-spacing:var(--paper-tracking-code)}
+.paper-code{padding:.1em .3em;background:var(--paper-wash);font:var(--paper-type-code);line-height:1;letter-spacing:var(--paper-tracking-code)}
 .paper-codeblock{overflow-x:auto;padding:var(--paper-space-24);background:var(--paper-wash);font:var(--paper-type-code);letter-spacing:var(--paper-tracking-code);white-space:pre;tab-size:2}
 .paper-codeblock code{font:inherit}

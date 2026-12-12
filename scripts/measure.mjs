@@ -38,7 +38,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
         mainLeft: r(main).left, mainRight: r(main).right, bar: r(document.querySelector(".paper-bar")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
         leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
-        h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
+        h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.paper-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
         sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
         markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
         buttons: [...document.querySelectorAll(".paper-button:not([data-fill])")].map((el) => ({

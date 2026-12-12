@@ -6,7 +6,7 @@ export type Column = {
   align?: "start" | "end";
   tone?: "ink" | "gray";
   nowrap?: boolean;
-  /** Only as wide as what it holds. */
+  /** Narrow: a mark or one word. */
   fit?: boolean;
 };
 

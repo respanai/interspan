@@ -1,4 +1,4 @@
-import { Button, Code, Table, Text } from "@respan/paper";
+import { Button, Code, Stack, Table, Text } from "@respan/paper";
 import { control, size, type } from "@respan/paper/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
 
@@ -86,48 +86,50 @@ export default function Page() {
         />
       </Section>
       <Section name="Rules">
-        <Pair
-          good={
-            <>
-              <Button size="small" kind="soft">
+        <Stack gap={40}>
+          <Pair
+            good={
+              <>
+                <Button size="small" kind="soft">
+                  Join waitlist
+                </Button>
+                <Button size="small" kind="primary">
+                  Book a demo
+                </Button>
+              </>
+            }
+            goodNote="One filled button in view."
+            bad={
+              <>
+                <Button size="small" kind="primary">
+                  Join waitlist
+                </Button>
+                <Button size="small" kind="primary">
+                  Book a demo
+                </Button>
+              </>
+            }
+            badNote="Two filled buttons compete."
+          />
+          <Pair
+            good={
+              <Button size="small" kind="primary">
                 Join waitlist
               </Button>
+            }
+            goodNote="A verb and its object."
+            bad={
               <Button size="small" kind="primary">
-                Book a demo
+                Click here to join the waitlist now
               </Button>
-            </>
-          }
-          goodNote="One filled button in view."
-          bad={
-            <>
-              <Button size="small" kind="primary">
-                Join waitlist
-              </Button>
-              <Button size="small" kind="primary">
-                Book a demo
-              </Button>
-            </>
-          }
-          badNote="Two filled buttons compete."
-        />
-        <Pair
-          good={
-            <Button size="small" kind="primary">
-              Join waitlist
-            </Button>
-          }
-          goodNote="A verb and its object."
-          bad={
-            <Button size="small" kind="primary">
-              Click here to join the waitlist now
-            </Button>
-          }
-          badNote="A sentence is not a label."
-        />
+            }
+            badNote="A sentence is not a label."
+          />
+        </Stack>
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "" , tone: "gray"}]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray", fit: true }]}
           rows={[
             [<Code key="1">size</Code>, "small, large", "Required"],
             [<Code key="2">kind</Code>, "primary, soft, key", "Required"],

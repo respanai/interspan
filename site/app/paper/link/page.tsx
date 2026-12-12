@@ -10,7 +10,8 @@ export default function Page() {
         <Example
           stack
           code={`<Text size="body">
-  Span-03 answers from live video. <Link href="/span-03" kind="inline">Read the launch post</Link>.
+  Span-03 answers from live video.{" "}
+  <Link href="/span-03" kind="inline">Read the launch post</Link>.
 </Text>
 <Link href="/span-03" kind="alone">Read the launch post</Link>
 <Link href="/careers" kind="quiet">Careers</Link>
@@ -45,7 +46,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray" }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray", fit: true }]}
           rows={[
             [<Code key="1">href</Code>, "Where it goes.", "Required"],
             [<Code key="2">kind</Code>, "inline, alone, quiet", "Required"],
