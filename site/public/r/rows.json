@@ -5,14 +5,15 @@
   "title": "Interspan rows",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json"
+    "https://design.respan.ai/r/base.json",
+    "https://design.respan.ai/r/link.json"
   ],
   "files": [
     {
       "path": "packages/pages/src/rows.tsx",
       "type": "registry:file",
       "target": "components/interspan/rows.tsx",
-      "content": "export type RowItem = {\n  href: string;\n  title: string;\n  /** What comes first on the line: a date, a number. */\n  lead?: string;\n  /** What ends the line: a category, a place. */\n  trail?: string;\n};\n\n/** A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link. */\nexport function Rows(props: { items: RowItem[] }) {\n  return (\n    <ul className=\"interspan-rows\">\n      {props.items.map((item) => (\n        <li key={item.href}>\n          <a href={item.href}>\n            {item.lead ? <span className=\"interspan-rows-lead\">{item.lead}</span> : null}\n            <span className=\"interspan-rows-title\">{item.title}</span>\n            {item.trail ? <span className=\"interspan-rows-trail\">{item.trail}</span> : null}\n          </a>\n        </li>\n      ))}\n    </ul>\n  );\n}\n"
+      "content": "import { Anchor } from \"./link\";\n\nexport type RowItem = {\n  href: string;\n  title: string;\n  /** What comes first on the line: a date, a number. */\n  lead?: string;\n  /** What ends the line: a category, a place. */\n  trail?: string;\n};\n\n/** A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link. */\nexport function Rows(props: { items: RowItem[] }) {\n  return (\n    <ul className=\"interspan-rows\">\n      {props.items.map((item) => (\n        <li key={item.href}>\n          <Anchor href={item.href}>\n            {item.lead ? <span className=\"interspan-rows-lead\">{item.lead}</span> : null}\n            <span className=\"interspan-rows-title\">{item.title}</span>\n            {item.trail ? <span className=\"interspan-rows-trail\">{item.trail}</span> : null}\n          </Anchor>\n        </li>\n      ))}\n    </ul>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/rows.css",

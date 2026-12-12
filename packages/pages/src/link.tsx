@@ -1,6 +1,29 @@
-import type { ReactNode } from "react";
+"use client";
+import { createContext, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from "react";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
+
+/** What every component hands its link: an href and the attributes of an <a>. */
+export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+
+const LinkComponent = createContext<ComponentType<AnchorProps> | null>(null);
+
+/**
+ * The link every component renders, for a router's own: Next.js Link, for one.
+ * Without it every link is a plain <a>. Links that leave the site, and links to a place on the same page, always are.
+ */
+export function LinkProvider(props: { component: ComponentType<AnchorProps>; children: ReactNode }) {
+  return <LinkComponent.Provider value={props.component}>{props.children}</LinkComponent.Provider>;
+}
+
+const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || /^(mailto|tel):/.test(href);
+
+/** An <a>, or the provider's link for a page on this site. Every component that renders an href renders it through this. */
+export function Anchor(props: AnchorProps) {
+  const Provided = useContext(LinkComponent);
+  if (!Provided || isExternal(props.href) || props.href.startsWith("#")) return <a {...props} />;
+  return <Provided {...props} />;
+}
 
 /**
  * inline: inside a sentence, on a hairline underline.
@@ -11,9 +34,9 @@ export type LinkVariant = "inline" | "standalone" | "subtle";
 export function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {
   const external = /^https?:\/\//.test(props.href);
   return (
-    <a className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
+    <Anchor className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
       {props.children}
       {external && props.variant !== "inline" ? " ↗" : null}
-    </a>
+    </Anchor>
   );
 }

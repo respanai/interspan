@@ -5,6 +5,7 @@ import "interspan/pages/fonts-roboto-mono.css";
 import "interspan/pages/tokens.css";
 import "interspan/pages/interspan.css";
 import { modeScript } from "interspan/pages";
+import { RouterLinks } from "@/components/router-links";
 import "./site.css";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <link rel="preload" href="/fonts/respan-mono/respan-mono-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
-        {children}
+        <RouterLinks>{children}</RouterLinks>
       </body>
     </html>
   );

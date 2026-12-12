@@ -18,6 +18,7 @@ import figures_basic from "./figures/basic";
 import layout_grid from "./layout/grid";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
+import link_provider from "./link/provider";
 import link_variants from "./link/variants";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
@@ -57,6 +58,7 @@ export const examples = {
   "layout/grid": layout_grid,
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
+  "link/provider": link_provider,
   "link/variants": link_variants,
   "list/bullet": list_bullet,
   "list/number": list_number,
