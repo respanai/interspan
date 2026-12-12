@@ -19,7 +19,11 @@ export function Dialog(props: {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (props.open && !el.open) el.showModal();
+    if (props.open && !el.open) {
+      el.showModal();
+      // Focus starts on the first thing to fill in or press in the body, not on the cross.
+      el.querySelector<HTMLElement>(".interspan-dialog-head ~ * :is(input, textarea, select, button, a[href]), .interspan-dialog-head ~ :is(input, textarea, select, button, a[href])")?.focus();
+    }
     if (!props.open && el.open) el.close();
   }, [props.open]);
   return (

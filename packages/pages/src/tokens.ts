@@ -2,12 +2,12 @@
 // scripts/build-tokens.ts turns this file into tokens.css and interspan.tokens.json, the components take their
 // types from it, and the docs read their tables from it. Change a value here and all of them follow.
 //
-// Names say what a thing is for, never what it looks like, except the two the system is named after:
+// Names say what a thing is for, never what it looks like, except the two at the root of every color:
 // paper is the page and ink is what is written on it.
 
 // Colors are written in OKLCH: lightness, chroma, hue. Equal lightness looks equally light to the eye, which hex
-// and HSL cannot promise. So the grays share one hue and step in lightness only, and the four meaning colors share
-// one lightness, so none of them shouts over the others.
+// and HSL cannot promise. So the grays share one hue and step in lightness only, and the meaning colors share one
+// lightness where they can, so none of them shouts over the others.
 type Color = { l: number; c: number; h: number; alpha?: number; use: string; value: string };
 const round = (n: number) => Math.round(n * 1000) / 1000;
 const oklch = (l: number, c: number, h: number, use = "", alpha?: number): Color => ({
@@ -36,8 +36,9 @@ export const color = {
   "wash-hover": oklch(0.961 - HOVER, TINT, HUE, "Secondary button under a pointer"),
   "ink-press": oklch(0.226 + HOVER, TINT, HUE, "Primary button held down"),
   "wash-press": oklch(0.961 - HOVER * 2, TINT, HUE, "Secondary button held down"),
-  focus: oklch(0.226, 0.004, HUE, "Keyboard focus: you are here, in ink"),
+  focus: oklch(0.226, 0.004, HUE, "Keyboard focus"),
   select: oklch(0.89, TINT, HUE, "Selected text, and a focused link or row"),
+  shade: oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both themes"),
   error: oklch(0.53, 0.17, MEANING.error, "Failed"),
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
   warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
@@ -59,6 +60,7 @@ export const colorDark: Record<keyof typeof color, Color> = {
   "wash-press": oklch(0.21 + HOVER * 2, TINT, HUE),
   focus: oklch(0.98, 0.002, HUE),
   select: oklch(0.34, TINT, HUE),
+  shade: oklch(0, 0, HUE),
   error: oklch(0.72, 0.15, MEANING.error),
   warning: oklch(0.72, 0.15, MEANING.warning),
   success: oklch(0.72, 0.15, MEANING.success),

@@ -12,7 +12,7 @@
       "path": "packages/pages/src/link.tsx",
       "type": "registry:file",
       "target": "components/interspan/link.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\nexport type LinkVariant = \"inline\" | \"standalone\" | \"subtle\";\n\n/**\n * inline: inside a sentence, on a hairline underline.\n * standalone: on its own line, the action of a section.\n * subtle: on its own line, soft, for navigation.\n * A link that leaves the site says so with an arrow.\n */\nexport function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <a className=\"interspan-link\" data-variant={props.variant} href={props.href} rel={external ? \"noreferrer\" : undefined}>\n      {props.children}\n      {external && props.variant !== \"inline\" ? \" ↗\" : null}\n    </a>\n  );\n}\n"
+      "content": "import type { ReactNode } from \"react\";\n\nexport type LinkVariant = \"inline\" | \"standalone\" | \"subtle\";\n\n/**\n * inline: inside a sentence, on a hairline underline.\n * standalone: on its own line, the action of a section.\n * subtle: on its own line, soft, for navigation.\n * A link that leaves the site says so with an arrow.\n */\nexport function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <a className=\"interspan-link\" data-variant={props.variant} href={props.href} rel={external ? \"noreferrer\" : undefined} target={external ? \"_blank\" : undefined}>\n      {props.children}\n      {external && props.variant !== \"inline\" ? \" ↗\" : null}\n    </a>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/link.css",

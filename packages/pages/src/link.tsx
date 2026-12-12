@@ -11,7 +11,7 @@ export type LinkVariant = "inline" | "standalone" | "subtle";
 export function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {
   const external = /^https?:\/\//.test(props.href);
   return (
-    <a className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined}>
+    <a className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
       {props.children}
       {external && props.variant !== "inline" ? " ↗" : null}
     </a>

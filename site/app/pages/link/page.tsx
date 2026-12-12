@@ -1,4 +1,4 @@
-import { Code, Link, Table, Text } from "interspan/pages";
+import { Code, Link, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
@@ -6,7 +6,11 @@ export const metadata = { title: "Link" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/link/" name="Link" lead="Three variants: inline in a sentence, standalone as an action, subtle for getting around.">
+    <Doc
+      path="/pages/link/"
+      name="Link"
+      lead="Three variants: inline in a sentence, standalone as an action, subtle for getting around."
+    >
       <Section name="Variants">
         <Example name="link/variants" />
         <Table
@@ -17,14 +21,25 @@ export default function Page() {
             ["subtle", "Navigation: bars, footers, lists.", "Soft ink turns to ink."],
           ]}
         />
-        <Text size="body">A link that leaves the site carries an arrow. A link on its own line gives a finger a 44px target.</Text>
       </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1" copy>href</Code>, "Where it goes.", "Required"],
-            [<Code key="2" copy>variant</Code>, "inline, standalone, subtle", "Required"],
+            [
+              <Code key="1" copy>
+                href
+              </Code>,
+              "Where it goes.",
+              "Required",
+            ],
+            [
+              <Code key="2" copy>
+                variant
+              </Code>,
+              "inline, standalone, subtle",
+              "Required",
+            ],
           ]}
         />
       </Section>

@@ -13,6 +13,7 @@
   --interspan-color-wash-press: oklch(0.881 0.004 90);
   --interspan-color-focus: oklch(0.226 0.004 90);
   --interspan-color-select: oklch(0.89 0.004 90);
+  --interspan-color-shade: oklch(0.1 0 90);
   --interspan-color-error: oklch(0.53 0.17 28);
   --interspan-color-warning: oklch(0.64 0.14 55);
   --interspan-color-success: oklch(0.53 0.15 147);
@@ -90,6 +91,7 @@
   --interspan-color-wash-press: oklch(0.29 0.004 90);
   --interspan-color-focus: oklch(0.98 0.002 90);
   --interspan-color-select: oklch(0.34 0.004 90);
+  --interspan-color-shade: oklch(0 0 90);
   --interspan-color-error: oklch(0.72 0.15 28);
   --interspan-color-warning: oklch(0.72 0.15 55);
   --interspan-color-success: oklch(0.72 0.15 147);
@@ -127,6 +129,7 @@
   --interspan-color-wash-press: oklch(0.881 0.004 90);
   --interspan-color-focus: oklch(0.226 0.004 90);
   --interspan-color-select: oklch(0.89 0.004 90);
+  --interspan-color-shade: oklch(0.1 0 90);
   --interspan-color-error: oklch(0.53 0.17 28);
   --interspan-color-warning: oklch(0.64 0.14 55);
   --interspan-color-success: oklch(0.53 0.15 147);

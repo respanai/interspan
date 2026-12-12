@@ -1,6 +1,6 @@
 /* Page: a document page. Header on top, contents in column 1, the document on columns 2 to 3. */
 .interspan-page {
-  min-height: 100vh;
+  min-height: 100dvh;
   padding-inline: var(--interspan-layout-margin);
 }
 .interspan-page-body {

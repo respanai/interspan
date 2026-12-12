@@ -16,6 +16,10 @@ body {
 .example .example-stage {
   outline: 0;
 }
+/* The code takes at least the stage's height, so switching to it never pulls the page up. */
+.example .interspan-code-block {
+  min-height: calc(var(--interspan-space-104) * 2);
+}
 .example-stage {
   display: flex;
   flex-wrap: wrap;
@@ -53,6 +57,7 @@ body {
 }
 /* a swatch and a ruler are as high as a capital letter and stand on the row's baseline */
 .swatch {
+  position: relative;
   display: block;
   width: var(--interspan-space-40);
   height: 1cap;
@@ -60,6 +65,12 @@ body {
   outline: var(--interspan-size-line) solid var(--interspan-color-line);
   cursor: pointer;
   transition: outline-color var(--interspan-duration-fast);
+}
+.swatch::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((100% - var(--interspan-space-24)) / 2);
 }
 .swatch[data-copied] {
   outline-color: var(--interspan-color-ink);
