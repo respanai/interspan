@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.23.1 (2026-12-12)
+
+- The Contents rail fills its cell, so it stays in view while the text scrolls.
+
 ## 0.23.0 (2026-12-12)
 
 - Prose and Clauses are set for long reading: new font token `reading` (15/24) on a new 600 measure, `measure-reading`. Clause headings follow the text's size. Pages set in Prose or Clauses get longer, looser lines.
