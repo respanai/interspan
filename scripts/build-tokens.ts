@@ -1,51 +1,85 @@
+// tokens.ts -> tokens.css (what the components use) and paper.tokens.json (W3C Design Tokens format, for other tools).
 import { writeFileSync } from "node:fs";
 import * as t from "../packages/paper/src/tokens.ts";
 
 const px = (n: number) => (n === 0 ? "0" : `${n}px`);
-const typeVars = (key: "desk" | "phone") =>
-  Object.entries(t.type)
-    .map(([name, s]) => {
-      const [sz, lh] = s[key];
-      return `  --paper-type-${name}: ${s.weight} ${px(sz)}/${px(lh)} var(--paper-${"mono" in s ? "mono" : "sans"});`;
-    })
-    .join("\n");
-const layoutVars = (l: { margin: number; gutter: number; section: number }) =>
-  `  --paper-margin: ${px(l.margin)};\n  --paper-gutter: ${px(l.gutter)};\n  --paper-section: ${px(l.section)};`;
+const lines = (rows: string[], indent = "  ") => rows.map((r) => indent + r).join("\n");
+
+const fonts = (key: "desktop" | "phone") =>
+  Object.entries(t.font).map(([name, f]) => {
+    const [fontSize, lineHeight] = f[key];
+    return `--paper-font-${name}: ${f.weight} ${px(fontSize)}/${px(lineHeight)} var(--paper-font-family-${"family" in f ? f.family : "sans"});`;
+  });
+const layout = (l: { margin: number; gutter: number; section: number }) => [
+  `--paper-layout-margin: ${px(l.margin)};`,
+  `--paper-layout-gutter: ${px(l.gutter)};`,
+  `--paper-layout-section: ${px(l.section)};`,
+];
 
 const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
-${Object.entries(t.color).map(([k, v]) => `  --paper-${k}: ${v.value};`).join("\n")}
+${lines(Object.entries(t.color).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
 
-  --paper-sans: ${t.font.sans};
-  --paper-mono: ${t.font.mono};
-  --paper-regular: ${t.weight.regular};
-  --paper-strong: ${t.weight.strong};
+${lines(t.space.map((n) => `--paper-space-${n}: ${px(n)};`))}
 
-${t.space.map((n) => `  --paper-space-${n}: ${px(n)};`).join("\n")}
+${lines(Object.entries(t.fontFamily).map(([k, v]) => `--paper-font-family-${k}: ${v};`))}
+${lines(Object.entries(t.fontWeight).map(([k, v]) => `--paper-font-weight-${k}: ${v};`))}
+${lines(fonts("desktop"))}
+${lines(Object.entries(t.font).map(([name, f]) => `--paper-tracking-${name}: ${f.tracking === 0 ? "0" : `${f.tracking}em`};`))}
 
-${typeVars("desk")}
-${Object.entries(t.type).map(([name, s]) => `  --paper-tracking-${name}: ${s.tracking}em;`).join("\n")}
+${lines(Object.entries(t.control).flatMap(([k, c]) => [`--paper-control-${k}-height: ${px(c.height)};`, `--paper-control-${k}-padding: ${px(c.padding)};`]))}
+${lines(Object.entries(t.size).map(([k, v]) => `--paper-size-${k}: ${px(v.value)};`))}
+  --paper-radius: ${px(t.radius.value)};
 
-${Object.entries(t.control).map(([k, c]) => `  --paper-control-${k}: ${px(c.height)};\n  --paper-control-${k}-pad: ${px(c.pad)};`).join("\n")}
-${Object.entries(t.size).map(([k, v]) => `  --paper-${k}: ${px(v.value)};`).join("\n")}
+${lines(Object.entries(t.duration).map(([k, v]) => `--paper-duration-${k}: ${v.value}ms;`))}
+${lines(Object.entries(t.opacity).map(([k, v]) => `--paper-opacity-${k}: ${v.value};`))}
 
-${Object.entries(t.opacity).map(([k, v]) => `  --paper-${k}: ${v.value};`).join("\n")}
-${Object.entries(t.motion).map(([k, v]) => `  --paper-${k}: ${v.value}ms;`).join("\n")}
-
-  --paper-columns: ${t.columns};
-${layoutVars(t.layout.desk)}
+  --paper-layout-columns: ${t.columns};
+${lines(layout(t.layout.desktop))}
 }
-@media (max-width: ${t.breakpoint.desk - 1}px) {
+@media (max-width: ${t.breakpoint.desktop - 1}px) {
   :root {
-${layoutVars(t.layout.tablet).replace(/^/gm, "  ")}
+${lines(layout(t.layout.tablet), "    ")}
   }
 }
 @media (max-width: ${t.breakpoint.phone - 1}px) {
   :root {
-${typeVars("phone").replace(/^/gm, "  ")}
-${layoutVars(t.layout.phone).replace(/^/gm, "  ")}
+${lines(fonts("phone"), "    ")}
+${lines(layout(t.layout.phone), "    ")}
   }
 }
 `;
 writeFileSync(new URL("../packages/paper/src/tokens.css", import.meta.url), css);
-console.log("tokens.css written");
+
+// The same values in the W3C Design Tokens format (2025.10), so Figma, Style Dictionary and others can read them.
+const dim = (n: number) => ({ value: n, unit: "px" });
+const group = <T,>(type: string, entries: [string, T][], value: (v: T) => unknown, description?: (v: T) => string) => ({
+  $type: type,
+  ...Object.fromEntries(entries.map(([k, v]) => [k, { $value: value(v), ...(description ? { $description: description(v) } : {}) }])),
+});
+const json = {
+  color: group("color", Object.entries(t.color), (v) => v.value, (v) => v.use),
+  space: group("dimension", t.space.map((n) => [String(n), n] as [string, number]), dim),
+  font: group(
+    "typography",
+    Object.entries(t.font),
+    (f) => ({
+      fontFamily: `{fontFamily.${"family" in f ? f.family : "sans"}}`,
+      fontWeight: f.weight,
+      fontSize: dim(f.desktop[0]),
+      lineHeight: f.desktop[1] / f.desktop[0],
+      letterSpacing: { value: f.tracking, unit: "em" },
+    }),
+    (f) => f.use,
+  ),
+  fontFamily: group("fontFamily", Object.entries(t.fontFamily), (v) => v.split(",").map((s) => s.trim().replace(/"/g, ""))),
+  fontWeight: group("fontWeight", Object.entries(t.fontWeight), (v) => v),
+  control: Object.fromEntries(Object.entries(t.control).map(([k, c]) => [k, { $type: "dimension", height: { $value: dim(c.height) }, padding: { $value: dim(c.padding) } }])),
+  size: group("dimension", Object.entries(t.size), (v) => dim(v.value), (v) => v.use),
+  radius: { $type: "dimension", $value: dim(t.radius.value), $description: t.radius.use },
+  duration: group("duration", Object.entries(t.duration), (v) => ({ value: v.value, unit: "ms" }), (v) => v.use),
+  opacity: group("number", Object.entries(t.opacity), (v) => v.value, (v) => v.use),
+  breakpoint: group("dimension", Object.entries(t.breakpoint), dim),
+};
+writeFileSync(new URL("../packages/paper/paper.tokens.json", import.meta.url), JSON.stringify(json, null, 2) + "\n");
+console.log("tokens.css and paper.tokens.json written");

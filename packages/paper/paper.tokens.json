@@ -1,0 +1,393 @@
+{
+  "color": {
+    "$type": "color",
+    "paper": {
+      "$value": "#fcfcfb",
+      "$description": "Page"
+    },
+    "wash": {
+      "$value": "#f3f2ef",
+      "$description": "Quiet fill: secondary button, code"
+    },
+    "line": {
+      "$value": "rgb(28 28 28 / 0.1)",
+      "$description": "Rules and borders"
+    },
+    "ink": {
+      "$value": "#1c1c1c",
+      "$description": "Text, primary button"
+    },
+    "ink-soft": {
+      "$value": "#74726c",
+      "$description": "Secondary text"
+    },
+    "ink-faint": {
+      "$value": "#b6b3ab",
+      "$description": "Placeholders, markers, inline underlines"
+    },
+    "on-ink": {
+      "$value": "#ffffff",
+      "$description": "Text on ink"
+    },
+    "ink-hover": {
+      "$value": "#404040",
+      "$description": "Primary button under a pointer"
+    },
+    "wash-hover": {
+      "$value": "#e2e1de",
+      "$description": "Secondary button under a pointer"
+    },
+    "focus": {
+      "$value": "#4c6ee6",
+      "$description": "Keyboard focus"
+    },
+    "error": {
+      "$value": "#b3261e",
+      "$description": "Failed"
+    },
+    "warning": {
+      "$value": "#c4620a",
+      "$description": "Warning"
+    },
+    "success": {
+      "$value": "#22863a",
+      "$description": "Good outcome"
+    }
+  },
+  "space": {
+    "4": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "64": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "104": {
+      "$value": {
+        "value": 104,
+        "unit": "px"
+      }
+    },
+    "168": {
+      "$value": {
+        "value": 168,
+        "unit": "px"
+      }
+    },
+    "$type": "dimension"
+  },
+  "font": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "lineHeight": 1.1666666666666667,
+        "letterSpacing": {
+          "value": -0.022,
+          "unit": "em"
+        }
+      },
+      "$description": "Page title"
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 26,
+          "unit": "px"
+        },
+        "lineHeight": 1.3076923076923077,
+        "letterSpacing": {
+          "value": -0.016,
+          "unit": "em"
+        }
+      },
+      "$description": "Statement"
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 19,
+          "unit": "px"
+        },
+        "lineHeight": 1.3157894736842106,
+        "letterSpacing": {
+          "value": -0.012,
+          "unit": "em"
+        }
+      },
+      "$description": "Section heading"
+    },
+    "lead": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 19,
+          "unit": "px"
+        },
+        "lineHeight": 1.4210526315789473,
+        "letterSpacing": {
+          "value": -0.01,
+          "unit": "em"
+        }
+      },
+      "$description": "Opening line"
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": -0.006,
+          "unit": "em"
+        }
+      },
+      "$description": "Text"
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": -0.006,
+          "unit": "em"
+        }
+      },
+      "$description": "Tables, buttons, notes"
+    },
+    "overline": {
+      "$value": {
+        "fontFamily": "{fontFamily.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "lineHeight": 1.4545454545454546,
+        "letterSpacing": {
+          "value": 0.1,
+          "unit": "em"
+        }
+      },
+      "$description": "Capital labels"
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{fontFamily.mono}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "lineHeight": 1.6666666666666667,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Code"
+    }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Inter Variable",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Roboto Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "strong": {
+      "$value": 500
+    }
+  },
+  "control": {
+    "small": {
+      "$type": "dimension",
+      "height": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "padding": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "large": {
+      "$type": "dimension",
+      "height": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "padding": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "target": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Least height a finger presses"
+    },
+    "line": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Every rule and border"
+    },
+    "outline": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Focus outline"
+    },
+    "header": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Header height"
+    },
+    "measure": {
+      "$value": {
+        "value": 440,
+        "unit": "px"
+      },
+      "$description": "Longest line of text"
+    },
+    "wordmark": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "Capital height of the wordmark"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0,
+      "unit": "px"
+    },
+    "$description": "Every corner"
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "Color"
+    },
+    "slow": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Movement"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "pressed": {
+      "$value": 0.64,
+      "$description": "A press on a touch screen"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "phone": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      }
+    },
+    "desktop": {
+      "$value": {
+        "value": 1100,
+        "unit": "px"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+/* Table: rows on hairlines, numbers to the right.
+   With room, the columns are set by rule and not by what they hold, so tables line up with each other:
+   the first is 168, a number or narrow column is 104, the rest share what is left.
+   Without room a table is as wide as its words, and on a phone it scrolls to the window's edge. */
+/* The wrap clips what it scrolls, so it keeps room above the trimmed column names for their ascenders. */
+.paper-table-wrap{overflow-x:auto;container-type:inline-size;padding-top:var(--paper-space-4);margin-top:calc(var(--paper-space-4)*-1)}
+.paper-table{width:100%;border-collapse:collapse;border-spacing:0;font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);font-variant-numeric:tabular-nums;text-wrap:pretty}
+.paper-table :is(th,td){padding-block:var(--paper-space-16);padding-inline:var(--paper-space-24) 0;text-align:start;vertical-align:baseline;font-weight:var(--paper-font-weight-regular);color:var(--paper-color-ink)}
+.paper-table :is(th,td):first-child{padding-inline-start:0}
+.paper-table :is(th,td)[data-narrow]{width:0;white-space:nowrap}
+/* Column names are trimmed at the top like any text, so the gap above a table is measured from their capitals. */
+.paper-table thead th{padding-top:0;color:var(--paper-color-ink-soft);vertical-align:bottom;text-box:trim-start cap alphabetic}
+.paper-table tbody :is(th,td){border-top:var(--paper-size-line) solid var(--paper-color-line)}
+.paper-table tbody tr:last-child :is(th,td){border-bottom:var(--paper-size-line) solid var(--paper-color-line)}
+.paper-table [data-align="end"]{text-align:end;white-space:nowrap}
+.paper-table [data-tone="soft"]{color:var(--paper-color-ink-soft)}
+.paper-table [data-nowrap]{white-space:nowrap}
+@container (min-width:560px){
+  .paper-table{table-layout:fixed}
+  .paper-table th:first-child{width:var(--paper-space-168)}
+  .paper-table th:is([data-narrow],[data-align="end"]){width:var(--paper-space-104)}
+  .paper-table th[data-narrow]:first-child{width:var(--paper-space-40)}
+  /* When every other column is narrow, the first takes what is left. */
+  .paper-table:not(:has(th:not(:first-child,[data-narrow],[data-align="end"]))) th:first-child{width:auto}
+}
+@media (max-width:639px){
+  .paper-table-wrap{margin-inline:calc(var(--paper-layout-margin)*-1);padding-inline:var(--paper-layout-margin)}
+  .paper-table :is(th,td):not(:first-child){padding-inline-start:var(--paper-layout-gutter)}
+}
