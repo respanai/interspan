@@ -1,4 +1,7 @@
-import { Button, Stack, Text } from "@respan/paper";
+"use client";
+import type { ReactNode } from "react";
+import { Button, CodeBlock, MonoSwitch, Stack, Text, useMono, type MonoName } from "@respan/paper";
+import { site } from "@respan/paper/registry";
 
 const WEIGHTS = [
   [400, "Regular"],
@@ -9,20 +12,13 @@ const WEIGHTS = [
 const SET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 {}[]()<>=+-*/%&@#$";
 
 /** A typeface: its name, a large sample, its character set, its weights and where to get it. */
-export function Typeface(props: { name: string; family: "sans" | "mono"; download: string; note?: string }) {
+export function Typeface(props: { name: ReactNode; family: "sans" | "mono"; download: { label: string; href: string }; children?: ReactNode }) {
   return (
     <div className="typeface" data-family={props.family}>
       <div className="typeface-head">
-        <Stack gap={8}>
-          <Text size="heading">{props.name}</Text>
-          {props.note ? (
-            <Text size="label" tone="soft">
-              {props.note}
-            </Text>
-          ) : null}
-        </Stack>
-        <Button size="small" variant="secondary" href={props.download}>
-          Download
+        <Text size="heading">{props.name}</Text>
+        <Button size="small" variant="secondary" href={props.download.href}>
+          {props.download.label}
         </Button>
       </div>
       <div className="typeface-sample">Aa 0123</div>
@@ -39,6 +35,7 @@ export function Typeface(props: { name: string; family: "sans" | "mono"; downloa
           </Stack>
         ))}
       </div>
+      {props.children}
     </div>
   );
 }
@@ -49,5 +46,27 @@ export function Pairing() {
     <div className="typeface-pair">
       Request <span data-family="mono">req_8f2a1c</span> took <span data-family="mono">1,284</span> ms
     </div>
+  );
+}
+
+// What each mono takes: where to get it, and how a project turns it on.
+const MONO: Record<MonoName, { download: { label: string; href: string }; setup: string }> = {
+  respan: {
+    download: { label: "Download", href: "/fonts/RespanMono.zip" },
+    setup: `mkdir -p public/fonts\nunzip -j RespanMono.zip "*/web/*" -d public/fonts/respan-mono`,
+  },
+  roboto: {
+    download: { label: "Google Fonts", href: "https://fonts.google.com/specimen/Roboto+Mono" },
+    setup: `npx shadcn@latest add ${site}/r/roboto-mono.json\n\n<html data-mono="roboto">`,
+  },
+};
+
+/** The mono typeface, named by the switch between Respan Mono and Roboto Mono. Every mono sample on the page follows it. */
+export function MonoTypeface() {
+  const current = MONO[useMono() ?? "respan"];
+  return (
+    <Typeface name={<MonoSwitch />} family="mono" download={current.download}>
+      <CodeBlock code={current.setup} />
+    </Typeface>
   );
 }

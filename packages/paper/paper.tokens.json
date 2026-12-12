@@ -500,7 +500,6 @@
     "mono": {
       "$value": [
         "Respan Mono",
-        "Roboto Mono",
         "ui-monospace",
         "SFMono-Regular",
         "Menlo",

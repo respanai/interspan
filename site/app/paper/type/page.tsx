@@ -2,7 +2,7 @@ import { Code, Table, Text, type TextSize, type FontName } from "@respan/paper";
 import { font } from "@respan/paper/tokens";
 import { Doc, Section } from "@/components/doc";
 import { Source } from "@/components/source";
-import { Pairing, Typeface } from "@/components/typeface";
+import { MonoTypeface, Pairing, Typeface } from "@/components/typeface";
 
 export const metadata = { title: "Type" };
 
@@ -24,8 +24,8 @@ export default function Page() {
   return (
     <Doc path="/paper/type/" name="Type" lead="Inter and Respan Mono. Seven sizes, two weights.">
       <Section name="Typefaces">
-        <Typeface name="Inter" family="sans" download="https://rsms.me/inter/download/" />
-        <Typeface name="Respan Mono" family="mono" download="/fonts/RespanMono.zip" note="Can be replaced by Roboto Mono" />
+        <Typeface name="Inter" family="sans" download={{ label: "Download", href: "https://rsms.me/inter/download/" }} />
+        <MonoTypeface />
       </Section>
       <Section name="Together">
         <Pairing />

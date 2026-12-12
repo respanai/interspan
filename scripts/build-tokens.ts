@@ -42,6 +42,9 @@ ${lines(layout(t.layout.desktop))}
 ${lines(Object.entries(t.colorDark).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
   color-scheme: dark;
 }
+:root[data-mono="roboto"] {
+  --paper-font-family-mono: ${t.mono.roboto.family};
+}
 :root[data-theme="dark"] {
   background: ${t.colorDark.paper.value};
   color-scheme: dark;

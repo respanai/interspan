@@ -1,0 +1,6 @@
+/*
+ * Roboto Mono, for data-mono="roboto" on <html>. Load it instead of nothing else: the browser fetches a face only
+ * when text is set in it, so a page on Respan Mono never downloads these files. SIL Open Font License 1.1.
+ */
+@import "@fontsource-variable/roboto-mono/wght.css";
+@import "@fontsource-variable/roboto-mono/wght-italic.css";
