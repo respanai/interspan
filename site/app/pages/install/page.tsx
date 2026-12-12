@@ -18,15 +18,16 @@ const names = Object.keys(registry).filter((n) => n !== "base");
 const add = (n: string) => `npx shadcn@latest add ${site}/r/${n}.json`;
 
 // The docs page an item is shown on, where it is not the item's own name. Items without a page have no link.
-const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null };
+const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null, "roboto-mono": null };
 const pageOf = (n: string) => (n in PAGES ? PAGES[n] : n);
 
 // The specimen a hover shows: the item's own, else its page's overview (basic, variants, tones), else the first on its page.
 const specimenOf = (n: string) => {
   const names = Object.keys(examples) as ExampleName[];
   const page = pageOf(n);
-  const pick = [n, "basic", "variants", "tones"].map((s) => `${page}/${s}`).find((s) => names.includes(s as ExampleName));
-  return (pick as ExampleName | undefined) ?? names.find((e) => e.startsWith(`${page}/`));
+  const folder = page?.replaceAll("-", "");
+  const pick = [n, "basic", "variants", "tones"].map((s) => `${folder}/${s}`).find((s) => names.includes(s as ExampleName));
+  return (pick as ExampleName | undefined) ?? names.find((e) => e.startsWith(`${folder}/`));
 };
 
 /** An item's name, linked to its page. Under the pointer it shows the item itself. */

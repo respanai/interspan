@@ -9,6 +9,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Breaking: Mode adds no padding, so it can be the page root.
 - The components pass React 19's hooks lint with no errors or warnings. `npm run check` runs it.
 - Docs site: Install says how to use your own font and the CSS without React. Type lists the tones.
+- Docs site: CallToAction, CodeGroup, LinkCard and RadioGroup pages live at kebab-case addresses, so every link to them works.
 
 ## 0.19.0 (2026-12-12)
 
