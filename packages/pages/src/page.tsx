@@ -1,35 +1,184 @@
-import type { ReactNode } from "react";
-import { Link } from "./link";
+"use client";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
 
 export type NavGroup = { name: string; items: { name: string; href: string }[] };
 
+/** One of the site's main places, on the right of the header. */
+export type HeaderLink = { name: string; href: string; current?: boolean };
+
 /** The logo and where it leads: usually the owner's main site. The logo sits at the header's logo height and on the name's baseline. */
 export type Brand = { logo: ReactNode; href: string; label: string };
+
+/** One social link at the foot. With an icon it shows the icon alone and reads out the name. */
+export type FooterSocial = { name: string; href: string; icon?: ReactNode };
+
+// The menu takes over from the side contents under the desktop width, and from the header's links under the phone width.
+// CSS cannot read a variable in a query, so these follow breakpoint in tokens.ts.
+const UNDER_DESKTOP = "(max-width: 1099px)";
+const UNDER_PHONE = "(max-width: 639px)";
+
+/** A list of links in the Nav's own style. The page you are on is in ink. */
+function NavList(props: { items: HeaderLink[] }) {
+  return (
+    <ul>
+      {props.items.map((i) => (
+        <li key={i.href}>
+          <Anchor href={i.href} aria-current={i.current ? "page" : undefined}>
+            {i.name}
+          </Anchor>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * The top of every page: the logo, what this site is, and what sits on the right.
  * The logo leads to brand.href and the name to this site's home.
+ * Under the phone width the links, search, mode switch and all actions but one filled button move into a menu;
+ * with `nav`, the menu also holds the contents wherever they are not beside the page.
  */
-export function Header(props: { brand: Brand; home: string; name?: string; children?: ReactNode }) {
+export function Header(props: {
+  brand: Brand;
+  home: string;
+  name?: string;
+  /** The site's main places. */
+  links?: HeaderLink[];
+  /** A Command, before the actions. */
+  search?: ReactNode;
+  /** Buttons at the end: plain ones, and at most one primary. On a phone the primary stays and the rest move into the menu. */
+  actions?: ReactNode;
+  /** A light and dark switch. */
+  modeSwitch?: boolean;
+  /** Contents for the menu, where the page does not show them beside it. */
+  nav?: { groups: NavGroup[]; current: string };
+  children?: ReactNode;
+}) {
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const hasMenu = Boolean(props.nav || props.links?.length || props.search || props.actions);
+  const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
+
+  const close = (returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) button.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    // Only a page's own header holds the page still; a header shown inside a page leaves it alone.
+    const parent = sheet.current?.parentElement;
+    const page = parent?.matches(".interspan-page") ? parent : null;
+    // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
+    const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
+    behind.forEach((el) => el.setAttribute("inert", ""));
+    sheet.current?.querySelector<HTMLElement>("a[href], button, input")?.focus({ preventScroll: true });
+    // The page you are on is in view when the menu opens.
+    const here = Array.from(sheet.current?.querySelectorAll<HTMLElement>('[aria-current="page"]') ?? []).pop();
+    if (here && sheet.current && here.getBoundingClientRect().bottom > sheet.current.getBoundingClientRect().bottom) sheet.current.scrollTop = here.offsetTop - sheet.current.clientHeight / 2;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(true);
+    };
+    const wide = matchMedia(query);
+    const onWide = () => !wide.matches && close(false);
+    addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      behind.forEach((el) => el.removeAttribute("inert"));
+      removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open, query]);
+
   return (
-    <header className="interspan-header">
-      <div className="interspan-header-home">
-        <a href={props.brand.href} aria-label={props.brand.label}>
-          {props.brand.logo}
-        </a>
-        {props.name ? (
-          <a href={props.home}>
-            <Text as="span" size="body">
-              {props.name}
-            </Text>
-          </a>
-        ) : null}
-      </div>
-      {props.children}
-    </header>
+    <>
+      <header className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
+        <div className="interspan-header-home">
+          <Anchor href={props.brand.href} aria-label={props.brand.label}>
+            {props.brand.logo}
+          </Anchor>
+          {props.name ? (
+            <Anchor href={props.home}>
+              <Text as="span" size="body">
+                {props.name}
+              </Text>
+            </Anchor>
+          ) : null}
+        </div>
+        <div className="interspan-header-end">
+          {props.links?.length ? (
+            <nav className="interspan-header-links" aria-label="Site">
+              {props.links.map((l) => (
+                <Anchor key={l.href} href={l.href} aria-current={l.current ? "page" : undefined}>
+                  {l.name}
+                </Anchor>
+              ))}
+            </nav>
+          ) : null}
+          {props.search ? <div className="interspan-header-search">{props.search}</div> : null}
+          {props.modeSwitch ? (
+            <div className="interspan-header-mode">
+              <ModeSwitch />
+            </div>
+          ) : null}
+          {props.children}
+          {props.actions ? <div className="interspan-header-actions">{props.actions}</div> : null}
+          {hasMenu ? (
+            <button
+              ref={button}
+              className="interspan-header-menu"
+              type="button"
+              aria-label="Menu"
+              aria-expanded={open}
+              aria-controls={id}
+              onClick={() => (open ? close(true) : setOpen(true))}
+            />
+          ) : null}
+        </div>
+      </header>
+      {hasMenu ? (
+        <div
+          ref={sheet}
+          id={id}
+          className="interspan-menu"
+          data-open={open ? "" : undefined}
+          data-for={props.nav ? "nav" : "phone"}
+          // A link pressed in the menu goes somewhere: the menu closes behind it.
+          onClick={(e) => e.target instanceof Element && e.target.closest("a[href]") && close(false)}
+        >
+          {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}
+          <nav className="interspan-nav" aria-label="Menu">
+            {props.links?.length ? (
+              <div className="interspan-menu-phone">
+                <NavList items={props.links} />
+              </div>
+            ) : null}
+            {props.nav?.groups.map((g) => (
+              <div key={g.name}>
+                <div className="interspan-nav-name">
+                  <Text as="div" size="label" tone="soft">
+                    {g.name}
+                  </Text>
+                </div>
+                <NavList items={g.items.map((i) => ({ ...i, current: i.href === props.nav?.current }))} />
+              </div>
+            ))}
+          </nav>
+          {props.actions ? <div className="interspan-menu-phone interspan-menu-actions">{props.actions}</div> : null}
+          {props.modeSwitch ? (
+            <div className="interspan-menu-phone">
+              <ModeSwitch />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -44,44 +193,100 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
               {g.name}
             </Text>
           </div>
-          <ul>
-            {g.items.map((i) => (
-              <li key={i.href}>
-                <a href={i.href} aria-current={i.href === props.current ? "page" : undefined}>
-                  {i.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <NavList items={g.items.map((i) => ({ ...i, current: i.href === props.current }))} />
         </div>
       ))}
     </nav>
   );
 }
 
-/** The foot of a page, on one line: a closing note, then a few links. A logo in the note sits at the note's capital height. */
-export function Footer(props: { note: ReactNode; links: { name: string; href: string }[] }) {
+/**
+ * The foot of a page. With only a note and links it is one line.
+ * With groups it is a site's foot: the logo and the note, up to four groups of links in columns, then a line with the legal note and social links.
+ * A logo in the note sits at the note's capital height.
+ */
+export function Footer(props: {
+  note: ReactNode;
+  links?: { name: string; href: string }[];
+  /** The logo above the note, at the header's logo height. */
+  logo?: ReactNode;
+  /** Up to four groups of links, each in its own column. */
+  groups?: NavGroup[];
+  /** The copyright line. */
+  legal?: ReactNode;
+  social?: FooterSocial[];
+}) {
+  const links = props.links?.length ? (
+    <ul className="interspan-footer-links">
+      {props.links.map((l) => (
+        <li key={l.href}>
+          <Link href={l.href} variant="subtle">
+            {l.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  ) : null;
+  if (!props.groups && !props.logo && !props.legal && !props.social) {
+    return (
+      <footer className="interspan-footer">
+        <Text size="label" tone="soft">
+          {props.note}
+        </Text>
+        {links}
+      </footer>
+    );
+  }
   return (
-    <footer className="interspan-footer">
-      <Text size="label" tone="soft">
-        {props.note}
-      </Text>
-      <ul className="interspan-footer-links">
-        {props.links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} variant="subtle">
-              {l.name}
-            </Link>
-          </li>
+    <footer className="interspan-footer" data-site="">
+      <div className="interspan-footer-top">
+        <div className="interspan-footer-brand">
+          {props.logo ? <div className="interspan-footer-logo">{props.logo}</div> : null}
+          <Text size="label" tone="soft">
+            {props.note}
+          </Text>
+        </div>
+        {props.groups?.slice(0, 4).map((g) => (
+          <div key={g.name} className="interspan-footer-group">
+            <Text as="div" size="label">
+              {g.name}
+            </Text>
+            <ul>
+              {g.items.map((i) => (
+                <li key={i.href}>
+                  <Anchor href={i.href}>{i.name}</Anchor>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
+      <div className="interspan-footer-bottom">
+        {props.legal ? (
+          <Text size="label" tone="soft">
+            {props.legal}
+          </Text>
+        ) : null}
+        {links}
+        {props.social?.length ? (
+          <ul className="interspan-footer-social">
+            {props.social.map((s) => (
+              <li key={s.href}>
+                <Anchor href={s.href} aria-label={s.icon ? s.name : undefined} data-icon={s.icon ? "" : undefined}>
+                  {s.icon ?? s.name}
+                </Anchor>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </footer>
   );
 }
 
 /**
  * A page: the header, then the page. With `nav`, its contents sit fixed beside the text in column 1 and the page takes columns 2 to 3;
- * on a narrow window the contents follow the page and the header links to them. Without `nav` the page takes all four columns.
+ * on a narrower window the contents move into the header's menu. Without `nav` the page takes all four columns.
  * Without a fixed mode the header carries a light and dark switch.
  */
 export function Page(props: {
@@ -90,44 +295,34 @@ export function Page(props: {
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
   mode?: ModeName;
-  /** The site's main places, on the right of the header. Hidden on a phone, where the contents carry them. */
-  links?: { name: string; href: string; current?: boolean }[];
-  /** A Command for the header, before the mode switch. */
+  /** The site's main places, on the right of the header. In the menu on a phone. */
+  links?: HeaderLink[];
+  /** A Command for the header, before the mode switch. In the menu on a phone. */
   search?: ReactNode;
+  /** Buttons at the end of the header. On a phone the primary stays and the rest move into the menu. */
+  actions?: ReactNode;
   /** A Footer, under the page. */
   footer?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <div className="interspan interspan-page" data-mode={props.mode}>
-      <Header brand={props.brand} home={props.home} name={props.name}>
-        <div className="interspan-header-end">
-          {props.nav ? (
-            <div className="interspan-header-contents">
-              <Link href="#contents" variant="subtle">
-                Contents
-              </Link>
-            </div>
-          ) : null}
-          {props.links ? (
-            <nav className="interspan-header-links" aria-label="Site">
-              {props.links.map((l) => (
-                <a key={l.href} href={l.href} aria-current={l.current ? "page" : undefined}>
-                  {l.name}
-                </a>
-              ))}
-            </nav>
-          ) : null}
-          {props.search}
-          {props.mode ? null : <ModeSwitch />}
-        </div>
-      </Header>
+      <Header
+        brand={props.brand}
+        home={props.home}
+        name={props.name}
+        links={props.links}
+        search={props.search}
+        actions={props.actions}
+        modeSwitch={!props.mode}
+        nav={props.nav}
+      />
       <div className="interspan-page-body">
         <main className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
           {props.children}
         </main>
         {props.nav ? (
-          <div className="interspan-page-side" id="contents">
+          <div className="interspan-page-side">
             <Nav groups={props.nav.groups} current={props.nav.current} />
           </div>
         ) : null}
