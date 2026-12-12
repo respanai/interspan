@@ -35,6 +35,7 @@ import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import rows_basic from "./rows/basic";
 import sidenote_basic from "./sidenote/basic";
+import steps_basic from "./steps/basic";
 import table_basic from "./table/basic";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
@@ -79,6 +80,7 @@ export const examples = {
   "quote/basic": quote_basic,
   "rows/basic": rows_basic,
   "sidenote/basic": sidenote_basic,
+  "steps/basic": steps_basic,
   "table/basic": table_basic,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,

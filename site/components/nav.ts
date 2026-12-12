@@ -20,6 +20,7 @@ export const COMPONENTS = [
   "Quote",
   "Rows",
   "Sidenote",
+  "Steps",
   "Table",
   "Tabs",
   "Tiles",
