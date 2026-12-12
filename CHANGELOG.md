@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.20.0 (2026-12-12)
+
+- Font tokens resolve at every `.interspan` root, so a family set on `body` (next/font) is used. Inter stays the default, with a wider fallback stack.
+- New color `ink-muted` for counts, times and meta, readable in both modes. Text takes `tone="muted"`.
+- Breaking: Mode adds no padding, so it can be the page root.
+- The components pass React 19's hooks lint with no errors or warnings. `npm run check` runs it.
+- Docs site: Install says how to use your own font and the CSS without React. Type lists the tones.
+
 ## 0.19.0 (2026-12-12)
 
 - New: Tiles, Steps, CodeGroup, Select, Checkbox, RadioGroup, Pager, Breadcrumb, Clauses, CallToAction, LinkCard.
