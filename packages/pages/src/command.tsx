@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
 
@@ -68,6 +68,8 @@ const owners: object[] = [];
 
 /** Whether the keyboard has a Command key. Undefined until the page runs in a browser. */
 const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+/** The platform never changes, so there is nothing to watch. */
+const keepsStill = () => () => {};
 
 /**
  * Search over a fixed list: a trigger in the header, then a card over the page. ⌘K, Ctrl K or / opens it.
@@ -88,8 +90,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
   const isPressOnVeil = useRef(false);
   // The trigger names the platform's key: ⌘ on Apple keyboards, Ctrl elsewhere. Hidden until known, so it never shows the wrong one.
-  const [hasCommandKey, setHasCommandKey] = useState<boolean | undefined>(undefined);
-  useEffect(() => setHasCommandKey(isApplePlatform()), []);
+  const hasCommandKey = useSyncExternalStore<boolean | undefined>(keepsStill, isApplePlatform, () => undefined);
 
   const groups = useMemo(() => {
     const hits = query.trim()
@@ -134,7 +135,6 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     if (!open && el.open) el.close();
   }, [open]);
 
-  useEffect(() => setActive(0), [query]);
   useEffect(() => {
     list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
   }, [active]);
@@ -241,6 +241,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
         aria-label={props.placeholder}
         onClose={() => {
           setOpen(false);
+          if (query) setActive(0);
           setQuery("");
         }}
         // Only a press that starts and ends on the veil closes it: selecting the query and letting go outside keeps it open.
@@ -262,7 +263,10 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
           spellCheck={false}
           placeholder={props.placeholder}
           value={query}
-          onChange={(e) => setQuery(e.currentTarget.value)}
+          onChange={(e) => {
+            setQuery(e.currentTarget.value);
+            setActive(0);
+          }}
           onKeyDown={onKeyDown}
         />
         <div ref={list} className="interspan-command-list" id={`${id}-list`} role="listbox">

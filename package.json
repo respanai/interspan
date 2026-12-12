@@ -8,11 +8,12 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
     "lint": "node scripts/lint-values.mjs",
+    "lint:react": "eslint --max-warnings 0 packages/pages/src",
     "typecheck": "tsc -p packages/pages && tsc -p site",
     "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",
     "build": "npm run tokens && npm run lint && npm run registry && npm run examples && npm run build -w site && npm run skill",
     "measure": "node scripts/measure.mjs",
-    "check": "npm run build && npm run typecheck && npm run measure",
+    "check": "npm run lint:react && npm run build && npm run typecheck && npm run measure",
     "registry": "node scripts/build-registry.ts",
     "examples": "node scripts/build-examples.ts",
     "format": "prettier --write --print-width 120 \"packages/pages/src/styles/*.css\" site/app/site.css",
@@ -21,5 +22,10 @@
   "engines": {
     "node": ">=22.18"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1"
+  }
 }

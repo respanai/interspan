@@ -6,7 +6,7 @@ export const metadata = { title: "RadioGroup" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/radiogroup/" name="RadioGroup" lead="A label over a few choices, one of which is picked.">
+    <Doc path="/pages/radio-group/" name="RadioGroup" lead="A label over a few choices, one of which is picked.">
       <Section name="RadioGroup">
         <Example name="radiogroup/basic" />
       </Section>

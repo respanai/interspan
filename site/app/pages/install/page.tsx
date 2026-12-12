@@ -18,15 +18,16 @@ const names = Object.keys(registry).filter((n) => n !== "base");
 const add = (n: string) => `npx shadcn@latest add ${site}/r/${n}.json`;
 
 // The docs page an item is shown on, where it is not the item's own name. Items without a page have no link.
-const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null };
+const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null, "roboto-mono": null };
 const pageOf = (n: string) => (n in PAGES ? PAGES[n] : n);
 
 // The specimen a hover shows: the item's own, else its page's overview (basic, variants, tones), else the first on its page.
 const specimenOf = (n: string) => {
   const names = Object.keys(examples) as ExampleName[];
   const page = pageOf(n);
-  const pick = [n, "basic", "variants", "tones"].map((s) => `${page}/${s}`).find((s) => names.includes(s as ExampleName));
-  return (pick as ExampleName | undefined) ?? names.find((e) => e.startsWith(`${page}/`));
+  const folder = page?.replaceAll("-", "");
+  const pick = [n, "basic", "variants", "tones"].map((s) => `${folder}/${s}`).find((s) => names.includes(s as ExampleName));
+  return (pick as ExampleName | undefined) ?? names.find((e) => e.startsWith(`${folder}/`));
 };
 
 /** An item's name, linked to its page. Under the pointer it shows the item itself. */
@@ -56,6 +57,28 @@ export default function Layout({ children }) {
     </html>
   );
 }`;
+
+const FONT_LAYOUT = `import { Geist } from "next/font/google";
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+
+<body className={\`\${sans.variable} interspan\`}>{children}</body>`;
+
+const FONT_CSS = `body {
+  --interspan-font-family-sans: var(--font-sans), system-ui, sans-serif;
+}`;
+
+const HTML = `<link rel="stylesheet" href="${target}/tokens.css" />
+<link rel="stylesheet" href="${target}/styles/base.css" />
+<link rel="stylesheet" href="${target}/styles/button.css" />
+<link rel="stylesheet" href="${target}/styles/text.css" />
+
+<body class="interspan">
+  <a class="interspan-button" data-variant="primary" data-size="large" href="/start">
+    <span class="interspan-button-label">Start</span>
+  </a>
+  <p class="interspan-text" data-size="label" data-tone="muted">12 min ago</p>
+</body>`;
 
 const USE = `import { Button } from "@/${target}/button";
 
@@ -99,6 +122,17 @@ export default function Page() {
         <Text size="body">
           Edit <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code>. Every component follows.
         </Text>
+      </Section>
+      <Section name="Without React">
+        <Text size="body">Every component is classes and data attributes, so the CSS works alone.</Text>
+        <CodeBlock code={HTML} />
+      </Section>
+      <Section name="Your own font">
+        <Text size="body">
+          Set <Code copy>--interspan-font-family-sans</Code> on <Code>body</Code> or any element around <Code>.interspan</Code>. Inter is the default.
+        </Text>
+        <CodeBlock title="app/layout.tsx" code={FONT_LAYOUT} />
+        <CodeBlock title="app/globals.css" code={FONT_CSS} />
       </Section>
       <Section name="All items">
         <Table

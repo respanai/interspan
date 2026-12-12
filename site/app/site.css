@@ -43,6 +43,10 @@ body {
 .example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named]) {
   max-inline-size: none;
 }
+/* A part in the other mode pads itself on the stage, since its ground differs from the stage around it. */
+.example-stage > .interspan-mode {
+  padding: var(--interspan-space-24) var(--interspan-space-16);
+}
 /* A header shown on a page scrolls with it. */
 .example-stage > .interspan-header {
   position: static;
