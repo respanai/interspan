@@ -16,7 +16,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
@@ -37,14 +37,14 @@ export default function Page() {
                 lead
               </Code>,
               "A date or a number, before the title.",
-              "",
+              "None",
             ],
             [
               <Code key="4" copy>
                 trail
               </Code>,
               "A category or a place, at the end.",
-              "",
+              "None",
             ],
           ]}
         />

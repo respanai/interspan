@@ -141,7 +141,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
@@ -162,21 +162,21 @@ export default function Page() {
                 href
               </Code>,
               "A link. Without it the button is a button.",
-              "",
+              "None",
             ],
             [
               <Code key="4" copy>
                 fullWidth
               </Code>,
               "As wide as its container.",
-              "",
+              "false",
             ],
             [
               <Code key="5" copy>
                 disabled
               </Code>,
               "Cannot be pressed.",
-              "",
+              "false",
             ],
           ]}
         />

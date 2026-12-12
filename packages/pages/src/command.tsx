@@ -186,7 +186,10 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     <>
       <button className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
         Search
-        <Kbd>⌘K</Kbd>
+        <span className="interspan-command-trigger-keys">
+          <Kbd>Command</Kbd>
+          <Kbd>K</Kbd>
+        </span>
       </button>
       <dialog
         ref={ref}
@@ -229,14 +232,14 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
         </div>
         <div className="interspan-command-keys" aria-hidden="true">
           <span>
-            <Kbd>↑</Kbd>
-            <Kbd>↓</Kbd> Move
+            <Kbd>ArrowUp</Kbd>
+            <Kbd>ArrowDown</Kbd> Move
           </span>
           <span>
-            <Kbd>↵</Kbd> Choose
+            <Kbd>Enter</Kbd> Choose
           </span>
           <span>
-            <Kbd>esc</Kbd> Close
+            <Kbd>Escape</Kbd> Close
           </span>
         </div>
       </dialog>

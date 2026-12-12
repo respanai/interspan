@@ -2,6 +2,16 @@
 
 Interspan follows semantic versioning. Until 1.0, a minor version can break: read its notes before you update.
 
+## 0.18.0 (2026-12-12)
+
+- New: OneTimeCode, one box per character for codes sent by email or text, digits only or letters and digits. Typing, pasting, deleting and the phone's code suggestion work as in any field.
+- Kbd is a small square cap on the wash, and takes keys by name: Enter shows ↵, Command ⌘, Escape esc, read out by name.
+- Field is exactly one control high and its focus changes only the rule's color, so nothing moves on hover, focus, typing or autofill.
+- Docs site: every props table names each optional prop's default.
+- Contents marks the part being read and takes you to a part on click, in the window or in a box that scrolls.
+- Docs site: the Article example is the opening of the Span-03 post, scrolling in its stage with its contents following along.
+- Docs site: the home hero and overview say what Interspan has, without comparing it to other libraries.
+
 ## 0.17.0 (2026-12-12)
 
 - Footer takes a note with links and a logo in it. A logo stands at the note's capital height.

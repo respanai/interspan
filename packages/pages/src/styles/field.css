@@ -15,6 +15,7 @@
 .interspan-field :is(input, textarea) {
   display: block;
   width: 100%;
+  box-sizing: border-box;
   min-height: var(--interspan-control-large-height);
   padding-block: calc((var(--interspan-control-large-height) - 1lh - var(--interspan-size-line)) / 2)
     calc((var(--interspan-control-large-height) - 1lh - var(--interspan-size-line)) / 2);
@@ -27,19 +28,25 @@
   letter-spacing: var(--interspan-tracking-body);
   outline: 0;
   resize: none;
-  field-sizing: content;
   transition: border-color var(--interspan-duration-fast);
+}
+/* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it. */
+.interspan-field input {
+  height: var(--interspan-control-large-height);
+}
+/* Only many lines grow, with the text. */
+.interspan-field textarea {
+  field-sizing: content;
 }
 .interspan-field :is(input, textarea)::placeholder {
   color: var(--interspan-color-ink-faint);
 }
-/* Writing in it: the rule turns ink. From the keyboard: the rule takes the ring's weight, in the same place. */
+/* Writing in it: the rule turns ink. From the keyboard: the focus color. Only the color changes, never the weight. */
 .interspan-field :is(input, textarea):focus {
   border-bottom-color: var(--interspan-color-ink);
 }
 .interspan-field :is(input, textarea):focus-visible {
   border-bottom-color: var(--interspan-color-focus);
-  box-shadow: inset 0 calc(var(--interspan-size-line) * -1) 0 var(--interspan-color-focus);
 }
 .interspan-field[data-invalid] :is(input, textarea) {
   border-bottom-color: var(--interspan-color-error);

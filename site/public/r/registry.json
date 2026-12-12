@@ -377,6 +377,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-one-time-code",
+      "type": "registry:component",
+      "title": "Interspan one-time-code",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/one-time-code.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/one-time-code.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/one-time-code.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/one-time-code.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-tabs",
       "type": "registry:component",
       "title": "Interspan tabs",

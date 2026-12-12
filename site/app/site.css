@@ -178,6 +178,37 @@ body {
   border: var(--interspan-size-line) solid var(--interspan-color-line);
   border-top: 0;
 }
+/* The article example is a page in a window: it scrolls inside the stage, and its contents follow the part being read. */
+.stage:has(.stage-scroll) {
+  padding-block: 0;
+}
+.stage-scroll {
+  height: calc(var(--interspan-space-104) * 5);
+  padding-block: var(--interspan-space-64);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--interspan-color-line) transparent;
+}
+.stage-sticky {
+  position: sticky;
+  /* Measured from the scroller's padding edge, so it holds the line where the article starts. */
+  top: 0;
+}
+/* On a phone the article reads straight down: its contents would only push the title away. */
+@media (max-width: 639px) {
+  .stage-sticky {
+    display: none;
+  }
+}
+@media (min-width: 1100px) {
+  .stage .interspan-sidenote-note {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--interspan-layout-gutter));
+    width: calc((100% - var(--interspan-layout-gutter)) / 2);
+    margin-top: 0;
+  }
+}
 /* A component under the pointer: one fixed frame, so every preview has the same footprint. */
 .index-preview {
   display: grid;

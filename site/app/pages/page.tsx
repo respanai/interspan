@@ -30,7 +30,7 @@ export default function Page() {
           </Stack>
           <Stack gap={24}>
             <Text size="body">
-              Most libraries give you every option. Interspan gives you one. A button is 32 or 44 tall. A line is one
+              Each choice has one answer. A button is 32 or 44 tall. A line is one
               hairline. A corner is square. What is left to decide is what the page says.
             </Text>
             <Text size="body">

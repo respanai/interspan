@@ -1,6 +1,6 @@
 {
   "name": "interspan",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "description": "Interspan: a design system. Pages is its system for pages and documents.",
   "type": "module",
