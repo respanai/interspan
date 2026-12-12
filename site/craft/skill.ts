@@ -6,7 +6,7 @@ const count = parts.reduce((n, p) => n + p.rules.length, 0);
 export const skill = [
   "---",
   "name: interspan",
-  "description: Rules for type, color, motion, states and browser defaults on pages, docs and sites. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.",
+  "description: Rules for type, color, motion and states on pages and docs. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.",
   "---",
   "",
   "# Interspan",

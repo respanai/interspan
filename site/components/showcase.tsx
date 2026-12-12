@@ -25,6 +25,7 @@ import {
   Text,
 } from "interspan/pages";
 import { examples, type ExampleName } from "@/examples";
+import { hrefOf, labelOf } from "./nav";
 
 /** The components each example is made of, in the order they matter. Each name opens its page. */
 const MADE_OF: Record<string, string[]> = {
@@ -45,7 +46,7 @@ export function Showcase() {
           Made with
         </Text>
         {(MADE_OF[name] ?? []).map((c) => (
-          <Link key={c} href={`/pages/${c === "Kbd" ? "code" : c.toLowerCase()}/`} variant="inline">
+          <Link key={c} href={hrefOf(c === "Kbd" ? "Code" : c)} variant="inline">
             <Text as="span" size="label">
               {c}
             </Text>
@@ -92,16 +93,16 @@ function Article() {
               <Text size="label" tone="soft">
                 Research · December 7, 2026
               </Text>
-              <Text as="h2" size="display">
+              <Text as="p" size="display">
                 Introducing Span-03
               </Text>
               <Text size="lead" tone="soft">
-                The first stateful perception model with unlimited memory. It watches a live stream, remembers what it has
-                seen and answers questions about it in real time.
+                The first stateful perception model. It watches a live stream, remembers what it has seen and answers
+                questions in real time.
               </Text>
             </Stack>
             <Stack gap={24}>
-              <Text as="h3" size="heading" id="span-03-cost">
+              <Text as="p" size="heading" id="span-03-cost">
                 Watching costs too much
               </Text>
               <Prose>
@@ -113,7 +114,7 @@ function Article() {
               </Prose>
             </Stack>
             <Stack gap={24}>
-              <Text as="h3" size="heading" id="span-03-memory">
+              <Text as="p" size="heading" id="span-03-memory">
                 Memory that carries forward
               </Text>
               <Sidenote note="A stream that started a minute ago and one that started a week ago cost the same per frame.">
@@ -124,10 +125,10 @@ function Article() {
                   </p>
                 </Prose>
               </Sidenote>
-              <Quote by="From the post">Every new frame costs the same, however long the model has been watching.</Quote>
+              <Quote by="Respan Research">Every new frame costs the same, however long the model has been watching.</Quote>
             </Stack>
             <Stack gap={24}>
-              <Text as="h3" size="heading" id="span-03-access">
+              <Text as="p" size="heading" id="span-03-access">
                 Early access
               </Text>
               <Prose>
@@ -142,7 +143,7 @@ function Article() {
 }
 
 const PLANS = [
-  { name: "Starter", price: "$0", note: "Free forever", items: ["3 projects", "1 editor", "Community help"], primary: false },
+  { name: "Starter", price: "$0", note: "Free", items: ["3 projects", "1 editor", "Community help"], primary: false },
   { name: "Studio", price: "$24", note: "Per editor, per month", items: ["Unlimited projects", "Custom domains", "Email help"], primary: true },
   { name: "Company", price: "$96", note: "Per editor, per month", items: ["Single sign-on", "Audit log", "A named contact"], primary: false },
 ];
@@ -151,7 +152,7 @@ function Pricing() {
   return (
     <Stack gap={40}>
       <Stack gap={24}>
-        <Text as="h2" size="display">
+        <Text as="p" size="display">
           Pay for what you publish
         </Text>
         <Text size="lead" tone="soft">
@@ -173,7 +174,7 @@ function Pricing() {
               </Stack>
               <List variant="bullet" items={plan.items} />
               <Button size="large" variant={plan.primary ? "primary" : "secondary"} fullWidth>
-                {plan.primary ? "Start a trial" : plan.price === "$0" ? "Start free" : "Talk to us"}
+                {plan.primary ? "Start a trial" : plan.price === "$0" ? "Start free" : "Contact sales"}
               </Button>
             </Stack>
           </Cell>
@@ -197,11 +198,11 @@ function Changelog() {
     <Grid>
       <Cell span={1}>
         <Stack gap={24}>
-          <Text as="h2" size="display">
+          <Text as="p" size="display">
             Changelog
           </Text>
           <Text size="body" tone="soft">
-            What shipped, every week.
+            Weekly releases.
           </Text>
         </Stack>
       </Cell>
@@ -231,7 +232,7 @@ function SignIn() {
       <Cell span={2} start={2}>
         <Stack gap={40}>
           <Stack gap={24}>
-            <Text as="h2" size="display">
+            <Text as="p" size="display">
               Sign in
             </Text>
             <Text size="body" tone="soft">
@@ -257,7 +258,7 @@ function SignIn() {
         <Dialog open={isForgotOpen} onClose={() => setIsForgotOpen(false)} title="Reset your password">
           <Stack gap={24}>
             <Text size="body" tone="soft">
-              We will send a link to {email || "your email"}. It works for an hour.
+              A link goes to {email || "your email"}. It expires in an hour.
             </Text>
             <Button size="large" variant="primary" onClick={() => setIsForgotOpen(false)}>
               Send link
@@ -284,7 +285,7 @@ function Docs() {
       <Cell span={3}>
         <Stack gap={40}>
           <Stack gap={24}>
-            <Text as="h2" size="display">
+            <Text as="p" size="display">
               Dialog
             </Text>
             <Text size="lead" tone="soft">
@@ -315,8 +316,8 @@ export function Index(props: { names: string[] }) {
       {props.names.map((name) => {
         const page = name.toLowerCase();
         const link = (
-          <Link href={`/pages/${page}/`} variant="subtle">
-            {name}
+          <Link href={hrefOf(name)} variant="subtle">
+            {labelOf(name)}
           </Link>
         );
         const pick =

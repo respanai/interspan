@@ -1,10 +1,18 @@
 import { CodeBlock, Rows, Stack } from "interspan/pages";
 import { Doc, Section } from "@/components/doc";
+import { pageMetadata } from "@/components/meta";
 import { learnedFrom, parts } from "@/craft/rules";
 import { skill } from "@/craft/skill";
 import { SkillInstall } from "@/components/skill-install";
 
-export const metadata = { title: "Skills" };
+const LEAD = "The Interspan rules as an agent skill. Start a request with /interspan.";
+
+export const metadata = pageMetadata({
+  title: "Agent skill · Interspan",
+  description:
+    "The Interspan design rules as an agent skill for Claude Code and other coding agents. Start a request with /interspan.",
+  path: "/skills/",
+});
 
 const USES = [
   "/interspan build a pricing page with three plans",
@@ -14,9 +22,8 @@ const USES = [
 ];
 
 export default function Page() {
-  const count = parts.reduce((n, p) => n + p.rules.length, 0);
   return (
-    <Doc path="/skills/" name="Skills" lead="Teach your coding agent the Interspan rules. Install once, then start a request with /interspan.">
+    <Doc path="/skills/" name="Skills" lead={LEAD}>
       <Section name="Install">
         <SkillInstall skill={skill} />
       </Section>
@@ -27,7 +34,7 @@ export default function Page() {
           ))}
         </Stack>
       </Section>
-      <Section name={`Rules, ${count} in five parts`}>
+      <Section name="Rules">
         <Rows
           items={parts.map((p) => ({
             href: `/skills/${p.name.toLowerCase()}/`,

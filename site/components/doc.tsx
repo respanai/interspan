@@ -9,6 +9,7 @@ import { SiteSearch } from "./search";
 import { searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { Wordmark } from "./wordmark";
+import { ldJson, NAME, REPO, SITE } from "./meta";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
 const HOME = {
@@ -21,10 +22,11 @@ const HOME = {
   label: "Interspan",
 };
 const LINKS = [
-  { name: "Overview", href: "/pages/" },
+  { name: "Docs", href: "/pages/" },
   { name: "Install", href: "/pages/install/" },
   { name: "Skills", href: "/skills/" },
   { name: "Changelog", href: "/pages/changelog/" },
+  { name: "GitHub", href: REPO },
   { name: "respan.ai", href: "https://respan.ai" },
 ];
 
@@ -39,7 +41,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") },
-        { name: "Components", href: "/#components" },
+        { name: "Components", href: "/pages/components/", current: props.path === "/pages/components/" },
         { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
       search={<SiteSearch items={searchItems} />}
@@ -47,7 +49,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
         <Footer
           note={
             <>
-              Interspan {current} is the design system of{" "}
+              Interspan {current} by{" "}
               <Link href="https://respan.ai" variant="inline">
                 <Wordmark />
               </Link>
@@ -63,22 +65,55 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
   );
 }
 
+/** Where a docs page sits, for search engines: Interspan, its part of the site, then the page. */
+function crumbs(path: string, name: string) {
+  const part = path.startsWith("/skills/")
+    ? { name: "Agent skill", path: "/skills/" }
+    : { name: "Docs", path: "/pages/" };
+  const trail = [{ name: NAME, path: "/" }, part, ...(path === part.path ? [] : [{ name, path }])];
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: `${SITE}${c.path}`,
+    })),
+  };
+}
+
 /** One docs page: the page shell, its name and its one opening line, then its sections. */
 export function Doc(props: { path: string; name: string; lead: string; children: ReactNode }) {
+  const data = {
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: props.name,
+        description: props.lead,
+        url: `${SITE}${props.path}`,
+        isPartOf: { "@type": "WebSite", name: NAME, url: `${SITE}/` },
+        publisher: { "@type": "Organization", name: "Respan", url: "https://respan.ai" },
+      },
+      crumbs(props.path, props.name),
+    ],
+  };
   return (
-    <Site path={props.path} nav>
-      <Stack gap={64}>
-        <Stack gap={24} as="header">
-          <Text as="h1" size="display">
-            {props.name}
-          </Text>
-          <Text size="lead" tone="soft">
-            {props.lead}
-          </Text>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(data) }} />
+      <Site path={props.path} nav>
+        <Stack gap={64}>
+          <Stack gap={24} as="header">
+            <Text as="h1" size="display">
+              {props.name}
+            </Text>
+            <Text size="lead" tone="soft">
+              {props.lead}
+            </Text>
+          </Stack>
+          {props.children}
         </Stack>
-        {props.children}
-      </Stack>
-    </Site>
+      </Site>
+    </>
   );
 }
 

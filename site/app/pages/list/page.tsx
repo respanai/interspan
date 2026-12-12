@@ -1,12 +1,15 @@
 import { Code, List, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "List" };
+const LEAD = "Bullets or numbers in the margin, text on the measure.";
+
+export const metadata = docMetadata("List", LEAD, "/pages/list/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/list/" name="List" lead="A marker in the margin, the text on the measure. Bullets for things in no order, numbers for steps.">
+    <Doc path="/pages/list/" name="List" lead={LEAD}>
       <Section name="Bullet">
         <Example name="list/bullet" />
       </Section>

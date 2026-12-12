@@ -73,7 +73,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
   },
   {
     name: "Emphasis",
-    lead: "Color, emphasis and words.",
+    lead: "Color, weight and words.",
     rules: [
       {
         rule: "Color means something or it is gray. Red failed, orange warns, green worked.",
@@ -135,7 +135,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
   },
   {
     name: "Motion",
-    lead: "Motion.",
+    lead: "Arrive, leave and press.",
     rules: [
       {
         rule: "Something moves only because someone acted. Nothing moves on load or on scroll.",
@@ -186,7 +186,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-size-target"],
       },
       {
-        rule: "Focus shows from the keyboard only: an ink ring with the page showing through a gap, or a rule or tint in the component's own shape.",
+        rule: "Focus shows from the keyboard only, as an ink ring or the component's own rule or tint.",
         kept: [":focus-visible", "--interspan-color-focus"],
       },
       {
@@ -208,7 +208,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
   },
   {
     name: "Stability",
-    lead: "Stability and structure.",
+    lead: "Shifts, corners and tokens.",
     rules: [
       {
         rule: "Nothing on the page shifts when something loads, changes state or is pointed at.",

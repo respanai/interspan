@@ -1,17 +1,16 @@
 import { Prose, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Prose" };
+const LEAD = "Styles for plain HTML, from Markdown or a CMS.";
+
+export const metadata = docMetadata("Prose", LEAD, "/pages/prose/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/prose/"
-      name="Prose"
-      lead="Text that arrives as plain HTML. One wrapper gives it the system’s look."
-    >
-      <Section name="Prose">
+    <Doc path="/pages/prose/" name="Prose" lead={LEAD}>
+      <Section name="Example">
         <Example name="prose/basic" />
       </Section>
       <Source name="prose" />

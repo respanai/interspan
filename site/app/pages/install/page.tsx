@@ -1,10 +1,18 @@
 import { Code, CodeBlock, HoverCard, Link, List, Table, Text } from "interspan/pages";
 import { registry, site, target, type RegistryItem } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { examples, type ExampleName } from "@/examples";
 import { current } from "@/changelog";
 
-export const metadata = { title: "Install" };
+const LEAD = "One file and one stylesheet per component, copied into your project.";
+
+export const metadata = docMetadata(
+  "Install",
+  LEAD,
+  "/pages/install/",
+  "Add Interspan components to a React project with the shadcn CLI. Base, fonts, styles and versioned installs.",
+);
 
 const names = Object.keys(registry).filter((n) => n !== "base");
 const add = (n: string) => `npx shadcn@latest add ${site}/r/${n}.json`;
@@ -55,46 +63,44 @@ const USE = `import { Button } from "@/${target}/button";
 
 export default function Page() {
   return (
-    <Doc path="/pages/install/" name="Install" lead="Interspan is source you copy. A component is one file and one stylesheet, and both live in your project.">
-      <Section name="Needs">
-        <List variant="bullet" items={["React 18 or newer", "A bundler that loads CSS files: Next.js, Vite, Remix", "No Tailwind, no CSS-in-JS, no runtime"]} />
+    <Doc path="/pages/install/" name="Install" lead={LEAD}>
+      <Section name="Requirements">
+        <List variant="bullet" items={["React 18 or newer", "A bundler that loads CSS (Next.js, Vite, Remix)", "Plain CSS. No runtime."]} />
       </Section>
       <Section name="1. Add the base">
-        <Text size="body">The tokens, the two typefaces and the reset. Every component needs them, and adding a component adds them too.</Text>
+        <Text size="body">Tokens, typefaces and reset. Any component adds them too.</Text>
         <CodeBlock code={add("base")} />
       </Section>
-      <Section name="Fonts">
+      <Section name="2. Add the fonts">
         <Text size="body">
           Unzip <Link href="/fonts/RespanMono.zip" variant="inline">Respan Mono</Link> into <Code copy>public/fonts/respan-mono</Code>. For Roboto Mono instead, add <Code copy={add("roboto-mono")}>roboto-mono</Code> and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
         </Text>
       </Section>
-      <Section name="2. Add a component">
+      <Section name="3. Add a component">
         <CodeBlock code={add("button")} />
         <Text size="body">
-          The files land in <Code copy>{target}</Code>. Without the CLI, copy them from the Source section of any component page.
+          Files land in <Code copy>{target}</Code>. Without the CLI, copy them from any component’s Source.
         </Text>
       </Section>
-      <Section name="Pin a version">
-        <CodeBlock code={`npx shadcn@latest add ${site}/r/${current}/button.json`} />
+      <Section name="4. Load the styles">
         <Text size="body">
-          A versioned address never changes. Without one you get the latest.
-        </Text>
-      </Section>
-      <Section name="3. Load the styles">
-        <Text size="body">
-          Once, in the root layout. Put <Code copy>interspan</Code> on the element your pages sit in.
+          Once, in the root layout. Add the <Code copy>interspan</Code> class to <Code>body</Code>.
         </Text>
         <CodeBlock code={LAYOUT} />
       </Section>
-      <Section name="4. Use it">
+      <Section name="5. Use it">
         <CodeBlock code={USE} />
+      </Section>
+      <Section name="Pin a version">
+        <CodeBlock code={`npx shadcn@latest add ${site}/r/${current}/button.json`} />
+        <Text size="body">Versioned addresses never change. Unversioned is latest.</Text>
       </Section>
       <Section name="Make it yours">
         <Text size="body">
-          Change <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code> first: every size, space and color is there, and every component follows. Change a component file when the system itself should change, never to fit one page.
+          Edit <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code>. Every component follows.
         </Text>
       </Section>
-      <Section name="Everything">
+      <Section name="All items">
         <Table
           columns={[{ name: "Item", nowrap: true }, { name: "Needs" }, { name: "Add", nowrap: true }]}
           rows={names.map((n) => {
@@ -107,7 +113,7 @@ export default function Page() {
           })}
         />
         <Text size="body">
-          The full list for tools is at <Code copy>{`${site}/r/registry.json`}</Code>.
+          Registry index: <Code copy>{`${site}/r/registry.json`}</Code>.
         </Text>
       </Section>
     </Doc>
