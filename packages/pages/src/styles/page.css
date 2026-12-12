@@ -192,44 +192,13 @@
   gap: var(--interspan-space-16) var(--interspan-space-40);
   padding-block: var(--interspan-space-40);
 }
-.interspan-footer-start {
-  display: flex;
-  align-items: center;
-  gap: var(--interspan-space-8);
-}
-.interspan-footer-logo {
-  position: relative;
-  display: flex;
-  color: var(--interspan-color-ink-soft);
-  transition: color var(--interspan-duration-fast);
-}
-.interspan-footer-logo::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block: calc((100% - var(--interspan-size-target)) / 2);
-}
-@media (hover: hover) {
-  .interspan-footer-logo:hover {
-    color: var(--interspan-color-ink);
-  }
-}
 .interspan-footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--interspan-space-8) var(--interspan-space-24);
   list-style: none;
 }
-/* Everything in the foot is set at label size; the logo stands at the label's capital height. */
-.interspan-footer-logo {
-  font: var(--interspan-font-label);
-}
-.interspan-footer-logo svg {
-  display: block;
-  height: 1cap;
-  width: auto;
-  overflow: visible;
-}
+/* Everything in the foot is set at label size. */
 .interspan-footer-links .interspan-link {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);

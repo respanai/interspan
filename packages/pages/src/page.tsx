@@ -59,18 +59,13 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
   );
 }
 
-/** The foot of a page, on one line: who makes it and a closing note, then a few links. */
-export function Footer(props: { brand: Brand; note: string; links: { name: string; href: string }[] }) {
+/** The foot of a page, on one line: a closing note, then a few links. */
+export function Footer(props: { note: string; links: { name: string; href: string }[] }) {
   return (
     <footer className="interspan-footer">
-      <div className="interspan-footer-start">
-        <a className="interspan-footer-logo" href={props.brand.href} aria-label={props.brand.label}>
-          {props.brand.logo}
-        </a>
-        <Text size="label" tone="soft">
-          {props.note}
-        </Text>
-      </div>
+      <Text size="label" tone="soft">
+        {props.note}
+      </Text>
       <ul className="interspan-footer-links">
         {props.links.map((l) => (
           <li key={l.href}>

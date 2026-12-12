@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { CodeBlock, Footer, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
-import { Wordmark } from "./wordmark";
 import { GROUPS } from "./nav";
 import { SiteSearch } from "./search";
 import { searchItems } from "./search-index";
@@ -19,7 +18,6 @@ const HOME = {
   href: "/",
   label: "Interspan",
 };
-const MAKER = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
 const LINKS = [
   { name: "Overview", href: "/pages/" },
   { name: "Install", href: "/pages/install/" },
@@ -37,7 +35,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       home="/"
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       search={<SiteSearch items={searchItems} />}
-      footer={<Footer brand={MAKER} note="Interspan is the Respan design system. MIT license." links={LINKS} />}
+      footer={<Footer note="Interspan is the Respan design system. MIT license." links={LINKS} />}
     >
       {props.children}
     </Page>
