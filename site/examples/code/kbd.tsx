@@ -1,4 +1,4 @@
-import { Kbd, Text } from "@respan/paper";
+import { Kbd, Text } from "interspan/pages";
 
 export default function CodeKbd() {
   return (

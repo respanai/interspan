@@ -1,4 +1,4 @@
-import { HoverCard, Link, Stack, Text } from "@respan/paper";
+import { HoverCard, Link, Stack, Text } from "interspan/pages";
 
 export default function TooltipHoverCard() {
   return (

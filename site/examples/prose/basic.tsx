@@ -1,4 +1,4 @@
-import { Prose } from "@respan/paper";
+import { Prose } from "interspan/pages";
 
 export default function ProseBasic() {
   return (

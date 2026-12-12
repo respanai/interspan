@@ -1,4 +1,4 @@
-import { Contents } from "@respan/paper";
+import { Contents } from "interspan/pages";
 
 export default function ContentsBasic() {
   return (

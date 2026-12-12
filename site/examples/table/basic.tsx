@@ -1,4 +1,4 @@
-import { Table } from "@respan/paper";
+import { Table } from "interspan/pages";
 
 export default function TableBasic() {
   return (

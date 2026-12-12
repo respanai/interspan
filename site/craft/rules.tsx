@@ -1,0 +1,250 @@
+import { Button, Code, Field, Stack, Table, Text } from "interspan/pages";
+import type { Rule } from "@/components/rule";
+
+// The rules of the system, in five parts named for what you are doing when you need them.
+// A rule says where the system keeps it, so it is a spec, not advice. "No" specimens break the rule on purpose.
+
+const wrong = { fontFamily: "inherit" } as const;
+
+export const parts: { name: string; lead: string; rules: Rule[] }[] = [
+  {
+    name: "Set",
+    lead: "Type, measure and alignment.",
+    rules: [
+      {
+        rule: "One type scale. A size that is not on it does not exist.",
+        kept: ["--interspan-font-*", "lint-values"],
+        yes: (
+          <Stack gap={8}>
+            <Text size="heading">Heading</Text>
+            <Text size="body">Body under it</Text>
+            <Text size="label" tone="soft">
+              A note
+            </Text>
+          </Stack>
+        ),
+        no: (
+          <div style={{ ...wrong, display: "grid", gap: 3 }}>
+            <div style={{ fontSize: 23, fontWeight: 700 }}>Heading</div>
+            <div style={{ fontSize: 15.5, fontWeight: 600 }}>Body under it</div>
+            <div style={{ fontSize: 11, opacity: 0.6 }}>A note</div>
+          </div>
+        ),
+      },
+      {
+        rule: "Two weights. Hierarchy comes from size and space before weight.",
+        kept: ["--interspan-font-weight-regular", "--interspan-font-weight-strong"],
+      },
+      {
+        rule: "A line of reading text stops at about seventy characters.",
+        kept: ["--interspan-size-measure"],
+      },
+      {
+        rule: "Edges align by the letters, not by the boxes around them.",
+        kept: ["text-box: trim-both cap alphabetic", "measure"],
+      },
+      {
+        rule: "Numbers in a column take equal widths and align at the end.",
+        kept: ['align: "end"'],
+        yes: (
+          <Table
+            columns={[{ name: "Run" }, { name: "Time", align: "end" }]}
+            rows={[
+              ["First", "1,111 ms"],
+              ["Second", "88 ms"],
+            ]}
+          />
+        ),
+        no: (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontSize: 14 }}>
+            <span>First</span>
+            <span>1,111 ms</span>
+            <span>Second</span>
+            <span>88 ms</span>
+          </div>
+        ),
+      },
+      {
+        rule: "Real characters: × for times, − for minus, … for more, curly quotes.",
+        yes: <Text size="lead">2 × 4 − 1 “seven”</Text>,
+        no: <Text size="lead">2 x 4 - 1 "seven"</Text>,
+      },
+    ],
+  },
+  {
+    name: "Mean",
+    lead: "Color, emphasis and words.",
+    rules: [
+      {
+        rule: "Color means something or it is gray. Red failed, orange warns, green worked.",
+        kept: [
+          "--interspan-color-error",
+          "--interspan-color-warning",
+          "--interspan-color-success",
+          "--interspan-color-focus",
+        ],
+      },
+      {
+        rule: "One filled action in view. Everything beside it is quieter.",
+        kept: ["Button primary", "Button secondary"],
+        yes: (
+          <>
+            <Button size="small" variant="primary">
+              Publish
+            </Button>
+            <Button size="small" variant="secondary">
+              Preview
+            </Button>
+          </>
+        ),
+        no: (
+          <>
+            <Button size="small" variant="primary">
+              Publish
+            </Button>
+            <Button size="small" variant="primary">
+              Preview
+            </Button>
+          </>
+        ),
+      },
+      {
+        rule: "Sentence case and the fewest words. Never “successfully”, never “please”.",
+        yes: <Text size="body">Draft saved</Text>,
+        no: <Text size="body">Your Draft Was Successfully Saved!</Text>,
+      },
+      {
+        rule: "A button names what it does.",
+        yes: (
+          <Button size="small" variant="primary">
+            Send invite
+          </Button>
+        ),
+        no: (
+          <Button size="small" variant="primary">
+            Submit
+          </Button>
+        ),
+      },
+      {
+        rule: "Numbers carry their unit and one precision: 1.2K, $40, 12 ms.",
+        yes: <Text size="body">1.2K requests · $40 · 12 ms</Text>,
+        no: <Text size="body">1200.00 requests · 40 · 0.012s</Text>,
+      },
+    ],
+  },
+  {
+    name: "Move",
+    lead: "Motion.",
+    rules: [
+      {
+        rule: "Something moves only because someone acted. Nothing moves on load or on scroll.",
+        kept: ["Motion"],
+      },
+      {
+        rule: "Nothing grows or shrinks. A thing arrives a short way off and fades in.",
+        kept: ["--interspan-travel", "lint-values"],
+      },
+      {
+        rule: "Leaving is faster than arriving.",
+        kept: [
+          "--interspan-duration-arrive",
+          "--interspan-duration-leave",
+          "--interspan-ease-arrive",
+          "--interspan-ease-leave",
+        ],
+      },
+      {
+        rule: "What is used many times a minute does not move: tabs, keys, the next tip along a row.",
+        kept: ["Tabs", "Tooltip"],
+      },
+      {
+        rule: "Asked for less motion, things fade in place. Color still changes.",
+        kept: ["prefers-reduced-motion", "--interspan-travel: 0px"],
+      },
+      {
+        rule: "A theme switch changes every color at once.",
+        kept: ["ThemeSwitch"],
+      },
+    ],
+  },
+  {
+    name: "Respond",
+    lead: "States, touch and the keyboard.",
+    rules: [
+      {
+        rule: "Rest, hover, press and focus each look different, and none of them changes a size.",
+        kept: ["--interspan-color-ink-hover", "--interspan-color-ink-press"],
+        yes: (
+          <Button size="large" variant="primary">
+            Hold me
+          </Button>
+        ),
+      },
+      {
+        rule: "A finger gets 44 pixels, whatever the size of the control.",
+        kept: ["--interspan-size-target"],
+      },
+      {
+        rule: "Focus shows from the keyboard only: an ink ring with the page showing through a gap, or a rule or tint in the component's own shape.",
+        kept: [":focus-visible", "--interspan-color-focus"],
+      },
+      {
+        rule: "An error sits under its field and says what to do.",
+        kept: ["Field error"],
+        yes: <Field label="Email" name="email-yes" defaultValue="name@" error="Add the part after @" />,
+        no: <Text size="body">Error: invalid input.</Text>,
+      },
+      {
+        rule: "Hover effects only where there is a pointer that hovers.",
+        kept: ["@media (hover: hover)"],
+      },
+      {
+        rule: "A copy answers in place. No toast.",
+        kept: ["Code copy", "CodeBlock"],
+        yes: <Code copy>npm install</Code>,
+      },
+    ],
+  },
+  {
+    name: "Hold",
+    lead: "Stability and structure.",
+    rules: [
+      {
+        rule: "Nothing on the page shifts when something loads, changes state or is pointed at.",
+        kept: ["CodeBlock", "measure"],
+      },
+      {
+        rule: "Square corners and hairlines. Depth is a line, never a shadow.",
+        kept: ["--interspan-radius", "--interspan-size-line"],
+      },
+      {
+        rule: "Two control heights. There is no third.",
+        kept: ["--interspan-control-small-height", "--interspan-control-large-height"],
+      },
+      {
+        rule: "Every value is a token. The build fails on one that is not.",
+        kept: ["lint-values"],
+      },
+      {
+        rule: "Every edge is measured at five window widths before it ships.",
+        kept: ["measure"],
+      },
+    ],
+  },
+];
+
+export const learnedFrom = [
+  { name: "Emil Kowalski, animations.dev", href: "https://animations.dev" },
+  { name: "Apple Human Interface Guidelines", href: "https://developer.apple.com/design/human-interface-guidelines" },
+  { name: "Material Design, motion", href: "https://m3.material.io/styles/motion/overview" },
+  { name: "IBM Carbon", href: "https://carbondesignsystem.com" },
+  { name: "Shopify Polaris", href: "https://polaris.shopify.com" },
+  { name: "GitHub Primer", href: "https://primer.style" },
+  { name: "Vercel Web Interface Guidelines", href: "https://vercel.com/design/guidelines" },
+  {
+    name: "Robert Bringhurst, The Elements of Typographic Style",
+    href: "https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style",
+  },
+  { name: "Matthew Butterick, Practical Typography", href: "https://practicaltypography.com" },
+];

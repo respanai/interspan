@@ -1,0 +1,54 @@
+/* Tabs: names on one line, the open one in ink. A hairline runs under the names. */
+.interspan-tabs-list {
+  display: flex;
+  gap: var(--interspan-space-24);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  overflow-x: auto;
+}
+.interspan-tab {
+  position: relative;
+  flex: none;
+  height: var(--interspan-size-target);
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-tab[aria-selected="true"] {
+  color: var(--interspan-color-ink);
+}
+.interspan-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--interspan-size-line);
+  background: var(--interspan-color-ink);
+}
+/* Focus moves the rule: the tab in focus is underlined at the ring's weight. */
+.interspan-tab:focus-visible {
+  outline: none;
+  color: var(--interspan-color-ink);
+}
+.interspan-tab:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--interspan-size-outline);
+  background: var(--interspan-color-focus);
+}
+@media (hover: hover) {
+  .interspan-tab:hover {
+    color: var(--interspan-color-ink);
+  }
+}
+.interspan-tab-panel {
+  padding-top: var(--interspan-space-24);
+}
+.interspan-tab-panel[hidden] {
+  display: none;
+}

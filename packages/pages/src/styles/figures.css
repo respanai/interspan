@@ -1,0 +1,29 @@
+/* Figures: numbers at title size over their names at label size. The name is read after the number. */
+.interspan-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--interspan-space-24) var(--interspan-layout-gutter);
+  margin: 0;
+}
+.interspan-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--interspan-space-8);
+}
+.interspan-figures dt {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-figures dd {
+  margin: 0;
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+}
+@media (max-width: 639px) {
+  .interspan-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

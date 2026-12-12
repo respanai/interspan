@@ -1,4 +1,4 @@
-import { Field } from "@respan/paper";
+import { Field } from "interspan/pages";
 
 export default function FieldError() {
   return <Field label="Email" name="email" type="email" defaultValue="name@" error="Enter a full email address" />;

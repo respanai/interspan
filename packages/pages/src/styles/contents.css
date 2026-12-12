@@ -1,0 +1,28 @@
+/* Contents: the parts of this page, small and soft, no numbers. */
+.interspan-contents ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  list-style: none;
+}
+.interspan-contents a {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-contents a::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-8) * -1);
+}
+@media (hover: hover) {
+  .interspan-contents a:hover {
+    color: var(--interspan-color-ink);
+  }
+}

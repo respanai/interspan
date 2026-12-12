@@ -5,7 +5,7 @@ import { execSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { extname, join } from "node:path";
-import * as t from "../packages/paper/src/tokens.ts";
+import * as t from "../packages/pages/src/tokens.ts";
 
 // Playwright comes from the project when installed there, otherwise from the machine.
 const require = createRequire(import.meta.url);
@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/paper/", ...["install", "color", "type", "space", "layout", "theme", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "link", "list", "prose", "quote", "rows", "table", "tabs", "tooltip"].map((n) => `/paper/${n}/`)];
+const pages = ["/", "/craft/", ...["set", "mean", "move", "respond", "hold"].map((n) => `/craft/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "theme", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -53,34 +53,41 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     const m = await p.evaluate(() => {
       const r = (el) => el.getBoundingClientRect();
       const cs = (el, pseudo) => getComputedStyle(el, pseudo);
-      const main = document.querySelector(".paper-page-main");
+      const main = document.querySelector(".interspan-page-main");
       const h1 = document.querySelector("h1");
       const lead = h1.nextElementSibling;
-      const h2 = document.querySelector("h2");
-      const mark = document.querySelector(".paper-header-home svg");
-      const name = document.querySelector(".paper-header-home .paper-text");
+      const wide = main.hasAttribute("data-wide");
+      const h2 = document.querySelector("section > h2");
+      const mark = document.querySelector(".interspan-header-home svg");
+      const name = document.querySelector(".interspan-header-home .interspan-text");
       return {
+        wide,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        mainLeft: r(main).left, mainRight: r(main).right, bar: r(document.querySelector(".paper-header")).height,
+        mainLeft: r(main).left, mainRight: r(main).right, bar: r(document.querySelector(".interspan-header")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
         leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
-        h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.paper-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
-        sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
+        ...(h2 ? {
+          h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.interspan-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
+          sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
+        } : {}),
         markTop: r(mark).top, nameTop: r(name).top, markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
-        buttons: [...document.querySelectorAll(".paper-button:not([data-full-width])")].map((el) => ({
+        buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].map((el) => ({
           size: el.dataset.size, h: r(el).height, pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
-        inputs: [...document.querySelectorAll(".paper-field input")].filter((el) => el.offsetParent).map((el) => r(el).height),
-        tabs: [...document.querySelectorAll(".paper-tab")].map((el) => r(el).height),
-        rules: [...document.querySelectorAll(".paper-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
+        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => r(el).height),
+        tabs: [...document.querySelectorAll(".interspan-tab")].map((el) => r(el).height),
+        rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
     });
     eq(`${at} sideways overflow`, m.overflow, 0);
     const L = t.layout[mode];
     eq(`${at} bar height`, m.bar, t.size.header.value);
-    if (mode === "desktop") {
+    if (m.wide) {
+      eq(`${at} page starts on the margin`, m.mainLeft, L.margin);
+      eq(`${at} page ends on the margin`, width - m.mainRight, L.margin);
+    } else if (mode === "desktop") {
       const col = (width - 2 * L.margin - 3 * L.gutter) / 4;
       eq(`${at} document starts on column 2`, m.mainLeft, L.margin + col + L.gutter);
       eq(`${at} document ends on column 3`, m.mainRight, L.margin + 3 * col + 2 * L.gutter);
@@ -91,9 +98,9 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
     eq(`${at} lead size`, m.leadSize, t.font.lead[typeKey][0]);
     eq(`${at} head to lead`, m.leadTop - m.h1.bottom, 24);
-    eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
-    eq(`${at} section gap`, m.sectionGap, 64);
-    eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
+    if (m.h2Size) eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
+    if (!m.wide && m.h2Size) eq(`${at} section gap`, m.sectionGap, 64);
+    if (m.h2Size) eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
     eq(`${at} name centered on the logo`, (m.markTop + m.markBottom) / 2 - (m.nameTop + m.nameBottom) / 2, 0);
     eq(`${at} wordmark cap height`, m.markH, t.size.logo.value);
     for (const [i, bn] of m.buttons.entries()) {

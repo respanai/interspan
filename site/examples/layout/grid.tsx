@@ -1,4 +1,4 @@
-import { Cell, Grid, Text } from "@respan/paper";
+import { Cell, Grid, Text } from "interspan/pages";
 
 export default function LayoutGrid() {
   return (

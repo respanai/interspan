@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "@respan/paper";
+import { Button, Tooltip } from "interspan/pages";
 
 export default function TooltipBasic() {
   return (

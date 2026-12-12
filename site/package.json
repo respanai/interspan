@@ -3,7 +3,7 @@
   "private": true,
   "scripts": { "dev": "next dev -p 3220", "build": "next build", "start": "npx serve out -l 3220" },
   "dependencies": {
-    "@respan/paper": "*",
+    "interspan": "*",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19"

@@ -1,6 +1,6 @@
-// tokens.ts -> tokens.css (what the components use) and paper.tokens.json (W3C Design Tokens format, for other tools).
+// tokens.ts -> tokens.css (what the components use) and interspan.tokens.json (W3C Design Tokens format, for other tools).
 import { writeFileSync } from "node:fs";
-import * as t from "../packages/paper/src/tokens.ts";
+import * as t from "../packages/pages/src/tokens.ts";
 
 const px = (n: number) => (n === 0 ? "0" : `${n}px`);
 const lines = (rows: string[], indent = "  ") => rows.map((r) => indent + r).join("\n");
@@ -8,49 +8,62 @@ const lines = (rows: string[], indent = "  ") => rows.map((r) => indent + r).joi
 const fonts = (key: "desktop" | "phone") =>
   Object.entries(t.font).map(([name, f]) => {
     const [fontSize, lineHeight] = f[key];
-    return `--paper-font-${name}: ${f.weight} ${px(fontSize)}/${px(lineHeight)} var(--paper-font-family-${"family" in f ? f.family : "sans"});`;
+    return `--interspan-font-${name}: ${f.weight} ${px(fontSize)}/${px(lineHeight)} var(--interspan-font-family-${"family" in f ? f.family : "sans"});`;
   });
 const layout = (l: { margin: number; gutter: number; section: number }) => [
-  `--paper-layout-margin: ${px(l.margin)};`,
-  `--paper-layout-gutter: ${px(l.gutter)};`,
-  `--paper-layout-section: ${px(l.section)};`,
+  `--interspan-layout-margin: ${px(l.margin)};`,
+  `--interspan-layout-gutter: ${px(l.gutter)};`,
+  `--interspan-layout-section: ${px(l.section)};`,
 ];
 
 const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
-${lines(Object.entries(t.color).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
+${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
 
-${lines(t.space.map((n) => `--paper-space-${n}: ${px(n)};`))}
+${lines(t.space.map((n) => `--interspan-space-${n}: ${px(n)};`))}
 
-${lines(Object.entries(t.fontFamily).map(([k, v]) => `--paper-font-family-${k}: ${v};`))}
-${lines(Object.entries(t.fontWeight).map(([k, v]) => `--paper-font-weight-${k}: ${v};`))}
+${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
+${lines(Object.entries(t.fontWeight).map(([k, v]) => `--interspan-font-weight-${k}: ${v};`))}
 ${lines(fonts("desktop"))}
-${lines(Object.entries(t.font).map(([name, f]) => `--paper-tracking-${name}: ${f.tracking === 0 ? "0" : `${f.tracking}em`};`))}
+${lines(Object.entries(t.font).map(([name, f]) => `--interspan-tracking-${name}: ${f.tracking === 0 ? "0" : `${f.tracking}em`};`))}
 
-${lines(Object.entries(t.control).flatMap(([k, c]) => [`--paper-control-${k}-height: ${px(c.height)};`, `--paper-control-${k}-padding: ${px(c.padding)};`]))}
-${lines(Object.entries(t.size).map(([k, v]) => `--paper-size-${k}: ${px(v.value)};`))}
-  --paper-radius: ${px(t.radius.value)};
+${lines(Object.entries(t.control).flatMap(([k, c]) => [`--interspan-control-${k}-height: ${px(c.height)};`, `--interspan-control-${k}-padding: ${px(c.padding)};`]))}
+${lines(Object.entries(t.size).map(([k, v]) => `--interspan-size-${k}: ${px(v.value)};`))}
+  --interspan-radius: ${px(t.radius.value)};
 
-${lines(Object.entries(t.duration).map(([k, v]) => `--paper-duration-${k}: ${v.value}ms;`))}
-${lines(Object.entries(t.opacity).map(([k, v]) => `--paper-opacity-${k}: ${v.value};`))}
+${lines(Object.entries(t.duration).map(([k, v]) => `--interspan-duration-${k}: ${v.value}ms;`))}
+${lines(Object.entries(t.ease).map(([k, v]) => `--interspan-ease-${k}: ${v.value};`))}
+  --interspan-travel: ${px(t.travel.value)};
+${lines(Object.entries(t.opacity).map(([k, v]) => `--interspan-opacity-${k}: ${v.value};`))}
 
-  --paper-layout-columns: ${t.columns};
+  --interspan-layout-columns: ${t.columns};
 ${lines(layout(t.layout.desktop))}
 }
-.paper[data-theme="dark"],
-:root[data-theme="dark"] .paper:not([data-theme]) {
-${lines(Object.entries(t.colorDark).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
+.interspan[data-theme="dark"],
+:root[data-theme="dark"] .interspan:not([data-theme]) {
+${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
   color-scheme: dark;
 }
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --interspan-travel: 0px;
+  }
+}
+/* A theme switch changes every color at once, without a transition. */
+:root[data-switching] *,
+:root[data-switching] *::before,
+:root[data-switching] *::after {
+  transition: none !important;
+}
 :root[data-mono="roboto"] {
-  --paper-font-family-mono: ${t.mono.roboto.family};
+  --interspan-font-family-mono: ${t.mono.roboto.family};
 }
 :root[data-theme="dark"] {
   background: ${t.colorDark.paper.value};
   color-scheme: dark;
 }
-.paper[data-theme="light"] {
-${lines(Object.entries(t.color).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
+.interspan[data-theme="light"] {
+${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
   color-scheme: light;
 }
 @media (max-width: ${t.breakpoint.desktop - 1}px) {
@@ -87,7 +100,7 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-writeFileSync(new URL("../packages/paper/src/tokens.css", import.meta.url), css);
+writeFileSync(new URL("../packages/pages/src/tokens.css", import.meta.url), css);
 
 // The same values in the W3C Design Tokens format (2025.10), so Figma, Style Dictionary and others can read them.
 const dim = (n: number) => ({ value: n, unit: "px" });
@@ -123,5 +136,5 @@ const json = {
   opacity: group("number", Object.entries(t.opacity), (v) => v.value, (v) => v.use),
   breakpoint: group("dimension", Object.entries(t.breakpoint), dim),
 };
-writeFileSync(new URL("../packages/paper/paper.tokens.json", import.meta.url), JSON.stringify(json, null, 2) + "\n");
-console.log("tokens.css and paper.tokens.json written");
+writeFileSync(new URL("../packages/pages/interspan.tokens.json", import.meta.url), JSON.stringify(json, null, 2) + "\n");
+console.log("tokens.css and interspan.tokens.json written");

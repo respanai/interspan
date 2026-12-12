@@ -1,0 +1,43 @@
+/* Theme: a part of a page in the other theme. It pads itself, since its ground differs from the page around it. */
+/* ThemeSwitch: a subtle link that is a button. It stays hidden until it knows the theme, so it never shows the wrong word. */
+.interspan-theme-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  visibility: hidden;
+}
+.interspan-theme-switch[data-ready] {
+  visibility: visible;
+}
+.interspan-theme {
+  padding: var(--interspan-space-24) var(--interspan-space-16);
+}
+/* MonoSwitch: two names in the type around it. The one in use is ink, the other faint until pointed at. */
+.interspan-mono-switch {
+  display: inline-flex;
+  gap: var(--interspan-space-16);
+  visibility: hidden;
+}
+.interspan-mono-switch[data-ready] {
+  visibility: visible;
+}
+.interspan-mono-switch button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--interspan-color-ink-faint);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-mono-switch button[aria-pressed="true"] {
+  color: var(--interspan-color-ink);
+  cursor: default;
+}
+@media (hover: hover) {
+  .interspan-mono-switch button[aria-pressed="false"]:hover {
+    color: var(--interspan-color-ink-soft);
+  }
+}

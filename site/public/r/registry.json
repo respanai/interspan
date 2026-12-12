@@ -1,11 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "paper",
+  "name": "interspan-pages",
   "homepage": "https://design.respan.ai",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-base",
+      "name": "interspan-base",
       "type": "registry:component",
       "title": "Paper base",
       "dependencies": [
@@ -14,35 +14,35 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "packages/paper/src/tokens.ts",
+          "path": "packages/pages/src/tokens.ts",
           "type": "registry:file",
-          "target": "components/paper/tokens.ts"
+          "target": "components/interspan/tokens.ts"
         },
         {
-          "path": "packages/paper/src/tokens.css",
+          "path": "packages/pages/src/tokens.css",
           "type": "registry:file",
-          "target": "components/paper/tokens.css"
+          "target": "components/interspan/tokens.css"
         },
         {
-          "path": "packages/paper/src/fonts.css",
+          "path": "packages/pages/src/fonts.css",
           "type": "registry:file",
-          "target": "components/paper/fonts.css"
+          "target": "components/interspan/fonts.css"
         },
         {
-          "path": "packages/paper/src/flag.ts",
+          "path": "packages/pages/src/flag.ts",
           "type": "registry:file",
-          "target": "components/paper/flag.ts"
+          "target": "components/interspan/flag.ts"
         },
         {
-          "path": "packages/paper/src/styles/base.css",
+          "path": "packages/pages/src/styles/base.css",
           "type": "registry:file",
-          "target": "components/paper/styles/base.css"
+          "target": "components/interspan/styles/base.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-roboto-mono",
+      "name": "interspan-roboto-mono",
       "type": "registry:component",
       "title": "Paper roboto-mono",
       "dependencies": [
@@ -53,15 +53,15 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/fonts-roboto-mono.css",
+          "path": "packages/pages/src/fonts-roboto-mono.css",
           "type": "registry:file",
-          "target": "components/paper/fonts-roboto-mono.css"
+          "target": "components/interspan/fonts-roboto-mono.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-text",
+      "name": "interspan-text",
       "type": "registry:component",
       "title": "Paper text",
       "dependencies": [],
@@ -70,20 +70,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/text.tsx",
+          "path": "packages/pages/src/text.tsx",
           "type": "registry:file",
-          "target": "components/paper/text.tsx"
+          "target": "components/interspan/text.tsx"
         },
         {
-          "path": "packages/paper/src/styles/text.css",
+          "path": "packages/pages/src/styles/text.css",
           "type": "registry:file",
-          "target": "components/paper/styles/text.css"
+          "target": "components/interspan/styles/text.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-layout",
+      "name": "interspan-layout",
       "type": "registry:component",
       "title": "Paper layout",
       "dependencies": [],
@@ -92,20 +92,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/layout.tsx",
+          "path": "packages/pages/src/layout.tsx",
           "type": "registry:file",
-          "target": "components/paper/layout.tsx"
+          "target": "components/interspan/layout.tsx"
         },
         {
-          "path": "packages/paper/src/styles/layout.css",
+          "path": "packages/pages/src/styles/layout.css",
           "type": "registry:file",
-          "target": "components/paper/styles/layout.css"
+          "target": "components/interspan/styles/layout.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-button",
+      "name": "interspan-button",
       "type": "registry:component",
       "title": "Paper button",
       "dependencies": [],
@@ -114,20 +114,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/button.tsx",
+          "path": "packages/pages/src/button.tsx",
           "type": "registry:file",
-          "target": "components/paper/button.tsx"
+          "target": "components/interspan/button.tsx"
         },
         {
-          "path": "packages/paper/src/styles/button.css",
+          "path": "packages/pages/src/styles/button.css",
           "type": "registry:file",
-          "target": "components/paper/styles/button.css"
+          "target": "components/interspan/styles/button.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-link",
+      "name": "interspan-link",
       "type": "registry:component",
       "title": "Paper link",
       "dependencies": [],
@@ -136,20 +136,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/link.tsx",
+          "path": "packages/pages/src/link.tsx",
           "type": "registry:file",
-          "target": "components/paper/link.tsx"
+          "target": "components/interspan/link.tsx"
         },
         {
-          "path": "packages/paper/src/styles/link.css",
+          "path": "packages/pages/src/styles/link.css",
           "type": "registry:file",
-          "target": "components/paper/styles/link.css"
+          "target": "components/interspan/styles/link.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-table",
+      "name": "interspan-table",
       "type": "registry:component",
       "title": "Paper table",
       "dependencies": [],
@@ -158,20 +158,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/table.tsx",
+          "path": "packages/pages/src/table.tsx",
           "type": "registry:file",
-          "target": "components/paper/table.tsx"
+          "target": "components/interspan/table.tsx"
         },
         {
-          "path": "packages/paper/src/styles/table.css",
+          "path": "packages/pages/src/styles/table.css",
           "type": "registry:file",
-          "target": "components/paper/styles/table.css"
+          "target": "components/interspan/styles/table.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-tooltip",
+      "name": "interspan-tooltip",
       "type": "registry:component",
       "title": "Paper tooltip",
       "dependencies": [],
@@ -180,20 +180,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/tooltip.tsx",
+          "path": "packages/pages/src/tooltip.tsx",
           "type": "registry:file",
-          "target": "components/paper/tooltip.tsx"
+          "target": "components/interspan/tooltip.tsx"
         },
         {
-          "path": "packages/paper/src/styles/tooltip.css",
+          "path": "packages/pages/src/styles/tooltip.css",
           "type": "registry:file",
-          "target": "components/paper/styles/tooltip.css"
+          "target": "components/interspan/styles/tooltip.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-code",
+      "name": "interspan-code",
       "type": "registry:component",
       "title": "Paper code",
       "dependencies": [],
@@ -203,25 +203,25 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/code.tsx",
+          "path": "packages/pages/src/code.tsx",
           "type": "registry:file",
-          "target": "components/paper/code.tsx"
+          "target": "components/interspan/code.tsx"
         },
         {
-          "path": "packages/paper/src/copy-button.tsx",
+          "path": "packages/pages/src/copy-button.tsx",
           "type": "registry:file",
-          "target": "components/paper/copy-button.tsx"
+          "target": "components/interspan/copy-button.tsx"
         },
         {
-          "path": "packages/paper/src/styles/code.css",
+          "path": "packages/pages/src/styles/code.css",
           "type": "registry:file",
-          "target": "components/paper/styles/code.css"
+          "target": "components/interspan/styles/code.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-kbd",
+      "name": "interspan-kbd",
       "type": "registry:component",
       "title": "Paper kbd",
       "dependencies": [],
@@ -230,20 +230,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/kbd.tsx",
+          "path": "packages/pages/src/kbd.tsx",
           "type": "registry:file",
-          "target": "components/paper/kbd.tsx"
+          "target": "components/interspan/kbd.tsx"
         },
         {
-          "path": "packages/paper/src/styles/kbd.css",
+          "path": "packages/pages/src/styles/kbd.css",
           "type": "registry:file",
-          "target": "components/paper/styles/kbd.css"
+          "target": "components/interspan/styles/kbd.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-list",
+      "name": "interspan-list",
       "type": "registry:component",
       "title": "Paper list",
       "dependencies": [],
@@ -252,20 +252,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/list.tsx",
+          "path": "packages/pages/src/list.tsx",
           "type": "registry:file",
-          "target": "components/paper/list.tsx"
+          "target": "components/interspan/list.tsx"
         },
         {
-          "path": "packages/paper/src/styles/list.css",
+          "path": "packages/pages/src/styles/list.css",
           "type": "registry:file",
-          "target": "components/paper/styles/list.css"
+          "target": "components/interspan/styles/list.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-quote",
+      "name": "interspan-quote",
       "type": "registry:component",
       "title": "Paper quote",
       "dependencies": [],
@@ -274,20 +274,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/quote.tsx",
+          "path": "packages/pages/src/quote.tsx",
           "type": "registry:file",
-          "target": "components/paper/quote.tsx"
+          "target": "components/interspan/quote.tsx"
         },
         {
-          "path": "packages/paper/src/styles/quote.css",
+          "path": "packages/pages/src/styles/quote.css",
           "type": "registry:file",
-          "target": "components/paper/styles/quote.css"
+          "target": "components/interspan/styles/quote.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-callout",
+      "name": "interspan-callout",
       "type": "registry:component",
       "title": "Paper callout",
       "dependencies": [],
@@ -296,20 +296,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/callout.tsx",
+          "path": "packages/pages/src/callout.tsx",
           "type": "registry:file",
-          "target": "components/paper/callout.tsx"
+          "target": "components/interspan/callout.tsx"
         },
         {
-          "path": "packages/paper/src/styles/callout.css",
+          "path": "packages/pages/src/styles/callout.css",
           "type": "registry:file",
-          "target": "components/paper/styles/callout.css"
+          "target": "components/interspan/styles/callout.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-figure",
+      "name": "interspan-figure",
       "type": "registry:component",
       "title": "Paper figure",
       "dependencies": [],
@@ -318,20 +318,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/figure.tsx",
+          "path": "packages/pages/src/figure.tsx",
           "type": "registry:file",
-          "target": "components/paper/figure.tsx"
+          "target": "components/interspan/figure.tsx"
         },
         {
-          "path": "packages/paper/src/styles/figure.css",
+          "path": "packages/pages/src/styles/figure.css",
           "type": "registry:file",
-          "target": "components/paper/styles/figure.css"
+          "target": "components/interspan/styles/figure.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-field",
+      "name": "interspan-field",
       "type": "registry:component",
       "title": "Paper field",
       "dependencies": [],
@@ -340,20 +340,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/field.tsx",
+          "path": "packages/pages/src/field.tsx",
           "type": "registry:file",
-          "target": "components/paper/field.tsx"
+          "target": "components/interspan/field.tsx"
         },
         {
-          "path": "packages/paper/src/styles/field.css",
+          "path": "packages/pages/src/styles/field.css",
           "type": "registry:file",
-          "target": "components/paper/styles/field.css"
+          "target": "components/interspan/styles/field.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-tabs",
+      "name": "interspan-tabs",
       "type": "registry:component",
       "title": "Paper tabs",
       "dependencies": [],
@@ -362,20 +362,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/tabs.tsx",
+          "path": "packages/pages/src/tabs.tsx",
           "type": "registry:file",
-          "target": "components/paper/tabs.tsx"
+          "target": "components/interspan/tabs.tsx"
         },
         {
-          "path": "packages/paper/src/styles/tabs.css",
+          "path": "packages/pages/src/styles/tabs.css",
           "type": "registry:file",
-          "target": "components/paper/styles/tabs.css"
+          "target": "components/interspan/styles/tabs.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-accordion",
+      "name": "interspan-accordion",
       "type": "registry:component",
       "title": "Paper accordion",
       "dependencies": [],
@@ -384,20 +384,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/accordion.tsx",
+          "path": "packages/pages/src/accordion.tsx",
           "type": "registry:file",
-          "target": "components/paper/accordion.tsx"
+          "target": "components/interspan/accordion.tsx"
         },
         {
-          "path": "packages/paper/src/styles/accordion.css",
+          "path": "packages/pages/src/styles/accordion.css",
           "type": "registry:file",
-          "target": "components/paper/styles/accordion.css"
+          "target": "components/interspan/styles/accordion.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-dialog",
+      "name": "interspan-dialog",
       "type": "registry:component",
       "title": "Paper dialog",
       "dependencies": [],
@@ -407,20 +407,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/dialog.tsx",
+          "path": "packages/pages/src/dialog.tsx",
           "type": "registry:file",
-          "target": "components/paper/dialog.tsx"
+          "target": "components/interspan/dialog.tsx"
         },
         {
-          "path": "packages/paper/src/styles/dialog.css",
+          "path": "packages/pages/src/styles/dialog.css",
           "type": "registry:file",
-          "target": "components/paper/styles/dialog.css"
+          "target": "components/interspan/styles/dialog.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-theme",
+      "name": "interspan-theme",
       "type": "registry:component",
       "title": "Paper theme",
       "dependencies": [],
@@ -429,25 +429,25 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/theme.tsx",
+          "path": "packages/pages/src/theme.tsx",
           "type": "registry:file",
-          "target": "components/paper/theme.tsx"
+          "target": "components/interspan/theme.tsx"
         },
         {
-          "path": "packages/paper/src/theme-switch.tsx",
+          "path": "packages/pages/src/theme-switch.tsx",
           "type": "registry:file",
-          "target": "components/paper/theme-switch.tsx"
+          "target": "components/interspan/theme-switch.tsx"
         },
         {
-          "path": "packages/paper/src/styles/theme.css",
+          "path": "packages/pages/src/styles/theme.css",
           "type": "registry:file",
-          "target": "components/paper/styles/theme.css"
+          "target": "components/interspan/styles/theme.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-prose",
+      "name": "interspan-prose",
       "type": "registry:component",
       "title": "Paper prose",
       "dependencies": [],
@@ -456,20 +456,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/prose.tsx",
+          "path": "packages/pages/src/prose.tsx",
           "type": "registry:file",
-          "target": "components/paper/prose.tsx"
+          "target": "components/interspan/prose.tsx"
         },
         {
-          "path": "packages/paper/src/styles/prose.css",
+          "path": "packages/pages/src/styles/prose.css",
           "type": "registry:file",
-          "target": "components/paper/styles/prose.css"
+          "target": "components/interspan/styles/prose.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-rows",
+      "name": "interspan-rows",
       "type": "registry:component",
       "title": "Paper rows",
       "dependencies": [],
@@ -478,20 +478,64 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/rows.tsx",
+          "path": "packages/pages/src/rows.tsx",
           "type": "registry:file",
-          "target": "components/paper/rows.tsx"
+          "target": "components/interspan/rows.tsx"
         },
         {
-          "path": "packages/paper/src/styles/rows.css",
+          "path": "packages/pages/src/styles/rows.css",
           "type": "registry:file",
-          "target": "components/paper/styles/rows.css"
+          "target": "components/interspan/styles/rows.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-contents",
+      "name": "interspan-figures",
+      "type": "registry:component",
+      "title": "Paper figures",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/figures.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/figures.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/figures.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/figures.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-sidenote",
+      "type": "registry:component",
+      "title": "Paper sidenote",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/sidenote.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sidenote.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/sidenote.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sidenote.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-contents",
       "type": "registry:component",
       "title": "Paper contents",
       "dependencies": [],
@@ -500,20 +544,20 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/contents.tsx",
+          "path": "packages/pages/src/contents.tsx",
           "type": "registry:file",
-          "target": "components/paper/contents.tsx"
+          "target": "components/interspan/contents.tsx"
         },
         {
-          "path": "packages/paper/src/styles/contents.css",
+          "path": "packages/pages/src/styles/contents.css",
           "type": "registry:file",
-          "target": "components/paper/styles/contents.css"
+          "target": "components/interspan/styles/contents.css"
         }
       ]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-page",
+      "name": "interspan-page",
       "type": "registry:component",
       "title": "Paper page",
       "dependencies": [],
@@ -525,14 +569,14 @@
       ],
       "files": [
         {
-          "path": "packages/paper/src/page.tsx",
+          "path": "packages/pages/src/page.tsx",
           "type": "registry:file",
-          "target": "components/paper/page.tsx"
+          "target": "components/interspan/page.tsx"
         },
         {
-          "path": "packages/paper/src/styles/page.css",
+          "path": "packages/pages/src/styles/page.css",
           "type": "registry:file",
-          "target": "components/paper/styles/page.css"
+          "target": "components/interspan/styles/page.css"
         }
       ]
     }

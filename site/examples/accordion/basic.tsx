@@ -1,4 +1,4 @@
-import { Accordion, Text } from "@respan/paper";
+import { Accordion, Text } from "interspan/pages";
 
 export default function AccordionBasic() {
   return (

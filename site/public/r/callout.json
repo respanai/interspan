@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "paper-callout",
+  "name": "interspan-callout",
   "type": "registry:component",
   "title": "Paper callout",
   "dependencies": [],
@@ -9,16 +9,16 @@
   ],
   "files": [
     {
-      "path": "packages/paper/src/callout.tsx",
+      "path": "packages/pages/src/callout.tsx",
       "type": "registry:file",
-      "target": "components/paper/callout.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\nexport type CalloutTone = \"note\" | \"warning\" | \"error\" | \"success\";\nconst CALLOUT_KIND: Record<CalloutTone, string> = { note: \"Note\", warning: \"Warning\", error: \"Error\", success: \"Good to know\" };\n\n/** A note beside the text. One word says what kind it is, in the color of its meaning. */\nexport function Callout(props: { tone: CalloutTone; children: ReactNode }) {\n  return (\n    <aside className=\"paper-callout\" data-tone={props.tone}>\n      <div className=\"paper-callout-kind\">{CALLOUT_KIND[props.tone]}</div>\n      {props.children}\n    </aside>\n  );\n}\n"
+      "target": "components/interspan/callout.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type CalloutTone = \"note\" | \"warning\" | \"error\" | \"success\";\nconst CALLOUT_KIND: Record<CalloutTone, string> = { note: \"Note\", warning: \"Warning\", error: \"Error\", success: \"Good to know\" };\n\n/** A note beside the text. One word says what kind it is, in the color of its meaning. */\nexport function Callout(props: { tone: CalloutTone; children: ReactNode }) {\n  return (\n    <aside className=\"interspan-callout\" data-tone={props.tone}>\n      <div className=\"interspan-callout-kind\">{CALLOUT_KIND[props.tone]}</div>\n      {props.children}\n    </aside>\n  );\n}\n"
     },
     {
-      "path": "packages/paper/src/styles/callout.css",
+      "path": "packages/pages/src/styles/callout.css",
       "type": "registry:file",
-      "target": "components/paper/styles/callout.css",
-      "content": "/* Callout: one word says what kind of note it is, in the color of its meaning. No box and no icon. */\n.paper-callout {\n  display: flex;\n  flex-direction: column;\n  gap: var(--paper-space-8);\n  max-inline-size: var(--paper-size-measure);\n  padding-inline-start: var(--paper-space-16);\n  border-inline-start: var(--paper-size-line) solid var(--paper-color-line);\n}\n.paper-callout-kind {\n  font: var(--paper-font-label);\n  font-weight: var(--paper-font-weight-strong);\n  letter-spacing: var(--paper-tracking-label);\n  text-box: trim-both cap alphabetic;\n  color: var(--paper-color-ink-soft);\n}\n.paper-callout[data-tone=\"warning\"] .paper-callout-kind {\n  color: var(--paper-color-warning);\n}\n.paper-callout[data-tone=\"error\"] .paper-callout-kind {\n  color: var(--paper-color-error);\n}\n.paper-callout[data-tone=\"success\"] .paper-callout-kind {\n  color: var(--paper-color-success);\n}\n"
+      "target": "components/interspan/styles/callout.css",
+      "content": "/* Callout: one word says what kind of note it is, in the color of its meaning. No box and no icon. */\n.interspan-callout {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-8);\n  max-inline-size: var(--interspan-size-measure);\n  padding-inline-start: var(--interspan-space-16);\n  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-callout-kind {\n  font: var(--interspan-font-label);\n  font-weight: var(--interspan-font-weight-strong);\n  letter-spacing: var(--interspan-tracking-label);\n  text-box: trim-both cap alphabetic;\n  color: var(--interspan-color-ink-soft);\n}\n.interspan-callout[data-tone=\"warning\"] .interspan-callout-kind {\n  color: var(--interspan-color-warning);\n}\n.interspan-callout[data-tone=\"error\"] .interspan-callout-kind {\n  color: var(--interspan-color-error);\n}\n.interspan-callout[data-tone=\"success\"] .interspan-callout-kind {\n  color: var(--interspan-color-success);\n}\n"
     }
   ]
 }

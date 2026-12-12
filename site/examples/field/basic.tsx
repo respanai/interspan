@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, Stack } from "@respan/paper";
+import { Field, Stack } from "interspan/pages";
 
 export default function FieldBasic() {
   const [email, setEmail] = useState("");

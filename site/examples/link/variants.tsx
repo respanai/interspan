@@ -1,4 +1,4 @@
-import { Link, Stack, Text } from "@respan/paper";
+import { Link, Stack, Text } from "interspan/pages";
 
 export default function LinkVariants() {
   return (

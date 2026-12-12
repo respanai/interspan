@@ -1,4 +1,4 @@
-import { Code, Text } from "@respan/paper";
+import { Code, Text } from "interspan/pages";
 
 export default function CodeInline() {
   return (

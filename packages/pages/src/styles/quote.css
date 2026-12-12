@@ -1,0 +1,19 @@
+/* Quote: the words at lead size, who said them under. No marks, no rule, no box. */
+.interspan-quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  max-inline-size: var(--interspan-size-measure);
+}
+.interspan-quote blockquote {
+  font: var(--interspan-font-lead);
+  letter-spacing: var(--interspan-tracking-lead);
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.interspan-quote figcaption {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}

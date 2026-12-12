@@ -1,0 +1,29 @@
+/* Figure: a picture at a set shape, its caption under. */
+.interspan-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+.interspan-figure :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--interspan-color-wash);
+}
+.interspan-figure[data-ratio="16:9"] :is(img, video) {
+  aspect-ratio: 16/9;
+}
+.interspan-figure[data-ratio="3:2"] :is(img, video) {
+  aspect-ratio: 3/2;
+}
+.interspan-figure[data-ratio="1:1"] :is(img, video) {
+  aspect-ratio: 1;
+}
+.interspan-figure figcaption {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+  max-inline-size: var(--interspan-size-measure);
+}

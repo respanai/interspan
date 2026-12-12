@@ -1,0 +1,102 @@
+/* Stack and Row: the only way space is put between things. */
+.interspan-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.interspan-stack > * {
+  min-width: 0;
+}
+.interspan-row {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.interspan-row[data-align="center"] {
+  align-items: center;
+}
+.interspan-row[data-align="baseline"] {
+  align-items: baseline;
+}
+.interspan-row[data-align="start"] {
+  align-items: flex-start;
+}
+.interspan-row[data-spread] {
+  justify-content: space-between;
+}
+:is(.interspan-stack, .interspan-row)[data-gap="4"] {
+  gap: var(--interspan-space-4);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="8"] {
+  gap: var(--interspan-space-8);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="16"] {
+  gap: var(--interspan-space-16);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="24"] {
+  gap: var(--interspan-space-24);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="40"] {
+  gap: var(--interspan-space-40);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="64"] {
+  gap: var(--interspan-space-64);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="104"] {
+  gap: var(--interspan-space-104);
+}
+:is(.interspan-stack, .interspan-row)[data-gap="168"] {
+  gap: var(--interspan-space-168);
+}
+
+/* Grid: the page's four columns. A cell names the column it starts on and how many it spans.
+   Under the desktop width every cell takes the full row. */
+.interspan-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  column-gap: var(--interspan-layout-gutter);
+  row-gap: var(--interspan-space-40);
+}
+.interspan-cell {
+  min-width: 0;
+}
+.interspan-cell[data-span="1"] {
+  grid-column-end: span 1;
+}
+.interspan-cell[data-span="2"] {
+  grid-column-end: span 2;
+}
+.interspan-cell[data-span="3"] {
+  grid-column-end: span 3;
+}
+.interspan-cell[data-span="4"] {
+  grid-column-end: span 4;
+}
+.interspan-cell[data-start="1"] {
+  grid-column-start: 1;
+}
+.interspan-cell[data-start="2"] {
+  grid-column-start: 2;
+}
+.interspan-cell[data-start="3"] {
+  grid-column-start: 3;
+}
+.interspan-cell[data-start="4"] {
+  grid-column-start: 4;
+}
+@media (max-width: 1099px) {
+  .interspan-cell[data-span] {
+    grid-column: 1/-1;
+  }
+}
+
+/* Section: a part of a page, one section gap from the part before it. */
+.interspan-section + .interspan-section {
+  margin-top: var(--interspan-layout-section);
+}
+
+/* Separator: a hairline. Use it only where the structure needs one. */
+.interspan-separator {
+  border: 0;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}

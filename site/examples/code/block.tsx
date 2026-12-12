@@ -1,4 +1,4 @@
-import { CodeBlock } from "@respan/paper";
+import { CodeBlock } from "interspan/pages";
 
 const CODE = `function greet(name: string) {
   return \`Hello, \${name}\`;

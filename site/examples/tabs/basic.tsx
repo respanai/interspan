@@ -1,4 +1,4 @@
-import { Tabs, Text } from "@respan/paper";
+import { Tabs, Text } from "interspan/pages";
 
 export default function TabsBasic() {
   return (

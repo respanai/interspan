@@ -1,4 +1,4 @@
-import { Rows } from "@respan/paper";
+import { Rows } from "interspan/pages";
 
 export default function RowsBasic() {
   return (

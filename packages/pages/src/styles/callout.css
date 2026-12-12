@@ -1,0 +1,25 @@
+/* Callout: one word says what kind of note it is, in the color of its meaning. No box and no icon. */
+.interspan-callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  max-inline-size: var(--interspan-size-measure);
+  padding-inline-start: var(--interspan-space-16);
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-callout-kind {
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+  text-box: trim-both cap alphabetic;
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-callout[data-tone="warning"] .interspan-callout-kind {
+  color: var(--interspan-color-warning);
+}
+.interspan-callout[data-tone="error"] .interspan-callout-kind {
+  color: var(--interspan-color-error);
+}
+.interspan-callout[data-tone="success"] .interspan-callout-kind {
+  color: var(--interspan-color-success);
+}
