@@ -64,7 +64,7 @@ export default function Page() {
       </Section>
       <Section name="Fonts">
         <Text size="body">
-          Unzip <Link href="/fonts/RespanMono.zip" variant="inline">Respan Mono</Link> into <Code copy>public/fonts/respan-mono</Code>.
+          Unzip <Link href="/fonts/RespanMono.zip" variant="inline">Respan Mono</Link> into <Code copy>public/fonts/respan-mono</Code>. For Roboto Mono instead, add <Code copy={add("roboto-mono")}>roboto-mono</Code> and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
         </Text>
       </Section>
       <Section name="2. Add a component">

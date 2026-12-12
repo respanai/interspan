@@ -107,9 +107,17 @@ export const font = {
 
 export const fontWeight = { regular: 400, strong: 500 } as const;
 
+// Mono is a choice: Respan Mono, or Roboto Mono with data-mono="roboto" on <html>.
+// Both take the same width per character, so switching moves no column and no line break.
+export const mono = {
+  respan: { name: "Respan Mono", family: '"Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace' },
+  roboto: { name: "Roboto Mono", family: '"Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace' },
+} as const;
+export type MonoName = keyof typeof mono;
+
 export const fontFamily = {
   sans: '"Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
-  mono: '"Respan Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  mono: mono.respan.family,
 } as const;
 
 // Everything pressed or typed into shares these two heights.

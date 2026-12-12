@@ -19,6 +19,6 @@ export { Theme } from "./theme";
 export { Prose } from "./prose";
 export { Rows, type RowItem } from "./rows";
 export { Contents, type ContentsItem } from "./contents";
-export type { ColorName, ControlSize, FontName, Space, ThemeName } from "./tokens";
+export type { ColorName, ControlSize, FontName, MonoName, Space, ThemeName } from "./tokens";
 export { useCopy } from "./copy-button";
-export { ThemeSwitch, themeScript } from "./theme-switch";
+export { ThemeSwitch, MonoSwitch, chooseMono, useMono, themeScript } from "./theme-switch";

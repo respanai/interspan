@@ -3,7 +3,7 @@
 /*
  * Respan Mono: Roboto Mono retuned to sit beside Inter. Same line box, digits and capitals as tall as Inter's,
  * each weight from 400 to 700 as heavy as Inter's. Every character takes a full cell. SIL Open Font License 1.1.
- * The files live in public/fonts/respan-mono; download them from the Type page. Roboto Mono can replace it.
+ * The files live in public/fonts/respan-mono; download them from the Type page. For Roboto Mono, see fonts-roboto-mono.css.
  */
 @font-face {
   font-family: "Respan Mono";

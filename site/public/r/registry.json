@@ -42,6 +42,25 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-roboto-mono",
+      "type": "registry:component",
+      "title": "Paper roboto-mono",
+      "dependencies": [
+        "@fontsource-variable/roboto-mono"
+      ],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/fonts-roboto-mono.css",
+          "type": "registry:file",
+          "target": "components/paper/fonts-roboto-mono.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "paper-text",
       "type": "registry:component",
       "title": "Paper text",

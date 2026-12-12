@@ -15,6 +15,7 @@ export const registry = {
     files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "styles/base.css"],
     packages: ["@fontsource-variable/inter"],
   },
+  "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
   text: { files: ["text.tsx", "styles/text.css"] },
   layout: { files: ["layout.tsx", "styles/layout.css"] },
   button: { files: ["button.tsx", "styles/button.css"] },
