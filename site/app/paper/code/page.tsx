@@ -4,31 +4,18 @@ import { Source } from "@/components/source";
 
 export const metadata = { title: "Code" };
 
-const SAMPLE = `from respan import Respan
-
-client = Respan()
-answer = client.span03.ask(stream="rtsp://dock-4", question="Is the bay clear?")`;
-
 export default function Page() {
   return (
     <Doc path="/paper/code/" name="Code" lead="Roboto Mono on a wash. In a sentence, or as lines of their own.">
       <Section name="In a sentence">
-        <Example code={`<Text size="body">Set <Code copy>stream</Code> to the camera’s address.</Text>`}>
-          <Text size="body">
-            Set <Code copy>stream</Code> to the camera’s address.
-          </Text>
-        </Example>
+        <Example name="code/inline" />
       </Section>
       <Section name="Block">
-        <CodeBlock code={SAMPLE} />
+        <Example name="code/block" />
         <Text size="body">A long line scrolls sideways. It never wraps. Copy shows under a pointer, on focus and always on a touch screen.</Text>
       </Section>
       <Section name="Key">
-        <Example code={`<Text size="body">Press <Kbd>Esc</Kbd> to close.</Text>`}>
-          <Text size="body">
-            Press <Kbd>Esc</Kbd> to close.
-          </Text>
-        </Example>
+        <Example name="code/kbd" />
       </Section>
       <Section name="Props">
         <Table

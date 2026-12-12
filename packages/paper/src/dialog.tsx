@@ -1,12 +1,19 @@
 "use client";
-import { Text } from "./text";
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { Text } from "./text";
 
 /**
  * A card of paper over the page for one short task. Never full screen.
  * The page owns whether it is open. It closes on Escape, on the cross and on a press outside the card.
  */
-export function Dialog(props: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+export function Dialog(props: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  /** Read out for the cross. */
+  closeLabel?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
@@ -21,15 +28,15 @@ export function Dialog(props: { open: boolean; onClose: () => void; title: strin
       className="paper-dialog"
       aria-labelledby={id}
       onClose={props.onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) props.onClose();
-      }}
+      // A press on the veil lands on the dialog itself; a press on the card lands inside it.
+      // Both close the element, and its close event tells the page once.
+      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
     >
       <div className="paper-dialog-head">
         <Text as="h2" size="heading" id={id}>
           {props.title}
         </Text>
-        <button className="paper-dialog-close" type="button" aria-label="Close" onClick={props.onClose} />
+        <button className="paper-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} onClick={() => ref.current?.close()} />
       </div>
       {props.children}
     </dialog>

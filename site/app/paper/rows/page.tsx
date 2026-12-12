@@ -4,27 +4,11 @@ import { Source } from "@/components/source";
 
 export const metadata = { title: "Rows" };
 
-const ITEMS = [
-  { href: "#rows", lead: "Dec 2, 2026", title: "Span-03: real-time perception with memory", trail: "Research" },
-  { href: "#rows", lead: "Nov 18, 2026", title: "How we trace every request through the gateway", trail: "Engineering" },
-  { href: "#rows", lead: "Oct 30, 2026", title: "Why a camera should answer questions", trail: "Company" },
-];
-
 export default function Page() {
   return (
     <Doc path="/paper/rows/" name="Rows" lead="A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link.">
       <Section name="Rows">
-        <Example
-          stack
-          code={`<Rows
-  items={[
-    { href: "/blog/span-03", lead: "Dec 2, 2026", title: "Span-03: real-time perception with memory", trail: "Research" },
-    { href: "/blog/tracing", lead: "Nov 18, 2026", title: "How we trace every request through the gateway", trail: "Engineering" },
-  ]}
-/>`}
-        >
-          <Rows items={ITEMS} />
-        </Example>
+        <Example name="rows/basic" />
         <Text size="body">The lead is a fixed column, so titles start on one edge. On a phone the title takes its own line under the lead and trail.</Text>
       </Section>
       <Section name="Props">

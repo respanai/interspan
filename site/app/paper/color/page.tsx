@@ -14,7 +14,7 @@ const rows = (names: ColorName[]) =>
     <Code key="h" copy>{toHex(color[n])}</Code>,
     color[n].use,
   ]);
-const columns = [{ name: "", narrow: true }, { name: "Token", nowrap: true }, { name: "OKLCH", nowrap: true }, { name: "Hex", tone: "soft" as const, narrow: true }, { name: "Use" }];
+const columns = [{ name: "", narrow: true }, { name: "Token", narrow: true }, { name: "OKLCH", nowrap: true }, { name: "Hex", narrow: true }, { name: "Use" }];
 
 export default function Page() {
   return (

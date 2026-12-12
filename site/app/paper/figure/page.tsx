@@ -8,9 +8,7 @@ export default function Page() {
   return (
     <Doc path="/paper/figure/" name="Figure" lead="A picture at a set shape, its caption under. Three shapes, so pictures line up across a page.">
       <Section name="Figure">
-        <Example stack code={`<Figure src="/span-03.jpg" alt="Span-03 answering a question about a live stream" ratio="16:9" caption="Span-03 on a live stream." />`}>
-          <Figure src="/span-03.jpg" alt="Span-03 answering a question about a live stream" ratio="16:9" caption="Span-03 on a live stream." />
-        </Example>
+        <Example name="figure/basic" />
         <Text size="body">The picture fills its shape and is cut to fit. It loads when it nears the window.</Text>
       </Section>
       <Section name="Props">

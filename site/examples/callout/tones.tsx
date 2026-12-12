@@ -1,0 +1,20 @@
+import { Callout, Stack, Text } from "@respan/paper";
+
+export default function CalloutTones() {
+  return (
+    <Stack gap={24}>
+      <Callout tone="note">
+        <Text size="body">Something worth knowing.</Text>
+      </Callout>
+      <Callout tone="warning">
+        <Text size="body">Something that may go wrong.</Text>
+      </Callout>
+      <Callout tone="error">
+        <Text size="body">Something that went wrong.</Text>
+      </Callout>
+      <Callout tone="success">
+        <Text size="body">Something that went right.</Text>
+      </Callout>
+    </Stack>
+  );
+}

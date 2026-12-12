@@ -22,7 +22,7 @@ export default function Layout({ children }) {
 
 const USE = `import { Button } from "@/${target}/button";
 
-<Button size="small" variant="primary" href="/demo">Book a demo</Button>`;
+<Button size="small" variant="primary">Save</Button>`;
 
 export default function Page() {
   return (

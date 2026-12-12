@@ -1,5 +1,28 @@
 /* Contents: the parts of this page, small and soft, no numbers. */
-.paper-contents ol{display:flex;flex-direction:column;gap:var(--paper-space-16);list-style:none}
-.paper-contents a{position:relative;display:block;width:fit-content;font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-ink-soft);text-decoration:none;text-box:trim-both cap alphabetic;transition:color var(--paper-duration-fast)}
-.paper-contents a::after{content:"";position:absolute;inset:calc(var(--paper-space-8)*-1)}
-@media (hover:hover){.paper-contents a:hover{color:var(--paper-color-ink)}}
+.paper-contents ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--paper-space-16);
+  list-style: none;
+}
+.paper-contents a {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font: var(--paper-font-label);
+  letter-spacing: var(--paper-tracking-label);
+  color: var(--paper-color-ink-soft);
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+  transition: color var(--paper-duration-fast);
+}
+.paper-contents a::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--paper-space-8) * -1);
+}
+@media (hover: hover) {
+  .paper-contents a:hover {
+    color: var(--paper-color-ink);
+  }
+}

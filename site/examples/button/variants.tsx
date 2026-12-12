@@ -1,0 +1,17 @@
+import { Button } from "@respan/paper";
+
+export default function ButtonVariants() {
+  return (
+    <>
+      <Button size="small" variant="primary">
+        Primary
+      </Button>
+      <Button size="small" variant="secondary">
+        Secondary
+      </Button>
+      <Button size="small" variant="bracket">
+        Bracket
+      </Button>
+    </>
+  );
+}

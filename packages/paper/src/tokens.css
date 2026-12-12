@@ -2,7 +2,7 @@
 :root {
   --paper-color-paper: oklch(0.991 0.002 90);
   --paper-color-wash: oklch(0.961 0.004 90);
-  --paper-color-line: oklch(0.226 0.004 90 / 0.1);
+  --paper-color-line: oklch(0.9 0.004 90);
   --paper-color-ink: oklch(0.226 0.004 90);
   --paper-color-ink-soft: oklch(0.53 0.004 90);
   --paper-color-ink-faint: oklch(0.767 0.004 90);
@@ -54,11 +54,14 @@
   --paper-size-header: 64px;
   --paper-size-measure: 440px;
   --paper-size-wordmark: 15px;
+  --paper-size-mark: 12px;
+  --paper-size-input-phone: 16px;
   --paper-radius: 0;
 
   --paper-duration-fast: 150ms;
   --paper-duration-slow: 200ms;
   --paper-opacity-pressed: 0.64;
+  --paper-opacity-veil: 0.24;
 
   --paper-layout-columns: 4;
   --paper-layout-margin: 64px;
@@ -68,7 +71,7 @@
 .paper[data-theme="dark"] {
   --paper-color-paper: oklch(0.14 0.002 90);
   --paper-color-wash: oklch(0.21 0.004 90);
-  --paper-color-line: oklch(0.98 0.004 90 / 0.12);
+  --paper-color-line: oklch(0.28 0.004 90);
   --paper-color-ink: oklch(0.98 0.002 90);
   --paper-color-ink-soft: oklch(0.74 0.004 90);
   --paper-color-ink-faint: oklch(0.45 0.004 90);
@@ -84,7 +87,7 @@
 .paper[data-theme="light"] {
   --paper-color-paper: oklch(0.991 0.002 90);
   --paper-color-wash: oklch(0.961 0.004 90);
-  --paper-color-line: oklch(0.226 0.004 90 / 0.1);
+  --paper-color-line: oklch(0.9 0.004 90);
   --paper-color-ink: oklch(0.226 0.004 90);
   --paper-color-ink-soft: oklch(0.53 0.004 90);
   --paper-color-ink-faint: oklch(0.767 0.004 90);

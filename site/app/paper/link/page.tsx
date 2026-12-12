@@ -8,33 +8,7 @@ export default function Page() {
   return (
     <Doc path="/paper/link/" name="Link" lead="Three variants: inline in a sentence, standalone as an action, subtle for getting around.">
       <Section name="Variants">
-        <Example
-          stack
-          code={`<Text size="body">
-  Span-03 answers from live video.{" "}
-  <Link href="/span-03" variant="inline">Read the launch post</Link>.
-</Text>
-<Link href="/span-03" variant="standalone">Read the launch post</Link>
-<Link href="/careers" variant="subtle">Careers</Link>
-<Link href="https://github.com/respanai" variant="standalone">GitHub</Link>`}
-        >
-          <Text size="body">
-            Span-03 answers from live video.{" "}
-            <Link href="#variants" variant="inline">
-              Read the launch post
-            </Link>
-            .
-          </Text>
-          <Link href="#variants" variant="standalone">
-            Read the launch post
-          </Link>
-          <Link href="#variants" variant="subtle">
-            Careers
-          </Link>
-          <Link href="https://github.com/respanai" variant="standalone">
-            GitHub
-          </Link>
-        </Example>
+        <Example name="link/variants" />
         <Table
           columns={[{ name: "Variant", nowrap: true }, { name: "For" }, { name: "Under a pointer" }]}
           rows={[

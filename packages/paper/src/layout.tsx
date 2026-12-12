@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import type { Space } from "./tokens";
+import { flag } from "./flag";
 
 /** Things one under another, a step of the scale apart. */
-export function Stack(props: { gap: Space; as?: "div" | "section" | "header" | "main" | "form"; children: ReactNode }) {
+export function Stack(props: { gap: Space; as?: "div" | "section" | "header"; children: ReactNode }) {
   const Tag = props.as ?? "div";
   return (
     <Tag className="paper-stack" data-gap={props.gap}>
@@ -20,7 +21,7 @@ export function Row(props: {
   children: ReactNode;
 }) {
   return (
-    <div className="paper-row" data-gap={props.gap} data-align={props.align} data-spread={props.spread ? "" : undefined}>
+    <div className="paper-row" data-gap={props.gap} data-align={props.align} data-spread={flag(props.spread)}>
       {props.children}
     </div>
   );

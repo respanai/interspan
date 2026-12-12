@@ -1,12 +1,44 @@
 /* Text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters. */
-.paper-text{color:var(--paper-color-ink);text-box:trim-both cap alphabetic;text-wrap:pretty}
-.paper-text[data-size="display"]{font:var(--paper-font-display);letter-spacing:var(--paper-tracking-display)}
-.paper-text[data-size="title"]{font:var(--paper-font-title);letter-spacing:var(--paper-tracking-title)}
-.paper-text[data-size="heading"]{font:var(--paper-font-heading);letter-spacing:var(--paper-tracking-heading)}
-.paper-text[data-size="lead"]{font:var(--paper-font-lead);letter-spacing:var(--paper-tracking-lead)}
-.paper-text[data-size="body"]{font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body)}
-.paper-text[data-size="label"]{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label)}
-.paper-text[data-size="overline"]{font:var(--paper-font-overline);letter-spacing:var(--paper-tracking-overline);text-transform:uppercase}
-.paper-text:is([data-size="lead"],[data-size="body"],[data-size="label"]){max-inline-size:var(--paper-size-measure)}
-.paper-text[data-tone="soft"]{color:var(--paper-color-ink-soft)}
-.paper-text[data-tone="faint"]{color:var(--paper-color-ink-faint)}
+.paper-text {
+  color: var(--paper-color-ink);
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.paper-text[data-size="display"] {
+  font: var(--paper-font-display);
+  letter-spacing: var(--paper-tracking-display);
+}
+.paper-text[data-size="title"] {
+  font: var(--paper-font-title);
+  letter-spacing: var(--paper-tracking-title);
+}
+.paper-text[data-size="heading"] {
+  font: var(--paper-font-heading);
+  letter-spacing: var(--paper-tracking-heading);
+}
+.paper-text[data-size="lead"] {
+  font: var(--paper-font-lead);
+  letter-spacing: var(--paper-tracking-lead);
+}
+.paper-text[data-size="body"] {
+  font: var(--paper-font-body);
+  letter-spacing: var(--paper-tracking-body);
+}
+.paper-text[data-size="label"] {
+  font: var(--paper-font-label);
+  letter-spacing: var(--paper-tracking-label);
+}
+.paper-text[data-size="overline"] {
+  font: var(--paper-font-overline);
+  letter-spacing: var(--paper-tracking-overline);
+  text-transform: uppercase;
+}
+.paper-text:is([data-size="lead"], [data-size="body"], [data-size="label"]) {
+  max-inline-size: var(--paper-size-measure);
+}
+.paper-text[data-tone="soft"] {
+  color: var(--paper-color-ink-soft);
+}
+.paper-text[data-tone="faint"] {
+  color: var(--paper-color-ink-faint);
+}

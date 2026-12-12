@@ -27,7 +27,7 @@ const HOVER = 0.04; // a fill under a pointer moves this far in lightness, towar
 export const color = {
   paper: oklch(0.991, 0.002, HUE, "Page"),
   wash: oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
-  line: oklch(0.226, TINT, HUE, "Rules and borders", 0.1),
+  line: oklch(0.9, TINT, HUE, "Rules and borders"),
   ink: oklch(0.226, TINT, HUE, "Text, primary button"),
   "ink-soft": oklch(0.53, TINT, HUE, "Secondary text"),
   "ink-faint": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
@@ -45,7 +45,7 @@ export const color = {
 export const colorDark: Record<keyof typeof color, Color> = {
   paper: oklch(0.14, 0.002, HUE),
   wash: oklch(0.21, TINT, HUE),
-  line: oklch(0.98, TINT, HUE, "", 0.12),
+  line: oklch(0.28, TINT, HUE),
   ink: oklch(0.98, 0.002, HUE),
   "ink-soft": oklch(0.74, TINT, HUE),
   "ink-faint": oklch(0.45, TINT, HUE),
@@ -125,6 +125,8 @@ export const size = {
   header: { value: 64, use: "Header height" },
   measure: { value: 440, use: "Longest line of text" },
   wordmark: { value: 15, use: "Capital height of the wordmark" },
+  mark: { value: 12, use: "A drawn mark: the close cross" },
+  "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
 } as const;
 
 export const radius = { value: 0, use: "Every corner" } as const;
@@ -134,7 +136,10 @@ export const duration = {
   slow: { value: 200, use: "Movement" },
 } as const;
 
-export const opacity = { pressed: { value: 0.64, use: "A press on a touch screen" } } as const;
+export const opacity = {
+  pressed: { value: 0.64, use: "A press on a touch screen" },
+  veil: { value: 0.24, use: "The veil behind a dialog" },
+} as const;
 
 // Window widths where the layout changes, and the width a table needs before its columns follow the column rule.
 // CSS cannot read a variable in a query, so these are written out there and the lint checks them against this.

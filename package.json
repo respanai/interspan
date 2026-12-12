@@ -9,11 +9,13 @@
     "tokens": "node scripts/build-tokens.ts",
     "lint": "node scripts/lint-values.mjs",
     "typecheck": "tsc -p packages/paper && tsc -p site",
-    "dev": "npm run tokens && npm run registry && npm run dev -w site",
-    "build": "npm run tokens && npm run lint && npm run registry && npm run build -w site",
+    "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",
+    "build": "npm run tokens && npm run lint && npm run registry && npm run examples && npm run build -w site",
     "measure": "node scripts/measure.mjs",
     "check": "npm run build && npm run typecheck && npm run measure",
-    "registry": "node scripts/build-registry.ts"
+    "registry": "node scripts/build-registry.ts",
+    "examples": "node scripts/build-examples.ts",
+    "format": "prettier --write --print-width 120 \"packages/paper/src/styles/*.css\" site/app/site.css"
   },
   "engines": {
     "node": ">=22.18"

@@ -30,6 +30,11 @@
           "target": "components/paper/fonts.css"
         },
         {
+          "path": "packages/paper/src/flag.ts",
+          "type": "registry:file",
+          "target": "components/paper/flag.ts"
+        },
+        {
           "path": "packages/paper/src/styles/base.css",
           "type": "registry:file",
           "target": "components/paper/styles/base.css"

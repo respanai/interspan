@@ -12,7 +12,7 @@ export type RegistryItem = {
 
 export const registry = {
   base: {
-    files: ["tokens.ts", "tokens.css", "fonts.css", "styles/base.css"],
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "styles/base.css"],
     packages: ["@fontsource-variable/inter", "@fontsource/roboto-mono"],
   },
   text: { files: ["text.tsx", "styles/text.css"] },

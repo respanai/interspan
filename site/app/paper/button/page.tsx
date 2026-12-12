@@ -1,4 +1,4 @@
-import { Button, Code, Row, Stack, Table, Text } from "@respan/paper";
+import { Button, Code, Stack, Table, Text } from "@respan/paper";
 import { control, font, radius, size } from "@respan/paper/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
 import { Source } from "@/components/source";
@@ -15,63 +15,23 @@ export default function Page() {
   return (
     <Doc path="/paper/button/" name="Button" lead="Two sizes and three variants. A button owns its size, so every button on every page is one of these.">
       <Section name="Sizes">
-        <Example
-          code={`<Button size="small" variant="primary" href="/demo">Book a demo</Button>
-<Button size="large" variant="primary" href="/demo">Book a demo</Button>`}
-        >
-          <Button size="small" variant="primary" href="#sizes">
-            Book a demo
-          </Button>
-          <Button size="large" variant="primary" href="#sizes">
-            Book a demo
-          </Button>
-        </Example>
-        <Text size="body">Small is for the bar, forms and anything beside text. Large closes a page or a post. There is no third size.</Text>
+        <Example name="button/sizes" />
+        <Text size="body">Small sits in headers, forms and beside text. Large ends a page or a section. There is no third size.</Text>
       </Section>
       <Section name="Variants">
-        <Example
-          code={`<Button size="small" variant="primary">Book a demo</Button>
-<Button size="small" variant="secondary">Join Span-03 waitlist</Button>
-<Button size="small" variant="bracket">Get API key</Button>`}
-        >
-          <Button size="small" variant="primary">
-            Book a demo
-          </Button>
-          <Button size="small" variant="secondary">
-            Join Span-03 waitlist
-          </Button>
-          <Button size="small" variant="bracket">
-            Get API key
-          </Button>
-        </Example>
+        <Example name="button/variants" />
         <Table
           columns={[{ name: "Variant", nowrap: true }, { name: "For" }]}
           rows={[
             ["primary", "The one filled action in view."],
             ["secondary", "The quiet action beside it."],
-            ["bracket", "Get API key only. Its brackets open under a pointer."],
+            ["bracket", "The one action a page is built around. Its brackets open under a pointer."],
           ]}
         />
       </Section>
       <Section name="States">
-        <Example
-          stack
-          code={`<Button size="small" variant="primary" disabled>Joining</Button>
-<Button size="small" variant="secondary" disabled>Done</Button>
-<Button size="small" variant="primary" fullWidth>Join waitlist</Button>`}
-        >
-          <Row gap={24} align="center">
-            <Button size="small" variant="primary" disabled>
-              Joining
-            </Button>
-            <Button size="small" variant="secondary" disabled>
-              Done
-            </Button>
-          </Row>
-          <Button size="small" variant="primary" fullWidth>
-            Join waitlist
-          </Button>
-        </Example>
+        <Example name="button/states" />
+        <Example name="button/full-width" />
         <Text size="body">A button never moves up or down under a pointer or a press. On a touch screen a press dims it.</Text>
       </Section>
       <Section name="Measures">
@@ -92,10 +52,10 @@ export default function Page() {
             good={
               <>
                 <Button size="small" variant="secondary">
-                  Join waitlist
+                  Save
                 </Button>
                 <Button size="small" variant="primary">
-                  Book a demo
+                  Publish
                 </Button>
               </>
             }
@@ -103,10 +63,10 @@ export default function Page() {
             bad={
               <>
                 <Button size="small" variant="primary">
-                  Join waitlist
+                  Save
                 </Button>
                 <Button size="small" variant="primary">
-                  Book a demo
+                  Publish
                 </Button>
               </>
             }
@@ -115,13 +75,13 @@ export default function Page() {
           <Pair
             good={
               <Button size="small" variant="primary">
-                Join waitlist
+                Save
               </Button>
             }
             goodNote="A verb and its object."
             bad={
               <Button size="small" variant="primary">
-                Click here to join the waitlist now
+                Click here to save your changes now
               </Button>
             }
             badNote="A sentence is not a label."

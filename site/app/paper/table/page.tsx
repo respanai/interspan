@@ -8,28 +8,7 @@ export default function Page() {
   return (
     <Doc path="/paper/table/" name="Table" lead="Rows on hairlines. Words start on the left, numbers end on the right.">
       <Section name="Table">
-        <Example
-          stack
-          code={`<Table
-  columns={[
-    { name: "Size" },
-    { name: "Height", align: "end" },
-    { name: "Side padding", align: "end" },
-  ]}
-  rows={[
-    ["Small", "32px", "12px"],
-    ["Large", "44px", "16px"],
-  ]}
-/>`}
-        >
-          <Table
-            columns={[{ name: "Size" }, { name: "Height", align: "end" }, { name: "Side padding", align: "end" }]}
-            rows={[
-              ["Small", "32px", "12px"],
-              ["Large", "44px", "16px"],
-            ]}
-          />
-        </Example>
+        <Example name="table/basic" />
         <Text size="body">
           The only lines are the ones between rows. Column names are soft. Digits are the same width, so numbers line up.
           A table wider than a phone scrolls sideways inside itself.
