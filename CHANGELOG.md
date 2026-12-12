@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.22.0 (2026-12-12)
+
+- Clauses take `size`: "lead" sets clause headings at lead size, for long documents.
+- Contents in two columns flow each column on its own, so a long item opens no gap beside it.
+- A ruled List closes both ends with a rule, above the first item and under the last.
+
 ## 0.21.0 (2026-12-12)
 
 - Breaking: Clauses take their numbers from the data. A clause shows `number` as given ("1.", "5.1"), hanging in the gutter, or none for a preamble. Paragraphs are numbered only with `numbered`. `id` overrides the anchor, the slug of number and title by default.
