@@ -3,31 +3,43 @@ import { writeFileSync } from "node:fs";
 import * as t from "../packages/pages/src/tokens.ts";
 
 const px = (n: number) => (n === 0 ? "0" : `${n}px`);
+const num = (n: number) => String(Math.round(n * 10000) / 10000);
+/** A length that follows the unit: n is its value at 1440, where the unit is 8. */
+const u = (n: number) => `calc(var(--interspan-unit) * ${num(n / t.unit.value)})`;
 const lines = (rows: string[], indent = "  ") => rows.map((r) => indent + r).join("\n");
 
-const fonts = (key: "desktop" | "phone") =>
+const ratio = (f: { desktop: readonly [number, number] }) => num(f.desktop[1] / f.desktop[0]);
+const family = (f: object) => `var(--interspan-font-family-${"family" in f ? f.family : "sans"})`;
+const fonts = (key: "desktop" | "touch") =>
   Object.entries(t.font).map(([name, f]) => {
-    const [fontSize, lineHeight] = f[key];
-    return `--interspan-font-${name}: ${f.weight} ${px(fontSize)}/${px(lineHeight)} var(--interspan-font-family-${"family" in f ? f.family : "sans"});`;
+    const size = key === "touch" ? px(f.touch) : `max(${px(f.floor)}, ${u(f.desktop[0])})`;
+    return `--interspan-font-${name}: ${f.weight} ${size}/${ratio(f)} ${family(f)};`;
   });
-const layout = (l: { margin: number; gutter: number; section: number }) => [
-  `--interspan-layout-margin: ${px(l.margin)};`,
-  `--interspan-layout-gutter: ${px(l.gutter)};`,
-  `--interspan-layout-section: ${px(l.section)};`,
+const layout = (l: { margin: number; gutter: number; section: number }, length: (n: number) => string = px) => [
+  `--interspan-layout-margin: ${length(l.margin)};`,
+  `--interspan-layout-gutter: ${length(l.gutter)};`,
+  `--interspan-layout-section: ${length(l.section)};`,
 ];
+// Small follows the unit and its label; large is a finger's height until five units are more.
+const control = ([k, c]: [string, (typeof t.control)[keyof typeof t.control]]) => [
+  `--interspan-control-${k}-height: ${c.em ? `max(${u(c.height)}, ${c.em.height}em)` : `max(${px(c.height)}, ${u(40)})`};`,
+  `--interspan-control-${k}-padding: ${c.em ? `max(${u(c.padding)}, ${c.em.padding}em)` : u(c.padding)};`,
+];
+const size = ([k, v]: [string, { value: number; fluid?: boolean; css?: string }]) => `--interspan-size-${k}: ${v.css ?? (v.fluid ? u(v.value) : px(v.value))};`;
 
 const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
 
-${lines(t.space.map((n) => `--interspan-space-${n}: ${px(n)};`))}
+  --interspan-unit: clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)});
+${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`))}
 
 ${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
 ${lines(Object.entries(t.fontWeight).map(([k, v]) => `--interspan-font-weight-${k}: ${v};`))}
 ${lines(Object.entries(t.font).map(([name, f]) => `--interspan-tracking-${name}: ${f.tracking === 0 ? "0" : `${f.tracking}em`};`))}
 
-${lines(Object.entries(t.control).flatMap(([k, c]) => [`--interspan-control-${k}-height: ${px(c.height)};`, `--interspan-control-${k}-padding: ${px(c.padding)};`]))}
-${lines(Object.entries(t.size).map(([k, v]) => `--interspan-size-${k}: ${px(v.value)};`))}
+${lines(Object.entries(t.control).flatMap(control))}
+${lines(Object.entries(t.size).map(size))}
   --interspan-radius: ${px(t.radius.value)};
 
 ${lines(Object.entries(t.duration).map(([k, v]) => `--interspan-duration-${k}: ${v.value}ms;`))}
@@ -36,7 +48,7 @@ ${lines(Object.entries(t.ease).map(([k, v]) => `--interspan-ease-${k}: ${v.value
 ${lines(Object.entries(t.opacity).map(([k, v]) => `--interspan-opacity-${k}: ${v.value};`))}
 
   --interspan-layout-columns: ${t.columns};
-${lines(layout(t.layout.desktop))}
+${lines(layout(t.layout.desktop, u))}
 }
 /* The font tokens resolve again at every .interspan root, so a family set on body or any element around it is used. */
 :root,
@@ -70,18 +82,20 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
   color-scheme: light;
 }
+/* Under the desktop width the unit is fixed and so is the type. */
 @media (max-width: ${t.breakpoint.desktop - 1}px) {
   :root {
+    --interspan-unit: ${px(t.unit.touch)};
 ${lines(layout(t.layout.tablet), "    ")}
+  }
+  :root,
+  .interspan {
+${lines(fonts("touch"), "    ")}
   }
 }
 @media (max-width: ${t.breakpoint.phone - 1}px) {
   :root {
 ${lines(layout(t.layout.phone), "    ")}
-  }
-  :root,
-  .interspan {
-${lines(fonts("phone"), "    ")}
   }
 }
 `;
@@ -130,6 +144,7 @@ const json = {
       fontWeight: f.weight,
       fontSize: dim(f.desktop[0]),
       lineHeight: f.desktop[1] / f.desktop[0],
+      $extensions: { "ai.respan.interspan": { floor: dim(f.floor), touch: dim(f.touch), fluid: "max(floor, size / 8 * unit) on a desktop" } },
       letterSpacing: { value: f.tracking, unit: "em" },
     }),
     (f) => f.use,
