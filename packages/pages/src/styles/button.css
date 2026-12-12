@@ -89,6 +89,18 @@
     margin-inline-start: var(--interspan-space-4);
   }
 }
+/* Without a pointer that hovers, the brackets stand open from the start, so the variant still reads as itself. */
+@media (hover: none) {
+  .interspan-button[data-variant="bracket"] .interspan-button-bracket {
+    max-width: 1em;
+  }
+  .interspan-button[data-variant="bracket"] .interspan-button-bracket:first-child {
+    margin-inline-end: var(--interspan-space-4);
+  }
+  .interspan-button[data-variant="bracket"] .interspan-button-bracket:last-child {
+    margin-inline-start: var(--interspan-space-4);
+  }
+}
 /* A press never changes the size: the fill takes one more step, the moment it is held. */
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"]):active {
   background-color: var(--interspan-color-ink-press);

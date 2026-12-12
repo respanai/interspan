@@ -9,7 +9,7 @@ export default function Page() {
     <Doc
       path="/pages/layout/"
       name="Layout"
-      lead="Four columns at every width. Stack and Row put the space between things, so nothing carries a margin of its own."
+      lead="Four columns on a wide screen, one on a narrow one. Stack and Row put the space between things, so nothing carries a margin of its own."
     >
       <Section name="Grid">
         <Example name="layout/grid" />
