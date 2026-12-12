@@ -423,6 +423,75 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-select",
+      "type": "registry:component",
+      "title": "Interspan select",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/select.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/select.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/select.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/select.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-checkbox",
+      "type": "registry:component",
+      "title": "Interspan checkbox",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/checkbox.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/checkbox.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/choice.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/choice.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-radio-group",
+      "type": "registry:component",
+      "title": "Interspan radio-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/radio-group.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/radio-group.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/choice.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/choice.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-one-time-code",
       "type": "registry:component",
       "title": "Interspan one-time-code",
