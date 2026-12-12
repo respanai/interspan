@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from "react";
+import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from "react";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
 
@@ -22,7 +22,8 @@ const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || /^(mailto|t
 export function Anchor(props: AnchorProps) {
   const Provided = useContext(LinkComponent);
   if (!Provided || isExternal(props.href) || props.href.startsWith("#")) return <a {...props} />;
-  return <Provided {...props} />;
+  // The provider's component is one per app, not made here, so it keeps its state across renders.
+  return createElement(Provided, props);
 }
 
 /**
