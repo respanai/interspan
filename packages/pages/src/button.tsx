@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 import type { ControlSize } from "./tokens";
 import { flag } from "./flag";
+import { Anchor } from "./link";
 
 export type ButtonSize = ControlSize;
-export type ButtonVariant = "primary" | "secondary" | "bracket";
+export type ButtonVariant = "primary" | "secondary" | "plain" | "bracket";
 
 type Common = {
   /** small is 32px high, large is 44px. There is no third size. */
   size: ButtonSize;
-  /** primary: the one filled action in view. secondary: the quiet one beside it. bracket: the one action a page is built around, its brackets open under a pointer. */
+  /** primary: the one filled action in view. secondary: the quiet one beside it. plain: words with no fill, for a row of actions such as a header. bracket: the one action a page is built around, its brackets open under a pointer. */
   variant: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;
@@ -45,9 +46,9 @@ export function Button(props: AsLink | AsButton) {
         {inner}
       </a>
     ) : (
-      <a {...shared} href={props.href}>
+      <Anchor {...shared} href={props.href}>
         {inner}
-      </a>
+      </Anchor>
     );
   }
   return (
