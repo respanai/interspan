@@ -29,16 +29,15 @@ export function Anchor(props: AnchorProps) {
 
 /**
  * inline: inside a sentence, on a hairline underline.
- * standalone: on its own line, the action of a section.
- * subtle: on its own line, soft, for navigation.
- * A link that leaves the site says so with an arrow.
+ * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
+ * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
 export function Link(props: { href: string; variant: LinkVariant; children: ReactNode } & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
     <Anchor {...passThrough(props)} className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
       {props.children}
-      {external && props.variant !== "inline" ? " ↗" : null}
+      {props.variant === "standalone" || (external && props.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>
   );
 }

@@ -45,7 +45,7 @@
   --interspan-tracking-overline: 0.1em;
   --interspan-tracking-code: -0.04em;
 
-  --interspan-control-small-height: max(calc(var(--interspan-unit) * 4), 2.286em);
+  --interspan-control-small-height: max(calc(var(--interspan-size-target) - 2 * round(down, (var(--interspan-size-target) - calc(var(--interspan-unit) * 4)) / 2, 1px)), 2.286em);
   --interspan-control-small-padding: max(calc(var(--interspan-unit) * 1.5), 0.857em);
   --interspan-control-large-height: max(44px, calc(var(--interspan-unit) * 5));
   --interspan-control-large-padding: calc(var(--interspan-unit) * 3);
