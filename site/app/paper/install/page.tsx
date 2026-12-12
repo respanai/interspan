@@ -9,7 +9,7 @@ const names = Object.keys(registry).filter((n) => n !== "base");
 const add = (n: string) => `npx shadcn@latest add ${site}/r/${n}.json`;
 
 // The docs page an item is shown on, where it is not the item's own name. Items without a page have no link.
-const PAGES: Record<string, string | null> = { text: "type", kbd: "code", wordmark: null, page: null };
+const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null };
 const pageOf = (n: string) => (n in PAGES ? PAGES[n] : n);
 
 // The specimen a hover shows: the item's own, else its page's overview (basic, variants, tones), else the first on its page.

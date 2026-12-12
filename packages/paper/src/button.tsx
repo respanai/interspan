@@ -8,7 +8,7 @@ export type ButtonVariant = "primary" | "secondary" | "bracket";
 type Common = {
   /** small is 32px high, large is 44px. There is no third size. */
   size: ButtonSize;
-  /** primary: the one filled action in view. secondary: the quiet one beside it. bracket: Get API key only. */
+  /** primary: the one filled action in view. secondary: the quiet one beside it. bracket: the one action a page is built around, its brackets open under a pointer. */
   variant: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;

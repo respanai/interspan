@@ -41,7 +41,7 @@ export const color = {
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
 };
 
-// The dark theme changes these and nothing else. Research and company pages are light; gateway and platform pages are dark.
+// The dark theme changes these and nothing else.
 export const colorDark: Record<keyof typeof color, Color> = {
   paper: oklch(0.14, 0.002, HUE),
   wash: oklch(0.21, TINT, HUE),
@@ -124,9 +124,9 @@ export const size = {
   outline: { value: 2, use: "Focus outline" },
   header: { value: 64, use: "Header height" },
   measure: { value: 440, use: "Longest line of text" },
-  wordmark: { value: 15, use: "Capital height of the wordmark" },
-  // Inter's capitals are 1490 of its 2048 units, so this size gives the site's name capitals as tall as the wordmark's.
-  lockup: { value: 20.6, use: "Type size of the site name beside the wordmark" },
+  logo: { value: 15, use: "Height of the logo in the header" },
+  // Inter's capitals are 1490 of its 2048 units, so this size gives the site's name capitals as tall as the logo.
+  lockup: { value: 20.6, use: "Type size of the site name beside the logo" },
   mark: { value: 12, use: "A drawn mark: the close cross" },
   "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
 } as const;

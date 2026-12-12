@@ -46,11 +46,17 @@
   height: var(--paper-size-header);
   background: var(--paper-color-paper);
 }
-/* The wordmark and the site's name, each its own link, standing on one baseline. */
+/* The logo and the site's name, each its own link, standing on one baseline. The logo is drawn at the logo height. */
 .paper-header-home {
   display: flex;
   align-items: flex-end;
   gap: var(--paper-space-16);
+}
+:is(.paper-header-home, .paper-footer-logo) svg {
+  display: block;
+  height: var(--paper-size-logo);
+  width: auto;
+  overflow: visible;
 }
 .paper-header-home a {
   position: relative;
@@ -64,7 +70,7 @@
   inset-inline: 0;
   inset-block: calc((100% - var(--paper-size-target)) / 2);
 }
-/* The name is set so its capitals stand exactly as tall as the wordmark's: one lockup, top, x-height and baseline shared. */
+/* The name is set so its capitals stand exactly as tall as the logo: one lockup, top, x-height and baseline shared. */
 .paper-header-home a .paper-text {
   font: 400 var(--paper-size-lockup) / 1 var(--paper-font-family-sans);
   letter-spacing: var(--paper-tracking-lead);
@@ -144,7 +150,7 @@
   }
 }
 
-/* Footer: the wordmark in column 1, link groups on the columns beside it, one closing line under a rule. */
+/* Footer: the logo in column 1, link groups on the columns beside it, one closing line under a rule. */
 .paper-footer {
   display: grid;
   grid-template-columns: repeat(var(--paper-layout-columns), minmax(0, 1fr));

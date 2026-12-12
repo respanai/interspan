@@ -7,7 +7,7 @@ const USE = `npx shadcn@latest add https://design.respan.ai/r/button.json`;
 
 export default function Page() {
   return (
-    <Doc path="/paper/" name="Paper" lead="The system behind Respan’s pages. Paper and ink, small type, square corners, one value for each thing.">
+    <Doc path="/paper/" name="Paper" lead="Paper and ink, small type, square corners, one value for each thing.">
       <Section name="Principles">
         <Table
           columns={[{ name: "Rule", nowrap: true }, { name: "What it means" }]}

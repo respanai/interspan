@@ -9,21 +9,12 @@ const names = Object.keys(color) as ColorName[];
 
 export default function Page() {
   return (
-    <Doc path="/paper/theme/" name="Theme" lead="Light is the default. Dark is for gateway and platform pages. A theme changes the colors and nothing else.">
+    <Doc path="/paper/theme/" name="Theme" lead="Light and dark. A theme changes the colors and nothing else.">
       <Section name="Dark">
         <Example name="theme/dark" />
         <Text size="body">
           A whole page takes a theme with <Code copy>theme</Code> on Page. A part of a page takes one with Theme.
         </Text>
-      </Section>
-      <Section name="Which one">
-        <Table
-          columns={[{ name: "Theme", nowrap: true }, { name: "For" }]}
-          rows={[
-            ["light", "Research, models, company, blog posts on research"],
-            ["dark", "Gateway, platform, engineering posts"],
-          ]}
-        />
       </Section>
       <Section name="Values">
         <Table

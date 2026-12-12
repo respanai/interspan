@@ -1,7 +1,7 @@
-/** The Respan wordmark. It takes the color of the text around it. */
+/** The Respan wordmark, this site's logo. Its box is cut to the capital height and baseline of its letters. It takes the color of the text around it. */
 export function Wordmark() {
   return (
-    <svg className="paper-wordmark" viewBox="0 5.535 118 18.702" fill="currentColor" role="img" aria-label="Respan">
+    <svg viewBox="0 5.535 118 18.702" fill="currentColor" role="img" aria-label="Respan">
       <path d="M0 26.6016V3.39857H6.61007V5.93712H3.18161V24.0723H6.61007V26.6016H0Z" />
       <path d="M15.2781 22.8304C14.7234 22.8304 14.2481 22.6355 13.8518 22.246C13.4556 21.8564 13.2606 21.3815 13.2667 20.8215C13.2606 20.2736 13.4556 19.8048 13.8518 19.4153C14.2481 19.0256 14.7234 18.8308 15.2781 18.8308C15.8145 18.8308 16.2807 19.0256 16.6769 19.4153C17.0792 19.8048 17.2834 20.2736 17.2895 20.8215C17.2834 21.1929 17.1858 21.5307 16.9969 21.8351C16.814 22.1395 16.5702 22.3829 16.2654 22.5656C15.9668 22.7421 15.6377 22.8304 15.2781 22.8304Z" />
       <path d="M25.2288 3.39857V26.6016H18.6187V24.0723H22.0472V5.93712H18.6187V3.39857H25.2288Z" />

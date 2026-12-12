@@ -4,8 +4,8 @@ Two design systems, kept apart on purpose.
 
 | System | For | Package | Status |
 | --- | --- | --- | --- |
-| Paper | Pages: home, research, models, blog, company | `@respan/paper` | First components |
-| Ink | The product: platform and console | `@respan/ink` | Not started |
+| Paper | Pages and documents | `@respan/paper` | First components |
+| Ink | Apps and tools | `@respan/ink` | Not started |
 
 `site/` is the documentation. It is built from Paper components and nothing else.
 

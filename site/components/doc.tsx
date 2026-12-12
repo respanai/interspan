@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { CodeBlock, Page, Stack, Tabs, Text, type NavGroup, type Space } from "@respan/paper";
 
 import { examples, type ExampleName } from "@/examples";
+import { Wordmark } from "./wordmark";
+
+const BRAND = { logo: <Wordmark />, href: "https://respan.ai", label: "Respan" };
 
 const page = (name: string) => ({ name, href: `/paper/${name.toLowerCase()}/` });
 
@@ -26,7 +29,7 @@ const GROUPS: NavGroup[] = [
 /** One docs page: the page shell, its name and its one opening line, then its sections. */
 export function Doc(props: { path: string; name: string; lead: string; children: ReactNode }) {
   return (
-    <Page home="/" name="Design" groups={GROUPS} current={props.path}>
+    <Page brand={BRAND} home="/" name="Design" groups={GROUPS} current={props.path}>
       <Stack gap={64}>
         <Stack gap={24} as="header">
           <Text as="h1" size="display">

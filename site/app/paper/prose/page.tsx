@@ -6,7 +6,7 @@ export const metadata = { title: "Prose" };
 
 export default function Page() {
   return (
-    <Doc path="/paper/prose/" name="Prose" lead="Text that arrives as plain HTML: a post from MDX or a CMS, a legal document. One wrapper gives it the system’s look.">
+    <Doc path="/paper/prose/" name="Prose" lead="Text that arrives as plain HTML. One wrapper gives it the system’s look.">
       <Section name="Prose">
         <Example name="prose/basic" />
         <Text size="body">
