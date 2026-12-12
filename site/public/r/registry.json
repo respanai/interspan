@@ -12,6 +12,7 @@
         "@fontsource-variable/inter"
       ],
       "registryDependencies": [],
+      "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://design.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
       "files": [
         {
           "path": "packages/pages/src/tokens.ts",
@@ -51,6 +52,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/fonts-roboto-mono.css.",
       "files": [
         {
           "path": "packages/pages/src/fonts-roboto-mono.css",
@@ -68,6 +70,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/text.css.",
       "files": [
         {
           "path": "packages/pages/src/text.tsx",
@@ -90,6 +93,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css.",
       "files": [
         {
           "path": "packages/pages/src/layout.tsx",
@@ -112,6 +116,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/button.css.",
       "files": [
         {
           "path": "packages/pages/src/button.tsx",
@@ -134,6 +139,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/link.css.",
       "files": [
         {
           "path": "packages/pages/src/link.tsx",
@@ -156,6 +162,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/table.css.",
       "files": [
         {
           "path": "packages/pages/src/table.tsx",
@@ -178,6 +185,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tooltip.css.",
       "files": [
         {
           "path": "packages/pages/src/tooltip.tsx",
@@ -201,6 +209,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/tooltip.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/code.css.",
       "files": [
         {
           "path": "packages/pages/src/code.tsx",
@@ -228,6 +237,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/kbd.css.",
       "files": [
         {
           "path": "packages/pages/src/kbd.tsx",
@@ -252,6 +262,7 @@
         "https://design.respan.ai/r/kbd.json",
         "https://design.respan.ai/r/code.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/command.css.",
       "files": [
         {
           "path": "packages/pages/src/command.tsx",
@@ -274,6 +285,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/list.css.",
       "files": [
         {
           "path": "packages/pages/src/list.tsx",
@@ -296,6 +308,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/quote.css.",
       "files": [
         {
           "path": "packages/pages/src/quote.tsx",
@@ -318,6 +331,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/callout.css.",
       "files": [
         {
           "path": "packages/pages/src/callout.tsx",
@@ -340,6 +354,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/figure.css.",
       "files": [
         {
           "path": "packages/pages/src/figure.tsx",
@@ -362,6 +377,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/field.css.",
       "files": [
         {
           "path": "packages/pages/src/field.tsx",
@@ -384,6 +400,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/one-time-code.css.",
       "files": [
         {
           "path": "packages/pages/src/one-time-code.tsx",
@@ -406,6 +423,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tabs.css.",
       "files": [
         {
           "path": "packages/pages/src/tabs.tsx",
@@ -428,6 +446,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/accordion.css.",
       "files": [
         {
           "path": "packages/pages/src/accordion.tsx",
@@ -451,6 +470,7 @@
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/text.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/dialog.css.",
       "files": [
         {
           "path": "packages/pages/src/dialog.tsx",
@@ -471,8 +491,10 @@
       "title": "Interspan mode",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/link.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/mode.css.",
       "files": [
         {
           "path": "packages/pages/src/mode.tsx",
@@ -500,6 +522,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/prose.css.",
       "files": [
         {
           "path": "packages/pages/src/prose.tsx",
@@ -522,6 +545,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
       "files": [
         {
           "path": "packages/pages/src/rows.tsx",
@@ -544,6 +568,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/figures.css.",
       "files": [
         {
           "path": "packages/pages/src/figures.tsx",
@@ -566,6 +591,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/sidenote.css.",
       "files": [
         {
           "path": "packages/pages/src/sidenote.tsx",
@@ -588,6 +614,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/contents.css.",
       "files": [
         {
           "path": "packages/pages/src/contents.tsx",
@@ -613,6 +640,7 @@
         "https://design.respan.ai/r/link.json",
         "https://design.respan.ai/r/mode.json"
       ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/page.css.",
       "files": [
         {
           "path": "packages/pages/src/page.tsx",

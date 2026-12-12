@@ -24,6 +24,16 @@ function write(folder: string) {
     registryDependencies: (name === "base" ? [] : ["base", ...(item.needs ?? [])]).map(
       (n) => `${site}/${folder}/${n}.json`,
     ),
+    // Shown by the CLI once the files are in: the stylesheets to import, and for the base where the fonts go.
+    docs: [
+      `Import once, in the root layout: ${item.files
+        .filter((f) => f.endsWith(".css"))
+        .map((f) => `@/${target}/${f}`)
+        .join(", ")}.`,
+      ...(name === "base"
+        ? [`fonts.css loads Respan Mono from /fonts/respan-mono/: unzip ${site}/fonts/RespanMono.zip into public/fonts/respan-mono.`]
+        : []),
+    ].join(" "),
     files: item.files.map((file) => ({
       path: `packages/pages/src/${file}`,
       type: "registry:file",

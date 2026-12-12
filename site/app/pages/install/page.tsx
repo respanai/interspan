@@ -57,7 +57,7 @@ export default function Page() {
   return (
     <Doc path="/pages/install/" name="Install" lead="Interspan is source you copy. A component is one file and one stylesheet, and both live in your project.">
       <Section name="Needs">
-        <List variant="bullet" items={["React 18 or newer", "A bundler that loads CSS files: Next.js, Vite, Remix", "No Tailwind, no CSS-in-JS, no runtime"]} />
+        <List variant="bullet" items={["React 19 or newer", "A bundler that loads CSS files: Next.js, Vite, Remix", "No Tailwind, no CSS-in-JS, no runtime"]} />
       </Section>
       <Section name="1. Add the base">
         <Text size="body">The tokens, the two typefaces and the reset. Every component needs them, and adding a component adds them too.</Text>
@@ -82,7 +82,7 @@ export default function Page() {
       </Section>
       <Section name="3. Load the styles">
         <Text size="body">
-          Once, in the root layout. Put <Code copy>interspan</Code> on the element your pages sit in.
+          Once, in the root layout. Put <Code copy>interspan</Code> on the element your pages sit in. Every item you add brings its own stylesheet in <Code copy>{`${target}/styles`}</Code>: import each one here, as button.css is below. The CLI lists them after each add.
         </Text>
         <CodeBlock code={LAYOUT} />
       </Section>
