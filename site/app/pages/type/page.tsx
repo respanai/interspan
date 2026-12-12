@@ -10,13 +10,13 @@ const SIZES: TextSize[] = ["display", "title", "heading", "lead", "body", "label
 const STEPPED: FontName[] = ["display", "title", "heading", "lead"];
 const ALL: FontName[] = [...SIZES, "code"];
 const SAMPLE: Record<TextSize, string> = {
-  display: "Real-time perception",
-  title: "Real-time perception",
-  heading: "Real-time perception",
-  lead: "Real-time perception with memory",
-  body: "Real-time perception with memory",
-  label: "Real-time perception with memory",
-  overline: "Early access",
+  display: "Quiet type",
+  title: "Quiet type",
+  heading: "Quiet type",
+  lead: "Quiet type, set with care",
+  body: "Quiet type, set with care",
+  label: "Quiet type, set with care",
+  overline: "Section",
 };
 const track = (n: number) => (n === 0 ? "0" : `${n}em`);
 

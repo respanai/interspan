@@ -4,7 +4,7 @@ import { Doc, Example, Section } from "@/components/doc";
 
 export const metadata = { title: "Motion" };
 
-const token = (name: string) => <Code copy={`var(--interspan-${name})`}>{`--interspan-${name}`}</Code>;
+const token = (name: string) => <Code copy={`var(--interspan-${name})`}>{name}</Code>;
 const value = (v: string) => <Code copy>{v}</Code>;
 
 export default function Page() {
@@ -24,7 +24,7 @@ export default function Page() {
       </Section>
       <Section name="Tokens">
         <Table
-          columns={[{ name: "Token", nowrap: true }, { name: "Value", align: "end" }, { name: "Use" }]}
+          columns={[{ name: "Token", nowrap: true }, { name: "Value" }, { name: "Use" }]}
           rows={[
             ...Object.entries(duration).map(([k, v]) => [token(`duration-${k}`), value(`${v.value}ms`), v.use]),
             ...Object.entries(ease).map(([k, v]) => [token(`ease-${k}`), value(v.value), v.use]),

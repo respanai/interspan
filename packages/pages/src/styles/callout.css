@@ -1,4 +1,4 @@
-/* Callout: one word says what kind of note it is, in the color of its meaning. No box and no icon. */
+/* Callout: one word says what kind of note it is. Its rule takes the color of its meaning; the word stays readable. No box and no icon. */
 .interspan-callout {
   display: flex;
   flex-direction: column;
@@ -14,12 +14,15 @@
   text-box: trim-both cap alphabetic;
   color: var(--interspan-color-ink-soft);
 }
-.interspan-callout[data-tone="warning"] .interspan-callout-kind {
-  color: var(--interspan-color-warning);
+.interspan-callout:not([data-tone="note"]) .interspan-callout-kind {
+  color: var(--interspan-color-ink);
 }
-.interspan-callout[data-tone="error"] .interspan-callout-kind {
-  color: var(--interspan-color-error);
+.interspan-callout[data-tone="warning"] {
+  border-inline-start-color: var(--interspan-color-warning);
 }
-.interspan-callout[data-tone="success"] .interspan-callout-kind {
-  color: var(--interspan-color-success);
+.interspan-callout[data-tone="error"] {
+  border-inline-start-color: var(--interspan-color-error);
+}
+.interspan-callout[data-tone="success"] {
+  border-inline-start-color: var(--interspan-color-success);
 }

@@ -1,4 +1,4 @@
-import { Code, Table, Text } from "interspan/pages";
+import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
@@ -6,18 +6,39 @@ export const metadata = { title: "Dialog" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/dialog/" name="Dialog" lead="A card of paper over the page for one short task. Never full screen, no shadow.">
+    <Doc
+      path="/pages/dialog/"
+      name="Dialog"
+      lead="A card of paper over the page for one short task. Never full screen, no shadow."
+    >
       <Section name="Dialog">
         <Example name="dialog/basic" />
-        <Text size="body">It closes on Escape, on the cross and on a press outside the card. Focus stays inside while it is open and returns to the button after.</Text>
       </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1" copy>open</Code>, "The page owns this.", "Required"],
-            [<Code key="2" copy>onClose</Code>, "Called when it asks to close.", "Required"],
-            [<Code key="3" copy>title</Code>, "What the task is.", "Required"],
+            [
+              <Code key="1" copy>
+                open
+              </Code>,
+              "The page owns this.",
+              "Required",
+            ],
+            [
+              <Code key="2" copy>
+                onClose
+              </Code>,
+              "Called when it asks to close.",
+              "Required",
+            ],
+            [
+              <Code key="3" copy>
+                title
+              </Code>,
+              "What the task is.",
+              "Required",
+            ],
           ]}
         />
       </Section>

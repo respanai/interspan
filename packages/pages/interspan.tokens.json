@@ -143,7 +143,7 @@
         ],
         "hex": "#1d1c1a"
       },
-      "$description": "Keyboard focus: you are here, in ink"
+      "$description": "Keyboard focus"
     },
     "select": {
       "$value": {
@@ -156,6 +156,18 @@
         "hex": "#dcdbd8"
       },
       "$description": "Selected text, and a focused link or row"
+    },
+    "shade": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.1,
+          0,
+          90
+        ],
+        "hex": "#030303"
+      },
+      "$description": "The veil behind a dialog, dark in both themes"
     },
     "error": {
       "$value": {
@@ -337,6 +349,17 @@
           90
         ],
         "hex": "#393836"
+      }
+    },
+    "shade": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "hex": "#000000"
       }
     },
     "error": {

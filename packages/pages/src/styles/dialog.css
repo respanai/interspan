@@ -23,7 +23,7 @@
   translate: 0 var(--interspan-travel);
 }
 .interspan-dialog::backdrop {
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-shade);
   opacity: 0;
 }
 .interspan-dialog[open] {

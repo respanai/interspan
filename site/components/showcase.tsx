@@ -92,7 +92,7 @@ function Article() {
               why.
             </p>
           </Prose>
-          <Quote by="Mira Okafor, design lead">The fix was not a better size. It was fewer of them.</Quote>
+          <Quote by="From the essay">The fix was not a better size. It was fewer of them.</Quote>
         </Stack>
       </Cell>
       <Cell span={1}>

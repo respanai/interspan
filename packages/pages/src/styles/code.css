@@ -28,6 +28,13 @@
 .interspan-code-block code {
   font: inherit;
 }
+/* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
+button.interspan-code::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((100% - var(--interspan-space-24)) / 2);
+}
 /* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
 button.interspan-code {
   position: relative;

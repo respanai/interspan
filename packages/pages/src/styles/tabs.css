@@ -57,7 +57,7 @@
   --interspan-from: 0 var(--interspan-travel);
   animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
 }
-/* Switch: no hairline and no underline. Names at label size, the open one in ink, the others faint until pointed at. */
+/* Switch: no hairline and no underline. Names at label size, the open one in ink, the others soft: still readable. */
 .interspan-tabs[data-variant="switch"] .interspan-tabs-list {
   gap: var(--interspan-space-16);
   border-bottom: 0;
@@ -65,7 +65,7 @@
 .interspan-tabs[data-variant="switch"] .interspan-tab {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-ink-soft);
 }
 .interspan-tabs[data-variant="switch"] .interspan-tab[aria-selected="true"] {
   color: var(--interspan-color-ink);
@@ -75,9 +75,6 @@
 }
 @media (hover: hover) {
   .interspan-tabs[data-variant="switch"] .interspan-tab:hover {
-    color: var(--interspan-color-ink-soft);
-  }
-  .interspan-tabs[data-variant="switch"] .interspan-tab[aria-selected="true"]:hover {
     color: var(--interspan-color-ink);
   }
 }

@@ -1,7 +1,7 @@
-import { CodeBlock, Table, Text } from "interspan/pages";
+import { CodeBlock, Table } from "interspan/pages";
 import { Doc, Section } from "@/components/doc";
 
-export const metadata = { title: "Interspan" };
+export const metadata = { title: "Overview" };
 
 const USE = `npx shadcn@latest add https://design.respan.ai/r/button.json`;
 
@@ -22,7 +22,6 @@ export default function Page() {
         />
       </Section>
       <Section name="Use">
-        <Text size="body">Interspan is source you copy into your project. The Install page has the steps.</Text>
         <CodeBlock code={USE} />
       </Section>
     </Doc>
