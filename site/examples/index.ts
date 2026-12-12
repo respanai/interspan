@@ -24,6 +24,7 @@ import figure_basic from "./figure/basic";
 import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import layout_grid from "./layout/grid";
+import layout_section from "./layout/section";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
 import link_variants from "./link/variants";
@@ -79,6 +80,7 @@ export const examples = {
   "figure/video": figure_video,
   "figures/basic": figures_basic,
   "layout/grid": layout_grid,
+  "layout/section": layout_section,
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
   "link/variants": link_variants,
