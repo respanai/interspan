@@ -1,0 +1,53 @@
+import type { CommandItem } from "interspan/pages";
+import { color, duration, ease, font, space, toHex } from "interspan/pages/tokens";
+import { site } from "interspan/pages/registry";
+import { parts } from "@/craft/rules";
+import { COMPONENTS, GROUPS } from "./nav";
+
+const cssVar = (name: string) => `var(--interspan-${name})`;
+
+/** Everything the search finds, built once when the site is built. Actions are added in the browser. */
+export const searchItems: CommandItem[] = [
+  ...GROUPS.filter((g) => g.name !== "Components").flatMap((g) =>
+    g.items.map((i) => ({ group: "Pages", title: i.name, trail: g.name, href: i.href })),
+  ),
+  ...COMPONENTS.map((name) => ({ group: "Components", title: name, href: `/pages/${name.toLowerCase()}/` })),
+  ...Object.entries(color).map(([name, c]) => ({
+    group: "Tokens",
+    title: `color-${name}`,
+    trail: toHex(c),
+    keywords: `${c.value} ${c.use} ${cssVar(`color-${name}`)}`,
+    copy: cssVar(`color-${name}`),
+  })),
+  ...space.map((n) => ({ group: "Tokens", title: `space-${n}`, trail: `${n}px`, copy: cssVar(`space-${n}`) })),
+  ...Object.entries(font).map(([name, f]) => ({
+    group: "Tokens",
+    title: `font-${name}`,
+    trail: `${f.desktop[0]} / ${f.desktop[1]}`,
+    keywords: `type ${f.use}`,
+    copy: cssVar(`font-${name}`),
+  })),
+  ...Object.entries(duration).map(([name, d]) => ({
+    group: "Tokens",
+    title: `duration-${name}`,
+    trail: `${d.value}ms`,
+    keywords: `motion ${d.use}`,
+    copy: cssVar(`duration-${name}`),
+  })),
+  ...Object.entries(ease).map(([name, e]) => ({
+    group: "Tokens",
+    title: `ease-${name}`,
+    keywords: `motion ${e.value} ${e.use}`,
+    copy: cssVar(`ease-${name}`),
+  })),
+  ...parts.flatMap((p) =>
+    p.rules.map((r, i) => ({
+      group: "Rules",
+      title: r.rule,
+      trail: `${p.name} ${i + 1}`,
+      keywords: (r.kept ?? []).join(" "),
+      href: `/craft/${p.name.toLowerCase()}/`,
+    })),
+  ),
+  { group: "Actions", title: "Copy the install command", keywords: "shadcn add base", copy: `npx shadcn@latest add ${site}/r/base.json` },
+];

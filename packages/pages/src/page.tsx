@@ -102,6 +102,8 @@ export function Page(props: {
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
   theme?: ThemeName;
+  /** A Command for the header, before the theme switch. */
+  search?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -115,6 +117,7 @@ export function Page(props: {
               </Link>
             </div>
           ) : null}
+          {props.search}
           {props.theme ? null : <ThemeSwitch />}
         </div>
       </Header>
