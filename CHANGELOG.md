@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.21.0 (unreleased)
+
+- One focus mark: a 2px ring a step off the edge, from the keyboard only, on links, tabs, controls and rows. Select tells a click from the keyboard, like Field.
+- New color `edge`: the line under Field, Select and OneTimeCode, 3:1 on paper. Placeholders are `ink-muted`.
+- Figure: a loop has a Pause and Play control.
+- Prose inline code and Field's textarea padding are on the space scale.
+- Docs site: a skip link, one name per page in the header, nav, menu and search, and component names as you import them.
+- Docs site: Install uses Steps, the Docs demo Pager and CodeGroup. The components index lists each lead.
+- Docs site: the home showcase reads straight down on phones, with 44 tap areas under it.
+
 ## 0.20.0 (2026-12-12)
 
 - Font tokens resolve at every `.interspan` root, so a family set on `body` (next/font) is used. Inter stays the default, with a wider fallback stack.
