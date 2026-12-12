@@ -6,7 +6,7 @@ export const color = {
   ink: { value: "#1c1c1c", use: "Text, filled button" },
   gray: { value: "#74726c", use: "Secondary text" },
   mute: { value: "#b6b3ab", use: "Placeholder, markers" },
-  line: { value: "rgba(28,28,28,.1)", use: "Rules" },
+  line: { value: "rgb(28 28 28 / 0.1)", use: "Rules" },
   wash: { value: "#f3f2ef", use: "Soft button, code" },
   "ink-hover": { value: "#404040", use: "Filled button under a pointer" },
   "wash-hover": { value: "#e2e1de", use: "Soft button under a pointer" },

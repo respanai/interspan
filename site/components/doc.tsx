@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 import { CodeBlock, Frame, Row, Stack, Text, type NavGroup } from "@respan/paper";
 
 const GROUPS: NavGroup[] = [
-  { name: "Paper", items: [{ name: "Overview", href: "/paper/" }] },
+  {
+    name: "Design",
+    items: [
+      { name: "Systems", href: "/" },
+      { name: "Paper", href: "/paper/" },
+    ],
+  },
   {
     name: "Foundations",
     items: [

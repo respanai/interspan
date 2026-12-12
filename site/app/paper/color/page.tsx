@@ -8,7 +8,7 @@ const SURFACE = ["paper", "ink", "gray", "mute", "line", "wash", "ink-hover", "w
 const MEANING = ["bad", "warn", "good", "focus"];
 const rows = (names: string[]) =>
   names.map((n) => [<Swatch key={n} name={n} />, <Code key="c">{`--paper-${n}`}</Code>, color[n].value, color[n].use]);
-const columns = [{ name: "", fit: true }, { name: "Token", nowrap: true }, { name: "Value", nowrap: true, tone: "gray" as const }, { name: "Use" }];
+const columns = [{ name: "", fit: true }, { name: "Token", nowrap: true }, { name: "Value", tone: "gray" as const }, { name: "Use" }];
 
 export default function Page() {
   return (

@@ -21,15 +21,13 @@ export default function Page() {
     <Doc path="/paper/type/" name="Type" lead="Inter for reading, Roboto Mono for labels and code. Seven sizes, two weights.">
       <Section name="Sizes">
         <Table
-          columns={[{ name: "Size" }, { name: "Name", nowrap: true }, { name: "Size / line", align: "end" }, { name: "Weight", align: "end" }, { name: "Spacing", align: "end" }]}
+          columns={[{ name: "Name", nowrap: true }, { name: "Sample" }, { name: "Size / line", align: "end" }]}
           rows={SIZES.map((s) => [
+            s,
             <Text key={s} as="span" size={s}>
               {SAMPLE[s]}
             </Text>,
-            s,
             `${type[s].desk[0]} / ${type[s].desk[1]}`,
-            String(type[s].weight),
-            track(type[s].tracking),
           ])}
         />
         <Text size="body">
@@ -45,8 +43,8 @@ export default function Page() {
       </Section>
       <Section name="Use">
         <Table
-          columns={[{ name: "Name", nowrap: true }, { name: "For" }]}
-          rows={[...SIZES, "code"].map((s) => [s, type[s].use])}
+          columns={[{ name: "Name", nowrap: true }, { name: "For" }, { name: "Weight", align: "end" }, { name: "Spacing", align: "end" }]}
+          rows={[...SIZES, "code"].map((s) => [s, type[s].use, String(type[s].weight), track(type[s].tracking)])}
         />
         <Text size="body">
           Weight 500 belongs to head, title, section headings and anything pressed. Everything else is 400. Text boxes
