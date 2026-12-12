@@ -1,5 +1,5 @@
 /* Mode: a part of a page in the other mode. It pads itself, since its ground differs from the page around it. */
-/* ModeSwitch: a subtle link that is a button. It stays hidden until it knows the mode, so it never shows the wrong word. */
+/* ModeSwitch: a subtle link that is a toggle button. It stays hidden until it knows the mode, so it never shows the wrong word. */
 .interspan-mode-switch {
   padding: 0;
   border: 0;
@@ -9,6 +9,10 @@
 }
 .interspan-mode-switch[data-ready] {
   visibility: visible;
+}
+/* Pressed while the page is dark: the word turns ink, like the open one of a switch. */
+.interspan-mode-switch[aria-pressed="true"] {
+  color: var(--interspan-color-ink);
 }
 .interspan-mode {
   padding: var(--interspan-space-24) var(--interspan-space-16);
