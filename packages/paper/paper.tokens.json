@@ -585,19 +585,19 @@
       },
       "$description": "Longest line of text"
     },
-    "wordmark": {
+    "logo": {
       "$value": {
         "value": 15,
         "unit": "px"
       },
-      "$description": "Capital height of the wordmark"
+      "$description": "Height of the logo in the header"
     },
     "lockup": {
       "$value": {
         "value": 20.6,
         "unit": "px"
       },
-      "$description": "Type size of the site name beside the wordmark"
+      "$description": "Type size of the site name beside the logo"
     },
     "mark": {
       "$value": {

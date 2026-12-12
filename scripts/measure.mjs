@@ -57,7 +57,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
       const h1 = document.querySelector("h1");
       const lead = h1.nextElementSibling;
       const h2 = document.querySelector("h2");
-      const mark = document.querySelector(".paper-wordmark");
+      const mark = document.querySelector(".paper-header-home svg");
       const name = document.querySelector(".paper-header-home .paper-text");
       return {
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -96,7 +96,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
     eq(`${at} name stands on the wordmark baseline`, m.markBottom - m.nameBottom, 0);
     eq(`${at} name capitals as tall as the wordmark`, m.markTop - m.nameTop, 0, 0.6);
-    eq(`${at} wordmark cap height`, m.markH, t.size.wordmark.value);
+    eq(`${at} wordmark cap height`, m.markH, t.size.logo.value);
     for (const [i, bn] of m.buttons.entries()) {
       const c = t.control[bn.size];
       eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.01);

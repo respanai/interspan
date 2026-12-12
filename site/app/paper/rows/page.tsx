@@ -6,7 +6,7 @@ export const metadata = { title: "Rows" };
 
 export default function Page() {
   return (
-    <Doc path="/paper/rows/" name="Rows" lead="A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link.">
+    <Doc path="/paper/rows/" name="Rows" lead="A list of things to open, one per ruled line. The whole line is the link.">
       <Section name="Rows">
         <Example name="rows/basic" />
         <Text size="body">The lead is a fixed column, so titles start on one edge. On a phone the title takes its own line under the lead and trail.</Text>

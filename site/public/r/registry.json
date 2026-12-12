@@ -490,28 +490,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "paper-wordmark",
-      "type": "registry:component",
-      "title": "Paper wordmark",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
-      ],
-      "files": [
-        {
-          "path": "packages/paper/src/wordmark.tsx",
-          "type": "registry:file",
-          "target": "components/paper/wordmark.tsx"
-        },
-        {
-          "path": "packages/paper/src/styles/wordmark.css",
-          "type": "registry:file",
-          "target": "components/paper/styles/wordmark.css"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "paper-page",
       "type": "registry:component",
       "title": "Paper page",
@@ -519,8 +497,7 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/text.json",
-        "https://design.respan.ai/r/link.json",
-        "https://design.respan.ai/r/wordmark.json"
+        "https://design.respan.ai/r/link.json"
       ],
       "files": [
         {

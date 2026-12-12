@@ -35,8 +35,7 @@ export const registry = {
   prose: { files: ["prose.tsx", "styles/prose.css"] },
   rows: { files: ["rows.tsx", "styles/rows.css"] },
   contents: { files: ["contents.tsx", "styles/contents.css"] },
-  wordmark: { files: ["wordmark.tsx", "styles/wordmark.css"] },
-  page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "wordmark"] },
+  page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;

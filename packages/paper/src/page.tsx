@@ -2,23 +2,22 @@ import type { ReactNode } from "react";
 import { Link } from "./link";
 import type { ThemeName } from "./tokens";
 import { Text } from "./text";
-import { Wordmark } from "./wordmark";
 
 export type NavGroup = { name: string; items: { name: string; href: string }[] };
 
-/** Where the wordmark leads: the company's own site. */
-const BRAND_HOME = "https://respan.ai";
+/** The logo and where it leads: usually the owner's main site. The logo sits at the header's logo height and on the name's baseline. */
+export type Brand = { logo: ReactNode; href: string; label: string };
 
 /**
- * The top of every page: the wordmark, what this site is, and what sits on the right.
- * The wordmark leads to respan.ai and the name to this site's home. The name is centered on the wordmark's capitals.
+ * The top of every page: the logo, what this site is, and what sits on the right.
+ * The logo leads to brand.href and the name to this site's home. The name's capitals stand as tall as the logo.
  */
-export function Header(props: { home: string; name?: string; children?: ReactNode }) {
+export function Header(props: { brand: Brand; home: string; name?: string; children?: ReactNode }) {
   return (
     <header className="paper-header">
       <div className="paper-header-home">
-        <a href={BRAND_HOME} aria-label="Respan">
-          <Wordmark />
+        <a href={props.brand.href} aria-label={props.brand.label}>
+          {props.brand.logo}
         </a>
         {props.name ? (
           <a href={props.home}>
@@ -59,11 +58,11 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
   );
 }
 
-/** The foot of a page: the wordmark, link groups and one closing line. */
-export function Footer(props: { groups: NavGroup[]; note: string }) {
+/** The foot of a page: the logo, link groups and one closing line. */
+export function Footer(props: { brand: Brand; groups: NavGroup[]; note: string }) {
   return (
     <footer className="paper-footer">
-      <Wordmark />
+      <div className="paper-footer-logo">{props.brand.logo}</div>
       <div className="paper-footer-groups">
         {props.groups.map((g) => (
           <div key={g.name}>
@@ -95,10 +94,10 @@ export function Footer(props: { groups: NavGroup[]; note: string }) {
  * A document page: the header, contents fixed beside the text in column 1, the document on columns 2 to 3.
  * On a narrow window the contents follow the document and the header links to them.
  */
-export function Page(props: { home: string; name?: string; groups: NavGroup[]; current: string; theme?: ThemeName; children: ReactNode }) {
+export function Page(props: { brand: Brand; home: string; name?: string; groups: NavGroup[]; current: string; theme?: ThemeName; children: ReactNode }) {
   return (
     <div className="paper paper-page" data-theme={props.theme}>
-      <Header home={props.home} name={props.name}>
+      <Header brand={props.brand} home={props.home} name={props.name}>
         <div className="paper-header-contents">
           <Link href="#contents" variant="subtle">
             Contents

@@ -61,7 +61,7 @@
 .paper-button[data-variant="secondary"]:is(:disabled, [aria-disabled="true"]) {
   color: var(--paper-color-ink-faint);
 }
-/* The bracket variant carries the Respan mark: its brackets open around the words. The button widens and never moves up or down. */
+/* The bracket variant: brackets open around the words under a pointer. The button widens and never moves up or down. */
 .paper-button-bracket {
   max-width: 0;
   overflow: hidden;
