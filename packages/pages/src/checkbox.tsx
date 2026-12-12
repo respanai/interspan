@@ -1,0 +1,44 @@
+import { useId } from "react";
+import { flag } from "./flag";
+
+/**
+ * A box to tick beside what it means, and a place for one error. The whole line is pressed.
+ * Give `checked` and `onChange` to own it, or `defaultChecked` to let the box keep it.
+ */
+export function Checkbox(
+  props: {
+    label: string;
+    name: string;
+    required?: boolean;
+    /** What is wrong, in a few words. It turns the box red and is read out. */
+    error?: string;
+  } & (
+    | { checked: boolean; onChange: (checked: boolean) => void; defaultChecked?: never }
+    | { checked?: never; onChange?: never; defaultChecked?: boolean }
+  ),
+) {
+  const id = useId();
+  const errorId = `${id}-error`;
+  return (
+    <div className="interspan-choice" data-invalid={flag(!!props.error)}>
+      <label className="interspan-choice-option">
+        <input
+          type="checkbox"
+          name={props.name}
+          required={props.required}
+          checked={props.checked}
+          defaultChecked={props.defaultChecked}
+          onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.checked))}
+          aria-invalid={props.error ? true : undefined}
+          aria-describedby={props.error ? errorId : undefined}
+        />
+        <span>{props.label}</span>
+      </label>
+      {props.error ? (
+        <p className="interspan-field-error" id={errorId} role="alert">
+          {props.error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

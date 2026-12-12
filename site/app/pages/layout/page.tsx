@@ -1,21 +1,23 @@
 import { Cell, Code, Grid, Row, Separator, Stack, Table } from "interspan/pages";
 import { Column, Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Layout" };
+const LEAD = "Four columns on a wide screen, one on a narrow one. Stack and Row set the space between things.";
+
+export const metadata = docMetadata("Layout", LEAD, "/pages/layout/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/layout/"
-      name="Layout"
-      lead="Four columns at every width. Stack and Row put the space between things, so nothing carries a margin of its own."
-    >
+    <Doc path="/pages/layout/" name="Layout" lead={LEAD}>
       <Section name="Grid">
         <Example name="layout/grid" />
       </Section>
       <Section name="Stack and Row">
         <Example name="layout/stack" />
+      </Section>
+      <Section name="Named section">
+        <Example name="layout/section" />
       </Section>
       <Section name="Separator">
         <Example name="layout/separator" />
@@ -49,8 +51,8 @@ export default function Page() {
               <Code key="4" copy>
                 Section
               </Code>,
-              "id",
-              "Parts of a page, one section gap apart.",
+              "id, name",
+              "name heads column 1, the part fills 2 to 4.",
             ],
           ]}
         />

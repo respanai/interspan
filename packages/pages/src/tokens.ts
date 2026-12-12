@@ -129,11 +129,11 @@ export const fontFamily = {
   mono: mono.respan.family,
 } as const;
 
-// Everything pressed or typed into shares these two heights.
+// Everything pressed or typed into shares these two heights. The side padding is a step of the space scale.
 export const control = {
-  small: { height: 32, padding: 12, font: "label" },
+  small: { height: 32, padding: 16, font: "label" },
   large: { height: 44, padding: 16, font: "body" },
-} as const;
+} as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string }>;
 
 export const size = {
   target: { value: 44, use: "Least height a finger presses" },

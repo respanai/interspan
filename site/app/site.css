@@ -5,26 +5,27 @@ html {
 body {
   margin: 0;
 }
-/* The stage: a specimen alone in the middle of a quiet field, the way it would sit on a page. */
+/* The stage: a specimen alone in a quiet field, on the page's left edge, the way it would sit on a page. */
 /* An example: one frame, the Preview and Code switch on its top edge, the specimen or its code under it. */
 .example {
   border: var(--interspan-size-line) solid var(--interspan-color-line);
 }
+/* The Preview and Code names start on the same edge as the specimen under them: both are inset by the stage's padding. */
 .example > .interspan-tabs > .interspan-tabs-list {
-  padding-inline: var(--interspan-space-16);
+  padding-inline: var(--interspan-space-24);
 }
 .example .example-stage {
   outline: 0;
 }
 /* The code takes at least the stage's height, so switching to it never pulls the page up. */
-.example .interspan-code-block {
+.example > .interspan-tabs > .interspan-tab-panel > .interspan-code-block {
   min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
 }
 .example-stage {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--interspan-space-16);
   min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
   padding: var(--interspan-space-40) var(--interspan-space-24);
@@ -39,8 +40,12 @@ body {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-mode) {
+.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named]) {
   max-inline-size: none;
+}
+/* A header shown on a page scrolls with it. */
+.example-stage > .interspan-header {
+  position: static;
 }
 .pair {
   display: grid;
@@ -71,6 +76,13 @@ body {
   position: absolute;
   inset-inline: 0;
   inset-block: calc((100% - var(--interspan-space-24)) / 2);
+}
+/* On a touch screen the press area is a full target, the chip stays small. */
+@media (pointer: coarse) {
+  .swatch::after {
+    inset-block: calc((100% - var(--interspan-size-target)) / 2);
+    inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  }
 }
 .swatch[data-copied] {
   outline-color: var(--interspan-color-ink);
@@ -319,4 +331,9 @@ body {
 /* A heading reached by its anchor stops clear of the sticky header. */
 h2[id] {
   scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+}
+/* A value that differs by mode: only the one for the mode the page is in shows. */
+:root:not([data-mode="dark"]) .by-mode[data-for="dark"],
+:root[data-mode="dark"] .by-mode[data-for="light"] {
+  display: none;
 }

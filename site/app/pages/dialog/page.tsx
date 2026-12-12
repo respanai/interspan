@@ -1,17 +1,16 @@
 import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Dialog" };
+const LEAD = "A card over the page for one short task.";
+
+export const metadata = docMetadata("Dialog", LEAD, "/pages/dialog/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/dialog/"
-      name="Dialog"
-      lead="A card of paper over the page for one short task. Never full screen, no shadow."
-    >
-      <Section name="Dialog">
+    <Doc path="/pages/dialog/" name="Dialog" lead={LEAD}>
+      <Section name="Example">
         <Example name="dialog/basic" />
       </Section>
       <Section name="Props">
@@ -22,14 +21,14 @@ export default function Page() {
               <Code key="1" copy>
                 open
               </Code>,
-              "The page owns this.",
+              "Whether it is open.",
               "Required",
             ],
             [
               <Code key="2" copy>
                 onClose
               </Code>,
-              "Called when it asks to close.",
+              "Runs on Escape, backdrop or close.",
               "Required",
             ],
             [

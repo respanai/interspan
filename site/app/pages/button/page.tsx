@@ -1,9 +1,12 @@
 import { Button, Code, Stack, Table } from "interspan/pages";
 import { control, font, radius, size } from "interspan/pages/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Button" };
+const LEAD = "Two sizes, four variants.";
+
+export const metadata = docMetadata("Button", LEAD, "/pages/button/");
 
 const px = (n: number) => `${n}px`;
 const label = (k: "small" | "large") => {
@@ -13,21 +16,18 @@ const label = (k: "small" | "large") => {
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/button/"
-      name="Button"
-      lead="Two sizes and three variants. A button owns its size, so every button on every page is one of these."
-    >
+    <Doc path="/pages/button/" name="Button" lead={LEAD}>
       <Section name="Sizes">
         <Example name="button/sizes" />
       </Section>
       <Section name="Variants">
         <Example name="button/variants" />
         <Table
-          columns={[{ name: "Variant", nowrap: true }, { name: "For" }]}
+          columns={[{ name: "Variant", nowrap: true }, { name: "Use" }]}
           rows={[
             ["primary", "The one filled action in view."],
             ["secondary", "The quiet action beside it."],
+            ["plain", "Words with no fill, in a row of actions such as a header."],
             ["bracket", "The one action a page is built around. Its brackets open under a pointer."],
           ]}
         />
@@ -36,7 +36,7 @@ export default function Page() {
         <Example name="button/states" />
         <Example name="button/full-width" />
       </Section>
-      <Section name="Measures">
+      <Section name="Tokens">
         <Table
           columns={[{ name: "" }, { name: "Small", align: "end" }, { name: "Large", align: "end" }]}
           rows={[
@@ -154,21 +154,21 @@ export default function Page() {
               <Code key="2" copy>
                 variant
               </Code>,
-              "primary, secondary, bracket",
+              "primary, secondary, plain, bracket",
               "Required",
             ],
             [
               <Code key="3" copy>
                 href
               </Code>,
-              "A link. Without it the button is a button.",
+              "Renders a link.",
               "None",
             ],
             [
               <Code key="4" copy>
                 fullWidth
               </Code>,
-              "As wide as its container.",
+              "Fills its container.",
               "false",
             ],
             [

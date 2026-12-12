@@ -1,0 +1,98 @@
+"use client";
+import { useId, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { CopyButton } from "./copy-button";
+
+export type CodeGroupItem = { name: string; code: string };
+
+const MOVE: Record<string, (at: number, count: number) => number> = {
+  ArrowRight: (at, count) => (at + 1) % count,
+  ArrowLeft: (at, count) => (at - 1 + count) % count,
+  Home: () => 0,
+  End: (_, count) => count - 1,
+};
+const KEY = "interspan-code-group:";
+const EVENT = "interspan-code-group";
+
+/** A choice kept in the browser and shared by every group with the same key, on this page and the next. */
+function useChoice(syncKey: string | undefined) {
+  const stored = useSyncExternalStore(
+    (changed) => {
+      window.addEventListener("storage", changed);
+      window.addEventListener(EVENT, changed);
+      return () => {
+        window.removeEventListener("storage", changed);
+        window.removeEventListener(EVENT, changed);
+      };
+    },
+    () => (syncKey ? read(KEY + syncKey) : null),
+    () => null,
+  );
+  const choose = (name: string) => {
+    if (!syncKey) return;
+    try {
+      localStorage.setItem(KEY + syncKey, name);
+    } catch {
+      // Storage refused (a private window): the choice holds for this group only.
+    }
+    window.dispatchEvent(new Event(EVENT));
+  };
+  return [stored, choose] as const;
+}
+
+const read = (key: string) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * One piece of code written several ways, such as an install line for npm, pnpm and bun. The names sit on the wash
+ * above the code, and Copy copies the one in view. Groups with the same `syncKey` show the same choice, and keep it.
+ */
+export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKey?: string }) {
+  const id = useId();
+  const [stored, store] = useChoice(props.syncKey);
+  const [local, setLocal] = useState(0);
+  const storedAt = props.items.findIndex((item) => item.name === stored);
+  const open = storedAt >= 0 ? storedAt : local;
+  const choose = (i: number) => {
+    setLocal(i);
+    const name = props.items[i]?.name;
+    if (name) store(name);
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const move = MOVE[e.key];
+    if (!move) return;
+    e.preventDefault();
+    const next = move(open, props.items.length);
+    choose(next);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  };
+  const code = props.items[open]?.code ?? "";
+  return (
+    <div className="interspan-code-block interspan-code-group">
+      <div className="interspan-code-group-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
+        {props.items.map((tab, i) => (
+          <button
+            key={tab.name}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-selected={i === open}
+            aria-controls={`${id}-panel`}
+            tabIndex={i === open ? 0 : -1}
+            onClick={() => choose(i)}
+          >
+            {tab.name}
+          </button>
+        ))}
+      </div>
+      <pre role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open}`}>
+        <code>{code}</code>
+      </pre>
+      <CopyButton text={code} />
+    </div>
+  );
+}

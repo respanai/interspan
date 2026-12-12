@@ -1,4 +1,8 @@
 /* Base: what every element inside .interspan starts from. The reset has no weight (:where), so any component rule wins. */
+/* Interspan sits in two cascade layers, so any style of yours that is not in a layer wins over it, whatever its weight.
+   With Tailwind, declare `@layer theme, base, interspan, components, utilities;` first, so utilities win too. */
+@layer interspan.base, interspan.components;
+@layer interspan.base {
 .interspan {
   background: var(--interspan-color-paper);
   color: var(--interspan-color-ink);
@@ -21,8 +25,8 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-/* An open dialog holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
-:root:has(.interspan-dialog[open]) {
+/* An open dialog, search or menu holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
+:root:has(:is(.interspan-dialog, .interspan-command)[open], .interspan-menu[data-open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
@@ -131,4 +135,5 @@
   :where(.interspan) :is(h1, h2, h3) {
     break-after: avoid;
   }
+}
 }

@@ -1,10 +1,24 @@
 # Changelog
 
-Interspan follows semantic versioning. Until 1.0, a minor version can break: read its notes before you update.
+Semantic versions. Before 1.0, a minor can break.
+
+## 0.19.0 (2026-12-12)
+
+- New: Tiles, Steps, CodeGroup, Select, Checkbox, RadioGroup, Pager, Breadcrumb, Clauses, CallToAction, LinkCard.
+- Figure plays a silent loop from `video` and `poster`, and loads first with `priority`.
+- CodeBlock takes a `title`. Section takes a `name` that heads column 1. Contents takes `columns`.
+- Page: a menu button opens the navigation on phones and tablets. Header takes `actions`. Footer takes `logo`, link `groups`, `legal` and `social`.
+- Button: new `plain` variant. LinkProvider lets every link use your router's Link.
+- Tabs take `value`, `defaultValue` and `onValueChange`. OneTimeCode takes `value` and `onChange`, fits a 320 screen and keeps every pasted character.
+- Dialog and Command close only on the veil. Tooltip and HoverCard show inside a dialog. Command options are links; rows are 44 on touch.
+- Field shows a 2px rule for keyboard focus. Touch targets are 44. Callout and Sidenote are notes, not landmarks. Table takes a `caption` and long cells wrap.
+- Styles sit in cascade layers `interspan.base` and `interspan.components`, so your own utilities win.
+- Breaking: React 19 is required.
+- Docs site: tighter copy, search metadata, share image, sitemap, a styled 404, a components index, and demos at /demos/.
 
 ## 0.18.0 (2026-12-12)
 
-- New: OneTimeCode, one box per character for codes sent by email or text, digits only or letters and digits. Typing, pasting, deleting and the phone's code suggestion work as in any field.
+- New: OneTimeCode, one box per character for codes sent by email or text, digits only or letters and digits.
 - Kbd is a small square cap on the wash, and takes keys by name: Enter shows ↵, Command ⌘, Escape esc, read out by name.
 - Field is exactly one control high and its focus changes only the rule's color, so nothing moves on hover, focus, typing or autofill.
 - Docs site: every props table names each optional prop's default.

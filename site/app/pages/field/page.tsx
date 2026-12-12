@@ -1,17 +1,23 @@
 import { Code, Field, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Field" };
+const LEAD = "A label, a line to write on and one error.";
+
+export const metadata = docMetadata("Field", LEAD, "/pages/field/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/field/" name="Field" lead="A label, a line to write on and a place for one error. No box.">
-      <Section name="Field">
+    <Doc path="/pages/field/" name="Field" lead={LEAD}>
+      <Section name="Example">
         <Example name="field/basic" />
       </Section>
       <Section name="Error">
         <Example name="field/error" />
+      </Section>
+      <Section name="Form">
+        <Example name="field/form" />
       </Section>
       <Section name="Props">
         <Table
@@ -21,7 +27,7 @@ export default function Page() {
               <Code key="1" copy>
                 label
               </Code>,
-              "What to write. Always shown.",
+              "Always shown.",
               "Required",
             ],
             [

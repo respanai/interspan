@@ -1,4 +1,5 @@
 /* Prose: plain HTML on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
+@layer interspan.components {
 .interspan-prose {
   display: flow-root;
   max-inline-size: var(--interspan-size-measure);
@@ -33,14 +34,15 @@
 .interspan-prose strong {
   font-weight: var(--interspan-font-weight-strong);
 }
-.interspan-prose a {
+/* A link written in the text. A component placed in Prose (a Button, a LinkCard) keeps its own look. */
+.interspan-prose a:not([class]) {
   color: inherit;
   text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
 @media (hover: hover) {
-  .interspan-prose a:hover {
+  .interspan-prose a:not([class]):hover {
     text-decoration-color: currentColor;
   }
 }
@@ -133,4 +135,5 @@
 .interspan-prose th {
   padding-top: 0;
   color: var(--interspan-color-ink-soft);
+}
 }

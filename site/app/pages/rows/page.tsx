@@ -1,17 +1,16 @@
 import { Code, Rows, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Rows" };
+const LEAD = "Links on ruled lines. The whole line is the link.";
+
+export const metadata = docMetadata("Rows", LEAD, "/pages/rows/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/rows/"
-      name="Rows"
-      lead="A list of things to open, one per ruled line. The whole line is the link."
-    >
-      <Section name="Rows">
+    <Doc path="/pages/rows/" name="Rows" lead={LEAD}>
+      <Section name="Example">
         <Example name="rows/basic" />
       </Section>
       <Section name="Props">

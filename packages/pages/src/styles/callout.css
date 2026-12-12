@@ -1,4 +1,5 @@
 /* Callout: one word says what kind of note it is. Its rule takes the color of its meaning; the word stays readable. No box and no icon. */
+@layer interspan.components {
 .interspan-callout {
   display: flex;
   flex-direction: column;
@@ -25,4 +26,5 @@
 }
 .interspan-callout[data-tone="success"] {
   border-inline-start-color: var(--interspan-color-success);
+}
 }

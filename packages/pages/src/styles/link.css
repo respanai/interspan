@@ -1,4 +1,5 @@
 /* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */
+@layer interspan.components {
 .interspan-link {
   color: var(--interspan-color-ink);
   text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);
@@ -43,4 +44,5 @@
   .interspan-link:active {
     opacity: var(--interspan-opacity-pressed);
   }
+}
 }

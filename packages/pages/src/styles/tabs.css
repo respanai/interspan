@@ -1,4 +1,5 @@
 /* Tabs: names on one line, the open one in ink. A hairline runs under the names. */
+@layer interspan.components {
 .interspan-tabs-list {
   display: flex;
   gap: var(--interspan-space-24);
@@ -57,27 +58,29 @@
   --interspan-from: 0 var(--interspan-travel);
   animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
 }
-/* Switch: no hairline and no underline. Names at label size, the open one in ink, the others soft: still readable. */
-.interspan-tabs[data-variant="switch"] .interspan-tabs-list {
+/* Switch: no hairline and no underline. Names at label size, the open one in ink, the others soft: still readable.
+   Child selectors only, so a Tabs nested inside a switch keeps its own variant. */
+.interspan-tabs[data-variant="switch"] > .interspan-tabs-list {
   gap: var(--interspan-space-16);
   border-bottom: 0;
 }
-.interspan-tabs[data-variant="switch"] .interspan-tab {
+.interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
 }
-.interspan-tabs[data-variant="switch"] .interspan-tab[aria-selected="true"] {
+.interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-selected="true"] {
   color: var(--interspan-color-ink);
 }
-.interspan-tabs[data-variant="switch"] .interspan-tab[aria-selected="true"]::after {
+.interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-selected="true"]::after {
   content: none;
 }
 @media (hover: hover) {
-  .interspan-tabs[data-variant="switch"] .interspan-tab:hover {
+  .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab:hover {
     color: var(--interspan-color-ink);
   }
 }
-.interspan-tabs[data-variant="switch"] .interspan-tab-panel {
+.interspan-tabs[data-variant="switch"] > .interspan-tab-panel {
   padding-top: 0;
+}
 }

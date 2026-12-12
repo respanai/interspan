@@ -1,4 +1,5 @@
-/* Button: two sizes, three variants. The size is the button's own; nothing outside may change it. */
+/* Button: two sizes, four variants. The size is the button's own; nothing outside may change it. */
+@layer interspan.components {
 .interspan-button {
   position: relative;
   display: inline-flex;
@@ -48,6 +49,12 @@
   background-color: var(--interspan-color-wash);
   color: var(--interspan-color-ink);
 }
+/* Plain: words with no fill. Soft until pointed at or held. */
+.interspan-button[data-variant="plain"] {
+  background-color: transparent;
+  color: var(--interspan-color-ink-soft);
+  transition: color var(--interspan-duration-fast);
+}
 /* Full width stops where a field stops, so a form's button and its lines end together. */
 .interspan-button[data-full-width] {
   display: flex;
@@ -60,7 +67,7 @@
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]):is(:disabled, [aria-disabled="true"]) {
   background-color: var(--interspan-color-ink-soft);
 }
-.interspan-button[data-variant="secondary"]:is(:disabled, [aria-disabled="true"]) {
+.interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
   color: var(--interspan-color-ink-faint);
 }
 /* The bracket variant: brackets open around the words under a pointer. The button widens and never moves up or down. */
@@ -79,6 +86,9 @@
   .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):hover {
     background-color: var(--interspan-color-wash-hover);
   }
+  .interspan-button[data-variant="plain"]:not(:disabled, [aria-disabled="true"]):hover {
+    color: var(--interspan-color-ink);
+  }
   .interspan-button[data-variant="bracket"]:hover:not(:active) .interspan-button-bracket {
     max-width: 1em;
   }
@@ -86,6 +96,18 @@
     margin-inline-end: var(--interspan-space-4);
   }
   .interspan-button[data-variant="bracket"]:hover:not(:active) .interspan-button-bracket:last-child {
+    margin-inline-start: var(--interspan-space-4);
+  }
+}
+/* Without a pointer that hovers, the brackets stand open from the start, so the variant still reads as itself. */
+@media (hover: none) {
+  .interspan-button[data-variant="bracket"] .interspan-button-bracket {
+    max-width: 1em;
+  }
+  .interspan-button[data-variant="bracket"] .interspan-button-bracket:first-child {
+    margin-inline-end: var(--interspan-space-4);
+  }
+  .interspan-button[data-variant="bracket"] .interspan-button-bracket:last-child {
     margin-inline-start: var(--interspan-space-4);
   }
 }
@@ -97,4 +119,9 @@
 .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):active {
   background-color: var(--interspan-color-wash-press);
   transition: none;
+}
+.interspan-button[data-variant="plain"]:not(:disabled, [aria-disabled="true"]):active {
+  color: var(--interspan-color-ink);
+  transition: none;
+}
 }

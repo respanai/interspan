@@ -1,26 +1,28 @@
 import { Code, Link, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Link" };
+const LEAD = "Three variants: inline, standalone and subtle.";
+
+export const metadata = docMetadata("Link", LEAD, "/pages/link/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/link/"
-      name="Link"
-      lead="Three variants: inline in a sentence, standalone as an action, subtle for getting around."
-    >
+    <Doc path="/pages/link/" name="Link" lead={LEAD}>
       <Section name="Variants">
         <Example name="link/variants" />
         <Table
-          columns={[{ name: "Variant", nowrap: true }, { name: "For" }, { name: "Under a pointer" }]}
+          columns={[{ name: "Variant", nowrap: true }, { name: "Use" }, { name: "Under a pointer" }]}
           rows={[
             ["inline", "A link inside a sentence.", "Its underline turns to ink."],
             ["standalone", "The action of a section, on its own line.", "An underline appears."],
             ["subtle", "Navigation: bars, footers, lists.", "Soft ink turns to ink."],
           ]}
         />
+      </Section>
+      <Section name="Router">
+        <Example name="link/provider" />
       </Section>
       <Section name="Props">
         <Table
@@ -39,6 +41,18 @@ export default function Page() {
               </Code>,
               "inline, standalone, subtle",
               "Required",
+            ],
+          ]}
+        />
+        <Table
+          columns={[{ name: "LinkProvider", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [
+              <Code key="1" copy>
+                component
+              </Code>,
+              "The link every component renders for a page of this site: Next.js Link, for one. Links that leave the site stay a plain a.",
+              "a",
             ],
           ]}
         />

@@ -1,5 +1,6 @@
 /* Kbd: one key, a small square cap on the wash. Letters, digits and symbols sit centered at the label size, so ⌘ and K
    next to each other are the same height and the same width. A longer name (esc) widens the cap; it never grows taller. */
+@layer interspan.components {
 .interspan-kbd {
   display: inline-grid;
   place-items: center;
@@ -18,4 +19,5 @@
 /* Keys pressed together sit one hairline-step apart. */
 .interspan-kbd + .interspan-kbd {
   margin-inline-start: var(--interspan-space-4);
+}
 }

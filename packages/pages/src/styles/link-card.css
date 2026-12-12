@@ -1,0 +1,50 @@
+/* LinkCard: one hairline box. The logo sits in a small square, centered on the name and its line beside it.
+   Under a pointer the hairline darkens; nothing moves. */
+.interspan-link-card {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-16);
+  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  color: var(--interspan-color-ink);
+  text-decoration: none;
+  transition: border-color var(--interspan-duration-fast);
+}
+.interspan-link-card-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--interspan-space-24);
+  height: var(--interspan-space-24);
+  overflow: hidden;
+}
+.interspan-link-card-logo > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.interspan-link-card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
+.interspan-link-card-text > span {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-link-card-description {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+}
+@media (hover: hover) {
+  .interspan-link-card:hover {
+    border-color: var(--interspan-color-ink-faint);
+  }
+}
+@media (hover: none) {
+  .interspan-link-card:active {
+    opacity: var(--interspan-opacity-pressed);
+  }
+}

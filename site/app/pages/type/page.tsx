@@ -1,10 +1,13 @@
 import { Code, Table, Text, type TextSize, type FontName } from "interspan/pages";
 import { font } from "interspan/pages/tokens";
 import { Doc, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 import { MonoTypeface, Pairing, Typeface } from "@/components/typeface";
 
-export const metadata = { title: "Type" };
+const LEAD = "Inter and Respan Mono. Seven sizes, two weights.";
+
+export const metadata = docMetadata("Type", LEAD, "/pages/type/");
 
 const SIZES: TextSize[] = ["display", "title", "heading", "lead", "body", "label", "overline"];
 const STEPPED: FontName[] = ["display", "title", "heading", "lead"];
@@ -22,7 +25,7 @@ const track = (n: number) => (n === 0 ? "0" : `${n}em`);
 
 export default function Page() {
   return (
-    <Doc path="/pages/type/" name="Type" lead="Inter and Respan Mono. Seven sizes, two weights.">
+    <Doc path="/pages/type/" name="Type" lead={LEAD}>
       <Section name="Typefaces">
         <Typeface name="Inter" family="sans" download={{ label: "Download", href: "https://rsms.me/inter/download/" }} />
         <MonoTypeface />
@@ -50,7 +53,7 @@ export default function Page() {
       </Section>
       <Section name="Tokens">
         <Table
-          columns={[{ name: "Name", nowrap: true }, { name: "For" }, { name: "Weight", align: "end" }, { name: "Spacing", align: "end" }]}
+          columns={[{ name: "Name", nowrap: true }, { name: "Use" }, { name: "Weight", align: "end" }, { name: "Spacing", align: "end" }]}
           rows={ALL.map((s) => [<Code key="n" copy={`var(--interspan-font-${s})`}>{s}</Code>, font[s].use, String(font[s].weight), track(font[s].tracking)])}
         />
       </Section>

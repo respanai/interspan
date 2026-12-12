@@ -1,6 +1,6 @@
 ---
 name: interspan
-description: Rules for type, color, motion, states and browser defaults on pages, docs and sites. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
+description: Rules for type, color, motion and states on pages and docs. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
 ---
 
 # Interspan
@@ -29,7 +29,7 @@ Type, measure and alignment.
 
 ## Emphasis
 
-Color, emphasis and words.
+Color, weight and words.
 
 - Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus`.
 - One filled action in view. Everything beside it is quieter. Kept in: `Button primary`, `Button secondary`.
@@ -39,7 +39,7 @@ Color, emphasis and words.
 
 ## Motion
 
-Motion.
+Arrive, leave and press.
 
 - Something moves only because someone acted. Nothing moves on load or on scroll. Kept in: `Motion`.
 - Nothing grows or shrinks. A thing arrives a short way off and fades in. Kept in: `--interspan-travel`, `lint-values`.
@@ -54,14 +54,14 @@ States, touch and the keyboard.
 
 - Rest, hover, press and focus each look different, and none of them changes a size. Kept in: `--interspan-color-ink-hover`, `--interspan-color-ink-press`.
 - A finger gets 44 pixels, whatever the size of the control. Kept in: `--interspan-size-target`.
-- Focus shows from the keyboard only: an ink ring with the page showing through a gap, or a rule or tint in the component's own shape. Kept in: `:focus-visible`, `--interspan-color-focus`.
+- Focus shows from the keyboard only, as an ink ring or the component's own rule or tint. Kept in: `:focus-visible`, `--interspan-color-focus`.
 - An error sits under its field and says what to do. Kept in: `Field error`.
 - Hover effects only where there is a pointer that hovers. Kept in: `@media (hover: hover)`.
 - A copy answers in place. No toast. Kept in: `Code copy`, `CodeBlock`.
 
 ## Stability
 
-Stability and structure.
+Shifts, corners and tokens.
 
 - Nothing on the page shifts when something loads, changes state or is pointed at. Kept in: `CodeBlock`, `measure`.
 - Square corners and hairlines. Depth is a line, never a shadow. Kept in: `--interspan-radius`, `--interspan-size-line`.

@@ -1,13 +1,16 @@
 import { Accordion, Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Accordion" };
+const LEAD = "Questions on hairlines. Each opens on its own.";
+
+export const metadata = docMetadata("Accordion", LEAD, "/pages/accordion/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/accordion/" name="Accordion" lead="Questions on hairlines. Each opens on its own.">
-      <Section name="Accordion">
+    <Doc path="/pages/accordion/" name="Accordion" lead={LEAD}>
+      <Section name="Example">
         <Example name="accordion/basic" />
       </Section>
       <Section name="Props">

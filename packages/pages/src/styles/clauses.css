@@ -1,0 +1,56 @@
+/* Clauses: a heading per clause and a paragraph per part, all on the text's left edge.
+   The numbers hang in the gutter, set to end one small step before the words, so 1.9 and 1.10 end on one line. */
+.interspan-clauses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-40);
+  max-inline-size: var(--interspan-size-measure);
+  list-style: none;
+}
+.interspan-clauses ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  list-style: none;
+}
+.interspan-clauses > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+.interspan-clauses :is(h3, li li) {
+  position: relative;
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.interspan-clauses h3 {
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+}
+.interspan-clauses h3 a {
+  color: inherit;
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-clauses h3 a:hover {
+    text-decoration-color: var(--interspan-color-ink-faint);
+  }
+}
+.interspan-clauses-number {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--interspan-space-8));
+  color: var(--interspan-color-ink-soft);
+  font-weight: var(--interspan-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* A phone has no gutter to spare: everything moves in by a number's width. */
+@media (max-width: 639px) {
+  .interspan-clauses {
+    padding-inline-start: var(--interspan-space-40);
+  }
+}

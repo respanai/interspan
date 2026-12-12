@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 
 export type ContentsItem = { name: string; href: string };
 
@@ -9,8 +9,9 @@ const READING_LINE = 64;
 /**
  * The parts of the page you are reading, as links to them.
  * The part on screen is marked as you scroll, in the window or in any box that scrolls, and a link takes you there.
+ * A long list can run down two columns: the first fills before the second starts. On a phone it is one again.
  */
-export function Contents(props: { items: ContentsItem[] }) {
+export function Contents(props: { items: ContentsItem[]; columns?: 1 | 2 }) {
   const [current, setCurrent] = useState(props.items[0]?.href);
   // A part chosen from the list stays current until the reader scrolls on their own.
   const chosen = useRef<string | null>(null);
@@ -69,7 +70,10 @@ export function Contents(props: { items: ContentsItem[] }) {
 
   return (
     <nav className="interspan-contents" aria-label="On this page">
-      <ol>
+      <ol
+        data-columns={props.columns === 2 ? 2 : undefined}
+        style={props.columns === 2 ? ({ "--interspan-contents-rows": Math.ceil(props.items.length / 2) } as CSSProperties) : undefined}
+      >
         {props.items.map((item) => (
           <li key={item.href}>
             <a href={item.href} aria-current={item.href === current ? "location" : undefined} onClick={(e) => go(e, item.href)}>

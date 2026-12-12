@@ -45,16 +45,27 @@ export default function Lab() {
       links={[
         { name: "Research", href: "#research", current: true },
         { name: "People", href: "#people" },
-        { name: "Join", href: "#join" },
       ]}
+      actions={
+        <>
+          <Button size="small" variant="plain" href="#join">
+            Talk to us
+          </Button>
+          <Button size="small" variant="primary" href="#join">
+            Join
+          </Button>
+        </>
+      }
       footer={
         <Footer
+          logo={BRAND.logo}
           note="Tidewater Lab, Lisbon. Papers under CC BY 4.0."
-          links={[
-            { name: "Papers", href: "#research" },
-            { name: "Code", href: "#tide-runtime" },
-            { name: "Contact", href: "#join" },
+          groups={[
+            { name: "Research", items: [{ name: "Papers", href: "#research" }, { name: "Code", href: "#tide-runtime" }] },
+            { name: "Lab", items: [{ name: "People", href: "#people" }, { name: "Join", href: "#join" }] },
           ]}
+          legal="© 2026 Tidewater Lab"
+          social={[{ name: "GitHub", href: "#tide-runtime" }]}
         />
       }
     >

@@ -1,13 +1,16 @@
 import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "OneTimeCode" };
+const LEAD = "One box per character.";
+
+export const metadata = docMetadata("One-time code", LEAD, "/pages/one-time-code/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/onetimecode/" name="OneTimeCode" lead="A code sent by email or text, one box per character.">
-      <Section name="OneTimeCode">
+    <Doc path="/pages/one-time-code/" name="One-time code" lead={LEAD}>
+      <Section name="Example">
         <Example name="onetimecode/basic" />
       </Section>
       <Section name="Letters and digits">
@@ -24,6 +27,8 @@ export default function Page() {
             [<Code key="2" copy>name</Code>, "The form field's name.", "Required"],
             [<Code key="3" copy>length</Code>, "4, 6, 8", "6"],
             [<Code key="6" copy>characters</Code>, "digits, letters and digits", "digits"],
+            [<Code key="7" copy>value</Code>, "The code, when the page holds it: to clear it after a wrong code.", "Its own"],
+            [<Code key="8" copy>onChange</Code>, "Runs with the cleaned code on every change.", "None"],
             [<Code key="4" copy>onComplete</Code>, "Runs with the code once every box is filled.", "None"],
             [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
           ]}
