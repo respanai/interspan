@@ -49,3 +49,10 @@
   --interspan-from: 0 calc(var(--interspan-travel) * -1);
 }
 }
+/* The one way things arrive (also in base.css): from --interspan-from to their place, fading in. */
+@keyframes interspan-arrive {
+  from {
+    opacity: 0;
+    translate: var(--interspan-from);
+  }
+}

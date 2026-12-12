@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.24.0 (2026-12-12)
+
+- Breaking: Field and Select fill their container instead of stopping at the 440 measure. Set the width on what holds them.
+- Field styles only its own label and input, so a button or editor placed in it keeps its own look.
+- Tabs and Field set their own margin and padding, and Tabs, Tooltip and Accordion carry the arrive keyframes, so none of them needs base.css.
+- `ink-soft` is darker in light (0.46, was 0.53), so secondary text reads clearly apart from `ink-muted`.
+
 ## 0.23.1 (2026-12-12)
 
 - The Contents rail fills its cell, so it stays in view while the text scrolls.
