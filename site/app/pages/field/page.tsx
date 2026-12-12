@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
@@ -36,28 +36,28 @@ export default function Page() {
                 type
               </Code>,
               "text, email, url, search",
-              "",
+              "\"text\"",
             ],
             [
               <Code key="4" copy>
                 multiline
               </Code>,
               "Grows with what is written.",
-              "",
+              "false",
             ],
             [
               <Code key="5" copy>
                 error
               </Code>,
               "What is wrong.",
-              "",
+              "None",
             ],
             [
               <Code key="6" copy>
                 placeholder
               </Code>,
               "An example, never the label.",
-              "",
+              "None",
             ],
           ]}
         />

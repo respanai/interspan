@@ -1,16 +1,92 @@
+"use client";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+
 export type ContentsItem = { name: string; href: string };
 
-/** The parts of the page you are reading, as links to them. */
+/** How far below the top of its scroller a heading may sit and still count as the part being read. */
+const READING_LINE = 64;
+
+/**
+ * The parts of the page you are reading, as links to them.
+ * The part on screen is marked as you scroll, in the window or in any box that scrolls, and a link takes you there.
+ */
 export function Contents(props: { items: ContentsItem[] }) {
+  const [current, setCurrent] = useState(props.items[0]?.href);
+  // A part chosen from the list stays current until the reader scrolls on their own.
+  const chosen = useRef<string | null>(null);
+
+  useEffect(() => {
+    const targets = props.items
+      .map((item) => ({ href: item.href, element: document.getElementById(item.href.slice(1)) }))
+      .filter((t): t is { href: string; element: HTMLElement } => t.element !== null);
+    const first = targets[0];
+    const last = targets[targets.length - 1];
+    if (!first || !last) return;
+    const scroller = scrollParent(first.element);
+    const update = () => {
+      if (chosen.current) return setCurrent(chosen.current);
+      const top = scroller ? scroller.getBoundingClientRect().top : 0;
+      const atEnd = scroller
+        ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1
+        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      // At the end the last part is current, even when it is too short to reach the reading line.
+      if (atEnd) return setCurrent(last.href);
+      const passed = targets.filter((t) => t.element.getBoundingClientRect().top - top <= READING_LINE);
+      setCurrent((passed.at(-1) ?? first).href);
+    };
+    const release = () => {
+      chosen.current = null;
+    };
+    update();
+    const source = scroller ?? window;
+    source.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    for (const kind of ["wheel", "touchstart", "keydown"] as const) window.addEventListener(kind, release, { passive: true });
+    return () => {
+      source.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      for (const kind of ["wheel", "touchstart", "keydown"] as const) window.removeEventListener(kind, release);
+    };
+  }, [props.items]);
+
+  const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    const scroller = scrollParent(target);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (scroller) {
+      // Only the box moves: the window stays where the reader left it.
+      const offset = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      scroller.scrollBy({ top: offset, behavior: still ? "auto" : "smooth" });
+    } else {
+      target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+      history.replaceState(null, "", href);
+    }
+    chosen.current = href;
+    setCurrent(href);
+  };
+
   return (
     <nav className="interspan-contents" aria-label="On this page">
       <ol>
         {props.items.map((item) => (
           <li key={item.href}>
-            <a href={item.href}>{item.name}</a>
+            <a href={item.href} aria-current={item.href === current ? "location" : undefined} onClick={(e) => go(e, item.href)}>
+              {item.name}
+            </a>
           </li>
         ))}
       </ol>
     </nav>
   );
+}
+
+/** The nearest box that scrolls, or null for the window. */
+function scrollParent(element: HTMLElement): HTMLElement | null {
+  for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if ((overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight) return node;
+  }
+  return null;
 }

@@ -16,6 +16,7 @@ import {
   List,
   Prose,
   Quote,
+  Sidenote,
   Row,
   Rows,
   Stack,
@@ -72,48 +73,71 @@ export function Showcase() {
 
 function Article() {
   return (
-    <Grid>
-      <Cell span={1}>
-        <Contents
-          items={[
-            { name: "One height", href: "#one-height" },
-            { name: "The second size", href: "#second-size" },
-            { name: "What it costs", href: "#cost" },
-          ]}
-        />
-      </Cell>
-      <Cell span={2}>
-        <Stack gap={40}>
-          <Stack gap={16}>
-            <Text size="label" tone="soft">
-              Essay · March 2026
-            </Text>
-            <Text as="h2" size="display">
-              Two button sizes are enough
-            </Text>
-            <Text size="lead" tone="soft">
-              Every extra size is a decision someone makes again on every page. Most of them make it differently.
-            </Text>
+    <div className="stage-scroll">
+      <Grid>
+        <Cell span={1}>
+          <div className="stage-sticky">
+            <Contents
+              items={[
+                { name: "Watching costs too much", href: "#span-03-cost" },
+                { name: "Memory that carries forward", href: "#span-03-memory" },
+                { name: "Early access", href: "#span-03-access" },
+              ]}
+            />
+          </div>
+        </Cell>
+        <Cell span={2}>
+          <Stack gap={40}>
+            <Stack gap={24}>
+              <Text size="label" tone="soft">
+                Research · December 7, 2026
+              </Text>
+              <Text as="h2" size="display">
+                Introducing Span-03
+              </Text>
+              <Text size="lead" tone="soft">
+                The first stateful perception model with unlimited memory. It watches a live stream, remembers what it has
+                seen and answers questions about it in real time.
+              </Text>
+            </Stack>
+            <Stack gap={24}>
+              <Text as="h3" size="heading" id="span-03-cost">
+                Watching costs too much
+              </Text>
+              <Prose>
+                <p>
+                  A model without memory reads the whole history again for every new frame. The longer the stream runs, the
+                  more each answer costs.
+                </p>
+                <p>At 200 ms or more per request, it cannot keep up with a camera at five to ten frames a second.</p>
+              </Prose>
+            </Stack>
+            <Stack gap={24}>
+              <Text as="h3" size="heading" id="span-03-memory">
+                Memory that carries forward
+              </Text>
+              <Sidenote note="A stream that started a minute ago and one that started a week ago cost the same per frame.">
+                <Prose>
+                  <p>
+                    Span-03 keeps what it has seen in a state that carries from frame to frame. A new frame updates the
+                    state. Nothing is read twice.
+                  </p>
+                </Prose>
+              </Sidenote>
+              <Quote by="From the post">Every new frame costs the same, however long the model has been watching.</Quote>
+            </Stack>
+            <Stack gap={24}>
+              <Text as="h3" size="heading" id="span-03-access">
+                Early access
+              </Text>
+              <Prose>
+                <p>Span-03 is in early access at $0.20 an hour of video at five frames a second.</p>
+              </Prose>
+            </Stack>
           </Stack>
-          <Prose>
-            <p>
-              Open any product that has grown for five years and count its buttons. There will be a 28, a 32, a 34 and a
-              36, each added by someone who needed something slightly smaller than what was there.
-            </p>
-            <p>
-              None of them was wrong on its own. Together they make a page that never quite lines up, and nobody can say
-              why.
-            </p>
-          </Prose>
-          <Quote by="From the essay">The fix was not a better size. It was fewer of them.</Quote>
-        </Stack>
-      </Cell>
-      <Cell span={1}>
-        <Text size="label" tone="soft">
-          Small sits at 32 for bars and tables. Large sits at 44, the height of a fingertip.
-        </Text>
-      </Cell>
-    </Grid>
+        </Cell>
+      </Grid>
+    </div>
   );
 }
 
