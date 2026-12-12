@@ -8,7 +8,7 @@ import { SkillInstall } from "@/components/skill-install";
 const LEAD = "The Interspan rules as an agent skill. Start a request with /interspan.";
 
 export const metadata = pageMetadata({
-  title: "Agent skill · Interspan",
+  title: "Skills · Interspan",
   description:
     "The Interspan design rules as an agent skill for Claude Code and other coding agents. Start a request with /interspan.",
   path: "/skills/",

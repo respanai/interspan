@@ -2,7 +2,7 @@ import type { CommandItem } from "interspan/pages";
 import { color, colorDark, duration, ease, font, space, toHex } from "interspan/pages/tokens";
 import { site } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
-import { COMPONENTS, GROUPS, hrefOf, labelOf } from "./nav";
+import { COMPONENTS, GROUPS, hrefOf } from "./nav";
 
 const cssVar = (name: string) => `var(--interspan-${name})`;
 
@@ -16,10 +16,14 @@ export const darkColorItems: Record<string, { trail: string; keywords: string }>
 
 /** Everything the search finds, built once when the site is built. Actions are added in the browser. */
 export const searchItems: CommandItem[] = [
+  // Each page under its nav group's name, so search and nav name things alike. The header's pages lead the first group.
+  { group: "Start", title: "Overview", keywords: "docs", href: "/pages/" },
+  { group: "Start", title: "Components", keywords: "all components", href: "/pages/components/" },
+  { group: "Start", title: "Skills", keywords: "agent skill", href: "/skills/" },
   ...GROUPS.filter((g) => g.name !== "Components").flatMap((g) =>
-    g.items.map((i) => ({ group: "Pages", title: i.name, trail: g.name, href: i.href })),
+    g.items.map((i) => ({ group: g.name, title: i.name, href: i.href })),
   ),
-  ...COMPONENTS.map((name) => ({ group: "Components", title: labelOf(name), keywords: name, href: hrefOf(name) })),
+  ...COMPONENTS.map((name) => ({ group: "Components", title: name, href: hrefOf(name) })),
   ...Object.entries(color).map(([name, c]) => ({
     group: "Tokens",
     title: `color-${name}`,
