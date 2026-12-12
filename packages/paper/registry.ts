@@ -30,6 +30,10 @@ export const registry = {
   tabs: { files: ["tabs.tsx", "styles/tabs.css"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
   dialog: { files: ["dialog.tsx", "styles/dialog.css"], needs: ["text"] },
+  theme: { files: ["theme.tsx", "styles/theme.css"] },
+  prose: { files: ["prose.tsx", "styles/prose.css"] },
+  rows: { files: ["rows.tsx", "styles/rows.css"] },
+  contents: { files: ["contents.tsx", "styles/contents.css"] },
   wordmark: { files: ["wordmark.tsx", "styles/wordmark.css"] },
   page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "wordmark"] },
 } as const satisfies Record<string, RegistryItem>;

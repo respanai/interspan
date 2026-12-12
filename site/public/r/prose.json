@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-prose",
+  "type": "registry:component",
+  "title": "Paper prose",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/prose.tsx",
+      "type": "registry:file",
+      "target": "components/paper/prose.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/**\n * Text that arrives as plain HTML: a post body from MDX or a CMS, a legal document.\n * Prose gives headings, paragraphs, lists, links, quotes, code, tables and pictures the system's look and one rhythm.\n * Everywhere else, use the components.\n */\nexport function Prose(props: { children: ReactNode }) {\n  return <div className=\"paper-prose\">{props.children}</div>;\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/prose.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/prose.css",
+      "content": "/* Prose: plain HTML on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */\n.paper-prose{display:flow-root;max-inline-size:var(--paper-size-measure);font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body);color:var(--paper-color-ink)}\n.paper-prose > *{margin-block:var(--paper-space-24) 0}\n.paper-prose > :first-child{margin-top:0}\n.paper-prose :is(h2,h3,p,li,blockquote,figcaption){text-box:trim-both cap alphabetic;text-wrap:pretty}\n.paper-prose h2{margin-top:var(--paper-space-40);font:var(--paper-font-heading);letter-spacing:var(--paper-tracking-heading)}\n.paper-prose h3{margin-top:var(--paper-space-40);font:var(--paper-font-body);font-weight:var(--paper-font-weight-strong)}\n.paper-prose :is(h2,h3){break-after:avoid;scroll-margin-top:calc(var(--paper-size-header) + var(--paper-space-24))}\n.paper-prose strong{font-weight:var(--paper-font-weight-strong)}\n.paper-prose a{color:inherit;text-decoration:underline var(--paper-color-ink-faint) var(--paper-size-line);text-underline-offset:.2em;transition:text-decoration-color var(--paper-duration-fast)}\n@media (hover:hover){.paper-prose a:hover{text-decoration-color:currentColor}}\n.paper-prose :is(ul,ol){display:flex;flex-direction:column;gap:var(--paper-space-16);list-style:none;counter-reset:paper-prose}\n.paper-prose li{position:relative;padding-inline-start:var(--paper-space-24)}\n.paper-prose ul > li::before{content:\"\";position:absolute;inset-inline-start:0;top:calc(.5cap - var(--paper-space-4)/2);width:var(--paper-space-4);height:var(--paper-space-4);background:var(--paper-color-ink-faint)}\n.paper-prose ol > li{counter-increment:paper-prose}\n.paper-prose ol > li::before{content:counter(paper-prose);position:absolute;inset-inline-start:0;color:var(--paper-color-ink-soft);font-variant-numeric:tabular-nums}\n.paper-prose blockquote{font:var(--paper-font-lead);letter-spacing:var(--paper-tracking-lead)}\n.paper-prose :not(pre) > code{padding:.1em .3em;background:var(--paper-color-wash);font:var(--paper-font-code);line-height:1;letter-spacing:var(--paper-tracking-code)}\n.paper-prose pre{overflow-x:auto;padding:var(--paper-space-16);background:var(--paper-color-wash);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);tab-size:2}\n.paper-prose :is(img,video){display:block;max-width:100%;height:auto}\n.paper-prose figure{display:flex;flex-direction:column;gap:var(--paper-space-16)}\n.paper-prose figcaption{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-ink-soft)}\n.paper-prose hr{border:0;border-top:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-prose table{width:100%;border-collapse:collapse;font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);font-variant-numeric:tabular-nums}\n.paper-prose :is(th,td){padding-block:var(--paper-space-16);padding-inline:var(--paper-space-24) 0;text-align:start;vertical-align:baseline;font-weight:var(--paper-font-weight-regular);border-bottom:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-prose :is(th,td):first-child{padding-inline-start:0}\n.paper-prose th{padding-top:0;color:var(--paper-color-ink-soft)}\n"
+    }
+  ]
+}

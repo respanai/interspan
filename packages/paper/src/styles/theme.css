@@ -1,0 +1,2 @@
+/* Theme: a part of a page in the other theme. It pads itself, since its ground differs from the page around it. */
+.paper-theme{padding:var(--paper-space-24) var(--paper-space-16)}

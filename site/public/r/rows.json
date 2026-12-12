@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-rows",
+  "type": "registry:component",
+  "title": "Paper rows",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/rows.tsx",
+      "type": "registry:file",
+      "target": "components/paper/rows.tsx",
+      "content": "export type RowItem = {\n  href: string;\n  title: string;\n  /** What comes first on the line: a date, a number. */\n  lead?: string;\n  /** What ends the line: a category, a place. */\n  trail?: string;\n};\n\n/** A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link. */\nexport function Rows(props: { items: RowItem[] }) {\n  return (\n    <ul className=\"paper-rows\">\n      {props.items.map((item) => (\n        <li key={item.href}>\n          <a href={item.href}>\n            {item.lead ? <span className=\"paper-rows-lead\">{item.lead}</span> : null}\n            <span className=\"paper-rows-title\">{item.title}</span>\n            {item.trail ? <span className=\"paper-rows-trail\">{item.trail}</span> : null}\n          </a>\n        </li>\n      ))}\n    </ul>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/rows.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/rows.css",
+      "content": "/* Rows: one ruled line per thing. The lead is a fixed column so titles start on one edge. The title underlines under a pointer. */\n.paper-rows{list-style:none;border-bottom:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-rows li{border-top:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-rows a{display:flex;align-items:baseline;gap:var(--paper-space-24);padding-block:var(--paper-space-24);color:var(--paper-color-ink);text-decoration:none}\n.paper-rows span{text-box:trim-both cap alphabetic}\n.paper-rows-lead{flex:none;width:var(--paper-space-104);color:var(--paper-color-ink-soft);font-variant-numeric:tabular-nums}\n.paper-rows-title{flex:1;min-width:0;text-wrap:pretty;text-decoration:underline transparent var(--paper-size-line);text-underline-offset:.2em;transition:text-decoration-color var(--paper-duration-fast)}\n.paper-rows-trail{flex:none;color:var(--paper-color-ink-soft)}\n@media (hover:hover){.paper-rows a:hover .paper-rows-title{text-decoration-color:currentColor}}\n@media (hover:none){.paper-rows a:active{opacity:var(--paper-opacity-pressed)}}\n@media (max-width:639px){\n  .paper-rows a{flex-wrap:wrap;gap:var(--paper-space-16)}\n  .paper-rows-lead{width:auto;flex:1}\n  .paper-rows-title{order:1;flex-basis:100%}\n}\n"
+    }
+  ]
+}
