@@ -57,6 +57,16 @@ export default function Layout({ children }) {
   );
 }`;
 
+const FONT_LAYOUT = `import { Geist } from "next/font/google";
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+
+<body className={\`\${sans.variable} interspan\`}>{children}</body>`;
+
+const FONT_CSS = `body {
+  --interspan-font-family-sans: var(--font-sans), system-ui, sans-serif;
+}`;
+
 const USE = `import { Button } from "@/${target}/button";
 
 <Button size="small" variant="primary">Save</Button>`;
@@ -99,6 +109,13 @@ export default function Page() {
         <Text size="body">
           Edit <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code>. Every component follows.
         </Text>
+      </Section>
+      <Section name="Your own font">
+        <Text size="body">
+          Set <Code copy>--interspan-font-family-sans</Code> on <Code>body</Code> or any element around <Code>.interspan</Code>. Inter is the default.
+        </Text>
+        <CodeBlock title="app/layout.tsx" code={FONT_LAYOUT} />
+        <CodeBlock title="app/globals.css" code={FONT_CSS} />
       </Section>
       <Section name="All items">
         <Table
