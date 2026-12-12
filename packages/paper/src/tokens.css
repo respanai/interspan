@@ -1,4 +1,4 @@
-/* Generated from tokens.mjs by scripts/build-tokens.mjs. Do not edit. */
+/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
   --paper-paper: #fcfcfb;
   --paper-ink: #1c1c1c;
@@ -56,12 +56,12 @@
   --paper-wordmark: 15px;
   --paper-bar: 64px;
   --paper-measure: 440px;
-  --paper-marker: 4px;
 
   --paper-pressed: 0.64;
   --paper-fast: 150ms;
   --paper-move: 200ms;
 
+  --paper-columns: 4;
   --paper-margin: 64px;
   --paper-gutter: 24px;
   --paper-section: 104px;

@@ -6,7 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./tokens": "./src/tokens.mjs",
+    "./tokens": "./src/tokens.ts",
     "./tokens.css": "./src/tokens.css",
     "./paper.css": "./src/paper.css",
     "./fonts.css": "./src/fonts.css"

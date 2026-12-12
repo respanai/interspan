@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import type { ControlSize } from "./tokens";
 
-export type ButtonSize = "small" | "large";
+export type ButtonSize = ControlSize;
 export type ButtonKind = "primary" | "soft" | "key";
 
 type Common = {

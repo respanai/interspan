@@ -38,7 +38,7 @@
 
 /* frame: a document page. Bar on top, contents in column 1, the document on columns 2 to 3 */
 .paper-frame{padding-inline:var(--paper-margin)}
-.paper-frame-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--paper-gutter);padding-block:var(--paper-space-64) var(--paper-section)}
+.paper-frame-body{display:grid;grid-template-columns:repeat(var(--paper-columns),minmax(0,1fr));column-gap:var(--paper-gutter);padding-block:var(--paper-space-64) var(--paper-section)}
 .paper-frame-main{grid-column:2/4;grid-row:1;min-width:0}
 .paper-frame-side{grid-column:1;grid-row:1;align-self:start;position:sticky;top:calc(var(--paper-bar) + var(--paper-space-64))}
 @media (max-width:1099px){
@@ -65,7 +65,7 @@
 @media (hover:hover){.paper-nav a:hover{color:var(--paper-ink)}}
 /* under the document the contents are a row of groups on the page's columns, each line a full touch target */
 @media (max-width:1099px){
-  .paper-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--paper-space-40) var(--paper-gutter)}
+  .paper-nav{display:grid;grid-template-columns:repeat(var(--paper-columns),minmax(0,1fr));gap:var(--paper-space-40) var(--paper-gutter)}
   .paper-nav ul{gap:calc(var(--paper-tap) - 1cap)}
   .paper-nav-name{margin-bottom:calc(var(--paper-tap) - 1cap)}
   .paper-nav a::after{inset-block:calc((1cap - var(--paper-tap))/2)}

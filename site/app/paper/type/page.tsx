@@ -1,11 +1,13 @@
-import { Code, Table, Text, type TextSize } from "@respan/paper";
+import { Code, Table, Text, type TextSize, type TypeName } from "@respan/paper";
 import { type } from "@respan/paper/tokens";
 import { Doc, Section } from "@/components/doc";
 
 export const metadata = { title: "Type" };
 
 const SIZES: TextSize[] = ["head", "title", "sub", "lead", "body", "label", "mono"];
-const SAMPLE: Record<string, string> = {
+const STEPPED: TypeName[] = ["head", "title", "sub", "lead"];
+const ALL: TypeName[] = [...SIZES, "code"];
+const SAMPLE: Record<TextSize, string> = {
   head: "Real-time perception",
   title: "Real-time perception",
   sub: "Real-time perception",
@@ -38,13 +40,13 @@ export default function Page() {
         <Text size="body">Under 640 wide the three largest sizes step down. Body and below stay as they are.</Text>
         <Table
           columns={[{ name: "Name" }, { name: "Desktop", align: "end" }, { name: "Phone", align: "end" }]}
-          rows={["head", "title", "sub", "lead"].map((s) => [s, `${type[s].desk[0]} / ${type[s].desk[1]}`, `${type[s].phone[0]} / ${type[s].phone[1]}`])}
+          rows={STEPPED.map((s) => [s, `${type[s].desk[0]} / ${type[s].desk[1]}`, `${type[s].phone[0]} / ${type[s].phone[1]}`])}
         />
       </Section>
       <Section name="Use">
         <Table
           columns={[{ name: "Name", nowrap: true }, { name: "For" }, { name: "Weight", align: "end" }, { name: "Spacing", align: "end" }]}
-          rows={[...SIZES, "code"].map((s) => [s, type[s].use, String(type[s].weight), track(type[s].tracking)])}
+          rows={ALL.map((s) => [s, type[s].use, String(type[s].weight), track(type[s].tracking)])}
         />
         <Text size="body">
           Weight 500 belongs to head, title, section headings and anything pressed. Everything else is 400. Text boxes

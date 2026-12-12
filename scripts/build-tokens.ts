@@ -1,18 +1,18 @@
 import { writeFileSync } from "node:fs";
-import * as t from "../packages/paper/src/tokens.mjs";
+import * as t from "../packages/paper/src/tokens.ts";
 
-const px = (n) => (n === 0 ? "0" : `${n}px`);
-const typeVars = (key) =>
+const px = (n: number) => (n === 0 ? "0" : `${n}px`);
+const typeVars = (key: "desk" | "phone") =>
   Object.entries(t.type)
     .map(([name, s]) => {
       const [sz, lh] = s[key];
-      return `  --paper-type-${name}: ${s.weight} ${px(sz)}/${px(lh)} var(--paper-${s.mono ? "mono" : "sans"});`;
+      return `  --paper-type-${name}: ${s.weight} ${px(sz)}/${px(lh)} var(--paper-${"mono" in s ? "mono" : "sans"});`;
     })
     .join("\n");
-const layoutVars = (l) =>
+const layoutVars = (l: { margin: number; gutter: number; section: number }) =>
   `  --paper-margin: ${px(l.margin)};\n  --paper-gutter: ${px(l.gutter)};\n  --paper-section: ${px(l.section)};`;
 
-const css = `/* Generated from tokens.mjs by scripts/build-tokens.mjs. Do not edit. */
+const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
 ${Object.entries(t.color).map(([k, v]) => `  --paper-${k}: ${v.value};`).join("\n")}
 
@@ -32,6 +32,7 @@ ${Object.entries(t.size).map(([k, v]) => `  --paper-${k}: ${px(v.value)};`).join
 ${Object.entries(t.opacity).map(([k, v]) => `  --paper-${k}: ${v.value};`).join("\n")}
 ${Object.entries(t.motion).map(([k, v]) => `  --paper-${k}: ${v.value}ms;`).join("\n")}
 
+  --paper-columns: ${t.columns};
 ${layoutVars(t.layout.desk)}
 }
 @media (max-width: ${t.breakpoint.desk - 1}px) {
