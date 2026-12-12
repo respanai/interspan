@@ -18,7 +18,7 @@ body {
 }
 /* The code takes at least the stage's height, so switching to it never pulls the page up. */
 .example .interspan-code-block {
-  min-height: calc(var(--interspan-space-104) * 2);
+  min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
 }
 .example-stage {
   display: flex;
@@ -26,7 +26,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--interspan-space-16);
-  min-height: calc(var(--interspan-space-104) * 2);
+  min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
   padding: var(--interspan-space-40) var(--interspan-space-24);
   outline: var(--interspan-size-line) solid var(--interspan-color-line);
   outline-offset: calc(var(--interspan-size-line) * -1);

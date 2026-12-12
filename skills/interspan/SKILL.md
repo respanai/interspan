@@ -7,6 +7,15 @@ description: Rules for type, color, motion, states and browser defaults on pages
 
 28 rules in five parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
+## How to use it
+
+The request after /interspan says what to do:
+
+- Build: make the page or component, then check it against every rule below.
+- Review: list each rule a file breaks, with the line. Change nothing.
+- Fix: change the file until it breaks no rule, and say what changed.
+- Explain: answer with the rule and where the system keeps it.
+
 ## Typography
 
 Type, measure and alignment.
