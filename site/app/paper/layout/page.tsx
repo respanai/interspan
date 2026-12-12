@@ -1,5 +1,6 @@
 import { Cell, Code, Grid, Row, Separator, Stack, Table, Text } from "@respan/paper";
 import { Column, Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Layout" };
 
@@ -86,6 +87,7 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Source name="layout" />
     </Doc>
   );
 }

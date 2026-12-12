@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-kbd",
+  "type": "registry:component",
+  "title": "Paper kbd",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/kbd.tsx",
+      "type": "registry:file",
+      "target": "components/paper/kbd.tsx",
+      "content": "/** A key to press. */\nexport function Kbd(props: { children: string }) {\n  return <kbd className=\"paper-kbd\">{props.children}</kbd>;\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/kbd.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/kbd.css",
+      "content": "/* Kbd: a key to press. */\n.paper-kbd{display:inline-block;min-width:calc(1lh + var(--paper-space-4));padding-inline:var(--paper-space-4);border:var(--paper-size-line) solid var(--paper-color-line);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);text-align:center;color:var(--paper-color-ink-soft)}\n"
+    }
+  ]
+}

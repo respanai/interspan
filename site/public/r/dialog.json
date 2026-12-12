@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-dialog",
+  "type": "registry:component",
+  "title": "Paper dialog",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json",
+    "https://design.respan.ai/r/text.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/dialog.tsx",
+      "type": "registry:file",
+      "target": "components/paper/dialog.tsx",
+      "content": "\"use client\";\nimport { Text } from \"./text\";\nimport { useEffect, useId, useRef, type ReactNode } from \"react\";\n\n/**\n * A card of paper over the page for one short task. Never full screen.\n * The page owns whether it is open. It closes on Escape, on the cross and on a press outside the card.\n */\nexport function Dialog(props: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {\n  const ref = useRef<HTMLDialogElement>(null);\n  const id = useId();\n  useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    if (props.open && !el.open) el.showModal();\n    if (!props.open && el.open) el.close();\n  }, [props.open]);\n  return (\n    <dialog\n      ref={ref}\n      className=\"paper-dialog\"\n      aria-labelledby={id}\n      onClose={props.onClose}\n      onClick={(e) => {\n        if (e.target === e.currentTarget) props.onClose();\n      }}\n    >\n      <div className=\"paper-dialog-head\">\n        <Text as=\"h2\" size=\"heading\" id={id}>\n          {props.title}\n        </Text>\n        <button className=\"paper-dialog-close\" type=\"button\" aria-label=\"Close\" onClick={props.onClose} />\n      </div>\n      {props.children}\n    </dialog>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/dialog.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/dialog.css",
+      "content": "/* Dialog: a square card of paper on a flat veil. Never full screen, no shadow. Closes on Escape, on the cross and on a press of the veil. */\n.paper-dialog{margin:auto;width:calc(100% - var(--paper-layout-margin)*2);max-width:var(--paper-size-measure);padding:var(--paper-space-24);border:0;border-radius:var(--paper-radius);background:var(--paper-color-paper);color:var(--paper-color-ink)}\n.paper-dialog::backdrop{background:var(--paper-color-ink);opacity:.24}\n.paper-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:var(--paper-space-24);margin-bottom:var(--paper-space-24)}\n/* Close is a small cross of two hairlines. The button around it is a full touch target that takes no room. */\n.paper-dialog-close{position:relative;flex:none;width:var(--paper-size-target);height:var(--paper-size-target);margin:calc((var(--paper-space-8) - var(--paper-size-target))/2);border:0;background:none;color:var(--paper-color-ink-soft);cursor:pointer;transition:color var(--paper-duration-fast)}\n.paper-dialog-close::before,.paper-dialog-close::after{content:\"\";position:absolute;left:50%;top:50%;width:calc(var(--paper-space-8)*1.5);height:var(--paper-size-line);background:currentColor;translate:-50% -50%;rotate:45deg}\n.paper-dialog-close::after{rotate:-45deg}\n@media (hover:hover){.paper-dialog-close:hover{color:var(--paper-color-ink)}}\n"
+    }
+  ]
+}

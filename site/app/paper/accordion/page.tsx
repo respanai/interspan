@@ -1,5 +1,6 @@
 import { Accordion, Code, Table, Text } from "@respan/paper";
 import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Accordion" };
 
@@ -31,6 +32,7 @@ export default function Page() {
           rows={[[<Code key="1">items</Code>, "A name and its content for each.", "Required"]]}
         />
       </Section>
+      <Source name="accordion" />
     </Doc>
   );
 }

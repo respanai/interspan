@@ -9,6 +9,7 @@ const GROUPS: NavGroup[] = [
     items: [
       { name: "Systems", href: "/" },
       { name: "Paper", href: "/paper/" },
+      { name: "Install", href: "/paper/install/" },
     ],
   },
   { name: "Foundations", items: ["Color", "Type", "Space", "Layout"].map(page) },

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-tabs",
+  "type": "registry:component",
+  "title": "Paper tabs",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/tabs.tsx",
+      "type": "registry:file",
+      "target": "components/paper/tabs.tsx",
+      "content": "\"use client\";\nimport { useId, useState, type KeyboardEvent, type ReactNode } from \"react\";\n\nexport type Tab = { name: string; content: ReactNode };\n\n/** Views of one thing, one open at a time. Arrow keys move between the names. */\nexport function Tabs(props: { label: string; tabs: Tab[] }) {\n  const id = useId();\n  const [open, setOpen] = useState(0);\n  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {\n    const step = e.key === \"ArrowRight\" ? 1 : e.key === \"ArrowLeft\" ? -1 : 0;\n    if (!step) return;\n    e.preventDefault();\n    const next = (open + step + props.tabs.length) % props.tabs.length;\n    setOpen(next);\n    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role=\"tab\"]')[next]?.focus();\n  };\n  return (\n    <div className=\"paper-tabs\">\n      <div className=\"paper-tabs-list\" role=\"tablist\" aria-label={props.label} onKeyDown={onKeyDown}>\n        {props.tabs.map((t, i) => (\n          <button\n            key={i}\n            className=\"paper-tab\"\n            type=\"button\"\n            role=\"tab\"\n            id={`${id}-tab-${i}`}\n            aria-selected={i === open}\n            aria-controls={`${id}-panel-${i}`}\n            tabIndex={i === open ? 0 : -1}\n            onClick={() => setOpen(i)}\n          >\n            {t.name}\n          </button>\n        ))}\n      </div>\n      {props.tabs.map((t, i) => (\n        <div key={i} className=\"paper-tab-panel\" role=\"tabpanel\" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== open}>\n          {t.content}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/tabs.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/tabs.css",
+      "content": "/* Tabs: names on one line, the open one in ink. A hairline runs under the names. */\n.paper-tabs-list{display:flex;gap:var(--paper-space-24);border-bottom:var(--paper-size-line) solid var(--paper-color-line);overflow-x:auto}\n.paper-tab{position:relative;flex:none;height:var(--paper-size-target);border:0;background:none;color:var(--paper-color-ink-soft);font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body);cursor:pointer;transition:color var(--paper-duration-fast)}\n.paper-tab[aria-selected=\"true\"]{color:var(--paper-color-ink)}\n.paper-tab[aria-selected=\"true\"]::after{content:\"\";position:absolute;inset-inline:0;bottom:0;height:var(--paper-size-line);background:var(--paper-color-ink)}\n.paper-tab:focus-visible{outline-offset:calc(var(--paper-size-outline)*-1)}\n@media (hover:hover){.paper-tab:hover{color:var(--paper-color-ink)}}\n.paper-tab-panel{padding-top:var(--paper-space-24)}\n.paper-tab-panel[hidden]{display:none}\n"
+    }
+  ]
+}

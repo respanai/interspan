@@ -1,5 +1,6 @@
 import { Code, List, Table } from "@respan/paper";
 import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "List" };
 
@@ -25,6 +26,7 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Source name="list" />
     </Doc>
   );
 }

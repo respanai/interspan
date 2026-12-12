@@ -1,0 +1,6 @@
+/* List: a marker in the gutter, the text on the measure. */
+.paper-list{display:flex;flex-direction:column;gap:var(--paper-space-16);max-inline-size:var(--paper-size-measure);list-style:none;counter-reset:paper-list}
+.paper-list li{position:relative;padding-inline-start:var(--paper-space-24);text-box:trim-both cap alphabetic;text-wrap:pretty}
+.paper-list[data-variant="bullet"] li::before{content:"";position:absolute;inset-inline-start:0;top:calc(.5cap - var(--paper-space-4)/2);width:var(--paper-space-4);height:var(--paper-space-4);background:var(--paper-color-ink-faint)}
+.paper-list[data-variant="number"] li{counter-increment:paper-list}
+.paper-list[data-variant="number"] li::before{content:counter(paper-list);position:absolute;inset-inline-start:0;color:var(--paper-color-ink-soft);font-variant-numeric:tabular-nums}

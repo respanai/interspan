@@ -3,9 +3,13 @@ export { Stack, Row, Grid, Cell, Section, Separator, VisuallyHidden, type GridCo
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, type LinkVariant } from "./link";
 export { Table, type TableColumn } from "./table";
-export { Code, CodeBlock, Kbd } from "./code";
-export { List, Quote, Callout, Figure, type CalloutTone, type FigureRatio } from "./prose";
-export { Field } from "./form";
+export { Code, CodeBlock } from "./code";
+export { Kbd } from "./kbd";
+export { List } from "./list";
+export { Quote } from "./quote";
+export { Callout, type CalloutTone } from "./callout";
+export { Figure, type FigureRatio } from "./figure";
+export { Field } from "./field";
 export { Tabs, type Tab } from "./tabs";
 export { Accordion, type AccordionItem } from "./accordion";
 export { Dialog } from "./dialog";

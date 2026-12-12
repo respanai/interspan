@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-quote",
+  "type": "registry:component",
+  "title": "Paper quote",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/quote.tsx",
+      "type": "registry:file",
+      "target": "components/paper/quote.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** Someone's words at lead size, who said them under. */\nexport function Quote(props: { by: string; children: ReactNode }) {\n  return (\n    <figure className=\"paper-quote\">\n      <blockquote>{props.children}</blockquote>\n      <figcaption>{props.by}</figcaption>\n    </figure>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/quote.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/quote.css",
+      "content": "/* Quote: the words at lead size, who said them under. No marks, no rule, no box. */\n.paper-quote{display:flex;flex-direction:column;gap:var(--paper-space-16);max-inline-size:var(--paper-size-measure)}\n.paper-quote blockquote{font:var(--paper-font-lead);letter-spacing:var(--paper-tracking-lead);text-box:trim-both cap alphabetic;text-wrap:pretty}\n.paper-quote figcaption{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-ink-soft);text-box:trim-both cap alphabetic}\n"
+    }
+  ]
+}

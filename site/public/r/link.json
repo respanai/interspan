@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-link",
+  "type": "registry:component",
+  "title": "Paper link",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/link.tsx",
+      "type": "registry:file",
+      "target": "components/paper/link.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type LinkVariant = \"inline\" | \"standalone\" | \"subtle\";\n\n/**\n * inline: inside a sentence, on a hairline underline.\n * standalone: on its own line, the action of a section.\n * subtle: on its own line, soft, for navigation.\n * A link that leaves the site says so with an arrow.\n */\nexport function Link(props: { href: string; variant: LinkVariant; children: ReactNode }) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <a className=\"paper-link\" data-variant={props.variant} href={props.href} rel={external ? \"noreferrer\" : undefined}>\n      {props.children}\n      {external && props.variant !== \"inline\" ? \" ↗\" : null}\n    </a>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/link.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/link.css",
+      "content": "/* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */\n.paper-link{color:var(--paper-color-ink);text-decoration:underline var(--paper-color-ink-faint) var(--paper-size-line);text-underline-offset:.2em;transition:text-decoration-color var(--paper-duration-fast),color var(--paper-duration-fast)}\n.paper-link:is([data-variant=\"standalone\"],[data-variant=\"subtle\"]){position:relative;display:block;width:fit-content;font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body);text-box:trim-both cap alphabetic;white-space:nowrap}\n.paper-link:is([data-variant=\"standalone\"],[data-variant=\"subtle\"])::after{content:\"\";position:absolute;inset-inline:calc(var(--paper-space-8)*-1);inset-block:calc((1cap - var(--paper-size-target))/2)}\n.paper-link[data-variant=\"standalone\"]{font-weight:var(--paper-font-weight-strong);text-decoration-color:transparent;text-underline-offset:.3em}\n.paper-link[data-variant=\"subtle\"]{color:var(--paper-color-ink-soft);text-decoration:none}\n@media (hover:hover){\n  .paper-link:hover{text-decoration-color:currentColor}\n  .paper-link[data-variant=\"subtle\"]:hover{color:var(--paper-color-ink)}\n}\n@media (hover:none){.paper-link:active{opacity:var(--paper-opacity-pressed)}}\n"
+    }
+  ]
+}

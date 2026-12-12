@@ -14,8 +14,6 @@
 .paper-header-home::after{content:"";position:absolute;inset-inline:0;inset-block:calc((var(--paper-size-wordmark) - var(--paper-size-target))/2)}
 .paper-header-contents{display:none}
 @media (max-width:1099px){.paper-header-contents{display:block}}
-/* The wordmark is cut to the capital height and baseline of its letters, so it stands on the baseline of the text beside it. */
-.paper-wordmark{display:block;height:var(--paper-size-wordmark);width:auto;overflow:visible}
 
 /* Nav: contents in groups. The page you are on is in ink. */
 .paper-nav{display:flex;flex-direction:column;gap:var(--paper-space-40)}

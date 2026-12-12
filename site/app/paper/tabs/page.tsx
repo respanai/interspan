@@ -1,5 +1,6 @@
 import { Code, CodeBlock, Table, Tabs, Text } from "@respan/paper";
 import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Tabs" };
 
@@ -36,6 +37,7 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Source name="tabs" />
     </Doc>
   );
 }

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-list",
+  "type": "registry:component",
+  "title": "Paper list",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/list.tsx",
+      "type": "registry:file",
+      "target": "components/paper/list.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** bullet for things in no order, number for steps. */\nexport function List(props: { variant: \"bullet\" | \"number\"; items: ReactNode[] }) {\n  const Tag = props.variant === \"number\" ? \"ol\" : \"ul\";\n  return (\n    <Tag className=\"paper-list\" data-variant={props.variant}>\n      {props.items.map((item, i) => (\n        <li key={i}>{item}</li>\n      ))}\n    </Tag>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/list.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/list.css",
+      "content": "/* List: a marker in the gutter, the text on the measure. */\n.paper-list{display:flex;flex-direction:column;gap:var(--paper-space-16);max-inline-size:var(--paper-size-measure);list-style:none;counter-reset:paper-list}\n.paper-list li{position:relative;padding-inline-start:var(--paper-space-24);text-box:trim-both cap alphabetic;text-wrap:pretty}\n.paper-list[data-variant=\"bullet\"] li::before{content:\"\";position:absolute;inset-inline-start:0;top:calc(.5cap - var(--paper-space-4)/2);width:var(--paper-space-4);height:var(--paper-space-4);background:var(--paper-color-ink-faint)}\n.paper-list[data-variant=\"number\"] li{counter-increment:paper-list}\n.paper-list[data-variant=\"number\"] li::before{content:counter(paper-list);position:absolute;inset-inline-start:0;color:var(--paper-color-ink-soft);font-variant-numeric:tabular-nums}\n"
+    }
+  ]
+}
