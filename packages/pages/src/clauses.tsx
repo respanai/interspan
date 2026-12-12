@@ -14,10 +14,11 @@ export type ClauseItem = {
 /**
  * The clauses of a legal page, numbered as written. Every number hangs in the gutter, so the words keep one left edge.
  * `numbered` numbers each paragraph under its clause's number: 5.1, 5.2. Off by default, since legal text carries its own numbers.
+ * `size` "lead" sets clause headings at lead size, for long documents where each clause reads as a section.
  */
-export function Clauses(props: { items: ClauseItem[]; numbered?: boolean }) {
+export function Clauses(props: { items: ClauseItem[]; numbered?: boolean; size?: "body" | "lead" }) {
   return (
-    <ol className="interspan-clauses">
+    <ol className="interspan-clauses" data-size={props.size ?? "body"}>
       {props.items.map((item) => {
         const id = item.id ?? slug(item.number ? `${item.number} ${item.title}` : item.title);
         const base = item.number?.replace(/\.$/, "");
