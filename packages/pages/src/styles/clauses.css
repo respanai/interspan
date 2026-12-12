@@ -30,6 +30,10 @@
   letter-spacing: var(--interspan-tracking-body);
   scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
 }
+.interspan-clauses[data-size="lead"] > li > h3 {
+  font: var(--interspan-font-lead);
+  letter-spacing: var(--interspan-tracking-lead);
+}
 .interspan-clauses h3 a {
   color: inherit;
   text-decoration: underline transparent var(--interspan-size-line);

@@ -31,14 +31,16 @@
     color: var(--interspan-color-ink);
   }
 }
-/* Two columns: down the first, then down the second, a gutter apart. */
+/* Two columns: down the first, then down the second, a gutter apart. Each column flows on its own, so a long item opens no gap beside it. */
 @media (min-width: 640px) {
   .interspan-contents ol[data-columns="2"] {
-    display: grid;
-    grid-template-rows: repeat(var(--interspan-contents-rows), auto);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: var(--interspan-space-16) var(--interspan-layout-gutter);
+    display: block;
+    column-count: 2;
+    column-gap: var(--interspan-layout-gutter);
+  }
+  .interspan-contents ol[data-columns="2"] li {
+    break-inside: avoid;
+    padding-block-end: var(--interspan-space-16);
   }
 }
 }

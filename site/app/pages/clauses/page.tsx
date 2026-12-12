@@ -21,6 +21,7 @@ export default function Page() {
             [<Code key="1" copy>items.number</Code>, "Shown as given: 1., 5.1. Without one, no number.", "None"],
             [<Code key="2" copy>items.id</Code>, "The anchor.", "Slug of number and title"],
             [<Code key="3" copy>numbered</Code>, "Numbers each paragraph under its clause: 5.1, 5.2.", "false"],
+            [<Code key="4" copy>size</Code>, "\"lead\" sets clause headings at lead size, for long documents.", "\"body\""],
           ]}
         />
       </Section>
