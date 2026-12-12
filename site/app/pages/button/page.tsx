@@ -36,6 +36,9 @@ export default function Page() {
         <Example name="button/states" />
         <Example name="button/full-width" />
       </Section>
+      <Section name="Data attributes">
+        <Example name="button/data" />
+      </Section>
       <Section name="Tokens">
         <Table
           columns={[{ name: "" }, { name: "Small", align: "end" }, { name: "Large", align: "end" }]}
@@ -177,6 +180,20 @@ export default function Page() {
               </Code>,
               "Cannot be pressed.",
               "false",
+            ],
+            [
+              <Code key="6" copy>
+                data-*
+              </Code>,
+              "Passed on as given, for analytics.",
+              "None",
+            ],
+            [
+              <Code key="7" copy>
+                aria-*
+              </Code>,
+              "label, describedby, controls, expanded, haspopup, current.",
+              "None",
             ],
           ]}
         />
