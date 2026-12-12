@@ -1,7 +1,7 @@
 export { Text, type TextSize, type TextTone } from "./text";
 export { Stack, Row, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
-export { Link, type LinkVariant } from "./link";
+export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export { Table, type TableColumn } from "./table";
 export { Code, CodeBlock } from "./code";
 export { Kbd } from "./kbd";
@@ -14,7 +14,7 @@ export { OneTimeCode } from "./one-time-code";
 export { Tabs, type TabItem } from "./tabs";
 export { Accordion, type AccordionItem } from "./accordion";
 export { Dialog } from "./dialog";
-export { Page, Header, Nav, Footer, type Brand, type NavGroup } from "./page";
+export { Page, Header, Nav, Footer, type Brand, type NavGroup, type HeaderLink, type FooterSocial } from "./page";
 export { Tooltip, HoverCard } from "./tooltip";
 export { Mode } from "./mode";
 export { Prose } from "./prose";

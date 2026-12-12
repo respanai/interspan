@@ -22,6 +22,9 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section name="Router">
+        <Example name="link/provider" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
@@ -39,6 +42,18 @@ export default function Page() {
               </Code>,
               "inline, standalone, subtle",
               "Required",
+            ],
+          ]}
+        />
+        <Table
+          columns={[{ name: "LinkProvider", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [
+              <Code key="1" copy>
+                component
+              </Code>,
+              "The link every component renders for a page of this site: Next.js Link, for one. Links that leave the site stay a plain a.",
+              "a",
             ],
           ]}
         />

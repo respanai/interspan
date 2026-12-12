@@ -16,7 +16,7 @@ export default function Page() {
     <Doc
       path="/pages/button/"
       name="Button"
-      lead="Two sizes and three variants. A button owns its size, so every button on every page is one of these."
+      lead="Two sizes and four variants. A button owns its size, so every button on every page is one of these."
     >
       <Section name="Sizes">
         <Example name="button/sizes" />
@@ -28,6 +28,7 @@ export default function Page() {
           rows={[
             ["primary", "The one filled action in view."],
             ["secondary", "The quiet action beside it."],
+            ["plain", "Words with no fill, in a row of actions such as a header."],
             ["bracket", "The one action a page is built around. Its brackets open under a pointer."],
           ]}
         />
@@ -154,7 +155,7 @@ export default function Page() {
               <Code key="2" copy>
                 variant
               </Code>,
-              "primary, secondary, bracket",
+              "primary, secondary, plain, bracket",
               "Required",
             ],
             [

@@ -18,6 +18,7 @@ import figures_basic from "./figures/basic";
 import layout_grid from "./layout/grid";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
+import link_provider from "./link/provider";
 import link_variants from "./link/variants";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
@@ -27,6 +28,9 @@ import motion_row from "./motion/row";
 import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
+import page_actions from "./page/actions";
+import page_footer from "./page/footer";
+import page_header from "./page/header";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import rows_basic from "./rows/basic";
@@ -57,6 +61,7 @@ export const examples = {
   "layout/grid": layout_grid,
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
+  "link/provider": link_provider,
   "link/variants": link_variants,
   "list/bullet": list_bullet,
   "list/number": list_number,
@@ -66,6 +71,9 @@ export const examples = {
   "onetimecode/basic": onetimecode_basic,
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
+  "page/actions": page_actions,
+  "page/footer": page_footer,
+  "page/header": page_header,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "rows/basic": rows_basic,

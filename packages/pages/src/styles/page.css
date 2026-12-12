@@ -25,16 +25,13 @@
   position: sticky;
   top: calc(var(--interspan-size-header) + var(--interspan-space-64));
 }
+/* Under the desktop width the contents leave the side for the header's menu. */
 @media (max-width: 1099px) {
   .interspan-page-main {
     grid-column: 1/-1;
   }
   .interspan-page-side {
-    grid-column: 1/-1;
-    grid-row: 2;
-    position: static;
-    margin-top: var(--interspan-layout-section);
-    scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+    display: none;
   }
 }
 
@@ -136,23 +133,144 @@
     color: var(--interspan-color-ink);
   }
 }
+/* Search is the Command's own trigger; it takes no room of its own, so it can leave the header without leaving a gap. */
+.interspan-header-search {
+  display: contents;
+}
+.interspan-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+/* Menu: two hairlines, a cross while the menu is open. The button is a full touch target; the mark ends on the margin. */
+.interspan-header-menu {
+  position: relative;
+  display: none;
+  flex: none;
+  width: var(--interspan-size-target);
+  height: var(--interspan-size-target);
+  margin-inline-end: calc((var(--interspan-size-mark) - var(--interspan-size-target)) / 2);
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink);
+  cursor: pointer;
+}
+.interspan-header-menu::before,
+.interspan-header-menu::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--interspan-size-mark);
+  height: var(--interspan-size-line);
+  background: currentColor;
+}
+.interspan-header-menu::before {
+  translate: -50% calc(-50% - var(--interspan-space-4));
+}
+.interspan-header-menu::after {
+  translate: -50% calc(-50% + var(--interspan-space-4));
+}
+.interspan-header-menu[aria-expanded="true"]::before {
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+.interspan-header-menu[aria-expanded="true"]::after {
+  translate: -50% -50%;
+  rotate: -45deg;
+}
+@media (max-width: 1099px) {
+  .interspan-header[data-menu="nav"] .interspan-header-menu {
+    display: block;
+  }
+}
+/* On a phone the header keeps the name, one filled action and the menu. The rest is in the menu. */
 @media (max-width: 639px) {
-  .interspan-header-links {
+  .interspan-header[data-menu] .interspan-header-menu {
+    display: block;
+  }
+  /* With nothing to move, a phone header has no menu: one primary action stands alone. */
+  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"]))) .interspan-header-menu {
+    display: none;
+  }
+  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-mode, .interspan-command-trigger) {
+    display: none;
+  }
+  .interspan-header[data-menu] .interspan-header-actions > :not(:is([data-variant="primary"], [data-variant="bracket"])),
+  .interspan-header[data-menu] .interspan-header-actions:not(:has(> :is([data-variant="primary"], [data-variant="bracket"]))) {
     display: none;
   }
 }
-.interspan-header-contents {
+
+/* The menu: paper from under the header to the bottom of the window, scrolling on its own. The page behind holds still. */
+.interspan-menu {
+  position: fixed;
+  inset: var(--interspan-size-header) 0 0;
+  z-index: 2;
   display: none;
+  flex-direction: column;
+  gap: var(--interspan-space-40);
+  padding: var(--interspan-space-24) var(--interspan-layout-margin) calc(var(--interspan-space-64) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  background: var(--interspan-color-paper);
+  opacity: 0;
+  translate: 0 calc(var(--interspan-travel) * -1);
+  transition:
+    opacity var(--interspan-duration-arrive) var(--interspan-ease-arrive),
+    translate var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+}
+.interspan-menu[data-open] {
+  opacity: 1;
+  translate: 0;
+}
+@starting-style {
+  .interspan-menu[data-open] {
+    opacity: 0;
+    translate: 0 calc(var(--interspan-travel) * -1);
+  }
 }
 @media (max-width: 1099px) {
-  .interspan-header-end {
+  .interspan-menu[data-for="nav"][data-open] {
     display: flex;
-    align-items: center;
-    gap: var(--interspan-space-24);
   }
-  .interspan-header-contents {
+}
+.interspan-menu-phone {
+  display: none;
+}
+@media (max-width: 639px) {
+  .interspan-menu[data-open] {
+    display: flex;
+  }
+  .interspan-menu-phone {
     display: block;
   }
+  .interspan-menu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--interspan-space-8);
+  }
+  .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]) {
+    display: none;
+  }
+}
+/* In the menu every line is a full touch target, as wide as the menu. */
+.interspan-menu .interspan-nav ul {
+  gap: calc(var(--interspan-size-target) - 1cap);
+}
+.interspan-menu .interspan-nav-name {
+  margin-bottom: calc(var(--interspan-size-target) - 1cap);
+}
+.interspan-menu .interspan-nav a {
+  width: auto;
+}
+.interspan-menu .interspan-nav a::after {
+  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+}
+.interspan-menu .interspan-command-trigger {
+  height: var(--interspan-size-target);
+  margin-block: calc((1lh - var(--interspan-size-target)) / 2);
 }
 
 /* Nav: contents in groups. The page you are on is in ink. */
@@ -192,29 +310,6 @@
     color: var(--interspan-color-ink);
   }
 }
-/* Under the document the contents are a row of groups on the page's columns, each line a full touch target. */
-@media (max-width: 1099px) {
-  .interspan-nav {
-    display: grid;
-    grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
-    gap: var(--interspan-space-40) var(--interspan-layout-gutter);
-  }
-  .interspan-nav ul {
-    gap: calc(var(--interspan-size-target) - 1cap);
-  }
-  .interspan-nav-name {
-    margin-bottom: calc(var(--interspan-size-target) - 1cap);
-  }
-  .interspan-nav a::after {
-    inset-block: calc((1cap - var(--interspan-size-target)) / 2);
-  }
-}
-@media (max-width: 639px) {
-  .interspan-nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* Footer: the logo in column 1, link groups on the columns beside it, one closing line under a rule. */
 .interspan-footer {
   display: flex;
@@ -241,5 +336,93 @@
 .interspan-footer-links .interspan-link {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
+}
+
+/* A site's foot: the logo and note, link groups on the page's columns, then the legal line under a rule. */
+.interspan-footer[data-site] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--interspan-space-40);
+  padding-block: var(--interspan-space-64) var(--interspan-space-40);
+}
+.interspan-footer-top {
+  display: grid;
+  grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  gap: var(--interspan-space-40) var(--interspan-layout-gutter);
+}
+.interspan-footer-brand {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+.interspan-footer .interspan-footer-logo svg {
+  height: var(--interspan-size-logo);
+}
+.interspan-footer-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+.interspan-footer-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  list-style: none;
+}
+.interspan-footer-group a,
+.interspan-footer-social a {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-footer-group a::after,
+.interspan-footer-social a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-8) * -1);
+  inset-block: calc((1lh - var(--interspan-size-target)) / 2);
+}
+@media (hover: hover) {
+  .interspan-footer-group a:hover,
+  .interspan-footer-social a:hover {
+    color: var(--interspan-color-ink);
+  }
+}
+.interspan-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-16) var(--interspan-space-40);
+  padding-top: var(--interspan-space-24);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-footer-social {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-24);
+  list-style: none;
+}
+.interspan-footer .interspan-footer-social svg {
+  height: var(--interspan-space-16);
+}
+.interspan-footer-social a[data-icon] {
+  display: flex;
+}
+@media (max-width: 639px) {
+  .interspan-footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .interspan-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 }
