@@ -1,4 +1,5 @@
 /* Contents: the parts of this page, small and soft, no numbers. The one you are reading is ink. */
+@layer interspan.components {
 .interspan-contents ol {
   display: flex;
   flex-direction: column;
@@ -29,4 +30,5 @@
   .interspan-contents a:hover {
     color: var(--interspan-color-ink);
   }
+}
 }

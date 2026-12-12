@@ -1,4 +1,5 @@
 /* Tabs: names on one line, the open one in ink. A hairline runs under the names. */
+@layer interspan.components {
 .interspan-tabs-list {
   display: flex;
   gap: var(--interspan-space-24);
@@ -81,4 +82,5 @@
 }
 .interspan-tabs[data-variant="switch"] > .interspan-tab-panel {
   padding-top: 0;
+}
 }

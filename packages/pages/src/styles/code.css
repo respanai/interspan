@@ -1,4 +1,5 @@
 /* Code: Respan Mono on a wash. In a sentence it takes the size of the text around it, since Respan Mono is drawn to Inter's heights. */
+@layer interspan.components {
 .interspan-code {
   padding: 0 var(--interspan-space-4);
   background: var(--interspan-color-wash);
@@ -100,4 +101,5 @@ button.interspan-code[data-copied] {
   .interspan-code-copy:hover {
     color: var(--interspan-color-ink);
   }
+}
 }

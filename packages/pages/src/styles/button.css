@@ -1,4 +1,5 @@
 /* Button: two sizes, three variants. The size is the button's own; nothing outside may change it. */
+@layer interspan.components {
 .interspan-button {
   position: relative;
   display: inline-flex;
@@ -109,4 +110,5 @@
 .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):active {
   background-color: var(--interspan-color-wash-press);
   transition: none;
+}
 }

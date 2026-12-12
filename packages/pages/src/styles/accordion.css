@@ -1,4 +1,5 @@
 /* Accordion: questions on hairlines. A plus turns to a minus when one is open. */
+@layer interspan.components {
 .interspan-accordion {
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
@@ -44,4 +45,5 @@
 .interspan-accordion details[open] .interspan-accordion-body {
   animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
   --interspan-from: 0 calc(var(--interspan-travel) * -1);
+}
 }

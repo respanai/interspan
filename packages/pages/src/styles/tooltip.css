@@ -1,6 +1,7 @@
 /* Tooltip and HoverCard float above the page, fixed to the window and placed by script beside their anchor.
    Each is a popover in the top layer, so it shows above an open dialog too; the rules here undo the popover's own box.
    The anchor wrapper takes no box, so wrapping a thing never moves it. */
+@layer interspan.components {
 .interspan-floating-anchor {
   display: contents;
 }
@@ -46,4 +47,5 @@
 }
 .interspan-hover-card {
   --interspan-from: 0 calc(var(--interspan-travel) * -1);
+}
 }

@@ -1,4 +1,5 @@
 /* Command: a quiet trigger in the header, then a card high on the page with a field and the answers under it. */
+@layer interspan.components {
 .interspan-command-trigger {
   display: inline-flex;
   align-items: center;
@@ -209,4 +210,5 @@
   .interspan-command-keys {
     display: none;
   }
+}
 }

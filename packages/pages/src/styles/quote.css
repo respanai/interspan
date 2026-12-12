@@ -1,4 +1,5 @@
 /* Quote: the words at lead size, who said them under. No marks, no rule, no box. */
+@layer interspan.components {
 .interspan-quote {
   display: flex;
   flex-direction: column;
@@ -16,4 +17,5 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
+}
 }
