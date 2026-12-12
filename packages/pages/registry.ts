@@ -33,13 +33,13 @@ export const registry = {
   tabs: { files: ["tabs.tsx", "styles/tabs.css"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
   dialog: { files: ["dialog.tsx", "styles/dialog.css"], needs: ["text"] },
-  theme: { files: ["theme.tsx", "theme-switch.tsx", "styles/theme.css"] },
+  mode: { files: ["mode.tsx", "mode-switch.tsx", "styles/mode.css"] },
   prose: { files: ["prose.tsx", "styles/prose.css"] },
   rows: { files: ["rows.tsx", "styles/rows.css"] },
   figures: { files: ["figures.tsx", "styles/figures.css"] },
   sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
   contents: { files: ["contents.tsx", "styles/contents.css"] },
-  page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "theme"] },
+  page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "mode"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;

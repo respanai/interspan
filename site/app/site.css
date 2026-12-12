@@ -39,7 +39,7 @@ body {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-theme) {
+.example-stage > :is(.interspan-grid, .interspan-mode) {
   max-inline-size: none;
 }
 .pair {
@@ -284,4 +284,8 @@ body {
   position: static;
   width: auto;
   margin-top: var(--interspan-space-16);
+}
+/* A heading reached by its anchor stops clear of the sticky header. */
+h2[id] {
+  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
 }

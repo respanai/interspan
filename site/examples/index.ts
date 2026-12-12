@@ -21,6 +21,7 @@ import layout_stack from "./layout/stack";
 import link_variants from "./link/variants";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
+import mode_dark from "./mode/dark";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
 import prose_basic from "./prose/basic";
@@ -30,7 +31,6 @@ import sidenote_basic from "./sidenote/basic";
 import table_basic from "./table/basic";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
-import theme_dark from "./theme/dark";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 
@@ -57,6 +57,7 @@ export const examples = {
   "link/variants": link_variants,
   "list/bullet": list_bullet,
   "list/number": list_number,
+  "mode/dark": mode_dark,
   "motion/press": motion_press,
   "motion/row": motion_row,
   "prose/basic": prose_basic,
@@ -66,7 +67,6 @@ export const examples = {
   "table/basic": table_basic,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
-  "theme/dark": theme_dark,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
 };

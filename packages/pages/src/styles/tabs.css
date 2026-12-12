@@ -52,8 +52,8 @@
 .interspan-tab-panel[hidden] {
   display: none;
 }
-/* A panel arrives as it opens: a short fade and a few pixels of rise, none when motion is reduced. */
-.interspan-tab-panel:not([hidden]) {
+/* A panel arrives as someone opens it: a short fade and a few pixels of rise. Never on page load, none when motion is reduced. */
+.interspan-tabs[data-switched] > .interspan-tab-panel:not([hidden]) {
   --interspan-from: 0 var(--interspan-travel);
   animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
 }

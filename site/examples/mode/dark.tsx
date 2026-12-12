@@ -1,8 +1,8 @@
-import { Button, Callout, Row, Stack, Text, Theme } from "interspan/pages";
+import { Button, Callout, Row, Stack, Text, Mode } from "interspan/pages";
 
-export default function ThemeDark() {
+export default function ModeDark() {
   return (
-    <Theme name="dark">
+    <Mode name="dark">
       <Stack gap={24}>
         <Stack gap={16}>
           <Text size="heading">Heading</Text>
@@ -22,6 +22,6 @@ export default function ThemeDark() {
           <Text size="body">A warning on dark.</Text>
         </Callout>
       </Stack>
-    </Theme>
+    </Mode>
   );
 }
