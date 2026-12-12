@@ -11,7 +11,7 @@
   --paper-color-wash-hover: oklch(0.921 0.004 90);
   --paper-color-focus: oklch(0.53 0.17 268);
   --paper-color-error: oklch(0.53 0.17 28);
-  --paper-color-warning: oklch(0.53 0.13 55);
+  --paper-color-warning: oklch(0.64 0.14 55);
   --paper-color-success: oklch(0.53 0.15 147);
 
   --paper-space-4: 4px;
@@ -93,7 +93,7 @@
   --paper-color-wash-hover: oklch(0.921 0.004 90);
   --paper-color-focus: oklch(0.53 0.17 268);
   --paper-color-error: oklch(0.53 0.17 28);
-  --paper-color-warning: oklch(0.53 0.13 55);
+  --paper-color-warning: oklch(0.64 0.14 55);
   --paper-color-success: oklch(0.53 0.15 147);
   color-scheme: light;
 }

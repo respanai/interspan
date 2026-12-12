@@ -138,11 +138,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.53,
-          0.13,
+          0.64,
+          0.14,
           55
         ],
-        "hex": "#a35303"
+        "hex": "#cb7229"
       },
       "$description": "Warning"
     },
