@@ -3,12 +3,7 @@ import { Doc, Section } from "@/components/doc";
 
 export const metadata = { title: "Paper" };
 
-const USE = `import "@respan/paper/fonts.css";
-import "@respan/paper/tokens.css";
-import "@respan/paper/paper.css";
-import { Button } from "@respan/paper";
-
-<Button size="small" variant="primary" href="/demo">Book a demo</Button>`;
+const USE = `npx shadcn@latest add https://design.respan.ai/r/button.json`;
 
 export default function Page() {
   return (
@@ -27,7 +22,7 @@ export default function Page() {
         />
       </Section>
       <Section name="Use">
-        <Text size="body">Load the fonts, the tokens and the component styles once. Then build pages from components only.</Text>
+        <Text size="body">Paper is source you copy into your project. The Install page has the steps.</Text>
         <CodeBlock code={USE} />
       </Section>
       <Section name="This site">

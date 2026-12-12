@@ -11,6 +11,3 @@
   .paper-code-copy:hover{color:var(--paper-color-ink)}
 }
 @media (hover:none){.paper-code-copy{opacity:1}}
-
-/* Kbd: a key to press. */
-.paper-kbd{display:inline-block;min-width:calc(1lh + var(--paper-space-4));padding-inline:var(--paper-space-4);border:var(--paper-size-line) solid var(--paper-color-line);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);text-align:center;color:var(--paper-color-ink-soft)}

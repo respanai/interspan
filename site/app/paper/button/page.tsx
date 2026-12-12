@@ -1,6 +1,7 @@
 import { Button, Code, Row, Stack, Table, Text } from "@respan/paper";
 import { control, font, radius, size } from "@respan/paper/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Button" };
 
@@ -140,6 +141,7 @@ export default function Page() {
         />
         <Text size="body">It takes no class name and no style.</Text>
       </Section>
+      <Source name="button" />
     </Doc>
   );
 }

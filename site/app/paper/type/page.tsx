@@ -1,6 +1,7 @@
 import { Code, Table, Text, type TextSize, type FontName } from "@respan/paper";
 import { font } from "@respan/paper/tokens";
 import { Doc, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Type" };
 
@@ -53,6 +54,7 @@ export default function Page() {
           are trimmed to the capital height and the baseline, so space is measured from the letters.
         </Text>
       </Section>
+      <Source name="text" />
     </Doc>
   );
 }

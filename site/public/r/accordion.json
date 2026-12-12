@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-accordion",
+  "type": "registry:component",
+  "title": "Paper accordion",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/accordion.tsx",
+      "type": "registry:file",
+      "target": "components/paper/accordion.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type AccordionItem = { name: string; content: ReactNode };\n\n/** Questions on hairlines; each opens on its own. Built on details, so it works without scripts and find-in-page opens it. */\nexport function Accordion(props: { items: AccordionItem[] }) {\n  return (\n    <div className=\"paper-accordion\">\n      {props.items.map((item, i) => (\n        <details key={i}>\n          <summary>{item.name}</summary>\n          <div className=\"paper-accordion-body\">{item.content}</div>\n        </details>\n      ))}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/accordion.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/accordion.css",
+      "content": "/* Accordion: questions on hairlines. A plus turns to a minus when one is open. */\n.paper-accordion{border-top:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-accordion details{border-bottom:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:var(--paper-space-24);min-height:var(--paper-size-target);padding-block:var(--paper-space-16);font-weight:var(--paper-font-weight-strong);cursor:pointer;list-style:none}\n.paper-accordion summary::-webkit-details-marker{display:none}\n.paper-accordion summary::after{content:\"+\";flex:none;color:var(--paper-color-ink-soft);font-weight:var(--paper-font-weight-regular)}\n.paper-accordion details[open] summary::after{content:\"\\2212\"}\n.paper-accordion summary:focus-visible{outline-offset:calc(var(--paper-size-outline)*-1)}\n.paper-accordion-body{padding-bottom:var(--paper-space-24)}\n"
+    }
+  ]
+}

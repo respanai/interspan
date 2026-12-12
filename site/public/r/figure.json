@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-figure",
+  "type": "registry:component",
+  "title": "Paper figure",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/figure.tsx",
+      "type": "registry:file",
+      "target": "components/paper/figure.tsx",
+      "content": "export type FigureRatio = \"16:9\" | \"3:2\" | \"1:1\";\n\n/** A picture at a set shape, with words for people who cannot see it and an optional caption. */\nexport function Figure(props: { src: string; alt: string; ratio: FigureRatio; caption?: string }) {\n  return (\n    <figure className=\"paper-figure\" data-ratio={props.ratio}>\n      <img src={props.src} alt={props.alt} loading=\"lazy\" decoding=\"async\" />\n      {props.caption ? <figcaption>{props.caption}</figcaption> : null}\n    </figure>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/figure.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/figure.css",
+      "content": "/* Figure: a picture at a set shape, its caption under. */\n.paper-figure{display:flex;flex-direction:column;gap:var(--paper-space-16)}\n.paper-figure :is(img,video){display:block;width:100%;height:auto;object-fit:cover;background:var(--paper-color-wash)}\n.paper-figure[data-ratio=\"16:9\"] :is(img,video){aspect-ratio:16/9}\n.paper-figure[data-ratio=\"3:2\"] :is(img,video){aspect-ratio:3/2}\n.paper-figure[data-ratio=\"1:1\"] :is(img,video){aspect-ratio:1}\n.paper-figure figcaption{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-ink-soft);text-box:trim-both cap alphabetic;max-inline-size:var(--paper-size-measure)}\n"
+    }
+  ]
+}

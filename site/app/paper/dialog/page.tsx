@@ -1,6 +1,7 @@
 import { Code, Table, Text } from "@respan/paper";
 import { DialogDemo } from "@/components/dialog-demo";
 import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Dialog" };
 
@@ -31,6 +32,7 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Source name="dialog" />
     </Doc>
   );
 }

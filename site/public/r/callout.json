@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-callout",
+  "type": "registry:component",
+  "title": "Paper callout",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/callout.tsx",
+      "type": "registry:file",
+      "target": "components/paper/callout.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type CalloutTone = \"note\" | \"warning\" | \"error\" | \"success\";\nconst CALLOUT_KIND: Record<CalloutTone, string> = { note: \"Note\", warning: \"Warning\", error: \"Error\", success: \"Good to know\" };\n\n/** A note beside the text. One word says what kind it is, in the color of its meaning. */\nexport function Callout(props: { tone: CalloutTone; children: ReactNode }) {\n  return (\n    <aside className=\"paper-callout\" data-tone={props.tone}>\n      <div className=\"paper-callout-kind\">{CALLOUT_KIND[props.tone]}</div>\n      {props.children}\n    </aside>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/callout.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/callout.css",
+      "content": "/* Callout: one word says what kind of note it is, in the color of its meaning. No box and no icon. */\n.paper-callout{display:flex;flex-direction:column;gap:var(--paper-space-8);max-inline-size:var(--paper-size-measure);padding-inline-start:var(--paper-space-16);border-inline-start:var(--paper-size-line) solid var(--paper-color-line)}\n.paper-callout-kind{font:var(--paper-font-label);font-weight:var(--paper-font-weight-strong);letter-spacing:var(--paper-tracking-label);text-box:trim-both cap alphabetic;color:var(--paper-color-ink-soft)}\n.paper-callout[data-tone=\"warning\"] .paper-callout-kind{color:var(--paper-color-warning)}\n.paper-callout[data-tone=\"error\"] .paper-callout-kind{color:var(--paper-color-error)}\n.paper-callout[data-tone=\"success\"] .paper-callout-kind{color:var(--paper-color-success)}\n"
+    }
+  ]
+}

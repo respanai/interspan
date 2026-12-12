@@ -1,12 +1,19 @@
-/* Paper components. Every value is a token from tokens.css; scripts/lint-values.mjs fails the build on a raw one. */
+/* Every style in the system. Load tokens.css before it. */
 @import "./styles/base.css";
-@import "./styles/text.css";
-@import "./styles/layout.css";
-@import "./styles/page.css";
-@import "./styles/link.css";
+@import "./styles/accordion.css";
 @import "./styles/button.css";
-@import "./styles/table.css";
+@import "./styles/callout.css";
 @import "./styles/code.css";
-@import "./styles/prose.css";
-@import "./styles/form.css";
-@import "./styles/disclosure.css";
+@import "./styles/dialog.css";
+@import "./styles/field.css";
+@import "./styles/figure.css";
+@import "./styles/kbd.css";
+@import "./styles/layout.css";
+@import "./styles/link.css";
+@import "./styles/list.css";
+@import "./styles/page.css";
+@import "./styles/quote.css";
+@import "./styles/table.css";
+@import "./styles/tabs.css";
+@import "./styles/text.css";
+@import "./styles/wordmark.css";

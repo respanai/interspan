@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-field",
+  "type": "registry:component",
+  "title": "Paper field",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/field.tsx",
+      "type": "registry:file",
+      "target": "components/paper/field.tsx",
+      "content": "import { useId } from \"react\";\n\ntype Common = {\n  label: string;\n  name: string;\n  placeholder?: string;\n  required?: boolean;\n  /** What is wrong, in a few words. Giving it turns the line red. */\n  error?: string;\n  defaultValue?: string;\n};\n\n/** A label, a line to write on and a place for one error. `multiline` grows with what is written. */\nexport function Field(\n  props: Common &\n    ({ multiline?: false; type?: \"text\" | \"email\" | \"url\" | \"search\"; autoComplete?: string } | { multiline: true; type?: never; autoComplete?: never }),\n) {\n  const id = useId();\n  const shared = {\n    id,\n    name: props.name,\n    placeholder: props.placeholder,\n    required: props.required,\n    defaultValue: props.defaultValue,\n    \"aria-invalid\": props.error ? true : undefined,\n    \"aria-describedby\": props.error ? `${id}-error` : undefined,\n  };\n  return (\n    <div className=\"paper-field\" data-invalid={props.error ? \"\" : undefined}>\n      <label htmlFor={id}>{props.label}</label>\n      {props.multiline ? <textarea {...shared} rows={1} /> : <input {...shared} type={props.type ?? \"text\"} autoComplete={props.autoComplete} />}\n      {props.error ? (\n        <div className=\"paper-field-error\" id={`${id}-error`} role=\"alert\">\n          {props.error}\n        </div>\n      ) : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/field.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/field.css",
+      "content": "/* Field: a label, an input on a hairline, and one line for an error. No box.\n   The input is a control: as high as a large button, so a finger can press it. Its text is body size, and one step larger\n   on a phone so iOS does not zoom. */\n.paper-field{display:flex;flex-direction:column;max-inline-size:var(--paper-size-measure)}\n.paper-field label{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-ink-soft);text-box:trim-both cap alphabetic}\n.paper-field :is(input,textarea){display:block;width:100%;min-height:var(--paper-control-large-height);padding-block:calc((var(--paper-control-large-height) - 1lh - var(--paper-size-line))/2) calc((var(--paper-control-large-height) - 1lh - var(--paper-size-line))/2);border:0;border-bottom:var(--paper-size-line) solid var(--paper-color-line);border-radius:var(--paper-radius);background:none;color:var(--paper-color-ink);font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body);outline:0;resize:none;field-sizing:content;transition:border-color var(--paper-duration-fast)}\n.paper-field :is(input,textarea)::placeholder{color:var(--paper-color-ink-faint)}\n.paper-field :is(input,textarea):focus{border-bottom-color:var(--paper-color-ink)}\n.paper-field[data-invalid] :is(input,textarea){border-bottom-color:var(--paper-color-error)}\n.paper-field-error{margin-top:var(--paper-space-8);font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);color:var(--paper-color-error);text-box:trim-both cap alphabetic}\n@media (max-width:639px){.paper-field :is(input,textarea){font-size:var(--paper-space-16)}}\n"
+    }
+  ]
+}

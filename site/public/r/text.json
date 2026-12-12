@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-text",
+  "type": "registry:component",
+  "title": "Paper text",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/text.tsx",
+      "type": "registry:file",
+      "target": "components/paper/text.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport type { FontName } from \"./tokens\";\n\n/** Every font token but code, which Code and CodeBlock set. */\nexport type TextSize = Exclude<FontName, \"code\">;\n/** ink is the default. soft is secondary text. faint is for marks and placeholders, never for words that must be read. */\nexport type TextTone = \"ink\" | \"soft\" | \"faint\";\n\n/** Every piece of text on a page. The size carries its own weight, line height and letter spacing. */\nexport function Text(props: {\n  size: TextSize;\n  as?: \"p\" | \"h1\" | \"h2\" | \"h3\" | \"span\" | \"div\";\n  tone?: TextTone;\n  id?: string;\n  children: ReactNode;\n}) {\n  const Tag = props.as ?? \"p\";\n  return (\n    <Tag className=\"paper-text\" data-size={props.size} data-tone={props.tone ?? \"ink\"} id={props.id}>\n      {props.children}\n    </Tag>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/text.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/text.css",
+      "content": "/* Text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters. */\n.paper-text{color:var(--paper-color-ink);text-box:trim-both cap alphabetic;text-wrap:pretty}\n.paper-text[data-size=\"display\"]{font:var(--paper-font-display);letter-spacing:var(--paper-tracking-display)}\n.paper-text[data-size=\"title\"]{font:var(--paper-font-title);letter-spacing:var(--paper-tracking-title)}\n.paper-text[data-size=\"heading\"]{font:var(--paper-font-heading);letter-spacing:var(--paper-tracking-heading)}\n.paper-text[data-size=\"lead\"]{font:var(--paper-font-lead);letter-spacing:var(--paper-tracking-lead)}\n.paper-text[data-size=\"body\"]{font:var(--paper-font-body);letter-spacing:var(--paper-tracking-body)}\n.paper-text[data-size=\"label\"]{font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label)}\n.paper-text[data-size=\"overline\"]{font:var(--paper-font-overline);letter-spacing:var(--paper-tracking-overline);text-transform:uppercase}\n.paper-text:is([data-size=\"lead\"],[data-size=\"body\"],[data-size=\"label\"]){max-inline-size:var(--paper-size-measure)}\n.paper-text[data-tone=\"soft\"]{color:var(--paper-color-ink-soft)}\n.paper-text[data-tone=\"faint\"]{color:var(--paper-color-ink-faint)}\n"
+    }
+  ]
+}

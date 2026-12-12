@@ -1,5 +1,6 @@
 import { Callout, Code, Stack, Table, Text } from "@respan/paper";
 import { Doc, Example, Section } from "@/components/doc";
+import { Source } from "@/components/source";
 
 export const metadata = { title: "Callout" };
 
@@ -36,6 +37,7 @@ export default function Page() {
           rows={[[<Code key="1">tone</Code>, "note, warning, error, success", "Required"]]}
         />
       </Section>
+      <Source name="callout" />
     </Doc>
   );
 }

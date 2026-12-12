@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/paper/", ...["color", "type", "space", "layout", "accordion", "button", "callout", "code", "dialog", "field", "figure", "link", "list", "quote", "table", "tabs"].map((n) => `/paper/${n}/`)];
+const pages = ["/", "/paper/", ...["install", "color", "type", "space", "layout", "accordion", "button", "callout", "code", "dialog", "field", "figure", "link", "list", "quote", "table", "tabs"].map((n) => `/paper/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {

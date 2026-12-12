@@ -44,7 +44,13 @@ const needs = [
 for (const rule of needs) if (!paper.includes(rule)) problems.push(`packages/paper/src/styles has no rule for ${rule}`);
 
 for (const file of walk(join(root, "site/app")).filter((f) => f.endsWith(".tsx") && !f.endsWith("layout.tsx"))) {
+  // Code samples sit in template strings; what is inside one is text, not the page.
+  let sample = false;
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+    const ticks = (line.match(/`/g) ?? []).length;
+    const inside = sample;
+    if (ticks % 2) sample = !sample;
+    if (inside || ticks) return;
     if (/\b(className|style)=/.test(line)) problems.push(`${file.replace(root, "")}:${i + 1} a page may only use components: ${line.trim().slice(0, 90)}`);
   });
 }

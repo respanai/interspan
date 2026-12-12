@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-code",
+  "type": "registry:component",
+  "title": "Paper code",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/code.tsx",
+      "type": "registry:file",
+      "target": "components/paper/code.tsx",
+      "content": "import { CopyButton } from \"./copy-button\";\n\n/** A name from code inside a sentence. */\nexport function Code(props: { children: string }) {\n  return <code className=\"paper-code\">{props.children}</code>;\n}\n\n/** Lines of code on a wash, with a button that copies them. */\nexport function CodeBlock(props: { code: string }) {\n  return (\n    <div className=\"paper-code-block\">\n      <pre>\n        <code>{props.code}</code>\n      </pre>\n      <CopyButton text={props.code} />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/copy-button.tsx",
+      "type": "registry:file",
+      "target": "components/paper/copy-button.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\n\n/** Copies text and says so for a moment. Part of CodeBlock. */\nexport function CopyButton(props: { text: string }) {\n  const [copied, setCopied] = useState(false);\n  return (\n    <button\n      className=\"paper-code-copy\"\n      type=\"button\"\n      data-copy={props.text}\n      onClick={() => {\n        void navigator.clipboard.writeText(props.text).then(() => {\n          setCopied(true);\n          setTimeout(() => setCopied(false), 1600);\n        });\n      }}\n    >\n      <span aria-live=\"polite\">{copied ? \"Copied\" : \"Copy\"}</span>\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/code.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/code.css",
+      "content": "/* Code: Roboto Mono on a wash. */\n.paper-code{padding:.1em .3em;background:var(--paper-color-wash);font:var(--paper-font-code);line-height:1;letter-spacing:var(--paper-tracking-code)}\n.paper-code-block{position:relative}\n.paper-code-block pre{overflow-x:auto;padding:var(--paper-space-16);background:var(--paper-color-wash);font:var(--paper-font-code);letter-spacing:var(--paper-tracking-code);white-space:pre;tab-size:2}\n.paper-code-block code{font:inherit}\n/* Copy sits in the block's top corner and shows when the block is under a pointer or holds focus. A finger always sees it. */\n.paper-code-copy{position:absolute;top:0;right:0;height:var(--paper-size-target);padding-inline:var(--paper-space-16);border:0;background:var(--paper-color-wash);color:var(--paper-color-ink-soft);font:var(--paper-font-label);letter-spacing:var(--paper-tracking-label);cursor:pointer;opacity:0;transition:opacity var(--paper-duration-fast),color var(--paper-duration-fast)}\n.paper-code-copy:focus-visible{opacity:1;outline-offset:calc(var(--paper-size-outline)*-1)}\n@media (hover:hover){\n  .paper-code-block:hover .paper-code-copy{opacity:1}\n  .paper-code-copy:hover{color:var(--paper-color-ink)}\n}\n@media (hover:none){.paper-code-copy{opacity:1}}\n"
+    }
+  ]
+}

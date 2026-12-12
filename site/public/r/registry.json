@@ -1,0 +1,423 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "paper",
+  "homepage": "https://design.respan.ai",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-base",
+      "type": "registry:component",
+      "title": "Paper base",
+      "dependencies": [
+        "@fontsource-variable/inter",
+        "@fontsource/roboto-mono"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/paper/src/tokens.ts",
+          "type": "registry:file",
+          "target": "components/paper/tokens.ts"
+        },
+        {
+          "path": "packages/paper/src/tokens.css",
+          "type": "registry:file",
+          "target": "components/paper/tokens.css"
+        },
+        {
+          "path": "packages/paper/src/fonts.css",
+          "type": "registry:file",
+          "target": "components/paper/fonts.css"
+        },
+        {
+          "path": "packages/paper/src/styles/base.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/base.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-text",
+      "type": "registry:component",
+      "title": "Paper text",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/text.tsx",
+          "type": "registry:file",
+          "target": "components/paper/text.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/text.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/text.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-layout",
+      "type": "registry:component",
+      "title": "Paper layout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/layout.tsx",
+          "type": "registry:file",
+          "target": "components/paper/layout.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/layout.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/layout.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-button",
+      "type": "registry:component",
+      "title": "Paper button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/button.tsx",
+          "type": "registry:file",
+          "target": "components/paper/button.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/button.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/button.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-link",
+      "type": "registry:component",
+      "title": "Paper link",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/link.tsx",
+          "type": "registry:file",
+          "target": "components/paper/link.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/link.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/link.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-table",
+      "type": "registry:component",
+      "title": "Paper table",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/table.tsx",
+          "type": "registry:file",
+          "target": "components/paper/table.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/table.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/table.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-code",
+      "type": "registry:component",
+      "title": "Paper code",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/code.tsx",
+          "type": "registry:file",
+          "target": "components/paper/code.tsx"
+        },
+        {
+          "path": "packages/paper/src/copy-button.tsx",
+          "type": "registry:file",
+          "target": "components/paper/copy-button.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/code.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/code.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-kbd",
+      "type": "registry:component",
+      "title": "Paper kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/kbd.tsx",
+          "type": "registry:file",
+          "target": "components/paper/kbd.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/kbd.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/kbd.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-list",
+      "type": "registry:component",
+      "title": "Paper list",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/list.tsx",
+          "type": "registry:file",
+          "target": "components/paper/list.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/list.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/list.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-quote",
+      "type": "registry:component",
+      "title": "Paper quote",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/quote.tsx",
+          "type": "registry:file",
+          "target": "components/paper/quote.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/quote.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/quote.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-callout",
+      "type": "registry:component",
+      "title": "Paper callout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/callout.tsx",
+          "type": "registry:file",
+          "target": "components/paper/callout.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/callout.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/callout.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-figure",
+      "type": "registry:component",
+      "title": "Paper figure",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/figure.tsx",
+          "type": "registry:file",
+          "target": "components/paper/figure.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/figure.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/figure.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-field",
+      "type": "registry:component",
+      "title": "Paper field",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/field.tsx",
+          "type": "registry:file",
+          "target": "components/paper/field.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/field.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/field.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-tabs",
+      "type": "registry:component",
+      "title": "Paper tabs",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/tabs.tsx",
+          "type": "registry:file",
+          "target": "components/paper/tabs.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/tabs.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/tabs.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-accordion",
+      "type": "registry:component",
+      "title": "Paper accordion",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/accordion.tsx",
+          "type": "registry:file",
+          "target": "components/paper/accordion.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/accordion.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/accordion.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-dialog",
+      "type": "registry:component",
+      "title": "Paper dialog",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/dialog.tsx",
+          "type": "registry:file",
+          "target": "components/paper/dialog.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/dialog.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/dialog.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-wordmark",
+      "type": "registry:component",
+      "title": "Paper wordmark",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/wordmark.tsx",
+          "type": "registry:file",
+          "target": "components/paper/wordmark.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/wordmark.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/wordmark.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-page",
+      "type": "registry:component",
+      "title": "Paper page",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/text.json",
+        "https://design.respan.ai/r/link.json",
+        "https://design.respan.ai/r/wordmark.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/page.tsx",
+          "type": "registry:file",
+          "target": "components/paper/page.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/page.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/page.css"
+        }
+      ]
+    }
+  ]
+}
