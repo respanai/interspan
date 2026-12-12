@@ -1,0 +1,608 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "interspan-pages",
+  "homepage": "https://design.respan.ai",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-base",
+      "type": "registry:component",
+      "title": "Interspan base",
+      "dependencies": [
+        "@fontsource-variable/inter"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/pages/src/tokens.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tokens.ts"
+        },
+        {
+          "path": "packages/pages/src/tokens.css",
+          "type": "registry:file",
+          "target": "components/interspan/tokens.css"
+        },
+        {
+          "path": "packages/pages/src/fonts.css",
+          "type": "registry:file",
+          "target": "components/interspan/fonts.css"
+        },
+        {
+          "path": "packages/pages/src/flag.ts",
+          "type": "registry:file",
+          "target": "components/interspan/flag.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/base.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/base.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-roboto-mono",
+      "type": "registry:component",
+      "title": "Interspan roboto-mono",
+      "dependencies": [
+        "@fontsource-variable/roboto-mono"
+      ],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/fonts-roboto-mono.css",
+          "type": "registry:file",
+          "target": "components/interspan/fonts-roboto-mono.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-text",
+      "type": "registry:component",
+      "title": "Interspan text",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/text.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/text.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/text.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/text.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-layout",
+      "type": "registry:component",
+      "title": "Interspan layout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/layout.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/layout.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/layout.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/layout.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-button",
+      "type": "registry:component",
+      "title": "Interspan button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/button.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/button.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/button.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-link",
+      "type": "registry:component",
+      "title": "Interspan link",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/link.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/link.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/link.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/link.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-table",
+      "type": "registry:component",
+      "title": "Interspan table",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/table.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/table.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/table.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/table.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-tooltip",
+      "type": "registry:component",
+      "title": "Interspan tooltip",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/tooltip.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tooltip.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/tooltip.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tooltip.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-code",
+      "type": "registry:component",
+      "title": "Interspan code",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json",
+        "https://design.respan.ai/r/0.17.0/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/code.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/code.tsx"
+        },
+        {
+          "path": "packages/pages/src/copy-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/copy-button.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/code.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/code.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-kbd",
+      "type": "registry:component",
+      "title": "Interspan kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/kbd.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/kbd.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/kbd.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/kbd.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-command",
+      "type": "registry:component",
+      "title": "Interspan command",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json",
+        "https://design.respan.ai/r/0.17.0/kbd.json",
+        "https://design.respan.ai/r/0.17.0/code.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/command.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/command.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/command.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/command.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-list",
+      "type": "registry:component",
+      "title": "Interspan list",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/list.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/list.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/list.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/list.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-quote",
+      "type": "registry:component",
+      "title": "Interspan quote",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/quote.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/quote.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/quote.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/quote.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-callout",
+      "type": "registry:component",
+      "title": "Interspan callout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/callout.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/callout.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/callout.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/callout.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-figure",
+      "type": "registry:component",
+      "title": "Interspan figure",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/figure.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/figure.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/figure.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/figure.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-field",
+      "type": "registry:component",
+      "title": "Interspan field",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/field.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/field.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/field.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/field.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-tabs",
+      "type": "registry:component",
+      "title": "Interspan tabs",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/tabs.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tabs.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/tabs.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tabs.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-accordion",
+      "type": "registry:component",
+      "title": "Interspan accordion",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/accordion.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/accordion.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/accordion.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/accordion.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-dialog",
+      "type": "registry:component",
+      "title": "Interspan dialog",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json",
+        "https://design.respan.ai/r/0.17.0/text.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/dialog.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/dialog.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/dialog.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/dialog.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-mode",
+      "type": "registry:component",
+      "title": "Interspan mode",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/mode.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/mode.tsx"
+        },
+        {
+          "path": "packages/pages/src/mode-switch.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/mode-switch.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/mode.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/mode.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-prose",
+      "type": "registry:component",
+      "title": "Interspan prose",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/prose.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/prose.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/prose.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/prose.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-rows",
+      "type": "registry:component",
+      "title": "Interspan rows",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/rows.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rows.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/rows.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/rows.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-figures",
+      "type": "registry:component",
+      "title": "Interspan figures",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/figures.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/figures.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/figures.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/figures.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-sidenote",
+      "type": "registry:component",
+      "title": "Interspan sidenote",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/sidenote.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sidenote.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/sidenote.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sidenote.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-contents",
+      "type": "registry:component",
+      "title": "Interspan contents",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/contents.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/contents.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/contents.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/contents.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-page",
+      "type": "registry:component",
+      "title": "Interspan page",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/0.17.0/base.json",
+        "https://design.respan.ai/r/0.17.0/text.json",
+        "https://design.respan.ai/r/0.17.0/link.json",
+        "https://design.respan.ai/r/0.17.0/mode.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/page.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/page.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/page.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/page.css"
+        }
+      ]
+    }
+  ]
+}

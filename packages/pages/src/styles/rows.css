@@ -10,7 +10,7 @@
   display: flex;
   align-items: baseline;
   gap: var(--interspan-space-24);
-  padding-block: var(--interspan-space-24);
+  padding-block: var(--interspan-space-16);
   color: var(--interspan-color-ink);
   text-decoration: none;
 }

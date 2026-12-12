@@ -229,7 +229,14 @@
   gap: var(--interspan-space-8) var(--interspan-space-24);
   list-style: none;
 }
-/* Everything in the foot is set at label size. */
+/* Everything in the foot is set at label size. A logo in the note stands on the baseline at capital height. */
+.interspan-footer svg {
+  display: inline-block;
+  height: 1cap;
+  width: auto;
+  overflow: visible;
+  vertical-align: baseline;
+}
 .interspan-footer-links .interspan-link {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
