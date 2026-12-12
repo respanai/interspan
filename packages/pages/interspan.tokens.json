@@ -559,6 +559,22 @@
       },
       "$description": "Opening line"
     },
+    "reading": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 15,
+          "unit": "px"
+        },
+        "lineHeight": 1.6,
+        "letterSpacing": {
+          "value": -0.009,
+          "unit": "em"
+        }
+      },
+      "$description": "Long reading: posts and documents"
+    },
     "body": {
       "$value": {
         "fontFamily": "{fontFamily.sans}",
@@ -726,6 +742,13 @@
         "unit": "px"
       },
       "$description": "Longest line of text"
+    },
+    "measure-reading": {
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$description": "Longest line of long reading"
     },
     "logo": {
       "$value": {

@@ -37,6 +37,7 @@
   --interspan-tracking-title: -0.016em;
   --interspan-tracking-heading: -0.012em;
   --interspan-tracking-lead: -0.01em;
+  --interspan-tracking-reading: -0.009em;
   --interspan-tracking-body: -0.006em;
   --interspan-tracking-label: -0.006em;
   --interspan-tracking-overline: 0.1em;
@@ -51,6 +52,7 @@
   --interspan-size-outline: 2px;
   --interspan-size-header: 64px;
   --interspan-size-measure: 440px;
+  --interspan-size-measure-reading: 600px;
   --interspan-size-logo: 15px;
   --interspan-size-logo-large: 20px;
   --interspan-size-mark: 12px;
@@ -78,6 +80,7 @@
   --interspan-font-title: 500 26px/34px var(--interspan-font-family-sans);
   --interspan-font-heading: 500 19px/25px var(--interspan-font-family-sans);
   --interspan-font-lead: 400 19px/27px var(--interspan-font-family-sans);
+  --interspan-font-reading: 400 15px/24px var(--interspan-font-family-sans);
   --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
   --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
   --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);
@@ -165,6 +168,7 @@
     --interspan-font-title: 500 23px/30px var(--interspan-font-family-sans);
     --interspan-font-heading: 500 18px/24px var(--interspan-font-family-sans);
     --interspan-font-lead: 400 18px/26px var(--interspan-font-family-sans);
+    --interspan-font-reading: 400 15px/24px var(--interspan-font-family-sans);
     --interspan-font-body: 400 14px/21px var(--interspan-font-family-sans);
     --interspan-font-label: 400 12px/18px var(--interspan-font-family-sans);
     --interspan-font-overline: 400 11px/16px var(--interspan-font-family-mono);

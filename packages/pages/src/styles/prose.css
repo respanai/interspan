@@ -1,10 +1,10 @@
-/* Prose: plain HTML on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
+/* Prose: plain HTML set for long reading, 15/24 on a 600 measure, on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
 @layer interspan.components {
 .interspan-prose {
   display: flow-root;
-  max-inline-size: var(--interspan-size-measure);
-  font: var(--interspan-font-body);
-  letter-spacing: var(--interspan-tracking-body);
+  max-inline-size: var(--interspan-size-measure-reading);
+  font: var(--interspan-font-reading);
+  letter-spacing: var(--interspan-tracking-reading);
   color: var(--interspan-color-ink);
 }
 .interspan-prose > * {
@@ -24,7 +24,7 @@
 }
 .interspan-prose h3 {
   margin-top: var(--interspan-space-40);
-  font: var(--interspan-font-body);
+  font: var(--interspan-font-reading);
   font-weight: var(--interspan-font-weight-strong);
 }
 .interspan-prose :is(h2, h3) {
