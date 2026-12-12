@@ -21,6 +21,9 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section name="Data attributes">
+        <Example name="link/data" />
+      </Section>
       <Section name="Router">
         <Example name="link/provider" />
       </Section>
@@ -41,6 +44,20 @@ export default function Page() {
               </Code>,
               "inline, standalone, subtle",
               "Required",
+            ],
+            [
+              <Code key="3" copy>
+                data-*
+              </Code>,
+              "Passed on as given, for analytics.",
+              "None",
+            ],
+            [
+              <Code key="4" copy>
+                aria-*
+              </Code>,
+              "label, describedby, controls, expanded, haspopup, current.",
+              "None",
             ],
           ]}
         />

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ControlSize } from "./tokens";
-import { flag } from "./flag";
+import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
 
 export type ButtonSize = ControlSize;
@@ -15,7 +15,7 @@ type Common = {
   fullWidth?: boolean;
   disabled?: boolean;
   children: ReactNode;
-};
+} & PassThroughProps;
 type AsLink = Common & { href: string; onClick?: never; type?: never };
 type AsButton = Common & { href?: never; onClick?: () => void; type?: "button" | "submit" };
 
@@ -35,6 +35,7 @@ export function Button(props: AsLink | AsButton) {
     </>
   );
   const shared = {
+    ...passThrough(props),
     className: "interspan-button",
     "data-size": props.size,
     "data-variant": props.variant,

@@ -6,15 +6,21 @@ export const metadata = { title: "Clauses" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/clauses/" name="Clauses" lead="The numbered clauses of a legal page. The numbers hang in the gutter, and each heading is an anchor.">
+    <Doc path="/pages/clauses/" name="Clauses" lead="The clauses of a legal page, numbered as written.">
       <Section name="Clauses">
         <Example name="clauses/basic" />
+      </Section>
+      <Section name="Numbered paragraphs">
+        <Example name="clauses/numbered" />
       </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="0" copy>items</Code>, "title, paragraphs", "Required"],
+            [<Code key="0" copy>items</Code>, "title, paragraphs, number, id", "Required"],
+            [<Code key="1" copy>items.number</Code>, "Shown as given: 1., 5.1. Without one, no number.", "None"],
+            [<Code key="2" copy>items.id</Code>, "The anchor.", "Slug of number and title"],
+            [<Code key="3" copy>numbered</Code>, "Numbers each paragraph under its clause: 5.1, 5.2.", "false"],
           ]}
         />
       </Section>

@@ -1,4 +1,5 @@
-import { useId } from "react";
+"use client";
+import { useId, useRef, useState } from "react";
 import { flag } from "./flag";
 
 export type SelectOption = { value: string; label: string };
@@ -6,7 +7,8 @@ export type SelectOption = { value: string; label: string };
 /**
  * A label, one choice from a list and a place for one error, on the same line as a Field.
  * Give `value` and `onChange` to own the choice, or `defaultValue` to let the select keep it.
- * With a `placeholder` nothing is chosen at first, and the placeholder shows faint.
+ * With a `placeholder` nothing is chosen at first, and the placeholder shows muted.
+ * A select matches :focus-visible on a click too, so it tells keyboard focus apart itself, like a Field.
  */
 export function Select(
   props: {
@@ -23,9 +25,16 @@ export function Select(
   ),
 ) {
   const id = useId();
+  const isPressing = useRef(false);
+  const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
   return (
-    <div className="interspan-field interspan-select" data-invalid={flag(!!props.error)}>
+    <div
+      className="interspan-field interspan-select"
+      data-invalid={flag(!!props.error)}
+      data-keyboard-focus={flag(isKeyboardFocus)}
+      onPointerDown={() => (isPressing.current = true)}
+    >
       <label htmlFor={id}>{props.label}</label>
       <span className="interspan-select-control">
         <select
@@ -37,6 +46,11 @@ export function Select(
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.value))}
           aria-invalid={props.error ? true : undefined}
           aria-describedby={props.error ? errorId : undefined}
+          onFocus={() => {
+            setIsKeyboardFocus(!isPressing.current);
+            isPressing.current = false;
+          }}
+          onBlur={() => setIsKeyboardFocus(false)}
         >
           {props.placeholder ? (
             <option value="" disabled>

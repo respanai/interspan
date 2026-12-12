@@ -1,25 +1,42 @@
 import type { FigureRatio } from "./figure";
+import { Image } from "./image";
+import { Anchor } from "./link";
 
 export type TileItem = {
   href: string;
   /** The picture. The title names the link, so the picture needs no words of its own. */
   src: string;
   title: string;
-  /** What follows the title: a client, a year. */
+  /** What goes with the title: a client, a year, a category. */
   meta?: string;
 };
 
-/** Pictures that open something, each over its title: work, projects, posts. Two to four to a row, one on a phone. */
-export function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: FigureRatio }) {
+/** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
+export type TileOrder = "title-meta" | "meta-title";
+
+// How wide a tile shows at each window width, so the browser picks the smallest file that is sharp.
+const SIZES = {
+  2: "(max-width: 639px) 100vw, 50vw",
+  3: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw",
+  4: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 25vw",
+};
+
+/**
+ * Pictures that open something, each over its title: work, projects, posts. Two to four to a row, one on a phone.
+ * Images render through ImageProvider when there is one. `priority` loads the first tiles at once: those in view when the page opens.
+ */
+export function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: FigureRatio; order?: TileOrder; priority?: number }) {
   return (
-    <ul className="interspan-tiles" data-columns={props.columns} data-ratio={props.ratio}>
-      {props.items.map((item) => (
+    <ul className="interspan-tiles" data-columns={props.columns} data-ratio={props.ratio} data-order={props.order ?? "title-meta"}>
+      {props.items.map((item, i) => (
         <li key={item.href}>
-          <a href={item.href}>
-            <img src={item.src} alt="" loading="lazy" decoding="async" />
+          <Anchor href={item.href}>
+            <span className="interspan-tiles-image">
+              <Image src={item.src} alt="" sizes={SIZES[props.columns]} priority={i < (props.priority ?? 0)} />
+            </span>
             <span className="interspan-tiles-title">{item.title}</span>
             {item.meta ? <span className="interspan-tiles-meta">{item.meta}</span> : null}
-          </a>
+          </Anchor>
         </li>
       ))}
     </ul>

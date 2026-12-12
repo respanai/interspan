@@ -6,8 +6,8 @@ export const metadata = { title: "CallToAction" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/call-to-action/" name="CallToAction" lead="The close of a page or a post: one line and one action, between two hairlines.">
-      <Section name="In Prose">
+    <Doc path="/pages/call-to-action/" name="CallToAction" lead="The close of a page or a post: one line and one action.">
+      <Section name="In prose">
         <Example name="calltoaction/basic" />
       </Section>
       <Section name="Props">

@@ -81,7 +81,7 @@
   letter-spacing: var(--interspan-tracking-lead);
 }
 .interspan-prose :not(pre) > code {
-  padding: 0.1em 0.3em;
+  padding: 0 var(--interspan-space-4);
   background: var(--interspan-color-wash);
   font: var(--interspan-font-code);
   line-height: 1;

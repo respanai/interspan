@@ -401,7 +401,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/figure.json"
+        "https://design.respan.ai/r/figure.json",
+        "https://design.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tiles.css.",
       "files": [
@@ -409,6 +410,11 @@
           "path": "packages/pages/src/tiles.tsx",
           "type": "registry:file",
           "target": "components/interspan/tiles.tsx"
+        },
+        {
+          "path": "packages/pages/src/image.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/image.tsx"
         },
         {
           "path": "packages/pages/src/styles/tiles.css",
@@ -839,6 +845,30 @@
           "path": "packages/pages/src/styles/breadcrumb.css",
           "type": "registry:file",
           "target": "components/interspan/styles/breadcrumb.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-link-row",
+      "type": "registry:component",
+      "title": "Interspan link-row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/link-row.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/link-row.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/link-row.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/link-row.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/link-row.css"
         }
       ]
     },

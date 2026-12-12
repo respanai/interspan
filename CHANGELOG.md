@@ -2,6 +2,27 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.21.0 (2026-12-12)
+
+- Breaking: Clauses take their numbers from the data. A clause shows `number` as given ("1.", "5.1"), hanging in the gutter, or none for a preamble. Paragraphs are numbered only with `numbered`. `id` overrides the anchor, the slug of number and title by default.
+- Button and Link pass on `data-*` props, for analytics, and `aria-label`, `aria-describedby`, `aria-controls`, `aria-expanded`, `aria-haspopup` and `aria-current`.
+- Brand takes `logoSize`: `large` is 20 high, for a wordmark such as one drawn 96 by 20. A logo can be an svg or an img. New size token `logo-large`.
+- The site footer puts the logo and note in column 1 and up to four groups on columns 2 to 4; on a phone the note stands over them. Footer links take `onClick` for a button that looks the same, such as Cookie settings. Social links take a muted `count`: 1.2K.
+- Actions in the phone menu are full-width rows a finger high, on the menu's edge like the links above them.
+- Tiles take `order` (`meta-title` puts the meta over the title) and `priority`, the number of tiles from the first that load at once. New ImageProvider renders every tile's image through your own, such as next/image with `fill`.
+- New: LinkRow, a row of links with the page you are on marked, for the categories of an index.
+- List: new `ruled` variant, a hairline between items, and `columns` 1 or 2.
+- Table takes `header={false}` for rows with no column names. A screen reader still reads them.
+- Every component stylesheet sits in `interspan.components`.
+- Docs site: Install says how to keep an unlayered reset from beating Interspan.
+- One focus mark: a 2px ring a step off the edge, from the keyboard only, on links, tabs, controls and rows. Select tells a click from the keyboard, like Field.
+- New color `edge`: the line under Field, Select and OneTimeCode, 3:1 on paper. Placeholders are `ink-muted`.
+- Figure: a loop has a Pause and Play control.
+- Prose inline code and Field's textarea padding are on the space scale.
+- Docs site: a skip link, one name per page in the header, nav, menu and search, and component names as you import them.
+- Docs site: Install uses Steps, the Docs demo Pager and CodeGroup. The components index lists each lead.
+- Docs site: the home showcase reads straight down on phones, with 44 tap areas under it.
+
 ## 0.20.0 (2026-12-12)
 
 - Font tokens resolve at every `.interspan` root, so a family set on `body` (next/font) is used. Inter stays the default, with a wider fallback stack.

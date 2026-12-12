@@ -37,6 +37,18 @@
       },
       "$description": "Rules and borders"
     },
+    "edge": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.65,
+          0.004,
+          90
+        ],
+        "hex": "#908f8c"
+      },
+      "$description": "The line a field or select stands on"
+    },
     "ink": {
       "$value": {
         "colorSpace": "oklch",
@@ -251,6 +263,17 @@
           90
         ],
         "hex": "#2a2927"
+      }
+    },
+    "edge": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5,
+          0.004,
+          90
+        ],
+        "hex": "#646361"
       }
     },
     "ink": {
@@ -710,6 +733,13 @@
         "unit": "px"
       },
       "$description": "Height of the logo in the header"
+    },
+    "logo-large": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Height of a wordmark logo in the header, with logoSize large"
     },
     "mark": {
       "$value": {

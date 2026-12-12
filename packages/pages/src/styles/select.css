@@ -1,23 +1,23 @@
 /* Select: a Field's line with a small chevron at its end. The browser's own list opens, so it works the same with a finger. */
+@layer interspan.components {
 .interspan-select select {
   display: block;
   width: 100%;
   height: var(--interspan-control-large-height);
   padding-inline: 0 var(--interspan-space-24);
   border: 0;
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-edge);
   border-radius: var(--interspan-radius);
   background: none;
   color: var(--interspan-color-ink);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   text-overflow: ellipsis;
-  outline: 0;
   cursor: pointer;
   transition: border-color var(--interspan-duration-fast);
 }
 .interspan-select select:has(option[value=""]:checked) {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-ink-muted);
 }
 .interspan-select select option {
   color: var(--interspan-color-ink);
@@ -40,11 +40,9 @@
   rotate: 45deg;
   pointer-events: none;
 }
-.interspan-select select:focus {
-  border-bottom-color: var(--interspan-color-ink);
-}
+/* Focus: the system's ring, from the keyboard only, around the label and the line together, like a Field. */
 .interspan-select select:focus-visible {
-  border-bottom-color: var(--interspan-color-focus);
+  outline: none;
 }
 .interspan-select[data-invalid] select {
   border-bottom-color: var(--interspan-color-error);
@@ -53,4 +51,5 @@
   .interspan-select select {
     font-size: var(--interspan-size-input-phone);
   }
+}
 }

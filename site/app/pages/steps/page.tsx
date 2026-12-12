@@ -6,7 +6,7 @@ export const metadata = { title: "Steps" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/steps/" name="Steps" lead="Steps to follow in order. The numbers hang in the gutter, and each heading is an anchor.">
+    <Doc path="/pages/steps/" name="Steps" lead="Steps to follow in order.">
       <Section name="Steps">
         <Example name="steps/basic" />
       </Section>

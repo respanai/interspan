@@ -1,4 +1,5 @@
 /* Steps: a heading per step on the text's left edge, its number in the gutter on the same baseline, then what to do. */
+@layer interspan.components {
 .interspan-steps {
   display: flex;
   flex-direction: column;
@@ -51,4 +52,5 @@
   .interspan-steps-number {
     inset-inline-start: 0;
   }
+}
 }
