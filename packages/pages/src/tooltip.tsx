@@ -37,6 +37,8 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     const a = anchor.current;
     const f = floating.current;
     if (!open || !a || !f) return;
+    // A popover sits in the top layer, so it shows above an open modal dialog as well as the page.
+    if (typeof f.showPopover === "function" && !f.matches(":popover-open")) f.showPopover();
     const place = () => {
       const gap = parseFloat(getComputedStyle(f).getPropertyValue("--interspan-space-8"));
       const r = (a.firstElementChild ?? a).getBoundingClientRect();
@@ -79,22 +81,35 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   };
   // A floating thing leaves the page's flow, so it takes the mode of where it was anchored.
   const mode = () => anchor.current?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
-  const portal = (node: ReactNode) => (open && typeof document !== "undefined" ? createPortal(node, document.body) : null);
-  return { anchorProps, floating, show, hide, mode, portal, instant: instant.current ? "" : undefined };
+  // Inside an open modal dialog everything outside it is inert, so the floating thing goes into the dialog.
+  const portal = (node: ReactNode) =>
+    open && typeof document !== "undefined"
+      ? createPortal(node, anchor.current?.closest<HTMLElement>("dialog[open]") ?? document.body)
+      : null;
+  return { anchorProps, floating, show, hide, mode, portal, isOpen: open, instant: instant.current ? "" : undefined };
 }
 
 /** A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also describe it to a screen reader. */
 export function Tooltip(props: { content: string; open?: boolean; children: ReactNode }) {
   const id = useId();
   const f = useFloating({ open: 400, close: 0 }, props.open, "top");
-  useEffect(() => f.anchorProps.ref.current?.firstElementChild?.setAttribute("aria-describedby", id), [id]);
+  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
+  // thing inside changes, and when the tooltip goes, so it never points at nothing.
+  useEffect(() => {
+    const target = f.anchorProps.ref.current?.firstElementChild;
+    if (!target || !f.isOpen) return;
+    target.setAttribute("aria-describedby", id);
+    return () => {
+      if (target.getAttribute("aria-describedby") === id) target.removeAttribute("aria-describedby");
+    };
+  });
   return (
     <>
       <span className="interspan-floating-anchor" {...f.anchorProps}>
         {props.children}
       </span>
       {f.portal(
-        <div ref={f.floating} id={id} role="tooltip" className="interspan interspan-tooltip" data-mode={f.mode()} data-instant={f.instant}>
+        <div ref={f.floating} id={id} role="tooltip" popover="manual" className="interspan interspan-tooltip" data-mode={f.mode()} data-instant={f.instant}>
           {props.content}
         </div>,
       )}
@@ -111,7 +126,7 @@ export function HoverCard(props: { content: ReactNode; children: ReactNode }) {
         {props.children}
       </span>
       {f.portal(
-        <div ref={f.floating} className="interspan interspan-hover-card" data-mode={f.mode()} data-instant={f.instant} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
+        <div ref={f.floating} popover="manual" className="interspan interspan-hover-card" data-mode={f.mode()} data-instant={f.instant} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
           {props.content}
         </div>,
       )}
