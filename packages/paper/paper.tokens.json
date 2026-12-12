@@ -592,13 +592,6 @@
       },
       "$description": "Height of the logo in the header"
     },
-    "lockup": {
-      "$value": {
-        "value": 20.6,
-        "unit": "px"
-      },
-      "$description": "Type size of the site name beside the logo"
-    },
     "mark": {
       "$value": {
         "value": 12,

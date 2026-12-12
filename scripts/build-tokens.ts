@@ -37,8 +37,13 @@ ${lines(Object.entries(t.opacity).map(([k, v]) => `--paper-opacity-${k}: ${v.val
   --paper-layout-columns: ${t.columns};
 ${lines(layout(t.layout.desktop))}
 }
-.paper[data-theme="dark"] {
+.paper[data-theme="dark"],
+:root[data-theme="dark"] .paper:not([data-theme]) {
 ${lines(Object.entries(t.colorDark).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
+  color-scheme: dark;
+}
+:root[data-theme="dark"] {
+  background: ${t.colorDark.paper.value};
   color-scheme: dark;
 }
 .paper[data-theme="light"] {

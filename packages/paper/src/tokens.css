@@ -54,7 +54,6 @@
   --paper-size-header: 64px;
   --paper-size-measure: 440px;
   --paper-size-logo: 15px;
-  --paper-size-lockup: 20.6px;
   --paper-size-mark: 12px;
   --paper-size-input-phone: 16px;
   --paper-radius: 0;
@@ -69,7 +68,8 @@
   --paper-layout-gutter: 24px;
   --paper-layout-section: 104px;
 }
-.paper[data-theme="dark"] {
+.paper[data-theme="dark"],
+:root[data-theme="dark"] .paper:not([data-theme]) {
   --paper-color-paper: oklch(0.14 0.002 90);
   --paper-color-wash: oklch(0.21 0.004 90);
   --paper-color-line: oklch(0.28 0.004 90);
@@ -83,6 +83,10 @@
   --paper-color-error: oklch(0.72 0.15 28);
   --paper-color-warning: oklch(0.72 0.15 55);
   --paper-color-success: oklch(0.72 0.15 147);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] {
+  background: oklch(0.14 0.002 90);
   color-scheme: dark;
 }
 .paper[data-theme="light"] {

@@ -15,10 +15,16 @@
       "content": "import type { ReactNode } from \"react\";\nimport type { ThemeName } from \"./tokens\";\n\n/** Everything inside takes the theme: a dark part on a light page, or the reverse. */\nexport function Theme(props: { name: ThemeName; children: ReactNode }) {\n  return (\n    <div className=\"paper paper-theme\" data-theme={props.name}>\n      {props.children}\n    </div>\n  );\n}\n"
     },
     {
+      "path": "packages/paper/src/theme-switch.tsx",
+      "type": "registry:file",
+      "target": "components/paper/theme-switch.tsx",
+      "content": "\"use client\";\nimport { useEffect, useState } from \"react\";\nimport type { ThemeName } from \"./tokens\";\n\nconst KEY = \"paper-theme\";\n\n/** Runs in <head>, before the first paint: the theme saved last time, else the one the system asks for. */\nexport const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem(\"${KEY}\")||(matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\")}catch(e){}`;\n\n/** Switches the whole site between light and dark and remembers the choice. It names the theme a click turns on. */\nexport function ThemeSwitch() {\n  const [theme, setTheme] = useState<ThemeName>();\n  useEffect(() => setTheme(document.documentElement.dataset.theme === \"dark\" ? \"dark\" : \"light\"), []);\n  const next: ThemeName = theme === \"dark\" ? \"light\" : \"dark\";\n  const choose = () => {\n    document.documentElement.dataset.theme = next;\n    localStorage.setItem(KEY, next);\n    setTheme(next);\n  };\n  return (\n    <button type=\"button\" className=\"paper-link paper-theme-switch\" data-variant=\"subtle\" data-ready={theme ? \"\" : undefined} onClick={choose}>\n      {next === \"dark\" ? \"Dark\" : \"Light\"}\n    </button>\n  );\n}\n"
+    },
+    {
       "path": "packages/paper/src/styles/theme.css",
       "type": "registry:file",
       "target": "components/paper/styles/theme.css",
-      "content": "/* Theme: a part of a page in the other theme. It pads itself, since its ground differs from the page around it. */\n.paper-theme {\n  padding: var(--paper-space-24) var(--paper-space-16);\n}\n"
+      "content": "/* Theme: a part of a page in the other theme. It pads itself, since its ground differs from the page around it. */\n/* ThemeSwitch: a subtle link that is a button. It stays hidden until it knows the theme, so it never shows the wrong word. */\n.paper-theme-switch {\n  padding: 0;\n  border: 0;\n  background: none;\n  cursor: pointer;\n  visibility: hidden;\n}\n.paper-theme-switch[data-ready] {\n  visibility: visible;\n}\n.paper-theme {\n  padding: var(--paper-space-24) var(--paper-space-16);\n}\n"
     }
   ]
 }
