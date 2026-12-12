@@ -56,8 +56,8 @@ export default function Page() {
       </Section>
       <Section name="Values">
         <Table
-          columns={[{ name: "Token", nowrap: true }, { name: "Light", tone: "soft" }, { name: "Dark", tone: "soft" }]}
-          rows={names.map((n) => [<Code key={n}>{`--paper-color-${n}`}</Code>, color[n].value, colorDark[n]])}
+          columns={[{ name: "Token", nowrap: true }, { name: "Light", tone: "soft", nowrap: true }, { name: "Dark", tone: "soft", nowrap: true }]}
+          rows={names.map((n) => [<Code key={n}>{n}</Code>, color[n].value, colorDark[n].value])}
         />
       </Section>
       <Source name="theme" />

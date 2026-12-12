@@ -1,18 +1,18 @@
 /* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
-  --paper-color-paper: #fcfcfb;
-  --paper-color-wash: #f3f2ef;
-  --paper-color-line: rgb(28 28 28 / 0.1);
-  --paper-color-ink: #1c1c1c;
-  --paper-color-ink-soft: #74726c;
-  --paper-color-ink-faint: #b6b3ab;
-  --paper-color-on-ink: #ffffff;
-  --paper-color-ink-hover: #404040;
-  --paper-color-wash-hover: #e2e1de;
-  --paper-color-focus: #4c6ee6;
-  --paper-color-error: #b3261e;
-  --paper-color-warning: #c4620a;
-  --paper-color-success: #22863a;
+  --paper-color-paper: oklch(0.991 0.002 90);
+  --paper-color-wash: oklch(0.961 0.004 90);
+  --paper-color-line: oklch(0.226 0.004 90 / 0.1);
+  --paper-color-ink: oklch(0.226 0.004 90);
+  --paper-color-ink-soft: oklch(0.53 0.004 90);
+  --paper-color-ink-faint: oklch(0.767 0.004 90);
+  --paper-color-on-ink: oklch(1 0 90);
+  --paper-color-ink-hover: oklch(0.346 0.004 90);
+  --paper-color-wash-hover: oklch(0.921 0.004 90);
+  --paper-color-focus: oklch(0.53 0.17 268);
+  --paper-color-error: oklch(0.53 0.17 28);
+  --paper-color-warning: oklch(0.53 0.13 55);
+  --paper-color-success: oklch(0.53 0.15 147);
 
   --paper-space-4: 4px;
   --paper-space-8: 8px;
@@ -66,35 +66,35 @@
   --paper-layout-section: 104px;
 }
 .paper[data-theme="dark"] {
-  --paper-color-paper: oklch(0.12 0 0);
-  --paper-color-wash: #1e1e23;
-  --paper-color-line: #2e2e33;
-  --paper-color-ink: oklch(0.98 0 0);
-  --paper-color-ink-soft: oklch(0.74 0 0);
-  --paper-color-ink-faint: oklch(0.45 0 0);
-  --paper-color-on-ink: oklch(0.12 0 0);
-  --paper-color-ink-hover: oklch(0.86 0 0);
-  --paper-color-wash-hover: #2a2a30;
-  --paper-color-focus: #7d97f0;
-  --paper-color-error: #f0685f;
-  --paper-color-warning: #e8853a;
-  --paper-color-success: #4fb86a;
+  --paper-color-paper: oklch(0.14 0.002 90);
+  --paper-color-wash: oklch(0.21 0.004 90);
+  --paper-color-line: oklch(0.98 0.004 90 / 0.12);
+  --paper-color-ink: oklch(0.98 0.002 90);
+  --paper-color-ink-soft: oklch(0.74 0.004 90);
+  --paper-color-ink-faint: oklch(0.45 0.004 90);
+  --paper-color-on-ink: oklch(0.14 0.002 90);
+  --paper-color-ink-hover: oklch(0.86 0.004 90);
+  --paper-color-wash-hover: oklch(0.25 0.004 90);
+  --paper-color-focus: oklch(0.72 0.13 268);
+  --paper-color-error: oklch(0.72 0.15 28);
+  --paper-color-warning: oklch(0.72 0.15 55);
+  --paper-color-success: oklch(0.72 0.15 147);
   color-scheme: dark;
 }
 .paper[data-theme="light"] {
-  --paper-color-paper: #fcfcfb;
-  --paper-color-wash: #f3f2ef;
-  --paper-color-line: rgb(28 28 28 / 0.1);
-  --paper-color-ink: #1c1c1c;
-  --paper-color-ink-soft: #74726c;
-  --paper-color-ink-faint: #b6b3ab;
-  --paper-color-on-ink: #ffffff;
-  --paper-color-ink-hover: #404040;
-  --paper-color-wash-hover: #e2e1de;
-  --paper-color-focus: #4c6ee6;
-  --paper-color-error: #b3261e;
-  --paper-color-warning: #c4620a;
-  --paper-color-success: #22863a;
+  --paper-color-paper: oklch(0.991 0.002 90);
+  --paper-color-wash: oklch(0.961 0.004 90);
+  --paper-color-line: oklch(0.226 0.004 90 / 0.1);
+  --paper-color-ink: oklch(0.226 0.004 90);
+  --paper-color-ink-soft: oklch(0.53 0.004 90);
+  --paper-color-ink-faint: oklch(0.767 0.004 90);
+  --paper-color-on-ink: oklch(1 0 90);
+  --paper-color-ink-hover: oklch(0.346 0.004 90);
+  --paper-color-wash-hover: oklch(0.921 0.004 90);
+  --paper-color-focus: oklch(0.53 0.17 268);
+  --paper-color-error: oklch(0.53 0.17 28);
+  --paper-color-warning: oklch(0.53 0.13 55);
+  --paper-color-success: oklch(0.53 0.15 147);
   color-scheme: light;
 }
 @media (max-width: 1099px) {

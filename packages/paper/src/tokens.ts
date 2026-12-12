@@ -5,38 +5,87 @@
 // Names say what a thing is for, never what it looks like, except the two the system is named after:
 // paper is the page and ink is what is written on it.
 
+// Colors are written in OKLCH: lightness, chroma, hue. Equal lightness looks equally light to the eye, which hex
+// and HSL cannot promise. So the grays share one hue and step in lightness only, and the four meaning colors share
+// one lightness, so none of them shouts over the others.
+type Color = { l: number; c: number; h: number; alpha?: number; use: string; value: string };
+const round = (n: number) => Math.round(n * 1000) / 1000;
+const oklch = (l: number, c: number, h: number, use = "", alpha?: number): Color => ({
+  l: round(l),
+  c,
+  h,
+  alpha,
+  use,
+  value: alpha === undefined ? `oklch(${round(l)} ${c} ${h})` : `oklch(${round(l)} ${c} ${h} / ${alpha})`,
+});
+
+const HUE = 90; // every gray, in both themes: a faint warmth
+const TINT = 0.004; // the chroma of every gray
+const MEANING = { error: 28, warning: 55, success: 147, focus: 268 }; // hues
+const HOVER = 0.04; // a fill under a pointer moves this far in lightness, toward the text
+
 export const color = {
-  paper: { value: "#fcfcfb", use: "Page" },
-  wash: { value: "#f3f2ef", use: "Quiet fill: secondary button, code" },
-  line: { value: "rgb(28 28 28 / 0.1)", use: "Rules and borders" },
-  ink: { value: "#1c1c1c", use: "Text, primary button" },
-  "ink-soft": { value: "#74726c", use: "Secondary text" },
-  "ink-faint": { value: "#b6b3ab", use: "Placeholders, markers, inline underlines" },
-  "on-ink": { value: "#ffffff", use: "Text on ink" },
-  "ink-hover": { value: "#404040", use: "Primary button under a pointer" },
-  "wash-hover": { value: "#e2e1de", use: "Secondary button under a pointer" },
-  focus: { value: "#4c6ee6", use: "Keyboard focus" },
-  error: { value: "#b3261e", use: "Failed" },
-  warning: { value: "#c4620a", use: "Warning" },
-  success: { value: "#22863a", use: "Good outcome" },
-} as const;
+  paper: oklch(0.991, 0.002, HUE, "Page"),
+  wash: oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
+  line: oklch(0.226, TINT, HUE, "Rules and borders", 0.1),
+  ink: oklch(0.226, TINT, HUE, "Text, primary button"),
+  "ink-soft": oklch(0.53, TINT, HUE, "Secondary text"),
+  "ink-faint": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
+  "on-ink": oklch(1, 0, HUE, "Text on ink"),
+  "ink-hover": oklch(0.226 + HOVER * 3, TINT, HUE, "Primary button under a pointer"),
+  "wash-hover": oklch(0.961 - HOVER, TINT, HUE, "Secondary button under a pointer"),
+  focus: oklch(0.53, 0.17, MEANING.focus, "Keyboard focus"),
+  error: oklch(0.53, 0.17, MEANING.error, "Failed"),
+  warning: oklch(0.53, 0.13, MEANING.warning, "Warning"),
+  success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
+};
 
 // The dark theme changes these and nothing else. Research and company pages are light; gateway and platform pages are dark.
-export const colorDark = {
-  paper: "oklch(0.12 0 0)",
-  wash: "#1e1e23",
-  line: "#2e2e33",
-  ink: "oklch(0.98 0 0)",
-  "ink-soft": "oklch(0.74 0 0)",
-  "ink-faint": "oklch(0.45 0 0)",
-  "on-ink": "oklch(0.12 0 0)",
-  "ink-hover": "oklch(0.86 0 0)",
-  "wash-hover": "#2a2a30",
-  focus: "#7d97f0",
-  error: "#f0685f",
-  warning: "#e8853a",
-  success: "#4fb86a",
-} as const satisfies Record<keyof typeof color, string>;
+export const colorDark: Record<keyof typeof color, Color> = {
+  paper: oklch(0.14, 0.002, HUE),
+  wash: oklch(0.21, TINT, HUE),
+  line: oklch(0.98, TINT, HUE, "", 0.12),
+  ink: oklch(0.98, 0.002, HUE),
+  "ink-soft": oklch(0.74, TINT, HUE),
+  "ink-faint": oklch(0.45, TINT, HUE),
+  "on-ink": oklch(0.14, 0.002, HUE),
+  "ink-hover": oklch(0.98 - HOVER * 3, TINT, HUE),
+  "wash-hover": oklch(0.21 + HOVER, TINT, HUE),
+  focus: oklch(0.72, 0.13, MEANING.focus),
+  error: oklch(0.72, 0.15, MEANING.error),
+  warning: oklch(0.72, 0.15, MEANING.warning),
+  success: oklch(0.72, 0.15, MEANING.success),
+};
+
+// Pairs of text and ground that must stay readable. The token build fails if one drops under 4.5 to 1.
+export const readable = [
+  ["ink", "paper"],
+  ["ink", "wash"],
+  ["ink-soft", "paper"],
+  ["ink-soft", "wash"],
+  ["on-ink", "ink"],
+  ["error", "paper"],
+  ["warning", "paper"],
+  ["success", "paper"],
+] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
+
+/** A color as linear sRGB, each channel 0 to 1. Outside that range the color cannot be shown on an sRGB screen. */
+export const toLinearRgb = ({ l, c, h }: { l: number; c: number; h: number }) => {
+  const a = c * Math.cos((h * Math.PI) / 180);
+  const b = c * Math.sin((h * Math.PI) / 180);
+  const cube = (x: number) => x ** 3;
+  const L = cube(l + 0.3963377774 * a + 0.2158037573 * b);
+  const M = cube(l - 0.1055613458 * a - 0.0638541728 * b);
+  const S = cube(l - 0.0894841775 * a - 1.291485548 * b);
+  return [4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S, -1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S, -0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S] as const;
+};
+
+/** The nearest sRGB hex, for tools that cannot read OKLCH. */
+export const toHex = (color: { l: number; c: number; h: number }) =>
+  "#" +
+  toLinearRgb(color)
+    .map((x) => Math.round(Math.min(1, Math.max(0, x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)) * 255).toString(16).padStart(2, "0"))
+    .join("");
 
 // Steps 0.5 1 2 3 5 8 13 21 of an 8px unit. A token is named by its size.
 export const space = [4, 8, 16, 24, 40, 64, 104, 168] as const;
