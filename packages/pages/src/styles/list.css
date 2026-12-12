@@ -1,4 +1,4 @@
-/* List: a marker in the gutter, the text on the measure. */
+/* List: a marker in the gutter, the text on the measure. Ruled: a hairline between items, no marker. */
 @layer interspan.components {
 .interspan-list {
   display: flex;
@@ -39,5 +39,58 @@
   text-box: trim-both cap alphabetic;
   color: var(--interspan-color-ink-soft);
   font-variant-numeric: tabular-nums;
+}
+/* Ruled: a hairline between items, one step from the words on each side. */
+.interspan-list[data-variant="ruled"] {
+  gap: 0;
+}
+.interspan-list[data-variant="ruled"] li {
+  padding-block: var(--interspan-space-16);
+  padding-inline-start: 0;
+}
+.interspan-list[data-variant="ruled"] li + li {
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-list[data-variant="ruled"] li:first-child {
+  padding-top: 0;
+}
+.interspan-list[data-variant="ruled"] li:last-child {
+  padding-bottom: 0;
+}
+/* Two columns read across, row by row, on the full width: each column keeps a line under the measure. */
+.interspan-list[data-columns="2"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--interspan-layout-gutter);
+  max-inline-size: none;
+}
+.interspan-list[data-columns="2"] li {
+  max-inline-size: var(--interspan-size-measure);
+}
+/* Ruled in two columns: the first row has no rule above it and the last row none below, so each row's rules line up. */
+.interspan-list[data-variant="ruled"][data-columns="2"] li {
+  max-inline-size: none;
+  padding-block: var(--interspan-space-16);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-list[data-variant="ruled"][data-columns="2"] li:nth-child(-n + 2) {
+  padding-top: 0;
+  border-top: 0;
+}
+.interspan-list[data-variant="ruled"][data-columns="2"] li:nth-last-child(-n + 2):nth-child(odd),
+.interspan-list[data-variant="ruled"][data-columns="2"] li:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 639px) {
+  .interspan-list[data-columns="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interspan-list[data-variant="ruled"][data-columns="2"] li:nth-child(2) {
+    padding-top: var(--interspan-space-16);
+    border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  }
+  .interspan-list[data-variant="ruled"][data-columns="2"] li:nth-last-child(-n + 2):nth-child(odd):not(:last-child) {
+    padding-bottom: var(--interspan-space-16);
+  }
 }
 }

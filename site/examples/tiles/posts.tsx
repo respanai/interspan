@@ -1,0 +1,16 @@
+import { Tiles } from "interspan/pages";
+
+export default function TilesPosts() {
+  return (
+    <Tiles
+      columns={2}
+      ratio="16:9"
+      order="meta-title"
+      priority={2}
+      items={[
+        { href: "#", src: "/sample-1.jpg", title: "Perception that keeps its place for hours", meta: "Research" },
+        { href: "#", src: "/sample-2.jpg", title: "How we serve a model at the edge", meta: "Engineering" },
+      ]}
+    />
+  );
+}

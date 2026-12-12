@@ -36,8 +36,10 @@ import link_data from "./link/data";
 import link_provider from "./link/provider";
 import link_variants from "./link/variants";
 import linkcard_basic from "./linkcard/basic";
+import linkrow_basic from "./linkrow/basic";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
+import list_ruled from "./list/ruled";
 import mode_dark from "./mode/dark";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
@@ -60,9 +62,12 @@ import select_error from "./select/error";
 import sidenote_basic from "./sidenote/basic";
 import steps_basic from "./steps/basic";
 import table_basic from "./table/basic";
+import table_no_header from "./table/no-header";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
 import tiles_basic from "./tiles/basic";
+import tiles_posts from "./tiles/posts";
+import tiles_provider from "./tiles/provider";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 
@@ -104,8 +109,10 @@ export const examples = {
   "link/provider": link_provider,
   "link/variants": link_variants,
   "linkcard/basic": linkcard_basic,
+  "linkrow/basic": linkrow_basic,
   "list/bullet": list_bullet,
   "list/number": list_number,
+  "list/ruled": list_ruled,
   "mode/dark": mode_dark,
   "motion/press": motion_press,
   "motion/row": motion_row,
@@ -128,9 +135,12 @@ export const examples = {
   "sidenote/basic": sidenote_basic,
   "steps/basic": steps_basic,
   "table/basic": table_basic,
+  "table/no-header": table_no_header,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
   "tiles/basic": tiles_basic,
+  "tiles/posts": tiles_posts,
+  "tiles/provider": tiles_provider,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
 };
