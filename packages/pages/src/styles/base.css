@@ -22,7 +22,7 @@
   text-size-adjust: 100%;
 }
 /* An open dialog holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
-:root:has(.interspan-dialog[open]) {
+:root:has(.interspan-dialog[open], .interspan-menu[data-open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
