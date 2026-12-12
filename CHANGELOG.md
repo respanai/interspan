@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.22.1 (2026-12-12)
+
+- A ruled List in two columns has the same rules as one column: a rule above the first row, a step of space under every row, and a rule under both items of the last row.
+
 ## 0.22.0 (2026-12-12)
 
 - Clauses take `size`: "lead" sets clause headings at lead size, for long documents.
