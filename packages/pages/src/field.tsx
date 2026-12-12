@@ -1,4 +1,5 @@
-import { useId, type Ref } from "react";
+"use client";
+import { useId, useRef, useState, type Ref } from "react";
 import { flag } from "./flag";
 
 type Common = {
@@ -19,9 +20,13 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; ref?: Ref<HT
 /**
  * A label, a line to write on and a place for one error.
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
+ * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
+ * not start with a press on the field draws the heavier rule.
  */
 export function Field(props: Common & (Line | Lines)) {
   const id = useId();
+  const isPressing = useRef(false);
+  const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
   const shared = {
     id,
@@ -33,9 +38,19 @@ export function Field(props: Common & (Line | Lines)) {
     onChange: props.onChange && ((e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value)),
     "aria-invalid": props.error ? true : undefined,
     "aria-describedby": props.error ? errorId : undefined,
+    onFocus: () => {
+      setIsKeyboardFocus(!isPressing.current);
+      isPressing.current = false;
+    },
+    onBlur: () => setIsKeyboardFocus(false),
   };
   return (
-    <div className="interspan-field" data-invalid={flag(!!props.error)}>
+    <div
+      className="interspan-field"
+      data-invalid={flag(!!props.error)}
+      data-keyboard-focus={flag(isKeyboardFocus)}
+      onPointerDown={() => (isPressing.current = true)}
+    >
       <label htmlFor={id}>{props.label}</label>
       {props.multiline ? (
         <textarea {...shared} ref={props.ref} rows={1} />
