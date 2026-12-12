@@ -8,7 +8,7 @@ import "@respan/paper/tokens.css";
 import "@respan/paper/paper.css";
 import { Button } from "@respan/paper";
 
-<Button size="small" kind="primary" href="/demo">Book a demo</Button>`;
+<Button size="small" variant="primary" href="/demo">Book a demo</Button>`;
 
 export default function Page() {
   return (
@@ -20,8 +20,8 @@ export default function Page() {
             ["One source", "Every size, space and color is a token. A page never writes its own value."],
             ["Components own their size", "A button comes in two heights. Nothing outside it can make a third."],
             ["Small type", "The largest size on a page is 2.6 times its body."],
-            ["Space before size", "Hierarchy comes from place, space and gray before it comes from size."],
-            ["Color means something", "Red failed. Orange warns. Green is good. Everything else is paper, ink and gray."],
+            ["Space before size", "Hierarchy comes from place, space and tone before it comes from size."],
+            ["Color means something", "Red failed. Orange warns. Green is good. Everything else is paper and ink."],
             ["Square and flat", "One line weight. No radius, shadow or gradient."],
           ]}
         />

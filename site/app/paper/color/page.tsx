@@ -4,11 +4,11 @@ import { Doc, Section, Swatch } from "@/components/doc";
 
 export const metadata = { title: "Color" };
 
-const SURFACE: ColorName[] = ["paper", "ink", "gray", "mute", "line", "wash", "ink-hover", "wash-hover", "on"];
-const MEANING: ColorName[] = ["bad", "warn", "good", "focus"];
+const SURFACE: ColorName[] = ["paper", "wash", "line", "ink", "ink-soft", "ink-faint", "on-ink", "ink-hover", "wash-hover"];
+const MEANING: ColorName[] = ["error", "warning", "success", "focus"];
 const rows = (names: ColorName[]) =>
-  names.map((n) => [<Swatch key={n} name={n} />, <Code key="c">{`--paper-${n}`}</Code>, color[n].value, color[n].use]);
-const columns = [{ name: "", fit: true }, { name: "Token", nowrap: true }, { name: "Value", tone: "gray" as const }, { name: "Use" }];
+  names.map((n) => [<Swatch key={n} name={n} />, <Code key="c">{`--paper-color-${n}`}</Code>, color[n].value, color[n].use]);
+const columns = [{ name: "", narrow: true }, { name: "Token", nowrap: true }, { name: "Value", tone: "soft" as const }, { name: "Use" }];
 
 export default function Page() {
   return (

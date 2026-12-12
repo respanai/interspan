@@ -19,7 +19,7 @@ const load = () => {
 const { chromium } = load();
 
 const out = new URL("../site/out", import.meta.url).pathname;
-const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   const file = join(out, path.endsWith("/") ? path + "index.html" : path);
@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/paper/", "/paper/color/", "/paper/type/", "/paper/space/", "/paper/button/", "/paper/link/", "/paper/table/", "/paper/code/"];
+const pages = ["/", "/paper/", ...["color", "type", "space", "layout", "accordion", "button", "callout", "code", "dialog", "field", "figure", "link", "list", "quote", "table", "tabs"].map((n) => `/paper/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -44,8 +44,8 @@ const b = await chromium.launch();
 for (const width of [1440, 1100, 768, 390, 320]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 } });
   const p = await ctx.newPage();
-  const mode = width >= t.breakpoint.desk ? "desk" : width >= t.breakpoint.phone ? "tablet" : "phone";
-  const typeKey = mode === "phone" ? "phone" : "desk";
+  const mode = width >= t.breakpoint.desktop ? "desktop" : width >= t.breakpoint.phone ? "tablet" : "phone";
+  const typeKey = mode === "phone" ? "phone" : "desktop";
   for (const path of pages) {
     await p.goto(base + path);
     await p.evaluate(() => document.fonts.ready);
@@ -53,43 +53,45 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     const m = await p.evaluate(() => {
       const r = (el) => el.getBoundingClientRect();
       const cs = (el, pseudo) => getComputedStyle(el, pseudo);
-      const main = document.querySelector(".paper-frame-main");
+      const main = document.querySelector(".paper-page-main");
       const h1 = document.querySelector("h1");
       const lead = h1.nextElementSibling;
       const h2 = document.querySelector("h2");
       const mark = document.querySelector(".paper-wordmark");
-      const name = document.querySelector(".paper-bar-home .paper-text");
+      const name = document.querySelector(".paper-header-home .paper-text");
       return {
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        mainLeft: r(main).left, mainRight: r(main).right, bar: r(document.querySelector(".paper-bar")).height,
+        mainLeft: r(main).left, mainRight: r(main).right, bar: r(document.querySelector(".paper-header")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
         leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
         h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.paper-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
         sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
         markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
-        buttons: [...document.querySelectorAll(".paper-button:not([data-fill])")].map((el) => ({
+        buttons: [...document.querySelectorAll(".paper-button:not([data-full-width])")].map((el) => ({
           size: el.dataset.size, h: r(el).height, pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
+        inputs: [...document.querySelectorAll(".paper-field input")].filter((el) => el.offsetParent).map((el) => r(el).height),
+        tabs: [...document.querySelectorAll(".paper-tab")].map((el) => r(el).height),
         rules: [...document.querySelectorAll(".paper-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
     });
     eq(`${at} sideways overflow`, m.overflow, 0);
     const L = t.layout[mode];
-    eq(`${at} bar height`, m.bar, t.size.bar.value);
-    if (mode === "desk") {
+    eq(`${at} bar height`, m.bar, t.size.header.value);
+    if (mode === "desktop") {
       const col = (width - 2 * L.margin - 3 * L.gutter) / 4;
       eq(`${at} document starts on column 2`, m.mainLeft, L.margin + col + L.gutter);
       eq(`${at} document ends on column 3`, m.mainRight, L.margin + 3 * col + 2 * L.gutter);
     } else {
       eq(`${at} margin`, m.mainLeft, L.margin);
     }
-    eq(`${at} head size`, m.h1.size, t.type.head[typeKey][0]);
-    eq(`${at} head weight`, m.h1.weight, t.type.head.weight, 0);
-    eq(`${at} lead size`, m.leadSize, t.type.lead[typeKey][0]);
+    eq(`${at} head size`, m.h1.size, t.font.display[typeKey][0]);
+    eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
+    eq(`${at} lead size`, m.leadSize, t.font.lead[typeKey][0]);
     eq(`${at} head to lead`, m.leadTop - m.h1.bottom, 24);
-    eq(`${at} section heading size`, m.h2Size, t.type.sub[typeKey][0]);
+    eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
     eq(`${at} section gap`, m.sectionGap, 64);
     eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
     eq(`${at} wordmark stands on the text baseline`, m.markBottom - m.nameBottom, 0);
@@ -97,14 +99,16 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     for (const [i, bn] of m.buttons.entries()) {
       const c = t.control[bn.size];
       eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.01);
-      eq(`${at} button ${i} padding`, bn.pad, c.pad, 0.01);
-      eq(`${at} button ${i} padding right`, bn.padR, c.pad, 0.01);
-      eq(`${at} button ${i} label size`, bn.font, t.type[c.type].desk[0], 0.01);
+      eq(`${at} button ${i} padding`, bn.pad, c.padding, 0.01);
+      eq(`${at} button ${i} padding right`, bn.padR, c.padding, 0.01);
+      eq(`${at} button ${i} label size`, bn.font, t.font[c.font].desktop[0], 0.01);
       eq(`${at} button ${i} weight`, bn.weight, 500, 0);
       eq(`${at} button ${i} corner`, bn.radius, 0, 0);
-      eq(`${at} button ${i} touch target`, bn.tap, t.size.tap.value, 0.01);
+      eq(`${at} button ${i} touch target`, bn.tap, t.size.target.value, 0.01);
     }
-    for (const w of m.rules) eq(`${at} rule weight`, w, t.size.rule.value, 0.01);
+    for (const h of m.inputs) eq(`${at} input height`, h, t.control.large.height, 0.01);
+    for (const h of m.tabs) eq(`${at} tab height`, h, t.size.target.value, 0.01);
+    for (const w of m.rules) eq(`${at} rule weight`, w, t.size.line.value, 0.01);
   }
   await ctx.close();
 }

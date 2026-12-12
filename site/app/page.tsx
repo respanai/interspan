@@ -8,10 +8,10 @@ export default function Page() {
     <Doc path="/" name="Respan Design" lead="Two systems, kept apart on purpose. One for pages, one for the product.">
       <Section name="Systems">
         <Table
-          columns={[{ name: "System" }, { name: "For" }, { name: "Status", tone: "gray", fit: true }]}
+          columns={[{ name: "System" }, { name: "For" }, { name: "Status", tone: "soft", narrow: true }]}
           rows={[
             [
-              <Link key="p" href="/paper/" kind="inline">
+              <Link key="p" href="/paper/" variant="inline">
                 Paper
               </Link>,
               "Pages: home, research, models, blog, company",

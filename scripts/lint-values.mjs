@@ -1,7 +1,7 @@
 // Fails when the system is bypassed:
 // 1. a raw px, color or duration in a stylesheet (every value is a token)
 // 2. a query width that is not a breakpoint token
-// 3. a token with no rule in paper.css (a new space, type size or control size must reach its component)
+// 3. a token with no rule in the styles (a new space, type size or control size must reach its component)
 // 4. a class name or style on a docs page (pages are built from components only)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -16,7 +16,8 @@ const walk = (dir) =>
   });
 
 const problems = [];
-const css = [join(root, "packages/paper/src/paper.css"), ...walk(join(root, "site/app")).filter((f) => f.endsWith(".css"))];
+const styles = walk(join(root, "packages/paper/src/styles")).filter((f) => f.endsWith(".css"));
+const css = [...styles, ...walk(join(root, "site/app")).filter((f) => f.endsWith(".css"))];
 for (const file of css) {
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {
     const code = line.replace(/\/\*.*?\*\//g, "");
@@ -33,13 +34,14 @@ for (const file of css) {
     }
   });
 }
-const paper = readFileSync(css[0], "utf8");
+const paper = styles.map((f) => readFileSync(f, "utf8")).join("\n");
 const needs = [
   ...t.space.map((n) => `[data-gap="${n}"]`),
-  ...Object.keys(t.type).filter((n) => n !== "code").map((n) => `.paper-text[data-size="${n}"]`),
+  ...Array.from({ length: t.columns }, (_, i) => `.paper-cell[data-span="${i + 1}"]`),
+  ...Object.keys(t.font).filter((n) => n !== "code").map((n) => `.paper-text[data-size="${n}"]`),
   ...Object.keys(t.control).map((n) => `.paper-button[data-size="${n}"]`),
 ];
-for (const rule of needs) if (!paper.includes(rule)) problems.push(`packages/paper/src/paper.css has no rule for ${rule}`);
+for (const rule of needs) if (!paper.includes(rule)) problems.push(`packages/paper/src/styles has no rule for ${rule}`);
 
 for (const file of walk(join(root, "site/app")).filter((f) => f.endsWith(".tsx") && !f.endsWith("layout.tsx"))) {
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {
