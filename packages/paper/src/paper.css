@@ -1,0 +1,126 @@
+/* Paper components. Every value is a token from tokens.css. scripts/lint-values.mjs fails the build on a raw one. */
+
+/* base */
+.paper{min-height:100vh;background:var(--paper-paper);color:var(--paper-ink);font:var(--paper-type-body);letter-spacing:var(--paper-tracking-body);-webkit-font-smoothing:antialiased;font-optical-sizing:auto;font-kerning:normal}
+.paper,.paper *,.paper *::before,.paper *::after{box-sizing:border-box;margin:0;padding:0}
+.paper :focus-visible{outline:var(--paper-outline) solid var(--paper-focus);outline-offset:var(--paper-space-4)}
+.paper ::selection{background:var(--paper-ink);color:var(--paper-on)}
+
+/* text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters */
+.paper-text{color:var(--paper-ink);text-box:trim-both cap alphabetic;text-wrap:pretty}
+.paper-text[data-size="head"]{font:var(--paper-type-head);letter-spacing:var(--paper-tracking-head)}
+.paper-text[data-size="title"]{font:var(--paper-type-title);letter-spacing:var(--paper-tracking-title)}
+.paper-text[data-size="sub"]{font:var(--paper-type-sub);letter-spacing:var(--paper-tracking-sub)}
+.paper-text[data-size="lead"]{font:var(--paper-type-lead);letter-spacing:var(--paper-tracking-lead)}
+.paper-text[data-size="body"]{font:var(--paper-type-body);letter-spacing:var(--paper-tracking-body)}
+.paper-text[data-size="label"]{font:var(--paper-type-label);letter-spacing:var(--paper-tracking-label)}
+.paper-text[data-size="mono"]{font:var(--paper-type-mono);letter-spacing:var(--paper-tracking-mono);text-transform:uppercase}
+.paper-text:is([data-size="lead"],[data-size="body"],[data-size="label"]){max-inline-size:var(--paper-measure)}
+.paper-text[data-tone="gray"]{color:var(--paper-gray)}
+.paper-text[data-tone="mute"]{color:var(--paper-mute)}
+
+/* stack and row: the only way space is put between things */
+.paper-stack{display:flex;flex-direction:column;min-width:0}
+.paper-stack > *{min-width:0}
+.paper-row{display:flex;flex-wrap:wrap;min-width:0}
+.paper-row[data-align="center"]{align-items:center}
+.paper-row[data-align="baseline"]{align-items:baseline}
+.paper-row[data-align="start"]{align-items:flex-start}
+.paper-row[data-spread]{justify-content:space-between}
+:is(.paper-stack,.paper-row)[data-gap="4"]{gap:var(--paper-space-4)}
+:is(.paper-stack,.paper-row)[data-gap="8"]{gap:var(--paper-space-8)}
+:is(.paper-stack,.paper-row)[data-gap="16"]{gap:var(--paper-space-16)}
+:is(.paper-stack,.paper-row)[data-gap="24"]{gap:var(--paper-space-24)}
+:is(.paper-stack,.paper-row)[data-gap="40"]{gap:var(--paper-space-40)}
+:is(.paper-stack,.paper-row)[data-gap="64"]{gap:var(--paper-space-64)}
+:is(.paper-stack,.paper-row)[data-gap="104"]{gap:var(--paper-space-104)}
+:is(.paper-stack,.paper-row)[data-gap="168"]{gap:var(--paper-space-168)}
+
+/* frame: a document page. Bar on top, contents in column 1, the document on columns 2 to 3 */
+.paper-frame{padding-inline:var(--paper-margin)}
+.paper-frame-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--paper-gutter);padding-block:var(--paper-space-64) var(--paper-section)}
+.paper-frame-main{grid-column:2/4;grid-row:1;min-width:0}
+.paper-frame-side{grid-column:1;grid-row:1;align-self:start;position:sticky;top:calc(var(--paper-bar) + var(--paper-space-64))}
+@media (max-width:1099px){
+  .paper-frame-main{grid-column:1/-1}
+  .paper-frame-side{grid-column:1/-1;grid-row:2;position:static;margin-top:var(--paper-section);scroll-margin-top:calc(var(--paper-bar) + var(--paper-space-24))}
+}
+
+/* bar */
+.paper-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--paper-space-24);height:var(--paper-bar);background:var(--paper-paper)}
+.paper-bar-home{position:relative;display:flex;align-items:flex-end;gap:var(--paper-space-16);color:var(--paper-ink);text-decoration:none}
+/* the wordmark is cut to the capital height and baseline of its letters, so it stands on the baseline of the text beside it */
+.paper-bar-home::after{content:"";position:absolute;inset-inline:0;inset-block:calc((var(--paper-wordmark) - var(--paper-tap))/2)}
+.paper-wordmark{display:block;height:var(--paper-wordmark);width:auto;overflow:visible}
+.paper-bar-menu{display:none}
+@media (max-width:1099px){.paper-bar-menu{display:block}}
+
+/* nav */
+.paper-nav{display:flex;flex-direction:column;gap:var(--paper-space-40)}
+.paper-nav ul{display:flex;flex-direction:column;gap:var(--paper-space-16);list-style:none}
+.paper-nav-name{margin-bottom:var(--paper-space-16)}
+.paper-nav a{position:relative;display:block;width:fit-content;color:var(--paper-gray);text-decoration:none;text-box:trim-both cap alphabetic;transition:color var(--paper-fast)}
+.paper-nav a::after{content:"";position:absolute;inset-inline:calc(var(--paper-space-8)*-1);inset-block:calc(var(--paper-space-8)*-1)}
+.paper-nav a[aria-current="page"]{color:var(--paper-ink)}
+@media (hover:hover){.paper-nav a:hover{color:var(--paper-ink)}}
+@media (max-width:1099px){
+  .paper-nav ul{gap:calc(var(--paper-tap) - 1cap)}
+  .paper-nav-name{margin-bottom:calc(var(--paper-tap) - 1cap)}
+  .paper-nav a::after{inset-block:calc((1cap - var(--paper-tap))/2)}
+}
+
+/* link */
+.paper-link{color:var(--paper-ink);text-decoration:underline var(--paper-mute) var(--paper-rule);text-underline-offset:.2em;transition:text-decoration-color var(--paper-fast),color var(--paper-fast)}
+.paper-link[data-kind="alone"]{position:relative;display:block;width:fit-content;font:var(--paper-type-body);font-weight:var(--paper-strong);letter-spacing:var(--paper-tracking-body);text-decoration-color:transparent;text-underline-offset:.3em;text-box:trim-both cap alphabetic;white-space:nowrap}
+.paper-link[data-kind="alone"]::after{content:"";position:absolute;inset-inline:calc(var(--paper-space-8)*-1);inset-block:calc((1cap - var(--paper-tap))/2)}
+.paper-link[data-kind="quiet"]{position:relative;display:block;width:fit-content;font:var(--paper-type-body);letter-spacing:var(--paper-tracking-body);color:var(--paper-gray);text-decoration:none;text-box:trim-both cap alphabetic;white-space:nowrap}
+.paper-link[data-kind="quiet"]::after{content:"";position:absolute;inset-inline:calc(var(--paper-space-8)*-1);inset-block:calc((1cap - var(--paper-tap))/2)}
+@media (hover:hover){
+  .paper-link:hover{text-decoration-color:currentColor}
+  .paper-link[data-kind="quiet"]:hover{color:var(--paper-ink)}
+}
+@media (hover:none){.paper-link:active{opacity:var(--paper-pressed)}}
+
+/* button: two sizes, three kinds. The size is the button's own; nothing outside may change it */
+.paper-button{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;border:0;border-radius:var(--paper-radius);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background-color var(--paper-fast)}
+.paper-button[data-size="small"]{height:var(--paper-control-small);padding-inline:var(--paper-control-small-pad);font:var(--paper-type-label);letter-spacing:var(--paper-tracking-label)}
+.paper-button[data-size="large"]{height:var(--paper-control-large);padding-inline:var(--paper-control-large-pad);font:var(--paper-type-body);letter-spacing:var(--paper-tracking-body)}
+.paper-button[data-size]{font-weight:var(--paper-strong)}
+/* a small button still gives a finger the full target, without taking the room */
+.paper-button[data-size="small"]::after{content:"";position:absolute;inset-inline:0;inset-block:calc((var(--paper-control-small) - var(--paper-tap))/2)}
+.paper-button-label{text-box:trim-both cap alphabetic}
+.paper-button:is([data-kind="primary"],[data-kind="key"]){background-color:var(--paper-ink);color:var(--paper-on)}
+.paper-button[data-kind="soft"]{background-color:var(--paper-wash);color:var(--paper-ink)}
+.paper-button[data-fill]{display:flex;width:100%}
+.paper-button:is(:disabled,[aria-disabled="true"]){cursor:default}
+.paper-button:is([data-kind="primary"],[data-kind="key"]):is(:disabled,[aria-disabled="true"]){background-color:var(--paper-gray)}
+.paper-button[data-kind="soft"]:is(:disabled,[aria-disabled="true"]){color:var(--paper-mute)}
+/* the key carries the Respan mark: its brackets open around the words. The button widens and never moves up or down */
+.paper-button-mark{max-width:0;overflow:hidden;text-box:trim-both cap alphabetic;transition:max-width var(--paper-move),margin var(--paper-move)}
+@media (hover:hover){
+  .paper-button[data-kind="primary"]:not(:disabled,[aria-disabled="true"]):hover{background-color:var(--paper-ink-hover)}
+  .paper-button[data-kind="soft"]:not(:disabled,[aria-disabled="true"]):hover{background-color:var(--paper-wash-hover)}
+  .paper-button[data-kind="key"]:hover:not(:active) .paper-button-mark{max-width:1em}
+  .paper-button[data-kind="key"]:hover:not(:active) .paper-button-mark:first-child{margin-inline-end:var(--paper-space-4)}
+  .paper-button[data-kind="key"]:hover:not(:active) .paper-button-mark:last-child{margin-inline-start:var(--paper-space-4)}
+}
+@media (hover:none){.paper-button:active{opacity:var(--paper-pressed)}}
+
+/* table: rows on hairlines, numbers to the right */
+.paper-table-wrap{overflow-x:auto}
+.paper-table{width:100%;border-collapse:collapse;border-spacing:0;font:var(--paper-type-label);letter-spacing:var(--paper-tracking-label);font-variant-numeric:tabular-nums}
+.paper-table :is(th,td){padding-block:var(--paper-space-16);padding-inline:var(--paper-space-24) 0;text-align:start;vertical-align:baseline;font-weight:var(--paper-regular);color:var(--paper-ink)}
+.paper-table :is(th,td):first-child{padding-inline-start:0}
+@media (min-width:640px){.paper-table :is(th,td):first-child{width:var(--paper-space-168)}}
+.paper-table :is(th,td)[data-fit]{width:0;white-space:nowrap}
+.paper-table thead th{padding-top:0;color:var(--paper-gray);vertical-align:bottom}
+.paper-table tbody :is(th,td){border-top:var(--paper-rule) solid var(--paper-line)}
+.paper-table tbody tr:last-child :is(th,td){border-bottom:var(--paper-rule) solid var(--paper-line)}
+.paper-table [data-align="end"]{text-align:end;white-space:nowrap}
+.paper-table [data-tone="gray"]{color:var(--paper-gray)}
+.paper-table [data-nowrap]{white-space:nowrap}
+
+/* code */
+.paper-code{padding:.1em .3em;background:var(--paper-wash);font:var(--paper-type-code);letter-spacing:var(--paper-tracking-code)}
+.paper-codeblock{overflow-x:auto;padding:var(--paper-space-24);background:var(--paper-wash);font:var(--paper-type-code);letter-spacing:var(--paper-tracking-code);white-space:pre;tab-size:2}
+.paper-codeblock code{font:inherit}

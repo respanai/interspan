@@ -1,0 +1,12 @@
+type Use<T> = Record<string, { value: T; use: string }>;
+export const color: Use<string>;
+export const space: number[];
+export const type: Record<string, { weight: number; desk: [number, number]; phone: [number, number]; tracking: number; use: string; mono?: boolean }>;
+export const weight: { regular: number; strong: number };
+export const font: { sans: string; mono: string };
+export const control: Record<"small" | "large", { height: number; pad: number; type: string }>;
+export const size: Use<number>;
+export const motion: Use<number>;
+export const opacity: Use<number>;
+export const breakpoint: { phone: number; desk: number };
+export const layout: Record<"desk" | "tablet" | "phone", { margin: number; gutter: number; section: number; columns: number }>;

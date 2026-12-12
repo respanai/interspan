@@ -1,0 +1,11 @@
+{
+  "name": "respan-design",
+  "private": true,
+  "workspaces": ["packages/*", "site"],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "lint:values": "node scripts/lint-values.mjs",
+    "dev": "npm run tokens && npm run dev -w site",
+    "build": "npm run tokens && npm run lint:values && npm run build -w site"
+  }
+}

@@ -1,0 +1,90 @@
+/* Generated from tokens.mjs by scripts/build-tokens.mjs. Do not edit. */
+:root {
+  --paper-paper: #fcfcfb;
+  --paper-ink: #1c1c1c;
+  --paper-gray: #74726c;
+  --paper-mute: #b6b3ab;
+  --paper-line: rgba(28,28,28,.1);
+  --paper-wash: #f3f2ef;
+  --paper-ink-hover: #404040;
+  --paper-wash-hover: #e2e1de;
+  --paper-on: #ffffff;
+  --paper-focus: #4c6ee6;
+  --paper-bad: #b3261e;
+  --paper-warn: #c4620a;
+  --paper-good: #22863a;
+
+  --paper-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --paper-regular: 400;
+  --paper-strong: 500;
+
+  --paper-space-4: 4px;
+  --paper-space-8: 8px;
+  --paper-space-16: 16px;
+  --paper-space-24: 24px;
+  --paper-space-40: 40px;
+  --paper-space-64: 64px;
+  --paper-space-104: 104px;
+  --paper-space-168: 168px;
+
+  --paper-type-head: 500 36px/42px var(--paper-sans);
+  --paper-type-title: 500 26px/34px var(--paper-sans);
+  --paper-type-sub: 500 19px/25px var(--paper-sans);
+  --paper-type-lead: 400 19px/27px var(--paper-sans);
+  --paper-type-body: 400 14px/21px var(--paper-sans);
+  --paper-type-label: 400 12px/18px var(--paper-sans);
+  --paper-type-mono: 400 11px/16px var(--paper-mono);
+  --paper-type-code: 400 12px/20px var(--paper-mono);
+  --paper-tracking-head: -0.022em;
+  --paper-tracking-title: -0.016em;
+  --paper-tracking-sub: -0.012em;
+  --paper-tracking-lead: -0.01em;
+  --paper-tracking-body: -0.006em;
+  --paper-tracking-label: -0.006em;
+  --paper-tracking-mono: 0.1em;
+  --paper-tracking-code: 0em;
+
+  --paper-control-small: 32px;
+  --paper-control-small-pad: 12px;
+  --paper-control-large: 44px;
+  --paper-control-large-pad: 24px;
+  --paper-tap: 44px;
+  --paper-rule: 1px;
+  --paper-radius: 0;
+  --paper-outline: 2px;
+  --paper-wordmark: 15px;
+  --paper-bar: 64px;
+  --paper-measure: 440px;
+  --paper-marker: 4px;
+
+  --paper-pressed: 0.64;
+  --paper-fast: 150ms;
+  --paper-move: 200ms;
+
+  --paper-margin: 64px;
+  --paper-gutter: 24px;
+  --paper-section: 104px;
+}
+@media (max-width: 1099px) {
+  :root {
+    --paper-margin: 40px;
+    --paper-gutter: 24px;
+    --paper-section: 104px;
+  }
+}
+@media (max-width: 639px) {
+  :root {
+    --paper-type-head: 500 30px/35px var(--paper-sans);
+    --paper-type-title: 500 23px/30px var(--paper-sans);
+    --paper-type-sub: 500 18px/24px var(--paper-sans);
+    --paper-type-lead: 400 18px/26px var(--paper-sans);
+    --paper-type-body: 400 14px/21px var(--paper-sans);
+    --paper-type-label: 400 12px/18px var(--paper-sans);
+    --paper-type-mono: 400 11px/16px var(--paper-mono);
+    --paper-type-code: 400 12px/20px var(--paper-mono);
+    --paper-margin: 16px;
+    --paper-gutter: 16px;
+    --paper-section: 64px;
+  }
+}

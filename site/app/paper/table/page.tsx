@@ -1,0 +1,48 @@
+import { Code, Table, Text } from "@respan/paper";
+import { Doc, Example, Section } from "@/components/doc";
+
+export const metadata = { title: "Table" };
+
+export default function Page() {
+  return (
+    <Doc path="/paper/table/" name="Table" lead="Rows on hairlines. Words start on the left, numbers end on the right.">
+      <Section name="Table">
+        <Example
+          stack
+          code={`<Table
+  columns={[
+    { name: "Size" },
+    { name: "Height", align: "end" },
+    { name: "Side padding", align: "end" },
+  ]}
+  rows={[
+    ["Small", "32px", "12px"],
+    ["Large", "44px", "24px"],
+  ]}
+/>`}
+        >
+          <Table
+            columns={[{ name: "Size" }, { name: "Height", align: "end" }, { name: "Side padding", align: "end" }]}
+            rows={[
+              ["Small", "32px", "12px"],
+              ["Large", "44px", "24px"],
+            ]}
+          />
+        </Example>
+        <Text size="body">
+          The only lines are the ones between rows. Column names are gray. Digits are the same width, so numbers line up.
+          A table wider than a phone scrolls sideways inside itself.
+        </Text>
+      </Section>
+      <Section name="Props">
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray" }]}
+          rows={[
+            [<Code key="1">columns</Code>, "A name for each column. align end for numbers, tone gray for a quiet column, nowrap to keep it on one line.", "Required"],
+            [<Code key="2">rows</Code>, "One cell per column, in order.", "Required"],
+          ]}
+        />
+      </Section>
+    </Doc>
+  );
+}
