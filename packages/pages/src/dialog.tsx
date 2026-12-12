@@ -16,6 +16,9 @@ export function Dialog(props: {
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
+  // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
+  const isPressOnVeil = useRef(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -32,17 +35,22 @@ export function Dialog(props: {
       className="interspan-dialog"
       aria-labelledby={id}
       onClose={props.onClose}
-      // A press on the veil lands on the dialog itself; a press on the card lands inside it.
-      // Both close the element, and its close event tells the page once.
-      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      onPointerDown={(e) => (isPressOnVeil.current = e.target === e.currentTarget)}
+      // The veil, the cross and Escape all close the element, and its close event tells the page once.
+      onClick={(e) => {
+        if (isPressOnVeil.current && e.target === e.currentTarget) e.currentTarget.close();
+        isPressOnVeil.current = false;
+      }}
     >
-      <div className="interspan-dialog-head">
-        <Text as="h2" size="heading" id={id}>
-          {props.title}
-        </Text>
-        <button className="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} onClick={() => ref.current?.close()} />
+      <div className="interspan-dialog-body">
+        <div className="interspan-dialog-head">
+          <Text as="h2" size="heading" id={id}>
+            {props.title}
+          </Text>
+          <button className="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} onClick={() => ref.current?.close()} />
+        </div>
+        {props.children}
       </div>
-      {props.children}
     </dialog>
   );
 }
