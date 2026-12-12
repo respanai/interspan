@@ -170,14 +170,6 @@ body {
 .showcase .interspan-tab-panel {
   padding-top: 0;
 }
-.showcase .interspan-theme {
-  padding: 0;
-}
-.showcase-switch {
-  position: absolute;
-  top: calc((var(--interspan-size-target) - var(--interspan-control-small-height)) / 2);
-  right: 0;
-}
 .stage {
   min-height: calc(var(--interspan-space-104) * 5);
   padding: var(--interspan-space-64) var(--interspan-space-40);
@@ -210,9 +202,6 @@ body {
   }
   .stage {
     padding: var(--interspan-space-40) var(--interspan-space-16);
-  }
-  .showcase-switch {
-    display: none;
   }
 }
 /* Craft: numbered rules. The number in the first column, the rule and where it is kept beside it, then yes and no. */

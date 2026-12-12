@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-accordion",
   "type": "registry:component",
-  "title": "Paper accordion",
+  "title": "Interspan accordion",
   "dependencies": [],
   "registryDependencies": [
     "https://design.respan.ai/r/base.json"

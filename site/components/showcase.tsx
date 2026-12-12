@@ -22,19 +22,12 @@ import {
   Table,
   Tabs,
   Text,
-  Theme,
-  type ThemeName,
 } from "interspan/pages";
 import { examples, type ExampleName } from "@/examples";
 
-/** Five finished pages set in the system, one at a time on a stage. The switch turns the stage alone light or dark. */
+/** Five finished pages set in the system, one at a time on a stage. The stage follows the page's light or dark. */
 export function Showcase() {
-  const [theme, setTheme] = useState<ThemeName>("light");
-  const stage = (content: ReactNode) => (
-    <Theme name={theme}>
-      <div className="stage">{content}</div>
-    </Theme>
-  );
+  const stage = (content: ReactNode) => <div className="stage">{content}</div>;
   return (
     <div className="showcase">
       <Tabs
@@ -48,11 +41,6 @@ export function Showcase() {
           { name: "Docs", content: stage(<Docs />) },
         ]}
       />
-      <div className="showcase-switch">
-        <Button size="small" variant="secondary" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
-          {theme === "light" ? "Dark" : "Light"}
-        </Button>
-      </div>
     </div>
   );
 }

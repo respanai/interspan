@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-base",
   "type": "registry:component",
-  "title": "Paper base",
+  "title": "Interspan base",
   "dependencies": [
     "@fontsource-variable/inter"
   ],

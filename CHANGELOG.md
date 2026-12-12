@@ -1,0 +1,86 @@
+# Changelog
+
+Interspan follows semantic versioning. Until 1.0, a minor version can break: read its notes before you update.
+
+## 0.15.0 (2026-12-12)
+
+- Breaking: Footer takes a note and links, on one line. Its brand and groups are gone.
+- Page takes a footer.
+- The docs site stands on its own: Interspan in the header, Respan in the footer note.
+- Overview rewritten, with a Fine print section.
+- The home stage follows the page's light or dark.
+- Changelog page, and the version in the footer.
+- Pinned installs: every release is also served at r/<version>/.
+
+## 0.14.0 (2026-12-12)
+
+- Command: a ⌘K menu that opens pages, copies values and runs actions.
+- Page takes a search slot in its header.
+- copyText, useTheme and chooseTheme are exported.
+
+## 0.13.1 (2026-12-12)
+
+- Dialog focuses its first field when it opens. Its backdrop uses the new shade token.
+- Inline copy chips and swatches have a 24 px hit area.
+- External links open in a new tab.
+
+## 0.13.0 (2026-12-12)
+
+- Breaking: Tabs needs a variant, line or switch.
+- Numbered lists set their numbers on the text's baseline.
+
+## 0.12.0 (2026-12-12)
+
+- Breaking: the package is interspan, imported from interspan/pages. Classes and variables use the interspan prefix.
+- Motion tokens, a keyboard focus ring and fixed browser defaults.
+- Craft: the rules the system is built on, installable as a skill.
+
+## 0.11.0 (2026-12-12)
+
+- The mono font is a choice: Respan Mono or Roboto Mono, saved per visitor.
+
+## 0.10.0 (2026-12-12)
+
+- Respan Mono is the system's mono, with downloadable fonts.
+
+## 0.9.0 (2026-12-12)
+
+- ThemeSwitch: light, dark or system, set before the page paints.
+- CodeBlock scrolls its code beside an always visible Copy.
+
+## 0.8.0 (2026-12-12)
+
+- Breaking: Header, Footer and Page take a brand. No logo ships in the package.
+
+## 0.7.0 (2026-12-12)
+
+- Tooltip and HoverCard.
+
+## 0.6.0 (2026-12-12)
+
+- Inline code copies on click. Every token, value and swatch is copyable.
+
+## 0.5.1 (2026-12-12)
+
+- Warning is lighter so it reads orange.
+
+## 0.5.0 (2026-12-12)
+
+- Colors are written in OKLCH. The token build fails on a color outside sRGB or text under 4.5 to 1.
+
+## 0.4.0 (2026-12-12)
+
+- Dark theme, Theme, Prose, Rows and Contents.
+
+## 0.3.0 (2026-12-12)
+
+- One file and one stylesheet per component, installable with the shadcn CLI.
+
+## 0.2.0 (2026-12-12)
+
+- Breaking: tokens and props renamed by category.
+- Grid, Cell, Section, Separator, List, Quote, Callout, Figure, Kbd, Field, Tabs, Accordion, Dialog and Footer.
+
+## 0.1.0 (2026-12-12)
+
+- Tokens, Text, Stack, Row, Button, Link, Table, Code and the docs site built from them.
