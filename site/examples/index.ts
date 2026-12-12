@@ -21,6 +21,7 @@ import codegroup_synced from "./codegroup/synced";
 import command_basic from "./command/basic";
 import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
+import contents_rail from "./contents/rail";
 import dialog_basic from "./dialog/basic";
 import field_basic from "./field/basic";
 import field_error from "./field/error";
@@ -94,6 +95,7 @@ export const examples = {
   "command/basic": command_basic,
   "contents/basic": contents_basic,
   "contents/columns": contents_columns,
+  "contents/rail": contents_rail,
   "dialog/basic": dialog_basic,
   "field/basic": field_basic,
   "field/error": field_error,
