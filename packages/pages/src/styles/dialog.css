@@ -3,7 +3,7 @@
   margin: auto;
   width: calc(100% - var(--interspan-layout-margin) * 2);
   max-width: var(--interspan-size-measure);
-  padding: var(--interspan-space-24);
+  padding: 0;
   border: 0;
   border-radius: var(--interspan-radius);
   background: var(--interspan-color-paper);
@@ -46,6 +46,10 @@
   .interspan-dialog[open]::backdrop {
     opacity: 0;
   }
+}
+/* The padding lives inside, so a press on it is a press on the card, never on the veil. */
+.interspan-dialog-body {
+  padding: var(--interspan-space-24);
 }
 .interspan-dialog-head {
   display: flex;

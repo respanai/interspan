@@ -18,9 +18,25 @@
     color: var(--interspan-color-ink);
   }
 }
-@media (max-width: 639px) {
+/* The keys wait until the platform is known (⌘ or Ctrl), and are left out where there is no keyboard to press them. */
+.interspan-command-trigger-keys:not([data-ready]) {
+  visibility: hidden;
+}
+@media (max-width: 639px), (pointer: coarse) {
   .interspan-command-trigger-keys {
     display: none;
+  }
+}
+/* On a touch screen the trigger is a full target: the line stays small, the area a finger presses does not. */
+@media (pointer: coarse) {
+  .interspan-command-trigger {
+    position: relative;
+  }
+  .interspan-command-trigger::after {
+    content: "";
+    position: absolute;
+    inset-block: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
+    inset-inline: 0;
   }
 }
 
@@ -119,7 +135,15 @@
   padding-inline: var(--interspan-space-16);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
+}
+/* A finger needs a full target per line. */
+@media (pointer: coarse) {
+  .interspan-command-item {
+    height: var(--interspan-size-target);
+  }
 }
 .interspan-command-item[aria-selected="true"] {
   background: var(--interspan-color-wash);
@@ -156,6 +180,15 @@
 }
 .interspan-command-item[aria-selected="true"] .interspan-command-does {
   visibility: visible;
+}
+/* What Enter does means nothing without a keyboard; only "Copied" still shows, as the answer to a tap. */
+@media (pointer: coarse) {
+  .interspan-command-does:not([data-copied]) {
+    display: none;
+  }
+  .interspan-command-does[data-copied] {
+    visibility: visible;
+  }
 }
 .interspan-command-empty {
   padding: var(--interspan-space-16);

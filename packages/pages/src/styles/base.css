@@ -21,8 +21,8 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-/* An open dialog holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
-:root:has(.interspan-dialog[open]) {
+/* An open dialog or search holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
+:root:has(:is(.interspan-dialog, .interspan-command)[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
