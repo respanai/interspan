@@ -124,8 +124,9 @@ export const mono = {
 } as const;
 export type MonoName = keyof typeof mono;
 
+// Set --interspan-font-family-sans on body, or on any element around .interspan, to use your own sans.
 export const fontFamily = {
-  sans: '"Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
+  sans: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   mono: mono.respan.family,
 } as const;
 

@@ -24,7 +24,6 @@ ${lines(t.space.map((n) => `--interspan-space-${n}: ${px(n)};`))}
 
 ${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
 ${lines(Object.entries(t.fontWeight).map(([k, v]) => `--interspan-font-weight-${k}: ${v};`))}
-${lines(fonts("desktop"))}
 ${lines(Object.entries(t.font).map(([name, f]) => `--interspan-tracking-${name}: ${f.tracking === 0 ? "0" : `${f.tracking}em`};`))}
 
 ${lines(Object.entries(t.control).flatMap(([k, c]) => [`--interspan-control-${k}-height: ${px(c.height)};`, `--interspan-control-${k}-padding: ${px(c.padding)};`]))}
@@ -38,6 +37,11 @@ ${lines(Object.entries(t.opacity).map(([k, v]) => `--interspan-opacity-${k}: ${v
 
   --interspan-layout-columns: ${t.columns};
 ${lines(layout(t.layout.desktop))}
+}
+/* The font tokens resolve again at every .interspan root, so a family set on body or any element around it is used. */
+:root,
+.interspan {
+${lines(fonts("desktop"))}
 }
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
@@ -73,8 +77,11 @@ ${lines(layout(t.layout.tablet), "    ")}
 }
 @media (max-width: ${t.breakpoint.phone - 1}px) {
   :root {
-${lines(fonts("phone"), "    ")}
 ${lines(layout(t.layout.phone), "    ")}
+  }
+  :root,
+  .interspan {
+${lines(fonts("phone"), "    ")}
   }
 }
 `;
