@@ -42,6 +42,7 @@ export const registry = {
   figures: { files: ["figures.tsx", "styles/figures.css"] },
   sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
   contents: { files: ["contents.tsx", "styles/contents.css"] },
+  steps: { files: ["steps.tsx", "styles/steps.css"] },
   page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "mode"] },
 } as const satisfies Record<string, RegistryItem>;
 

@@ -28,3 +28,4 @@ export type { ColorName, ControlSize, FontName, MonoName, Space, ModeName } from
 export { useCopy } from "./copy-button";
 export { ModeSwitch, MonoSwitch, chooseMono, chooseMode, useMono, useMode, modeScript } from "./mode-switch";
 export { Command, type CommandItem } from "./command";
+export { Steps, type StepItem } from "./steps";

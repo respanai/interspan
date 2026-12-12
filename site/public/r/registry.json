@@ -649,6 +649,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-steps",
+      "type": "registry:component",
+      "title": "Interspan steps",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/steps.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/steps.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/steps.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/steps.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-page",
       "type": "registry:component",
       "title": "Interspan page",
