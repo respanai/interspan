@@ -102,14 +102,14 @@ export const font = {
   body: { weight: 400, desktop: [14, 21], phone: [14, 21], tracking: -0.006, use: "Text" },
   label: { weight: 400, desktop: [12, 18], phone: [12, 18], tracking: -0.006, use: "Tables, buttons, notes" },
   overline: { weight: 400, desktop: [11, 16], phone: [11, 16], tracking: 0.1, use: "Capital labels", family: "mono" },
-  code: { weight: 400, desktop: [12, 20], phone: [12, 20], tracking: 0, use: "Code", family: "mono" },
+  code: { weight: 400, desktop: [12, 20], phone: [12, 20], tracking: -0.04, use: "Code", family: "mono" },
 } as const;
 
 export const fontWeight = { regular: 400, strong: 500 } as const;
 
 export const fontFamily = {
   sans: '"Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
-  mono: '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  mono: '"Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 } as const;
 
 // Everything pressed or typed into shares these two heights.

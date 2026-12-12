@@ -62,6 +62,11 @@ export default function Page() {
         <Text size="body">The tokens, the two typefaces and the reset. Every component needs them, and adding a component adds them too.</Text>
         <CodeBlock code={add("base")} />
       </Section>
+      <Section name="Fonts">
+        <Text size="body">
+          Unzip <Link href="/fonts/RespanMono.zip" variant="inline">Respan Mono</Link> into <Code copy>public/fonts/respan-mono</Code>.
+        </Text>
+      </Section>
       <Section name="2. Add a component">
         <CodeBlock code={add("button")} />
         <Text size="body">

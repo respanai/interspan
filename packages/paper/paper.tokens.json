@@ -479,7 +479,7 @@
         },
         "lineHeight": 1.6666666666666667,
         "letterSpacing": {
-          "value": 0,
+          "value": -0.04,
           "unit": "em"
         }
       },
@@ -499,7 +499,7 @@
     },
     "mono": {
       "$value": [
-        "Roboto Mono",
+        "Respan Mono",
         "ui-monospace",
         "SFMono-Regular",
         "Menlo",

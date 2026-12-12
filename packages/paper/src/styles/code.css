@@ -1,8 +1,9 @@
-/* Code: Roboto Mono on a wash. */
+/* Code: Respan Mono on a wash. In a sentence it takes the size of the text around it, since Respan Mono is drawn to Inter's heights. */
 .paper-code {
   padding: 0.1em 0.3em;
   background: var(--paper-color-wash);
-  font: var(--paper-font-code);
+  font-family: var(--paper-font-family-mono);
+  font-size: 1em;
   line-height: 1;
   letter-spacing: var(--paper-tracking-code);
 }
@@ -33,7 +34,8 @@ button.paper-code {
   border: 0;
   border-radius: var(--paper-radius);
   color: inherit;
-  white-space: nowrap;
+  text-align: start;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition:
     background-color var(--paper-duration-fast),

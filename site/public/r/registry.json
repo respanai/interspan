@@ -9,8 +9,7 @@
       "type": "registry:component",
       "title": "Paper base",
       "dependencies": [
-        "@fontsource-variable/inter",
-        "@fontsource/roboto-mono"
+        "@fontsource-variable/inter"
       ],
       "registryDependencies": [],
       "files": [

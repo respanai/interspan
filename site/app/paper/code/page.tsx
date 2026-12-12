@@ -6,7 +6,7 @@ export const metadata = { title: "Code" };
 
 export default function Page() {
   return (
-    <Doc path="/paper/code/" name="Code" lead="Roboto Mono on a wash. In a sentence, or as lines of their own.">
+    <Doc path="/paper/code/" name="Code" lead="Respan Mono on a wash. In a sentence, or as lines of their own.">
       <Section name="In a sentence">
         <Example name="code/inline" />
       </Section>
