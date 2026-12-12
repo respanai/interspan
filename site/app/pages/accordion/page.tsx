@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Questions on hairlines. Each opens on its own.";
+const LEAD = "Questions on hairlines.";
 
 export const metadata = docMetadata("Accordion", LEAD, "/pages/accordion/");
 

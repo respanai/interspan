@@ -28,6 +28,7 @@ export const color = {
   paper: oklch(0.991, 0.002, HUE, "Page"),
   wash: oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
   line: oklch(0.9, TINT, HUE, "Rules and borders"),
+  edge: oklch(0.65, TINT, HUE, "The line a field or select stands on"),
   ink: oklch(0.226, TINT, HUE, "Text, primary button"),
   "ink-soft": oklch(0.53, TINT, HUE, "Secondary text"),
   "ink-muted": oklch(0.555, TINT, HUE, "Counts, times and meta"),
@@ -51,6 +52,7 @@ export const colorDark: Record<keyof typeof color, Color> = {
   paper: oklch(0.14, 0.002, HUE),
   wash: oklch(0.21, TINT, HUE),
   line: oklch(0.28, TINT, HUE),
+  edge: oklch(0.5, TINT, HUE),
   ink: oklch(0.98, 0.002, HUE),
   "ink-soft": oklch(0.74, TINT, HUE),
   "ink-muted": oklch(0.61, TINT, HUE),
@@ -82,7 +84,7 @@ export const readable = [
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 // Marks that must be seen but are not body text: at least 3 to 1.
-export const visible = [["warning", "paper"]] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
+export const visible = [["warning", "paper"], ["edge", "paper"]] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 /** A color as linear sRGB, each channel 0 to 1. Outside that range the color cannot be shown on an sRGB screen. */
 export const toLinearRgb = ({ l, c, h }: { l: number; c: number; h: number }) => {

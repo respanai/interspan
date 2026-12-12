@@ -6,7 +6,7 @@ export const metadata = { title: "CodeGroup" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/code-group/" name="CodeGroup" lead="One piece of code written several ways. Groups that share a key keep the same choice.">
+    <Doc path="/pages/code-group/" name="CodeGroup" lead="One piece of code written several ways.">
       <Section name="CodeGroup">
         <Example name="codegroup/basic" />
       </Section>

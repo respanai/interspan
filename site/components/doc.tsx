@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
-import { GROUPS } from "./nav";
+import { COMPONENTS, GROUPS, hrefOf } from "./nav";
 import { SiteSearch } from "./search";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
@@ -32,6 +32,8 @@ const LINKS = [
 
 export { COMPONENTS } from "./nav";
 
+const COMPONENT_PAGES = new Set(["/pages/components/", ...COMPONENTS.map(hrefOf)]);
+
 /** The docs site's shell: header, nav and footer around a page. */
 export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
   return (
@@ -40,8 +42,8 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       home="/"
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       links={[
-        { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") },
-        { name: "Components", href: "/pages/components/", current: props.path === "/pages/components/" },
+        { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
+        { name: "Components", href: "/pages/components/", current: COMPONENT_PAGES.has(props.path) },
         { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
       search={<SiteSearch items={searchItems} dark={darkColorItems} />}
@@ -68,7 +70,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
 /** Where a docs page sits, for search engines: Interspan, its part of the site, then the page. */
 function crumbs(path: string, name: string) {
   const part = path.startsWith("/skills/")
-    ? { name: "Agent skill", path: "/skills/" }
+    ? { name: "Skills", path: "/skills/" }
     : { name: "Docs", path: "/pages/" };
   const trail = [{ name: NAME, path: "/" }, part, ...(path === part.path ? [] : [{ name, path }])];
   return {

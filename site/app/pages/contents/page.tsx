@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Links to the parts of this page. Marks the part in view.";
+const LEAD = "Links to the parts of this page.";
 
 export const metadata = docMetadata("Contents", LEAD, "/pages/contents/");
 
