@@ -2,98 +2,308 @@
   "color": {
     "$type": "color",
     "paper": {
-      "$value": "#fcfcfb",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.991,
+          0.002,
+          90
+        ],
+        "hex": "#fdfcfb"
+      },
       "$description": "Page"
     },
     "wash": {
-      "$value": "#f3f2ef",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.961,
+          0.004,
+          90
+        ],
+        "hex": "#f3f2ef"
+      },
       "$description": "Quiet fill: secondary button, code"
     },
     "line": {
-      "$value": "rgb(28 28 28 / 0.1)",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.226,
+          0.004,
+          90
+        ],
+        "alpha": 0.1,
+        "hex": "#1d1c1a"
+      },
       "$description": "Rules and borders"
     },
     "ink": {
-      "$value": "#1c1c1c",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.226,
+          0.004,
+          90
+        ],
+        "hex": "#1d1c1a"
+      },
       "$description": "Text, primary button"
     },
     "ink-soft": {
-      "$value": "#74726c",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.004,
+          90
+        ],
+        "hex": "#6d6c69"
+      },
       "$description": "Secondary text"
     },
     "ink-faint": {
-      "$value": "#b6b3ab",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.767,
+          0.004,
+          90
+        ],
+        "hex": "#b4b3b0"
+      },
       "$description": "Placeholders, markers, inline underlines"
     },
     "on-ink": {
-      "$value": "#ffffff",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
       "$description": "Text on ink"
     },
     "ink-hover": {
-      "$value": "#404040",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.346,
+          0.004,
+          90
+        ],
+        "hex": "#3a3937"
+      },
       "$description": "Primary button under a pointer"
     },
     "wash-hover": {
-      "$value": "#e2e1de",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.921,
+          0.004,
+          90
+        ],
+        "hex": "#e6e5e2"
+      },
       "$description": "Secondary button under a pointer"
     },
     "focus": {
-      "$value": "#4c6ee6",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.17,
+          268
+        ],
+        "hex": "#4261cd"
+      },
       "$description": "Keyboard focus"
     },
     "error": {
-      "$value": "#b3261e",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.17,
+          28
+        ],
+        "hex": "#ba362e"
+      },
       "$description": "Failed"
     },
     "warning": {
-      "$value": "#c4620a",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.13,
+          55
+        ],
+        "hex": "#a35303"
+      },
       "$description": "Warning"
     },
     "success": {
-      "$value": "#22863a",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.53,
+          0.15,
+          147
+        ],
+        "hex": "#138231"
+      },
       "$description": "Good outcome"
     }
   },
   "colorDark": {
     "$type": "color",
     "paper": {
-      "$value": "oklch(0.12 0 0)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.14,
+          0.002,
+          90
+        ],
+        "hex": "#090908"
+      }
     },
     "wash": {
-      "$value": "#1e1e23"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.21,
+          0.004,
+          90
+        ],
+        "hex": "#191816"
+      }
     },
     "line": {
-      "$value": "#2e2e33"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.98,
+          0.004,
+          90
+        ],
+        "alpha": 0.12,
+        "hex": "#f9f8f5"
+      }
     },
     "ink": {
-      "$value": "oklch(0.98 0 0)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.98,
+          0.002,
+          90
+        ],
+        "hex": "#f9f8f7"
+      }
     },
     "ink-soft": {
-      "$value": "oklch(0.74 0 0)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.74,
+          0.004,
+          90
+        ],
+        "hex": "#acaba8"
+      }
     },
     "ink-faint": {
-      "$value": "oklch(0.45 0 0)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.45,
+          0.004,
+          90
+        ],
+        "hex": "#565553"
+      }
     },
     "on-ink": {
-      "$value": "oklch(0.12 0 0)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.14,
+          0.002,
+          90
+        ],
+        "hex": "#090908"
+      }
     },
     "ink-hover": {
-      "$value": "oklch(0.86 0 0)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.86,
+          0.004,
+          90
+        ],
+        "hex": "#d2d1ce"
+      }
     },
     "wash-hover": {
-      "$value": "#2a2a30"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.25,
+          0.004,
+          90
+        ],
+        "hex": "#22221f"
+      }
     },
     "focus": {
-      "$value": "#7d97f0"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.13,
+          268
+        ],
+        "hex": "#82a1f6"
+      }
     },
     "error": {
-      "$value": "#f0685f"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.15,
+          28
+        ],
+        "hex": "#f47c6e"
+      }
     },
     "warning": {
-      "$value": "#e8853a"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.15,
+          55
+        ],
+        "hex": "#eb883b"
+      }
     },
     "success": {
-      "$value": "#4fb86a"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.15,
+          147
+        ],
+        "hex": "#5cbd6a"
+      }
     }
   },
   "space": {

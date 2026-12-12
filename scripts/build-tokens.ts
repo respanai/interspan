@@ -38,7 +38,7 @@ ${lines(Object.entries(t.opacity).map(([k, v]) => `--paper-opacity-${k}: ${v.val
 ${lines(layout(t.layout.desktop))}
 }
 .paper[data-theme="dark"] {
-${lines(Object.entries(t.colorDark).map(([k, v]) => `--paper-color-${k}: ${v};`))}
+${lines(Object.entries(t.colorDark).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
   color-scheme: dark;
 }
 .paper[data-theme="light"] {
@@ -57,6 +57,26 @@ ${lines(layout(t.layout.phone), "    ")}
   }
 }
 `;
+// Colors must fit an sRGB screen, and text must be readable on its ground, in both themes.
+const problems: string[] = [];
+const luminance = (v: { l: number; c: number; h: number }) => {
+  const [r, g, b] = t.toLinearRgb(v).map((x) => Math.min(1, Math.max(0, x)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+for (const [theme, set] of [["light", t.color], ["dark", t.colorDark]] as const) {
+  for (const [name, v] of Object.entries(set)) {
+    if (t.toLinearRgb(v).some((x) => x < -0.002 || x > 1.002)) problems.push(`${theme} ${name} ${v.value} is outside sRGB`);
+  }
+  for (const [text, ground] of t.readable) {
+    const [hi, lo] = [luminance(set[text]), luminance(set[ground])].sort((x, y) => y - x);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    if (ratio < 4.5) problems.push(`${theme} ${text} on ${ground} is ${ratio.toFixed(2)} to 1, under 4.5`);
+  }
+}
+if (problems.length) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
 writeFileSync(new URL("../packages/paper/src/tokens.css", import.meta.url), css);
 
 // The same values in the W3C Design Tokens format (2025.10), so Figma, Style Dictionary and others can read them.
@@ -65,9 +85,12 @@ const group = <T,>(type: string, entries: [string, T][], value: (v: T) => unknow
   $type: type,
   ...Object.fromEntries(entries.map(([k, v]) => [k, { $value: value(v), ...(description ? { $description: description(v) } : {}) }])),
 });
+// A color as the format wants it: its OKLCH components, and the nearest sRGB hex for tools that cannot read them.
+const hex = t.toHex;
+const w3c = (v: { l: number; c: number; h: number; alpha?: number }) => ({ colorSpace: "oklch", components: [v.l, v.c, v.h], ...(v.alpha === undefined ? {} : { alpha: v.alpha }), hex: hex(v) });
 const json = {
-  color: group("color", Object.entries(t.color), (v) => v.value, (v) => v.use),
-  colorDark: group("color", Object.entries(t.colorDark), (v) => v),
+  color: group("color", Object.entries(t.color), w3c, (v) => v.use),
+  colorDark: group("color", Object.entries(t.colorDark), w3c),
   space: group("dimension", t.space.map((n) => [String(n), n] as [string, number]), dim),
   font: group(
     "typography",
