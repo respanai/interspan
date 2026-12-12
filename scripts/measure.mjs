@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/paper/", ...["install", "color", "type", "space", "layout", "theme", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "link", "list", "prose", "quote", "rows", "table", "tabs"].map((n) => `/paper/${n}/`)];
+const pages = ["/", "/paper/", ...["install", "color", "type", "space", "layout", "theme", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "link", "list", "prose", "quote", "rows", "table", "tabs", "tooltip"].map((n) => `/paper/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -66,7 +66,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
         leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
         h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.paper-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
         sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
-        markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
+        markTop: r(mark).top, nameTop: r(name).top, markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
         buttons: [...document.querySelectorAll(".paper-button:not([data-full-width])")].map((el) => ({
           size: el.dataset.size, h: r(el).height, pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
@@ -94,7 +94,8 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
     eq(`${at} section gap`, m.sectionGap, 64);
     eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
-    eq(`${at} wordmark stands on the text baseline`, m.markBottom - m.nameBottom, 0);
+    eq(`${at} name stands on the wordmark baseline`, m.markBottom - m.nameBottom, 0);
+    eq(`${at} name capitals as tall as the wordmark`, m.markTop - m.nameTop, 0, 0.6);
     eq(`${at} wordmark cap height`, m.markH, t.size.wordmark.value);
     for (const [i, bn] of m.buttons.entries()) {
       const c = t.control[bn.size];

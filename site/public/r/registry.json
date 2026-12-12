@@ -153,12 +153,35 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "paper-tooltip",
+      "type": "registry:component",
+      "title": "Paper tooltip",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "packages/paper/src/tooltip.tsx",
+          "type": "registry:file",
+          "target": "components/paper/tooltip.tsx"
+        },
+        {
+          "path": "packages/paper/src/styles/tooltip.css",
+          "type": "registry:file",
+          "target": "components/paper/styles/tooltip.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "paper-code",
       "type": "registry:component",
       "title": "Paper code",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/tooltip.json"
       ],
       "files": [
         {

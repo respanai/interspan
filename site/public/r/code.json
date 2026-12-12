@@ -5,7 +5,8 @@
   "title": "Paper code",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json"
+    "https://design.respan.ai/r/base.json",
+    "https://design.respan.ai/r/tooltip.json"
   ],
   "files": [
     {
@@ -18,7 +19,7 @@
       "path": "packages/paper/src/copy-button.tsx",
       "type": "registry:file",
       "target": "components/paper/copy-button.tsx",
-      "content": "\"use client\";\nimport { useRef, useState, type ReactNode } from \"react\";\nimport { flag } from \"./flag\";\n\n/** Copies text, then holds a \"copied\" state for a moment. */\nfunction useCopy(text: string) {\n  const [copied, setCopied] = useState(false);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n  const copy = () => {\n    void navigator.clipboard.writeText(text).then(() => {\n      clearTimeout(timer.current);\n      setCopied(true);\n      timer.current = setTimeout(() => setCopied(false), 1200);\n    });\n  };\n  return [copied, copy] as const;\n}\n\n/** The Copy button in a CodeBlock's corner. */\nexport function CopyButton(props: { text: string }) {\n  const [copied, copy] = useCopy(props.text);\n  return (\n    <button className=\"paper-code-copy\" type=\"button\" data-copy={props.text} onClick={copy}>\n      <span aria-live=\"polite\">{copied ? \"Copied\" : \"Copy\"}</span>\n    </button>\n  );\n}\n\n/** Code that copies itself on a click. It turns to ink for a moment and keeps its size. */\nexport function CopyCode(props: { text: string; children: ReactNode }) {\n  const [copied, copy] = useCopy(props.text);\n  return (\n    <button className=\"paper-code\" type=\"button\" data-copy={props.text} data-copied={flag(copied)} onClick={copy} aria-label={`Copy ${props.text}`}>\n      {props.children}\n      <span className=\"paper-visually-hidden\" aria-live=\"polite\">\n        {copied ? \"Copied\" : \"\"}\n      </span>\n    </button>\n  );\n}\n"
+      "content": "\"use client\";\nimport { useRef, useState, type ReactNode } from \"react\";\nimport { Tooltip } from \"./tooltip\";\nimport { flag } from \"./flag\";\n\n/** Copies text, then holds a \"copied\" state for a moment. */\nexport function useCopy(text: string) {\n  const [copied, setCopied] = useState(false);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n  const copy = () => {\n    void navigator.clipboard.writeText(text).then(() => {\n      clearTimeout(timer.current);\n      setCopied(true);\n      timer.current = setTimeout(() => setCopied(false), 1200);\n    });\n  };\n  return [copied, copy] as const;\n}\n\n/** The Copy button in a CodeBlock's corner. */\nexport function CopyButton(props: { text: string }) {\n  const [copied, copy] = useCopy(props.text);\n  return (\n    <button className=\"paper-code-copy\" type=\"button\" data-copy={props.text} onClick={copy}>\n      <span aria-live=\"polite\">{copied ? \"Copied\" : \"Copy\"}</span>\n    </button>\n  );\n}\n\n/** Code that copies itself on a click. A tooltip says so; once copied it says \"Copied\" and the chip turns to ink for a moment. */\nexport function CopyCode(props: { text: string; children: ReactNode }) {\n  const [copied, copy] = useCopy(props.text);\n  return (\n    <Tooltip content={copied ? \"Copied\" : \"Copy\"} open={copied || undefined}>\n      <button className=\"paper-code\" type=\"button\" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>\n        {props.children}\n      </button>\n    </Tooltip>\n  );\n}\n"
     },
     {
       "path": "packages/paper/src/styles/code.css",

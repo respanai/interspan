@@ -1,11 +1,39 @@
-import { Code, CodeBlock, List, Table, Text } from "@respan/paper";
-import { registry, site, target } from "@respan/paper/registry";
+import { Code, CodeBlock, HoverCard, Link, List, Table, Text } from "@respan/paper";
+import { registry, site, target, type RegistryItem } from "@respan/paper/registry";
 import { Doc, Section } from "@/components/doc";
+import { examples, type ExampleName } from "@/examples";
 
 export const metadata = { title: "Install" };
 
 const names = Object.keys(registry).filter((n) => n !== "base");
 const add = (n: string) => `npx shadcn@latest add ${site}/r/${n}.json`;
+
+// The docs page an item is shown on, where it is not the item's own name. Items without a page have no link.
+const PAGES: Record<string, string | null> = { text: "type", kbd: "code", wordmark: null, page: null };
+const pageOf = (n: string) => (n in PAGES ? PAGES[n] : n);
+
+// The specimen a hover shows: the item's own, else its page's overview (basic, variants, tones), else the first on its page.
+const specimenOf = (n: string) => {
+  const names = Object.keys(examples) as ExampleName[];
+  const page = pageOf(n);
+  const pick = [n, "basic", "variants", "tones"].map((s) => `${page}/${s}`).find((s) => names.includes(s as ExampleName));
+  return (pick as ExampleName | undefined) ?? names.find((e) => e.startsWith(`${page}/`));
+};
+
+/** An item's name, linked to its page. Under the pointer it shows the item itself. */
+function Item(props: { name: string }) {
+  const page = pageOf(props.name);
+  if (!page) return <>{props.name}</>;
+  const link = (
+    <Link href={`/paper/${page}/`} variant="inline">
+      {props.name}
+    </Link>
+  );
+  const specimen = specimenOf(props.name);
+  if (!specimen) return link;
+  const Specimen = examples[specimen];
+  return <HoverCard content={<Specimen />}>{link}</HoverCard>;
+}
 
 const LAYOUT = `import "@/${target}/fonts.css";
 import "@/${target}/tokens.css";
@@ -56,10 +84,14 @@ export default function Page() {
       </Section>
       <Section name="Everything">
         <Table
-          columns={[{ name: "Item", nowrap: true }, { name: "Needs" }, { name: "Files", align: "end" }]}
+          columns={[{ name: "Item", nowrap: true }, { name: "Needs" }, { name: "Add", nowrap: true }]}
           rows={names.map((n) => {
-            const item: { files: readonly string[]; needs?: readonly string[] } = registry[n as keyof typeof registry];
-            return [<Code key={n} copy>{n}</Code>, ["base", ...(item.needs ?? [])].join(", "), String(item.files.length)];
+            const item: RegistryItem = registry[n as keyof typeof registry];
+            return [
+              <Item key="item" name={n} />,
+              ["base", ...(item.needs ?? [])].join(", "),
+              <Code key="add" copy={add(n)}>{`add ${n}`}</Code>,
+            ];
           })}
         />
         <Text size="body">
