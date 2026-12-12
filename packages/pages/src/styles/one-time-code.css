@@ -10,11 +10,14 @@
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
 }
+/* Each box is at most a large control wide. In a narrow column the boxes narrow together, so the row never runs past its edge. */
 .interspan-one-time-code-boxes {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(var(--interspan-code-length), minmax(0, var(--interspan-control-large-height)));
   gap: var(--interspan-space-8);
   width: fit-content;
+  max-width: 100%;
 }
 /* The real input covers the boxes, unseen: a click anywhere on the row focuses it. */
 .interspan-one-time-code input {
@@ -37,7 +40,7 @@
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: var(--interspan-control-large-height);
+  min-width: 0;
   height: var(--interspan-control-large-height);
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
   font: var(--interspan-font-heading);
