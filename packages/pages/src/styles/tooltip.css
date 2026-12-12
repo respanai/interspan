@@ -25,21 +25,22 @@
   white-space: nowrap;
   pointer-events: none;
 }
-/* HoverCard: a small sheet of paper on a hairline. */
+/* HoverCard: a small sheet of paper on a hairline, padded like a cell. */
 .interspan-hover-card {
   width: max-content;
   max-width: calc(100vw - var(--interspan-layout-margin) * 2);
-  padding: var(--interspan-space-24);
+  padding: var(--interspan-space-16);
+  background: var(--interspan-color-paper);
   outline: var(--interspan-size-line) solid var(--interspan-color-line);
   outline-offset: calc(var(--interspan-size-line) * -1);
 }
 .interspan-hover-card > * {
   max-inline-size: var(--interspan-size-measure);
 }
-/* Arrives from its anchor: a tip above comes down to its place, a card beside comes in from the side. */
+/* Arrives from its anchor: a tip above comes down to its place, a card below comes up to its. */
 .interspan-tooltip {
   --interspan-from: 0 var(--interspan-travel);
 }
 .interspan-hover-card {
-  --interspan-from: calc(var(--interspan-travel) * -1) 0;
+  --interspan-from: 0 calc(var(--interspan-travel) * -1);
 }

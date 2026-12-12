@@ -1,4 +1,4 @@
-// Paper tokens. The one place a value is written.
+// Interspan tokens. The one place a value is written.
 // scripts/build-tokens.ts turns this file into tokens.css and interspan.tokens.json, the components take their
 // types from it, and the docs read their tables from it. Change a value here and all of them follow.
 //

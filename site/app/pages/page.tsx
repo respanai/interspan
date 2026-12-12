@@ -1,13 +1,13 @@
 import { CodeBlock, Table, Text } from "interspan/pages";
 import { Doc, Section } from "@/components/doc";
 
-export const metadata = { title: "Paper" };
+export const metadata = { title: "Interspan" };
 
 const USE = `npx shadcn@latest add https://design.respan.ai/r/button.json`;
 
 export default function Page() {
   return (
-    <Doc path="/pages/" name="Paper" lead="Paper and ink, small type, square corners, one value for each thing.">
+    <Doc path="/pages/" name="Interspan" lead="Small type, square corners, one value for each thing.">
       <Section name="Principles">
         <Table
           columns={[{ name: "Rule", nowrap: true }, { name: "What it means" }]}
@@ -22,7 +22,7 @@ export default function Page() {
         />
       </Section>
       <Section name="Use">
-        <Text size="body">Paper is source you copy into your project. The Install page has the steps.</Text>
+        <Text size="body">Interspan is source you copy into your project. The Install page has the steps.</Text>
         <CodeBlock code={USE} />
       </Section>
     </Doc>

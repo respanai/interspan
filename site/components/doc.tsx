@@ -34,9 +34,9 @@ const page = (name: string) => ({ name, href: `/pages/${name.toLowerCase()}/` })
 
 const GROUPS: NavGroup[] = [
   {
-    name: "Design",
+    name: "Start",
     items: [
-      { name: "Paper", href: "/pages/" },
+      { name: "Overview", href: "/pages/" },
       { name: "Install", href: "/pages/install/" },
     ],
   },
@@ -57,7 +57,7 @@ const GROUPS: NavGroup[] = [
 /** The docs site's shell: header, nav and footer around a page. */
 export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
   return (
-    <Page brand={BRAND} home="/" name="Design" nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}>
+    <Page brand={BRAND} home="/" name="Interspan" nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}>
       {props.children}
     </Page>
   );

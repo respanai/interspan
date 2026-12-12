@@ -1,0 +1,61 @@
+---
+name: interspan
+description: Rules for type, color, motion, states and browser defaults on pages, docs and sites. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
+---
+
+# Interspan
+
+28 rules in five parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+
+## Set
+
+Type, measure and alignment.
+
+- One type scale. A size that is not on it does not exist. Kept in: `--interspan-font-*`, `lint-values`.
+- Two weights. Hierarchy comes from size and space before weight. Kept in: `--interspan-font-weight-regular`, `--interspan-font-weight-strong`.
+- A line of reading text stops at about seventy characters. Kept in: `--interspan-size-measure`.
+- Edges align by the letters, not by the boxes around them. Kept in: `text-box: trim-both cap alphabetic`, `measure`.
+- Numbers in a column take equal widths and align at the end. Kept in: `align: "end"`.
+- Real characters: × for times, − for minus, … for more, curly quotes.
+
+## Mean
+
+Color, emphasis and words.
+
+- Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus`.
+- One filled action in view. Everything beside it is quieter. Kept in: `Button primary`, `Button secondary`.
+- Sentence case and the fewest words. Never “successfully”, never “please”.
+- A button names what it does.
+- Numbers carry their unit and one precision: 1.2K, $40, 12 ms.
+
+## Move
+
+Motion.
+
+- Something moves only because someone acted. Nothing moves on load or on scroll. Kept in: `Motion`.
+- Nothing grows or shrinks. A thing arrives a short way off and fades in. Kept in: `--interspan-travel`, `lint-values`.
+- Leaving is faster than arriving. Kept in: `--interspan-duration-arrive`, `--interspan-duration-leave`, `--interspan-ease-arrive`, `--interspan-ease-leave`.
+- What is used many times a minute does not move: tabs, keys, the next tip along a row. Kept in: `Tabs`, `Tooltip`.
+- Asked for less motion, things fade in place. Color still changes. Kept in: `prefers-reduced-motion`, `--interspan-travel: 0px`.
+- A theme switch changes every color at once. Kept in: `ThemeSwitch`.
+
+## Respond
+
+States, touch and the keyboard.
+
+- Rest, hover, press and focus each look different, and none of them changes a size. Kept in: `--interspan-color-ink-hover`, `--interspan-color-ink-press`.
+- A finger gets 44 pixels, whatever the size of the control. Kept in: `--interspan-size-target`.
+- Focus shows from the keyboard only: an ink ring with the page showing through a gap, or a rule or tint in the component's own shape. Kept in: `:focus-visible`, `--interspan-color-focus`.
+- An error sits under its field and says what to do. Kept in: `Field error`.
+- Hover effects only where there is a pointer that hovers. Kept in: `@media (hover: hover)`.
+- A copy answers in place. No toast. Kept in: `Code copy`, `CodeBlock`.
+
+## Hold
+
+Stability and structure.
+
+- Nothing on the page shifts when something loads, changes state or is pointed at. Kept in: `CodeBlock`, `measure`.
+- Square corners and hairlines. Depth is a line, never a shadow. Kept in: `--interspan-radius`, `--interspan-size-line`.
+- Two control heights. There is no third. Kept in: `--interspan-control-small-height`, `--interspan-control-large-height`.
+- Every value is a token. The build fails on one that is not. Kept in: `lint-values`.
+- Every edge is measured at five window widths before it ships. Kept in: `measure`.

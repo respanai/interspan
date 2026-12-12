@@ -71,7 +71,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
           sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
         } : {}),
         markTop: r(mark).top, nameTop: r(name).top, markBottom: r(mark).bottom, nameBottom: r(name).bottom, markH: r(mark).height,
-        buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].map((el) => ({
+        buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
           size: el.dataset.size, h: r(el).height, pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
