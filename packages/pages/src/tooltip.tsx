@@ -77,10 +77,10 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     onFocus: () => show(true),
     onBlur: hide,
   };
-  // A floating thing leaves the page's flow, so it takes the theme of where it was anchored.
-  const theme = () => anchor.current?.closest<HTMLElement>("[data-theme]")?.dataset.theme;
+  // A floating thing leaves the page's flow, so it takes the mode of where it was anchored.
+  const mode = () => anchor.current?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
   const portal = (node: ReactNode) => (open && typeof document !== "undefined" ? createPortal(node, document.body) : null);
-  return { anchorProps, floating, show, hide, theme, portal, instant: instant.current ? "" : undefined };
+  return { anchorProps, floating, show, hide, mode, portal, instant: instant.current ? "" : undefined };
 }
 
 /** A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also describe it to a screen reader. */
@@ -94,7 +94,7 @@ export function Tooltip(props: { content: string; open?: boolean; children: Reac
         {props.children}
       </span>
       {f.portal(
-        <div ref={f.floating} id={id} role="tooltip" className="interspan interspan-tooltip" data-theme={f.theme()} data-instant={f.instant}>
+        <div ref={f.floating} id={id} role="tooltip" className="interspan interspan-tooltip" data-mode={f.mode()} data-instant={f.instant}>
           {props.content}
         </div>,
       )}
@@ -111,7 +111,7 @@ export function HoverCard(props: { content: ReactNode; children: ReactNode }) {
         {props.children}
       </span>
       {f.portal(
-        <div ref={f.floating} className="interspan interspan-hover-card" data-theme={f.theme()} data-instant={f.instant} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
+        <div ref={f.floating} className="interspan interspan-hover-card" data-mode={f.mode()} data-instant={f.instant} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
           {props.content}
         </div>,
       )}

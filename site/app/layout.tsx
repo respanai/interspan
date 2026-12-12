@@ -4,8 +4,7 @@ import "interspan/pages/fonts.css";
 import "interspan/pages/fonts-roboto-mono.css";
 import "interspan/pages/tokens.css";
 import "interspan/pages/interspan.css";
-import Script from "next/script";
-import { themeScript } from "interspan/pages";
+import { modeScript } from "interspan/pages";
 import "./site.css";
 
 export const metadata: Metadata = {
@@ -17,10 +16,12 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Blocking, in the head, before anything paints: the saved mode is set before the first frame. */}
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
+        <link rel="preload" href="/fonts/respan-mono/respan-mono-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+      </head>
       <body>
-        <Script id="interspan-theme" strategy="beforeInteractive">
-          {themeScript}
-        </Script>
         {children}
       </body>
     </html>

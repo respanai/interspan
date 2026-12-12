@@ -1,16 +1,16 @@
-/* Theme: a part of a page in the other theme. It pads itself, since its ground differs from the page around it. */
-/* ThemeSwitch: a subtle link that is a button. It stays hidden until it knows the theme, so it never shows the wrong word. */
-.interspan-theme-switch {
+/* Mode: a part of a page in the other mode. It pads itself, since its ground differs from the page around it. */
+/* ModeSwitch: a subtle link that is a button. It stays hidden until it knows the mode, so it never shows the wrong word. */
+.interspan-mode-switch {
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
   visibility: hidden;
 }
-.interspan-theme-switch[data-ready] {
+.interspan-mode-switch[data-ready] {
   visibility: visible;
 }
-.interspan-theme {
+.interspan-mode {
   padding: var(--interspan-space-24) var(--interspan-space-16);
 }
 /* MonoSwitch: two names in the type around it. The one in use is ink, the other faint until pointed at. */

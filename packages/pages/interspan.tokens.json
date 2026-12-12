@@ -167,7 +167,7 @@
         ],
         "hex": "#030303"
       },
-      "$description": "The veil behind a dialog, dark in both themes"
+      "$description": "The veil behind a dialog, dark in both modes"
     },
     "error": {
       "$value": {

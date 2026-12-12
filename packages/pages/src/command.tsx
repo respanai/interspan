@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type R
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
 
-/** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a theme switch. */
+/** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
 export type CommandItem = {
   group: string;
   title: string;

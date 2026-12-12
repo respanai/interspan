@@ -39,8 +39,8 @@ ${lines(Object.entries(t.opacity).map(([k, v]) => `--interspan-opacity-${k}: ${v
   --interspan-layout-columns: ${t.columns};
 ${lines(layout(t.layout.desktop))}
 }
-.interspan[data-theme="dark"],
-:root[data-theme="dark"] .interspan:not([data-theme]) {
+.interspan[data-mode="dark"],
+:root[data-mode="dark"] .interspan:not([data-mode]) {
 ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
   color-scheme: dark;
 }
@@ -49,7 +49,7 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
     --interspan-travel: 0px;
   }
 }
-/* A theme switch changes every color at once, without a transition. */
+/* A mode switch changes every color at once, without a transition. */
 :root[data-switching] *,
 :root[data-switching] *::before,
 :root[data-switching] *::after {
@@ -58,11 +58,11 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
 :root[data-mono="roboto"] {
   --interspan-font-family-mono: ${t.mono.roboto.family};
 }
-:root[data-theme="dark"] {
+:root[data-mode="dark"] {
   background: ${t.colorDark.paper.value};
   color-scheme: dark;
 }
-.interspan[data-theme="light"] {
+.interspan[data-mode="light"] {
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
   color-scheme: light;
 }
@@ -78,21 +78,21 @@ ${lines(layout(t.layout.phone), "    ")}
   }
 }
 `;
-// Colors must fit an sRGB screen, and text must be readable on its ground, in both themes.
+// Colors must fit an sRGB screen, and text must be readable on its ground, in both modes.
 const problems: string[] = [];
 const luminance = (v: { l: number; c: number; h: number }) => {
   const [r, g, b] = t.toLinearRgb(v).map((x) => Math.min(1, Math.max(0, x)));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-for (const [theme, set] of [["light", t.color], ["dark", t.colorDark]] as const) {
+for (const [mode, set] of [["light", t.color], ["dark", t.colorDark]] as const) {
   for (const [name, v] of Object.entries(set)) {
-    if (t.toLinearRgb(v).some((x) => x < -0.002 || x > 1.002)) problems.push(`${theme} ${name} ${v.value} is outside sRGB`);
+    if (t.toLinearRgb(v).some((x) => x < -0.002 || x > 1.002)) problems.push(`${mode} ${name} ${v.value} is outside sRGB`);
   }
   for (const [pairs, least] of [[t.readable, 4.5], [t.visible, 3]] as const) {
     for (const [text, ground] of pairs) {
       const [hi, lo] = [luminance(set[text]), luminance(set[ground])].sort((x, y) => y - x);
       const ratio = (hi + 0.05) / (lo + 0.05);
-      if (ratio < least) problems.push(`${theme} ${text} on ${ground} is ${ratio.toFixed(2)} to 1, under ${least}`);
+      if (ratio < least) problems.push(`${mode} ${text} on ${ground} is ${ratio.toFixed(2)} to 1, under ${least}`);
     }
   }
 }

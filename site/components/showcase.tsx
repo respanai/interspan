@@ -25,20 +25,45 @@ import {
 } from "interspan/pages";
 import { examples, type ExampleName } from "@/examples";
 
-/** Five finished pages set in the system, one at a time on a stage. The stage follows the page's light or dark. */
+/** The components each example is made of, in the order they matter. Each name opens its page. */
+const MADE_OF: Record<string, string[]> = {
+  Article: ["Prose", "Quote", "Contents", "Sidenote"],
+  Pricing: ["Button", "List", "Accordion"],
+  Changelog: ["Rows", "Callout"],
+  "Sign in": ["Field", "Button", "Dialog", "Kbd"],
+  Guide: ["Table", "Contents", "Tooltip", "Dialog"],
+};
+
+/** Five finished pages set in the system, one at a time on a stage that follows the page's light or dark. Under each, what it is made of. */
 export function Showcase() {
-  const stage = (content: ReactNode) => <div className="stage">{content}</div>;
+  const stage = (name: string, content: ReactNode) => (
+    <Stack gap={16}>
+      <div className="stage">{content}</div>
+      <Row gap={8} align="center">
+        <Text size="label" tone="soft">
+          Made with
+        </Text>
+        {(MADE_OF[name] ?? []).map((c) => (
+          <Link key={c} href={`/pages/${c === "Kbd" ? "code" : c.toLowerCase()}/`} variant="inline">
+            <Text as="span" size="label">
+              {c}
+            </Text>
+          </Link>
+        ))}
+      </Row>
+    </Stack>
+  );
   return (
     <div className="showcase">
       <Tabs
         label="Examples"
         variant="line"
         tabs={[
-          { name: "Article", content: stage(<Article />) },
-          { name: "Pricing", content: stage(<Pricing />) },
-          { name: "Changelog", content: stage(<Changelog />) },
-          { name: "Sign in", content: stage(<SignIn />) },
-          { name: "Docs", content: stage(<Docs />) },
+          { name: "Article", content: stage("Article", <Article />) },
+          { name: "Pricing", content: stage("Pricing", <Pricing />) },
+          { name: "Changelog", content: stage("Changelog", <Changelog />) },
+          { name: "Sign in", content: stage("Sign in", <SignIn />) },
+          { name: "Guide", content: stage("Guide", <Docs />) },
         ]}
       />
     </div>
@@ -156,12 +181,12 @@ function Changelog() {
       </Cell>
       <Cell span={3}>
         <Stack gap={40}>
-          <Callout tone="warning">Version 3 drops the old theme names. Rename them before you update.</Callout>
+          <Callout tone="warning">Version 3 drops the old mode names. Rename them before you update.</Callout>
           <Rows
             items={[
               { href: "#v3-2", lead: "Mar 14", title: "Tables sort by any column", trail: "3.2" },
               { href: "#v3-1", lead: "Mar 7", title: "Dialogs close on a swipe down", trail: "3.1" },
-              { href: "#v3-0", lead: "Feb 28", title: "Dark theme for every component", trail: "3.0" },
+              { href: "#v3-0", lead: "Feb 28", title: "Dark mode for every component", trail: "3.0" },
               { href: "#v2-9", lead: "Feb 21", title: "Copy any token from the docs", trail: "2.9" },
               { href: "#v2-8", lead: "Feb 14", title: "Faster first paint on long pages", trail: "2.8" },
             ]}
