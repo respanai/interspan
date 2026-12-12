@@ -67,6 +67,18 @@ const FONT_CSS = `body {
   --interspan-font-family-sans: var(--font-sans), system-ui, sans-serif;
 }`;
 
+const HTML = `<link rel="stylesheet" href="${target}/tokens.css" />
+<link rel="stylesheet" href="${target}/styles/base.css" />
+<link rel="stylesheet" href="${target}/styles/button.css" />
+<link rel="stylesheet" href="${target}/styles/text.css" />
+
+<body class="interspan">
+  <a class="interspan-button" data-variant="primary" data-size="large" href="/start">
+    <span class="interspan-button-label">Start</span>
+  </a>
+  <p class="interspan-text" data-size="label" data-tone="muted">12 min ago</p>
+</body>`;
+
 const USE = `import { Button } from "@/${target}/button";
 
 <Button size="small" variant="primary">Save</Button>`;
@@ -109,6 +121,10 @@ export default function Page() {
         <Text size="body">
           Edit <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code>. Every component follows.
         </Text>
+      </Section>
+      <Section name="Without React">
+        <Text size="body">Every component is classes and data attributes, so the CSS works alone.</Text>
+        <CodeBlock code={HTML} />
       </Section>
       <Section name="Your own font">
         <Text size="body">
