@@ -49,6 +49,8 @@ export const registry = {
   clauses: { files: ["clauses.tsx", "styles/clauses.css"] },
   pager: { files: ["pager.tsx", "styles/pager.css"] },
   breadcrumb: { files: ["breadcrumb.tsx", "styles/breadcrumb.css"] },
+  "call-to-action": { files: ["call-to-action.tsx", "styles/call-to-action.css"], needs: ["button"] },
+  "link-card": { files: ["link-card.tsx", "styles/link-card.css"] },
   page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "mode"] },
 } as const satisfies Record<string, RegistryItem>;
 

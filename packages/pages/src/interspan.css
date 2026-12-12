@@ -3,6 +3,7 @@
 @import "./styles/accordion.css";
 @import "./styles/breadcrumb.css";
 @import "./styles/button.css";
+@import "./styles/call-to-action.css";
 @import "./styles/callout.css";
 @import "./styles/choice.css";
 @import "./styles/clauses.css";
@@ -16,6 +17,7 @@
 @import "./styles/figures.css";
 @import "./styles/kbd.css";
 @import "./styles/layout.css";
+@import "./styles/link-card.css";
 @import "./styles/link.css";
 @import "./styles/list.css";
 @import "./styles/one-time-code.css";

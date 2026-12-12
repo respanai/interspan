@@ -1,0 +1,20 @@
+/* CallToAction: a line and a button between two hairlines. The line takes what room there is; the button keeps its own. */
+.interspan-call-to-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-16) var(--interspan-space-24);
+  padding-block: var(--interspan-space-24);
+  border-block: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-call-to-action p {
+  flex: 1 1 0;
+  min-width: min(100%, calc(var(--interspan-size-measure) / 2));
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+/* In Prose it ends the text, a heading's distance after it. */
+.interspan-prose > .interspan-call-to-action {
+  margin-top: var(--interspan-space-40);
+}
