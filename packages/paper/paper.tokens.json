@@ -54,6 +54,48 @@
       "$description": "Good outcome"
     }
   },
+  "colorDark": {
+    "$type": "color",
+    "paper": {
+      "$value": "oklch(0.12 0 0)"
+    },
+    "wash": {
+      "$value": "#1e1e23"
+    },
+    "line": {
+      "$value": "#2e2e33"
+    },
+    "ink": {
+      "$value": "oklch(0.98 0 0)"
+    },
+    "ink-soft": {
+      "$value": "oklch(0.74 0 0)"
+    },
+    "ink-faint": {
+      "$value": "oklch(0.45 0 0)"
+    },
+    "on-ink": {
+      "$value": "oklch(0.12 0 0)"
+    },
+    "ink-hover": {
+      "$value": "oklch(0.86 0 0)"
+    },
+    "wash-hover": {
+      "$value": "#2a2a30"
+    },
+    "focus": {
+      "$value": "#7d97f0"
+    },
+    "error": {
+      "$value": "#f0685f"
+    },
+    "warning": {
+      "$value": "#e8853a"
+    },
+    "success": {
+      "$value": "#4fb86a"
+    }
+  },
   "space": {
     "4": {
       "$value": {

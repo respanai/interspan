@@ -21,6 +21,23 @@ export const color = {
   success: { value: "#22863a", use: "Good outcome" },
 } as const;
 
+// The dark theme changes these and nothing else. Research and company pages are light; gateway and platform pages are dark.
+export const colorDark = {
+  paper: "oklch(0.12 0 0)",
+  wash: "#1e1e23",
+  line: "#2e2e33",
+  ink: "oklch(0.98 0 0)",
+  "ink-soft": "oklch(0.74 0 0)",
+  "ink-faint": "oklch(0.45 0 0)",
+  "on-ink": "oklch(0.12 0 0)",
+  "ink-hover": "oklch(0.86 0 0)",
+  "wash-hover": "#2a2a30",
+  focus: "#7d97f0",
+  error: "#f0685f",
+  warning: "#e8853a",
+  success: "#4fb86a",
+} as const satisfies Record<keyof typeof color, string>;
+
 // Steps 0.5 1 2 3 5 8 13 21 of an 8px unit. A token is named by its size.
 export const space = [4, 8, 16, 24, 40, 64, 104, 168] as const;
 
@@ -83,6 +100,7 @@ export const layout = {
 } as const;
 
 export type ColorName = keyof typeof color;
+export type ThemeName = "light" | "dark";
 export type Space = (typeof space)[number];
 export type FontName = keyof typeof font;
 export type ControlSize = keyof typeof control;

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-theme",
+  "type": "registry:component",
+  "title": "Paper theme",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/paper/src/theme.tsx",
+      "type": "registry:file",
+      "target": "components/paper/theme.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport type { ThemeName } from \"./tokens\";\n\n/** Everything inside takes the theme: a dark part on a light page, or the reverse. Light is for research and company, dark for gateway and platform. */\nexport function Theme(props: { name: ThemeName; children: ReactNode }) {\n  return (\n    <div className=\"paper paper-theme\" data-theme={props.name}>\n      {props.children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/paper/src/styles/theme.css",
+      "type": "registry:file",
+      "target": "components/paper/styles/theme.css",
+      "content": "/* Theme: a part of a page in the other theme. It pads itself, since its ground differs from the page around it. */\n.paper-theme{padding:var(--paper-space-24) var(--paper-space-16)}\n"
+    }
+  ]
+}

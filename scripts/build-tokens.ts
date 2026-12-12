@@ -37,6 +37,14 @@ ${lines(Object.entries(t.opacity).map(([k, v]) => `--paper-opacity-${k}: ${v.val
   --paper-layout-columns: ${t.columns};
 ${lines(layout(t.layout.desktop))}
 }
+.paper[data-theme="dark"] {
+${lines(Object.entries(t.colorDark).map(([k, v]) => `--paper-color-${k}: ${v};`))}
+  color-scheme: dark;
+}
+.paper[data-theme="light"] {
+${lines(Object.entries(t.color).map(([k, v]) => `--paper-color-${k}: ${v.value};`))}
+  color-scheme: light;
+}
 @media (max-width: ${t.breakpoint.desktop - 1}px) {
   :root {
 ${lines(layout(t.layout.tablet), "    ")}
@@ -59,6 +67,7 @@ const group = <T,>(type: string, entries: [string, T][], value: (v: T) => unknow
 });
 const json = {
   color: group("color", Object.entries(t.color), (v) => v.value, (v) => v.use),
+  colorDark: group("color", Object.entries(t.colorDark), (v) => v),
   space: group("dimension", t.space.map((n) => [String(n), n] as [string, number]), dim),
   font: group(
     "typography",

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "./link";
+import type { ThemeName } from "./tokens";
 import { Text } from "./text";
 import { Wordmark } from "./wordmark";
 
@@ -84,9 +85,9 @@ export function Footer(props: { groups: NavGroup[]; note: string }) {
  * A document page: the header, contents fixed beside the text in column 1, the document on columns 2 to 3.
  * On a narrow window the contents follow the document and the header links to them.
  */
-export function Page(props: { home: string; name?: string; groups: NavGroup[]; current: string; children: ReactNode }) {
+export function Page(props: { home: string; name?: string; groups: NavGroup[]; current: string; theme?: ThemeName; children: ReactNode }) {
   return (
-    <div className="paper paper-page">
+    <div className="paper paper-page" data-theme={props.theme}>
       <Header home={props.home} name={props.name}>
         <div className="paper-header-contents">
           <Link href="#contents" variant="subtle">

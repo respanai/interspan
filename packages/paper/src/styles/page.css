@@ -1,5 +1,5 @@
 /* Page: a document page. Header on top, contents in column 1, the document on columns 2 to 3. */
-.paper-page{padding-inline:var(--paper-layout-margin)}
+.paper-page{min-height:100vh;padding-inline:var(--paper-layout-margin)}
 .paper-page-body{display:grid;grid-template-columns:repeat(var(--paper-layout-columns),minmax(0,1fr));column-gap:var(--paper-layout-gutter);padding-block:var(--paper-space-64) var(--paper-layout-section)}
 .paper-page-main{grid-column:2/4;grid-row:1;min-width:0}
 .paper-page-side{grid-column:1;grid-row:1;align-self:start;position:sticky;top:calc(var(--paper-size-header) + var(--paper-space-64))}

@@ -65,6 +65,38 @@
   --paper-layout-gutter: 24px;
   --paper-layout-section: 104px;
 }
+.paper[data-theme="dark"] {
+  --paper-color-paper: oklch(0.12 0 0);
+  --paper-color-wash: #1e1e23;
+  --paper-color-line: #2e2e33;
+  --paper-color-ink: oklch(0.98 0 0);
+  --paper-color-ink-soft: oklch(0.74 0 0);
+  --paper-color-ink-faint: oklch(0.45 0 0);
+  --paper-color-on-ink: oklch(0.12 0 0);
+  --paper-color-ink-hover: oklch(0.86 0 0);
+  --paper-color-wash-hover: #2a2a30;
+  --paper-color-focus: #7d97f0;
+  --paper-color-error: #f0685f;
+  --paper-color-warning: #e8853a;
+  --paper-color-success: #4fb86a;
+  color-scheme: dark;
+}
+.paper[data-theme="light"] {
+  --paper-color-paper: #fcfcfb;
+  --paper-color-wash: #f3f2ef;
+  --paper-color-line: rgb(28 28 28 / 0.1);
+  --paper-color-ink: #1c1c1c;
+  --paper-color-ink-soft: #74726c;
+  --paper-color-ink-faint: #b6b3ab;
+  --paper-color-on-ink: #ffffff;
+  --paper-color-ink-hover: #404040;
+  --paper-color-wash-hover: #e2e1de;
+  --paper-color-focus: #4c6ee6;
+  --paper-color-error: #b3261e;
+  --paper-color-warning: #c4620a;
+  --paper-color-success: #22863a;
+  color-scheme: light;
+}
 @media (max-width: 1099px) {
   :root {
     --paper-layout-margin: 40px;
