@@ -6,7 +6,7 @@ import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type S
 import { examples, type ExampleName } from "@/examples";
 import { GROUPS } from "./nav";
 import { SiteSearch } from "./search";
-import { searchItems } from "./search-index";
+import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { Wordmark } from "./wordmark";
 
@@ -42,7 +42,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
         { name: "Components", href: "/#components" },
         { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
-      search={<SiteSearch items={searchItems} />}
+      search={<SiteSearch items={searchItems} dark={darkColorItems} />}
       footer={
         <Footer
           note={

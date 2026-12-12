@@ -320,3 +320,8 @@ body {
 h2[id] {
   scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
 }
+/* A value that differs by mode: only the one for the mode the page is in shows. */
+:root:not([data-mode="dark"]) .by-mode[data-for="dark"],
+:root[data-mode="dark"] .by-mode[data-for="light"] {
+  display: none;
+}
