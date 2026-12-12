@@ -20,8 +20,7 @@
 .interspan-code-group-list [role="tab"][aria-selected="true"] {
   color: var(--interspan-color-ink);
 }
-.interspan-code-group-list [role="tab"][aria-selected="true"]::after,
-.interspan-code-group-list [role="tab"]:focus-visible::after {
+.interspan-code-group-list [role="tab"][aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset-inline: var(--interspan-space-8);
@@ -29,14 +28,17 @@
   height: var(--interspan-size-line);
   background: var(--interspan-color-ink);
 }
-/* From the keyboard the rule takes the ring's weight, like Tabs. */
+/* Focus: the system's ring, around the name. */
 .interspan-code-group-list [role="tab"]:focus-visible {
   outline: none;
-  color: var(--interspan-color-ink);
 }
-.interspan-code-group-list [role="tab"]:focus-visible::after {
-  height: var(--interspan-size-outline);
-  background: var(--interspan-color-focus);
+.interspan-code-group-list [role="tab"]:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--interspan-space-8);
+  inset-block: calc((100% - 1lh) / 2);
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-space-4);
 }
 @media (hover: hover) {
   .interspan-code-group-list [role="tab"]:hover {

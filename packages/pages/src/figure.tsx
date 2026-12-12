@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type FigureRatio = "16:9" | "3:2" | "1:1";
 
 type Picture = { src: string; video?: never; poster?: never };
-/** A short loop with no sound and no controls. The poster shows until it plays, and stays when motion is reduced. */
+/** A short loop with no sound and one control, Pause or Play. The poster shows until it plays, and stays when motion is reduced. */
 type Loop = { video: string; poster: string; src?: never };
 
 /**
@@ -30,26 +30,40 @@ export function Figure(props: (Picture | Loop) & { alt: string; ratio: FigureRat
   );
 }
 
-/** Plays once mounted, unless the reader asked for less motion: then the poster stands still. */
+/** Plays once mounted, unless the reader asked for less motion: then the poster stands still. Pause stops it at any time. */
 function FigureLoop(props: { video: string; poster: string; alt: string; priority?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   useEffect(() => {
     const video = ref.current;
     if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     video.play().catch(() => {});
   }, []);
+  const toggle = () => {
+    const video = ref.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
   return (
-    <video
-      ref={ref}
-      src={props.video}
-      poster={props.poster}
-      aria-label={props.alt}
-      role="img"
-      muted
-      loop
-      playsInline
-      disablePictureInPicture
-      preload={props.priority ? "auto" : "metadata"}
-    />
+    <div className="interspan-figure-loop">
+      <video
+        ref={ref}
+        src={props.video}
+        poster={props.poster}
+        aria-label={props.alt}
+        role="img"
+        muted
+        loop
+        playsInline
+        disablePictureInPicture
+        preload={props.priority ? "auto" : "metadata"}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
+      <button type="button" className="interspan-figure-control" onClick={toggle}>
+        {isPlaying ? "Pause" : "Play"}
+      </button>
+    </div>
   );
 }

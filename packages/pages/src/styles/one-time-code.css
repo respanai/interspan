@@ -43,7 +43,7 @@
   box-sizing: border-box;
   min-width: 0;
   height: var(--interspan-control-large-height);
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-edge);
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
   font-variant-numeric: tabular-nums;

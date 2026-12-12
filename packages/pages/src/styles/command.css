@@ -101,7 +101,7 @@
   outline: none;
 }
 .interspan-command-input::placeholder {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-ink-muted);
 }
 @media (max-width: 639px) {
   .interspan-command-input {
