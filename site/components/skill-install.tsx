@@ -9,7 +9,7 @@ export function SkillInstall(props: { skill: string }) {
   const [copied, copy] = useCopy(props.skill);
   return (
     <Tabs
-      label="Where"
+      label="Agent"
       variant="switch"
       tabs={[
         { name: "Claude Code", content: <CodeBlock code={CLAUDE_CODE} /> },

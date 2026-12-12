@@ -1,13 +1,16 @@
 import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Tooltip" };
+const LEAD = "A few words on hover or focus. A hover card previews a link.";
+
+export const metadata = docMetadata("Tooltip", LEAD, "/pages/tooltip/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/tooltip/" name="Tooltip" lead="A few words beside a control, or a look at where a link goes. Both open under the pointer and on keyboard focus.">
-      <Section name="Tooltip">
+    <Doc path="/pages/tooltip/" name="Tooltip" lead={LEAD}>
+      <Section name="Example">
         <Example name="tooltip/basic" />
       </Section>
       <Section name="Hover card">
@@ -18,7 +21,7 @@ export default function Page() {
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="1" copy>content</Code>, "Tooltip: a few words. HoverCard: any content.", "Required"],
-            [<Code key="2" copy>open</Code>, "Tooltip only. Holds it open, as a copy button does to say Copied.", "Follows the pointer"],
+            [<Code key="2" copy>open</Code>, "Tooltip only. Holds it open.", "Follows the pointer"],
           ]}
         />
       </Section>
@@ -26,7 +29,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Do", nowrap: true }, { name: "Why" }]}
           rows={[
-            ["Say what a click does", "Copy, Saves a draft. Not the control's own name again."],
+            ["Say what a click does", "“Saves a draft”, not the control’s name."],
             ["Keep it to a phrase", "Anything longer is a hover card, or text on the page."],
             ["Never hide what is needed", "A phone has no hover. The page must work without it."],
           ]}

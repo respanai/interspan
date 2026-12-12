@@ -19,5 +19,5 @@ export function SiteSearch(props: { items: CommandItem[] }) {
       run: () => chooseMono(mono === "roboto" ? "respan" : "roboto"),
     },
   ];
-  return <Command items={[...props.items, ...actions]} placeholder="Search pages, components, tokens and rules" />;
+  return <Command items={[...props.items, ...actions]} placeholder="Search docs, tokens and rules" />;
 }

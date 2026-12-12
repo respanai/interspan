@@ -1,19 +1,18 @@
 import { Code, Table } from "interspan/pages";
 import { breakpoint, control, layout, size, space } from "interspan/pages/tokens";
 import { Doc, Ruler, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 
-export const metadata = { title: "Space" };
+const LEAD = "One scale of eight steps. Every gap, padding and margin is one of them.";
+
+export const metadata = docMetadata("Space", LEAD, "/pages/space/");
 
 const px = (n: number) => `${n}px`;
 const value = (v: string) => <Code copy>{v}</Code>;
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/space/"
-      name="Space"
-      lead="One scale of eight steps. Every gap, padding and margin is one of them."
-    >
+    <Doc path="/pages/space/" name="Space" lead={LEAD}>
       <Section name="Scale">
         <Table
           columns={[{ name: "" }, { name: "Token", nowrap: true }]}

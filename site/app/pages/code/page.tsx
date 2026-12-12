@@ -1,13 +1,16 @@
 import { Code, CodeBlock, Kbd, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Code" };
+const LEAD = "Respan Mono on a wash. Inline, block or key.";
+
+export const metadata = docMetadata("Code", LEAD, "/pages/code/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/code/" name="Code" lead="Respan Mono on a wash. In a sentence, or as lines of their own.">
-      <Section name="In a sentence">
+    <Doc path="/pages/code/" name="Code" lead={LEAD}>
+      <Section name="Inline">
         <Example name="code/inline" />
       </Section>
       <Section name="Block">

@@ -1,17 +1,16 @@
 import { Code, Contents, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Contents" };
+const LEAD = "Links to the parts of this page. Marks the part in view.";
+
+export const metadata = docMetadata("Contents", LEAD, "/pages/contents/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/contents/"
-      name="Contents"
-      lead="The parts of the page you are reading, as links to them. Small, soft, no numbers."
-    >
-      <Section name="Contents">
+    <Doc path="/pages/contents/" name="Contents" lead={LEAD}>
+      <Section name="Example">
         <Example name="contents/basic" />
       </Section>
       <Section name="Props">

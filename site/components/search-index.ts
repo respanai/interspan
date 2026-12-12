@@ -2,7 +2,7 @@ import type { CommandItem } from "interspan/pages";
 import { color, duration, ease, font, space, toHex } from "interspan/pages/tokens";
 import { site } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
-import { COMPONENTS, GROUPS } from "./nav";
+import { COMPONENTS, GROUPS, hrefOf, labelOf } from "./nav";
 
 const cssVar = (name: string) => `var(--interspan-${name})`;
 
@@ -11,7 +11,7 @@ export const searchItems: CommandItem[] = [
   ...GROUPS.filter((g) => g.name !== "Components").flatMap((g) =>
     g.items.map((i) => ({ group: "Pages", title: i.name, trail: g.name, href: i.href })),
   ),
-  ...COMPONENTS.map((name) => ({ group: "Components", title: name, href: `/pages/${name.toLowerCase()}/` })),
+  ...COMPONENTS.map((name) => ({ group: "Components", title: labelOf(name), keywords: name, href: hrefOf(name) })),
   ...Object.entries(color).map(([name, c]) => ({
     group: "Tokens",
     title: `color-${name}`,
@@ -49,5 +49,5 @@ export const searchItems: CommandItem[] = [
       href: `/skills/${p.name.toLowerCase()}/`,
     })),
   ),
-  { group: "Actions", title: "Copy the install command", keywords: "shadcn add base", copy: `npx shadcn@latest add ${site}/r/base.json` },
+  { group: "Actions", title: "Copy install command", keywords: "shadcn add base", copy: `npx shadcn@latest add ${site}/r/base.json` },
 ];

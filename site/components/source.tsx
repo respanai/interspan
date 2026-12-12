@@ -23,12 +23,12 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           tabs={[
             { name: "CLI", content: <CodeBlock code={`npx shadcn@latest add ${site}/r/${props.name}.json`} /> },
             {
-              name: "By hand",
+              name: "Manual",
               content: <CodeBlock code={needs.flatMap((n) => (registry[n] as RegistryItem).files).map((f) => `${target}/${f}`).join("\n")} />,
             },
           ]}
         />
-        <Text size="body">The files land in your project and are yours. Load the styles once, in your root layout.</Text>
+        <Text size="body">Load the styles once, in the root layout.</Text>
         <CodeBlock code={setup} />
       </Section>
       <Section name="Source">

@@ -1,12 +1,15 @@
 import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Tabs" };
+const LEAD = "Views of one thing, one open at a time.";
+
+export const metadata = docMetadata("Tabs", LEAD, "/pages/tabs/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/tabs/" name="Tabs" lead="Views of one thing, one open at a time.">
+    <Doc path="/pages/tabs/" name="Tabs" lead={LEAD}>
       <Section name="Line">
         <Example name="tabs/basic" />
       </Section>

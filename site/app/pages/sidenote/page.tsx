@@ -1,13 +1,16 @@
 import { Code, Sidenote, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Sidenote" };
+const LEAD = "A note in the margin, level with the paragraph it belongs to.";
+
+export const metadata = docMetadata("Sidenote", LEAD, "/pages/sidenote/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/sidenote/" name="Sidenote" lead="A note in the margin, level with the paragraph it belongs to.">
-      <Section name="In a page">
+    <Doc path="/pages/sidenote/" name="Sidenote" lead={LEAD}>
+      <Section name="Live">
         <Sidenote note="This note. On a wide window it stands in the fourth column; narrower, it follows on a hairline.">
           <Text size="body">
             A document keeps its line of reading clear. What a reader may skip goes beside it, the way a printed book
@@ -15,7 +18,7 @@ export default function Page() {
           </Text>
         </Sidenote>
       </Section>
-      <Section name="Sidenote">
+      <Section name="Example">
         <Example name="sidenote/basic" />
       </Section>
       <Section name="Props">

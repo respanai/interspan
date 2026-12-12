@@ -1,8 +1,11 @@
 import { Code, Table, type ColorName } from "interspan/pages";
 import { color, toHex } from "interspan/pages/tokens";
 import { Doc, Section, Swatch } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 
-export const metadata = { title: "Color" };
+const LEAD = "Paper and ink, written in OKLCH. A color appears only where it means something.";
+
+export const metadata = docMetadata("Color", LEAD, "/pages/color/");
 
 const SURFACE: ColorName[] = [
   "paper",
@@ -44,11 +47,7 @@ const columns = [
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/color/"
-      name="Color"
-      lead="Paper and ink, written in OKLCH. A color appears only where it means something."
-    >
+    <Doc path="/pages/color/" name="Color" lead={LEAD}>
       <Section name="Paper and ink">
         <Table columns={columns} rows={rows(SURFACE)} />
       </Section>
