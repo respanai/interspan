@@ -126,7 +126,7 @@ const PLANS = [
 function Pricing() {
   return (
     <Stack gap={40}>
-      <Stack gap={16}>
+      <Stack gap={24}>
         <Text as="h2" size="display">
           Pay for what you publish
         </Text>
@@ -138,12 +138,14 @@ function Pricing() {
         {PLANS.map((plan) => (
           <Cell key={plan.name} span={1}>
             <Stack gap={24}>
-              <Stack gap={8}>
+              <Stack gap={16}>
                 <Text size="heading">{plan.name}</Text>
-                <Text size="title">{plan.price}</Text>
-                <Text size="label" tone="soft">
-                  {plan.note}
-                </Text>
+                <Stack gap={8}>
+                  <Text size="title">{plan.price}</Text>
+                  <Text size="label" tone="soft">
+                    {plan.note}
+                  </Text>
+                </Stack>
               </Stack>
               <List variant="bullet" items={plan.items} />
               <Button size="large" variant={plan.primary ? "primary" : "secondary"} fullWidth>
@@ -152,7 +154,7 @@ function Pricing() {
             </Stack>
           </Cell>
         ))}
-        <Cell span={1}>
+        <Cell span={3} start={1}>
           <Accordion
             items={[
               { name: "Can I change plans?", content: "Any day. The difference is worked out to the day." },
@@ -170,7 +172,7 @@ function Changelog() {
   return (
     <Grid>
       <Cell span={1}>
-        <Stack gap={16}>
+        <Stack gap={24}>
           <Text as="h2" size="display">
             Changelog
           </Text>
@@ -204,7 +206,7 @@ function SignIn() {
     <Grid>
       <Cell span={2} start={2}>
         <Stack gap={40}>
-          <Stack gap={16}>
+          <Stack gap={24}>
             <Text as="h2" size="display">
               Sign in
             </Text>
@@ -218,15 +220,15 @@ function SignIn() {
             <Button size="large" variant="primary" fullWidth>
               Continue
             </Button>
+            <Row gap={24} align="center">
+              <Button size="small" variant="secondary" onClick={() => setIsForgotOpen(true)}>
+                Forgot password
+              </Button>
+              <Text size="label" tone="soft">
+                Press <Kbd>Enter</Kbd> to continue
+              </Text>
+            </Row>
           </Stack>
-          <Row gap={8} align="center" spread>
-            <Button size="small" variant="secondary" onClick={() => setIsForgotOpen(true)}>
-              Forgot password
-            </Button>
-            <Text size="label" tone="soft">
-              Press <Kbd>Enter</Kbd> to continue
-            </Text>
-          </Row>
         </Stack>
         <Dialog open={isForgotOpen} onClose={() => setIsForgotOpen(false)} title="Reset your password">
           <Stack gap={24}>
@@ -257,7 +259,7 @@ function Docs() {
       </Cell>
       <Cell span={3}>
         <Stack gap={40}>
-          <Stack gap={16}>
+          <Stack gap={24}>
             <Text as="h2" size="display">
               Dialog
             </Text>

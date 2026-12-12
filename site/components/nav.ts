@@ -35,10 +35,13 @@ export const GROUPS: NavGroup[] = [
     ],
   },
   {
-    name: "Craft",
+    name: "Skills",
     items: [
-      { name: "Rules", href: "/craft/" },
-      ...["Set", "Mean", "Move", "Respond", "Hold"].map((name) => ({ name, href: `/craft/${name.toLowerCase()}/` })),
+      { name: "Overview", href: "/skills/" },
+      ...["Typography", "Emphasis", "Motion", "Interaction", "Stability"].map((name) => ({
+        name,
+        href: `/skills/${name.toLowerCase()}/`,
+      })),
     ],
   },
   { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Motion", "Mode"].map(page) },

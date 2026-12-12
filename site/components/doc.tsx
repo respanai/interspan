@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock, Footer, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
+import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
 import { GROUPS } from "./nav";
 import { SiteSearch } from "./search";
 import { searchItems } from "./search-index";
 import { current } from "@/changelog";
+import { Wordmark } from "./wordmark";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
 const HOME = {
@@ -22,7 +23,7 @@ const HOME = {
 const LINKS = [
   { name: "Overview", href: "/pages/" },
   { name: "Install", href: "/pages/install/" },
-  { name: "Craft", href: "/craft/" },
+  { name: "Skills", href: "/skills/" },
   { name: "Changelog", href: "/pages/changelog/" },
   { name: "respan.ai", href: "https://respan.ai" },
 ];
@@ -39,10 +40,23 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") },
         { name: "Components", href: "/#components" },
-        { name: "Craft", href: "/craft/", current: props.path.startsWith("/craft/") },
+        { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
       search={<SiteSearch items={searchItems} />}
-      footer={<Footer note={`Interspan ${current} is the Respan design system. MIT license.`} links={LINKS} />}
+      footer={
+        <Footer
+          note={
+            <>
+              Interspan {current} is the design system of{" "}
+              <Link href="https://respan.ai" variant="inline">
+                <Wordmark />
+              </Link>
+              . MIT license.
+            </>
+          }
+          links={LINKS}
+        />
+      }
     >
       {props.children}
     </Page>

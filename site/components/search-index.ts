@@ -46,7 +46,7 @@ export const searchItems: CommandItem[] = [
       title: r.rule,
       trail: `${p.name} ${i + 1}`,
       keywords: (r.kept ?? []).join(" "),
-      href: `/craft/${p.name.toLowerCase()}/`,
+      href: `/skills/${p.name.toLowerCase()}/`,
     })),
   ),
   { group: "Actions", title: "Copy the install command", keywords: "shadcn add base", copy: `npx shadcn@latest add ${site}/r/base.json` },
