@@ -9,11 +9,18 @@ const WEIGHTS = [
 const SET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 {}[]()<>=+-*/%&@#$";
 
 /** A typeface: its name, a large sample, its character set, its weights and where to get it. */
-export function Typeface(props: { name: string; family: "sans" | "mono"; download: string }) {
+export function Typeface(props: { name: string; family: "sans" | "mono"; download: string; note?: string }) {
   return (
     <div className="typeface" data-family={props.family}>
       <div className="typeface-head">
-        <Text size="heading">{props.name}</Text>
+        <Stack gap={8}>
+          <Text size="heading">{props.name}</Text>
+          {props.note ? (
+            <Text size="label" tone="soft">
+              {props.note}
+            </Text>
+          ) : null}
+        </Stack>
         <Button size="small" variant="secondary" href={props.download}>
           Download
         </Button>

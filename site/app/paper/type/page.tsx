@@ -25,7 +25,7 @@ export default function Page() {
     <Doc path="/paper/type/" name="Type" lead="Inter and Respan Mono. Seven sizes, two weights.">
       <Section name="Typefaces">
         <Typeface name="Inter" family="sans" download="https://rsms.me/inter/download/" />
-        <Typeface name="Respan Mono" family="mono" download="/fonts/RespanMono.zip" />
+        <Typeface name="Respan Mono" family="mono" download="/fonts/RespanMono.zip" note="Can be replaced by Roboto Mono" />
       </Section>
       <Section name="Together">
         <Pairing />

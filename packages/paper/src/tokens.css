@@ -24,7 +24,7 @@
   --paper-space-168: 168px;
 
   --paper-font-family-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --paper-font-family-mono: "Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --paper-font-family-mono: "Respan Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --paper-font-weight-regular: 400;
   --paper-font-weight-strong: 500;
   --paper-font-display: 500 36px/42px var(--paper-font-family-sans);

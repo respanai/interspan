@@ -109,7 +109,7 @@ export const fontWeight = { regular: 400, strong: 500 } as const;
 
 export const fontFamily = {
   sans: '"Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
-  mono: '"Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  mono: '"Respan Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 } as const;
 
 // Everything pressed or typed into shares these two heights.
