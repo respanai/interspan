@@ -17,10 +17,10 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">src</Code>, "The picture.", "Required"],
-            [<Code key="2">alt</Code>, "What it shows, for people who cannot see it.", "Required"],
-            [<Code key="3">ratio</Code>, "16:9, 3:2, 1:1", "Required"],
-            [<Code key="4">caption</Code>, "One line under the picture.", ""],
+            [<Code key="1" copy>src</Code>, "The picture.", "Required"],
+            [<Code key="2" copy>alt</Code>, "What it shows, for people who cannot see it.", "Required"],
+            [<Code key="3" copy>ratio</Code>, "16:9, 3:2, 1:1", "Required"],
+            [<Code key="4" copy>caption</Code>, "One line under the picture.", ""],
           ]}
         />
       </Section>

@@ -49,8 +49,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">href</Code>, "Where it goes.", "Required"],
-            [<Code key="2">variant</Code>, "inline, standalone, subtle", "Required"],
+            [<Code key="1" copy>href</Code>, "Where it goes.", "Required"],
+            [<Code key="2" copy>variant</Code>, "inline, standalone, subtle", "Required"],
           ]}
         />
       </Section>

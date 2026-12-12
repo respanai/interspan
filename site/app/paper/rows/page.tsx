@@ -31,10 +31,10 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1">href</Code>, "Where the line goes.", "Required"],
-            [<Code key="2">title</Code>, "What it is.", "Required"],
-            [<Code key="3">lead</Code>, "A date or a number, before the title.", ""],
-            [<Code key="4">trail</Code>, "A category or a place, at the end.", ""],
+            [<Code key="1" copy>href</Code>, "Where the line goes.", "Required"],
+            [<Code key="2" copy>title</Code>, "What it is.", "Required"],
+            [<Code key="3" copy>lead</Code>, "A date or a number, before the title.", ""],
+            [<Code key="4" copy>trail</Code>, "A category or a place, at the end.", ""],
           ]}
         />
       </Section>

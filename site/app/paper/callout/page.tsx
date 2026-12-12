@@ -34,7 +34,7 @@ export default function Page() {
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
-          rows={[[<Code key="1">tone</Code>, "note, warning, error, success", "Required"]]}
+          rows={[[<Code key="1" copy>tone</Code>, "note, warning, error, success", "Required"]]}
         />
       </Section>
       <Source name="callout" />

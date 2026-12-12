@@ -37,12 +37,12 @@ export default function Page() {
       <Section name="2. Add a component">
         <CodeBlock code={add("button")} />
         <Text size="body">
-          The files land in <Code>{target}</Code>. Without the CLI, copy them from the Source section of any component page.
+          The files land in <Code copy>{target}</Code>. Without the CLI, copy them from the Source section of any component page.
         </Text>
       </Section>
       <Section name="3. Load the styles">
         <Text size="body">
-          Once, in the root layout. Put <Code>paper</Code> on the element your pages sit in.
+          Once, in the root layout. Put <Code copy>paper</Code> on the element your pages sit in.
         </Text>
         <CodeBlock code={LAYOUT} />
       </Section>
@@ -51,7 +51,7 @@ export default function Page() {
       </Section>
       <Section name="Make it yours">
         <Text size="body">
-          Change <Code>tokens.ts</Code> and <Code>tokens.css</Code> first: every size, space and color is there, and every component follows. Change a component file when the system itself should change, never to fit one page.
+          Change <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code> first: every size, space and color is there, and every component follows. Change a component file when the system itself should change, never to fit one page.
         </Text>
       </Section>
       <Section name="Everything">
@@ -59,11 +59,11 @@ export default function Page() {
           columns={[{ name: "Item", nowrap: true }, { name: "Needs" }, { name: "Files", align: "end" }]}
           rows={names.map((n) => {
             const item: { files: readonly string[]; needs?: readonly string[] } = registry[n as keyof typeof registry];
-            return [<Code key={n}>{n}</Code>, ["base", ...(item.needs ?? [])].join(", "), String(item.files.length)];
+            return [<Code key={n} copy>{n}</Code>, ["base", ...(item.needs ?? [])].join(", "), String(item.files.length)];
           })}
         />
         <Text size="body">
-          The full list for tools is at <Code>{`${site}/r/registry.json`}</Code>.
+          The full list for tools is at <Code copy>{`${site}/r/registry.json`}</Code>.
         </Text>
       </Section>
     </Doc>

@@ -13,9 +13,9 @@ export default function Page() {
   return (
     <Doc path="/paper/code/" name="Code" lead="Roboto Mono on a wash. In a sentence, or as lines of their own.">
       <Section name="In a sentence">
-        <Example code={`<Text size="body">Set <Code>stream</Code> to the camera’s address.</Text>`}>
+        <Example code={`<Text size="body">Set <Code copy>stream</Code> to the camera’s address.</Text>`}>
           <Text size="body">
-            Set <Code>stream</Code> to the camera’s address.
+            Set <Code copy>stream</Code> to the camera’s address.
           </Text>
         </Example>
       </Section>
@@ -34,9 +34,9 @@ export default function Page() {
         <Table
           columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values" }]}
           rows={[
-            [<Code key="1">Code</Code>, "children", "The name, as text."],
-            [<Code key="2">CodeBlock</Code>, <Code key="c">code</Code>, "The lines, as one string."],
-            [<Code key="3">Kbd</Code>, "children", "The key, as text."],
+            [<Code key="1" copy>Code</Code>, "children", "The name, as text."],
+            [<Code key="2" copy>CodeBlock</Code>, <Code key="c" copy>code</Code>, "The lines, as one string."],
+            [<Code key="3" copy>Kbd</Code>, "children", "The key, as text."],
           ]}
         />
       </Section>

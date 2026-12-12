@@ -31,7 +31,7 @@ export default function Page() {
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "soft", narrow: true }]}
-          rows={[[<Code key="1">items</Code>, "A name and an anchor for each part.", "Required"]]}
+          rows={[[<Code key="1" copy>items</Code>, "A name and an anchor for each part.", "Required"]]}
         />
       </Section>
       <Source name="contents" />

@@ -8,7 +8,9 @@ body{margin:0}
 .pair > div{display:flex;flex-direction:column;gap:var(--paper-space-16)}
 .pair .example-stage{flex:1}
 /* a swatch and a ruler are as high as a capital letter and stand on the row's baseline */
-.swatch{width:var(--paper-space-40);height:1cap;outline:var(--paper-size-line) solid var(--paper-color-line)}
+.swatch{display:block;width:var(--paper-space-40);height:1cap;border:0;outline:var(--paper-size-line) solid var(--paper-color-line);cursor:copy;transition:outline-color var(--paper-duration-fast)}
+.swatch[data-copied]{outline-color:var(--paper-color-ink)}
+@media (hover:hover){.swatch:hover{outline-color:var(--paper-color-ink-soft)}}
 .ruler{height:1cap;background:var(--paper-color-ink)}
 .column{padding:var(--paper-space-16) var(--paper-space-8);background:var(--paper-color-wash)}
 @media (max-width:639px){
