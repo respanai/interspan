@@ -43,7 +43,8 @@
     padding-block-end: var(--interspan-space-16);
   }
 }
-/* Rail: beside the text, under the header while the text scrolls. Rows are a label line apart with a step between,
+/* Rail: beside the text, under the header while the text scrolls. The rail fills its cell, as tall as the text beside it, so the list can travel.
+   Rows are a label line (18) apart with a 1 step above and below (20 in all),
    and the step closes up on a short window so every row stays in view. The first row's capitals stand on the text's top. */
 .interspan-contents[data-rail] {
   --interspan-contents-step: clamp(
@@ -51,6 +52,7 @@
     ((100svh - var(--interspan-size-header) - var(--interspan-space-40) * 2) / (var(--interspan-contents-count) + 2) - 1lh) / 2,
     var(--interspan-space-4) / 4
   );
+  block-size: 100%;
   max-inline-size: calc(var(--interspan-space-40) * 6);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
