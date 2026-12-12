@@ -30,7 +30,7 @@ export const color = {
   line: oklch(0.9, TINT, HUE, "Rules and borders"),
   edge: oklch(0.65, TINT, HUE, "The line a field or select stands on"),
   ink: oklch(0.226, TINT, HUE, "Text, primary button"),
-  "ink-soft": oklch(0.53, TINT, HUE, "Secondary text"),
+  "ink-soft": oklch(0.46, TINT, HUE, "Secondary text"),
   "ink-muted": oklch(0.555, TINT, HUE, "Counts, times and meta"),
   "ink-faint": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
   "on-ink": oklch(1, 0, HUE, "Text on ink"),
