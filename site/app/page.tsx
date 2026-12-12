@@ -16,11 +16,11 @@ export default function Page() {
           <Stack gap={40} as="header">
             <Stack gap={24}>
               <Text as="h1" size="display">
-                Fewer choices. Better pages.
+                A design system for pages that last.
               </Text>
               <Text size="lead" tone="soft">
-                An open source design system for sites, docs and writing. Add a component with one command and own its
-                source.
+                Most libraries give you every option. Interspan gives you the right ones: one type scale, two button
+                sizes, color only where it means something. Calm, precise and built to age well.
               </Text>
             </Stack>
             <Row gap={8} align="center">

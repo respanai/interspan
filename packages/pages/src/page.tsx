@@ -59,8 +59,8 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
   );
 }
 
-/** The foot of a page, on one line: a closing note, then a few links. */
-export function Footer(props: { note: string; links: { name: string; href: string }[] }) {
+/** The foot of a page, on one line: a closing note, then a few links. A logo in the note sits at the note's capital height. */
+export function Footer(props: { note: ReactNode; links: { name: string; href: string }[] }) {
   return (
     <footer className="interspan-footer">
       <Text size="label" tone="soft">

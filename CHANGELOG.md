@@ -2,6 +2,14 @@
 
 Interspan follows semantic versioning. Until 1.0, a minor version can break: read its notes before you update.
 
+## 0.17.0 (2026-12-12)
+
+- Footer takes a note with links and a logo in it. A logo stands at the note's capital height.
+- Bullets sit 16 from their text, closer than numbers.
+- Docs site: Craft is Skills, with parts named Typography, Emphasis, Motion, Interaction and Stability.
+- Docs site: examples have even padding; Pricing puts its questions under the plans.
+- Docs site: the home hero says why Interspan exists.
+
 ## 0.16.0 (2026-12-12)
 
 - Breaking: light and dark are a mode, so theme is free for named themes later. Theme is Mode, ThemeSwitch is ModeSwitch, ThemeName is ModeName, useTheme and chooseTheme are useMode and chooseMode, themeScript is modeScript. The attribute is data-mode and the saved key interspan-mode. The registry item is mode.

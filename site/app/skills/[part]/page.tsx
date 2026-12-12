@@ -16,7 +16,7 @@ export default async function Page(props: { params: Promise<{ part: string }> })
   const part = find((await props.params).part);
   if (!part) notFound();
   return (
-    <Doc path={`/craft/${part.name.toLowerCase()}/`} name={part.name} lead={part.lead}>
+    <Doc path={`/skills/${part.name.toLowerCase()}/`} name={part.name} lead={part.lead}>
       <Rules part={part.name} rules={part.rules} />
     </Doc>
   );

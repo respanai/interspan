@@ -138,12 +138,14 @@ function Pricing() {
         {PLANS.map((plan) => (
           <Cell key={plan.name} span={1}>
             <Stack gap={24}>
-              <Stack gap={8}>
+              <Stack gap={24}>
                 <Text size="heading">{plan.name}</Text>
-                <Text size="title">{plan.price}</Text>
-                <Text size="label" tone="soft">
-                  {plan.note}
-                </Text>
+                <Stack gap={16}>
+                  <Text size="title">{plan.price}</Text>
+                  <Text size="label" tone="soft">
+                    {plan.note}
+                  </Text>
+                </Stack>
               </Stack>
               <List variant="bullet" items={plan.items} />
               <Button size="large" variant={plan.primary ? "primary" : "secondary"} fullWidth>
@@ -152,7 +154,7 @@ function Pricing() {
             </Stack>
           </Cell>
         ))}
-        <Cell span={1}>
+        <Cell span={3} start={1}>
           <Accordion
             items={[
               { name: "Can I change plans?", content: "Any day. The difference is worked out to the day." },
@@ -219,7 +221,7 @@ function SignIn() {
               Continue
             </Button>
           </Stack>
-          <Row gap={8} align="center" spread>
+          <Row gap={24} align="center">
             <Button size="small" variant="secondary" onClick={() => setIsForgotOpen(true)}>
               Forgot password
             </Button>

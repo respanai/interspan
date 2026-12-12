@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-rows",
+  "type": "registry:component",
+  "title": "Interspan rows",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.17.0/base.json"
+  ],
+  "files": [
+    {
+      "path": "packages/pages/src/rows.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/rows.tsx",
+      "content": "export type RowItem = {\n  href: string;\n  title: string;\n  /** What comes first on the line: a date, a number. */\n  lead?: string;\n  /** What ends the line: a category, a place. */\n  trail?: string;\n};\n\n/** A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link. */\nexport function Rows(props: { items: RowItem[] }) {\n  return (\n    <ul className=\"interspan-rows\">\n      {props.items.map((item) => (\n        <li key={item.href}>\n          <a href={item.href}>\n            {item.lead ? <span className=\"interspan-rows-lead\">{item.lead}</span> : null}\n            <span className=\"interspan-rows-title\">{item.title}</span>\n            {item.trail ? <span className=\"interspan-rows-trail\">{item.trail}</span> : null}\n          </a>\n        </li>\n      ))}\n    </ul>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/rows.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/rows.css",
+      "content": "/* Rows: one ruled line per thing. The lead is a fixed column so titles start on one edge. The title underlines under a pointer. */\n.interspan-rows {\n  list-style: none;\n  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-rows li {\n  border-top: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-rows a {\n  display: flex;\n  align-items: baseline;\n  gap: var(--interspan-space-24);\n  padding-block: var(--interspan-space-24);\n  color: var(--interspan-color-ink);\n  text-decoration: none;\n}\n.interspan-rows span {\n  text-box: trim-both cap alphabetic;\n}\n.interspan-rows-lead {\n  flex: none;\n  width: var(--interspan-space-104);\n  color: var(--interspan-color-ink-soft);\n  font-variant-numeric: tabular-nums;\n}\n.interspan-rows-title {\n  flex: 1;\n  min-width: 0;\n  text-wrap: pretty;\n  text-decoration: underline transparent var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition: text-decoration-color var(--interspan-duration-fast);\n}\n.interspan-rows-trail {\n  flex: none;\n  color: var(--interspan-color-ink-soft);\n}\n@media (hover: hover) {\n  .interspan-rows a:hover .interspan-rows-title {\n    text-decoration-color: currentColor;\n  }\n}\n@media (hover: none) {\n  .interspan-rows a:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n@media (max-width: 639px) {\n  .interspan-rows a {\n    flex-wrap: wrap;\n    gap: var(--interspan-space-16);\n  }\n  .interspan-rows-lead {\n    width: auto;\n    flex: 1;\n  }\n  .interspan-rows-title {\n    order: 1;\n    flex-basis: 100%;\n  }\n}\n"
+    }
+  ]
+}

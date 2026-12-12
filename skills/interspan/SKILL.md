@@ -7,7 +7,7 @@ description: Rules for type, color, motion, states and browser defaults on pages
 
 28 rules in five parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
-## Set
+## Typography
 
 Type, measure and alignment.
 
@@ -18,7 +18,7 @@ Type, measure and alignment.
 - Numbers in a column take equal widths and align at the end. Kept in: `align: "end"`.
 - Real characters: × for times, − for minus, … for more, curly quotes.
 
-## Mean
+## Emphasis
 
 Color, emphasis and words.
 
@@ -28,7 +28,7 @@ Color, emphasis and words.
 - A button names what it does.
 - Numbers carry their unit and one precision: 1.2K, $40, 12 ms.
 
-## Move
+## Motion
 
 Motion.
 
@@ -39,7 +39,7 @@ Motion.
 - Asked for less motion, things fade in place. Color still changes. Kept in: `prefers-reduced-motion`, `--interspan-travel: 0px`.
 - A mode switch changes every color at once. Kept in: `ModeSwitch`.
 
-## Respond
+## Interaction
 
 States, touch and the keyboard.
 
@@ -50,7 +50,7 @@ States, touch and the keyboard.
 - Hover effects only where there is a pointer that hovers. Kept in: `@media (hover: hover)`.
 - A copy answers in place. No toast. Kept in: `Code copy`, `CodeBlock`.
 
-## Hold
+## Stability
 
 Stability and structure.
 
