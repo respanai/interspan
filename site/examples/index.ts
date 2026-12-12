@@ -8,6 +8,9 @@ import callout_tones from "./callout/tones";
 import code_block from "./code/block";
 import code_inline from "./code/inline";
 import code_kbd from "./code/kbd";
+import code_title from "./code/title";
+import codegroup_basic from "./codegroup/basic";
+import codegroup_synced from "./codegroup/synced";
 import command_basic from "./command/basic";
 import contents_basic from "./contents/basic";
 import dialog_basic from "./dialog/basic";
@@ -49,6 +52,9 @@ export const examples = {
   "code/block": code_block,
   "code/inline": code_inline,
   "code/kbd": code_kbd,
+  "code/title": code_title,
+  "codegroup/basic": codegroup_basic,
+  "codegroup/synced": codegroup_synced,
   "command/basic": command_basic,
   "contents/basic": contents_basic,
   "dialog/basic": dialog_basic,

@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Block">
         <Example name="code/block" />
       </Section>
+      <Section name="File name">
+        <Example name="code/title" />
+      </Section>
       <Section name="Key">
         <Example name="code/kbd" />
       </Section>
@@ -35,6 +38,15 @@ export default function Page() {
                 code
               </Code>,
               "The lines, as one string.",
+            ],
+            [
+              <Code key="4" copy>
+                CodeBlock
+              </Code>,
+              <Code key="t" copy>
+                title
+              </Code>,
+              "The file the lines belong in.",
             ],
             [
               <Code key="3" copy>

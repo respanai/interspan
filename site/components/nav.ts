@@ -6,6 +6,7 @@ export const COMPONENTS = [
   "Button",
   "Callout",
   "Code",
+  "CodeGroup",
   "Command",
   "Contents",
   "Dialog",

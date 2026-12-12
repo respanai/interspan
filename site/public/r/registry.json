@@ -221,6 +221,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "interspan-code-group",
+      "type": "registry:component",
+      "title": "Interspan code-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/code.json"
+      ],
+      "files": [
+        {
+          "path": "packages/pages/src/code-group.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/code-group.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/code-group.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/code-group.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-kbd",
       "type": "registry:component",
       "title": "Interspan kbd",
