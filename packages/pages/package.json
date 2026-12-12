@@ -1,6 +1,6 @@
 {
   "name": "interspan",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "private": true,
   "description": "Open source React design system by Respan. Components, tokens and an agent skill.",
   "type": "module",

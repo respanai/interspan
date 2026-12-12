@@ -1,23 +1,25 @@
-/* Field: a label, an input on a hairline, and one line for an error. No box.
+/* Field: a label, an input on a hairline, and one line for an error. No box. It fills its container and styles only its
+   own input, so anything placed beside or inside it keeps its own look.
    The input is a control: as high as a large button, so a finger can press it. Its text is body size, and one step larger
    on a phone so iOS does not zoom. */
 @layer interspan.components {
 .interspan-field {
   display: flex;
   flex-direction: column;
-  max-inline-size: var(--interspan-size-measure);
 }
-.interspan-field label {
+.interspan-field > label {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
 }
-.interspan-field :is(input, textarea) {
+.interspan-field > :is(input, textarea) {
   display: block;
   width: 100%;
   box-sizing: border-box;
   min-height: var(--interspan-control-large-height);
+  margin: 0;
+  padding-inline: 0;
   border: 0;
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-edge);
   border-radius: var(--interspan-radius);
@@ -31,29 +33,29 @@
 }
 /* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it.
    The browser centers its one line, so it needs no padding. */
-.interspan-field input {
+.interspan-field > input {
   height: var(--interspan-control-large-height);
   padding-block: 0;
 }
 /* Only many lines grow, with the text. */
-.interspan-field textarea {
+.interspan-field > textarea {
   field-sizing: content;
   padding-block: var(--interspan-space-8);
 }
-.interspan-field :is(input, textarea)::placeholder {
+.interspan-field > :is(input, textarea)::placeholder {
   color: var(--interspan-color-ink-muted);
 }
 /* Writing in it: the rule turns ink. Reached from the keyboard, the field takes the system's focus ring around its label
    and its line, so the ring never crosses the label. A text field matches :focus-visible on a click as well, so Field
    marks keyboard focus itself (data-keyboard-focus). Select shares the ring. */
-.interspan-field :is(input, textarea):focus {
+.interspan-field > :is(input, textarea):focus {
   border-bottom-color: var(--interspan-color-ink);
 }
 .interspan-field[data-keyboard-focus]:focus-within {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
   outline-offset: var(--interspan-space-4);
 }
-.interspan-field[data-invalid] :is(input, textarea) {
+.interspan-field[data-invalid] > :is(input, textarea) {
   border-bottom-color: var(--interspan-color-error);
 }
 .interspan-field-error {
@@ -64,7 +66,7 @@
   text-box: trim-both cap alphabetic;
 }
 @media (max-width: 639px) {
-  .interspan-field :is(input, textarea) {
+  .interspan-field > :is(input, textarea) {
     font-size: var(--interspan-size-input-phone);
   }
 }
