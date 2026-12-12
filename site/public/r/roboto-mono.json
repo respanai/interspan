@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-roboto-mono",
   "type": "registry:component",
-  "title": "Paper roboto-mono",
+  "title": "Interspan roboto-mono",
   "dependencies": [
     "@fontsource-variable/roboto-mono"
   ],
