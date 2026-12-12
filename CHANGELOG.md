@@ -2,6 +2,14 @@
 
 Interspan follows semantic versioning. Until 1.0, a minor version can break: read its notes before you update.
 
+## 0.16.0 (2026-12-12)
+
+- Breaking: light and dark are a mode, so theme is free for named themes later. Theme is Mode, ThemeSwitch is ModeSwitch, ThemeName is ModeName, useTheme and chooseTheme are useMode and chooseMode, themeScript is modeScript. The attribute is data-mode and the saved key interspan-mode. The registry item is mode.
+- Tab panels arrive only when someone switches. Nothing moves when a page loads.
+- Page takes links for the header. They hide on a phone.
+- Docs site: the saved mode is set in the head before the first paint, so pages never flash the other mode. The mono font is preloaded.
+- Docs site: Docs, Components and Craft in the header. Home buttons say Read the docs and Browse components. Each example names the components it is made of, each linked.
+
 ## 0.15.0 (2026-12-12)
 
 - Breaking: Footer takes a note and links, on one line. Its brand and groups are gone.

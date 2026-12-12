@@ -41,7 +41,7 @@ export const GROUPS: NavGroup[] = [
       ...["Set", "Mean", "Move", "Respond", "Hold"].map((name) => ({ name, href: `/craft/${name.toLowerCase()}/` })),
     ],
   },
-  { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Motion", "Theme"].map(page) },
+  { name: "Foundations", items: ["Color", "Type", "Space", "Layout", "Motion", "Mode"].map(page) },
   {
     name: "Components",
     items: COMPONENTS.map(page),

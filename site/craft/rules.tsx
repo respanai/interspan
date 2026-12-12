@@ -163,8 +163,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["prefers-reduced-motion", "--interspan-travel: 0px"],
       },
       {
-        rule: "A theme switch changes every color at once.",
-        kept: ["ThemeSwitch"],
+        rule: "A mode switch changes every color at once.",
+        kept: ["ModeSwitch"],
       },
     ],
   },

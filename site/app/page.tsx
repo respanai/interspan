@@ -25,16 +25,18 @@ export default function Page() {
             </Stack>
             <Row gap={8} align="center">
               <Button size="large" variant="primary" href="/pages/">
-                Documentation
+                Read the docs
               </Button>
-              <Button size="large" variant="secondary" href="/pages/install/">
-                Install
+              <Button size="large" variant="secondary" href="#components">
+                Browse components
               </Button>
             </Row>
           </Stack>
-          <Showcase />
         </Stack>
-        <Section name="Components">
+        <Section name="Examples">
+          <Showcase />
+        </Section>
+        <Section name="Components" id="components">
           <Index names={COMPONENTS} />
         </Section>
       </Stack>

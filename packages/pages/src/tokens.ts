@@ -19,7 +19,7 @@ const oklch = (l: number, c: number, h: number, use = "", alpha?: number): Color
   value: alpha === undefined ? `oklch(${round(l)} ${c} ${h})` : `oklch(${round(l)} ${c} ${h} / ${alpha})`,
 });
 
-const HUE = 90; // every gray, in both themes: a faint warmth
+const HUE = 90; // every gray, in both modes: a faint warmth
 const TINT = 0.004; // the chroma of every gray
 const MEANING = { error: 28, warning: 55, success: 147 }; // hues
 const HOVER = 0.04; // a fill under a pointer moves this far in lightness, toward the text
@@ -38,14 +38,14 @@ export const color = {
   "wash-press": oklch(0.961 - HOVER * 2, TINT, HUE, "Secondary button held down"),
   focus: oklch(0.226, 0.004, HUE, "Keyboard focus"),
   select: oklch(0.89, TINT, HUE, "Selected text, and a focused link or row"),
-  shade: oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both themes"),
+  shade: oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both modes"),
   error: oklch(0.53, 0.17, MEANING.error, "Failed"),
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
   warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
 };
 
-// The dark theme changes these and nothing else.
+// The dark mode changes these and nothing else.
 export const colorDark: Record<keyof typeof color, Color> = {
   paper: oklch(0.14, 0.002, HUE),
   wash: oklch(0.21, TINT, HUE),
@@ -185,7 +185,7 @@ export const layout = {
 } as const;
 
 export type ColorName = keyof typeof color;
-export type ThemeName = "light" | "dark";
+export type ModeName = "light" | "dark";
 export type Space = (typeof space)[number];
 export type FontName = keyof typeof font;
 export type ControlSize = keyof typeof control;
