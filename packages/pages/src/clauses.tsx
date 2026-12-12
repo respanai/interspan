@@ -1,37 +1,50 @@
 import type { ReactNode } from "react";
 
 export type ClauseItem = {
-  /** The clause's heading. Made into a slug, it is also its anchor. */
+  /** The clause's heading. */
   title: string;
-  /** One paragraph each, numbered under the clause: 1.1, 1.2. */
+  /** Shown as given, hanging in the gutter: "1.", "5.1". Without one the heading has no number, as a preamble. */
+  number?: string;
+  /** The anchor. Default: the slug of the number and title, so "5.1 Prepaid gateway credits" is "5-1-prepaid-gateway-credits". */
+  id?: string;
+  /** One paragraph each. */
   paragraphs: ReactNode[];
 };
 
-/** The numbered clauses of a legal page. Every number hangs in the gutter, so the words keep one left edge. */
-export function Clauses(props: { items: ClauseItem[] }) {
+/**
+ * The clauses of a legal page, numbered as written. Every number hangs in the gutter, so the words keep one left edge.
+ * `numbered` numbers each paragraph under its clause's number: 5.1, 5.2. Off by default, since legal text carries its own numbers.
+ */
+export function Clauses(props: { items: ClauseItem[]; numbered?: boolean }) {
   return (
     <ol className="interspan-clauses">
-      {props.items.map((item, i) => (
-        <li key={item.title}>
-          <h3 id={slug(item.title)}>
-            <span className="interspan-clauses-number">{i + 1}</span>
-            <a href={`#${slug(item.title)}`}>{item.title}</a>
-          </h3>
-          <ol>
-            {item.paragraphs.map((paragraph, j) => (
-              <li key={j}>
-                <span className="interspan-clauses-number">{`${i + 1}.${j + 1}`}</span>
-                {paragraph}
-              </li>
-            ))}
-          </ol>
-        </li>
-      ))}
+      {props.items.map((item) => {
+        const id = item.id ?? slug(item.number ? `${item.number} ${item.title}` : item.title);
+        const base = item.number?.replace(/\.$/, "");
+        return (
+          <li key={id}>
+            <h3 id={id}>
+              {item.number ? <span className="interspan-clauses-number">{item.number}</span> : null}
+              <a href={`#${id}`}>{item.title}</a>
+            </h3>
+            {item.paragraphs.length ? (
+              <ol>
+                {item.paragraphs.map((paragraph, j) => (
+                  <li key={j}>
+                    {props.numbered ? <span className="interspan-clauses-number">{base ? `${base}.${j + 1}` : j + 1}</span> : null}
+                    {paragraph}
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
-/** "Your account" becomes "your-account". */
+/** "5.1 Prepaid gateway credits" becomes "5-1-prepaid-gateway-credits". */
 const slug = (text: string) =>
   text
     .toLowerCase()

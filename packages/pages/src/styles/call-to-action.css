@@ -1,4 +1,5 @@
 /* CallToAction: a line and a button between two hairlines. The line takes what room there is; the button keeps its own. */
+@layer interspan.components {
 .interspan-call-to-action {
   display: flex;
   flex-wrap: wrap;
@@ -17,4 +18,5 @@
 /* In Prose it ends the text, a heading's distance after it. */
 .interspan-prose > .interspan-call-to-action {
   margin-top: var(--interspan-space-40);
+}
 }

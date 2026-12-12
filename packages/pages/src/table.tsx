@@ -14,17 +14,18 @@ export type TableColumn = {
 /**
  * Rows on hairlines. The columns decide the shape: each row gives one cell per column, in order.
  * caption: what the table holds, shown above it. Without one, give `label`, so a screen reader can name the table.
+ * header: false hides the row of column names, for a list of names and scores. A screen reader still reads them.
  */
-export function Table(props: { columns: TableColumn[]; rows: ReactNode[][]; caption?: string; label?: string }) {
+export function Table(props: { columns: TableColumn[]; rows: ReactNode[][]; caption?: string; label?: string; header?: boolean }) {
   return (
     <div className="interspan-table-wrap">
       <table className="interspan-table" aria-label={props.caption ? undefined : props.label}>
         {props.caption ? <caption>{props.caption}</caption> : null}
-        <thead>
+        <thead data-hidden={flag(props.header === false)}>
           <tr>
             {props.columns.map((c, j) => (
               <th key={j} scope="col" data-align={c.align ?? "start"} data-narrow={flag(c.narrow)}>
-                {c.name}
+                {props.header === false ? <span className="interspan-visually-hidden">{c.name}</span> : c.name}
               </th>
             ))}
           </tr>

@@ -9,7 +9,9 @@ export const metadata = docMetadata("Changelog", LEAD, "/pages/changelog/", "Eve
 
 /** A release date as people read it: 2026-12-12 is Dec 12, 2026. */
 const readable = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  date === "unreleased"
+    ? "Unreleased"
+    : new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export default function Page() {
   return (

@@ -1,4 +1,6 @@
-/* Tiles: a picture at a set shape, its title under it and the meta under that. The title underlines under a pointer. */
+/* Tiles: a picture at a set shape, its title under it and the meta under that, or the meta over the title.
+   The title underlines under a pointer. */
+@layer interspan.components {
 .interspan-tiles {
   display: grid;
   gap: var(--interspan-space-40) var(--interspan-layout-gutter);
@@ -19,24 +21,30 @@
   color: var(--interspan-color-ink);
   text-decoration: none;
 }
-.interspan-tiles img {
+/* The box has the shape; the image fills it, so a framework's image with `fill` fits as a plain img does. */
+.interspan-tiles-image {
+  position: relative;
   display: block;
-  width: 100%;
-  height: auto;
   margin-bottom: var(--interspan-space-16);
-  object-fit: cover;
+  overflow: hidden;
   background: var(--interspan-color-wash);
 }
-.interspan-tiles[data-ratio="16:9"] img {
+.interspan-tiles-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.interspan-tiles[data-ratio="16:9"] .interspan-tiles-image {
   aspect-ratio: 16/9;
 }
-.interspan-tiles[data-ratio="3:2"] img {
+.interspan-tiles[data-ratio="3:2"] .interspan-tiles-image {
   aspect-ratio: 3/2;
 }
-.interspan-tiles[data-ratio="1:1"] img {
+.interspan-tiles[data-ratio="1:1"] .interspan-tiles-image {
   aspect-ratio: 1;
 }
-.interspan-tiles span {
+.interspan-tiles :is(.interspan-tiles-title, .interspan-tiles-meta) {
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }
@@ -50,6 +58,15 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
+}
+/* Meta over the title: it comes first and the step falls between it and the title. */
+.interspan-tiles[data-order="meta-title"] .interspan-tiles-meta {
+  order: -1;
+  margin-top: 0;
+  margin-bottom: var(--interspan-space-8);
+}
+.interspan-tiles[data-order="meta-title"] .interspan-tiles-image {
+  order: -2;
 }
 @media (hover: hover) {
   .interspan-tiles a:hover .interspan-tiles-title {
@@ -71,4 +88,5 @@
   .interspan-tiles[data-columns] {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 }

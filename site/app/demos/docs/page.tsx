@@ -1,4 +1,4 @@
-import { Callout, Code, CodeBlock, Footer, Kbd, Link, Page, Row, Stack, Table, Tabs, Text } from "interspan/pages";
+import { Callout, Code, CodeBlock, CodeGroup, Footer, Kbd, Page, Pager, Row, Stack, Table, Text } from "interspan/pages";
 
 export const metadata = { title: "Quickstart · Keyset" };
 
@@ -100,11 +100,7 @@ export default function Docs() {
         </Stack>
         <Stack gap={24} as="section">
           <Heading>Install</Heading>
-          <Tabs
-            label="Package manager"
-            variant="line"
-            tabs={INSTALL.map((i) => ({ name: i.name, content: <CodeBlock code={i.code} /> }))}
-          />
+          <CodeGroup label="Package manager" items={INSTALL} syncKey="package-manager" />
         </Stack>
         <Stack gap={24} as="section">
           <Heading>Bind a key</Heading>
@@ -170,24 +166,10 @@ export default function Docs() {
             ]}
           />
         </Stack>
-        <Row gap={24} align="start" spread>
-          <Stack gap={8}>
-            <Text size="label" tone="soft">
-              Previous
-            </Text>
-            <Link href="#introduction" variant="standalone">
-              ← Introduction
-            </Link>
-          </Stack>
-          <Stack gap={8}>
-            <Text size="label" tone="soft">
-              Next
-            </Text>
-            <Link href="#configuration" variant="standalone">
-              Configuration →
-            </Link>
-          </Stack>
-        </Row>
+        <Pager
+          previous={{ href: "#introduction", title: "Introduction" }}
+          next={{ href: "#configuration", title: "Configuration" }}
+        />
       </Stack>
     </Page>
   );

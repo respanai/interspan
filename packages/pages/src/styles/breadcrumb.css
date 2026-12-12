@@ -1,4 +1,5 @@
 /* Breadcrumb: small and soft, a faint slash between. The page you are on is ink. */
+@layer interspan.components {
 .interspan-breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
@@ -39,4 +40,5 @@
   .interspan-breadcrumb a:hover {
     color: var(--interspan-color-ink);
   }
+}
 }

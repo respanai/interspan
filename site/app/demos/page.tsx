@@ -45,13 +45,13 @@ export default function Demos() {
             Demos
           </Text>
           <Text size="lead" tone="soft">
-            Three pages built from the system and nothing else.
+            Three pages built from the system.
           </Text>
         </Stack>
         <Rows
           items={[
             { href: "/demos/lab/", lead: "Lab", title: "A research lab’s home", trail: "Rows, Figures" },
-            { href: "/demos/docs/", lead: "Docs", title: "A quickstart for a small library", trail: "Tabs, Table" },
+            { href: "/demos/docs/", lead: "Docs", title: "A quickstart for a small library", trail: "CodeGroup, Pager" },
             { href: "/demos/release/", lead: "Release", title: "A launch page and its changelog", trail: "Field, List" },
           ]}
         />

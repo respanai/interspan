@@ -5,6 +5,32 @@ html {
 body {
   margin: 0;
 }
+/* Skip to content: the first tab stop, seen only while it has focus. */
+.skip-link {
+  position: fixed;
+  z-index: 3;
+  top: var(--interspan-space-8);
+  left: var(--interspan-space-8);
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+  background: var(--interspan-color-paper);
+  color: var(--interspan-color-ink);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  text-decoration: none;
+  translate: 0 calc(-100% - var(--interspan-space-16));
+}
+.skip-link:focus {
+  translate: none;
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-space-4);
+}
+.skip-link:focus:not(:focus-visible) {
+  outline: none;
+}
+/* The content the skip link moves focus to shows no ring of its own. */
+main:focus {
+  outline: none;
+}
 /* The stage: a specimen alone in a quiet field, on the page's left edge, the way it would sit on a page. */
 /* An example: one frame, the Preview and Code switch on its top edge, the specimen or its code under it. */
 .example {
@@ -12,6 +38,7 @@ body {
 }
 /* The Preview and Code names start on the same edge as the specimen under them: both are inset by the stage's padding. */
 .example > .interspan-tabs > .interspan-tabs-list {
+  margin-inline: 0;
   padding-inline: var(--interspan-space-24);
 }
 .example .example-stage {
@@ -34,6 +61,10 @@ body {
 }
 .example-stage > * {
   min-width: 0;
+}
+/* Steps hang their numbers a list's gutter to the left of the text: the stage makes that room inside its frame. */
+.example-stage:has(> .interspan-steps) {
+  padding-inline-start: var(--interspan-space-64);
 }
 /* Anything that is not a control takes a line of its own, as wide as a line of text. A grid takes the whole stage. */
 .example-stage > :not(button, a, kbd, code) {
@@ -210,11 +241,38 @@ body {
   /* Measured from the scroller's padding edge, so it holds the line where the article starts. */
   top: 0;
 }
-/* On a phone the article reads straight down: its contents would only push the title away. */
+/* On a phone the article reads straight down in the page, with no scroller of its own: its contents would only push the
+   title away. */
 @media (max-width: 639px) {
+  .stage:has(.stage-scroll) {
+    padding-block: var(--interspan-space-40);
+  }
+  .stage-scroll {
+    height: auto;
+    padding-block: 0;
+    overflow: visible;
+  }
   .stage-sticky {
     display: none;
   }
+  /* The five names fit a 320 screen, at label size like a switch. */
+  .showcase .interspan-tabs-list {
+    gap: var(--interspan-space-16);
+  }
+  .showcase .interspan-tab {
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+  }
+}
+/* Made with: each name is a finger high to press, and the names sit far enough apart that their press areas meet. */
+.stage + .interspan-row a {
+  position: relative;
+}
+.stage + .interspan-row a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-8) * -1);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
 }
 @media (min-width: 1100px) {
   .stage .interspan-sidenote-note {

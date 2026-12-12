@@ -1,5 +1,6 @@
 /* Checkbox and RadioGroup: a mark beside its words. Each line is a finger high and pressed whole.
    The label over a group and the error under it are a Field's. */
+@layer interspan.components {
 .interspan-choice {
   display: flex;
   flex-direction: column;
@@ -76,4 +77,5 @@
   .interspan-choice-option:hover input:not(:checked) {
     border-color: var(--interspan-color-ink);
   }
+}
 }

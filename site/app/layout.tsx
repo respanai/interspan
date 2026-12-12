@@ -7,6 +7,7 @@ import "interspan/pages/tokens.css";
 import "interspan/pages/interspan.css";
 import { modeScript } from "interspan/pages";
 import { RouterLinks } from "@/components/router-links";
+import { SkipLink } from "@/components/skip-link";
 import inter from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2";
 import { SITE } from "@/components/meta";
 import "./site.css";
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
       <body>
+        <SkipLink />
         <RouterLinks>{children}</RouterLinks>
       </body>
     </html>

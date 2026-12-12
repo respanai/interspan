@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { repo, site } from "interspan/pages/registry";
-import { COMPONENTS, FOUNDATIONS, hrefOf, labelOf } from "./nav";
+import { COMPONENTS, FOUNDATIONS, hrefOf } from "./nav";
 
 /** The site's one address. Canonicals, the sitemap and share tags all start here. */
 export const SITE = site;
@@ -34,7 +34,7 @@ export function docMetadata(name: string, lead: string, path: string, descriptio
   const component = COMPONENTS.find((c) => hrefOf(c) === path);
   if (component) {
     return pageMetadata({
-      title: `${labelOf(component)}: React component · ${NAME}`,
+      title: `${component}: React component · ${NAME}`,
       description: `${end(lead)} Interspan React component with props, source and shadcn install.`,
       path,
     });

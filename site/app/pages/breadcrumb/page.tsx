@@ -6,7 +6,7 @@ export const metadata = { title: "Breadcrumb" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/breadcrumb/" name="Breadcrumb" lead="Where a page sits, from the top down to it. The last is the page you are on.">
+    <Doc path="/pages/breadcrumb/" name="Breadcrumb" lead="Where a page sits, from the top down to it.">
       <Section name="Breadcrumb">
         <Example name="breadcrumb/basic" />
       </Section>

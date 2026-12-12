@@ -21,6 +21,39 @@
 .interspan-figure[data-ratio="1:1"] :is(img, video) {
   aspect-ratio: 1;
 }
+/* A loop's one control: a quiet word in its corner. A pointer finds it on hover, the keyboard on focus; on a touch
+   screen it always shows. */
+.interspan-figure-loop {
+  position: relative;
+}
+.interspan-figure-control {
+  position: absolute;
+  inset-inline-end: var(--interspan-space-8);
+  bottom: var(--interspan-space-8);
+  height: var(--interspan-control-small-height);
+  padding-inline: var(--interspan-space-8);
+  border: 0;
+  background: var(--interspan-color-paper);
+  color: var(--interspan-color-ink);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  cursor: pointer;
+  transition: opacity var(--interspan-duration-fast);
+}
+.interspan-figure-control::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .interspan-figure-control {
+    opacity: 0;
+  }
+  .interspan-figure-loop:hover .interspan-figure-control,
+  .interspan-figure-control:focus-visible {
+    opacity: 1;
+  }
+}
 .interspan-figure figcaption {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
