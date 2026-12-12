@@ -43,11 +43,25 @@ export function Cell(props: { span: GridColumn; start?: GridColumn; children: Re
   );
 }
 
-/** A part of a page. Sections sit one section gap apart, so a page never sets that gap itself. */
-export function Section(props: { id?: string; children: ReactNode }) {
+/**
+ * A part of a page. Sections sit one section gap apart, so a page never sets that gap itself.
+ * With a `name`, the name heads the first column and the part fills the other three. Under the desktop width the name stands over it.
+ */
+export function Section(props: { id?: string; name?: string; children: ReactNode }) {
+  if (!props.name) {
+    return (
+      <section className="interspan-section" id={props.id}>
+        {props.children}
+      </section>
+    );
+  }
+  const nameId = props.id ? `${props.id}-name` : undefined;
   return (
-    <section className="interspan-section" id={props.id}>
-      {props.children}
+    <section className="interspan-section" data-named="" id={props.id} aria-labelledby={nameId}>
+      <h2 className="interspan-section-name" id={nameId}>
+        {props.name}
+      </h2>
+      <div className="interspan-section-content">{props.children}</div>
     </section>
   );
 }
