@@ -1,10 +1,18 @@
 import type { CommandItem } from "interspan/pages";
-import { color, duration, ease, font, space, toHex } from "interspan/pages/tokens";
+import { color, colorDark, duration, ease, font, space, toHex } from "interspan/pages/tokens";
 import { site } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
 import { COMPONENTS, GROUPS } from "./nav";
 
 const cssVar = (name: string) => `var(--interspan-${name})`;
+
+/** A color token's line in dark mode: its dark value, found by its dark value. The search swaps these in while the page is dark. */
+export const darkColorItems: Record<string, { trail: string; keywords: string }> = Object.fromEntries(
+  Object.entries(colorDark).map(([name, c]) => [
+    `color-${name}`,
+    { trail: toHex(c), keywords: `${c.value} ${color[name as keyof typeof color].use} ${cssVar(`color-${name}`)}` },
+  ]),
+);
 
 /** Everything the search finds, built once when the site is built. Actions are added in the browser. */
 export const searchItems: CommandItem[] = [
