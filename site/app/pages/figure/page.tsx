@@ -1,17 +1,16 @@
 import { Code, Figure, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Figure" };
+const LEAD = "A picture or a silent loop in one of three shapes, its caption under.";
+
+export const metadata = docMetadata("Figure", LEAD, "/pages/figure/");
 
 export default function Page() {
   return (
-    <Doc
-      path="/pages/figure/"
-      name="Figure"
-      lead="A picture or a silent loop at a set shape, its caption under. Three shapes, so pictures line up across a page."
-    >
-      <Section name="Figure">
+    <Doc path="/pages/figure/" name="Figure" lead={LEAD}>
+      <Section name="Example">
         <Example name="figure/basic" />
       </Section>
       <Section name="Video">
@@ -32,7 +31,7 @@ export default function Page() {
               <Code key="2" copy>
                 alt
               </Code>,
-              "What it shows, for people who cannot see it.",
+              "Alt text.",
               "Required",
             ],
             [

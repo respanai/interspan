@@ -1,13 +1,16 @@
 import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-export const metadata = { title: "Table" };
+const LEAD = "Rows on hairlines. Words start on the left, numbers end on the right.";
+
+export const metadata = docMetadata("Table", LEAD, "/pages/table/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/table/" name="Table" lead="Rows on hairlines. Words start on the left, numbers end on the right.">
-      <Section name="Table">
+    <Doc path="/pages/table/" name="Table" lead={LEAD}>
+      <Section name="Example">
         <Example name="table/basic" />
       </Section>
       <Section name="Props">
@@ -18,7 +21,7 @@ export default function Page() {
               <Code key="1" copy>
                 columns
               </Code>,
-              "A name for each column. align end for numbers, tone soft for a quiet column, narrow for a mark or one word, nowrap to keep it on one line.",
+              "name, align (end), tone (soft), narrow, nowrap",
               "Required",
             ],
             [
