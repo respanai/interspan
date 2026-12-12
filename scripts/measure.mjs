@@ -94,8 +94,7 @@ for (const width of [1440, 1100, 768, 390, 320]) {
     eq(`${at} section heading size`, m.h2Size, t.font.heading[typeKey][0]);
     eq(`${at} section gap`, m.sectionGap, 64);
     eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, 24);
-    eq(`${at} name stands on the wordmark baseline`, m.markBottom - m.nameBottom, 0);
-    eq(`${at} name capitals as tall as the wordmark`, m.markTop - m.nameTop, 0, 0.6);
+    eq(`${at} name centered on the logo`, (m.markTop + m.markBottom) / 2 - (m.nameTop + m.nameBottom) / 2, 0);
     eq(`${at} wordmark cap height`, m.markH, t.size.logo.value);
     for (const [i, bn] of m.buttons.entries()) {
       const c = t.control[bn.size];

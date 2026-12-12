@@ -25,12 +25,6 @@ export default function Page() {
         <Text size="body">Paper is source you copy into your project. The Install page has the steps.</Text>
         <CodeBlock code={USE} />
       </Section>
-      <Section name="This site">
-        <Text size="body">
-          Every page here is made from Paper components and nothing else. The build fails on a raw pixel, color or
-          duration in a stylesheet, and on a class name or style in a page.
-        </Text>
-      </Section>
     </Doc>
   );
 }

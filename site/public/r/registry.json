@@ -416,6 +416,11 @@
           "target": "components/paper/theme.tsx"
         },
         {
+          "path": "packages/paper/src/theme-switch.tsx",
+          "type": "registry:file",
+          "target": "components/paper/theme-switch.tsx"
+        },
+        {
           "path": "packages/paper/src/styles/theme.css",
           "type": "registry:file",
           "target": "components/paper/styles/theme.css"
@@ -497,7 +502,8 @@
       "registryDependencies": [
         "https://design.respan.ai/r/base.json",
         "https://design.respan.ai/r/text.json",
-        "https://design.respan.ai/r/link.json"
+        "https://design.respan.ai/r/link.json",
+        "https://design.respan.ai/r/theme.json"
       ],
       "files": [
         {
