@@ -18,7 +18,7 @@ body {
   outline: 0;
 }
 /* The code takes at least the stage's height, so switching to it never pulls the page up. */
-.example .interspan-code-block {
+.example > .interspan-tabs > .interspan-tab-panel > .interspan-code-block {
   min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
 }
 .example-stage {
@@ -40,7 +40,7 @@ body {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer) {
+.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named]) {
   max-inline-size: none;
 }
 /* A header shown on a page scrolls with it. */

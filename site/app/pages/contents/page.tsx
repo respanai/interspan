@@ -14,6 +14,9 @@ export default function Page() {
       <Section name="Contents">
         <Example name="contents/basic" />
       </Section>
+      <Section name="Two columns">
+        <Example name="contents/columns" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
@@ -24,6 +27,13 @@ export default function Page() {
               </Code>,
               "A name and an anchor for each part.",
               "Required",
+            ],
+            [
+              <Code key="2" copy>
+                columns
+              </Code>,
+              "1, 2",
+              "1",
             ],
           ]}
         />
