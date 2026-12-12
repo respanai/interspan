@@ -9,6 +9,9 @@ Interspan follows semantic versioning. Until 1.0, a minor version can break: rea
 - Docs site: Craft is Skills, with parts named Typography, Emphasis, Motion, Interaction and Stability.
 - Docs site: examples have even padding; Pricing puts its questions under the plans.
 - Docs site: the home hero says why Interspan exists.
+- Rows sit 16 above and below their text, down from 24.
+- Docs site: tighter spacing pass. Titles sit 24 above their lead, example stages are 144 tall, Sign in keeps its secondary actions in the form, the overview body has room between paragraphs.
+- Docs site: the Skills page says how to install and use the skill, with copyable /interspan requests; SKILL.md says what build, review, fix and explain do.
 
 ## 0.16.0 (2026-12-12)
 
