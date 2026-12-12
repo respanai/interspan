@@ -1,5 +1,6 @@
-/* Clauses: a heading per clause and a paragraph per part, all on the text's left edge.
-   The numbers hang in the gutter, set to end one small step before the words, so 1.9 and 1.10 end on one line. */
+/* Clauses: a heading per clause and its paragraphs, all on the text's left edge.
+   The numbers hang in the gutter, set to end one small step before the words, so 5.9 and 5.10 end on one line. */
+@layer interspan.components {
 .interspan-clauses {
   display: flex;
   flex-direction: column;
@@ -53,4 +54,5 @@
   .interspan-clauses {
     padding-inline-start: var(--interspan-space-40);
   }
+}
 }

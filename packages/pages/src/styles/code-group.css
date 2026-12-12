@@ -1,4 +1,5 @@
 /* CodeGroup: a CodeBlock whose first line holds the names. The open one is ink and stands on the hairline in ink. */
+@layer interspan.components {
 .interspan-code-group-list {
   grid-area: title;
   display: flex;
@@ -42,4 +43,5 @@
   .interspan-code-group-list [role="tab"]:hover {
     color: var(--interspan-color-ink);
   }
+}
 }

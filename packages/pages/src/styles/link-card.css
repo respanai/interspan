@@ -1,5 +1,6 @@
 /* LinkCard: one hairline box. The logo sits in a small square, centered on the name and its line beside it.
    Under a pointer the hairline darkens; nothing moves. */
+@layer interspan.components {
 .interspan-link-card {
   display: flex;
   align-items: center;
@@ -47,4 +48,5 @@
   .interspan-link-card:active {
     opacity: var(--interspan-opacity-pressed);
   }
+}
 }

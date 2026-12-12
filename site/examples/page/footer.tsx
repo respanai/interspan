@@ -1,4 +1,8 @@
+"use client";
 import { Footer, Text } from "interspan/pages";
+
+/** Opens your consent manager's settings. */
+const openCookieSettings = () => {};
 
 export default function PageFooter() {
   return (
@@ -12,8 +16,9 @@ export default function PageFooter() {
         { name: "Legal", items: [{ name: "Terms", href: "#" }, { name: "Privacy", href: "#" }] },
       ]}
       legal="© 2026 Tidewater Lab"
+      links={[{ name: "Cookie settings", onClick: openCookieSettings }]}
       social={[
-        { name: "GitHub", href: "#" },
+        { name: "GitHub", href: "#", count: "1.2K" },
         { name: "X", href: "#" },
       ]}
     />
