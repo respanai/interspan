@@ -17,6 +17,8 @@
   position: relative;
   flex: none;
   height: var(--interspan-size-target);
+  margin: 0;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--interspan-color-ink-soft);
@@ -90,4 +92,11 @@
 .interspan-tabs[data-variant="switch"] > .interspan-tab-panel {
   padding-top: 0;
 }
+}
+/* The one way things arrive (also in base.css): from --interspan-from to their place, fading in. */
+@keyframes interspan-arrive {
+  from {
+    opacity: 0;
+    translate: var(--interspan-from);
+  }
 }
