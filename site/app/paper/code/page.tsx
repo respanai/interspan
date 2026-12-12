@@ -19,9 +19,7 @@ export default function Page() {
         </Example>
       </Section>
       <Section name="Block">
-        <Example stack code={`<CodeBlock code={sample} />`}>
-          <CodeBlock code={SAMPLE} />
-        </Example>
+        <CodeBlock code={SAMPLE} />
         <Text size="body">A long line scrolls sideways. It never wraps.</Text>
       </Section>
       <Section name="Props">

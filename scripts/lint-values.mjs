@@ -17,7 +17,7 @@ for (const file of css) {
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {
     const code = line.replace(/\/\*.*?\*\//g, "");
     if (/^\s*(\/\*|\*)/.test(line)) return;
-    const body = code.replace(/@media[^{]*\{/, "");
+    const body = code.replace(/@(media|container)[^{]*\{/, "");
     for (const [re, what] of [
       [/(?<![\w-])\d*\.?\d+px/, "raw px"],
       [/#[0-9a-fA-F]{3,8}\b/, "raw color"],

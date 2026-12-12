@@ -36,7 +36,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray" }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "", tone: "gray", fit: true }]}
           rows={[
             [<Code key="1">columns</Code>, "A name for each column. align end for numbers, tone gray for a quiet column, nowrap to keep it on one line.", "Required"],
             [<Code key="2">rows</Code>, "One cell per column, in order.", "Required"],

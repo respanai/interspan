@@ -12,7 +12,7 @@ export default function Page() {
     <Doc path="/paper/space/" name="Space" lead="One scale of eight steps. Every gap, padding and margin is one of them.">
       <Section name="Scale">
         <Table
-          columns={[{ name: "", fit: true }, { name: "Token", nowrap: true }, { name: "Size", align: "end" }, { name: "Units of 8", align: "end", tone: "gray" }]}
+          columns={[{ name: "" }, { name: "Token", nowrap: true }, { name: "Size", align: "end" }, { name: "Units of 8", align: "end", tone: "gray" }]}
           rows={space.map((n, i) => [<Ruler key={n} px={n} />, <Code key="c">{`--paper-space-${n}`}</Code>, px(n), String(STEP[i])])}
         />
       </Section>
