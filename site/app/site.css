@@ -39,8 +39,12 @@ body {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-mode) {
+.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer) {
   max-inline-size: none;
+}
+/* A header shown on a page scrolls with it. */
+.example-stage > .interspan-header {
+  position: static;
 }
 .pair {
   display: grid;
