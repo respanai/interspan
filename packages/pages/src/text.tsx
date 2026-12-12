@@ -3,8 +3,8 @@ import type { FontName } from "./tokens";
 
 /** Every font token but code, which Code and CodeBlock set. */
 export type TextSize = Exclude<FontName, "code">;
-/** ink is the default. soft is secondary text. faint is for marks and placeholders, never for words that must be read. */
-export type TextTone = "ink" | "soft" | "faint";
+/** ink is the default. soft is secondary text. muted is counts, times and meta. faint is for marks and placeholders, never for words that must be read. */
+export type TextTone = "ink" | "soft" | "muted" | "faint";
 
 /** Every piece of text on a page. The size carries its own weight, line height and letter spacing. `ref` reaches the element (React 19). */
 export function Text({ ref, ...props }: {

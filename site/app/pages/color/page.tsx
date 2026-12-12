@@ -14,6 +14,7 @@ const SURFACE: ColorName[] = [
   "line",
   "ink",
   "ink-soft",
+  "ink-muted",
   "ink-faint",
   "on-ink",
   "ink-hover",

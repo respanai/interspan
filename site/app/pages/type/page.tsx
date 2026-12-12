@@ -1,5 +1,5 @@
-import { Code, Table, Text, type TextSize, type FontName } from "interspan/pages";
-import { font } from "interspan/pages/tokens";
+import { Code, Table, Text, type TextSize, type TextTone, type FontName } from "interspan/pages";
+import { color, font } from "interspan/pages/tokens";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
@@ -21,6 +21,11 @@ const SAMPLE: Record<TextSize, string> = {
   label: "Quiet type, set with care",
   overline: "Section",
 };
+const TONES: [TextTone, "ink" | "ink-soft" | "ink-muted"][] = [
+  ["ink", "ink"],
+  ["soft", "ink-soft"],
+  ["muted", "ink-muted"],
+];
 const track = (n: number) => (n === 0 ? "0" : `${n}em`);
 
 export default function Page() {
@@ -42,6 +47,18 @@ export default function Page() {
               {SAMPLE[s]}
             </Text>,
             `${font[s].desktop[0]} / ${font[s].desktop[1]}`,
+          ])}
+        />
+      </Section>
+      <Section name="Tones">
+        <Table
+          columns={[{ name: "Tone", nowrap: true }, { name: "Sample" }, { name: "Use" }]}
+          rows={TONES.map(([tone, token]) => [
+            <Code key="n" copy={`tone="${tone}"`}>{tone}</Code>,
+            <Text key="s" as="span" size="body" tone={tone}>
+              {SAMPLE.body}
+            </Text>,
+            color[token].use,
           ])}
         />
       </Section>
