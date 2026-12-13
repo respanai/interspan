@@ -16,7 +16,7 @@ export default function LinkVariants() {
       <Link href="/changelog/" variant="subtle">
         Subtle
       </Link>
-      <Link href="https://example.com" variant="standalone">
+      <Link href="https://respan.ai" variant="standalone">
         Leaves the site
       </Link>
     </Stack>
