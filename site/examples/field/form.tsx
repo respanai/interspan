@@ -4,8 +4,17 @@ export default function FieldForm() {
   return (
     <form action="#">
       <Stack gap={24}>
-        <Field label="Email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required />
+        <Field
+          size="large"
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="name@example.com"
+          required
+        />
         <Select
+          size="large"
           label="Role"
           name="role"
           placeholder="Choose a role"

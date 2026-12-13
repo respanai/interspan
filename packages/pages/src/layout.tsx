@@ -15,7 +15,8 @@ export function Stack(props: { gap: Space; as?: "div" | "section" | "header"; ch
 /** Things side by side, a step of the scale apart. They wrap when the line is full. */
 export function Row(props: {
   gap: Space;
-  align: "center" | "baseline" | "start";
+  /** baseline for words of any size; end for controls under labels, so their boxes end on one line. */
+  align: "center" | "baseline" | "start" | "end";
   /** First thing at the start of the line, last at the end. */
   spread?: boolean;
   children: ReactNode;

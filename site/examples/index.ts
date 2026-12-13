@@ -60,6 +60,7 @@ import radiogroup_error from "./radiogroup/error";
 import rows_basic from "./rows/basic";
 import select_basic from "./select/basic";
 import select_error from "./select/error";
+import select_sizes from "./select/sizes";
 import sidenote_basic from "./sidenote/basic";
 import steps_basic from "./steps/basic";
 import table_basic from "./table/basic";
@@ -134,6 +135,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "select/basic": select_basic,
   "select/error": select_error,
+  "select/sizes": select_sizes,
   "sidenote/basic": sidenote_basic,
   "steps/basic": steps_basic,
   "table/basic": table_basic,
