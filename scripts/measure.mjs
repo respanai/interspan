@@ -82,7 +82,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       return {
         wide,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        mainLeft: r(main).left, mainRight: r(main).right, bar: r(document.querySelector(".interspan-header")).height,
+        mainLeft: r(main).left, mainRight: r(main).right, sideRight: (() => { const n = document.querySelector(".interspan-page-side nav"); return n ? r(n).right : 0; })(), bar: r(document.querySelector(".interspan-header")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
         leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
         ...(h2 ? {
@@ -107,9 +107,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} page starts on the margin`, m.mainLeft, L.margin);
       eq(`${at} page ends on the margin`, width - m.mainRight, L.margin);
     } else if (mode === "desktop") {
-      const col = (width - 2 * L.margin - 3 * L.gutter) / 4;
-      eq(`${at} document starts on column 2`, m.mainLeft, L.margin + col + L.gutter);
-      eq(`${at} document ends on column 4`, m.mainRight, L.margin + 4 * col + 3 * L.gutter);
+      // The page starts one margin after the side's longest name and is never wider than 1040, nor past the right margin.
+      eq(`${at} document starts one margin after the side`, m.mainLeft - m.sideRight, L.margin, 1);
+      eq(`${at} document width`, m.mainRight - m.mainLeft, Math.min(spaceAt(104, width) * 10, width - L.margin - m.mainLeft), 0.5);
     } else {
       eq(`${at} margin`, m.mainLeft, L.margin);
     }

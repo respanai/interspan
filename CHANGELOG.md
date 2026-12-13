@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.38.0 (2026-12-13)
+
+- Page with nav on a desktop: the side is as wide as its longest name, the page starts one margin after it and is at most 1040 wide. A wider window leaves the extra room on the right instead of spreading the page.
+
 ## 0.37.0 (2026-12-13)
 
 - Product and docs pages read larger on a desktop: each text size is the larger of its desktop and phone size, so a desktop never reads smaller than a phone. Body 15, label 13, code 13, small 12. Headings and titles are unchanged. Fluid (marketing) pages are unchanged.
