@@ -1,0 +1,257 @@
+/* Video: a black frame of a fixed shape, the picture letterboxed in it, and controls over its foot. A video looks the same
+   in both modes, so every color here is a media token. The controls sit on the scrubber's 16 inset: glyphs and words start
+   where the line starts. */
+@layer interspan.components {
+.interspan-video {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  container-type: size;
+  aspect-ratio: 16 / 9;
+  background: var(--interspan-color-media);
+  color: var(--interspan-color-on-media);
+}
+.interspan-video[data-aspect="4/3"] { aspect-ratio: 4 / 3; }
+.interspan-video[data-aspect="1/1"] { aspect-ratio: 1; }
+.interspan-video[data-aspect="9/16"] { aspect-ratio: 9 / 16; }
+/* The picture and what is drawn on it turn together. On a quarter turn the box swaps its sides first, so the turned
+   picture still fits the frame. */
+.interspan-video-picture {
+  position: absolute;
+  inset: 0;
+}
+.interspan-video-picture[data-rotation="180"] {
+  rotate: 180deg;
+}
+.interspan-video-picture:is([data-rotation="90"], [data-rotation="270"]) {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  translate: -50% -50%;
+}
+.interspan-video-picture[data-rotation="90"] { rotate: 90deg; }
+.interspan-video-picture[data-rotation="270"] { rotate: 270deg; }
+.interspan-video-picture > :is(video, img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.interspan-video-overlay {
+  position: absolute;
+  inset: 0;
+}
+.interspan-video-chip {
+  position: absolute;
+  top: var(--interspan-space-16);
+  left: var(--interspan-space-16);
+  max-width: calc(100% - var(--interspan-space-16) * 2);
+  padding: var(--interspan-space-8);
+  overflow-x: clip;
+  background: var(--interspan-color-media-scrim);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  text-box: trim-both cap alphabetic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The bar: a shade along the foot. Shown while paused; while playing, only under a pointer or with focus inside, and
+   always where there is no pointer to bring it back. It fades, and never moves. */
+.interspan-video-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  background: var(--interspan-color-media-scrim);
+  transition: opacity var(--interspan-duration-fast);
+}
+.interspan-video-bar[data-playing]:not(:has([data-dragging])) {
+  opacity: 0;
+}
+.interspan-video:is(:hover, :focus-within) .interspan-video-bar[data-playing] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .interspan-video-bar[data-playing] {
+    opacity: 1;
+  }
+}
+.interspan-video .interspan-video-bar[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The scrubber: a 12 high strip to press, its line 2 thick and 4 under a pointer, played in white. */
+.interspan-video-scrubber {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--interspan-space-12);
+  padding-inline: var(--interspan-space-16);
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.interspan-video-track {
+  position: relative;
+  flex: 1;
+  height: calc(var(--interspan-size-line) * 2);
+  background: var(--interspan-color-media-track);
+  transition: height var(--interspan-duration-fast);
+}
+.interspan-video-scrubber:is(:hover, [data-dragging], :focus-visible) .interspan-video-track {
+  height: var(--interspan-space-4);
+}
+.interspan-video-scrubber:focus-visible .interspan-video-track {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-on-media);
+  outline-offset: var(--interspan-size-line);
+}
+.interspan-video-played {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: calc(var(--interspan-video-share) * 100%);
+  background: var(--interspan-color-on-media);
+}
+.interspan-video-tip {
+  position: absolute;
+  bottom: 100%;
+  /* Kept inside the frame near either end: half a time's width from the edge. */
+  left: clamp(
+    calc(var(--interspan-space-16) + 3.5ch + var(--interspan-space-4)),
+    calc(var(--interspan-space-16) + var(--interspan-video-hover) * (100% - var(--interspan-space-16) * 2)),
+    calc(100% - var(--interspan-space-16) - 3.5ch - var(--interspan-space-4))
+  );
+  translate: -50% 0;
+  padding: var(--interspan-space-4);
+  background: var(--interspan-color-media-scrim);
+  font: var(--interspan-font-small);
+  font-family: var(--interspan-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The row of controls: one line, glyphs on the 16 inset (a control's box hangs its padding outside it). */
+.interspan-video-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  height: var(--interspan-space-40);
+  padding-inline: calc(var(--interspan-space-16) - var(--interspan-space-8));
+}
+.interspan-video-control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  height: calc(var(--interspan-space-24) + var(--interspan-space-8));
+  padding: 0 var(--interspan-space-8);
+  border: 0;
+  background: none;
+  color: var(--interspan-color-on-media);
+  font: var(--interspan-font-label);
+  font-family: var(--interspan-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color var(--interspan-duration-fast);
+}
+/* An action is words, so it takes the sans label face. */
+.interspan-video-control[data-word] {
+  font-family: var(--interspan-font-family-sans);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-video-control[data-square] {
+  justify-content: center;
+  width: calc(var(--interspan-space-24) + var(--interspan-space-8));
+  padding: 0;
+}
+.interspan-video-control::after {
+  content: "";
+  position: absolute;
+  inset: calc((100% - var(--interspan-size-target)) / 2) 0;
+}
+@media (hover: hover) {
+  .interspan-video-control:hover {
+    background: var(--interspan-color-media-track);
+  }
+}
+.interspan-video-control:active {
+  background: var(--interspan-color-media-track);
+  transition: none;
+}
+.interspan-video-control:focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-on-media);
+  outline-offset: calc(var(--interspan-size-outline) * -1);
+}
+.interspan-video-control .interspan-kbd {
+  background: var(--interspan-color-media-track);
+  color: var(--interspan-color-on-media);
+}
+.interspan-video-glyph {
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: currentColor;
+  mask: var(--interspan-video-glyph) center / 100% no-repeat;
+}
+.interspan-video-glyph[data-glyph="play"] { --interspan-video-glyph: var(--interspan-glyph-play); }
+.interspan-video-glyph[data-glyph="pause"] { --interspan-video-glyph: var(--interspan-glyph-pause); }
+.interspan-video-glyph[data-glyph="rotate"] { --interspan-video-glyph: var(--interspan-glyph-rotate); }
+.interspan-video-time {
+  padding-inline: var(--interspan-space-4);
+  font: var(--interspan-font-label);
+  font-family: var(--interspan-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.interspan-video-time-total {
+  color: var(--interspan-color-on-media-soft);
+}
+.interspan-video-live {
+  font-family: var(--interspan-font-family-sans);
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-video-end {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  margin-inline-start: auto;
+}
+/* A narrow frame keeps every control: the key hint goes first (and on touch, where there is no key), then the length. */
+@container (max-width: 479px) {
+  .interspan-video-control .interspan-kbd { display: none; }
+}
+@media (pointer: coarse) {
+  .interspan-video-control .interspan-kbd { display: none; }
+}
+@container (max-width: 359px) {
+  .interspan-video-time-total { display: none; }
+}
+/* A small tile: no key hint, nothing past the time. */
+.interspan-video-bar[data-kind="tile"] .interspan-video-tools {
+  height: calc(var(--interspan-space-24) + var(--interspan-space-8));
+}
+
+/* The toolbar under the frame: as wide as it, the start on the left and the end on the right, wrapping on a phone. */
+.interspan-video-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+}
+.interspan-video-toolbar-start,
+.interspan-video-toolbar-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.44.0",
+  "version": "0.45.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -430,6 +430,15 @@
       "files": [
         "heading.tsx",
         "styles/heading.css"
+      ]
+    },
+    "video": {
+      "files": [
+        "video.tsx",
+        "styles/video.css"
+      ],
+      "needs": [
+        "kbd"
       ]
     },
     "writing": {

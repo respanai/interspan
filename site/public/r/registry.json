@@ -1286,6 +1286,29 @@
       ]
     },
     {
+      "name": "interspan-video",
+      "type": "registry:component",
+      "title": "Interspan video",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/kbd.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/video.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/video.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/video.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/video.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/video.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-writing",
       "type": "registry:component",
       "title": "Interspan writing",
