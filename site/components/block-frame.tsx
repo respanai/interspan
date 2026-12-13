@@ -1,15 +1,18 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { CodeBlock, Link, Picker, Row, Stack, Tabs, Text } from "interspan/pages";
+import { Button, Code, CodeBlock, Link, Row, Segmented, Stack, Text } from "interspan/pages";
 import { hrefOf } from "./nav";
 
-type Width = "desktop" | "phone";
+type View = "preview" | "code";
+type Width = "desktop" | "tablet" | "phone";
 
 /**
- * A block live in a frame, as wide as a desktop or a phone, and its file. The frame is as tall as the block, so nothing
- * scrolls inside it, and the block takes the docs' light or dark and follows it when it changes. Under it, what it is made of.
+ * A block live in a frame and its file. One row over the frame: Preview or Code on the left; the width, the command that
+ * adds it (a click copies it) and Open, to the block's page or, there, the block alone at full screen, on the right. The frame is as tall as the block at that width, so nothing scrolls inside it, and the block takes the
+ * docs' light or dark and follows it. Under it, what it is made of.
  */
-export function BlockFrame(props: { slug: string; name: string; source: string; madeOf: string[] }) {
+export function BlockFrame(props: { slug: string; name: string; source: string; madeOf: string[]; open: { name: string; href: string } }) {
+  const [view, setView] = useState<View>("preview");
   const [width, setWidth] = useState<Width>("desktop");
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState<number | null>(null);
@@ -53,36 +56,41 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
   }, []);
   return (
     <Stack gap={16}>
-      <div className="block-frame">
-        {/* The width sits at the end of the Preview and Code row. */}
-        <div className="block-frame-width">
-          <Picker
-            kind="one"
-            label="Width"
-            hideLabel
-            value={width}
-            onChange={(v) => setWidth(v as Width)}
-            options={[
-              { value: "desktop", label: "Desktop" },
-              { value: "phone", label: "Phone" },
-            ]}
-          />
-        </div>
-        <Tabs
+      <div className="block-frame-bar">
+        <Segmented
           label={`${props.name} view`}
-          variant="switch"
-          tabs={[
-            {
-              name: "Preview",
-              content: (
-                <div className="block-frame-stage" data-width={width} style={height ? ({ "--block-frame-height": `${height}px` } as CSSProperties) : undefined}>
-                  <iframe ref={frame} src={`/blocks/${props.slug}/view/`} title={props.name} scrolling="no" />
-                </div>
-              ),
-            },
-            { name: "Code", content: <CodeBlock title={`${props.slug}.tsx`} code={props.source} /> },
+          value={view}
+          onChange={(v) => setView(v as View)}
+          options={[
+            { value: "preview", label: "Preview" },
+            { value: "code", label: "Code" },
           ]}
         />
+        <Row gap={8}>
+          {/* The width keeps its room while the code shows, so the row never moves. */}
+          <span className="block-frame-width" data-hidden={view === "code" ? "" : undefined}>
+            <Segmented
+              label="Width"
+              value={width}
+              onChange={(v) => setWidth(v as Width)}
+              options={[
+                { value: "desktop", label: "Desktop" },
+                { value: "tablet", label: "Tablet" },
+                { value: "phone", label: "Phone" },
+              ]}
+            />
+          </span>
+          <Code copy>{`npx interspan add ${props.slug}`}</Code>
+          <Button variant="plain" href={props.open.href}>
+            {props.open.name}
+          </Button>
+        </Row>
+      </div>
+      <div className="block-frame" data-view={view}>
+        <div className="block-frame-stage" data-width={width} style={height ? ({ "--block-frame-height": `${height}px` } as CSSProperties) : undefined}>
+          <iframe ref={frame} src={`/blocks/${props.slug}/view/`} title={props.name} scrolling="no" />
+        </div>
+        {view === "code" ? <CodeBlock title={`${props.slug}.tsx`} code={props.source} /> : null}
       </div>
       <Row gap={16} align="center">
         <Text size="label" tone="soft">

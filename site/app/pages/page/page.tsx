@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Code, Table } from "interspan/pages";
+import { Code, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
@@ -39,6 +39,16 @@ export default function Page() {
         />
       </Section>
       <Section name="Footer">
+        <Table
+          columns={[{ name: "position", nowrap: true }, { name: "Where it stands" }, { name: "For" }]}
+          rows={[
+            ["fixed", "Held at the window's foot, one line, the page scrolling under it. At the end on a phone", "Docs, changelogs, product screens"],
+            ["end", "After the page, never above the window's foot", "Marketing, articles"],
+          ]}
+        />
+        <Text size="body" tone="soft">
+          A place is offered once: the Page leaves out any footer link the header already has.
+        </Text>
         <Example name="page/footer" />
       </Section>
       <Section name="Props">
@@ -50,11 +60,14 @@ export default function Page() {
             prop("home", "Where the name leads.", "Required"),
             prop("name", "The site's name beside the logo.", "None"),
             prop("links", "The site's main places.", "None"),
+            prop("maker", "Who makes the site: logo, href and label, after a hairline.", "None"),
+            prop("social", "Icon links, such as GitHub, at the end of the header.", "None"),
             prop("search", "A Command.", "None"),
             prop("actions", "Buttons at the end of the header.", "None"),
             prop("nav", "Contents in groups, and the page you are on.", "None"),
             prop("mode", "light or dark, with no switch.", "None"),
-            prop("footer", "A Footer.", "None"),
+            prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
+            prop("fluid", "Sizes grow with the window, for marketing.", "false"),
           ]}
         />
         <Table

@@ -1,4 +1,4 @@
-import { Callout, Cell, Footer, Grid, Page, Rows, Stack, Text } from "interspan/pages";
+import { Callout, Cell, Grid, Page, Rows, Stack, Text } from "interspan/pages";
 
 export default function Changelog() {
   return (
@@ -10,7 +10,7 @@ export default function Changelog() {
         { name: "Changelog", href: "#changelog", current: true },
         { name: "Docs", href: "#docs" },
       ]}
-      footer={<Footer note="Tidewater Lab" />}
+      footer={{ position: "fixed", note: "Tidewater Lab" }}
     >
       <Grid>
         <Cell span={1}>

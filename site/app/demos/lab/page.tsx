@@ -1,4 +1,4 @@
-import { Button, Cell, Figure, Figures, Footer, Grid, Page, Row, Rows, Section, Stack, Text } from "interspan/pages";
+import { Button, Cell, Figure, Figures, Grid, Page, Row, Rows, Section, Stack, Text } from "interspan/pages";
 
 export const metadata = { title: "Tidewater Lab" };
 
@@ -59,18 +59,17 @@ export default function Lab() {
           </Button>
         </>
       }
-      footer={
-        <Footer
-          logo={BRAND.logo}
-          note="Lisbon. Papers under CC BY 4.0."
-          groups={[
-            { name: "Research", items: [{ name: "Papers", href: "#research" }, { name: "Code", href: "#tide-runtime" }] },
-            { name: "Lab", items: [{ name: "People", href: "#people" }, { name: "Join", href: "#join" }] },
-          ]}
-          legal="© 2026"
-          social={[{ name: "GitHub", href: "#tide-runtime" }]}
-        />
-      }
+      footer={{
+        position: "end",
+        logo: BRAND.logo,
+        note: "Lisbon. Papers under CC BY 4.0.",
+        groups: [
+          { name: "Research", items: [{ name: "Papers", href: "#research" }, { name: "Code", href: "#tide-runtime" }] },
+          { name: "Lab", items: [{ name: "People", href: "#people" }, { name: "Join", href: "#join" }] },
+        ],
+        legal: "© 2026",
+        social: [{ name: "GitHub", href: "#tide-runtime" }],
+      }}
     >
       <Section>
         <Grid>

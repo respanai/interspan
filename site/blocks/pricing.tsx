@@ -1,4 +1,4 @@
-import { Accordion, Button, Cell, Footer, Grid, List, Page, Stack, Text } from "interspan/pages";
+import { Accordion, Button, Cell, Grid, List, Page, Stack, Text } from "interspan/pages";
 
 const PLANS = [
   { name: "Starter", price: "$0", note: "Free", items: ["3 streams", "1 seat", "Community help"], action: "Start free", isMain: false },
@@ -16,7 +16,7 @@ export default function Pricing() {
         { name: "Pricing", href: "#pricing", current: true },
         { name: "Docs", href: "#docs" },
       ]}
-      footer={<Footer note="Tidewater Lab" />}
+      footer={{ position: "end", note: "Tidewater Lab" }}
     >
       <Stack gap={64}>
         <Stack gap={24}>
