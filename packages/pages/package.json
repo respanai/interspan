@@ -1,7 +1,7 @@
 {
   "name": "interspan",
-  "version": "0.27.0",
-  "description": "Open source React design system by Respan. Components, tokens and an agent skill.",
+  "version": "0.30.0",
+  "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
   "license": "MIT",
   "homepage": "https://design.respan.ai",
   "repository": {
@@ -10,27 +10,42 @@
     "directory": "packages/pages"
   },
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
   "bin": {
     "interspan": "./bin/interspan.mjs"
   },
   "files": [
     "bin",
+    "dist",
     "src",
     "registry.json",
     "registry.ts"
   ],
   "exports": {
-    "./pages": "./src/index.ts",
-    "./pages/tokens": "./src/tokens.ts",
+    "./pages": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "default": "./dist/charts.js"
+    },
+    "./pages/style.css": "./dist/style.css",
+    "./pages/roboto-mono.css": "./dist/roboto-mono.css",
+    "./pages/tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
     "./pages/tokens.css": "./src/tokens.css",
     "./pages/interspan.css": "./src/interspan.css",
     "./pages/fonts.css": "./src/fonts.css",
-    "./pages/registry": "./registry.ts",
-    "./pages/fonts-roboto-mono.css": "./src/fonts-roboto-mono.css"
+    "./pages/fonts-roboto-mono.css": "./src/fonts-roboto-mono.css",
+    "./pages/registry": "./registry.ts"
   },
-  "dependencies": {
-    "@fontsource-variable/inter": "^5",
-    "@fontsource-variable/roboto-mono": "^5"
+  "scripts": {
+    "prepack": "node ../../scripts/build-package.ts"
   },
   "peerDependencies": {
     "react": ">=19",

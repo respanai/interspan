@@ -2,7 +2,7 @@ import type { CommandItem } from "interspan/pages";
 import { color, colorDark, duration, ease, font, space, toHex } from "interspan/pages/tokens";
 import { site } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
-import { COMPONENTS, GROUPS, hrefOf } from "./nav";
+import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
 
 const cssVar = (name: string) => `var(--interspan-${name})`;
 
@@ -24,6 +24,7 @@ export const searchItems: CommandItem[] = [
     g.items.map((i) => ({ group: g.name, title: i.name, href: i.href })),
   ),
   ...COMPONENTS.map((name) => ({ group: "Components", title: name, href: hrefOf(name) })),
+  ...CHARTS.map((name) => ({ group: "Charts", title: name, href: hrefOf(name) })),
   ...Object.entries(color).map(([name, c]) => ({
     group: "Tokens",
     title: `color-${name}`,
@@ -61,5 +62,5 @@ export const searchItems: CommandItem[] = [
       href: `/skills/${p.name.toLowerCase()}/`,
     })),
   ),
-  { group: "Actions", title: "Copy install command", keywords: "npx add base cli", copy: `npx interspan add base` },
+  { group: "Actions", title: "Copy install command", keywords: "npm install package", copy: `npm i interspan` },
 ];

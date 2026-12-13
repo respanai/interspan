@@ -8,6 +8,9 @@ const src = join(process.cwd(), "../packages/pages/src");
 const read = (file: string) => readFileSync(join(src, file), "utf8").trimEnd();
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 
+const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkline", "stat", "meter"]);
+const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
+
 /** How to add a component to a project, then every line of it: the component and its styles. */
 export function Source(props: { name: Exclude<RegistryName, "base"> }) {
   const item: RegistryItem = registry[props.name];
@@ -21,15 +24,19 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           label="Install"
           variant="switch"
           tabs={[
-            { name: "CLI", content: <CodeBlock code={`npx interspan add ${props.name}`} /> },
+            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/pages/style.css";${CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "interspan/charts";` : ""}`} /> },
             {
-              name: "Manual",
-              content: <CodeBlock code={needs.flatMap((n) => (registry[n] as RegistryItem).files).map((f) => `${target}/${f}`).join("\n")} />,
+              name: "Copy",
+              content: (
+                <>
+                  <CodeBlock code={`npx interspan add ${props.name}`} />
+                  <Text size="body">To change the component itself. Load its styles once, in the root layout.</Text>
+                  <CodeBlock code={setup} />
+                </>
+              ),
             },
           ]}
         />
-        <Text size="body">Load the styles once, in the root layout.</Text>
-        <CodeBlock code={setup} />
       </Section>
       <Section name="Source">
         <Tabs label="Source" variant="switch" tabs={item.files.map((file) => ({ name: file.replace("styles/", ""), content: <CodeBlock code={read(file)} /> }))} />

@@ -12,6 +12,51 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
 - New size tokens `icon` (16) and `icon-large` (20).
 
+## 0.30.0 (2026-12-13)
+
+Charts, drawn by Interspan and styled like the rest. Gray by default; color only for meaning.
+
+- `import { LineChart, AreaChart, BarChart, Sparkline, Stat, Meter } from "interspan/charts"`. Hand a chart rows and say which key is x and which are y. No chart library underneath.
+- LineChart: one line per series, names at the line ends, the period before as a dashed line, a dashed last segment while a period is still open, marks for a budget or a target. AreaChart stacks.
+- BarChart: series stack; values under zero stack down from a zero line. `horizontal` puts names on the left.
+- One unit and one precision per axis: `format` is count (K/M/B), money ($), percent or duration (ms, s, m). Zero is always on the axis.
+- Hover or arrow keys show every value at that point, sorted, with a total when series stack. The tooltip stays inside the chart. Every chart carries a table of its rows for screen readers.
+- `tone` gives a series its meaning: success, warning or error. Everything else is shades of ink.
+- Stat: a label, a value, its change colored by whether up is good, and an optional trend line. Meter: turns orange at 80% and red at 100%. Sparkline: a trend in a table cell or a line of text.
+- Header: a brand with `logoSize: "large"` is 3 units tall, as the lab (24 at 390 and 1440, 30 at 1920).
+- Docs nav: a group name sits as far from its first link as the links sit from each other.
+- style.css names the layer order first: `theme, base, interspan, components, utilities`. Your styles in `base` sit under Interspan; Tailwind needs no setup when style.css is imported before it.
+
+## 0.29.0 (2026-12-13)
+
+No setup. Install the package, import one stylesheet, use the components.
+
+- `npm i interspan`, then `import "interspan/pages/style.css"` once. The package ships compiled components (no transpile step) and one stylesheet with the tokens, every component, Inter and Respan Mono. Nothing to copy into `public`, no font package to add. Tested in a new Next.js app and a new Vite app with no config.
+- Defaults are the opinions, so a prop is only set to say something else: Button is small and secondary, Text is body, Stack is 24 apart, Row is 8 apart and centered, Field and Select are large. Every one of these props still takes the other values. Field and Select no longer require `size` (0.28.0 did).
+- A Page that is the whole body takes the browser's margin off it and paints it in paper.
+- `interspan/pages/roboto-mono.css` swaps in Roboto Mono with `data-mono="roboto"` on `html`.
+- Header on a phone: the main action stays beside the menu, on the header's center line with the logo. It is the primary, or the first secondary when there is no primary. The menu holds the rest; a bracket action is still left out. With nothing else to hold, there is no menu.
+- On a phone, an open menu, dialog or search no longer keeps a scrollbar gutter, so nothing moves sideways and the menu's sides stay even.
+- Each GitHub release carries the packed package, so a version installs from its release before it is on npm.
+- `npx interspan add` still copies a component's source, for when you change the component itself.
+
+## 0.28.0 (2026-12-13)
+
+- Breaking: Field and Select take `size`, small or large, required as on Button. Small is a small button's height (34 at 1440) with label-size words; large is a form's (44, body). A row of small controls is one height and one text size.
+- Row takes `align="end"`, for controls under labels: their boxes end on one line.
+- Footer on a desktop: group names stand on the foot of the logo's letters, and the first links share the note's first line, as the landing.
+
+## 0.27.1 (2026-12-13)
+
+A pass on the basics: every tooltip and hover card hovered and measured on every docs page, and every control clicked and driven by keyboard.
+
+- HoverCard: when it fits neither below nor above, it takes the side with more room and stays inside the window. It is placed again when its content changes size.
+- Command: Escape closes it even with words typed (a search field used to take the first Escape to clear itself).
+- Header on a phone: the logo and the menu, on one center line. Actions move into the menu, the primary last and full width; a bracket action is left out on phones. A header whose only action is one primary keeps it, with no menu.
+- The menu button centers on the header (0.27.0 had it on the words' baseline).
+- Footer: group names stand on the logo's foot beside it. Links are trimmed to their capitals, 16 apart, 24 on a phone, 28 under a group's name. On a phone the legal line and the marks share one line, the marks on the right margin.
+- Contents: a grid cell that holds only a rail leaves with it under the desktop width, so it opens no gap.
+
 ## 0.27.0 (2026-12-13)
 
 - Breaking: install with Interspan's own command, `npx interspan add button`. It copies the files from the package, with what they need, and installs their npm packages. `npx interspan list` shows every item; `npx interspan@<version>` pins one. No shadcn.

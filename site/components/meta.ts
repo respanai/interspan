@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { repo, site } from "interspan/pages/registry";
-import { COMPONENTS, FOUNDATIONS, hrefOf } from "./nav";
+import { CHARTS, COMPONENTS, FOUNDATIONS, hrefOf } from "./nav";
 
 /** The site's one address. Canonicals, the sitemap and share tags all start here. */
 export const SITE = site;
@@ -31,7 +31,7 @@ const end = (lead: string) => (/[.?]$/.test(lead) ? lead : `${lead}.`);
 
 /** A docs page's metadata from its name and lead, so the lead is written once. Components and foundations get their own title shapes. */
 export function docMetadata(name: string, lead: string, path: string, description?: string): Metadata {
-  const component = COMPONENTS.find((c) => hrefOf(c) === path);
+  const component = [...COMPONENTS, ...CHARTS].find((c) => hrefOf(c) === path);
   if (component) {
     return pageMetadata({
       title: `${component}: React component · ${NAME}`,

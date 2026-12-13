@@ -1,0 +1,56 @@
+// Builds packages/pages/dist: what `npm i interspan` gives a project, so it needs no setup.
+//   dist/*.js, *.d.ts  the components, compiled, "use client" kept, so no transpile step in the project
+//   dist/style.css     fonts, tokens and every component in one file, with no @import left to resolve
+//   dist/fonts/        Inter and Respan Mono, the only files style.css points at
+// The source stays in src/ for `npx interspan add`, which copies it.
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { basename, dirname, join, resolve } from "node:path";
+
+const root = resolve(import.meta.dirname, "..");
+const pkg = join(root, "packages/pages");
+const src = join(pkg, "src");
+const dist = join(pkg, "dist");
+const require = createRequire(join(root, "package.json"));
+
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(join(dist, "fonts"), { recursive: true });
+
+// 1. Components. Relative imports get their .js, so every bundler and Node resolve them as written.
+execFileSync(join(root, "node_modules/.bin/tsc"), ["-p", join(pkg, "tsconfig.build.json")], { stdio: "inherit" });
+for (const file of readdirSync(dist)) {
+  if (!/\.(js|d\.ts)$/.test(file)) continue;
+  const path = join(dist, file);
+  const text = readFileSync(path, "utf8").replace(/(from\s+|import\s*\(\s*)"(\.\/[^"]+?)"/g, (_, lead, spec) =>
+    spec.endsWith(".js") ? `${lead}"${spec}"` : `${lead}"${spec}.js"`,
+  );
+  writeFileSync(path, text);
+}
+
+// 2. One stylesheet. Follows src/style.css and inlines every @import; font files are copied beside it.
+const fonts = new Set<string>();
+function inline(file: string): string {
+  const css = readFileSync(file, "utf8");
+  return css
+    .replace(/@import\s+"([^"]+)";/g, (_, spec: string) => {
+      const target = spec.startsWith(".") ? join(dirname(file), spec) : require.resolve(spec);
+      return inline(target);
+    })
+    .replace(/url\((["']?)([^)"']+\.woff2)\1\)/g, (_, _q, ref: string) => {
+      const from = ref.startsWith("/fonts/") ? join(root, "site/public", ref) : join(dirname(file), ref);
+      const name = basename(from);
+      if (!fonts.has(name)) {
+        copyFileSync(from, join(dist, "fonts", name));
+        fonts.add(name);
+      }
+      return `url("./fonts/${name}")`;
+    });
+}
+const header = `/* Interspan ${JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version}. Fonts, tokens and every component. */\n`;
+writeFileSync(join(dist, "style.css"), header + inline(join(src, "style.css")));
+writeFileSync(join(dist, "roboto-mono.css"), inline(join(src, "fonts-roboto-mono.css")));
+copyFileSync(join(root, "site/public/fonts/respan-mono/OFL.txt"), join(dist, "fonts", "OFL-respan-mono.txt"));
+
+const size = (f: string) => readFileSync(join(dist, f)).length;
+console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);

@@ -1,5 +1,5 @@
 {
-  "version": "0.27.0",
+  "version": "0.30.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -292,6 +292,55 @@
         "text",
         "link",
         "mode"
+      ]
+    },
+    "chart": {
+      "files": [
+        "chart.tsx",
+        "chart-format.ts",
+        "styles/chart.css"
+      ]
+    },
+    "line-chart": {
+      "files": [
+        "line-chart.tsx"
+      ],
+      "needs": [
+        "chart"
+      ]
+    },
+    "bar-chart": {
+      "files": [
+        "bar-chart.tsx"
+      ],
+      "needs": [
+        "chart",
+        "line-chart"
+      ]
+    },
+    "sparkline": {
+      "files": [
+        "sparkline.tsx"
+      ],
+      "needs": [
+        "chart"
+      ]
+    },
+    "stat": {
+      "files": [
+        "stat.tsx"
+      ],
+      "needs": [
+        "chart",
+        "sparkline"
+      ]
+    },
+    "meter": {
+      "files": [
+        "meter.tsx"
+      ],
+      "needs": [
+        "chart"
       ]
     }
   }

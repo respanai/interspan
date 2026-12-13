@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
-import { COMPONENTS, GROUPS, hrefOf } from "./nav";
+import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
 import { SiteSearch } from "./search";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
@@ -32,7 +32,7 @@ const LINKS = [
 
 export { COMPONENTS } from "./nav";
 
-const COMPONENT_PAGES = new Set(["/pages/components/", ...COMPONENTS.map(hrefOf)]);
+const COMPONENT_PAGES = new Set(["/pages/components/", ...COMPONENTS.map(hrefOf), ...CHARTS.map(hrefOf)]);
 
 /** The docs site's shell: header, nav and footer around a page. */
 export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
