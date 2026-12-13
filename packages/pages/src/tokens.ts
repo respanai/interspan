@@ -42,6 +42,8 @@ export const color = {
   select: oklch(0.89, TINT, HUE, "Selected text, and a focused link or row"),
   shade: oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both modes"),
   error: oklch(0.53, 0.17, MEANING.error, "Failed"),
+  "error-hover": oklch(0.53 + HOVER, 0.17, MEANING.error, "Danger button under a pointer"),
+  "error-press": oklch(0.53 + HOVER / 2, 0.17, MEANING.error, "Danger button held down"),
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
   warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
@@ -66,6 +68,8 @@ export const colorDark: Record<keyof typeof color, Color> = {
   select: oklch(0.34, TINT, HUE),
   shade: oklch(0, 0, HUE),
   error: oklch(0.72, 0.15, MEANING.error),
+  "error-hover": oklch(0.72 - HOVER, 0.15, MEANING.error),
+  "error-press": oklch(0.72 - HOVER / 2, 0.15, MEANING.error),
   warning: oklch(0.72, 0.15, MEANING.warning),
   success: oklch(0.72, 0.15, MEANING.success),
 };
@@ -79,6 +83,7 @@ export const readable = [
   ["ink-soft", "wash"],
   ["ink-muted", "paper"],
   ["on-ink", "ink"],
+  ["on-ink", "error"],
   ["error", "paper"],
   ["success", "paper"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
@@ -160,6 +165,8 @@ export const size = {
   logo: { value: 15, use: "Height of the logo in the header" },
   "logo-large": { value: 20, use: "Height of a wordmark logo in the header, with logoSize large" },
   mark: { value: 12, use: "A drawn mark: the close cross" },
+  icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
+  "icon-large": { value: 20, use: "A mark in a large button" },
   "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
 } as const;
 

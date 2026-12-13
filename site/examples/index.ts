@@ -3,6 +3,7 @@ import accordion_basic from "./accordion/basic";
 import breadcrumb_basic from "./breadcrumb/basic";
 import button_data from "./button/data";
 import button_full_width from "./button/full-width";
+import button_icons from "./button/icons";
 import button_sizes from "./button/sizes";
 import button_states from "./button/states";
 import button_variants from "./button/variants";
@@ -77,6 +78,7 @@ export const examples = {
   "breadcrumb/basic": breadcrumb_basic,
   "button/data": button_data,
   "button/full-width": button_full_width,
+  "button/icons": button_icons,
   "button/sizes": button_sizes,
   "button/states": button_states,
   "button/variants": button_variants,
