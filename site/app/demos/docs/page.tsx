@@ -1,4 +1,4 @@
-import { Callout, Code, CodeBlock, CodeGroup, Footer, Kbd, Page, Pager, Row, Stack, Table, Text } from "interspan/pages";
+import { Callout, Code, CodeBlock, CodeGroup, Kbd, Page, Pager, Row, Stack, Table, Text } from "interspan/pages";
 
 export const metadata = { title: "Quickstart · Keyset" };
 
@@ -79,15 +79,14 @@ export default function Docs() {
         { name: "Docs", href: "/demos/docs/", current: true },
         { name: "Changelog", href: "#changelog" },
       ]}
-      footer={
-        <Footer
-          note="Keyset 1.4. MIT license."
-          links={[
-            { name: "Source", href: "#source" },
-            { name: "Issues", href: "#issues" },
-          ]}
-        />
-      }
+      footer={{
+        position: "fixed",
+        note: "Keyset 1.4. MIT license.",
+        links: [
+          { name: "Source", href: "#source" },
+          { name: "Issues", href: "#issues" },
+        ],
+      }}
     >
       <Stack gap={64}>
         <Stack gap={24} as="header">

@@ -1,0 +1,24 @@
+{
+  "name": "interspan-link",
+  "type": "registry:component",
+  "title": "Interspan link",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.41.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/link.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/link.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/link.tsx",
+      "content": "\"use client\";\nimport { passThrough, type PassThroughProps } from \"./flag\";\nimport { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from \"react\";\n\nexport type LinkVariant = \"inline\" | \"standalone\" | \"subtle\";\n\n/** What every component hands its link: an href and the attributes of an <a>. */\nexport type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };\n\nconst LinkComponent = createContext<ComponentType<AnchorProps> | null>(null);\n\n/**\n * The link every component renders, for a router's own: Next.js Link, for one.\n * Without it every link is a plain <a>. Links that leave the site, and links to a place on the same page, always are.\n */\nexport function LinkProvider(props: { component: ComponentType<AnchorProps>; children: ReactNode }) {\n  return <LinkComponent.Provider value={props.component}>{props.children}</LinkComponent.Provider>;\n}\n\nconst isExternal = (href: string) => /^(https?:)?\\/\\//.test(href) || /^(mailto|tel):/.test(href);\n\n/** An <a>, or the provider's link for a page on this site. Every component that renders an href renders it through this. */\nexport function Anchor(props: AnchorProps) {\n  const Provided = useContext(LinkComponent);\n  if (!Provided || isExternal(props.href) || props.href.startsWith(\"#\")) return <a {...props} />;\n  // The provider's component is one per app, not made here, so it keeps its state across renders.\n  return createElement(Provided, props);\n}\n\n/**\n * inline: inside a sentence, on a hairline underline.\n * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.\n * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.\n */\nexport function Link(props: { href: string; variant: LinkVariant; children: ReactNode } & PassThroughProps) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <Anchor {...passThrough(props)} className=\"interspan-link\" data-variant={props.variant} href={props.href} rel={external ? \"noreferrer\" : undefined} target={external ? \"_blank\" : undefined}>\n      {props.children}\n      {props.variant === \"standalone\" || (external && props.variant === \"subtle\") ? <span aria-hidden=\"true\"> ↗</span> : null}\n    </Anchor>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/link.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/link.css",
+      "content": "/* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */\n@layer interspan.components {\n.interspan-link {\n  color: var(--interspan-color-ink);\n  text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition:\n    text-decoration-color var(--interspan-duration-fast),\n    color var(--interspan-duration-fast);\n}\n.interspan-link:is([data-variant=\"standalone\"], [data-variant=\"subtle\"]) {\n  position: relative;\n  display: block;\n  width: fit-content;\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  text-box: trim-both cap alphabetic;\n  white-space: nowrap;\n}\n.interspan-link:is([data-variant=\"standalone\"], [data-variant=\"subtle\"])::after {\n  content: \"\";\n  position: absolute;\n  inset-inline: calc(var(--interspan-space-8) * -1);\n  inset-block: calc((1cap - var(--interspan-size-target)) / 2);\n}\n.interspan-link[data-variant=\"standalone\"] {\n  font-weight: var(--interspan-font-weight-strong);\n  text-decoration-color: transparent;\n  text-underline-offset: 0.3em;\n}\n.interspan-link[data-variant=\"subtle\"] {\n  color: var(--interspan-color-ink-soft);\n  text-decoration: none;\n}\n@media (hover: hover) {\n  .interspan-link:hover {\n    text-decoration-color: currentColor;\n  }\n  .interspan-link[data-variant=\"subtle\"]:hover {\n    color: var(--interspan-color-ink);\n  }\n}\n@media (hover: none) {\n  .interspan-link:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n}\n"
+    }
+  ]
+}

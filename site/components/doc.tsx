@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
+import { CodeBlock, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
 import { examples, type ExampleName } from "@/examples";
 import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
@@ -10,6 +10,7 @@ import { Stage } from "./stage";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { GitHubMark } from "./github-mark";
+import { Wordmark } from "./wordmark";
 import { ldJson, NAME, REPO, SITE } from "./meta";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
@@ -33,7 +34,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
     <Page
       brand={HOME}
       home="/"
-      maker={{ name: "Respan", href: "https://respan.ai" }}
+      maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
@@ -43,18 +44,18 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       ]}
       social={[{ name: "GitHub", href: REPO, icon: <GitHubMark /> }]}
       search={<SiteSearch items={searchItems} dark={darkColorItems} />}
-      footer={
-        <Footer
-          note={
-            <>
-              <Link href="/pages/changelog/" variant="inline">
-                {current}
-              </Link>{" "}
-              · MIT license
-            </>
-          }
-        />
-      }
+      footer={{
+        // The home page reads to its end; every other page holds the line at the window's foot.
+        position: props.path === "/" ? "end" : "fixed",
+        note: (
+          <>
+            <Link href="/pages/changelog/" variant="inline">
+              {current}
+            </Link>{" "}
+            · MIT license
+          </>
+        ),
+      }}
     >
       {props.children}
     </Page>
