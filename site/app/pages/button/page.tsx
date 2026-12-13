@@ -4,7 +4,7 @@ import { Doc, Example, Pair, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Two sizes, four variants.";
+const LEAD = "Two sizes, five variants.";
 
 export const metadata = docMetadata("Button", LEAD, "/pages/button/");
 
@@ -28,7 +28,18 @@ export default function Page() {
             ["primary", "The one filled action in view."],
             ["secondary", "The quiet action beside it."],
             ["plain", "Words with no fill, in a row of actions such as a header."],
+            ["danger", "An action that deletes or cannot be undone. Filled in the error color."],
             ["bracket", "The one action a page is built around. Its brackets open under a pointer."],
+          ]}
+        />
+      </Section>
+      <Section name="Icons">
+        <Example name="button/icons" />
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Use" }]}
+          rows={[
+            ["icon", "A mark before the words. 16 in a small button, 20 in a large one, in the label's color."],
+            ["icon and label", "A mark alone, square. The label is read out and shown in a tooltip under a pointer."],
           ]}
         />
       </Section>

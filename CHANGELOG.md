@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+For dense tools such as the internal dashboard, which has 590 buttons and most of them carry a mark.
+
+- Button takes `icon`: a mark before the words, 16 in a small button and 20 in a large one, in the label's color.
+- Button takes `icon` with `label` and no words: a square button, its label read out and shown in a tooltip.
+- Button `danger` variant: an action that deletes or cannot be undone, filled in the error color. New color tokens `error-hover` and `error-press`.
+- Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
+- New size tokens `icon` (16) and `icon-large` (20).
+
 ## 0.27.0 (2026-12-13)
 
 - Breaking: install with Interspan's own command, `npx interspan add button`. It copies the files from the package, with what they need, and installs their npm packages. `npx interspan list` shows every item; `npx interspan@<version>` pins one. No shadcn.
