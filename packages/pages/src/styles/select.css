@@ -16,6 +16,11 @@
   cursor: pointer;
   transition: border-color var(--interspan-duration-fast);
 }
+.interspan-select[data-size="small"] select {
+  height: var(--interspan-control-small-height);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
 .interspan-select select:has(option[value=""]:checked) {
   color: var(--interspan-color-ink-muted);
 }

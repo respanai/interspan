@@ -192,7 +192,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "An error sits under its field and says what to do.",
         kept: ["Field error"],
-        yes: <Field label="Email" name="email-yes" defaultValue="name@" error="Add the part after @" />,
+        yes: <Field size="large" label="Email" name="email-yes" defaultValue="name@" error="Add the part after @" />,
         no: <Text size="body">Error: invalid input.</Text>,
       },
       {

@@ -24,6 +24,13 @@ export default function Page() {
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [
+              <Code key="0" copy>
+                size
+              </Code>,
+              "small, large: the heights and text of Button",
+              "Required",
+            ],
+            [
               <Code key="1" copy>
                 label
               </Code>,

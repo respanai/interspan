@@ -22,6 +22,9 @@
 .interspan-row[data-align="start"] {
   align-items: flex-start;
 }
+.interspan-row[data-align="end"] {
+  align-items: flex-end;
+}
 .interspan-row[data-spread] {
   justify-content: space-between;
 }
