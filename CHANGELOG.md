@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.27.0 (2026-12-13)
+
+- Breaking: install with Interspan's own command, `npx interspan add button`. It copies the files from the package, with what they need, and installs their npm packages. `npx interspan list` shows every item; `npx interspan@<version>` pins one. No shadcn.
+- Full-width controls fill their container: a full-width Button no longer stops at 440, so it ends with the fields above it. Callout, List and Checkbox or RadioGroup fill their container too.
+- Steps, Clauses and Prose numbers set their top and are trimmed like their line, so they stand on its baseline in every engine, not only Chrome. Bullets center on the line where trimming is not supported.
+- Tabs: the underline slides sideways to the tab you open; the panel swaps in place, with no rise.
+- Tooltip and HoverCard sit beside their anchor again. Since 0.25.0 they opened in the window's top left corner.
+- A code block fades at its right edge while more of a line waits there.
+- Header: words and buttons on the right share one baseline. Footer: the legal line and words share a baseline; social marks start on the last column, under the last group; the note stops at one column, 16 under the logo's letters.
+- Page: the document ends 168 above the footer on a desktop and 104 under the desktop width, as the landing.
+- Contents rail rows are 20 apart at 1440. Clauses are 40 apart under the desktop width. A lead-size heading (h1 to h4) is 500.
+- Docs nav: items 24 apart, groups 64.
+- Line is lighter, the landing's hairline: oklch(0.921 0.001 90).
+
 ## 0.26.0 (2026-12-13)
 
 More of the landing's values, measured against it at 1440, 1920 and 390. This release also carries the notes of 0.24.1 to 0.25.1, which shipped without a version bump.

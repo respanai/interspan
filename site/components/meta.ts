@@ -35,7 +35,7 @@ export function docMetadata(name: string, lead: string, path: string, descriptio
   if (component) {
     return pageMetadata({
       title: `${component}: React component · ${NAME}`,
-      description: `${end(lead)} Interspan React component with props, source and shadcn install.`,
+      description: `${end(lead)} Interspan React component with props, source and install.`,
       path,
     });
   }

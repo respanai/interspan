@@ -1,10 +1,8 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "interspan-pages",
   "homepage": "https://design.respan.ai",
   "items": [
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-base",
       "type": "registry:component",
       "title": "Interspan base",
@@ -42,7 +40,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-roboto-mono",
       "type": "registry:component",
       "title": "Interspan roboto-mono",
@@ -62,7 +59,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-text",
       "type": "registry:component",
       "title": "Interspan text",
@@ -85,7 +81,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-layout",
       "type": "registry:component",
       "title": "Interspan layout",
@@ -108,7 +103,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-button",
       "type": "registry:component",
       "title": "Interspan button",
@@ -132,7 +126,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-link",
       "type": "registry:component",
       "title": "Interspan link",
@@ -155,7 +148,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-table",
       "type": "registry:component",
       "title": "Interspan table",
@@ -178,7 +170,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-tooltip",
       "type": "registry:component",
       "title": "Interspan tooltip",
@@ -201,7 +192,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-code",
       "type": "registry:component",
       "title": "Interspan code",
@@ -230,7 +220,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-code-group",
       "type": "registry:component",
       "title": "Interspan code-group",
@@ -254,7 +243,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-kbd",
       "type": "registry:component",
       "title": "Interspan kbd",
@@ -277,7 +265,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-command",
       "type": "registry:component",
       "title": "Interspan command",
@@ -302,7 +289,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-list",
       "type": "registry:component",
       "title": "Interspan list",
@@ -325,7 +311,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-quote",
       "type": "registry:component",
       "title": "Interspan quote",
@@ -348,7 +333,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-callout",
       "type": "registry:component",
       "title": "Interspan callout",
@@ -371,7 +355,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-figure",
       "type": "registry:component",
       "title": "Interspan figure",
@@ -394,7 +377,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-tiles",
       "type": "registry:component",
       "title": "Interspan tiles",
@@ -424,7 +406,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-field",
       "type": "registry:component",
       "title": "Interspan field",
@@ -447,7 +428,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-select",
       "type": "registry:component",
       "title": "Interspan select",
@@ -471,7 +451,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-checkbox",
       "type": "registry:component",
       "title": "Interspan checkbox",
@@ -495,7 +474,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-radio-group",
       "type": "registry:component",
       "title": "Interspan radio-group",
@@ -519,7 +497,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-one-time-code",
       "type": "registry:component",
       "title": "Interspan one-time-code",
@@ -542,7 +519,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-tabs",
       "type": "registry:component",
       "title": "Interspan tabs",
@@ -565,7 +541,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-accordion",
       "type": "registry:component",
       "title": "Interspan accordion",
@@ -588,7 +563,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-dialog",
       "type": "registry:component",
       "title": "Interspan dialog",
@@ -612,7 +586,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-mode",
       "type": "registry:component",
       "title": "Interspan mode",
@@ -641,7 +614,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-prose",
       "type": "registry:component",
       "title": "Interspan prose",
@@ -664,7 +636,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-rows",
       "type": "registry:component",
       "title": "Interspan rows",
@@ -688,7 +659,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-figures",
       "type": "registry:component",
       "title": "Interspan figures",
@@ -711,7 +681,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-sidenote",
       "type": "registry:component",
       "title": "Interspan sidenote",
@@ -734,7 +703,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-contents",
       "type": "registry:component",
       "title": "Interspan contents",
@@ -757,7 +725,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-steps",
       "type": "registry:component",
       "title": "Interspan steps",
@@ -780,7 +747,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-clauses",
       "type": "registry:component",
       "title": "Interspan clauses",
@@ -803,7 +769,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-pager",
       "type": "registry:component",
       "title": "Interspan pager",
@@ -826,7 +791,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-breadcrumb",
       "type": "registry:component",
       "title": "Interspan breadcrumb",
@@ -849,7 +813,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-link-row",
       "type": "registry:component",
       "title": "Interspan link-row",
@@ -873,7 +836,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-call-to-action",
       "type": "registry:component",
       "title": "Interspan call-to-action",
@@ -897,7 +859,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-link-card",
       "type": "registry:component",
       "title": "Interspan link-card",
@@ -920,7 +881,6 @@
       ]
     },
     {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interspan-page",
       "type": "registry:component",
       "title": "Interspan page",

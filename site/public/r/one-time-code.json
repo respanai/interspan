@@ -1,5 +1,4 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-one-time-code",
   "type": "registry:component",
   "title": "Interspan one-time-code",

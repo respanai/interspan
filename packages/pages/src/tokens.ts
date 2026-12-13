@@ -27,7 +27,7 @@ const HOVER = 0.04; // a fill under a pointer moves this far in lightness, towar
 export const color = {
   paper: oklch(0.991, 0.002, HUE, "Page"),
   wash: oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
-  line: oklch(0.9, TINT, HUE, "Rules and borders"),
+  line: oklch(0.921, 0.001, HUE, "Rules and borders"),
   edge: oklch(0.65, TINT, HUE, "The line a field or select stands on"),
   ink: oklch(0.226, TINT, HUE, "Text, primary button"),
   "ink-soft": oklch(0.46, TINT, HUE, "Secondary text"),
