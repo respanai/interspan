@@ -1,5 +1,5 @@
 {
-  "version": "0.40.0",
+  "version": "0.41.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -253,7 +253,8 @@
         "styles/mode.css"
       ],
       "needs": [
-        "link"
+        "link",
+        "tooltip"
       ]
     },
     "prose": {
@@ -435,5 +436,16 @@
         "button"
       ]
     }
-  }
+  },
+  "blocks": [
+    "article",
+    "changelog",
+    "dashboard",
+    "pricing",
+    "review",
+    "settings",
+    "sign-in",
+    "verify"
+  ],
+  "blockTarget": "components/blocks"
 }

@@ -1,9 +1,16 @@
 /* Page: a document page. Header on top, contents in column 1, the document on columns 2 to 4. Text keeps its own
    reading width; tables, code and examples take the room. */
 @layer interspan.components {
+/* At least the window's height, the body taking what is left, so on a short page the footer still stands at the window's
+   foot and never halfway up it. */
 .interspan-page {
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
   padding-inline: var(--interspan-layout-margin);
+}
+.interspan-page-body {
+  flex: 1 0 auto;
 }
 .interspan-page {
   --interspan-page-top: var(--interspan-space-104);
@@ -31,16 +38,16 @@
   /* Two of the document's three columns: where a paragraph with a margin note keeps its words. */
   --interspan-page-reading: calc((100cqi - var(--interspan-layout-gutter) * 2) / 3 * 2 + var(--interspan-layout-gutter));
 }
-/* A page with a nav is a frame on a desktop: the header holds the top, the footer holds the foot, and between them the
-   side and the document scroll, each on its own. The window still scrolls the document, so keys, links to a part,
+/* A page with a fixed footer is a frame on anything wider than a phone: the header holds the top, the footer holds the
+   foot, and between them the side and the document scroll, each on its own. On a phone the footer stands at the end. The window still scrolls the document, so keys, links to a part,
    Back and printing work as on any page. Content passing under the header or the footer fades into the paper over one small step, an edge and not a veil:
    deeper, it dims a chart or a table row a reader is looking at. */
-@media (min-width: 1100px) {
+@media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
-  html:has(.interspan-page[data-frame]) {
+  html:has(.interspan-page[data-footer="fixed"]) {
     scroll-padding-block: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
-  .interspan-page[data-frame] > .interspan-page-foot {
+  .interspan-page[data-footer="fixed"] > .interspan-page-foot {
     position: sticky;
     bottom: 0;
     z-index: 1;
@@ -49,13 +56,13 @@
   /* Held in view on every page, the footer takes one line's room. */
   /* Trimmed text still counts its full line toward scrolling, plus the padding below it,
      so the held footer would make the page scroll past its own end. Clip it to its box. */
-  .interspan-page[data-frame] > .interspan-page-foot > .interspan-footer {
+  .interspan-page[data-footer="fixed"] > .interspan-page-foot > .interspan-footer {
     padding-block: var(--interspan-space-16);
     overflow: clip;
   }
   @supports (animation-timeline: scroll()) {
-    .interspan-page[data-frame] > .interspan-header::after,
-    .interspan-page[data-frame] > .interspan-page-foot::before {
+    .interspan-page[data-footer="fixed"] > .interspan-header::after,
+    .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       content: "";
       position: absolute;
       inset-inline: 0;
@@ -64,12 +71,12 @@
       animation: interspan-page-fade both;
       animation-timeline: scroll(root block);
     }
-    .interspan-page[data-frame] > .interspan-header::after {
+    .interspan-page[data-footer="fixed"] > .interspan-header::after {
       animation-range: 0 var(--interspan-space-12);
       top: 100%;
       background: linear-gradient(to bottom, var(--interspan-color-paper), transparent);
     }
-    .interspan-page[data-frame] > .interspan-page-foot::before {
+    .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       bottom: 100%;
       background: linear-gradient(to top, var(--interspan-color-paper), transparent);
       animation-direction: reverse;
@@ -201,26 +208,34 @@
     color: var(--interspan-color-ink-soft);
   }
 }
-/* The maker reads as one phrase with the name before it (the site's name, else a logo in words): "Interspan by Respan",
-   the same size and weight, one word space apart,
-   so the two share a baseline by construction. Only color tells them apart: the maker is soft, ink under a pointer. */
-.interspan-header-home .interspan-header-maker {
+/* The maker: a hairline, then their logo, three quarters of the site's logo and soft, ink under a pointer. Logos are cut to
+   their capitals and a name in words is trimmed to its capitals, so with align-items center every part shares one center
+   line, the middle of the capitals, whatever their sizes. On a phone the maker steps out; a footer can carry the credit. */
+.interspan-header-home .interspan-text {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-header-rule {
   order: 3;
-  margin-inline-start: calc(0.25em - var(--interspan-space-16));
-  white-space: nowrap;
+  width: var(--interspan-size-line);
+  height: var(--interspan-header-logo);
+  background: var(--interspan-color-line);
 }
-/* Under the desktop width the header keeps room for its places and the menu: the maker steps out. */
-@media (max-width: 1099px) {
-  .interspan-header-home .interspan-header-maker {
-    display: none;
-  }
-}
-.interspan-header-home .interspan-header-maker .interspan-text {
+.interspan-header-home .interspan-header-maker {
+  order: 4;
   color: var(--interspan-color-ink-soft);
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-header-home .interspan-header-maker :is(svg, img) {
+  height: calc(var(--interspan-header-logo) * 0.75);
 }
 @media (hover: hover) {
-  .interspan-header-home a.interspan-header-maker:hover .interspan-text {
+  .interspan-header-home a.interspan-header-maker:hover {
     color: var(--interspan-color-ink);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-header-home :is(.interspan-header-rule, .interspan-header-maker) {
+    display: none;
   }
 }
 /* Words and buttons on the right share one baseline: a button's label stands on the links' line. */
@@ -297,6 +312,18 @@
   .interspan-header-social a:hover {
     color: var(--interspan-color-ink);
   }
+}
+/* Places are words; tools are icons. Icon links and the mode switch close the row as one group, 16 apart like the icons
+   inside it, each centered on the links' capitals as the icons are. */
+.interspan-header-mode {
+  display: flex;
+  font: var(--interspan-font-body);
+}
+.interspan-header-mode .interspan-mode-switch {
+  translate: 0 calc((var(--interspan-size-box) - 1cap) / 2);
+}
+.interspan-header-social + .interspan-header-mode {
+  margin-inline-start: calc(var(--interspan-space-16) - var(--interspan-space-24));
 }
 /* Search is the Command's own trigger; it takes no room of its own, so it can leave the header without leaving a gap. */
 .interspan-header-search {

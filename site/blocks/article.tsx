@@ -1,4 +1,4 @@
-import { Callout, Cell, CodeBlock, Contents, Footer, Grid, List, Page, Prose, Quote, Sidenote, Stack, Table, Text } from "interspan/pages";
+import { Callout, Cell, CodeBlock, Contents, Grid, List, Page, Prose, Quote, Sidenote, Stack, Table, Text } from "interspan/pages";
 
 const SECTIONS = [
   { name: "Watching costs too much", id: "cost" },
@@ -28,7 +28,7 @@ export default function Article() {
         { name: "Pricing", href: "#pricing" },
         { name: "Docs", href: "#docs" },
       ]}
-      footer={<Footer note="Tidewater Lab" />}
+      footer={{ position: "end", note: "Tidewater Lab" }}
     >
       <Grid>
         <Cell span={1}>

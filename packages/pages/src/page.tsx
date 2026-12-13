@@ -18,8 +18,8 @@ export type LogoSize = "regular" | "large";
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = { logo: ReactNode; href: string; label: string; logoSize?: LogoSize };
 
-/** Who makes the site, named in words after its own name in the header: "Interspan by Respan". */
-export type Maker = { name: string; href: string };
+/** Who makes the site: their logo after the site's own name in the header, past a hairline, smaller and soft. `label` is read out. */
+export type Maker = { logo: ReactNode; href: string; label: string };
 
 /** A link to the site's place elsewhere, such as its GitHub. With an icon it shows the icon alone and reads out the name. A count follows it, muted: GitHub stars, "1.2K". */
 export type SocialLink = { name: string; href: string; icon?: ReactNode; count?: string };
@@ -146,11 +146,12 @@ export function Header(props: {
             </Anchor>
           ) : null}
           {props.maker ? (
-            <Anchor href={props.maker.href} className="interspan-header-maker">
-              <Text as="span" size={props.name ? "body" : "heading"}>
-                by {props.maker.name}
-              </Text>
-            </Anchor>
+            <>
+              <span className="interspan-header-rule" aria-hidden="true" />
+              <Anchor href={props.maker.href} className="interspan-header-maker" aria-label={props.maker.label}>
+                {props.maker.logo}
+              </Anchor>
+            </>
           ) : null}
         </div>
         <div className="interspan-header-end">
@@ -163,8 +164,8 @@ export function Header(props: {
               ))}
             </nav>
           ) : null}
-          {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
           {props.search ? <div className="interspan-header-search">{props.search}</div> : null}
+          {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
           {props.modeSwitch ? (
             <div className="interspan-header-mode">
               <ModeSwitch />
@@ -243,13 +244,8 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
   );
 }
 
-/**
- * The foot of a page. With only a note and links it is one line.
- * With groups it is a site's foot: the logo and the note in column 1, up to four groups of links across columns 2 to 4,
- * then a line with the legal note, the links and social links. On a phone the note stands over the groups.
- * A logo in the note sits at the note's capital height.
- */
-export function Footer(props: {
+/** What a footer holds. */
+export type FooterProps = {
   note: ReactNode;
   /** Links on the note's line, or on the closing line with groups. A link with onClick is a button that looks the same. */
   links?: FooterLink[];
@@ -262,7 +258,26 @@ export function Footer(props: {
   social?: SocialLink[];
   /** Who makes the site, at the end of a one-line foot: "by" and their logo, soft, ink under a pointer. */
   maker?: Brand;
-}) {
+};
+
+/**
+ * A Page's footer, and where it stands.
+ * fixed: one line held at the window's foot while the page scrolls under it, for docs, changelogs and product screens. It
+ * holds facts about where you are (version, license), so it takes no groups, logo or legal. On a phone it stands at the end.
+ * end: after the page, and never above the window's foot on a short page. For marketing, where a footer can be a whole site map.
+ * Either way the Page leaves out every footer link the header already has: a place is offered once.
+ */
+export type PageFooter =
+  | { position: "fixed"; note: ReactNode; links?: FooterLink[]; maker?: Brand }
+  | ({ position: "end" } & FooterProps);
+
+/**
+ * The foot of a page. With only a note and links it is one line.
+ * With groups it is a site's foot: the logo and the note in column 1, up to four groups of links across columns 2 to 4,
+ * then a line with the legal note, the links and social links. On a phone the note stands over the groups.
+ * A logo in the note sits at the note's capital height.
+ */
+export function Footer(props: FooterProps) {
   const links = props.links?.length ? (
     <ul className="interspan-footer-links">
       {props.links.map((l) =>
@@ -355,7 +370,7 @@ export function Page(props: {
   home: string;
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
-  /** Who makes the site, in words after its name in the header: "by Respan". */
+  /** Who makes the site: their logo after the site's name, past a hairline. */
   maker?: Maker;
   mode?: ModeName;
   /** The site's main places, on the right of the header. In the menu on a phone. */
@@ -366,29 +381,30 @@ export function Page(props: {
   search?: ReactNode;
   /** Buttons at the end of the header. On a phone the primary stays and the rest move into the menu. */
   actions?: ReactNode;
-  /** A Footer, under the page. */
-  footer?: ReactNode;
+  /** The footer and where it stands: held at the window's foot (docs, product) or after the page (marketing). */
+  footer?: PageFooter;
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
   children: ReactNode;
 }) {
-  // With a nav the page is a frame: the footer stays at the window's foot, and the side ends where it starts. The footer's
-  // height is read here, so the side's room is the window less the header and the footer, whatever the footer holds.
+  // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
+  // side's room is the window less the header and the footer, whatever the footer holds.
   const page = useRef<HTMLDivElement>(null);
   const hasNav = !!props.nav;
+  const isFootFixed = props.footer?.position === "fixed";
   useEffect(() => {
     const root = page.current;
     const foot = root?.querySelector<HTMLElement>(":scope > .interspan-page-foot");
-    if (!root || !foot || !hasNav) return;
+    if (!root || !foot || !isFootFixed) return;
     const keep = () => root.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height}px`);
     keep();
     const observer = new ResizeObserver(keep);
     observer.observe(foot);
     return () => observer.disconnect();
-  }, [hasNav]);
+  }, [isFootFixed]);
   return (
-    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-interspan-fluid={flag(props.fluid)}>
+    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-footer={props.footer?.position} data-interspan-fluid={flag(props.fluid)}>
       <Header
         brand={props.brand}
         home={props.home}
@@ -410,9 +426,28 @@ export function Page(props: {
           {props.children}
         </main>
       </div>
-      {props.footer ? <div className="interspan-page-foot">{props.footer}</div> : null}
+      {props.footer ? (
+        <div className="interspan-page-foot">
+          <Footer {...withoutHeaderPlaces(props.footer, [props.brand.href, props.home, props.maker?.href, ...(props.links ?? []).map((l) => l.href), ...(props.social ?? []).map((l) => l.href)])} />
+        </div>
+      ) : null}
     </div>
   );
+}
+
+/** A footer with every place the header already offers taken out: its links, social links, groups' links, and the maker
+ * when the header names one. A group left with no links goes too. */
+function withoutHeaderPlaces(footer: PageFooter, header: (string | undefined)[]): FooterProps {
+  const taken = new Set(header.filter(Boolean));
+  const keep = <T extends { href?: string }>(items: T[] | undefined) => items?.filter((i) => !i.href || !taken.has(i.href));
+  const { position: _position, ...rest } = footer;
+  const own: FooterProps = { ...rest, links: keep(rest.links), maker: rest.maker && taken.has(rest.maker.href) ? undefined : rest.maker };
+  if (footer.position === "end") {
+    own.social = keep(footer.social);
+    const groups = footer.groups?.map((g) => ({ ...g, items: keep(g.items) ?? [] })).filter((g) => g.items.length);
+    own.groups = groups?.length ? groups : undefined;
+  }
+  return own;
 }
 
 /** The side nav. Arriving on a page, it is where the last page left it, and the current page is in view. */
