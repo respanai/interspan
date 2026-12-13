@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.32.0 (2026-12-13)
+
+- Marks are drawn, not typed: the tick, the radio dot, the select arrow, the accordion plus and minus, and the dialog close are one set of lines on a 16 grid at a 1.5 stroke with square ends. They sit in the box the same way in every browser and both modes. The new `box` token (16) sizes a checkbox, a radio and every mark.
+- The side menu of a Page scrolls on its own: scrolling the page leaves it still, it keeps its place from page to page, and the page you are on is in view when you arrive.
+
 ## 0.31.0 (2026-12-13)
 
 - Breaking: Button has three variants: primary, secondary and plain. `bracket` is gone because the brackets are the brand's mark, drawn on every primary: they open around the words under a pointer and close on the press, as the lab's buttons. The tokens `--interspan-mark-open` and `--interspan-mark-close` hold the marks; set both to `none` for a primary with no mark. The brackets now show whole, feet above and below the capitals, centered on them (they were cut at the foot).

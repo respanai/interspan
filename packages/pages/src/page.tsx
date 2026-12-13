@@ -347,12 +347,49 @@ export function Page(props: {
           {props.children}
         </main>
         {props.nav ? (
-          <div className="interspan-page-side">
-            <Nav groups={props.nav.groups} current={props.nav.current} />
-          </div>
+          <PageSide groups={props.nav.groups} current={props.nav.current} />
         ) : null}
       </div>
       {props.footer}
     </div>
   );
 }
+
+/** The side nav. Arriving on a page, it is where the last page left it, and the current page is in view. */
+function PageSide(props: { groups: NavGroup[]; current: string }) {
+  const side = useRef<HTMLDivElement>(null);
+  const { current } = props;
+  useEffect(() => {
+    const el = side.current;
+    if (!el) return;
+    el.scrollTop = Number(readSaved()) || 0;
+    const here = el.querySelector<HTMLElement>('[aria-current="page"]')?.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    if (here && (here.top < box.top || here.bottom > box.bottom)) el.scrollTop += here.top - box.top - (box.height - here.height) / 2;
+    const keep = () => save(String(el.scrollTop));
+    el.addEventListener("scroll", keep, { passive: true });
+    return () => el.removeEventListener("scroll", keep);
+  }, [current]);
+  return (
+    <div ref={side} className="interspan-page-side">
+      <Nav groups={props.groups} current={props.current} />
+    </div>
+  );
+}
+
+const SIDE_KEY = "interspan-side";
+// Storage can be off (private windows, strict settings); the nav then simply starts at the top.
+const readSaved = () => {
+  try {
+    return sessionStorage.getItem(SIDE_KEY);
+  } catch {
+    return null;
+  }
+};
+const save = (value: string) => {
+  try {
+    sessionStorage.setItem(SIDE_KEY, value);
+  } catch {
+    // Nothing to keep it in.
+  }
+};
