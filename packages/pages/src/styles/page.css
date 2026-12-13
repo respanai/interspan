@@ -1,9 +1,16 @@
 /* Page: a document page. Header on top, contents in column 1, the document on columns 2 to 4. Text keeps its own
    reading width; tables, code and examples take the room. */
 @layer interspan.components {
+/* At least the window's height, the body taking what is left, so on a short page the footer still stands at the window's
+   foot and never halfway up it. */
 .interspan-page {
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
   padding-inline: var(--interspan-layout-margin);
+}
+.interspan-page-body {
+  flex: 1 0 auto;
 }
 .interspan-page {
   --interspan-page-top: var(--interspan-space-104);
@@ -31,16 +38,16 @@
   /* Two of the document's three columns: where a paragraph with a margin note keeps its words. */
   --interspan-page-reading: calc((100cqi - var(--interspan-layout-gutter) * 2) / 3 * 2 + var(--interspan-layout-gutter));
 }
-/* A page with a nav is a frame on a desktop: the header holds the top, the footer holds the foot, and between them the
-   side and the document scroll, each on its own. The window still scrolls the document, so keys, links to a part,
+/* A page with a fixed footer is a frame on anything wider than a phone: the header holds the top, the footer holds the
+   foot, and between them the side and the document scroll, each on its own. On a phone the footer stands at the end. The window still scrolls the document, so keys, links to a part,
    Back and printing work as on any page. Content passing under the header or the footer fades into the paper over one small step, an edge and not a veil:
    deeper, it dims a chart or a table row a reader is looking at. */
-@media (min-width: 1100px) {
+@media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
-  html:has(.interspan-page[data-frame]) {
+  html:has(.interspan-page[data-footer="fixed"]) {
     scroll-padding-block: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
-  .interspan-page[data-frame] > .interspan-page-foot {
+  .interspan-page[data-footer="fixed"] > .interspan-page-foot {
     position: sticky;
     bottom: 0;
     z-index: 1;
@@ -49,13 +56,13 @@
   /* Held in view on every page, the footer takes one line's room. */
   /* Trimmed text still counts its full line toward scrolling, plus the padding below it,
      so the held footer would make the page scroll past its own end. Clip it to its box. */
-  .interspan-page[data-frame] > .interspan-page-foot > .interspan-footer {
+  .interspan-page[data-footer="fixed"] > .interspan-page-foot > .interspan-footer {
     padding-block: var(--interspan-space-16);
     overflow: clip;
   }
   @supports (animation-timeline: scroll()) {
-    .interspan-page[data-frame] > .interspan-header::after,
-    .interspan-page[data-frame] > .interspan-page-foot::before {
+    .interspan-page[data-footer="fixed"] > .interspan-header::after,
+    .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       content: "";
       position: absolute;
       inset-inline: 0;
@@ -64,12 +71,12 @@
       animation: interspan-page-fade both;
       animation-timeline: scroll(root block);
     }
-    .interspan-page[data-frame] > .interspan-header::after {
+    .interspan-page[data-footer="fixed"] > .interspan-header::after {
       animation-range: 0 var(--interspan-space-12);
       top: 100%;
       background: linear-gradient(to bottom, var(--interspan-color-paper), transparent);
     }
-    .interspan-page[data-frame] > .interspan-page-foot::before {
+    .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       bottom: 100%;
       background: linear-gradient(to top, var(--interspan-color-paper), transparent);
       animation-direction: reverse;
@@ -124,6 +131,112 @@
   }
   .interspan-page[data-frame] .interspan-page-side {
     max-width: none;
+  }
+}
+/* The rail: a column beside the text, held in view under the header while the text scrolls, ending at a fixed footer. It
+   scrolls on its own when it is taller than the window. narrow is two units, for the page's own contents; wide is half of
+   the page, for a request and response kept beside an endpoint. With a side menu, the text and the rail share the 1040
+   that stands in the middle of the window; without one, the rail takes the last column, or the last two. */
+/* Under the desktop width a narrow rail, the page's own contents, steps out; a wide rail follows the text, a section after it. */
+.interspan-page-rail {
+  display: none;
+}
+.interspan-page-rail[data-width="wide"] {
+  display: block;
+  grid-column: 1 / -1;
+  padding-top: var(--interspan-space-40);
+  padding-bottom: var(--interspan-page-end);
+}
+@media (max-width: 1099px) {
+  .interspan-page[data-rail="wide"] .interspan-page-main {
+    padding-bottom: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .interspan-page-rail[data-width] {
+    display: block;
+    grid-row: 1;
+    padding-top: 0;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--interspan-size-header) + var(--interspan-page-top));
+    max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-page-foot-height, 0%));
+    min-width: 0;
+    padding-bottom: var(--interspan-space-40);
+  }
+  .interspan-page[data-rail] {
+    --interspan-page-rail-narrow: calc(var(--interspan-space-104) * 2);
+  }
+  .interspan-page[data-frame][data-rail="narrow"] > .interspan-page-body {
+    grid-template-columns:
+      minmax(max-content, 1fr) minmax(0, calc(var(--interspan-space-104) * 10 - var(--interspan-page-rail-narrow) - var(--interspan-layout-margin)))
+      var(--interspan-page-rail-narrow) minmax(0, 1fr);
+  }
+  .interspan-page[data-frame][data-rail="wide"] > .interspan-page-body {
+    grid-template-columns:
+      minmax(max-content, 1fr) repeat(2, minmax(0, calc((var(--interspan-space-104) * 10 - var(--interspan-layout-margin)) / 2)))
+      minmax(0, 1fr);
+  }
+  .interspan-page[data-frame][data-rail] .interspan-page-rail {
+    grid-column: 3;
+  }
+  .interspan-page:not([data-frame])[data-rail="narrow"] .interspan-page-main {
+    grid-column: 1 / -2;
+  }
+  .interspan-page:not([data-frame])[data-rail="narrow"] .interspan-page-rail {
+    grid-column: -2 / -1;
+  }
+  .interspan-page:not([data-frame])[data-rail="wide"] .interspan-page-main {
+    grid-column: 1 / 3;
+  }
+  .interspan-page:not([data-frame])[data-rail="wide"] .interspan-page-rail {
+    grid-column: 3 / -1;
+  }
+}
+/* Folders in the contents: a name that opens and closes the pages under it, its arrow turned up while open. The pages
+   under it stand one step in and one step below, on the contents' own rhythm. */
+.interspan-nav-folder > button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--interspan-color-ink-soft);
+  text-align: start;
+  text-box: trim-both cap alphabetic;
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-nav-folder > button::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-8) * -1);
+}
+.interspan-nav-folder:has([aria-current="page"]) > button {
+  color: var(--interspan-color-ink);
+}
+/* On the name's baseline, one cap high, so the trimmed name keeps the height of a page link beside it. */
+.interspan-nav-folder-arrow {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline-start: var(--interspan-space-4);
+  width: var(--interspan-size-box);
+  height: 1cap;
+  background: currentColor;
+  mask: var(--interspan-glyph-chevron-down) center / var(--interspan-size-box) no-repeat;
+}
+.interspan-nav-folder[data-open] .interspan-nav-folder-arrow {
+  rotate: 180deg;
+}
+.interspan-nav-folder > div > ul {
+  margin-top: var(--interspan-nav-step);
+  padding-inline-start: var(--interspan-space-12);
+}
+@media (hover: hover) {
+  .interspan-nav-folder > button:hover {
+    color: var(--interspan-color-ink);
   }
 }
 /* Under the desktop width the contents leave the side for the header's menu. */
@@ -201,32 +314,42 @@
     color: var(--interspan-color-ink-soft);
   }
 }
-/* The maker reads as one phrase with the name before it (the site's name, else a logo in words): "Interspan by Respan",
-   the same size and weight, one word space apart,
-   so the two share a baseline by construction. Only color tells them apart: the maker is soft, ink under a pointer. */
-.interspan-header-home .interspan-header-maker {
+/* The maker: a hairline, then their logo, three quarters of the site's logo and soft, ink under a pointer. Logos are cut to
+   their capitals and a name in words is trimmed to its capitals, so with align-items center every part shares one center
+   line, the middle of the capitals, whatever their sizes. On a phone the maker steps out; a footer can carry the credit. */
+.interspan-header-home .interspan-text {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-header-rule {
   order: 3;
-  margin-inline-start: calc(0.25em - var(--interspan-space-16));
-  white-space: nowrap;
+  width: var(--interspan-size-line);
+  height: var(--interspan-header-logo);
+  background: var(--interspan-color-line);
 }
-/* Under the desktop width the header keeps room for its places and the menu: the maker steps out. */
-@media (max-width: 1099px) {
-  .interspan-header-home .interspan-header-maker {
-    display: none;
-  }
-}
-.interspan-header-home .interspan-header-maker .interspan-text {
+.interspan-header-home .interspan-header-maker {
+  order: 4;
   color: var(--interspan-color-ink-soft);
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-header-home .interspan-header-maker :is(svg, img) {
+  height: calc(var(--interspan-header-logo) * 0.75);
 }
 @media (hover: hover) {
-  .interspan-header-home a.interspan-header-maker:hover .interspan-text {
+  .interspan-header-home a.interspan-header-maker:hover {
     color: var(--interspan-color-ink);
   }
 }
-/* Words and buttons on the right share one baseline: a button's label stands on the links' line. */
+@media (max-width: 639px) {
+  .interspan-header-home :is(.interspan-header-rule, .interspan-header-maker) {
+    display: none;
+  }
+}
+/* Everything on the right centers on the header's middle, the line through the name's capitals. Words are trimmed to their
+   capitals, icons are drawn centered in their box and a button centers its label, so each part's box middle is the middle of
+   what you see, whatever else the row holds (no words, a menu button). */
 .interspan-header-end {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--interspan-space-24);
 }
 @media (max-width: 639px) {
@@ -239,10 +362,12 @@
 }
 .interspan-header-links {
   display: flex;
+  align-items: center;
   gap: var(--interspan-space-24);
 }
 .interspan-header-links a {
   position: relative;
+  text-box: trim-both cap alphabetic;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   color: var(--interspan-color-ink-soft);
@@ -253,7 +378,7 @@
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1lh - var(--interspan-size-target)) / 2);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
 }
 .interspan-header-links a[aria-current="page"] {
   color: var(--interspan-color-ink);
@@ -286,17 +411,23 @@
   inset-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
   inset-block: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
 }
-/* The row stands on a baseline, where the icon's foot lands; it moves down by half its overshoot to center on the links' capitals. */
 .interspan-header-social svg {
   display: block;
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
-  translate: 0 calc((var(--interspan-size-box) - 1cap) / 2);
 }
 @media (hover: hover) {
   .interspan-header-social a:hover {
     color: var(--interspan-color-ink);
   }
+}
+/* Places are words; tools are icons. Icon links and the mode switch close the row as one group, 16 apart like the icons
+   inside it, each centered on the links' capitals as the icons are. */
+.interspan-header-mode {
+  display: flex;
+}
+.interspan-header-social + .interspan-header-mode {
+  margin-inline-start: calc(var(--interspan-space-16) - var(--interspan-space-24));
 }
 /* Search is the Command's own trigger; it takes no room of its own, so it can leave the header without leaving a gap. */
 .interspan-header-search {
@@ -306,6 +437,15 @@
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
+}
+/* A button's label is smaller than the links, so centering alone would lift its foot off their line. It moves down half
+   the difference of the two capitals, and its label stands on the links' baseline. */
+.interspan-header-end {
+  font: var(--interspan-font-body);
+  --interspan-header-cap: 1cap;
+}
+.interspan-header-actions > .interspan-button {
+  translate: 0 calc((var(--interspan-header-cap) - 1cap) / 2);
 }
 /* Menu: two hairlines, a cross while the menu is open. The button is a full touch target; the mark ends on the margin. */
 .interspan-header-menu {
@@ -454,7 +594,7 @@
 .interspan-menu .interspan-nav a {
   width: auto;
 }
-.interspan-menu .interspan-nav a::after {
+.interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button)::after {
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
 }
 .interspan-menu .interspan-command-trigger {
@@ -755,4 +895,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+}
+@property --interspan-header-cap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
 }

@@ -1,19 +1,48 @@
 /* Mode: a part of a page, or the whole page, in a mode. It adds no padding, so it can be the page root. */
-/* ModeSwitch: a subtle link that is a toggle button. It stays hidden until it knows the mode, so it never shows the wrong word. */
 @layer interspan.components {
+/* ModeSwitch: an icon button, the glyph at size-box in soft ink, ink under a pointer; its press area is a full target.
+   Hidden until it knows the mode, so it never shows the wrong drawing; it keeps its room while hidden. */
 .interspan-mode-switch {
+  position: relative;
+  display: flex;
   padding: 0;
   border: 0;
   background: none;
+  color: var(--interspan-color-ink-soft);
   cursor: pointer;
   visibility: hidden;
+  transition: color var(--interspan-duration-fast);
 }
-.interspan-mode-switch[data-ready] {
+.interspan-mode-switch[data-mode] {
   visibility: visible;
 }
-/* Pressed while the page is dark: the word turns ink, like the open one of a switch. */
-.interspan-mode-switch[aria-pressed="true"] {
-  color: var(--interspan-color-ink);
+.interspan-mode-switch::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+}
+.interspan-mode-switch-glyph {
+  display: block;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: currentColor;
+  mask: var(--interspan-glyph-sun) center / contain no-repeat;
+}
+.interspan-mode-switch[data-mode="dark"] .interspan-mode-switch-glyph {
+  mask-image: var(--interspan-glyph-moon);
+}
+@media (hover: hover) {
+  .interspan-mode-switch:hover {
+    color: var(--interspan-color-ink);
+  }
+}
+/* InMode: shown only while the page, set on <html> before the first paint, is in its mode. */
+.interspan-in-mode {
+  display: contents;
+}
+:root[data-mode="dark"] .interspan-in-mode[data-show="light"],
+:root:not([data-mode="dark"]) .interspan-in-mode[data-show="dark"] {
+  display: none;
 }
 /* MonoSwitch: two names in the type around it. The one in use is ink, the other faint until pointed at. */
 .interspan-mono-switch {

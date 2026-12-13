@@ -33,8 +33,9 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const blockViews = ["dashboard", "article", "pricing", "sign-in", "changelog"].map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
+const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog"];
+const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
+const pages = ["/", "/blocks/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -91,7 +92,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         } : {}),
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
-          size: el.dataset.size, h: r(el).height, w: r(el).width, iconOnly: el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
+          size: el.dataset.size, h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
@@ -125,8 +126,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     for (const [i, bn] of m.buttons.entries()) {
       const c = controlAt(bn.size, width);
       eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.05);
-      // A mark alone is square: as wide as it is high, with no padding.
-      if (bn.iconOnly) eq(`${at} button ${i} square`, bn.w, bn.h, 0.05);
+      // An arrow-only opener or a mark alone is square; every button with words has the size's padding.
+      if (bn.square) eq(`${at} button ${i} square`, bn.w, bn.h, 0.05);
       else {
         eq(`${at} button ${i} padding`, bn.pad, c.padding, 0.05);
         eq(`${at} button ${i} padding right`, bn.padR, c.padding, 0.05);
@@ -295,6 +296,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           if (seen.has(key)) out.push(`two links to ${key}`);
           seen.set(key, true);
         }
+        // A footer stands at the window's foot or below it, never stranded halfway up a short page.
+        const foot = document.querySelector(".interspan-page-foot");
+        if (foot && root.scrollHeight <= innerHeight + 1 && foot.getBoundingClientRect().bottom < innerHeight - 0.5) out.push(`footer stranded ${(innerHeight - foot.getBoundingClientRect().bottom).toFixed(1)} above the window's foot`);
         if (root.scrollHeight - root.getBoundingClientRect().height > 1) out.push(`scrolls ${(root.scrollHeight - root.getBoundingClientRect().height).toFixed(1)} past its end`);
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();

@@ -1,4 +1,4 @@
-import { Footer, Link, Page, Rows, Stack, Text } from "interspan/pages";
+import { Link, Page, Rows, Stack, Text } from "interspan/pages";
 
 export const metadata = { title: "Demos" };
 
@@ -21,23 +21,22 @@ export default function Demos() {
         { name: "Docs", href: "/pages/" },
         { name: "Demos", href: "/demos/", current: true },
       ]}
-      footer={
-        <Footer
-          note={
-            <>
-              Built with{" "}
-              <Link href="/" variant="inline">
-                Interspan
-              </Link>
-              .
-            </>
-          }
-          links={[
-            { name: "Docs", href: "/pages/" },
-            { name: "Skills", href: "/skills/" },
-          ]}
-        />
-      }
+      footer={{
+        position: "end",
+        note: (
+          <>
+            Built with{" "}
+            <Link href="/" variant="inline">
+              Interspan
+            </Link>
+            .
+          </>
+        ),
+        links: [
+          { name: "Docs", href: "/pages/" },
+          { name: "Skills", href: "/skills/" },
+        ],
+      }}
     >
       <Stack gap={64}>
         <Stack gap={24} as="header">

@@ -1,0 +1,172 @@
+"use client";
+import { useEffect, useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { flag } from "./flag";
+import { floatingHost, usePlacement } from "./float";
+import { Anchor } from "./link";
+import type { ButtonSize } from "./button";
+
+/** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
+export type MenuItem = { name: string; href: string; onSelect?: never } | { name: string; onSelect: () => void; href?: never };
+
+/** Whether the menu is open and where its keys start: the part the opener and the list share. */
+function useMenuState(items: MenuItem[]) {
+  const id = useId();
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [opener, setOpener] = useState<HTMLButtonElement | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [start, setStart] = useState(0);
+  const open = (at: number) => {
+    setStart(at);
+    setIsOpen(true);
+  };
+  const close = (isReturningFocus: boolean) => {
+    setIsOpen(false);
+    if (isReturningFocus) opener?.focus({ preventScroll: true });
+  };
+  const openerProps = {
+    "aria-haspopup": "menu" as const,
+    "aria-expanded": isOpen,
+    "aria-controls": isOpen ? id : undefined,
+    "data-open": flag(isOpen),
+    onClick: () => (isOpen ? close(false) : open(0)),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (isOpen) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        open(e.key === "ArrowUp" ? items.length - 1 : 0);
+      }
+    },
+  };
+  return { id, anchor, setAnchor, setOpener, isOpen, start, close, openerProps };
+}
+
+type MenuState = ReturnType<typeof useMenuState>;
+
+/**
+ * The open list both Menu and SplitButton use: the one raised surface everything that opens over the page shares (Picker,
+ * the date panel), its rows a small control high. Focus moves into the rows, so a screen reader names each one:
+ * arrows move, Home and End jump, Enter or Space picks, Escape closes and gives focus back, Tab closes and moves on.
+ * It is made when the menu opens and gone when it closes.
+ */
+function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean }) {
+  const { state, items } = props;
+  const [active, setActive] = useState(state.start);
+  const panel = usePlacement(true, state.anchor, "bottom", true, props.alignEnd);
+  // The row that is active has focus, so the keys and a screen reader are always on the same row.
+  useEffect(() => {
+    panel.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')[active]?.focus({ preventScroll: true });
+  }, [active, panel]);
+  // A press anywhere else closes it.
+  useEffect(() => {
+    const onPress = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (!state.anchor?.contains(target) && !panel.current?.contains(target)) state.close(false);
+    };
+    addEventListener("pointerdown", onPress, true);
+    return () => removeEventListener("pointerdown", onPress, true);
+  });
+  const pick = (item: MenuItem) => {
+    state.close(!item.href);
+    item.onSelect?.();
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const move = (to: number) => {
+      e.preventDefault();
+      setActive((to + items.length) % items.length);
+    };
+    if (e.key === "ArrowDown") move(active + 1);
+    else if (e.key === "ArrowUp") move(active - 1);
+    else if (e.key === "Home") move(0);
+    else if (e.key === "End") move(items.length - 1);
+    else if (e.key === "Escape") {
+      e.preventDefault();
+      state.close(true);
+    } else if (e.key === "Tab") state.close(false);
+  };
+  const { mode, container } = floatingHost(state.anchor, true);
+  if (!container) return null;
+  return createPortal(
+    <div ref={panel} popover="manual" className="interspan interspan-picker-panel" data-mode={mode}>
+      <div className="interspan-picker-list interspan-scroll" data-axis="y" id={state.id} role="menu" aria-label={props.label} onKeyDown={onKeyDown}>
+        {items.map((item, index) => {
+          const shared = {
+            className: "interspan-picker-option interspan-menu-item",
+            role: "menuitem",
+            tabIndex: -1,
+            "data-active": flag(index === active),
+            onPointerMove: () => index !== active && setActive(index),
+            onClick: () => pick(item),
+          };
+          return item.href ? (
+            <Anchor key={item.name} {...shared} href={item.href}>
+              {item.name}
+            </Anchor>
+          ) : (
+            <button key={item.name} {...shared} type="button">
+              {item.name}
+            </button>
+          );
+        })}
+      </div>
+    </div>,
+    container,
+  );
+}
+
+/**
+ * A button that opens a list of actions, for a row that would otherwise hold too many buttons. Its words name the group
+ * ("Export") and one arrow says it opens. Closed it is a small secondary button, so it lines up with buttons and pickers.
+ */
+export function Menu(props: { label: string; items: MenuItem[]; size?: ButtonSize }) {
+  const menu = useMenuState(props.items);
+  return (
+    <>
+      <button
+        {...menu.openerProps}
+        ref={(el) => {
+          menu.setOpener(el);
+          menu.setAnchor(el);
+        }}
+        type="button"
+        className="interspan-button interspan-menu-opener"
+        data-size={props.size ?? "small"}
+        data-variant="secondary"
+      >
+        <span className="interspan-button-label">{props.label}</span>
+        <span className="interspan-picker-arrow" aria-hidden="true" />
+      </button>
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} /> : null}
+    </>
+  );
+}
+
+type SplitMain = { onClick: () => void; href?: never } | { href: string; onClick?: never };
+
+/**
+ * One action and its close relatives: the main action as a button, joined to a square button that opens the others
+ * ("Copy page", then View as Markdown, Open in Claude). Two buttons, two focus stops; `label` names the opener for a screen
+ * reader ("More ways to copy"). The menu opens under both, as wide as both at least, its end on the opener's end.
+ */
+export function SplitButton(props: SplitMain & { children: ReactNode; label: string; items: MenuItem[]; size?: ButtonSize }) {
+  const menu = useMenuState(props.items);
+  const size = props.size ?? "small";
+  const main = <span className="interspan-button-label">{props.children}</span>;
+  return (
+    <span ref={(el) => menu.setAnchor(el)} className="interspan-split" data-size={size}>
+      {props.href !== undefined ? (
+        <Anchor className="interspan-button" data-size={size} data-variant="secondary" href={props.href}>
+          {main}
+        </Anchor>
+      ) : (
+        <button type="button" className="interspan-button" data-size={size} data-variant="secondary" onClick={props.onClick}>
+          {main}
+        </button>
+      )}
+      <button {...menu.openerProps} ref={(el) => menu.setOpener(el)} type="button" className="interspan-button interspan-split-opener" data-size={size} data-variant="secondary" aria-label={props.label}>
+        <span className="interspan-picker-arrow" aria-hidden="true" />
+      </button>
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd /> : null}
+    </span>
+  );
+}
