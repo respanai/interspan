@@ -52,7 +52,7 @@ export default function Page() {
                 </Text>
               </Stack>
               <Row gap={8} align="center">
-                <Button size="large" variant="primary" href="/pages/">
+                <Button size="large" variant="bracket" href="/pages/">
                   Docs
                 </Button>
                 <Button size="large" variant="secondary" href="/pages/components/">

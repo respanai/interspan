@@ -31,9 +31,14 @@ export function Row(props: {
 
 export type GridColumn = 1 | 2 | 3 | 4;
 
-/** The page's four columns. Put Cells in it. */
-export function Grid(props: { children: ReactNode }) {
-  return <div className="interspan-grid">{props.children}</div>;
+/** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.
+ * Content that has nothing for the fourth column uses three, so nothing is left blank on the right. */
+export function Grid(props: { columns?: 3 | 4; children: ReactNode }) {
+  return (
+    <div className="interspan-grid" data-columns={props.columns ?? 4}>
+      {props.children}
+    </div>
+  );
 }
 
 /** A place on the Grid: how many columns it spans and, if it matters, the column it starts on. Under the desktop width it takes the full row. */

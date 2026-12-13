@@ -54,7 +54,7 @@ export default function Lab() {
             Contact
           </Button>
           <Button href="#join">Join the list</Button>
-          <Button variant="primary" href="#tide-runtime">
+          <Button variant="bracket" href="#tide-runtime">
             Get the code
           </Button>
         </>

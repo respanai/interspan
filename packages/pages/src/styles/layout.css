@@ -77,6 +77,9 @@
   column-gap: var(--interspan-layout-gutter);
   row-gap: var(--interspan-space-40);
 }
+.interspan-grid[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .interspan-cell {
   min-width: 0;
 }

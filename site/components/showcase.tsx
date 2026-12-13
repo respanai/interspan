@@ -30,10 +30,10 @@ import { Stage } from "./stage";
 
 /** The components each example is made of, in the order they matter. Each name opens its page. */
 const MADE_OF: Record<string, string[]> = {
-  Article: ["Prose", "Quote", "Contents", "Sidenote"],
+  Article: ["Contents", "Prose", "Sidenote", "Quote", "List", "Table", "Callout", "Code"],
   Pricing: ["Button", "List", "Accordion"],
   Changelog: ["Rows", "Callout"],
-  "Sign in": ["Field", "Button", "Dialog", "Kbd"],
+  "Sign in": ["Field", "Button", "Dialog"],
   Guide: ["Table", "Contents", "Tooltip", "Dialog"],
 };
 
@@ -73,68 +73,91 @@ export function Showcase() {
   );
 }
 
+// A made-up lab and model, so no figure here reads as a claim about a real one.
+const ARTICLE_SECTIONS = [
+  { name: "Watching costs too much", id: "tide-cost" },
+  { name: "Memory that carries forward", id: "tide-memory" },
+  { name: "What it does today", id: "tide-today" },
+  { name: "How we measured it", id: "tide-measure" },
+  { name: "Where it falls short", id: "tide-limits" },
+  { name: "Using it", id: "tide-use" },
+];
+
 function Article() {
+  const heading = (i: number) => (
+    <Text as="p" size="heading" id={ARTICLE_SECTIONS[i]?.id}>
+      {ARTICLE_SECTIONS[i]?.name}
+    </Text>
+  );
   return (
     <div className="stage-scroll">
       <Grid>
         <Cell span={1}>
           <div className="stage-sticky">
-            <Contents
-              items={[
-                { name: "Watching costs too much", href: "#span-03-cost" },
-                { name: "Memory that carries forward", href: "#span-03-memory" },
-                { name: "Early access", href: "#span-03-access" },
-              ]}
-            />
+            <Contents items={ARTICLE_SECTIONS.map((section) => ({ name: section.name, href: `#${section.id}` }))} />
           </div>
         </Cell>
         <Cell span={2}>
           <Stack gap={40}>
             <Stack gap={24}>
               <Text size="label" tone="soft">
-                Research · December 7, 2026
+                Research · Tidewater Lab · March 3
               </Text>
               <Text as="p" size="display">
-                Introducing Span‑03
-              </Text>
-              <Text size="lead" tone="soft">
-                The first stateful perception model. It watches a live stream, remembers what it has seen and answers
-                questions in real time.
-              </Text>
-            </Stack>
-            <Stack gap={24}>
-              <Text as="p" size="heading" id="span-03-cost">
-                Watching costs too much
+                Introducing Tide-2
               </Text>
               <Prose>
-                <p>
-                  A model without memory reads the whole history again for every new frame. The longer the stream runs, the
-                  more each answer costs.
-                </p>
-                <p>At 200 ms or more per request, it cannot keep up with a camera at five to ten frames a second.</p>
+                <p>A model that watches a stream, keeps what it has seen and answers questions while it watches.</p>
               </Prose>
             </Stack>
             <Stack gap={24}>
-              <Text as="p" size="heading" id="span-03-memory">
-                Memory that carries forward
-              </Text>
-              <Sidenote note="A stream that started a minute ago and one that started a week ago cost the same per frame.">
+              {heading(0)}
+              <Sidenote note="All figures on this page are made up for this example.">
                 <Prose>
                   <p>
-                    Span-03 keeps what it has seen in a state that carries from frame to frame. A new frame updates the
-                    state. Nothing is read twice.
+                    A model without memory reads the whole history again for every new frame. The longer a stream runs, the
+                    more each answer costs, until it cannot keep up with the camera at all.
                   </p>
                 </Prose>
               </Sidenote>
-              <Quote by="Respan Research">Every new frame costs the same, however long the model has been watching.</Quote>
             </Stack>
             <Stack gap={24}>
-              <Text as="p" size="heading" id="span-03-access">
-                Early access
-              </Text>
+              {heading(1)}
               <Prose>
-                <p>Span-03 is in early access at $0.20 an hour of video at five frames a second.</p>
+                <p>
+                  Tide-2 keeps what it has seen in a state that carries from frame to frame. A new frame updates the state.
+                  Nothing is read twice, so the hundredth hour costs what the first did.
+                </p>
               </Prose>
+              <Quote by="Tidewater Lab">Every frame costs the same, however long the model has been watching.</Quote>
+            </Stack>
+            <Stack gap={24}>
+              {heading(2)}
+              <List
+                variant="bullet"
+                items={["Counts people and things as they come and go", "Answers when something happened, not only whether", "Keeps watching while it answers"]}
+              />
+            </Stack>
+            <Stack gap={24}>
+              {heading(3)}
+              <Table
+                caption="One hour of video at five frames a second, one question a minute."
+                columns={[{ name: "Model" }, { name: "Cost per hour", align: "end" }, { name: "Answer time", align: "end" }]}
+                rows={[
+                  ["Tide-2", "$0.20", "90 ms"],
+                  ["Reads the history each time", "$41.00", "2.4 s"],
+                ]}
+              />
+            </Stack>
+            <Stack gap={24}>
+              {heading(4)}
+              <Callout tone="warning">
+                <Text size="body">It forgets what it has not seen for a day. Long gaps need a fresh start.</Text>
+              </Callout>
+            </Stack>
+            <Stack gap={24}>
+              {heading(5)}
+              <CodeBlock title="watch.ts" code={`const stream = await tide.watch(cameraUrl);\nconst answer = await stream.ask("How many people came in?");`} />
             </Stack>
           </Stack>
         </Cell>
@@ -160,7 +183,7 @@ function Pricing() {
           Every plan has every component. You pay for editors.
         </Text>
       </Stack>
-      <Grid>
+      <Grid columns={3}>
         {PLANS.map((plan) => (
           <Cell key={plan.name} span={1}>
             <Stack gap={24}>
@@ -180,7 +203,7 @@ function Pricing() {
             </Stack>
           </Cell>
         ))}
-        <Cell span={3} start={1}>
+        <Cell span={3}>
           <Accordion
             items={[
               { name: "Can I change plans?", content: "Any day. The difference is worked out to the day." },
@@ -228,12 +251,13 @@ function Changelog() {
 function SignIn() {
   const [email, setEmail] = useState("");
   const [isForgotOpen, setIsForgotOpen] = useState(false);
+  // A sign in page holds one narrow column in the middle: as wide as an email address needs, never the frame.
   return (
-    <Grid>
-      <Cell span={2} start={2}>
+    <Grid columns={3}>
+      <Cell span={1} start={2}>
         <Stack gap={40}>
           <Stack gap={24}>
-            <Text as="p" size="display">
+            <Text as="p" size="title">
               Sign in
             </Text>
             <Text size="body" tone="soft">
@@ -242,17 +266,14 @@ function SignIn() {
           </Stack>
           <Stack gap={24}>
             <Field size="large" label="Email" name="email" type="email" placeholder="name@example.com" value={email} onChange={setEmail} />
-            <Field size="large" label="Password" name="password" type="password" defaultValue="correct horse" />
+            <Field size="large" label="Password" name="password" type="password" />
             <Button size="large" variant="primary" fullWidth>
               Continue
             </Button>
-            <Row gap={24} align="center">
-              <Button size="small" variant="secondary" onClick={() => setIsForgotOpen(true)}>
+            <Row>
+              <Button size="small" variant="plain" onClick={() => setIsForgotOpen(true)}>
                 Forgot password
               </Button>
-              <Text size="label" tone="soft">
-                Press <Kbd>Enter</Kbd> to continue
-              </Text>
             </Row>
           </Stack>
         </Stack>

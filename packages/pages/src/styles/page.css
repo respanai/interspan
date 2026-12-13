@@ -94,6 +94,10 @@
   position: sticky;
   top: calc(var(--interspan-size-header) + var(--interspan-page-top));
   max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-page-foot-height, 0%));
+  /* As wide as its longest name and no wider, so its scrollbar stands beside the names, not at the column's far edge. */
+  justify-self: start;
+  width: max-content;
+  max-width: calc(100% + var(--interspan-space-16));
   margin-inline: calc(var(--interspan-space-8) * -1);
   padding: 0 var(--interspan-space-8) var(--interspan-space-40);
 }
@@ -212,6 +216,41 @@
     color: var(--interspan-color-ink);
   }
 }
+/* Icon links after the places: soft as the links, at the mark's size, each a full target. */
+.interspan-header-social {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  list-style: none;
+}
+.interspan-header-social a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-header-social a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+  inset-block: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+}
+/* The row stands on a baseline, where the icon's foot lands; it moves down by half its overshoot to center on the links' capitals. */
+.interspan-header-social svg {
+  display: block;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  translate: 0 calc((var(--interspan-size-box) - 1cap) / 2);
+}
+@media (hover: hover) {
+  .interspan-header-social a:hover {
+    color: var(--interspan-color-ink);
+  }
+}
 /* Search is the Command's own trigger; it takes no room of its own, so it can leave the header without leaving a gap. */
 .interspan-header-search {
   display: contents;
@@ -269,21 +308,21 @@
   .interspan-header[data-menu] .interspan-header-menu {
     display: block;
   }
-  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-mode, .interspan-command-trigger) {
+  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-social, .interspan-header-mode, .interspan-command-trigger) {
     display: none;
   }
   .interspan-header[data-menu] .interspan-header-end {
     align-items: center;
     gap: var(--interspan-space-8);
   }
-  .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]),
-  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="secondary"]) > [data-variant="primary"],
+  .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]),
+  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="secondary"]) > :is([data-variant="primary"], [data-variant="bracket"]),
   .interspan-header[data-menu] .interspan-header-actions > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
-  .interspan-header[data-menu] .interspan-header-actions > [data-variant="primary"] ~ [data-variant="primary"] {
+  .interspan-header[data-menu] .interspan-header-actions > :is([data-variant="primary"], [data-variant="bracket"]) ~ :is([data-variant="primary"], [data-variant="bracket"]) {
     display: none;
   }
   /* With nothing else to hold, there is no menu. */
-  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]), .interspan-header-actions > :nth-child(2 of [data-variant="secondary"]))) .interspan-header-menu {
+  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-social, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]), .interspan-header-actions > :nth-child(2 of [data-variant="secondary"]))) .interspan-header-menu {
     display: none;
   }
 }
@@ -356,7 +395,7 @@
     padding-inline: 0;
   }
   /* The main action stays in the header, so the menu leaves it out, with a primary that is for a desk. */
-  .interspan-menu-actions > [data-variant="primary"],
+  .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]),
   .interspan-menu-actions > :nth-child(1 of [data-variant="secondary"]) {
     display: none;
   }
@@ -511,6 +550,21 @@
   .interspan-footer-groups,
   .interspan-footer-groups[data-groups] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Who makes it: "by", then their logo, one small step apart and on one baseline. Soft as the line, ink under a pointer. */
+.interspan-footer-maker {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+}
+.interspan-footer-maker a {
+  color: inherit;
+  transition: color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-footer-maker a:hover {
+    color: var(--interspan-color-ink);
   }
 }
 /* A button on the closing line looks like the links beside it. */

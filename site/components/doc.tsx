@@ -10,6 +10,7 @@ import { Stage } from "./stage";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { Wordmark } from "./wordmark";
+import { GitHubMark } from "./github-mark";
 import { ldJson, NAME, REPO, SITE } from "./meta";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
@@ -22,14 +23,6 @@ const HOME = {
   href: "/",
   label: "Interspan",
 };
-const LINKS = [
-  { name: "Docs", href: "/pages/" },
-  { name: "Install", href: "/pages/install/" },
-  { name: "Skills", href: "/skills/" },
-  { name: "Changelog", href: "/pages/changelog/" },
-  { name: "GitHub", href: REPO },
-  { name: "respan.ai", href: "https://respan.ai" },
-];
 
 export { COMPONENTS } from "./nav";
 
@@ -47,19 +40,20 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
         { name: "Components", href: "/pages/components/", current: COMPONENT_PAGES.has(props.path) },
         { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
+      social={[{ name: "GitHub", href: REPO, icon: <GitHubMark /> }]}
       search={<SiteSearch items={searchItems} dark={darkColorItems} />}
       footer={
         <Footer
           note={
             <>
-              Interspan {current} by{" "}
-              <Link href="https://respan.ai" variant="inline">
-                <Wordmark />
-              </Link>
-              . MIT license.
+              Interspan{" "}
+              <Link href="/pages/changelog/" variant="inline">
+                {current}
+              </Link>{" "}
+              · MIT license
             </>
           }
-          links={LINKS}
+          maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
         />
       }
     >
