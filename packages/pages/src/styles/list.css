@@ -1,10 +1,9 @@
-/* List: a marker in the gutter, the text on the measure. Ruled: a hairline between items, no marker. */
+/* List: a marker in the gutter, filling its container. Ruled: a hairline between items, no marker. */
 @layer interspan.components {
 .interspan-list {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-16);
-  max-inline-size: var(--interspan-size-measure);
   list-style: none;
   counter-reset: interspan-list;
 }
@@ -59,10 +58,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--interspan-layout-gutter);
-  max-inline-size: none;
-}
-.interspan-list[data-columns="2"] li {
-  max-inline-size: var(--interspan-size-measure);
 }
 /* Ruled in two columns: the same rules as one column, row by row. Both items of the last row close with a rule. */
 .interspan-list[data-variant="ruled"][data-columns="2"] li {
@@ -76,6 +71,12 @@
 @media (max-width: 639px) {
   .interspan-list[data-columns="2"] {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .interspan-list[data-variant="bullet"] li::before {
+    top: calc(0.5lh - var(--interspan-space-4) / 2);
   }
 }
 }

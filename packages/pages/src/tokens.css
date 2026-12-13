@@ -2,7 +2,7 @@
 :root {
   --interspan-color-paper: oklch(0.991 0.002 90);
   --interspan-color-wash: oklch(0.961 0.004 90);
-  --interspan-color-line: oklch(0.9 0.004 90);
+  --interspan-color-line: oklch(0.921 0.001 90);
   --interspan-color-edge: oklch(0.65 0.004 90);
   --interspan-color-ink: oklch(0.226 0.004 90);
   --interspan-color-ink-soft: oklch(0.46 0.004 90);
@@ -134,7 +134,7 @@
 .interspan[data-mode="light"] {
   --interspan-color-paper: oklch(0.991 0.002 90);
   --interspan-color-wash: oklch(0.961 0.004 90);
-  --interspan-color-line: oklch(0.9 0.004 90);
+  --interspan-color-line: oklch(0.921 0.001 90);
   --interspan-color-edge: oklch(0.65 0.004 90);
   --interspan-color-ink: oklch(0.226 0.004 90);
   --interspan-color-ink-soft: oklch(0.46 0.004 90);

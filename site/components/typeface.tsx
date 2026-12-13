@@ -57,7 +57,7 @@ const MONO: Record<MonoName, { download: { label: string; href: string }; setup:
   },
   roboto: {
     download: { label: "Google Fonts", href: "https://fonts.google.com/specimen/Roboto+Mono" },
-    setup: `npx shadcn@latest add ${site}/r/roboto-mono.json\n\n<html data-mono="roboto">`,
+    setup: `npx interspan add roboto-mono\n\n<html data-mono="roboto">`,
   },
 };
 

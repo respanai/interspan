@@ -46,11 +46,11 @@ export function Showcase() {
           Made with
         </Text>
         {(MADE_OF[name] ?? []).map((c) => (
-          <Link key={c} href={hrefOf(c === "Kbd" ? "Code" : c)} variant="inline">
-            <Text as="span" size="label">
+          <Text key={c} size="label">
+            <Link href={hrefOf(c === "Kbd" ? "Code" : c)} variant="inline">
               {c}
-            </Text>
-          </Link>
+            </Link>
+          </Text>
         ))}
       </Row>
     </Stack>

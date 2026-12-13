@@ -1,5 +1,5 @@
-// Writes the shadcn registry: site/public/r/<name>.json for each item and site/public/r/registry.json for all.
-// `npx shadcn add <site>/r/button.json` then copies the component, its styles and what it needs into a project.
+// Writes packages/pages/registry.json, which `npx interspan add` reads to copy a component and what it needs from the package,
+// and site/public/r/<name>.json for each item with its files inlined, so the source can also be read straight from the site.
 // The same files go to site/public/r/<version>/ too. Those are committed and never rewritten, so a pinned install
 // (`<site>/r/0.15.0/button.json`) always gets the same code, and so does everything it needs.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,7 +16,6 @@ function write(folder: string) {
   mkdirSync(out, { recursive: true });
 
   const items = (Object.entries(registry) as [string, RegistryItem][]).map(([name, item]) => ({
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: `interspan-${name}`,
     type: "registry:component",
     title: `Interspan ${name}`,
@@ -48,7 +47,6 @@ function write(folder: string) {
     `${out}/registry.json`,
     JSON.stringify(
       {
-        $schema: "https://ui.shadcn.com/schema/registry.json",
         name: "interspan-pages",
         homepage: site,
         items: items.map(({ files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })),
@@ -59,6 +57,12 @@ function write(folder: string) {
   );
   console.log(`registry: ${items.length} items written to site/public/${folder}`);
 }
+
+writeFileSync(
+  `${root}packages/pages/registry.json`,
+  JSON.stringify({ version, site: home, target, items: registry }, null, 2) + "\n",
+);
+console.log("registry: packages/pages/registry.json written");
 
 write("r");
 write(`r/${version}`);

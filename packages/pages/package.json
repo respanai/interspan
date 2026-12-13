@@ -1,9 +1,24 @@
 {
   "name": "interspan",
-  "version": "0.26.0",
-  "private": true,
+  "version": "0.27.0",
   "description": "Open source React design system by Respan. Components, tokens and an agent skill.",
+  "license": "MIT",
+  "homepage": "https://design.respan.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/respanai/interspan.git",
+    "directory": "packages/pages"
+  },
   "type": "module",
+  "bin": {
+    "interspan": "./bin/interspan.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "registry.json",
+    "registry.ts"
+  ],
   "exports": {
     "./pages": "./src/index.ts",
     "./pages/tokens": "./src/tokens.ts",

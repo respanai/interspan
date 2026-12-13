@@ -4,7 +4,6 @@
 .interspan-choice {
   display: flex;
   flex-direction: column;
-  max-inline-size: var(--interspan-size-measure);
   min-width: 0;
   border: 0;
 }

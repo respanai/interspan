@@ -7,7 +7,7 @@ import { current } from "@/changelog";
 export const metadata = pageMetadata({
   title: "Interspan · Open source React design system",
   description:
-    "Interspan is Respan's open source design system. React components, design tokens and an agent skill, installed with the shadcn CLI. MIT license.",
+    "Interspan is Respan's open source design system. React components, design tokens and an agent skill, added with npx interspan add. MIT license.",
   path: "/",
 });
 
