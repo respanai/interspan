@@ -109,6 +109,11 @@
           "path": "packages/pages/src/scroll-area.tsx",
           "type": "registry:file",
           "target": "components/interspan/scroll-area.tsx"
+        },
+        {
+          "path": "packages/pages/src/focus-stop.ts",
+          "type": "registry:file",
+          "target": "components/interspan/focus-stop.ts"
         }
       ]
     },
@@ -591,6 +596,50 @@
       ]
     },
     {
+      "name": "interspan-segmented",
+      "type": "registry:component",
+      "title": "Interspan segmented",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/segmented.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/segmented.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/segmented.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/segmented.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/segmented.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-slider",
+      "type": "registry:component",
+      "title": "Interspan slider",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/slider.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/slider.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/slider.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/slider.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/slider.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-radio-group",
       "type": "registry:component",
       "title": "Interspan radio-group",
@@ -649,6 +698,11 @@
           "path": "packages/pages/src/tabs.tsx",
           "type": "registry:file",
           "target": "components/interspan/tabs.tsx"
+        },
+        {
+          "path": "packages/pages/src/focus-stop.ts",
+          "type": "registry:file",
+          "target": "components/interspan/focus-stop.ts"
         },
         {
           "path": "packages/pages/src/styles/tabs.css",
@@ -1139,6 +1193,24 @@
           "path": "packages/pages/src/meter.tsx",
           "type": "registry:file",
           "target": "components/interspan/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-progress",
+      "type": "registry:component",
+      "title": "Interspan progress",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/progress.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/progress.tsx"
         }
       ]
     },

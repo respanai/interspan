@@ -8,6 +8,7 @@ import barchart_stacked from "./barchart/stacked";
 import breadcrumb_basic from "./breadcrumb/basic";
 import button_data from "./button/data";
 import button_full_width from "./button/full-width";
+import button_keys from "./button/keys";
 import button_sizes from "./button/sizes";
 import button_states from "./button/states";
 import button_variants from "./button/variants";
@@ -15,6 +16,7 @@ import callout_action from "./callout/action";
 import callout_tones from "./callout/tones";
 import calltoaction_basic from "./calltoaction/basic";
 import checkbox_basic from "./checkbox/basic";
+import checkbox_disabled from "./checkbox/disabled";
 import checkbox_error from "./checkbox/error";
 import clauses_basic from "./clauses/basic";
 import clauses_numbered from "./clauses/numbered";
@@ -71,16 +73,20 @@ import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
 import picker_range from "./picker/range";
 import picker_search from "./picker/search";
+import progress_basic from "./progress/basic";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import radiogroup_basic from "./radiogroup/basic";
 import radiogroup_error from "./radiogroup/error";
+import radiogroup_small from "./radiogroup/small";
 import rows_basic from "./rows/basic";
 import scrollarea_basic from "./scrollarea/basic";
+import segmented_basic from "./segmented/basic";
 import select_basic from "./select/basic";
 import select_error from "./select/error";
 import select_sizes from "./select/sizes";
 import sidenote_basic from "./sidenote/basic";
+import slider_basic from "./slider/basic";
 import sparkline_table from "./sparkline/table";
 import stat_row from "./stat/row";
 import steps_basic from "./steps/basic";
@@ -105,6 +111,7 @@ export const examples = {
   "breadcrumb/basic": breadcrumb_basic,
   "button/data": button_data,
   "button/full-width": button_full_width,
+  "button/keys": button_keys,
   "button/sizes": button_sizes,
   "button/states": button_states,
   "button/variants": button_variants,
@@ -112,6 +119,7 @@ export const examples = {
   "callout/tones": callout_tones,
   "calltoaction/basic": calltoaction_basic,
   "checkbox/basic": checkbox_basic,
+  "checkbox/disabled": checkbox_disabled,
   "checkbox/error": checkbox_error,
   "clauses/basic": clauses_basic,
   "clauses/numbered": clauses_numbered,
@@ -168,16 +176,20 @@ export const examples = {
   "picker/basic": picker_basic,
   "picker/range": picker_range,
   "picker/search": picker_search,
+  "progress/basic": progress_basic,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "radiogroup/basic": radiogroup_basic,
   "radiogroup/error": radiogroup_error,
+  "radiogroup/small": radiogroup_small,
   "rows/basic": rows_basic,
   "scrollarea/basic": scrollarea_basic,
+  "segmented/basic": segmented_basic,
   "select/basic": select_basic,
   "select/error": select_error,
   "select/sizes": select_sizes,
   "sidenote/basic": sidenote_basic,
+  "slider/basic": slider_basic,
   "sparkline/table": sparkline_table,
   "stat/row": stat_row,
   "steps/basic": steps_basic,

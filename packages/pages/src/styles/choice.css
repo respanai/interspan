@@ -15,18 +15,21 @@
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
 }
+/* The words are trimmed to their capitals and padded to a finger's height, so one line sits in the middle and a second
+   line grows the row downward. The mark centers on the first line, never between two. */
 .interspan-choice-option {
+  --interspan-choice-height: var(--interspan-size-target);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--interspan-space-8);
-  min-height: var(--interspan-size-target);
+  padding-block: calc((var(--interspan-choice-height) - 1cap) / 2);
   width: fit-content;
   cursor: pointer;
 }
 /* Small sits in a row of small controls: a small button's height and words. A finger still gets the full target. */
 .interspan-choice[data-size="small"] .interspan-choice-option {
+  --interspan-choice-height: var(--interspan-control-small-height);
   position: relative;
-  min-height: var(--interspan-control-small-height);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -42,6 +45,7 @@
 .interspan-choice-option input {
   position: relative;
   flex: none;
+  margin-block: calc((1cap - var(--interspan-size-box)) / 2);
   display: grid;
   place-content: center;
   width: var(--interspan-size-box);
@@ -84,8 +88,23 @@
 .interspan-choice[data-invalid] .interspan-choice-option input:not(:checked) {
   border-color: var(--interspan-color-error);
 }
+/* Disabled: the words go faint and the mark's edge is dashed, as a disabled field's is. */
+.interspan-choice-option:has(input:disabled) {
+  color: var(--interspan-color-ink-faint);
+  cursor: not-allowed;
+}
+.interspan-choice-option input:disabled {
+  border-style: dashed;
+  border-color: var(--interspan-color-edge);
+  cursor: not-allowed;
+}
+.interspan-choice-option input:disabled:checked {
+  border-style: solid;
+  border-color: var(--interspan-color-ink-faint);
+  background: var(--interspan-color-ink-faint);
+}
 @media (hover: hover) {
-  .interspan-choice-option:hover input:not(:checked) {
+  .interspan-choice-option:hover input:not(:checked, :disabled) {
     border-color: var(--interspan-color-ink);
   }
 }

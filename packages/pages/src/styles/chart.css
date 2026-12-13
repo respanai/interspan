@@ -417,4 +417,60 @@
 .interspan-meter[data-tone] .interspan-meter-fill {
   background: var(--interspan-chart-color);
 }
+
+/* Progress: a meter's head, one bar of parts from ink to soft, and a key of counts under it. Gray by default: how far
+   work has come is not good or bad. */
+.interspan-progress {
+  display: grid;
+  row-gap: var(--interspan-space-12);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-progress-track {
+  display: flex;
+  block-size: var(--interspan-size-meter);
+  background: var(--interspan-color-line);
+}
+.interspan-progress-part {
+  display: block;
+  block-size: 100%;
+}
+:is(.interspan-progress-part, .interspan-progress-swatch)[data-step="0"] {
+  background: var(--interspan-color-ink);
+}
+:is(.interspan-progress-part, .interspan-progress-swatch)[data-step="1"] {
+  background: var(--interspan-color-ink-soft);
+}
+:is(.interspan-progress-part, .interspan-progress-swatch)[data-step="2"] {
+  background: var(--interspan-color-ink-faint);
+}
+.interspan-progress-swatch[data-step="rest"] {
+  background: var(--interspan-color-line);
+}
+.interspan-progress-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-12) var(--interspan-space-24);
+  margin-block-start: var(--interspan-space-4);
+  list-style: none;
+}
+.interspan-progress-key li {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-progress-key li > span:not(.interspan-progress-swatch) {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-progress-swatch {
+  flex: none;
+  inline-size: var(--interspan-space-8);
+  block-size: var(--interspan-space-8);
+}
+.interspan-progress-count {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-ink);
+}
 }

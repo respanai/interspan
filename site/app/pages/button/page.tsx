@@ -39,6 +39,9 @@ export default function Page() {
         <Example name="button/states" />
         <Example name="button/full-width" />
       </Section>
+      <Section name="Key hints">
+        <Example name="button/keys" />
+      </Section>
       <Section name="Data attributes">
         <Example name="button/data" />
       </Section>

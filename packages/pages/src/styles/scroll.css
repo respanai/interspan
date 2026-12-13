@@ -5,18 +5,20 @@
    animation to a scroll, the content is cut plainly. The scrollbar is thin and shows only under the pointer, and reaching
    the end never scrolls the page behind. */
 @layer interspan.components {
+/* It holds a scroll only along its own axis: a sideways area hands an up-and-down wheel straight to the page, and back. */
 .interspan-scroll {
-  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
 }
 .interspan-scroll[data-axis="y"] {
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 .interspan-scroll[data-axis="x"] {
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
 }
 @media (hover: hover) {
   .interspan-scroll:hover {
