@@ -3,8 +3,8 @@ import { useId, useRef, useState, type Ref } from "react";
 import { flag } from "./flag";
 
 type Common = {
-  /** small stands beside small buttons (34 at 1440, label-size text); large is a form's (44, body text). Same heights as Button. */
-  size: "small" | "large";
+  /** large (the default) in a form; small beside small buttons, as in a filter row. Same heights as Button. */
+  size?: "small" | "large";
   label: string;
   name: string;
   placeholder?: string;
@@ -49,7 +49,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
   return (
     <div
       className="interspan-field"
-      data-size={props.size}
+      data-size={props.size ?? "large"}
       data-invalid={flag(!!props.error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
       onPointerDown={() => (isPressing.current = true)}

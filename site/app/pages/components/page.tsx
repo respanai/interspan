@@ -9,7 +9,7 @@ const LEAD = "Each one is a file and a stylesheet you copy into your project.";
 
 export const metadata = pageMetadata({
   title: "Components · Interspan",
-  description: "React components for pages and docs. Each one installs with npx interspan add, with props and source on its page.",
+  description: "React components for pages and docs. All in one package, with props and source on each page.",
   path: "/pages/components/",
 });
 

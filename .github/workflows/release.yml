@@ -22,6 +22,12 @@ jobs:
               git push origin "$tag" || echo "could not tag $tag"
             fi
           done < scripts/release-history.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      # The release carries the packed package, so a project can install a version from it before or without npm.
       - name: Release this version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,12 +38,9 @@ jobs:
             exit 0
           fi
           awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-          gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md
+          (cd packages/pages && npm pack --pack-destination ../..)
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz"
       # Publishes the package, which carries `npx interspan add`, once an npm token is set as the NPM_TOKEN secret.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
       - name: Publish to npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
