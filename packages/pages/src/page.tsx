@@ -7,9 +7,12 @@ import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
+import { Method, type HttpMethod } from "./badge";
 
-/** A page in the contents, or a folder of them that opens and closes. */
-export type NavItem = { name: string; href: string; items?: never } | { name: string; items: NavItem[]; href?: never };
+/** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name. */
+export type NavItem =
+  | { name: string; href: string; method?: HttpMethod; items?: never }
+  | { name: string; items: NavItem[]; href?: never; method?: never };
 /** A named group of the contents. */
 export type NavGroup = { name: string; items: NavItem[] };
 /** A named group of plain links, such as a footer column. */
@@ -90,8 +93,13 @@ function NavTree(props: { items: NavItem[]; here: string | undefined }) {
           <NavFolder key={i.name} item={i} here={props.here} />
         ) : (
           <li key={i.href}>
-            <Anchor href={i.href} aria-current={i.href === props.here ? "page" : undefined}>
-              {i.name}
+            <Anchor
+              href={i.href}
+              aria-current={i.href === props.here ? "page" : undefined}
+              data-method={i.method ? "" : undefined}
+            >
+              {i.method ? <span>{i.name}</span> : i.name}
+              {i.method ? <Method method={i.method} /> : null}
             </Anchor>
           </li>
         ),
