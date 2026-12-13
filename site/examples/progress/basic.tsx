@@ -12,6 +12,8 @@ export default function ProgressBasic() {
           { name: "Labeled", value: 318 },
           { name: "Skipped", value: 46 },
         ]}
+        rest="New"
+        note="About 12 min left"
       />
       <Progress label="Eval run" total={500} parts={[{ name: "Passed", value: 412 }, { name: "Failed", value: 88 }]} />
     </Stack>

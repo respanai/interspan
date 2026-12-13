@@ -257,8 +257,10 @@
   display: grid;
   row-gap: var(--interspan-space-12);
   padding: var(--interspan-space-12);
-  background: var(--interspan-color-paper);
-  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  box-sizing: border-box;
+  background: var(--interspan-color-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
+  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-lift);
   color: var(--interspan-color-ink);
   white-space: nowrap;
   pointer-events: none;
@@ -403,6 +405,13 @@
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-ink);
   text-box: trim-both cap alphabetic;
+}
+/* Progress's note before the total: words, muted, one step before the number. */
+.interspan-progress-note {
+  margin-inline-end: var(--interspan-space-8);
+  font-family: var(--interspan-font-family-sans);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-muted);
 }
 .interspan-meter-track {
   display: block;

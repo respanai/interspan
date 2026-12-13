@@ -193,6 +193,55 @@
       },
       "$description": "The veil behind a dialog, dark in both modes"
     },
+    "raised": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Menus, lists and cards that open over the page"
+    },
+    "raised-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.961,
+          0.004,
+          90
+        ],
+        "hex": "#f3f2ef"
+      },
+      "$description": "The row under a pointer or the keys, in a menu"
+    },
+    "raised-edge": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.87,
+          0.004,
+          90
+        ],
+        "hex": "#d5d4d1"
+      },
+      "$description": "The hairline round a menu, firmer than a rule"
+    },
+    "lift": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.2,
+          0,
+          90
+        ],
+        "alpha": 0.08,
+        "hex": "#161616"
+      },
+      "$description": "The soft shadow under a menu"
+    },
     "error": {
       "$value": {
         "colorSpace": "oklch",
@@ -429,6 +478,51 @@
           0,
           90
         ],
+        "hex": "#000000"
+      }
+    },
+    "raised": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.19,
+          0.004,
+          90
+        ],
+        "hex": "#141412"
+      }
+    },
+    "raised-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.25,
+          0.004,
+          90
+        ],
+        "hex": "#22221f"
+      }
+    },
+    "raised-edge": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.32,
+          0.004,
+          90
+        ],
+        "hex": "#343331"
+      }
+    },
+    "lift": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "alpha": 0.4,
         "hex": "#000000"
       }
     },

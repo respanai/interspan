@@ -9,7 +9,6 @@ import { SiteSearch } from "./search";
 import { Stage } from "./stage";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
-import { Wordmark } from "./wordmark";
 import { GitHubMark } from "./github-mark";
 import { ldJson, NAME, REPO, SITE } from "./meta";
 
@@ -34,7 +33,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
     <Page
       brand={HOME}
       home="/"
-      maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
+      maker={{ name: "Respan", href: "https://respan.ai" }}
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
@@ -48,7 +47,6 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
         <Footer
           note={
             <>
-              Interspan{" "}
               <Link href="/pages/changelog/" variant="inline">
                 {current}
               </Link>{" "}

@@ -11,6 +11,21 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Button `danger` variant: an action that deletes or cannot be undone, filled in the error color. New color tokens `error-hover` and `error-press`.
 - Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
 - New size tokens `icon` (16) and `icon-large` (20).
+- Segmented takes `disabled`: every segment keeps its place and loses contrast.
+
+## 0.40.0 (2026-12-13)
+
+One menu surface, rows centered on drawings
+
+- Menus: Picker, the date panel, HoverCard and the chart tooltip open the same raised surface. One inset of 4 on every side, a real border no row can cover, a lighter fill over a dark page, a soft shadow over a light one. A picked row shows only its tick, so it never looks like the row under the pointer.
+- Colors: `raised`, `raised-hover`, `raised-edge` and `lift` for what opens over the page.
+- Table: a row holding a sparkline, meter or picture centers its cells on the row's middle. A sparkline in a cell keeps a sparkline's width. Only number columns use equal-width digits.
+- Kbd: the cap is trimmed to capitals and centered, and a drawn key (⌘ ⇧ ↵) is exactly a capital's height, so ⌘ and K match. The search trigger centers its caps.
+- Button `bracket`: the brackets clip sideways only, so they are never cut at the top or bottom.
+- Header `maker` is words: "Interspan by Respan" in one size and weight, the maker soft.
+- Segmented options take `keys`, a shortcut cap inside the segment. Progress takes `rest` (the name of what is left) and `note` (a muted line beside the total).
+- Slider sets the control font, so it is 32 tall beside small buttons.
+- A build check fails on any rule that trims its text and hides overflow up and down.
 
 ## 0.39.1 (2026-12-13)
 

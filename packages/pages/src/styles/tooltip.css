@@ -36,9 +36,10 @@
   width: max-content;
   max-width: calc(100vw - var(--interspan-layout-margin) * 2);
   padding: var(--interspan-space-16);
-  background: var(--interspan-color-paper);
-  outline: var(--interspan-size-line) solid var(--interspan-color-line);
-  outline-offset: calc(var(--interspan-size-line) * -1);
+  box-sizing: border-box;
+  background: var(--interspan-color-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
+  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-lift);
 }
 .interspan-hover-card > * {
   max-inline-size: var(--interspan-size-measure);

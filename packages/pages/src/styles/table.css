@@ -17,7 +17,6 @@
   border-spacing: 0;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  font-variant-numeric: tabular-nums;
   text-wrap: pretty;
 }
 /* A caption sits above, in the column names' voice, one step from them. */
@@ -110,6 +109,17 @@
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-layout-gutter);
   }
+}
+/* A row holding a drawing (a sparkline, a meter, a picture) centers every cell on the row's middle: a drawing has no
+   baseline of its own, so lining up by baseline would drag the row's words down to the drawing's bottom edge. Single lines
+   of words centered in one row still share a baseline. */
+.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, img, svg) > td {
+  vertical-align: middle;
+}
+/* A sparkline in a cell keeps a sparkline's width, at the start of its column, so twelve points read as a shape, not a
+   chart pulled across the page. */
+.interspan-table .interspan-sparkline {
+  inline-size: calc(var(--interspan-space-104) + var(--interspan-space-16));
 }
 /* Numbers in a column take equal widths, so their digits line up. */
 .interspan-table :is(th, td)[data-align="end"] {

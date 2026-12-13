@@ -20,6 +20,21 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
 }
+/* Where scroll bars always show (a mouse, the system setting, Windows), Safari draws its own wide bright bar and ignores
+   scrollbar-color: give it a thin soft one, clear at rest, on a clear track. */
+.interspan-scroll::-webkit-scrollbar {
+  width: var(--interspan-space-8);
+  height: var(--interspan-space-8);
+  background: transparent;
+}
+.interspan-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: var(--interspan-size-outline) solid transparent;
+  background-clip: padding-box;
+}
+.interspan-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: var(--interspan-color-line);
+}
 @media (hover: hover) {
   .interspan-scroll:hover {
     scrollbar-color: var(--interspan-color-line) transparent;
