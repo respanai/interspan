@@ -179,23 +179,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     }
   }
   await p.setViewportSize({ width: 1440, height: 900 });
-  // The mark on a primary shows under a pointer without changing the button's size, and sits inside the button, whole.
+  // A bracket button opens its brand marks under a pointer: the button widens for them and keeps its height, as the lab's key.
   await p.goto(base + "/pages/button/");
-  const primary = p.locator('.example-stage .interspan-button[data-variant="primary"]').first();
-  const box = async () => primary.evaluate((el) => {
+  const bracket = p.locator('.example-stage .interspan-button[data-variant="bracket"]').first();
+  const box = async () => bracket.evaluate((el) => {
     const r = el.getBoundingClientRect();
     const marks = [...el.querySelectorAll(".interspan-button-mark")].map((m) => getComputedStyle(m, "::before").content);
-    return { width: r.width, height: r.height, overflow: getComputedStyle(el.querySelector(".interspan-button-mark")).overflowY, marks: marks.join(" ") };
+    return { width: r.width, height: r.height, marks: marks.join(" "), open: [...el.querySelectorAll(".interspan-button-mark")].map((m) => m.getBoundingClientRect().width) };
   });
   const rest = await box();
-  await primary.hover();
+  await bracket.hover();
   await p.waitForTimeout(400);
   const hover = await box();
-  checks += 2;
-  if (Math.abs(hover.width - rest.width) > 0.5 || Math.abs(hover.height - rest.height) > 0.5) fails.push(`primary button changes size under a pointer: ${rest.width}x${rest.height} to ${hover.width}x${hover.height}`);
-  if (hover.overflow !== "visible") fails.push(`primary button mark clips: overflow ${hover.overflow}`);
-  checks++;
-  if (hover.marks !== '"[" "]"') fails.push(`primary button marks are not the brackets: ${hover.marks}`);
+  checks += 3;
+  if (rest.open.some((w) => w > 0.5)) fails.push(`bracket button shows its marks at rest: ${rest.open.join(", ")}`);
+  if (!(hover.width > rest.width + 4) || Math.abs(hover.height - rest.height) > 0.5) fails.push(`bracket button does not widen under a pointer: ${rest.width}x${rest.height} to ${hover.width}x${hover.height}`);
+  if (hover.marks !== '"[" "]"') fails.push(`bracket button marks are not the brackets: ${hover.marks}`);
   // Pickers in one toolbar share a height (a small button's) and a text size, and every picker draws the same arrow.
   await p.goto(base + "/pages/picker/");
   const bar = await p.evaluate(() => {
@@ -274,6 +273,20 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         const name = (e) => `${e.tagName.toLowerCase()}${e.classList[0] ? "." + e.classList[0] : ""} "${(e.textContent || "").trim().slice(0, 24)}"`;
         const root = document.documentElement;
         if (root.scrollWidth > innerWidth + 0.5) out.push(`scrolls sideways by ${root.scrollWidth - innerWidth}`);
+        // The bracket button is the page's one action: at most one on a page, outside the examples.
+        const brackets = [...document.querySelectorAll('.interspan-button[data-variant="bracket"]')].filter((b) => !b.closest(".example-stage, .interspan-menu"));
+        if (brackets.length > 1) out.push(`${brackets.length} bracket buttons on one page`);
+        // One place for each destination: no two visible links to the same page, but for the logo and the current page.
+        const seen = new Map();
+        for (const a of document.querySelectorAll("a[href]")) {
+          if (a.closest(".example-stage, .interspan-menu, .interspan-header-home, .interspan-page-side, .interspan-contents, main") || a.getAttribute("aria-current")) continue;
+          const r = a.getBoundingClientRect();
+          if (!r.width || getComputedStyle(a).visibility === "hidden") continue;
+          if (a.getAttribute("href").includes("#")) continue;
+          const key = new URL(a.href).href;
+          if (seen.has(key)) out.push(`two links to ${key}`);
+          seen.set(key, true);
+        }
         if (root.scrollHeight - root.getBoundingClientRect().height > 1) out.push(`scrolls ${(root.scrollHeight - root.getBoundingClientRect().height).toFixed(1)} past its end`);
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();

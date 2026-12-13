@@ -18,8 +18,10 @@ export type LogoSize = "regular" | "large";
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = { logo: ReactNode; href: string; label: string; logoSize?: LogoSize };
 
-/** One social link at the foot. With an icon it shows the icon alone and reads out the name. A count follows it, muted: GitHub stars, "1.2K". */
-export type FooterSocial = { name: string; href: string; icon?: ReactNode; count?: string };
+/** A link to the site's place elsewhere, such as its GitHub. With an icon it shows the icon alone and reads out the name. A count follows it, muted: GitHub stars, "1.2K". */
+export type SocialLink = { name: string; href: string; icon?: ReactNode; count?: string };
+/** The old name of SocialLink. */
+export type FooterSocial = SocialLink;
 
 /** A link on the foot's closing line, or with onClick a button in the same style: "Cookie settings". */
 export type FooterLink = { name: string; href: string; onClick?: never } | { name: string; onClick: () => void; href?: never };
@@ -28,6 +30,22 @@ export type FooterLink = { name: string; href: string; onClick?: never } | { nam
 // CSS cannot read a variable in a query, so these follow breakpoint in tokens.ts.
 const UNDER_DESKTOP = "(max-width: 1099px)";
 const UNDER_PHONE = "(max-width: 639px)";
+
+/** Icon links, soft, ink under a pointer. An icon link reads out its name and count. */
+function SocialList(props: { className: string; items: SocialLink[] }) {
+  return (
+    <ul className={props.className}>
+      {props.items.map((s) => (
+        <li key={s.href}>
+          <Anchor href={s.href} aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined} data-icon={s.icon ? "" : undefined}>
+            {s.icon ?? s.name}
+            {s.count ? <span className="interspan-footer-count">{s.count}</span> : null}
+          </Anchor>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** A list of links in the Nav's own style. The page you are on is in ink. */
 function NavList(props: { items: HeaderLink[] }) {
@@ -56,6 +74,8 @@ export function Header(props: {
   name?: string;
   /** The site's main places. */
   links?: HeaderLink[];
+  /** Icon links after the site's places, such as GitHub. In the menu by name on a phone. */
+  social?: SocialLink[];
   /** A Command, before the actions. */
   search?: ReactNode;
   /** Buttons at the end: plain ones, a secondary and at most one primary. On a phone the first secondary stays beside the menu (the primary when there is no secondary) and the rest move into the menu; a primary beside a secondary is left out. */
@@ -71,7 +91,8 @@ export function Header(props: {
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   useHoldPage(open);
-  const hasMenu = Boolean(props.nav || props.links?.length || props.search || props.actions);
+  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions);
+  const menuLinks = [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
   const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
 
   const close = (returnFocus: boolean) => {
@@ -130,6 +151,7 @@ export function Header(props: {
               ))}
             </nav>
           ) : null}
+          {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
           {props.search ? <div className="interspan-header-search">{props.search}</div> : null}
           {props.modeSwitch ? (
             <div className="interspan-header-mode">
@@ -163,9 +185,9 @@ export function Header(props: {
         >
           {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}
           <nav className="interspan-nav" aria-label="Menu">
-            {props.links?.length ? (
+            {menuLinks.length ? (
               <div className="interspan-menu-phone">
-                <NavList items={props.links} />
+                <NavList items={menuLinks} />
               </div>
             ) : null}
             {props.nav?.groups.map((g) => (
@@ -225,7 +247,9 @@ export function Footer(props: {
   groups?: NavGroup[];
   /** The copyright line. For an action beside it, such as cookie settings, give a link with onClick. */
   legal?: ReactNode;
-  social?: FooterSocial[];
+  social?: SocialLink[];
+  /** Who makes the site, at the end of a one-line foot: "by" and their logo, soft, ink under a pointer. */
+  maker?: Brand;
 }) {
   const links = props.links?.length ? (
     <ul className="interspan-footer-links">
@@ -253,6 +277,16 @@ export function Footer(props: {
           {props.note}
         </Text>
         {links}
+        {props.maker ? (
+          <Text as="span" size="label" tone="soft">
+            <span className="interspan-footer-maker">
+              by
+              <Anchor href={props.maker.href} aria-label={props.maker.label}>
+                {props.maker.logo}
+              </Anchor>
+            </span>
+          </Text>
+        ) : null}
       </footer>
     );
   }
@@ -293,18 +327,7 @@ export function Footer(props: {
           ) : null}
           {links}
         </div>
-        {props.social?.length ? (
-          <ul className="interspan-footer-social">
-            {props.social.map((s) => (
-              <li key={s.href}>
-                <Anchor href={s.href} aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined} data-icon={s.icon ? "" : undefined}>
-                  {s.icon ?? s.name}
-                  {s.count ? <span className="interspan-footer-count">{s.count}</span> : null}
-                </Anchor>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        {props.social?.length ? <SocialList className="interspan-footer-social" items={props.social} /> : null}
       </div>
     </footer>
   );
@@ -323,6 +346,8 @@ export function Page(props: {
   mode?: ModeName;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
+  /** Icon links in the header after the links, such as GitHub. In the menu by name on a phone. */
+  social?: SocialLink[];
   /** A Command for the header, before the mode switch. In the menu on a phone. */
   search?: ReactNode;
   /** Buttons at the end of the header. On a phone the primary stays and the rest move into the menu. */
@@ -355,6 +380,7 @@ export function Page(props: {
         home={props.home}
         name={props.name}
         links={props.links}
+        social={props.social}
         search={props.search}
         actions={props.actions}
         modeSwitch={!props.mode}

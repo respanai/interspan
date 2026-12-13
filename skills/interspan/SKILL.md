@@ -32,7 +32,7 @@ Type, measure and alignment.
 Color, weight and words.
 
 - Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus`.
-- One filled action in view. Everything beside it is quieter. Kept in: `Button primary`, `Button secondary`.
+- One filled action in view, and at most one bracket button on a page. Everything beside it is quieter. Kept in: `Button primary`, `Button bracket`, `Button secondary`.
 - Sentence case and the fewest words. Never “successfully”, never “please”.
 - A button names what it does.
 - Numbers carry their unit and one precision: 1.2K, $40, 12 ms.

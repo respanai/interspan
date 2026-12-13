@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.35.0 (2026-12-13)
+
+- Button `bracket`: a primary whose brackets are text. Under a pointer they open around the words and the button widens with them; the press closes them. At most one on a page. `primary` is plain again, with no marks.
+- Header `social`: icon links after the site's places, such as GitHub. In the menu by name on a phone. `SocialLink` replaces `FooterSocial`, which stays as an alias.
+- Footer `maker`: "by" and the maker's logo at the end of a one-line foot, soft, ink under a pointer.
+- Grid `columns`: 3 or 4 (the default).
+- The side menu is as wide as its longest name, so its scrollbar sits beside the names.
+- HoverCard opens above its link, so the list under it stays in view (below only when there is no room above).
+- Measure: at most one bracket button on a page, and no two links in the header and footer to the same place.
+
 ## 0.34.0 (2026-12-13)
 
 - Breaking: sizes are fixed. The unit is 8 on every screen, so text, controls and spacing are the same on a 1440 laptop and a 2560 monitor, and a wider window shows more instead of the same thing bigger. A marketing page opts into growing with the window, as the lab does, with `Page fluid`: there every size follows the window on a desktop, from 0.8 to 1.25 of its 1440 size. Apps and docs leave it out.
