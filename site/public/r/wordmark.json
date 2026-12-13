@@ -5,7 +5,7 @@
   "title": "Paper wordmark",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json"
+    "https://interspan.respan.ai/r/base.json"
   ],
   "files": [
     {

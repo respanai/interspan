@@ -2,7 +2,7 @@
 
 A design system for pages that last. React components, tokens and an agent skill, by Respan.
 
-[Docs](https://design.respan.ai) · [Install](https://design.respan.ai/pages/install/) · [Components](https://design.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
+[Docs](https://interspan.respan.ai) · [Install](https://interspan.respan.ai/pages/install/) · [Components](https://interspan.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
 
 ## Install
 
@@ -24,7 +24,7 @@ To change a component itself, copy its source into your project with `npx inters
 
 Accordion, Button, Callout, Code, Command, Contents, Dialog, Field, Figure, Figures, Link, List, One-time code, Prose, Quote, Rows, Sidenote, Table, Tabs, Tooltip. Text, Layout, Kbd, Mode and Page install the same way.
 
-Each has a page with examples, props and source at [design.respan.ai/pages/components](https://design.respan.ai/pages/components/).
+Each has a page with examples, props and source at [interspan.respan.ai/pages/components](https://interspan.respan.ai/pages/components/).
 
 ## Agent skill
 
@@ -37,12 +37,12 @@ npx skills add respanai/interspan
 For Claude Code alone:
 
 ```
-mkdir -p .claude/skills/interspan && curl -fsSL https://design.respan.ai/skills/interspan/SKILL.md -o .claude/skills/interspan/SKILL.md
+mkdir -p .claude/skills/interspan && curl -fsSL https://interspan.respan.ai/skills/interspan/SKILL.md -o .claude/skills/interspan/SKILL.md
 ```
 
 ## Type
 
-Inter for text. Respan Mono for code and numbers: Roboto Mono tuned to sit level with Inter. Download it from the [Type page](https://design.respan.ai/pages/type/), or use Roboto Mono with `data-mono="roboto"` on `html`. Both fonts are under the SIL Open Font License 1.1.
+Inter for text. Respan Mono for code and numbers: Roboto Mono tuned to sit level with Inter. Download it from the [Type page](https://interspan.respan.ai/pages/type/), or use Roboto Mono with `data-mono="roboto"` on `html`. Both fonts are under the SIL Open Font License 1.1.
 
 ## Develop
 

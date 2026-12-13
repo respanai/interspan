@@ -4,8 +4,8 @@
   "title": "Interspan meter",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json",
-    "https://design.respan.ai/r/chart.json"
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/chart.json"
   ],
   "docs": "Import once, in the root layout: .",
   "files": [

@@ -141,6 +141,13 @@ function Lines<R extends object>(props: ChartProps<R> & { stacked: boolean }) {
         }
       });
     }
+    // A dashed line is named where it ends, as every line is, so its meaning never needs a legend.
+    if (!props.stacked && n)
+      for (const s of series) {
+        if (!s.previous) continue;
+        const lastRow = [...rows].reverse().find((r) => valueAt(r, s.previous!) !== null);
+        if (lastRow) list.push({ label: s.name ? `${s.name}, previous` : "Previous", at: yAt(valueAt(lastRow, s.previous) ?? 0), shade: s.shade });
+      }
     for (const m of props.marks ?? []) list.push({ label: m.label, at: yAt(m.value), tone: m.tone, mark: true });
     return spreadNames(list, H, line * 0.8);
   })();

@@ -4,7 +4,7 @@
   "title": "Interspan figures",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json"
+    "https://interspan.respan.ai/r/base.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/figures.css.",
   "files": [

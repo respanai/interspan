@@ -2,7 +2,7 @@
 
 An open source React design system by [Respan](https://respan.ai). One install, one stylesheet, opinionated defaults. Built from scratch, with no dependencies beyond React.
 
-[Docs](https://design.respan.ai) · [Components](https://design.respan.ai/pages/components/) · [Blocks](https://design.respan.ai/blocks/) · [Changelog](https://design.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
+[Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
 
 ## Install
 

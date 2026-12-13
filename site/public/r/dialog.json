@@ -4,8 +4,8 @@
   "title": "Interspan dialog",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json",
-    "https://design.respan.ai/r/text.json"
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/text.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/dialog.css.",
   "files": [
