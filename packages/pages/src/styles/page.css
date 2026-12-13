@@ -24,12 +24,28 @@
 .interspan-page-main[data-wide] {
   grid-column: 1/-1;
 }
+/* The side never runs past the window: a long nav scrolls in its own column, and the page's scroll never moves it.
+   Its scrollbar keeps its room and shows only under the pointer. The inline padding is room for focus rings and hit
+   areas, taken back by the margin so the words stay on the column's edge. */
 .interspan-page-side {
   grid-column: 1;
   grid-row: 1;
   align-self: start;
   position: sticky;
   top: calc(var(--interspan-size-header) + var(--interspan-space-64));
+  max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-space-64));
+  margin-inline: calc(var(--interspan-space-8) * -1);
+  padding: 0 var(--interspan-space-8) var(--interspan-space-64);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+@media (hover: hover) {
+  .interspan-page-side:hover {
+    scrollbar-color: var(--interspan-color-line) transparent;
+  }
 }
 /* Under the desktop width the contents leave the side for the header's menu. */
 @media (max-width: 1099px) {

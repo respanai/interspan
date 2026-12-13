@@ -21,13 +21,15 @@
   display: none;
 }
 .interspan-accordion summary::after {
-  content: "+";
+  content: "";
   flex: none;
-  color: var(--interspan-color-ink-soft);
-  font-weight: var(--interspan-font-weight-regular);
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: var(--interspan-color-ink-soft);
+  mask: var(--interspan-mark-plus) center / 100% no-repeat;
 }
 .interspan-accordion details[open] summary::after {
-  content: "\2212";
+  mask-image: var(--interspan-mark-minus);
 }
 /* An answer opens at its full height at once and its words arrive; nothing on the page slides. */
 .interspan-accordion-body {

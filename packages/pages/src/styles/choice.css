@@ -44,8 +44,8 @@
   flex: none;
   display: grid;
   place-content: center;
-  width: var(--interspan-space-16);
-  height: var(--interspan-space-16);
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
   border: var(--interspan-size-line) solid var(--interspan-color-ink-soft);
   border-radius: var(--interspan-radius);
   background: var(--interspan-color-paper);
@@ -62,23 +62,22 @@
   border-color: var(--interspan-color-ink);
   background: var(--interspan-color-ink);
 }
-/* The tick: two strokes in the color on ink, turned. */
+/* The tick: the system's mark, over the whole box, border included, so it lands on the 16 grid it was drawn on. */
 .interspan-choice-option input[type="checkbox"]:checked::after {
   content: "";
-  width: var(--interspan-space-4);
-  height: var(--interspan-space-8);
-  margin-top: calc(var(--interspan-size-line) * -2);
-  border-inline-end: var(--interspan-size-outline) solid var(--interspan-color-on-ink);
-  border-bottom: var(--interspan-size-outline) solid var(--interspan-color-on-ink);
-  rotate: 45deg;
+  position: absolute;
+  inset: calc(var(--interspan-size-line) * -1);
+  background: var(--interspan-color-on-ink);
+  mask: var(--interspan-mark-tick) center / 100% no-repeat;
 }
 .interspan-choice-option input[type="radio"]:checked {
   background: var(--interspan-color-paper);
 }
+/* The dot: 6 across in the 16 circle, exactly centered. */
 .interspan-choice-option input[type="radio"]:checked::after {
   content: "";
-  width: var(--interspan-space-8);
-  height: var(--interspan-space-8);
+  width: calc(var(--interspan-size-box) * 0.375);
+  height: calc(var(--interspan-size-box) * 0.375);
   border-radius: 50%;
   background: var(--interspan-color-ink);
 }
