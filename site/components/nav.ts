@@ -1,7 +1,7 @@
 import type { LinkGroup } from "interspan/pages";
 
 /** Every component with a page of its own, in groups by what it is for, with the names people also search for. */
-export const COMPONENT_GROUPS: { name: string; items: { name: string; also: string }[] }[] = [
+const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[] }[] = [
   {
     name: "Actions",
     items: [
@@ -81,6 +81,9 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
   },
 ];
 
+/** Within a group, names run alphabetically, so anyone can find one; the side menu and every index read this list. */
+export const COMPONENT_GROUPS = GROUPS_AS_WRITTEN.map((g) => ({ ...g, items: [...g.items].sort((a, b) => a.name.localeCompare(b.name)) }));
+
 /** Every component, in the order of its group. */
 export const COMPONENTS = COMPONENT_GROUPS.flatMap((g) => g.items.map((i) => i.name));
 
@@ -93,7 +96,7 @@ export const CHART_ITEMS = [
   { name: "Stat", also: "kpi metric number" },
   { name: "Meter", also: "usage limit quota" },
   { name: "Progress", also: "progress bar stacked done labeled completion" },
-];
+].sort((a, b) => a.name.localeCompare(b.name));
 export const CHARTS = CHART_ITEMS.map((i) => i.name);
 
 /** A component's or foundation's page address: its name in kebab case. */

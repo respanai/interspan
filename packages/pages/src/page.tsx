@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
+import { useScrollState } from "./scroll-state";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
@@ -485,9 +486,7 @@ export function Page(props: {
           {props.children}
         </main>
         {props.rail ? (
-          <aside className="interspan-page-rail interspan-scroll" data-axis="y" data-width={props.rail.width}>
-            {props.rail.content}
-          </aside>
+          <PageRail width={props.rail.width}>{props.rail.content}</PageRail>
         ) : null}
       </div>
       {props.footer ? (
@@ -517,6 +516,7 @@ function withoutHeaderPlaces(footer: PageFooter, header: (string | undefined)[])
 /** The side nav. Arriving on a page, it is where the last page left it, and the current page is in view. */
 function PageSide(props: { groups: NavGroup[]; current: string }) {
   const side = useRef<HTMLDivElement>(null);
+  useScrollState(side);
   const { current } = props;
   useEffect(() => {
     const el = side.current;
@@ -533,6 +533,17 @@ function PageSide(props: { groups: NavGroup[]; current: string }) {
     <div ref={side} className="interspan-page-side interspan-scroll" data-axis="y">
       <Nav groups={props.groups} current={props.current} />
     </div>
+  );
+}
+
+/** The rail beside the text: it scrolls on its own when it is taller than the window. */
+function PageRail(props: { width: "narrow" | "wide"; children: ReactNode }) {
+  const rail = useRef<HTMLElement>(null);
+  useScrollState(rail);
+  return (
+    <aside ref={rail} className="interspan-page-rail interspan-scroll" data-axis="y" data-width={props.width}>
+      {props.children}
+    </aside>
   );
 }
 
