@@ -85,4 +85,4 @@ To release, add the notes to `CHANGELOG.md`, set the same version in `packages/p
 
 ## License
 
-MIT. Copyright Respan.
+The code is MIT, copyright Respan. The typefaces are under the SIL Open Font License 1.1: Respan Mono (a modified Roboto Mono), Inter and Roboto Mono. Each license travels beside its fonts.

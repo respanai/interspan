@@ -4,7 +4,7 @@ import { site } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
 import { pageMetadata } from "@/components/meta";
 
-const LEAD = "React components and tokens. Each one is a file you copy into your project.";
+const LEAD = "React components and tokens. One install, one stylesheet.";
 
 export const metadata = pageMetadata({
   title: "Overview · Interspan design system",
@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 const QUESTIONS = [
   { name: "Is it free?", answer: "Yes. MIT license." },
-  { name: "Does it need another library?", answer: "No. The command copies the source into your project. Each component is one file and one stylesheet." },
+  { name: "Does it need another library?", answer: "No. React and one stylesheet. Charts too: nothing underneath." },
   { name: "Does it need Tailwind?", answer: "No. Plain CSS on tokens." },
   { name: "Can I change the look?", answer: "Change the tokens. Every component follows." },
   { name: "Who makes it?", answer: "Respan." },

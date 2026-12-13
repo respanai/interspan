@@ -10,7 +10,7 @@ export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "brac
 type Common = {
   /** small (the default) for actions in a row, large for the one a section is built around. There is no third size. */
   size?: ButtonSize;
-  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. bracket: the one action a page is built around, its brackets open under a pointer. */
+  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. bracket: a primary whose brand marks open around its words under a pointer, widening it; one per page, for the action the page exists for. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. */
   variant?: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;
@@ -48,12 +48,9 @@ export type ButtonProps = Common & (Labelled | IconOnly) & (AsLink | AsButton);
 /** A button owns its size. It takes no class name and no style, so a page cannot give it another one. */
 export function Button({ ref, ...props }: ButtonProps) {
   const isIconOnly = props.label !== undefined;
-  const bracket = (mark: string) =>
-    props.variant === "bracket" ? (
-      <span className="interspan-button-bracket" aria-hidden="true">
-        {mark}
-      </span>
-    ) : null;
+  const variant = props.variant ?? "secondary";
+  // The brand's mark (tokens: mark-open, mark-close), drawn by the stylesheet, so a brand with no mark gets a plain primary.
+  const mark = variant === "bracket" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;
   const icon = props.icon ? (
     <span className="interspan-button-icon" aria-hidden="true">
       {props.icon}
@@ -63,10 +60,10 @@ export function Button({ ref, ...props }: ButtonProps) {
     icon
   ) : (
     <>
-      {bracket("[")}
+      {mark}
       {icon}
       <span className="interspan-button-label">{props.children}</span>
-      {bracket("]")}
+      {mark}
     </>
   );
   const shared = {
@@ -74,7 +71,7 @@ export function Button({ ref, ...props }: ButtonProps) {
     "aria-label": isIconOnly ? props.label : passThrough(props)["aria-label"],
     className: "interspan-button",
     "data-size": props.size ?? "small",
-    "data-variant": props.variant ?? "secondary",
+    "data-variant": variant,
     "data-full-width": flag(props.fullWidth),
     "data-icon-only": flag(isIconOnly),
   };

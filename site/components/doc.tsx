@@ -6,9 +6,11 @@ import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type S
 import { examples, type ExampleName } from "@/examples";
 import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
 import { SiteSearch } from "./search";
+import { Stage } from "./stage";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { Wordmark } from "./wordmark";
+import { GitHubMark } from "./github-mark";
 import { ldJson, NAME, REPO, SITE } from "./meta";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
@@ -21,14 +23,6 @@ const HOME = {
   href: "/",
   label: "Interspan",
 };
-const LINKS = [
-  { name: "Docs", href: "/pages/" },
-  { name: "Install", href: "/pages/install/" },
-  { name: "Skills", href: "/skills/" },
-  { name: "Changelog", href: "/pages/changelog/" },
-  { name: "GitHub", href: REPO },
-  { name: "respan.ai", href: "https://respan.ai" },
-];
 
 export { COMPONENTS } from "./nav";
 
@@ -44,21 +38,23 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
         { name: "Components", href: "/pages/components/", current: COMPONENT_PAGES.has(props.path) },
+        { name: "Blocks", href: "/blocks/", current: props.path.startsWith("/blocks/") },
         { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
+      social={[{ name: "GitHub", href: REPO, icon: <GitHubMark /> }]}
       search={<SiteSearch items={searchItems} dark={darkColorItems} />}
       footer={
         <Footer
           note={
             <>
-              Interspan {current} by{" "}
-              <Link href="https://respan.ai" variant="inline">
-                <Wordmark />
-              </Link>
-              . MIT license.
+              Interspan{" "}
+              <Link href="/pages/changelog/" variant="inline">
+                {current}
+              </Link>{" "}
+              · MIT license
             </>
           }
-          links={LINKS}
+          maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
         />
       }
     >
@@ -144,9 +140,9 @@ export function Example(props: { name: ExampleName }) {
           {
             name: "Preview",
             content: (
-              <div className="example-stage">
+              <Stage kind="example">
                 <Specimen />
-              </div>
+              </Stage>
             ),
           },
           { name: "Code", content: <CodeBlock code={source} /> },
@@ -161,11 +157,11 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
   return (
     <div className="pair">
       <div>
-        <div className="example-stage">{props.good}</div>
+        <Stage kind="example">{props.good}</Stage>
         <Text size="label">Do. {props.goodNote}</Text>
       </div>
       <div>
-        <div className="example-stage">{props.bad}</div>
+        <Stage kind="example">{props.bad}</Stage>
         <Text size="label" tone="soft">
           Don’t. {props.badNote}
         </Text>

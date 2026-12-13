@@ -36,6 +36,9 @@ export default function Page() {
       <Section name="Typefaces">
         <Typeface name="Inter" family="sans" download={{ label: "Download", href: "https://rsms.me/inter/download/" }} />
         <MonoTypeface />
+        <Text size="label" tone="soft">
+          Respan Mono is based on Roboto Mono. Both typefaces are under the SIL Open Font License, not MIT.
+        </Text>
       </Section>
       <Section name="Together">
         <Pairing />

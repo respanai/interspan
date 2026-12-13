@@ -1,5 +1,6 @@
-/* Field: a label, an input on a hairline, and one line for an error. No box. It fills its container and styles only its
-   own input, so anything placed beside or inside it keeps its own look.
+/* Field: a label, an input on the wash, and one line for an error. The box is the secondary button's fill with no line
+   around it, so a row of fields and buttons reads as one family. It fills its container and styles only its own input,
+   so anything placed beside or inside it keeps its own look.
    The input is a control: as high as a large button, so a finger can press it. Its text is body size, and one step larger
    on a phone so iOS does not zoom. */
 @layer interspan.components {
@@ -12,60 +13,78 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
+  margin-bottom: var(--interspan-space-8);
 }
-.interspan-field > :is(input, textarea) {
+.interspan-field > :is(input, textarea, .interspan-field-date) {
   display: block;
   width: 100%;
   box-sizing: border-box;
   min-height: var(--interspan-control-large-height);
   margin: 0;
-  padding-inline: 0;
+  padding-inline: var(--interspan-field-padding);
   border: 0;
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-edge);
   border-radius: var(--interspan-radius);
-  background: none;
+  background: var(--interspan-color-wash);
   color: var(--interspan-color-ink);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  outline: 0;
+  outline: var(--interspan-size-line) solid transparent;
+  outline-offset: calc(var(--interspan-size-line) * -1);
   resize: none;
-  transition: border-color var(--interspan-duration-fast);
+  transition:
+    background-color var(--interspan-duration-fast),
+    outline-color var(--interspan-duration-fast);
+}
+/* Words start a step in from the box's edge: the small step in a small field, the next in a large one. */
+.interspan-field {
+  --interspan-field-padding: var(--interspan-space-16);
+}
+.interspan-field[data-size="small"] {
+  --interspan-field-padding: var(--interspan-control-small-padding);
 }
 /* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it.
    The browser centers its one line, so it needs no padding. */
-.interspan-field > input {
+.interspan-field > :is(input, .interspan-field-date) {
   height: var(--interspan-control-large-height);
   padding-block: 0;
 }
 /* Small: as high as a small button, its words at label size, so it stands in a row of small controls. */
-.interspan-field[data-size="small"] > :is(input, textarea) {
+.interspan-field[data-size="small"] > :is(input, textarea, .interspan-field-date) {
   min-height: var(--interspan-control-small-height);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-.interspan-field[data-size="small"] > input {
+.interspan-field[data-size="small"] > :is(input, .interspan-field-date) {
   height: var(--interspan-control-small-height);
 }
 /* Only many lines grow, with the text. */
 .interspan-field > textarea {
   field-sizing: content;
+  padding-block: var(--interspan-space-12);
+}
+.interspan-field[data-size="small"] > textarea {
   padding-block: var(--interspan-space-8);
 }
-.interspan-field > :is(input, textarea)::placeholder {
+.interspan-field > :is(input, textarea, .interspan-field-date)::placeholder {
   color: var(--interspan-color-ink-muted);
 }
-/* Writing in it: the rule turns ink. Reached from the keyboard, the field takes the system's focus ring around its label
-   and its line, so the ring never crosses the label. A text field matches :focus-visible on a click as well, so Field
+/* Under a pointer the fill takes a step. Writing in it: a hairline of ink inside the box. Reached from the keyboard, the
+   field takes the system's focus ring around its label and its box, so the ring never crosses the label. A text field matches :focus-visible on a click as well, so Field
    marks keyboard focus itself (data-keyboard-focus). Select shares the ring. */
-.interspan-field > :is(input, textarea):focus {
-  border-bottom-color: var(--interspan-color-ink);
+@media (hover: hover) {
+  .interspan-field > :is(input, textarea, .interspan-field-date):not(:disabled, :focus):hover {
+    background-color: var(--interspan-color-wash-hover);
+  }
+}
+.interspan-field > :is(input, textarea, .interspan-field-date):focus {
+  outline-color: var(--interspan-color-ink);
 }
 .interspan-field[data-keyboard-focus]:focus-within {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
   outline-offset: var(--interspan-space-4);
 }
-.interspan-field[data-invalid] > :is(input, textarea) {
-  border-bottom-color: var(--interspan-color-error);
+.interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date) {
+  outline-color: var(--interspan-color-error);
 }
 .interspan-field-error {
   margin-top: var(--interspan-space-8);
@@ -74,8 +93,51 @@
   color: var(--interspan-color-error);
   text-box: trim-both cap alphabetic;
 }
+.interspan-field-hint {
+  margin-top: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-muted);
+  text-box: trim-both cap alphabetic;
+}
+/* Mono for a URL, a path or data: the code font at the field's own size, so the line keeps its height. */
+.interspan-field[data-mono] > :is(input, textarea, .interspan-field-date) {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+}
+/* A value that cannot change here: soft, in a dashed frame with no fill, and no pointer to write with. */
+.interspan-field > :is(input, textarea, .interspan-field-date):disabled {
+  color: var(--interspan-color-ink-soft);
+  background: none;
+  outline: var(--interspan-size-line) dashed var(--interspan-color-edge);
+  cursor: not-allowed;
+}
+/* A date: the day as people write it, and the arrow Select draws. It opens the system's month, not the browser's. */
+.interspan-field-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  text-align: start;
+  cursor: pointer;
+}
+.interspan-field-date[data-empty] {
+  color: var(--interspan-color-ink-muted);
+}
+.interspan-field-date::after {
+  content: "";
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  margin-inline-end: calc(var(--interspan-space-4) * -1);
+  background: var(--interspan-color-ink-soft);
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+}
+.interspan-field-date[aria-expanded="true"] {
+  outline-color: var(--interspan-color-ink);
+}
 @media (max-width: 639px) {
-  .interspan-field > :is(input, textarea) {
+  .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "0.30.0",
+  "version": "0.38.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -9,7 +9,10 @@
         "tokens.css",
         "fonts.css",
         "flag.ts",
-        "styles/base.css"
+        "hold.ts",
+        "styles/base.css",
+        "styles/marks.css",
+        "styles/scroll.css"
       ],
       "packages": [
         "@fontsource-variable/inter"
@@ -27,6 +30,11 @@
       "files": [
         "text.tsx",
         "styles/text.css"
+      ]
+    },
+    "scroll-area": {
+      "files": [
+        "scroll-area.tsx"
       ]
     },
     "layout": {
@@ -59,6 +67,7 @@
     "tooltip": {
       "files": [
         "tooltip.tsx",
+        "float.ts",
         "styles/tooltip.css"
       ]
     },
@@ -115,6 +124,12 @@
         "styles/callout.css"
       ]
     },
+    "compare": {
+      "files": [
+        "compare.tsx",
+        "styles/compare.css"
+      ]
+    },
     "figure": {
       "files": [
         "figure.tsx",
@@ -132,10 +147,21 @@
         "link"
       ]
     },
+    "calendar": {
+      "files": [
+        "calendar.tsx",
+        "styles/calendar.css"
+      ]
+    },
     "field": {
       "files": [
         "field.tsx",
+        "date-input.tsx",
         "styles/field.css"
+      ],
+      "needs": [
+        "calendar",
+        "picker"
       ]
     },
     "select": {
@@ -145,6 +171,17 @@
       ],
       "needs": [
         "field"
+      ]
+    },
+    "picker": {
+      "files": [
+        "picker.tsx",
+        "float.ts",
+        "styles/picker.css"
+      ],
+      "needs": [
+        "button",
+        "calendar"
       ]
     },
     "checkbox": {
@@ -257,6 +294,9 @@
       "files": [
         "breadcrumb.tsx",
         "styles/breadcrumb.css"
+      ],
+      "needs": [
+        "link"
       ]
     },
     "link-row": {
@@ -341,6 +381,33 @@
       ],
       "needs": [
         "chart"
+      ]
+    },
+    "writing": {
+      "files": [
+        "writing.tsx",
+        "styles/writing.css"
+      ]
+    },
+    "file-grid": {
+      "files": [
+        "file-grid.tsx",
+        "image.tsx",
+        "styles/file-grid.css"
+      ]
+    },
+    "dropzone": {
+      "files": [
+        "dropzone.tsx",
+        "styles/dropzone.css"
+      ]
+    },
+    "file-button": {
+      "files": [
+        "file-button.tsx"
+      ],
+      "needs": [
+        "button"
       ]
     }
   }

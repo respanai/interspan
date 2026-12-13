@@ -5,7 +5,7 @@ import { flag } from "./flag";
 export type SelectOption = { value: string; label: string };
 
 /**
- * A label, one choice from a list and a place for one error, on the same line as a Field.
+ * A label, one choice from a list and a place for one error, in the same box as a Field. In a toolbar, use Picker.
  * Give `value` and `onChange` to own the choice, or `defaultValue` to let the select keep it.
  * With a `placeholder` nothing is chosen at first, and the placeholder shows muted.
  * A select matches :focus-visible on a click too, so it tells keyboard focus apart itself, like a Field.
@@ -19,8 +19,12 @@ export function Select(
     options: SelectOption[];
     placeholder?: string;
     required?: boolean;
+    /** Shown, not chosen: a choice this person may not change. */
+    disabled?: boolean;
     /** What is wrong, in a few words. It turns the line red and is read out. */
     error?: string;
+    /** The label is read out but not shown, where a column name or a heading already says what goes here. */
+    hideLabel?: boolean;
   } & (
     | { value: string; onChange: (value: string) => void; defaultValue?: never }
     | { value?: never; onChange?: never; defaultValue?: string }
@@ -38,12 +42,15 @@ export function Select(
       data-keyboard-focus={flag(isKeyboardFocus)}
       onPointerDown={() => (isPressing.current = true)}
     >
-      <label htmlFor={id}>{props.label}</label>
+      <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
+        {props.label}
+      </label>
       <span className="interspan-select-control">
         <select
           id={id}
           name={props.name}
           required={props.required}
+          disabled={props.disabled}
           value={props.value}
           defaultValue={props.value === undefined ? (props.defaultValue ?? (props.placeholder ? "" : undefined)) : undefined}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.value))}

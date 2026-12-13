@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useHoldPage } from "./hold";
 import { Text } from "./text";
 
 /**
@@ -19,6 +20,7 @@ export function Dialog(props: {
   // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
   // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
   const isPressOnVeil = useRef(false);
+  useHoldPage(props.open);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

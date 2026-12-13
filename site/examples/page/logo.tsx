@@ -13,5 +13,5 @@ function Wordmark() {
 }
 
 export default function PageLogo() {
-  return <Header brand={{ logo: <Wordmark />, href: "#", label: "Tidewater", logoSize: "large" }} home="#" name="Research" />;
+  return <Header brand={{ logo: <Wordmark />, href: "/", label: "Tidewater", logoSize: "large" }} home="/" name="Research" />;
 }

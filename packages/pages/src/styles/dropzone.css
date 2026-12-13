@@ -1,0 +1,29 @@
+/* Dropzone: while files are held over it, a dashed ink frame over the area with what will happen. */
+@layer interspan.components {
+.interspan-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.interspan-dropzone-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--interspan-size-outline) dashed var(--interspan-color-ink);
+  background: color-mix(in oklch, var(--interspan-color-paper) 88%, transparent);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink);
+  pointer-events: none;
+  z-index: 1;
+  animation: interspan-dropzone-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+}
+@keyframes interspan-dropzone-arrive {
+  from {
+    opacity: 0;
+  }
+}
+}

@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "A label, a line to write on and one error.";
+const LEAD = "A label, a box to write in and one error.";
 
 export const metadata = docMetadata("Field", LEAD, "/pages/field/");
 
@@ -18,6 +18,9 @@ export default function Page() {
       </Section>
       <Section name="Form">
         <Example name="field/form" />
+      </Section>
+      <Section name="Hint, mono and fixed">
+        <Example name="field/hint" />
       </Section>
       <Section name="Props">
         <Table
@@ -48,8 +51,8 @@ export default function Page() {
               <Code key="3" copy>
                 type
               </Code>,
-              "text, email, url, search",
-              "\"text\"",
+              "text, email, url, search, password, date. date opens a month to pick from and sends yyyy-mm-dd",
+              '"text"',
             ],
             [
               <Code key="4" copy>
@@ -71,6 +74,41 @@ export default function Page() {
               </Code>,
               "An example, never the label.",
               "None",
+            ],
+            [
+              <Code key="n0" copy>
+                hint
+              </Code>,
+              "One line under the field; an error takes its place",
+              "None",
+            ],
+            [
+              <Code key="n1" copy>
+                disabled
+              </Code>,
+              "A value that cannot change here",
+              "false",
+            ],
+            [
+              <Code key="n2" copy>
+                mono
+              </Code>,
+              "Set in mono, for a URL or data",
+              "false",
+            ],
+            [
+              <Code key="n3" copy>
+                hideLabel
+              </Code>,
+              "Read out but not shown, where a heading or column already names it",
+              "false",
+            ],
+            [
+              <Code key="n3" copy>
+                type
+              </Code>,
+              "Adds date",
+              "text",
             ],
           ]}
         />

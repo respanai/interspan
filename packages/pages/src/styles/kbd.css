@@ -29,4 +29,10 @@
 .interspan-button[data-variant="secondary"] .interspan-kbd {
   background: var(--interspan-color-paper);
 }
+/* A key hint on a control means nothing where there is no keyboard. */
+@media (hover: none) and (pointer: coarse) {
+  :is(.interspan-button, .interspan-command-trigger) .interspan-kbd {
+    display: none;
+  }
+}
 }

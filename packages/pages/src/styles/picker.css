@@ -1,0 +1,140 @@
+/* Picker: the control a toolbar picks with. Closed it is a small secondary button holding the label, the choice and one arrow,
+   so a row of pickers and buttons shares one height, one text size and one arrow. Open, a sheet of paper on a hairline under it. */
+@layer interspan.components {
+/* The label is soft and regular before the choice, which keeps the button's weight. */
+.interspan-picker-label {
+  color: var(--interspan-color-ink-soft);
+  font-weight: var(--interspan-font-weight-regular);
+}
+/* The arrow is the system's mark on its 16 grid. Its drawn lines start a quarter in, so it hangs that far into the padding:
+   the gap before it and the room after it read as the button's own space. */
+.interspan-picker-arrow {
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  margin-inline: var(--interspan-space-4) calc(var(--interspan-space-4) * -1);
+  background: var(--interspan-color-ink-soft);
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+}
+.interspan-picker:disabled .interspan-picker-label {
+  color: inherit;
+}
+.interspan-picker:disabled .interspan-picker-arrow {
+  background: var(--interspan-color-ink-faint);
+}
+/* Held open, it stays as it looks when pressed. */
+.interspan-picker[data-open] {
+  background-color: var(--interspan-color-wash-press);
+}
+
+/* The sheet: fixed to the window, placed by script under the picker from its start edge and at least as wide. */
+.interspan-picker-panel {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: max-content;
+  max-width: calc(100vw - var(--interspan-layout-margin) * 2);
+  max-height: calc(100dvh - var(--interspan-space-16));
+  overflow: hidden;
+  background: var(--interspan-color-paper);
+  color: var(--interspan-color-ink);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  outline-offset: calc(var(--interspan-size-line) * -1);
+  /* The gap to the picker and the window's edge, read by the script in pixels. */
+  scroll-margin: var(--interspan-space-4);
+  --interspan-from: 0 calc(var(--interspan-travel) * -1);
+  animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
+}
+.interspan-picker-panel:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+/* Rows are a small control high, padded like the picker, so a row's words start where the picker's do. Ten and a half show
+   before the list scrolls, so a cut row says there is more. */
+.interspan-picker-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(var(--interspan-control-small-height) * 10.5);
+  padding-block: var(--interspan-space-4);
+}
+.interspan-picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-24);
+  height: var(--interspan-control-small-height);
+  padding-inline: var(--interspan-control-small-padding);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* One highlight for the pointer and the keys: the row Enter would pick. */
+.interspan-picker-option[data-active] {
+  background: var(--interspan-color-wash);
+}
+/* The tick: the system's mark, hung into the padding as the picker's arrow is, shown on what is picked. */
+.interspan-picker-tick {
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  margin-inline-end: calc(var(--interspan-space-4) * -1);
+  background: var(--interspan-color-ink);
+  mask: var(--interspan-glyph-tick) center / 100% no-repeat;
+  visibility: hidden;
+}
+.interspan-picker-option[aria-selected="true"] .interspan-picker-tick {
+  visibility: visible;
+}
+.interspan-picker-none {
+  margin: 0;
+  padding: var(--interspan-space-8) var(--interspan-control-small-padding);
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+/* Search: a line at the top that stays while the list scrolls under it. */
+.interspan-picker-search {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--interspan-control-small-height);
+  margin: 0;
+  padding-inline: var(--interspan-control-small-padding);
+  border: 0;
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-radius: var(--interspan-radius);
+  background: none;
+  color: var(--interspan-color-ink);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  outline: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.interspan-picker-search::placeholder {
+  color: var(--interspan-color-ink-faint);
+}
+.interspan-picker-search::-webkit-search-cancel-button {
+  display: none;
+}
+/* Custom span: a month to pick both ends in, and Apply, under the presets. */
+.interspan-picker-custom {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-picker-custom > .interspan-button {
+  margin: 0 var(--interspan-space-8) var(--interspan-space-8);
+}
+@media (max-width: 639px) {
+  .interspan-picker-search {
+    font-size: var(--interspan-size-input-phone);
+  }
+}
+}

@@ -1,0 +1,46 @@
+/* Writing: a textarea that is only text. No line, no box, no ring on a click; the caret shows where you are.
+   It grows with the text (field-sizing), so nothing inside it scrolls. */
+@layer interspan.components {
+.interspan-writing {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink);
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+}
+.interspan-writing::placeholder {
+  color: var(--interspan-color-ink-faint);
+}
+.interspan-writing[data-size="title"] {
+  font: var(--interspan-font-display);
+  letter-spacing: var(--interspan-tracking-display);
+}
+.interspan-writing[data-size="lead"] {
+  font: var(--interspan-font-lead);
+  letter-spacing: var(--interspan-tracking-lead);
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-writing[data-size="source"] {
+  min-height: calc(var(--interspan-space-168) * 3);
+  font: var(--interspan-font-code);
+  letter-spacing: var(--interspan-tracking-code);
+}
+.interspan-writing:focus-visible {
+  outline: none;
+}
+.interspan-writing[data-disabled] {
+  color: var(--interspan-color-ink-soft);
+  cursor: not-allowed;
+}
+@media (max-width: 639px) {
+  .interspan-writing[data-size="source"] {
+    font-size: var(--interspan-size-input-phone);
+  }
+}
+}

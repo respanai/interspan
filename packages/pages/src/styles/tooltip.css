@@ -43,6 +43,27 @@
 .interspan-hover-card > * {
   max-inline-size: var(--interspan-size-measure);
 }
+/* A title and its line: the title leads in ink at body size, the line follows soft at label size, at one width so cards
+   never change shape with their words. */
+.interspan-hover-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  width: calc(var(--interspan-space-168) + var(--interspan-space-104));
+  max-width: 100%;
+}
+.interspan-hover-card-title {
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-hover-card-description {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
 /* Arrives from its anchor: a tip above comes down to its place, a card below comes up to its. */
 .interspan-tooltip {
   --interspan-from: 0 var(--interspan-travel);

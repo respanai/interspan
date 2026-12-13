@@ -1,0 +1,18 @@
+{
+  "name": "interspan-scroll-area",
+  "type": "registry:component",
+  "title": "Interspan scroll-area",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.34.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/scroll-area.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/scroll-area.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/**\n * A region that scrolls on its own, up and down (y) or sideways (x). Its content fades out at an edge with more past it,\n * the scrollbar shows only under the pointer, and reaching the end never scrolls the page behind.\n * `label` names the region for a screen reader and lets the keyboard reach it, so arrows and Page Down scroll it.\n */\nexport function ScrollArea(props: { axis: \"x\" | \"y\"; label: string; children: ReactNode }) {\n  return (\n    <div className=\"interspan-scroll\" data-axis={props.axis} role=\"region\" aria-label={props.label} tabIndex={0}>\n      {props.children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

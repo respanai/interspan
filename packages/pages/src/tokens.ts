@@ -109,16 +109,17 @@ export const toHex = (color: { l: number; c: number; h: number }) =>
     .map((x) => Math.round(Math.min(1, Math.max(0, x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)) * 255).toString(16).padStart(2, "0"))
     .join("");
 
-// One unit sets every space, size and type step. It grows with the window on a desktop, so a wide screen reads at the
-// same proportion as a laptop, and stays 8 on touch screens and tablets. Values in this file are written at 8, a 1440 window.
+// One unit sets every space, size and type step. It is 8 on every screen, so a part is the same size everywhere and a
+// wider window shows more. A marketing page can choose to grow with the window instead (Page fluid): there the unit runs
+// from min to max with the window on a desktop, as the lab does. Values in this file are written at 8.
 export const unit = { value: 8, min: 6.4, max: 10, vw: 0.5556, touch: 8 } as const;
 
 // Steps 0.5 1 1.5 2 3 5 8 13 21 of the unit. A token is named by its size at 1440.
 export const space = [4, 8, 12, 16, 24, 40, 64, 104, 168] as const;
 
-// [size, line height] at 1440. On a desktop the size follows the unit but never goes under its floor (nor over its cap,
-// where it has one); the line height
-// keeps its ratio. Under the desktop width the size is fixed at touch.
+// [size, line height] at 1440; the line height keeps its ratio. An app or docs page on a desktop sets the larger of
+// desktop and touch, fixed, so a desktop never reads smaller than a phone. A fluid page follows the unit, never under
+// its floor (nor over its cap, where it has one). Under the desktop width the size is fixed at touch.
 export const font = {
   display: { weight: 500, desktop: [36, 42], floor: 30, touch: 28, tracking: -0.022, use: "Page title" },
   title: { weight: 500, desktop: [26, 34], floor: 23, touch: 22, tracking: -0.016, use: "Statement" },
@@ -148,6 +149,9 @@ export const fontFamily = {
   mono: mono.respan.family,
 } as const;
 
+// The brand's mark: the brackets every primary button opens around its words. Set both to none for a primary with no mark.
+export const mark = { open: '"["', close: '"]"' } as const;
+
 // Everything pressed or typed into shares these two heights, at 1440. Large is never under a finger's height; small
 // draws 32 and takes a finger's height for its tap. Both grow with the unit, and with their label.
 export const control = {
@@ -164,7 +168,8 @@ export const size = {
   "measure-reading": { value: 600, css: "68ch", use: "Longest line of a post or document: 68 characters" },
   logo: { value: 15, use: "Height of the logo in the header" },
   "logo-large": { value: 24, fluid: true, use: "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab" },
-  mark: { value: 12, use: "A drawn mark: the close cross" },
+  mark: { value: 12, use: "A mark drawn in lines: the menu's two lines" },
+  box: { value: 16, use: "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels" },
   icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
   "icon-large": { value: 20, use: "A mark in a large button" },
   "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },

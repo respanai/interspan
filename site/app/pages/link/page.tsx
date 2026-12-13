@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Three variants: inline, standalone and subtle.";
+const LEAD = "A link in a sentence or on a line of its own.";
 
 export const metadata = docMetadata("Link", LEAD, "/pages/link/");
 

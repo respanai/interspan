@@ -89,7 +89,7 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
           </button>
         ))}
       </div>
-      <pre role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open}`}>
+      <pre className="interspan-scroll" data-axis="x" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open}`}>
         <code>{code}</code>
       </pre>
       <CopyButton text={code} />

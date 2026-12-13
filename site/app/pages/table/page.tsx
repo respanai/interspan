@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Rows on hairlines. Words start on the left, numbers end on the right.";
+const LEAD = "Rows and columns of words and numbers.";
 
 export const metadata = docMetadata("Table", LEAD, "/pages/table/");
 

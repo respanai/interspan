@@ -2,7 +2,7 @@ import type { CommandItem } from "interspan/pages";
 import { color, colorDark, duration, ease, font, space, toHex } from "interspan/pages/tokens";
 import { site } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
-import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
+import { CHART_ITEMS, COMPONENT_GROUPS, GROUPS, hrefOf } from "./nav";
 
 const cssVar = (name: string) => `var(--interspan-${name})`;
 
@@ -20,11 +20,12 @@ export const searchItems: CommandItem[] = [
   { group: "Start", title: "Overview", keywords: "docs", href: "/pages/" },
   { group: "Start", title: "Components", keywords: "all components", href: "/pages/components/" },
   { group: "Start", title: "Skills", keywords: "agent skill", href: "/skills/" },
+  { group: "Start", title: "Blocks", keywords: "screens templates examples dashboard pricing sign in article changelog", href: "/blocks/" },
   ...GROUPS.filter((g) => g.name !== "Components").flatMap((g) =>
     g.items.map((i) => ({ group: g.name, title: i.name, href: i.href })),
   ),
-  ...COMPONENTS.map((name) => ({ group: "Components", title: name, href: hrefOf(name) })),
-  ...CHARTS.map((name) => ({ group: "Charts", title: name, href: hrefOf(name) })),
+  ...COMPONENT_GROUPS.flatMap((g) => g.items).map((i) => ({ group: "Components", title: i.name, href: hrefOf(i.name), keywords: i.also })),
+  ...CHART_ITEMS.map((i) => ({ group: "Charts", title: i.name, href: hrefOf(i.name), keywords: i.also })),
   ...Object.entries(color).map(([name, c]) => ({
     group: "Tokens",
     title: `color-${name}`,
