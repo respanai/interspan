@@ -1,0 +1,9 @@
+/* Provider logo: one color, the text's, as tall as a capital beside it unless a slot sizes it. */
+@layer interspan.components {
+.interspan-provider-logo {
+  display: inline-block;
+  flex: none;
+  width: 1cap;
+  height: 1cap;
+}
+}

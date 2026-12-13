@@ -1091,7 +1091,8 @@
       "title": "Interspan link-card",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/link-card.css.",
       "files": [
@@ -1104,6 +1105,28 @@
           "path": "packages/pages/src/styles/link-card.css",
           "type": "registry:file",
           "target": "components/interspan/styles/link-card.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-provider-logo",
+      "type": "registry:component",
+      "title": "Interspan provider-logo",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/provider-logo.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/provider-logo.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/provider-logo.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/provider-logo.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/provider-logo.css"
         }
       ]
     },

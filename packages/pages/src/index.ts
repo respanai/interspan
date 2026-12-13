@@ -46,6 +46,7 @@ export { Pager, type PagerLink } from "./pager";
 export { Breadcrumb, type BreadcrumbItem } from "./breadcrumb";
 export { CallToAction } from "./call-to-action";
 export { LinkCard } from "./link-card";
+export { ProviderLogo, type ProviderName } from "./provider-logo";
 export { LinkRow, type LinkRowItem } from "./link-row";
 export { Writing } from "./writing";
 export { FileGrid, type FileItem } from "./file-grid";

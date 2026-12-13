@@ -1,5 +1,5 @@
 {
-  "version": "0.46.1",
+  "version": "0.46.2",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -358,6 +358,15 @@
       "files": [
         "link-card.tsx",
         "styles/link-card.css"
+      ],
+      "needs": [
+        "link"
+      ]
+    },
+    "provider-logo": {
+      "files": [
+        "provider-logo.tsx",
+        "styles/provider-logo.css"
       ]
     },
     "page": {
