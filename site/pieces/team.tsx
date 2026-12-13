@@ -22,7 +22,7 @@ export default function Team() {
       <Table
         header={false}
         label="Members"
-        columns={[{ name: "Name" }, { name: "Role", align: "end", tone: "soft" }]}
+        columns={[{ name: "Name" }, { name: "Role", align: "end", tone: "secondary" }]}
         rows={[
           ["Maya Chen", "Admin"],
           ["Leo Park", "Can edit"],

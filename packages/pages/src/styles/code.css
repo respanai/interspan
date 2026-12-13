@@ -2,7 +2,7 @@
 @layer interspan.components {
 .interspan-code {
   padding: 0 var(--interspan-space-4);
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
   font-family: var(--interspan-font-family-mono);
   font-size: 1em;
   line-height: 1;
@@ -12,14 +12,14 @@
 .interspan-code-block {
   display: flex;
   align-items: flex-start;
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
 }
 .interspan-code-block pre {
   flex: 1;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--interspan-color-line) transparent;
+  scrollbar-color: var(--interspan-color-border) transparent;
   padding: var(--interspan-space-16);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
@@ -60,12 +60,12 @@ button.interspan-code {
   }
 }
 button.interspan-code[data-copied] {
-  background: var(--interspan-color-ink);
-  color: var(--interspan-color-on-ink);
+  background: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
 }
 @media (hover: hover) {
   button.interspan-code:not([data-copied]):hover {
-    background: var(--interspan-color-wash-hover);
+    background: var(--interspan-color-bg-subtle-hover);
   }
 }
 
@@ -79,7 +79,7 @@ button.interspan-code[data-copied] {
   text-align: end;
   border: 0;
   background: none;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   cursor: pointer;
@@ -93,14 +93,14 @@ button.interspan-code[data-copied] {
   height: var(--interspan-size-target);
 }
 .interspan-code-copy[data-copied] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-code-copy:focus-visible {
   outline-offset: calc(var(--interspan-size-outline) * -1);
 }
 @media (hover: hover) {
   .interspan-code-copy:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 
@@ -116,7 +116,7 @@ button.interspan-code[data-copied] {
   min-width: 0;
   padding: var(--interspan-space-16) 0 var(--interspan-space-16) var(--interspan-space-16);
   overflow: hidden;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   white-space: nowrap;
@@ -132,6 +132,6 @@ button.interspan-code[data-copied] {
 }
 .interspan-code-block[data-titled] :is(.interspan-code-title, .interspan-code-copy),
 .interspan-code-group :is(.interspan-code-group-list, .interspan-code-copy) {
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 }

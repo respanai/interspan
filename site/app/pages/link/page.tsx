@@ -15,9 +15,9 @@ export default function Page() {
         <Table
           columns={[{ name: "Variant", nowrap: true }, { name: "Use" }, { name: "Under a pointer" }]}
           rows={[
-            ["inline", "A link inside a sentence.", "Its underline turns to ink."],
+            ["inline", "A link inside a sentence.", "Its underline takes the text color."],
             ["standalone", "The action of a section, on its own line.", "An underline appears."],
-            ["subtle", "Navigation: bars, footers, lists.", "Soft ink turns to ink."],
+            ["subtle", "Navigation: bars, footers, lists.", "Secondary text turns to text."],
           ]}
         />
       </Section>
@@ -29,7 +29,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
@@ -62,7 +62,7 @@ export default function Page() {
           ]}
         />
         <Table
-          columns={[{ name: "LinkProvider", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "LinkProvider", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>

@@ -28,7 +28,7 @@
   top: 0;
   text-box: inherit;
   inset-inline-start: 0;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font-weight: var(--interspan-font-weight-regular);
   font-variant-numeric: tabular-nums;
 }
@@ -40,7 +40,7 @@
 }
 @media (hover: hover) {
   .interspan-steps h3 a:hover {
-    text-decoration-color: var(--interspan-color-ink-faint);
+    text-decoration-color: var(--interspan-color-text-quaternary);
   }
 }
 .interspan-steps-content {

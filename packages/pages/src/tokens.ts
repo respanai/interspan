@@ -2,8 +2,8 @@
 // scripts/build-tokens.ts turns this file into tokens.css and interspan.tokens.json, the components take their
 // types from it, and the docs read their tables from it. Change a value here and all of them follow.
 //
-// Names say what a thing is for, never what it looks like, except the two at the root of every color:
-// paper is the page and ink is what is written on it.
+// Names say what a thing is for, never what it looks like.
+// Colors are named by role, then variant, then state: bg-subtle-hover is a background, the quiet one, under a pointer.
 
 // Colors are written in OKLCH: lightness, chroma, hue. Equal lightness looks equally light to the eye, which hex
 // and HSL cannot promise. So the grays share one hue and step in lightness only, and the meaning colors share one
@@ -25,34 +25,40 @@ const MEANING = { error: 28, warning: 55, success: 147 }; // hues
 const HOVER = 0.04; // a fill under a pointer moves this far in lightness, toward the text
 
 export const color = {
-  paper: oklch(0.991, 0.002, HUE, "Page"),
-  wash: oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
-  line: oklch(0.921, 0.001, HUE, "Rules and borders"),
-  edge: oklch(0.65, TINT, HUE, "The line a field or select stands on"),
-  ink: oklch(0.226, TINT, HUE, "Text, primary button"),
-  "ink-soft": oklch(0.46, TINT, HUE, "Secondary text"),
-  "ink-muted": oklch(0.555, TINT, HUE, "Counts, times and meta"),
-  "ink-faint": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
-  "on-ink": oklch(1, 0, HUE, "Text on ink"),
-  "ink-hover": oklch(0.226 + HOVER * 3, TINT, HUE, "Primary button under a pointer"),
-  "wash-hover": oklch(0.961 - HOVER, TINT, HUE, "Secondary button under a pointer"),
-  "ink-press": oklch(0.226 + HOVER, TINT, HUE, "Primary button held down"),
-  "wash-press": oklch(0.961 - HOVER * 2, TINT, HUE, "Secondary button held down"),
+  // Backgrounds
+  bg: oklch(0.991, 0.002, HUE, "The page"),
+  "bg-subtle": oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
+  "bg-subtle-hover": oklch(0.961 - HOVER, TINT, HUE, "Secondary button under a pointer"),
+  "bg-subtle-pressed": oklch(0.961 - HOVER * 2, TINT, HUE, "Secondary button held down"),
+  "bg-raised": oklch(1, 0, HUE, "Menus, lists and cards that open over the page"),
+  "bg-raised-hover": oklch(0.961, TINT, HUE, "The row under a pointer or the keys, in a menu"),
+  "bg-inverse": oklch(0.226, TINT, HUE, "The dark fill: primary button, tooltip, checked box, selected tab"),
+  "bg-inverse-hover": oklch(0.226 + HOVER * 3, TINT, HUE, "Primary button under a pointer"),
+  "bg-inverse-pressed": oklch(0.226 + HOVER, TINT, HUE, "Primary button held down"),
+  "bg-selected": oklch(0.89, TINT, HUE, "Selected text, and a focused link or row"),
+  "bg-overlay": oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both modes"),
+  // Text
+  text: oklch(0.226, TINT, HUE, "Body text and headings"),
+  "text-secondary": oklch(0.46, TINT, HUE, "Descriptions and labels"),
+  "text-tertiary": oklch(0.555, TINT, HUE, "Counts, times and meta"),
+  "text-quaternary": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
+  "text-inverse": oklch(1, 0, HUE, "Text on the dark fill"),
+  // Borders
+  border: oklch(0.921, 0.001, HUE, "Rules and borders"),
+  "border-strong": oklch(0.65, TINT, HUE, "The line a field or select stands on"),
+  "border-raised": oklch(0.87, TINT, HUE, "The hairline round a menu, firmer than a rule"),
   focus: oklch(0.226, 0.004, HUE, "Keyboard focus"),
-  select: oklch(0.89, TINT, HUE, "Selected text, and a focused link or row"),
-  shade: oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both modes"),
-  raised: oklch(1, 0, HUE, "Menus, lists and cards that open over the page"),
-  "raised-hover": oklch(0.961, TINT, HUE, "The row under a pointer or the keys, in a menu"),
-  "raised-edge": oklch(0.87, TINT, HUE, "The hairline round a menu, firmer than a rule"),
-  lift: oklch(0.2, 0, HUE, "The soft shadow under a menu", 0.08),
-  media: oklch(0, 0, HUE, "The frame round a video, black in both modes"),
-  "on-media": oklch(1, 0, HUE, "Words and marks over a video"),
-  "on-media-soft": oklch(1, 0, HUE, "Quieter words over a video: the total time", 0.64),
-  "media-scrim": oklch(0, 0, HUE, "The shade under a video's controls", 0.56),
-  "media-track": oklch(1, 0, HUE, "The unplayed part of a scrubber, and a control under a pointer", 0.24),
+  shadow: oklch(0.2, 0, HUE, "The soft shadow under a menu", 0.08),
+  // Video
+  "bg-media": oklch(0, 0, HUE, "The frame round a video, black in both modes"),
+  "bg-media-overlay": oklch(0, 0, HUE, "The shade under a video's controls", 0.56),
+  "bg-media-track": oklch(1, 0, HUE, "The unplayed part of a scrubber, and a control under a pointer", 0.24),
+  "text-on-media": oklch(1, 0, HUE, "Words and marks over a video"),
+  "text-on-media-secondary": oklch(1, 0, HUE, "Quieter words over a video: the total time", 0.64),
+  // Meaning
   error: oklch(0.53, 0.17, MEANING.error, "Failed"),
   "error-hover": oklch(0.53 + HOVER, 0.17, MEANING.error, "Danger button under a pointer"),
-  "error-press": oklch(0.53 + HOVER / 2, 0.17, MEANING.error, "Danger button held down"),
+  "error-pressed": oklch(0.53 + HOVER / 2, 0.17, MEANING.error, "Danger button held down"),
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
   warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
@@ -60,60 +66,66 @@ export const color = {
 
 // The dark mode changes these and nothing else.
 export const colorDark: Record<keyof typeof color, Color> = {
-  paper: oklch(0.14, 0.002, HUE),
-  wash: oklch(0.21, TINT, HUE),
-  line: oklch(0.28, TINT, HUE),
-  edge: oklch(0.5, TINT, HUE),
-  ink: oklch(0.98, 0.002, HUE),
-  "ink-soft": oklch(0.74, TINT, HUE),
-  "ink-muted": oklch(0.61, TINT, HUE),
-  "ink-faint": oklch(0.45, TINT, HUE),
-  "on-ink": oklch(0.14, 0.002, HUE),
-  "ink-hover": oklch(0.98 - HOVER * 3, TINT, HUE),
-  "wash-hover": oklch(0.21 + HOVER, TINT, HUE),
-  "ink-press": oklch(0.98 - HOVER, TINT, HUE),
-  "wash-press": oklch(0.21 + HOVER * 2, TINT, HUE),
-  focus: oklch(0.98, 0.002, HUE),
-  select: oklch(0.34, TINT, HUE),
-  shade: oklch(0, 0, HUE),
+  // Backgrounds
+  bg: oklch(0.14, 0.002, HUE),
+  "bg-subtle": oklch(0.21, TINT, HUE),
+  "bg-subtle-hover": oklch(0.21 + HOVER, TINT, HUE),
+  "bg-subtle-pressed": oklch(0.21 + HOVER * 2, TINT, HUE),
   // Over a dark page a menu sits one step lighter: higher is lighter.
-  raised: oklch(0.19, TINT, HUE),
-  "raised-hover": oklch(0.25, TINT, HUE),
-  "raised-edge": oklch(0.32, TINT, HUE),
-  lift: oklch(0, 0, HUE, "", 0.4),
+  "bg-raised": oklch(0.19, TINT, HUE),
+  "bg-raised-hover": oklch(0.25, TINT, HUE),
+  "bg-inverse": oklch(0.98, 0.002, HUE),
+  "bg-inverse-hover": oklch(0.98 - HOVER * 3, TINT, HUE),
+  "bg-inverse-pressed": oklch(0.98 - HOVER, TINT, HUE),
+  "bg-selected": oklch(0.34, TINT, HUE),
+  "bg-overlay": oklch(0, 0, HUE),
+  // Text
+  text: oklch(0.98, 0.002, HUE),
+  "text-secondary": oklch(0.74, TINT, HUE),
+  "text-tertiary": oklch(0.61, TINT, HUE),
+  "text-quaternary": oklch(0.45, TINT, HUE),
+  "text-inverse": oklch(0.14, 0.002, HUE),
+  // Borders
+  border: oklch(0.28, TINT, HUE),
+  "border-strong": oklch(0.5, TINT, HUE),
+  "border-raised": oklch(0.32, TINT, HUE),
+  focus: oklch(0.98, 0.002, HUE),
+  shadow: oklch(0, 0, HUE, "", 0.4),
+  // Video
   // A video looks the same in both modes.
-  media: oklch(0, 0, HUE),
-  "on-media": oklch(1, 0, HUE),
-  "on-media-soft": oklch(1, 0, HUE, "", 0.64),
-  "media-scrim": oklch(0, 0, HUE, "", 0.56),
-  "media-track": oklch(1, 0, HUE, "", 0.24),
+  "bg-media": oklch(0, 0, HUE),
+  "bg-media-overlay": oklch(0, 0, HUE, "", 0.56),
+  "bg-media-track": oklch(1, 0, HUE, "", 0.24),
+  "text-on-media": oklch(1, 0, HUE),
+  "text-on-media-secondary": oklch(1, 0, HUE, "", 0.64),
+  // Meaning
   error: oklch(0.72, 0.15, MEANING.error),
   "error-hover": oklch(0.72 - HOVER, 0.15, MEANING.error),
-  "error-press": oklch(0.72 - HOVER / 2, 0.15, MEANING.error),
+  "error-pressed": oklch(0.72 - HOVER / 2, 0.15, MEANING.error),
   warning: oklch(0.72, 0.15, MEANING.warning),
   success: oklch(0.72, 0.15, MEANING.success),
 };
 
 // Pairs of text and ground that must stay readable. The token build fails if one drops under 4.5 to 1.
 export const readable = [
-  ["ink", "paper"],
-  ["ink", "wash"],
-  ["ink", "select"],
-  ["ink", "raised"],
-  ["ink", "raised-hover"],
-  ["ink-soft", "raised"],
-  ["ink-soft", "paper"],
-  ["ink-soft", "wash"],
-  ["ink-muted", "paper"],
-  ["on-ink", "ink"],
-  ["on-ink", "error"],
-  ["on-media", "media"],
-  ["error", "paper"],
-  ["success", "paper"],
+  ["text", "bg"],
+  ["text", "bg-subtle"],
+  ["text", "bg-selected"],
+  ["text", "bg-raised"],
+  ["text", "bg-raised-hover"],
+  ["text-secondary", "bg-raised"],
+  ["text-secondary", "bg"],
+  ["text-secondary", "bg-subtle"],
+  ["text-tertiary", "bg"],
+  ["text-inverse", "bg-inverse"],
+  ["text-inverse", "error"],
+  ["text-on-media", "bg-media"],
+  ["error", "bg"],
+  ["success", "bg"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 // Marks that must be seen but are not body text: at least 3 to 1.
-export const visible = [["warning", "paper"], ["edge", "paper"]] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
+export const visible = [["warning", "bg"], ["border-strong", "bg"]] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 /** A color as linear sRGB, each channel 0 to 1. Outside that range the color cannot be shown on an sRGB screen. */
 export const toLinearRgb = ({ l, c, h }: { l: number; c: number; h: number }) => {

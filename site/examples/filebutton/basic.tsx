@@ -9,7 +9,7 @@ export default function FileButtonBasic() {
       <FileButton size="small" variant="primary" accept="image/png,image/jpeg" onFiles={(files) => setName(files[0]?.name ?? "")}>
         Upload image
       </FileButton>
-      <Text size="label" tone="muted">
+      <Text size="label" tone="tertiary">
         {name || "PNG or JPEG"}
       </Text>
     </Row>

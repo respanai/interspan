@@ -10,7 +10,7 @@
   width: 100%;
   height: auto;
   object-fit: cover;
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
 }
 .interspan-figure[data-ratio="16:9"] :is(img, video) {
   aspect-ratio: 16/9;
@@ -33,8 +33,8 @@
   height: var(--interspan-control-small-height);
   padding-inline: var(--interspan-space-8);
   border: 0;
-  background: var(--interspan-color-paper);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   cursor: pointer;
@@ -57,7 +57,7 @@
 .interspan-figure figcaption {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
   max-inline-size: var(--interspan-size-measure);
 }

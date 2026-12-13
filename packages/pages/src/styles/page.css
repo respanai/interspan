@@ -51,7 +51,7 @@
     position: sticky;
     bottom: 0;
     z-index: 1;
-    background: var(--interspan-color-paper);
+    background: var(--interspan-color-bg);
   }
   /* Held in view on every page, the footer takes one line's room. */
   /* Trimmed text still counts its full line toward scrolling, plus the padding below it,
@@ -74,11 +74,11 @@
     .interspan-page[data-footer="fixed"] > .interspan-header::after {
       animation-range: 0 var(--interspan-space-12);
       top: 100%;
-      background: linear-gradient(to bottom, var(--interspan-color-paper), transparent);
+      background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
     }
     .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       bottom: 100%;
-      background: linear-gradient(to top, var(--interspan-color-paper), transparent);
+      background: linear-gradient(to top, var(--interspan-color-bg), transparent);
       animation-direction: reverse;
       animation-range: calc(100% - var(--interspan-space-12)) 100%;
     }
@@ -203,7 +203,7 @@
   background: none;
   font: inherit;
   letter-spacing: inherit;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-align: start;
   text-box: trim-both cap alphabetic;
   cursor: pointer;
@@ -215,7 +215,7 @@
   inset: calc(var(--interspan-space-8) * -1);
 }
 .interspan-nav-folder:has([aria-current="page"]) > button {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 /* On the name's baseline, one cap high, so the trimmed name keeps the height of a page link beside it. */
 .interspan-nav-folder-arrow {
@@ -236,7 +236,7 @@
 }
 @media (hover: hover) {
   .interspan-nav-folder > button:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* Under the desktop width the contents leave the side for the header's menu. */
@@ -259,7 +259,7 @@
   justify-content: space-between;
   gap: var(--interspan-space-24);
   height: var(--interspan-size-header);
-  background: var(--interspan-color-paper);
+  background: var(--interspan-color-bg);
 }
 /* The logo, a hairline, then the site's name: each its own link. The logo is the one large thing; the name is body size in ink.
    Logo, hairline and name share one center line, the middle of the logo's capitals. */
@@ -289,12 +289,12 @@
   order: 1;
   width: var(--interspan-size-line);
   height: var(--interspan-header-logo);
-  background: var(--interspan-color-line);
+  background: var(--interspan-color-border);
 }
 .interspan-header-home a {
   position: relative;
   display: flex;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-decoration: none;
 }
 .interspan-header-home a + a {
@@ -311,7 +311,7 @@
 }
 @media (hover: hover) {
   .interspan-header-home a:hover .interspan-text {
-    color: var(--interspan-color-ink-soft);
+    color: var(--interspan-color-text-secondary);
   }
 }
 /* The maker: a hairline, then their logo, 0.6 of the site's logo (a credit, never a rival to the name) and soft, ink under a pointer. Logos are cut to
@@ -326,11 +326,11 @@
   /* As tall as a logo's outer marks at 0.6 (the Respan brackets stand a quarter past its capitals). */
   height: calc(var(--interspan-header-logo) * 0.75);
   margin-inline: calc(var(--interspan-space-12) - var(--interspan-space-16));
-  background: var(--interspan-color-line);
+  background: var(--interspan-color-border);
 }
 .interspan-header-home .interspan-header-maker {
   order: 4;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   transition: color var(--interspan-duration-fast);
 }
 .interspan-header-home .interspan-header-maker :is(svg, img) {
@@ -338,7 +338,7 @@
 }
 @media (hover: hover) {
   .interspan-header-home a.interspan-header-maker:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 @media (max-width: 639px) {
@@ -372,7 +372,7 @@
   text-box: trim-both cap alphabetic;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-decoration: none;
   transition: color var(--interspan-duration-fast);
 }
@@ -383,11 +383,11 @@
   inset-block: calc((100% - var(--interspan-size-target)) / 2);
 }
 .interspan-header-links a[aria-current="page"] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 @media (hover: hover) {
   .interspan-header-links a:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* Icon links after the places: soft as the links, at the mark's size, each a full target. */
@@ -403,7 +403,7 @@
   align-items: center;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-decoration: none;
   transition: color var(--interspan-duration-fast);
 }
@@ -420,7 +420,7 @@
 }
 @media (hover: hover) {
   .interspan-header-social a:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* Places are words; tools are icons. Icon links and the mode switch close the row as one group, 16 apart like the icons
@@ -450,7 +450,7 @@
   margin-inline-end: calc((var(--interspan-size-mark) - var(--interspan-size-target)) / 2);
   border: 0;
   background: none;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   cursor: pointer;
 }
 .interspan-header-menu::before,
@@ -522,8 +522,8 @@
   padding: var(--interspan-space-24) var(--interspan-layout-margin) calc(var(--interspan-space-64) + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
-  background: var(--interspan-color-paper);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg);
   opacity: 0;
   translate: 0 calc(var(--interspan-travel) * -1);
   transition:
@@ -616,7 +616,7 @@
   position: relative;
   display: block;
   width: fit-content;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-decoration: none;
   text-box: trim-both cap alphabetic;
   transition: color var(--interspan-duration-fast);
@@ -627,11 +627,11 @@
   inset: calc(var(--interspan-space-8) * -1);
 }
 .interspan-nav a[aria-current="page"] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 @media (hover: hover) {
   .interspan-nav a:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* Footer: the logo in column 1, link groups on the columns beside it, one closing line under a rule. */
@@ -744,7 +744,7 @@
 }
 @media (hover: hover) {
   .interspan-footer-maker a:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* A button on the closing line looks like the links beside it. */
@@ -757,7 +757,7 @@
 /* A count after a social link: muted, one small step after the name. */
 .interspan-footer-count {
   margin-inline-start: var(--interspan-space-8);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   font-variant-numeric: tabular-nums;
 }
 .interspan-footer .interspan-footer-logo svg {
@@ -775,7 +775,7 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--interspan-space-16) + var(--interspan-space-4));
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-footer-group ul {
   display: flex;
@@ -790,7 +790,7 @@
   width: fit-content;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-decoration: underline transparent var(--interspan-size-line);
   text-underline-offset: 0.3em;
   text-box: trim-both cap alphabetic;
@@ -806,7 +806,7 @@
 }
 /* Social marks are soft, as the line they stand on. */
 .interspan-footer-social a {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-decoration: none;
   transition: color var(--interspan-duration-fast);
 }
@@ -815,7 +815,7 @@
     text-decoration-color: currentColor;
   }
   .interspan-footer-social a:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* The closing line stands on the top's columns: the legal line from the first, the marks from the start of the last, under the last group. */

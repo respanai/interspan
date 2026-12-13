@@ -23,7 +23,7 @@ export default function Pricing() {
           <Text as="h1" size="display">
             Pay for what you watch
           </Text>
-          <Text size="lead" tone="soft">
+          <Text size="lead" tone="secondary">
             Every plan answers every question. You pay for streams and seats.
           </Text>
         </Stack>
@@ -35,7 +35,7 @@ export default function Pricing() {
                   <Text size="heading">{plan.name}</Text>
                   <Stack gap={16}>
                     <Text size="title">{plan.price}</Text>
-                    <Text size="label" tone="soft">
+                    <Text size="label" tone="secondary">
                       {plan.note}
                     </Text>
                   </Stack>

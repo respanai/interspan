@@ -38,7 +38,7 @@ const RESPONSE = `{
   "opened_at": "2026-12-13T05:40:12Z"
 }`;
 
-const FIELDS = [{ name: "Field", nowrap: true }, { name: "What it is" }, { name: "", tone: "soft" as const, narrow: true }];
+const FIELDS = [{ name: "Field", nowrap: true }, { name: "What it is" }, { name: "", tone: "secondary" as const, narrow: true }];
 
 export default function Reference() {
   return (
@@ -66,7 +66,7 @@ export default function Reference() {
             <Method method="POST" />
             <Code>/v1/streams</Code>
           </Row>
-          <Text size="body" tone="soft">
+          <Text size="body" tone="secondary">
             Starts watching a video source. The stream keeps its memory until you close it or the memory runs out.
           </Text>
         </Stack>
@@ -87,7 +87,7 @@ export default function Reference() {
           <Text as="h2" size="heading">
             Returns
           </Text>
-          <Text size="body" tone="soft">
+          <Text size="body" tone="secondary">
             The stream, with status opening. It turns live once the first frame arrives, usually within two seconds.
           </Text>
           <Callout tone="note">A stream that sees no frame for a minute closes itself and keeps its answers.</Callout>

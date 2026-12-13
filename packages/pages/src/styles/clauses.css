@@ -50,7 +50,7 @@
 }
 @media (hover: hover) {
   .interspan-clauses h3 a:hover {
-    text-decoration-color: var(--interspan-color-ink-faint);
+    text-decoration-color: var(--interspan-color-text-quaternary);
   }
 }
 .interspan-clauses-number {
@@ -58,7 +58,7 @@
   top: 0;
   text-box: inherit;
   inset-inline-end: calc(100% + var(--interspan-layout-gutter));
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
   font-weight: var(--interspan-font-weight-regular);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

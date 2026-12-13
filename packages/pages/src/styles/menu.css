@@ -7,14 +7,14 @@
   margin: 0;
   border: 0;
   background: none;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-align: start;
   text-decoration: none;
   outline: none;
 }
 /* Focus is the active row: the keys move both, so the row's fill is its focus and no ring is drawn on top. */
 .interspan-menu-item:focus-visible {
-  background: var(--interspan-color-raised-hover);
+  background: var(--interspan-color-bg-raised-hover);
 }
 /* SplitButton: two buttons with a hairline of paper between them, so they read as one control and stay two stops. */
 .interspan-split {

@@ -3,8 +3,8 @@
 
 /** What the numbers are. count: 48.2K. money: $4.2K. percent: a fraction, 0.12 is 12%. duration: milliseconds, 640ms, 4.6s, 1m 4s. */
 export type ChartFormat = "count" | "money" | "percent" | "duration";
-/** Color carries meaning only. ink is the default; success, warning and error say good, at risk and failed. */
-export type ChartTone = "ink" | "success" | "warning" | "error";
+/** Color carries meaning only. neutral is the default; success, warning and error say good, at risk and failed. */
+export type ChartTone = "neutral" | "success" | "warning" | "error";
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 

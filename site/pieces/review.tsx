@@ -19,7 +19,7 @@ export default function Review() {
       <Table
         header={false}
         label="Keys"
-        columns={[{ name: "Key" }, { name: "Does", tone: "soft" }]}
+        columns={[{ name: "Key" }, { name: "Does", tone: "secondary" }]}
         rows={[
           [<Kbd key="a">A</Kbd>, "Accept"],
           [<Kbd key="r">R</Kbd>, "Reject"],
