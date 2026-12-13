@@ -6,7 +6,15 @@ export type ProgressPart = { name: string; value: number };
  * How far a body of work has come: done, started, not started. The parts stack along one bar in order, from ink to soft,
  * and what is left of the total is the bare track. Each part's count and share are named under it.
  */
-export function Progress(props: { label: string; parts: ProgressPart[]; total: number }) {
+export function Progress(props: {
+  label: string;
+  parts: ProgressPart[];
+  total: number;
+  /** The name of what is left: "New", "To review". Not counted when left out. */
+  rest?: string;
+  /** A muted line beside the total, such as the time left at the current pace: "About 12 min left". */
+  note?: string;
+}) {
   const total = Math.max(props.total, 0);
   const counted = props.parts.reduce((sum, p) => sum + Math.max(p.value, 0), 0);
   const rest = Math.max(total - counted, 0);
@@ -17,7 +25,10 @@ export function Progress(props: { label: string; parts: ProgressPart[]; total: n
     <div className="interspan-progress">
       <div className="interspan-meter-head">
         <span className="interspan-meter-label">{props.label}</span>
-        <span className="interspan-meter-value">{compact(total, "count")}</span>
+        <span className="interspan-meter-value">
+          {props.note ? <span className="interspan-progress-note">{props.note}</span> : null}
+          {compact(total, "count")}
+        </span>
       </div>
       <div
         className="interspan-progress-track"
@@ -45,7 +56,7 @@ export function Progress(props: { label: string; parts: ProgressPart[]; total: n
         {rest > 0 ? (
           <li>
             <span className="interspan-progress-swatch" data-step="rest" aria-hidden="true" />
-            <span>Not counted</span>
+            <span>{props.rest ?? "Not counted"}</span>
             <span className="interspan-progress-count">
               {compact(rest, "count")} · {percent(rest)}
             </span>

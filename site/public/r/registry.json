@@ -601,7 +601,8 @@
       "title": "Interspan segmented",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/kbd.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/segmented.css.",
       "files": [

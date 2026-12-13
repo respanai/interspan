@@ -82,6 +82,7 @@ import radiogroup_small from "./radiogroup/small";
 import rows_basic from "./rows/basic";
 import scrollarea_basic from "./scrollarea/basic";
 import segmented_basic from "./segmented/basic";
+import segmented_keys from "./segmented/keys";
 import select_basic from "./select/basic";
 import select_error from "./select/error";
 import select_sizes from "./select/sizes";
@@ -185,6 +186,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "scrollarea/basic": scrollarea_basic,
   "segmented/basic": segmented_basic,
+  "segmented/keys": segmented_keys,
   "select/basic": select_basic,
   "select/error": select_error,
   "select/sizes": select_sizes,
