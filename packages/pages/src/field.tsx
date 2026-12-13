@@ -11,16 +11,25 @@ type Common = {
   required?: boolean;
   /** What is wrong, in a few words. It turns the line red and is read out. */
   error?: string;
+  /** One line under the field on what to write or how it is used. An error takes its place. */
+  hint?: string;
+  /** Shown, not written in: a value fixed once it is made, or one this person may not change. */
+  disabled?: boolean;
+  /** Set in mono, for a URL, a path or data. */
+  mono?: boolean;
+  /** The label is read out but not shown, where a column name or a heading already says what goes here: a cell of a table, a search above a list. */
+  hideLabel?: boolean;
 } & (
   | { value: string; onChange: (value: string) => void; defaultValue?: never }
   | { value?: never; onChange?: never; defaultValue?: string }
 );
 
-type Line = { multiline?: false; type?: "text" | "email" | "url" | "search" | "password"; autoComplete?: string; ref?: Ref<HTMLInputElement> };
+type Line = { multiline?: false; type?: "text" | "email" | "url" | "search" | "password" | "date"; autoComplete?: string; ref?: Ref<HTMLInputElement> };
 type Lines = { multiline: true; type?: never; autoComplete?: never; ref?: Ref<HTMLTextAreaElement> };
 
 /**
  * A label, a line to write on and a place for one error.
+ * A `hint` under it says what to write; an error takes its place. `disabled` shows a value that cannot change here.
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
  * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
  * not start with a press on the field draws the heavier rule.
@@ -30,16 +39,18 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
   const isPressing = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
   const shared = {
     id,
     name: props.name,
     placeholder: props.placeholder,
     required: props.required,
+    disabled: props.disabled,
     value: props.value,
     defaultValue: props.defaultValue,
     onChange: props.onChange && ((e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value)),
     "aria-invalid": props.error ? true : undefined,
-    "aria-describedby": props.error ? errorId : undefined,
+    "aria-describedby": props.error ? errorId : props.hint ? hintId : undefined,
     onFocus: () => {
       setIsKeyboardFocus(!isPressing.current);
       isPressing.current = false;
@@ -52,9 +63,12 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       data-size={props.size ?? "large"}
       data-invalid={flag(!!props.error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
+      data-mono={flag(props.mono)}
       onPointerDown={() => (isPressing.current = true)}
     >
-      <label htmlFor={id}>{props.label}</label>
+      <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
+        {props.label}
+      </label>
       {props.multiline ? (
         <textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} rows={1} />
       ) : (
@@ -63,6 +77,10 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       {props.error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
           {props.error}
+        </p>
+      ) : props.hint ? (
+        <p className="interspan-field-hint" id={hintId}>
+          {props.hint}
         </p>
       ) : null}
     </div>

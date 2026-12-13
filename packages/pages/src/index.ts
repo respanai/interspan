@@ -40,3 +40,7 @@ export { Breadcrumb, type BreadcrumbItem } from "./breadcrumb";
 export { CallToAction } from "./call-to-action";
 export { LinkCard } from "./link-card";
 export { LinkRow, type LinkRowItem } from "./link-row";
+export { Writing } from "./writing";
+export { FileGrid, type FileItem } from "./file-grid";
+export { Dropzone } from "./dropzone";
+export { FileButton } from "./file-button";
