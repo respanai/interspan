@@ -16,7 +16,7 @@
   touch-action: manipulation;
   transition: background-color var(--interspan-duration-fast);
 }
-/* The size sets four values a control reads (see layout.css). Inside Controls the group's size sets them instead. */
+/* The size sets four values a control reads (see base.css). Inside Controls the group's size sets them instead. */
 .interspan-button {
   height: var(--interspan-control-height);
   padding-inline: var(--interspan-control-padding);
