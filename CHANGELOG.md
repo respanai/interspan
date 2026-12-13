@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.52.0 (2026-12-13)
+
+The text comes first
+
+- Page: a narrow rail (the page's contents) takes its column only from 1400 wide, a wide rail (request and response) from 1280. Under that the narrow rail steps out and the wide one follows the text, so on a small laptop the text keeps its full reading width (822 at 1106, was 385).
+- Page: a rail with nothing in it takes no column, and a rail Contents with fewer than two places renders nothing.
+- Page: the docs frame has no grid gaps. The margins belong to the side and the rail, so an empty column costs no space and the text runs to the window's margin.
+- Prose: text grouped in a plain wrapper (a section per heading, a Markdown renderer's div) keeps the 24 rhythm. Headings no longer sit on the paragraph under them.
+
 ## 0.51.0 (2026-12-13)
 
 One address, richer charts

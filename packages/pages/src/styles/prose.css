@@ -12,6 +12,10 @@
 .interspan-prose > * {
   margin-block: var(--interspan-space-24) 0;
 }
+/* Text grouped in a plain wrapper (a section per heading, a div from a Markdown renderer) keeps the same rhythm inside it. */
+.interspan-prose :where(section, article, div:not([class])) > * + * {
+  margin-block: var(--interspan-space-24) 0;
+}
 /* Only the start of a document loses its space. A Prose that follows something, such as text split around a component,
    keeps the space above a heading that opens it, so a subtitle stands as far from what came before wherever it sits. */
 .interspan-prose > :first-child:not(h2, h3, h4, h5, h6),
