@@ -370,6 +370,10 @@
   color: var(--interspan-color-ink-muted);
   text-box: trim-both cap alphabetic;
 }
+/* Under a number at title size, the change keeps a larger step, so the number's descent never crowds it. */
+.interspan-stat-value + .interspan-stat-change {
+  margin-block-start: var(--interspan-space-4);
+}
 .interspan-stat-change[data-tone] {
   color: var(--interspan-chart-color);
 }

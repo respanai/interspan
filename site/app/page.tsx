@@ -1,6 +1,7 @@
 import { Button, Row, Stack, Text } from "interspan/pages";
 import { COMPONENTS, Section, Site } from "@/components/doc";
-import { Index, Showcase } from "@/components/showcase";
+import { Index } from "@/components/index-list";
+import { Playground } from "@/components/blocks";
 import { ldJson, NAME, pageMetadata, REPO, SITE } from "@/components/meta";
 import { current } from "@/changelog";
 
@@ -55,15 +56,13 @@ export default function Page() {
                 <Button size="large" variant="bracket" href="/pages/">
                   Docs
                 </Button>
-                <Button size="large" variant="secondary" href="/pages/components/">
-                  Components
+                <Button size="large" variant="secondary" href="/blocks/">
+                  Blocks
                 </Button>
               </Row>
             </Stack>
+            <Playground />
           </Stack>
-          <Section name="Examples">
-            <Showcase />
-          </Section>
           <Section name="Components" id="components">
             <Index names={COMPONENTS} />
           </Section>
