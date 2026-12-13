@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+- Writing: a textarea that is only text, for a title, a lead or a source, and grows with what it holds.
+- FileGrid, Dropzone and FileButton: a media library. Folders and files in a grid, drop files anywhere on it, or choose them with a button.
+- Field: `hint`, `disabled`, `mono`, `type="date"` and `hideLabel`. Select: `disabled` and `hideLabel`.
+- Callout: `action`, a button or link after the words. Tabs: `count` beside a tab's name.
+- Breadcrumb: an item can be a button (`onSelect`), and links go through the link provider.
+
 ## 0.30.0 (2026-12-13)
 
 Charts, drawn by Interspan and styled like the rest. Gray by default; color only for meaning.
