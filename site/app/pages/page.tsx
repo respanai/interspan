@@ -9,13 +9,13 @@ const LEAD = "React components and tokens. Each one is a file you copy into your
 export const metadata = pageMetadata({
   title: "Overview · Interspan design system",
   description:
-    "React components and design tokens you copy into your project with the shadcn CLI. Plain CSS, light and dark, MIT license.",
+    "React components and design tokens you copy into your project with npx interspan add. Plain CSS, light and dark, MIT license.",
   path: "/pages/",
 });
 
 const QUESTIONS = [
   { name: "Is it free?", answer: "Yes. MIT license." },
-  { name: "Does it work with shadcn?", answer: "Yes. Each component is a shadcn registry item." },
+  { name: "Does it need another library?", answer: "No. The command copies the source into your project. Each component is one file and one stylesheet." },
   { name: "Does it need Tailwind?", answer: "No. Plain CSS on tokens." },
   { name: "Can I change the look?", answer: "Change the tokens. Every component follows." },
   { name: "Who makes it?", answer: "Respan." },
@@ -40,7 +40,7 @@ export default function Page() {
         <Table columns={[{ name: "Part", nowrap: true }, { name: "Value" }]} rows={FACTS} />
       </Section>
       <Section name="Start">
-        <CodeBlock code={`npx shadcn@latest add ${site}/r/button.json`} />
+        <CodeBlock code="npx interspan add button" />
         <Row gap={8} align="center">
           <Button size="small" variant="primary" href="/pages/install/">
             Install

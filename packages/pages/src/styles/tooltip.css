@@ -13,6 +13,8 @@
   border: 0;
   overflow: visible;
   min-height: 0;
+  /* The gap to the anchor and the window's edge. The script reads it resolved, in pixels, as the unit is fluid. */
+  scroll-margin: var(--interspan-space-8);
   animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
 }
 /* The next one opened while another was open arrives at once: moving along a row of tips is reading, not waiting. */

@@ -29,6 +29,23 @@
 .interspan-code-block code {
   font: inherit;
 }
+/* While more of a line waits to the right, the code fades out at its edge, so a cut line reads as one that scrolls.
+   The fade follows the scroll: gone once the end is reached, and never there when nothing overflows. */
+@supports (animation-timeline: scroll()) {
+  .interspan-code-block pre {
+    animation: interspan-code-more both;
+    animation-timeline: scroll(self inline);
+  }
+}
+@keyframes interspan-code-more {
+  0%,
+  98% {
+    mask-image: linear-gradient(to left, transparent, var(--interspan-color-ink) var(--interspan-space-40));
+  }
+  100% {
+    mask-image: none;
+  }
+}
 /* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
 button.interspan-code::after {
   content: "";

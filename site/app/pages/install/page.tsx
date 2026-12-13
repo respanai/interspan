@@ -1,5 +1,5 @@
 import { Code, CodeBlock, HoverCard, Link, List, Steps, Table, Text } from "interspan/pages";
-import { registry, site, target, type RegistryItem } from "interspan/pages/registry";
+import { registry, target, type RegistryItem } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { examples, type ExampleName } from "@/examples";
@@ -11,11 +11,11 @@ export const metadata = docMetadata(
   "Install",
   LEAD,
   "/pages/install/",
-  "Add Interspan components to a React project with the shadcn CLI. Base, fonts, styles and versioned installs.",
+  "Add Interspan components to a React project with npx interspan add. Base, fonts, styles and versioned installs.",
 );
 
 const names = Object.keys(registry).filter((n) => n !== "base");
-const add = (n: string) => `npx shadcn@latest add ${site}/r/${n}.json`;
+const add = (n: string) => `npx interspan add ${n}`;
 
 // The docs page an item is shown on, where it is not the item's own name. Items without a page have no link.
 const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null, "roboto-mono": null };
@@ -107,7 +107,7 @@ export default function Page() {
               title: "Add the base",
               content: (
                 <>
-                  <Text size="body">Tokens, typefaces and reset. Any component adds them too.</Text>
+                  <Text size="body">Tokens, typefaces and reset. Any component adds them too. The files come from the package, so nothing else is installed.</Text>
                   <CodeBlock code={add("base")} />
                 </>
               ),
@@ -152,8 +152,8 @@ export default function Page() {
         <CodeBlock title="app/globals.css" code={RESETS} />
       </Section>
       <Section name="Pin a version">
-        <CodeBlock code={`npx shadcn@latest add ${site}/r/${current}/button.json`} />
-        <Text size="body">Versioned addresses never change. Unversioned is latest.</Text>
+        <CodeBlock code={`npx interspan@${current} add button`} />
+        <Text size="body">A version always copies the same code. Without one, latest.</Text>
       </Section>
       <Section name="Make it yours">
         <Text size="body">
@@ -184,7 +184,7 @@ export default function Page() {
           })}
         />
         <Text size="body">
-          Registry index: <Code copy>{`${site}/r/registry.json`}</Code>.
+          See them in a terminal: <Code copy>npx interspan list</Code>.
         </Text>
       </Section>
     </Doc>

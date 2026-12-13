@@ -21,7 +21,7 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           label="Install"
           variant="switch"
           tabs={[
-            { name: "CLI", content: <CodeBlock code={`npx shadcn@latest add ${site}/r/${props.name}.json`} /> },
+            { name: "CLI", content: <CodeBlock code={`npx interspan add ${props.name}`} /> },
             {
               name: "Manual",
               content: <CodeBlock code={needs.flatMap((n) => (registry[n] as RegistryItem).files).map((f) => `${target}/${f}`).join("\n")} />,

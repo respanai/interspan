@@ -42,7 +42,8 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     // A popover sits in the top layer, so it shows above an open modal dialog as well as the page.
     if (typeof f.showPopover === "function" && !f.matches(":popover-open")) f.showPopover();
     const place = () => {
-      const gap = parseFloat(getComputedStyle(f).getPropertyValue("--interspan-space-8"));
+      // The gap comes from the stylesheet, resolved to pixels: a token is a formula, never a number to parse.
+      const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;
       const r = (a.firstElementChild ?? a).getBoundingClientRect();
       const clamp = (v: number, size: number, room: number) => Math.min(Math.max(gap, v), room - size - gap);
       const above = r.top - gap - f.offsetHeight;

@@ -21,6 +21,9 @@
   font: var(--interspan-font-lead);
   letter-spacing: var(--interspan-tracking-lead);
 }
+.interspan-text:is(h1, h2, h3, h4)[data-size="lead"] {
+  font-weight: var(--interspan-font-weight-strong);
+}
 .interspan-text[data-size="reading"] {
   font: var(--interspan-font-reading);
   letter-spacing: var(--interspan-tracking-reading);
