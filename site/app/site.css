@@ -62,16 +62,13 @@ main:focus {
 .example-stage > * {
   min-width: 0;
 }
-/* Steps hang their numbers a list's gutter to the left of the text: the stage makes that room inside its frame. */
-.example-stage:has(> .interspan-steps) {
-  padding-inline-start: var(--interspan-space-64);
-}
 /* Anything that is not a control takes a line of its own, as wide as a line of text. A grid takes the whole stage. */
 .example-stage > :not(button, a, kbd, code) {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart) {
+/* What is wide by nature fills the stage: a table, a list of rows, tiles, a chart, tabs, an accordion, code. */
+.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart, .interspan-table-wrap, .interspan-rows, .interspan-tabs, .interspan-accordion, .interspan-code-block, .interspan-code-group, .interspan-file-grid, .interspan-dropzone, .interspan-compare) {
   max-inline-size: none;
 }
 /* A part in the other mode pads itself on the stage, since its ground differs from the stage around it. */
@@ -344,44 +341,10 @@ main:focus {
   gap: var(--interspan-space-8);
   font: var(--interspan-font-label);
 }
-.rule-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--interspan-space-16);
-  padding-top: var(--interspan-space-8);
-}
-.rule-pair figure {
-  display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-8);
-  margin: 0;
-}
-.rule-pair figcaption {
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
-}
-.rule-stage {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--interspan-space-8);
-  min-height: var(--interspan-space-104);
-  padding: var(--interspan-space-24) var(--interspan-space-16);
-  outline: var(--interspan-size-line) solid var(--interspan-color-line);
-  outline-offset: calc(var(--interspan-size-line) * -1);
-}
-.rule-stage > :is(.interspan-table-wrap, .interspan-field) {
-  flex: 1;
-}
 @media (max-width: 639px) {
   .rules > li {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--interspan-space-8);
-  }
-  .rule-pair {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* On a stage there is no margin column: a sidenote follows its paragraph. */
@@ -452,10 +415,6 @@ h2[id] {
 .gallery-specimen:has(> .interspan-sidenote) {
   padding-inline-end: calc(var(--interspan-size-measure) - (var(--interspan-size-measure) - var(--interspan-layout-gutter) / 2) / 1.5);
 }
-/* Steps hang their numbers to the left of the text: the specimen keeps that room inside itself. */
-.gallery-specimen:has(> .interspan-steps) {
-  padding-inline-start: var(--interspan-space-64);
-}
 .gallery-specimen > :not(button, a, kbd, code) {
   flex-basis: 100%;
 }
@@ -498,4 +457,16 @@ h2[id] {
   .gallery-tile:hover .gallery-name {
     text-decoration-color: currentColor;
   }
+}
+/* The ScrollArea example: a box shorter than its list, so the list scrolls inside it. */
+.example-scroll-box {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--interspan-space-168) + var(--interspan-space-104));
+}
+.example-scroll-box > .interspan-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  min-height: 0;
 }

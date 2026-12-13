@@ -15,7 +15,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         rule: "One type scale. A size that is not on it does not exist.",
         kept: ["--interspan-font-*", "lint-values"],
         yes: (
-          <Stack gap={8}>
+          <Stack gap={12}>
             <Text size="heading">Heading</Text>
             <Text size="body">Body under it</Text>
             <Text size="label" tone="soft">

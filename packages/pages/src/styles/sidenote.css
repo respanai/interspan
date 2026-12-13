@@ -12,6 +12,9 @@
   color: var(--interspan-color-ink-soft);
 }
 @media (min-width: 1100px) {
+  .interspan-page-main:not([data-wide]) .interspan-sidenote {
+    max-inline-size: var(--interspan-page-reading);
+  }
   .interspan-page-main:not([data-wide]) .interspan-sidenote-note {
     position: absolute;
     top: 0;

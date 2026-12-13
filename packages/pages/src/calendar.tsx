@@ -1,0 +1,157 @@
+"use client";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { flag } from "./flag";
+
+// Days are yyyy-mm-dd strings, worked out in UTC, so a day never shifts with the time zone it is read in.
+const toDate = (day: string) => new Date(`${day}T00:00:00Z`);
+const toDay = (date: Date) => date.toISOString().slice(0, 10);
+export const addDays = (day: string, n: number) => {
+  const d = toDate(day);
+  d.setUTCDate(d.getUTCDate() + n);
+  return toDay(d);
+};
+const addMonths = (day: string, n: number) => {
+  const d = toDate(day);
+  const date = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + n);
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(date, last));
+  return toDay(d);
+};
+/** Today where the reader is. */
+export const today = () => {
+  const d = new Date();
+  return toDay(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())));
+};
+const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
+const fullDay = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+/** A day as people write it: Dec 1, 2026. */
+export const formatDay = (day: string) => shortDay.format(toDate(day));
+const WEEKDAYS = [
+  ["S", "Sunday"],
+  ["M", "Monday"],
+  ["T", "Tuesday"],
+  ["W", "Wednesday"],
+  ["T", "Thursday"],
+  ["F", "Friday"],
+  ["S", "Saturday"],
+];
+
+/**
+ * A month of days to pick from. One day, or the two ends of a span with the days between them filled.
+ * The keys work as in any calendar: arrows move a day or a week, Page Up and Page Down a month, Home and End the week's ends,
+ * Enter or Space picks. Only the day the keys are on takes Tab, so the month is one stop.
+ */
+export function Calendar(props: { from: string; to: string; min?: string; max?: string; onPick: (day: string) => void; autoFocus?: boolean }) {
+  const [focus, setFocus] = useState(props.to || props.from || today());
+  const grid = useRef<HTMLTableElement>(null);
+  const isKeying = useRef(props.autoFocus ?? false);
+  const first = `${focus.slice(0, 7)}-01`;
+  const start = addDays(first, -toDate(first).getUTCDay());
+  const weeks: string[][] = [];
+  for (let day = start; weeks.length < 6; ) {
+    const week: string[] = [];
+    for (let i = 0; i < 7; i++, day = addDays(day, 1)) week.push(day);
+    if ((week[0] ?? "").slice(0, 7) > first.slice(0, 7)) break;
+    weeks.push(week);
+  }
+  const now = today();
+  const isOut = (day: string) => (props.min !== undefined && day < props.min) || (props.max !== undefined && day > props.max);
+
+  // The day the keys moved to takes focus, in whichever month it fell.
+  useEffect(() => {
+    if (!isKeying.current) return;
+    grid.current?.querySelector<HTMLButtonElement>(`[data-day="${focus}"]`)?.focus({ preventScroll: true });
+  }, [focus]);
+
+  const move = (to: string) => {
+    isKeying.current = true;
+    setFocus(to);
+  };
+  // The month buttons keep focus, so a second press steps again.
+  const step = (n: number) => {
+    isKeying.current = false;
+    setFocus(addMonths(focus, n));
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    const weekday = toDate(focus).getUTCDay();
+    const to =
+      e.key === "ArrowLeft"
+        ? addDays(focus, -1)
+        : e.key === "ArrowRight"
+          ? addDays(focus, 1)
+          : e.key === "ArrowUp"
+            ? addDays(focus, -7)
+            : e.key === "ArrowDown"
+              ? addDays(focus, 7)
+              : e.key === "PageUp"
+                ? addMonths(focus, -1)
+                : e.key === "PageDown"
+                  ? addMonths(focus, 1)
+                  : e.key === "Home"
+                    ? addDays(focus, -weekday)
+                    : e.key === "End"
+                      ? addDays(focus, 6 - weekday)
+                      : null;
+    if (to === null) return;
+    e.preventDefault();
+    move(to);
+  };
+
+  return (
+    <div className="interspan-calendar">
+      <div className="interspan-calendar-head">
+        <span className="interspan-calendar-month" aria-live="polite">
+          {monthName.format(toDate(first))}
+        </span>
+        <button type="button" className="interspan-calendar-step" data-step="back" aria-label="Previous month" onClick={() => step(-1)} />
+        <button type="button" className="interspan-calendar-step" data-step="on" aria-label="Next month" onClick={() => step(1)} />
+      </div>
+      <table ref={grid} className="interspan-calendar-days" role="grid" aria-label={monthName.format(toDate(first))} onKeyDown={onKeyDown}>
+        <thead>
+          <tr>
+            {WEEKDAYS.map(([letter, name]) => (
+              <th key={name} scope="col" abbr={name}>
+                {letter}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week) => (
+            <tr key={week[0]}>
+              {week.map((day) => {
+                const isInMonth = day.slice(0, 7) === first.slice(0, 7);
+                if (!isInMonth) return <td key={day} />;
+                const isEnd = day === props.from || day === props.to;
+                const isBetween = props.from !== "" && props.to !== "" && day > props.from && day < props.to;
+                return (
+                  <td key={day} data-between={flag(isBetween)} data-start={flag(isEnd && day === props.from && props.to > props.from)} data-end={flag(isEnd && day === props.to && props.to > props.from)}>
+                    <button
+                      type="button"
+                      data-day={day}
+                      data-today={flag(day === now)}
+                      aria-label={fullDay.format(toDate(day))}
+                      aria-pressed={isEnd}
+                      aria-current={day === now ? "date" : undefined}
+                      tabIndex={day === focus ? 0 : -1}
+                      disabled={isOut(day)}
+                      onClick={() => {
+                        setFocus(day);
+                        props.onPick(day);
+                      }}
+                    >
+                      {Number(day.slice(8))}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

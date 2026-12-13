@@ -1,0 +1,103 @@
+/* Calendar: a month of days, the system's own in every browser. The month's name leads, the two arrows that step it sit at
+   the end. Days are small-control squares; the day picked is ink, the days of a span between its ends take the wash, today
+   is in the strong weight. The same in a date Field and in a Picker's custom span. */
+@layer interspan.components {
+.interspan-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-calendar-head {
+  display: flex;
+  align-items: center;
+}
+/* The month's name starts where the first column's numbers would start, so it reads as the grid's own heading. */
+.interspan-calendar-month {
+  flex: 1;
+  padding-inline-start: var(--interspan-space-8);
+  font-weight: var(--interspan-font-weight-strong);
+  color: var(--interspan-color-ink);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-calendar-step,
+.interspan-calendar-days button {
+  display: grid;
+  place-items: center;
+  width: var(--interspan-control-small-height);
+  height: var(--interspan-control-small-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-calendar-step::before {
+  content: "";
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: var(--interspan-color-ink-soft);
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+  rotate: 90deg;
+}
+.interspan-calendar-step[data-step="on"]::before {
+  rotate: -90deg;
+}
+.interspan-calendar-days {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.interspan-calendar-days :is(th, td) {
+  padding: 0;
+}
+.interspan-calendar-days th {
+  height: var(--interspan-control-small-height);
+  font-weight: var(--interspan-font-weight-regular);
+  color: var(--interspan-color-ink-muted);
+  text-align: center;
+}
+.interspan-calendar-days button[data-today] {
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-calendar-days td[data-between] {
+  background: var(--interspan-color-wash);
+}
+/* The ends of a span join the wash between them, so the span reads as one band. */
+.interspan-calendar-days td[data-start] {
+  background: linear-gradient(to right, transparent 50%, var(--interspan-color-wash) 50%);
+}
+.interspan-calendar-days td[data-end] {
+  background: linear-gradient(to left, transparent 50%, var(--interspan-color-wash) 50%);
+}
+.interspan-calendar-days button[aria-pressed="true"] {
+  background: var(--interspan-color-ink);
+  color: var(--interspan-color-on-ink);
+}
+.interspan-calendar-days button:disabled {
+  color: var(--interspan-color-ink-faint);
+  cursor: default;
+}
+@media (hover: hover) {
+  .interspan-calendar-step:hover,
+  .interspan-calendar-days button:not(:disabled, [aria-pressed="true"]):hover {
+    background: var(--interspan-color-wash-hover);
+  }
+}
+.interspan-calendar-step:focus-visible,
+.interspan-calendar-days button:focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: calc(var(--interspan-size-outline) * -1);
+}
+.interspan-calendar-days button[aria-pressed="true"]:focus-visible {
+  outline-color: var(--interspan-color-paper);
+  outline-offset: calc(var(--interspan-size-outline) * -2);
+}
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useId, useRef, useState, type Ref } from "react";
+import { DateInput } from "./date-input";
 import { flag } from "./flag";
 
 type Common = {
@@ -24,7 +25,8 @@ type Common = {
   | { value?: never; onChange?: never; defaultValue?: string }
 );
 
-type Line = { multiline?: false; type?: "text" | "email" | "url" | "search" | "password" | "date"; autoComplete?: string; ref?: Ref<HTMLInputElement> };
+type Line = { multiline?: false; /** date opens the system's own month to pick from; the value is yyyy-mm-dd. */
+  type?: "text" | "email" | "url" | "search" | "password" | "date"; autoComplete?: string; ref?: Ref<HTMLInputElement> };
 type Lines = { multiline: true; type?: never; autoComplete?: never; ref?: Ref<HTMLTextAreaElement> };
 
 /**
@@ -69,7 +71,22 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
         {props.label}
       </label>
-      {props.multiline ? (
+      {props.type === "date" ? (
+        <DateInput
+          id={id}
+          name={props.name}
+          value={props.value}
+          defaultValue={props.defaultValue}
+          onChange={props.onChange}
+          placeholder={props.placeholder}
+          required={props.required}
+          disabled={props.disabled}
+          describedBy={shared["aria-describedby"]}
+          isInvalid={!!props.error}
+          onFocus={shared.onFocus}
+          onBlur={shared.onBlur}
+        />
+      ) : props.multiline ? (
         <textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} rows={1} />
       ) : (
         <input {...shared} ref={ref as Ref<HTMLInputElement>} type={props.type ?? "text"} autoComplete={props.autoComplete} />

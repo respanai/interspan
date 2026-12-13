@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Code, Text } from "interspan/pages";
+import { Code, Compare, Text } from "interspan/pages";
 
 export type Rule = {
   /** One sentence. */
@@ -29,18 +29,7 @@ export function Rules(props: { part: string; rules: Rule[] }) {
                 ))}
               </div>
             ) : null}
-            {r.yes || r.no ? (
-              <div className="rule-pair">
-                <figure>
-                  <div className="rule-stage">{r.yes}</div>
-                  <figcaption>Do</figcaption>
-                </figure>
-                <figure>
-                  <div className="rule-stage">{r.no}</div>
-                  <figcaption>Don’t</figcaption>
-                </figure>
-              </div>
-            ) : null}
+            {r.yes && r.no ? <Compare do={r.yes} dont={r.no} /> : null}
           </div>
         </li>
       ))}
