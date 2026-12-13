@@ -4,10 +4,10 @@
   "title": "Interspan page",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json",
-    "https://design.respan.ai/r/text.json",
-    "https://design.respan.ai/r/link.json",
-    "https://design.respan.ai/r/mode.json"
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/text.json",
+    "https://interspan.respan.ai/r/link.json",
+    "https://interspan.respan.ai/r/mode.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/page.css.",
   "files": [

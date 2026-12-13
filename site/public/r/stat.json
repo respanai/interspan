@@ -4,9 +4,9 @@
   "title": "Interspan stat",
   "dependencies": [],
   "registryDependencies": [
-    "https://design.respan.ai/r/base.json",
-    "https://design.respan.ai/r/chart.json",
-    "https://design.respan.ai/r/sparkline.json"
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/chart.json",
+    "https://interspan.respan.ai/r/sparkline.json"
   ],
   "docs": "Import once, in the root layout: .",
   "files": [

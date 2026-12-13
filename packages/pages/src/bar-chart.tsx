@@ -12,7 +12,6 @@ import {
   spreadNames,
   stepOf,
   tickFormatter,
-  timeTicks,
   useActive,
   usePlotSize,
   valueAt,
@@ -86,10 +85,13 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
     // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
     if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i) }));
     if (kind === "time" && n > 1) {
-      const { interval } = timeTicks(xs[0] ?? 0, xs.at(-1) ?? 0, fit(W, 6));
-      const every = Math.max(1, Math.round(interval / step));
+      // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
       const spansYears = new Date(xs[0] ?? 0).getFullYear() !== new Date(xs.at(-1) ?? 0).getFullYear();
-      return rows.flatMap((_, i) => (i % every === 0 ? [{ at: (i + 0.5) / n, label: shortTime(xs[i] ?? 0, Math.max(interval, step), spansYears) }] : []));
+      const labelOf = (i: number, every: number) => shortTime(xs[i] ?? 0, step * every, spansYears);
+      // A label needs its characters (mono, 8 each at the axis size) and 12 of air before the next.
+      const longest = Math.max(...rows.map((_, i) => labelOf(i, 1).length));
+      const every = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(W / (longest * 8 + 12)))));
+      return rows.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [{ at: (i + 0.5) / n, label: labelOf(i, every) }] : []));
     }
     const longest = Math.max(...rows.map((r, i) => xLabelOf(r, i).length));
     const every = Math.ceil(n / fit(W, longest));
