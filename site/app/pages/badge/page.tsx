@@ -17,7 +17,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Method", nowrap: true }, { name: "Color" }]}
           rows={[
-            ["GET, POST, HEAD, OPTIONS", "Plain: reading and adding change nothing that was there."],
+            ["GET, HEAD, OPTIONS", "Plain: reading changes nothing."],
+            ["POST", "Green: it adds."],
             ["PUT, PATCH", "Orange: it changes what is there."],
             ["DELETE", "Red: it destroys."],
           ]}
