@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.46.0 (2026-12-13)
+
+Video that fills its box, keys on actions, unfiltered pickers
+
+- VideoFrame `aspect` takes `fill`, so the frame takes the box it is put in both ways and the picture letterboxes inside, or a number for the clip's own shape (2.56).
+- VideoBar actions take `keys`: the page's shortcut, shown as a cap after the words, as play shows Space.
+- Picker kind one: an option whose value is "" means no filter. While it is picked, the closed picker shows only its label ("Assignee"); the option keeps its own name in the list ("Anyone").
+
 ## 0.45.2 (2026-12-13)
 
 Checkbox in a table cell

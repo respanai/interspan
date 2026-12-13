@@ -1,0 +1,24 @@
+{
+  "name": "interspan-slider",
+  "type": "registry:component",
+  "title": "Interspan slider",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.46.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/slider.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/slider.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/slider.tsx",
+      "content": "\"use client\";\nimport { useId, type CSSProperties } from \"react\";\n\n/**\n * A value along a range, set by dragging: zoom, volume, a threshold. A hairline track, a square thumb in ink.\n * The label is read out; give `hideLabel` where the row around it already says what it is.\n */\nexport function Slider(props: {\n  label: string;\n  hideLabel?: boolean;\n  min: number;\n  max: number;\n  step?: number;\n  value: number;\n  onChange: (value: number) => void;\n  disabled?: boolean;\n}) {\n  const id = useId();\n  const share = props.max > props.min ? (props.value - props.min) / (props.max - props.min) : 0;\n  return (\n    <div className=\"interspan-slider\">\n      <label htmlFor={id} className={props.hideLabel ? \"interspan-visually-hidden\" : undefined}>\n        {props.label}\n      </label>\n      <input\n        id={id}\n        type=\"range\"\n        min={props.min}\n        max={props.max}\n        step={props.step ?? 1}\n        value={props.value}\n        disabled={props.disabled}\n        onChange={(e) => props.onChange(Number(e.currentTarget.value))}\n        style={{ \"--interspan-slider-share\": share } as CSSProperties}\n      />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/slider.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/slider.css",
+      "content": "/* Slider: a label over a hairline track; the part before the thumb in ink. The thumb is a small square in ink, a finger\n   high to grab. The track is a small control high, so a slider sits level in a row of small controls. */\n@layer interspan.components {\n.interspan-slider {\n  display: grid;\n  row-gap: var(--interspan-space-12);\n  min-width: calc(var(--interspan-space-104) + var(--interspan-space-24));\n}\n.interspan-slider label {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-ink-soft);\n  text-box: trim-both cap alphabetic;\n}\n/* The control's font first, so the small control height (in em) resolves as a button's does: one row, one height. */\n.interspan-slider input {\n  font: var(--interspan-font-label);\n  appearance: none;\n  width: 100%;\n  height: var(--interspan-control-small-height);\n  margin: 0;\n  background: transparent;\n  cursor: pointer;\n  touch-action: none;\n}\n.interspan-slider input::-webkit-slider-runnable-track {\n  height: var(--interspan-size-line);\n  background: linear-gradient(to right, var(--interspan-color-ink) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);\n}\n.interspan-slider input::-moz-range-track {\n  height: var(--interspan-size-line);\n  background: linear-gradient(to right, var(--interspan-color-ink) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);\n}\n.interspan-slider input::-webkit-slider-thumb {\n  appearance: none;\n  width: var(--interspan-size-mark);\n  height: var(--interspan-size-mark);\n  margin-top: calc((var(--interspan-size-line) - var(--interspan-size-mark)) / 2);\n  border: 0;\n  border-radius: var(--interspan-radius);\n  background: var(--interspan-color-ink);\n}\n.interspan-slider input::-moz-range-thumb {\n  width: var(--interspan-size-mark);\n  height: var(--interspan-size-mark);\n  border: 0;\n  border-radius: var(--interspan-radius);\n  background: var(--interspan-color-ink);\n}\n.interspan-slider input:focus-visible {\n  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);\n  outline-offset: var(--interspan-space-4);\n}\n.interspan-slider input:disabled {\n  cursor: not-allowed;\n}\n.interspan-slider input:disabled::-webkit-slider-runnable-track {\n  background: linear-gradient(to right, var(--interspan-color-ink-faint) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);\n}\n.interspan-slider input:disabled::-moz-range-track {\n  background: linear-gradient(to right, var(--interspan-color-ink-faint) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);\n}\n.interspan-slider input:disabled::-webkit-slider-thumb {\n  background: var(--interspan-color-ink-faint);\n}\n.interspan-slider input:disabled::-moz-range-thumb {\n  background: var(--interspan-color-ink-faint);\n}\n}\n"
+    }
+  ]
+}
