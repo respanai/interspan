@@ -15,6 +15,7 @@ export { Tiles, type TileItem, type TileOrder } from "./tiles";
 export { ImageProvider, type ImageProps } from "./image";
 export { Field } from "./field";
 export { Select, type SelectOption } from "./select";
+export { Picker, type PickerOption, type PickerRange } from "./picker";
 export { Checkbox } from "./checkbox";
 export { RadioGroup, type RadioOption } from "./radio-group";
 export { OneTimeCode } from "./one-time-code";

@@ -33,7 +33,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -180,14 +180,65 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (Math.abs(after.first - before.first) > 0.5) fails.push(`${height} side nav moved with the page: ${before.first} to ${after.first}`);
   }
   await p.setViewportSize({ width: 1440, height: 900 });
-  // The mark on a primary clips only sideways, so a bracket keeps its feet above and below the capitals.
+  // The mark on a primary shows under a pointer without changing the button's size, and sits inside the button, whole.
   await p.goto(base + "/pages/button/");
-  const mark = await p.evaluate(() => {
-    const el = document.querySelector('.interspan-button[data-variant="primary"] .interspan-button-mark');
-    return el ? getComputedStyle(el).overflowY : "missing";
+  const primary = p.locator('.example-stage .interspan-button[data-variant="primary"]').first();
+  const box = async () => primary.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const marks = [...el.querySelectorAll(".interspan-button-mark")].map((m) => getComputedStyle(m, "::before").content);
+    return { width: r.width, height: r.height, overflow: getComputedStyle(el.querySelector(".interspan-button-mark")).overflowY, marks: marks.join(" ") };
   });
+  const rest = await box();
+  await primary.hover();
+  await p.waitForTimeout(400);
+  const hover = await box();
+  checks += 2;
+  if (Math.abs(hover.width - rest.width) > 0.5 || Math.abs(hover.height - rest.height) > 0.5) fails.push(`primary button changes size under a pointer: ${rest.width}x${rest.height} to ${hover.width}x${hover.height}`);
+  if (hover.overflow !== "visible") fails.push(`primary button mark clips: overflow ${hover.overflow}`);
   checks++;
-  if (mark !== "visible") fails.push(`primary button mark clips its height: overflow-y ${mark}`);
+  if (hover.marks !== '"[" "]"') fails.push(`primary button marks are not the brackets: ${hover.marks}`);
+  // Pickers in one toolbar share a height (a small button's) and a text size, and every picker draws the same arrow.
+  await p.goto(base + "/pages/picker/");
+  const bar = await p.evaluate(() => {
+    const row = document.querySelector(".example-stage .interspan-picker")?.parentElement;
+    if (!row) return null;
+    const probe = document.createElement("div");
+    probe.style.height = "var(--interspan-control-small-height)";
+    row.append(probe);
+    const small = probe.getBoundingClientRect().height;
+    probe.remove();
+    const items = [...row.children].map((el) => ({ h: el.getBoundingClientRect().height, f: getComputedStyle(el).fontSize })).concat({ h: small, f: getComputedStyle(row.firstElementChild).fontSize });
+    const arrows = [...row.querySelectorAll(".interspan-picker-arrow")].map((a) => a.getBoundingClientRect().width + "x" + a.getBoundingClientRect().height);
+    return { items, arrows };
+  });
+  checks += 3;
+  if (!bar) fails.push("picker toolbar example missing");
+  else {
+    if (new Set(bar.items.map((i) => i.h)).size !== 1) fails.push(`toolbar heights differ: ${bar.items.map((i) => i.h).join(", ")}`);
+    if (new Set(bar.items.map((i) => i.f)).size !== 1) fails.push(`toolbar text sizes differ: ${bar.items.map((i) => i.f).join(", ")}`);
+    if (new Set(bar.arrows).size !== 1) fails.push(`picker arrows differ: ${bar.arrows.join(", ")}`);
+  }
+  // Opening a picker moves nothing on the page, and its list opens under it, inside the window.
+  const trigger = p.locator(".example-stage .interspan-picker").nth(2);
+  const scrollBefore = await p.evaluate(() => scrollY);
+  const triggerBox = await trigger.boundingBox();
+  await trigger.click();
+  await p.waitForTimeout(300);
+  const opened = await p.evaluate(() => {
+    const panel = document.querySelector(".interspan-picker-panel");
+    if (!panel) return null;
+    const r = panel.getBoundingClientRect();
+    return { top: r.top, left: r.left, right: r.right, scroll: scrollY, options: panel.querySelectorAll('[role="option"]').length };
+  });
+  const triggerAfter = await trigger.boundingBox();
+  checks += 3;
+  if (!opened) fails.push("picker list did not open");
+  else {
+    if (opened.scroll !== scrollBefore || Math.abs(triggerAfter.x - triggerBox.x) > 0.5) fails.push("opening a picker moved the page");
+    if (Math.abs(opened.left - triggerBox.x) > 0.5 || opened.top < triggerBox.y + triggerBox.height) fails.push(`picker list not under its picker: ${opened.left},${opened.top}`);
+    if (opened.options !== 3) fails.push(`picker list shows ${opened.options} options, not 3`);
+  }
+  await p.keyboard.press("Escape");
   await ctx.close();
 }
 await b.close();

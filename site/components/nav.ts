@@ -15,7 +15,8 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
     name: "Forms",
     items: [
       { name: "Field", also: "input text form textarea" },
-      { name: "Select", also: "dropdown picker" },
+      { name: "Select", also: "dropdown form choice" },
+      { name: "Picker", also: "dropdown filter multiselect date range combobox toolbar" },
       { name: "Checkbox", also: "tick toggle" },
       { name: "RadioGroup", also: "radio options choice" },
       { name: "OneTimeCode", also: "otp 2fa verification code pin" },
