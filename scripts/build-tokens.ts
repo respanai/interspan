@@ -22,7 +22,8 @@ const layout = (l: { margin: number; gutter: number; section: number }, length: 
 ];
 // Small follows the unit and its label; large is a finger's height until five units are more.
 const control = ([k, c]: [string, (typeof t.control)[keyof typeof t.control]]) => [
-  `--interspan-control-${k}-height: ${c.em ? `max(${u(c.height)}, ${c.em.height}em)` : `max(${px(c.height)}, ${u(40)})`};`,
+  // Small is drawn as the landing draws it: a finger-high box less a transparent band above and below, each band a whole pixel.
+  `--interspan-control-${k}-height: ${c.em ? `max(calc(var(--interspan-size-target) - 2 * round(down, (var(--interspan-size-target) - ${u(c.height)}) / 2, 1px)), ${c.em.height}em)` : `max(${px(c.height)}, ${u(40)})`};`,
   `--interspan-control-${k}-padding: ${c.em ? `max(${u(c.padding)}, ${c.em.padding}em)` : u(c.padding)};`,
 ];
 const size = ([k, v]: [string, { value: number; fluid?: boolean; css?: string }]) => `--interspan-size-${k}: ${v.css ?? (v.fluid ? u(v.value) : px(v.value))};`;
