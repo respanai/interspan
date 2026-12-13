@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.43.0 (2026-12-13)
+
+Folders, rails and API references
+
+- Nav folders: an item with `items` is a folder that opens and closes, its pages one step in on the same rhythm as the rest. The folder holding this page starts open. A page left out of the contents marks the page whose address it sits under.
+- Page `rail`: a column held in view beside the text while it scrolls. `narrow` for the page's own contents; `wide`, half the page, for a request and response kept beside an endpoint. Under 1100 a wide rail follows the text and a narrow one steps out.
+- LinkCard: logo and description are optional. Cards in a Grid share one height and their names share one line; the logo centers on the name's capitals. Cards in a Grid keep the gutter between rows.
+- Header: everything on the right centers on the name's capitals at every width. The mode switch stood 11 high beside the menu button on tablets and 2.5 low with no links; a button's label stands on the links' baseline.
+- Types: `NavItem`, and `LinkGroup` for a footer's plain groups.
+- Docs: the API reference block, with folders of endpoints and a wide rail.
+
 ## 0.42.0 (2026-12-13)
 
 Menus, split buttons and badges

@@ -1,4 +1,4 @@
-import type { NavGroup } from "interspan/pages";
+import type { LinkGroup } from "interspan/pages";
 
 /** Every component with a page of its own, in groups by what it is for, with the names people also search for. */
 export const COMPONENT_GROUPS: { name: string; items: { name: string; also: string }[] }[] = [
@@ -108,7 +108,7 @@ export const SKILL_PARTS = ["Typography", "Emphasis", "Motion", "Interaction", "
 /** A rule set's name: the foundations have a Motion too. */
 export const ruleSetName = (part: string) => `${part} rules`;
 
-export const GROUPS: NavGroup[] = [
+export const GROUPS: LinkGroup[] = [
   {
     name: "Start",
     items: [
