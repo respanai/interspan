@@ -267,6 +267,38 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   }
   await ctx.close();
 }
+// Between the phone and the desktop: the header's row never runs past the window (it takes its phone form when it does not
+// fit), the page never scrolls sideways, and in a nav a line with a method keeps the list's pitch.
+{
+  const ctx = await b.newContext();
+  const p = await ctx.newPage();
+  for (const width of [1280, 1024, 860, 760, 700, 640]) {
+    await p.setViewportSize({ width, height: 800 });
+    for (const path of ["/", "/pages/install/", "/blocks/reference/view/"]) {
+      await p.goto(base + path);
+      await p.evaluate(() => document.fonts.ready);
+      await p.waitForTimeout(100);
+      const m = await p.evaluate(() => {
+        const header = document.querySelector(".interspan-header");
+        const parts = header ? [...header.querySelectorAll("*")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().width) : [];
+        return { sideways: document.documentElement.scrollWidth - innerWidth, past: Math.max(0, ...parts.map((e) => e.getBoundingClientRect().right - innerWidth)) };
+      });
+      if (m.sideways > 0.5) fails.push(`${width} ${path}: scrolls sideways by ${m.sideways}`);
+      if (m.past > 16.5) fails.push(`${width} ${path}: header runs ${m.past.toFixed(1)} past the window`);
+    }
+  }
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(base + "/blocks/reference/view/");
+  const pitch = await p.evaluate(() =>
+    [...document.querySelectorAll(".interspan-nav ul")].flatMap((ul) => {
+      const as = [...ul.querySelectorAll(":scope > li > a")].filter((a) => a.checkVisibility());
+      return as.slice(1).map((a, i) => ({ method: a.hasAttribute("data-method") || as[i].hasAttribute("data-method"), step: a.getBoundingClientRect().top - as[i].getBoundingClientRect().bottom }));
+    }),
+  );
+  const plain = pitch.find((x) => !x.method)?.step;
+  for (const x of pitch) if (x.method && plain !== undefined && Math.abs(x.step - plain) > 0.5) { fails.push(`nav: a line with a method steps ${x.step.toFixed(1)}, a plain one ${plain.toFixed(1)}`); break; }
+  await ctx.close();
+}
 // Detection: on every docs page, at a desktop and a phone width, nothing a person would call sloppy.
 // The page never scrolls sideways or past its own end; no part of an example leaves its frame; nothing uses a browser's
 // own control; one-line parts stay on one line; text is never cut; tables of the same columns line up on a desktop;
@@ -291,6 +323,15 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           const scrollsY = /(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 0.5;
           const scrolls = /(auto|scroll|hidden)/.test(cs.overflowX + cs.overflowY);
           if (scrolls && !scrollsY) out.push(`${name(e)} holds the wheel with nothing to scroll up and down`);
+        }
+        // Nothing scrolls by a hair: a box either fits, or hides enough to be worth scrolling to.
+        for (const e of document.querySelectorAll("body *")) {
+          const cs = getComputedStyle(e);
+          if (!shown(e) || e.closest(".wall-act:not([data-open])")) continue;
+          for (const [axis, past, pad] of [["sideways", e.scrollWidth - e.clientWidth, parseFloat(cs.paddingInlineEnd)], ["up and down", e.scrollHeight - e.clientHeight, parseFloat(cs.paddingBlockEnd)]]) {
+            const scrolls = /(auto|scroll)/.test(axis === "sideways" ? cs.overflowX : cs.overflowY);
+            if (scrolls && past > 0.5 && past - pad <= 2) out.push(`${name(e)} scrolls ${axis} by a hair (${past})`);
+          }
         }
         // The bracket button is the page's one action: at most one on a page, outside the examples.
         const brackets = [...document.querySelectorAll('.interspan-button[data-variant="bracket"]')].filter((b) => !b.closest(".example-stage, .interspan-menu"));

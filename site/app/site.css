@@ -275,11 +275,12 @@ main:focus {
 .index-preview :is(.interspan-field, .interspan-accordion, .interspan-table-wrap, .interspan-callout) {
   width: calc(var(--interspan-space-104) * 2.5);
 }
-/* The wall: small finished pieces packed down four columns (three, two, one as the window narrows), each on a hairline
+/* The wall: small finished pieces packed down as many columns as fit, up to four, each at least three units wide, each on a hairline
    and nothing more. A place holds its pieces in one grid cell, so its height is the tallest of them and never changes as
    they take turns. */
 .wall {
-  columns: 4;
+  /* As many columns as fit, up to four, and never one narrower than a table or a line of code in a piece needs. */
+  columns: calc(var(--interspan-space-104) * 3) 4;
   column-gap: var(--interspan-layout-gutter);
 }
 .wall-cell {
@@ -355,16 +356,6 @@ main:focus {
 }
 .wall-pause[data-still] {
   visibility: hidden;
-}
-@media (max-width: 1279px) {
-  .wall {
-    columns: 3;
-  }
-}
-@media (max-width: 1023px) {
-  .wall {
-    columns: 2;
-  }
 }
 @media (max-width: 639px) {
   .wall {
@@ -538,7 +529,7 @@ h2[id] {
   flex-direction: column;
   height: calc(var(--interspan-space-168) + var(--interspan-space-104));
 }
-.example-scroll-box > .interspan-scroll {
+.example-scroll-box .interspan-scroll {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-16);
