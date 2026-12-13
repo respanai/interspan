@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+- Checkbox takes `hideLabel`: its label is read out but not shown, for a box in a table cell or beside a name that already says what it turns on.
+
 ## 0.45.0 (2026-12-13)
 
 Video
