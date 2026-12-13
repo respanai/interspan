@@ -1,0 +1,29 @@
+import { Code, Table } from "interspan/pages";
+import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
+import { Source } from "@/components/source";
+
+const LEAD = "A trend in the space of a word.";
+
+export const metadata = docMetadata("Sparkline", LEAD, "/pages/sparkline/");
+
+export default function Page() {
+  return (
+    <Doc path="/pages/sparkline/" name="Sparkline" lead={LEAD}>
+      <Section name="In a table">
+        <Example name="sparkline/table" />
+      </Section>
+      <Section name="Props">
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [<Code key="a" copy>values</Code>, "Numbers, null for a gap", "Required"],
+            [<Code key="b" copy>tone</Code>, "ink, success, warning, error", "ink"],
+            [<Code key="c" copy>label</Code>, "Names the trend; without it the line is decoration", "None"],
+          ]}
+        />
+      </Section>
+      <Source name="sparkline" />
+    </Doc>
+  );
+}

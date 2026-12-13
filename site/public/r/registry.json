@@ -904,6 +904,125 @@
           "target": "components/interspan/styles/page.css"
         }
       ]
+    },
+    {
+      "name": "interspan-chart",
+      "type": "registry:component",
+      "title": "Interspan chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chart.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chart.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-format.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-format.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/chart.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chart.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-line-chart",
+      "type": "registry:component",
+      "title": "Interspan line-chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/line-chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-bar-chart",
+      "type": "registry:component",
+      "title": "Interspan bar-chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/chart.json",
+        "https://design.respan.ai/r/line-chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/bar-chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-sparkline",
+      "type": "registry:component",
+      "title": "Interspan sparkline",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/sparkline.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-stat",
+      "type": "registry:component",
+      "title": "Interspan stat",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/chart.json",
+        "https://design.respan.ai/r/sparkline.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/stat.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-meter",
+      "type": "registry:component",
+      "title": "Interspan meter",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/meter.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/meter.tsx"
+        }
+      ]
     }
   ]
 }

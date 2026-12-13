@@ -57,9 +57,14 @@
   --interspan-size-measure: calc(var(--interspan-unit) * 55);
   --interspan-size-measure-reading: 68ch;
   --interspan-size-logo: 15px;
-  --interspan-size-logo-large: 20px;
+  --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
   --interspan-size-mark: 12px;
   --interspan-size-input-phone: 16px;
+  --interspan-size-chart-small: 160px;
+  --interspan-size-chart-large: 280px;
+  --interspan-size-spark: 24px;
+  --interspan-size-stroke: 1.5px;
+  --interspan-size-meter: 4px;
   --interspan-radius: 0;
 
   --interspan-duration-fast: 150ms;
