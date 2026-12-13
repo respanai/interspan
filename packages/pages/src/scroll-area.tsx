@@ -1,13 +1,18 @@
-import type { ReactNode } from "react";
+"use client";
+import { useRef, type ReactNode } from "react";
+import { useFocusStop } from "./focus-stop";
 
 /**
  * A region that scrolls on its own, up and down (y) or sideways (x). Its content fades out at an edge with more past it,
  * the scrollbar shows only under the pointer, and reaching the end never scrolls the page behind.
- * `label` names the region for a screen reader and lets the keyboard reach it, so arrows and Page Down scroll it.
+ * `label` names the region for a screen reader. While it scrolls and holds nothing focusable, Tab reaches it, so arrows
+ * and Page Down scroll it.
  */
 export function ScrollArea(props: { axis: "x" | "y"; label: string; children: ReactNode }) {
+  const region = useRef<HTMLDivElement>(null);
+  useFocusStop(region, "scroll");
   return (
-    <div className="interspan-scroll" data-axis={props.axis} role="region" aria-label={props.label} tabIndex={0}>
+    <div ref={region} className="interspan-scroll" data-axis={props.axis} role="region" aria-label={props.label}>
       {props.children}
     </div>
   );

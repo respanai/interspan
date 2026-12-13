@@ -1,5 +1,5 @@
-/* Kbd: one key, a small square cap on the wash. Letters, digits and symbols sit centered at the label size, so ⌘ and K
-   next to each other are the same height and the same width. A longer name (esc) widens the cap; it never grows taller. */
+/* Kbd: one key, a small square cap on the wash. Set in mono one step under the words beside it (small), so the hint reads
+   as a hint and never competes with the button's name; ⌘ and K next to each other are the same height and the same width. A longer name (esc) widens the cap; it never grows taller. */
 @layer interspan.components {
 .interspan-kbd {
   display: inline-grid;
@@ -9,12 +9,42 @@
   height: calc(var(--interspan-space-16) + var(--interspan-space-4));
   padding-inline: var(--interspan-space-4);
   background: var(--interspan-color-wash);
-  font: var(--interspan-font-label);
+  font: var(--interspan-font-small);
+  font-family: var(--interspan-font-family-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   line-height: 1;
   color: var(--interspan-color-ink-soft);
   vertical-align: baseline;
+}
+/* A drawn key symbol: 1em square, so its strokes are as tall as the letters' capitals and as heavy as their stems.
+   It holds a blank space, so it has the letters' baseline and sits level with them in a line or a button. */
+.interspan-kbd-glyph {
+  display: inline-block;
+  overflow: hidden;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: var(--interspan-kbd-glyph) center / contain no-repeat;
+}
+.interspan-kbd-glyph[data-key="command"] { --interspan-kbd-glyph: var(--interspan-glyph-key-command); }
+.interspan-kbd-glyph[data-key="shift"] { --interspan-kbd-glyph: var(--interspan-glyph-key-shift); }
+.interspan-kbd-glyph[data-key="option"] { --interspan-kbd-glyph: var(--interspan-glyph-key-option); }
+.interspan-kbd-glyph[data-key="control"] { --interspan-kbd-glyph: var(--interspan-glyph-key-control); }
+.interspan-kbd-glyph[data-key="enter"] { --interspan-kbd-glyph: var(--interspan-glyph-key-enter); }
+.interspan-kbd-glyph[data-key="tab"] { --interspan-kbd-glyph: var(--interspan-glyph-key-tab); }
+.interspan-kbd-glyph[data-key="backspace"] { --interspan-kbd-glyph: var(--interspan-glyph-key-backspace); }
+.interspan-kbd-glyph[data-key="up"] { --interspan-kbd-glyph: var(--interspan-glyph-key-up); }
+.interspan-kbd-glyph[data-key="down"] { --interspan-kbd-glyph: var(--interspan-glyph-key-down); }
+.interspan-kbd-glyph[data-key="left"] { --interspan-kbd-glyph: var(--interspan-glyph-key-left); }
+.interspan-kbd-glyph[data-key="right"] { --interspan-kbd-glyph: var(--interspan-glyph-key-right); }
+/* A hint after a button's words sits one step from them, on their baseline; flex drops the space typed before it. */
+.interspan-button-label:has(> .interspan-kbd) {
+  display: inline-flex;
+  align-items: baseline;
+}
+.interspan-button-label > .interspan-kbd:first-of-type {
+  margin-inline-start: var(--interspan-space-8);
 }
 /* Keys pressed together sit one hairline-step apart. */
 .interspan-kbd + .interspan-kbd {

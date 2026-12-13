@@ -50,7 +50,7 @@
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
   pointer-events: none;
 }
-/* Focus: the system's ring, from the keyboard only, around the label and the line together, like a Field. */
+/* Focus: the system's ring, from the keyboard only, inside the box, like a Field. */
 .interspan-select select:focus-visible {
   outline: none;
 }
