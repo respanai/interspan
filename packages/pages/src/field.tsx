@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState, type Ref } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { DateInput } from "./date-input";
 import { flag } from "./flag";
 
@@ -20,14 +20,30 @@ type Common = {
   mono?: boolean;
   /** The label is read out but not shown, where a column name or a heading already says what goes here: a cell of a table, a search above a list. */
   hideLabel?: boolean;
+  /** A unit set beside the value, inside the box: "$" before it, "×" or "%" after it. */
+  unit?: { text: string; side: "before" | "after" };
+  /** The most characters it takes. */
+  maxLength?: number;
+  autoFocus?: boolean;
+  /** Runs when focus leaves the field, as when a value is checked once it is written. */
+  onBlur?: () => void;
+  /** Keys pressed in the field, as Escape to cancel an edit in place. */
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 } & (
   | { value: string; onChange: (value: string) => void; defaultValue?: never }
   | { value?: never; onChange?: never; defaultValue?: string }
 );
 
-type Line = { multiline?: false; /** date opens the system's own month to pick from; the value is yyyy-mm-dd. */
-  type?: "text" | "email" | "url" | "search" | "password" | "date"; autoComplete?: string; ref?: Ref<HTMLInputElement> };
-type Lines = { multiline: true; type?: never; autoComplete?: never; ref?: Ref<HTMLTextAreaElement> };
+type Line = { multiline?: false; ref?: Ref<HTMLInputElement>; autoComplete?: string } & (
+  | { /** date opens the system's own month to pick from; the value is yyyy-mm-dd. */
+      type?: "text" | "email" | "url" | "search" | "password" | "date" | "time";
+      /** The keys a phone shows: numeric for whole numbers, decimal for amounts. The value stays text. */
+      inputMode?: "numeric" | "decimal";
+      min?: never; max?: never; step?: never }
+  | { /** A number with steps; the value is still the text written. */
+      type: "number"; min?: number; max?: number; step?: number | "any"; inputMode?: never }
+);
+type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; ref?: Ref<HTMLTextAreaElement> };
 
 /**
  * A label, a box to write in and a place for one error.
@@ -57,7 +73,13 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       setIsKeyboardFocus(!isPressing.current);
       isPressing.current = false;
     },
-    onBlur: () => setIsKeyboardFocus(false),
+    onBlur: () => {
+      setIsKeyboardFocus(false);
+      props.onBlur?.();
+    },
+    onKeyDown: props.onKeyDown,
+    maxLength: props.maxLength,
+    autoFocus: props.autoFocus,
   };
   return (
     <div
@@ -66,6 +88,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       data-invalid={flag(!!props.error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
       data-mono={flag(props.mono)}
+      data-unit={props.unit?.side}
       onPointerDown={() => (isPressing.current = true)}
     >
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
@@ -89,8 +112,22 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       ) : props.multiline ? (
         <textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} rows={1} />
       ) : (
-        <input {...shared} ref={ref as Ref<HTMLInputElement>} type={props.type ?? "text"} autoComplete={props.autoComplete} />
+        <input
+          {...shared}
+          ref={ref as Ref<HTMLInputElement>}
+          type={props.type ?? "text"}
+          autoComplete={props.autoComplete}
+          inputMode={props.inputMode}
+          min={props.min}
+          max={props.max}
+          step={props.step}
+        />
       )}
+      {props.unit && !props.multiline ? (
+        <span className="interspan-field-unit" aria-hidden="true">
+          {props.unit.text}
+        </span>
+      ) : null}
       {props.error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
           {props.error}

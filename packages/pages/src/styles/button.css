@@ -41,6 +41,14 @@
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
 }
+/* A mark inside the words (a sort arrow, a menu's chevron) stays on their line, at the mark size, whatever reset the page loads. */
+.interspan-button-label svg {
+  display: inline-block;
+  width: var(--interspan-button-icon-size);
+  height: var(--interspan-button-icon-size);
+  margin-inline-start: var(--interspan-space-4);
+  vertical-align: middle;
+}
 /* A mark before the words, as tall as a capital and a half, a step of space from them. It takes the label's color. */
 .interspan-button-icon {
   display: inline-flex;
