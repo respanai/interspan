@@ -675,6 +675,35 @@
       },
       "$description": "Text"
     },
+    "small": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontWeight": 400,
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "lineHeight": 1.4545454545454546,
+        "$extensions": {
+          "ai.respan.interspan": {
+            "floor": {
+              "value": 11,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 12,
+              "unit": "px"
+            },
+            "fluid": "max(floor, size / 8 * unit) on a desktop"
+          }
+        },
+        "letterSpacing": {
+          "value": -0.006,
+          "unit": "em"
+        }
+      },
+      "$description": "Contents rail, fine print"
+    },
     "label": {
       "$value": {
         "fontFamily": "{fontFamily.sans}",
