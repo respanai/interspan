@@ -47,6 +47,55 @@
 .interspan-accordion details[open] summary::after {
   mask-image: var(--interspan-glyph-minus);
 }
+/* compact: small lines in the secondary text, an arrow before each name that turns down when it opens. Under a pointer,
+   or open, the line goes to ink; no wash, no hairlines. */
+.interspan-accordion[data-variant="compact"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  border-top: 0;
+}
+.interspan-accordion[data-variant="compact"] details {
+  border-bottom: 0;
+}
+.interspan-accordion[data-variant="compact"] summary {
+  justify-content: flex-start;
+  gap: var(--interspan-space-8);
+  width: fit-content;
+  min-height: 0;
+  margin-inline: 0;
+  padding: 0;
+  color: var(--interspan-color-text-secondary);
+  font-weight: inherit;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-accordion[data-variant="compact"] summary::after {
+  order: -1;
+  background: currentColor;
+  mask-image: var(--interspan-glyph-chevron-down);
+  rotate: -90deg;
+  transition: rotate var(--interspan-duration-fast);
+}
+.interspan-accordion[data-variant="compact"] details[open] summary {
+  color: var(--interspan-color-text);
+}
+.interspan-accordion[data-variant="compact"] details[open] summary::after {
+  mask-image: var(--interspan-glyph-chevron-down);
+  rotate: none;
+}
+@media (hover: hover) {
+  .interspan-accordion[data-variant="compact"] summary:hover {
+    background: none;
+    color: var(--interspan-color-text);
+  }
+  .interspan-accordion[data-variant="compact"] summary:hover::after {
+    background: currentColor;
+  }
+}
+.interspan-accordion[data-variant="compact"] .interspan-accordion-body {
+  padding-top: var(--interspan-space-12);
+  padding-bottom: 0;
+}
 /* An answer opens at its full height at once and its words arrive; nothing on the page slides. */
 .interspan-accordion-body {
   padding-bottom: var(--interspan-space-24);
