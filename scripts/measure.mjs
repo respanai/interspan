@@ -45,7 +45,7 @@ const eq = (what, got, want, tol = 0.51) => {
 const unitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Math.max(t.unit.min, (w * t.unit.vw) / 100)) : t.unit.touch);
 const fontAt = (name, w) => {
   const f = t.font[name];
-  return w >= t.breakpoint.desktop ? Math.max(f.floor, (f.desktop[0] / t.unit.value) * unitAt(w)) : f.touch;
+  return w >= t.breakpoint.desktop ? Math.min(f.cap ?? Infinity, Math.max(f.floor, (f.desktop[0] / t.unit.value) * unitAt(w))) : f.touch;
 };
 const spaceAt = (n, w) => (n / t.unit.value) * unitAt(w);
 const controlAt = (k, w) => {

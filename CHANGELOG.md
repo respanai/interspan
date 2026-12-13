@@ -2,6 +2,40 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.26.0 (2026-12-13)
+
+More of the landing's values, measured against it at 1440, 1920 and 390. This release also carries the notes of 0.24.1 to 0.25.1, which shipped without a version bump.
+
+- Page: the document starts 104 under the header on a desktop, 64 under the desktop width.
+- Text: lead fills its column; only body and label keep the 440 measure.
+- Clauses: a lead-size title is 500. The number hangs a gutter before the title, in faint ink. Under the desktop width the number stands in the line instead of hanging.
+- Section gap on a phone is 64.
+- Table: body rows are trimmed to their letters with 16 above and below; a caption is body size in soft.
+- New font token `small` (11/16 at 1440, at most 12, 12 under the desktop width) and Text size small.
+- Contents rail: small type, at most 224 wide, hidden under the desktop width.
+- Footer: logo 24 high; groups take one half-column each, packed to the right edge; names soft and links ink at label size; no rule above the legal line, which stands 64 under the groups.
+
+## 0.25.1 (2026-12-12)
+
+- A standalone Link always ends in an arrow, written by the component and hidden from screen readers. A subtle Link shows it only when it leaves the site.
+- Clauses: paragraphs and the heading over them stand 24 apart, clauses 64 apart.
+- A small button is drawn as the landing draws it: 44 less a whole-pixel band above and below, so 34 at 1440.
+
+## 0.25.0 (2026-12-12)
+
+Interspan now takes its scale from the Respan landing page it came from.
+
+- Breaking: one unit sets every space, size and type step. On a desktop it follows the window, `clamp(6.4px, 0.5556vw, 10px)`: 8 at 1440, 10 from 1800. Under 1100 it is 8. Values are named by their size at 1440.
+- Breaking: type on a desktop is `max(floor, size at 1440 scaled by the unit)`, with line heights as ratios. Under 1100 sizes are fixed: display 28, title 22, heading and lead 18, body and reading 15, label and code 13, overline 12.
+- Breaking: small buttons pad 12 (or 0.857em); large buttons pad 24 and stand 44, or five units on a wide screen.
+- New space step 12, and Stack and Row take gap 12.
+- `reading` is body size at line height 1.625 on a 68 character measure (`measure-reading` is 68ch).
+- Phone margin 24.
+
+## 0.24.1 (2026-12-12)
+
+- Kbd on a primary or bracket button is a faint cap in the button's text color; on a secondary button the cap is paper.
+
 ## 0.24.0 (2026-12-12)
 
 - Breaking: Field and Select fill their container instead of stopping at the 440 measure. Set the width on what holds them.

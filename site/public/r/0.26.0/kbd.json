@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-kbd",
+  "type": "registry:component",
+  "title": "Interspan kbd",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.26.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/kbd.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/kbd.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/kbd.tsx",
+      "content": "/** Keys written by name show as the symbol printed on the key, and are read out by name. */\nconst SYMBOLS: Record<string, string> = {\n  Enter: \"↵\",\n  Return: \"↵\",\n  Command: \"⌘\",\n  Cmd: \"⌘\",\n  Shift: \"⇧\",\n  Option: \"⌥\",\n  Alt: \"⌥\",\n  Control: \"⌃\",\n  Ctrl: \"⌃\",\n  Tab: \"⇥\",\n  Backspace: \"⌫\",\n  Escape: \"esc\",\n  Esc: \"esc\",\n  ArrowUp: \"↑\",\n  ArrowDown: \"↓\",\n  ArrowLeft: \"←\",\n  ArrowRight: \"→\",\n};\n\n/** One key to press, as a small cap. Write a key by its name (Enter, Command, Escape) or as it is printed (K, /, 1). */\nexport function Kbd(props: { children: string }) {\n  const symbol = SYMBOLS[props.children];\n  return (\n    <kbd className=\"interspan-kbd\" aria-label={symbol ? props.children : undefined}>\n      {symbol ?? props.children}\n    </kbd>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/kbd.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/kbd.css",
+      "content": "/* Kbd: one key, a small square cap on the wash. Letters, digits and symbols sit centered at the label size, so ⌘ and K\n   next to each other are the same height and the same width. A longer name (esc) widens the cap; it never grows taller. */\n@layer interspan.components {\n.interspan-kbd {\n  display: inline-grid;\n  place-items: center;\n  box-sizing: border-box;\n  min-width: calc(var(--interspan-space-16) + var(--interspan-space-4));\n  height: calc(var(--interspan-space-16) + var(--interspan-space-4));\n  padding-inline: var(--interspan-space-4);\n  background: var(--interspan-color-wash);\n  font: var(--interspan-font-label);\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0;\n  line-height: 1;\n  color: var(--interspan-color-ink-soft);\n  vertical-align: baseline;\n}\n/* Keys pressed together sit one hairline-step apart. */\n.interspan-kbd + .interspan-kbd {\n  margin-inline-start: var(--interspan-space-4);\n}\n/* On an ink button the cap is a faint veil of the button's own text, so it reads as a key, not a hole, at rest and on hover. */\n.interspan-button:is([data-variant=\"primary\"], [data-variant=\"bracket\"]) .interspan-kbd {\n  background: color-mix(in oklch, var(--interspan-color-on-ink) 16%, transparent);\n  color: var(--interspan-color-on-ink);\n}\n/* On a secondary button, which is itself on the wash, the cap is paper. */\n.interspan-button[data-variant=\"secondary\"] .interspan-kbd {\n  background: var(--interspan-color-paper);\n}\n}\n"
+    }
+  ]
+}

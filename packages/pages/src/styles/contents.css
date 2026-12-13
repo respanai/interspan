@@ -44,7 +44,7 @@
   }
 }
 /* Rail: beside the text, under the header while the text scrolls. The rail fills its cell, as tall as the text beside it, so the list can travel.
-   Rows are a label line (18) apart with a 1 step above and below (20 in all),
+   Rows are a small line (16 at 1440) apart with a 1 step above and below,
    and the step closes up on a short window so every row stays in view. The first row's capitals stand on the text's top. */
 .interspan-contents[data-rail] {
   --interspan-contents-step: clamp(
@@ -53,9 +53,9 @@
     var(--interspan-space-4) / 4
   );
   block-size: 100%;
-  max-inline-size: calc(var(--interspan-space-40) * 6);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
+  max-inline-size: calc(var(--interspan-space-8) * 28);
+  font: var(--interspan-font-small);
+  letter-spacing: var(--interspan-tracking-small);
 }
 .interspan-contents[data-rail] ol {
   gap: 0;
@@ -63,6 +63,8 @@
 }
 .interspan-contents[data-rail] a {
   inline-size: auto;
+  font: inherit;
+  letter-spacing: inherit;
   padding-block: var(--interspan-contents-step);
   text-box: none;
   text-wrap: pretty;
@@ -74,6 +76,12 @@
   .interspan-contents[data-rail] ol {
     position: sticky;
     top: calc(var(--interspan-size-header) + var(--interspan-space-40));
+  }
+}
+/* Under the desktop width the text takes the whole width and the rail steps out. */
+@media (max-width: 1099px) {
+  .interspan-contents[data-rail] {
+    display: none;
   }
 }
 }

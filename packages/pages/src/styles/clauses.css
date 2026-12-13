@@ -1,6 +1,6 @@
 /* Clauses: a heading per clause and its paragraphs, all on the text's left edge. As the landing's legal pages:
    paragraphs and the heading over them 24 apart, clauses 64 apart.
-   The numbers hang in the gutter, set to end one small step before the words, so 5.9 and 5.10 end on one line. */
+   The numbers hang in the margin, faint, a gutter before the words, so 5.9 and 5.10 end on one line. */
 @layer interspan.components {
 .interspan-clauses {
   display: flex;
@@ -34,6 +34,7 @@
 }
 .interspan-clauses[data-size="lead"] > li > h3 {
   font: var(--interspan-font-lead);
+  font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-lead);
 }
 .interspan-clauses h3 a {
@@ -49,16 +50,17 @@
 }
 .interspan-clauses-number {
   position: absolute;
-  inset-inline-end: calc(100% + var(--interspan-space-8));
-  color: var(--interspan-color-ink-soft);
+  inset-inline-end: calc(100% + var(--interspan-layout-gutter));
+  color: var(--interspan-color-ink-faint);
   font-weight: var(--interspan-font-weight-regular);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-/* A phone has no gutter to spare: everything moves in by a number's width. */
-@media (max-width: 639px) {
-  .interspan-clauses {
-    padding-inline-start: var(--interspan-space-40);
+/* Under the desktop width there is no gutter to spare: the number stands in the line, half a space before the name. */
+@media (max-width: 1099px) {
+  .interspan-clauses-number {
+    position: static;
+    margin-inline-end: 0.5em;
   }
 }
 }
