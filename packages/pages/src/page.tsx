@@ -329,6 +329,9 @@ export function Page(props: {
   actions?: ReactNode;
   /** A Footer, under the page. */
   footer?: ReactNode;
+  /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
+   * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
+  fluid?: boolean;
   children: ReactNode;
 }) {
   // With a nav the page is a frame: the footer stays at the window's foot, and the side ends where it starts. The footer's
@@ -346,7 +349,7 @@ export function Page(props: {
     return () => observer.disconnect();
   }, [hasNav]);
   return (
-    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)}>
+    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-interspan-fluid={flag(props.fluid)}>
       <Header
         brand={props.brand}
         home={props.home}

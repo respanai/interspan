@@ -20,7 +20,7 @@
   --interspan-color-warning: oklch(0.64 0.14 55);
   --interspan-color-success: oklch(0.53 0.15 147);
 
-  --interspan-unit: clamp(6.4px, 0.5556vw, 10px);
+  --interspan-unit: 8px;
   --interspan-space-4: calc(var(--interspan-unit) * 0.5);
   --interspan-space-8: calc(var(--interspan-unit) * 1);
   --interspan-space-12: calc(var(--interspan-unit) * 1.5);
@@ -97,6 +97,43 @@
   --interspan-font-label: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.5 var(--interspan-font-family-sans);
   --interspan-font-overline: 400 max(11px, calc(var(--interspan-unit) * 1.375))/1.4545 var(--interspan-font-family-mono);
   --interspan-font-code: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.6667 var(--interspan-font-family-mono);
+}
+/* Fluid, for a marketing page only (Page fluid): on a desktop the unit follows the window, from 6.4px to 10px,
+   so a wide screen reads at a laptop's proportion, as the lab does. Everything made of the unit is worked out again here.
+   An app or docs page never takes it: a wider window shows more, not the same thing bigger. */
+@media (min-width: 1100px) {
+  [data-interspan-fluid] {
+    --interspan-unit: clamp(6.4px, 0.5556vw, 10px);
+    --interspan-space-4: calc(var(--interspan-unit) * 0.5);
+    --interspan-space-8: calc(var(--interspan-unit) * 1);
+    --interspan-space-12: calc(var(--interspan-unit) * 1.5);
+    --interspan-space-16: calc(var(--interspan-unit) * 2);
+    --interspan-space-24: calc(var(--interspan-unit) * 3);
+    --interspan-space-40: calc(var(--interspan-unit) * 5);
+    --interspan-space-64: calc(var(--interspan-unit) * 8);
+    --interspan-space-104: calc(var(--interspan-unit) * 13);
+    --interspan-space-168: calc(var(--interspan-unit) * 21);
+    --interspan-control-small-height: max(calc(var(--interspan-size-target) - 2 * round(down, (var(--interspan-size-target) - calc(var(--interspan-unit) * 4)) / 2, 1px)), 2.286em);
+    --interspan-control-small-padding: max(calc(var(--interspan-unit) * 1.5), 0.857em);
+    --interspan-control-large-height: max(44px, calc(var(--interspan-unit) * 5));
+    --interspan-control-large-padding: calc(var(--interspan-unit) * 3);
+    --interspan-size-header: calc(var(--interspan-unit) * 8);
+    --interspan-size-measure: calc(var(--interspan-unit) * 55);
+    --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
+    --interspan-layout-margin: calc(var(--interspan-unit) * 8);
+    --interspan-layout-gutter: calc(var(--interspan-unit) * 3);
+    --interspan-layout-section: calc(var(--interspan-unit) * 13);
+    --interspan-font-display: 500 max(30px, calc(var(--interspan-unit) * 4.5))/1.1667 var(--interspan-font-family-sans);
+    --interspan-font-title: 500 max(23px, calc(var(--interspan-unit) * 3.25))/1.3077 var(--interspan-font-family-sans);
+    --interspan-font-heading: 500 max(18px, calc(var(--interspan-unit) * 2.375))/1.3158 var(--interspan-font-family-sans);
+    --interspan-font-lead: 400 max(18px, calc(var(--interspan-unit) * 2.375))/1.4211 var(--interspan-font-family-sans);
+    --interspan-font-reading: 400 max(14px, calc(var(--interspan-unit) * 1.75))/1.625 var(--interspan-font-family-sans);
+    --interspan-font-body: 400 max(14px, calc(var(--interspan-unit) * 1.75))/1.5 var(--interspan-font-family-sans);
+    --interspan-font-small: 400 min(max(11px, calc(var(--interspan-unit) * 1.375)), 12px)/1.4545 var(--interspan-font-family-sans);
+    --interspan-font-label: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.5 var(--interspan-font-family-sans);
+    --interspan-font-overline: 400 max(11px, calc(var(--interspan-unit) * 1.375))/1.4545 var(--interspan-font-family-mono);
+    --interspan-font-code: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.6667 var(--interspan-font-family-mono);
+  }
 }
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
