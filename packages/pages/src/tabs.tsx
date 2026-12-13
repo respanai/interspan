@@ -30,8 +30,10 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
   const value = props.value ?? ownValue;
   const found = props.tabs.findIndex((tab) => tab.name === value);
   const open = found === -1 ? 0 : found;
-  // The underline slides only once someone switches: nothing moves when the page loads.
+  // The underline slides only once the open tab changes, by a press or by the value it is given: nothing moves when the page loads.
   const [hasSwitched, setHasSwitched] = useState(false);
+  const [firstOpen] = useState(open);
+  const isSwitched = hasSwitched || open !== firstOpen;
   // Where the open name sits in the row, so one underline can slide sideways to it.
   const listRef = useRef<HTMLDivElement>(null);
   const [mark, setMark] = useState<{ x: number; width: number } | null>(null);
@@ -67,7 +69,7 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
     e.currentTarget.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]')[next]?.focus();
   };
   return (
-    <div className="interspan-tabs" data-variant={props.variant} data-switched={hasSwitched ? "" : undefined}>
+    <div className="interspan-tabs" data-variant={props.variant} data-switched={isSwitched ? "" : undefined}>
       <div ref={listRef} className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.tabs.map((tab, i) => (
           <button

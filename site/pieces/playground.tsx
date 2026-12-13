@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
 import { Heading, Segmented, Select, Slider, Stack } from "interspan/pages";
+import { useBeatValue, type PieceProps } from "./beat";
 
-export default function Playground() {
-  const [temperature, setTemperature] = useState(0.7);
-  const [output, setOutput] = useState("text");
+/** Settings for a test call, being tried out: the slider and the output move on their own until someone takes over. */
+export default function Playground({ beat }: PieceProps) {
+  const [temperature, setTemperature] = useBeatValue(beat, [0.7, 1.2, 0.3]);
+  const [output, setOutput] = useBeatValue(beat, ["text", "json", "json"]);
   return (
     <Stack gap={24}>
       <Heading size="heading" title="Playground" />

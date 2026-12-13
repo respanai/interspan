@@ -67,7 +67,7 @@ export default function Page() {
                 </Text>
               </Stack>
             </Stack>
-            <Wall />
+            <Wall cut />
         </Stack>
       </Site>
     </>

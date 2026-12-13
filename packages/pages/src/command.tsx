@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type
 import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
+import { ScrollThumb } from "./scroll-thumb";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
 export type CommandItem = {
@@ -297,6 +298,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
             <div className="interspan-command-empty">Nothing matches “{query.trim()}”</div>
           )}
         </div>
+        <ScrollThumb axis="y" />
         <div className="interspan-command-keys" aria-hidden="true">
           <span>
             <Kbd>ArrowUp</Kbd>

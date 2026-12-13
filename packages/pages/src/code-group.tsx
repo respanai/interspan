@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { CopyButton } from "./copy-button";
+import { ScrollThumb } from "./scroll-thumb";
 
 export type CodeGroupItem = { name: string; code: string };
 
@@ -92,6 +93,7 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
       <pre className="interspan-scroll" data-axis="x" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open}`}>
         <code>{code}</code>
       </pre>
+      <ScrollThumb axis="x" />
       <CopyButton text={code} />
     </div>
   );

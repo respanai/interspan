@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.49.0 (2026-12-13)
+
+A wall that moves, scrollbars that take no room
+
+- No scrolling box draws the browser's scrollbar any more, in either direction. Where bars always show, it took room, so a code block or table that scrolled sideways was taller than one that did not. ScrollArea, CodeBlock, CodeGroup, Table, Picker, Menu and Command draw their own bar over the content instead: 3 thick inside the padding, shown while scrolling and under the pointer, 6 thick under the pointer and draggable. A row of tabs and plain code in Prose still scroll, with no bar.
+- Prose: a second-level heading takes a section's space above it (104 on a desktop, 64 under it), as Sections do, so docs set in Prose read on the same rhythm as Interspan's own. A heading that opens a Prose placed after something, such as text split around a component, keeps its space; only the start of a document loses it.
+- Meter and Progress glide to a new value instead of jumping, so a live count or a run filling up reads as motion. Still for anyone who asks for less motion.
+- Tabs: the underline slides when the open tab is changed by its `value`, not only by a press.
+- Site: the home wall runs four columns wide (three, two, one as the window narrows), cut at a fixed height and fading into the page, with See all blocks under it. 32 pieces in 20 places, real components only.
+- Site: one place changes at a time. A piece moves on by itself (a tab, a count, a chart's range, a notice) or gives way to the next one by a fade, a rise, a wipe or a slide. One chart turns between light and dark. Nothing moves under the pointer, while focused, out of view, or for anyone who asks for less motion, and Pause stops it all.
+
 ## 0.48.0 (2026-12-13)
 
 Methods in the contents, accordions under a pointer
