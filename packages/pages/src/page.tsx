@@ -45,7 +45,7 @@ function NavList(props: { items: HeaderLink[] }) {
 /**
  * The top of every page: the logo, what this site is, and what sits on the right.
  * The logo leads to brand.href and the name to this site's home.
- * Under the phone width the links, search, mode switch and all actions but one filled button move into a menu;
+ * Under the phone width the header is the logo and a menu; the links, search, mode switch and actions move into it;
  * with `nav`, the menu also holds the contents wherever they are not beside the page.
  */
 export function Header(props: {
@@ -56,7 +56,7 @@ export function Header(props: {
   links?: HeaderLink[];
   /** A Command, before the actions. */
   search?: ReactNode;
-  /** Buttons at the end: plain ones, and at most one primary. On a phone the primary stays and the rest move into the menu. */
+  /** Buttons at the end: plain ones, and at most one primary. On a phone they move into the menu, the primary last and full width; a bracket one is left out. */
   actions?: ReactNode;
   /** A light and dark switch. */
   modeSwitch?: boolean;
