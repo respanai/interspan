@@ -46,10 +46,15 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
       const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;
       const r = (a.firstElementChild ?? a).getBoundingClientRect();
       const clamp = (v: number, size: number, room: number) => Math.min(Math.max(gap, v), room - size - gap);
-      const above = r.top - gap - f.offsetHeight;
+      const height = f.offsetHeight;
+      const above = r.top - gap - height;
       const below = r.bottom + gap;
-      const fitsBelow = below + f.offsetHeight + gap <= innerHeight;
-      const top = side === "bottom" ? (fitsBelow || above < gap ? below : above) : above >= gap ? above : below;
+      const fitsAbove = above >= gap;
+      const fitsBelow = below + height + gap <= innerHeight;
+      // Its side when it fits there, else the other side, else the side with more room; then kept inside the window.
+      const roomier = innerHeight - r.bottom > r.top ? below : above;
+      const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
+      const top = Math.max(gap, Math.min(preferred, innerHeight - height - gap));
       const left =
         side === "bottom"
           ? clamp(r.left, f.offsetWidth, innerWidth)
@@ -58,9 +63,13 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
       f.style.top = `${Math.round(top)}px`;
     };
     place();
+    // Its content can change size after it opens (an image loads, the words change to Copied), so it is placed again.
+    const observer = new ResizeObserver(place);
+    observer.observe(f);
     addEventListener("scroll", place, true);
     addEventListener("resize", place);
     return () => {
+      observer.disconnect();
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
     };
