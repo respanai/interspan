@@ -72,6 +72,8 @@ export function Header(props: {
   brand: Brand;
   home: string;
   name?: string;
+  /** Who makes the site: "by" and their logo, soft, after the site's own logo. Once on a page: not also in the footer. */
+  maker?: Brand;
   /** The site's main places. */
   links?: HeaderLink[];
   /** Icon links after the site's places, such as GitHub. In the menu by name on a phone. */
@@ -139,6 +141,14 @@ export function Header(props: {
                 {props.name}
               </Text>
             </Anchor>
+          ) : null}
+          {props.maker ? (
+            <span className="interspan-header-maker">
+              <span>by</span>
+              <Anchor href={props.maker.href} aria-label={props.maker.label}>
+                {props.maker.logo}
+              </Anchor>
+            </span>
           ) : null}
         </div>
         <div className="interspan-header-end">
@@ -343,6 +353,8 @@ export function Page(props: {
   home: string;
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
+  /** Who makes the site, after its logo in the header: "by" and their logo. */
+  maker?: Brand;
   mode?: ModeName;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
@@ -379,6 +391,7 @@ export function Page(props: {
         brand={props.brand}
         home={props.home}
         name={props.name}
+        maker={props.maker}
         links={props.links}
         social={props.social}
         search={props.search}
@@ -386,13 +399,14 @@ export function Page(props: {
         modeSwitch={!props.mode}
         nav={props.nav}
       />
+      {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
       <div className="interspan-page-body">
-        <main id="main" className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
-          {props.children}
-        </main>
         {props.nav ? (
           <PageSide groups={props.nav.groups} current={props.nav.current} />
         ) : null}
+        <main id="main" className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
+          {props.children}
+        </main>
       </div>
       {props.footer ? <div className="interspan-page-foot">{props.footer}</div> : null}
     </div>

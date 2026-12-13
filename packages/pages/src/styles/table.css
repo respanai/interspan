@@ -1,14 +1,15 @@
 /* Table: rows on hairlines, numbers to the right.
    With room, the columns are set by rule and not by what they hold, so tables line up with each other:
-   the first is 168, a number or narrow column is 104, the rest share what is left.
+   the first is 168, a number or narrow column is eight letters of the column's text and a gutter, the rest share what is left.
    Without room a table is as wide as its words, and on a phone it scrolls to the window's edge. */
-/* The wrap clips what it scrolls, so it keeps room above the trimmed column names for their ascenders. */
+/* The wrap clips what it scrolls, so it keeps a ring's room on every side, given back by its margin: the column names'
+   ascenders and a focused copy chip's ring are never cut. */
 @layer interspan.components {
 .interspan-table-wrap {
   overflow-x: auto;
   container-type: inline-size;
-  padding-top: var(--interspan-space-4);
-  margin-top: calc(var(--interspan-space-4) * -1);
+  padding: var(--interspan-space-4);
+  margin: calc(var(--interspan-space-4) * -1);
 }
 .interspan-table {
   width: 100%;
@@ -84,8 +85,9 @@
   .interspan-table th:first-child {
     width: var(--interspan-space-168);
   }
+  /* Measured in the text's own size, so a short status ("In progress" after a mark) fits on one line at every size. */
   .interspan-table th:is([data-narrow], [data-align="end"]) {
-    width: var(--interspan-space-104);
+    width: calc(var(--interspan-space-24) + 8em);
   }
   .interspan-table th[data-narrow]:first-child {
     width: var(--interspan-space-40);
