@@ -10,7 +10,7 @@
         "@fontsource-variable/inter"
       ],
       "registryDependencies": [],
-      "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://design.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
+      "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css, @/components/interspan/styles/scroll.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://design.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
       "files": [
         {
           "path": "packages/pages/src/tokens.ts",
@@ -46,6 +46,11 @@
           "path": "packages/pages/src/styles/marks.css",
           "type": "registry:file",
           "target": "components/interspan/styles/marks.css"
+        },
+        {
+          "path": "packages/pages/src/styles/scroll.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/scroll.css"
         }
       ]
     },
@@ -87,6 +92,23 @@
           "path": "packages/pages/src/styles/text.css",
           "type": "registry:file",
           "target": "components/interspan/styles/text.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-scroll-area",
+      "type": "registry:component",
+      "title": "Interspan scroll-area",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/scroll-area.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/scroll-area.tsx"
         }
       ]
     },
@@ -370,6 +392,28 @@
       ]
     },
     {
+      "name": "interspan-compare",
+      "type": "registry:component",
+      "title": "Interspan compare",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/compare.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/compare.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/compare.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/compare.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/compare.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-figure",
       "type": "registry:component",
       "title": "Interspan figure",
@@ -421,12 +465,36 @@
       ]
     },
     {
+      "name": "interspan-calendar",
+      "type": "registry:component",
+      "title": "Interspan calendar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/calendar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/calendar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/calendar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/calendar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/calendar.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-field",
       "type": "registry:component",
       "title": "Interspan field",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/calendar.json",
+        "https://design.respan.ai/r/picker.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/field.css.",
       "files": [
@@ -434,6 +502,11 @@
           "path": "packages/pages/src/field.tsx",
           "type": "registry:file",
           "target": "components/interspan/field.tsx"
+        },
+        {
+          "path": "packages/pages/src/date-input.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/date-input.tsx"
         },
         {
           "path": "packages/pages/src/styles/field.css",
@@ -472,7 +545,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/button.json"
+        "https://design.respan.ai/r/button.json",
+        "https://design.respan.ai/r/calendar.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/picker.css.",
       "files": [

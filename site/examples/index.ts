@@ -25,6 +25,7 @@ import code_title from "./code/title";
 import codegroup_basic from "./codegroup/basic";
 import codegroup_synced from "./codegroup/synced";
 import command_basic from "./command/basic";
+import compare_basic from "./compare/basic";
 import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
@@ -75,6 +76,7 @@ import quote_basic from "./quote/basic";
 import radiogroup_basic from "./radiogroup/basic";
 import radiogroup_error from "./radiogroup/error";
 import rows_basic from "./rows/basic";
+import scrollarea_basic from "./scrollarea/basic";
 import select_basic from "./select/basic";
 import select_error from "./select/error";
 import select_sizes from "./select/sizes";
@@ -120,6 +122,7 @@ export const examples = {
   "codegroup/basic": codegroup_basic,
   "codegroup/synced": codegroup_synced,
   "command/basic": command_basic,
+  "compare/basic": compare_basic,
   "contents/basic": contents_basic,
   "contents/columns": contents_columns,
   "contents/rail": contents_rail,
@@ -170,6 +173,7 @@ export const examples = {
   "radiogroup/basic": radiogroup_basic,
   "radiogroup/error": radiogroup_error,
   "rows/basic": rows_basic,
+  "scrollarea/basic": scrollarea_basic,
   "select/basic": select_basic,
   "select/error": select_error,
   "select/sizes": select_sizes,

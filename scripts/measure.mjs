@@ -33,7 +33,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -42,7 +42,9 @@ const eq = (what, got, want, tol = 0.51) => {
 };
 
 // What a token is at a window width: the unit follows the window on a desktop and is fixed under it.
-const unitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Math.max(t.unit.min, (w * t.unit.vw) / 100)) : t.unit.touch);
+// The docs pages are fixed: the unit is 8 on every screen. Only a fluid Page (the lab demo) grows with the window.
+const fluidUnitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Math.max(t.unit.min, (w * t.unit.vw) / 100)) : t.unit.touch);
+const unitAt = (w) => (w >= t.breakpoint.desktop ? t.unit.value : t.unit.touch);
 const fontAt = (name, w) => {
   const f = t.font[name];
   return w >= t.breakpoint.desktop ? Math.min(f.cap ?? Infinity, Math.max(f.floor, (f.desktop[0] / t.unit.value) * unitAt(w))) : f.touch;
@@ -105,7 +107,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     } else if (mode === "desktop") {
       const col = (width - 2 * L.margin - 3 * L.gutter) / 4;
       eq(`${at} document starts on column 2`, m.mainLeft, L.margin + col + L.gutter);
-      eq(`${at} document ends on column 3`, m.mainRight, L.margin + 3 * col + 2 * L.gutter);
+      eq(`${at} document ends on column 4`, m.mainRight, L.margin + 4 * col + 3 * L.gutter);
     } else {
       eq(`${at} margin`, m.mainLeft, L.margin);
     }
@@ -155,29 +157,26 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     checks++;
     if (bad.length) fails.push(`${path} links that go nowhere: ${bad.join(", ")}`);
   }
-  // The side nav scrolls in its own column: scrolling the page never moves it (until the footer arrives), and the current page is in view on arrival.
+  // The side nav never moves: at the top, after the first scroll, in the middle and at the very end its top is the same.
+  // It scrolls in its own column, and the current page is in view on arrival.
   for (const height of [900, 700]) {
     await p.setViewportSize({ width: 1440, height });
     await p.goto(base + "/pages/tooltip/");
     const side = () => p.evaluate(() => {
       const nav = document.querySelector(".interspan-page-side");
-      const first = nav.querySelector("a").getBoundingClientRect().top;
       const here = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
       const box = nav.getBoundingClientRect();
-      return { first, inView: here.top >= box.top && here.bottom <= box.bottom };
+      return { top: box.top, inView: here.top >= box.top && here.bottom <= box.bottom };
     });
     const arrival = await side();
-    await p.evaluate(() => scrollTo(0, 200));
-    const before = await side();
-    // As far as the page goes before its footer arrives and carries the side off with the body, as it should.
-    await p.evaluate(() => {
-      const body = document.querySelector(".interspan-page-body");
-      scrollTo(0, body.getBoundingClientRect().bottom - parseFloat(getComputedStyle(body).paddingBottom) + scrollY - innerHeight);
-    });
-    const after = await side();
-    checks += 2;
+    checks++;
     if (!arrival.inView) fails.push(`${height} side nav: the current page is out of view on arrival`);
-    if (Math.abs(after.first - before.first) > 0.5) fails.push(`${height} side nav moved with the page: ${before.first} to ${after.first}`);
+    for (const y of [20, 40, 400, "end"]) {
+      await p.evaluate((y) => scrollTo(0, y === "end" ? document.documentElement.scrollHeight : y), y);
+      const now = await side();
+      checks++;
+      if (Math.abs(now.top - arrival.top) > 0.5) fails.push(`${height} side nav moved at scroll ${y}: ${arrival.top} to ${now.top}`);
+    }
   }
   await p.setViewportSize({ width: 1440, height: 900 });
   // The mark on a primary shows under a pointer without changing the button's size, and sits inside the button, whole.
@@ -239,6 +238,113 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (opened.options !== 3) fails.push(`picker list shows ${opened.options} options, not 3`);
   }
   await p.keyboard.press("Escape");
+  await ctx.close();
+}
+// A fluid Page grows with the window on a desktop, as the lab does; a docs page keeps every size at every width.
+{
+  const ctx = await b.newContext();
+  const p = await ctx.newPage();
+  for (const width of [1100, 1440, 1920, 2560]) {
+    await p.setViewportSize({ width, height: 900 });
+    await p.goto(base + "/demos/lab/");
+    const lab = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".interspan-page .interspan-text[data-size=\"body\"]")).fontSize));
+    await p.goto(base + "/pages/button/");
+    const docs = await p.evaluate(() => ({ body: parseFloat(getComputedStyle(document.querySelector(".interspan-page-main .interspan-text[data-size=\"body\"]")).fontSize), header: document.querySelector(".interspan-header").getBoundingClientRect().height }));
+    const u = fluidUnitAt(width);
+    eq(`lab ${width} body grows with the window`, lab, Math.max(t.font.body.floor, (t.font.body.desktop[0] / t.unit.value) * u), 0.05);
+    eq(`docs ${width} body stays`, docs.body, t.font.body.desktop[0], 0.05);
+    eq(`docs ${width} header stays`, docs.header, t.size.header.value, 0.05);
+  }
+  await ctx.close();
+}
+// Detection: on every docs page, at a desktop and a phone width, nothing a person would call sloppy.
+// The page never scrolls sideways or past its own end; no part of an example leaves its frame; nothing uses a browser's
+// own control; one-line parts stay on one line; text is never cut; tables of the same columns line up on a desktop;
+// and below a line of text there is clear room before the next line, measured from its descenders to the next capitals.
+{
+  const ctx = await b.newContext();
+  const p = await ctx.newPage();
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    await p.setViewportSize({ width, height });
+    for (const path of [...pages, "/pages/changelog/"]) {
+      await p.goto(base + path);
+      const found = await p.evaluate((desktop) => {
+        const out = [];
+        const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length > 0;
+        const name = (e) => `${e.tagName.toLowerCase()}${e.classList[0] ? "." + e.classList[0] : ""} "${(e.textContent || "").trim().slice(0, 24)}"`;
+        const root = document.documentElement;
+        if (root.scrollWidth > innerWidth + 0.5) out.push(`scrolls sideways by ${root.scrollWidth - innerWidth}`);
+        if (root.scrollHeight - root.getBoundingClientRect().height > 1) out.push(`scrolls ${(root.scrollHeight - root.getBoundingClientRect().height).toFixed(1)} past its end`);
+        for (const stage of document.querySelectorAll(".example-stage")) {
+          const box = stage.getBoundingClientRect();
+          const off = [...stage.querySelectorAll("*")].find((e) => {
+            if (!shown(e) || e.closest("[popover], dialog, .interspan-scroll")) return false;
+            const r = e.getBoundingClientRect();
+            return r.width > 0 && (r.left < box.left - 0.5 || r.right > box.right + 0.5);
+          });
+          if (off) out.push(`outside its example frame: ${name(off)}`);
+        }
+        for (const e of document.querySelectorAll("input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], input[type=color], input[type=range], select"))
+          if (shown(e) && getComputedStyle(e).opacity !== "0" && (e.tagName !== "SELECT" || getComputedStyle(e).appearance !== "none")) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
+        const lines = (e) => {
+          const ys = [];
+          const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            if (!n.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            for (const r of range.getClientRects()) if (r.width > 1) ys.push(r);
+          }
+          return ys;
+        };
+        for (const e of document.querySelectorAll(".interspan-button, [role=tab], .interspan-picker, th, kbd, .interspan-rows-lead, .interspan-rows-trail, .interspan-breadcrumb a, .interspan-header a")) {
+          if (!shown(e)) continue;
+          const mids = lines(e).map((r) => r.top + r.height / 2).sort((a, z) => a - z);
+          const fs = parseFloat(getComputedStyle(e).fontSize);
+          if (mids.some((y, i) => i && y - mids[i - 1] > fs * 0.8)) out.push(`wraps: ${name(e)}`);
+        }
+        for (const e of document.querySelectorAll("body *")) {
+          if (!shown(e) || e.closest("pre, .interspan-scroll")) continue;
+          const o = getComputedStyle(e).overflowX;
+          if ((o === "hidden" || o === "clip") && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
+        }
+        if (desktop) {
+          for (const sec of document.querySelectorAll("section, main")) {
+            const by = {};
+            for (const t of sec.querySelectorAll("table")) {
+              if (!shown(t) || t.closest(".example-stage, .index-preview") || t.closest("section, main") !== sec) continue;
+              const cells = [...(t.rows[0]?.cells ?? [])];
+              if (cells.length > 1) (by[cells.length] ??= []).push(cells.map((c) => Math.round(c.getBoundingClientRect().left)).join("/"));
+            }
+            for (const [n, list] of Object.entries(by)) if (new Set(list).size > 1) out.push(`tables of ${n} columns do not line up: ${list.join(" | ")}`);
+          }
+        }
+        // Clear room under text: from the descenders of a line to the capitals of the next text below it in the same column.
+        const texts = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && shown(e) && !e.closest("pre, code, table, svg, .interspan-header, [role=tooltip], [popover]"));
+        for (const e of texts) {
+          let n = e;
+          let next = null;
+          while (n && n !== document.body && !next) {
+            let s = n.nextElementSibling;
+            while (s && !s.textContent.trim()) s = s.nextElementSibling;
+            if (s) next = s;
+            else n = n.parentElement;
+          }
+          if (!next) continue;
+          const below = [next, ...next.querySelectorAll("*")].find((x) => texts.includes(x));
+          if (!below) continue;
+          const a = lines(e).at(-1);
+          const c = lines(below)[0];
+          if (!a || !c || c.top < a.bottom - 1 || c.left > a.right || c.right < a.left) continue;
+          const clear = c.top + 0.24 * parseFloat(getComputedStyle(below).fontSize) - a.bottom;
+          if (clear < Math.max(4, 0.3 * Math.max(parseFloat(getComputedStyle(e).fontSize), parseFloat(getComputedStyle(below).fontSize)))) out.push(`${clear.toFixed(1)} clear under ${name(e)} to ${name(below)}`);
+        }
+        return [...new Set(out)];
+      }, width >= 1100);
+      checks++;
+      if (found.length) fails.push(`${width} ${path}: ${found.join("; ")}`);
+    }
+  }
   await ctx.close();
 }
 await b.close();

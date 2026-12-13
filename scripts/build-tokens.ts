@@ -33,7 +33,7 @@ const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit
 :root {
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
 
-  --interspan-unit: clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)});
+  --interspan-unit: ${px(t.unit.value)};
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`))}
 
 ${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
@@ -57,6 +57,19 @@ ${lines(layout(t.layout.desktop, u))}
 :root,
 .interspan {
 ${lines(fonts("desktop"))}
+}
+/* Fluid, for a marketing page only (Page fluid): on a desktop the unit follows the window, from ${px(t.unit.min)} to ${px(t.unit.max)},
+   so a wide screen reads at a laptop's proportion, as the lab does. Everything made of the unit is worked out again here.
+   An app or docs page never takes it: a wider window shows more, not the same thing bigger. */
+@media (min-width: ${t.breakpoint.desktop}px) {
+  [data-interspan-fluid] {
+    --interspan-unit: clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)});
+${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`), "    ")}
+${lines(Object.entries(t.control).flatMap(control), "    ")}
+${lines(Object.entries(t.size).filter(([, v]) => "fluid" in v && v.fluid).map(size), "    ")}
+${lines(layout(t.layout.desktop, u), "    ")}
+${lines(fonts("desktop"), "    ")}
+  }
 }
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {

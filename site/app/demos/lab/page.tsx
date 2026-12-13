@@ -40,6 +40,7 @@ function Heading(props: { children: string; id?: string }) {
 export default function Lab() {
   return (
     <Page
+      fluid
       brand={BRAND}
       home="/demos/lab/"
       links={[

@@ -15,7 +15,7 @@
   text-box: trim-both cap alphabetic;
   margin-bottom: var(--interspan-space-8);
 }
-.interspan-field > :is(input, textarea) {
+.interspan-field > :is(input, textarea, .interspan-field-date) {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -44,17 +44,17 @@
 }
 /* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it.
    The browser centers its one line, so it needs no padding. */
-.interspan-field > input {
+.interspan-field > :is(input, .interspan-field-date) {
   height: var(--interspan-control-large-height);
   padding-block: 0;
 }
 /* Small: as high as a small button, its words at label size, so it stands in a row of small controls. */
-.interspan-field[data-size="small"] > :is(input, textarea) {
+.interspan-field[data-size="small"] > :is(input, textarea, .interspan-field-date) {
   min-height: var(--interspan-control-small-height);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-.interspan-field[data-size="small"] > input {
+.interspan-field[data-size="small"] > :is(input, .interspan-field-date) {
   height: var(--interspan-control-small-height);
 }
 /* Only many lines grow, with the text. */
@@ -65,25 +65,25 @@
 .interspan-field[data-size="small"] > textarea {
   padding-block: var(--interspan-space-8);
 }
-.interspan-field > :is(input, textarea)::placeholder {
+.interspan-field > :is(input, textarea, .interspan-field-date)::placeholder {
   color: var(--interspan-color-ink-muted);
 }
 /* Under a pointer the fill takes a step. Writing in it: a hairline of ink inside the box. Reached from the keyboard, the
    field takes the system's focus ring around its label and its box, so the ring never crosses the label. A text field matches :focus-visible on a click as well, so Field
    marks keyboard focus itself (data-keyboard-focus). Select shares the ring. */
 @media (hover: hover) {
-  .interspan-field > :is(input, textarea):not(:disabled, :focus):hover {
+  .interspan-field > :is(input, textarea, .interspan-field-date):not(:disabled, :focus):hover {
     background-color: var(--interspan-color-wash-hover);
   }
 }
-.interspan-field > :is(input, textarea):focus {
+.interspan-field > :is(input, textarea, .interspan-field-date):focus {
   outline-color: var(--interspan-color-ink);
 }
 .interspan-field[data-keyboard-focus]:focus-within {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
   outline-offset: var(--interspan-space-4);
 }
-.interspan-field[data-invalid] > :is(input, textarea) {
+.interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date) {
   outline-color: var(--interspan-color-error);
 }
 .interspan-field-error {
@@ -101,19 +101,43 @@
   text-box: trim-both cap alphabetic;
 }
 /* Mono for a URL, a path or data: the code font at the field's own size, so the line keeps its height. */
-.interspan-field[data-mono] > :is(input, textarea) {
+.interspan-field[data-mono] > :is(input, textarea, .interspan-field-date) {
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
 }
 /* A value that cannot change here: soft, in a dashed frame with no fill, and no pointer to write with. */
-.interspan-field > :is(input, textarea):disabled {
+.interspan-field > :is(input, textarea, .interspan-field-date):disabled {
   color: var(--interspan-color-ink-soft);
   background: none;
   outline: var(--interspan-size-line) dashed var(--interspan-color-edge);
   cursor: not-allowed;
 }
+/* A date: the day as people write it, and the arrow Select draws. It opens the system's month, not the browser's. */
+.interspan-field-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  text-align: start;
+  cursor: pointer;
+}
+.interspan-field-date[data-empty] {
+  color: var(--interspan-color-ink-muted);
+}
+.interspan-field-date::after {
+  content: "";
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  margin-inline-end: calc(var(--interspan-space-4) * -1);
+  background: var(--interspan-color-ink-soft);
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+}
+.interspan-field-date[aria-expanded="true"] {
+  outline-color: var(--interspan-color-ink);
+}
 @media (max-width: 639px) {
-  .interspan-field > :is(input, textarea) {
+  .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);
   }
 }

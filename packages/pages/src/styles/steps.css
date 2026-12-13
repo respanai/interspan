@@ -1,4 +1,5 @@
-/* Steps: a heading per step on the text's left edge, its number in the gutter on the same baseline, then what to do. */
+/* Steps: a heading per step, its number on the same baseline in a column inside the box, then what to do.
+   With hang, on a page, the number moves out into the margin and the heading takes the text's left edge. */
 @layer interspan.components {
 .interspan-steps {
   display: flex;
@@ -11,6 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-16);
+  padding-inline-start: var(--interspan-space-24);
 }
 .interspan-steps h3 {
   font: var(--interspan-font-body);
@@ -25,7 +27,7 @@
   position: absolute;
   top: 0;
   text-box: inherit;
-  inset-inline-start: calc(var(--interspan-space-24) * -1);
+  inset-inline-start: 0;
   color: var(--interspan-color-ink-soft);
   font-weight: var(--interspan-font-weight-regular);
   font-variant-numeric: tabular-nums;
@@ -47,13 +49,13 @@
   gap: var(--interspan-space-16);
   min-width: 0;
 }
-/* A phone has no gutter to spare: the step moves in by one, like a list. */
-@media (max-width: 639px) {
-  .interspan-steps li {
-    padding-inline-start: var(--interspan-space-24);
+/* Hung, on a page wider than a phone: the number stands a list's gutter to the left of the heading. */
+@media (min-width: 640px) {
+  .interspan-steps[data-hang] li {
+    padding-inline-start: 0;
   }
-  .interspan-steps-number {
-    inset-inline-start: 0;
+  .interspan-steps[data-hang] .interspan-steps-number {
+    inset-inline-start: calc(var(--interspan-space-24) * -1);
   }
 }
 }

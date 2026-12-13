@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { Calendar } from "./calendar";
 import { flag } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 
@@ -178,14 +179,19 @@ export function Picker(props: Common & (One | Many | Range)) {
           close(true);
         }}
       >
-        <label className="interspan-picker-day">
-          <span>From</span>
-          <input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.currentTarget.value)} />
-        </label>
-        <label className="interspan-picker-day">
-          <span>To</span>
-          <input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.currentTarget.value)} />
-        </label>
+        <Calendar
+          from={from}
+          to={to}
+          onPick={(day) => {
+            if (from === "" || to !== "") {
+              setFrom(day);
+              setTo("");
+            } else if (day < from) {
+              setTo(from);
+              setFrom(day);
+            } else setTo(day);
+          }}
+        />
         <button className="interspan-button" data-size="small" data-variant="secondary" type="submit" disabled={!isRangeReady}>
           <span className="interspan-button-label">Apply</span>
         </button>
@@ -239,7 +245,7 @@ export function Picker(props: Common & (One | Many | Range)) {
                   onKeyDown={onKeyDown}
                 />
               ) : null}
-              <div className="interspan-picker-list" id={listId} role="listbox" aria-label={props.label} aria-multiselectable={props.kind === "many" || undefined}
+              <div className="interspan-picker-list interspan-scroll" data-axis="y" id={listId} role="listbox" aria-label={props.label} aria-multiselectable={props.kind === "many" || undefined}
                 // A press on a row keeps focus where the keys go.
                 onMouseDown={(e) => e.preventDefault()}
               >

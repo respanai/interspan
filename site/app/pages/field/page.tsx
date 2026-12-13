@@ -51,7 +51,7 @@ export default function Page() {
               <Code key="3" copy>
                 type
               </Code>,
-              "text, email, url, search",
+              "text, email, url, search, password, date. date opens a month to pick from and sends yyyy-mm-dd",
               '"text"',
             ],
             [
