@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { floatingHost, usePlacement } from "./float";
 
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
@@ -14,7 +15,6 @@ const WARM = 300;
 function useFloating(delays: { open: number; close: number }, forced: boolean | undefined, side: "top" | "bottom") {
   // The anchor is kept in state, so what is read from it while rendering (its mode, its dialog) is current.
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
-  const floating = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [hovered, setHovered] = useState(false);
   const open = forced ?? hovered;
@@ -35,45 +35,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   };
   const hide = () => later(false, delays.close);
 
-  useLayoutEffect(() => {
-    const a = anchor;
-    const f = floating.current;
-    if (!open || !a || !f) return;
-    // A popover sits in the top layer, so it shows above an open modal dialog as well as the page.
-    if (typeof f.showPopover === "function" && !f.matches(":popover-open")) f.showPopover();
-    const place = () => {
-      // The gap comes from the stylesheet, resolved to pixels: a token is a formula, never a number to parse.
-      const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;
-      const r = (a.firstElementChild ?? a).getBoundingClientRect();
-      const clamp = (v: number, size: number, room: number) => Math.min(Math.max(gap, v), room - size - gap);
-      const height = f.offsetHeight;
-      const above = r.top - gap - height;
-      const below = r.bottom + gap;
-      const fitsAbove = above >= gap;
-      const fitsBelow = below + height + gap <= innerHeight;
-      // Its side when it fits there, else the other side, else the side with more room; then kept inside the window.
-      const roomier = innerHeight - r.bottom > r.top ? below : above;
-      const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
-      const top = Math.max(gap, Math.min(preferred, innerHeight - height - gap));
-      const left =
-        side === "bottom"
-          ? clamp(r.left, f.offsetWidth, innerWidth)
-          : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, innerWidth);
-      f.style.left = `${Math.round(left)}px`;
-      f.style.top = `${Math.round(top)}px`;
-    };
-    place();
-    // Its content can change size after it opens (an image loads, the words change to Copied), so it is placed again.
-    const observer = new ResizeObserver(place);
-    observer.observe(f);
-    addEventListener("scroll", place, true);
-    addEventListener("resize", place);
-    return () => {
-      observer.disconnect();
-      removeEventListener("scroll", place, true);
-      removeEventListener("resize", place);
-    };
-  }, [open, anchor, side]);
+  const floating = usePlacement(open, anchor?.firstElementChild ?? anchor, side);
 
   useEffect(() => {
     if (!open) return;
@@ -91,10 +53,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     onFocus: () => show(true),
     onBlur: hide,
   };
-  // A floating thing leaves the page's flow, so it takes the mode of where it was anchored.
-  const mode = anchor?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
-  // Inside an open modal dialog everything outside it is inert, so the floating thing goes into the dialog.
-  const container = open && typeof document !== "undefined" ? (anchor?.closest<HTMLElement>("dialog[open]") ?? document.body) : null;
+  const { mode, container } = floatingHost(anchor, open);
   return { anchor, anchorProps, floating, show, hide, mode, container, isOpen: open, instant: isInstant ? "" : undefined };
 }
 
@@ -129,8 +88,17 @@ export function Tooltip(props: { content: string; open?: boolean; children: Reac
   );
 }
 
-/** A look at what a link leads to, beside it, before you follow it. The card stays open while the pointer is on it. */
-export function HoverCard(props: { content: ReactNode; children: ReactNode }) {
+/**
+ * A look at what a link leads to, beside it, before you follow it. The card stays open while the pointer is on it.
+ * Give a `title` and a `description`, and the card sets them: the title in ink at body size over a soft line at label size,
+ * at one width. Or give a `preview` of the thing itself, a specimen or a picture.
+ */
+export function HoverCard(
+  props: { children: ReactNode } & (
+    | { title: string; description: string; preview?: never }
+    | { preview: ReactNode; title?: never; description?: never }
+  ),
+) {
   const { anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "bottom");
   return (
     <>
@@ -140,7 +108,12 @@ export function HoverCard(props: { content: ReactNode; children: ReactNode }) {
       {container
         ? createPortal(
             <div ref={floating} popover="manual" className="interspan interspan-hover-card" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
-              {props.content}
+              {props.preview ?? (
+                <div className="interspan-hover-card-text">
+                  <span className="interspan-hover-card-title">{props.title}</span>
+                  <span className="interspan-hover-card-description">{props.description}</span>
+                </div>
+              )}
             </div>,
             container,
           )

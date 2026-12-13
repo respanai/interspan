@@ -28,7 +28,7 @@ type Line = { multiline?: false; type?: "text" | "email" | "url" | "search" | "p
 type Lines = { multiline: true; type?: never; autoComplete?: never; ref?: Ref<HTMLTextAreaElement> };
 
 /**
- * A label, a line to write on and a place for one error.
+ * A label, a box to write in and a place for one error.
  * A `hint` under it says what to write; an error takes its place. `disabled` shows a value that cannot change here.
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
  * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did

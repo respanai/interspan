@@ -6,7 +6,7 @@ export const metadata = { title: "Select" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/select/" name="Select" lead="A label, one choice from a list and a place for one error.">
+    <Doc path="/pages/select/" name="Select" lead="A label, one choice from a list and a place for one error, in a form. A toolbar uses Picker.">
       <Section name="Select">
         <Example name="select/basic" />
       </Section>
@@ -20,7 +20,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="s" copy>size</Code>, "small, large: the heights and text of Button", "Required"],
+            [<Code key="s" copy>size</Code>, "small in a dense form row, large in a form: the heights and text of Button", "large"],
             [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],
             [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
             [<Code key="2" copy>options</Code>, "value, label", "Required"],

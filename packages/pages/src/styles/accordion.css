@@ -26,10 +26,10 @@
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
   background: var(--interspan-color-ink-soft);
-  mask: var(--interspan-mark-plus) center / 100% no-repeat;
+  mask: var(--interspan-glyph-plus) center / 100% no-repeat;
 }
 .interspan-accordion details[open] summary::after {
-  mask-image: var(--interspan-mark-minus);
+  mask-image: var(--interspan-glyph-minus);
 }
 /* An answer opens at its full height at once and its words arrive; nothing on the page slides. */
 .interspan-accordion-body {

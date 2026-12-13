@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.33.0 (2026-12-13)
+
+- Picker: what a toolbar picks with. One look closed for every kind, a small filled block with the label, the choice and one arrow at a small button's height, so a row of them lines up. kind one picks one, kind many picks any number (none means all, with a search line from nine options), kind range picks a preset or two days. Its own list opens under it and works from the keyboard. Select stays for forms.
+- Breaking: fields have no underline. Field, Select and OneTimeCode are boxes in the secondary button's fill, words a step in from the edge, the label 8 above. Writing in one draws a hairline of ink inside the box; an error draws it in red; a value that cannot change is a dashed frame with no fill.
+- The primary's brackets show under a pointer without changing the button's size, so a row of buttons never moves. 0.32.0 drew a cross in place of the closing bracket; it is back, and the build now checks both marks. The drawn marks are renamed `--interspan-glyph-*`, apart from the brand's `--interspan-mark-open` and `--interspan-mark-close`.
+- Breaking: HoverCard takes `title` and `description` and sets them, the title in ink at body size over a soft line at label size, at one width; or `preview` for the thing itself. `content` is gone from HoverCard.
+- A title over its line stands 12 apart in LinkCard and Tiles, so an underline under a pointer never touches the words below.
+- A Header without a Page also takes the browser margin off and paints the window in paper, for a one-screen app.
+- Dropzone is a flex column, so what it holds can center or fill it.
+
 ## 0.32.0 (2026-12-13)
 
 - Marks are drawn, not typed: the tick, the radio dot, the select arrow, the accordion plus and minus, and the dialog close are one set of lines on a 16 grid at a 1.5 stroke with square ends. They sit in the box the same way in every browser and both modes. The new `box` token (16) sizes a checkbox, a radio and every mark.

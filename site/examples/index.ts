@@ -67,6 +67,9 @@ import page_header from "./page/header";
 import page_logo from "./page/logo";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
+import picker_basic from "./picker/basic";
+import picker_range from "./picker/range";
+import picker_search from "./picker/search";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import radiogroup_basic from "./radiogroup/basic";
@@ -159,6 +162,9 @@ export const examples = {
   "page/logo": page_logo,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
+  "picker/basic": picker_basic,
+  "picker/range": picker_range,
+  "picker/search": picker_search,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "radiogroup/basic": radiogroup_basic,

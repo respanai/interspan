@@ -330,7 +330,7 @@ export function Index(props: { names: string[] }) {
             <Specimen />
           </Stage>
         ) : null;
-        return <li key={name}>{preview ? <HoverCard content={preview}>{link}</HoverCard> : link}</li>;
+        return <li key={name}>{preview ? <HoverCard preview={preview}>{link}</HoverCard> : link}</li>;
       })}
     </ul>
   );

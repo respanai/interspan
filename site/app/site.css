@@ -462,8 +462,9 @@ h2[id] {
 .gallery-specimen[data-width="natural"] > * {
   flex-basis: auto;
 }
+/* The name stands a step clear of its line, so its underline under a pointer never touches the words below. */
 .gallery-name {
-  margin-bottom: var(--interspan-space-8);
+  margin-bottom: var(--interspan-space-12);
   font: var(--interspan-font-body);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
