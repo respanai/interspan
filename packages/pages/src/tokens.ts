@@ -112,9 +112,9 @@ export const unit = { value: 8, min: 6.4, max: 10, vw: 0.5556, touch: 8 } as con
 // Steps 0.5 1 1.5 2 3 5 8 13 21 of the unit. A token is named by its size at 1440.
 export const space = [4, 8, 12, 16, 24, 40, 64, 104, 168] as const;
 
-// [size, line height] at 1440. On a desktop the size follows the unit but never goes under its floor (nor over its cap,
-// where it has one); the line height
-// keeps its ratio. Under the desktop width the size is fixed at touch.
+// [size, line height] at 1440; the line height keeps its ratio. An app or docs page on a desktop sets the larger of
+// desktop and touch, fixed, so a desktop never reads smaller than a phone. A fluid page follows the unit, never under
+// its floor (nor over its cap, where it has one). Under the desktop width the size is fixed at touch.
 export const font = {
   display: { weight: 500, desktop: [36, 42], floor: 30, touch: 28, tracking: -0.022, use: "Page title" },
   title: { weight: 500, desktop: [26, 34], floor: 23, touch: 22, tracking: -0.016, use: "Statement" },

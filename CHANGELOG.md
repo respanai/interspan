@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.37.0 (2026-12-13)
+
+- Product and docs pages read larger on a desktop: each text size is the larger of its desktop and phone size, so a desktop never reads smaller than a phone. Body 15, label 13, code 13, small 12. Headings and titles are unchanged. Fluid (marketing) pages are unchanged.
+
 ## 0.36.0 (2026-12-13)
 
 - Blocks: whole screens made only of components, with no CSS of their own. Dashboard, Article, Pricing, Sign in and Changelog, each live in a frame at desktop or phone width, with its file to copy. On the home page and at /blocks/.
