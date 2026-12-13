@@ -1,4 +1,4 @@
-/* Button: two sizes, four variants. The size is the button's own; nothing outside may change it. */
+/* Button: two sizes, three variants. The size is the button's own; nothing outside may change it. */
 @layer interspan.components {
 .interspan-button {
   position: relative;
@@ -41,7 +41,7 @@
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
 }
-.interspan-button:is([data-variant="primary"], [data-variant="bracket"]) {
+.interspan-button[data-variant="primary"] {
   background-color: var(--interspan-color-ink);
   color: var(--interspan-color-on-ink);
 }
@@ -63,20 +63,34 @@
 .interspan-button:is(:disabled, [aria-disabled="true"]) {
   cursor: default;
 }
-.interspan-button:is([data-variant="primary"], [data-variant="bracket"]):is(:disabled, [aria-disabled="true"]) {
+.interspan-button[data-variant="primary"]:is(:disabled, [aria-disabled="true"]) {
   background-color: var(--interspan-color-ink-soft);
 }
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
   color: var(--interspan-color-ink-faint);
 }
-/* The bracket variant: brackets open around the words under a pointer. The button widens and never moves up or down. */
-.interspan-button-bracket {
+/* The brand's mark: a primary opens it around its words under a pointer and closes it on the press, as the lab does.
+   The button widens and never moves up or down. Only the sides clip, so a bracket keeps its feet above and below the
+   capitals. Inter draws "[" from -279 to 1581 of 2048 against capitals from 0 to 1490, so it is raised 94/2048 of
+   an em to center on them. A brand with no mark sets mark-open and mark-close to none. */
+.interspan-button-mark {
   max-width: 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   text-box: trim-both cap alphabetic;
-  transition:
-    max-width var(--interspan-duration-arrive),
-    margin var(--interspan-duration-arrive);
+  transition: max-width var(--interspan-duration-arrive);
+}
+.interspan-button-mark::before {
+  display: inline-block;
+  translate: 0 -0.046em;
+}
+.interspan-button-mark:first-child::before {
+  content: var(--interspan-mark-open);
+  margin-inline-end: var(--interspan-space-4);
+}
+.interspan-button-mark:last-child::before {
+  content: var(--interspan-mark-close);
+  margin-inline-start: var(--interspan-space-4);
 }
 @media (hover: hover) {
   .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover {
@@ -88,30 +102,18 @@
   .interspan-button[data-variant="plain"]:not(:disabled, [aria-disabled="true"]):hover {
     color: var(--interspan-color-ink);
   }
-  .interspan-button[data-variant="bracket"]:hover:not(:active) .interspan-button-bracket {
+  .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover:not(:active) .interspan-button-mark {
     max-width: 1em;
-  }
-  .interspan-button[data-variant="bracket"]:hover:not(:active) .interspan-button-bracket:first-child {
-    margin-inline-end: var(--interspan-space-4);
-  }
-  .interspan-button[data-variant="bracket"]:hover:not(:active) .interspan-button-bracket:last-child {
-    margin-inline-start: var(--interspan-space-4);
   }
 }
-/* Without a pointer that hovers, the brackets stand open from the start, so the variant still reads as itself. */
+/* Without a pointer that hovers, the mark stands open from the start. */
 @media (hover: none) {
-  .interspan-button[data-variant="bracket"] .interspan-button-bracket {
+  .interspan-button[data-variant="primary"] .interspan-button-mark {
     max-width: 1em;
-  }
-  .interspan-button[data-variant="bracket"] .interspan-button-bracket:first-child {
-    margin-inline-end: var(--interspan-space-4);
-  }
-  .interspan-button[data-variant="bracket"] .interspan-button-bracket:last-child {
-    margin-inline-start: var(--interspan-space-4);
   }
 }
 /* A press never changes the size: the fill takes one more step, the moment it is held. */
-.interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"]):active {
+.interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):active {
   background-color: var(--interspan-color-ink-press);
   transition: none;
 }

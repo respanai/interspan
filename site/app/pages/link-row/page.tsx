@@ -6,7 +6,7 @@ export const metadata = { title: "LinkRow" };
 
 export default function Page() {
   return (
-    <Doc path="/pages/link-row/" name="LinkRow" lead="A row of links with the page you are on marked: the categories of an index. Each is a page, so these are links, not tabs.">
+    <Doc path="/pages/link-row/" name="LinkRow" lead="The categories of an index, the current one marked.">
       <Section name="LinkRow">
         <Example name="linkrow/basic" />
       </Section>

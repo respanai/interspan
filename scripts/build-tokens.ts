@@ -37,6 +37,7 @@ ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.val
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`))}
 
 ${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
+${lines(Object.entries(t.mark).map(([k, v]) => `--interspan-mark-${k}: ${v};`))}
 ${lines(Object.entries(t.fontWeight).map(([k, v]) => `--interspan-font-weight-${k}: ${v};`))}
 ${lines(Object.entries(t.font).map(([name, f]) => `--interspan-tracking-${name}: ${f.tracking === 0 ? "0" : `${f.tracking}em`};`))}
 

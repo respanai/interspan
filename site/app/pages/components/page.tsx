@@ -1,15 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Link, Table } from "interspan/pages";
-import { Doc, Section } from "@/components/doc";
+import { Doc } from "@/components/doc";
+import { Gallery } from "@/components/gallery-index";
 import { pageMetadata } from "@/components/meta";
-import { COMPONENTS, hrefOf } from "@/components/nav";
+import { CHART_ITEMS, COMPONENT_GROUPS, hrefOf } from "@/components/nav";
 
-const LEAD = "Each one is a file and a stylesheet you copy into your project.";
+const LEAD = "Every component, live, in groups by what it is for.";
 
 export const metadata = pageMetadata({
   title: "Components · Interspan",
-  description: "React components for pages and docs. All in one package, with props and source on each page.",
+  description: "React components for pages, docs and dashboards. All in one package, with props and source on each page.",
   path: "/pages/components/",
 });
 
@@ -19,21 +19,12 @@ function leadOf(name: string) {
   return (source.match(/const LEAD = "([^"]*)"/) ?? source.match(/<Doc [^>]*lead="([^"]*)"/))?.[1] ?? "";
 }
 
+const GROUPS = [...COMPONENT_GROUPS, { name: "Charts", items: CHART_ITEMS }];
+
 export default function Page() {
   return (
     <Doc path="/pages/components/" name="Components" lead={LEAD}>
-      <Section name="All components">
-        <Table
-          label="All components"
-          columns={[{ name: "Component", nowrap: true }, { name: "What it is", tone: "soft" }]}
-          rows={COMPONENTS.map((name) => [
-            <Link key="name" href={hrefOf(name)} variant="inline">
-              {name}
-            </Link>,
-            leadOf(name),
-          ])}
-        />
-      </Section>
+      <Gallery groups={GROUPS.map((g) => ({ name: g.name, items: g.items.map((i) => ({ name: i.name, lead: leadOf(i.name) })) }))} />
     </Doc>
   );
 }

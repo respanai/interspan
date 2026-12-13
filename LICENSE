@@ -22,3 +22,9 @@ SOFTWARE.
 
 The Respan name and wordmark are trademarks of Respan and are not covered by
 this license.
+
+---
+
+The code is under the MIT License above. The typefaces are not: Respan Mono (a modified Roboto Mono), Inter and
+Roboto Mono are under the SIL Open Font License 1.1, and each license file travels beside its fonts:
+site/public/fonts/respan-mono/OFL.txt, and dist/fonts/OFL-*.txt in the package.

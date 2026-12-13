@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Respan Mono on a wash. Inline, block or key.";
+const LEAD = "Code in a sentence, in a block, or a key to press.";
 
 export const metadata = docMetadata("Code", LEAD, "/pages/code/");
 

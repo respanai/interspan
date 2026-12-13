@@ -12,9 +12,6 @@ export default function ButtonVariants() {
       <Button size="small" variant="plain">
         Plain
       </Button>
-      <Button size="small" variant="bracket">
-        Bracket
-      </Button>
     </>
   );
 }

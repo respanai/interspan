@@ -21,6 +21,7 @@
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
 @media (max-width: 639px) {

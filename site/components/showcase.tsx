@@ -26,6 +26,7 @@ import {
 } from "interspan/pages";
 import { examples, type ExampleName } from "@/examples";
 import { hrefOf } from "./nav";
+import { Stage } from "./stage";
 
 /** The components each example is made of, in the order they matter. Each name opens its page. */
 const MADE_OF: Record<string, string[]> = {
@@ -40,7 +41,7 @@ const MADE_OF: Record<string, string[]> = {
 export function Showcase() {
   const stage = (name: string, content: ReactNode) => (
     <Stack gap={16}>
-      <div className="stage">{content}</div>
+      <Stage kind="showcase">{content}</Stage>
       <Row gap={16} align="center">
         <Text size="label" tone="soft">
           Made with
@@ -325,9 +326,9 @@ export function Index(props: { names: string[] }) {
           all.find((e) => e.startsWith(`${page}/`));
         const Specimen = pick ? examples[pick as ExampleName] : null;
         const preview = Specimen ? (
-          <div className="index-preview">
+          <Stage kind="index">
             <Specimen />
-          </div>
+          </Stage>
         ) : null;
         return <li key={name}>{preview ? <HoverCard content={preview}>{link}</HoverCard> : link}</li>;
       })}

@@ -198,7 +198,7 @@
   }
 }
 /* On a phone the header is the logo, the main action and the menu, on one center line. Everything else is in the menu.
-   The main action is the primary, or the first secondary when there is no primary. A bracket action is for a desk: it is left out. */
+   The main action is the first secondary, or the primary when there is no secondary. A primary beside a secondary is for a desk: it is left out. */
 @media (max-width: 639px) {
   .interspan-header[data-menu] .interspan-header-menu {
     display: block;
@@ -211,13 +211,13 @@
     gap: var(--interspan-space-8);
   }
   .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]),
-  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="primary"]) > [data-variant="secondary"],
+  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="secondary"]) > [data-variant="primary"],
   .interspan-header[data-menu] .interspan-header-actions > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
   .interspan-header[data-menu] .interspan-header-actions > [data-variant="primary"] ~ [data-variant="primary"] {
     display: none;
   }
   /* With nothing else to hold, there is no menu. */
-  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode)):has(.interspan-header-actions > :only-child:is([data-variant="primary"], [data-variant="secondary"])) .interspan-header-menu {
+  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]), .interspan-header-actions > :nth-child(2 of [data-variant="secondary"]))) .interspan-header-menu {
     display: none;
   }
 }
@@ -289,10 +289,9 @@
   .interspan-menu-actions > .interspan-button[data-variant="plain"] {
     padding-inline: 0;
   }
-  /* The main action stays in the header, so the menu leaves it out, with the bracket one. */
+  /* The main action stays in the header, so the menu leaves it out, with a primary that is for a desk. */
   .interspan-menu-actions > [data-variant="primary"],
-  .interspan-menu-actions:not(:has(> [data-variant="primary"])) > :nth-child(1 of [data-variant="secondary"]),
-  .interspan-menu-actions > [data-variant="bracket"] {
+  .interspan-menu-actions > :nth-child(1 of [data-variant="secondary"]) {
     display: none;
   }
 }

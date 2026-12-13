@@ -14,7 +14,7 @@ export default function TooltipHoverCard() {
           </Stack>
         }
       >
-        <Link href="#guide" variant="inline">
+        <Link href="/docs/guide/" variant="inline">
           guide
         </Link>
       </HoverCard>{" "}

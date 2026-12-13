@@ -5,7 +5,7 @@ export default function ProseBasic() {
     <Prose>
       <h2>A heading</h2>
       <p>
-        A paragraph with a <a href="#">link</a> and some <code>code</code>.
+        A paragraph with a <a href="/docs/">link</a> and some <code>code</code>.
       </p>
       <ul>
         <li>A point</li>
