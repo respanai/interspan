@@ -1,5 +1,8 @@
-import { Heading, ProviderLogo, Row, Stack, Table, Text } from "interspan/pages";
+import { Heading, Stack, Table } from "interspan/pages";
 import { Sparkline } from "interspan/charts";
+import { ModelName } from "./model-name";
+
+const MINUTES = Array.from({ length: 10 }, (_, i) => `14:${String(i * 6).padStart(2, "0")}`);
 
 /** Time to first token by provider, the last hour. */
 const PROVIDERS = [
@@ -16,14 +19,9 @@ export default function Providers() {
       <Table
         columns={[{ name: "Provider", nowrap: true }, { name: "p50", align: "end" }, { name: "Last hour" }]}
         rows={PROVIDERS.map((p) => [
-          <Row key={p.name} gap={8} align="baseline">
-            <ProviderLogo name={p.logo} decorative />
-            <Text as="span" size="body">
-              {p.name}
-            </Text>
-          </Row>,
+          <ModelName key={p.name} logo={p.logo} name={p.name} />,
           p.p50,
-          <Sparkline key={`${p.name}-trend`} values={p.trend} />,
+          <Sparkline key={`${p.name}-trend`} values={p.trend} points={MINUTES} format="duration" label={`${p.name} time to first token`} />,
         ])}
       />
     </Stack>

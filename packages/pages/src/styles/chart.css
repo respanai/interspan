@@ -326,13 +326,21 @@
   text-box: trim-both cap alphabetic;
 }
 
-/* Sparkline: the width it is given, the sparkline height, one line. */
+/* Sparkline: the width it is given, the sparkline height, one line. A dot on the latest value; under the pointer the dot follows
+   the line and an ink tip reads the value there. */
 .interspan-sparkline {
+  position: relative;
   display: block;
   inline-size: 100%;
   block-size: var(--interspan-size-spark);
-  overflow: visible;
   color: var(--interspan-color-text-secondary);
+  touch-action: pan-y;
+}
+.interspan-sparkline > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
 }
 .interspan-sparkline path {
   fill: none;
@@ -344,6 +352,35 @@
 }
 .interspan-sparkline[data-tone] {
   color: var(--interspan-chart-color);
+}
+.interspan-sparkline-dot {
+  position: absolute;
+  inline-size: var(--interspan-size-dot);
+  block-size: var(--interspan-size-dot);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 var(--interspan-size-outline) var(--interspan-color-bg);
+  pointer-events: none;
+}
+.interspan-sparkline-column {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 0;
+  pointer-events: none;
+}
+/* The value in mono after its name, both in the tip's ink. */
+.interspan-sparkline-tip {
+  display: flex;
+  column-gap: var(--interspan-space-8);
+}
+.interspan-sparkline-tip > span {
+  opacity: 0.7;
+}
+.interspan-sparkline-tip > b {
+  font-family: var(--interspan-font-family-mono);
+  font-weight: var(--interspan-font-weight-regular);
+  letter-spacing: var(--interspan-tracking-code);
 }
 
 /* Stat: the label, the number in mono at title size, the change, then the trend. */
