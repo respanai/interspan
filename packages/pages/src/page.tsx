@@ -7,7 +7,22 @@ import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
 
-export type NavGroup = { name: string; items: { name: string; href: string }[] };
+/** A page in the contents, or a folder of them that opens and closes. */
+export type NavItem = { name: string; href: string; items?: never } | { name: string; items: NavItem[]; href?: never };
+/** A named group of the contents. */
+export type NavGroup = { name: string; items: NavItem[] };
+/** A named group of plain links, such as a footer column. */
+export type LinkGroup = { name: string; items: { name: string; href: string }[] };
+
+const pagesOf = (items: NavItem[]): string[] => items.flatMap((i) => (i.items ? pagesOf(i.items) : [i.href]));
+
+/** Which page in the contents is this one: its own address, else the deepest page whose address it sits under
+ * (/docs/gateway/ for /docs/gateway/limits/), so a page left out of the contents still marks where it belongs. */
+function hereIn(groups: NavGroup[], current: string) {
+  const pages = groups.flatMap((g) => pagesOf(g.items));
+  if (pages.includes(current)) return current;
+  return pages.filter((h) => h !== "/" && current.startsWith(h)).sort((a, b) => b.length - a.length)[0];
+}
 
 /** One of the site's main places, on the right of the header. */
 export type HeaderLink = { name: string; href: string; current?: boolean };
@@ -62,6 +77,42 @@ function NavList(props: { items: HeaderLink[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The contents as a tree: pages, and folders that open and close. A folder holding this page starts open. */
+function NavTree(props: { items: NavItem[]; here: string | undefined }) {
+  return (
+    <ul>
+      {props.items.map((i) =>
+        i.items ? (
+          <NavFolder key={i.name} item={i} here={props.here} />
+        ) : (
+          <li key={i.href}>
+            <Anchor href={i.href} aria-current={i.href === props.here ? "page" : undefined}>
+              {i.name}
+            </Anchor>
+          </li>
+        ),
+      )}
+    </ul>
+  );
+}
+
+function NavFolder(props: { item: { name: string; items: NavItem[] }; here: string | undefined }) {
+  const holdsHere = props.here !== undefined && pagesOf(props.item.items).includes(props.here);
+  const [isOpen, setIsOpen] = useState(holdsHere);
+  const id = useId();
+  return (
+    <li className="interspan-nav-folder" data-open={flag(isOpen)}>
+      <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(!isOpen)}>
+        {props.item.name}
+        <span className="interspan-nav-folder-arrow" aria-hidden="true" />
+      </button>
+      <div id={id} hidden={!isOpen}>
+        <NavTree items={props.item.items} here={props.here} />
+      </div>
+    </li>
   );
 }
 
@@ -210,7 +261,7 @@ export function Header(props: {
                     {g.name}
                   </Text>
                 </div>
-                <NavList items={g.items.map((i) => ({ ...i, current: i.href === props.nav?.current }))} />
+                <NavTree items={g.items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
               </div>
             ))}
           </nav>
@@ -226,8 +277,10 @@ export function Header(props: {
   );
 }
 
-/** Contents of a site, in groups. The page you are on is in ink. */
+/** Contents of a site, in groups, with folders that open and close. The page you are on is in ink, and the folders holding
+ * it start open. A page not in the contents marks the page it sits under. */
 export function Nav(props: { groups: NavGroup[]; current: string }) {
+  const here = hereIn(props.groups, props.current);
   return (
     <nav className="interspan-nav" aria-label="Contents">
       {props.groups.map((g) => (
@@ -237,7 +290,7 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
               {g.name}
             </Text>
           </div>
-          <NavList items={g.items.map((i) => ({ ...i, current: i.href === props.current }))} />
+          <NavTree items={g.items} here={here} />
         </div>
       ))}
     </nav>
@@ -252,7 +305,7 @@ export type FooterProps = {
   /** The logo above the note, at the header's logo height. */
   logo?: ReactNode;
   /** Up to four groups of links, each in its own column. */
-  groups?: NavGroup[];
+  groups?: LinkGroup[];
   /** The copyright line. For an action beside it, such as cookie settings, give a link with onClick. */
   legal?: ReactNode;
   social?: SocialLink[];
@@ -383,6 +436,10 @@ export function Page(props: {
   actions?: ReactNode;
   /** The footer and where it stands: held at the window's foot (docs, product) or after the page (marketing). */
   footer?: PageFooter;
+  /** A column beside the text that stays in view while the text scrolls, on a desktop. narrow: the page's own contents.
+   * wide: half the page, for what a reader keeps beside the text, such as an endpoint's request and response. Under the
+   * desktop width a wide rail follows the text and a narrow one steps out. */
+  rail?: { width: "narrow" | "wide"; content: ReactNode };
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
@@ -404,7 +461,7 @@ export function Page(props: {
     return () => observer.disconnect();
   }, [isFootFixed]);
   return (
-    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-footer={props.footer?.position} data-interspan-fluid={flag(props.fluid)}>
+    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-interspan-fluid={flag(props.fluid)}>
       <Header
         brand={props.brand}
         home={props.home}
@@ -425,6 +482,11 @@ export function Page(props: {
         <main id="main" className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
           {props.children}
         </main>
+        {props.rail ? (
+          <aside className="interspan-page-rail interspan-scroll" data-axis="y" data-width={props.rail.width}>
+            {props.rail.content}
+          </aside>
+        ) : null}
       </div>
       {props.footer ? (
         <div className="interspan-page-foot">

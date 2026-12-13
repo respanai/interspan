@@ -77,6 +77,10 @@
   column-gap: var(--interspan-layout-gutter);
   row-gap: var(--interspan-space-40);
 }
+/* A grid of cards is one field of boxes: its rows stand as far apart as its columns, not a section's distance. */
+.interspan-grid:has(> .interspan-cell > .interspan-link-card:only-child) {
+  row-gap: var(--interspan-layout-gutter);
+}
 .interspan-grid[data-columns="3"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

@@ -1,28 +1,27 @@
 import type { ReactNode } from "react";
+import { Anchor } from "./link";
 
 /**
- * A link to one thing elsewhere, as a hairline box: its small logo, its name and one line about it. The whole box is the link.
- * A link that leaves the site says so with an arrow.
+ * A link to one thing elsewhere, as a hairline box: an optional small logo, its name and an optional line about it. The
+ * whole box is the link, through the app's router when there is one. A link that leaves the site says so with an arrow.
+ * Cards side by side in a grid share one height and their names share a line.
  */
-export function LinkCard(props: { href: string; logo: ReactNode; name: string; description: string }) {
+export function LinkCard(props: { href: string; name: string; logo?: ReactNode; description?: string }) {
   const external = /^https?:\/\//.test(props.href);
   return (
-    <a
-      className="interspan-link-card"
-      href={props.href}
-      rel={external ? "noreferrer" : undefined}
-      target={external ? "_blank" : undefined}
-    >
-      <span className="interspan-link-card-logo" aria-hidden="true">
-        {props.logo}
-      </span>
+    <Anchor className="interspan-link-card" href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
+      {props.logo ? (
+        <span className="interspan-link-card-logo" aria-hidden="true">
+          {props.logo}
+        </span>
+      ) : null}
       <span className="interspan-link-card-text">
         <span className="interspan-link-card-name">
           {props.name}
           {external ? " ↗" : null}
         </span>
-        <span className="interspan-link-card-description">{props.description}</span>
+        {props.description ? <span className="interspan-link-card-description">{props.description}</span> : null}
       </span>
-    </a>
+    </Anchor>
   );
 }

@@ -5,6 +5,7 @@ import Article from "./article";
 import Changelog from "./changelog";
 import Dashboard from "./dashboard";
 import Pricing from "./pricing";
+import Reference from "./reference";
 import Review from "./review";
 import Settings from "./settings";
 import SignIn from "./sign-in";
@@ -37,5 +38,6 @@ export const BLOCKS: Block[] = [
   { slug: "verify", name: "Verify", description: "A six-digit code from an email, checked once the last digit is in.", category: "account", featured: false, madeOf: ["OneTimeCode", "Button"], Screen: Verify },
   { slug: "pricing", name: "Pricing", description: "Three plans and the questions people ask.", category: "marketing", featured: false, madeOf: ["Button", "List", "Accordion"], Screen: Pricing },
   { slug: "article", name: "Article", description: "A long read with its contents beside it.", category: "content", featured: false, madeOf: ["Contents", "Prose", "Sidenote", "Quote", "List", "Table", "Callout", "Code"], Screen: Article },
+  { slug: "reference", name: "API reference", description: "Folders of endpoints, the text, and the request and response held beside it.", category: "content", featured: true, madeOf: ["Page", "Method", "Table", "CodeBlock", "Callout"], Screen: Reference },
   { slug: "changelog", name: "Changelog", description: "Releases, newest first, with a warning above them.", category: "content", featured: false, madeOf: ["Rows", "Callout"], Screen: Changelog },
 ];
