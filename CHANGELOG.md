@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.42.0 (2026-12-13)
+
+Menus, split buttons and badges
+
+- Menu: a button that opens a list of actions, links or things done here. SplitButton: one action joined to a square button that opens its relatives ("Copy page", then View as Markdown, Open in Claude). Two focus stops; arrows, Home, End, Escape and Tab work as in any menu, and focus moves into the rows.
+- Every menu (Picker, Menu, SplitButton, Command): rows run flush inside the border. The row under the pointer fills the menu's width, with no strip above the first row or below the last. Words still start where the button's do. A split button's menu ends on its arrow's edge.
+- Badge: a short tag in neutral, success, warning or error. Method: an HTTP method in mono, colored by what it does to data (DELETE red, PUT and PATCH orange, the rest plain).
+- Callout `tip`. Prose sets h4 to h6. InMode shows its contents only in light or only in dark, with no flash of the wrong one.
+- Prose styles reach plain elements only: Steps, tables and cards placed inside keep their own look.
+
 ## 0.41.0 (2026-12-13)
 
 Footers by page type, Blocks by category

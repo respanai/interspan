@@ -1,4 +1,6 @@
-/* Prose: plain HTML set for long reading, 15/24 on a 600 measure, on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
+/* Prose: plain HTML set for long reading. Its rules reach plain elements only: a component placed inside (Steps, a Table,
+   a LinkCard) and everything in it keep their own look, with no second number or stray underline.
+   Set for long reading, 15/24 on a 600 measure, on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
 @layer interspan.components {
 .interspan-prose {
   display: flow-root;
@@ -13,25 +15,34 @@
 .interspan-prose > :first-child {
   margin-top: 0;
 }
-.interspan-prose :is(h2, h3, p, li, blockquote, figcaption) {
+.interspan-prose :is(h2, h3, p, li, blockquote, figcaption):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }
-.interspan-prose h2 {
+.interspan-prose h2:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   margin-top: var(--interspan-space-40);
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
-.interspan-prose h3 {
+.interspan-prose h3:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   margin-top: var(--interspan-space-40);
   font: var(--interspan-font-reading);
   font-weight: var(--interspan-font-weight-strong);
 }
-.interspan-prose :is(h2, h3) {
+/* Fourth level and below: the reading size, strong, closer to what it heads. Documents written for other tools go that deep. */
+.interspan-prose :is(h4, h5, h6):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
+  margin-top: var(--interspan-space-24);
+  font: var(--interspan-font-reading);
+  font-weight: var(--interspan-font-weight-strong);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+  break-after: avoid;
+}
+.interspan-prose :is(h2, h3):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   break-after: avoid;
   scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
 }
-.interspan-prose strong {
+.interspan-prose strong:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   font-weight: var(--interspan-font-weight-strong);
 }
 /* A link written in the text. A component placed in Prose (a Button, a LinkCard) keeps its own look. */
@@ -46,18 +57,18 @@
     text-decoration-color: currentColor;
   }
 }
-.interspan-prose :is(ul, ol) {
+.interspan-prose :is(ul, ol):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-16);
   list-style: none;
   counter-reset: interspan-prose;
 }
-.interspan-prose li {
+.interspan-prose li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   position: relative;
   padding-inline-start: var(--interspan-space-24);
 }
-.interspan-prose ul > li::before {
+.interspan-prose ul > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -66,10 +77,10 @@
   height: var(--interspan-space-4);
   background: var(--interspan-color-ink-faint);
 }
-.interspan-prose ol > li {
+.interspan-prose ol > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   counter-increment: interspan-prose;
 }
-.interspan-prose ol > li::before {
+.interspan-prose ol > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::before {
   content: counter(interspan-prose);
   position: absolute;
   top: 0;
@@ -78,18 +89,18 @@
   color: var(--interspan-color-ink-soft);
   font-variant-numeric: tabular-nums;
 }
-.interspan-prose blockquote {
+.interspan-prose blockquote:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   font: var(--interspan-font-lead);
   letter-spacing: var(--interspan-tracking-lead);
 }
-.interspan-prose :not(pre) > code {
+.interspan-prose :not(pre) > code:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding: 0 var(--interspan-space-4);
   background: var(--interspan-color-wash);
   font: var(--interspan-font-code);
   line-height: 1;
   letter-spacing: var(--interspan-tracking-code);
 }
-.interspan-prose pre {
+.interspan-prose pre:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   overflow-x: auto;
   padding: var(--interspan-space-16);
   background: var(--interspan-color-wash);
@@ -97,33 +108,33 @@
   letter-spacing: var(--interspan-tracking-code);
   tab-size: 2;
 }
-.interspan-prose :is(img, video) {
+.interspan-prose :is(img, video):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   display: block;
   max-width: 100%;
   height: auto;
 }
-.interspan-prose figure {
+.interspan-prose figure:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-16);
 }
-.interspan-prose figcaption {
+.interspan-prose figcaption:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
 }
-.interspan-prose hr {
+.interspan-prose hr:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   border: 0;
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
-.interspan-prose table {
+.interspan-prose table:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   width: 100%;
   border-collapse: collapse;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   font-variant-numeric: tabular-nums;
 }
-.interspan-prose :is(th, td) {
+.interspan-prose :is(th, td):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding-block: var(--interspan-space-16);
   padding-inline: var(--interspan-space-24) 0;
   text-align: start;
@@ -131,16 +142,16 @@
   font-weight: var(--interspan-font-weight-regular);
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
 }
-.interspan-prose :is(th, td):first-child {
+.interspan-prose :is(th, td):first-child:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding-inline-start: 0;
 }
-.interspan-prose th {
+.interspan-prose th:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding-top: 0;
   color: var(--interspan-color-ink-soft);
 }
 /* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */
 @supports not (text-box: trim-both cap alphabetic) {
-  .interspan-prose ul > li::before {
+  .interspan-prose ul > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::before {
     top: calc(0.5lh - var(--interspan-space-4) / 2);
   }
 }

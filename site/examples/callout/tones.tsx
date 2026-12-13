@@ -6,6 +6,9 @@ export default function CalloutTones() {
       <Callout tone="note">
         <Text size="body">Something worth knowing.</Text>
       </Callout>
+      <Callout tone="tip">
+        <Text size="body">A quicker way to do it.</Text>
+      </Callout>
       <Callout tone="warning">
         <Text size="body">Something that may go wrong.</Text>
       </Callout>

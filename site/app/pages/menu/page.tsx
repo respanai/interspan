@@ -1,0 +1,41 @@
+import { Code, Table } from "interspan/pages";
+import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
+import { Source } from "@/components/source";
+
+const LEAD = "A button that opens a list of actions.";
+
+export const metadata = docMetadata("Menu", LEAD, "/pages/menu/");
+
+export default function Page() {
+  return (
+    <Doc path="/pages/menu/" name="Menu" lead={LEAD}>
+      <Section name="Menu">
+        <Example name="menu/basic" />
+      </Section>
+      <Section name="Props">
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [<Code key="0" copy>label</Code>, "Names the group of actions, on the button.", "Required"],
+            [<Code key="1" copy>items</Code>, "name, and href for a place or onSelect for an action.", "Required"],
+            [<Code key="2" copy>size</Code>, "small, large", "small"],
+          ]}
+        />
+      </Section>
+      <Section name="Keyboard">
+        <Table
+          columns={[{ name: "Key", nowrap: true }, { name: "Does" }]}
+          rows={[
+            ["Enter, Space, Down", "Open, on the first action."],
+            ["Up", "Open, on the last action."],
+            ["Arrow keys, Home, End", "Move between actions."],
+            ["Escape", "Close, back on the button."],
+            ["Tab", "Close and move on."],
+          ]}
+        />
+      </Section>
+      <Source name="menu" />
+    </Doc>
+  );
+}

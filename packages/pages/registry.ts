@@ -38,6 +38,8 @@ export const registry = {
   select: { files: ["select.tsx", "styles/select.css"], needs: ["field"] },
   picker: { files: ["picker.tsx", "float.ts", "styles/picker.css"], needs: ["button", "calendar"] },
   checkbox: { files: ["checkbox.tsx", "styles/choice.css"], needs: ["field"] },
+  badge: { files: ["badge.tsx", "styles/badge.css"] },
+  menu: { files: ["menu.tsx", "styles/menu.css"], needs: ["picker", "button", "link"] },
   segmented: { files: ["segmented.tsx", "styles/segmented.css"], needs: ["kbd"] },
   slider: { files: ["slider.tsx", "styles/slider.css"] },
   "radio-group": { files: ["radio-group.tsx", "styles/choice.css"], needs: ["field"] },

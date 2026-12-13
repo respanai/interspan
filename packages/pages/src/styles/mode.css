@@ -36,6 +36,14 @@
     color: var(--interspan-color-ink);
   }
 }
+/* InMode: shown only while the page, set on <html> before the first paint, is in its mode. */
+.interspan-in-mode {
+  display: contents;
+}
+:root[data-mode="dark"] .interspan-in-mode[data-show="light"],
+:root:not([data-mode="dark"]) .interspan-in-mode[data-show="dark"] {
+  display: none;
+}
 /* MonoSwitch: two names in the type around it. The one in use is ink, the other faint until pointed at. */
 .interspan-mono-switch {
   display: inline-flex;

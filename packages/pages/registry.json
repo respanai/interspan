@@ -1,5 +1,5 @@
 {
-  "version": "0.41.0",
+  "version": "0.42.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -192,6 +192,23 @@
       ],
       "needs": [
         "field"
+      ]
+    },
+    "badge": {
+      "files": [
+        "badge.tsx",
+        "styles/badge.css"
+      ]
+    },
+    "menu": {
+      "files": [
+        "menu.tsx",
+        "styles/menu.css"
+      ],
+      "needs": [
+        "picker",
+        "button",
+        "link"
       ]
     },
     "segmented": {
