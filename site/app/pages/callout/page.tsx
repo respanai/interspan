@@ -24,7 +24,7 @@ export default function Page() {
               <Code key="1" copy>
                 tone
               </Code>,
-              "note, warning, error, success",
+              "note, tip, warning, error, success",
               "Required",
             ],
             [

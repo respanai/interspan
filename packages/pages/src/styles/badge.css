@@ -1,0 +1,32 @@
+/* Badge: a tag on a quiet fill, in the size of a label, sitting on the line of the text around it. A tone colors the words
+   and tints the fill with the same color, so the meaning reads in both modes. */
+@layer interspan.components {
+.interspan-badge {
+  display: inline-block;
+  padding: 0 var(--interspan-space-4);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-wash);
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.interspan-badge[data-mono] {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+}
+.interspan-badge[data-tone="success"] {
+  color: var(--interspan-color-success);
+  background: color-mix(in oklch, var(--interspan-color-success) 12%, transparent);
+}
+.interspan-badge[data-tone="warning"] {
+  color: var(--interspan-color-warning);
+  background: color-mix(in oklch, var(--interspan-color-warning) 14%, transparent);
+}
+.interspan-badge[data-tone="error"] {
+  color: var(--interspan-color-error);
+  background: color-mix(in oklch, var(--interspan-color-error) 12%, transparent);
+}
+}

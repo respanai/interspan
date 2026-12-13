@@ -28,8 +28,9 @@
 }
 
 /* The menu: fixed to the window, placed by script 4 under the picker from its start edge and at least as wide. It is the
-   one surface everything that drops down opens (Picker, the date panel): raised above the page, a real border the rows sit
-   inside, and one inset of 4 on every side, so no highlight can reach the edge. */
+   one surface everything that drops down opens (Picker, Menu, SplitButton, the date panel): raised above the page, with a
+   real border. Rows run edge to edge inside the border, so the row under the pointer fills the menu's width and no band of
+   empty surface sits above the first row or below the last. */
 .interspan-picker-panel {
   position: fixed;
   inset: 0 auto auto 0;
@@ -55,13 +56,13 @@
   display: flex;
   flex-direction: column;
 }
-/* Rows are a small control high. The list's 4 and the row's own padding add up to the picker's, so a row's words start where
-   the picker's do. Ten and a half show before the list scrolls, so a cut row says there is more. */
+/* Rows are a small control high and touch the border. A row's padding is the picker's less the border, so its words start
+   where the picker's do. Ten and a half show before the list scrolls, so a cut row says there is more. */
 .interspan-picker-list {
   flex: 1 1 auto;
   min-height: 0;
   max-height: calc(var(--interspan-control-small-height) * 10.5);
-  padding: var(--interspan-space-4);
+  padding: 0;
 }
 .interspan-picker-option {
   display: flex;
@@ -69,8 +70,8 @@
   justify-content: space-between;
   gap: var(--interspan-space-24);
   height: var(--interspan-control-small-height);
-  /* Less the list's 4 and the menu's border, so the words start where the picker's do. */
-  padding-inline: calc(var(--interspan-control-small-padding) - var(--interspan-space-4) - var(--interspan-size-line));
+  /* Less the menu's border, so the words start where the picker's do. */
+  padding-inline: calc(var(--interspan-control-small-padding) - var(--interspan-size-line));
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   white-space: nowrap;
@@ -98,7 +99,7 @@
 }
 .interspan-picker-none {
   margin: 0;
-  padding: var(--interspan-space-8) calc(var(--interspan-control-small-padding) - var(--interspan-space-4) - var(--interspan-size-line));
+  padding: var(--interspan-space-8) calc(var(--interspan-control-small-padding) - var(--interspan-size-line));
   color: var(--interspan-color-ink-soft);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);

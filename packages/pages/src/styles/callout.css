@@ -14,7 +14,7 @@
   text-box: trim-both cap alphabetic;
   color: var(--interspan-color-ink-soft);
 }
-.interspan-callout:not([data-tone="note"]) .interspan-callout-kind {
+.interspan-callout:not([data-tone="note"], [data-tone="tip"]) .interspan-callout-kind {
   color: var(--interspan-color-ink);
 }
 .interspan-callout[data-tone="warning"] {

@@ -4,7 +4,8 @@ import { useLayoutEffect, useRef } from "react";
 /**
  * Places a fixed popover beside what it belongs to while it is open, and again on scroll, resize and when it changes size.
  * top: above, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
- * so the line it came from stays readable. `matchWidth` makes it at least as wide as what it belongs to.
+ * so the line it came from stays readable. `matchWidth` makes it at least as wide as what it belongs to. `alignEnd` lines a
+ * bottom popover up with the end edge instead, for a menu opened by an arrow at the end of a control.
  * Returns the ref to put on the floating element.
  */
 export function usePlacement(
@@ -12,6 +13,7 @@ export function usePlacement(
   target: Element | null | undefined,
   side: "top" | "bottom",
   matchWidth = false,
+  alignEnd = false,
 ) {
   const floating = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -35,7 +37,9 @@ export function usePlacement(
       const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
       const top = Math.max(gap, Math.min(preferred, innerHeight - height - gap));
       const left =
-        side === "bottom" ? clamp(r.left, f.offsetWidth, innerWidth) : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, innerWidth);
+        side === "bottom"
+          ? clamp(alignEnd ? r.right - f.offsetWidth : r.left, f.offsetWidth, innerWidth)
+          : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, innerWidth);
       f.style.left = `${Math.round(left)}px`;
       f.style.top = `${Math.round(top)}px`;
     };
@@ -50,7 +54,7 @@ export function usePlacement(
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
     };
-  }, [isOpen, target, side, matchWidth]);
+  }, [isOpen, target, side, matchWidth, alignEnd]);
   return floating;
 }
 
