@@ -4,7 +4,7 @@ import { Doc, Example, Pair, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "An action. Primary, bracket, secondary or plain.";
+const LEAD = "An action. Primary, bracket, secondary, plain or danger.";
 
 export const metadata = docMetadata("Button", LEAD, "/pages/button/");
 
@@ -29,11 +29,22 @@ export default function Page() {
             ["bracket", "A primary whose brackets open under a pointer, widening it. One per page, for the action the page is for."],
             ["secondary", "The quiet action beside it."],
             ["plain", "Words with no fill, in a row of actions such as a header."],
+            ["danger", "An action that deletes or cannot be undone. Filled in the error color."],
           ]}
         />
         <Text size="body">
           The brackets are the brand’s mark, from <Code copy>--interspan-mark-open</Code> and <Code copy>--interspan-mark-close</Code>. Set both to <Code>none</Code> for a bracket button with no mark.
         </Text>
+      </Section>
+      <Section name="Icons">
+        <Example name="button/icons" />
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Use" }]}
+          rows={[
+            ["icon", "A mark before the words. 16 in a small button, 20 in a large one, in the label's color."],
+            ["icon and label", "A mark alone, square. The label is read out and shown in a tooltip under a pointer."],
+          ]}
+        />
       </Section>
       <Section name="States">
         <Example name="button/states" />

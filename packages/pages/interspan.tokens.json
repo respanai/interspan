@@ -254,6 +254,30 @@
       },
       "$description": "Failed"
     },
+    "error-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.57,
+          0.17,
+          28
+        ],
+        "hex": "#c8443a"
+      },
+      "$description": "Danger button under a pointer"
+    },
+    "error-press": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.55,
+          0.17,
+          28
+        ],
+        "hex": "#c13d34"
+      },
+      "$description": "Danger button held down"
+    },
     "warning": {
       "$value": {
         "colorSpace": "oklch",
@@ -511,6 +535,28 @@
           28
         ],
         "hex": "#f47c6e"
+      }
+    },
+    "error-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.68,
+          0.15,
+          28
+        ],
+        "hex": "#e66f62"
+      }
+    },
+    "error-press": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7,
+          0.15,
+          28
+        ],
+        "hex": "#ed7668"
       }
     },
     "warning": {
@@ -1023,6 +1069,20 @@
         "unit": "px"
       },
       "$description": "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels"
+    },
+    "icon": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "A mark in a small button, a menu row or beside a label"
+    },
+    "icon-large": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "A mark in a large button"
     },
     "input-phone": {
       "$value": {
