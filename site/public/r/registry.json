@@ -114,6 +114,11 @@
           "path": "packages/pages/src/focus-stop.ts",
           "type": "registry:file",
           "target": "components/interspan/focus-stop.ts"
+        },
+        {
+          "path": "packages/pages/src/scroll-state.ts",
+          "type": "registry:file",
+          "target": "components/interspan/scroll-state.ts"
         }
       ]
     },

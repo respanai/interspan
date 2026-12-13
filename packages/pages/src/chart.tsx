@@ -369,7 +369,9 @@ export function ChartTip(props: {
 /** The numbers behind a chart, as a table a screen reader can walk. */
 export function ChartTable<R extends Row>(props: { label: string; rows: readonly R[]; xLabel: (row: R, i: number) => string; series: Series[]; format: ChartFormat }) {
   return (
-    <table className="interspan-visually-hidden">
+    // A table keeps its content's width whatever width it is given, so the hiding box is a div around it.
+    <div className="interspan-visually-hidden">
+      <table>
       <caption>{props.label}</caption>
       <thead>
         <tr>
@@ -391,7 +393,8 @@ export function ChartTable<R extends Row>(props: { label: string; rows: readonly
           </tr>
         ))}
       </tbody>
-    </table>
+      </table>
+    </div>
   );
 }
 

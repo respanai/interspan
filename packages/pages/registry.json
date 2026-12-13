@@ -1,5 +1,5 @@
 {
-  "version": "0.45.0",
+  "version": "0.45.1",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -35,7 +35,8 @@
     "scroll-area": {
       "files": [
         "scroll-area.tsx",
-        "focus-stop.ts"
+        "focus-stop.ts",
+        "scroll-state.ts"
       ]
     },
     "layout": {
