@@ -18,6 +18,9 @@ export type LogoSize = "regular" | "large";
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = { logo: ReactNode; href: string; label: string; logoSize?: LogoSize };
 
+/** Who makes the site, named in words after its own name in the header: "Interspan by Respan". */
+export type Maker = { name: string; href: string };
+
 /** A link to the site's place elsewhere, such as its GitHub. With an icon it shows the icon alone and reads out the name. A count follows it, muted: GitHub stars, "1.2K". */
 export type SocialLink = { name: string; href: string; icon?: ReactNode; count?: string };
 /** The old name of SocialLink. */
@@ -72,8 +75,8 @@ export function Header(props: {
   brand: Brand;
   home: string;
   name?: string;
-  /** Who makes the site: "by" and their logo, soft, after the site's own logo. Once on a page: not also in the footer. */
-  maker?: Brand;
+  /** Who makes the site, in words after its name, soft: "by Respan". Once on a page: not also in the footer. */
+  maker?: Maker;
   /** The site's main places. */
   links?: HeaderLink[];
   /** Icon links after the site's places, such as GitHub. In the menu by name on a phone. */
@@ -143,12 +146,11 @@ export function Header(props: {
             </Anchor>
           ) : null}
           {props.maker ? (
-            <span className="interspan-header-maker">
-              <span>by</span>
-              <Anchor href={props.maker.href} aria-label={props.maker.label}>
-                {props.maker.logo}
-              </Anchor>
-            </span>
+            <Anchor href={props.maker.href} className="interspan-header-maker">
+              <Text as="span" size={props.name ? "body" : "heading"}>
+                by {props.maker.name}
+              </Text>
+            </Anchor>
           ) : null}
         </div>
         <div className="interspan-header-end">
@@ -353,8 +355,8 @@ export function Page(props: {
   home: string;
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
-  /** Who makes the site, after its logo in the header: "by" and their logo. */
-  maker?: Brand;
+  /** Who makes the site, in words after its name in the header: "by Respan". */
+  maker?: Maker;
   mode?: ModeName;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
