@@ -1,5 +1,5 @@
 {
-  "version": "0.43.1",
+  "version": "0.44.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -424,6 +424,12 @@
       ],
       "needs": [
         "chart"
+      ]
+    },
+    "heading": {
+      "files": [
+        "heading.tsx",
+        "styles/heading.css"
       ]
     },
     "writing": {

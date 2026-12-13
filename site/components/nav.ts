@@ -44,6 +44,7 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
   {
     name: "Text",
     items: [
+      { name: "Heading", also: "title header page title section description actions" },
       { name: "Prose", also: "markdown typography article" },
       { name: "List", also: "bullets numbers" },
       { name: "Steps", also: "instructions how to" },

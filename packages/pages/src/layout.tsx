@@ -29,6 +29,23 @@ export function Row(props: {
   );
 }
 
+/**
+ * Controls side by side: fields, selects and buttons that act together, like a filter row or a one-line form.
+ * The group sets one size for every control in it, whatever size each was given, so they share one height and one
+ * text size; their boxes end on one line under their labels.
+ */
+export function Controls(props: {
+  /** small for a filter or toolbar row, large for a form. */
+  size: "small" | "large";
+  children: ReactNode;
+}) {
+  return (
+    <div className="interspan-controls" data-size={props.size}>
+      {props.children}
+    </div>
+  );
+}
+
 export type GridColumn = 1 | 2 | 3 | 4;
 
 /** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.

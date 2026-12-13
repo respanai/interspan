@@ -8,6 +8,20 @@
 .interspan-stack > * {
   min-width: 0;
 }
+/* Controls: fields and selects share the line, buttons keep their own width at the end of it, so a button is never
+   the widest thing in the row. A row stops at a reading line's length. */
+.interspan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+  max-inline-size: var(--interspan-size-measure-reading);
+}
+.interspan-controls > :is(.interspan-field, .interspan-select) {
+  flex: 1 1 0;
+  min-inline-size: var(--interspan-space-168);
+}
 .interspan-row {
   display: flex;
   flex-wrap: wrap;

@@ -314,7 +314,7 @@
     color: var(--interspan-color-ink-soft);
   }
 }
-/* The maker: a hairline, then their logo, three quarters of the site's logo and soft, ink under a pointer. Logos are cut to
+/* The maker: a hairline, then their logo, 0.6 of the site's logo (a credit, never a rival to the name) and soft, ink under a pointer. Logos are cut to
    their capitals and a name in words is trimmed to its capitals, so with align-items center every part shares one center
    line, the middle of the capitals, whatever their sizes. On a phone the maker steps out; a footer can carry the credit. */
 .interspan-header-home .interspan-text {
@@ -323,7 +323,9 @@
 .interspan-header-rule {
   order: 3;
   width: var(--interspan-size-line);
-  height: var(--interspan-header-logo);
+  /* As tall as a logo's outer marks at 0.6 (the Respan brackets stand a quarter past its capitals). */
+  height: calc(var(--interspan-header-logo) * 0.75);
+  margin-inline: calc(var(--interspan-space-12) - var(--interspan-space-16));
   background: var(--interspan-color-line);
 }
 .interspan-header-home .interspan-header-maker {
@@ -332,7 +334,7 @@
   transition: color var(--interspan-duration-fast);
 }
 .interspan-header-home .interspan-header-maker :is(svg, img) {
-  height: calc(var(--interspan-header-logo) * 0.75);
+  height: calc(var(--interspan-header-logo) * 0.6);
 }
 @media (hover: hover) {
   .interspan-header-home a.interspan-header-maker:hover {
@@ -345,8 +347,8 @@
   }
 }
 /* Everything on the right centers on the header's middle, the line through the name's capitals. Words are trimmed to their
-   capitals, icons are drawn centered in their box and a button centers its label, so each part's box middle is the middle of
-   what you see, whatever else the row holds (no words, a menu button). */
+   capitals, icons are drawn centered in their box and a button's box centers on the bar as the lab's do, so each part's
+   middle is the middle of what you see, whatever else the row holds (no words, a menu button). */
 .interspan-header-end {
   display: flex;
   align-items: center;
@@ -437,15 +439,6 @@
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
-}
-/* A button's label is smaller than the links, so centering alone would lift its foot off their line. It moves down half
-   the difference of the two capitals, and its label stands on the links' baseline. */
-.interspan-header-end {
-  font: var(--interspan-font-body);
-  --interspan-header-cap: 1cap;
-}
-.interspan-header-actions > .interspan-button {
-  translate: 0 calc((var(--interspan-header-cap) - 1cap) / 2);
 }
 /* Menu: two hairlines, a cross while the menu is open. The button is a full touch target; the mark ends on the margin. */
 .interspan-header-menu {
@@ -895,9 +888,4 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-}
-@property --interspan-header-cap {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0;
 }

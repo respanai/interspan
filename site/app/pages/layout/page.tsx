@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="Stack and Row">
         <Example name="layout/stack" />
       </Section>
+      <Section name="Controls">
+        <Example name="layout/controls" />
+      </Section>
       <Section name="Named section">
         <Example name="layout/section" />
       </Section>
@@ -39,6 +42,13 @@ export default function Page() {
               </Code>,
               "gap, align, spread",
               "align: center, baseline, start",
+            ],
+            [
+              <Code key="c" copy>
+                Controls
+              </Code>,
+              "size",
+              "small, large: every field, select and button in it takes this size",
             ],
             [
               <Code key="3" copy>

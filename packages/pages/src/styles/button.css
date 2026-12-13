@@ -1,4 +1,4 @@
-/* Button: two sizes, five variants. The size is the button's own; nothing outside may change it. */
+/* Button: two sizes, five variants. The size is the button's own; only a Controls group around it sets another, so a row of controls is one height. */
 @layer interspan.components {
 .interspan-button {
   position: relative;
@@ -16,23 +16,24 @@
   touch-action: manipulation;
   transition: background-color var(--interspan-duration-fast);
 }
-.interspan-button[data-size="small"] {
-  height: var(--interspan-control-small-height);
-  padding-inline: var(--interspan-control-small-padding);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-}
-.interspan-button[data-size="large"] {
-  height: var(--interspan-control-large-height);
-  padding-inline: var(--interspan-control-large-padding);
-  font: var(--interspan-font-body);
-  letter-spacing: var(--interspan-tracking-body);
+/* The size sets four values a control reads (see base.css). Inside Controls the group's size sets them instead. */
+.interspan-button {
+  height: var(--interspan-control-height);
+  padding-inline: var(--interspan-control-padding);
+  font: var(--interspan-control-font);
+  letter-spacing: var(--interspan-control-tracking);
 }
 .interspan-button[data-size] {
   font-weight: var(--interspan-font-weight-strong);
 }
+/* In a row of controls on a phone, words the size of the fields' words beside it. */
+@media (max-width: 639px) {
+  .interspan-controls[data-size] .interspan-button {
+    font-size: var(--interspan-size-input-phone);
+  }
+}
 /* A small button still gives a finger the full target, without taking the room. */
-.interspan-button[data-size="small"]::after {
+.interspan-button[data-size="small"]:not(.interspan-controls[data-size="large"] *)::after {
   content: "";
   position: absolute;
   inset-inline: 0;

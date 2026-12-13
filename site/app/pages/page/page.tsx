@@ -71,7 +71,8 @@ export default function Page() {
             prop("actions", "Buttons at the end of the header.", "None"),
             prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under.", "None"),
             prop("rail", "A column held in view beside the text from 1100 wide. narrow: the page's own contents. wide: half the page, for a request and response, and after the text under 1100. narrow is left out under 1100.", "None"),
-            prop("mode", "light or dark, with no switch.", "None"),
+            prop("mode", "light or dark, always.", "The reader's setting"),
+            prop("modeSwitch", "A sun or moon switch at the end of the header. Not with mode.", "false"),
             prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
             prop("fluid", "Sizes grow with the window, for marketing.", "false"),
           ]}
