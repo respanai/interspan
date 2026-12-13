@@ -34,6 +34,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
     <Page
       brand={HOME}
       home="/"
+      modeSwitch
       maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       links={[

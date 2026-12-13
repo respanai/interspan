@@ -53,7 +53,11 @@ const needs = [
   ...t.space.map((n) => `[data-gap="${n}"]`),
   ...Array.from({ length: t.columns }, (_, i) => `.interspan-cell[data-span="${i + 1}"]`),
   ...Object.keys(t.font).filter((n) => n !== "code").map((n) => `.interspan-text[data-size="${n}"]`),
-  ...Object.keys(t.control).map((n) => `.interspan-button[data-size="${n}"]`),
+  // A control size reaches Button, Field and Select through the variables it sets, and through a Controls group.
+  ...Object.keys(t.control).flatMap((n) => [
+    `:is(.interspan-button, .interspan-field, .interspan-select)[data-size="${n}"]`,
+    `.interspan-controls[data-size="${n}"]`,
+  ]),
 ];
 for (const rule of needs) if (!paper.includes(rule)) problems.push(`packages/pages/src/styles has no rule for ${rule}`);
 

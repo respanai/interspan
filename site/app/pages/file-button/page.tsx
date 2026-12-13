@@ -21,8 +21,8 @@ export default function Page() {
               <Code key="0" copy>
                 size, variant
               </Code>,
-              "As Button, without bracket",
-              "Required",
+              "As Button, without bracket. size is small when left out",
+              "variant required",
             ],
             [
               <Code key="1" copy>

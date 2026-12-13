@@ -73,6 +73,7 @@ export default function Docs() {
     <Page
       brand={BRAND}
       home="/demos/docs/"
+      modeSwitch
       name="Docs"
       nav={{ groups: GROUPS, current: "/demos/docs/" }}
       links={[
