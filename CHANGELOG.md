@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.48.0 (2026-12-13)
+
+Methods in the contents, accordions under a pointer
+
+- Nav items take `method`: an endpoint's page shows its HTTP method at the end of its line, in the method's color.
+- Method: POST is green, since it adds. GET, HEAD and OPTIONS stay plain, PUT and PATCH orange, DELETE red.
+- Accordion: under a pointer a row takes a wash and its mark goes to ink. The wash reaches past the words, so nothing moves.
+
 ## 0.47.0 (2026-12-13)
 
 Colors named by role
