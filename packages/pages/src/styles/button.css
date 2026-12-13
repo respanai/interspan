@@ -195,4 +195,14 @@
   color: var(--interspan-color-ink);
   transition: none;
 }
+/* A button whose list or panel is open (aria-expanded) holds its pressed look for as long as it stays open, words in ink;
+   a plain one takes the wash. It is the button's own state, written last at the button rules' weight, so neither its look
+   nor a pointer over it can paint the resting fill back. Picker, Menu, SplitButton and any button that opens something get it. */
+.interspan-button:is([data-variant="secondary"], [data-variant="plain"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
+  background-color: var(--interspan-color-wash-press);
+  color: var(--interspan-color-ink);
+}
+.interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
+  background-color: var(--interspan-color-ink-press);
+}
 }

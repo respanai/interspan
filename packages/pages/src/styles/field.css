@@ -136,6 +136,10 @@
 .interspan-field-date[aria-expanded="true"] {
   outline-color: var(--interspan-color-ink);
 }
+.interspan-field-date[aria-expanded="true"]::after {
+  rotate: 180deg;
+  background: var(--interspan-color-ink);
+}
 @media (max-width: 639px) {
   .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);

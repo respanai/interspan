@@ -15,6 +15,12 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - An icon-only Button that opens a menu, popover or hover card (`aria-expanded` or `aria-haspopup` set) shows no tooltip, so the two never stack.
 - Field takes `type="number"` with `min`, `max` and `step`, `inputMode`, `unit` (a "$" before or "%" after the value, inside the box), `maxLength`, `autoFocus`, `onBlur` and `onKeyDown`. `time` joins the types.
 
+## 0.43.1 (2026-12-13)
+
+Open buttons look open
+
+- Picker, Menu, SplitButton and the date field: while their list is open the button stays pressed and its arrow turns up, in ink, so the list's button is plain to see.
+
 ## 0.43.0 (2026-12-13)
 
 Folders, rails and API references
