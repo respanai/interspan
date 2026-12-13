@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interspan-link-card",
+  "type": "registry:component",
+  "title": "Interspan link-card",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.26.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/link-card.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/link-card.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/link-card.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/**\n * A link to one thing elsewhere, as a hairline box: its small logo, its name and one line about it. The whole box is the link.\n * A link that leaves the site says so with an arrow.\n */\nexport function LinkCard(props: { href: string; logo: ReactNode; name: string; description: string }) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <a\n      className=\"interspan-link-card\"\n      href={props.href}\n      rel={external ? \"noreferrer\" : undefined}\n      target={external ? \"_blank\" : undefined}\n    >\n      <span className=\"interspan-link-card-logo\" aria-hidden=\"true\">\n        {props.logo}\n      </span>\n      <span className=\"interspan-link-card-text\">\n        <span className=\"interspan-link-card-name\">\n          {props.name}\n          {external ? \" ↗\" : null}\n        </span>\n        <span className=\"interspan-link-card-description\">{props.description}</span>\n      </span>\n    </a>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/link-card.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/link-card.css",
+      "content": "/* LinkCard: one hairline box. The logo sits in a small square, centered on the name and its line beside it.\n   Under a pointer the hairline darkens; nothing moves. */\n@layer interspan.components {\n.interspan-link-card {\n  display: flex;\n  align-items: center;\n  gap: var(--interspan-space-16);\n  padding: var(--interspan-space-16);\n  border: var(--interspan-size-line) solid var(--interspan-color-line);\n  color: var(--interspan-color-ink);\n  text-decoration: none;\n  transition: border-color var(--interspan-duration-fast);\n}\n.interspan-link-card-logo {\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: var(--interspan-space-24);\n  height: var(--interspan-space-24);\n  overflow: hidden;\n}\n.interspan-link-card-logo > :is(img, svg) {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n.interspan-link-card-text {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: var(--interspan-space-8);\n  min-width: 0;\n}\n.interspan-link-card-text > span {\n  text-box: trim-both cap alphabetic;\n}\n.interspan-link-card-description {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-ink-soft);\n}\n@media (hover: hover) {\n  .interspan-link-card:hover {\n    border-color: var(--interspan-color-ink-faint);\n  }\n}\n@media (hover: none) {\n  .interspan-link-card:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n}\n"
+    }
+  ]
+}

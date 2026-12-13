@@ -12,7 +12,8 @@ const ratio = (f: { desktop: readonly [number, number] }) => num(f.desktop[1] / 
 const family = (f: object) => `var(--interspan-font-family-${"family" in f ? f.family : "sans"})`;
 const fonts = (key: "desktop" | "touch") =>
   Object.entries(t.font).map(([name, f]) => {
-    const size = key === "touch" ? px(f.touch) : `max(${px(f.floor)}, ${u(f.desktop[0])})`;
+    const fluid = `max(${px(f.floor)}, ${u(f.desktop[0])})`;
+    const size = key === "touch" ? px(f.touch) : "cap" in f ? `min(${fluid}, ${px(f.cap)})` : fluid;
     return `--interspan-font-${name}: ${f.weight} ${size}/${ratio(f)} ${family(f)};`;
   });
 const layout = (l: { margin: number; gutter: number; section: number }, length: (n: number) => string = px) => [

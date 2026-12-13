@@ -111,7 +111,8 @@ export const unit = { value: 8, min: 6.4, max: 10, vw: 0.5556, touch: 8 } as con
 // Steps 0.5 1 1.5 2 3 5 8 13 21 of the unit. A token is named by its size at 1440.
 export const space = [4, 8, 12, 16, 24, 40, 64, 104, 168] as const;
 
-// [size, line height] at 1440. On a desktop the size follows the unit but never goes under its floor; the line height
+// [size, line height] at 1440. On a desktop the size follows the unit but never goes under its floor (nor over its cap,
+// where it has one); the line height
 // keeps its ratio. Under the desktop width the size is fixed at touch.
 export const font = {
   display: { weight: 500, desktop: [36, 42], floor: 30, touch: 28, tracking: -0.022, use: "Page title" },
@@ -120,6 +121,7 @@ export const font = {
   lead: { weight: 400, desktop: [19, 27], floor: 18, touch: 18, tracking: -0.01, use: "Opening line" },
   reading: { weight: 400, desktop: [14, 22.75], floor: 14, touch: 15, tracking: -0.006, use: "Paragraphs of a post or document" },
   body: { weight: 400, desktop: [14, 21], floor: 14, touch: 15, tracking: -0.006, use: "Text" },
+  small: { weight: 400, desktop: [11, 16], floor: 11, cap: 12, touch: 12, tracking: -0.006, use: "Contents rail, fine print" },
   label: { weight: 400, desktop: [12, 18], floor: 12, touch: 13, tracking: -0.006, use: "Tables, buttons, notes" },
   overline: { weight: 400, desktop: [11, 16], floor: 11, touch: 12, tracking: 0.1, use: "Capital labels", family: "mono" },
   code: { weight: 400, desktop: [12, 20], floor: 12, touch: 13, tracking: -0.04, use: "Code", family: "mono" },
@@ -197,7 +199,7 @@ export const columns = 4;
 export const layout = {
   desktop: { margin: 64, gutter: 24, section: 104 },
   tablet: { margin: 40, gutter: 24, section: 104 },
-  phone: { margin: 24, gutter: 16, section: 104 },
+  phone: { margin: 24, gutter: 16, section: 64 },
 } as const;
 
 export type ColorName = keyof typeof color;

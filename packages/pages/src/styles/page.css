@@ -8,7 +8,13 @@
   display: grid;
   grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
   column-gap: var(--interspan-layout-gutter);
-  padding-block: var(--interspan-space-64) var(--interspan-layout-section);
+  padding-block: var(--interspan-space-104) var(--interspan-layout-section);
+}
+/* Under the desktop width the page starts one step closer to the header. */
+@media (max-width: 1099px) {
+  .interspan-page-body {
+    padding-top: var(--interspan-space-64);
+  }
 }
 .interspan-page-main {
   grid-column: 2/4;
@@ -358,44 +364,73 @@
   letter-spacing: var(--interspan-tracking-label);
 }
 
-/* A site's foot: the logo and note, link groups on the page's columns, then the legal line under a rule. */
+/* A site's foot, as the landing sets it: the logo and note on the first half, the groups packed to the right edge on
+   the half-columns of the page, then the legal line one large step under them. Names soft, links ink, all at label size. */
 .interspan-footer[data-site] {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--interspan-space-40);
-  padding-block: var(--interspan-space-64) var(--interspan-space-40);
+  gap: var(--interspan-space-64);
+  padding-block: var(--interspan-space-64) max(var(--interspan-layout-margin), var(--interspan-space-40));
 }
 .interspan-footer-top {
+  --interspan-footer-columns: 8;
   display: grid;
-  grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--interspan-footer-columns), minmax(0, 1fr));
   gap: var(--interspan-space-40) var(--interspan-layout-gutter);
 }
 .interspan-footer-brand {
-  grid-column: 1;
+  grid-column: 1/5;
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-16);
+  gap: calc(var(--interspan-space-16) + var(--interspan-space-4));
 }
-/* The groups share columns 2 to 4: up to three on the page's columns, four in four even parts. */
+.interspan-footer-brand .interspan-text {
+  max-inline-size: calc(50% - var(--interspan-layout-gutter) / 2);
+}
+/* Each group takes one half-column, and the last ends on the right edge. */
 .interspan-footer-groups {
-  grid-column: 2/-1;
+  grid-column: span var(--interspan-footer-groups) / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--interspan-footer-groups), minmax(0, 1fr));
   gap: var(--interspan-space-40) var(--interspan-layout-gutter);
 }
-.interspan-footer-groups[data-groups="4"] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.interspan-footer-groups[data-groups="1"] {
+  --interspan-footer-groups: 1;
 }
-/* Under the desktop width the note takes its own line and the groups the page's four columns under it. */
+.interspan-footer-groups[data-groups="2"] {
+  --interspan-footer-groups: 2;
+}
+.interspan-footer-groups[data-groups="3"] {
+  --interspan-footer-groups: 3;
+}
+.interspan-footer-groups[data-groups="4"] {
+  --interspan-footer-groups: 4;
+}
+/* A tablet: six columns, the brand on two. */
 @media (max-width: 1099px) {
+  .interspan-footer-top {
+    --interspan-footer-columns: 6;
+  }
+  .interspan-footer-brand {
+    grid-column: 1/3;
+  }
+  .interspan-footer-brand .interspan-text {
+    max-inline-size: none;
+  }
+}
+/* A phone: the brand on its own line, the groups two to a row under it. */
+@media (max-width: 639px) {
+  .interspan-footer-top {
+    --interspan-footer-columns: 2;
+  }
   .interspan-footer-brand,
   .interspan-footer-groups {
     grid-column: 1/-1;
   }
   .interspan-footer-groups,
-  .interspan-footer-groups[data-groups="4"] {
-    grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  .interspan-footer-groups[data-groups] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* A button on the closing line looks like the links beside it. */
@@ -412,12 +447,13 @@
   font-variant-numeric: tabular-nums;
 }
 .interspan-footer .interspan-footer-logo svg {
-  height: var(--interspan-size-logo);
+  height: var(--interspan-space-24);
 }
 .interspan-footer-group {
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-16);
+  gap: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  color: var(--interspan-color-ink-soft);
 }
 .interspan-footer-group ul {
   display: flex;
@@ -432,9 +468,10 @@
   width: fit-content;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
-  text-decoration: none;
-  transition: color var(--interspan-duration-fast);
+  color: var(--interspan-color-ink);
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--interspan-duration-fast);
 }
 .interspan-footer-group a::after,
 .interspan-footer-social a::after {
@@ -443,8 +480,16 @@
   inset-inline: calc(var(--interspan-space-8) * -1);
   inset-block: calc((1lh - var(--interspan-size-target)) / 2);
 }
+/* Social marks are soft, as the line they stand on. */
+.interspan-footer-social a {
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
 @media (hover: hover) {
-  .interspan-footer-group a:hover,
+  .interspan-footer-group a:hover {
+    text-decoration-color: currentColor;
+  }
   .interspan-footer-social a:hover {
     color: var(--interspan-color-ink);
   }
@@ -455,8 +500,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--interspan-space-16) var(--interspan-space-40);
-  padding-top: var(--interspan-space-24);
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
 .interspan-footer-social {
   display: flex;

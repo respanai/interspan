@@ -34,6 +34,7 @@
 }
 .interspan-clauses[data-size="lead"] > li > h3 {
   font: var(--interspan-font-lead);
+  font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-lead);
 }
 .interspan-clauses h3 a {
@@ -55,10 +56,11 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-/* A phone has no gutter to spare: everything moves in by a number's width. */
-@media (max-width: 639px) {
-  .interspan-clauses {
-    padding-inline-start: var(--interspan-space-40);
+/* Under the desktop width there is no gutter to spare: the number stands in the line, half a space before the name. */
+@media (max-width: 1099px) {
+  .interspan-clauses-number {
+    position: static;
+    margin-inline-end: 0.5em;
   }
 }
 }

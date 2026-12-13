@@ -24,6 +24,8 @@
   padding-bottom: var(--interspan-space-16);
   caption-side: top;
   text-align: start;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
   color: var(--interspan-color-ink-soft);
 }
 .interspan-table :is(th, td) {
@@ -52,7 +54,9 @@
 .interspan-table thead[data-hidden] th {
   padding-block: 0;
 }
+/* A row is its letters and a step above and below them. */
 .interspan-table tbody :is(th, td) {
+  text-box: trim-both cap alphabetic;
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
 .interspan-table tbody tr:last-child :is(th, td) {
