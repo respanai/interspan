@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Bullets or numbers in the margin, or hairlines between, text on the measure.";
+const LEAD = "Bullets, numbers or ruled lines.";
 
 export const metadata = docMetadata("List", LEAD, "/pages/list/");
 

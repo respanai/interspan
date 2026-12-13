@@ -25,19 +25,19 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-/* An open dialog, search or menu holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
-:root:has(:is(.interspan-dialog, .interspan-command)[open], .interspan-menu[data-open]) {
+/* An open dialog, search or menu holds the page still (hold.ts). Where the window drew a scrollbar beside the page, its
+   room is kept, so nothing moves sideways; where it drew none, no room is added. */
+:root[data-interspan-hold] {
   overflow: hidden;
 }
-/* Phones draw scrollbars over the page, so only wider windows keep the scrollbar's room. */
-@media (min-width: 640px) {
-  :root:has(:is(.interspan-dialog, .interspan-command)[open], .interspan-menu[data-open]) {
-    scrollbar-gutter: stable;
-  }
+:root[data-interspan-hold="gutter"] {
+  scrollbar-gutter: stable;
 }
-/* A Page that is the whole body owns it: no browser margin, and the paper reaches past the edges when the page is pulled. */
-:where(body:has(> .interspan-page)) {
+/* A Page owns the window: no browser margin, and the paper reaches past the edges when the page is pulled. */
+:where(body:has(.interspan-page)) {
   margin: 0;
+}
+:where(html:has(.interspan-page)) {
   background: var(--interspan-color-paper);
 }
 :where(.interspan) {

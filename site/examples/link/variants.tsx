@@ -5,15 +5,15 @@ export default function LinkVariants() {
     <Stack gap={24}>
       <Text size="body">
         A sentence with an{" "}
-        <Link href="#" variant="inline">
+        <Link href="/docs/" variant="inline">
           inline link
         </Link>{" "}
         in it.
       </Text>
-      <Link href="#" variant="standalone">
+      <Link href="/docs/" variant="standalone">
         Standalone
       </Link>
-      <Link href="#" variant="subtle">
+      <Link href="/changelog/" variant="subtle">
         Subtle
       </Link>
       <Link href="https://example.com" variant="standalone">

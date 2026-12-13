@@ -1,10 +1,10 @@
-import { Button, Code, Stack, Table } from "interspan/pages";
+import { Button, Code, Stack, Table, Text } from "interspan/pages";
 import { control, font, radius, size } from "interspan/pages/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Two sizes, four variants.";
+const LEAD = "An action. Primary, secondary or plain.";
 
 export const metadata = docMetadata("Button", LEAD, "/pages/button/");
 
@@ -25,12 +25,14 @@ export default function Page() {
         <Table
           columns={[{ name: "Variant", nowrap: true }, { name: "Use" }]}
           rows={[
-            ["primary", "The one filled action in view."],
+            ["primary", "The one filled action in view. Its brackets open under a pointer."],
             ["secondary", "The quiet action beside it."],
             ["plain", "Words with no fill, in a row of actions such as a header."],
-            ["bracket", "The one action a page is built around. Its brackets open under a pointer."],
           ]}
         />
+        <Text size="body">
+          The brackets are the brand’s mark, from <Code copy>--interspan-mark-open</Code> and <Code copy>--interspan-mark-close</Code>. Set both to <Code>none</Code> for a primary with no mark.
+        </Text>
       </Section>
       <Section name="States">
         <Example name="button/states" />
@@ -151,14 +153,14 @@ export default function Page() {
                 size
               </Code>,
               "small, large",
-              "Required",
+              "small",
             ],
             [
               <Code key="2" copy>
                 variant
               </Code>,
-              "primary, secondary, plain, bracket",
-              "Required",
+              "primary, secondary, plain",
+              "secondary",
             ],
             [
               <Code key="3" copy>

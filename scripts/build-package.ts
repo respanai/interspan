@@ -50,7 +50,10 @@ function inline(file: string): string {
 const header = `/* Interspan ${JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version}. Fonts, tokens and every component. */\n`;
 writeFileSync(join(dist, "style.css"), header + inline(join(src, "style.css")));
 writeFileSync(join(dist, "roboto-mono.css"), inline(join(src, "fonts-roboto-mono.css")));
+// Every typeface travels with its license: the fonts are under the SIL Open Font License, not MIT.
 copyFileSync(join(root, "site/public/fonts/respan-mono/OFL.txt"), join(dist, "fonts", "OFL-respan-mono.txt"));
+copyFileSync(join(root, "node_modules/@fontsource-variable/inter/LICENSE"), join(dist, "fonts", "OFL-inter.txt"));
+copyFileSync(join(root, "node_modules/@fontsource-variable/roboto-mono/LICENSE"), join(dist, "fonts", "OFL-roboto-mono.txt"));
 
 const size = (f: string) => readFileSync(join(dist, f)).length;
 console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);

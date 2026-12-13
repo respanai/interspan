@@ -1,5 +1,5 @@
 import { Pager } from "interspan/pages";
 
 export default function PagerNext() {
-  return <Pager next={{ href: "#", title: "Configuration" }} />;
+  return <Pager next={{ href: "/docs/configuration/", title: "Configuration" }} />;
 }

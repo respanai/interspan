@@ -399,3 +399,102 @@ h2[id] {
 :root[data-mode="dark"] .by-mode[data-for="light"] {
   display: none;
 }
+
+/* Components: each one live in a frame of its own, with its name and what it is for. Two across, one on a phone.
+   The specimen is set at real size on the frame's width, and scaled down only when it still does not fit (gallery.tsx). */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--interspan-space-40) var(--interspan-layout-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 639px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.gallery-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.gallery-frame {
+  position: relative;
+  height: calc(var(--interspan-space-168) + var(--interspan-space-40));
+  margin-bottom: var(--interspan-space-16);
+  padding: var(--interspan-space-24);
+  overflow: hidden;
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  outline-offset: calc(var(--interspan-size-line) * -1);
+  transition: outline-color var(--interspan-duration-fast);
+}
+.gallery-specimen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  width: calc(100% - var(--interspan-space-24) * 2);
+}
+.gallery-specimen[data-width="natural"] {
+  width: max-content;
+}
+.gallery-specimen[data-width="line"] {
+  width: var(--interspan-size-measure);
+}
+/* A sidenote stands in the margin to the right of its paragraph: the specimen keeps that room inside itself, so the
+   note ends on its edge. Paragraph S, note from S + gutter, half of S - gutter wide: it ends at 1.5 S + gutter / 2. */
+.gallery-specimen:has(> .interspan-sidenote) {
+  padding-inline-end: calc(var(--interspan-size-measure) - (var(--interspan-size-measure) - var(--interspan-layout-gutter) / 2) / 1.5);
+}
+/* Steps hang their numbers to the left of the text: the specimen keeps that room inside itself. */
+.gallery-specimen:has(> .interspan-steps) {
+  padding-inline-start: var(--interspan-space-64);
+}
+.gallery-specimen > :not(button, a, kbd, code) {
+  flex-basis: 100%;
+}
+.gallery-specimen[data-width="natural"] > * {
+  flex-basis: auto;
+}
+.gallery-name {
+  margin-bottom: var(--interspan-space-8);
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink);
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.3em;
+  text-box: trim-both cap alphabetic;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+.gallery-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.gallery-tile .gallery-name {
+  width: fit-content;
+}
+.gallery-tile .interspan-text {
+  text-box: trim-both cap alphabetic;
+}
+.gallery-name:focus-visible {
+  outline: 0;
+}
+.gallery-tile:has(.gallery-name:focus-visible) .gallery-frame {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-ink);
+}
+@media (hover: hover) {
+  .gallery-tile:hover .gallery-frame {
+    outline-color: var(--interspan-color-edge);
+  }
+  .gallery-tile:hover .gallery-name {
+    text-decoration-color: currentColor;
+  }
+}

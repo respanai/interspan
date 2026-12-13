@@ -8,8 +8,8 @@ export default function TilesPosts() {
       order="meta-title"
       priority={2}
       items={[
-        { href: "#", src: "/sample-1.jpg", title: "Perception that keeps its place for hours", meta: "Research" },
-        { href: "#", src: "/sample-2.jpg", title: "How we serve a model at the edge", meta: "Engineering" },
+        { href: "/blog/perception/", src: "/sample-1.jpg", title: "Perception that keeps its place for hours", meta: "Research" },
+        { href: "/blog/edge/", src: "/sample-2.jpg", title: "How we serve a model at the edge", meta: "Engineering" },
       ]}
     />
   );

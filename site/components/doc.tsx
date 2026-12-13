@@ -6,6 +6,7 @@ import { CodeBlock, Footer, Link, Page, Stack, Tabs, Text, type NavGroup, type S
 import { examples, type ExampleName } from "@/examples";
 import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
 import { SiteSearch } from "./search";
+import { Stage } from "./stage";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { Wordmark } from "./wordmark";
@@ -144,9 +145,9 @@ export function Example(props: { name: ExampleName }) {
           {
             name: "Preview",
             content: (
-              <div className="example-stage">
+              <Stage kind="example">
                 <Specimen />
-              </div>
+              </Stage>
             ),
           },
           { name: "Code", content: <CodeBlock code={source} /> },
@@ -161,11 +162,11 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
   return (
     <div className="pair">
       <div>
-        <div className="example-stage">{props.good}</div>
+        <Stage kind="example">{props.good}</Stage>
         <Text size="label">Do. {props.goodNote}</Text>
       </div>
       <div>
-        <div className="example-stage">{props.bad}</div>
+        <Stage kind="example">{props.bad}</Stage>
         <Text size="label" tone="soft">
           Don’t. {props.badNote}
         </Text>
