@@ -20,7 +20,7 @@
   font: var(--interspan-font-label);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
 .interspan-compare figcaption::before {
@@ -52,7 +52,7 @@
   gap: var(--interspan-space-8);
   min-height: var(--interspan-space-104);
   padding: var(--interspan-space-24);
-  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-line);
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-border);
 }
 /* A wide part (a table, a field) takes the frame's width, as it would on a page. */
 .interspan-compare-stage > :is(.interspan-table-wrap, .interspan-field) {

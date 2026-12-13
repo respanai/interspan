@@ -12,7 +12,7 @@
   width: 100%;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
 /* The words are trimmed to their capitals and padded to a finger's height, so one line sits in the middle and a second
@@ -50,9 +50,9 @@
   place-content: center;
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
-  border: var(--interspan-size-line) solid var(--interspan-color-ink-soft);
+  border: var(--interspan-size-line) solid var(--interspan-color-text-secondary);
   border-radius: var(--interspan-radius);
-  background: var(--interspan-color-paper);
+  background: var(--interspan-color-bg);
   cursor: pointer;
   transition:
     background-color var(--interspan-duration-fast),
@@ -63,19 +63,19 @@
   border-radius: 50%;
 }
 .interspan-choice-option input:checked {
-  border-color: var(--interspan-color-ink);
-  background: var(--interspan-color-ink);
+  border-color: var(--interspan-color-text);
+  background: var(--interspan-color-bg-inverse);
 }
 /* The tick: the system's mark, over the whole box, border included, so it lands on the 16 grid it was drawn on. */
 .interspan-choice-option input[type="checkbox"]:checked::after {
   content: "";
   position: absolute;
   inset: calc(var(--interspan-size-line) * -1);
-  background: var(--interspan-color-on-ink);
+  background: var(--interspan-color-text-inverse);
   mask: var(--interspan-glyph-tick) center / 100% no-repeat;
 }
 .interspan-choice-option input[type="radio"]:checked {
-  background: var(--interspan-color-paper);
+  background: var(--interspan-color-bg);
 }
 /* The dot: 6 across in the 16 circle, exactly centered. */
 .interspan-choice-option input[type="radio"]:checked::after {
@@ -83,29 +83,29 @@
   width: calc(var(--interspan-size-box) * 0.375);
   height: calc(var(--interspan-size-box) * 0.375);
   border-radius: 50%;
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
 }
 .interspan-choice[data-invalid] .interspan-choice-option input:not(:checked) {
   border-color: var(--interspan-color-error);
 }
 /* Disabled: the words go faint and the mark's edge is dashed, as a disabled field's is. */
 .interspan-choice-option:has(input:disabled) {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
   cursor: not-allowed;
 }
 .interspan-choice-option input:disabled {
   border-style: dashed;
-  border-color: var(--interspan-color-edge);
+  border-color: var(--interspan-color-border-strong);
   cursor: not-allowed;
 }
 .interspan-choice-option input:disabled:checked {
   border-style: solid;
-  border-color: var(--interspan-color-ink-faint);
-  background: var(--interspan-color-ink-faint);
+  border-color: var(--interspan-color-text-quaternary);
+  background: var(--interspan-color-text-quaternary);
 }
 @media (hover: hover) {
   .interspan-choice-option:hover input:not(:checked, :disabled) {
-    border-color: var(--interspan-color-ink);
+    border-color: var(--interspan-color-text);
   }
 }
 }

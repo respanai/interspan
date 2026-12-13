@@ -5,7 +5,7 @@ export default function LayoutStack() {
     <Stack gap={24}>
       <Stack gap={16}>
         <Text size="heading">Heading</Text>
-        <Text size="body" tone="soft">
+        <Text size="body" tone="secondary">
           A line of text under it, 16 apart.
         </Text>
       </Stack>

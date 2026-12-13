@@ -3,7 +3,7 @@
 @layer interspan.components {
 /* The label is soft and regular before the choice, which keeps the button's weight. */
 .interspan-picker-label {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font-weight: var(--interspan-font-weight-regular);
 }
 /* The arrow is the system's mark on its 16 grid. Its drawn lines start a quarter in, so it hangs that far into the padding:
@@ -13,14 +13,14 @@
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
   margin-inline: var(--interspan-space-4) calc(var(--interspan-space-4) * -1);
-  background: var(--interspan-color-ink-soft);
+  background: var(--interspan-color-text-secondary);
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
 }
 .interspan-picker:disabled .interspan-picker-label {
   color: inherit;
 }
 .interspan-picker:disabled .interspan-picker-arrow {
-  background: var(--interspan-color-ink-faint);
+  background: var(--interspan-color-text-quaternary);
 }
 /* Held open, the button keeps its pressed look (Button's own open state) and its arrow turns up toward the list, in ink. */
 .interspan-picker-arrow {
@@ -28,7 +28,7 @@
 }
 [aria-expanded="true"] > .interspan-picker-arrow {
   rotate: 180deg;
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
 }
 
 /* The menu: fixed to the window, placed by script 4 under the picker from its start edge and at least as wide. It is the
@@ -46,11 +46,11 @@
   max-width: calc(100vw - var(--interspan-layout-margin) * 2);
   max-height: calc(100dvh - var(--interspan-space-16));
   overflow: hidden;
-  background: var(--interspan-color-raised);
-  color: var(--interspan-color-ink);
-  border: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
+  background: var(--interspan-color-bg-raised);
+  color: var(--interspan-color-text);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius);
-  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-lift);
+  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
   /* The gap to the picker and the window's edge, read by the script in pixels. */
   scroll-margin: var(--interspan-space-4);
   --interspan-from: 0 calc(var(--interspan-travel) * -1);
@@ -86,7 +86,7 @@
 /* One highlight for the pointer and the keys: the row Enter would pick. What is picked shows only by its tick, so the two
    never look alike. */
 .interspan-picker-option[data-active] {
-  background: var(--interspan-color-raised-hover);
+  background: var(--interspan-color-bg-raised-hover);
 }
 /* The tick: the system's mark, in the same column as the picker's arrow, shown on what is picked. */
 .interspan-picker-tick {
@@ -94,7 +94,7 @@
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
   margin-inline-end: calc(var(--interspan-space-4) * -1);
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
   mask: var(--interspan-glyph-tick) center / 100% no-repeat;
   visibility: hidden;
 }
@@ -104,7 +104,7 @@
 .interspan-picker-none {
   margin: 0;
   padding: var(--interspan-space-8) calc(var(--interspan-control-small-padding) - var(--interspan-size-line));
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -117,10 +117,10 @@
   margin: 0;
   padding-inline: var(--interspan-control-small-padding);
   border: 0;
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius);
   background: none;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   outline: 0;
@@ -128,7 +128,7 @@
   appearance: none;
 }
 .interspan-picker-search::placeholder {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
 }
 .interspan-picker-search::-webkit-search-cancel-button {
   display: none;
@@ -137,7 +137,7 @@
 .interspan-picker-custom {
   display: flex;
   flex-direction: column;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border-raised);
 }
 .interspan-picker-custom > .interspan-button {
   margin: 0 var(--interspan-space-4) var(--interspan-space-4);

@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>items</Code>, "href, src, title, meta", "Required"],
             [<Code key="1" copy>columns</Code>, "2, 3, 4", "Required"],
@@ -30,7 +30,7 @@ export default function Page() {
       </Section>
       <Section name="ImageProvider">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>component</Code>, "Takes src, alt, sizes and priority, and fills its box: next/image with fill, for one.", "img"],
           ]}

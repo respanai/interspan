@@ -21,7 +21,7 @@ export default function Page() {
       </Section>
       <Section name="VideoFrame">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>label</Code>, "What the video is, read out.", "Required"],
             [<Code key="1" copy>children</Code>, "The page's own video, kept by ref.", "Required"],
@@ -35,7 +35,7 @@ export default function Page() {
       </Section>
       <Section name="VideoBar">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>kind</Code>, "clip, tile (scrubber and play only), live (no scrubber)", "Required"],
             [<Code key="1" copy>playing, onPlay</Code>, "Owned by the page.", "Required"],
@@ -50,7 +50,7 @@ export default function Page() {
       </Section>
       <Section name="VideoToolbar">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>start, end</Code>, "Tools under the frame, at either end.", "None"],
           ]}

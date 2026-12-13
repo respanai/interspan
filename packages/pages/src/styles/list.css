@@ -24,7 +24,7 @@
   top: calc(0.5cap - var(--interspan-space-4) / 2);
   width: var(--interspan-space-4);
   height: var(--interspan-space-4);
-  background: var(--interspan-color-ink-faint);
+  background: var(--interspan-color-text-quaternary);
 }
 .interspan-list[data-variant="number"] li {
   counter-increment: interspan-list;
@@ -36,7 +36,7 @@
   top: 0;
   inset-inline-start: 0;
   text-box: trim-both cap alphabetic;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 /* Ruled: a hairline between items, one step from the words on each side. */
@@ -48,10 +48,10 @@
   padding-inline-start: 0;
 }
 .interspan-list[data-variant="ruled"] li {
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-list[data-variant="ruled"] li:last-child {
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 /* Two columns read across, row by row, on the full width: each column keeps a line under the measure. */
 .interspan-list[data-columns="2"] {
@@ -65,7 +65,7 @@
 }
 @media (min-width: 640px) {
   .interspan-list[data-variant="ruled"][data-columns="2"] li:nth-last-child(2):nth-child(odd) {
-    border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+    border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
   }
 }
 @media (max-width: 639px) {

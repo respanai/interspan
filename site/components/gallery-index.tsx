@@ -15,7 +15,7 @@ export function Gallery(props: { groups: { name: string; items: { name: string; 
             <a className="gallery-name" href={hrefOf(item.name)}>
               {item.name}
             </a>
-            <Text size="label" tone="soft">
+            <Text size="label" tone="secondary">
               {item.lead}
             </Text>
           </li>

@@ -15,7 +15,7 @@ export default function SignIn() {
               <Text as="h1" size="title">
                 Sign in
               </Text>
-              <Text size="body" tone="soft">
+              <Text size="body" tone="secondary">
                 Use the email you signed up with.
               </Text>
             </Stack>
@@ -34,7 +34,7 @@ export default function SignIn() {
           </Stack>
           <Dialog open={isForgotOpen} onClose={() => setIsForgotOpen(false)} title="Reset your password">
             <Stack gap={24}>
-              <Text size="body" tone="soft">
+              <Text size="body" tone="secondary">
                 A link goes to {email || "your email"}. It expires in an hour.
               </Text>
               <Button size="large" variant="primary" onClick={() => setIsForgotOpen(false)}>

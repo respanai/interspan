@@ -15,7 +15,7 @@ export default function Verify() {
               <Text as="h1" size="title">
                 Check your email
               </Text>
-              <Text size="body" tone="soft">
+              <Text size="body" tone="secondary">
                 We sent a code to ana@tidewater.dev. It works for ten minutes.
               </Text>
             </Stack>

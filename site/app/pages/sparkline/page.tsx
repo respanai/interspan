@@ -15,10 +15,10 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="a" copy>values</Code>, "Numbers, null for a gap", "Required"],
-            [<Code key="b" copy>tone</Code>, "ink, success, warning, error", "ink"],
+            [<Code key="b" copy>tone</Code>, "neutral, success, warning, error", "neutral"],
             [<Code key="c" copy>label</Code>, "Names the trend; without it the line is decoration", "None"],
           ]}
         />

@@ -57,16 +57,16 @@ export default function Review() {
             ]}
           />
           <Slider label="Zoom" hideLabel min={50} max={200} step={10} value={zoom} onChange={setZoom} />
-          <Text size="label" tone="muted">
+          <Text size="label" tone="tertiary">
             {zoom}%
           </Text>
         </Row>
         <Table
-          columns={[{ name: "Clip", nowrap: true }, { name: "Stream" }, { name: "Length", align: "end" }, { name: "Labels" }, { name: "State", tone: "soft", narrow: true }]}
+          columns={[{ name: "Clip", nowrap: true }, { name: "Stream" }, { name: "Length", align: "end" }, { name: "Labels" }, { name: "State", tone: "secondary", narrow: true }]}
           rows={CLIPS.map((c, i) => [i === at ? `${c.id}, open` : c.id, c.stream, c.length, c.labels, c.state])}
         />
         <Row spread>
-          <Text size="label" tone="soft">
+          <Text size="label" tone="secondary">
             {clip ? `${clip.id} of ${CLIPS.length} in this batch` : ""}
           </Text>
           <Row gap={8}>

@@ -5,7 +5,7 @@ import { Source } from "@/components/source";
 
 export const metadata = { title: "Page" };
 
-const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft" as const, narrow: true }];
+const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary" as const, narrow: true }];
 const prop = (name: string, values: string, fallback: string): ReactNode[] => [
   <Code key={name} copy>
     {name}
@@ -46,13 +46,13 @@ export default function Page() {
             ["end", "After the page, never above the window's foot", "Marketing, articles"],
           ]}
         />
-        <Text size="body" tone="soft">
+        <Text size="body" tone="secondary">
           A place is offered once: the Page leaves out any footer link the header already has.
         </Text>
         <Example name="page/footer" />
       </Section>
       <Section name="Rail">
-        <Text size="body" tone="soft">
+        <Text size="body" tone="secondary">
           The <Link href="/blocks/reference/" variant="inline">API reference</Link> block holds its request and response in a wide rail, and its endpoints in folders.
         </Text>
       </Section>

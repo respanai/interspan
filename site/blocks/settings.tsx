@@ -66,7 +66,7 @@ export default function Settings() {
         </Section>
         <Section name="Email">
           <Stack gap={16}>
-            <Text size="label" tone="soft">
+            <Text size="label" tone="secondary">
               Summary
             </Text>
             <Row>
@@ -91,7 +91,7 @@ export default function Settings() {
         </Section>
         <Section name="Delete">
           <Stack gap={16}>
-            <Text size="body" tone="soft">
+            <Text size="body" tone="secondary">
               Deletes every stream, clip and label. It cannot be undone.
             </Text>
             <Row>
@@ -102,7 +102,7 @@ export default function Settings() {
       </Stack>
       <Dialog open={isDeleteOpen} onClose={() => setIsDeleteOpen(false)} title="Delete Tidewater Lab?">
         <Stack gap={24}>
-          <Text size="body" tone="soft">
+          <Text size="body" tone="secondary">
             Every stream, clip and label goes with it.
           </Text>
           <Row>

@@ -92,7 +92,7 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
   --interspan-font-family-mono: ${t.mono.roboto.family};
 }
 :root[data-mode="dark"] {
-  background: ${t.colorDark.paper.value};
+  background: ${t.colorDark.bg.value};
   color-scheme: dark;
 }
 .interspan[data-mode="light"] {

@@ -26,7 +26,7 @@
   text-align: start;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-table :is(th, td) {
   padding-block: var(--interspan-space-16);
@@ -34,7 +34,7 @@
   text-align: start;
   vertical-align: baseline;
   font-weight: var(--interspan-font-weight-regular);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-table :is(th, td):first-child {
   padding-inline-start: 0;
@@ -48,7 +48,7 @@
 .interspan-table thead th {
   white-space: nowrap;
   padding-top: 0;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   vertical-align: bottom;
   text-box: trim-start cap alphabetic;
 }
@@ -59,17 +59,17 @@
 /* A row is its letters and a step above and below them. */
 .interspan-table tbody :is(th, td) {
   text-box: trim-both cap alphabetic;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-table tbody tr:last-child :is(th, td) {
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-table [data-align="end"] {
   text-align: end;
   white-space: nowrap;
 }
-.interspan-table [data-tone="soft"] {
-  color: var(--interspan-color-ink-soft);
+.interspan-table [data-tone="secondary"] {
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-table [data-nowrap] {
   white-space: nowrap;

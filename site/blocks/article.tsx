@@ -37,13 +37,13 @@ export default function Article() {
         <Cell span={2}>
           <Stack gap={40}>
             <Stack gap={24}>
-              <Text size="label" tone="soft">
+              <Text size="label" tone="secondary">
                 Research · March 3
               </Text>
               <Text as="h1" size="display">
                 Introducing Tide-2
               </Text>
-              <Text size="lead" tone="soft">
+              <Text size="lead" tone="secondary">
                 A model that watches a stream, keeps what it has seen and answers questions while it watches.
               </Text>
             </Stack>

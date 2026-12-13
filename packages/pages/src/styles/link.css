@@ -1,8 +1,8 @@
 /* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */
 @layer interspan.components {
 .interspan-link {
-  color: var(--interspan-color-ink);
-  text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);
+  color: var(--interspan-color-text);
+  text-decoration: underline var(--interspan-color-text-quaternary) var(--interspan-size-line);
   text-underline-offset: 0.2em;
   transition:
     text-decoration-color var(--interspan-duration-fast),
@@ -29,7 +29,7 @@
   text-underline-offset: 0.3em;
 }
 .interspan-link[data-variant="subtle"] {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-decoration: none;
 }
 @media (hover: hover) {
@@ -37,7 +37,7 @@
     text-decoration-color: currentColor;
   }
   .interspan-link[data-variant="subtle"]:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 @media (hover: none) {

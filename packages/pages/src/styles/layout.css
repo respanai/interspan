@@ -169,6 +169,6 @@
 /* Separator: a hairline. Use it only where the structure needs one. */
 .interspan-separator {
   border: 0;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 }

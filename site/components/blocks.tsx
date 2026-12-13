@@ -46,7 +46,7 @@ export function BlockIndex(props: { shelf: BlockShelf }) {
         <Text as="h1" size="display">
           Blocks
         </Text>
-        <Text size="lead" tone="soft">
+        <Text size="lead" tone="secondary">
           Pieces and whole screens made only of components, with no CSS of their own. Copy one in and it is yours.
         </Text>
       </Stack>
@@ -73,7 +73,7 @@ export function BlockPage(props: { block: Block }) {
         <Text as="h1" size="display">
           {b.name}
         </Text>
-        <Text size="lead" tone="soft">
+        <Text size="lead" tone="secondary">
           {b.description}
         </Text>
       </Stack>
@@ -83,7 +83,7 @@ export function BlockPage(props: { block: Block }) {
           <Text as="h2" size="heading">
             Add it
           </Text>
-          <Text size="body" tone="soft">
+          <Text size="body" tone="secondary">
             Copies the file into components/blocks and installs the package it imports from.
           </Text>
         </Stack>

@@ -8,7 +8,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   cursor: pointer;
   visibility: hidden;
   transition: color var(--interspan-duration-fast);
@@ -33,7 +33,7 @@
 }
 @media (hover: hover) {
   .interspan-mode-switch:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* InMode: shown only while the page, set on <html> before the first paint, is in its mode. */
@@ -59,17 +59,17 @@
   background: none;
   font: inherit;
   letter-spacing: inherit;
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }
 .interspan-mono-switch button[aria-pressed="true"] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   cursor: default;
 }
 @media (hover: hover) {
   .interspan-mono-switch button[aria-pressed="false"]:hover {
-    color: var(--interspan-color-ink-soft);
+    color: var(--interspan-color-text-secondary);
   }
 }
 }

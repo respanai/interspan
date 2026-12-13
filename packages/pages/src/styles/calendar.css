@@ -21,7 +21,7 @@
   flex: 1;
   padding-inline-start: var(--interspan-space-8);
   font-weight: var(--interspan-font-weight-strong);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
 .interspan-calendar-step,
@@ -45,7 +45,7 @@
   content: "";
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
-  background: var(--interspan-color-ink-soft);
+  background: var(--interspan-color-text-secondary);
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
   rotate: 90deg;
 }
@@ -62,34 +62,34 @@
 .interspan-calendar-days th {
   height: var(--interspan-control-small-height);
   font-weight: var(--interspan-font-weight-regular);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   text-align: center;
 }
 .interspan-calendar-days button[data-today] {
   font-weight: var(--interspan-font-weight-strong);
 }
 .interspan-calendar-days td[data-between] {
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
 }
 /* The ends of a span join the wash between them, so the span reads as one band. */
 .interspan-calendar-days td[data-start] {
-  background: linear-gradient(to right, transparent 50%, var(--interspan-color-wash) 50%);
+  background: linear-gradient(to right, transparent 50%, var(--interspan-color-bg-subtle) 50%);
 }
 .interspan-calendar-days td[data-end] {
-  background: linear-gradient(to left, transparent 50%, var(--interspan-color-wash) 50%);
+  background: linear-gradient(to left, transparent 50%, var(--interspan-color-bg-subtle) 50%);
 }
 .interspan-calendar-days button[aria-pressed="true"] {
-  background: var(--interspan-color-ink);
-  color: var(--interspan-color-on-ink);
+  background: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
 }
 .interspan-calendar-days button:disabled {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
   cursor: default;
 }
 @media (hover: hover) {
   .interspan-calendar-step:hover,
   .interspan-calendar-days button:not(:disabled, [aria-pressed="true"]):hover {
-    background: var(--interspan-color-wash-hover);
+    background: var(--interspan-color-bg-subtle-hover);
   }
 }
 .interspan-calendar-step:focus-visible,
@@ -98,7 +98,7 @@
   outline-offset: calc(var(--interspan-size-outline) * -1);
 }
 .interspan-calendar-days button[aria-pressed="true"]:focus-visible {
-  outline-color: var(--interspan-color-paper);
+  outline-color: var(--interspan-color-bg);
   outline-offset: calc(var(--interspan-size-outline) * -2);
 }
 }

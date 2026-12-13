@@ -78,7 +78,7 @@ export default function Lab() {
               <Text as="h1" size="display">
                 We study how machines remember what they see.
               </Text>
-              <Text size="lead" tone="soft">
+              <Text size="lead" tone="secondary">
                 Six people working on perception that runs for hours and keeps its place.
               </Text>
             </Stack>
@@ -104,7 +104,7 @@ export default function Lab() {
             <Stack gap={40}>
               <Stack gap={24}>
                 <Stack gap={16}>
-                  <Text size="label" tone="soft">
+                  <Text size="label" tone="secondary">
                     Okafor, Varga, Ellison · November 28, 2026
                   </Text>
                   <Text as="h3" size="title">
@@ -153,7 +153,7 @@ export default function Lab() {
             <Cell key={person.name} span={1} start={i % 3 === 0 ? 2 : undefined}>
               <Stack gap={12}>
                 <Text size="body">{person.name}</Text>
-                <Text size="label" tone="soft">
+                <Text size="label" tone="secondary">
                   {person.role}
                 </Text>
               </Stack>

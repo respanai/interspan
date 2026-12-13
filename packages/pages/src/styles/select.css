@@ -7,12 +7,12 @@
   padding-inline: var(--interspan-field-padding) calc(var(--interspan-field-padding) + var(--interspan-size-box));
   border: 0;
   border-radius: var(--interspan-radius);
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
   outline: var(--interspan-size-line) solid transparent;
   outline-offset: calc(var(--interspan-size-line) * -1);
   -webkit-appearance: none;
   appearance: none;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   font: var(--interspan-control-font);
   letter-spacing: var(--interspan-control-tracking);
   text-overflow: ellipsis;
@@ -22,11 +22,11 @@
     outline-color var(--interspan-duration-fast);
 }
 .interspan-select select:has(option[value=""]:checked) {
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-select select option {
-  color: var(--interspan-color-ink);
-  background: var(--interspan-color-paper);
+  color: var(--interspan-color-text);
+  background: var(--interspan-color-bg);
 }
 /* The arrow: the system's mark at the end of the box, hung a quarter into the padding as the Picker's is. */
 .interspan-select-control {
@@ -41,7 +41,7 @@
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
   translate: 0 -50%;
-  background: var(--interspan-color-ink-soft);
+  background: var(--interspan-color-text-secondary);
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
   pointer-events: none;
 }
@@ -51,16 +51,16 @@
 }
 @media (hover: hover) {
   .interspan-select select:not(:disabled):hover {
-    background-color: var(--interspan-color-wash-hover);
+    background-color: var(--interspan-color-bg-subtle-hover);
   }
 }
 .interspan-select[data-invalid] select {
   outline-color: var(--interspan-color-error);
 }
 .interspan-select select:disabled {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   background: none;
-  outline: var(--interspan-size-line) dashed var(--interspan-color-edge);
+  outline: var(--interspan-size-line) dashed var(--interspan-color-border-strong);
   cursor: not-allowed;
 }
 @media (max-width: 639px) {

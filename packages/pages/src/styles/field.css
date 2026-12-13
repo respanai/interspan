@@ -11,7 +11,7 @@
 .interspan-field > label {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
   margin-bottom: var(--interspan-space-8);
 }
@@ -24,8 +24,8 @@
   padding-inline: var(--interspan-field-padding);
   border: 0;
   border-radius: var(--interspan-radius);
-  background: var(--interspan-color-wash);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
   font: var(--interspan-control-font);
   letter-spacing: var(--interspan-control-tracking);
   outline: var(--interspan-size-line) solid transparent;
@@ -60,18 +60,18 @@
   padding-block: var(--interspan-space-8);
 }
 .interspan-field > :is(input, textarea, .interspan-field-date)::placeholder {
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 /* Under a pointer the fill takes a step. Writing in it: a hairline of ink inside the box. Reached from the keyboard, the
    box takes the system's focus ring, drawn inside its edge: one ring, which a scrolling column can never cut. A text
    field matches :focus-visible on a click as well, so Field marks keyboard focus itself (data-keyboard-focus). Select shares the ring. */
 @media (hover: hover) {
   .interspan-field > :is(input, textarea, .interspan-field-date):not(:disabled, :focus):hover {
-    background-color: var(--interspan-color-wash-hover);
+    background-color: var(--interspan-color-bg-subtle-hover);
   }
 }
 .interspan-field > :is(input, textarea, .interspan-field-date):focus {
-  outline-color: var(--interspan-color-ink);
+  outline-color: var(--interspan-color-text);
 }
 .interspan-field[data-keyboard-focus] :is(input, textarea, select, .interspan-field-date):focus {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
@@ -91,7 +91,7 @@
   margin-top: var(--interspan-space-8);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   text-box: trim-both cap alphabetic;
 }
 /* Mono for a URL, a path or data: the code font at the field's own size, so the line keeps its height. */
@@ -101,9 +101,9 @@
 }
 /* A value that cannot change here: soft, in a dashed frame with no fill, and no pointer to write with. */
 .interspan-field > :is(input, textarea, .interspan-field-date):disabled {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   background: none;
-  outline: var(--interspan-size-line) dashed var(--interspan-color-edge);
+  outline: var(--interspan-size-line) dashed var(--interspan-color-border-strong);
   cursor: not-allowed;
 }
 /* A date: the day as people write it, and the arrow Select draws. It opens the system's month, not the browser's. */
@@ -116,7 +116,7 @@
   cursor: pointer;
 }
 .interspan-field-date[data-empty] {
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-field-date::after {
   content: "";
@@ -124,15 +124,15 @@
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
   margin-inline-end: calc(var(--interspan-space-4) * -1);
-  background: var(--interspan-color-ink-soft);
+  background: var(--interspan-color-text-secondary);
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
 }
 .interspan-field-date[aria-expanded="true"] {
-  outline-color: var(--interspan-color-ink);
+  outline-color: var(--interspan-color-text);
 }
 .interspan-field-date[aria-expanded="true"]::after {
   rotate: 180deg;
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
 }
 /* On a phone a large field's words take the phone's input size, so the browser never zooms in. A small field keeps its
    label size and its height, to stand in a row of small buttons; in a Controls row on a phone every field is large. */
@@ -160,7 +160,7 @@
 .interspan-field-unit {
   align-self: center;
   pointer-events: none;
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   padding-inline: var(--interspan-field-padding);
