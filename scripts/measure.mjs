@@ -33,7 +33,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog"];
+const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
 const pages = ["/", "/blocks/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge"].map((n) => `/pages/${n}/`)];
 const fails = [];
@@ -368,6 +368,48 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       }, width >= 1100);
       checks++;
       if (found.length) fails.push(`${width} ${path}: ${found.join("; ")}`);
+    }
+  }
+  await ctx.close();
+}
+// States paint: a button that opens something looks open while it is, in light and dark, and returns to rest when closed.
+// A declared state that paints nothing (a rule another rule outranks) fails here, in a real render.
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const p = await ctx.newPage();
+  const look = (el) =>
+    el.evaluate((e) => {
+      const c = getComputedStyle(e);
+      const arrow = e.querySelector(".interspan-picker-arrow");
+      return [c.backgroundColor, c.color, c.borderColor, c.outlineColor, getComputedStyle(e, "::after").rotate, arrow ? getComputedStyle(arrow).rotate : ""].join(" | ");
+    });
+  for (const mode of ["light", "dark"]) {
+    for (const path of ["/pages/picker/", "/pages/menu/", "/pages/split-button/", "/pages/field/"]) {
+      await p.goto(base + path);
+      await p.evaluate((m) => document.documentElement.setAttribute("data-mode", m), mode);
+      const openers = p.locator('.example-stage button[aria-haspopup]:not(:disabled), .example-stage button.interspan-field-date');
+      const count = await openers.count();
+      for (let i = 0; i < count; i++) {
+        const o = openers.nth(i);
+        if (!(await o.isVisible())) continue;
+        await o.scrollIntoViewIfNeeded();
+        await p.mouse.move(0, 0);
+        await p.waitForTimeout(220);
+        const rest = await look(o);
+        await o.click();
+        await p.mouse.move(0, 0);
+        await p.waitForTimeout(220);
+        const open = await look(o);
+        checks++;
+        if (open === rest) fails.push(`${mode} ${path} opener ${i}: looks the same open as closed (${rest})`);
+        await p.keyboard.press("Escape");
+        await p.mouse.move(0, 0);
+        // Focus comes back to the opener with its ring; the ring is focus, not open, so it is left out of the comparison.
+        await o.evaluate((e) => e.blur());
+        await p.waitForTimeout(220);
+        checks++;
+        if ((await look(o)) !== rest) fails.push(`${mode} ${path} opener ${i}: still looks open after Escape`);
+      }
     }
   }
   await ctx.close();

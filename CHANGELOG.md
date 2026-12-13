@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.43.1 (2026-12-13)
+
+Open buttons look open
+
+- Picker, Menu, SplitButton and the date field: while their list is open the button stays pressed and its arrow turns up, in ink, so the list's button is plain to see.
+
 ## 0.43.0 (2026-12-13)
 
 Folders, rails and API references
