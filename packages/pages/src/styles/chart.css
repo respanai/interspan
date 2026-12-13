@@ -423,6 +423,15 @@
   block-size: 100%;
   background: var(--interspan-color-bg-inverse);
 }
+/* A value that changes in view, a live count or a run filling up, glides to its new length instead of jumping. */
+:is(.interspan-meter-fill, .interspan-progress-part) {
+  transition: inline-size var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.interspan-meter-fill, .interspan-progress-part) {
+    transition: none;
+  }
+}
 .interspan-meter[data-tone] .interspan-meter-fill {
   background: var(--interspan-chart-color);
 }

@@ -1,5 +1,5 @@
 {
-  "version": "0.48.0",
+  "version": "0.49.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -12,7 +12,8 @@
         "hold.ts",
         "styles/base.css",
         "styles/marks.css",
-        "styles/scroll.css"
+        "styles/scroll.css",
+        "scroll-thumb.tsx"
       ],
       "packages": [
         "@fontsource-variable/inter"

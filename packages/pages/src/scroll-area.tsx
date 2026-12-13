@@ -2,6 +2,7 @@
 import { useRef, type ReactNode } from "react";
 import { useFocusStop } from "./focus-stop";
 import { useScrollState } from "./scroll-state";
+import { ScrollThumb } from "./scroll-thumb";
 
 /**
  * A region that scrolls on its own, up and down (y) or sideways (x). Its content fades out at an edge with more past it,
@@ -14,8 +15,11 @@ export function ScrollArea(props: { axis: "x" | "y"; label: string; children: Re
   useFocusStop(region, "scroll");
   useScrollState(region);
   return (
-    <div ref={region} className="interspan-scroll" data-axis={props.axis} role="region" aria-label={props.label}>
-      {props.children}
+    <div className="interspan-scroll-frame">
+      <div ref={region} className="interspan-scroll" data-axis={props.axis} role="region" aria-label={props.label}>
+        {props.children}
+      </div>
+      <ScrollThumb axis={props.axis} />
     </div>
   );
 }

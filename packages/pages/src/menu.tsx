@@ -6,6 +6,7 @@ import { floatingHost, usePlacement } from "./float";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { CopyLabel, useCopy } from "./copy-button";
+import { ScrollThumb } from "./scroll-thumb";
 
 /** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
 export type MenuItem = { name: string; href: string; onSelect?: never } | { name: string; onSelect: () => void; href?: never };
@@ -110,6 +111,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
           );
         })}
       </div>
+      <ScrollThumb axis="y" />
     </div>,
     container,
   );
