@@ -1,0 +1,45 @@
+/* Menu and SplitButton. The open list is the Picker's surface and rows; a row here is a link or a button, so it loses what
+   the browser gives those and reads as a row: full width, words at the start, no underline. */
+@layer interspan.components {
+.interspan-menu-item {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-ink);
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+}
+/* Focus is the active row: the keys move both, so the row's fill is its focus and no ring is drawn on top. */
+.interspan-menu-item:focus-visible {
+  background: var(--interspan-color-raised-hover);
+}
+.interspan-menu-opener[data-open],
+.interspan-split-opener[data-open] {
+  background-color: var(--interspan-color-wash-press);
+}
+/* SplitButton: two buttons with a hairline of paper between them, so they read as one control and stay two stops. */
+.interspan-split {
+  display: inline-flex;
+  flex: none;
+  align-self: start;
+  justify-self: start;
+  width: max-content;
+  gap: var(--interspan-size-line);
+  vertical-align: middle;
+}
+/* The opener is square and holds only the arrow, on its 16 grid, in the middle. */
+.interspan-split-opener[data-size="small"] {
+  width: var(--interspan-control-small-height);
+  padding-inline: 0;
+}
+.interspan-split-opener[data-size="large"] {
+  width: var(--interspan-control-large-height);
+  padding-inline: 0;
+}
+.interspan-split-opener .interspan-picker-arrow {
+  margin-inline: 0;
+}
+}

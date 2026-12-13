@@ -6,6 +6,8 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
     name: "Actions",
     items: [
       { name: "Button", also: "cta" },
+      { name: "Menu", also: "dropdown actions overflow more export" },
+      { name: "SplitButton", also: "split button dropdown copy page menu" },
       { name: "Link", also: "anchor href" },
       { name: "LinkCard", also: "card integration partner" },
       { name: "CallToAction", also: "cta banner" },
@@ -47,6 +49,7 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
       { name: "Steps", also: "instructions how to" },
       { name: "Quote", also: "blockquote testimonial" },
       { name: "Callout", also: "alert note banner admonition" },
+      { name: "Badge", also: "tag label chip pill status method http" },
       { name: "Compare", also: "do dont good bad right wrong example" },
       { name: "Sidenote", also: "margin note footnote" },
       { name: "Accordion", also: "faq disclosure collapse" },
