@@ -275,18 +275,93 @@ main:focus {
 .index-preview :is(.interspan-field, .interspan-accordion, .interspan-table-wrap, .interspan-callout) {
   width: calc(var(--interspan-space-104) * 2.5);
 }
-/* The wall: small finished pieces packed down three columns, each on a hairline and nothing more. */
+/* The wall: small finished pieces packed down four columns (three, two, one as the window narrows), each on a hairline
+   and nothing more. A place holds its pieces in one grid cell, so its height is the tallest of them and never changes as
+   they take turns. */
 .wall {
-  columns: 3;
+  columns: 4;
   column-gap: var(--interspan-layout-gutter);
 }
-.wall-piece {
+.wall-cell {
   break-inside: avoid;
-  margin-bottom: var(--interspan-layout-gutter);
-  padding: var(--interspan-space-24);
+  padding-bottom: var(--interspan-layout-gutter);
+}
+.wall-piece {
+  /* Holds what a piece places absolutely, such as a checkbox's hidden input, so a cut wall clips it too. */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border: var(--interspan-size-line) solid var(--interspan-color-border);
 }
-@media (max-width: 1099px) {
+.wall-act {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-area: 1 / 1;
+}
+.wall-pad {
+  padding: var(--interspan-space-24);
+}
+/* Taking turns: the piece leaving goes quickly, the one arriving comes in after it, a little slower, by the place's way. */
+.wall-act:not([data-open]) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--interspan-duration-leave) var(--interspan-ease-leave),
+    visibility var(--interspan-duration-leave) var(--interspan-ease-leave);
+}
+.wall-act[data-open] {
+  transition:
+    opacity calc(var(--interspan-duration-arrive) * 2) var(--interspan-ease-arrive) var(--interspan-duration-leave),
+    translate calc(var(--interspan-duration-arrive) * 2) var(--interspan-ease-arrive) var(--interspan-duration-leave),
+    clip-path calc(var(--interspan-duration-arrive) * 2) var(--interspan-ease-arrive) var(--interspan-duration-leave);
+}
+.wall-piece[data-way="rise"] > .wall-act:not([data-open]) {
+  translate: 0 var(--interspan-space-16);
+}
+.wall-piece[data-way="slide"] > .wall-act:not([data-open]) {
+  translate: var(--interspan-space-24) 0;
+}
+.wall-piece[data-way="wipe"] > .wall-act:not([data-open]) {
+  clip-path: inset(0 0 100% 0);
+}
+.wall-piece[data-way="wipe"] > .wall-act[data-open] {
+  clip-path: inset(0);
+}
+/* A piece that changes in its place, a notice after a notice, fades in. */
+.wall-arrive {
+  animation: wall-arrive calc(var(--interspan-duration-arrive) * 2) var(--interspan-ease-arrive);
+}
+@keyframes wall-arrive {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-act,
+  .wall-act[data-open] {
+    transition: none;
+  }
+  .wall-arrive {
+    animation: none;
+  }
+}
+/* The home page's wall: cut at a fixed height, its foot fading into the page over the largest step. */
+.wall-cut {
+  --wall-fade: var(--interspan-space-168);
+  max-height: calc(var(--interspan-space-104) * 12);
+  overflow: clip;
+  overflow-clip-margin: var(--interspan-space-4);
+  mask-image: linear-gradient(to bottom, var(--interspan-color-bg) calc(100% - var(--wall-fade)), transparent);
+}
+.wall-pause[data-still] {
+  visibility: hidden;
+}
+@media (max-width: 1279px) {
+  .wall {
+    columns: 3;
+  }
+}
+@media (max-width: 1023px) {
   .wall {
     columns: 2;
   }
@@ -295,7 +370,10 @@ main:focus {
   .wall {
     columns: 1;
   }
-  .wall-piece {
+  .wall-cut {
+    max-height: calc(var(--interspan-space-104) * 16);
+  }
+  .wall-pad {
     padding: var(--interspan-space-16);
   }
   .stage {

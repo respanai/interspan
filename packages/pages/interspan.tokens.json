@@ -1269,6 +1269,20 @@
         "unit": "px"
       },
       "$description": "Thickness of a meter's bar"
+    },
+    "scrollbar": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Thickness of a scrollbar, drawn over the content so it takes no room"
+    },
+    "scrollbar-hover": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Thickness of a scrollbar under the pointer, wide enough to drag"
     }
   },
   "radius": {

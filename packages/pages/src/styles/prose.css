@@ -1,6 +1,6 @@
 /* Prose: plain HTML set for long reading. Its rules reach plain elements only: a component placed inside (Steps, a Table,
    a LinkCard) and everything in it keep their own look, with no second number or stray underline.
-   Set for long reading, 15/24 on a 600 measure, on one rhythm. Blocks sit 24 apart, a heading takes 40 above and holds the block after it. */
+   Set for long reading, 15/24 on a 600 measure, on one rhythm. Blocks sit 24 apart; a second-level heading takes a section's space above, a third-level 40, and each holds the block after it. */
 @layer interspan.components {
 .interspan-prose {
   display: flow-root;
@@ -12,15 +12,20 @@
 .interspan-prose > * {
   margin-block: var(--interspan-space-24) 0;
 }
-.interspan-prose > :first-child {
+/* Only the start of a document loses its space. A Prose that follows something, such as text split around a component,
+   keeps the space above a heading that opens it, so a subtitle stands as far from what came before wherever it sits. */
+.interspan-prose > :first-child:not(h2, h3, h4, h5, h6),
+.interspan-prose:first-child > :first-child {
   margin-top: 0;
 }
 .interspan-prose :is(h2, h3, p, li, blockquote, figcaption):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }
+/* A second-level heading opens a section: as far from what came before as one Section from the next, 104 on a desktop and 64
+   under it, so a docs page set in Prose reads on the same rhythm as one built from Sections. */
 .interspan-prose h2:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  margin-top: var(--interspan-space-40);
+  margin-top: var(--interspan-layout-section);
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
@@ -102,11 +107,15 @@
 }
 .interspan-prose pre:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   overflow-x: auto;
+  scrollbar-width: none;
   padding: var(--interspan-space-16);
   background: var(--interspan-color-bg-subtle);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   tab-size: 2;
+}
+.interspan-prose pre:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::-webkit-scrollbar {
+  display: none;
 }
 .interspan-prose :is(img, video):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   display: block;

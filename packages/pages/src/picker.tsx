@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Calendar } from "./calendar";
+import { ScrollThumb } from "./scroll-thumb";
 import { flag } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 
@@ -270,6 +271,7 @@ export function Picker(props: Common & (One | Many | Range)) {
                 ))}
                 {rows.length === 0 ? <p className="interspan-picker-none">No matches</p> : null}
               </div>
+              <ScrollThumb axis="y" />
               {custom}
             </div>,
             container,

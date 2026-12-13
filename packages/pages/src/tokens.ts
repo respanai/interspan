@@ -214,6 +214,8 @@ export const size = {
   spark: { value: 24, use: "Height of a sparkline" },
   stroke: { value: 1.5, use: "A chart's data line" },
   meter: { value: 4, use: "Thickness of a meter's bar" },
+  scrollbar: { value: 3, use: "Thickness of a scrollbar, drawn over the content so it takes no room" },
+  "scrollbar-hover": { value: 6, use: "Thickness of a scrollbar under the pointer, wide enough to drag" },
 } as const;
 
 export const radius = { value: 0, use: "Every corner" } as const;
