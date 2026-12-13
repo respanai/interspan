@@ -1,7 +1,9 @@
 "use client";
 import { useRef, type KeyboardEvent } from "react";
+import { Kbd } from "./kbd";
 
-export type SegmentedOption = { value: string; label: string };
+/** keys: the tool's shortcut, shown as a cap after the words inside the segment ("A", "I"). */
+export type SegmentedOption = { value: string; label: string; keys?: string };
 
 /**
  * Two to five modes of one tool, side by side, one chosen: Select or Draw, Track or Note. The chosen one is filled, the
@@ -43,6 +45,7 @@ export function Segmented(props: {
             onKeyDown={(e) => move(e, i)}
           >
             {o.label}
+            {o.keys ? <Kbd>{o.keys}</Kbd> : null}
           </button>
         );
       })}

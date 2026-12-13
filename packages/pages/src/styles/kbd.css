@@ -2,30 +2,36 @@
    as a hint and never competes with the button's name; ⌘ and K next to each other are the same height and the same width. A longer name (esc) widens the cap; it never grows taller. */
 @layer interspan.components {
 .interspan-kbd {
-  display: inline-grid;
-  place-items: center;
+  --interspan-kbd-height: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  display: inline-block;
   box-sizing: border-box;
-  min-width: calc(var(--interspan-space-16) + var(--interspan-space-4));
-  height: calc(var(--interspan-space-16) + var(--interspan-space-4));
-  padding-inline: var(--interspan-space-4);
+  min-width: var(--interspan-kbd-height);
+  height: var(--interspan-kbd-height);
+  /* The line is trimmed to its capitals and centered by padding, so a letter's capitals and a drawn symbol sit in the
+     middle of the cap, and the cap keeps the words' baseline beside it. */
+  padding: calc((var(--interspan-kbd-height) - 1cap) / 2) var(--interspan-space-4) 0;
   background: var(--interspan-color-wash);
   font: var(--interspan-font-small);
   font-family: var(--interspan-font-family-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   line-height: 1;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
   color: var(--interspan-color-ink-soft);
   vertical-align: baseline;
 }
-/* A drawn key symbol: 1em square, so its strokes are as tall as the letters' capitals and as heavy as their stems.
-   It holds a blank space, so it has the letters' baseline and sits level with them in a line or a button. */
+/* A drawn key symbol: exactly as tall and as wide as a capital, standing on the baseline, its strokes cropped to the box,
+   so ⌘ and K beside it are the same height, top and bottom. */
 .interspan-kbd-glyph {
   display: inline-block;
   overflow: hidden;
-  width: 1em;
-  height: 1em;
+  width: 1cap;
+  height: 1cap;
+  vertical-align: baseline;
   background: currentColor;
-  mask: var(--interspan-kbd-glyph) center / contain no-repeat;
+  mask: var(--interspan-kbd-glyph) center / 122% 122% no-repeat;
 }
 .interspan-kbd-glyph[data-key="command"] { --interspan-kbd-glyph: var(--interspan-glyph-key-command); }
 .interspan-kbd-glyph[data-key="shift"] { --interspan-kbd-glyph: var(--interspan-glyph-key-shift); }

@@ -99,12 +99,17 @@
   position: sticky;
   top: calc(var(--interspan-size-header) + var(--interspan-page-top));
   max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-page-foot-height, 0%));
-  /* As wide as its longest name and no wider, so its scrollbar stands beside the names, not at the column's far edge. */
+  /* As wide as its longest name and no wider. It scrolls with no bar drawn, which would sit on the names in Safari and
+     cut them; the edges fade where there is more. */
   justify-self: start;
   width: max-content;
+  scrollbar-width: none;
   max-width: calc(100% + var(--interspan-space-16));
   margin-inline: calc(var(--interspan-space-8) * -1);
   padding: 0 var(--interspan-space-8) var(--interspan-space-40);
+}
+.interspan-page-side::-webkit-scrollbar {
+  display: none;
 }
 /* A docs or app frame on a desktop: the side is as wide as its longest name and the page, at most 1040, stands in the
    middle of the window. Two equal columns hold it there; the left one never gets narrower than the side, so when the
@@ -163,7 +168,7 @@
   overflow: visible;
 }
 /* With no name, the logo stands alone: no hairline. */
-.interspan-header-home:not(:has(a + a))::before {
+.interspan-header-home:not(:has(a + a:not(.interspan-header-maker)))::before {
   display: none;
 }
 .interspan-header-home::before {
@@ -196,31 +201,25 @@
     color: var(--interspan-color-ink-soft);
   }
 }
-/* The maker after the logo: "by" and a smaller logo, soft; ink under a pointer. "by" is trimmed to its capitals and the
-   logo's foot is its baseline, so the group's foot is one baseline, set on the site logo's foot. The maker's logo is
-   seven tenths of the site's, so it reads second. */
+/* The maker reads as one phrase with the name before it (the site's name, else a logo in words): "Interspan by Respan",
+   the same size and weight, one word space apart,
+   so the two share a baseline by construction. Only color tells them apart: the maker is soft, ink under a pointer. */
 .interspan-header-home .interspan-header-maker {
   order: 3;
-  align-self: flex-end;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: var(--interspan-space-8);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
+  margin-inline-start: calc(0.25em - var(--interspan-space-16));
+  white-space: nowrap;
+}
+/* Under the desktop width the header keeps room for its places and the menu: the maker steps out. */
+@media (max-width: 1099px) {
+  .interspan-header-home .interspan-header-maker {
+    display: none;
+  }
+}
+.interspan-header-home .interspan-header-maker .interspan-text {
   color: var(--interspan-color-ink-soft);
 }
-.interspan-header-maker a {
-  color: inherit;
-  transition: color var(--interspan-duration-fast);
-}
-.interspan-header-maker > span {
-  text-box: trim-both cap alphabetic;
-}
-.interspan-header-home .interspan-header-maker :is(svg, img) {
-  height: calc(var(--interspan-header-logo) * 0.7);
-}
 @media (hover: hover) {
-  .interspan-header-maker a:hover {
+  .interspan-header-home a.interspan-header-maker:hover .interspan-text {
     color: var(--interspan-color-ink);
   }
 }
