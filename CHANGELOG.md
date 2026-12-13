@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.39.1 (2026-12-13)
+
+A changelog grouped by day
+
+- Section with a name: on a desktop the name stays in view beside a long part, under the header.
+- Docs: the changelog prints each day once, gives every release a title, and shows what a release added live beside its notes.
+
 ## 0.39.0 (2026-12-13)
 
 Controls for tools, one focus ring, centered docs

@@ -453,3 +453,13 @@ h2[id] {
   gap: var(--interspan-space-16);
   min-height: 0;
 }
+
+/* Changelog: what a release added, live, side by side where there is room, each stage as tall as its row. */
+.changelog-shown {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--interspan-space-104) * 3), 1fr));
+  gap: var(--interspan-space-24) var(--interspan-layout-gutter);
+}
+.changelog-shown .example-stage {
+  height: 100%;
+}
