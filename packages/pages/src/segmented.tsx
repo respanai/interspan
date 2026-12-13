@@ -8,7 +8,14 @@ export type SegmentedOption = { value: string; label: string };
  * others are words; every segment keeps its width whichever is chosen, so the row never moves. Arrow keys move the choice.
  * A choice among things to filter or show is a Picker; this is for a tool's mode, always in view.
  */
-export function Segmented(props: { label: string; options: SegmentedOption[]; value: string; onChange: (value: string) => void }) {
+export function Segmented(props: {
+  label: string;
+  options: SegmentedOption[];
+  value: string;
+  onChange: (value: string) => void;
+  /** Shown, not pressable: while the choice cannot change, such as during a request. */
+  disabled?: boolean;
+}) {
   const row = useRef<HTMLDivElement>(null);
   const move = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -31,6 +38,7 @@ export function Segmented(props: { label: string; options: SegmentedOption[]; va
             role="radio"
             aria-checked={isChosen}
             tabIndex={isChosen ? 0 : -1}
+            disabled={props.disabled}
             onClick={() => props.onChange(o.value)}
             onKeyDown={(e) => move(e, i)}
           >
