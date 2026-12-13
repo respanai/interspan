@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Example">
         <Example name="accordion/basic" />
       </Section>
+      <Section name="Compact">
+        <Example name="accordion/compact" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -23,6 +26,13 @@ export default function Page() {
               </Code>,
               "A name and its content for each.",
               "Required",
+            ],
+            [
+              <Code key="2" copy>
+                variant
+              </Code>,
+              "rows: questions on hairlines, as in a FAQ. compact: small lines with an arrow, for what most readers skip.",
+              "rows",
             ],
           ]}
         />
