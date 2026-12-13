@@ -13,12 +13,15 @@ export default function Page() {
       <Section name="Segmented">
         <Example name="segmented/basic" />
       </Section>
+      <Section name="With keys">
+        <Example name="segmented/keys" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="0" copy>label</Code>, "What the modes are, read out.", "Required"],
-            [<Code key="1" copy>options</Code>, "value, label; two to five", "Required"],
+            [<Code key="1" copy>options</Code>, "value, label, keys (the tool's shortcut, shown as a cap); two to five", "Required"],
             [<Code key="2" copy>value, onChange</Code>, "The chosen mode, owned by the page.", "Required"],
           ]}
         />

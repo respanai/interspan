@@ -39,6 +39,18 @@
     color: var(--interspan-color-ink);
   }
 }
+/* A tool's key sits after its words inside the segment, on a cap that stays visible on the chosen fill. */
+.interspan-segmented button:has(> .interspan-kbd) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-segmented button > .interspan-kbd {
+  font-weight: var(--interspan-font-weight-regular);
+}
+.interspan-segmented button[aria-checked="true"] > .interspan-kbd {
+  background: var(--interspan-color-paper);
+}
 .interspan-segmented button:focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
   outline-offset: calc(var(--interspan-size-outline) * -1);

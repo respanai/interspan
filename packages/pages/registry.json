@@ -1,5 +1,5 @@
 {
-  "version": "0.39.1",
+  "version": "0.40.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -198,6 +198,9 @@
       "files": [
         "segmented.tsx",
         "styles/segmented.css"
+      ],
+      "needs": [
+        "kbd"
       ]
     },
     "slider": {
