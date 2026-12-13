@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "A label, a line to write on and one error.";
+const LEAD = "A label, a box to write in and one error.";
 
 export const metadata = docMetadata("Field", LEAD, "/pages/field/");
 

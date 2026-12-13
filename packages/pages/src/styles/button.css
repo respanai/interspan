@@ -69,24 +69,33 @@
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
   color: var(--interspan-color-ink-faint);
 }
-/* The brand's mark: a primary opens it around its words under a pointer and closes it on the press, as the lab does.
-   The button widens and never moves up or down. Only the sides clip, so a bracket keeps its feet above and below the
-   capitals. Inter draws "[" from -279 to 1581 of 2048 against capitals from 0 to 1490, so it is raised 94/2048 of
-   an em to center on them. A brand with no mark sets mark-open and mark-close to none. */
+/* The brand's mark: a primary shows it around its words under a pointer and lets it go on the press, as the lab does.
+   The button never changes size: each mark is a box with no width beside the words, and the bracket spills out of it into
+   the padding, so a row of buttons never moves when one is pointed at. Only opacity changes. Inter draws "[" from -279 to 1581
+   of 2048 against capitals from 0 to 1490, so it is raised 94/2048 of an em to center on them. A brand with no mark sets
+   mark-open and mark-close to none. */
 .interspan-button-mark {
-  max-width: 0;
-  overflow-x: clip;
-  overflow-y: visible;
+  display: inline-flex;
+  width: 0;
+  overflow: visible;
   text-box: trim-both cap alphabetic;
-  transition: max-width var(--interspan-duration-arrive);
+  opacity: 0;
+  transition: opacity var(--interspan-duration-arrive);
 }
 .interspan-button-mark::before {
   display: inline-block;
+  flex: none;
   translate: 0 -0.046em;
+}
+.interspan-button-mark:first-child {
+  justify-content: flex-end;
 }
 .interspan-button-mark:first-child::before {
   content: var(--interspan-mark-open);
   margin-inline-end: var(--interspan-space-4);
+}
+.interspan-button-mark:last-child {
+  justify-content: flex-start;
 }
 .interspan-button-mark:last-child::before {
   content: var(--interspan-mark-close);
@@ -103,13 +112,13 @@
     color: var(--interspan-color-ink);
   }
   .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover:not(:active) .interspan-button-mark {
-    max-width: 1em;
+    opacity: 1;
   }
 }
 /* Without a pointer that hovers, the mark stands open from the start. */
 @media (hover: none) {
   .interspan-button[data-variant="primary"] .interspan-button-mark {
-    max-width: 1em;
+    opacity: 1;
   }
 }
 /* A press never changes the size: the fill takes one more step, the moment it is held. */

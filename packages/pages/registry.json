@@ -1,5 +1,5 @@
 {
-  "version": "0.32.0",
+  "version": "0.33.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -61,6 +61,7 @@
     "tooltip": {
       "files": [
         "tooltip.tsx",
+        "float.ts",
         "styles/tooltip.css"
       ]
     },
@@ -147,6 +148,16 @@
       ],
       "needs": [
         "field"
+      ]
+    },
+    "picker": {
+      "files": [
+        "picker.tsx",
+        "float.ts",
+        "styles/picker.css"
+      ],
+      "needs": [
+        "button"
       ]
     },
     "checkbox": {

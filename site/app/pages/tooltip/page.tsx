@@ -20,7 +20,9 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="1" copy>content</Code>, "Tooltip: a few words. HoverCard: any content.", "Required"],
+            [<Code key="1" copy>content</Code>, "Tooltip: a few words.", "Required"],
+            [<Code key="3" copy>title, description</Code>, "HoverCard: a title over its line, set by the card.", "Required"],
+            [<Code key="4" copy>preview</Code>, "HoverCard, in place of a title: the thing itself, a specimen or a picture.", "None"],
             [<Code key="2" copy>open</Code>, "Tooltip only. Holds it open.", "Follows the pointer"],
           ]}
         />

@@ -5,7 +5,7 @@ import { flag } from "./flag";
 export type SelectOption = { value: string; label: string };
 
 /**
- * A label, one choice from a list and a place for one error, on the same line as a Field.
+ * A label, one choice from a list and a place for one error, in the same box as a Field. In a toolbar, use Picker.
  * Give `value` and `onChange` to own the choice, or `defaultValue` to let the select keep it.
  * With a `placeholder` nothing is chosen at first, and the placeholder shows muted.
  * A select matches :focus-visible on a click too, so it tells keyboard focus apart itself, like a Field.

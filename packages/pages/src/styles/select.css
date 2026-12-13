@@ -1,20 +1,25 @@
-/* Select: a Field's line with a small chevron at its end. The browser's own list opens, so it works the same with a finger. */
+/* Select: a Field's box with the system's arrow at its end. The browser's own list opens, so it works the same with a finger. */
 @layer interspan.components {
 .interspan-select select {
   display: block;
   width: 100%;
   height: var(--interspan-control-large-height);
-  padding-inline: 0 var(--interspan-space-24);
+  padding-inline: var(--interspan-field-padding) calc(var(--interspan-field-padding) + var(--interspan-size-box));
   border: 0;
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-edge);
   border-radius: var(--interspan-radius);
-  background: none;
+  background: var(--interspan-color-wash);
+  outline: var(--interspan-size-line) solid transparent;
+  outline-offset: calc(var(--interspan-size-line) * -1);
+  -webkit-appearance: none;
+  appearance: none;
   color: var(--interspan-color-ink);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   text-overflow: ellipsis;
   cursor: pointer;
-  transition: border-color var(--interspan-duration-fast);
+  transition:
+    background-color var(--interspan-duration-fast),
+    outline-color var(--interspan-duration-fast);
 }
 .interspan-select[data-size="small"] select {
   height: var(--interspan-control-small-height);
@@ -28,7 +33,7 @@
   color: var(--interspan-color-ink);
   background: var(--interspan-color-paper);
 }
-/* The chevron: the system's mark at the end of the line, centered on the text. */
+/* The arrow: the system's mark at the end of the box, hung a quarter into the padding as the Picker's is. */
 .interspan-select-control {
   position: relative;
   display: block;
@@ -36,21 +41,32 @@
 .interspan-select-control::after {
   content: "";
   position: absolute;
-  inset-inline-end: 0;
+  inset-inline-end: calc(var(--interspan-field-padding) - var(--interspan-space-4));
   top: 50%;
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
   translate: 0 -50%;
   background: var(--interspan-color-ink-soft);
-  mask: var(--interspan-mark-chevron-down) center / 100% no-repeat;
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
   pointer-events: none;
 }
 /* Focus: the system's ring, from the keyboard only, around the label and the line together, like a Field. */
 .interspan-select select:focus-visible {
   outline: none;
 }
+@media (hover: hover) {
+  .interspan-select select:not(:disabled):hover {
+    background-color: var(--interspan-color-wash-hover);
+  }
+}
 .interspan-select[data-invalid] select {
-  border-bottom-color: var(--interspan-color-error);
+  outline-color: var(--interspan-color-error);
+}
+.interspan-select select:disabled {
+  color: var(--interspan-color-ink-soft);
+  background: none;
+  outline: var(--interspan-size-line) dashed var(--interspan-color-edge);
+  cursor: not-allowed;
 }
 @media (max-width: 639px) {
   .interspan-select select {

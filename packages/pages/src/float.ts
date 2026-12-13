@@ -1,0 +1,63 @@
+"use client";
+import { useLayoutEffect, useRef } from "react";
+
+/**
+ * Places a fixed popover beside what it belongs to while it is open, and again on scroll, resize and when it changes size.
+ * top: above, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
+ * so the line it came from stays readable. `matchWidth` makes it at least as wide as what it belongs to.
+ * Returns the ref to put on the floating element.
+ */
+export function usePlacement(
+  isOpen: boolean,
+  target: Element | null | undefined,
+  side: "top" | "bottom",
+  matchWidth = false,
+) {
+  const floating = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const f = floating.current;
+    if (!isOpen || !target || !f) return;
+    // A popover sits in the top layer, so it shows above an open modal dialog as well as the page.
+    if (typeof f.showPopover === "function" && !f.matches(":popover-open")) f.showPopover();
+    const place = () => {
+      // The gap comes from the stylesheet, resolved to pixels: a token is a formula, never a number to parse.
+      const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;
+      const r = target.getBoundingClientRect();
+      if (matchWidth) f.style.minWidth = `${Math.round(r.width)}px`;
+      const clamp = (v: number, size: number, room: number) => Math.min(Math.max(gap, v), room - size - gap);
+      const height = f.offsetHeight;
+      const above = r.top - gap - height;
+      const below = r.bottom + gap;
+      const fitsAbove = above >= gap;
+      const fitsBelow = below + height + gap <= innerHeight;
+      // Its side when it fits there, else the other side, else the side with more room; then kept inside the window.
+      const roomier = innerHeight - r.bottom > r.top ? below : above;
+      const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
+      const top = Math.max(gap, Math.min(preferred, innerHeight - height - gap));
+      const left =
+        side === "bottom" ? clamp(r.left, f.offsetWidth, innerWidth) : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, innerWidth);
+      f.style.left = `${Math.round(left)}px`;
+      f.style.top = `${Math.round(top)}px`;
+    };
+    place();
+    // Its content can change size after it opens (an image loads, the words change, a search narrows a list), so it is placed again.
+    const observer = new ResizeObserver(place);
+    observer.observe(f);
+    addEventListener("scroll", place, true);
+    addEventListener("resize", place);
+    return () => {
+      observer.disconnect();
+      removeEventListener("scroll", place, true);
+      removeEventListener("resize", place);
+    };
+  }, [isOpen, target, side, matchWidth]);
+  return floating;
+}
+
+/** Where a floating thing goes and which mode it takes: it leaves the page's flow, so it takes the mode of where it was anchored,
+ * and inside an open modal dialog everything outside is inert, so it goes into the dialog. */
+export function floatingHost(anchor: Element | null | undefined, isOpen: boolean) {
+  const mode = anchor?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
+  const container = isOpen && typeof document !== "undefined" ? (anchor?.closest<HTMLElement>("dialog[open]") ?? document.body) : null;
+  return { mode, container };
+}

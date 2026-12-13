@@ -42,7 +42,7 @@ function Item(props: { name: string }) {
   const specimen = specimenOf(props.name);
   if (!specimen) return link;
   const Specimen = examples[specimen];
-  return <HoverCard content={<Specimen />}>{link}</HoverCard>;
+  return <HoverCard preview={<Specimen />}>{link}</HoverCard>;
 }
 
 const INSTALL = "npm i interspan";

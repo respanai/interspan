@@ -68,7 +68,7 @@
   position: absolute;
   inset: calc(var(--interspan-size-line) * -1);
   background: var(--interspan-color-on-ink);
-  mask: var(--interspan-mark-tick) center / 100% no-repeat;
+  mask: var(--interspan-glyph-tick) center / 100% no-repeat;
 }
 .interspan-choice-option input[type="radio"]:checked {
   background: var(--interspan-color-paper);
