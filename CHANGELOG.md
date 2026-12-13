@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.34.0 (2026-12-13)
+
+- A Page with a side menu is a fixed frame on a desktop: the header holds the top, the footer is always in view at the bottom, and only the menu and the content scroll between them. Content passing under either fades into the paper. The side menu never moves, from the top of a page to its very end. Phones keep plain page scrolling.
+- ScrollArea: anything that scrolls fades at an edge with more past it, and only there, as deep as what is left up to 24, so a hair of overflow loses a hair and not its last letters. Thin scrollbar under a pointer; reaching the end never scrolls the page behind. Code, CodeGroup, Table, the Picker's list and the side menu all use it.
+- Compare: Do beside Don't, each live in a frame of equal height. The verdict reads three ways: the word, a tick or a cross, and the frame's top edge in green or red.
+- Field `type="date"` opens Interspan's own month, the same in every browser, and sends yyyy-mm-dd. The Picker's custom span picks both ends in the same month view, the days between them filled. Arrows, Page Up and Page Down, Home and End work as in any calendar.
+- Clauses and Steps take `hang`: numbers in the margin when the page has one. Without it they stay inside the text's box.
+- A title row on Code keeps its rule outside the scroll fade.
+- The build now detects layout faults on every docs page at a desktop and a phone width: a page that scrolls sideways or past its end, a part outside its example's frame, a browser's own control, a one-line part that wraps, cut text, tables of the same columns that do not line up, and text too close to the text below it.
+
 ## 0.33.0 (2026-12-13)
 
 - Picker: what a toolbar picks with. One look closed for every kind, a small filled block with the label, the choice and one arrow at a small button's height, so a row of them lines up. kind one picks one, kind many picks any number (none means all, with a search line from nine options), kind range picks a preset or two days. Its own list opens under it and works from the keyboard. Select stays for forms.

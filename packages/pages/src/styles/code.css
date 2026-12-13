@@ -29,23 +29,7 @@
 .interspan-code-block code {
   font: inherit;
 }
-/* While more of a line waits to the right, the code fades out at its edge, so a cut line reads as one that scrolls.
-   The fade follows the scroll: gone once the end is reached, and never there when nothing overflows. */
-@supports (animation-timeline: scroll()) {
-  .interspan-code-block pre {
-    animation: interspan-code-more both;
-    animation-timeline: scroll(self inline);
-  }
-}
-@keyframes interspan-code-more {
-  0%,
-  98% {
-    mask-image: linear-gradient(to left, transparent, var(--interspan-color-ink) var(--interspan-space-40));
-  }
-  100% {
-    mask-image: none;
-  }
-}
+/* A line longer than the block scrolls sideways and fades at the edge it continues past (ScrollArea's rules). */
 /* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
 button.interspan-code::after {
   content: "";
@@ -140,10 +124,14 @@ button.interspan-code[data-copied] {
 }
 .interspan-code-block:is([data-titled], .interspan-code-group) pre {
   grid-area: code;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
+/* The rule under the title row sits on the row, outside the code's scroll fade. */
 .interspan-code-block:is([data-titled], .interspan-code-group) .interspan-code-copy {
   grid-area: copy;
   padding-bottom: var(--interspan-space-16);
+}
+.interspan-code-block[data-titled] :is(.interspan-code-title, .interspan-code-copy),
+.interspan-code-group :is(.interspan-code-group-list, .interspan-code-copy) {
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
 }
 }

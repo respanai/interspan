@@ -1,5 +1,5 @@
 // What each component is made of. The docs show these files as its source, and scripts/build-registry.ts
-// turns them into a shadcn registry, so a component can be added to any project with its styles and what it needs.
+// turns them into a registry, so a component can be added to any project with its styles and what it needs.
 
 export type RegistryItem = {
   /** Component files, in src. The first is the one a page imports. */
@@ -12,11 +12,12 @@ export type RegistryItem = {
 
 export const registry = {
   base: {
-    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css"],
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/scroll.css"],
     packages: ["@fontsource-variable/inter"],
   },
   "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
   text: { files: ["text.tsx", "styles/text.css"] },
+  "scroll-area": { files: ["scroll-area.tsx"] },
   layout: { files: ["layout.tsx", "styles/layout.css"] },
   button: { files: ["button.tsx", "styles/button.css"], needs: ["link"] },
   link: { files: ["link.tsx", "styles/link.css"] },
@@ -29,11 +30,13 @@ export const registry = {
   list: { files: ["list.tsx", "styles/list.css"] },
   quote: { files: ["quote.tsx", "styles/quote.css"] },
   callout: { files: ["callout.tsx", "styles/callout.css"] },
+  compare: { files: ["compare.tsx", "styles/compare.css"] },
   figure: { files: ["figure.tsx", "styles/figure.css"] },
   tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["figure", "link"] },
-  field: { files: ["field.tsx", "styles/field.css"] },
+  calendar: { files: ["calendar.tsx", "styles/calendar.css"] },
+  field: { files: ["field.tsx", "date-input.tsx", "styles/field.css"], needs: ["calendar", "picker"] },
   select: { files: ["select.tsx", "styles/select.css"], needs: ["field"] },
-  picker: { files: ["picker.tsx", "float.ts", "styles/picker.css"], needs: ["button"] },
+  picker: { files: ["picker.tsx", "float.ts", "styles/picker.css"], needs: ["button", "calendar"] },
   checkbox: { files: ["checkbox.tsx", "styles/choice.css"], needs: ["field"] },
   "radio-group": { files: ["radio-group.tsx", "styles/choice.css"], needs: ["field"] },
   "one-time-code": { files: ["one-time-code.tsx", "styles/one-time-code.css"] },

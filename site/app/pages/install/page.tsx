@@ -106,7 +106,7 @@ export default function Page() {
         <List variant="bullet" items={["React 19 or newer", "A bundler that loads CSS: Next.js and Vite need no config"]} />
       </Section>
       <Section name="Set up">
-        <Steps
+        <Steps hang
           items={[
             { title: "Install", content: <CodeBlock code={INSTALL} /> },
             {

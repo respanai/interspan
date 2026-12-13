@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { flag } from "./flag";
 
 export type StepItem = {
   /** What to do, in a few words. It is the step's heading and, made into a slug, its anchor. */
@@ -7,10 +8,14 @@ export type StepItem = {
   content: ReactNode;
 };
 
-/** Steps to follow in order. Each number hangs in the gutter, so the headings and what follows keep the text's left edge. */
-export function Steps(props: { items: StepItem[] }) {
+/**
+ * Steps to follow in order. Each number stands in a column inside the steps' own box, beside its heading.
+ * `hang` moves the numbers out into the page's margin, so the headings line up with the page's other text: for a full
+ * page, where that margin is empty. A phone has no margin to spare, so there they always stand inside.
+ */
+export function Steps(props: { items: StepItem[]; hang?: boolean }) {
   return (
-    <ol className="interspan-steps">
+    <ol className="interspan-steps" data-hang={flag(props.hang)}>
       {props.items.map((item, i) => (
         <li key={item.title}>
           <h3 id={slug(item.title)}>

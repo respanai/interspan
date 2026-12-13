@@ -1,5 +1,5 @@
 {
-  "version": "0.33.0",
+  "version": "0.34.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -11,7 +11,8 @@
         "flag.ts",
         "hold.ts",
         "styles/base.css",
-        "styles/marks.css"
+        "styles/marks.css",
+        "styles/scroll.css"
       ],
       "packages": [
         "@fontsource-variable/inter"
@@ -29,6 +30,11 @@
       "files": [
         "text.tsx",
         "styles/text.css"
+      ]
+    },
+    "scroll-area": {
+      "files": [
+        "scroll-area.tsx"
       ]
     },
     "layout": {
@@ -118,6 +124,12 @@
         "styles/callout.css"
       ]
     },
+    "compare": {
+      "files": [
+        "compare.tsx",
+        "styles/compare.css"
+      ]
+    },
     "figure": {
       "files": [
         "figure.tsx",
@@ -135,10 +147,21 @@
         "link"
       ]
     },
+    "calendar": {
+      "files": [
+        "calendar.tsx",
+        "styles/calendar.css"
+      ]
+    },
     "field": {
       "files": [
         "field.tsx",
+        "date-input.tsx",
         "styles/field.css"
+      ],
+      "needs": [
+        "calendar",
+        "picker"
       ]
     },
     "select": {
@@ -157,7 +180,8 @@
         "styles/picker.css"
       ],
       "needs": [
-        "button"
+        "button",
+        "calendar"
       ]
     },
     "checkbox": {

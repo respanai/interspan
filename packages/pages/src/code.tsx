@@ -14,7 +14,7 @@ export function CodeBlock(props: { code: string; title?: string }) {
   return (
     <div className="interspan-code-block" data-titled={props.title ? "" : undefined}>
       {props.title ? <div className="interspan-code-title">{props.title}</div> : null}
-      <pre>
+      <pre className="interspan-scroll" data-axis="x">
         <code>{props.code}</code>
       </pre>
       <CopyButton text={props.code} />

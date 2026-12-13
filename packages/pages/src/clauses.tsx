@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { flag } from "./flag";
 
 export type ClauseItem = {
   /** The clause's heading. */
@@ -15,10 +16,13 @@ export type ClauseItem = {
  * The clauses of a legal page, numbered as written. Every number hangs in the gutter, so the words keep one left edge.
  * `numbered` numbers each paragraph under its clause's number: 5.1, 5.2. Off by default, since legal text carries its own numbers.
  * `size` "lead" sets clause headings at lead size, for long documents where each clause reads as a section.
+ * The numbers stand in a column inside the clauses' own box, so in a card, a frame or a narrow column they never land on
+ * what is beside it. `hang` moves them out into the page's margin, so the words line up with the page's other text:
+ * for a full legal page, where that margin is empty.
  */
-export function Clauses(props: { items: ClauseItem[]; numbered?: boolean; size?: "body" | "lead" }) {
+export function Clauses(props: { items: ClauseItem[]; numbered?: boolean; size?: "body" | "lead"; hang?: boolean }) {
   return (
-    <ol className="interspan-clauses" data-size={props.size ?? "body"}>
+    <ol className="interspan-clauses" data-size={props.size ?? "body"} data-hang={flag(props.hang)}>
       {props.items.map((item) => {
         const id = item.id ?? slug(item.number ? `${item.number} ${item.title}` : item.title);
         const base = item.number?.replace(/\.$/, "");
