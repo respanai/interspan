@@ -19,6 +19,9 @@ export default function Page() {
       <Section name="Form">
         <Example name="field/form" />
       </Section>
+      <Section name="Hint, mono and fixed">
+        <Example name="field/hint" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
@@ -49,7 +52,7 @@ export default function Page() {
                 type
               </Code>,
               "text, email, url, search",
-              "\"text\"",
+              '"text"',
             ],
             [
               <Code key="4" copy>
@@ -71,6 +74,41 @@ export default function Page() {
               </Code>,
               "An example, never the label.",
               "None",
+            ],
+            [
+              <Code key="n0" copy>
+                hint
+              </Code>,
+              "One line under the field; an error takes its place",
+              "None",
+            ],
+            [
+              <Code key="n1" copy>
+                disabled
+              </Code>,
+              "A value that cannot change here",
+              "false",
+            ],
+            [
+              <Code key="n2" copy>
+                mono
+              </Code>,
+              "Set in mono, for a URL or data",
+              "false",
+            ],
+            [
+              <Code key="n3" copy>
+                hideLabel
+              </Code>,
+              "Read out but not shown, where a heading or column already names it",
+              "false",
+            ],
+            [
+              <Code key="n3" copy>
+                type
+              </Code>,
+              "Adds date",
+              "text",
             ],
           ]}
         />

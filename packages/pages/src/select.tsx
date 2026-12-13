@@ -19,8 +19,12 @@ export function Select(
     options: SelectOption[];
     placeholder?: string;
     required?: boolean;
+    /** Shown, not chosen: a choice this person may not change. */
+    disabled?: boolean;
     /** What is wrong, in a few words. It turns the line red and is read out. */
     error?: string;
+    /** The label is read out but not shown, where a column name or a heading already says what goes here. */
+    hideLabel?: boolean;
   } & (
     | { value: string; onChange: (value: string) => void; defaultValue?: never }
     | { value?: never; onChange?: never; defaultValue?: string }
@@ -38,12 +42,15 @@ export function Select(
       data-keyboard-focus={flag(isKeyboardFocus)}
       onPointerDown={() => (isPressing.current = true)}
     >
-      <label htmlFor={id}>{props.label}</label>
+      <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
+        {props.label}
+      </label>
       <span className="interspan-select-control">
         <select
           id={id}
           name={props.name}
           required={props.required}
+          disabled={props.disabled}
           value={props.value}
           defaultValue={props.value === undefined ? (props.defaultValue ?? (props.placeholder ? "" : undefined)) : undefined}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.value))}

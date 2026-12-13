@@ -20,24 +20,30 @@
   content: "/";
   color: var(--interspan-color-ink-faint);
 }
-.interspan-breadcrumb a {
+.interspan-breadcrumb :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
   position: relative;
   color: var(--interspan-color-ink-soft);
   text-decoration: none;
   transition: color var(--interspan-duration-fast);
 }
 /* A press area a finger high, centered on the words. */
-.interspan-breadcrumb a::after {
+.interspan-breadcrumb :is(a, button)::after {
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-4) * -1);
   inset-block: calc((100% - var(--interspan-size-target)) / 2);
 }
-.interspan-breadcrumb a[aria-current="page"] {
+.interspan-breadcrumb :is(a, button)[aria-current="page"] {
   color: var(--interspan-color-ink);
 }
 @media (hover: hover) {
-  .interspan-breadcrumb a:hover {
+  .interspan-breadcrumb :is(a, button):hover {
     color: var(--interspan-color-ink);
   }
 }

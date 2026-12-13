@@ -14,7 +14,10 @@ export const COMPONENTS = [
   "Command",
   "Contents",
   "Dialog",
+  "Dropzone",
   "Field",
+  "FileButton",
+  "FileGrid",
   "Figure",
   "Figures",
   "Link",
@@ -35,6 +38,7 @@ export const COMPONENTS = [
   "Tabs",
   "Tiles",
   "Tooltip",
+  "Writing",
 ];
 
 /** Charts, from interspan/charts. */
