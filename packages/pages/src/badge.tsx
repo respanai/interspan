@@ -15,8 +15,8 @@ export function Badge(props: { tone: BadgeTone; mono?: boolean; children: ReactN
 
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS";
 
-// Color says what a call does to data: deleting is red, changing is orange, reading and adding are plain.
-const METHOD_TONE: Record<HttpMethod, BadgeTone> = { GET: "neutral", POST: "neutral", PUT: "warning", PATCH: "warning", DELETE: "error", HEAD: "neutral", OPTIONS: "neutral" };
+// Color says what a call does to data: deleting is red, changing is orange, adding is green, reading is plain.
+const METHOD_TONE: Record<HttpMethod, BadgeTone> = { GET: "neutral", POST: "success", PUT: "warning", PATCH: "warning", DELETE: "error", HEAD: "neutral", OPTIONS: "neutral" };
 
 /** An HTTP method before an endpoint's address, in mono, colored by what it does to data. */
 export function Method(props: { method: HttpMethod }) {
