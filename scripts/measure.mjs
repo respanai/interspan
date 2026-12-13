@@ -155,6 +155,31 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     checks++;
     if (bad.length) fails.push(`${path} links that go nowhere: ${bad.join(", ")}`);
   }
+  // The side nav scrolls in its own column: scrolling the page never moves it (until the footer arrives), and the current page is in view on arrival.
+  for (const height of [900, 700]) {
+    await p.setViewportSize({ width: 1440, height });
+    await p.goto(base + "/pages/tooltip/");
+    const side = () => p.evaluate(() => {
+      const nav = document.querySelector(".interspan-page-side");
+      const first = nav.querySelector("a").getBoundingClientRect().top;
+      const here = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
+      const box = nav.getBoundingClientRect();
+      return { first, inView: here.top >= box.top && here.bottom <= box.bottom };
+    });
+    const arrival = await side();
+    await p.evaluate(() => scrollTo(0, 200));
+    const before = await side();
+    // As far as the page goes before its footer arrives and carries the side off with the body, as it should.
+    await p.evaluate(() => {
+      const body = document.querySelector(".interspan-page-body");
+      scrollTo(0, body.getBoundingClientRect().bottom - parseFloat(getComputedStyle(body).paddingBottom) + scrollY - innerHeight);
+    });
+    const after = await side();
+    checks += 2;
+    if (!arrival.inView) fails.push(`${height} side nav: the current page is out of view on arrival`);
+    if (Math.abs(after.first - before.first) > 0.5) fails.push(`${height} side nav moved with the page: ${before.first} to ${after.first}`);
+  }
+  await p.setViewportSize({ width: 1440, height: 900 });
   // The mark on a primary clips only sideways, so a bracket keeps its feet above and below the capitals.
   await p.goto(base + "/pages/button/");
   const mark = await p.evaluate(() => {

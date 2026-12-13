@@ -61,6 +61,7 @@
   --interspan-size-logo: 15px;
   --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
   --interspan-size-mark: 12px;
+  --interspan-size-box: 16px;
   --interspan-size-input-phone: 16px;
   --interspan-size-chart-small: 160px;
   --interspan-size-chart-large: 280px;
