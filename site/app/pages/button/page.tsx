@@ -4,7 +4,7 @@ import { Doc, Example, Pair, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "An action. Primary, secondary or plain.";
+const LEAD = "An action. Primary, bracket, secondary or plain.";
 
 export const metadata = docMetadata("Button", LEAD, "/pages/button/");
 
@@ -25,13 +25,14 @@ export default function Page() {
         <Table
           columns={[{ name: "Variant", nowrap: true }, { name: "Use" }]}
           rows={[
-            ["primary", "The one filled action in view. Its brackets open under a pointer."],
+            ["primary", "The one filled action in view."],
+            ["bracket", "A primary whose brackets open under a pointer, widening it. One per page, for the action the page is for."],
             ["secondary", "The quiet action beside it."],
             ["plain", "Words with no fill, in a row of actions such as a header."],
           ]}
         />
         <Text size="body">
-          The brackets are the brand’s mark, from <Code copy>--interspan-mark-open</Code> and <Code copy>--interspan-mark-close</Code>. Set both to <Code>none</Code> for a primary with no mark.
+          The brackets are the brand’s mark, from <Code copy>--interspan-mark-open</Code> and <Code copy>--interspan-mark-close</Code>. Set both to <Code>none</Code> for a bracket button with no mark.
         </Text>
       </Section>
       <Section name="States">
@@ -159,7 +160,7 @@ export default function Page() {
               <Code key="2" copy>
                 variant
               </Code>,
-              "primary, secondary, plain",
+              "primary, bracket, secondary, plain",
               "secondary",
             ],
             [

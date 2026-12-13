@@ -4,12 +4,12 @@ import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
 
 export type ButtonSize = ControlSize;
-export type ButtonVariant = "primary" | "secondary" | "plain";
+export type ButtonVariant = "primary" | "bracket" | "secondary" | "plain";
 
 type Common = {
   /** small (the default) for actions in a row, large for the one a section is built around. There is no third size. */
   size?: ButtonSize;
-  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose; it opens the brand's mark around its words under a pointer. plain: words with no fill, for a row of actions such as a header. */
+  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. bracket: a primary whose brand marks open around its words under a pointer, widening it; one per page, for the action the page exists for. plain: words with no fill, for a row of actions such as a header. */
   variant?: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;
@@ -23,7 +23,7 @@ type AsButton = Common & { href?: never; onClick?: () => void; type?: "button" |
 export function Button(props: AsLink | AsButton) {
   const variant = props.variant ?? "secondary";
   // The brand's mark (tokens: mark-open, mark-close), drawn by the stylesheet, so a brand with no mark gets a plain primary.
-  const mark = variant === "primary" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;
+  const mark = variant === "bracket" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;
   const inner = (
     <>
       {mark}
