@@ -101,6 +101,20 @@
   margin-inline: calc(var(--interspan-space-8) * -1);
   padding: 0 var(--interspan-space-8) var(--interspan-space-40);
 }
+/* A docs or app frame on a desktop: the side is as wide as its longest name, the page starts one margin after it and
+   stops at a width a reader can hold. A wider window leaves the extra room on the right; it never spreads the page. */
+@media (min-width: 1100px) {
+  .interspan-page[data-frame] > .interspan-page-body {
+    grid-template-columns: max-content minmax(0, calc(var(--interspan-space-104) * 10));
+    column-gap: var(--interspan-layout-margin);
+  }
+  .interspan-page[data-frame] .interspan-page-main {
+    grid-column: 2;
+  }
+  .interspan-page[data-frame] .interspan-page-side {
+    max-width: none;
+  }
+}
 /* Under the desktop width the contents leave the side for the header's menu. */
 @media (max-width: 1099px) {
   .interspan-page-main {
