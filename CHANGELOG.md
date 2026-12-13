@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.49.1 (2026-12-13)
+
+Nothing scrolls by accident
+
+- A box whose content is longer only by its own end padding no longer scrolls. Nothing was hidden, but a trackpad could move a code block or table sideways by a few pixels and fade its last letters.
+- Header: when its row does not fit the window, it takes its phone form at any width, with the links, search and switches in the menu. Between 640 and about 760 the row used to run past the window and the whole page scrolled sideways.
+- Nav: a line with a method is exactly as tall as a plain one, so a folder of endpoints keeps the list's pitch (it was about 12 taller per line).
+- ScrollArea scrolls inside a box of fixed height or a flex column again. 0.49.0 put it in a frame that did not pass the height on.
+- Site: the wall's columns are never narrower than three units, so a table or a line of code in a piece is never cut. Four columns from about 1400, then three, two and one. The API reference block shows methods in its contents.
+
 ## 0.49.0 (2026-12-13)
 
 A wall that moves, scrollbars that take no room

@@ -1,0 +1,25 @@
+{
+  "name": "interspan-link-row",
+  "type": "registry:component",
+  "title": "Interspan link-row",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.49.1/base.json",
+    "https://design.respan.ai/r/0.49.1/link.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/link-row.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/link-row.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/link-row.tsx",
+      "content": "import { Anchor } from \"./link\";\n\nexport type LinkRowItem = { name: string; href: string };\n\n/**\n * A row of links to pages of one kind, with the one you are on marked: the categories of an index (All, Research, Engineering).\n * Each is a page of its own, so these are links and not Tabs. `label` names the row for a screen reader.\n */\nexport function LinkRow(props: { label: string; items: LinkRowItem[]; current: string }) {\n  return (\n    <nav className=\"interspan-link-row\" aria-label={props.label}>\n      <ul>\n        {props.items.map((item) => (\n          <li key={item.href}>\n            <Anchor href={item.href} aria-current={item.href === props.current ? \"page\" : undefined}>\n              {item.name}\n            </Anchor>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/link-row.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/link-row.css",
+      "content": "/* LinkRow: links on one line, soft; the page you are on is ink on an ink rule, so it shows without color too.\n   The row wraps when it is full, and each link is a full touch target. */\n@layer interspan.components {\n.interspan-link-row ul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--interspan-space-16) var(--interspan-space-24);\n  list-style: none;\n}\n.interspan-link-row a {\n  position: relative;\n  display: block;\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  color: var(--interspan-color-text-secondary);\n  text-decoration: underline transparent var(--interspan-size-line);\n  text-underline-offset: 0.4em;\n  text-box: trim-both cap alphabetic;\n  white-space: nowrap;\n  transition:\n    color var(--interspan-duration-fast),\n    text-decoration-color var(--interspan-duration-fast);\n}\n.interspan-link-row a::after {\n  content: \"\";\n  position: absolute;\n  inset-inline: calc(var(--interspan-space-8) * -1);\n  inset-block: calc((1cap - var(--interspan-size-target)) / 2);\n}\n.interspan-link-row a[aria-current=\"page\"] {\n  color: var(--interspan-color-text);\n  text-decoration-color: currentColor;\n}\n@media (hover: hover) {\n  .interspan-link-row a:hover {\n    color: var(--interspan-color-text);\n  }\n}\n@media (hover: none) {\n  .interspan-link-row a:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n}\n"
+    }
+  ]
+}

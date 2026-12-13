@@ -15,6 +15,12 @@
 }
 .interspan-scroll-frame {
   position: relative;
+  /* The frame passes the room it is given straight to the area, so a ScrollArea in a box of fixed height or a flex column
+     scrolls inside that box, exactly as the area alone would. */
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
 }
 /* It holds a scroll only along its own axis: a sideways area hands an up-and-down wheel straight to the page, and back. */
 .interspan-scroll[data-axis="y"] {
@@ -94,6 +100,14 @@
     --interspan-scroll-direction: to right;
     animation-timeline: scroll(self inline), scroll(self inline);
   }
+}
+/* Content longer than the box only by the box's own end padding has nothing hidden: it is the padding that runs past. Such a
+   box does not scroll at all, so it never moves by a hair under a trackpad, and nothing fades. */
+.interspan-scroll[data-axis][data-fits],
+.interspan-scroll[data-fits] {
+  overflow: hidden;
+  overscroll-behavior: auto;
+  mask-image: none;
 }
 @keyframes interspan-scroll-before {
   0% {
