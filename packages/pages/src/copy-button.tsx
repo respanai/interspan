@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type Ref } from "react";
 import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
 
@@ -12,6 +12,9 @@ export async function copyText(text: string): Promise<boolean> {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
+    // The selection copy moves focus to its helper; focus goes back where it was, with no scroll, and with a ring only if it had one.
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const hadRing = previous?.matches(":focus-visible") ?? false;
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -21,6 +24,7 @@ export async function copyText(text: string): Promise<boolean> {
     area.select();
     const isCopied = document.execCommand("copy");
     area.remove();
+    previous?.focus({ preventScroll: true, focusVisible: hadRing } as FocusOptions);
     return isCopied;
   }
 }
@@ -37,6 +41,31 @@ export function useCopy(text: string) {
       timer.current = setTimeout(() => setCopied(false), 1200);
     });
   return [copied, copy] as const;
+}
+
+/**
+ * A button's words while it copies: its own words, then "Copied" for a moment. Both sit in one cell, so the button keeps
+ * the width of the longer and nothing beside it moves. A second press restarts the moment and changes nothing on screen.
+ */
+export function CopyLabel(props: { isCopied: boolean; children: ReactNode }) {
+  return (
+    <span className="interspan-button-label" data-swap="" data-copied={flag(props.isCopied)} aria-live="polite">
+      <span>{props.children}</span>
+      <span>Copied</span>
+    </span>
+  );
+}
+
+/** A Button with `copy`: a plain button that copies the text and says so in its own width. */
+export function CopyingButton({ ref, ...props }: { text: string; children: ReactNode; before: ReactNode; after: ReactNode; shared: Record<string, unknown>; ref?: Ref<HTMLButtonElement>; disabled?: boolean }) {
+  const [copied, copy] = useCopy(props.text);
+  return (
+    <button {...props.shared} ref={ref} type="button" disabled={props.disabled} onClick={copy}>
+      {props.before}
+      <CopyLabel isCopied={copied}>{props.children}</CopyLabel>
+      {props.after}
+    </button>
+  );
 }
 
 /** The Copy button in a CodeBlock's corner, on the first line of code. It says "Copied" for a moment after a click. */

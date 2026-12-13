@@ -42,6 +42,19 @@
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
 }
+/* Words that change for a moment ("Copy page", then "Copied") share one cell: the button keeps the longer width. */
+.interspan-button-label[data-swap] {
+  display: inline-grid;
+}
+.interspan-button-label[data-swap] > * {
+  grid-area: 1 / 1;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-button-label[data-swap]:not([data-copied]) > :last-child,
+.interspan-button-label[data-swap][data-copied] > :first-child {
+  visibility: hidden;
+}
 /* A mark inside the words (a sort arrow, a menu's chevron) stays on their line, at the mark size, whatever reset the page loads. */
 .interspan-button-label svg {
   display: inline-block;
