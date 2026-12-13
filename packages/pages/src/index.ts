@@ -18,6 +18,8 @@ export { Field } from "./field";
 export { Select, type SelectOption } from "./select";
 export { ScrollArea } from "./scroll-area";
 export { Picker, type PickerOption, type PickerRange } from "./picker";
+export { Segmented, type SegmentedOption } from "./segmented";
+export { Slider } from "./slider";
 export { Checkbox } from "./checkbox";
 export { RadioGroup, type RadioOption } from "./radio-group";
 export { OneTimeCode } from "./one-time-code";

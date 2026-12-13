@@ -10,6 +10,9 @@ export default function Page() {
       <Section name="RadioGroup">
         <Example name="radiogroup/basic" />
       </Section>
+      <Section name="Small">
+        <Example name="radiogroup/small" />
+      </Section>
       <Section name="Error">
         <Example name="radiogroup/error" />
       </Section>
@@ -22,6 +25,8 @@ export default function Page() {
             [<Code key="2" copy>options</Code>, "value, label", "Required"],
             [<Code key="3" copy>value, onChange</Code>, "The choice, owned by the page.", "None"],
             [<Code key="4" copy>defaultValue</Code>, "The first choice, kept by the group.", "None"],
+            [<Code key="s" copy>size</Code>, "small, large", "large"],
+            [<Code key="d" copy>disabled</Code>, "true, false", "false"],
             [<Code key="5" copy>required</Code>, "true, false", "false"],
             [<Code key="6" copy>error</Code>, "What is wrong.", "None"],
           ]}

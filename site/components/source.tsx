@@ -8,7 +8,7 @@ const src = join(process.cwd(), "../packages/pages/src");
 const read = (file: string) => readFileSync(join(src, file), "utf8").trimEnd();
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 
-const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkline", "stat", "meter"]);
+const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkline", "stat", "meter", "progress"]);
 const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
 
 /** How to add a component to a project, then every line of it: the component and its styles. */

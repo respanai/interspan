@@ -1,5 +1,5 @@
 {
-  "version": "0.38.0",
+  "version": "0.39.1",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -34,7 +34,8 @@
     },
     "scroll-area": {
       "files": [
-        "scroll-area.tsx"
+        "scroll-area.tsx",
+        "focus-stop.ts"
       ]
     },
     "layout": {
@@ -193,6 +194,18 @@
         "field"
       ]
     },
+    "segmented": {
+      "files": [
+        "segmented.tsx",
+        "styles/segmented.css"
+      ]
+    },
+    "slider": {
+      "files": [
+        "slider.tsx",
+        "styles/slider.css"
+      ]
+    },
     "radio-group": {
       "files": [
         "radio-group.tsx",
@@ -211,6 +224,7 @@
     "tabs": {
       "files": [
         "tabs.tsx",
+        "focus-stop.ts",
         "styles/tabs.css"
       ]
     },
@@ -378,6 +392,14 @@
     "meter": {
       "files": [
         "meter.tsx"
+      ],
+      "needs": [
+        "chart"
+      ]
+    },
+    "progress": {
+      "files": [
+        "progress.tsx"
       ],
       "needs": [
         "chart"

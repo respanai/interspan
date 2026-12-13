@@ -62,10 +62,18 @@ export function xKindOf(rows: readonly Row[], key: string): XKind {
   return "name";
 }
 
+/** A date with no time ("2026-12-09") is that day where the reader is, as the ticks and labels count days: the browser
+   would read it as midnight in London, which is the evening before in America, and every point would sit a day early. */
+const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
+function timeOf(v: string) {
+  const m = DATE_ONLY.exec(v);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime() : Date.parse(v);
+}
+
 /** The x value as a number on its axis: a time in ms, the number itself, or the row's place. */
 export function xNumber(row: Row, key: string, kind: XKind, index: number): number {
   const v = (row as Record<string, unknown>)[key];
-  if (kind === "time") return v instanceof Date ? v.getTime() : Date.parse(String(v));
+  if (kind === "time") return v instanceof Date ? v.getTime() : timeOf(String(v));
   if (kind === "number") return Number(v);
   return index;
 }

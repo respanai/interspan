@@ -12,15 +12,45 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
 - New size tokens `icon` (16) and `icon-large` (20).
 
+## 0.39.1 (2026-12-13)
+
+A changelog grouped by day
+
+- Section with a name: on a desktop the name stays in view beside a long part, under the header.
+- Docs: the changelog prints each day once, gives every release a title, and shows what a release added live beside its notes.
+
+## 0.39.0 (2026-12-13)
+
+Controls for tools, one focus ring, centered docs
+
+- Segmented: a tool's two to five modes side by side, one chosen. Arrow keys move the choice; the row never moves.
+- Slider: a value along a range. Hairline track, square thumb, `hideLabel` and `disabled`.
+- Progress (charts): how far a body of work has come. Parts stack along one bar from ink to soft, each named with its count and share; what is left is the bare track.
+- Checkbox and RadioGroup `disabled`: faint words and a dashed box. RadioGroup takes `size` small.
+- Checkbox and RadioGroup: on a label of two lines the box sits on the first line.
+- Kbd: keys are set in mono one step under the words beside them (small), so a hint reads as a hint. ⌘ ⇧ ⌥ ⌃ ↵ ⇥ ⌫ and the arrows are drawn glyphs at cap height, the same on every system; Escape reads Esc. In a button the hint sits 8 after the words, on their baseline.
+- Table: number and narrow columns are eight letters of their text and a gutter wide, so a short status ("In progress" after a mark) stays on one line at every text size.
+- Field and Select: one focus ring, on the box, so a focused field keeps its size and lines up with its neighbors, and a scrolling column never clips it.
+- Tab: a tab panel or a ScrollArea is a stop only when nothing in it can take focus (and, for ScrollArea, only while it scrolls), so Tab goes straight to the fields in an example. The side menu comes before the document, as on screen, and what takes focus scrolls clear of the held header and footer.
+- Docs pages on a wide window: the page stands in the middle of the window, the side menu at the left.
+- Charts: a date with no time is that day wherever the reader is. Points sat a day early west of London; they now sit on their labels.
+- The fade under the held header and over the footer is one small step deep.
+
 ## 0.38.0 (2026-12-13)
+
+Docs pages stay one width on wide screens
 
 - Page with nav on a desktop: the side is as wide as its longest name, the page starts one margin after it and is at most 1040 wide. A wider window leaves the extra room on the right instead of spreading the page.
 
 ## 0.37.0 (2026-12-13)
 
+Larger text on product and docs pages
+
 - Product and docs pages read larger on a desktop: each text size is the larger of its desktop and phone size, so a desktop never reads smaller than a phone. Body 15, label 13, code 13, small 12. Headings and titles are unchanged. Fluid (marketing) pages are unchanged.
 
 ## 0.36.0 (2026-12-13)
+
+Blocks: whole screens to copy
 
 - Blocks: whole screens made only of components, with no CSS of their own. Dashboard, Article, Pricing, Sign in and Changelog, each live in a frame at desktop or phone width, with its file to copy. On the home page and at /blocks/.
 - Stat: the change keeps a larger step under the number, so the number's descent never crowds it.
@@ -28,6 +58,8 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Measure: the detector runs on every block, every chart page and the changelog.
 
 ## 0.35.0 (2026-12-13)
+
+The bracket button, GitHub in the header
 
 - Button `bracket`: a primary whose brackets are text. Under a pointer they open around the words and the button widens with them; the press closes them. At most one on a page. `primary` is plain again, with no marks.
 - Header `social`: icon links after the site's places, such as GitHub. In the menu by name on a phone. `SocialLink` replaces `FooterSocial`, which stays as an alias.
@@ -38,6 +70,8 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Measure: at most one bracket button on a page, and no two links in the header and footer to the same place.
 
 ## 0.34.0 (2026-12-13)
+
+Fixed sizes, a fixed frame and ScrollArea
 
 - Breaking: sizes are fixed. The unit is 8 on every screen, so text, controls and spacing are the same on a 1440 laptop and a 2560 monitor, and a wider window shows more instead of the same thing bigger. A marketing page opts into growing with the window, as the lab does, with `Page fluid`: there every size follows the window on a desktop, from 0.8 to 1.25 of its 1440 size. Apps and docs leave it out.
 - A Page with a side menu is a fixed frame on a desktop: the header holds the top, the footer is always in view at the bottom, and only the menu and the content scroll between them. Content passing under either fades into the paper. The side menu never moves, from the top of a page to its very end. Phones keep plain page scrolling.
@@ -50,6 +84,8 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 
 ## 0.33.0 (2026-12-13)
 
+Picker, and fields as boxes
+
 - Picker: what a toolbar picks with. One look closed for every kind, a small filled block with the label, the choice and one arrow at a small button's height, so a row of them lines up. kind one picks one, kind many picks any number (none means all, with a search line from nine options), kind range picks a preset or two days. Its own list opens under it and works from the keyboard. Select stays for forms.
 - Breaking: fields have no underline. Field, Select and OneTimeCode are boxes in the secondary button's fill, words a step in from the edge, the label 8 above. Writing in one draws a hairline of ink inside the box; an error draws it in red; a value that cannot change is a dashed frame with no fill.
 - The primary's brackets show under a pointer without changing the button's size, so a row of buttons never moves. 0.32.0 drew a cross in place of the closing bracket; it is back, and the build now checks both marks. The drawn marks are renamed `--interspan-glyph-*`, apart from the brand's `--interspan-mark-open` and `--interspan-mark-close`.
@@ -60,10 +96,14 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 
 ## 0.32.0 (2026-12-13)
 
+Drawn marks, a side menu that stays put
+
 - Marks are drawn, not typed: the tick, the radio dot, the select arrow, the accordion plus and minus, and the dialog close are one set of lines on a 16 grid at a 1.5 stroke with square ends. They sit in the box the same way in every browser and both modes. The new `box` token (16) sizes a checkbox, a radio and every mark.
 - The side menu of a Page scrolls on its own: scrolling the page leaves it still, it keeps its place from page to page, and the page you are on is in view when you arrive.
 
 ## 0.31.0 (2026-12-13)
+
+Brand marks on the primary button
 
 - Breaking: Button has three variants: primary, secondary and plain. `bracket` is gone because the brackets are the brand's mark, drawn on every primary: they open around the words under a pointer and close on the press, as the lab's buttons. The tokens `--interspan-mark-open` and `--interspan-mark-close` hold the marks; set both to `none` for a primary with no mark. The brackets now show whole, feet above and below the capitals, centered on them (they were cut at the foot).
 - Header on a phone: the first secondary stays beside the menu, or the primary when there is no secondary. A primary beside a secondary is for a desk and is left out; plain actions go in the menu. With nothing for the menu to hold, there is none.
@@ -85,6 +125,8 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 
 ## 0.30.0 (2026-12-13)
 
+Charts
+
 Charts, drawn by Interspan and styled like the rest. Gray by default; color only for meaning.
 
 - `import { LineChart, AreaChart, BarChart, Sparkline, Stat, Meter } from "interspan/charts"`. Hand a chart rows and say which key is x and which are y. No chart library underneath.
@@ -100,6 +142,8 @@ Charts, drawn by Interspan and styled like the rest. Gray by default; color only
 
 ## 0.29.0 (2026-12-13)
 
+One install, no setup
+
 No setup. Install the package, import one stylesheet, use the components.
 
 - `npm i interspan`, then `import "interspan/pages/style.css"` once. The package ships compiled components (no transpile step) and one stylesheet with the tokens, every component, Inter and Respan Mono. Nothing to copy into `public`, no font package to add. Tested in a new Next.js app and a new Vite app with no config.
@@ -113,11 +157,15 @@ No setup. Install the package, import one stylesheet, use the components.
 
 ## 0.28.0 (2026-12-13)
 
+One size for fields and buttons
+
 - Breaking: Field and Select take `size`, small or large, required as on Button. Small is a small button's height (34 at 1440) with label-size words; large is a form's (44, body). A row of small controls is one height and one text size.
 - Row takes `align="end"`, for controls under labels: their boxes end on one line.
 - Footer on a desktop: group names stand on the foot of the logo's letters, and the first links share the note's first line, as the landing.
 
 ## 0.27.1 (2026-12-13)
+
+Steadier menus, header and footer
 
 A pass on the basics: every tooltip and hover card hovered and measured on every docs page, and every control clicked and driven by keyboard.
 
@@ -129,6 +177,8 @@ A pass on the basics: every tooltip and hover card hovered and measured on every
 - Contents: a grid cell that holds only a rail leaves with it under the desktop width, so it opens no gap.
 
 ## 0.27.0 (2026-12-13)
+
+Interspan's own install command
 
 - Breaking: install with Interspan's own command, `npx interspan add button`. It copies the files from the package, with what they need, and installs their npm packages. `npx interspan list` shows every item; `npx interspan@<version>` pins one. No shadcn.
 - Full-width controls fill their container: a full-width Button no longer stops at 440, so it ends with the fields above it. Callout, List and Checkbox or RadioGroup fill their container too.
@@ -144,6 +194,8 @@ A pass on the basics: every tooltip and hover card hovered and measured on every
 
 ## 0.26.0 (2026-12-13)
 
+Page spacing from the lab
+
 More of the landing's values, measured against it at 1440, 1920 and 390. This release also carries the notes of 0.24.1 to 0.25.1, which shipped without a version bump.
 
 - Page: the document starts 104 under the header on a desktop, 64 under the desktop width.
@@ -157,11 +209,15 @@ More of the landing's values, measured against it at 1440, 1920 and 390. This re
 
 ## 0.25.1 (2026-12-12)
 
+Link arrows and lab-sized buttons
+
 - A standalone Link always ends in an arrow, written by the component and hidden from screen readers. A subtle Link shows it only when it leaves the site.
 - Clauses: paragraphs and the heading over them stand 24 apart, clauses 64 apart.
 - A small button is drawn as the landing draws it: 44 less a whole-pixel band above and below, so 34 at 1440.
 
 ## 0.25.0 (2026-12-12)
+
+One unit for every size
 
 Interspan now takes its scale from the Respan landing page it came from.
 
@@ -174,9 +230,13 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.24.1 (2026-12-12)
 
+Key hints on buttons
+
 - Kbd on a primary or bracket button is a faint cap in the button's text color; on a secondary button the cap is paper.
 
 ## 0.24.0 (2026-12-12)
+
+Fields fill their container
 
 - Breaking: Field and Select fill their container instead of stopping at the 440 measure. Set the width on what holds them.
 - Field styles only its own label and input, so a button or editor placed in it keeps its own look.
@@ -185,24 +245,34 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.23.1 (2026-12-12)
 
+A rail that stays in view
+
 - The Contents rail fills its cell, so it stays in view while the text scrolls.
 
 ## 0.23.0 (2026-12-12)
+
+Text set for long reading
 
 - Prose and Clauses are set for long reading: new font token `reading` (15/24) on a new 600 measure, `measure-reading`. Clause headings follow the text's size. Pages set in Prose or Clauses get longer, looser lines.
 - Contents takes `rail`: a list beside the text that stays under the header while the text scrolls, 12 high rows 20 apart that close up on a short window so the whole list stays in view. On a phone it is a plain list.
 
 ## 0.22.1 (2026-12-12)
 
+Ruled lists in two columns
+
 - A ruled List in two columns has the same rules as one column: a rule above the first row, a step of space under every row, and a rule under both items of the last row.
 
 ## 0.22.0 (2026-12-12)
+
+Long documents: Clauses and Contents
 
 - Clauses take `size`: "lead" sets clause headings at lead size, for long documents.
 - Contents in two columns flow each column on its own, so a long item opens no gap beside it.
 - A ruled List closes both ends with a rule, above the first item and under the last.
 
 ## 0.21.0 (2026-12-12)
+
+Clauses numbered from the data
 
 - Breaking: Clauses take their numbers from the data. A clause shows `number` as given ("1.", "5.1"), hanging in the gutter, or none for a preamble. Paragraphs are numbered only with `numbered`. `id` overrides the anchor, the slug of number and title by default.
 - Button and Link pass on `data-*` props, for analytics, and `aria-label`, `aria-describedby`, `aria-controls`, `aria-expanded`, `aria-haspopup` and `aria-current`.
@@ -225,6 +295,8 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.20.0 (2026-12-12)
 
+Muted ink, Mode as the root
+
 - Font tokens resolve at every `.interspan` root, so a family set on `body` (next/font) is used. Inter stays the default, with a wider fallback stack.
 - New color `ink-muted` for counts, times and meta, readable in both modes. Text takes `tone="muted"`.
 - Breaking: Mode adds no padding, so it can be the page root.
@@ -233,6 +305,8 @@ Interspan now takes its scale from the Respan landing page it came from.
 - Docs site: CallToAction, CodeGroup, LinkCard and RadioGroup pages live at kebab-case addresses, so every link to them works.
 
 ## 0.19.0 (2026-12-12)
+
+Eleven new components
 
 - New: Tiles, Steps, CodeGroup, Select, Checkbox, RadioGroup, Pager, Breadcrumb, Clauses, CallToAction, LinkCard.
 - Figure plays a silent loop from `video` and `poster`, and loads first with `priority`.
@@ -248,6 +322,8 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.18.0 (2026-12-12)
 
+OneTimeCode and key caps
+
 - New: OneTimeCode, one box per character for codes sent by email or text, digits only or letters and digits.
 - Kbd is a small square cap on the wash, and takes keys by name: Enter shows ↵, Command ⌘, Escape esc, read out by name.
 - Field is exactly one control high and its focus changes only the rule's color, so nothing moves on hover, focus, typing or autofill.
@@ -257,6 +333,8 @@ Interspan now takes its scale from the Respan landing page it came from.
 - Docs site: the home hero and overview say what Interspan has, without comparing it to other libraries.
 
 ## 0.17.0 (2026-12-12)
+
+Skills and a footer note
 
 - Footer takes a note with links and a logo in it. A logo stands at the note's capital height.
 - Bullets sit 16 from their text, closer than numbers.
@@ -269,6 +347,8 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.16.0 (2026-12-12)
 
+Light and dark as a mode
+
 - Breaking: light and dark are a mode, so theme is free for named themes later. Theme is Mode, ThemeSwitch is ModeSwitch, ThemeName is ModeName, useTheme and chooseTheme are useMode and chooseMode, themeScript is modeScript. The attribute is data-mode and the saved key interspan-mode. The registry item is mode.
 - Tab panels arrive only when someone switches. Nothing moves when a page loads.
 - Page takes links for the header. They hide on a phone.
@@ -276,6 +356,8 @@ Interspan now takes its scale from the Respan landing page it came from.
 - Docs site: Docs, Components and Craft in the header. Home buttons say Read the docs and Browse components. Each example names the components it is made of, each linked.
 
 ## 0.15.0 (2026-12-12)
+
+The docs site stands on its own
 
 - Breaking: Footer takes a note and links, on one line. Its brand and groups are gone.
 - Page takes a footer.
@@ -287,11 +369,15 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.14.0 (2026-12-12)
 
+Command
+
 - Command: a ⌘K menu that opens pages, copies values and runs actions.
 - Page takes a search slot in its header.
 - copyText, useTheme and chooseTheme are exported.
 
 ## 0.13.1 (2026-12-12)
+
+Focus and hit areas
 
 - Dialog focuses its first field when it opens. Its backdrop uses the new shade token.
 - Inline copy chips and swatches have a 24 px hit area.
@@ -299,10 +385,14 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.13.0 (2026-12-12)
 
+Tabs variants
+
 - Breaking: Tabs needs a variant, line or switch.
 - Numbered lists set their numbers on the text's baseline.
 
 ## 0.12.0 (2026-12-12)
+
+The name Interspan
 
 - Breaking: the package is interspan, imported from interspan/pages. Classes and variables use the interspan prefix.
 - Motion tokens, a keyboard focus ring and fixed browser defaults.
@@ -310,50 +400,74 @@ Interspan now takes its scale from the Respan landing page it came from.
 
 ## 0.11.0 (2026-12-12)
 
+A choice of mono
+
 - The mono font is a choice: Respan Mono or Roboto Mono, saved per visitor.
 
 ## 0.10.0 (2026-12-12)
 
+Respan Mono
+
 - Respan Mono is the system's mono, with downloadable fonts.
 
 ## 0.9.0 (2026-12-12)
+
+ThemeSwitch
 
 - ThemeSwitch: light, dark or system, set before the page paints.
 - CodeBlock scrolls its code beside an always visible Copy.
 
 ## 0.8.0 (2026-12-12)
 
+Bring your own brand
+
 - Breaking: Header, Footer and Page take a brand. No logo ships in the package.
 
 ## 0.7.0 (2026-12-12)
+
+Tooltip and HoverCard
 
 - Tooltip and HoverCard.
 
 ## 0.6.0 (2026-12-12)
 
+Copy anything
+
 - Inline code copies on click. Every token, value and swatch is copyable.
 
 ## 0.5.1 (2026-12-12)
+
+Warning reads orange
 
 - Warning is lighter so it reads orange.
 
 ## 0.5.0 (2026-12-12)
 
+Colors in OKLCH
+
 - Colors are written in OKLCH. The token build fails on a color outside sRGB or text under 4.5 to 1.
 
 ## 0.4.0 (2026-12-12)
+
+Dark theme
 
 - Dark theme, Theme, Prose, Rows and Contents.
 
 ## 0.3.0 (2026-12-12)
 
-- One file and one stylesheet per component, installable with the shadcn CLI.
+One file per component
+
+- One file and one stylesheet per component, installable with a copy command.
 
 ## 0.2.0 (2026-12-12)
+
+Layout, text and overlays
 
 - Breaking: tokens and props renamed by category.
 - Grid, Cell, Section, Separator, List, Quote, Callout, Figure, Kbd, Field, Tabs, Accordion, Dialog and Footer.
 
 ## 0.1.0 (2026-12-12)
+
+First release
 
 - Tokens, Text, Stack, Row, Button, Link, Table, Code and the docs site built from them.
