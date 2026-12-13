@@ -207,78 +207,66 @@ main:focus {
     row-gap: var(--interspan-space-24);
   }
 }
-/* Home: finished pages on a stage under the tabs. The stage keeps one height, so switching never moves the page below. */
-.showcase {
+/* A block: the whole screen live in a frame, framed as an example is. The frame and the code keep one height, so
+   switching between them, or between blocks, never moves the page below. A phone is 390 wide, in the middle. */
+.block-frame {
+  --block-frame-height: calc(var(--interspan-space-104) * 7);
   position: relative;
-}
-.showcase .interspan-tab-panel {
-  padding-top: 0;
-}
-.stage {
-  min-height: calc(var(--interspan-space-104) * 5);
-  padding: var(--interspan-space-64);
-  background: var(--interspan-color-paper);
-  color: var(--interspan-color-ink);
   border: var(--interspan-size-line) solid var(--interspan-color-line);
-  border-top: 0;
 }
-/* The article example is a page in a window: it scrolls inside the stage, and its contents follow the part being read. */
-.stage:has(.stage-scroll) {
-  padding-block: 0;
+.block-frame > .interspan-tabs > .interspan-tabs-list {
+  margin-inline: 0;
+  padding-inline: var(--interspan-space-24);
 }
-.stage-scroll {
-  height: calc(var(--interspan-space-104) * 5);
-  padding-block: var(--interspan-space-64);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--interspan-color-line) transparent;
+.block-frame-width {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: var(--interspan-space-24);
+  display: flex;
+  align-items: center;
+  height: var(--interspan-size-target);
 }
-.stage-sticky {
-  position: sticky;
-  /* Measured from the scroller's padding edge, so it holds the line where the article starts. */
-  top: 0;
+.block-frame-stage {
+  display: flex;
+  justify-content: center;
+  height: var(--block-frame-height);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  background: var(--interspan-color-wash);
 }
-/* On a phone the article reads straight down in the page, with no scroller of its own: its contents would only push the
-   title away. */
+.block-frame-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--interspan-color-paper);
+}
+.block-frame-stage[data-width="phone"] iframe {
+  width: calc(var(--interspan-space-104) * 3.75);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.block-frame > .interspan-tabs > .interspan-tab-panel > .interspan-code-block {
+  height: var(--block-frame-height);
+  overflow: auto;
+}
+/* On a phone the frame is already a phone: the width choice has nothing to change, so it is not there. */
 @media (max-width: 639px) {
-  .stage:has(.stage-scroll) {
-    padding-block: var(--interspan-space-40);
+  .block-frame-stage[data-width="phone"] iframe {
+    width: 100%;
   }
-  .stage-scroll {
-    height: auto;
-    padding-block: 0;
-    overflow: visible;
-  }
-  .stage-sticky {
+  .block-frame-width {
     display: none;
-  }
-  /* The five names fit a 320 screen, at label size like a switch. */
-  .showcase .interspan-tabs-list {
-    gap: var(--interspan-space-16);
-  }
-  .showcase .interspan-tab {
-    font: var(--interspan-font-label);
-    letter-spacing: var(--interspan-tracking-label);
   }
 }
 /* Made with: each name is a finger high to press, and the names sit far enough apart that their press areas meet. */
-.stage + .interspan-row a {
+.block-frame + .interspan-row a {
   position: relative;
 }
-.stage + .interspan-row a::after {
+.block-frame + .interspan-row a::after {
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-8) * -1);
   inset-block: calc((100% - var(--interspan-size-target)) / 2);
-}
-@media (min-width: 1100px) {
-  .stage .interspan-sidenote-note {
-    position: absolute;
-    top: 0;
-    left: calc(100% + var(--interspan-layout-gutter));
-    width: calc((100% - var(--interspan-layout-gutter)) / 2);
-    margin-top: 0;
-  }
 }
 /* A component under the pointer: one fixed frame, so every preview has the same footprint. */
 .index-preview {

@@ -38,6 +38,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
         { name: "Components", href: "/pages/components/", current: COMPONENT_PAGES.has(props.path) },
+        { name: "Blocks", href: "/blocks/", current: props.path.startsWith("/blocks/") },
         { name: "Skills", href: "/skills/", current: props.path.startsWith("/skills/") },
       ]}
       social={[{ name: "GitHub", href: REPO, icon: <GitHubMark /> }]}
