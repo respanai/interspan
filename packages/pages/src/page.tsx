@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
 import { useScrollState } from "./scroll-state";
@@ -165,6 +165,43 @@ export function Header(props: {
     if (returnFocus) button.current?.focus();
   };
 
+  // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
+  // the menu instead of running past the window's edge. The width the full row needs is kept from when it was shown, so
+  // the header turns back only once that much room is there.
+  const bar = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = bar.current;
+    if (!el || !hasMenu) return;
+    let needs = 0;
+    // The row's own parts only: a hit area drawn past an icon is not room the row needs.
+    const width = () => {
+      const left = el.getBoundingClientRect().left + (parseFloat(getComputedStyle(el).paddingLeft) || 0);
+      const parts = Array.from(el.querySelectorAll(":scope > *, .interspan-header-end > *")).filter((part) => part.getClientRects().length);
+      // A part set past the edge on purpose (the menu button's glyph on the margin) ends where its margin says.
+      return Math.max(0, ...parts.map((part) => part.getBoundingClientRect().right + (parseFloat(getComputedStyle(part).marginRight) || 0))) - left;
+    };
+    const room = () => {
+      const style = getComputedStyle(el);
+      return el.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+    };
+    const fit = () => {
+      if (!el.hasAttribute("data-crowded")) {
+        needs = width();
+        if (needs <= room() + 1) return;
+      } else if (room() + 1 < needs) return;
+      const crowded = !el.hasAttribute("data-crowded");
+      el.toggleAttribute("data-crowded", crowded);
+      sheet.current?.toggleAttribute("data-crowded", crowded);
+      if (!crowded) fit();
+    };
+    fit();
+    const resize = new ResizeObserver(fit);
+    resize.observe(el);
+    // The row's own width changes when its words do, such as once the fonts arrive.
+    for (const part of Array.from(el.children)) resize.observe(part);
+    return () => resize.disconnect();
+  }, [hasMenu]);
+
   useEffect(() => {
     if (!open) return;
     // Only a page's own header holds the page still; a header shown inside a page leaves it alone.
@@ -193,7 +230,7 @@ export function Header(props: {
 
   return (
     <>
-      <header className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
+      <header ref={bar} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
         <div className="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
           <Anchor href={props.brand.href} aria-label={props.brand.label}>
             {props.brand.logo}
