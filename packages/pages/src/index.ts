@@ -26,7 +26,7 @@ export { Checkbox } from "./checkbox";
 export { RadioGroup, type RadioOption } from "./radio-group";
 export { OneTimeCode } from "./one-time-code";
 export { Tabs, type TabItem } from "./tabs";
-export { Accordion, type AccordionItem } from "./accordion";
+export { Accordion, type AccordionItem, type AccordionVariant } from "./accordion";
 export { Dialog } from "./dialog";
 export { Page, Header, Nav, Footer, type Brand, type Maker, type LogoSize, type NavGroup, type NavItem, type LinkGroup, type HeaderLink, type SocialLink, type FooterSocial, type FooterProps, type PageFooter } from "./page";
 export { Tooltip, HoverCard } from "./tooltip";

@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.50.0 (2026-12-13)
+
+A small accordion
+
+- Accordion takes `variant`: `rows` (the default, questions on hairlines) or `compact`, small lines in the secondary text with an arrow before each name that turns down when it opens. Under a pointer or open, the line goes to ink. For what most readers skip, such as more code samples.
+
 ## 0.49.0 (2026-12-13)
 
 A wall that moves, scrollbars that take no room
