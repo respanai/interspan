@@ -1,0 +1,4 @@
+/* Interspan in one file: fonts, tokens and every component. Import it once, at the root of the app. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./interspan.css";

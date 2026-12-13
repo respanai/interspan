@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.29.0 (2026-12-13)
+
+No setup. Install the package, import one stylesheet, use the components.
+
+- `npm i interspan`, then `import "interspan/pages/style.css"` once. The package ships compiled components (no transpile step) and one stylesheet with the tokens, every component, Inter and Respan Mono. Nothing to copy into `public`, no font package to add. Tested in a new Next.js app and a new Vite app with no config.
+- Defaults are the opinions, so a prop is only set to say something else: Button is small and secondary, Text is body, Stack is 24 apart, Row is 8 apart and centered, Field and Select are large. Every one of these props still takes the other values. Field and Select no longer require `size` (0.28.0 did).
+- A Page that is the whole body takes the browser's margin off it and paints it in paper.
+- `interspan/pages/roboto-mono.css` swaps in Roboto Mono with `data-mono="roboto"` on `html`.
+- Header on a phone: the main action stays beside the menu, on the header's center line with the logo. It is the primary, or the first secondary when there is no primary. The menu holds the rest; a bracket action is still left out. With nothing else to hold, there is no menu.
+- On a phone, an open menu, dialog or search no longer keeps a scrollbar gutter, so nothing moves sideways and the menu's sides stay even.
+- Each GitHub release carries the packed package, so a version installs from its release before it is on npm.
+- `npx interspan add` still copies a component's source, for when you change the component itself.
+
 ## 0.28.0 (2026-12-13)
 
 - Breaking: Field and Select take `size`, small or large, required as on Button. Small is a small button's height (34 at 1440) with label-size words; large is a form's (44, body). A row of small controls is one height and one text size.

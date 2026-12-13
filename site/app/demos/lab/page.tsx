@@ -47,6 +47,17 @@ export default function Lab() {
         { name: "People", href: "#people" },
         { name: "Join", href: "#join" },
       ]}
+      actions={
+        <>
+          <Button variant="plain" href="#people">
+            Contact
+          </Button>
+          <Button href="#join">Join the list</Button>
+          <Button variant="bracket" href="#tide-runtime">
+            Get the code
+          </Button>
+        </>
+      }
       footer={
         <Footer
           logo={BRAND.logo}

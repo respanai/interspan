@@ -53,11 +53,11 @@ export function Pairing() {
 const MONO: Record<MonoName, { download: { label: string; href: string }; setup: string }> = {
   respan: {
     download: { label: "Download", href: "/fonts/RespanMono.zip" },
-    setup: `mkdir -p public/fonts\nunzip -j RespanMono.zip "*/web/*" -d public/fonts/respan-mono`,
+    setup: `import "interspan/pages/style.css";`,
   },
   roboto: {
     download: { label: "Google Fonts", href: "https://fonts.google.com/specimen/Roboto+Mono" },
-    setup: `npx interspan add roboto-mono\n\n<html data-mono="roboto">`,
+    setup: `import "interspan/pages/roboto-mono.css";\n\n<html data-mono="roboto">`,
   },
 };
 
