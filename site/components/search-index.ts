@@ -20,6 +20,7 @@ export const searchItems: CommandItem[] = [
   { group: "Start", title: "Overview", keywords: "docs", href: "/pages/" },
   { group: "Start", title: "Components", keywords: "all components", href: "/pages/components/" },
   { group: "Start", title: "Skills", keywords: "agent skill", href: "/skills/" },
+  { group: "Start", title: "Blocks", keywords: "screens templates examples dashboard pricing sign in article changelog", href: "/blocks/" },
   ...GROUPS.filter((g) => g.name !== "Components").flatMap((g) =>
     g.items.map((i) => ({ group: g.name, title: i.name, href: i.href })),
   ),

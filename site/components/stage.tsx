@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, type ReactNode, type SyntheticEvent } from "react";
 
-const CLASS = { example: "example-stage", showcase: "stage", index: "index-preview" } as const;
+const CLASS = { example: "example-stage", index: "index-preview" } as const;
 
 /** Where a specimen stands. Its links and forms answer a click as they would on a site, without taking the reader away. */
 export function Stage(props: { kind: keyof typeof CLASS; children: ReactNode }) {

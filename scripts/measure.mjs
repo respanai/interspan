@@ -33,7 +33,8 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ["/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
+const blockViews = ["dashboard", "article", "pricing", "sign-in", "changelog"].map((n) => `/blocks/${n}/view/`);
+const pages = ["/", "/blocks/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -94,7 +95,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
         inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-field").dataset.size ?? "large", height: r(el).height })),
-        tabs: [...document.querySelectorAll(".interspan-tab")].map((el) => r(el).height),
+        tabs: [...document.querySelectorAll(".interspan-tab")].filter((el) => el.getClientRects().length).map((el) => r(el).height),
         rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
     });
@@ -139,9 +140,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
-  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/"]) {
+  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
     await p.goto(base + path);
-    const demo = path.startsWith("/demos/");
+    const demo = path.startsWith("/demos/") || blockViews.includes(path);
     const bad = await p.evaluate((demo) =>
       [...document.querySelectorAll("a[href]")]
         .filter((a) => {
@@ -265,7 +266,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   const p = await ctx.newPage();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await p.setViewportSize({ width, height });
-    for (const path of [...pages, "/pages/changelog/"]) {
+    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter"].map((n) => `/pages/${n}/`), ...blockViews]) {
       await p.goto(base + path);
       const found = await p.evaluate((desktop) => {
         const out = [];
@@ -319,7 +320,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const e of document.querySelectorAll("body *")) {
           if (!shown(e) || e.closest("pre, .interspan-scroll")) continue;
           const o = getComputedStyle(e).overflowX;
-          if ((o === "hidden" || o === "clip") && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
+          if ((o === "hidden" || o === "clip") && !e.matches(".interspan-visually-hidden") && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
         }
         if (desktop) {
           for (const sec of document.querySelectorAll("section, main")) {
