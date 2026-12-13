@@ -3,7 +3,8 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerE
 import { flag } from "./flag";
 import { Kbd } from "./kbd";
 
-export type VideoAspect = "16/9" | "4/3" | "1/1" | "9/16";
+/** A fixed shape, the clip's own as width over height (2.56), or fill: as big as the box it is put in, both ways. */
+export type VideoAspect = "16/9" | "4/3" | "1/1" | "9/16" | "fill" | number;
 export type VideoRotation = 0 | 90 | 180 | 270;
 
 /** Seconds as m:ss.s, in mono so the digits never jump. */
@@ -30,7 +31,12 @@ export function VideoFrame(props: {
   children: ReactNode;
 }) {
   return (
-    <figure className="interspan-video" aria-label={props.label} data-aspect={props.aspect ?? "16/9"}>
+    <figure
+      className="interspan-video"
+      aria-label={props.label}
+      data-aspect={typeof props.aspect === "number" ? "ratio" : (props.aspect ?? "16/9")}
+      style={typeof props.aspect === "number" ? ({ "--interspan-video-ratio": props.aspect } as CSSProperties) : undefined}
+    >
       <div className="interspan-video-picture" data-rotation={props.rotation ?? 0}>
         {props.children}
         {props.overlay ? <div className="interspan-video-overlay">{props.overlay}</div> : null}
@@ -54,8 +60,9 @@ type BarTools = {
   rate?: { value: number; options: readonly number[]; onChange: (rate: number) => void };
   /** Quarter turns. Once turned, the angle shows beside the button and a press on it turns back. */
   rotation?: { value: VideoRotation; onChange: (rotation: VideoRotation) => void };
-  /** The page's own presses, after the tools (Copy link), drawn as the bar's controls so they read on the picture. */
-  actions?: readonly { label: string; onPress: () => void }[];
+  /** The page's own presses, after the tools (Copy link), drawn as the bar's controls so they read on the picture. `keys` shows
+   * the page's shortcut for it as a cap, as play shows Space; the page binds it. */
+  actions?: readonly { label: string; onPress: () => void; keys?: string }[];
 };
 
 /**
@@ -127,6 +134,7 @@ export function VideoBar(
             {tools.actions?.map((action) => (
               <button key={action.label} type="button" className="interspan-video-control" data-word="" onPointerDown={keep} onClick={action.onPress}>
                 {action.label}
+                {action.keys ? <Kbd>{action.keys}</Kbd> : null}
               </button>
             ))}
           </span>

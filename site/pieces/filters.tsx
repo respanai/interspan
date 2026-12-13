@@ -5,7 +5,7 @@ import { Field, Picker, Row, Stack, type PickerRange } from "interspan/pages";
 export default function Filters() {
   const [range, setRange] = useState<PickerRange>({ preset: "7d" });
   const [models, setModels] = useState<string[]>(["span-02"]);
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] = useState("");
   return (
     <Stack gap={8}>
       <Field size="small" label="Search logs" hideLabel name="q" type="search" placeholder="Search logs" />
@@ -40,7 +40,7 @@ export default function Filters() {
           value={status}
           onChange={setStatus}
           options={[
-            { value: "all", label: "All" },
+            { value: "", label: "Any status" },
             { value: "ok", label: "Succeeded" },
             { value: "error", label: "Failed" },
           ]}
