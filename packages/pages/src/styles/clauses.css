@@ -1,6 +1,6 @@
 /* Clauses: a heading per clause and its paragraphs, all on the text's left edge. As the landing's legal pages:
    paragraphs and the heading over them 24 apart, clauses 64 apart.
-   The numbers hang in the gutter, set to end one small step before the words, so 5.9 and 5.10 end on one line. */
+   The numbers hang in the margin, faint, a gutter before the words, so 5.9 and 5.10 end on one line. */
 @layer interspan.components {
 .interspan-clauses {
   display: flex;
@@ -50,8 +50,8 @@
 }
 .interspan-clauses-number {
   position: absolute;
-  inset-inline-end: calc(100% + var(--interspan-space-8));
-  color: var(--interspan-color-ink-soft);
+  inset-inline-end: calc(100% + var(--interspan-layout-gutter));
+  color: var(--interspan-color-ink-faint);
   font-weight: var(--interspan-font-weight-regular);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
