@@ -1,6 +1,6 @@
 {
-  "version": "0.50.0",
-  "site": "https://design.respan.ai",
+  "version": "0.51.0",
+  "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
     "base": {

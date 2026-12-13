@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "design.respan.ai" }],
+      "destination": "https://interspan.respan.ai/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "respan-design.vercel.app" }],
+      "destination": "https://interspan.respan.ai/:path*",
+      "permanent": false
+    }
+  ]
+}

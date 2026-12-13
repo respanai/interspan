@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type FocusEvent } from "react";
-import { Button, Mode, Row, Stack, type ModeName } from "interspan/pages";
+import { Button, Row, Stack } from "interspan/pages";
 import type { PieceProps } from "@/pieces/beat";
 import Actions from "@/pieces/actions";
 import ApiKey from "@/pieces/api-key";
@@ -37,8 +37,8 @@ import Verify from "@/pieces/verify";
 /** How one piece gives way to the next in its place: a crossfade, a short rise, a wipe down from the top, a slide in from the side. */
 type Way = "fade" | "rise" | "wipe" | "slide";
 /** A piece in a place. beats: how many times the wall moves it on before the next piece takes the place (1 when left out).
- *  mode: the piece shown in that mode whatever the page's mode is. */
-type Act = { Piece: ComponentType<PieceProps>; beats?: number; mode?: ModeName };
+ *  Every piece follows the page's mode: one mode on screen at a time. */
+type Act = { Piece: ComponentType<PieceProps>; beats?: number };
 type Slot = { name: string; way: Way; acts: Act[] };
 
 /** In reading order down each column. Beside each other: never two charts, two forms or two tables. */
@@ -50,7 +50,7 @@ const SLOTS: Slot[] = [
   { name: "Live video", way: "fade", acts: [{ Piece: Live }, { Piece: LiveCorner }] },
   { name: "Call", way: "slide", acts: [{ Piece: RequestTabs, beats: 3 }, { Piece: Playground, beats: 3 }] },
   { name: "Limits", way: "wipe", acts: [{ Piece: Budget, beats: 4 }, { Piece: Uptime }] },
-  { name: "Spend", way: "fade", acts: [{ Piece: Spend, mode: "light" }, { Piece: Spend, mode: "dark" }] },
+  { name: "Spend", way: "fade", acts: [{ Piece: Spend, beats: 6 }] },
   { name: "Filters", way: "fade", acts: [{ Piece: Filters }] },
   { name: "People", way: "rise", acts: [{ Piece: SignIn }, { Piece: Team }, { Piece: Notifications }] },
   { name: "Evals", way: "fade", acts: [{ Piece: Evals, beats: 7 }] },
@@ -214,7 +214,7 @@ export function Wall(props: { cut?: boolean }) {
                 );
                 return (
                   <div key={j} className="wall-act" data-open={j === open ? "" : undefined} inert={j !== open}>
-                    {act.mode ? <Mode name={act.mode}>{piece}</Mode> : piece}
+                    {piece}
                   </div>
                 );
               })}

@@ -6,7 +6,7 @@
     "@fontsource-variable/inter"
   ],
   "registryDependencies": [],
-  "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css, @/components/interspan/styles/scroll.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://design.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
+  "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css, @/components/interspan/styles/scroll.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://interspan.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
   "files": [
     {
       "path": "packages/pages/src/tokens.ts",

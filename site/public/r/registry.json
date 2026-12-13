@@ -1,6 +1,6 @@
 {
   "name": "interspan-pages",
-  "homepage": "https://design.respan.ai",
+  "homepage": "https://interspan.respan.ai",
   "items": [
     {
       "name": "interspan-base",
@@ -10,7 +10,7 @@
         "@fontsource-variable/inter"
       ],
       "registryDependencies": [],
-      "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css, @/components/interspan/styles/scroll.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://design.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
+      "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css, @/components/interspan/styles/scroll.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://interspan.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
       "files": [
         {
           "path": "packages/pages/src/tokens.ts",
@@ -67,7 +67,7 @@
         "@fontsource-variable/roboto-mono"
       ],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/fonts-roboto-mono.css.",
       "files": [
@@ -84,7 +84,7 @@
       "title": "Interspan text",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/text.css.",
       "files": [
@@ -106,7 +106,7 @@
       "title": "Interspan scroll-area",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -133,7 +133,7 @@
       "title": "Interspan layout",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css.",
       "files": [
@@ -155,9 +155,9 @@
       "title": "Interspan button",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json",
-        "https://design.respan.ai/r/tooltip.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/button.css.",
       "files": [
@@ -184,7 +184,7 @@
       "title": "Interspan link",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/link.css.",
       "files": [
@@ -206,7 +206,7 @@
       "title": "Interspan table",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/table.css.",
       "files": [
@@ -228,7 +228,7 @@
       "title": "Interspan tooltip",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tooltip.css.",
       "files": [
@@ -255,8 +255,8 @@
       "title": "Interspan code",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/code.css.",
       "files": [
@@ -278,8 +278,8 @@
       "title": "Interspan code-group",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/code.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/code.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/code-group.css.",
       "files": [
@@ -301,7 +301,7 @@
       "title": "Interspan kbd",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/kbd.css.",
       "files": [
@@ -323,9 +323,9 @@
       "title": "Interspan command",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/kbd.json",
-        "https://design.respan.ai/r/code.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/kbd.json",
+        "https://interspan.respan.ai/r/code.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/command.css.",
       "files": [
@@ -347,7 +347,7 @@
       "title": "Interspan list",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/list.css.",
       "files": [
@@ -369,7 +369,7 @@
       "title": "Interspan quote",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/quote.css.",
       "files": [
@@ -391,7 +391,7 @@
       "title": "Interspan callout",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/callout.css.",
       "files": [
@@ -413,7 +413,7 @@
       "title": "Interspan compare",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/compare.css.",
       "files": [
@@ -435,7 +435,7 @@
       "title": "Interspan figure",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/figure.css.",
       "files": [
@@ -457,9 +457,9 @@
       "title": "Interspan tiles",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/figure.json",
-        "https://design.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/figure.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tiles.css.",
       "files": [
@@ -486,7 +486,7 @@
       "title": "Interspan calendar",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/calendar.css.",
       "files": [
@@ -508,9 +508,9 @@
       "title": "Interspan field",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/calendar.json",
-        "https://design.respan.ai/r/picker.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/calendar.json",
+        "https://interspan.respan.ai/r/picker.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/field.css.",
       "files": [
@@ -537,8 +537,8 @@
       "title": "Interspan select",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/field.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/field.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/select.css.",
       "files": [
@@ -560,9 +560,9 @@
       "title": "Interspan picker",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/button.json",
-        "https://design.respan.ai/r/calendar.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/calendar.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/picker.css.",
       "files": [
@@ -589,8 +589,8 @@
       "title": "Interspan checkbox",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/field.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/field.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css.",
       "files": [
@@ -612,7 +612,7 @@
       "title": "Interspan badge",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/badge.css.",
       "files": [
@@ -634,10 +634,10 @@
       "title": "Interspan menu",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/picker.json",
-        "https://design.respan.ai/r/button.json",
-        "https://design.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/picker.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/menu.css.",
       "files": [
@@ -659,8 +659,8 @@
       "title": "Interspan segmented",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/kbd.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/kbd.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/segmented.css.",
       "files": [
@@ -682,7 +682,7 @@
       "title": "Interspan slider",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/slider.css.",
       "files": [
@@ -704,8 +704,8 @@
       "title": "Interspan radio-group",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/field.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/field.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css.",
       "files": [
@@ -727,7 +727,7 @@
       "title": "Interspan one-time-code",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/one-time-code.css.",
       "files": [
@@ -749,7 +749,7 @@
       "title": "Interspan tabs",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tabs.css.",
       "files": [
@@ -776,7 +776,7 @@
       "title": "Interspan accordion",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/accordion.css.",
       "files": [
@@ -798,8 +798,8 @@
       "title": "Interspan dialog",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/text.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/text.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/dialog.css.",
       "files": [
@@ -821,9 +821,9 @@
       "title": "Interspan mode",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json",
-        "https://design.respan.ai/r/tooltip.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/mode.css.",
       "files": [
@@ -850,7 +850,7 @@
       "title": "Interspan prose",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/prose.css.",
       "files": [
@@ -872,8 +872,8 @@
       "title": "Interspan rows",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
       "files": [
@@ -895,7 +895,7 @@
       "title": "Interspan figures",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/figures.css.",
       "files": [
@@ -917,7 +917,7 @@
       "title": "Interspan sidenote",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/sidenote.css.",
       "files": [
@@ -939,7 +939,7 @@
       "title": "Interspan contents",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/contents.css.",
       "files": [
@@ -961,7 +961,7 @@
       "title": "Interspan steps",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/steps.css.",
       "files": [
@@ -983,7 +983,7 @@
       "title": "Interspan clauses",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/clauses.css.",
       "files": [
@@ -1005,7 +1005,7 @@
       "title": "Interspan pager",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/pager.css.",
       "files": [
@@ -1027,8 +1027,8 @@
       "title": "Interspan breadcrumb",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/breadcrumb.css.",
       "files": [
@@ -1050,8 +1050,8 @@
       "title": "Interspan link-row",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/link-row.css.",
       "files": [
@@ -1073,8 +1073,8 @@
       "title": "Interspan call-to-action",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/call-to-action.css.",
       "files": [
@@ -1096,8 +1096,8 @@
       "title": "Interspan link-card",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/link-card.css.",
       "files": [
@@ -1119,7 +1119,7 @@
       "title": "Interspan provider-logo",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/provider-logo.css.",
       "files": [
@@ -1141,10 +1141,10 @@
       "title": "Interspan page",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/text.json",
-        "https://design.respan.ai/r/link.json",
-        "https://design.respan.ai/r/mode.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/text.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/mode.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/page.css.",
       "files": [
@@ -1166,7 +1166,7 @@
       "title": "Interspan chart",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/chart.css.",
       "files": [
@@ -1193,8 +1193,8 @@
       "title": "Interspan line-chart",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/chart.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -1211,9 +1211,9 @@
       "title": "Interspan bar-chart",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/chart.json",
-        "https://design.respan.ai/r/line-chart.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json",
+        "https://interspan.respan.ai/r/line-chart.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -1230,8 +1230,8 @@
       "title": "Interspan sparkline",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/chart.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -1248,9 +1248,9 @@
       "title": "Interspan stat",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/chart.json",
-        "https://design.respan.ai/r/sparkline.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json",
+        "https://interspan.respan.ai/r/sparkline.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -1267,8 +1267,8 @@
       "title": "Interspan meter",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/chart.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -1285,8 +1285,8 @@
       "title": "Interspan progress",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/chart.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [
@@ -1303,7 +1303,7 @@
       "title": "Interspan heading",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/heading.css.",
       "files": [
@@ -1325,8 +1325,8 @@
       "title": "Interspan video",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/kbd.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/kbd.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/video.css.",
       "files": [
@@ -1348,7 +1348,7 @@
       "title": "Interspan writing",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/writing.css.",
       "files": [
@@ -1370,7 +1370,7 @@
       "title": "Interspan file-grid",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/file-grid.css.",
       "files": [
@@ -1397,7 +1397,7 @@
       "title": "Interspan dropzone",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/dropzone.css.",
       "files": [
@@ -1419,8 +1419,8 @@
       "title": "Interspan file-button",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [

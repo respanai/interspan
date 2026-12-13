@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.51.0 (2026-12-13)
+
+One address, richer charts
+
+- The docs live at interspan.respan.ai. design.respan.ai and respan-design.vercel.app redirect there with the path kept, so registry addresses in earlier versions keep working.
+- BarChart dates every bar while they fit, then every other or every third, counted from the latest bar, never an uneven skip.
+- LineChart names a series' dashed `previous` line at its end, so it needs no legend.
+- Create: four choices (brand, grays, scale, mode) restyle a wall of live pieces and give back theme.css and a link.
+- The home wall never shows a piece in the other mode.
+
 ## 0.50.0 (2026-12-13)
 
 A small accordion
