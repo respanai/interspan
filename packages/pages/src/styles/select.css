@@ -3,7 +3,7 @@
 .interspan-select select {
   display: block;
   width: 100%;
-  height: var(--interspan-control-large-height);
+  height: var(--interspan-control-height);
   padding-inline: var(--interspan-field-padding) calc(var(--interspan-field-padding) + var(--interspan-size-box));
   border: 0;
   border-radius: var(--interspan-radius);
@@ -13,18 +13,13 @@
   -webkit-appearance: none;
   appearance: none;
   color: var(--interspan-color-ink);
-  font: var(--interspan-font-body);
-  letter-spacing: var(--interspan-tracking-body);
+  font: var(--interspan-control-font);
+  letter-spacing: var(--interspan-control-tracking);
   text-overflow: ellipsis;
   cursor: pointer;
   transition:
     background-color var(--interspan-duration-fast),
     outline-color var(--interspan-duration-fast);
-}
-.interspan-select[data-size="small"] select {
-  height: var(--interspan-control-small-height);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
 }
 .interspan-select select:has(option[value=""]:checked) {
   color: var(--interspan-color-ink-muted);

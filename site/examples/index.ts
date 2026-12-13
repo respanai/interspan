@@ -40,6 +40,9 @@ import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import filebutton_basic from "./filebutton/basic";
 import filegrid_library from "./filegrid/library";
+import heading_page from "./heading/page";
+import heading_section from "./heading/section";
+import layout_controls from "./layout/controls";
 import layout_grid from "./layout/grid";
 import layout_section from "./layout/section";
 import layout_separator from "./layout/separator";
@@ -137,6 +140,9 @@ export const examples = {
   "figures/basic": figures_basic,
   "filebutton/basic": filebutton_basic,
   "filegrid/library": filegrid_library,
+  "heading/page": heading_page,
+  "heading/section": heading_section,
+  "layout/controls": layout_controls,
   "layout/grid": layout_grid,
   "layout/section": layout_section,
   "layout/separator": layout_separator,

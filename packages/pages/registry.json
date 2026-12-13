@@ -383,6 +383,12 @@
         "chart"
       ]
     },
+    "heading": {
+      "files": [
+        "heading.tsx",
+        "styles/heading.css"
+      ]
+    },
     "writing": {
       "files": [
         "writing.tsx",

@@ -1,0 +1,33 @@
+import type { ReactNode } from "react";
+
+export type HeadingSize = "display" | "title" | "heading";
+const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
+
+/**
+ * A title, the line that says what it is about and the actions that belong to it, set as one unit: the line stands
+ * 16 under the title and the actions sit on the title's line at the end. Use it for every page and section title that
+ * has words or actions with it, so no page picks its own gap.
+ * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3).
+ */
+export function Heading(props: {
+  /** display when left out. */
+  size?: HeadingSize;
+  title: string;
+  /** One or two plain sentences. */
+  description?: ReactNode;
+  /** Buttons for what the page or part is for. One primary at most. */
+  actions?: ReactNode;
+  id?: string;
+}) {
+  const size = props.size ?? "display";
+  const Tag = TAG[size];
+  return (
+    <div className="interspan-heading" data-size={size}>
+      <Tag className="interspan-heading-title" id={props.id}>
+        {props.title}
+      </Tag>
+      {props.actions ? <div className="interspan-heading-actions">{props.actions}</div> : null}
+      {props.description ? <p className="interspan-heading-description">{props.description}</p> : null}
+    </div>
+  );
+}

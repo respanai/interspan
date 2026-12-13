@@ -1143,6 +1143,28 @@
       ]
     },
     {
+      "name": "interspan-heading",
+      "type": "registry:component",
+      "title": "Interspan heading",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/heading.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/heading.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/heading.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/heading.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/heading.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-writing",
       "type": "registry:component",
       "title": "Interspan writing",

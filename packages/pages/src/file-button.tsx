@@ -35,7 +35,7 @@ export function FileButton(props: {
       <button
         type="button"
         className="interspan-button"
-        data-size={props.size}
+        data-size={props.size ?? "small"}
         data-variant={props.variant}
         disabled={props.disabled}
         onClick={() => input.current?.click()}

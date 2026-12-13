@@ -8,6 +8,13 @@
 .interspan-stack > * {
   min-width: 0;
 }
+.interspan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
 .interspan-row {
   display: flex;
   flex-wrap: wrap;

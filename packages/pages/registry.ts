@@ -63,6 +63,7 @@ export const registry = {
   sparkline: { files: ["sparkline.tsx"], needs: ["chart"] },
   stat: { files: ["stat.tsx"], needs: ["chart", "sparkline"] },
   meter: { files: ["meter.tsx"], needs: ["chart"] },
+  heading: { files: ["heading.tsx", "styles/heading.css"] },
   writing: { files: ["writing.tsx", "styles/writing.css"] },
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },

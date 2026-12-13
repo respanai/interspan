@@ -1,0 +1,49 @@
+/* Heading: a title, its line and its actions. Text is trimmed to its letters, so the 16 between the title and its line
+   is measured from the title's baseline to the line's capitals: more than the line's own leading, so the two read as
+   two things that belong together, never as one cramped block. */
+@layer interspan.components {
+.interspan-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--interspan-space-24);
+  row-gap: var(--interspan-space-16);
+  align-items: center;
+}
+.interspan-heading-title {
+  grid-column: 1;
+  margin: 0;
+  color: var(--interspan-color-ink);
+  text-box: trim-both cap alphabetic;
+  text-wrap: balance;
+}
+.interspan-heading[data-size="display"] .interspan-heading-title {
+  font: var(--interspan-font-display);
+  letter-spacing: var(--interspan-tracking-display);
+}
+.interspan-heading[data-size="title"] .interspan-heading-title {
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+}
+.interspan-heading[data-size="heading"] .interspan-heading-title {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+}
+.interspan-heading-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--interspan-space-8);
+}
+.interspan-heading-description {
+  grid-column: 1;
+  margin: 0;
+  max-inline-size: var(--interspan-size-measure);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+}

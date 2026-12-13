@@ -137,3 +137,22 @@
   }
 }
 }
+
+/* A control's size: the four values Button, Field and Select read. Its own size sets them, unless a Controls group
+   around it sets the group's, so side by side every control is one height and one text size. */
+@layer interspan.base {
+:is(.interspan-button, .interspan-field, .interspan-select)[data-size="small"],
+.interspan-controls[data-size="small"] :is(.interspan-button, .interspan-field, .interspan-select) {
+  --interspan-control-height: var(--interspan-control-small-height);
+  --interspan-control-padding: var(--interspan-control-small-padding);
+  --interspan-control-font: var(--interspan-font-label);
+  --interspan-control-tracking: var(--interspan-tracking-label);
+}
+:is(.interspan-button, .interspan-field, .interspan-select)[data-size="large"],
+.interspan-controls[data-size="large"] :is(.interspan-button, .interspan-field, .interspan-select) {
+  --interspan-control-height: var(--interspan-control-large-height);
+  --interspan-control-padding: var(--interspan-control-large-padding);
+  --interspan-control-font: var(--interspan-font-body);
+  --interspan-control-tracking: var(--interspan-tracking-body);
+}
+}
