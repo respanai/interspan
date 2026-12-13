@@ -133,6 +133,112 @@
     max-width: none;
   }
 }
+/* The rail: a column beside the text, held in view under the header while the text scrolls, ending at a fixed footer. It
+   scrolls on its own when it is taller than the window. narrow is two units, for the page's own contents; wide is half of
+   the page, for a request and response kept beside an endpoint. With a side menu, the text and the rail share the 1040
+   that stands in the middle of the window; without one, the rail takes the last column, or the last two. */
+/* Under the desktop width a narrow rail, the page's own contents, steps out; a wide rail follows the text, a section after it. */
+.interspan-page-rail {
+  display: none;
+}
+.interspan-page-rail[data-width="wide"] {
+  display: block;
+  grid-column: 1 / -1;
+  padding-top: var(--interspan-space-40);
+  padding-bottom: var(--interspan-page-end);
+}
+@media (max-width: 1099px) {
+  .interspan-page[data-rail="wide"] .interspan-page-main {
+    padding-bottom: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .interspan-page-rail[data-width] {
+    display: block;
+    grid-row: 1;
+    padding-top: 0;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--interspan-size-header) + var(--interspan-page-top));
+    max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-page-foot-height, 0%));
+    min-width: 0;
+    padding-bottom: var(--interspan-space-40);
+  }
+  .interspan-page[data-rail] {
+    --interspan-page-rail-narrow: calc(var(--interspan-space-104) * 2);
+  }
+  .interspan-page[data-frame][data-rail="narrow"] > .interspan-page-body {
+    grid-template-columns:
+      minmax(max-content, 1fr) minmax(0, calc(var(--interspan-space-104) * 10 - var(--interspan-page-rail-narrow) - var(--interspan-layout-margin)))
+      var(--interspan-page-rail-narrow) minmax(0, 1fr);
+  }
+  .interspan-page[data-frame][data-rail="wide"] > .interspan-page-body {
+    grid-template-columns:
+      minmax(max-content, 1fr) repeat(2, minmax(0, calc((var(--interspan-space-104) * 10 - var(--interspan-layout-margin)) / 2)))
+      minmax(0, 1fr);
+  }
+  .interspan-page[data-frame][data-rail] .interspan-page-rail {
+    grid-column: 3;
+  }
+  .interspan-page:not([data-frame])[data-rail="narrow"] .interspan-page-main {
+    grid-column: 1 / -2;
+  }
+  .interspan-page:not([data-frame])[data-rail="narrow"] .interspan-page-rail {
+    grid-column: -2 / -1;
+  }
+  .interspan-page:not([data-frame])[data-rail="wide"] .interspan-page-main {
+    grid-column: 1 / 3;
+  }
+  .interspan-page:not([data-frame])[data-rail="wide"] .interspan-page-rail {
+    grid-column: 3 / -1;
+  }
+}
+/* Folders in the contents: a name that opens and closes the pages under it, its arrow turned up while open. The pages
+   under it stand one step in and one step below, on the contents' own rhythm. */
+.interspan-nav-folder > button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--interspan-color-ink-soft);
+  text-align: start;
+  text-box: trim-both cap alphabetic;
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-nav-folder > button::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-8) * -1);
+}
+.interspan-nav-folder:has([aria-current="page"]) > button {
+  color: var(--interspan-color-ink);
+}
+/* On the name's baseline, one cap high, so the trimmed name keeps the height of a page link beside it. */
+.interspan-nav-folder-arrow {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline-start: var(--interspan-space-4);
+  width: var(--interspan-size-box);
+  height: 1cap;
+  background: currentColor;
+  mask: var(--interspan-glyph-chevron-down) center / var(--interspan-size-box) no-repeat;
+}
+.interspan-nav-folder[data-open] .interspan-nav-folder-arrow {
+  rotate: 180deg;
+}
+.interspan-nav-folder > div > ul {
+  margin-top: var(--interspan-nav-step);
+  padding-inline-start: var(--interspan-space-12);
+}
+@media (hover: hover) {
+  .interspan-nav-folder > button:hover {
+    color: var(--interspan-color-ink);
+  }
+}
 /* Under the desktop width the contents leave the side for the header's menu. */
 @media (max-width: 1099px) {
   .interspan-page-main {
@@ -238,10 +344,12 @@
     display: none;
   }
 }
-/* Words and buttons on the right share one baseline: a button's label stands on the links' line. */
+/* Everything on the right centers on the header's middle, the line through the name's capitals. Words are trimmed to their
+   capitals, icons are drawn centered in their box and a button centers its label, so each part's box middle is the middle of
+   what you see, whatever else the row holds (no words, a menu button). */
 .interspan-header-end {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--interspan-space-24);
 }
 @media (max-width: 639px) {
@@ -254,10 +362,12 @@
 }
 .interspan-header-links {
   display: flex;
+  align-items: center;
   gap: var(--interspan-space-24);
 }
 .interspan-header-links a {
   position: relative;
+  text-box: trim-both cap alphabetic;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   color: var(--interspan-color-ink-soft);
@@ -268,7 +378,7 @@
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1lh - var(--interspan-size-target)) / 2);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
 }
 .interspan-header-links a[aria-current="page"] {
   color: var(--interspan-color-ink);
@@ -301,12 +411,10 @@
   inset-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
   inset-block: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
 }
-/* The row stands on a baseline, where the icon's foot lands; it moves down by half its overshoot to center on the links' capitals. */
 .interspan-header-social svg {
   display: block;
   width: var(--interspan-size-box);
   height: var(--interspan-size-box);
-  translate: 0 calc((var(--interspan-size-box) - 1cap) / 2);
 }
 @media (hover: hover) {
   .interspan-header-social a:hover {
@@ -317,10 +425,6 @@
    inside it, each centered on the links' capitals as the icons are. */
 .interspan-header-mode {
   display: flex;
-  font: var(--interspan-font-body);
-}
-.interspan-header-mode .interspan-mode-switch {
-  translate: 0 calc((var(--interspan-size-box) - 1cap) / 2);
 }
 .interspan-header-social + .interspan-header-mode {
   margin-inline-start: calc(var(--interspan-space-16) - var(--interspan-space-24));
@@ -333,6 +437,15 @@
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
+}
+/* A button's label is smaller than the links, so centering alone would lift its foot off their line. It moves down half
+   the difference of the two capitals, and its label stands on the links' baseline. */
+.interspan-header-end {
+  font: var(--interspan-font-body);
+  --interspan-header-cap: 1cap;
+}
+.interspan-header-actions > .interspan-button {
+  translate: 0 calc((var(--interspan-header-cap) - 1cap) / 2);
 }
 /* Menu: two hairlines, a cross while the menu is open. The button is a full touch target; the mark ends on the margin. */
 .interspan-header-menu {
@@ -481,7 +594,7 @@
 .interspan-menu .interspan-nav a {
   width: auto;
 }
-.interspan-menu .interspan-nav a::after {
+.interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button)::after {
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
 }
 .interspan-menu .interspan-command-trigger {
@@ -782,4 +895,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+}
+@property --interspan-header-cap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
 }
