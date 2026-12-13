@@ -10,6 +10,9 @@ export default function Page() {
       <Section name="Checkbox">
         <Example name="checkbox/basic" />
       </Section>
+      <Section name="Small and disabled">
+        <Example name="checkbox/disabled" />
+      </Section>
       <Section name="Error">
         <Example name="checkbox/error" />
       </Section>
@@ -23,6 +26,7 @@ export default function Page() {
             [<Code key="2" copy>checked, onChange</Code>, "Ticked or not, owned by the page.", "None"],
             [<Code key="3" copy>defaultChecked</Code>, "true, false", "false"],
             [<Code key="4" copy>required</Code>, "true, false", "false"],
+            [<Code key="d" copy>disabled</Code>, "true, false", "false"],
             [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
           ]}
         />

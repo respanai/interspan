@@ -19,6 +19,8 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
       { name: "Picker", also: "dropdown filter multiselect date range combobox toolbar" },
       { name: "Checkbox", also: "tick toggle" },
       { name: "RadioGroup", also: "radio options choice" },
+      { name: "Segmented", also: "segmented control toggle group mode tool switch" },
+      { name: "Slider", also: "range zoom volume threshold" },
       { name: "OneTimeCode", also: "otp 2fa verification code pin" },
       { name: "Writing", also: "textarea editor title" },
       { name: "FileButton", also: "upload file input" },
@@ -31,7 +33,7 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
       { name: "Page", also: "header footer navbar layout shell" },
       { name: "Breadcrumb", also: "path trail" },
       { name: "Contents", also: "table of contents toc" },
-      { name: "Tabs", also: "segmented switch" },
+      { name: "Tabs", also: "switch panels" },
       { name: "LinkRow", also: "categories filter" },
       { name: "Pager", also: "previous next pagination" },
       { name: "Command", also: "search command palette cmdk" },
@@ -84,7 +86,8 @@ export const CHART_ITEMS = [
   { name: "BarChart", also: "column histogram graph" },
   { name: "Sparkline", also: "trend mini chart" },
   { name: "Stat", also: "kpi metric number" },
-  { name: "Meter", also: "progress usage limit quota" },
+  { name: "Meter", also: "usage limit quota" },
+  { name: "Progress", also: "progress bar stacked done labeled completion" },
 ];
 export const CHARTS = CHART_ITEMS.map((i) => i.name);
 

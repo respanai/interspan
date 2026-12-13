@@ -210,7 +210,6 @@ main:focus {
 /* A block: the whole screen live in a frame, framed as an example is. The frame and the code keep one height, so
    switching between them, or between blocks, never moves the page below. A phone is 390 wide, in the middle. */
 .block-frame {
-  --block-frame-height: calc(var(--interspan-space-104) * 7);
   position: relative;
   border: var(--interspan-size-line) solid var(--interspan-color-line);
 }
@@ -227,27 +226,23 @@ main:focus {
   align-items: center;
   height: var(--interspan-size-target);
 }
+/* The frame is as tall as the block, measured from inside it, so nothing scrolls in a preview: the page scrolls past it. */
 .block-frame-stage {
   display: flex;
   justify-content: center;
-  height: var(--block-frame-height);
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
   background: var(--interspan-color-wash);
 }
 .block-frame-stage iframe {
   display: block;
   width: 100%;
-  height: 100%;
+  height: var(--block-frame-height, calc(var(--interspan-space-104) * 5));
   border: 0;
   background: var(--interspan-color-paper);
 }
 .block-frame-stage[data-width="phone"] iframe {
   width: calc(var(--interspan-space-104) * 3.75);
   outline: var(--interspan-size-line) solid var(--interspan-color-line);
-}
-.block-frame > .interspan-tabs > .interspan-tab-panel > .interspan-code-block {
-  height: var(--block-frame-height);
-  overflow: auto;
 }
 /* On a phone the frame is already a phone: the width choice has nothing to change, so it is not there. */
 @media (max-width: 639px) {

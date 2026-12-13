@@ -12,6 +12,8 @@ export function Checkbox(
     /** large (the default) for a form; small for a row of small controls, a small button high with label-size words. */
     size?: "small" | "large";
     required?: boolean;
+    /** Shown but not pressable: the words go faint and the box is dashed. */
+    disabled?: boolean;
     /** What is wrong, in a few words. It turns the box red and is read out. */
     error?: string;
   } & (
@@ -28,6 +30,7 @@ export function Checkbox(
           type="checkbox"
           name={props.name}
           required={props.required}
+          disabled={props.disabled}
           checked={props.checked}
           defaultChecked={props.defaultChecked}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.checked))}

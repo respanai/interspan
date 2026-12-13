@@ -1,4 +1,5 @@
 "use client";
+import { useFocusStop } from "./focus-stop";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 /** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
@@ -20,7 +21,8 @@ type TabsState =
  * Views of one thing, one open at a time. Arrow keys, Home and End move between the names.
  * line: names over a hairline, the open one underlined. For parts of a page.
  * switch: names alone, the open one in ink. For views of one thing, such as a preview and its code.
- * Tabs are told apart by name, so names must differ. The open panel takes focus with Tab, so its content can scroll from the keyboard.
+ * Tabs are told apart by name, so names must differ. An open panel of plain text takes focus with Tab, so it can be read and
+ * scrolled from the keyboard; a panel holding a field, a button or a link is no stop of its own.
  */
 export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: TabItem[] } & TabsState) {
   const id = useId();
@@ -92,18 +94,20 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
         ) : null}
       </div>
       {props.tabs.map((tab, i) => (
-        <div
-          key={tab.name}
-          className="interspan-tab-panel"
-          role="tabpanel"
-          id={`${id}-panel-${i}`}
-          aria-labelledby={`${id}-tab-${i}`}
-          tabIndex={0}
-          hidden={i !== open}
-        >
+        <TabPanel key={tab.name} id={`${id}-panel-${i}`} labelledBy={`${id}-tab-${i}`} isOpen={i === open}>
           {tab.content}
-        </div>
+        </TabPanel>
       ))}
+    </div>
+  );
+}
+
+function TabPanel(props: { id: string; labelledBy: string; isOpen: boolean; children: ReactNode }) {
+  const panel = useRef<HTMLDivElement>(null);
+  useFocusStop(panel, "panel");
+  return (
+    <div ref={panel} className="interspan-tab-panel" role="tabpanel" id={props.id} aria-labelledby={props.labelledBy} hidden={!props.isOpen}>
+      {props.children}
     </div>
   );
 }
