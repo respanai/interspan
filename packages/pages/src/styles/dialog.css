@@ -59,7 +59,7 @@
   gap: var(--interspan-space-24);
   margin-bottom: var(--interspan-space-24);
 }
-/* Close is a small cross of two hairlines. The button around it is a full touch target that takes no room. */
+/* Close is the system's cross mark. The button around it is a full touch target that takes no room. */
 .interspan-dialog-close {
   position: relative;
   flex: none;
@@ -72,20 +72,16 @@
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }
-.interspan-dialog-close::before,
 .interspan-dialog-close::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  width: var(--interspan-size-mark);
-  height: var(--interspan-size-line);
-  background: currentColor;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
   translate: -50% -50%;
-  rotate: 45deg;
-}
-.interspan-dialog-close::after {
-  rotate: -45deg;
+  background: currentColor;
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
 }
 @media (hover: hover) {
   .interspan-dialog-close:hover {

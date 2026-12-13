@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Numbers over their names.";
+const LEAD = "A row of key numbers, each with its label.";
 
 export const metadata = docMetadata("Figures", LEAD, "/pages/figures/");
 

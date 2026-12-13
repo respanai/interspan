@@ -6,6 +6,9 @@ export default function ButtonVariants() {
       <Button size="small" variant="primary">
         Primary
       </Button>
+      <Button size="small" variant="bracket">
+        Bracket
+      </Button>
       <Button size="small" variant="secondary">
         Secondary
       </Button>
@@ -14,9 +17,6 @@ export default function ButtonVariants() {
       </Button>
       <Button size="small" variant="danger">
         Delete
-      </Button>
-      <Button size="small" variant="bracket">
-        Bracket
       </Button>
     </>
   );

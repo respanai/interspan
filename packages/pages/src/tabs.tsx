@@ -1,7 +1,8 @@
 "use client";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
-export type TabItem = { name: string; content: ReactNode };
+/** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
+export type TabItem = { name: string; count?: number; content: ReactNode };
 
 const MOVE: Record<string, (at: number, count: number) => number> = {
   ArrowRight: (at, count) => (at + 1) % count,
@@ -79,6 +80,7 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
             onClick={() => choose(i)}
           >
             {tab.name}
+            {tab.count === undefined ? null : <span className="interspan-tab-count">{tab.count.toLocaleString("en-US")}</span>}
           </button>
         ))}
         {mark ? (

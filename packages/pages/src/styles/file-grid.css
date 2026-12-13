@@ -1,0 +1,120 @@
+/* FileGrid: folders on hairlines, then tiles of pictures on a checkerboard. The picked tile takes an ink frame drawn
+   inside its edge, so nothing moves when it is picked. */
+@layer interspan.components {
+.interspan-file-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-24);
+}
+.interspan-file-grid :is(ul) {
+  list-style: none;
+}
+.interspan-file-grid-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--interspan-space-168) + var(--interspan-space-24)), 1fr));
+  gap: var(--interspan-space-8);
+}
+.interspan-file-grid-folder {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  width: 100%;
+  height: var(--interspan-control-small-height);
+  padding-inline: var(--interspan-space-12);
+  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  background: none;
+  color: var(--interspan-color-ink);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-file-grid-folder-mark {
+  flex: none;
+  width: var(--interspan-space-12);
+  height: var(--interspan-space-8);
+  border: var(--interspan-size-line) solid var(--interspan-color-ink-muted);
+  border-top-width: var(--interspan-size-outline);
+}
+.interspan-file-grid-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--interspan-space-104) + var(--interspan-space-40)), 1fr));
+  gap: var(--interspan-space-12);
+}
+.interspan-file-grid-file {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--interspan-duration-fast);
+}
+.interspan-file-grid-file[aria-pressed="true"] {
+  border-color: var(--interspan-color-ink);
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-ink);
+}
+.interspan-file-grid-picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: repeating-conic-gradient(var(--interspan-color-wash) 0% 25%, transparent 0% 50%) 0 0 / var(--interspan-space-16)
+    var(--interspan-space-16);
+}
+.interspan-file-grid-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.interspan-file-grid-extension {
+  font: var(--interspan-font-overline);
+  letter-spacing: var(--interspan-tracking-overline);
+  text-transform: uppercase;
+  color: var(--interspan-color-ink-muted);
+}
+.interspan-file-grid-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-4);
+  padding: var(--interspan-space-8);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.interspan-file-grid-name {
+  overflow: hidden;
+  min-width: 0;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interspan-file-grid-meta {
+  font: var(--interspan-font-small);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+:is(.interspan-file-grid-folder, .interspan-file-grid-file):focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-size-outline);
+}
+@media (hover: hover) {
+  .interspan-file-grid-folder:hover {
+    background: var(--interspan-color-wash);
+  }
+  .interspan-file-grid-file:not([aria-pressed="true"]):hover {
+    border-color: var(--interspan-color-edge);
+  }
+}
+}

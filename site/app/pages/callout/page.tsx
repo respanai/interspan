@@ -13,10 +13,28 @@ export default function Page() {
       <Section name="Tones">
         <Example name="callout/tones" />
       </Section>
+      <Section name="With an action">
+        <Example name="callout/action" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
-          rows={[[<Code key="1" copy>tone</Code>, "note, warning, error, success", "Required"]]}
+          rows={[
+            [
+              <Code key="1" copy>
+                tone
+              </Code>,
+              "note, warning, error, success",
+              "Required",
+            ],
+            [
+              <Code key="n0" copy>
+                action
+              </Code>,
+              "One Button that answers the note",
+              "None",
+            ],
+          ]}
         />
       </Section>
       <Source name="callout" />

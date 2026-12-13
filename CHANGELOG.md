@@ -12,6 +12,77 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
 - New size tokens `icon` (16) and `icon-large` (20).
 
+## 0.38.0 (2026-12-13)
+
+- Page with nav on a desktop: the side is as wide as its longest name, the page starts one margin after it and is at most 1040 wide. A wider window leaves the extra room on the right instead of spreading the page.
+
+## 0.37.0 (2026-12-13)
+
+- Product and docs pages read larger on a desktop: each text size is the larger of its desktop and phone size, so a desktop never reads smaller than a phone. Body 15, label 13, code 13, small 12. Headings and titles are unchanged. Fluid (marketing) pages are unchanged.
+
+## 0.36.0 (2026-12-13)
+
+- Blocks: whole screens made only of components, with no CSS of their own. Dashboard, Article, Pricing, Sign in and Changelog, each live in a frame at desktop or phone width, with its file to copy. On the home page and at /blocks/.
+- Stat: the change keeps a larger step under the number, so the number's descent never crowds it.
+- Table: on a narrow table, column names stay on one line and the table scrolls sideways.
+- Measure: the detector runs on every block, every chart page and the changelog.
+
+## 0.35.0 (2026-12-13)
+
+- Button `bracket`: a primary whose brackets are text. Under a pointer they open around the words and the button widens with them; the press closes them. At most one on a page. `primary` is plain again, with no marks.
+- Header `social`: icon links after the site's places, such as GitHub. In the menu by name on a phone. `SocialLink` replaces `FooterSocial`, which stays as an alias.
+- Footer `maker`: "by" and the maker's logo at the end of a one-line foot, soft, ink under a pointer.
+- Grid `columns`: 3 or 4 (the default).
+- The side menu is as wide as its longest name, so its scrollbar sits beside the names.
+- HoverCard opens above its link, so the list under it stays in view (below only when there is no room above).
+- Measure: at most one bracket button on a page, and no two links in the header and footer to the same place.
+
+## 0.34.0 (2026-12-13)
+
+- Breaking: sizes are fixed. The unit is 8 on every screen, so text, controls and spacing are the same on a 1440 laptop and a 2560 monitor, and a wider window shows more instead of the same thing bigger. A marketing page opts into growing with the window, as the lab does, with `Page fluid`: there every size follows the window on a desktop, from 0.8 to 1.25 of its 1440 size. Apps and docs leave it out.
+- A Page with a side menu is a fixed frame on a desktop: the header holds the top, the footer is always in view at the bottom, and only the menu and the content scroll between them. Content passing under either fades into the paper. The side menu never moves, from the top of a page to its very end. Phones keep plain page scrolling.
+- ScrollArea: anything that scrolls fades at an edge with more past it, and only there, as deep as what is left up to 24, so a hair of overflow loses a hair and not its last letters. Thin scrollbar under a pointer; reaching the end never scrolls the page behind. Code, CodeGroup, Table, the Picker's list and the side menu all use it.
+- Compare: Do beside Don't, each live in a frame of equal height. The verdict reads three ways: the word, a tick or a cross, and the frame's top edge in green or red.
+- Field `type="date"` opens Interspan's own month, the same in every browser, and sends yyyy-mm-dd. The Picker's custom span picks both ends in the same month view, the days between them filled. Arrows, Page Up and Page Down, Home and End work as in any calendar.
+- Clauses and Steps take `hang`: numbers in the margin when the page has one. Without it they stay inside the text's box.
+- A title row on Code keeps its rule outside the scroll fade.
+- The build now detects layout faults on every docs page at a desktop and a phone width: a page that scrolls sideways or past its end, a part outside its example's frame, a browser's own control, a one-line part that wraps, cut text, tables of the same columns that do not line up, and text too close to the text below it.
+
+## 0.33.0 (2026-12-13)
+
+- Picker: what a toolbar picks with. One look closed for every kind, a small filled block with the label, the choice and one arrow at a small button's height, so a row of them lines up. kind one picks one, kind many picks any number (none means all, with a search line from nine options), kind range picks a preset or two days. Its own list opens under it and works from the keyboard. Select stays for forms.
+- Breaking: fields have no underline. Field, Select and OneTimeCode are boxes in the secondary button's fill, words a step in from the edge, the label 8 above. Writing in one draws a hairline of ink inside the box; an error draws it in red; a value that cannot change is a dashed frame with no fill.
+- The primary's brackets show under a pointer without changing the button's size, so a row of buttons never moves. 0.32.0 drew a cross in place of the closing bracket; it is back, and the build now checks both marks. The drawn marks are renamed `--interspan-glyph-*`, apart from the brand's `--interspan-mark-open` and `--interspan-mark-close`.
+- Breaking: HoverCard takes `title` and `description` and sets them, the title in ink at body size over a soft line at label size, at one width; or `preview` for the thing itself. `content` is gone from HoverCard.
+- A title over its line stands 12 apart in LinkCard and Tiles, so an underline under a pointer never touches the words below.
+- A Header without a Page also takes the browser margin off and paints the window in paper, for a one-screen app.
+- Dropzone is a flex column, so what it holds can center or fill it.
+
+## 0.32.0 (2026-12-13)
+
+- Marks are drawn, not typed: the tick, the radio dot, the select arrow, the accordion plus and minus, and the dialog close are one set of lines on a 16 grid at a 1.5 stroke with square ends. They sit in the box the same way in every browser and both modes. The new `box` token (16) sizes a checkbox, a radio and every mark.
+- The side menu of a Page scrolls on its own: scrolling the page leaves it still, it keeps its place from page to page, and the page you are on is in view when you arrive.
+
+## 0.31.0 (2026-12-13)
+
+- Breaking: Button has three variants: primary, secondary and plain. `bracket` is gone because the brackets are the brand's mark, drawn on every primary: they open around the words under a pointer and close on the press, as the lab's buttons. The tokens `--interspan-mark-open` and `--interspan-mark-close` hold the marks; set both to `none` for a primary with no mark. The brackets now show whole, feet above and below the capitals, centered on them (they were cut at the foot).
+- Header on a phone: the first secondary stays beside the menu, or the primary when there is no secondary. A primary beside a secondary is for a desk and is left out; plain actions go in the menu. With nothing for the menu to hold, there is none.
+- Opening a dialog, search or menu no longer moves the page sideways. The scrollbar's room is kept only where the window drew a scrollbar.
+- A Page anywhere in the body takes the browser margin off and paints the window in paper (it had to be the body's direct child).
+- Checkbox takes `size`: small sits in a row of small controls, at a small button's height with label-size words.
+- A plain button at either end of a Row hangs its side padding, so its words meet the edge like the fields above it.
+- Key hints inside buttons and the search trigger are hidden on touch screens.
+- Figures never break a number across lines.
+- Command: Enter on a result goes through its link, so a router or a preview handles it as it would a click.
+- Page: main has `id="main"`, so a skip link works without script.
+- Licenses: the typefaces are under the SIL Open Font License, not MIT, and LICENSE and the README now say so. The package carries the licenses of Respan Mono, Inter and Roboto Mono in `dist/fonts`.
+- Docs: Components shows every component live, in groups by what it is for, with plainer lines and the names people search for. Links in examples no longer move the page, and the examples use real addresses. The build fails on a link to "#" or to a part of a page that does not exist.
+- Writing: a textarea that is only text, for a title, a lead or a source, and grows with what it holds.
+- FileGrid, Dropzone and FileButton: a media library. Folders and files in a grid, drop files anywhere on it, or choose them with a button.
+- Field: `hint`, `disabled`, `mono`, `type="date"` and `hideLabel`. Select: `disabled` and `hideLabel`.
+- Callout: `action`, a button or link after the words. Tabs: `count` beside a tab's name.
+- Breadcrumb: an item can be a button (`onSelect`), and links go through the link provider.
+
 ## 0.30.0 (2026-12-13)
 
 Charts, drawn by Interspan and styled like the rest. Gray by default; color only for meaning.

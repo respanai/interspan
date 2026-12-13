@@ -1,44 +1,92 @@
 import type { NavGroup } from "interspan/pages";
 
-/** Every component with a page of its own. */
-export const COMPONENTS = [
-  "Accordion",
-  "Breadcrumb",
-  "Button",
-  "CallToAction",
-  "Callout",
-  "Checkbox",
-  "Clauses",
-  "Code",
-  "CodeGroup",
-  "Command",
-  "Contents",
-  "Dialog",
-  "Field",
-  "Figure",
-  "Figures",
-  "Link",
-  "LinkCard",
-  "LinkRow",
-  "List",
-  "OneTimeCode",
-  "Page",
-  "Pager",
-  "Prose",
-  "Quote",
-  "RadioGroup",
-  "Rows",
-  "Select",
-  "Sidenote",
-  "Steps",
-  "Table",
-  "Tabs",
-  "Tiles",
-  "Tooltip",
+/** Every component with a page of its own, in groups by what it is for, with the names people also search for. */
+export const COMPONENT_GROUPS: { name: string; items: { name: string; also: string }[] }[] = [
+  {
+    name: "Actions",
+    items: [
+      { name: "Button", also: "cta" },
+      { name: "Link", also: "anchor href" },
+      { name: "LinkCard", also: "card integration partner" },
+      { name: "CallToAction", also: "cta banner" },
+    ],
+  },
+  {
+    name: "Forms",
+    items: [
+      { name: "Field", also: "input text form textarea" },
+      { name: "Select", also: "dropdown form choice" },
+      { name: "Picker", also: "dropdown filter multiselect date range combobox toolbar" },
+      { name: "Checkbox", also: "tick toggle" },
+      { name: "RadioGroup", also: "radio options choice" },
+      { name: "OneTimeCode", also: "otp 2fa verification code pin" },
+      { name: "Writing", also: "textarea editor title" },
+      { name: "FileButton", also: "upload file input" },
+      { name: "Dropzone", also: "upload drag drop" },
+    ],
+  },
+  {
+    name: "Navigation",
+    items: [
+      { name: "Page", also: "header footer navbar layout shell" },
+      { name: "Breadcrumb", also: "path trail" },
+      { name: "Contents", also: "table of contents toc" },
+      { name: "Tabs", also: "segmented switch" },
+      { name: "LinkRow", also: "categories filter" },
+      { name: "Pager", also: "previous next pagination" },
+      { name: "Command", also: "search command palette cmdk" },
+    ],
+  },
+  {
+    name: "Text",
+    items: [
+      { name: "Prose", also: "markdown typography article" },
+      { name: "List", also: "bullets numbers" },
+      { name: "Steps", also: "instructions how to" },
+      { name: "Quote", also: "blockquote testimonial" },
+      { name: "Callout", also: "alert note banner admonition" },
+      { name: "Compare", also: "do dont good bad right wrong example" },
+      { name: "Sidenote", also: "margin note footnote" },
+      { name: "Accordion", also: "faq disclosure collapse" },
+      { name: "Clauses", also: "terms legal policy" },
+      { name: "Code", also: "snippet pre kbd key" },
+      { name: "CodeGroup", also: "code tabs languages" },
+    ],
+  },
+  {
+    name: "Data and media",
+    items: [
+      { name: "ScrollArea", also: "scroll overflow fade" },
+      { name: "Table", also: "grid columns" },
+      { name: "Figures", also: "stats metrics kpi numbers" },
+      { name: "Rows", also: "posts releases list" },
+      { name: "Figure", also: "image video caption" },
+      { name: "Tiles", also: "cards gallery grid" },
+      { name: "FileGrid", also: "media library files folders" },
+    ],
+  },
+  {
+    name: "Overlays",
+    items: [
+      { name: "Dialog", also: "modal popup" },
+      { name: "Tooltip", also: "hover card popover hint" },
+    ],
+  },
 ];
 
+/** Every component, in the order of its group. */
+export const COMPONENTS = COMPONENT_GROUPS.flatMap((g) => g.items.map((i) => i.name));
+
 /** Charts, from interspan/charts. */
-export const CHARTS = ["LineChart", "AreaChart", "BarChart", "Sparkline", "Stat", "Meter"];
+export const CHART_ITEMS = [
+  { name: "LineChart", also: "time series graph" },
+  { name: "AreaChart", also: "stacked area graph" },
+  { name: "BarChart", also: "column histogram graph" },
+  { name: "Sparkline", also: "trend mini chart" },
+  { name: "Stat", also: "kpi metric number" },
+  { name: "Meter", also: "progress usage limit quota" },
+];
+export const CHARTS = CHART_ITEMS.map((i) => i.name);
 
 /** A component's or foundation's page address: its name in kebab case. */
 export const hrefOf = (name: string) => `/pages/${name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}/`;
@@ -67,10 +115,7 @@ export const GROUPS: NavGroup[] = [
     items: SKILL_PARTS.map((name) => ({ name: ruleSetName(name), href: `/skills/${name.toLowerCase()}/` })),
   },
   { name: "Foundations", items: FOUNDATIONS.map(page) },
-  {
-    name: "Components",
-    items: COMPONENTS.map(page),
-  },
+  ...COMPONENT_GROUPS.map((g) => ({ name: g.name, items: g.items.map((i) => page(i.name)) })),
   { name: "Charts", items: CHARTS.map(page) },
 ];
 

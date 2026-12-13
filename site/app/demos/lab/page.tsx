@@ -40,6 +40,7 @@ function Heading(props: { children: string; id?: string }) {
 export default function Lab() {
   return (
     <Page
+      fluid
       brand={BRAND}
       home="/demos/lab/"
       links={[
@@ -151,7 +152,7 @@ export default function Lab() {
           </Cell>
           {PEOPLE.map((person, i) => (
             <Cell key={person.name} span={1} start={i % 3 === 0 ? 2 : undefined}>
-              <Stack gap={8}>
+              <Stack gap={12}>
                 <Text size="body">{person.name}</Text>
                 <Text size="label" tone="soft">
                   {person.role}

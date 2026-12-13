@@ -1,35 +1,119 @@
-/* Page: a document page. Header on top, contents in column 1, the document on columns 2 to 3. */
+/* Page: a document page. Header on top, contents in column 1, the document on columns 2 to 4. Text keeps its own
+   reading width; tables, code and examples take the room. */
 @layer interspan.components {
 .interspan-page {
   min-height: 100dvh;
   padding-inline: var(--interspan-layout-margin);
 }
+.interspan-page {
+  --interspan-page-top: var(--interspan-space-104);
+  --interspan-page-end: var(--interspan-space-168);
+}
 .interspan-page-body {
   display: grid;
   grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
   column-gap: var(--interspan-layout-gutter);
-  padding-block: var(--interspan-space-104) var(--interspan-space-168);
+  padding-top: var(--interspan-page-top);
 }
 /* Under the desktop width the page starts one step closer to the header and ends one step sooner. */
 @media (max-width: 1099px) {
-  .interspan-page-body {
-    padding-block: var(--interspan-space-64) var(--interspan-space-104);
+  .interspan-page {
+    --interspan-page-top: var(--interspan-space-64);
+    --interspan-page-end: var(--interspan-space-104);
   }
 }
 .interspan-page-main {
-  grid-column: 2/4;
+  grid-column: 2/-1;
   grid-row: 1;
   min-width: 0;
+  padding-bottom: var(--interspan-page-end);
+  container-type: inline-size;
+  /* Two of the document's three columns: where a paragraph with a margin note keeps its words. */
+  --interspan-page-reading: calc((100cqi - var(--interspan-layout-gutter) * 2) / 3 * 2 + var(--interspan-layout-gutter));
+}
+/* A page with a nav is a frame on a desktop: the header holds the top, the footer holds the foot, and between them the
+   side and the document scroll, each on its own. The window still scrolls the document, so keys, links to a part,
+   Back and printing work as on any page. Content passing under the header or the footer fades into the paper. */
+@media (min-width: 1100px) {
+  .interspan-page[data-frame] > .interspan-page-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--interspan-color-paper);
+  }
+  /* Held in view on every page, the footer takes one line's room. */
+  /* Trimmed text still counts its full line toward scrolling, plus the padding below it,
+     so the held footer would make the page scroll past its own end. Clip it to its box. */
+  .interspan-page[data-frame] > .interspan-page-foot > .interspan-footer {
+    padding-block: var(--interspan-space-16);
+    overflow: clip;
+  }
+  @supports (animation-timeline: scroll()) {
+    .interspan-page[data-frame] > .interspan-header::after,
+    .interspan-page[data-frame] > .interspan-page-foot::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: var(--interspan-space-24);
+      pointer-events: none;
+      animation: interspan-page-fade both;
+      animation-timeline: scroll(root block);
+    }
+    .interspan-page[data-frame] > .interspan-header::after {
+      animation-range: 0 var(--interspan-space-24);
+      top: 100%;
+      background: linear-gradient(to bottom, var(--interspan-color-paper), transparent);
+    }
+    .interspan-page[data-frame] > .interspan-page-foot::before {
+      bottom: 100%;
+      background: linear-gradient(to top, var(--interspan-color-paper), transparent);
+      animation-direction: reverse;
+      animation-range: calc(100% - var(--interspan-space-24)) 100%;
+    }
+  }
+}
+@keyframes interspan-page-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 .interspan-page-main[data-wide] {
   grid-column: 1/-1;
 }
+/* The side never moves: it sticks where it starts, under the header at the page's top, and ends at the footer's top, so
+   neither the first scroll nor the end of the page carries it. A long nav scrolls in its own column.
+   Its scrollbar keeps its room and shows only under the pointer. The inline padding is room for focus rings and hit
+   areas, taken back by the margin so the words stay on the column's edge. */
 .interspan-page-side {
   grid-column: 1;
   grid-row: 1;
   align-self: start;
   position: sticky;
-  top: calc(var(--interspan-size-header) + var(--interspan-space-64));
+  top: calc(var(--interspan-size-header) + var(--interspan-page-top));
+  max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-page-foot-height, 0%));
+  /* As wide as its longest name and no wider, so its scrollbar stands beside the names, not at the column's far edge. */
+  justify-self: start;
+  width: max-content;
+  max-width: calc(100% + var(--interspan-space-16));
+  margin-inline: calc(var(--interspan-space-8) * -1);
+  padding: 0 var(--interspan-space-8) var(--interspan-space-40);
+}
+/* A docs or app frame on a desktop: the side is as wide as its longest name, the page starts one margin after it and
+   stops at a width a reader can hold. A wider window leaves the extra room on the right; it never spreads the page. */
+@media (min-width: 1100px) {
+  .interspan-page[data-frame] > .interspan-page-body {
+    grid-template-columns: max-content minmax(0, calc(var(--interspan-space-104) * 10));
+    column-gap: var(--interspan-layout-margin);
+  }
+  .interspan-page[data-frame] .interspan-page-main {
+    grid-column: 2;
+  }
+  .interspan-page[data-frame] .interspan-page-side {
+    max-width: none;
+  }
 }
 /* Under the desktop width the contents leave the side for the header's menu. */
 @media (max-width: 1099px) {
@@ -146,6 +230,41 @@
     color: var(--interspan-color-ink);
   }
 }
+/* Icon links after the places: soft as the links, at the mark's size, each a full target. */
+.interspan-header-social {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  list-style: none;
+}
+.interspan-header-social a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink-soft);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-header-social a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+  inset-block: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+}
+/* The row stands on a baseline, where the icon's foot lands; it moves down by half its overshoot to center on the links' capitals. */
+.interspan-header-social svg {
+  display: block;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  translate: 0 calc((var(--interspan-size-box) - 1cap) / 2);
+}
+@media (hover: hover) {
+  .interspan-header-social a:hover {
+    color: var(--interspan-color-ink);
+  }
+}
 /* Search is the Command's own trigger; it takes no room of its own, so it can leave the header without leaving a gap. */
 .interspan-header-search {
   display: contents;
@@ -198,26 +317,26 @@
   }
 }
 /* On a phone the header is the logo, the main action and the menu, on one center line. Everything else is in the menu.
-   The main action is the primary, or the first secondary when there is no primary. A bracket action is for a desk: it is left out. */
+   The main action is the first secondary, or the primary when there is no secondary. A primary beside a secondary is for a desk: it is left out. */
 @media (max-width: 639px) {
   .interspan-header[data-menu] .interspan-header-menu {
     display: block;
   }
-  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-mode, .interspan-command-trigger) {
+  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-social, .interspan-header-mode, .interspan-command-trigger) {
     display: none;
   }
   .interspan-header[data-menu] .interspan-header-end {
     align-items: center;
     gap: var(--interspan-space-8);
   }
-  .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]),
-  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="primary"]) > [data-variant="secondary"],
+  .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]),
+  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="secondary"]) > :is([data-variant="primary"], [data-variant="bracket"]),
   .interspan-header[data-menu] .interspan-header-actions > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
-  .interspan-header[data-menu] .interspan-header-actions > [data-variant="primary"] ~ [data-variant="primary"] {
+  .interspan-header[data-menu] .interspan-header-actions > :is([data-variant="primary"], [data-variant="bracket"]) ~ :is([data-variant="primary"], [data-variant="bracket"]) {
     display: none;
   }
   /* With nothing else to hold, there is no menu. */
-  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode)):has(.interspan-header-actions > :only-child:is([data-variant="primary"], [data-variant="secondary"])) .interspan-header-menu {
+  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-social, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]), .interspan-header-actions > :nth-child(2 of [data-variant="secondary"]))) .interspan-header-menu {
     display: none;
   }
 }
@@ -289,10 +408,9 @@
   .interspan-menu-actions > .interspan-button[data-variant="plain"] {
     padding-inline: 0;
   }
-  /* The main action stays in the header, so the menu leaves it out, with the bracket one. */
-  .interspan-menu-actions > [data-variant="primary"],
-  .interspan-menu-actions:not(:has(> [data-variant="primary"])) > :nth-child(1 of [data-variant="secondary"]),
-  .interspan-menu-actions > [data-variant="bracket"] {
+  /* The main action stays in the header, so the menu leaves it out, with a primary that is for a desk. */
+  .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]),
+  .interspan-menu-actions > :nth-child(1 of [data-variant="secondary"]) {
     display: none;
   }
 }
@@ -446,6 +564,21 @@
   .interspan-footer-groups,
   .interspan-footer-groups[data-groups] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Who makes it: "by", then their logo, one small step apart and on one baseline. Soft as the line, ink under a pointer. */
+.interspan-footer-maker {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+}
+.interspan-footer-maker a {
+  color: inherit;
+  transition: color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-footer-maker a:hover {
+    color: var(--interspan-color-ink);
   }
 }
 /* A button on the closing line looks like the links beside it. */

@@ -9,7 +9,7 @@ const Mark = () => (
 export default function LinkCardBasic() {
   return (
     <Stack gap={8}>
-      <LinkCard href="#" logo={<Mark />} name="Name" description="One line about where it goes." />
+      <LinkCard href="/docs/" logo={<Mark />} name="Name" description="One line about where it goes." />
       <LinkCard href="https://example.com" logo={<Mark />} name="Name" description="One line about where it goes." />
     </Stack>
   );

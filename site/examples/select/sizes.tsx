@@ -3,20 +3,19 @@ import { Button, Field, Row, Select } from "interspan/pages";
 export default function SelectSizes() {
   return (
     <Row gap={16} align="end">
+      <Field size="small" label="Email" name="email" type="email" placeholder="name@example.com" />
       <Select
         size="small"
-        label="Range"
-        name="range"
-        defaultValue="7d"
+        label="Role"
+        name="role"
+        defaultValue="member"
         options={[
-          { value: "24h", label: "Last 24 hours" },
-          { value: "7d", label: "Last 7 days" },
-          { value: "30d", label: "Last 30 days" },
+          { value: "member", label: "Member" },
+          { value: "admin", label: "Admin" },
         ]}
       />
-      <Field size="small" label="Search" name="search" type="search" placeholder="Name" />
-      <Button size="small" variant="secondary">
-        Apply
+      <Button size="small" type="submit">
+        Invite
       </Button>
     </Row>
   );

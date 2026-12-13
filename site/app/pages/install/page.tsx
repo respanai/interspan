@@ -42,7 +42,7 @@ function Item(props: { name: string }) {
   const specimen = specimenOf(props.name);
   if (!specimen) return link;
   const Specimen = examples[specimen];
-  return <HoverCard content={<Specimen />}>{link}</HoverCard>;
+  return <HoverCard preview={<Specimen />}>{link}</HoverCard>;
 }
 
 const INSTALL = "npm i interspan";
@@ -106,7 +106,7 @@ export default function Page() {
         <List variant="bullet" items={["React 19 or newer", "A bundler that loads CSS: Next.js and Vite need no config"]} />
       </Section>
       <Section name="Set up">
-        <Steps
+        <Steps hang
           items={[
             { title: "Install", content: <CodeBlock code={INSTALL} /> },
             {

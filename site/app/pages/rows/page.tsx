@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Links on ruled lines.";
+const LEAD = "A list of links, such as posts or releases.";
 
 export const metadata = docMetadata("Rows", LEAD, "/pages/rows/");
 

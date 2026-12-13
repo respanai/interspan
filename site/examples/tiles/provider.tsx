@@ -13,8 +13,8 @@ export default function TilesProvider() {
         ratio="3:2"
         priority={2}
         items={[
-          { href: "#", src: "/sample-3.jpg", title: "The third project", meta: "Client, 2025" },
-          { href: "#", src: "/sample-4.jpg", title: "The fourth project", meta: "Client, 2025" },
+          { href: "/work/third/", src: "/sample-3.jpg", title: "The third project", meta: "Client, 2025" },
+          { href: "/work/fourth/", src: "/sample-4.jpg", title: "The fourth project", meta: "Client, 2025" },
         ]}
       />
     </ImageProvider>

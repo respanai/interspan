@@ -62,16 +62,13 @@ main:focus {
 .example-stage > * {
   min-width: 0;
 }
-/* Steps hang their numbers a list's gutter to the left of the text: the stage makes that room inside its frame. */
-.example-stage:has(> .interspan-steps) {
-  padding-inline-start: var(--interspan-space-64);
-}
 /* Anything that is not a control takes a line of its own, as wide as a line of text. A grid takes the whole stage. */
 .example-stage > :not(button, a, kbd, code) {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart) {
+/* What is wide by nature fills the stage: a table, a list of rows, tiles, a chart, tabs, an accordion, code. */
+.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart, .interspan-table-wrap, .interspan-rows, .interspan-tabs, .interspan-accordion, .interspan-code-block, .interspan-code-group, .interspan-file-grid, .interspan-dropzone, .interspan-compare) {
   max-inline-size: none;
 }
 /* A part in the other mode pads itself on the stage, since its ground differs from the stage around it. */
@@ -210,78 +207,66 @@ main:focus {
     row-gap: var(--interspan-space-24);
   }
 }
-/* Home: finished pages on a stage under the tabs. The stage keeps one height, so switching never moves the page below. */
-.showcase {
+/* A block: the whole screen live in a frame, framed as an example is. The frame and the code keep one height, so
+   switching between them, or between blocks, never moves the page below. A phone is 390 wide, in the middle. */
+.block-frame {
+  --block-frame-height: calc(var(--interspan-space-104) * 7);
   position: relative;
-}
-.showcase .interspan-tab-panel {
-  padding-top: 0;
-}
-.stage {
-  min-height: calc(var(--interspan-space-104) * 5);
-  padding: var(--interspan-space-64);
-  background: var(--interspan-color-paper);
-  color: var(--interspan-color-ink);
   border: var(--interspan-size-line) solid var(--interspan-color-line);
-  border-top: 0;
 }
-/* The article example is a page in a window: it scrolls inside the stage, and its contents follow the part being read. */
-.stage:has(.stage-scroll) {
-  padding-block: 0;
+.block-frame > .interspan-tabs > .interspan-tabs-list {
+  margin-inline: 0;
+  padding-inline: var(--interspan-space-24);
 }
-.stage-scroll {
-  height: calc(var(--interspan-space-104) * 5);
-  padding-block: var(--interspan-space-64);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--interspan-color-line) transparent;
+.block-frame-width {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: var(--interspan-space-24);
+  display: flex;
+  align-items: center;
+  height: var(--interspan-size-target);
 }
-.stage-sticky {
-  position: sticky;
-  /* Measured from the scroller's padding edge, so it holds the line where the article starts. */
-  top: 0;
+.block-frame-stage {
+  display: flex;
+  justify-content: center;
+  height: var(--block-frame-height);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  background: var(--interspan-color-wash);
 }
-/* On a phone the article reads straight down in the page, with no scroller of its own: its contents would only push the
-   title away. */
+.block-frame-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--interspan-color-paper);
+}
+.block-frame-stage[data-width="phone"] iframe {
+  width: calc(var(--interspan-space-104) * 3.75);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+}
+.block-frame > .interspan-tabs > .interspan-tab-panel > .interspan-code-block {
+  height: var(--block-frame-height);
+  overflow: auto;
+}
+/* On a phone the frame is already a phone: the width choice has nothing to change, so it is not there. */
 @media (max-width: 639px) {
-  .stage:has(.stage-scroll) {
-    padding-block: var(--interspan-space-40);
+  .block-frame-stage[data-width="phone"] iframe {
+    width: 100%;
   }
-  .stage-scroll {
-    height: auto;
-    padding-block: 0;
-    overflow: visible;
-  }
-  .stage-sticky {
+  .block-frame-width {
     display: none;
-  }
-  /* The five names fit a 320 screen, at label size like a switch. */
-  .showcase .interspan-tabs-list {
-    gap: var(--interspan-space-16);
-  }
-  .showcase .interspan-tab {
-    font: var(--interspan-font-label);
-    letter-spacing: var(--interspan-tracking-label);
   }
 }
 /* Made with: each name is a finger high to press, and the names sit far enough apart that their press areas meet. */
-.stage + .interspan-row a {
+.block-frame + .interspan-row a {
   position: relative;
 }
-.stage + .interspan-row a::after {
+.block-frame + .interspan-row a::after {
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-8) * -1);
   inset-block: calc((100% - var(--interspan-size-target)) / 2);
-}
-@media (min-width: 1100px) {
-  .stage .interspan-sidenote-note {
-    position: absolute;
-    top: 0;
-    left: calc(100% + var(--interspan-layout-gutter));
-    width: calc((100% - var(--interspan-layout-gutter)) / 2);
-    margin-top: 0;
-  }
 }
 /* A component under the pointer: one fixed frame, so every preview has the same footprint. */
 .index-preview {
@@ -344,44 +329,10 @@ main:focus {
   gap: var(--interspan-space-8);
   font: var(--interspan-font-label);
 }
-.rule-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--interspan-space-16);
-  padding-top: var(--interspan-space-8);
-}
-.rule-pair figure {
-  display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-8);
-  margin: 0;
-}
-.rule-pair figcaption {
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
-}
-.rule-stage {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--interspan-space-8);
-  min-height: var(--interspan-space-104);
-  padding: var(--interspan-space-24) var(--interspan-space-16);
-  outline: var(--interspan-size-line) solid var(--interspan-color-line);
-  outline-offset: calc(var(--interspan-size-line) * -1);
-}
-.rule-stage > :is(.interspan-table-wrap, .interspan-field) {
-  flex: 1;
-}
 @media (max-width: 639px) {
   .rules > li {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--interspan-space-8);
-  }
-  .rule-pair {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* On a stage there is no margin column: a sidenote follows its paragraph. */
@@ -398,4 +349,112 @@ h2[id] {
 :root:not([data-mode="dark"]) .by-mode[data-for="dark"],
 :root[data-mode="dark"] .by-mode[data-for="light"] {
   display: none;
+}
+
+/* Components: each one live in a frame of its own, with its name and what it is for. Two across, one on a phone.
+   The specimen is set at real size on the frame's width, and scaled down only when it still does not fit (gallery.tsx). */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--interspan-space-40) var(--interspan-layout-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 639px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.gallery-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.gallery-frame {
+  position: relative;
+  height: calc(var(--interspan-space-168) + var(--interspan-space-40));
+  margin-bottom: var(--interspan-space-16);
+  padding: var(--interspan-space-24);
+  overflow: hidden;
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  outline-offset: calc(var(--interspan-size-line) * -1);
+  transition: outline-color var(--interspan-duration-fast);
+}
+.gallery-specimen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  width: calc(100% - var(--interspan-space-24) * 2);
+}
+.gallery-specimen[data-width="natural"] {
+  width: max-content;
+}
+.gallery-specimen[data-width="line"] {
+  width: var(--interspan-size-measure);
+}
+/* A sidenote stands in the margin to the right of its paragraph: the specimen keeps that room inside itself, so the
+   note ends on its edge. Paragraph S, note from S + gutter, half of S - gutter wide: it ends at 1.5 S + gutter / 2. */
+.gallery-specimen:has(> .interspan-sidenote) {
+  padding-inline-end: calc(var(--interspan-size-measure) - (var(--interspan-size-measure) - var(--interspan-layout-gutter) / 2) / 1.5);
+}
+.gallery-specimen > :not(button, a, kbd, code) {
+  flex-basis: 100%;
+}
+.gallery-specimen[data-width="natural"] > * {
+  flex-basis: auto;
+}
+/* The name stands a step clear of its line, so its underline under a pointer never touches the words below. */
+.gallery-name {
+  margin-bottom: var(--interspan-space-12);
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-ink);
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.3em;
+  text-box: trim-both cap alphabetic;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+.gallery-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.gallery-tile .gallery-name {
+  width: fit-content;
+}
+.gallery-tile .interspan-text {
+  text-box: trim-both cap alphabetic;
+}
+.gallery-name:focus-visible {
+  outline: 0;
+}
+.gallery-tile:has(.gallery-name:focus-visible) .gallery-frame {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-ink);
+}
+@media (hover: hover) {
+  .gallery-tile:hover .gallery-frame {
+    outline-color: var(--interspan-color-edge);
+  }
+  .gallery-tile:hover .gallery-name {
+    text-decoration-color: currentColor;
+  }
+}
+/* The ScrollArea example: a box shorter than its list, so the list scrolls inside it. */
+.example-scroll-box {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--interspan-space-168) + var(--interspan-space-104));
+}
+.example-scroll-box > .interspan-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  min-height: 0;
 }

@@ -14,7 +14,20 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
-            [<Code key="0" copy>items</Code>, "name, href", "Required"],
+            [
+              <Code key="0" copy>
+                items
+              </Code>,
+              "name, href",
+              "Required",
+            ],
+            [
+              <Code key="n0" copy>
+                items[].onSelect
+              </Code>,
+              "Instead of href: a place inside this page, such as a folder",
+              "None",
+            ],
           ]}
         />
       </Section>

@@ -16,7 +16,7 @@ const prop = (name: string, values: string, fallback: string): ReactNode[] => [
 
 export default function Page() {
   return (
-    <Doc path="/pages/page/" name="Page" lead="The header, the contents and the foot every page sits in.">
+    <Doc path="/pages/page/" name="Page" lead="The header, contents and footer every page sits in.">
       <Section name="Header">
         <Example name="page/header" />
       </Section>

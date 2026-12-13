@@ -967,7 +967,14 @@
         "value": 12,
         "unit": "px"
       },
-      "$description": "A drawn mark: the close cross"
+      "$description": "A mark drawn in lines: the menu's two lines"
+    },
+    "box": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels"
     },
     "icon": {
       "$value": {

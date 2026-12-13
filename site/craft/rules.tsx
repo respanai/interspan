@@ -15,7 +15,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         rule: "One type scale. A size that is not on it does not exist.",
         kept: ["--interspan-font-*", "lint-values"],
         yes: (
-          <Stack gap={8}>
+          <Stack gap={12}>
             <Text size="heading">Heading</Text>
             <Text size="body">Body under it</Text>
             <Text size="label" tone="soft">
@@ -85,8 +85,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ],
       },
       {
-        rule: "One filled action in view. Everything beside it is quieter.",
-        kept: ["Button primary", "Button secondary"],
+        rule: "One filled action in view, and at most one bracket button on a page. Everything beside it is quieter.",
+        kept: ["Button primary", "Button bracket", "Button secondary"],
         yes: (
           <>
             <Button size="small" variant="primary">

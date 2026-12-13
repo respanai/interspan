@@ -1,5 +1,5 @@
 // What each component is made of. The docs show these files as its source, and scripts/build-registry.ts
-// turns them into a shadcn registry, so a component can be added to any project with its styles and what it needs.
+// turns them into a registry, so a component can be added to any project with its styles and what it needs.
 
 export type RegistryItem = {
   /** Component files, in src. The first is the one a page imports. */
@@ -12,16 +12,17 @@ export type RegistryItem = {
 
 export const registry = {
   base: {
-    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "styles/base.css"],
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/scroll.css"],
     packages: ["@fontsource-variable/inter"],
   },
   "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
   text: { files: ["text.tsx", "styles/text.css"] },
+  "scroll-area": { files: ["scroll-area.tsx"] },
   layout: { files: ["layout.tsx", "styles/layout.css"] },
   button: { files: ["button.tsx", "styles/button.css"], needs: ["link"] },
   link: { files: ["link.tsx", "styles/link.css"] },
   table: { files: ["table.tsx", "styles/table.css"] },
-  tooltip: { files: ["tooltip.tsx", "styles/tooltip.css"] },
+  tooltip: { files: ["tooltip.tsx", "float.ts", "styles/tooltip.css"] },
   code: { files: ["code.tsx", "copy-button.tsx", "styles/code.css"], needs: ["tooltip"] },
   "code-group": { files: ["code-group.tsx", "styles/code-group.css"], needs: ["code"] },
   kbd: { files: ["kbd.tsx", "styles/kbd.css"] },
@@ -29,10 +30,13 @@ export const registry = {
   list: { files: ["list.tsx", "styles/list.css"] },
   quote: { files: ["quote.tsx", "styles/quote.css"] },
   callout: { files: ["callout.tsx", "styles/callout.css"] },
+  compare: { files: ["compare.tsx", "styles/compare.css"] },
   figure: { files: ["figure.tsx", "styles/figure.css"] },
   tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["figure", "link"] },
-  field: { files: ["field.tsx", "styles/field.css"] },
+  calendar: { files: ["calendar.tsx", "styles/calendar.css"] },
+  field: { files: ["field.tsx", "date-input.tsx", "styles/field.css"], needs: ["calendar", "picker"] },
   select: { files: ["select.tsx", "styles/select.css"], needs: ["field"] },
+  picker: { files: ["picker.tsx", "float.ts", "styles/picker.css"], needs: ["button", "calendar"] },
   checkbox: { files: ["checkbox.tsx", "styles/choice.css"], needs: ["field"] },
   "radio-group": { files: ["radio-group.tsx", "styles/choice.css"], needs: ["field"] },
   "one-time-code": { files: ["one-time-code.tsx", "styles/one-time-code.css"] },
@@ -48,7 +52,7 @@ export const registry = {
   steps: { files: ["steps.tsx", "styles/steps.css"] },
   clauses: { files: ["clauses.tsx", "styles/clauses.css"] },
   pager: { files: ["pager.tsx", "styles/pager.css"] },
-  breadcrumb: { files: ["breadcrumb.tsx", "styles/breadcrumb.css"] },
+  breadcrumb: { files: ["breadcrumb.tsx", "styles/breadcrumb.css"], needs: ["link"] },
   "link-row": { files: ["link-row.tsx", "styles/link-row.css"], needs: ["link"] },
   "call-to-action": { files: ["call-to-action.tsx", "styles/call-to-action.css"], needs: ["button"] },
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"] },
@@ -59,6 +63,10 @@ export const registry = {
   sparkline: { files: ["sparkline.tsx"], needs: ["chart"] },
   stat: { files: ["stat.tsx"], needs: ["chart", "sparkline"] },
   meter: { files: ["meter.tsx"], needs: ["chart"] },
+  writing: { files: ["writing.tsx", "styles/writing.css"] },
+  "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
+  dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
+  "file-button": { files: ["file-button.tsx"], needs: ["button"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;

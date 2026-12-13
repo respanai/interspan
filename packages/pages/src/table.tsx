@@ -18,7 +18,7 @@ export type TableColumn = {
  */
 export function Table(props: { columns: TableColumn[]; rows: ReactNode[][]; caption?: string; label?: string; header?: boolean }) {
   return (
-    <div className="interspan-table-wrap">
+    <div className="interspan-table-wrap interspan-scroll" data-axis="x">
       <table className="interspan-table" aria-label={props.caption ? undefined : props.label}>
         {props.caption ? <caption>{props.caption}</caption> : null}
         <thead data-hidden={flag(props.header === false)}>
