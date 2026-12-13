@@ -297,11 +297,8 @@
   }
 }
 /* In the menu every line is a full touch target, as wide as the menu. */
-.interspan-menu .interspan-nav ul {
-  gap: calc(var(--interspan-size-target) - 1cap);
-}
-.interspan-menu .interspan-nav-name {
-  margin-bottom: calc(var(--interspan-size-target) - 1cap);
+.interspan-menu .interspan-nav {
+  --interspan-nav-step: calc(var(--interspan-size-target) - 1cap);
 }
 .interspan-menu .interspan-nav a {
   width: auto;
@@ -314,8 +311,10 @@
   margin-block: calc((1lh - var(--interspan-size-target)) / 2);
 }
 
-/* Nav: contents in groups. The page you are on is in ink. */
+/* Nav: contents in groups. The page you are on is in ink. A group's name stands one step above its first link,
+   the same step as between links: one value, so the name can never sit closer to its links than they sit to each other. */
 .interspan-nav {
+  --interspan-nav-step: var(--interspan-space-24);
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-64);
@@ -323,11 +322,11 @@
 .interspan-nav ul {
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-24);
+  gap: var(--interspan-nav-step);
   list-style: none;
 }
 .interspan-nav-name {
-  margin-bottom: var(--interspan-space-16);
+  margin-bottom: var(--interspan-nav-step);
 }
 .interspan-nav a {
   position: relative;

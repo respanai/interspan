@@ -1,0 +1,416 @@
+/* Charts: a plot, value labels beside it, x labels under it, and the names of its lines at their ends.
+   The plot is drawn in SVG by script; every color, line and gap is here. Labels are text, trimmed like all text,
+   so each stands centered on its line. Gray by default; color only where a series means good, at risk or failed. */
+@layer interspan.components {
+.interspan-chart {
+  --interspan-chart-0: var(--interspan-color-ink);
+  --interspan-chart-1: color-mix(in oklch, var(--interspan-color-ink) 62%, var(--interspan-color-paper));
+  --interspan-chart-2: color-mix(in oklch, var(--interspan-color-ink) 42%, var(--interspan-color-paper));
+  --interspan-chart-3: color-mix(in oklch, var(--interspan-color-ink) 28%, var(--interspan-color-paper));
+  --interspan-chart-4: color-mix(in oklch, var(--interspan-color-ink) 18%, var(--interspan-color-paper));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: var(--interspan-space-8);
+  row-gap: var(--interspan-space-12);
+  block-size: var(--interspan-size-chart-large);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-muted);
+}
+.interspan-chart[data-size="small"] {
+  block-size: var(--interspan-size-chart-small);
+}
+/* Lying down, the chart is as tall as its rows: a line for each bar. */
+.interspan-chart[data-horizontal] {
+  block-size: auto;
+}
+.interspan-chart[data-horizontal] .interspan-chart-plot {
+  block-size: calc(var(--interspan-chart-rows) * var(--interspan-space-24));
+}
+
+.interspan-chart-values,
+.interspan-chart-names {
+  position: relative;
+  grid-row: 1;
+}
+.interspan-chart-names {
+  grid-column: 3;
+}
+.interspan-chart-plot {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  min-inline-size: 0;
+  touch-action: pan-y;
+  outline: none;
+}
+.interspan-chart-plot[data-selectable] {
+  cursor: pointer;
+}
+.interspan-chart-plot:focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-space-4);
+}
+.interspan-chart-axis {
+  position: relative;
+  grid-row: 2;
+  grid-column: 2;
+  block-size: 1cap;
+}
+
+/* Numbers are mono, so a column of them lines up; names stay in the text face. */
+.interspan-chart-value,
+.interspan-chart-tick,
+.interspan-chart-sizer {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-chart-value {
+  position: absolute;
+  inset-inline-end: 0;
+  translate: 0 50%;
+}
+.interspan-chart-tick {
+  position: absolute;
+  inset-block-start: 0;
+  translate: -50% 0;
+}
+.interspan-chart-tick[data-edge="start"] {
+  translate: 0 0;
+}
+.interspan-chart-tick[data-edge="end"] {
+  translate: -100% 0;
+}
+/* Every label again, with no height and unseen: the widest sets its column's width. */
+.interspan-chart-sizer {
+  display: block;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.interspan-chart-sizer > span {
+  display: block;
+}
+.interspan-chart-name {
+  position: absolute;
+  inset-inline-start: 0;
+  translate: 0 50%;
+  color: var(--interspan-color-ink-soft);
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-chart-name[data-mark] {
+  color: var(--interspan-color-ink-muted);
+}
+.interspan-chart-names .interspan-chart-sizer,
+.interspan-chart[data-horizontal] :is(.interspan-chart-value, .interspan-chart-values .interspan-chart-sizer) {
+  font-family: var(--interspan-font-family-sans);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-chart[data-horizontal] .interspan-chart-value {
+  color: var(--interspan-color-ink-soft);
+}
+
+.interspan-chart-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+.interspan-chart-grid {
+  stroke: var(--interspan-color-line);
+  stroke-width: var(--interspan-size-line);
+}
+.interspan-chart-zero {
+  stroke: var(--interspan-color-ink-muted);
+  stroke-width: var(--interspan-size-line);
+}
+.interspan-chart-mark {
+  stroke: var(--interspan-color-ink-muted);
+  stroke-width: var(--interspan-size-line);
+  stroke-dasharray: 4 4;
+}
+.interspan-chart-cursor {
+  stroke: var(--interspan-color-ink-faint);
+  stroke-width: var(--interspan-size-line);
+}
+.interspan-chart-band {
+  fill: var(--interspan-color-wash);
+}
+
+/* A series' color: its shade of ink, or its meaning. Lines step down from ink; fields of color (areas, bars) start lighter
+   and step down further, so a stack reads as one calm shape. A tooltip swatch takes its series' color. */
+.interspan-chart {
+  --interspan-chart-field-0: color-mix(in oklch, var(--interspan-color-ink) 56%, var(--interspan-color-paper));
+  --interspan-chart-field-1: color-mix(in oklch, var(--interspan-color-ink) 32%, var(--interspan-color-paper));
+  --interspan-chart-field-2: color-mix(in oklch, var(--interspan-color-ink) 18%, var(--interspan-color-paper));
+  --interspan-chart-field-3: color-mix(in oklch, var(--interspan-color-ink) 10%, var(--interspan-color-paper));
+  --interspan-chart-field-4: color-mix(in oklch, var(--interspan-color-ink) 6%, var(--interspan-color-paper));
+}
+.interspan-chart[data-kind="line"] {
+  --interspan-chart-field-0: color-mix(in oklch, var(--interspan-color-ink) 40%, var(--interspan-color-paper));
+  --interspan-chart-field-1: color-mix(in oklch, var(--interspan-color-ink) 22%, var(--interspan-color-paper));
+  --interspan-chart-field-2: color-mix(in oklch, var(--interspan-color-ink) 12%, var(--interspan-color-paper));
+  --interspan-chart-field-3: color-mix(in oklch, var(--interspan-color-ink) 7%, var(--interspan-color-paper));
+  --interspan-chart-field-4: color-mix(in oklch, var(--interspan-color-ink) 4%, var(--interspan-color-paper));
+}
+.interspan-chart [data-shade="0"] {
+  --interspan-chart-color: var(--interspan-chart-0);
+}
+.interspan-chart [data-shade="1"] {
+  --interspan-chart-color: var(--interspan-chart-1);
+}
+.interspan-chart [data-shade="2"] {
+  --interspan-chart-color: var(--interspan-chart-2);
+}
+.interspan-chart [data-shade="3"] {
+  --interspan-chart-color: var(--interspan-chart-3);
+}
+.interspan-chart [data-shade="4"] {
+  --interspan-chart-color: var(--interspan-chart-4);
+}
+.interspan-chart [data-field][data-shade="0"] {
+  --interspan-chart-color: var(--interspan-chart-field-0);
+}
+.interspan-chart [data-field][data-shade="1"] {
+  --interspan-chart-color: var(--interspan-chart-field-1);
+}
+.interspan-chart [data-field][data-shade="2"] {
+  --interspan-chart-color: var(--interspan-chart-field-2);
+}
+.interspan-chart [data-field][data-shade="3"] {
+  --interspan-chart-color: var(--interspan-chart-field-3);
+}
+.interspan-chart [data-field][data-shade="4"] {
+  --interspan-chart-color: var(--interspan-chart-field-4);
+}
+/* Meaning wins over shade. */
+.interspan-chart [data-tone="success"],
+.interspan-chart [data-field][data-tone="success"],
+:is(.interspan-sparkline, .interspan-meter, .interspan-stat-change)[data-tone="success"] {
+  --interspan-chart-color: var(--interspan-color-success);
+}
+.interspan-chart [data-tone="warning"],
+.interspan-chart [data-field][data-tone="warning"],
+:is(.interspan-sparkline, .interspan-meter, .interspan-stat-change)[data-tone="warning"] {
+  --interspan-chart-color: var(--interspan-color-warning);
+}
+.interspan-chart [data-tone="error"],
+.interspan-chart [data-field][data-tone="error"],
+:is(.interspan-sparkline, .interspan-meter, .interspan-stat-change)[data-tone="error"] {
+  --interspan-chart-color: var(--interspan-color-error);
+}
+/* A field in a meaning color is softened a step, so red bars inform without shouting. */
+.interspan-chart [data-field][data-tone] {
+  fill: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-paper));
+}
+.interspan-chart-swatch[data-field][data-tone] {
+  background: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-paper));
+}
+.interspan-chart-mark[data-tone] {
+  stroke: var(--interspan-chart-color);
+}
+.interspan-chart-name[data-tone] {
+  color: var(--interspan-chart-color);
+}
+
+.interspan-chart-line {
+  fill: none;
+  stroke: var(--interspan-chart-color);
+  stroke-width: var(--interspan-size-stroke);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+/* The period still running, and the period before, are dashed. */
+.interspan-chart-line[data-partial] {
+  stroke-dasharray: 2 4;
+}
+.interspan-chart-line[data-previous] {
+  stroke: var(--interspan-color-ink-faint);
+  stroke-width: var(--interspan-size-line);
+  stroke-dasharray: 3 3;
+}
+/* Stacked parts are parted by a hairline of paper. */
+.interspan-chart-area,
+.interspan-chart-bar {
+  fill: var(--interspan-chart-color);
+  stroke: var(--interspan-color-paper);
+  stroke-width: var(--interspan-size-line);
+}
+.interspan-chart [data-partial] > .interspan-chart-bar[data-field] {
+  fill: color-mix(in oklch, var(--interspan-chart-color) 45%, var(--interspan-color-paper));
+}
+.interspan-chart-dot {
+  fill: var(--interspan-chart-color);
+  stroke: var(--interspan-color-paper);
+  stroke-width: var(--interspan-size-outline);
+}
+
+/* The tooltip: a sheet beside the point, the time on top, each value exact. It never takes the pointer. */
+.interspan-chart-tip {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: 1;
+  display: grid;
+  row-gap: var(--interspan-space-12);
+  padding: var(--interspan-space-12);
+  background: var(--interspan-color-paper);
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+  color: var(--interspan-color-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: var(--interspan-space-12) 0;
+}
+.interspan-chart-tip[data-side="start"] {
+  translate: calc(-100% - var(--interspan-space-12)) 0;
+}
+.interspan-chart-tip[data-down] {
+  translate: var(--interspan-space-12) -50%;
+}
+.interspan-chart-tip[data-down][data-side="start"] {
+  translate: calc(-100% - var(--interspan-space-12)) -50%;
+}
+.interspan-chart-tip-title {
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-chart-tip table {
+  border-collapse: collapse;
+}
+.interspan-chart-tip :is(th, td) {
+  padding: 0;
+  font-weight: var(--interspan-font-weight-regular);
+  text-align: start;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-chart-tip tr + tr > * {
+  padding-block-start: var(--interspan-space-8);
+}
+.interspan-chart-tip th {
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-chart-tip td {
+  padding-inline-start: var(--interspan-space-24);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  text-align: end;
+}
+.interspan-chart-tip td[data-alone] {
+  padding-inline-start: 0;
+  text-align: start;
+}
+.interspan-chart-tip tr[data-total] > * {
+  color: var(--interspan-color-ink);
+}
+/* A swatch is a square the height of the capitals, standing on the baseline beside its name. */
+.interspan-chart-swatch {
+  display: inline-block;
+  inline-size: 1cap;
+  block-size: 1cap;
+  margin-inline-end: var(--interspan-space-8);
+  background: var(--interspan-chart-color);
+}
+.interspan-chart-swatch[data-dashed] {
+  background: none;
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-ink-faint);
+}
+.interspan-chart-empty {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Sparkline: the width it is given, the sparkline height, one line. */
+.interspan-sparkline {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--interspan-size-spark);
+  overflow: visible;
+  color: var(--interspan-color-ink-soft);
+}
+.interspan-sparkline path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--interspan-size-stroke);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.interspan-sparkline[data-tone] {
+  color: var(--interspan-chart-color);
+}
+
+/* Stat: the label, the number in mono at title size, the change, then the trend. */
+.interspan-stat {
+  display: grid;
+  row-gap: var(--interspan-space-12);
+  align-content: start;
+}
+.interspan-stat-label {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-stat-value {
+  font: var(--interspan-font-title);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-ink);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-stat-change {
+  font: var(--interspan-font-label);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-ink-muted);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-stat-change[data-tone] {
+  color: var(--interspan-chart-color);
+}
+.interspan-stat .interspan-sparkline {
+  margin-block-start: var(--interspan-space-4);
+}
+
+/* Meter: the label and the amount on one baseline, then the bar. */
+.interspan-meter {
+  display: grid;
+  row-gap: var(--interspan-space-12);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--interspan-space-16);
+}
+.interspan-meter-label {
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-meter-value {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-ink);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-meter-track {
+  display: block;
+  block-size: var(--interspan-size-meter);
+  background: var(--interspan-color-line);
+}
+.interspan-meter-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--interspan-color-ink);
+}
+.interspan-meter[data-tone] .interspan-meter-fill {
+  background: var(--interspan-chart-color);
+}
+}

@@ -1,0 +1,391 @@
+"use client";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { flag } from "./flag";
+
+// What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
+// A chart takes rows and reports clicks. It never fetches, filters or keeps time ranges: that is the app's.
+
+import { exact, type ChartFormat, type ChartTone } from "./chart-format";
+export { compact, exact, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
+export type ChartSize = "small" | "large";
+
+type Row = object;
+/** The keys of a row whose values are numbers (or missing). */
+export type NumberKey<R extends Row> = { [K in keyof R]-?: R[K] extends number | null | undefined ? K : never }[keyof R] & string;
+/** The keys of a row whose values can stand on an axis: dates, ISO date strings, numbers or names. */
+export type AxisKey<R extends Row> = { [K in keyof R]-?: R[K] extends string | number | Date ? K : never }[keyof R] & string;
+
+/** One series. `previous` names the key of the same measure a period earlier, drawn dashed behind it. */
+export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; previous?: NumberKey<R> };
+/** A line across the chart at a value: a limit, a goal, an average. */
+export type ChartMark = { value: number; label: string; tone?: ChartTone };
+
+export type ChartProps<R extends Row> = {
+  /** The rows, in order along the x axis. Left out while loading: the chart keeps its box and shows nothing. */
+  data: readonly R[] | undefined;
+  x: AxisKey<R>;
+  /** One key, or the series to draw. */
+  y: NumberKey<R> | readonly ChartSeries<R>[];
+  /** What the chart is, for screen readers and the data table behind it. */
+  label: string;
+  format?: ChartFormat;
+  size?: ChartSize;
+  marks?: readonly ChartMark[];
+  /** The last row is a period still running: drawn lighter, and called so far. */
+  partial?: boolean;
+  /** A point or bar pressed, or Enter on the one in focus. */
+  onSelect?: (row: R) => void;
+};
+
+export type Series = { key: string; name: string; tone: ChartTone | undefined; previous: string | undefined; shade: number };
+
+export function seriesOf<R extends Row>(y: ChartProps<R>["y"]): Series[] {
+  // A lone key has no name to show: its tooltip gives the value alone.
+  const list = typeof y === "string" ? [{ key: y, name: "", tone: undefined, previous: undefined }] : (y as readonly ChartSeries<R>[]);
+  return list.map((s, i) => ({ key: s.key, name: s.name, tone: s.tone, previous: s.previous, shade: Math.min(i, 4) }));
+}
+
+export const valueAt = (row: Row, key: string): number | null => {
+  const v = (row as Record<string, unknown>)[key];
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+};
+
+// ——— The x axis ———
+
+export type XKind = "time" | "number" | "name";
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
+
+export function xKindOf(rows: readonly Row[], key: string): XKind {
+  const values = rows.map((r) => (r as Record<string, unknown>)[key]);
+  if (values.length && values.every((v) => v instanceof Date || (typeof v === "string" && ISO_DATE.test(v)))) return "time";
+  if (values.length && values.every((v) => typeof v === "number")) return "number";
+  return "name";
+}
+
+/** The x value as a number on its axis: a time in ms, the number itself, or the row's place. */
+export function xNumber(row: Row, key: string, kind: XKind, index: number): number {
+  const v = (row as Record<string, unknown>)[key];
+  if (kind === "time") return v instanceof Date ? v.getTime() : Date.parse(String(v));
+  if (kind === "number") return Number(v);
+  return index;
+}
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+/** The step between rows, so a time reads at the grain it was counted in. */
+export const stepOf = (times: readonly number[]) => {
+  let step = Infinity;
+  for (let i = 1; i < times.length; i++) step = Math.min(step, (times[i] ?? 0) - (times[i - 1] ?? 0));
+  return Number.isFinite(step) && step > 0 ? step : DAY;
+};
+
+const dateFormat = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", options);
+const MONTH_DAY = dateFormat({ month: "short", day: "numeric" });
+const MONTH_YEAR = dateFormat({ month: "short", year: "numeric" });
+const MONTH_LONG = dateFormat({ month: "long", year: "numeric" });
+const MONTH = dateFormat({ month: "short" });
+const FULL_DATE = dateFormat({ month: "short", day: "numeric", year: "numeric" });
+const TIME = dateFormat({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+/** A time in a tooltip, at the grain of the data: Dec 12, 14:00 / Dec 12, 2026 / December 2026. */
+export function longTime(t: number, step: number) {
+  const d = new Date(t);
+  if (step < DAY) return `${MONTH_DAY.format(d)}, ${TIME.format(d)}`;
+  if (step >= 28 * DAY) return MONTH_LONG.format(d);
+  return FULL_DATE.format(d);
+}
+
+/** A time under the axis. Midnight in an hourly axis shows the day, January in a monthly one the year. */
+export function shortTime(t: number, interval: number, spansYears: boolean) {
+  const d = new Date(t);
+  if (interval < DAY) return d.getHours() === 0 && d.getMinutes() === 0 ? MONTH_DAY.format(d) : TIME.format(d);
+  if (interval >= 28 * DAY) return spansYears || d.getMonth() === 0 ? MONTH_YEAR.format(d) : MONTH.format(d);
+  return MONTH_DAY.format(d);
+}
+
+const FIXED = [MINUTE, 5 * MINUTE, 15 * MINUTE, 30 * MINUTE, HOUR, 3 * HOUR, 6 * HOUR, 12 * HOUR, DAY, 2 * DAY, 7 * DAY, 14 * DAY];
+const MONTHS = [1, 3, 6, 12];
+
+/** Round local times from lo to hi, at most `most` of them: whole hours, midnights, Mondays, firsts of the month.
+    Where fewer than two round times fall in the range, the first and last times stand instead. */
+export function timeTicks(lo: number, hi: number, most: number): { ticks: number[]; interval: number } {
+  const round = roundTimes(lo, hi, most);
+  return round.ticks.length >= 2 ? round : { ticks: hi > lo ? [lo, hi] : [lo], interval: round.interval };
+}
+
+function roundTimes(lo: number, hi: number, most: number): { ticks: number[]; interval: number } {
+  const span = hi - lo;
+  const fixed = FIXED.find((i) => span / i <= most);
+  if (fixed) {
+    const start = new Date(lo);
+    if (fixed < DAY) {
+      start.setMinutes(0, 0, 0);
+    } else {
+      start.setHours(0, 0, 0, 0);
+      if (fixed === 7 * DAY || fixed === 14 * DAY) start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    }
+    const ticks: number[] = [];
+    for (const d = start; d.getTime() <= hi; ) {
+      if (d.getTime() >= lo) ticks.push(d.getTime());
+      if (fixed < DAY) d.setTime(d.getTime() + fixed);
+      else d.setDate(d.getDate() + fixed / DAY);
+    }
+    // Hours step from the first whole hour, so 3-hourly ticks fall on 0, 3, 6 rather than wherever the data starts.
+    const aligned = fixed < DAY && fixed >= HOUR ? ticks.filter((t) => new Date(t).getHours() % (fixed / HOUR) === 0) : ticks;
+    return { ticks: aligned.length ? aligned : ticks, interval: fixed };
+  }
+  const months = MONTHS.find((m) => span / (m * 30 * DAY) <= most) ?? 12 * Math.ceil(span / (365 * DAY) / most);
+  const d = new Date(lo);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(1);
+  d.setMonth(Math.ceil(d.getMonth() / months) * months);
+  const ticks: number[] = [];
+  for (; d.getTime() <= hi; d.setMonth(d.getMonth() + months)) if (d.getTime() >= lo) ticks.push(d.getTime());
+  return { ticks, interval: months * 30 * DAY };
+}
+
+// ——— The frame ———
+
+/** The plot's size in pixels, measured; zero until the first measure, so nothing is drawn at a guessed size. */
+export function usePlotSize() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setBox((b) => (b.width === el.clientWidth && b.height === el.clientHeight ? b : { width: el.clientWidth, height: el.clientHeight }));
+    read();
+    const observer = new ResizeObserver(read);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, box] as const;
+}
+
+/** Which row is in focus: under the pointer, or moved to with the arrow keys. */
+export function useActive(count: number, onPick: (index: number) => void) {
+  const [chosen, setActive] = useState<number | null>(null);
+  // Fewer rows than before: a row that is gone is not in focus.
+  const active = chosen !== null && chosen < count ? chosen : null;
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!count) return;
+    const to: Record<string, () => number> = {
+      ArrowRight: () => Math.min(count - 1, (active ?? -1) + 1),
+      ArrowDown: () => Math.min(count - 1, (active ?? -1) + 1),
+      ArrowLeft: () => Math.max(0, (active ?? count) - 1),
+      ArrowUp: () => Math.max(0, (active ?? count) - 1),
+      Home: () => 0,
+      End: () => count - 1,
+    };
+    const move = to[e.key];
+    if (move) {
+      e.preventDefault();
+      setActive(move());
+    } else if (e.key === "Escape") {
+      setActive(null);
+    } else if (e.key === "Enter" && active !== null) {
+      onPick(active);
+    }
+  };
+  return { active, setActive, onKeyDown };
+}
+
+export type Tick = { at: number; label: string };
+
+/**
+ * The frame every chart draws in: value labels beside the plot, x labels under it, names and marks at the end of their lines.
+ * The plot is measured; labels are placed in percent of it, so they sit on their lines at any size.
+ */
+export function ChartFrame({ plotRef, ...props }: {
+  kind: "line" | "bar";
+  label: string;
+  size: ChartSize;
+  /** Beside the plot: labels and where they stand, 0 at the bottom and 1 at the top. The value axis, or a horizontal chart's names. */
+  values: Tick[];
+  /** Under the plot, 0 to 1 from the left. */
+  xLabels: Tick[];
+  /** Beside the plot's end, 0 to 1 from the bottom. */
+  names?: { label: string; at: number; tone?: ChartTone; shade?: number; mark?: boolean }[];
+  /** A horizontal chart: names beside the plot, values under it, and a line of height for each row. */
+  horizontal?: { rows: number };
+  plotRef: React.Ref<HTMLDivElement>;
+  selectable: boolean;
+  tip: ReactNode;
+  table: ReactNode;
+  empty: boolean;
+  loading: boolean;
+  onKeyDown: (e: KeyboardEvent) => void;
+  onPointerMove: (e: PointerEvent<HTMLDivElement>) => void;
+  onPointerLeave: () => void;
+  onClick: () => void;
+  onBlur: () => void;
+  children: ReactNode;
+}) {
+  const names = props.names ?? [];
+  return (
+    <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || undefined}>
+      <div className="interspan-chart-values" aria-hidden="true">
+        {/* Every label again, unseen and with no height, sizes the column; the seen ones stand on their lines. */}
+        <span className="interspan-chart-sizer">
+          {props.values.map((t, i) => (
+            <span key={i}>{t.label}</span>
+          ))}
+        </span>
+        {props.loading
+          ? null
+          : props.values.map((t, i) => (
+              <span key={`${t.at}-${i}`} className="interspan-chart-value" style={{ bottom: `${t.at * 100}%` }}>
+                {t.label}
+              </span>
+            ))}
+      </div>
+      <div
+        ref={plotRef}
+        className="interspan-chart-plot"
+        tabIndex={props.empty || props.loading ? undefined : 0}
+        role={props.empty || props.loading ? undefined : "application"}
+        aria-roledescription="chart"
+        aria-label={props.empty || props.loading ? undefined : `${props.label}. Arrow keys move along it.`}
+        data-selectable={flag(props.selectable)}
+        onKeyDown={props.onKeyDown}
+        onPointerMove={props.onPointerMove}
+        onPointerDown={props.onPointerMove}
+        onPointerLeave={props.onPointerLeave}
+        onClick={props.onClick}
+        onBlur={props.onBlur}
+      >
+        {props.loading ? null : props.children}
+        {props.empty && !props.loading ? <p className="interspan-chart-empty">No data</p> : null}
+        {props.tip}
+      </div>
+      {names.length ? (
+        <div className="interspan-chart-names" aria-hidden="true">
+          <span className="interspan-chart-sizer">
+            {names.map((n) => (
+              <span key={n.label}>{n.label}</span>
+            ))}
+          </span>
+          {props.loading
+            ? null
+            : names.map((n) => (
+                <span key={n.label} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={{ bottom: `${n.at * 100}%` }}>
+                  {n.label}
+                </span>
+              ))}
+        </div>
+      ) : null}
+      <div className="interspan-chart-axis" aria-hidden="true">
+        {props.loading
+          ? null
+          : props.xLabels.map((t, i, all) => (
+              <span key={`${t.at}-${i}`} className="interspan-chart-tick" data-edge={t.at < 0.04 && i === 0 ? "start" : t.at > 0.96 && i === all.length - 1 ? "end" : undefined} style={{ left: `${t.at * 100}%` }}>
+                {t.label}
+              </span>
+            ))}
+      </div>
+      {props.table}
+    </figure>
+  );
+}
+
+/** Names placed at their line's end, pushed apart so none overlaps, and kept inside the plot. */
+export function spreadNames<T extends { at: number }>(names: T[], height: number, lineHeight: number): T[] {
+  if (!height) return names;
+  const gap = lineHeight / height;
+  const sorted = [...names].sort((a, b) => a.at - b.at);
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = sorted[i - 1] as T;
+    const cur = sorted[i] as T;
+    if (cur.at - prev.at < gap) cur.at = prev.at + gap;
+  }
+  const over = (sorted.at(-1)?.at ?? 0) - (1 - gap / 2);
+  if (over > 0) for (const n of sorted) n.at -= over;
+  const under = gap / 2 - (sorted[0]?.at ?? 0);
+  if (under > 0) for (const n of sorted) n.at += under;
+  return sorted;
+}
+
+/** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
+export function ChartTip(props: {
+  title: string;
+  rows: { name: string; value: string; tone?: ChartTone; shade?: number; field?: boolean; dashed?: boolean; total?: boolean }[];
+  /** Where the point is, 0 to 1 across the plot. */
+  at: number;
+  /** For a horizontal chart, where the bar is, 0 to 1 down the plot. */
+  down?: number;
+}) {
+  const side = props.at > 0.6 ? "start" : "end";
+  const ref = useRef<HTMLDivElement>(null);
+  // Kept inside the chart: if the sheet runs past either side of the figure, it moves back in by as much.
+  useLayoutEffect(() => {
+    const tip = ref.current;
+    const figure = tip?.closest(".interspan-chart");
+    if (!tip || !figure) return;
+    tip.style.marginInlineStart = "";
+    const t = tip.getBoundingClientRect();
+    const f = figure.getBoundingClientRect();
+    const shift = t.left < f.left ? f.left - t.left : t.right > f.right ? f.right - t.right : 0;
+    tip.style.marginInlineStart = shift ? `${shift}px` : "";
+  });
+  return (
+    <div
+      ref={ref}
+      className="interspan-chart-tip"
+      role="status"
+      data-side={side}
+      style={{ left: `${props.at * 100}%`, top: props.down === undefined ? undefined : `${props.down * 100}%` }}
+      data-down={flag(props.down !== undefined)}
+    >
+      <p className="interspan-chart-tip-title">{props.title}</p>
+      <table>
+        <tbody>
+          {props.rows.map((r) => (
+            <tr key={r.name} data-total={flag(r.total)}>
+              {r.name ? (
+                <th scope="row">
+                  {r.total ? null : <i className="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />}
+                  {r.name}
+                </th>
+              ) : null}
+              <td data-alone={flag(!r.name)}>{r.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The numbers behind a chart, as a table a screen reader can walk. */
+export function ChartTable<R extends Row>(props: { label: string; rows: readonly R[]; xLabel: (row: R, i: number) => string; series: Series[]; format: ChartFormat }) {
+  return (
+    <table className="interspan-visually-hidden">
+      <caption>{props.label}</caption>
+      <thead>
+        <tr>
+          <th scope="col" />
+          {props.series.map((s) => (
+            <th key={s.key} scope="col">
+              {s.name || props.label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {props.rows.map((row, i) => (
+          <tr key={i}>
+            <th scope="row">{props.xLabel(row, i)}</th>
+            {props.series.map((s) => (
+              <td key={s.key}>{exact(valueAt(row, s.key), props.format)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** How many labels fit across a width, at one every so many characters of label. */
+export const fit = (width: number, chars: number) => Math.max(2, Math.floor(width / (chars * 8 + 32)));
