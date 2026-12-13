@@ -48,7 +48,8 @@ const fluidUnitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Mat
 const unitAt = (w) => (w >= t.breakpoint.desktop ? t.unit.value : t.unit.touch);
 const fontAt = (name, w) => {
   const f = t.font[name];
-  return w >= t.breakpoint.desktop ? Math.min(f.cap ?? Infinity, Math.max(f.floor, (f.desktop[0] / t.unit.value) * unitAt(w))) : f.touch;
+  // An app or docs page on a desktop: the larger of desktop and touch, so it never reads smaller than a phone.
+  return w >= t.breakpoint.desktop ? Math.max(f.touch, f.desktop[0]) : f.touch;
 };
 const spaceAt = (n, w) => (n / t.unit.value) * unitAt(w);
 const controlAt = (k, w) => {
@@ -203,6 +204,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (!row) return null;
     const probe = document.createElement("div");
     probe.style.height = "var(--interspan-control-small-height)";
+    probe.style.font = "var(--interspan-font-label)";
     row.append(probe);
     const small = probe.getBoundingClientRect().height;
     probe.remove();
@@ -252,7 +254,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     const docs = await p.evaluate(() => ({ body: parseFloat(getComputedStyle(document.querySelector(".interspan-page-main .interspan-text[data-size=\"body\"]")).fontSize), header: document.querySelector(".interspan-header").getBoundingClientRect().height }));
     const u = fluidUnitAt(width);
     eq(`lab ${width} body grows with the window`, lab, Math.max(t.font.body.floor, (t.font.body.desktop[0] / t.unit.value) * u), 0.05);
-    eq(`docs ${width} body stays`, docs.body, t.font.body.desktop[0], 0.05);
+    eq(`docs ${width} body stays`, docs.body, fontAt("body", width), 0.05);
     eq(`docs ${width} header stays`, docs.header, t.size.header.value, 0.05);
   }
   await ctx.close();
