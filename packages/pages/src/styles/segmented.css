@@ -35,9 +35,16 @@
   color: var(--interspan-color-ink);
 }
 @media (hover: hover) {
-  .interspan-segmented button[aria-checked="false"]:hover {
+  .interspan-segmented button[aria-checked="false"]:not(:disabled):hover {
     color: var(--interspan-color-ink);
   }
+}
+.interspan-segmented button:disabled {
+  color: var(--interspan-color-ink-faint);
+  cursor: not-allowed;
+}
+.interspan-segmented button[aria-checked="true"]:disabled {
+  color: var(--interspan-color-ink-soft);
 }
 .interspan-segmented button:focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
