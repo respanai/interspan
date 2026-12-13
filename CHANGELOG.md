@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.46.1 (2026-12-13)
+
+Copy that holds still
+
+- Button and SplitButton take `copy`: the text to copy. The words turn to Copied for a moment in the button's own width, so the opener beside it no longer slides, and a second press only restarts the moment.
+- SplitButton: the focused half is drawn over its neighbour, so its whole ring shows.
+- The fallback copy puts focus back where it was, with no ring and no scroll.
+
 ## 0.46.0 (2026-12-13)
 
 Video that fills its box, keys on actions, unfiltered pickers

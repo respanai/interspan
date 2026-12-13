@@ -3,6 +3,7 @@ import type { ControlSize } from "./tokens";
 import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
 import { Tooltip } from "./tooltip";
+import { CopyingButton } from "./copy-button";
 
 export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
@@ -22,9 +23,10 @@ type Labelled = { children: ReactNode; icon?: ReactNode; label?: never };
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
 type IconOnly = { icon: ReactNode; label: string; children?: never };
 
-type AsLink = { href: string; ref?: Ref<HTMLAnchorElement>; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsLink = { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 type AsButton = {
   href?: never;
+  copy?: never;
   /** The element, for a menu or popover anchored to it (React 19 ref). */
   ref?: Ref<HTMLButtonElement>;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
@@ -43,7 +45,10 @@ type AsButton = {
   onBlur?: (event: FocusEvent<HTMLButtonElement>) => void;
 };
 
-export type ButtonProps = Common & (Labelled | IconOnly) & (AsLink | AsButton);
+/** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
+type AsCopy = { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+
+export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 
 /** A button owns its size. It takes no class name and no style, so a page cannot give it another one. */
 export function Button({ ref, ...props }: ButtonProps) {
@@ -76,7 +81,13 @@ export function Button({ ref, ...props }: ButtonProps) {
     "data-icon-only": flag(isIconOnly),
   };
   let element: ReactNode;
-  if (props.href !== undefined) {
+  if (props.copy !== undefined) {
+    element = (
+      <CopyingButton text={props.copy} shared={shared} ref={ref as Ref<HTMLButtonElement>} disabled={props.disabled} before={<>{mark}{icon}</>} after={mark}>
+        {props.children}
+      </CopyingButton>
+    );
+  } else if (props.href !== undefined) {
     element = props.disabled ? (
       <a {...shared} ref={ref as Ref<HTMLAnchorElement>} role="link" aria-disabled="true">
         {inner}

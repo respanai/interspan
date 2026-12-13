@@ -1,13 +1,11 @@
-"use client";
-import { SplitButton, useCopy } from "interspan/pages";
+import { SplitButton } from "interspan/pages";
 
 const PAGE = "# Quickstart\n\nBind a key to a function in one line.";
 
 export default function SplitButtonBasic() {
-  const [copied, copy] = useCopy(PAGE);
   return (
     <SplitButton
-      onClick={copy}
+      copy={PAGE}
       label="More ways to copy"
       items={[
         { name: "View as Markdown", href: "/quickstart.md" },
@@ -15,7 +13,7 @@ export default function SplitButtonBasic() {
         { name: "Open in ChatGPT", href: "https://chatgpt.com/" },
       ]}
     >
-      {copied ? "Copied" : "Copy page"}
+      Copy page
     </SplitButton>
   );
 }

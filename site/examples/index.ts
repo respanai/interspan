@@ -7,6 +7,7 @@ import barchart_horizontal from "./barchart/horizontal";
 import barchart_negative from "./barchart/negative";
 import barchart_stacked from "./barchart/stacked";
 import breadcrumb_basic from "./breadcrumb/basic";
+import button_copy from "./button/copy";
 import button_data from "./button/data";
 import button_full_width from "./button/full-width";
 import button_icons from "./button/icons";
@@ -121,6 +122,7 @@ export const examples = {
   "barchart/negative": barchart_negative,
   "barchart/stacked": barchart_stacked,
   "breadcrumb/basic": breadcrumb_basic,
+  "button/copy": button_copy,
   "button/data": button_data,
   "button/full-width": button_full_width,
   "button/icons": button_icons,
