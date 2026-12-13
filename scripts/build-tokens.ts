@@ -10,10 +10,11 @@ const lines = (rows: string[], indent = "  ") => rows.map((r) => indent + r).joi
 
 const ratio = (f: { desktop: readonly [number, number] }) => num(f.desktop[1] / f.desktop[0]);
 const family = (f: object) => `var(--interspan-font-family-${"family" in f ? f.family : "sans"})`;
-const fonts = (key: "desktop" | "touch") =>
+// product: an app or docs on a desktop, fixed, never smaller than the same text on a phone. fluid: a marketing page, following the unit.
+const fonts = (key: "product" | "fluid" | "touch") =>
   Object.entries(t.font).map(([name, f]) => {
     const fluid = `max(${px(f.floor)}, ${u(f.desktop[0])})`;
-    const size = key === "touch" ? px(f.touch) : "cap" in f ? `min(${fluid}, ${px(f.cap)})` : fluid;
+    const size = key === "touch" ? px(f.touch) : key === "product" ? px(Math.max(f.touch, f.desktop[0])) : "cap" in f ? `min(${fluid}, ${px(f.cap)})` : fluid;
     return `--interspan-font-${name}: ${f.weight} ${size}/${ratio(f)} ${family(f)};`;
   });
 const layout = (l: { margin: number; gutter: number; section: number }, length: (n: number) => string = px) => [
@@ -56,7 +57,7 @@ ${lines(layout(t.layout.desktop, u))}
 /* The font tokens resolve again at every .interspan root, so a family set on body or any element around it is used. */
 :root,
 .interspan {
-${lines(fonts("desktop"))}
+${lines(fonts("product"))}
 }
 /* Fluid, for a marketing page only (Page fluid): on a desktop the unit follows the window, from ${px(t.unit.min)} to ${px(t.unit.max)},
    so a wide screen reads at a laptop's proportion, as the lab does. Everything made of the unit is worked out again here.
@@ -68,7 +69,7 @@ ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`), "    ")}
 ${lines(Object.entries(t.control).flatMap(control), "    ")}
 ${lines(Object.entries(t.size).filter(([, v]) => "fluid" in v && v.fluid).map(size), "    ")}
 ${lines(layout(t.layout.desktop, u), "    ")}
-${lines(fonts("desktop"), "    ")}
+${lines(fonts("fluid"), "    ")}
   }
 }
 .interspan[data-mode="dark"],
