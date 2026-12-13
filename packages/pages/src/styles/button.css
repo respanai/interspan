@@ -26,6 +26,12 @@
 .interspan-button[data-size] {
   font-weight: var(--interspan-font-weight-strong);
 }
+/* In a row of controls on a phone, words the size of the fields' words beside it. */
+@media (max-width: 639px) {
+  .interspan-controls[data-size] .interspan-button {
+    font-size: var(--interspan-size-input-phone);
+  }
+}
 /* A small button still gives a finger the full target, without taking the room. */
 .interspan-button[data-size="small"]:not(.interspan-controls[data-size="large"] *)::after {
   content: "";

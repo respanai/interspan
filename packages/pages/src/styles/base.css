@@ -156,3 +156,14 @@
   --interspan-control-tracking: var(--interspan-tracking-body);
 }
 }
+/* On a phone a row of controls takes a finger's height, and the field's phone text size, so the row stays one height. */
+@layer interspan.base {
+@media (max-width: 639px) {
+  .interspan-controls[data-size] :is(.interspan-button, .interspan-field, .interspan-select) {
+    --interspan-control-height: var(--interspan-control-large-height);
+    --interspan-control-padding: var(--interspan-control-large-padding);
+    --interspan-control-font: var(--interspan-font-body);
+    --interspan-control-tracking: var(--interspan-tracking-body);
+  }
+}
+}
