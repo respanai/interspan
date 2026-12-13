@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+- Heading: a title, the line under it and its actions, set as one unit. The line stands 24 under a page title and 16 under the others, measured from the letters; actions sit on the title's line at the end. display is the page's h1, title a part's h2, heading a group's h3.
+- Controls: fields, selects and buttons side by side. Its `size` sets every control in it (height, text and field padding), so a filter row or a one-line form is one height and one text size, with boxes ending on one line. Fields and selects share the row; buttons keep their width at the end. On a phone the row takes a finger's height with the fields' phone text size. Button, Field and Select now read their size from shared variables.
+- FileButton: `size` is small when left out, as Button.
+
 ## 0.38.0 (2026-12-13)
 
 - Page with nav on a desktop: the side is as wide as its longest name, the page starts one margin after it and is at most 1040 wide. A wider window leaves the extra room on the right instead of spreading the page.
