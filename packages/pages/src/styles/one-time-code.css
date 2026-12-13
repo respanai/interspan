@@ -1,4 +1,4 @@
-/* OneTimeCode: a label, then one box per digit on the field's hairline. The boxes are drawn; the input under them is real.
+/* OneTimeCode: a label, then one box per digit in the field's fill. The boxes are drawn; the input under them is real.
    Each box is a large control square, so the row never moves while a code is typed, pasted or cleared. */
 @layer interspan.components {
 .interspan-one-time-code {
@@ -10,6 +10,7 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
+  margin-bottom: var(--interspan-space-8);
 }
 /* Each box is at most a large control wide. In a narrow column the boxes narrow together, so the row never runs past its edge. */
 .interspan-one-time-code-boxes {
@@ -43,19 +44,21 @@
   box-sizing: border-box;
   min-width: 0;
   height: var(--interspan-control-large-height);
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-edge);
+  background: var(--interspan-color-wash);
+  outline: var(--interspan-size-line) solid transparent;
+  outline-offset: calc(var(--interspan-size-line) * -1);
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
   font-variant-numeric: tabular-nums;
   color: var(--interspan-color-ink);
-  transition: border-color var(--interspan-duration-fast);
+  transition: outline-color var(--interspan-duration-fast);
 }
-/* A filled box and the box being written in take an ink rule. Only the color changes, never the weight. */
-.interspan-one-time-code-box:is([data-filled], [data-current]) {
-  border-bottom-color: var(--interspan-color-ink);
+/* The box being written in takes a hairline of ink inside, as a Field does. */
+.interspan-one-time-code-box[data-current] {
+  outline-color: var(--interspan-color-ink);
 }
 .interspan-one-time-code[data-invalid] .interspan-one-time-code-box {
-  border-bottom-color: var(--interspan-color-error);
+  outline-color: var(--interspan-color-error);
 }
 .interspan-one-time-code-error {
   margin-top: var(--interspan-space-8);

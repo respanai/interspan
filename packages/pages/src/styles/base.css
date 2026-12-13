@@ -33,11 +33,11 @@
 :root[data-interspan-hold="gutter"] {
   scrollbar-gutter: stable;
 }
-/* A Page owns the window: no browser margin, and the paper reaches past the edges when the page is pulled. */
-:where(body:has(.interspan-page)) {
+/* A Page, or a Header on its own in a one-screen app, owns the window: no browser margin, and the paper reaches past the edges when the page is pulled. */
+:where(body:has(.interspan-page, .interspan-header)) {
   margin: 0;
 }
-:where(html:has(.interspan-page)) {
+:where(html:has(.interspan-page, .interspan-header)) {
   background: var(--interspan-color-paper);
 }
 :where(.interspan) {

@@ -195,6 +195,11 @@
           "target": "components/interspan/tooltip.tsx"
         },
         {
+          "path": "packages/pages/src/float.ts",
+          "type": "registry:file",
+          "target": "components/interspan/float.ts"
+        },
+        {
           "path": "packages/pages/src/styles/tooltip.css",
           "type": "registry:file",
           "target": "components/interspan/styles/tooltip.css"
@@ -457,6 +462,34 @@
           "path": "packages/pages/src/styles/select.css",
           "type": "registry:file",
           "target": "components/interspan/styles/select.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-picker",
+      "type": "registry:component",
+      "title": "Interspan picker",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/picker.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/picker.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/float.ts",
+          "type": "registry:file",
+          "target": "components/interspan/float.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/picker.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/picker.css"
         }
       ]
     },

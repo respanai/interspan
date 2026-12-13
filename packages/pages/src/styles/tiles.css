@@ -54,7 +54,7 @@
   transition: text-decoration-color var(--interspan-duration-fast);
 }
 .interspan-tiles-meta {
-  margin-top: var(--interspan-space-8);
+  margin-top: var(--interspan-space-12);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-ink-soft);
@@ -63,7 +63,7 @@
 .interspan-tiles[data-order="meta-title"] .interspan-tiles-meta {
   order: -1;
   margin-top: 0;
-  margin-bottom: var(--interspan-space-8);
+  margin-bottom: var(--interspan-space-12);
 }
 .interspan-tiles[data-order="meta-title"] .interspan-tiles-image {
   order: -2;

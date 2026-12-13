@@ -1,0 +1,19 @@
+{
+  "name": "interspan-sparkline",
+  "type": "registry:component",
+  "title": "Interspan sparkline",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.33.0/base.json",
+    "https://design.respan.ai/r/0.33.0/chart.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/sparkline.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/sparkline.tsx",
+      "content": "import type { ChartTone } from \"./chart-format\";\n\n/**\n * A trend in the space of a word: no axes, no numbers. It fills the width it is given, at the sparkline height.\n * With a `label` it is an image that names its trend; without one it is decoration, and the text beside it carries the numbers.\n */\nexport function Sparkline(props: { values: readonly (number | null)[]; tone?: ChartTone; label?: string }) {\n  const known = props.values.filter((v): v is number => v !== null);\n  if (known.length < 2) return <span className=\"interspan-sparkline\" aria-hidden=\"true\" />;\n  const lo = Math.min(...known);\n  const hi = Math.max(...known);\n  const width = 100;\n  const height = 24;\n  const last = props.values.length - 1;\n  let d = \"\";\n  let open = false;\n  props.values.forEach((v, i) => {\n    if (v === null) {\n      open = false;\n      return;\n    }\n    const x = (i / last) * width;\n    // A flat trend sits in the middle; otherwise the lowest value is the bottom and the highest the top.\n    const y = hi === lo ? height / 2 : height - ((v - lo) / (hi - lo)) * height;\n    d += `${open ? \"L\" : \"M\"}${x.toFixed(2)},${y.toFixed(2)}`;\n    open = true;\n  });\n  return (\n    <svg\n      className=\"interspan-sparkline\"\n      data-tone={props.tone}\n      viewBox={`0 0 ${width} ${height}`}\n      preserveAspectRatio=\"none\"\n      role={props.label ? \"img\" : undefined}\n      aria-label={props.label}\n      aria-hidden={props.label ? undefined : \"true\"}\n    >\n      <path d={d} />\n    </svg>\n  );\n}\n"
+    }
+  ]
+}

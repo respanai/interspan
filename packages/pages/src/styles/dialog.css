@@ -81,7 +81,7 @@
   height: var(--interspan-size-box);
   translate: -50% -50%;
   background: currentColor;
-  mask: var(--interspan-mark-close) center / 100% no-repeat;
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
 }
 @media (hover: hover) {
   .interspan-dialog-close:hover {
