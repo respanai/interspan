@@ -243,7 +243,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   return (
     <>
       <button className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
-        Search
+        <span className="interspan-command-trigger-label">Search</span>
         <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
           {hasCommandKey === false ? <kbd className="interspan-kbd">Ctrl</kbd> : <Kbd>Command</Kbd>}
           <Kbd>K</Kbd>

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Code, Table, Text } from "interspan/pages";
+import { Code, Link, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 
@@ -51,6 +51,11 @@ export default function Page() {
         </Text>
         <Example name="page/footer" />
       </Section>
+      <Section name="Rail">
+        <Text size="body" tone="soft">
+          The <Link href="/blocks/reference/" variant="inline">API reference</Link> block holds its request and response in a wide rail, and its endpoints in folders.
+        </Text>
+      </Section>
       <Section name="Props">
         <Table
           columns={PROPS}
@@ -64,7 +69,8 @@ export default function Page() {
             prop("social", "Icon links, such as GitHub, at the end of the header.", "None"),
             prop("search", "A Command.", "None"),
             prop("actions", "Buttons at the end of the header.", "None"),
-            prop("nav", "Contents in groups, and the page you are on.", "None"),
+            prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under.", "None"),
+            prop("rail", "A column held in view beside the text from 1100 wide. narrow: the page's own contents. wide: half the page, for a request and response, and after the text under 1100. narrow is left out under 1100.", "None"),
             prop("mode", "light or dark, with no switch.", "None"),
             prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
             prop("fluid", "Sizes grow with the window, for marketing.", "false"),
