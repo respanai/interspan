@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode, Ref } from "react";
+import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, ReactNode, Ref } from "react";
 import type { ControlSize } from "./tokens";
 import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
@@ -22,7 +22,7 @@ type Labelled = { children: ReactNode; icon?: ReactNode; label?: never };
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
 type IconOnly = { icon: ReactNode; label: string; children?: never };
 
-type AsLink = { href: string; ref?: Ref<HTMLAnchorElement>; onClick?: never; type?: never; form?: never; name?: never; value?: never };
+type AsLink = { href: string; ref?: Ref<HTMLAnchorElement>; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 type AsButton = {
   href?: never;
   /** The element, for a menu or popover anchored to it (React 19 ref). */
@@ -33,6 +33,14 @@ type AsButton = {
   form?: string;
   name?: string;
   value?: string;
+  /** What a menu, popover or tooltip trigger hands its button (Radix `asChild`): a menu opens on pointer down and on Enter, Space or an arrow key. */
+  id?: string;
+  onPointerDown?: (event: PointerEvent<HTMLButtonElement>) => void;
+  onPointerMove?: (event: PointerEvent<HTMLButtonElement>) => void;
+  onPointerLeave?: (event: PointerEvent<HTMLButtonElement>) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void;
+  onFocus?: (event: FocusEvent<HTMLButtonElement>) => void;
+  onBlur?: (event: FocusEvent<HTMLButtonElement>) => void;
 };
 
 export type ButtonProps = Common & (Labelled | IconOnly) & (AsLink | AsButton);
@@ -92,6 +100,13 @@ export function Button({ ref, ...props }: ButtonProps) {
         value={props.value}
         disabled={props.disabled}
         onClick={props.onClick}
+        id={props.id}
+        onPointerDown={props.onPointerDown}
+        onPointerMove={props.onPointerMove}
+        onPointerLeave={props.onPointerLeave}
+        onKeyDown={props.onKeyDown}
+        onFocus={props.onFocus}
+        onBlur={props.onBlur}
       >
         {inner}
       </button>
