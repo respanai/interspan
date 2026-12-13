@@ -1,5 +1,5 @@
 export { Text, type TextSize, type TextTone } from "./text";
-export { Stack, Row, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
+export { Stack, Row, Controls, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { PassThroughProps } from "./flag";
@@ -51,3 +51,4 @@ export { Writing } from "./writing";
 export { FileGrid, type FileItem } from "./file-grid";
 export { Dropzone } from "./dropzone";
 export { FileButton } from "./file-button";
+export { Heading, type HeadingSize } from "./heading";

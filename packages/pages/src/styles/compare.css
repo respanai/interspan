@@ -1,5 +1,5 @@
-/* Compare: Do and Don't, side by side. The verdict is said three ways, so it reads without color too: the word, its mark
-   (a tick or a cross), and the frame's top edge in green or red. Both frames take the taller one's height. */
+/* Compare: Do and Don't, side by side. The verdict is the word and its mark, a tick in green or a cross in red, so it reads
+   without color too. The frames are plain and alike, so the eye goes to what is in them. Both take the taller one's height. */
 @layer interspan.components {
 .interspan-compare {
   display: grid;
@@ -52,9 +52,7 @@
   gap: var(--interspan-space-8);
   min-height: var(--interspan-space-104);
   padding: var(--interspan-space-24);
-  box-shadow:
-    inset 0 calc(var(--interspan-size-line) * 2) 0 var(--interspan-compare-color),
-    inset 0 0 0 var(--interspan-size-line) var(--interspan-color-line);
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-line);
 }
 /* A wide part (a table, a field) takes the frame's width, as it would on a page. */
 .interspan-compare-stage > :is(.interspan-table-wrap, .interspan-field) {

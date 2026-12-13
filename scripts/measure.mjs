@@ -35,7 +35,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -92,7 +92,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         } : {}),
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
-          size: el.dataset.size, h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
+          size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
@@ -124,7 +124,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (m.h2Size) eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, spaceAt(24, width));
     eq(`${at} name centered in the header`, (m.headerTop + m.headerBottom) / 2 - (m.nameTop + m.nameBottom) / 2, 0);
     for (const [i, bn] of m.buttons.entries()) {
-      const c = controlAt(bn.size, width);
+      // In a Controls row the row's size wins; on a phone the row is large, its words the phone's input size like the fields'.
+      const phoneRow = bn.inControls && width < t.breakpoint.phone;
+      const c = phoneRow ? { ...controlAt("large", width), font: t.size["input-phone"].value } : controlAt(bn.size, width);
       eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.05);
       // An arrow-only opener or a mark alone is square; every button with words has the size's padding.
       if (bn.square) eq(`${at} button ${i} square`, bn.w, bn.h, 0.05);

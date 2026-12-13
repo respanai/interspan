@@ -15,6 +15,19 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - An icon-only Button that opens a menu, popover or hover card (`aria-expanded` or `aria-haspopup` set) shows no tooltip, so the two never stack.
 - Field takes `type="number"` with `min`, `max` and `step`, `inputMode`, `unit` (a "$" before or "%" after the value, inside the box), `maxLength`, `autoFocus`, `onBlur` and `onKeyDown`. `time` joins the types.
 
+## 0.44.0 (2026-12-13)
+
+Heading, Controls, plain Compare, switch on request
+
+- Heading: a title, its line and its actions as one unit. The line stands 24 under a page title and 16 under the others; actions sit on the title's line at the end.
+- Controls: a row of fields, selects and buttons that share one size. Its `size` sets every control in it. On a phone the row is one finger-high line. Button, Field and Select read their height, padding, font and tracking from one set of control values.
+- FileButton `size` is small by default, as Button.
+- Compare: the frames are plain and alike. The verdict is the word and its mark, a tick in green or a cross in red.
+- npm: the package page has a README (install, one example, every part), keywords and links.
+- Header maker: the logo is 0.6 of the site's logo, the hairline as tall as its brackets, 12 on each side, so the credit never rivals the name.
+- Header buttons center on the bar again, as the lab's do (0.43 set them 1 lower to share the links' baseline).
+- Breaking: Page no longer adds a light and dark switch by itself. A page follows the reader's setting; `modeSwitch` adds the sun or moon switch.
+
 ## 0.43.1 (2026-12-13)
 
 Open buttons look open
@@ -28,7 +41,7 @@ Folders, rails and API references
 - Nav folders: an item with `items` is a folder that opens and closes, its pages one step in on the same rhythm as the rest. The folder holding this page starts open. A page left out of the contents marks the page whose address it sits under.
 - Page `rail`: a column held in view beside the text while it scrolls. `narrow` for the page's own contents; `wide`, half the page, for a request and response kept beside an endpoint. Under 1100 a wide rail follows the text and a narrow one steps out.
 - LinkCard: logo and description are optional. Cards in a Grid share one height and their names share one line; the logo centers on the name's capitals. Cards in a Grid keep the gutter between rows.
-- Header: everything on the right centers on the name's capitals at every width. The mode switch stood 11 high beside the menu button on tablets and 2.5 low with no links; a button's label stands on the links' baseline.
+- Header: everything on the right centers on the name's capitals at every width. The mode switch stood 11 high beside the menu button on tablets and 2.5 low with no links;
 - Types: `NavItem`, and `LinkGroup` for a footer's plain groups.
 - Docs: the API reference block, with folders of endpoints and a wide rail.
 

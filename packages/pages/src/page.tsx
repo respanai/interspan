@@ -416,7 +416,7 @@ export function Footer(props: FooterProps) {
 /**
  * A page: the header, then the page. With `nav`, its contents sit fixed beside the text in column 1 and the page takes columns 2 to 3;
  * on a narrower window the contents move into the header's menu. Without `nav` the page takes all four columns.
- * Without a fixed mode the header carries a light and dark switch.
+ * The page follows the reader's light or dark setting; `modeSwitch` adds a switch to the header for a site that wants one.
  */
 export function Page(props: {
   brand: Brand;
@@ -426,6 +426,8 @@ export function Page(props: {
   /** Who makes the site: their logo after the site's name, past a hairline. */
   maker?: Maker;
   mode?: ModeName;
+  /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
+  modeSwitch?: boolean;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
   /** Icon links in the header after the links, such as GitHub. In the menu by name on a phone. */
@@ -471,7 +473,7 @@ export function Page(props: {
         social={props.social}
         search={props.search}
         actions={props.actions}
-        modeSwitch={!props.mode}
+        modeSwitch={!props.mode && props.modeSwitch === true}
         nav={props.nav}
       />
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
