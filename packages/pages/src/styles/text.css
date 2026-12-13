@@ -30,6 +30,10 @@
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
+.interspan-text[data-size="small"] {
+  font: var(--interspan-font-small);
+  letter-spacing: var(--interspan-tracking-small);
+}
 .interspan-text[data-size="label"] {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
@@ -39,7 +43,7 @@
   letter-spacing: var(--interspan-tracking-overline);
   text-transform: uppercase;
 }
-.interspan-text:is([data-size="lead"], [data-size="body"], [data-size="label"]) {
+.interspan-text:is([data-size="body"], [data-size="label"]) {
   max-inline-size: var(--interspan-size-measure);
 }
 .interspan-text[data-tone="soft"] {

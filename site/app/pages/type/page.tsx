@@ -9,7 +9,7 @@ const LEAD = "Inter and Respan Mono. Seven sizes, two weights.";
 
 export const metadata = docMetadata("Type", LEAD, "/pages/type/");
 
-const SIZES: TextSize[] = ["display", "title", "heading", "lead", "reading", "body", "label", "overline"];
+const SIZES: TextSize[] = ["display", "title", "heading", "lead", "reading", "body", "small", "label", "overline"];
 const STEPPED: FontName[] = ["display", "title", "heading", "lead"];
 const ALL: FontName[] = [...SIZES, "code"];
 const SAMPLE: Record<TextSize, string> = {
@@ -19,6 +19,7 @@ const SAMPLE: Record<TextSize, string> = {
   lead: "Quiet type, set with care",
   reading: "Quiet type, set with care",
   body: "Quiet type, set with care",
+  small: "Quiet type, set with care",
   label: "Quiet type, set with care",
   overline: "Section",
 };
@@ -70,7 +71,7 @@ export default function Page() {
             <Code key="n" copy={`var(--interspan-font-${s})`}>{s}</Code>,
             String(font[s].floor),
             String(font[s].desktop[0]),
-            String(Math.max(font[s].floor, (font[s].desktop[0] / unit.value) * unit.max)),
+            String(Math.min((font[s] as { cap?: number }).cap ?? Infinity, Math.max(font[s].floor, (font[s].desktop[0] / unit.value) * unit.max))),
             String(font[s].touch),
           ])}
         />

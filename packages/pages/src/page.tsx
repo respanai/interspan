@@ -266,7 +266,7 @@ export function Footer(props: {
           <div className="interspan-footer-groups" data-groups={Math.min(props.groups.length, 4)}>
             {props.groups.slice(0, 4).map((g) => (
               <div key={g.name} className="interspan-footer-group">
-                <Text as="div" size="label">
+                <Text as="div" size="label" tone="soft">
                   {g.name}
                 </Text>
                 <ul>
