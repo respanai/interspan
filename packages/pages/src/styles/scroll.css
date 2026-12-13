@@ -13,6 +13,9 @@
 .interspan-scroll[data-axis="y"] {
   overflow-x: hidden;
   overflow-y: auto;
+}
+/* Only while there is more to scroll: an area that fits hands the wheel to the page. */
+.interspan-scroll[data-axis="y"][data-scrolls] {
   overscroll-behavior-y: contain;
 }
 .interspan-scroll[data-axis="x"] {

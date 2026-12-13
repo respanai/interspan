@@ -2,7 +2,7 @@
 // It serves site/out itself. Run `npm run measure` after a build.
 import { createServer } from "node:http";
 import { execSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { extname, join } from "node:path";
 import * as t from "../packages/pages/src/tokens.ts";
@@ -96,7 +96,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
-        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-field").dataset.size ?? "large", height: r(el).height })),
+        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-controls")?.dataset.size ?? el.closest(".interspan-field").dataset.size ?? "large", phoneRow: !!el.closest(".interspan-controls"), height: r(el).height })),
         tabs: [...document.querySelectorAll(".interspan-tab")].filter((el) => el.getClientRects().length).map((el) => r(el).height),
         rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
@@ -139,7 +139,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} button ${i} corner`, bn.radius, 0, 0);
       eq(`${at} button ${i} touch target`, bn.tap, Math.max(t.size.target.value, c.height), 0.05);
     }
-    for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.size, width).height, 0.05);
+    for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.phoneRow && width < t.breakpoint.phone ? "large" : i.size, width).height, 0.05);
     for (const h of m.tabs) eq(`${at} tab height`, h, t.size.target.value, 0.01);
     for (const w of m.rules) eq(`${at} rule weight`, w, t.size.line.value, 0.01);
   }
@@ -284,6 +284,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         const name = (e) => `${e.tagName.toLowerCase()}${e.classList[0] ? "." + e.classList[0] : ""} "${(e.textContent || "").trim().slice(0, 24)}"`;
         const root = document.documentElement;
         if (root.scrollWidth > innerWidth + 0.5) out.push(`scrolls sideways by ${root.scrollWidth - innerWidth}`);
+        // The wheel always reaches the page: a box that cannot scroll up and down never holds an up-and-down wheel.
+        for (const e of document.querySelectorAll("body *")) {
+          const cs = getComputedStyle(e);
+          if (cs.overscrollBehaviorY === "auto" || e.closest("dialog, .interspan-menu, .interspan-command")) continue;
+          const scrollsY = /(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 0.5;
+          const scrolls = /(auto|scroll|hidden)/.test(cs.overflowX + cs.overflowY);
+          if (scrolls && !scrollsY) out.push(`${name(e)} holds the wheel with nothing to scroll up and down`);
+        }
         // The bracket button is the page's one action: at most one on a page, outside the examples.
         const brackets = [...document.querySelectorAll('.interspan-button[data-variant="bracket"]')].filter((b) => !b.closest(".example-stage, .interspan-menu"));
         if (brackets.length > 1) out.push(`${brackets.length} bracket buttons on one page`);
@@ -423,4 +431,6 @@ if (fails.length) {
   console.error(`\n${fails.length} of ${checks} measures are off.`);
   process.exit(1);
 }
+// The home page prints this count, so it is never typed by hand.
+await writeFile(new URL("../site/measure.json", import.meta.url), `${JSON.stringify({ measures: checks })}\n`);
 console.log(`measure: ${checks} measures match the tokens`);

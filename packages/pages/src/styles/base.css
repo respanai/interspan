@@ -54,7 +54,8 @@
 :where(.interspan) :is(img, a) {
   -webkit-user-drag: none;
 }
-:where(.interspan) :is(dialog, pre, [role="tabpanel"]) {
+/* A dialog keeps its scroll to itself. Anything in the page's flow (code, tables, tab panels) hands the wheel on. */
+:where(.interspan) dialog {
   overscroll-behavior: contain;
 }
 :where(.interspan) :is(p, li, figcaption, blockquote) {

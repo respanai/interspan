@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.45.1 (2026-12-13)
+
+The wheel reaches the page
+
+- Code blocks and tab panels no longer hold an up-and-down wheel: with the pointer over code, the page scrolls. Only a dialog keeps its scroll to itself, and a ScrollArea, the side menu or the rail hold the wheel only while they have more to scroll. The build fails if a box that cannot scroll up and down holds the wheel.
+- A chart's hidden table no longer widens a narrow page: it is hidden inside a box of its own.
+- A small button in a Controls row that grows on a phone keeps its press area to its own box.
+
 ## 0.45.0 (2026-12-13)
 
 Video
