@@ -80,7 +80,7 @@ export const registry = {
 export type RegistryName = keyof typeof registry;
 
 /** Where the docs are served. Registry addresses are built from it. */
-export const site = "https://design.respan.ai";
+export const site = "https://interspan.respan.ai";
 /** The GitHub repository the agent skill installs from. */
 export const repo = "respanai/interspan";
 /** Where a project keeps the files. */

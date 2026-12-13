@@ -1,0 +1,24 @@
+{
+  "name": "interspan-figures",
+  "type": "registry:component",
+  "title": "Interspan figures",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.51.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/figures.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/figures.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/figures.tsx",
+      "content": "export type FigureItem = { value: string; name: string };\n\n/** A few numbers that matter, side by side: each a figure over its name. Four to a row, two on a phone. */\nexport function Figures(props: { items: FigureItem[] }) {\n  return (\n    <dl className=\"interspan-figures\">\n      {props.items.map((item) => (\n        <div key={item.name}>\n          <dt>{item.name}</dt>\n          <dd>{item.value}</dd>\n        </div>\n      ))}\n    </dl>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/figures.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/figures.css",
+      "content": "/* Figures: numbers at title size over their names at label size. The name is read after the number. */\n@layer interspan.components {\n.interspan-figures {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: var(--interspan-space-24) var(--interspan-layout-gutter);\n  margin: 0;\n}\n.interspan-figures div {\n  display: flex;\n  flex-direction: column-reverse;\n  gap: var(--interspan-space-8);\n}\n.interspan-figures dt {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-figures dd {\n  margin: 0;\n  font: var(--interspan-font-title);\n  letter-spacing: var(--interspan-tracking-title);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  text-box: trim-both cap alphabetic;\n}\n@media (max-width: 639px) {\n  .interspan-figures {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n}\n"
+    }
+  ]
+}
