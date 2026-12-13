@@ -19,6 +19,9 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
       { name: "Checkbox", also: "tick toggle" },
       { name: "RadioGroup", also: "radio options choice" },
       { name: "OneTimeCode", also: "otp 2fa verification code pin" },
+      { name: "Writing", also: "textarea editor title" },
+      { name: "FileButton", also: "upload file input" },
+      { name: "Dropzone", also: "upload drag drop" },
     ],
   },
   {
@@ -56,6 +59,7 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
       { name: "Rows", also: "posts releases list" },
       { name: "Figure", also: "image video caption" },
       { name: "Tiles", also: "cards gallery grid" },
+      { name: "FileGrid", also: "media library files folders" },
     ],
   },
   {

@@ -801,7 +801,8 @@
       "title": "Interspan breadcrumb",
       "dependencies": [],
       "registryDependencies": [
-        "https://design.respan.ai/r/base.json"
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/breadcrumb.css.",
       "files": [
@@ -1026,6 +1027,95 @@
           "path": "packages/pages/src/meter.tsx",
           "type": "registry:file",
           "target": "components/interspan/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-writing",
+      "type": "registry:component",
+      "title": "Interspan writing",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/writing.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/writing.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/writing.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/writing.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/writing.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-file-grid",
+      "type": "registry:component",
+      "title": "Interspan file-grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/file-grid.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/file-grid.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/file-grid.tsx"
+        },
+        {
+          "path": "packages/pages/src/image.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/image.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/file-grid.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/file-grid.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-dropzone",
+      "type": "registry:component",
+      "title": "Interspan dropzone",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/dropzone.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/dropzone.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/dropzone.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/dropzone.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/dropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-file-button",
+      "type": "registry:component",
+      "title": "Interspan file-button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.respan.ai/r/base.json",
+        "https://design.respan.ai/r/button.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/file-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/file-button.tsx"
         }
       ]
     }

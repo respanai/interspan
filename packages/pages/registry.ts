@@ -48,7 +48,7 @@ export const registry = {
   steps: { files: ["steps.tsx", "styles/steps.css"] },
   clauses: { files: ["clauses.tsx", "styles/clauses.css"] },
   pager: { files: ["pager.tsx", "styles/pager.css"] },
-  breadcrumb: { files: ["breadcrumb.tsx", "styles/breadcrumb.css"] },
+  breadcrumb: { files: ["breadcrumb.tsx", "styles/breadcrumb.css"], needs: ["link"] },
   "link-row": { files: ["link-row.tsx", "styles/link-row.css"], needs: ["link"] },
   "call-to-action": { files: ["call-to-action.tsx", "styles/call-to-action.css"], needs: ["button"] },
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"] },
@@ -59,6 +59,10 @@ export const registry = {
   sparkline: { files: ["sparkline.tsx"], needs: ["chart"] },
   stat: { files: ["stat.tsx"], needs: ["chart", "sparkline"] },
   meter: { files: ["meter.tsx"], needs: ["chart"] },
+  writing: { files: ["writing.tsx", "styles/writing.css"] },
+  "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
+  dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
+  "file-button": { files: ["file-button.tsx"], needs: ["button"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;
