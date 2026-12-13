@@ -18,7 +18,7 @@ export default function Page() {
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="0" copy>children</Code>, "The main action's words.", "Required"],
-            [<Code key="1" copy>onClick, href</Code>, "What the main action does, or where it goes.", "Required"],
+            [<Code key="1" copy>onClick, href, copy</Code>, "What the main action does, where it goes, or the text it copies. With copy it says Copied for a moment, in its own width.", "Required"],
             [<Code key="2" copy>label</Code>, "Names the opener for a screen reader: More ways to copy.", "Required"],
             [<Code key="3" copy>items</Code>, "As in Menu.", "Required"],
             [<Code key="4" copy>size</Code>, "small, large", "small"],

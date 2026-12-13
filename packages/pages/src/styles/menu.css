@@ -26,6 +26,10 @@
   gap: var(--interspan-size-line);
   vertical-align: middle;
 }
+/* Joined buttons: the focused one is drawn over its neighbour, so its whole ring shows. */
+.interspan-split > :focus-visible {
+  z-index: 1;
+}
 /* The opener is square and holds only the arrow, on its 16 grid, in the middle. */
 .interspan-split-opener[data-size="small"] {
   width: var(--interspan-control-small-height);

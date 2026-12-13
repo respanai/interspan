@@ -5,6 +5,7 @@ import { flag } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
+import { CopyLabel, useCopy } from "./copy-button";
 
 /** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
 export type MenuItem = { name: string; href: string; onSelect?: never } | { name: string; onSelect: () => void; href?: never };
@@ -141,7 +142,8 @@ export function Menu(props: { label: string; items: MenuItem[]; size?: ButtonSiz
   );
 }
 
-type SplitMain = { onClick: () => void; href?: never } | { href: string; onClick?: never };
+/** The main action: a press, a link, or `copy`, which copies the text and says "Copied" for a moment in its own width. */
+type SplitMain = { onClick: () => void; href?: never; copy?: never } | { href: string; onClick?: never; copy?: never } | { copy: string; onClick?: never; href?: never };
 
 /**
  * One action and its close relatives: the main action as a button, joined to a square button that opens the others
@@ -151,7 +153,8 @@ type SplitMain = { onClick: () => void; href?: never } | { href: string; onClick
 export function SplitButton(props: SplitMain & { children: ReactNode; label: string; items: MenuItem[]; size?: ButtonSize }) {
   const menu = useMenuState(props.items);
   const size = props.size ?? "small";
-  const main = <span className="interspan-button-label">{props.children}</span>;
+  const [copied, copy] = useCopy(props.copy ?? "");
+  const main = props.copy !== undefined ? <CopyLabel isCopied={copied}>{props.children}</CopyLabel> : <span className="interspan-button-label">{props.children}</span>;
   return (
     <span ref={(el) => menu.setAnchor(el)} className="interspan-split" data-size={size}>
       {props.href !== undefined ? (
@@ -159,7 +162,7 @@ export function SplitButton(props: SplitMain & { children: ReactNode; label: str
           {main}
         </Anchor>
       ) : (
-        <button type="button" className="interspan-button" data-size={size} data-variant="secondary" onClick={props.onClick}>
+        <button type="button" className="interspan-button" data-size={size} data-variant="secondary" onClick={props.copy !== undefined ? copy : props.onClick}>
           {main}
         </button>
       )}

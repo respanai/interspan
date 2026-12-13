@@ -50,6 +50,12 @@ export default function Page() {
         <Example name="button/states" />
         <Example name="button/full-width" />
       </Section>
+      <Section name="Copy">
+        <Example name="button/copy" />
+        <Text size="body">
+          <Code copy>copy</Code> takes the text. The button says Copied for a moment in its own width, so nothing beside it moves; a second press only restarts the moment. SplitButton takes it too.
+        </Text>
+      </Section>
       <Section name="Key hints">
         <Example name="button/keys" />
       </Section>

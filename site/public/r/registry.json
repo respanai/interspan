@@ -151,7 +151,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/link.json"
+        "https://design.respan.ai/r/link.json",
+        "https://design.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/button.css.",
       "files": [
@@ -159,6 +160,11 @@
           "path": "packages/pages/src/button.tsx",
           "type": "registry:file",
           "target": "components/interspan/button.tsx"
+        },
+        {
+          "path": "packages/pages/src/copy-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/copy-button.tsx"
         },
         {
           "path": "packages/pages/src/styles/button.css",
@@ -245,7 +251,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://design.respan.ai/r/base.json",
-        "https://design.respan.ai/r/tooltip.json"
+        "https://design.respan.ai/r/button.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/code.css.",
       "files": [
@@ -253,11 +259,6 @@
           "path": "packages/pages/src/code.tsx",
           "type": "registry:file",
           "target": "components/interspan/code.tsx"
-        },
-        {
-          "path": "packages/pages/src/copy-button.tsx",
-          "type": "registry:file",
-          "target": "components/interspan/copy-button.tsx"
         },
         {
           "path": "packages/pages/src/styles/code.css",
