@@ -79,8 +79,10 @@
   }
 }
 /* Under the desktop width the text takes the whole width and the rail steps out. */
+/* Under the desktop width the rail leaves, and so does a cell that held only the rail, so it opens no gap in the grid. */
 @media (max-width: 1099px) {
-  .interspan-contents[data-rail] {
+  .interspan-contents[data-rail],
+  .interspan-cell:has(> .interspan-contents[data-rail]:only-child) {
     display: none;
   }
 }

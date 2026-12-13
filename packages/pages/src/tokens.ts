@@ -163,11 +163,16 @@ export const size = {
   measure: { value: 440, fluid: true, use: "Longest line of text" },
   "measure-reading": { value: 600, css: "68ch", use: "Longest line of a post or document: 68 characters" },
   logo: { value: 15, use: "Height of the logo in the header" },
-  "logo-large": { value: 20, use: "Height of a wordmark logo in the header, with logoSize large" },
+  "logo-large": { value: 24, fluid: true, use: "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab" },
   mark: { value: 12, use: "A drawn mark: the close cross" },
   icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
   "icon-large": { value: 20, use: "A mark in a large button" },
   "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
+  "chart-small": { value: 160, use: "Height of a small chart, axes included" },
+  "chart-large": { value: 280, use: "Height of a large chart, axes included" },
+  spark: { value: 24, use: "Height of a sparkline" },
+  stroke: { value: 1.5, use: "A chart's data line" },
+  meter: { value: 4, use: "Thickness of a meter's bar" },
 } as const;
 
 export const radius = { value: 0, use: "Every corner" } as const;

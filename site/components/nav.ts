@@ -37,6 +37,9 @@ export const COMPONENTS = [
   "Tooltip",
 ];
 
+/** Charts, from interspan/charts. */
+export const CHARTS = ["LineChart", "AreaChart", "BarChart", "Sparkline", "Stat", "Meter"];
+
 /** A component's or foundation's page address: its name in kebab case. */
 export const hrefOf = (name: string) => `/pages/${name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}/`;
 
@@ -68,5 +71,6 @@ export const GROUPS: NavGroup[] = [
     name: "Components",
     items: COMPONENTS.map(page),
   },
+  { name: "Charts", items: CHARTS.map(page) },
 ];
 

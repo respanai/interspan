@@ -197,22 +197,33 @@
     display: block;
   }
 }
-/* On a phone the header keeps the name, one filled action and the menu. The rest is in the menu. */
+/* On a phone the header is the logo, the main action and the menu, on one center line. Everything else is in the menu.
+   The main action is the primary, or the first secondary when there is no primary. A bracket action is for a desk: it is left out. */
 @media (max-width: 639px) {
   .interspan-header[data-menu] .interspan-header-menu {
     display: block;
   }
-  /* With nothing to move, a phone header has no menu: one primary action stands alone. */
-  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"]))) .interspan-header-menu {
-    display: none;
-  }
   .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-mode, .interspan-command-trigger) {
     display: none;
   }
-  .interspan-header[data-menu] .interspan-header-actions > :not(:is([data-variant="primary"], [data-variant="bracket"])),
-  .interspan-header[data-menu] .interspan-header-actions:not(:has(> :is([data-variant="primary"], [data-variant="bracket"]))) {
+  .interspan-header[data-menu] .interspan-header-end {
+    align-items: center;
+    gap: var(--interspan-space-8);
+  }
+  .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]),
+  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="primary"]) > [data-variant="secondary"],
+  .interspan-header[data-menu] .interspan-header-actions > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
+  .interspan-header[data-menu] .interspan-header-actions > [data-variant="primary"] ~ [data-variant="primary"] {
     display: none;
   }
+  /* With nothing else to hold, there is no menu. */
+  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode)):has(.interspan-header-actions > :only-child:is([data-variant="primary"], [data-variant="secondary"])) .interspan-header-menu {
+    display: none;
+  }
+}
+/* The menu button has no words, so it centers on the header instead of standing on the words' baseline. */
+.interspan-header-menu {
+  align-self: center;
 }
 
 /* The menu: paper from under the header to the bottom of the window, scrolling on its own. The page behind holds still. */
@@ -278,16 +289,16 @@
   .interspan-menu-actions > .interspan-button[data-variant="plain"] {
     padding-inline: 0;
   }
-  .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]) {
+  /* The main action stays in the header, so the menu leaves it out, with the bracket one. */
+  .interspan-menu-actions > [data-variant="primary"],
+  .interspan-menu-actions:not(:has(> [data-variant="primary"])) > :nth-child(1 of [data-variant="secondary"]),
+  .interspan-menu-actions > [data-variant="bracket"] {
     display: none;
   }
 }
 /* In the menu every line is a full touch target, as wide as the menu. */
-.interspan-menu .interspan-nav ul {
-  gap: calc(var(--interspan-size-target) - 1cap);
-}
-.interspan-menu .interspan-nav-name {
-  margin-bottom: calc(var(--interspan-size-target) - 1cap);
+.interspan-menu .interspan-nav {
+  --interspan-nav-step: calc(var(--interspan-size-target) - 1cap);
 }
 .interspan-menu .interspan-nav a {
   width: auto;
@@ -300,8 +311,10 @@
   margin-block: calc((1lh - var(--interspan-size-target)) / 2);
 }
 
-/* Nav: contents in groups. The page you are on is in ink. */
+/* Nav: contents in groups. The page you are on is in ink. A group's name stands one step above its first link,
+   the same step as between links: one value, so the name can never sit closer to its links than they sit to each other. */
 .interspan-nav {
+  --interspan-nav-step: var(--interspan-space-24);
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-64);
@@ -309,11 +322,11 @@
 .interspan-nav ul {
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-24);
+  gap: var(--interspan-nav-step);
   list-style: none;
 }
 .interspan-nav-name {
-  margin-bottom: var(--interspan-space-16);
+  margin-bottom: var(--interspan-nav-step);
 }
 .interspan-nav a {
   position: relative;
@@ -451,6 +464,14 @@
 .interspan-footer .interspan-footer-logo svg {
   height: var(--interspan-space-24);
 }
+/* Beside the logo, the group names stand on the foot of the logo's letters (4 above the logo box's foot), as the lab
+   sets them; the first links then share the note's first line. */
+@media (min-width: 640px) {
+  .interspan-footer-groups {
+    padding-block-start: calc(var(--interspan-space-24) - 1cap - var(--interspan-space-4));
+    font: var(--interspan-font-label);
+  }
+}
 .interspan-footer-group {
   display: flex;
   flex-direction: column;
@@ -473,14 +494,16 @@
   color: var(--interspan-color-ink);
   text-decoration: underline transparent var(--interspan-size-line);
   text-underline-offset: 0.3em;
+  text-box: trim-both cap alphabetic;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
+/* Trimmed to its capitals, a link's rows are measured from ink: 16 apart, 24 on a phone, as the lab. The press area is a full target. */
 .interspan-footer-group a::after,
 .interspan-footer-social a::after {
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1lh - var(--interspan-size-target)) / 2);
+  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
 }
 /* Social marks are soft, as the line they stand on. */
 .interspan-footer-social a {
@@ -534,6 +557,18 @@
   .interspan-footer-legal {
     grid-column: 1;
   }
+  /* A phone: the legal line on the left margin, the marks on the right one. */
+  .interspan-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+  }
+  /* Rows a finger apart: 24 between links, 28 under a group's name. */
+  .interspan-footer-group {
+    gap: calc(var(--interspan-space-24) + var(--interspan-space-4));
+  }
+  .interspan-footer-group ul {
+    gap: var(--interspan-space-24);
+  }
 }
 .interspan-footer-social {
   display: flex;
@@ -552,10 +587,6 @@
   .interspan-footer-groups,
   .interspan-footer-groups[data-groups="4"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .interspan-footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 }

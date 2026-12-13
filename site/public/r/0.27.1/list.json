@@ -1,0 +1,24 @@
+{
+  "name": "interspan-list",
+  "type": "registry:component",
+  "title": "Interspan list",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.27.1/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/list.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/list.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/list.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** bullet for things in no order, number for steps, ruled for things set apart by a hairline and no mark. */\nexport type ListVariant = \"bullet\" | \"number\" | \"ruled\";\n\n/** A list. With two columns it reads across, row by row, and is one column on a phone. */\nexport function List(props: { variant: ListVariant; items: ReactNode[]; columns?: 1 | 2 }) {\n  const Tag = props.variant === \"number\" ? \"ol\" : \"ul\";\n  return (\n    <Tag className=\"interspan-list\" data-variant={props.variant} data-columns={props.columns ?? 1}>\n      {props.items.map((item, i) => (\n        <li key={i}>{item}</li>\n      ))}\n    </Tag>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/list.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/list.css",
+      "content": "/* List: a marker in the gutter, filling its container. Ruled: a hairline between items, no marker. */\n@layer interspan.components {\n.interspan-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  list-style: none;\n  counter-reset: interspan-list;\n}\n.interspan-list li {\n  position: relative;\n  padding-inline-start: var(--interspan-space-24);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n/* A bullet is a small mark, so it sits closer than a number. */\n.interspan-list[data-variant=\"bullet\"] li {\n  padding-inline-start: var(--interspan-space-16);\n}\n.interspan-list[data-variant=\"bullet\"] li::before {\n  content: \"\";\n  position: absolute;\n  inset-inline-start: 0;\n  top: calc(0.5cap - var(--interspan-space-4) / 2);\n  width: var(--interspan-space-4);\n  height: var(--interspan-space-4);\n  background: var(--interspan-color-ink-faint);\n}\n.interspan-list[data-variant=\"number\"] li {\n  counter-increment: interspan-list;\n}\n/* The number is trimmed to its capitals like the line beside it, so both stand on one baseline. */\n.interspan-list[data-variant=\"number\"] li::before {\n  content: counter(interspan-list);\n  position: absolute;\n  top: 0;\n  inset-inline-start: 0;\n  text-box: trim-both cap alphabetic;\n  color: var(--interspan-color-ink-soft);\n  font-variant-numeric: tabular-nums;\n}\n/* Ruled: a hairline between items, one step from the words on each side. */\n.interspan-list[data-variant=\"ruled\"] {\n  gap: 0;\n}\n.interspan-list[data-variant=\"ruled\"] li {\n  padding-block: var(--interspan-space-16);\n  padding-inline-start: 0;\n}\n.interspan-list[data-variant=\"ruled\"] li {\n  border-top: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-list[data-variant=\"ruled\"] li:last-child {\n  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n/* Two columns read across, row by row, on the full width: each column keeps a line under the measure. */\n.interspan-list[data-columns=\"2\"] {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  column-gap: var(--interspan-layout-gutter);\n}\n/* Ruled in two columns: the same rules as one column, row by row. Both items of the last row close with a rule. */\n.interspan-list[data-variant=\"ruled\"][data-columns=\"2\"] li {\n  max-inline-size: none;\n}\n@media (min-width: 640px) {\n  .interspan-list[data-variant=\"ruled\"][data-columns=\"2\"] li:nth-last-child(2):nth-child(odd) {\n    border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);\n  }\n}\n@media (max-width: 639px) {\n  .interspan-list[data-columns=\"2\"] {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n/* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */\n@supports not (text-box: trim-both cap alphabetic) {\n  .interspan-list[data-variant=\"bullet\"] li::before {\n    top: calc(0.5lh - var(--interspan-space-4) / 2);\n  }\n}\n}\n"
+    }
+  ]
+}

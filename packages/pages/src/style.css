@@ -1,0 +1,6 @@
+/* Interspan in one file: fonts, tokens and every component. Import it once, at the root of the app. */
+/* Layer order. Yours in theme and base sit under Interspan; yours in components and utilities sit over it. Tailwind fits as is. */
+@layer theme, base, interspan, components, utilities;
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./interspan.css";

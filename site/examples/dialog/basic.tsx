@@ -11,7 +11,7 @@ export default function DialogBasic() {
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Dialog title">
         <Stack gap={24}>
-          <Field label="Email" name="email" type="email" placeholder="name@example.com" />
+          <Field size="large" label="Email" name="email" type="email" placeholder="name@example.com" />
           <Button size="large" variant="primary" fullWidth onClick={() => setOpen(false)}>
             Confirm
           </Button>

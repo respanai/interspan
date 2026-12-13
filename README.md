@@ -6,15 +6,19 @@ A design system for pages that last. React components, tokens and an agent skill
 
 ## Install
 
-Add a component. It brings the base (tokens, fonts and reset) with it.
-
 ```
-npx interspan add button
+npm i interspan
 ```
 
-One file and one stylesheet per component, copied into `components/interspan` from the package. No other library, no network. Plain CSS on tokens, light and dark. React 19 or newer.
+```tsx
+import "interspan/pages/style.css"; // once, in the root layout: tokens, fonts and every component
 
-`npx interspan list` shows every item. Pin a version: `npx interspan@0.27.0 add button`.
+import { Page, Section, Text, Button } from "interspan/pages";
+```
+
+Next.js and Vite need no config. The defaults are the opinions: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else. React 19 or newer.
+
+To change a component itself, copy its source into your project with `npx interspan add button`. `npx interspan list` shows every item.
 
 ## Components
 
@@ -50,6 +54,7 @@ npm run check     build, lint, typecheck and measure
 
 ```
 packages/pages
+  dist/            what npm installs, built by scripts/build-package.ts
   registry.ts      what each component is made of
   registry.json    the same, generated, read by the CLI
   bin/interspan.mjs  npx interspan add

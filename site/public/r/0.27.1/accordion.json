@@ -1,0 +1,24 @@
+{
+  "name": "interspan-accordion",
+  "type": "registry:component",
+  "title": "Interspan accordion",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.27.1/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/accordion.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/accordion.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/accordion.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type AccordionItem = { name: string; content: ReactNode };\n\n/** Questions on hairlines; each opens on its own. Built on details, so it works without scripts and find-in-page opens it. */\nexport function Accordion(props: { items: AccordionItem[] }) {\n  return (\n    <div className=\"interspan-accordion\">\n      {props.items.map((item) => (\n        <details key={item.name}>\n          <summary>{item.name}</summary>\n          <div className=\"interspan-accordion-body\">{item.content}</div>\n        </details>\n      ))}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/accordion.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/accordion.css",
+      "content": "/* Accordion: questions on hairlines. A plus turns to a minus when one is open. */\n@layer interspan.components {\n.interspan-accordion {\n  border-top: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-accordion details {\n  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);\n}\n.interspan-accordion summary {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--interspan-space-24);\n  min-height: var(--interspan-size-target);\n  padding-block: var(--interspan-space-16);\n  font-weight: var(--interspan-font-weight-strong);\n  cursor: pointer;\n  list-style: none;\n}\n.interspan-accordion summary::-webkit-details-marker {\n  display: none;\n}\n.interspan-accordion summary::after {\n  content: \"+\";\n  flex: none;\n  color: var(--interspan-color-ink-soft);\n  font-weight: var(--interspan-font-weight-regular);\n}\n.interspan-accordion details[open] summary::after {\n  content: \"\\2212\";\n}\n/* An answer opens at its full height at once and its words arrive; nothing on the page slides. */\n.interspan-accordion-body {\n  padding-bottom: var(--interspan-space-24);\n}\n.interspan-accordion details[open] .interspan-accordion-body {\n  animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;\n  --interspan-from: 0 calc(var(--interspan-travel) * -1);\n}\n}\n/* The one way things arrive (also in base.css): from --interspan-from to their place, fading in. */\n@keyframes interspan-arrive {\n  from {\n    opacity: 0;\n    translate: var(--interspan-from);\n  }\n}\n"
+    }
+  ]
+}

@@ -25,6 +25,24 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "interspan/pages": [
+        "../packages/pages/src/index.ts"
+      ],
+      "interspan/pages/tokens": [
+        "../packages/pages/src/tokens.ts"
+      ],
+      "interspan/pages/registry": [
+        "../packages/pages/registry.ts"
+      ],
+      "interspan/pages/style.css": [
+        "../packages/pages/src/style.css"
+      ],
+      "interspan/pages/roboto-mono.css": [
+        "../packages/pages/src/fonts-roboto-mono.css"
+      ],
+      "interspan/charts": [
+        "../packages/pages/src/charts.ts"
       ]
     }
   },

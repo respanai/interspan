@@ -240,8 +240,8 @@ function SignIn() {
             </Text>
           </Stack>
           <Stack gap={24}>
-            <Field label="Email" name="email" type="email" placeholder="name@example.com" value={email} onChange={setEmail} />
-            <Field label="Password" name="password" type="password" defaultValue="correct horse" />
+            <Field size="large" label="Email" name="email" type="email" placeholder="name@example.com" value={email} onChange={setEmail} />
+            <Field size="large" label="Password" name="password" type="password" defaultValue="correct horse" />
             <Button size="large" variant="primary" fullWidth>
               Continue
             </Button>

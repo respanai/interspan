@@ -160,8 +160,8 @@ export default function Release() {
                 <Text size="body" tone="soft">
                   Free for one person. No card needed.
                 </Text>
-                <Field label="Name" name="name" autoComplete="name" />
-                <Field label="Email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required />
+                <Field size="large" label="Name" name="name" autoComplete="name" />
+                <Field size="large" label="Email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required />
                 <Button size="large" variant="primary" type="submit" fullWidth>
                   Create account
                 </Button>

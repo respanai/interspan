@@ -3,10 +3,10 @@ import type { Space } from "./tokens";
 import { flag } from "./flag";
 
 /** Things one under another, a step of the scale apart. */
-export function Stack(props: { gap: Space; as?: "div" | "section" | "header"; children: ReactNode }) {
+export function Stack(props: { /** 24 when left out. */ gap?: Space; as?: "div" | "section" | "header"; children: ReactNode }) {
   const Tag = props.as ?? "div";
   return (
-    <Tag className="interspan-stack" data-gap={props.gap}>
+    <Tag className="interspan-stack" data-gap={props.gap ?? 24}>
       {props.children}
     </Tag>
   );
@@ -14,14 +14,16 @@ export function Stack(props: { gap: Space; as?: "div" | "section" | "header"; ch
 
 /** Things side by side, a step of the scale apart. They wrap when the line is full. */
 export function Row(props: {
-  gap: Space;
-  align: "center" | "baseline" | "start";
+  /** 8 when left out. */
+  gap?: Space;
+  /** center when left out. baseline for words of any size; end for controls under labels, so their boxes end on one line. */
+  align?: "center" | "baseline" | "start" | "end";
   /** First thing at the start of the line, last at the end. */
   spread?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className="interspan-row" data-gap={props.gap} data-align={props.align} data-spread={flag(props.spread)}>
+    <div className="interspan-row" data-gap={props.gap ?? 8} data-align={props.align ?? "center"} data-spread={flag(props.spread)}>
       {props.children}
     </div>
   );

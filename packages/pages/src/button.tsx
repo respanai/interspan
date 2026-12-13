@@ -8,10 +8,10 @@ export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
 
 type Common = {
-  /** small is 32px high, large is 44px. There is no third size. */
-  size: ButtonSize;
-  /** primary: the one filled action in view. secondary: the quiet one beside it. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. bracket: the one action a page is built around, its brackets open under a pointer. */
-  variant: ButtonVariant;
+  /** small (the default) for actions in a row, large for the one a section is built around. There is no third size. */
+  size?: ButtonSize;
+  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. bracket: the one action a page is built around, its brackets open under a pointer. */
+  variant?: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;
   disabled?: boolean;
@@ -65,8 +65,8 @@ export function Button({ ref, ...props }: ButtonProps) {
     ...passThrough(props),
     "aria-label": isIconOnly ? props.label : passThrough(props)["aria-label"],
     className: "interspan-button",
-    "data-size": props.size,
-    "data-variant": props.variant,
+    "data-size": props.size ?? "small",
+    "data-variant": props.variant ?? "secondary",
     "data-full-width": flag(props.fullWidth),
     "data-icon-only": flag(isIconOnly),
   };
