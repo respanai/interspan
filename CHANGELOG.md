@@ -2,18 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## Unreleased
+## 0.45.0 (2026-12-13)
 
-For dense tools such as the internal dashboard, which has 590 buttons and most of them carry a mark.
+Video
 
-- Button takes `icon`: a mark before the words, 16 in a small button and 20 in a large one, in the label's color.
-- Button takes `icon` with `label` and no words: a square button, its label read out and shown in a tooltip.
-- Button `danger` variant: an action that deletes or cannot be undone, filled in the error color. New color tokens `error-hover` and `error-press`.
-- Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
-- New size tokens `icon` (16) and `icon-large` (20).
-- Segmented takes `disabled`: every segment keeps its place and loses contrast.
-- An icon-only Button that opens a menu, popover or hover card (`aria-expanded` or `aria-haspopup` set) shows no tooltip, so the two never stack.
-- Field takes `type="number"` with `min`, `max` and `step`, `inputMode`, `unit` (a "$" before or "%" after the value, inside the box), `maxLength`, `autoFocus`, `onBlur` and `onKeyDown`. `time` joins the types.
+- VideoFrame: a black frame of a fixed shape, in both modes. The page's own video goes inside it, letterboxed, so nothing moves while it loads. `overlay` draws over the picture and turns with it; `chip` names the camera in the corner.
+- VideoBar along the frame's foot: a scrubber on the bottom edge, play with its Space key, the time in m:ss.s, speed, quarter turns and the page's actions. Shown while paused; while playing, only under a pointer or with focus inside. Every press keeps focus where it was, so the page's keys keep working. Kinds: `clip`, `tile` (scrubber and play) and `live` (no scrubber, time since it started).
+- VideoToolbar: tools under the frame, at either end.
+- Media color tokens (`media`, `on-media`, `on-media-soft`, `media-scrim`, `media-track`), the same in both modes. Play, pause and rotate glyphs.
 
 ## 0.44.0 (2026-12-13)
 
@@ -27,6 +23,14 @@ Heading, Controls, plain Compare, switch on request
 - Header maker: the logo is 0.6 of the site's logo, the hairline as tall as its brackets, 12 on each side, so the credit never rivals the name.
 - Header buttons center on the bar again, as the lab's do (0.43 set them 1 lower to share the links' baseline).
 - Breaking: Page no longer adds a light and dark switch by itself. A page follows the reader's setting; `modeSwitch` adds the sun or moon switch.
+- Button takes `icon`: a mark before the words, 16 in a small button and 20 in a large one, in the label's color.
+- Button takes `icon` with `label` and no words: a square button, its label read out and shown in a tooltip.
+- Button `danger` variant: an action that deletes or cannot be undone, filled in the error color. New color tokens `error-hover` and `error-press`.
+- Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
+- New size tokens `icon` (16) and `icon-large` (20).
+- Segmented takes `disabled`: every segment keeps its place and loses contrast.
+- An icon-only Button that opens a menu, popover or hover card (`aria-expanded` or `aria-haspopup` set) shows no tooltip, so the two never stack.
+- Field takes `type="number"` with `min`, `max` and `step`, `inputMode`, `unit` (a "$" before or "%" after the value, inside the box), `maxLength`, `autoFocus`, `onBlur` and `onKeyDown`. `time` joins the types.
 
 ## 0.43.1 (2026-12-13)
 

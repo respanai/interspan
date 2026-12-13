@@ -20,6 +20,11 @@
   --interspan-color-raised-hover: oklch(0.961 0.004 90);
   --interspan-color-raised-edge: oklch(0.87 0.004 90);
   --interspan-color-lift: oklch(0.2 0 90 / 0.08);
+  --interspan-color-media: oklch(0 0 90);
+  --interspan-color-on-media: oklch(1 0 90);
+  --interspan-color-on-media-soft: oklch(1 0 90 / 0.64);
+  --interspan-color-media-scrim: oklch(0 0 90 / 0.56);
+  --interspan-color-media-track: oklch(1 0 90 / 0.24);
   --interspan-color-error: oklch(0.53 0.17 28);
   --interspan-color-error-hover: oklch(0.57 0.17 28);
   --interspan-color-error-press: oklch(0.55 0.17 28);
@@ -165,6 +170,11 @@
   --interspan-color-raised-hover: oklch(0.25 0.004 90);
   --interspan-color-raised-edge: oklch(0.32 0.004 90);
   --interspan-color-lift: oklch(0 0 90 / 0.4);
+  --interspan-color-media: oklch(0 0 90);
+  --interspan-color-on-media: oklch(1 0 90);
+  --interspan-color-on-media-soft: oklch(1 0 90 / 0.64);
+  --interspan-color-media-scrim: oklch(0 0 90 / 0.56);
+  --interspan-color-media-track: oklch(1 0 90 / 0.24);
   --interspan-color-error: oklch(0.72 0.15 28);
   --interspan-color-error-hover: oklch(0.68 0.15 28);
   --interspan-color-error-press: oklch(0.7 0.15 28);
@@ -211,6 +221,11 @@
   --interspan-color-raised-hover: oklch(0.961 0.004 90);
   --interspan-color-raised-edge: oklch(0.87 0.004 90);
   --interspan-color-lift: oklch(0.2 0 90 / 0.08);
+  --interspan-color-media: oklch(0 0 90);
+  --interspan-color-on-media: oklch(1 0 90);
+  --interspan-color-on-media-soft: oklch(1 0 90 / 0.64);
+  --interspan-color-media-scrim: oklch(0 0 90 / 0.56);
+  --interspan-color-media-track: oklch(1 0 90 / 0.24);
   --interspan-color-error: oklch(0.53 0.17 28);
   --interspan-color-error-hover: oklch(0.57 0.17 28);
   --interspan-color-error-press: oklch(0.55 0.17 28);
