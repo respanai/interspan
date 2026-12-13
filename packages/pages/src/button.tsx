@@ -109,5 +109,7 @@ export function Button({ ref, ...props }: ButtonProps) {
       </button>
     );
   }
-  return isIconOnly && props.label ? <Tooltip content={props.label}>{element}</Tooltip> : element;
+  // A button that opens a menu, popover or hover card shows that instead, so it never stacks a tooltip on it.
+  const opensSurface = props["aria-expanded"] !== undefined || props["aria-haspopup"] !== undefined;
+  return isIconOnly && props.label && !opensSurface ? <Tooltip content={props.label}>{element}</Tooltip> : element;
 }

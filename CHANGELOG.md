@@ -12,6 +12,7 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - Button takes `ref` (React 19), so a menu or popover can anchor to it, and `form`, `name` and `value` for a submit button outside its form. `onClick` receives the event.
 - New size tokens `icon` (16) and `icon-large` (20).
 - Segmented takes `disabled`: every segment keeps its place and loses contrast.
+- An icon-only Button that opens a menu, popover or hover card (`aria-expanded` or `aria-haspopup` set) shows no tooltip, so the two never stack.
 
 ## 0.40.0 (2026-12-13)
 
