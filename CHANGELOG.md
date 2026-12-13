@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.40.0 (2026-12-13)
+
+One menu surface, rows centered on drawings
+
+- Menus: Picker, the date panel, HoverCard and the chart tooltip open the same raised surface. One inset of 4 on every side, a real border no row can cover, a lighter fill over a dark page, a soft shadow over a light one. A picked row shows only its tick, so it never looks like the row under the pointer.
+- Colors: `raised`, `raised-hover`, `raised-edge` and `lift` for what opens over the page.
+- Table: a row holding a sparkline, meter or picture centers its cells on the row's middle. A sparkline in a cell keeps a sparkline's width. Only number columns use equal-width digits.
+- Kbd: the cap is trimmed to capitals and centered, and a drawn key (⌘ ⇧ ↵) is exactly a capital's height, so ⌘ and K match. The search trigger centers its caps.
+- Button `bracket`: the brackets clip sideways only, so they are never cut at the top or bottom.
+- Header `maker` is words: "Interspan by Respan" in one size and weight, the maker soft.
+- Segmented options take `keys`, a shortcut cap inside the segment. Progress takes `rest` (the name of what is left) and `note` (a muted line beside the total).
+- Slider sets the control font, so it is 32 tall beside small buttons.
+- A build check fails on any rule that trims its text and hides overflow up and down.
+
 ## 0.39.1 (2026-12-13)
 
 A changelog grouped by day

@@ -12,7 +12,9 @@
   color: var(--interspan-color-ink-soft);
   text-box: trim-both cap alphabetic;
 }
+/* The control's font first, so the small control height (in em) resolves as a button's does: one row, one height. */
 .interspan-slider input {
+  font: var(--interspan-font-label);
   appearance: none;
   width: 100%;
   height: var(--interspan-control-small-height);

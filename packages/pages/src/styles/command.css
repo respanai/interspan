@@ -19,6 +19,11 @@
     color: var(--interspan-color-ink);
   }
 }
+/* The caps are boxes, so they are centered on the trigger's middle, not hung from the words' line. */
+.interspan-command-trigger-keys {
+  display: inline-flex;
+  align-items: center;
+}
 /* The keys wait until the platform is known (⌘ or Ctrl), and are left out where there is no keyboard to press them. */
 .interspan-command-trigger-keys:not([data-ready]) {
   visibility: hidden;

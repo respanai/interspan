@@ -38,6 +38,16 @@ for (const file of css) {
     }
   });
 }
+// 6. a rule that trims its text box and also hides what spills up or down: trimmed letters (a bracket, a descender) always
+// spill, so the pair cuts them. Clip sideways only (overflow-x: clip) when something must open from no width.
+for (const file of css) {
+  const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector, body] of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const trims = /text-box(-trim)?\s*:\s*trim/.test(body);
+    const cuts = /(^|[;\s])overflow\s*:\s*(hidden|clip)/.test(body) || /overflow-y\s*:\s*(hidden|clip)/.test(body);
+    if (trims && cuts) problems.push(`${file.replace(root, "")} trims its text and hides overflow up and down, which cuts letters: ${selector.trim().slice(0, 80)}`);
+  }
+}
 const paper = styles.map((f) => readFileSync(f, "utf8")).join("\n");
 const needs = [
   ...t.space.map((n) => `[data-gap="${n}"]`),

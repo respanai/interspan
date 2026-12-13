@@ -82,9 +82,12 @@
 .interspan-button[data-variant="bracket"]:is(:disabled, [aria-disabled="true"]) {
   background-color: var(--interspan-color-ink-soft);
 }
+/* Clipped sideways only, so it can open from no width; a bracket reaches above the capitals and below the baseline,
+   and nothing may cut it there. */
 .interspan-button-mark {
   max-width: 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   text-box: trim-both cap alphabetic;
   translate: 0 -0.046em;
   transition: max-width var(--interspan-duration-arrive);

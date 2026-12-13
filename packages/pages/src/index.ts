@@ -26,7 +26,7 @@ export { OneTimeCode } from "./one-time-code";
 export { Tabs, type TabItem } from "./tabs";
 export { Accordion, type AccordionItem } from "./accordion";
 export { Dialog } from "./dialog";
-export { Page, Header, Nav, Footer, type Brand, type LogoSize, type NavGroup, type HeaderLink, type SocialLink, type FooterSocial } from "./page";
+export { Page, Header, Nav, Footer, type Brand, type Maker, type LogoSize, type NavGroup, type HeaderLink, type SocialLink, type FooterSocial } from "./page";
 export { Tooltip, HoverCard } from "./tooltip";
 export { Mode } from "./mode";
 export { Prose } from "./prose";
