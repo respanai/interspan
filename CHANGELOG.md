@@ -4,6 +4,7 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## 0.34.0 (2026-12-13)
 
+- Breaking: sizes are fixed. The unit is 8 on every screen, so text, controls and spacing are the same on a 1440 laptop and a 2560 monitor, and a wider window shows more instead of the same thing bigger. A marketing page opts into growing with the window, as the lab does, with `Page fluid`: there every size follows the window on a desktop, from 0.8 to 1.25 of its 1440 size. Apps and docs leave it out.
 - A Page with a side menu is a fixed frame on a desktop: the header holds the top, the footer is always in view at the bottom, and only the menu and the content scroll between them. Content passing under either fades into the paper. The side menu never moves, from the top of a page to its very end. Phones keep plain page scrolling.
 - ScrollArea: anything that scrolls fades at an edge with more past it, and only there, as deep as what is left up to 24, so a hair of overflow loses a hair and not its last letters. Thin scrollbar under a pointer; reaching the end never scrolls the page behind. Code, CodeGroup, Table, the Picker's list and the side menu all use it.
 - Compare: Do beside Don't, each live in a frame of equal height. The verdict reads three ways: the word, a tick or a cross, and the frame's top edge in green or red.

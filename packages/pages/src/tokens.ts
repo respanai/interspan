@@ -104,8 +104,9 @@ export const toHex = (color: { l: number; c: number; h: number }) =>
     .map((x) => Math.round(Math.min(1, Math.max(0, x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)) * 255).toString(16).padStart(2, "0"))
     .join("");
 
-// One unit sets every space, size and type step. It grows with the window on a desktop, so a wide screen reads at the
-// same proportion as a laptop, and stays 8 on touch screens and tablets. Values in this file are written at 8, a 1440 window.
+// One unit sets every space, size and type step. It is 8 on every screen, so a part is the same size everywhere and a
+// wider window shows more. A marketing page can choose to grow with the window instead (Page fluid): there the unit runs
+// from min to max with the window on a desktop, as the lab does. Values in this file are written at 8.
 export const unit = { value: 8, min: 6.4, max: 10, vw: 0.5556, touch: 8 } as const;
 
 // Steps 0.5 1 1.5 2 3 5 8 13 21 of the unit. A token is named by its size at 1440.

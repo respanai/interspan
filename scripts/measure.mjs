@@ -42,7 +42,9 @@ const eq = (what, got, want, tol = 0.51) => {
 };
 
 // What a token is at a window width: the unit follows the window on a desktop and is fixed under it.
-const unitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Math.max(t.unit.min, (w * t.unit.vw) / 100)) : t.unit.touch);
+// The docs pages are fixed: the unit is 8 on every screen. Only a fluid Page (the lab demo) grows with the window.
+const fluidUnitAt = (w) => (w >= t.breakpoint.desktop ? Math.min(t.unit.max, Math.max(t.unit.min, (w * t.unit.vw) / 100)) : t.unit.touch);
+const unitAt = (w) => (w >= t.breakpoint.desktop ? t.unit.value : t.unit.touch);
 const fontAt = (name, w) => {
   const f = t.font[name];
   return w >= t.breakpoint.desktop ? Math.min(f.cap ?? Infinity, Math.max(f.floor, (f.desktop[0] / t.unit.value) * unitAt(w))) : f.touch;
@@ -236,6 +238,23 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (opened.options !== 3) fails.push(`picker list shows ${opened.options} options, not 3`);
   }
   await p.keyboard.press("Escape");
+  await ctx.close();
+}
+// A fluid Page grows with the window on a desktop, as the lab does; a docs page keeps every size at every width.
+{
+  const ctx = await b.newContext();
+  const p = await ctx.newPage();
+  for (const width of [1100, 1440, 1920, 2560]) {
+    await p.setViewportSize({ width, height: 900 });
+    await p.goto(base + "/demos/lab/");
+    const lab = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".interspan-page .interspan-text[data-size=\"body\"]")).fontSize));
+    await p.goto(base + "/pages/button/");
+    const docs = await p.evaluate(() => ({ body: parseFloat(getComputedStyle(document.querySelector(".interspan-page-main .interspan-text[data-size=\"body\"]")).fontSize), header: document.querySelector(".interspan-header").getBoundingClientRect().height }));
+    const u = fluidUnitAt(width);
+    eq(`lab ${width} body grows with the window`, lab, Math.max(t.font.body.floor, (t.font.body.desktop[0] / t.unit.value) * u), 0.05);
+    eq(`docs ${width} body stays`, docs.body, t.font.body.desktop[0], 0.05);
+    eq(`docs ${width} header stays`, docs.header, t.size.header.value, 0.05);
+  }
   await ctx.close();
 }
 // Detection: on every docs page, at a desktop and a phone width, nothing a person would call sloppy.
