@@ -16,6 +16,8 @@ export function Checkbox(
     disabled?: boolean;
     /** What is wrong, in a few words. It turns the box red and is read out. */
     error?: string;
+    /** The label is read out but not shown, where a column name or the row already says what the box turns on: a cell of a table, a row of keys. */
+    hideLabel?: boolean;
   } & (
     | { checked: boolean; onChange: (checked: boolean) => void; defaultChecked?: never }
     | { checked?: never; onChange?: never; defaultChecked?: boolean }
@@ -37,7 +39,7 @@ export function Checkbox(
           aria-invalid={props.error ? true : undefined}
           aria-describedby={props.error ? errorId : undefined}
         />
-        <span>{props.label}</span>
+        <span className={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
       </label>
       {props.error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
