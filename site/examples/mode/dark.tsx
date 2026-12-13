@@ -6,7 +6,7 @@ export default function ModeDark() {
       <Stack gap={24}>
         <Stack gap={16}>
           <Text size="heading">Heading</Text>
-          <Text size="body" tone="soft">
+          <Text size="body" tone="secondary">
             Soft text under it.
           </Text>
         </Stack>

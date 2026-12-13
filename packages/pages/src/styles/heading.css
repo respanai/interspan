@@ -12,7 +12,7 @@
 .interspan-heading-title {
   grid-column: 1;
   margin: 0;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
   text-wrap: balance;
 }
@@ -46,7 +46,7 @@
   max-inline-size: var(--interspan-size-measure);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }

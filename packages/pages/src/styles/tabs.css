@@ -10,7 +10,7 @@
   margin-inline: calc(var(--interspan-tabs-reach) * -1);
   padding-inline: var(--interspan-tabs-reach);
   padding-bottom: var(--interspan-size-line);
-  background: linear-gradient(var(--interspan-color-line), var(--interspan-color-line)) no-repeat
+  background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat
     var(--interspan-tabs-reach) 100% / calc(100% - var(--interspan-tabs-reach) * 2) var(--interspan-size-line);
   overflow-x: auto;
 }
@@ -22,7 +22,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   cursor: pointer;
@@ -30,11 +30,11 @@
 }
 .interspan-tab-count {
   margin-inline-start: var(--interspan-space-8);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   font-variant-numeric: tabular-nums;
 }
 .interspan-tab[aria-selected="true"] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-tab[aria-selected="true"]::after {
   content: "";
@@ -42,7 +42,7 @@
   inset-inline: 0;
   bottom: 0;
   height: var(--interspan-size-line);
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
 }
 /* Focus: the system's ring, around the name. */
 .interspan-tab:focus-visible {
@@ -58,7 +58,7 @@
 }
 @media (hover: hover) {
   .interspan-tab:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 .interspan-tab-panel {
@@ -76,7 +76,7 @@
   width: var(--interspan-tabs-width);
   height: var(--interspan-size-line);
   translate: var(--interspan-tabs-x) 0;
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
   visibility: hidden;
   pointer-events: none;
 }
@@ -102,17 +102,17 @@
 .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-selected="true"] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-selected="true"]::after {
   content: none;
 }
 @media (hover: hover) {
   .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 .interspan-tabs[data-variant="switch"] > .interspan-tab-panel {

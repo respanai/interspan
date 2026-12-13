@@ -12,7 +12,7 @@ export default function NotFound() {
           <Text as="h1" size="display">
             Not found
           </Text>
-          <Text size="lead" tone="soft">
+          <Text size="lead" tone="secondary">
             No page at this address.
           </Text>
         </Stack>

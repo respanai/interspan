@@ -4,27 +4,20 @@ import { Doc, Section, Swatch } from "@/components/doc";
 import { ByMode } from "@/components/by-mode";
 import { docMetadata } from "@/components/meta";
 
-const LEAD = "Paper and ink, written in OKLCH. A color appears only where it means something.";
+const LEAD = "Named by role: background, text, border. Written in OKLCH. A color appears only where it means something.";
 
 export const metadata = docMetadata("Color", LEAD, "/pages/color/");
 
-const SURFACE: ColorName[] = [
-  "paper",
-  "wash",
-  "line",
-  "ink",
-  "ink-soft",
-  "ink-muted",
-  "ink-faint",
-  "on-ink",
-  "ink-hover",
-  "wash-hover",
-  "ink-press",
-  "wash-press",
-  "focus",
-  "select",
+const GROUPS: { name: string; names: ColorName[] }[] = [
+  {
+    name: "Backgrounds",
+    names: ["bg", "bg-subtle", "bg-subtle-hover", "bg-subtle-pressed", "bg-raised", "bg-raised-hover", "bg-inverse", "bg-inverse-hover", "bg-inverse-pressed", "bg-selected", "bg-overlay"],
+  },
+  { name: "Text", names: ["text", "text-secondary", "text-tertiary", "text-quaternary", "text-inverse"] },
+  { name: "Borders and focus", names: ["border", "border-strong", "border-raised", "focus", "shadow"] },
+  { name: "Video", names: ["bg-media", "bg-media-overlay", "bg-media-track", "text-on-media", "text-on-media-secondary"] },
+  { name: "Meaning", names: ["error", "error-hover", "error-pressed", "warning", "success"] },
 ];
-const MEANING: ColorName[] = ["error", "warning", "success"];
 const rows = (names: ColorName[]) =>
   names.map((n) => [
     <Swatch key={n} name={n} />,
@@ -54,12 +47,11 @@ const columns = [
 export default function Page() {
   return (
     <Doc path="/pages/color/" name="Color" lead={LEAD}>
-      <Section name="Paper and ink">
-        <Table columns={columns} rows={rows(SURFACE)} />
-      </Section>
-      <Section name="Meaning">
-        <Table columns={columns} rows={rows(MEANING)} />
-      </Section>
+      {GROUPS.map((g) => (
+        <Section key={g.name} name={g.name}>
+          <Table columns={columns} rows={rows(g.names)} />
+        </Section>
+      ))}
     </Doc>
   );
 }

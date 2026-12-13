@@ -24,8 +24,8 @@
 /* Tooltip: a label in ink. It never takes the pointer. */
 .interspan-tooltip {
   padding: var(--interspan-space-4) var(--interspan-space-8);
-  background: var(--interspan-color-ink);
-  color: var(--interspan-color-on-ink);
+  background: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   white-space: nowrap;
@@ -37,9 +37,9 @@
   max-width: calc(100vw - var(--interspan-layout-margin) * 2);
   padding: var(--interspan-space-16);
   box-sizing: border-box;
-  background: var(--interspan-color-raised);
-  border: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
-  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-lift);
+  background: var(--interspan-color-bg-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
 }
 .interspan-hover-card > * {
   max-inline-size: var(--interspan-size-measure);
@@ -56,13 +56,13 @@
 .interspan-hover-card-title {
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
 .interspan-hover-card-description {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
 /* Arrives from its anchor: a tip above comes down to its place, a card below comes up to its. */

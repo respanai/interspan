@@ -1,7 +1,7 @@
 /* Text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters. */
 @layer interspan.components {
 .interspan-text {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }
@@ -49,13 +49,13 @@
 .interspan-text:is([data-size="body"], [data-size="label"]) {
   max-inline-size: var(--interspan-size-measure);
 }
-.interspan-text[data-tone="soft"] {
-  color: var(--interspan-color-ink-soft);
+.interspan-text[data-tone="secondary"] {
+  color: var(--interspan-color-text-secondary);
 }
-.interspan-text[data-tone="muted"] {
-  color: var(--interspan-color-ink-muted);
+.interspan-text[data-tone="tertiary"] {
+  color: var(--interspan-color-text-tertiary);
 }
-.interspan-text[data-tone="faint"] {
-  color: var(--interspan-color-ink-faint);
+.interspan-text[data-tone="quaternary"] {
+  color: var(--interspan-color-text-quaternary);
 }
 }

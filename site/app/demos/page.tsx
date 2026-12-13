@@ -43,7 +43,7 @@ export default function Demos() {
           <Text as="h1" size="display">
             Demos
           </Text>
-          <Text size="lead" tone="soft">
+          <Text size="lead" tone="secondary">
             Three pages built from the system.
           </Text>
         </Stack>

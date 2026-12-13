@@ -94,7 +94,7 @@ export default function Docs() {
           <Text as="h1" size="display">
             Quickstart
           </Text>
-          <Text size="lead" tone="soft">
+          <Text size="lead" tone="secondary">
             Bind a key to a function in one line. Keyset handles focus, platforms and conflicts.
           </Text>
         </Stack>
@@ -116,7 +116,7 @@ export default function Docs() {
         <Stack gap={24} as="section">
           <Heading>Options</Heading>
           <Table
-            columns={[{ name: "Prop", nowrap: true }, { name: "Type", tone: "soft" }, { name: "Default", tone: "soft", nowrap: true }]}
+            columns={[{ name: "Prop", nowrap: true }, { name: "Type", tone: "secondary" }, { name: "Default", tone: "secondary", nowrap: true }]}
             rows={[
               [<Code key="scope">scope</Code>, "string", "global"],
               [<Code key="when">when</Code>, "() => boolean", "Always"],

@@ -101,7 +101,7 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
         {view === "code" ? <CodeBlock title={`${props.slug}.tsx`} code={props.source} /> : null}
       </div>
       <Row gap={16} align="center">
-        <Text size="label" tone="soft">
+        <Text size="label" tone="secondary">
           Made with
         </Text>
         {props.madeOf.map((c) => (

@@ -7,7 +7,7 @@
   max-inline-size: var(--interspan-size-measure-reading);
   font: var(--interspan-font-reading);
   letter-spacing: var(--interspan-tracking-reading);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-prose > * {
   margin-block: var(--interspan-space-24) 0;
@@ -34,7 +34,7 @@
   margin-top: var(--interspan-space-24);
   font: var(--interspan-font-reading);
   font-weight: var(--interspan-font-weight-strong);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
   break-after: avoid;
 }
@@ -48,7 +48,7 @@
 /* A link written in the text. A component placed in Prose (a Button, a LinkCard) keeps its own look. */
 .interspan-prose a:not([class]) {
   color: inherit;
-  text-decoration: underline var(--interspan-color-ink-faint) var(--interspan-size-line);
+  text-decoration: underline var(--interspan-color-text-quaternary) var(--interspan-size-line);
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
@@ -75,7 +75,7 @@
   top: calc(0.5cap - var(--interspan-space-4) / 2);
   width: var(--interspan-space-4);
   height: var(--interspan-space-4);
-  background: var(--interspan-color-ink-faint);
+  background: var(--interspan-color-text-quaternary);
 }
 .interspan-prose ol > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   counter-increment: interspan-prose;
@@ -86,7 +86,7 @@
   top: 0;
   text-box: inherit;
   inset-inline-start: 0;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 .interspan-prose blockquote:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
@@ -95,7 +95,7 @@
 }
 .interspan-prose :not(pre) > code:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding: 0 var(--interspan-space-4);
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
   font: var(--interspan-font-code);
   line-height: 1;
   letter-spacing: var(--interspan-tracking-code);
@@ -103,7 +103,7 @@
 .interspan-prose pre:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   overflow-x: auto;
   padding: var(--interspan-space-16);
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   tab-size: 2;
@@ -121,11 +121,11 @@
 .interspan-prose figcaption:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-prose hr:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   border: 0;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-prose table:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   width: 100%;
@@ -140,14 +140,14 @@
   text-align: start;
   vertical-align: baseline;
   font-weight: var(--interspan-font-weight-regular);
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-prose :is(th, td):first-child:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding-inline-start: 0;
 }
 .interspan-prose th:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
   padding-top: 0;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 /* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */
 @supports not (text-box: trim-both cap alphabetic) {

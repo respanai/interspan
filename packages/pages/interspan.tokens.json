@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "paper": {
+    "bg": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -11,9 +11,9 @@
         ],
         "hex": "#fdfcfb"
       },
-      "$description": "Page"
+      "$description": "The page"
     },
-    "wash": {
+    "bg-subtle": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -25,103 +25,7 @@
       },
       "$description": "Quiet fill: secondary button, code"
     },
-    "line": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.921,
-          0.001,
-          90
-        ],
-        "hex": "#e5e5e4"
-      },
-      "$description": "Rules and borders"
-    },
-    "edge": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.65,
-          0.004,
-          90
-        ],
-        "hex": "#908f8c"
-      },
-      "$description": "The line a field or select stands on"
-    },
-    "ink": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.226,
-          0.004,
-          90
-        ],
-        "hex": "#1d1c1a"
-      },
-      "$description": "Text, primary button"
-    },
-    "ink-soft": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.46,
-          0.004,
-          90
-        ],
-        "hex": "#595855"
-      },
-      "$description": "Secondary text"
-    },
-    "ink-muted": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.555,
-          0.004,
-          90
-        ],
-        "hex": "#747370"
-      },
-      "$description": "Counts, times and meta"
-    },
-    "ink-faint": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.767,
-          0.004,
-          90
-        ],
-        "hex": "#b4b3b0"
-      },
-      "$description": "Placeholders, markers, inline underlines"
-    },
-    "on-ink": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          1,
-          0,
-          90
-        ],
-        "hex": "#ffffff"
-      },
-      "$description": "Text on ink"
-    },
-    "ink-hover": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.346,
-          0.004,
-          90
-        ],
-        "hex": "#3a3937"
-      },
-      "$description": "Primary button under a pointer"
-    },
-    "wash-hover": {
+    "bg-subtle-hover": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -133,7 +37,67 @@
       },
       "$description": "Secondary button under a pointer"
     },
-    "ink-press": {
+    "bg-subtle-pressed": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.881,
+          0.004,
+          90
+        ],
+        "hex": "#d9d8d5"
+      },
+      "$description": "Secondary button held down"
+    },
+    "bg-raised": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Menus, lists and cards that open over the page"
+    },
+    "bg-raised-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.961,
+          0.004,
+          90
+        ],
+        "hex": "#f3f2ef"
+      },
+      "$description": "The row under a pointer or the keys, in a menu"
+    },
+    "bg-inverse": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.226,
+          0.004,
+          90
+        ],
+        "hex": "#1d1c1a"
+      },
+      "$description": "The dark fill: primary button, tooltip, checked box, selected tab"
+    },
+    "bg-inverse-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.346,
+          0.004,
+          90
+        ],
+        "hex": "#3a3937"
+      },
+      "$description": "Primary button under a pointer"
+    },
+    "bg-inverse-pressed": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -145,17 +109,125 @@
       },
       "$description": "Primary button held down"
     },
-    "wash-press": {
+    "bg-selected": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.881,
+          0.89,
           0.004,
           90
         ],
-        "hex": "#d9d8d5"
+        "hex": "#dcdbd8"
       },
-      "$description": "Secondary button held down"
+      "$description": "Selected text, and a focused link or row"
+    },
+    "bg-overlay": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.1,
+          0,
+          90
+        ],
+        "hex": "#030303"
+      },
+      "$description": "The veil behind a dialog, dark in both modes"
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.226,
+          0.004,
+          90
+        ],
+        "hex": "#1d1c1a"
+      },
+      "$description": "Body text and headings"
+    },
+    "text-secondary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.46,
+          0.004,
+          90
+        ],
+        "hex": "#595855"
+      },
+      "$description": "Descriptions and labels"
+    },
+    "text-tertiary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.555,
+          0.004,
+          90
+        ],
+        "hex": "#747370"
+      },
+      "$description": "Counts, times and meta"
+    },
+    "text-quaternary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.767,
+          0.004,
+          90
+        ],
+        "hex": "#b4b3b0"
+      },
+      "$description": "Placeholders, markers, inline underlines"
+    },
+    "text-inverse": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text on the dark fill"
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.921,
+          0.001,
+          90
+        ],
+        "hex": "#e5e5e4"
+      },
+      "$description": "Rules and borders"
+    },
+    "border-strong": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.65,
+          0.004,
+          90
+        ],
+        "hex": "#908f8c"
+      },
+      "$description": "The line a field or select stands on"
+    },
+    "border-raised": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.87,
+          0.004,
+          90
+        ],
+        "hex": "#d5d4d1"
+      },
+      "$description": "The hairline round a menu, firmer than a rule"
     },
     "focus": {
       "$value": {
@@ -169,67 +241,7 @@
       },
       "$description": "Keyboard focus"
     },
-    "select": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.89,
-          0.004,
-          90
-        ],
-        "hex": "#dcdbd8"
-      },
-      "$description": "Selected text, and a focused link or row"
-    },
-    "shade": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.1,
-          0,
-          90
-        ],
-        "hex": "#030303"
-      },
-      "$description": "The veil behind a dialog, dark in both modes"
-    },
-    "raised": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          1,
-          0,
-          90
-        ],
-        "hex": "#ffffff"
-      },
-      "$description": "Menus, lists and cards that open over the page"
-    },
-    "raised-hover": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.961,
-          0.004,
-          90
-        ],
-        "hex": "#f3f2ef"
-      },
-      "$description": "The row under a pointer or the keys, in a menu"
-    },
-    "raised-edge": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.87,
-          0.004,
-          90
-        ],
-        "hex": "#d5d4d1"
-      },
-      "$description": "The hairline round a menu, firmer than a rule"
-    },
-    "lift": {
+    "shadow": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -242,7 +254,7 @@
       },
       "$description": "The soft shadow under a menu"
     },
-    "media": {
+    "bg-media": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -254,32 +266,7 @@
       },
       "$description": "The frame round a video, black in both modes"
     },
-    "on-media": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          1,
-          0,
-          90
-        ],
-        "hex": "#ffffff"
-      },
-      "$description": "Words and marks over a video"
-    },
-    "on-media-soft": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          1,
-          0,
-          90
-        ],
-        "alpha": 0.64,
-        "hex": "#ffffff"
-      },
-      "$description": "Quieter words over a video: the total time"
-    },
-    "media-scrim": {
+    "bg-media-overlay": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -292,7 +279,7 @@
       },
       "$description": "The shade under a video's controls"
     },
-    "media-track": {
+    "bg-media-track": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -304,6 +291,31 @@
         "hex": "#ffffff"
       },
       "$description": "The unplayed part of a scrubber, and a control under a pointer"
+    },
+    "text-on-media": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Words and marks over a video"
+    },
+    "text-on-media-secondary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "alpha": 0.64,
+        "hex": "#ffffff"
+      },
+      "$description": "Quieter words over a video: the total time"
     },
     "error": {
       "$value": {
@@ -329,7 +341,7 @@
       },
       "$description": "Danger button under a pointer"
     },
-    "error-press": {
+    "error-pressed": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -368,7 +380,7 @@
   },
   "colorDark": {
     "$type": "color",
-    "paper": {
+    "bg": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -379,7 +391,7 @@
         "hex": "#090908"
       }
     },
-    "wash": {
+    "bg-subtle": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -390,95 +402,7 @@
         "hex": "#191816"
       }
     },
-    "line": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.28,
-          0.004,
-          90
-        ],
-        "hex": "#2a2927"
-      }
-    },
-    "edge": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.5,
-          0.004,
-          90
-        ],
-        "hex": "#646361"
-      }
-    },
-    "ink": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.98,
-          0.002,
-          90
-        ],
-        "hex": "#f9f8f7"
-      }
-    },
-    "ink-soft": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.74,
-          0.004,
-          90
-        ],
-        "hex": "#acaba8"
-      }
-    },
-    "ink-muted": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.61,
-          0.004,
-          90
-        ],
-        "hex": "#848380"
-      }
-    },
-    "ink-faint": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.45,
-          0.004,
-          90
-        ],
-        "hex": "#565553"
-      }
-    },
-    "on-ink": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.14,
-          0.002,
-          90
-        ],
-        "hex": "#090908"
-      }
-    },
-    "ink-hover": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.86,
-          0.004,
-          90
-        ],
-        "hex": "#d2d1ce"
-      }
-    },
-    "wash-hover": {
+    "bg-subtle-hover": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -489,7 +413,62 @@
         "hex": "#22221f"
       }
     },
-    "ink-press": {
+    "bg-subtle-pressed": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.29,
+          0.004,
+          90
+        ],
+        "hex": "#2c2b29"
+      }
+    },
+    "bg-raised": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.19,
+          0.004,
+          90
+        ],
+        "hex": "#141412"
+      }
+    },
+    "bg-raised-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.25,
+          0.004,
+          90
+        ],
+        "hex": "#22221f"
+      }
+    },
+    "bg-inverse": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.98,
+          0.002,
+          90
+        ],
+        "hex": "#f9f8f7"
+      }
+    },
+    "bg-inverse-hover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.86,
+          0.004,
+          90
+        ],
+        "hex": "#d2d1ce"
+      }
+    },
+    "bg-inverse-pressed": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -500,15 +479,114 @@
         "hex": "#ecebe8"
       }
     },
-    "wash-press": {
+    "bg-selected": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.29,
+          0.34,
           0.004,
           90
         ],
-        "hex": "#2c2b29"
+        "hex": "#393836"
+      }
+    },
+    "bg-overlay": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "hex": "#000000"
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.98,
+          0.002,
+          90
+        ],
+        "hex": "#f9f8f7"
+      }
+    },
+    "text-secondary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.74,
+          0.004,
+          90
+        ],
+        "hex": "#acaba8"
+      }
+    },
+    "text-tertiary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.61,
+          0.004,
+          90
+        ],
+        "hex": "#848380"
+      }
+    },
+    "text-quaternary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.45,
+          0.004,
+          90
+        ],
+        "hex": "#565553"
+      }
+    },
+    "text-inverse": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.14,
+          0.002,
+          90
+        ],
+        "hex": "#090908"
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.28,
+          0.004,
+          90
+        ],
+        "hex": "#2a2927"
+      }
+    },
+    "border-strong": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5,
+          0.004,
+          90
+        ],
+        "hex": "#646361"
+      }
+    },
+    "border-raised": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.32,
+          0.004,
+          90
+        ],
+        "hex": "#343331"
       }
     },
     "focus": {
@@ -522,62 +600,7 @@
         "hex": "#f9f8f7"
       }
     },
-    "select": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.34,
-          0.004,
-          90
-        ],
-        "hex": "#393836"
-      }
-    },
-    "shade": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0,
-          0,
-          90
-        ],
-        "hex": "#000000"
-      }
-    },
-    "raised": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.19,
-          0.004,
-          90
-        ],
-        "hex": "#141412"
-      }
-    },
-    "raised-hover": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.25,
-          0.004,
-          90
-        ],
-        "hex": "#22221f"
-      }
-    },
-    "raised-edge": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.32,
-          0.004,
-          90
-        ],
-        "hex": "#343331"
-      }
-    },
-    "lift": {
+    "shadow": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -589,7 +612,7 @@
         "hex": "#000000"
       }
     },
-    "media": {
+    "bg-media": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -600,30 +623,7 @@
         "hex": "#000000"
       }
     },
-    "on-media": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          1,
-          0,
-          90
-        ],
-        "hex": "#ffffff"
-      }
-    },
-    "on-media-soft": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          1,
-          0,
-          90
-        ],
-        "alpha": 0.64,
-        "hex": "#ffffff"
-      }
-    },
-    "media-scrim": {
+    "bg-media-overlay": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -635,7 +635,7 @@
         "hex": "#000000"
       }
     },
-    "media-track": {
+    "bg-media-track": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
@@ -644,6 +644,29 @@
           90
         ],
         "alpha": 0.24,
+        "hex": "#ffffff"
+      }
+    },
+    "text-on-media": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "text-on-media-secondary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "alpha": 0.64,
         "hex": "#ffffff"
       }
     },
@@ -669,7 +692,7 @@
         "hex": "#e66f62"
       }
     },
-    "error-press": {
+    "error-pressed": {
       "$value": {
         "colorSpace": "oklch",
         "components": [

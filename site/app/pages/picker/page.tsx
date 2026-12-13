@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="k" copy>kind</Code>, "one, many, range", "Required"],
             [<Code key="l" copy>label</Code>, "What is picked. Shown soft before the choice.", "Required"],

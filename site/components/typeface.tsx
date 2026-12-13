@@ -29,7 +29,7 @@ export function Typeface(props: { name: ReactNode; family: "sans" | "mono"; down
             <div className="typeface-weight" data-weight={w}>
               {props.family === "mono" ? "req_8f2a" : "Hamburg"}
             </div>
-            <Text size="label" tone="soft">
+            <Text size="label" tone="secondary">
               {`${w} ${n}`}
             </Text>
           </Stack>

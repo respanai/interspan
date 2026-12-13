@@ -21,9 +21,9 @@
   width: 100%;
   height: var(--interspan-control-small-height);
   padding-inline: var(--interspan-space-12);
-  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
   background: none;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   text-align: start;
@@ -34,7 +34,7 @@
   flex: none;
   width: var(--interspan-space-12);
   height: var(--interspan-space-8);
-  border: var(--interspan-size-line) solid var(--interspan-color-ink-muted);
+  border: var(--interspan-size-line) solid var(--interspan-color-text-tertiary);
   border-top-width: var(--interspan-size-outline);
 }
 .interspan-file-grid-files {
@@ -48,7 +48,7 @@
   flex-direction: column;
   width: 100%;
   padding: 0;
-  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
   background: none;
   color: inherit;
   font: inherit;
@@ -57,8 +57,8 @@
   transition: border-color var(--interspan-duration-fast);
 }
 .interspan-file-grid-file[aria-pressed="true"] {
-  border-color: var(--interspan-color-ink);
-  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-ink);
+  border-color: var(--interspan-color-text);
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-text);
 }
 .interspan-file-grid-picture {
   position: relative;
@@ -67,7 +67,7 @@
   justify-content: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: repeating-conic-gradient(var(--interspan-color-wash) 0% 25%, transparent 0% 50%) 0 0 / var(--interspan-space-16)
+  background: repeating-conic-gradient(var(--interspan-color-bg-subtle) 0% 25%, transparent 0% 50%) 0 0 / var(--interspan-space-16)
     var(--interspan-space-16);
 }
 .interspan-file-grid-picture img {
@@ -81,28 +81,28 @@
   font: var(--interspan-font-overline);
   letter-spacing: var(--interspan-tracking-overline);
   text-transform: uppercase;
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-file-grid-caption {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-4);
   padding: var(--interspan-space-8);
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-file-grid-name {
   overflow: hidden;
   min-width: 0;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .interspan-file-grid-meta {
   font: var(--interspan-font-small);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   font-variant-numeric: tabular-nums;
 }
 :is(.interspan-file-grid-folder, .interspan-file-grid-file):focus-visible {
@@ -111,10 +111,10 @@
 }
 @media (hover: hover) {
   .interspan-file-grid-folder:hover {
-    background: var(--interspan-color-wash);
+    background: var(--interspan-color-bg-subtle);
   }
   .interspan-file-grid-file:not([aria-pressed="true"]):hover {
-    border-color: var(--interspan-color-edge);
+    border-color: var(--interspan-color-border-strong);
   }
 }
 }

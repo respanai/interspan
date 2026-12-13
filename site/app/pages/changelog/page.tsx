@@ -93,7 +93,7 @@ export default function Page() {
                     <Text as="h3" size="heading">
                       {r.title}
                     </Text>
-                    <Text size="label" tone="muted">
+                    <Text size="label" tone="tertiary">
                       {r.version}
                     </Text>
                   </Row>

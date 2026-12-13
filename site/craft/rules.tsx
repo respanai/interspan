@@ -18,7 +18,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
           <Stack gap={12}>
             <Text size="heading">Heading</Text>
             <Text size="body">Body under it</Text>
-            <Text size="label" tone="soft">
+            <Text size="label" tone="secondary">
               A note
             </Text>
           </Stack>
@@ -174,7 +174,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
     rules: [
       {
         rule: "Rest, hover, press and focus each look different, and none of them changes a size.",
-        kept: ["--interspan-color-ink-hover", "--interspan-color-ink-press"],
+        kept: ["--interspan-color-bg-inverse-hover", "--interspan-color-bg-inverse-pressed"],
         yes: (
           <Button size="large" variant="primary">
             Hold me
@@ -186,7 +186,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-size-target"],
       },
       {
-        rule: "Focus shows from the keyboard only, as an ink ring or the component's own rule or tint.",
+        rule: "Focus shows from the keyboard only, as a ring in the text color or the component's own rule or tint.",
         kept: [":focus-visible", "--interspan-color-focus"],
       },
       {

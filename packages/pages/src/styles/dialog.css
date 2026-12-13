@@ -7,8 +7,8 @@
   padding: 0;
   border: 0;
   border-radius: var(--interspan-radius);
-  background: var(--interspan-color-paper);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
 }
 /* It rises a short way and fades in; the veil fades with it on the same curve. It leaves faster than it came. */
 .interspan-dialog,
@@ -24,7 +24,7 @@
   translate: 0 var(--interspan-travel);
 }
 .interspan-dialog::backdrop {
-  background: var(--interspan-color-shade);
+  background: var(--interspan-color-bg-overlay);
   opacity: 0;
 }
 .interspan-dialog[open] {
@@ -68,7 +68,7 @@
   margin: calc((var(--interspan-space-8) - var(--interspan-size-target)) / 2);
   border: 0;
   background: none;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }
@@ -85,7 +85,7 @@
 }
 @media (hover: hover) {
   .interspan-dialog-close:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 }

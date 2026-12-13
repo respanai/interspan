@@ -10,7 +10,7 @@
   /* The line is trimmed to its capitals and centered by padding, so a letter's capitals and a drawn symbol sit in the
      middle of the cap, and the cap keeps the words' baseline beside it. */
   padding: calc((var(--interspan-kbd-height) - 1cap) / 2) var(--interspan-space-4) 0;
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
   font: var(--interspan-font-small);
   font-family: var(--interspan-font-family-mono);
   font-variant-numeric: tabular-nums;
@@ -19,7 +19,7 @@
   text-align: center;
   text-box: trim-both cap alphabetic;
   white-space: nowrap;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   vertical-align: baseline;
 }
 /* A drawn key symbol: exactly as tall and as wide as a capital, standing on the baseline, its strokes cropped to the box,
@@ -58,12 +58,12 @@
 }
 /* On an ink button the cap is a faint veil of the button's own text, so it reads as a key, not a hole, at rest and on hover. */
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]) .interspan-kbd {
-  background: color-mix(in oklch, var(--interspan-color-on-ink) 16%, transparent);
-  color: var(--interspan-color-on-ink);
+  background: color-mix(in oklch, var(--interspan-color-text-inverse) 16%, transparent);
+  color: var(--interspan-color-text-inverse);
 }
 /* On a secondary button, which is itself on the wash, the cap is paper. */
 .interspan-button[data-variant="secondary"] .interspan-kbd {
-  background: var(--interspan-color-paper);
+  background: var(--interspan-color-bg);
 }
 /* A key hint on a control means nothing where there is no keyboard. */
 @media (hover: none) and (pointer: coarse) {

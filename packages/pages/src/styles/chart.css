@@ -3,11 +3,11 @@
    so each stands centered on its line. Gray by default; color only where a series means good, at risk or failed. */
 @layer interspan.components {
 .interspan-chart {
-  --interspan-chart-0: var(--interspan-color-ink);
-  --interspan-chart-1: color-mix(in oklch, var(--interspan-color-ink) 62%, var(--interspan-color-paper));
-  --interspan-chart-2: color-mix(in oklch, var(--interspan-color-ink) 42%, var(--interspan-color-paper));
-  --interspan-chart-3: color-mix(in oklch, var(--interspan-color-ink) 28%, var(--interspan-color-paper));
-  --interspan-chart-4: color-mix(in oklch, var(--interspan-color-ink) 18%, var(--interspan-color-paper));
+  --interspan-chart-0: var(--interspan-color-text);
+  --interspan-chart-1: color-mix(in oklch, var(--interspan-color-text) 62%, var(--interspan-color-bg));
+  --interspan-chart-2: color-mix(in oklch, var(--interspan-color-text) 42%, var(--interspan-color-bg));
+  --interspan-chart-3: color-mix(in oklch, var(--interspan-color-text) 28%, var(--interspan-color-bg));
+  --interspan-chart-4: color-mix(in oklch, var(--interspan-color-text) 18%, var(--interspan-color-bg));
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -16,7 +16,7 @@
   block-size: var(--interspan-size-chart-large);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-chart[data-size="small"] {
   block-size: var(--interspan-size-chart-small);
@@ -98,12 +98,12 @@
   position: absolute;
   inset-inline-start: 0;
   translate: 0 50%;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
 .interspan-chart-name[data-mark] {
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-chart-names .interspan-chart-sizer,
 .interspan-chart[data-horizontal] :is(.interspan-chart-value, .interspan-chart-values .interspan-chart-sizer) {
@@ -111,7 +111,7 @@
   letter-spacing: var(--interspan-tracking-label);
 }
 .interspan-chart[data-horizontal] .interspan-chart-value {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 
 .interspan-chart-svg {
@@ -121,41 +121,41 @@
   overflow: visible;
 }
 .interspan-chart-grid {
-  stroke: var(--interspan-color-line);
+  stroke: var(--interspan-color-border);
   stroke-width: var(--interspan-size-line);
 }
 .interspan-chart-zero {
-  stroke: var(--interspan-color-ink-muted);
+  stroke: var(--interspan-color-text-tertiary);
   stroke-width: var(--interspan-size-line);
 }
 .interspan-chart-mark {
-  stroke: var(--interspan-color-ink-muted);
+  stroke: var(--interspan-color-text-tertiary);
   stroke-width: var(--interspan-size-line);
   stroke-dasharray: 4 4;
 }
 .interspan-chart-cursor {
-  stroke: var(--interspan-color-ink-faint);
+  stroke: var(--interspan-color-text-quaternary);
   stroke-width: var(--interspan-size-line);
 }
 .interspan-chart-band {
-  fill: var(--interspan-color-wash);
+  fill: var(--interspan-color-bg-subtle);
 }
 
 /* A series' color: its shade of ink, or its meaning. Lines step down from ink; fields of color (areas, bars) start lighter
    and step down further, so a stack reads as one calm shape. A tooltip swatch takes its series' color. */
 .interspan-chart {
-  --interspan-chart-field-0: color-mix(in oklch, var(--interspan-color-ink) 56%, var(--interspan-color-paper));
-  --interspan-chart-field-1: color-mix(in oklch, var(--interspan-color-ink) 32%, var(--interspan-color-paper));
-  --interspan-chart-field-2: color-mix(in oklch, var(--interspan-color-ink) 18%, var(--interspan-color-paper));
-  --interspan-chart-field-3: color-mix(in oklch, var(--interspan-color-ink) 10%, var(--interspan-color-paper));
-  --interspan-chart-field-4: color-mix(in oklch, var(--interspan-color-ink) 6%, var(--interspan-color-paper));
+  --interspan-chart-field-0: color-mix(in oklch, var(--interspan-color-text) 56%, var(--interspan-color-bg));
+  --interspan-chart-field-1: color-mix(in oklch, var(--interspan-color-text) 32%, var(--interspan-color-bg));
+  --interspan-chart-field-2: color-mix(in oklch, var(--interspan-color-text) 18%, var(--interspan-color-bg));
+  --interspan-chart-field-3: color-mix(in oklch, var(--interspan-color-text) 10%, var(--interspan-color-bg));
+  --interspan-chart-field-4: color-mix(in oklch, var(--interspan-color-text) 6%, var(--interspan-color-bg));
 }
 .interspan-chart[data-kind="line"] {
-  --interspan-chart-field-0: color-mix(in oklch, var(--interspan-color-ink) 40%, var(--interspan-color-paper));
-  --interspan-chart-field-1: color-mix(in oklch, var(--interspan-color-ink) 22%, var(--interspan-color-paper));
-  --interspan-chart-field-2: color-mix(in oklch, var(--interspan-color-ink) 12%, var(--interspan-color-paper));
-  --interspan-chart-field-3: color-mix(in oklch, var(--interspan-color-ink) 7%, var(--interspan-color-paper));
-  --interspan-chart-field-4: color-mix(in oklch, var(--interspan-color-ink) 4%, var(--interspan-color-paper));
+  --interspan-chart-field-0: color-mix(in oklch, var(--interspan-color-text) 40%, var(--interspan-color-bg));
+  --interspan-chart-field-1: color-mix(in oklch, var(--interspan-color-text) 22%, var(--interspan-color-bg));
+  --interspan-chart-field-2: color-mix(in oklch, var(--interspan-color-text) 12%, var(--interspan-color-bg));
+  --interspan-chart-field-3: color-mix(in oklch, var(--interspan-color-text) 7%, var(--interspan-color-bg));
+  --interspan-chart-field-4: color-mix(in oklch, var(--interspan-color-text) 4%, var(--interspan-color-bg));
 }
 .interspan-chart [data-shade="0"] {
   --interspan-chart-color: var(--interspan-chart-0);
@@ -205,10 +205,10 @@
 }
 /* A field in a meaning color is softened a step, so red bars inform without shouting. */
 .interspan-chart [data-field][data-tone] {
-  fill: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-paper));
+  fill: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-bg));
 }
 .interspan-chart-swatch[data-field][data-tone] {
-  background: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-paper));
+  background: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-bg));
 }
 .interspan-chart-mark[data-tone] {
   stroke: var(--interspan-chart-color);
@@ -229,7 +229,7 @@
   stroke-dasharray: 2 4;
 }
 .interspan-chart-line[data-previous] {
-  stroke: var(--interspan-color-ink-faint);
+  stroke: var(--interspan-color-text-quaternary);
   stroke-width: var(--interspan-size-line);
   stroke-dasharray: 3 3;
 }
@@ -237,15 +237,15 @@
 .interspan-chart-area,
 .interspan-chart-bar {
   fill: var(--interspan-chart-color);
-  stroke: var(--interspan-color-paper);
+  stroke: var(--interspan-color-bg);
   stroke-width: var(--interspan-size-line);
 }
 .interspan-chart [data-partial] > .interspan-chart-bar[data-field] {
-  fill: color-mix(in oklch, var(--interspan-chart-color) 45%, var(--interspan-color-paper));
+  fill: color-mix(in oklch, var(--interspan-chart-color) 45%, var(--interspan-color-bg));
 }
 .interspan-chart-dot {
   fill: var(--interspan-chart-color);
-  stroke: var(--interspan-color-paper);
+  stroke: var(--interspan-color-bg);
   stroke-width: var(--interspan-size-outline);
 }
 
@@ -258,10 +258,10 @@
   row-gap: var(--interspan-space-12);
   padding: var(--interspan-space-12);
   box-sizing: border-box;
-  background: var(--interspan-color-raised);
-  border: var(--interspan-size-line) solid var(--interspan-color-raised-edge);
-  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-lift);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
+  color: var(--interspan-color-text);
   white-space: nowrap;
   pointer-events: none;
   translate: var(--interspan-space-12) 0;
@@ -276,7 +276,7 @@
   translate: calc(-100% - var(--interspan-space-12)) -50%;
 }
 .interspan-chart-tip-title {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
 .interspan-chart-tip table {
@@ -292,7 +292,7 @@
   padding-block-start: var(--interspan-space-8);
 }
 .interspan-chart-tip th {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-chart-tip td {
   padding-inline-start: var(--interspan-space-24);
@@ -305,7 +305,7 @@
   text-align: start;
 }
 .interspan-chart-tip tr[data-total] > * {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 /* A swatch is a square the height of the capitals, standing on the baseline beside its name. */
 .interspan-chart-swatch {
@@ -317,7 +317,7 @@
 }
 .interspan-chart-swatch[data-dashed] {
   background: none;
-  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-ink-faint);
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-text-quaternary);
 }
 .interspan-chart-empty {
   position: absolute;
@@ -332,7 +332,7 @@
   inline-size: 100%;
   block-size: var(--interspan-size-spark);
   overflow: visible;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-sparkline path {
   fill: none;
@@ -355,21 +355,21 @@
 .interspan-stat-label {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
 .interspan-stat-value {
   font: var(--interspan-font-title);
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
 .interspan-stat-change {
   font: var(--interspan-font-label);
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
   text-box: trim-both cap alphabetic;
 }
 /* Under a number at title size, the change keeps a larger step, so the number's descent never crowds it. */
@@ -397,13 +397,13 @@
   gap: var(--interspan-space-16);
 }
 .interspan-meter-label {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
 .interspan-meter-value {
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
 /* Progress's note before the total: words, muted, one step before the number. */
@@ -411,17 +411,17 @@
   margin-inline-end: var(--interspan-space-8);
   font-family: var(--interspan-font-family-sans);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-meter-track {
   display: block;
   block-size: var(--interspan-size-meter);
-  background: var(--interspan-color-line);
+  background: var(--interspan-color-border);
 }
 .interspan-meter-fill {
   display: block;
   block-size: 100%;
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
 }
 .interspan-meter[data-tone] .interspan-meter-fill {
   background: var(--interspan-chart-color);
@@ -438,23 +438,23 @@
 .interspan-progress-track {
   display: flex;
   block-size: var(--interspan-size-meter);
-  background: var(--interspan-color-line);
+  background: var(--interspan-color-border);
 }
 .interspan-progress-part {
   display: block;
   block-size: 100%;
 }
 :is(.interspan-progress-part, .interspan-progress-swatch)[data-step="0"] {
-  background: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-inverse);
 }
 :is(.interspan-progress-part, .interspan-progress-swatch)[data-step="1"] {
-  background: var(--interspan-color-ink-soft);
+  background: var(--interspan-color-text-secondary);
 }
 :is(.interspan-progress-part, .interspan-progress-swatch)[data-step="2"] {
-  background: var(--interspan-color-ink-faint);
+  background: var(--interspan-color-text-quaternary);
 }
 .interspan-progress-swatch[data-step="rest"] {
-  background: var(--interspan-color-line);
+  background: var(--interspan-color-border);
 }
 .interspan-progress-key {
   display: flex;
@@ -467,7 +467,7 @@
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-progress-key li > span:not(.interspan-progress-swatch) {
   text-box: trim-both cap alphabetic;
@@ -480,6 +480,6 @@
 .interspan-progress-count {
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 }
