@@ -44,7 +44,9 @@
   white-space: nowrap;
 }
 /* Column names are trimmed at the top like any text, so the gap above a table is measured from their capitals. */
+/* On a narrow table a column name stays on one line and the table scrolls sideways; a wide one lays out by rule and may wrap them. */
 .interspan-table thead th {
+  white-space: nowrap;
   padding-top: 0;
   color: var(--interspan-color-ink-soft);
   vertical-align: bottom;
@@ -75,6 +77,9 @@
 @container (min-width:560px) {
   .interspan-table {
     table-layout: fixed;
+  }
+  .interspan-table thead th:not([data-narrow], [data-align="end"]) {
+    white-space: normal;
   }
   .interspan-table th:first-child {
     width: var(--interspan-space-168);

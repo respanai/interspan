@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.36.0 (2026-12-13)
+
+- Blocks: whole screens made only of components, with no CSS of their own. Dashboard, Article, Pricing, Sign in and Changelog, each live in a frame at desktop or phone width, with its file to copy. On the home page and at /blocks/.
+- Stat: the change keeps a larger step under the number, so the number's descent never crowds it.
+- Table: on a narrow table, column names stay on one line and the table scrolls sideways.
+- Measure: the detector runs on every block, every chart page and the changelog.
+
 ## 0.35.0 (2026-12-13)
 
 - Button `bracket`: a primary whose brackets are text. Under a pointer they open around the words and the button widens with them; the press closes them. At most one on a page. `primary` is plain again, with no marks.
