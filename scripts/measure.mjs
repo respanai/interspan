@@ -52,7 +52,7 @@ const controlAt = (k, w) => {
   const c = t.control[k];
   const label = fontAt(c.font, w);
   return c.em
-    ? { height: Math.max(spaceAt(c.height, w), c.em.height * label), padding: Math.max(spaceAt(c.padding, w), c.em.padding * label), font: label }
+    ? { height: Math.max(t.size.target.value - 2 * Math.floor((t.size.target.value - spaceAt(c.height, w)) / 2), c.em.height * label), padding: Math.max(spaceAt(c.padding, w), c.em.padding * label), font: label }
     : { height: Math.max(c.height, spaceAt(40, w)), padding: spaceAt(c.padding, w), font: label };
 };
 
