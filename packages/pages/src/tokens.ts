@@ -46,6 +46,8 @@ export const color = {
   "raised-edge": oklch(0.87, TINT, HUE, "The hairline round a menu, firmer than a rule"),
   lift: oklch(0.2, 0, HUE, "The soft shadow under a menu", 0.08),
   error: oklch(0.53, 0.17, MEANING.error, "Failed"),
+  "error-hover": oklch(0.53 + HOVER, 0.17, MEANING.error, "Danger button under a pointer"),
+  "error-press": oklch(0.53 + HOVER / 2, 0.17, MEANING.error, "Danger button held down"),
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
   warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
@@ -75,6 +77,8 @@ export const colorDark: Record<keyof typeof color, Color> = {
   "raised-edge": oklch(0.32, TINT, HUE),
   lift: oklch(0, 0, HUE, "", 0.4),
   error: oklch(0.72, 0.15, MEANING.error),
+  "error-hover": oklch(0.72 - HOVER, 0.15, MEANING.error),
+  "error-press": oklch(0.72 - HOVER / 2, 0.15, MEANING.error),
   warning: oklch(0.72, 0.15, MEANING.warning),
   success: oklch(0.72, 0.15, MEANING.success),
 };
@@ -91,6 +95,7 @@ export const readable = [
   ["ink-soft", "wash"],
   ["ink-muted", "paper"],
   ["on-ink", "ink"],
+  ["on-ink", "error"],
   ["error", "paper"],
   ["success", "paper"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
@@ -177,6 +182,8 @@ export const size = {
   "logo-large": { value: 24, fluid: true, use: "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab" },
   mark: { value: 12, use: "A mark drawn in lines: the menu's two lines" },
   box: { value: 16, use: "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels" },
+  icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
+  "icon-large": { value: 20, use: "A mark in a large button" },
   "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
   "chart-small": { value: 160, use: "Height of a small chart, axes included" },
   "chart-large": { value: 280, use: "Height of a large chart, axes included" },

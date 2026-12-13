@@ -92,7 +92,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         } : {}),
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
-          size: el.dataset.size, h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
+          size: el.dataset.size, h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
@@ -126,7 +126,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     for (const [i, bn] of m.buttons.entries()) {
       const c = controlAt(bn.size, width);
       eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.05);
-      // An arrow-only opener is square; every button with words has the size's padding.
+      // An arrow-only opener or a mark alone is square; every button with words has the size's padding.
       if (bn.square) eq(`${at} button ${i} square`, bn.w, bn.h, 0.05);
       else {
         eq(`${at} button ${i} padding`, bn.pad, c.padding, 0.05);

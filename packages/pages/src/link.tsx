@@ -1,11 +1,11 @@
 "use client";
 import { passThrough, type PassThroughProps } from "./flag";
-import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode } from "react";
+import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode, type Ref } from "react";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
 
 /** What every component hands its link: an href and the attributes of an <a>. */
-export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; ref?: Ref<HTMLAnchorElement> };
 
 const LinkComponent = createContext<ComponentType<AnchorProps> | null>(null);
 

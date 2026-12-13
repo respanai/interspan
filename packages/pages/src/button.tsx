@@ -1,57 +1,115 @@
-import type { ReactNode } from "react";
+import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, ReactNode, Ref } from "react";
 import type { ControlSize } from "./tokens";
 import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
+import { Tooltip } from "./tooltip";
 
 export type ButtonSize = ControlSize;
-export type ButtonVariant = "primary" | "bracket" | "secondary" | "plain";
+export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
 
 type Common = {
   /** small (the default) for actions in a row, large for the one a section is built around. There is no third size. */
   size?: ButtonSize;
-  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. bracket: a primary whose brand marks open around its words under a pointer, widening it; one per page, for the action the page exists for. plain: words with no fill, for a row of actions such as a header. */
+  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. bracket: a primary whose brand marks open around its words under a pointer, widening it; one per page, for the action the page exists for. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. */
   variant?: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;
   disabled?: boolean;
-  children: ReactNode;
 } & PassThroughProps;
-type AsLink = Common & { href: string; onClick?: never; type?: never };
-type AsButton = Common & { href?: never; onClick?: () => void; type?: "button" | "submit" };
+
+/** Words, with a mark before them if it helps tell the action apart. The mark is decoration: the words name the action. */
+type Labelled = { children: ReactNode; icon?: ReactNode; label?: never };
+/** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
+type IconOnly = { icon: ReactNode; label: string; children?: never };
+
+type AsLink = { href: string; ref?: Ref<HTMLAnchorElement>; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsButton = {
+  href?: never;
+  /** The element, for a menu or popover anchored to it (React 19 ref). */
+  ref?: Ref<HTMLButtonElement>;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  type?: "button" | "submit";
+  /** The id of the form it submits, when it sits outside that form, such as in a dialog's footer. */
+  form?: string;
+  name?: string;
+  value?: string;
+  /** What a menu, popover or tooltip trigger hands its button (Radix `asChild`): a menu opens on pointer down and on Enter, Space or an arrow key. */
+  id?: string;
+  onPointerDown?: (event: PointerEvent<HTMLButtonElement>) => void;
+  onPointerMove?: (event: PointerEvent<HTMLButtonElement>) => void;
+  onPointerLeave?: (event: PointerEvent<HTMLButtonElement>) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void;
+  onFocus?: (event: FocusEvent<HTMLButtonElement>) => void;
+  onBlur?: (event: FocusEvent<HTMLButtonElement>) => void;
+};
+
+export type ButtonProps = Common & (Labelled | IconOnly) & (AsLink | AsButton);
 
 /** A button owns its size. It takes no class name and no style, so a page cannot give it another one. */
-export function Button(props: AsLink | AsButton) {
+export function Button({ ref, ...props }: ButtonProps) {
+  const isIconOnly = props.label !== undefined;
   const variant = props.variant ?? "secondary";
   // The brand's mark (tokens: mark-open, mark-close), drawn by the stylesheet, so a brand with no mark gets a plain primary.
   const mark = variant === "bracket" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;
-  const inner = (
+  const icon = props.icon ? (
+    <span className="interspan-button-icon" aria-hidden="true">
+      {props.icon}
+    </span>
+  ) : null;
+  const inner = isIconOnly ? (
+    icon
+  ) : (
     <>
       {mark}
+      {icon}
       <span className="interspan-button-label">{props.children}</span>
       {mark}
     </>
   );
   const shared = {
     ...passThrough(props),
+    "aria-label": isIconOnly ? props.label : passThrough(props)["aria-label"],
     className: "interspan-button",
     "data-size": props.size ?? "small",
     "data-variant": variant,
     "data-full-width": flag(props.fullWidth),
+    "data-icon-only": flag(isIconOnly),
   };
+  let element: ReactNode;
   if (props.href !== undefined) {
-    return props.disabled ? (
-      <a {...shared} role="link" aria-disabled="true">
+    element = props.disabled ? (
+      <a {...shared} ref={ref as Ref<HTMLAnchorElement>} role="link" aria-disabled="true">
         {inner}
       </a>
     ) : (
-      <Anchor {...shared} href={props.href}>
+      <Anchor {...shared} ref={ref as Ref<HTMLAnchorElement>} href={props.href}>
         {inner}
       </Anchor>
     );
+  } else {
+    element = (
+      <button
+        {...shared}
+        ref={ref as Ref<HTMLButtonElement>}
+        type={props.type ?? "button"}
+        form={props.form}
+        name={props.name}
+        value={props.value}
+        disabled={props.disabled}
+        onClick={props.onClick}
+        id={props.id}
+        onPointerDown={props.onPointerDown}
+        onPointerMove={props.onPointerMove}
+        onPointerLeave={props.onPointerLeave}
+        onKeyDown={props.onKeyDown}
+        onFocus={props.onFocus}
+        onBlur={props.onBlur}
+      >
+        {inner}
+      </button>
+    );
   }
-  return (
-    <button {...shared} type={props.type ?? "button"} disabled={props.disabled} onClick={props.onClick}>
-      {inner}
-    </button>
-  );
+  // A button that opens a menu, popover or hover card shows that instead, so it never stacks a tooltip on it.
+  const opensSurface = props["aria-expanded"] !== undefined || props["aria-haspopup"] !== undefined;
+  return isIconOnly && props.label && !opensSurface ? <Tooltip content={props.label}>{element}</Tooltip> : element;
 }

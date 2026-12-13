@@ -1,4 +1,4 @@
-/* Button: two sizes, three variants. The size is the button's own; nothing outside may change it. */
+/* Button: two sizes, five variants. The size is the button's own; nothing outside may change it. */
 @layer interspan.components {
 .interspan-button {
   position: relative;
@@ -41,8 +41,53 @@
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
 }
+/* A mark inside the words (a sort arrow, a menu's chevron) stays on their line, at the mark size, whatever reset the page loads. */
+.interspan-button-label svg {
+  display: inline-block;
+  width: var(--interspan-button-icon-size);
+  height: var(--interspan-button-icon-size);
+  margin-inline-start: var(--interspan-space-4);
+  vertical-align: middle;
+}
+/* A mark before the words, as tall as a capital and a half, a step of space from them. It takes the label's color. */
+.interspan-button-icon {
+  display: inline-flex;
+  flex: none;
+  margin-inline-end: var(--interspan-space-8);
+}
+.interspan-button-icon > svg {
+  width: var(--interspan-button-icon-size);
+  height: var(--interspan-button-icon-size);
+}
+.interspan-button[data-size="small"] {
+  --interspan-button-icon-size: var(--interspan-size-icon);
+}
+.interspan-button[data-size="large"] {
+  --interspan-button-icon-size: var(--interspan-size-icon-large);
+}
+/* A mark alone: square, its height across. */
+.interspan-button[data-icon-only] {
+  padding-inline: 0;
+}
+.interspan-button[data-icon-only][data-size="small"] {
+  width: var(--interspan-control-small-height);
+}
+.interspan-button[data-icon-only][data-size="large"] {
+  width: var(--interspan-control-large-height);
+}
+.interspan-button[data-icon-only] .interspan-button-icon {
+  margin-inline-end: 0;
+}
+/* A small button gives a finger the full width too. */
+.interspan-button[data-icon-only][data-size="small"]::after {
+  inset-inline: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
+}
 .interspan-button[data-variant="primary"] {
   background-color: var(--interspan-color-ink);
+  color: var(--interspan-color-on-ink);
+}
+.interspan-button[data-variant="danger"] {
+  background-color: var(--interspan-color-error);
   color: var(--interspan-color-on-ink);
 }
 .interspan-button[data-variant="secondary"] {
@@ -64,6 +109,9 @@
   cursor: default;
 }
 .interspan-button[data-variant="primary"]:is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--interspan-color-ink-soft);
+}
+.interspan-button[data-variant="danger"]:is(:disabled, [aria-disabled="true"]) {
   background-color: var(--interspan-color-ink-soft);
 }
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
@@ -108,6 +156,9 @@
   .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover {
     background-color: var(--interspan-color-ink-hover);
   }
+  .interspan-button[data-variant="danger"]:not(:disabled, [aria-disabled="true"]):hover {
+    background-color: var(--interspan-color-error-hover);
+  }
   .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):hover {
     background-color: var(--interspan-color-wash-hover);
   }
@@ -130,6 +181,10 @@
 /* A press never changes the size: the fill takes one more step, the moment it is held. */
 .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):active {
   background-color: var(--interspan-color-ink-press);
+  transition: none;
+}
+.interspan-button[data-variant="danger"]:not(:disabled, [aria-disabled="true"]):active {
+  background-color: var(--interspan-color-error-press);
   transition: none;
 }
 .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):active {
