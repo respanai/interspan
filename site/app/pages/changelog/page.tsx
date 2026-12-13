@@ -1,28 +1,112 @@
-import { List, Stack, Text } from "interspan/pages";
-import { Doc, Section } from "@/components/doc";
+import { Code, Link, List, Row, Section, Stack, Text } from "interspan/pages";
+import { Doc } from "@/components/doc";
+import { Stage } from "@/components/stage";
+import { examples } from "@/examples";
 import { docMetadata } from "@/components/meta";
-import { releases } from "@/changelog";
+import { hrefOf } from "@/components/nav";
+import type { ExampleName } from "@/examples";
+import { releases, type Release } from "@/changelog";
 
-const LEAD = "Semantic versions. Before 1.0, a minor can break.";
+const LEAD = "What changed, newest first. Before 1.0, a minor can break.";
 
-export const metadata = docMetadata("Changelog", LEAD, "/pages/changelog/", "Every Interspan release and what changed.");
+export const metadata = docMetadata(
+  "Changelog",
+  LEAD,
+  "/pages/changelog/",
+  "Every Interspan release and what changed.",
+);
+
+/** What a release added, shown live: the component's own example, with its page one click away. */
+const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
+  "0.39.0": [
+    { name: "Segmented", example: "segmented/basic" },
+    { name: "Slider", example: "slider/basic" },
+    { name: "Progress", example: "progress/basic" },
+    { name: "Button", example: "button/keys" },
+  ],
+  "0.35.0": [{ name: "Button", example: "button/variants" }],
+  "0.34.0": [
+    { name: "ScrollArea", example: "scrollarea/basic" },
+    { name: "Compare", example: "compare/basic" },
+  ],
+  "0.33.0": [{ name: "Picker", example: "picker/basic" }],
+  "0.30.0": [
+    { name: "LineChart", example: "linechart/basic" },
+    { name: "BarChart", example: "barchart/stacked" },
+    { name: "Stat", example: "stat/row" },
+  ],
+  "0.23.0": [{ name: "Contents", example: "contents/rail" }],
+  "0.19.0": [
+    { name: "Steps", example: "steps/basic" },
+    { name: "Tiles", example: "tiles/basic" },
+  ],
+  "0.18.0": [{ name: "OneTimeCode", example: "onetimecode/basic" }],
+  "0.14.0": [{ name: "Command", example: "command/basic" }],
+  "0.7.0": [{ name: "Tooltip", example: "tooltip/hover-card" }],
+};
+
+/** A note as written in CHANGELOG.md, with `names` set as code. */
+const note = (text: string) => text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? <Code key={i}>{part}</Code> : part));
 
 /** A release date as people read it: 2026-12-12 is Dec 12, 2026. */
 const readable = (date: string) =>
   date === "unreleased"
     ? "Unreleased"
-    : new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    : new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+
+/** Releases by the day they came out, newest day first, each day printed once. */
+const days = releases.reduce<{ date: string; releases: Release[] }[]>((out, r) => {
+  const last = out[out.length - 1];
+  if (last && last.date === r.date) last.releases.push(r);
+  else out.push({ date: r.date, releases: [r] });
+  return out;
+}, []);
 
 export default function Page() {
   return (
     <Doc path="/pages/changelog/" name="Changelog" lead={LEAD}>
-      {releases.map((r) => (
-        <Section key={r.version} name={r.version}>
-          <Stack gap={16}>
-            <Text size="label" tone="soft">
-              {readable(r.date)}
-            </Text>
-            <List variant="bullet" items={r.notes} />
+      {days.map((day) => (
+        <Section key={day.date} id={`d${day.date}`} name={readable(day.date)}>
+          <Stack gap={64}>
+            {day.releases.map((r) => (
+              <article key={r.version} id={`v${r.version.replaceAll(".", "-")}`}>
+                <Stack gap={24}>
+                  <Row gap={12} align="baseline">
+                    <Text as="h3" size="heading">
+                      {r.title}
+                    </Text>
+                    <Text size="label" tone="muted">
+                      {r.version}
+                    </Text>
+                  </Row>
+                  {SHOWN[r.version] ? (
+                    <div className="changelog-shown">
+                      {SHOWN[r.version]?.map((shown) => {
+                        const Specimen = examples[shown.example];
+                        return (
+                          <Stack key={shown.example} gap={12}>
+                            <Stage kind="example">
+                              <Specimen />
+                            </Stage>
+                            <Text size="label">
+                              <Link href={hrefOf(shown.name)} variant="standalone">
+                                {shown.name}
+                              </Link>
+                            </Text>
+                          </Stack>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                  <List variant="bullet" items={r.notes.map(note)} />
+                </Stack>
+              </article>
+            ))}
           </Stack>
         </Section>
       ))}
