@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.53.0 (2026-12-13)
+
+Small charts you can read
+
+- Sparkline: a dot marks the latest value. Under the pointer a dot follows the line and an ink tip reads the value there, with its day or hour from `points` and its unit from `format`. A gap in the line is skipped, never shown empty.
+- Sparkline: the tip sits in the top layer, so a table or a scrolling box never cuts it off, and it takes the mode of the page around it.
+- Stat: its trend reads in the Stat's own format.
+- Tokens: `size-dot` (6), a point marked on a line.
+
 ## 0.52.0 (2026-12-13)
 
 The text comes first

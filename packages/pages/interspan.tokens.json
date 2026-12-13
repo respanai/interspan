@@ -1263,6 +1263,13 @@
       },
       "$description": "A chart's data line"
     },
+    "dot": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "A point marked on a line: the latest value, or the one under the pointer"
+    },
     "meter": {
       "$value": {
         "value": 4,

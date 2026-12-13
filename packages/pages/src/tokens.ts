@@ -213,6 +213,7 @@ export const size = {
   "chart-large": { value: 280, use: "Height of a large chart, axes included" },
   spark: { value: 24, use: "Height of a sparkline" },
   stroke: { value: 1.5, use: "A chart's data line" },
+  dot: { value: 6, use: "A point marked on a line: the latest value, or the one under the pointer" },
   meter: { value: 4, use: "Thickness of a meter's bar" },
   scrollbar: { value: 3, use: "Thickness of a scrollbar, drawn over the content so it takes no room" },
   "scrollbar-hover": { value: 6, use: "Thickness of a scrollbar under the pointer, wide enough to drag" },
