@@ -13,6 +13,10 @@ export function RadioGroup(
     name: string;
     options: RadioOption[];
     required?: boolean;
+    /** large (the default) for a form; small for a row of small controls, a small button high with label-size words. */
+    size?: "small" | "large";
+    /** Shown but not pressable: the words go faint and the circles are dashed. */
+    disabled?: boolean;
     /** What is wrong, in a few words. It turns the circles red and is read out. */
     error?: string;
   } & (
@@ -26,6 +30,8 @@ export function RadioGroup(
     <fieldset
       className="interspan-choice"
       role="radiogroup"
+      data-size={props.size ?? "large"}
+      disabled={props.disabled}
       data-invalid={flag(!!props.error)}
       aria-invalid={props.error ? true : undefined}
       aria-describedby={props.error ? errorId : undefined}

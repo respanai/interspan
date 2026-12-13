@@ -1,0 +1,67 @@
+/* Slider: a label over a hairline track; the part before the thumb in ink. The thumb is a small square in ink, a finger
+   high to grab. The track is a small control high, so a slider sits level in a row of small controls. */
+@layer interspan.components {
+.interspan-slider {
+  display: grid;
+  row-gap: var(--interspan-space-12);
+  min-width: calc(var(--interspan-space-104) + var(--interspan-space-24));
+}
+.interspan-slider label {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-soft);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-slider input {
+  appearance: none;
+  width: 100%;
+  height: var(--interspan-control-small-height);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.interspan-slider input::-webkit-slider-runnable-track {
+  height: var(--interspan-size-line);
+  background: linear-gradient(to right, var(--interspan-color-ink) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);
+}
+.interspan-slider input::-moz-range-track {
+  height: var(--interspan-size-line);
+  background: linear-gradient(to right, var(--interspan-color-ink) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);
+}
+.interspan-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--interspan-size-mark);
+  height: var(--interspan-size-mark);
+  margin-top: calc((var(--interspan-size-line) - var(--interspan-size-mark)) / 2);
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-ink);
+}
+.interspan-slider input::-moz-range-thumb {
+  width: var(--interspan-size-mark);
+  height: var(--interspan-size-mark);
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-ink);
+}
+.interspan-slider input:focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-space-4);
+}
+.interspan-slider input:disabled {
+  cursor: not-allowed;
+}
+.interspan-slider input:disabled::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--interspan-color-ink-faint) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);
+}
+.interspan-slider input:disabled::-moz-range-track {
+  background: linear-gradient(to right, var(--interspan-color-ink-faint) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-edge) 0);
+}
+.interspan-slider input:disabled::-webkit-slider-thumb {
+  background: var(--interspan-color-ink-faint);
+}
+.interspan-slider input:disabled::-moz-range-thumb {
+  background: var(--interspan-color-ink-faint);
+}
+}

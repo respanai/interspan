@@ -81,12 +81,12 @@ export default function Dashboard() {
         <LineChart label="Questions per day" data={days} x="day" y="requests" />
         <Table
           caption="Busiest streams"
-          columns={[{ name: "Stream" }, { name: "Status", tone: "soft" }, { name: "Questions", align: "end" }, { name: "Cost", align: "end" }]}
+          columns={[{ name: "Stream" }, { name: "Status", tone: "soft", narrow: true }, { name: "Questions", align: "end" }, { name: "Cost", align: "end" }]}
           rows={[
             ["Loading dock", "Live", "21,480", "$1,862.10"],
             ["Lobby", "Live", "14,902", "$1,301.75"],
             ["Parking lot", "Paused", "8,377", "$731.40"],
-            ["Back gate", "Live", "3,454", "$323.25"],
+            ["Back gate", "Reconnecting", "3,454", "$323.25"],
           ]}
         />
       </Stack>

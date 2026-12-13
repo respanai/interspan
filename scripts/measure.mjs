@@ -34,7 +34,7 @@ await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
 const blockViews = ["dashboard", "article", "pricing", "sign-in", "changelog"].map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -107,9 +107,10 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} page starts on the margin`, m.mainLeft, L.margin);
       eq(`${at} page ends on the margin`, width - m.mainRight, L.margin);
     } else if (mode === "desktop") {
-      // The page starts one margin after the side's longest name and is never wider than 1040, nor past the right margin.
-      eq(`${at} document starts one margin after the side`, m.mainLeft - m.sideRight, L.margin, 1);
-      eq(`${at} document width`, m.mainRight - m.mainLeft, Math.min(spaceAt(104, width) * 10, width - L.margin - m.mainLeft), 0.5);
+      // The page, at most 1040, stands in the middle of the window; with no room for that it starts one margin after the side.
+      const docWidth = Math.min(spaceAt(104, width) * 10, width - m.sideRight - L.margin * 3);
+      eq(`${at} document width`, m.mainRight - m.mainLeft, docWidth, 1);
+      eq(`${at} document centered or one margin after the side`, m.mainLeft, Math.max(m.sideRight + L.margin, (width - docWidth) / 2), 1);
     } else {
       eq(`${at} margin`, m.mainLeft, L.margin);
     }
@@ -145,7 +146,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
-  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
+  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
     await p.goto(base + path);
     const demo = path.startsWith("/demos/") || blockViews.includes(path);
     const bad = await p.evaluate((demo) =>
@@ -272,7 +273,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   const p = await ctx.newPage();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await p.setViewportSize({ width, height });
-    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter"].map((n) => `/pages/${n}/`), ...blockViews]) {
+    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
       await p.goto(base + path);
       const found = await p.evaluate((desktop) => {
         const out = [];
@@ -305,7 +306,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           if (off) out.push(`outside its example frame: ${name(off)}`);
         }
         for (const e of document.querySelectorAll("input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], input[type=color], input[type=range], select"))
-          if (shown(e) && getComputedStyle(e).opacity !== "0" && (e.tagName !== "SELECT" || getComputedStyle(e).appearance !== "none")) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
+          if (shown(e) && getComputedStyle(e).opacity !== "0" && (!(e.tagName === "SELECT" || e.type === "range") || getComputedStyle(e).appearance !== "none")) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
         const lines = (e) => {
           const ys = [];
           const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);

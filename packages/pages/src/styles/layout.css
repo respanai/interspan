@@ -130,6 +130,13 @@
   text-box: trim-both cap alphabetic;
   text-wrap: balance;
 }
+/* On a desktop the name stays in view beside a long part, under the header, until the part ends. */
+@media (min-width: 1100px) {
+  .interspan-section[data-named] > .interspan-section-name {
+    position: sticky;
+    top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+  }
+}
 .interspan-section-content {
   grid-column: 2 / -1;
   min-width: 0;

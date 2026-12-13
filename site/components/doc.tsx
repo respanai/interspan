@@ -34,6 +34,7 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
     <Page
       brand={HOME}
       home="/"
+      maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
@@ -54,7 +55,6 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
               · MIT license
             </>
           }
-          maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
         />
       }
     >

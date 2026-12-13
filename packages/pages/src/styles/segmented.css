@@ -1,0 +1,46 @@
+/* Segmented: small buttons in a row with no gap. The chosen one takes the secondary fill, the rest are soft words.
+   Fill and color are all that change, so the row never moves. */
+@layer interspan.components {
+.interspan-segmented {
+  display: inline-flex;
+  flex: none;
+}
+.interspan-segmented button {
+  position: relative;
+  height: var(--interspan-control-small-height);
+  padding-inline: var(--interspan-control-small-padding);
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: transparent;
+  color: var(--interspan-color-ink-soft);
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--interspan-duration-fast),
+    color var(--interspan-duration-fast);
+}
+/* A finger gets the full target without the row taking the room. */
+.interspan-segmented button::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
+}
+.interspan-segmented button[aria-checked="true"] {
+  background: var(--interspan-color-wash);
+  color: var(--interspan-color-ink);
+}
+@media (hover: hover) {
+  .interspan-segmented button[aria-checked="false"]:hover {
+    color: var(--interspan-color-ink);
+  }
+}
+.interspan-segmented button:focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: calc(var(--interspan-size-outline) * -1);
+}
+}
