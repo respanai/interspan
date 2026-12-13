@@ -1,0 +1,106 @@
+// The numbers of a chart: round steps, one unit and precision for an axis, exact values for a tooltip, short ones for a headline.
+// Plain functions, no React, so a server component can use them too.
+
+/** What the numbers are. count: 48.2K. money: $4.2K. percent: a fraction, 0.12 is 12%. duration: milliseconds, 640ms, 4.6s, 1m 4s. */
+export type ChartFormat = "count" | "money" | "percent" | "duration";
+/** Color carries meaning only. ink is the default; success, warning and error say good, at risk and failed. */
+export type ChartTone = "ink" | "success" | "warning" | "error";
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+
+// ——— Numbers ———
+
+/** A round step near span / count: 1, 2, 2.5 or 5 times a power of ten. */
+export function niceStep(span: number, count: number) {
+  const raw = span / Math.max(1, count);
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const unit = raw / power;
+  return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 2.5 ? 2.5 : unit <= 5 ? 5 : 10) * power;
+}
+
+export type Scale = { lo: number; hi: number; ticks: number[]; step: number };
+
+/** The value axis: zero always on it, round ends, a few ticks. */
+export function valueScale(values: readonly number[], count: number, format: ChartFormat): Scale {
+  let lo = Math.min(0, ...values);
+  let hi = Math.max(0, ...values);
+  if (lo === hi) hi = format === "percent" ? 1 : 1;
+  let step = niceStep(hi - lo, count);
+  if (format === "duration") step = durationStep(step);
+  lo = Math.floor(lo / step) * step;
+  hi = Math.ceil(hi / step) * step;
+  const ticks: number[] = [];
+  for (let v = lo; v <= hi + step / 2; v += step) ticks.push(Math.round(v / step) * step);
+  return { lo, hi, ticks, step };
+}
+
+// Durations step on the clock: 1, 2, 5, 10, 15, 30 seconds or minutes, not 2.5 seconds.
+const CLOCK = [1, 2, 5, 10, 20, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10_000, 15_000, 30_000, MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE, 30 * MINUTE, HOUR];
+const durationStep = (step: number) => CLOCK.find((c) => c >= step) ?? Math.ceil(step / HOUR) * HOUR;
+
+const UNITS = [
+  { at: 1e9, suffix: "B" },
+  { at: 1e6, suffix: "M" },
+  { at: 1e3, suffix: "K" },
+];
+
+const decimalsFor = (step: number) => (step >= 1 ? 0 : Math.min(4, Math.ceil(-Math.log10(step) - 1e-9)));
+
+/** Tick labels: one unit and one precision for the whole axis. 0, 500K, 1M, 1.5M → 0, 0.5M, 1.0M, 1.5M. */
+export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) => string {
+  if (format === "percent") {
+    const d = decimalsFor(scale.step * 100);
+    return (v) => `${(v * 100).toFixed(d)}%`;
+  }
+  if (format === "duration") {
+    const top = Math.max(Math.abs(scale.lo), Math.abs(scale.hi));
+    const [div, suffix] = top >= 2 * MINUTE ? [MINUTE, "m"] : top >= 2000 ? [1000, "s"] : [1, "ms"];
+    const d = decimalsFor(scale.step / div);
+    return (v) => (v === 0 ? "0" : `${(v / div).toFixed(d)}${suffix}`);
+  }
+  const top = Math.max(Math.abs(scale.lo), Math.abs(scale.hi));
+  const unit = UNITS.find((u) => top >= u.at);
+  const div = unit?.at ?? 1;
+  const d = decimalsFor(scale.step / div);
+  const sign = format === "money" ? "$" : "";
+  return (v) => {
+    if (v === 0) return `${sign}0`;
+    const n = `${sign}${(Math.abs(v) / div).toFixed(d)}${unit?.suffix ?? ""}`;
+    return v < 0 ? `−${n}` : n;
+  };
+}
+
+const GROUPED = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const CENTS = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** A value exactly, as a tooltip or a table shows it: 48,213 · $1,204.50 · 12.4% · 1m 4s. */
+export function exact(v: number | null, format: ChartFormat): string {
+  if (v === null) return "–";
+  const sign = v < 0 ? "−" : "";
+  const a = Math.abs(v);
+  if (format === "money") return `${sign}$${Number.isInteger(a) ? GROUPED.format(a) : CENTS.format(a)}`;
+  if (format === "percent") return `${sign}${GROUPED.format(Math.round(a * 1000) / 10)}%`;
+  if (format === "duration") return `${sign}${duration(a)}`;
+  return `${sign}${GROUPED.format(a)}`;
+}
+
+function duration(ms: number) {
+  if (ms < 1000) return `${Math.round(ms)}ms`;
+  if (ms < MINUTE) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)}s`;
+  const m = Math.floor(ms / MINUTE);
+  const s = Math.round((ms % MINUTE) / 1000);
+  return s ? `${m}m ${s}s` : `${m}m`;
+}
+
+/** A headline number, short: 48.2K, $4.2K, 31.7M, 12.4%, 4.6s. One decimal under 100 of its unit. */
+export function compact(v: number, format: ChartFormat): string {
+  if (format === "percent") return exact(v, format);
+  if (format === "duration") return exact(v, format);
+  const a = Math.abs(v);
+  const unit = UNITS.find((u) => a >= u.at);
+  const sign = (v < 0 ? "−" : "") + (format === "money" ? "$" : "");
+  if (!unit) return `${sign}${a >= 100 || Number.isInteger(a) ? GROUPED.format(Math.round(a)) : a.toFixed(format === "money" ? 2 : 1)}`;
+  const n = a / unit.at;
+  return `${sign}${n >= 100 ? Math.round(n) : n.toFixed(1).replace(/\.0$/, "")}${unit.suffix}`;
+}
+

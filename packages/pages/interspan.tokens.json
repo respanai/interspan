@@ -911,10 +911,10 @@
     },
     "logo-large": {
       "$value": {
-        "value": 20,
+        "value": 24,
         "unit": "px"
       },
-      "$description": "Height of a wordmark logo in the header, with logoSize large"
+      "$description": "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab"
     },
     "mark": {
       "$value": {
@@ -929,6 +929,41 @@
         "unit": "px"
       },
       "$description": "Input text on a phone, so the page does not zoom"
+    },
+    "chart-small": {
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Height of a small chart, axes included"
+    },
+    "chart-large": {
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Height of a large chart, axes included"
+    },
+    "spark": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Height of a sparkline"
+    },
+    "stroke": {
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "A chart's data line"
+    },
+    "meter": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Thickness of a meter's bar"
     }
   },
   "radius": {
