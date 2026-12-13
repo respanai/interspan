@@ -1,6 +1,6 @@
-import { Callout, Code, CodeBlock, Method, Page, Row, Stack, Table, Text } from "interspan/pages";
+import { Callout, Code, CodeBlock, Method, Page, Row, Stack, Table, Text, type NavGroup } from "interspan/pages";
 
-const NAV = [
+const NAV: NavGroup[] = [
   { name: "Start", items: [{ name: "Introduction", href: "#intro" }, { name: "Keys", href: "#keys" }] },
   {
     name: "Reference",
@@ -8,16 +8,16 @@ const NAV = [
       {
         name: "Streams",
         items: [
-          { name: "Open a stream", href: "#streams-open" },
-          { name: "Get a stream", href: "#streams-get" },
-          { name: "Close a stream", href: "#streams-close" },
+          { name: "Open a stream", href: "#streams-open", method: "POST" },
+          { name: "Get a stream", href: "#streams-get", method: "GET" },
+          { name: "Close a stream", href: "#streams-close", method: "DELETE" },
         ],
       },
       {
         name: "Questions",
         items: [
-          { name: "Ask", href: "#questions-ask" },
-          { name: "List answers", href: "#questions-list" },
+          { name: "Ask", href: "#questions-ask", method: "POST" },
+          { name: "List answers", href: "#questions-list", method: "GET" },
         ],
       },
       { name: "Errors", href: "#errors" },
