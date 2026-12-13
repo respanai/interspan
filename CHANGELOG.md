@@ -2,6 +2,21 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.30.0 (2026-12-13)
+
+Charts, drawn by Interspan and styled like the rest. Gray by default; color only for meaning.
+
+- `import { LineChart, AreaChart, BarChart, Sparkline, Stat, Meter } from "interspan/charts"`. Hand a chart rows and say which key is x and which are y. No chart library underneath.
+- LineChart: one line per series, names at the line ends, the period before as a dashed line, a dashed last segment while a period is still open, marks for a budget or a target. AreaChart stacks.
+- BarChart: series stack; values under zero stack down from a zero line. `horizontal` puts names on the left.
+- One unit and one precision per axis: `format` is count (K/M/B), money ($), percent or duration (ms, s, m). Zero is always on the axis.
+- Hover or arrow keys show every value at that point, sorted, with a total when series stack. The tooltip stays inside the chart. Every chart carries a table of its rows for screen readers.
+- `tone` gives a series its meaning: success, warning or error. Everything else is shades of ink.
+- Stat: a label, a value, its change colored by whether up is good, and an optional trend line. Meter: turns orange at 80% and red at 100%. Sparkline: a trend in a table cell or a line of text.
+- Header: a brand with `logoSize: "large"` is 3 units tall, as the lab (24 at 390 and 1440, 30 at 1920).
+- Docs nav: a group name sits as far from its first link as the links sit from each other.
+- style.css names the layer order first: `theme, base, interspan, components, utilities`. Your styles in `base` sit under Interspan; Tailwind needs no setup when style.css is imported before it.
+
 ## 0.29.0 (2026-12-13)
 
 No setup. Install the package, import one stylesheet, use the components.

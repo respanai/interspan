@@ -8,6 +8,9 @@ const src = join(process.cwd(), "../packages/pages/src");
 const read = (file: string) => readFileSync(join(src, file), "utf8").trimEnd();
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 
+const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkline", "stat", "meter"]);
+const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
+
 /** How to add a component to a project, then every line of it: the component and its styles. */
 export function Source(props: { name: Exclude<RegistryName, "base"> }) {
   const item: RegistryItem = registry[props.name];
@@ -21,7 +24,7 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           label="Install"
           variant="switch"
           tabs={[
-            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/pages/style.css";`} /> },
+            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/pages/style.css";${CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "interspan/charts";` : ""}`} /> },
             {
               name: "Copy",
               content: (

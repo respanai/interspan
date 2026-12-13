@@ -1,6 +1,6 @@
 /* Base: what every element inside .interspan starts from. The reset has no weight (:where), so any component rule wins. */
 /* Interspan sits in two cascade layers, so any style of yours that is not in a layer wins over it, whatever its weight.
-   With Tailwind, declare `@layer theme, base, interspan, components, utilities;` first, so utilities win too. */
+   style.css declares `@layer theme, base, interspan, components, utilities;` first: import it before Tailwind and utilities win too. */
 @layer interspan.base, interspan.components;
 @layer interspan.base {
 .interspan {

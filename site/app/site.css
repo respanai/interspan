@@ -71,7 +71,7 @@ main:focus {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
-.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named]) {
+.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart) {
   max-inline-size: none;
 }
 /* A part in the other mode pads itself on the stage, since its ground differs from the stage around it. */

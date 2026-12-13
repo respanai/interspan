@@ -1,6 +1,6 @@
 {
   "name": "interspan",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
   "license": "MIT",
   "homepage": "https://design.respan.ai",
@@ -27,6 +27,10 @@
     "./pages": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "default": "./dist/charts.js"
     },
     "./pages/style.css": "./dist/style.css",
     "./pages/roboto-mono.css": "./dist/roboto-mono.css",

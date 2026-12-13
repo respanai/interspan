@@ -40,6 +40,9 @@
       ],
       "interspan/pages/roboto-mono.css": [
         "../packages/pages/src/fonts-roboto-mono.css"
+      ],
+      "interspan/charts": [
+        "../packages/pages/src/charts.ts"
       ]
     }
   },
