@@ -99,21 +99,7 @@
     margin-inline: calc(var(--interspan-layout-margin) * -1);
     padding-inline: var(--interspan-layout-margin);
   }
-  /* A table wider than the window fades out at the edge it continues past, so it reads as more to swipe to.
-     The fade follows the scroll; a table that fits has no scroll to follow, and no fade. */
-  @supports (animation-timeline: scroll()) {
-    .interspan-table-wrap {
-      mask-image: linear-gradient(
-        to right,
-        transparent,
-        black var(--interspan-table-fade-start),
-        black calc(100% - var(--interspan-table-fade-end)),
-        transparent
-      );
-      animation: interspan-table-fade both;
-      animation-timeline: scroll(self inline);
-    }
-  }
+  /* A table wider than the window swipes sideways and fades at the edge it continues past (ScrollArea's rules). */
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-layout-gutter);
   }
@@ -122,30 +108,4 @@
 .interspan-table :is(th, td)[data-align="end"] {
   font-variant-numeric: tabular-nums;
 }
-@keyframes interspan-table-fade {
-  0% {
-    --interspan-table-fade-start: 0;
-    --interspan-table-fade-end: var(--interspan-space-40);
-  }
-  10% {
-    --interspan-table-fade-start: var(--interspan-space-40);
-  }
-  90% {
-    --interspan-table-fade-end: var(--interspan-space-40);
-  }
-  100% {
-    --interspan-table-fade-start: var(--interspan-space-40);
-    --interspan-table-fade-end: 0;
-  }
-}
-}
-@property --interspan-table-fade-start {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0;
-}
-@property --interspan-table-fade-end {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0;
 }

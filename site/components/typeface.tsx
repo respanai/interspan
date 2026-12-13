@@ -25,7 +25,7 @@ export function Typeface(props: { name: ReactNode; family: "sans" | "mono"; down
       <div className="typeface-set">{SET}</div>
       <div className="typeface-weights">
         {WEIGHTS.map(([w, n]) => (
-          <Stack key={w} gap={8}>
+          <Stack key={w} gap={12}>
             <div className="typeface-weight" data-weight={w}>
               {props.family === "mono" ? "req_8f2a" : "Hamburg"}
             </div>

@@ -1,0 +1,73 @@
+/* ScrollArea: anything that scrolls. The content fades out at an edge with more past it, and only there: no fade
+   at the start before it has moved, none at the end once reached, none when it fits. The fade is as deep as what is
+   left past the edge, up to 24, so content that overflows by a hair loses a hair and not its last letters. The fade is a mask on the content,
+   so it works on any ground in both modes. The fade follows the scroll with no script; where the browser cannot tie an
+   animation to a scroll, the content is cut plainly. The scrollbar is thin and shows only under the pointer, and reaching
+   the end never scrolls the page behind. */
+@layer interspan.components {
+.interspan-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.interspan-scroll[data-axis="y"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.interspan-scroll[data-axis="x"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+@media (hover: hover) {
+  .interspan-scroll:hover {
+    scrollbar-color: var(--interspan-color-line) transparent;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .interspan-scroll {
+    mask-image: linear-gradient(
+      var(--interspan-scroll-direction),
+      transparent,
+      black var(--interspan-scroll-before),
+      black calc(100% - var(--interspan-scroll-after)),
+      transparent
+    );
+    animation: interspan-scroll-before both, interspan-scroll-after both;
+    animation-range: 0 var(--interspan-space-24), calc(100% - var(--interspan-space-24)) 100%;
+  }
+  .interspan-scroll[data-axis="y"] {
+    --interspan-scroll-direction: to bottom;
+    animation-timeline: scroll(self block), scroll(self block);
+  }
+  .interspan-scroll[data-axis="x"] {
+    --interspan-scroll-direction: to right;
+    animation-timeline: scroll(self inline), scroll(self inline);
+  }
+}
+@keyframes interspan-scroll-before {
+  0% {
+    --interspan-scroll-before: 0;
+  }
+  100% {
+    --interspan-scroll-before: var(--interspan-space-24);
+  }
+}
+@keyframes interspan-scroll-after {
+  0% {
+    --interspan-scroll-after: var(--interspan-space-24);
+  }
+  100% {
+    --interspan-scroll-after: 0;
+  }
+}
+}
+@property --interspan-scroll-before {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --interspan-scroll-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}

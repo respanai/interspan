@@ -45,6 +45,7 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
       { name: "Steps", also: "instructions how to" },
       { name: "Quote", also: "blockquote testimonial" },
       { name: "Callout", also: "alert note banner admonition" },
+      { name: "Compare", also: "do dont good bad right wrong example" },
       { name: "Sidenote", also: "margin note footnote" },
       { name: "Accordion", also: "faq disclosure collapse" },
       { name: "Clauses", also: "terms legal policy" },
@@ -55,6 +56,7 @@ export const COMPONENT_GROUPS: { name: string; items: { name: string; also: stri
   {
     name: "Data and media",
     items: [
+      { name: "ScrollArea", also: "scroll overflow fade" },
       { name: "Table", also: "grid columns" },
       { name: "Figures", also: "stats metrics kpi numbers" },
       { name: "Rows", also: "posts releases list" },

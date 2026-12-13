@@ -59,8 +59,6 @@
   min-height: 0;
   max-height: calc(var(--interspan-control-small-height) * 10.5);
   padding-block: var(--interspan-space-4);
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 .interspan-picker-option {
   display: flex;
@@ -125,45 +123,17 @@
 .interspan-picker-search::-webkit-search-cancel-button {
   display: none;
 }
-/* Custom span: two days and Apply, under the presets, on the list's padding. */
+/* Custom span: a month to pick both ends in, and Apply, under the presets. */
 .interspan-picker-custom {
-  display: grid;
-  gap: var(--interspan-space-16);
-  padding: var(--interspan-space-12) var(--interspan-control-small-padding) var(--interspan-control-small-padding);
+  display: flex;
+  flex-direction: column;
   border-top: var(--interspan-size-line) solid var(--interspan-color-line);
 }
-.interspan-picker-day {
-  display: grid;
-  gap: var(--interspan-space-8);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
-}
-.interspan-picker-day > span {
-  text-box: trim-both cap alphabetic;
-}
-.interspan-picker-day > input {
-  box-sizing: border-box;
-  width: 100%;
-  height: var(--interspan-control-small-height);
-  margin: 0;
-  padding: 0 var(--interspan-control-small-padding);
-  border: 0;
-  border-radius: var(--interspan-radius);
-  background: var(--interspan-color-wash);
-  color: var(--interspan-color-ink);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-  color-scheme: inherit;
-  outline: var(--interspan-size-line) solid transparent;
-  outline-offset: calc(var(--interspan-size-line) * -1);
-}
-.interspan-picker-day > input:focus {
-  outline-color: var(--interspan-color-ink);
+.interspan-picker-custom > .interspan-button {
+  margin: 0 var(--interspan-space-8) var(--interspan-space-8);
 }
 @media (max-width: 639px) {
-  .interspan-picker-search,
-  .interspan-picker-day > input {
+  .interspan-picker-search {
     font-size: var(--interspan-size-input-phone);
   }
 }

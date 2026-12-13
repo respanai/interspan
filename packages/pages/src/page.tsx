@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { flag } from "./flag";
 import { useHoldPage } from "./hold";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
@@ -330,8 +331,22 @@ export function Page(props: {
   footer?: ReactNode;
   children: ReactNode;
 }) {
+  // With a nav the page is a frame: the footer stays at the window's foot, and the side ends where it starts. The footer's
+  // height is read here, so the side's room is the window less the header and the footer, whatever the footer holds.
+  const page = useRef<HTMLDivElement>(null);
+  const hasNav = !!props.nav;
+  useEffect(() => {
+    const root = page.current;
+    const foot = root?.querySelector<HTMLElement>(":scope > .interspan-page-foot");
+    if (!root || !foot || !hasNav) return;
+    const keep = () => root.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height}px`);
+    keep();
+    const observer = new ResizeObserver(keep);
+    observer.observe(foot);
+    return () => observer.disconnect();
+  }, [hasNav]);
   return (
-    <div className="interspan interspan-page" data-mode={props.mode}>
+    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)}>
       <Header
         brand={props.brand}
         home={props.home}
@@ -350,7 +365,7 @@ export function Page(props: {
           <PageSide groups={props.nav.groups} current={props.nav.current} />
         ) : null}
       </div>
-      {props.footer}
+      {props.footer ? <div className="interspan-page-foot">{props.footer}</div> : null}
     </div>
   );
 }
@@ -371,7 +386,7 @@ function PageSide(props: { groups: NavGroup[]; current: string }) {
     return () => el.removeEventListener("scroll", keep);
   }, [current]);
   return (
-    <div ref={side} className="interspan-page-side">
+    <div ref={side} className="interspan-page-side interspan-scroll" data-axis="y">
       <Nav groups={props.groups} current={props.current} />
     </div>
   );
