@@ -33,6 +33,8 @@
 
   --interspan-font-family-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --interspan-font-family-mono: "Respan Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --interspan-mark-open: "[";
+  --interspan-mark-close: "]";
   --interspan-font-weight-regular: 400;
   --interspan-font-weight-strong: 500;
   --interspan-tracking-display: -0.022em;

@@ -2,8 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## Unreleased
+## 0.31.0 (2026-12-13)
 
+- Breaking: Button has three variants: primary, secondary and plain. `bracket` is gone because the brackets are the brand's mark, drawn on every primary: they open around the words under a pointer and close on the press, as the lab's buttons. The tokens `--interspan-mark-open` and `--interspan-mark-close` hold the marks; set both to `none` for a primary with no mark. The brackets now show whole, feet above and below the capitals, centered on them (they were cut at the foot).
+- Header on a phone: the first secondary stays beside the menu, or the primary when there is no secondary. A primary beside a secondary is for a desk and is left out; plain actions go in the menu. With nothing for the menu to hold, there is none.
+- Opening a dialog, search or menu no longer moves the page sideways. The scrollbar's room is kept only where the window drew a scrollbar.
+- A Page anywhere in the body takes the browser margin off and paints the window in paper (it had to be the body's direct child).
+- Checkbox takes `size`: small sits in a row of small controls, at a small button's height with label-size words.
+- A plain button at either end of a Row hangs its side padding, so its words meet the edge like the fields above it.
+- Key hints inside buttons and the search trigger are hidden on touch screens.
+- Figures never break a number across lines.
+- Command: Enter on a result goes through its link, so a router or a preview handles it as it would a click.
+- Page: main has `id="main"`, so a skip link works without script.
+- Licenses: the typefaces are under the SIL Open Font License, not MIT, and LICENSE and the README now say so. The package carries the licenses of Respan Mono, Inter and Roboto Mono in `dist/fonts`.
+- Docs: Components shows every component live, in groups by what it is for, with plainer lines and the names people search for. Links in examples no longer move the page, and the examples use real addresses. The build fails on a link to "#" or to a part of a page that does not exist.
 - Writing: a textarea that is only text, for a title, a lead or a source, and grows with what it holds.
 - FileGrid, Dropzone and FileButton: a media library. Folders and files in a grid, drop files anywhere on it, or choose them with a button.
 - Field: `hint`, `disabled`, `mono`, `type="date"` and `hideLabel`. Select: `disabled` and `hideLabel`.

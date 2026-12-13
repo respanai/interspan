@@ -2,7 +2,7 @@ import { Button, Checkbox, Field, Select, Stack } from "interspan/pages";
 
 export default function FieldForm() {
   return (
-    <form action="#">
+    <form action="/subscribe/">
       <Stack gap={24}>
         <Field
           size="large"

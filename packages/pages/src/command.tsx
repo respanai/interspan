@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
 
@@ -83,6 +84,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   const list = useRef<HTMLDivElement>(null);
   const id = useId();
   const [open, setOpen] = useState(false);
+  useHoldPage(open);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
@@ -145,6 +147,12 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
     if (item.href !== undefined) {
       if (isNewTab) {
         window.open(item.href, "_blank", "noopener");
+        return;
+      }
+      // Through the link itself, so whatever answers a click on it (a router, a preview) answers this too.
+      const link = list.current?.querySelector<HTMLAnchorElement>('a[aria-selected="true"]');
+      if (link) {
+        link.click();
         return;
       }
       setOpen(false);

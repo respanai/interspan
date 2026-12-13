@@ -19,6 +19,7 @@ export default function Page() {
           rows={[
             [<Code key="0" copy>label</Code>, "What ticking it means.", "Required"],
             [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
+            [<Code key="s" copy>size</Code>, "small, large", "large"],
             [<Code key="2" copy>checked, onChange</Code>, "Ticked or not, owned by the page.", "None"],
             [<Code key="3" copy>defaultChecked</Code>, "true, false", "false"],
             [<Code key="4" copy>required</Code>, "true, false", "false"],

@@ -33,6 +33,11 @@
           "target": "components/interspan/flag.ts"
         },
         {
+          "path": "packages/pages/src/hold.ts",
+          "type": "registry:file",
+          "target": "components/interspan/hold.ts"
+        },
+        {
           "path": "packages/pages/src/styles/base.css",
           "type": "registry:file",
           "target": "components/interspan/styles/base.css"

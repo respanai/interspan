@@ -25,6 +25,19 @@
 .interspan-row[data-align="end"] {
   align-items: flex-end;
 }
+/* Plain has no fill, so its side padding is empty room: at either end of a row it hangs, and its words meet the edge. */
+.interspan-row > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
+  margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
+}
+.interspan-row > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
+  margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
+}
+.interspan-row > .interspan-button[data-variant="plain"][data-size="large"]:first-child {
+  margin-inline-start: calc(var(--interspan-control-large-padding) * -1);
+}
+.interspan-row > .interspan-button[data-variant="plain"][data-size="large"]:last-child {
+  margin-inline-end: calc(var(--interspan-control-large-padding) * -1);
+}
 .interspan-row[data-spread] {
   justify-content: space-between;
 }
