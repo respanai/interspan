@@ -310,6 +310,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     await p.setViewportSize({ width, height });
     for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
       await p.goto(base + path);
+      // Parts measure themselves once the fonts are in; read the page after that.
+      await p.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
       const found = await p.evaluate((desktop) => {
         const out = [];
         const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length > 0;
