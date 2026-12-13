@@ -7,7 +7,7 @@ export default function DropzoneUpload() {
   return (
     <Dropzone label="Drop to upload" onFiles={(files) => setNames(files.map((file) => file.name))}>
       <Stack gap={16}>
-        <Text size="body" tone="soft">
+        <Text size="body" tone="secondary">
           {names.length ? `Chose ${names.join(", ")}` : "Drop images here, or choose them."}
         </Text>
         <FileButton size="small" variant="secondary" accept="image/*" multiple onFiles={(files) => setNames(files.map((file) => file.name))}>

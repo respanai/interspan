@@ -5,7 +5,7 @@ export type TableColumn = {
   name: string;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
-  tone?: "ink" | "soft";
+  tone?: "primary" | "secondary";
   nowrap?: boolean;
   /** A mark or a few words: the column is 104 wide, and longer words wrap inside it. */
   narrow?: boolean;
@@ -37,7 +37,7 @@ export function Table(props: { columns: TableColumn[]; rows: ReactNode[][]; capt
                 <td
                   key={j}
                   data-align={c.align ?? "start"}
-                  data-tone={c.tone ?? "ink"}
+                  data-tone={c.tone ?? "primary"}
                   data-nowrap={flag(c.nowrap)}
                   data-narrow={flag(c.narrow)}
                 >

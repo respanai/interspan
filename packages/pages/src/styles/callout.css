@@ -5,17 +5,17 @@
   flex-direction: column;
   gap: var(--interspan-space-8);
   padding-inline-start: var(--interspan-space-16);
-  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-callout-kind {
   font: var(--interspan-font-label);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-label);
   text-box: trim-both cap alphabetic;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-callout:not([data-tone="note"], [data-tone="tip"]) .interspan-callout-kind {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-callout[data-tone="warning"] {
   border-inline-start-color: var(--interspan-color-warning);

@@ -21,7 +21,7 @@ export default function Page() {
           columns={[
             { name: "Prop", nowrap: true },
             { name: "Values" },
-            { name: "Default", tone: "soft", narrow: true },
+            { name: "Default", tone: "secondary", narrow: true },
           ]}
           rows={[
             [

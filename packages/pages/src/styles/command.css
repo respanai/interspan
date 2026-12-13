@@ -8,7 +8,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   cursor: pointer;
@@ -16,7 +16,7 @@
 }
 @media (hover: hover) {
   .interspan-command-trigger:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 /* The word is trimmed to its capitals, so the trigger's middle is the middle of the word, level with the header's links. */
@@ -56,10 +56,10 @@
   width: calc(100% - var(--interspan-layout-margin) * 2);
   max-width: calc(var(--interspan-size-measure) + var(--interspan-space-168));
   padding: 0;
-  border: var(--interspan-size-line) solid var(--interspan-color-line);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
   border-radius: var(--interspan-radius);
-  background: var(--interspan-color-paper);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
   opacity: 0;
   translate: 0 var(--interspan-travel);
   transition:
@@ -69,7 +69,7 @@
     display var(--interspan-duration-leave) allow-discrete;
 }
 .interspan-command::backdrop {
-  background: var(--interspan-color-shade);
+  background: var(--interspan-color-bg-overlay);
   opacity: 0;
   transition: inherit;
 }
@@ -103,14 +103,14 @@
   height: var(--interspan-control-large-height);
   padding-inline: var(--interspan-space-16);
   border: 0;
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
   background: none;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   outline: none;
 }
 .interspan-command-input::placeholder {
-  color: var(--interspan-color-ink-muted);
+  color: var(--interspan-color-text-tertiary);
 }
 @media (max-width: 639px) {
   .interspan-command-input {
@@ -125,7 +125,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--interspan-color-line) transparent;
+  scrollbar-color: var(--interspan-color-border) transparent;
 }
 .interspan-command-group + .interspan-command-group {
   margin-top: var(--interspan-space-8);
@@ -134,7 +134,7 @@
   padding: var(--interspan-space-8) var(--interspan-space-16);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 /* A line: the title, what it is, and on the chosen line what Enter does. Typed letters are ink, the rest soft. */
 .interspan-command-item {
@@ -156,7 +156,7 @@
   }
 }
 .interspan-command-item[aria-selected="true"] {
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
 }
 .interspan-command-title {
   flex: 1;
@@ -166,17 +166,17 @@
   white-space: nowrap;
 }
 .interspan-command-input:not(:placeholder-shown) ~ .interspan-command-list .interspan-command-title {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-command-title mark {
   background: none;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
 }
 .interspan-command-trail {
   flex: none;
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 /* What Enter does keeps its room on every line, so the trail never moves as the choice moves. */
 .interspan-command-does {
@@ -185,7 +185,7 @@
   text-align: end;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   visibility: hidden;
 }
 .interspan-command-item[aria-selected="true"] .interspan-command-does {
@@ -204,16 +204,16 @@
   padding: var(--interspan-space-16);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-command-keys {
   display: flex;
   gap: var(--interspan-space-16);
   padding: var(--interspan-space-8) var(--interspan-space-16);
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 @media (max-width: 639px), (pointer: coarse) {
   .interspan-command-keys {

@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>label</Code>, "Names the group of actions, on the button.", "Required"],
             [<Code key="1" copy>items</Code>, "name, and href for a place or onSelect for an action.", "Required"],

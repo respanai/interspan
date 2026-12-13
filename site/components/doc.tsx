@@ -107,7 +107,7 @@ export function Doc(props: { path: string; name: string; lead: string; children:
             <Text as="h1" size="display">
               {props.name}
             </Text>
-            <Text size="lead" tone="soft">
+            <Text size="lead" tone="secondary">
               {props.lead}
             </Text>
           </Stack>
@@ -165,7 +165,7 @@ export function Pair(props: { good: ReactNode; goodNote: string; bad: ReactNode;
       </div>
       <div>
         <Stage kind="example">{props.bad}</Stage>
-        <Text size="label" tone="soft">
+        <Text size="label" tone="secondary">
           Don’t. {props.badNote}
         </Text>
       </div>

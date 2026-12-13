@@ -8,7 +8,7 @@
 .interspan-one-time-code label {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
   margin-bottom: var(--interspan-space-8);
 }
@@ -44,18 +44,18 @@
   box-sizing: border-box;
   min-width: 0;
   height: var(--interspan-control-large-height);
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
   outline: var(--interspan-size-line) solid transparent;
   outline-offset: calc(var(--interspan-size-line) * -1);
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
   font-variant-numeric: tabular-nums;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   transition: outline-color var(--interspan-duration-fast);
 }
 /* The box being written in takes a hairline of ink inside, as a Field does. */
 .interspan-one-time-code-box[data-current] {
-  outline-color: var(--interspan-color-ink);
+  outline-color: var(--interspan-color-text);
 }
 .interspan-one-time-code[data-invalid] .interspan-one-time-code-box {
   outline-color: var(--interspan-color-error);

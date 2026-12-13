@@ -36,11 +36,11 @@
   background-clip: padding-box;
 }
 .interspan-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: var(--interspan-color-line);
+  background-color: var(--interspan-color-border);
 }
 @media (hover: hover) {
   .interspan-scroll:hover {
-    scrollbar-color: var(--interspan-color-line) transparent;
+    scrollbar-color: var(--interspan-color-border) transparent;
   }
 }
 @supports (animation-timeline: scroll()) {

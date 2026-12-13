@@ -258,7 +258,7 @@ export function Header(props: {
             {props.nav?.groups.map((g) => (
               <div key={g.name}>
                 <div className="interspan-nav-name">
-                  <Text as="div" size="label" tone="soft">
+                  <Text as="div" size="label" tone="secondary">
                     {g.name}
                   </Text>
                 </div>
@@ -287,7 +287,7 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
       {props.groups.map((g) => (
         <div key={g.name}>
           <div className="interspan-nav-name">
-            <Text as="div" size="label" tone="soft">
+            <Text as="div" size="label" tone="secondary">
               {g.name}
             </Text>
           </div>
@@ -354,12 +354,12 @@ export function Footer(props: FooterProps) {
   if (!props.groups && !props.logo && !props.legal && !props.social) {
     return (
       <footer className="interspan-footer">
-        <Text size="label" tone="soft">
+        <Text size="label" tone="secondary">
           {props.note}
         </Text>
         {links}
         {props.maker ? (
-          <Text as="span" size="label" tone="soft">
+          <Text as="span" size="label" tone="secondary">
             <span className="interspan-footer-maker">
               by
               <Anchor href={props.maker.href} aria-label={props.maker.label}>
@@ -376,7 +376,7 @@ export function Footer(props: FooterProps) {
       <div className="interspan-footer-top">
         <div className="interspan-footer-brand">
           {props.logo ? <div className="interspan-footer-logo">{props.logo}</div> : null}
-          <Text size="label" tone="soft">
+          <Text size="label" tone="secondary">
             {props.note}
           </Text>
         </div>
@@ -384,7 +384,7 @@ export function Footer(props: FooterProps) {
           <div className="interspan-footer-groups" data-groups={Math.min(props.groups.length, 4)}>
             {props.groups.slice(0, 4).map((g) => (
               <div key={g.name} className="interspan-footer-group">
-                <Text as="div" size="label" tone="soft">
+                <Text as="div" size="label" tone="secondary">
                   {g.name}
                 </Text>
                 <ul>
@@ -402,7 +402,7 @@ export function Footer(props: FooterProps) {
       <div className="interspan-footer-bottom">
         <div className="interspan-footer-legal">
           {props.legal ? (
-            <Text size="label" tone="soft">
+            <Text size="label" tone="secondary">
               {props.legal}
             </Text>
           ) : null}

@@ -35,8 +35,8 @@ export default function Page() {
         <Table
           columns={[
             { name: "Token", nowrap: true },
-            { name: "Light", tone: "soft", nowrap: true },
-            { name: "Dark", tone: "soft", nowrap: true },
+            { name: "Light", tone: "secondary", nowrap: true },
+            { name: "Dark", tone: "secondary", nowrap: true },
           ]}
           rows={names.map((n) => [
             <Code key={n} copy={`var(--interspan-color-${n})`}>

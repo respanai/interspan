@@ -18,7 +18,7 @@
 .interspan-tiles a {
   display: flex;
   flex-direction: column;
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-decoration: none;
 }
 /* The box has the shape; the image fills it, so a framework's image with `fill` fits as a plain img does. */
@@ -27,7 +27,7 @@
   display: block;
   margin-bottom: var(--interspan-space-16);
   overflow: hidden;
-  background: var(--interspan-color-wash);
+  background: var(--interspan-color-bg-subtle);
 }
 .interspan-tiles-image img {
   display: block;
@@ -57,7 +57,7 @@
   margin-top: var(--interspan-space-12);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 /* Meta over the title: it comes first and the step falls between it and the title. */
 .interspan-tiles[data-order="meta-title"] .interspan-tiles-meta {

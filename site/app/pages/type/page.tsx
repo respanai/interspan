@@ -23,10 +23,11 @@ const SAMPLE: Record<TextSize, string> = {
   label: "Quiet type, set with care",
   overline: "Section",
 };
-const TONES: [TextTone, "ink" | "ink-soft" | "ink-muted"][] = [
-  ["ink", "ink"],
-  ["soft", "ink-soft"],
-  ["muted", "ink-muted"],
+const TONES: [TextTone, "text" | "text-secondary" | "text-tertiary" | "text-quaternary"][] = [
+  ["primary", "text"],
+  ["secondary", "text-secondary"],
+  ["tertiary", "text-tertiary"],
+  ["quaternary", "text-quaternary"],
 ];
 const track = (n: number) => (n === 0 ? "0" : `${n}em`);
 
@@ -36,7 +37,7 @@ export default function Page() {
       <Section name="Typefaces">
         <Typeface name="Inter" family="sans" download={{ label: "Download", href: "https://rsms.me/inter/download/" }} />
         <MonoTypeface />
-        <Text size="label" tone="soft">
+        <Text size="label" tone="secondary">
           Respan Mono is based on Roboto Mono. Both typefaces are under the SIL Open Font License, not MIT.
         </Text>
       </Section>

@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>href</Code>, "Where it goes.", "Required"],
             [<Code key="1" copy>logo</Code>, "A small mark in a square: a ProviderLogo, or your own mark. Leave it out rather than draw a stand-in.", "None"],
@@ -26,7 +26,7 @@ export default function Page() {
       </Section>
       <Section name="ProviderLogo">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>name</Code>, "openai, anthropic, google, mistral, meta, deepseek, xai, vercel", "Required"],
             [<Code key="1" copy>decorative</Code>, "Not read out, for a logo beside its written name.", "false"],

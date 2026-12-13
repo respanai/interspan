@@ -12,7 +12,7 @@
   border: 0;
   border-radius: var(--interspan-radius);
   background: transparent;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-label);
@@ -31,20 +31,20 @@
   inset-block: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
 }
 .interspan-segmented button[aria-checked="true"] {
-  background: var(--interspan-color-wash);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
 }
 @media (hover: hover) {
   .interspan-segmented button[aria-checked="false"]:not(:disabled):hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 .interspan-segmented button:disabled {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
   cursor: not-allowed;
 }
 .interspan-segmented button[aria-checked="true"]:disabled {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 /* A tool's key sits after its words inside the segment, on a cap that stays visible on the chosen fill. */
 .interspan-segmented button:has(> .interspan-kbd) {
@@ -56,7 +56,7 @@
   font-weight: var(--interspan-font-weight-regular);
 }
 .interspan-segmented button[aria-checked="true"] > .interspan-kbd {
-  background: var(--interspan-color-paper);
+  background: var(--interspan-color-bg);
 }
 .interspan-segmented button:focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus);

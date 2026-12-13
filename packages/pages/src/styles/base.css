@@ -4,8 +4,8 @@
 @layer interspan.base, interspan.components;
 @layer interspan.base {
 .interspan {
-  background: var(--interspan-color-paper);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   -webkit-font-smoothing: antialiased;
@@ -38,17 +38,17 @@
   margin: 0;
 }
 :where(html:has(.interspan-page, .interspan-header)) {
-  background: var(--interspan-color-paper);
+  background: var(--interspan-color-bg);
 }
 :where(.interspan) {
   -webkit-tap-highlight-color: transparent;
-  caret-color: var(--interspan-color-ink);
-  accent-color: var(--interspan-color-ink);
+  caret-color: var(--interspan-color-text);
+  accent-color: var(--interspan-color-text);
   overflow-wrap: break-word;
   font-synthesis: none;
 }
 :where(.interspan) ::marker {
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 :where(.interspan) :is(img, a) {
@@ -87,8 +87,8 @@
 }
 /* Autofill keeps the page's colors instead of the browser's yellow or blue. */
 :where(.interspan) :is(input, textarea):autofill {
-  -webkit-text-fill-color: var(--interspan-color-ink);
-  box-shadow: inset 0 0 0 100vmax var(--interspan-color-paper);
+  -webkit-text-fill-color: var(--interspan-color-text);
+  box-shadow: inset 0 0 0 100vmax var(--interspan-color-bg);
 }
 
 /* Focus, from the keyboard only, and one mark for everything: a 2px ink ring a step off the edge. The page shows
@@ -103,8 +103,8 @@
 
 /* Selection: a gray wash, and the text keeps its own color. It reaches the whole page, not only the system's part. */
 :where(:root:has(.interspan)) ::selection {
-  background: var(--interspan-color-select);
-  color: var(--interspan-color-ink);
+  background: var(--interspan-color-bg-selected);
+  color: var(--interspan-color-text);
 }
 .interspan-visually-hidden {
   position: absolute;
@@ -131,7 +131,7 @@
   }
   :where(.interspan) a[href^="http"]:not(.interspan-button)::after {
     content: " (" attr(href) ")";
-    color: var(--interspan-color-ink-soft);
+    color: var(--interspan-color-text-secondary);
   }
   :where(.interspan) :is(h1, h2, h3) {
     break-after: avoid;

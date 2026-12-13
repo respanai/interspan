@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.47.0 (2026-12-13)
+
+Colors named by role
+
+- Breaking: every color token is renamed by role, then variant, then state. paper is bg, wash is bg-subtle, raised is bg-raised, select is bg-selected, shade is bg-overlay, line is border, edge is border-strong, raised-edge is border-raised, lift is shadow.
+- Breaking: ink splits in two. Text is text; the dark fill of a primary button, tooltip, checked box or selected tab is bg-inverse, with bg-inverse-hover and bg-inverse-pressed. on-ink is text-inverse.
+- Breaking: ink-soft, ink-muted and ink-faint are text-secondary, text-tertiary and text-quaternary. States end in -hover and -pressed everywhere (wash-press is bg-subtle-pressed, error-press is error-pressed).
+- Breaking: video colors are bg-media, bg-media-overlay, bg-media-track, text-on-media and text-on-media-secondary.
+- Breaking: Text tone is primary, secondary, tertiary or quaternary (was ink, soft, muted, faint). Table column tone is primary or secondary. Chart tone ink is neutral.
+- The color page is grouped by role: backgrounds, text, borders, video, meaning.
+
 ## 0.46.2 (2026-12-13)
 
 Provider logos

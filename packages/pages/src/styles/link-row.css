@@ -12,7 +12,7 @@
   display: block;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   text-decoration: underline transparent var(--interspan-size-line);
   text-underline-offset: 0.4em;
   text-box: trim-both cap alphabetic;
@@ -28,12 +28,12 @@
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
 }
 .interspan-link-row a[aria-current="page"] {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   text-decoration-color: currentColor;
 }
 @media (hover: hover) {
   .interspan-link-row a:hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
 }
 @media (hover: none) {

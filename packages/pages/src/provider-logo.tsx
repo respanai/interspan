@@ -1,5 +1,5 @@
 /**
- * Provider logos, one color: each takes the color of the text around it, so it works on paper, wash and dark alike.
+ * Provider logos, one color: each takes the color of the text around it, so it works on any background, light or dark.
  * The set an AI product needs on an integrations or models page. A name outside the set is a type error.
  */
 

@@ -73,13 +73,13 @@ export default function Release() {
           <Cell span={3}>
             <Stack gap={40} as="header">
               <Stack gap={24}>
-                <Text size="overline" tone="soft">
+                <Text size="overline" tone="secondary">
                   Version 4.0
                 </Text>
                 <Text as="h1" size="display">
                   Notes that sync before you look up.
                 </Text>
-                <Text size="lead" tone="soft">
+                <Text size="lead" tone="secondary">
                   Plume 4.0 writes every change on your device first, then syncs it in under half a second.
                 </Text>
               </Stack>
@@ -134,7 +134,7 @@ export default function Release() {
                   <Text size="heading">{plan.name}</Text>
                   <Stack gap={8}>
                     <Text size="title">{plan.price}</Text>
-                    <Text size="label" tone="soft">
+                    <Text size="label" tone="secondary">
                       {plan.note}
                     </Text>
                   </Stack>
@@ -156,7 +156,7 @@ export default function Release() {
           <Cell span={2}>
             <form action="#sign-up">
               <Stack gap={24}>
-                <Text size="body" tone="soft">
+                <Text size="body" tone="secondary">
                   Free for one person. No card needed.
                 </Text>
                 <Field size="large" label="Name" name="name" autoComplete="name" />
@@ -185,7 +185,7 @@ export default function Release() {
                     <Text as="h3" size="heading">
                       {release.version}
                     </Text>
-                    <Text size="label" tone="soft">
+                    <Text size="label" tone="secondary">
                       {release.date}
                     </Text>
                   </Row>

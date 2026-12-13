@@ -18,7 +18,7 @@ export default function Changelog() {
             <Text as="h1" size="title">
               Changelog
             </Text>
-            <Text size="body" tone="soft">
+            <Text size="body" tone="secondary">
               A release every week.
             </Text>
           </Stack>

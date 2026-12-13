@@ -97,21 +97,21 @@
   inset-inline: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
 }
 .interspan-button[data-variant="primary"] {
-  background-color: var(--interspan-color-ink);
-  color: var(--interspan-color-on-ink);
+  background-color: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
 }
 .interspan-button[data-variant="danger"] {
   background-color: var(--interspan-color-error);
-  color: var(--interspan-color-on-ink);
+  color: var(--interspan-color-text-inverse);
 }
 .interspan-button[data-variant="secondary"] {
-  background-color: var(--interspan-color-wash);
-  color: var(--interspan-color-ink);
+  background-color: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
 }
 /* Plain: words with no fill. Soft until pointed at or held. */
 .interspan-button[data-variant="plain"] {
   background-color: transparent;
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
   transition: color var(--interspan-duration-fast);
 }
 /* Full width fills its container, as a field does, so a form's button and its lines end together. */
@@ -123,13 +123,13 @@
   cursor: default;
 }
 .interspan-button[data-variant="primary"]:is(:disabled, [aria-disabled="true"]) {
-  background-color: var(--interspan-color-ink-soft);
+  background-color: var(--interspan-color-text-secondary);
 }
 .interspan-button[data-variant="danger"]:is(:disabled, [aria-disabled="true"]) {
-  background-color: var(--interspan-color-ink-soft);
+  background-color: var(--interspan-color-text-secondary);
 }
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
-  color: var(--interspan-color-ink-faint);
+  color: var(--interspan-color-text-quaternary);
 }
 /* Bracket: a primary whose brand marks are text. Closed, each mark has no width. Under a pointer they open around the
    words and the button widens with them; the press closes them again. As the lab's Get API key. One per page.
@@ -137,12 +137,12 @@
    center on them. A brand with no mark sets mark-open and mark-close to none. */
 .interspan-button[data-variant="bracket"] {
   gap: 0;
-  background-color: var(--interspan-color-ink);
-  color: var(--interspan-color-on-ink);
+  background-color: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
   transition: gap var(--interspan-duration-arrive);
 }
 .interspan-button[data-variant="bracket"]:is(:disabled, [aria-disabled="true"]) {
-  background-color: var(--interspan-color-ink-soft);
+  background-color: var(--interspan-color-text-secondary);
 }
 /* Clipped sideways only, so it can open from no width; a bracket reaches above the capitals and below the baseline,
    and nothing may cut it there. */
@@ -168,16 +168,16 @@
 }
 @media (hover: hover) {
   .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover {
-    background-color: var(--interspan-color-ink-hover);
+    background-color: var(--interspan-color-bg-inverse-hover);
   }
   .interspan-button[data-variant="danger"]:not(:disabled, [aria-disabled="true"]):hover {
     background-color: var(--interspan-color-error-hover);
   }
   .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):hover {
-    background-color: var(--interspan-color-wash-hover);
+    background-color: var(--interspan-color-bg-subtle-hover);
   }
   .interspan-button[data-variant="plain"]:not(:disabled, [aria-disabled="true"]):hover {
-    color: var(--interspan-color-ink);
+    color: var(--interspan-color-text);
   }
   .interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):hover {
     gap: 0.28em;
@@ -194,29 +194,29 @@
 }
 /* A press never changes the size: the fill takes one more step, the moment it is held. */
 .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):active {
-  background-color: var(--interspan-color-ink-press);
+  background-color: var(--interspan-color-bg-inverse-pressed);
   transition: none;
 }
 .interspan-button[data-variant="danger"]:not(:disabled, [aria-disabled="true"]):active {
-  background-color: var(--interspan-color-error-press);
+  background-color: var(--interspan-color-error-pressed);
   transition: none;
 }
 .interspan-button[data-variant="secondary"]:not(:disabled, [aria-disabled="true"]):active {
-  background-color: var(--interspan-color-wash-press);
+  background-color: var(--interspan-color-bg-subtle-pressed);
   transition: none;
 }
 .interspan-button[data-variant="plain"]:not(:disabled, [aria-disabled="true"]):active {
-  color: var(--interspan-color-ink);
+  color: var(--interspan-color-text);
   transition: none;
 }
 /* A button whose list or panel is open (aria-expanded) holds its pressed look for as long as it stays open, words in ink;
    a plain one takes the wash. It is the button's own state, written last at the button rules' weight, so neither its look
    nor a pointer over it can paint the resting fill back. Picker, Menu, SplitButton and any button that opens something get it. */
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
-  background-color: var(--interspan-color-wash-press);
-  color: var(--interspan-color-ink);
+  background-color: var(--interspan-color-bg-subtle-pressed);
+  color: var(--interspan-color-text);
 }
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
-  background-color: var(--interspan-color-ink-press);
+  background-color: var(--interspan-color-bg-inverse-pressed);
 }
 }

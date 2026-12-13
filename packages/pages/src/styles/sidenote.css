@@ -6,10 +6,10 @@
 .interspan-sidenote-note {
   margin-top: var(--interspan-space-16);
   padding-inline-start: var(--interspan-space-16);
-  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-ink-soft);
+  color: var(--interspan-color-text-secondary);
 }
 @media (min-width: 1100px) {
   .interspan-page-main:not([data-wide]) .interspan-sidenote {

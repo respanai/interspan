@@ -7,7 +7,7 @@
   justify-content: space-between;
   gap: var(--interspan-space-16) var(--interspan-space-24);
   padding-block: var(--interspan-space-24);
-  border-block: var(--interspan-size-line) solid var(--interspan-color-line);
+  border-block: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-call-to-action p {
   flex: 1 1 0;
