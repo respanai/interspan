@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "A picture or a silent loop in one of three shapes, its caption under.";
+const LEAD = "A picture or a silent loop, with its caption.";
 
 export const metadata = docMetadata("Figure", LEAD, "/pages/figure/");
 

@@ -143,6 +143,9 @@ export const fontFamily = {
   mono: mono.respan.family,
 } as const;
 
+// The brand's mark: the brackets every primary button opens around its words. Set both to none for a primary with no mark.
+export const mark = { open: '"["', close: '"]"' } as const;
+
 // Everything pressed or typed into shares these two heights, at 1440. Large is never under a finger's height; small
 // draws 32 and takes a finger's height for its tap. Both grow with the unit, and with their label.
 export const control = {

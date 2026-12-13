@@ -1,5 +1,5 @@
 {
-  "version": "0.30.0",
+  "version": "0.31.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -9,6 +9,7 @@
         "tokens.css",
         "fonts.css",
         "flag.ts",
+        "hold.ts",
         "styles/base.css"
       ],
       "packages": [

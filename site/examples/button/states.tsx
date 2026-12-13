@@ -9,7 +9,7 @@ export default function ButtonStates() {
       <Button size="small" variant="secondary" disabled>
         Disabled
       </Button>
-      <Button size="small" variant="primary" href="#">
+      <Button size="small" variant="primary" href="/start/">
         As a link
       </Button>
     </>

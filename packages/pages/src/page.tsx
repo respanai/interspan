@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useHoldPage } from "./hold";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
@@ -56,7 +57,7 @@ export function Header(props: {
   links?: HeaderLink[];
   /** A Command, before the actions. */
   search?: ReactNode;
-  /** Buttons at the end: plain ones, and at most one primary. On a phone they move into the menu, the primary last and full width; a bracket one is left out. */
+  /** Buttons at the end: plain ones, a secondary and at most one primary. On a phone the first secondary stays beside the menu (the primary when there is no secondary) and the rest move into the menu; a primary beside a secondary is left out. */
   actions?: ReactNode;
   /** A light and dark switch. */
   modeSwitch?: boolean;
@@ -68,6 +69,7 @@ export function Header(props: {
   const button = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  useHoldPage(open);
   const hasMenu = Boolean(props.nav || props.links?.length || props.search || props.actions);
   const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
 
@@ -341,7 +343,7 @@ export function Page(props: {
         nav={props.nav}
       />
       <div className="interspan-page-body">
-        <main className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
+        <main id="main" className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
           {props.children}
         </main>
         {props.nav ? (

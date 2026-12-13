@@ -5,8 +5,8 @@ export default function LayoutSection() {
     <Section name="Section name">
       <Rows
         items={[
-          { href: "#", lead: "Jan 12, 2027", title: "The title of the first thing" },
-          { href: "#", lead: "Jan 4, 2027", title: "The title of the second thing" },
+          { href: "/blog/first/", lead: "Jan 12, 2027", title: "The title of the first thing" },
+          { href: "/blog/second/", lead: "Jan 4, 2027", title: "The title of the second thing" },
         ]}
       />
     </Section>

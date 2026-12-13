@@ -133,6 +133,38 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   }
   await ctx.close();
 }
+// Links: none points at "#", and every link to a place on a docs page (outside a specimen's stage) finds it.
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "sparkline", "stat", "meter"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/"]) {
+    await p.goto(base + path);
+    const demo = path.startsWith("/demos/");
+    const bad = await p.evaluate((demo) =>
+      [...document.querySelectorAll("a[href]")]
+        .filter((a) => {
+          const href = a.getAttribute("href");
+          if (href === "#") return true;
+          // A demo is a made-up site: a link to a part it leaves out is held in place there.
+          if (demo || !href.startsWith("#") || a.closest(".example-stage, .stage, .index-preview")) return false;
+          return !document.getElementById(decodeURIComponent(href.slice(1)));
+        })
+        .map((a) => `${a.getAttribute("href")} (${a.textContent.trim().slice(0, 30)})`),
+      demo,
+    );
+    checks++;
+    if (bad.length) fails.push(`${path} links that go nowhere: ${bad.join(", ")}`);
+  }
+  // The mark on a primary clips only sideways, so a bracket keeps its feet above and below the capitals.
+  await p.goto(base + "/pages/button/");
+  const mark = await p.evaluate(() => {
+    const el = document.querySelector('.interspan-button[data-variant="primary"] .interspan-button-mark');
+    return el ? getComputedStyle(el).overflowY : "missing";
+  });
+  checks++;
+  if (mark !== "visible") fails.push(`primary button mark clips its height: overflow-y ${mark}`);
+  await ctx.close();
+}
 await b.close();
 server.close();
 if (fails.length) {

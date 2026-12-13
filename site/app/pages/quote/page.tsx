@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Words at lead size, the speaker under.";
+const LEAD = "Words someone said, and who said them.";
 
 export const metadata = docMetadata("Quote", LEAD, "/pages/quote/");
 
