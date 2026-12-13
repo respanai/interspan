@@ -1,0 +1,24 @@
+{
+  "name": "interspan-quote",
+  "type": "registry:component",
+  "title": "Interspan quote",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://design.respan.ai/r/0.46.2/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/quote.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/quote.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/quote.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** Someone's words at lead size, who said them under. */\nexport function Quote(props: { by: string; children: ReactNode }) {\n  return (\n    <figure className=\"interspan-quote\">\n      <blockquote>{props.children}</blockquote>\n      <figcaption>{props.by}</figcaption>\n    </figure>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/quote.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/quote.css",
+      "content": "/* Quote: the words at lead size, who said them under. No marks, no rule, no box. */\n@layer interspan.components {\n.interspan-quote {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  max-inline-size: var(--interspan-size-measure);\n}\n.interspan-quote blockquote {\n  font: var(--interspan-font-lead);\n  letter-spacing: var(--interspan-tracking-lead);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n.interspan-quote figcaption {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-ink-soft);\n  text-box: trim-both cap alphabetic;\n}\n}\n"
+    }
+  ]
+}
