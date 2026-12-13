@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.27.1 (2026-12-13)
+
+A pass on the basics: every tooltip and hover card hovered and measured on every docs page, and every control clicked and driven by keyboard.
+
+- HoverCard: when it fits neither below nor above, it takes the side with more room and stays inside the window. It is placed again when its content changes size.
+- Command: Escape closes it even with words typed (a search field used to take the first Escape to clear itself).
+- Header on a phone: the logo and the menu, on one center line. Actions move into the menu, the primary last and full width; a bracket action is left out on phones. A header whose only action is one primary keeps it, with no menu.
+- The menu button centers on the header (0.27.0 had it on the words' baseline).
+- Footer: group names stand on the logo's foot beside it. Links are trimmed to their capitals, 16 apart, 24 on a phone, 28 under a group's name. On a phone the legal line and the marks share one line, the marks on the right margin.
+- Contents: a grid cell that holds only a rail leaves with it under the desktop width, so it opens no gap.
+
 ## 0.27.0 (2026-12-13)
 
 - Breaking: install with Interspan's own command, `npx interspan add button`. It copies the files from the package, with what they need, and installs their npm packages. `npx interspan list` shows every item; `npx interspan@<version>` pins one. No shadcn.

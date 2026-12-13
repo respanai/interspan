@@ -165,6 +165,12 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    // A search field takes the first Escape to clear itself. Here Escape always closes, typed or not.
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+      return;
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const step = e.key === "ArrowDown" ? 1 : -1;
