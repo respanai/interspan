@@ -12,6 +12,8 @@ export type SelectOption = { value: string; label: string };
  */
 export function Select(
   props: {
+    /** small beside small buttons, large in a form: the same heights and text as Button and Field. */
+    size: "small" | "large";
     label: string;
     name: string;
     options: SelectOption[];
@@ -31,6 +33,7 @@ export function Select(
   return (
     <div
       className="interspan-field interspan-select"
+      data-size={props.size}
       data-invalid={flag(!!props.error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
       onPointerDown={() => (isPressing.current = true)}

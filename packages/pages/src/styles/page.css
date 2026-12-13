@@ -461,10 +461,11 @@
 .interspan-footer .interspan-footer-logo svg {
   height: var(--interspan-space-24);
 }
-/* Beside the logo, the group names stand on the logo's foot, as the lab sets them. */
+/* Beside the logo, the group names stand on the foot of the logo's letters (4 above the logo box's foot), as the lab
+   sets them; the first links then share the note's first line. */
 @media (min-width: 640px) {
   .interspan-footer-groups {
-    padding-block-start: calc(var(--interspan-space-24) - 1cap);
+    padding-block-start: calc(var(--interspan-space-24) - 1cap - var(--interspan-space-4));
     font: var(--interspan-font-label);
   }
 }

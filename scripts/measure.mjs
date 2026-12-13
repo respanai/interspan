@@ -91,7 +91,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
-        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => r(el).height),
+        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-field").dataset.size ?? "large", height: r(el).height })),
         tabs: [...document.querySelectorAll(".interspan-tab")].map((el) => r(el).height),
         rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
@@ -127,7 +127,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} button ${i} corner`, bn.radius, 0, 0);
       eq(`${at} button ${i} touch target`, bn.tap, Math.max(t.size.target.value, c.height), 0.05);
     }
-    for (const h of m.inputs) eq(`${at} input height`, h, controlAt("large", width).height, 0.05);
+    for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.size, width).height, 0.05);
     for (const h of m.tabs) eq(`${at} tab height`, h, t.size.target.value, 0.01);
     for (const w of m.rules) eq(`${at} rule weight`, w, t.size.line.value, 0.01);
   }

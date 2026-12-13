@@ -3,6 +3,7 @@ import { Select } from "interspan/pages";
 export default function SelectError() {
   return (
     <Select
+      size="large"
       label="Country"
       name="country"
       placeholder="Choose a country"

@@ -13,10 +13,14 @@ export default function Page() {
       <Section name="Error">
         <Example name="select/error" />
       </Section>
+      <Section name="Sizes">
+        <Example name="select/sizes" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
+            [<Code key="s" copy>size</Code>, "small, large: the heights and text of Button", "Required"],
             [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],
             [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
             [<Code key="2" copy>options</Code>, "value, label", "Required"],
