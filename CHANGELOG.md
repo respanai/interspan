@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.28.0 (2026-12-13)
+
+- Breaking: Field and Select take `size`, small or large, required as on Button. Small is a small button's height (34 at 1440) with label-size words; large is a form's (44, body). A row of small controls is one height and one text size.
+- Row takes `align="end"`, for controls under labels: their boxes end on one line.
+- Footer on a desktop: group names stand on the foot of the logo's letters, and the first links share the note's first line, as the landing.
+
 ## 0.27.1 (2026-12-13)
 
 A pass on the basics: every tooltip and hover card hovered and measured on every docs page, and every control clicked and driven by keyboard.

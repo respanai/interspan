@@ -37,6 +37,15 @@
   height: var(--interspan-control-large-height);
   padding-block: 0;
 }
+/* Small: as high as a small button, its words at label size, so it stands in a row of small controls. */
+.interspan-field[data-size="small"] > :is(input, textarea) {
+  min-height: var(--interspan-control-small-height);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-field[data-size="small"] > input {
+  height: var(--interspan-control-small-height);
+}
 /* Only many lines grow, with the text. */
 .interspan-field > textarea {
   field-sizing: content;
