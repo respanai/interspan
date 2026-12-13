@@ -28,6 +28,11 @@
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }
+.interspan-tab-count {
+  margin-inline-start: var(--interspan-space-8);
+  color: var(--interspan-color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
 .interspan-tab[aria-selected="true"] {
   color: var(--interspan-color-ink);
 }

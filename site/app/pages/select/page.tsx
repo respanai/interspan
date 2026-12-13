@@ -29,6 +29,8 @@ export default function Page() {
             [<Code key="5" copy>placeholder</Code>, "Shown faint until something is chosen.", "None"],
             [<Code key="6" copy>required</Code>, "true, false", "false"],
             [<Code key="7" copy>error</Code>, "What is wrong.", "None"],
+            [<Code key="8" copy>disabled</Code>, "A choice this person may not change", "false"],
+            [<Code key="9" copy>hideLabel</Code>, "Read out but not shown, where a heading or column already names it", "false"],
           ]}
         />
       </Section>

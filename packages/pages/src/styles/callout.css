@@ -26,4 +26,10 @@
 .interspan-callout[data-tone="success"] {
   border-inline-start-color: var(--interspan-color-success);
 }
+.interspan-callout-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8);
+  padding-top: var(--interspan-space-4);
+}
 }
