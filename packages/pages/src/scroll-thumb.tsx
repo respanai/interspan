@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { measureOverflow } from "./scroll-state";
 
 /** How long the bar stays after the last scroll, so a reader sees where they are once they stop. */
 const LINGER = 800;
@@ -22,7 +23,7 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     const place = () => {
       const client = isX ? box.clientWidth : box.clientHeight;
       const full = isX ? box.scrollWidth : box.scrollHeight;
-      const scrolls = full > client + 1;
+      const scrolls = measureOverflow(box, isX ? "x" : "y") > 1;
       bar.toggleAttribute("data-scrolls", scrolls);
       if (!scrolls) return;
       const length = Math.max(24, (client / full) * client);
@@ -44,6 +45,8 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     const onEnter = () => bar.setAttribute("data-over", "");
     const onLeave = () => bar.removeAttribute("data-over");
     place();
+    // Text in a new font is wider or narrower, and an inline run is not something a ResizeObserver sees.
+    void document.fonts?.ready.then(place);
     box.addEventListener("scroll", onScroll, { passive: true });
     box.addEventListener("pointerenter", onEnter);
     box.addEventListener("pointerleave", onLeave);

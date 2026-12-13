@@ -506,6 +506,28 @@
     display: none;
   }
 }
+/* A header whose row does not fit takes the same form at any width (Header marks it data-crowded). */
+.interspan-header[data-menu][data-crowded] .interspan-header-menu {
+  display: block;
+}
+.interspan-header[data-menu][data-crowded] :is(.interspan-header-links, .interspan-header-social, .interspan-header-mode, .interspan-command-trigger) {
+  display: none;
+}
+.interspan-header[data-menu][data-crowded] .interspan-header-end {
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-header[data-menu][data-crowded] .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]),
+.interspan-header[data-menu][data-crowded] .interspan-header-actions:has(> [data-variant="secondary"]) > :is([data-variant="primary"], [data-variant="bracket"]),
+.interspan-header[data-menu][data-crowded] .interspan-header-actions > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
+.interspan-header[data-menu][data-crowded] .interspan-header-actions > :is([data-variant="primary"], [data-variant="bracket"]) ~ :is([data-variant="primary"], [data-variant="bracket"]) {
+  display: none;
+}
+/* With nothing else to hold, there is no menu. */
+.interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-social, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]), .interspan-header-actions > :nth-child(2 of [data-variant="secondary"]))) .interspan-header-menu {
+  display: none;
+}
+
 /* The menu button has no words, so it centers on the header instead of standing on the words' baseline. */
 .interspan-header-menu {
   align-self: center;
@@ -580,6 +602,38 @@
     display: none;
   }
 }
+/* The menu of a crowded header holds what its row let go. */
+.interspan-menu[data-crowded][data-open] {
+  display: flex;
+}
+.interspan-menu[data-crowded] .interspan-menu-phone {
+  display: block;
+}
+/* Actions in the menu are rows a finger high and as wide as the menu. Plain ones start on the menu's edge like the links above,
+   and the rows reach half a target past the words above and below, so the words keep the links' rhythm. */
+.interspan-menu[data-crowded] .interspan-menu-actions {
+  display: flex;
+  flex-direction: column;
+  font: var(--interspan-font-body);
+  margin-block: calc((1cap - var(--interspan-size-target)) / 2);
+}
+.interspan-menu[data-crowded] .interspan-menu-actions > .interspan-button[data-size] {
+  width: 100%;
+  height: var(--interspan-size-target);
+  justify-content: flex-start;
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-menu[data-crowded] .interspan-menu-actions > .interspan-button[data-variant="plain"] {
+  padding-inline: 0;
+}
+/* The main action stays in the header, so the menu leaves it out, with a primary that is for a desk. */
+.interspan-menu[data-crowded] .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]),
+.interspan-menu[data-crowded] .interspan-menu-actions > :nth-child(1 of [data-variant="secondary"]) {
+  display: none;
+}
+
 /* In the menu every line is a full touch target, as wide as the menu. */
 .interspan-menu .interspan-nav {
   --interspan-nav-step: calc(var(--interspan-size-target) - 1cap);
@@ -634,8 +688,14 @@
   gap: var(--interspan-space-8);
   width: auto;
 }
+/* A flex line keeps no trim of its own: the name is trimmed to its capitals as a plain link is, and the method's chip
+   takes no height of its own, so a line with a method is exactly as tall as one without and the list keeps one pitch. */
+.interspan-nav a[data-method] > span:first-child {
+  text-box: trim-both cap alphabetic;
+}
 .interspan-nav a[data-method] .interspan-badge {
   flex: none;
+  margin-block: calc(1lh * -1);
 }
 .interspan-nav a[aria-current="page"] {
   color: var(--interspan-color-text);
