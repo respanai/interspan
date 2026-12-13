@@ -22,9 +22,13 @@
 .interspan-picker:disabled .interspan-picker-arrow {
   background: var(--interspan-color-ink-faint);
 }
-/* Held open, it stays as it looks when pressed. */
-.interspan-picker[data-open] {
-  background-color: var(--interspan-color-wash-press);
+/* Held open, the button keeps its pressed look (Button's own open state) and its arrow turns up toward the list, in ink. */
+.interspan-picker-arrow {
+  transition: rotate var(--interspan-duration-fast);
+}
+[aria-expanded="true"] > .interspan-picker-arrow {
+  rotate: 180deg;
+  background: var(--interspan-color-ink);
 }
 
 /* The menu: fixed to the window, placed by script 4 under the picker from its start edge and at least as wide. It is the

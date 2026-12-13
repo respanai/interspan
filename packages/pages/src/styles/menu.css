@@ -16,10 +16,6 @@
 .interspan-menu-item:focus-visible {
   background: var(--interspan-color-raised-hover);
 }
-.interspan-menu-opener[data-open],
-.interspan-split-opener[data-open] {
-  background-color: var(--interspan-color-wash-press);
-}
 /* SplitButton: two buttons with a hairline of paper between them, so they read as one control and stay two stops. */
 .interspan-split {
   display: inline-flex;
