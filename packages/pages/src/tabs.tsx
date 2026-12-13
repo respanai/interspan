@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 export type TabItem = { name: string; content: ReactNode };
 
@@ -27,8 +27,27 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
   const value = props.value ?? ownValue;
   const found = props.tabs.findIndex((tab) => tab.name === value);
   const open = found === -1 ? 0 : found;
-  // Panels arrive only once someone switches: nothing moves when the page loads.
+  // The underline slides only once someone switches: nothing moves when the page loads.
   const [hasSwitched, setHasSwitched] = useState(false);
+  // Where the open name sits in the row, so one underline can slide sideways to it.
+  const listRef = useRef<HTMLDivElement>(null);
+  const [mark, setMark] = useState<{ x: number; width: number } | null>(null);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const tab = list.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]')[open];
+      if (!tab) return;
+      const from = list.getBoundingClientRect();
+      const box = tab.getBoundingClientRect();
+      setMark({ x: box.left - from.left + list.scrollLeft, width: box.width });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    list.querySelectorAll(':scope > [role="tab"]').forEach((tab) => observer.observe(tab));
+    return () => observer.disconnect();
+  }, [open]);
   const choose = (i: number) => {
     const name = props.tabs[i]?.name;
     if (name === undefined) return;
@@ -46,7 +65,7 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
   };
   return (
     <div className="interspan-tabs" data-variant={props.variant} data-switched={hasSwitched ? "" : undefined}>
-      <div className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
+      <div ref={listRef} className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.tabs.map((tab, i) => (
           <button
             key={tab.name}
@@ -62,6 +81,13 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
             {tab.name}
           </button>
         ))}
+        {mark ? (
+          <span
+            className="interspan-tabs-mark"
+            aria-hidden="true"
+            style={{ "--interspan-tabs-x": `${mark.x}px`, "--interspan-tabs-width": `${mark.width}px` } as CSSProperties}
+          />
+        ) : null}
       </div>
       {props.tabs.map((tab, i) => (
         <div

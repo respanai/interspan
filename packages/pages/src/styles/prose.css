@@ -72,6 +72,8 @@
 .interspan-prose ol > li::before {
   content: counter(interspan-prose);
   position: absolute;
+  top: 0;
+  text-box: inherit;
   inset-inline-start: 0;
   color: var(--interspan-color-ink-soft);
   font-variant-numeric: tabular-nums;
@@ -135,5 +137,11 @@
 .interspan-prose th {
   padding-top: 0;
   color: var(--interspan-color-ink-soft);
+}
+/* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .interspan-prose ul > li::before {
+    top: calc(0.5lh - var(--interspan-space-4) / 2);
+  }
 }
 }

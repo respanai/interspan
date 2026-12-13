@@ -6,21 +6,15 @@ A design system for pages that last. React components, tokens and an agent skill
 
 ## Install
 
-Add a component with the shadcn CLI. It brings the base (tokens, fonts and reset) with it.
+Add a component. It brings the base (tokens, fonts and reset) with it.
 
 ```
-npx shadcn@latest add https://design.respan.ai/r/button.json
+npx interspan add button
 ```
 
-Or start with the base alone.
+One file and one stylesheet per component, copied into `components/interspan` from the package. No other library, no network. Plain CSS on tokens, light and dark. React 19 or newer.
 
-```
-npx shadcn@latest add https://design.respan.ai/r/base.json
-```
-
-One file and one stylesheet per component, copied into `components/interspan`. Plain CSS on tokens, light and dark. React 18 or newer.
-
-Pin a version with its number in the address: `https://design.respan.ai/r/0.18.0/button.json`.
+`npx interspan list` shows every item. Pin a version: `npx interspan@0.27.0 add button`.
 
 ## Components
 
@@ -57,12 +51,14 @@ npm run check     build, lint, typecheck and measure
 ```
 packages/pages
   registry.ts      what each component is made of
+  registry.json    the same, generated, read by the CLI
+  bin/interspan.mjs  npx interspan add
   src/tokens.ts    every value, written once
   src/tokens.css   generated from tokens.ts
   src/styles/      one stylesheet per component, tokens only
   src/*.tsx        one file per component
 site/              the docs (Next.js, static export)
-site/public/r      the shadcn registry, generated
+site/public/r      each item with its files, generated
 scripts/           tokens, registry, value lint and measure
 ```
 

@@ -44,13 +44,13 @@
   }
 }
 /* Rail: beside the text, under the header while the text scrolls. The rail fills its cell, as tall as the text beside it, so the list can travel.
-   Rows are a small line (16 at 1440) apart with a 1 step above and below,
+   Rows are a small line (16 at 1440) apart with a quarter unit (2 at 1440) above and below,
    and the step closes up on a short window so every row stays in view. The first row's capitals stand on the text's top. */
 .interspan-contents[data-rail] {
   --interspan-contents-step: clamp(
     calc(var(--interspan-space-4) * 0),
     ((100svh - var(--interspan-size-header) - var(--interspan-space-40) * 2) / (var(--interspan-contents-count) + 2) - 1lh) / 2,
-    var(--interspan-space-4) / 4
+    var(--interspan-space-8) / 4
   );
   block-size: 100%;
   max-inline-size: calc(var(--interspan-space-8) * 28);

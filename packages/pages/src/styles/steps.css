@@ -19,9 +19,12 @@
   text-box: trim-both cap alphabetic;
   scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
 }
-/* The number stands where a list's number stands: at the start of a gutter as wide as a list's. */
+/* The number stands where a list's number stands: at the start of a gutter as wide as a list's.
+   Its top is set and it is trimmed like the title, so both stand on one baseline in every engine, with or without trimming. */
 .interspan-steps-number {
   position: absolute;
+  top: 0;
+  text-box: inherit;
   inset-inline-start: calc(var(--interspan-space-24) * -1);
   color: var(--interspan-color-ink-soft);
   font-weight: var(--interspan-font-weight-regular);

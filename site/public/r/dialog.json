@@ -1,5 +1,4 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interspan-dialog",
   "type": "registry:component",
   "title": "Interspan dialog",

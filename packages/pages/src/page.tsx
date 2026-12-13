@@ -282,12 +282,14 @@ export function Footer(props: {
         ) : null}
       </div>
       <div className="interspan-footer-bottom">
-        {props.legal ? (
-          <Text size="label" tone="soft">
-            {props.legal}
-          </Text>
-        ) : null}
-        {links}
+        <div className="interspan-footer-legal">
+          {props.legal ? (
+            <Text size="label" tone="soft">
+              {props.legal}
+            </Text>
+          ) : null}
+          {links}
+        </div>
         {props.social?.length ? (
           <ul className="interspan-footer-social">
             {props.social.map((s) => (
