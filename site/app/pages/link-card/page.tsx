@@ -10,14 +10,26 @@ export default function Page() {
       <Section name="LinkCard">
         <Example name="linkcard/basic" />
       </Section>
+      <Section name="Names only">
+        <Example name="linkcard/names" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
           rows={[
             [<Code key="0" copy>href</Code>, "Where it goes.", "Required"],
-            [<Code key="1" copy>logo</Code>, "A small mark, drawn in a square.", "None"],
+            [<Code key="1" copy>logo</Code>, "A small mark in a square: a ProviderLogo, or your own mark. Leave it out rather than draw a stand-in.", "None"],
             [<Code key="2" copy>name</Code>, "What it is.", "Required"],
             [<Code key="3" copy>description</Code>, "One line about it.", "None"],
+          ]}
+        />
+      </Section>
+      <Section name="ProviderLogo">
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "soft", narrow: true }]}
+          rows={[
+            [<Code key="0" copy>name</Code>, "openai, anthropic, google, mistral, meta, deepseek, xai, vercel", "Required"],
+            [<Code key="1" copy>decorative</Code>, "Not read out, for a logo beside its written name.", "false"],
           ]}
         />
       </Section>

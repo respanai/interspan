@@ -59,6 +59,7 @@ import link_data from "./link/data";
 import link_provider from "./link/provider";
 import link_variants from "./link/variants";
 import linkcard_basic from "./linkcard/basic";
+import linkcard_names from "./linkcard/names";
 import linkrow_basic from "./linkrow/basic";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
@@ -174,6 +175,7 @@ export const examples = {
   "link/provider": link_provider,
   "link/variants": link_variants,
   "linkcard/basic": linkcard_basic,
+  "linkcard/names": linkcard_names,
   "linkrow/basic": linkrow_basic,
   "list/bullet": list_bullet,
   "list/number": list_number,

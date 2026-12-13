@@ -18,7 +18,7 @@ export function LinkCard(props: { href: string; name: string; logo?: ReactNode; 
       <span className="interspan-link-card-text">
         <span className="interspan-link-card-name">
           {props.name}
-          {external ? " ↗" : null}
+          {external ? <span aria-hidden="true"> ↗</span> : null}
         </span>
         {props.description ? <span className="interspan-link-card-description">{props.description}</span> : null}
       </span>

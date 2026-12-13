@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.46.2 (2026-12-13)
+
+Provider logos
+
+- ProviderLogo: OpenAI, Anthropic, Google Gemini, Mistral, Meta, DeepSeek, xAI and Vercel, in one color that follows the text. A name outside the set is a type error.
+- LinkCard examples use real logos: a row of providers, and a row of cards with names only. The arrow on a card that leaves the site is no longer read out.
+
 ## 0.46.1 (2026-12-13)
 
 Copy that holds still
