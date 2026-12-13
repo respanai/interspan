@@ -70,6 +70,8 @@ export function Contents(props: { items: ContentsItem[] } & ({ columns?: 1 | 2; 
     setCurrent(href);
   };
 
+  // One heading is no contents: a rail with fewer than two places to go stays empty, and the page gives its column to the text.
+  if (props.rail && props.items.length < 2) return null;
   return (
     <nav
       className="interspan-contents"

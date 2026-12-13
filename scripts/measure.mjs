@@ -108,8 +108,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} page starts on the margin`, m.mainLeft, L.margin);
       eq(`${at} page ends on the margin`, width - m.mainRight, L.margin);
     } else if (mode === "desktop") {
-      // The page, at most 1040, stands in the middle of the window; with no room for that it starts one margin after the side.
-      const docWidth = Math.min(spaceAt(104, width) * 10, width - m.sideRight - L.margin * 3);
+      // The page, at most 1040, stands in the middle of the window; with no room for that it starts one margin after the side
+      // and runs to the window's margin, with no gap for an empty column.
+      const docWidth = Math.min(spaceAt(104, width) * 10, width - m.sideRight - L.margin * 2);
       eq(`${at} document width`, m.mainRight - m.mainLeft, docWidth, 1);
       eq(`${at} document centered or one margin after the side`, m.mainLeft, Math.max(m.sideRight + L.margin, (width - docWidth) / 2), 1);
     } else {
