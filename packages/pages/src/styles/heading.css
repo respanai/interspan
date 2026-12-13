@@ -1,4 +1,4 @@
-/* Heading: a title, its line and its actions. Text is trimmed to its letters, so the 16 between the title and its line
+/* Heading: a title, its line and its actions. Text is trimmed to its letters, so the gap between the title and its line (24 under a page title, 16 under the others)
    is measured from the title's baseline to the line's capitals: more than the line's own leading, so the two read as
    two things that belong together, never as one cramped block. */
 @layer interspan.components {
@@ -15,6 +15,10 @@
   color: var(--interspan-color-ink);
   text-box: trim-both cap alphabetic;
   text-wrap: balance;
+}
+/* A page title is larger, so its line stands a step further off: 24. */
+.interspan-heading[data-size="display"] {
+  row-gap: var(--interspan-space-24);
 }
 .interspan-heading[data-size="display"] .interspan-heading-title {
   font: var(--interspan-font-display);

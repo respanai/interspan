@@ -42,7 +42,7 @@ export default function Page() {
               <Code key="2" copy>
                 description
               </Code>,
-              "One or two sentences, 16 under the title",
+              "One or two sentences, 24 under a page title, 16 under the others",
               "None",
             ],
             [

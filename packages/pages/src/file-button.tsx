@@ -7,7 +7,8 @@ import type { ButtonSize, ButtonVariant } from "./button";
  * `onFiles`, and the picker is cleared so the same file can be chosen again.
  */
 export function FileButton(props: {
-  size: ButtonSize;
+  /** small when left out, as Button. */
+  size?: ButtonSize;
   variant: Exclude<ButtonVariant, "bracket">;
   accept: string;
   multiple?: boolean;

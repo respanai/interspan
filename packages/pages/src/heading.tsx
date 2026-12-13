@@ -5,8 +5,8 @@ const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
 
 /**
  * A title, the line that says what it is about and the actions that belong to it, set as one unit: the line stands
- * 16 under the title and the actions sit on the title's line at the end. Use it for every page and section title that
- * has words or actions with it, so no page picks its own gap.
+ * 24 under a page title and 16 under the others, and the actions sit on the title's line at the end.
+ * Use it for every page and section title that has words or actions with it, so no page picks its own gap.
  * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3).
  */
 export function Heading(props: {
