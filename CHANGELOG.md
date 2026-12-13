@@ -8,7 +8,7 @@ More of the landing's values, measured against it at 1440, 1920 and 390. This re
 
 - Page: the document starts 104 under the header on a desktop, 64 under the desktop width.
 - Text: lead fills its column; only body and label keep the 440 measure.
-- Clauses: a lead-size title is 500. Under the desktop width the number stands in the line instead of hanging.
+- Clauses: a lead-size title is 500. The number hangs a gutter before the title, in faint ink. Under the desktop width the number stands in the line instead of hanging.
 - Section gap on a phone is 64.
 - Table: body rows are trimmed to their letters with 16 above and below; a caption is body size in soft.
 - New font token `small` (11/16 at 1440, at most 12, 12 under the desktop width) and Text size small.
