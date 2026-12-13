@@ -32,7 +32,7 @@ export function Stat(props: {
           <span className="interspan-visually-hidden"> against the period before</span>
         </p>
       ) : null}
-      {props.trend ? <Sparkline values={props.trend} /> : null}
+      {props.trend ? <Sparkline values={props.trend} format={format} /> : null}
     </div>
   );
 }
