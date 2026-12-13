@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { mono, type MonoName, type ModeName } from "./tokens";
+import { Tooltip } from "./tooltip";
 
 const MODE_KEY = "interspan-mode";
 const MONO_KEY = "interspan-mono";
@@ -35,23 +36,20 @@ export function chooseMode(name: ModeName) {
 }
 
 /**
- * Switches the whole site between light and dark. It is one toggle named Dark: pressed, in ink, while the page is dark;
- * soft while it is light. The word never changes, so it never reads as the mode a click would turn on.
+ * Switches the whole site between light and dark: an icon button the size of an icon link, a sun while the page is light and a
+ * moon while it is dark. Its name, read out and shown on hover and focus, says what a click does. It stays hidden until it
+ * knows the mode, so it never shows the wrong drawing, and the mode follows the system until the first click.
  */
 export function ModeSwitch() {
   const mode = useMode();
+  const next: ModeName = mode === "dark" ? "light" : "dark";
+  const name = `Switch to ${next} mode`;
   return (
-    <button
-      type="button"
-      className="interspan-link interspan-mode-switch"
-      data-variant="subtle"
-      data-ready={mode ? "" : undefined}
-      aria-pressed={mode ? mode === "dark" : undefined}
-      aria-label="Dark mode"
-      onClick={() => chooseMode(mode === "dark" ? "light" : "dark")}
-    >
-      Dark
-    </button>
+    <Tooltip content={name}>
+      <button type="button" className="interspan-mode-switch" data-mode={mode} aria-label={name} onClick={() => chooseMode(next)}>
+        <span className="interspan-mode-switch-glyph" aria-hidden="true" />
+      </button>
+    </Tooltip>
   );
 }
 

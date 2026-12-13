@@ -2,6 +2,7 @@
 //   dist/*.js, *.d.ts  the components, compiled, "use client" kept, so no transpile step in the project
 //   dist/style.css     fonts, tokens and every component in one file, with no @import left to resolve
 //   dist/fonts/        Inter and Respan Mono, the only files style.css points at
+//   dist/blocks/       the docs' blocks, one file each, copied by `npx interspan add <block>`
 // The source stays in src/ for `npx interspan add`, which copies it.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -54,6 +55,11 @@ writeFileSync(join(dist, "roboto-mono.css"), inline(join(src, "fonts-roboto-mono
 copyFileSync(join(root, "site/public/fonts/respan-mono/OFL.txt"), join(dist, "fonts", "OFL-respan-mono.txt"));
 copyFileSync(join(root, "node_modules/@fontsource-variable/inter/LICENSE"), join(dist, "fonts", "OFL-inter.txt"));
 copyFileSync(join(root, "node_modules/@fontsource-variable/roboto-mono/LICENSE"), join(dist, "fonts", "OFL-roboto-mono.txt"));
+
+// 4. Blocks: whole screens from the docs, for `npx interspan add <block>`. Each is one file that imports from this package.
+mkdirSync(join(dist, "blocks"));
+const blocks = readdirSync(join(root, "site/blocks")).filter((f) => f.endsWith(".tsx"));
+for (const file of blocks) copyFileSync(join(root, "site/blocks", file), join(dist, "blocks", file));
 
 const size = (f: string) => readFileSync(join(dist, f)).length;
 console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);

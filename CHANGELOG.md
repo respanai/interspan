@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.41.0 (2026-12-13)
+
+Footers by page type, Blocks by category
+
+- Page `footer` takes a position. `fixed`: one line held at the window's foot while the page scrolls under it, for docs, changelogs and product screens, with or without a side menu; it holds a note, links and a maker, nothing taller. `end`: after the page, for marketing. Breaking: pass the Footer's props with `position`, not a `<Footer>`.
+- Every page is at least the window's height, so a footer never stands halfway up a short page.
+- A place is offered once: Page leaves out any footer link, social link or group link the header already has.
+- Header `maker` is the maker's logo again, past a hairline, three quarters of the site's logo and soft. The name is trimmed to its capitals, so name, hairline and logo share one center line. On a phone the maker steps out. Breaking: `maker` takes `logo`, `href` and `label`.
+- ModeSwitch is an icon: a sun while the page is light, a moon while it is dark, named and tipped "Switch to dark mode" or "Switch to light mode". In the header the icons close the row together, after search.
+- Glyphs `sun` and `moon`.
+- `npx interspan add <block>` copies a block into components/blocks and installs the package it imports from. `npx interspan list` lists the blocks.
+- Docs: Blocks has categories (Featured, App, Account, Marketing, Content), each block its own page, and three new blocks: Review queue, Settings and Verify. A frame's bar holds Preview or Code, the width, the command that adds the block, and Open.
+- A build check fails on a footer stranded above the window's foot.
+
 ## 0.40.0 (2026-12-13)
 
 One menu surface, rows centered on drawings

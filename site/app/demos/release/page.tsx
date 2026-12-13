@@ -1,4 +1,4 @@
-import { Button, Callout, Cell, Field, Figures, Footer, Grid, List, Page, Row, Section, Stack, Text } from "interspan/pages";
+import { Button, Callout, Cell, Field, Figures, Grid, List, Page, Row, Section, Stack, Text } from "interspan/pages";
 
 export const metadata = { title: "Plume 4.0" };
 
@@ -59,15 +59,14 @@ export default function Release() {
         { name: "Pricing", href: "#pricing" },
         { name: "Changelog", href: "#changelog" },
       ]}
-      footer={
-        <Footer
-          note="Plume 4.0. Notes that stay on your device first."
-          links={[
-            { name: "Privacy", href: "#privacy" },
-            { name: "Status", href: "#status" },
-          ]}
-        />
-      }
+      footer={{
+        position: "end",
+        note: "Plume 4.0. Notes that stay on your device first.",
+        links: [
+          { name: "Privacy", href: "#privacy" },
+          { name: "Status", href: "#status" },
+        ],
+      }}
     >
       <Section>
         <Grid>

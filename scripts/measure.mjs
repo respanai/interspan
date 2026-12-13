@@ -33,8 +33,9 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const blockViews = ["dashboard", "article", "pricing", "sign-in", "changelog"].map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
+const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog"];
+const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
+const pages = ["/", "/blocks/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -291,6 +292,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           if (seen.has(key)) out.push(`two links to ${key}`);
           seen.set(key, true);
         }
+        // A footer stands at the window's foot or below it, never stranded halfway up a short page.
+        const foot = document.querySelector(".interspan-page-foot");
+        if (foot && root.scrollHeight <= innerHeight + 1 && foot.getBoundingClientRect().bottom < innerHeight - 0.5) out.push(`footer stranded ${(innerHeight - foot.getBoundingClientRect().bottom).toFixed(1)} above the window's foot`);
         if (root.scrollHeight - root.getBoundingClientRect().height > 1) out.push(`scrolls ${(root.scrollHeight - root.getBoundingClientRect().height).toFixed(1)} past its end`);
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();
