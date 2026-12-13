@@ -14,6 +14,13 @@
 .interspan-video[data-aspect="4/3"] { aspect-ratio: 4 / 3; }
 .interspan-video[data-aspect="1/1"] { aspect-ratio: 1; }
 .interspan-video[data-aspect="9/16"] { aspect-ratio: 9 / 16; }
+.interspan-video[data-aspect="ratio"] { aspect-ratio: var(--interspan-video-ratio); }
+/* Fill: the frame takes the box it is put in, both ways, and the picture letterboxes inside it. The box needs a height. */
+.interspan-video[data-aspect="fill"] {
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+}
 /* The picture and what is drawn on it turn together. On a quarter turn the box swaps its sides first, so the turned
    picture still fits the frame. */
 .interspan-video-picture {

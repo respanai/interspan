@@ -16,6 +16,7 @@ type Common = {
 };
 /** The label is read out but not shown, where the choice says it alone ("Last 30 days"). */
 type HideLabel = { hideLabel?: boolean };
+/** An option whose value is "" means no filter ("Anyone"): while it is picked, the closed picker shows only its label ("Assignee"). */
 type One = HideLabel & { kind: "one"; options: PickerOption[]; value: string; onChange: (value: string) => void };
 type Many = {
   kind: "many";
@@ -76,7 +77,9 @@ export function Picker(props: Common & (One | Many | Range)) {
   if (props.kind === "range") rows.push({ key: "custom", label: "Custom", isSelected: isCustomValue });
 
   let shown: string;
-  if (props.kind === "one") shown = options.find((o) => o.value === props.value)?.label ?? "";
+  const isUnfiltered = props.kind === "one" && props.value === "" && options.some((o) => o.value === "");
+  if (isUnfiltered) shown = props.label;
+  else if (props.kind === "one") shown = options.find((o) => o.value === props.value)?.label ?? "";
   else if (props.kind === "many")
     shown =
       props.value.length === 0
@@ -218,7 +221,7 @@ export function Picker(props: Common & (One | Many | Range)) {
         onKeyDown={onKeyDown}
       >
         <span className="interspan-button-label">
-          {props.hideLabel || props.kind === "many" ? null : <span className="interspan-picker-label">{props.label} </span>}
+          {props.hideLabel || props.kind === "many" || isUnfiltered ? null : <span className="interspan-picker-label">{props.label} </span>}
           {shown}
         </span>
         <span className="interspan-picker-arrow" aria-hidden="true" />
