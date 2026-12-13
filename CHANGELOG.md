@@ -23,6 +23,7 @@ Heading, Controls, plain Compare, switch on request
 - Controls: a row of fields, selects and buttons that share one size. Its `size` sets every control in it. On a phone the row is one finger-high line. Button, Field and Select read their height, padding, font and tracking from one set of control values.
 - FileButton `size` is small by default, as Button.
 - Compare: the frames are plain and alike. The verdict is the word and its mark, a tick in green or a cross in red.
+- npm: the package page has a README (install, one example, every part), keywords and links.
 - Header maker: the logo is 0.6 of the site's logo, the hairline as tall as its brackets, 12 on each side, so the credit never rivals the name.
 - Header buttons center on the bar again, as the lab's do (0.43 set them 1 lower to share the links' baseline).
 - Breaking: Page no longer adds a light and dark switch by itself. A page follows the reader's setting; `modeSwitch` adds the sun or moon switch.

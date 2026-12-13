@@ -2,13 +2,30 @@
   "name": "interspan",
   "version": "0.44.0",
   "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
-  "license": "MIT",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "ui",
+    "css",
+    "tokens",
+    "dark-mode",
+    "nextjs",
+    "vite",
+    "charts",
+    "respan"
+  ],
   "homepage": "https://design.respan.ai",
+  "bugs": {
+    "url": "https://github.com/respanai/interspan/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/respanai/interspan.git",
     "directory": "packages/pages"
   },
+  "license": "MIT",
+  "author": "Respan (https://respan.ai)",
   "type": "module",
   "sideEffects": [
     "*.css"
