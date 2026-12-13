@@ -107,6 +107,9 @@ import tiles_posts from "./tiles/posts";
 import tiles_provider from "./tiles/provider";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
+import video_clip from "./video/clip";
+import video_live from "./video/live";
+import video_tile from "./video/tile";
 import writing_post from "./writing/post";
 
 export const examples = {
@@ -218,6 +221,9 @@ export const examples = {
   "tiles/provider": tiles_provider,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
+  "video/clip": video_clip,
+  "video/live": video_live,
+  "video/tile": video_tile,
   "writing/post": writing_post,
 };
 

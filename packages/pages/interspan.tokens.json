@@ -242,6 +242,69 @@
       },
       "$description": "The soft shadow under a menu"
     },
+    "media": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "hex": "#000000"
+      },
+      "$description": "The frame round a video, black in both modes"
+    },
+    "on-media": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Words and marks over a video"
+    },
+    "on-media-soft": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "alpha": 0.64,
+        "hex": "#ffffff"
+      },
+      "$description": "Quieter words over a video: the total time"
+    },
+    "media-scrim": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "alpha": 0.56,
+        "hex": "#000000"
+      },
+      "$description": "The shade under a video's controls"
+    },
+    "media-track": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "alpha": 0.24,
+        "hex": "#ffffff"
+      },
+      "$description": "The unplayed part of a scrubber, and a control under a pointer"
+    },
     "error": {
       "$value": {
         "colorSpace": "oklch",
@@ -524,6 +587,64 @@
         ],
         "alpha": 0.4,
         "hex": "#000000"
+      }
+    },
+    "media": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "hex": "#000000"
+      }
+    },
+    "on-media": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "on-media-soft": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "alpha": 0.64,
+        "hex": "#ffffff"
+      }
+    },
+    "media-scrim": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0,
+          0,
+          90
+        ],
+        "alpha": 0.56,
+        "hex": "#000000"
+      }
+    },
+    "media-track": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "alpha": 0.24,
+        "hex": "#ffffff"
       }
     },
     "error": {

@@ -69,6 +69,7 @@ export const registry = {
   meter: { files: ["meter.tsx"], needs: ["chart"] },
   progress: { files: ["progress.tsx"], needs: ["chart"] },
   heading: { files: ["heading.tsx", "styles/heading.css"] },
+  video: { files: ["video.tsx", "styles/video.css"], needs: ["kbd"] },
   writing: { files: ["writing.tsx", "styles/writing.css"] },
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
