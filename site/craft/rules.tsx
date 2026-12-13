@@ -85,8 +85,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ],
       },
       {
-        rule: "One filled action in view. Everything beside it is quieter.",
-        kept: ["Button primary", "Button secondary"],
+        rule: "One filled action in view, and at most one bracket button on a page. Everything beside it is quieter.",
+        kept: ["Button primary", "Button bracket", "Button secondary"],
         yes: (
           <>
             <Button size="small" variant="primary">

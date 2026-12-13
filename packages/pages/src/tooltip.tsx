@@ -89,7 +89,7 @@ export function Tooltip(props: { content: string; open?: boolean; children: Reac
 }
 
 /**
- * A look at what a link leads to, beside it, before you follow it. The card stays open while the pointer is on it.
+ * A look at what a link leads to, above it so the lines under it stay readable, before you follow it. The card stays open while the pointer is on it.
  * Give a `title` and a `description`, and the card sets them: the title in ink at body size over a soft line at label size,
  * at one width. Or give a `preview` of the thing itself, a specimen or a picture.
  */
@@ -99,7 +99,7 @@ export function HoverCard(
     | { preview: ReactNode; title?: never; description?: never }
   ),
 ) {
-  const { anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "bottom");
+  const { anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "top");
   return (
     <>
       <span className="interspan-floating-anchor" {...anchorProps}>
