@@ -10,6 +10,7 @@
 }
 /* A block is the code and its Copy side by side on one wash. Only the code scrolls, so a long line is never hidden under Copy. */
 .interspan-code-block {
+  position: relative;
   display: flex;
   align-items: flex-start;
   background: var(--interspan-color-bg-subtle);
@@ -18,8 +19,6 @@
   flex: 1;
   min-width: 0;
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--interspan-color-border) transparent;
   padding: var(--interspan-space-16);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);

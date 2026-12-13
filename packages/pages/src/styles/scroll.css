@@ -2,14 +2,21 @@
    at the start before it has moved, none at the end once reached, none when it fits. The fade is as deep as what is
    left past the edge, up to 24, so content that overflows by a hair loses a hair and not its last letters. The fade is a mask on the content,
    so it works on any ground in both modes. The fade follows the scroll with no script; where the browser cannot tie an
-   animation to a scroll, the content is cut plainly. The scrollbar is thin and shows only under the pointer, and reaching
-   the end never scrolls the page behind. */
+   animation to a scroll, the content is cut plainly. The scrollbar is drawn over the content, takes no room and shows while
+   scrolling or under the pointer; reaching the end never scrolls the page behind. */
 @layer interspan.components {
-/* It holds a scroll only along its own axis: a sideways area hands an up-and-down wheel straight to the page, and back. */
+/* The browser's own bar is gone, in both directions and every browser. Where bars always show, it would take room: a box
+   that scrolls would be taller or narrower than one that does not. Interspan draws its own over the content (ScrollThumb). */
 .interspan-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+  scrollbar-width: none;
 }
+.interspan-scroll::-webkit-scrollbar {
+  display: none;
+}
+.interspan-scroll-frame {
+  position: relative;
+}
+/* It holds a scroll only along its own axis: a sideways area hands an up-and-down wheel straight to the page, and back. */
 .interspan-scroll[data-axis="y"] {
   overflow-x: hidden;
   overflow-y: auto;
@@ -23,25 +30,49 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
 }
-/* Where scroll bars always show (a mouse, the system setting, Windows), Safari draws its own wide bright bar and ignores
-   scrollbar-color: give it a thin soft one, clear at rest, on a clear track. */
-.interspan-scroll::-webkit-scrollbar {
-  width: var(--interspan-space-8);
-  height: var(--interspan-space-8);
-  background: transparent;
+/* The drawn bar: laid over the box on its end edge, inside its padding, so it never covers words and takes no room. It
+   shows while the box scrolls and while the pointer is over it, grows under the pointer and can be dragged. */
+.interspan-scroll-thumb {
+  --interspan-thumb-size: var(--interspan-size-scrollbar);
+  position: absolute;
+  z-index: 1;
+  display: none;
+  background: var(--interspan-color-text-quaternary);
+  opacity: 0;
+  touch-action: none;
+  transition:
+    opacity var(--interspan-duration-leave) var(--interspan-ease-leave),
+    inline-size var(--interspan-duration-fast) var(--interspan-ease-arrive),
+    block-size var(--interspan-duration-fast) var(--interspan-ease-arrive);
 }
-.interspan-scroll::-webkit-scrollbar-thumb {
-  background: transparent;
-  border: var(--interspan-size-outline) solid transparent;
-  background-clip: padding-box;
+.interspan-scroll-thumb[data-scrolls] {
+  display: block;
 }
-.interspan-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: var(--interspan-color-border);
+/* Room to catch it with a pointer, beyond the drawn line. */
+.interspan-scroll-thumb::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-4) * -1);
 }
-@media (hover: hover) {
-  .interspan-scroll:hover {
-    scrollbar-color: var(--interspan-color-border) transparent;
-  }
+.interspan-scroll-thumb[data-axis="x"] {
+  left: calc(var(--interspan-thumb-left) + var(--interspan-thumb-at));
+  top: calc(var(--interspan-thumb-top) + var(--interspan-thumb-height) - var(--interspan-thumb-size));
+  inline-size: var(--interspan-thumb-length);
+  block-size: var(--interspan-thumb-size);
+}
+.interspan-scroll-thumb[data-axis="y"] {
+  left: calc(var(--interspan-thumb-left) + var(--interspan-thumb-width) - var(--interspan-thumb-size));
+  top: calc(var(--interspan-thumb-top) + var(--interspan-thumb-at));
+  inline-size: var(--interspan-thumb-size);
+  block-size: var(--interspan-thumb-length);
+}
+.interspan-scroll-thumb:is([data-active], [data-over], [data-dragging], :hover) {
+  opacity: 1;
+  transition-duration: var(--interspan-duration-fast);
+}
+.interspan-scroll-thumb:is(:hover, [data-dragging]) {
+  --interspan-thumb-size: var(--interspan-size-scrollbar-hover);
+  background: var(--interspan-color-text-tertiary);
 }
 @supports (animation-timeline: scroll()) {
   .interspan-scroll {

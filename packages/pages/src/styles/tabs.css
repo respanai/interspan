@@ -13,6 +13,10 @@
   background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat
     var(--interspan-tabs-reach) 100% / calc(100% - var(--interspan-tabs-reach) * 2) var(--interspan-size-line);
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.interspan-tabs-list::-webkit-scrollbar {
+  display: none;
 }
 .interspan-tab {
   position: relative;

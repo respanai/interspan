@@ -1,4 +1,5 @@
 import { CopyButton, CopyCode } from "./copy-button";
+import { ScrollThumb } from "./scroll-thumb";
 
 /**
  * A name from code inside a sentence.
@@ -17,6 +18,7 @@ export function CodeBlock(props: { code: string; title?: string }) {
       <pre className="interspan-scroll" data-axis="x">
         <code>{props.code}</code>
       </pre>
+      <ScrollThumb axis="x" />
       <CopyButton text={props.code} />
     </div>
   );

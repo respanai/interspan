@@ -124,8 +124,10 @@
   max-height: 50dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--interspan-color-border) transparent;
+  scrollbar-width: none;
+}
+.interspan-command-list::-webkit-scrollbar {
+  display: none;
 }
 .interspan-command-group + .interspan-command-group {
   margin-top: var(--interspan-space-8);

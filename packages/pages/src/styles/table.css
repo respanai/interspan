@@ -5,6 +5,9 @@
 /* The wrap clips what it scrolls, so it keeps a ring's room on every side, given back by its margin: the column names'
    ascenders and a focused copy chip's ring are never cut. */
 @layer interspan.components {
+.interspan-table-frame {
+  position: relative;
+}
 .interspan-table-wrap {
   overflow-x: auto;
   container-type: inline-size;

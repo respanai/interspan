@@ -1,7 +1,12 @@
 import { Heading, Kbd, Stack, Table } from "interspan/pages";
 import { Progress } from "interspan/charts";
+import type { PieceProps } from "./beat";
 
-export default function Review() {
+/** A queue being worked through: the bar fills a little on every beat, then a new batch starts. */
+export default function Review({ beat }: PieceProps) {
+  const step = beat % 8;
+  const reviewed = 612 + step * 58;
+  const labeled = 318 + step * 21;
   return (
     <Stack gap={24}>
       <Heading size="heading" title="Review queue" />
@@ -9,12 +14,12 @@ export default function Review() {
         label="Clips"
         total={1240}
         parts={[
-          { name: "Reviewed", value: 612 },
-          { name: "Labeled", value: 318 },
-          { name: "Skipped", value: 46 },
+          { name: "Reviewed", value: reviewed },
+          { name: "Labeled", value: labeled },
+          { name: "Skipped", value: 46 + step * 3 },
         ]}
         rest="New"
-        note="About 12 min left"
+        note={`About ${12 - step} min left`}
       />
       <Table
         header={false}
