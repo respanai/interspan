@@ -19,6 +19,15 @@
     color: var(--interspan-color-ink);
   }
 }
+/* The word is trimmed to its capitals and the keys are one box, so the trigger centers both on the same line: the caps sit
+   on the middle of the word's capitals, not on the font's line box. */
+.interspan-command-trigger-label {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-command-trigger-keys {
+  display: inline-flex;
+  align-items: center;
+}
 /* The keys wait until the platform is known (⌘ or Ctrl), and are left out where there is no keyboard to press them. */
 .interspan-command-trigger-keys:not([data-ready]) {
   visibility: hidden;

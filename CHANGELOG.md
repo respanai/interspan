@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+- Breaking: Page has no light and dark switch unless asked for. It follows the reader's setting (or the choice saved by a switch); `modeSwitch` puts the switch back in the header.
+- Command: the search trigger's key caps are centered on the word's capitals, not set on its baseline.
+
 ## 0.38.0 (2026-12-13)
 
 - Page with nav on a desktop: the side is as wide as its longest name, the page starts one margin after it and is at most 1040 wide. A wider window leaves the extra room on the right instead of spreading the page.

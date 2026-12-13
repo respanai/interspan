@@ -1,5 +1,14 @@
 "use client";
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
@@ -97,12 +106,20 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   const groups = useMemo(() => {
     const hits = query.trim()
       ? props.items.map((item) => match(item, query.trim())).filter((h): h is Hit => h !== null)
-      : props.items.filter((item) => item.group === props.items[0]?.group).map((item) => ({ item, score: 0, at: -1, length: 0 }));
+      : props.items
+          .filter((item) => item.group === props.items[0]?.group)
+          .map((item) => ({ item, score: 0, at: -1, length: 0 }));
     const order = [...new Set(props.items.map((i) => i.group))];
     // Inside a group the best answer comes first. Groups keep their order, except that a group whose best answer
     // matches by name comes before one that matches only by a value or a hidden word.
     return order
-      .map((name) => ({ name, hits: hits.filter((h) => h.item.group === name).sort((a, b) => b.score - a.score).slice(0, 8) }))
+      .map((name) => ({
+        name,
+        hits: hits
+          .filter((h) => h.item.group === name)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 8),
+      }))
       .filter((g) => g.hits.length)
       .map((g, at) => ({ ...g, at, best: Math.min(g.hits[0]?.score ?? 0, 2) }))
       .sort((a, b) => b.best - a.best || a.at - b.at);
@@ -243,7 +260,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   return (
     <>
       <button className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
-        Search
+        <span className="interspan-command-trigger-label">Search</span>
         <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
           {hasCommandKey === false ? <kbd className="interspan-kbd">Ctrl</kbd> : <Kbd>Command</Kbd>}
           <Kbd>K</Kbd>

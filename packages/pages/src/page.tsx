@@ -24,7 +24,8 @@ export type SocialLink = { name: string; href: string; icon?: ReactNode; count?:
 export type FooterSocial = SocialLink;
 
 /** A link on the foot's closing line, or with onClick a button in the same style: "Cookie settings". */
-export type FooterLink = { name: string; href: string; onClick?: never } | { name: string; onClick: () => void; href?: never };
+export type FooterLink =
+  { name: string; href: string; onClick?: never } | { name: string; onClick: () => void; href?: never };
 
 // The menu takes over from the side contents under the desktop width, and from the header's links under the phone width.
 // CSS cannot read a variable in a query, so these follow breakpoint in tokens.ts.
@@ -37,7 +38,11 @@ function SocialList(props: { className: string; items: SocialLink[] }) {
     <ul className={props.className}>
       {props.items.map((s) => (
         <li key={s.href}>
-          <Anchor href={s.href} aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined} data-icon={s.icon ? "" : undefined}>
+          <Anchor
+            href={s.href}
+            aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined}
+            data-icon={s.icon ? "" : undefined}
+          >
             {s.icon ?? s.name}
             {s.count ? <span className="interspan-footer-count">{s.count}</span> : null}
           </Anchor>
@@ -106,12 +111,15 @@ export function Header(props: {
     const parent = sheet.current?.parentElement;
     const page = parent?.matches(".interspan-page") ? parent : null;
     // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
-    const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
+    const behind = page
+      ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu"))
+      : [];
     behind.forEach((el) => el.setAttribute("inert", ""));
     sheet.current?.querySelector<HTMLElement>("a[href], button, input")?.focus({ preventScroll: true });
     // The page you are on is in view when the menu opens.
     const here = Array.from(sheet.current?.querySelectorAll<HTMLElement>('[aria-current="page"]') ?? []).pop();
-    if (here && sheet.current && here.getBoundingClientRect().bottom > sheet.current.getBoundingClientRect().bottom) sheet.current.scrollTop = here.offsetTop - sheet.current.clientHeight / 2;
+    if (here && sheet.current && here.getBoundingClientRect().bottom > sheet.current.getBoundingClientRect().bottom)
+      sheet.current.scrollTop = here.offsetTop - sheet.current.clientHeight / 2;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(true);
     };
@@ -336,7 +344,7 @@ export function Footer(props: {
 /**
  * A page: the header, then the page. With `nav`, its contents sit fixed beside the text in column 1 and the page takes columns 2 to 3;
  * on a narrower window the contents move into the header's menu. Without `nav` the page takes all four columns.
- * Without a fixed mode the header carries a light and dark switch.
+ * The page follows the reader's light or dark setting; `modeSwitch` adds a switch to the header for a site that wants one.
  */
 export function Page(props: {
   brand: Brand;
@@ -344,6 +352,8 @@ export function Page(props: {
   name?: string;
   nav?: { groups: NavGroup[]; current: string };
   mode?: ModeName;
+  /** A light and dark switch at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
+  modeSwitch?: boolean;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
   /** Icon links in the header after the links, such as GitHub. In the menu by name on a phone. */
@@ -367,14 +377,21 @@ export function Page(props: {
     const root = page.current;
     const foot = root?.querySelector<HTMLElement>(":scope > .interspan-page-foot");
     if (!root || !foot || !hasNav) return;
-    const keep = () => root.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height}px`);
+    const keep = () =>
+      root.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height}px`);
     keep();
     const observer = new ResizeObserver(keep);
     observer.observe(foot);
     return () => observer.disconnect();
   }, [hasNav]);
   return (
-    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-interspan-fluid={flag(props.fluid)}>
+    <div
+      ref={page}
+      className="interspan interspan-page"
+      data-mode={props.mode}
+      data-frame={flag(hasNav)}
+      data-interspan-fluid={flag(props.fluid)}
+    >
       <Header
         brand={props.brand}
         home={props.home}
@@ -383,16 +400,14 @@ export function Page(props: {
         social={props.social}
         search={props.search}
         actions={props.actions}
-        modeSwitch={!props.mode}
+        modeSwitch={!props.mode && !!props.modeSwitch}
         nav={props.nav}
       />
       <div className="interspan-page-body">
         <main id="main" className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
           {props.children}
         </main>
-        {props.nav ? (
-          <PageSide groups={props.nav.groups} current={props.nav.current} />
-        ) : null}
+        {props.nav ? <PageSide groups={props.nav.groups} current={props.nav.current} /> : null}
       </div>
       {props.footer ? <div className="interspan-page-foot">{props.footer}</div> : null}
     </div>
@@ -409,7 +424,8 @@ function PageSide(props: { groups: NavGroup[]; current: string }) {
     el.scrollTop = Number(readSaved()) || 0;
     const here = el.querySelector<HTMLElement>('[aria-current="page"]')?.getBoundingClientRect();
     const box = el.getBoundingClientRect();
-    if (here && (here.top < box.top || here.bottom > box.bottom)) el.scrollTop += here.top - box.top - (box.height - here.height) / 2;
+    if (here && (here.top < box.top || here.bottom > box.bottom))
+      el.scrollTop += here.top - box.top - (box.height - here.height) / 2;
     const keep = () => save(String(el.scrollTop));
     el.addEventListener("scroll", keep, { passive: true });
     return () => el.removeEventListener("scroll", keep);

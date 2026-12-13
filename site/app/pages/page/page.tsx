@@ -53,7 +53,8 @@ export default function Page() {
             prop("search", "A Command.", "None"),
             prop("actions", "Buttons at the end of the header.", "None"),
             prop("nav", "Contents in groups, and the page you are on.", "None"),
-            prop("mode", "light or dark, with no switch.", "None"),
+            prop("mode", "light or dark, always.", "The reader's setting"),
+            prop("modeSwitch", "A light and dark switch in the header.", "false"),
             prop("footer", "A Footer.", "None"),
           ]}
         />
