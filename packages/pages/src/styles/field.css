@@ -74,6 +74,24 @@
   color: var(--interspan-color-error);
   text-box: trim-both cap alphabetic;
 }
+.interspan-field-hint {
+  margin-top: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-ink-muted);
+  text-box: trim-both cap alphabetic;
+}
+/* Mono for a URL, a path or data: the code font at the field's own size, so the line keeps its height. */
+.interspan-field[data-mono] > :is(input, textarea) {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+}
+/* A value that cannot change here: soft, on a dashed line, and no pointer to write with. */
+.interspan-field > :is(input, textarea):disabled {
+  color: var(--interspan-color-ink-soft);
+  border-bottom-style: dashed;
+  cursor: not-allowed;
+}
 @media (max-width: 639px) {
   .interspan-field > :is(input, textarea) {
     font-size: var(--interspan-size-input-phone);

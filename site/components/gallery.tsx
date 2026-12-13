@@ -7,12 +7,13 @@ const PICK: Record<string, ExampleName> = {
   Button: "button/variants", Link: "link/variants", Callout: "callout/tones", List: "list/bullet", Code: "code/block",
   Page: "page/header", LineChart: "linechart/basic", AreaChart: "areachart/stacked", BarChart: "barchart/basic",
   Sparkline: "sparkline/table", Stat: "stat/row", Meter: "meter/basic",
+  Writing: "writing/post", Dropzone: "dropzone/upload", FileGrid: "filegrid/library",
 };
 /** Controls keep their own width; everything else takes the frame's width. */
-const NATURAL = new Set(["Button", "Link", "Checkbox", "RadioGroup", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager"]);
+const NATURAL = new Set(["FileButton", "Button", "Link", "Checkbox", "RadioGroup", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager"]);
 
 /** These are laid out for a line of text, so they are set on one and scaled down, as a picture of the real thing. */
-const WIDE = new Set(["Page", "Steps", "Sidenote", "Clauses", "Figures", "Rows", "Tiles"]);
+const WIDE = new Set(["FileGrid", "Dropzone", "Writing", "Page", "Steps", "Sidenote", "Clauses", "Figures", "Rows", "Tiles"]);
 
 const exampleOf = (name: string) => PICK[name] ?? (`${name.toLowerCase()}/basic` as ExampleName);
 

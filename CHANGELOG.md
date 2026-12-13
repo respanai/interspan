@@ -16,6 +16,11 @@ Semantic versions. Before 1.0, a minor can break.
 - Page: main has `id="main"`, so a skip link works without script.
 - Licenses: the typefaces are under the SIL Open Font License, not MIT, and LICENSE and the README now say so. The package carries the licenses of Respan Mono, Inter and Roboto Mono in `dist/fonts`.
 - Docs: Components shows every component live, in groups by what it is for, with plainer lines and the names people search for. Links in examples no longer move the page, and the examples use real addresses. The build fails on a link to "#" or to a part of a page that does not exist.
+- Writing: a textarea that is only text, for a title, a lead or a source, and grows with what it holds.
+- FileGrid, Dropzone and FileButton: a media library. Folders and files in a grid, drop files anywhere on it, or choose them with a button.
+- Field: `hint`, `disabled`, `mono`, `type="date"` and `hideLabel`. Select: `disabled` and `hideLabel`.
+- Callout: `action`, a button or link after the words. Tabs: `count` beside a tab's name.
+- Breadcrumb: an item can be a button (`onSelect`), and links go through the link provider.
 
 ## 0.30.0 (2026-12-13)
 
