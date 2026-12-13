@@ -37,7 +37,7 @@
   content: "";
   position: absolute;
   inset-inline: 0;
-  inset-block: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
 }
 .interspan-button-label {
   text-box: trim-both cap alphabetic;

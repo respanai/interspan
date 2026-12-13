@@ -53,7 +53,10 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
             <Link href="/pages/changelog/" variant="inline">
               {current}
             </Link>{" "}
-            · MIT license
+            · MIT license · Made by Respan, the team behind{" "}
+            <Link href="https://respan.ai/span-03" variant="inline">
+              Span-03
+            </Link>
           </>
         ),
       }}

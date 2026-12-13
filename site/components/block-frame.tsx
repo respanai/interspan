@@ -29,7 +29,8 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
       if (!doc.getElementById("block-frame-embed")) {
         const style = doc.createElement("style");
         style.id = "block-frame-embed";
-        style.textContent = ".interspan-mode-switch{display:none}";
+        // The frame is as tall as the block, so the page's window-high floor would only hold the frame at its last height.
+        style.textContent = ".interspan-mode-switch{display:none}.interspan-page{min-height:0}";
         doc.head.append(style);
       }
       // The docs' mode, now and whenever it changes.
@@ -41,7 +42,14 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
       const mode = new MutationObserver(follow);
       mode.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
       // The block's own height, as it lays out at this width.
-      const measure = () => setHeight(Math.ceil(doc.body.scrollHeight));
+      // A hidden frame (a closed tab) lays nothing out and reads 0: keep the last real height, so it comes back at its size.
+      // The height seen last is also left on the page, so a frame not yet measured opens at that height and changes once.
+      const measure = () => {
+        const measured = Math.ceil(doc.body.scrollHeight);
+        if (measured <= 0) return;
+        setHeight(measured);
+        document.documentElement.style.setProperty("--block-frame-last", `${measured}px`);
+      };
       measure();
       const size = new ResizeObserver(measure);
       size.observe(doc.body);

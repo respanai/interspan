@@ -1,7 +1,9 @@
 import { Button, Row, Stack, Text } from "interspan/pages";
-import { COMPONENTS, Section, Site } from "@/components/doc";
+import { Section, Site } from "@/components/doc";
 import { Index } from "@/components/index-list";
-import { Playground } from "@/components/blocks";
+import { CHARTS, COMPONENT_GROUPS, COMPONENTS } from "@/components/nav";
+import { Wall } from "@/components/wall";
+import measured from "@/measure.json";
 import { ldJson, NAME, pageMetadata, REPO, SITE } from "@/components/meta";
 import { current } from "@/changelog";
 
@@ -35,6 +37,12 @@ const DATA = {
   ],
 };
 
+const GROUPS = [
+  ...COMPONENT_GROUPS.map((g) => ({ name: g.name, names: g.items.map((i) => i.name) })),
+  { name: "Charts", names: CHARTS },
+];
+const PROOF = `${COMPONENTS.length + CHARTS.length} components · ${measured.measures.toLocaleString("en-US")} checks on every build · MIT license`;
+
 export default function Page() {
   return (
     <>
@@ -45,26 +53,31 @@ export default function Page() {
             <Stack gap={40} as="header">
               <Stack gap={24}>
                 <Text as="h1" size="display">
-                  A design system for pages that last.
+                  Every design decision, already made.
                 </Text>
                 <Text size="lead" tone="soft">
-                  One type scale. Two button sizes. Color only where it means something. Every value a token, every page
-                  measured on each build.
+                  Open source React components and charts with one way to do each thing, so what you build looks
+                  designed from the first screen.
                 </Text>
               </Stack>
-              <Row gap={8} align="center">
-                <Button size="large" variant="bracket" href="/pages/">
-                  Docs
-                </Button>
-                <Button size="large" variant="secondary" href="/blocks/">
-                  Blocks
-                </Button>
-              </Row>
+              <Stack gap={16}>
+                <Row gap={8} align="center">
+                  <Button size="large" variant="bracket" href="/pages/install/">
+                    Get started
+                  </Button>
+                  <Button size="large" variant="secondary" href="/pages/components/">
+                    View components
+                  </Button>
+                </Row>
+                <Text size="small" tone="soft">
+                  {PROOF}
+                </Text>
+              </Stack>
             </Stack>
-            <Playground />
+            <Wall />
           </Stack>
           <Section name="Components" id="components">
-            <Index names={COMPONENTS} />
+            <Index groups={GROUPS} />
           </Section>
         </Stack>
       </Site>
