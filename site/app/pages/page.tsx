@@ -9,7 +9,7 @@ const LEAD = "React components and tokens. Each one is a file you copy into your
 export const metadata = pageMetadata({
   title: "Overview · Interspan design system",
   description:
-    "React components and design tokens you copy into your project with npx interspan add. Plain CSS, light and dark, MIT license.",
+    "React components and design tokens. One install and one stylesheet, no setup. Plain CSS, light and dark, MIT license.",
   path: "/pages/",
 });
 
@@ -40,7 +40,7 @@ export default function Page() {
         <Table columns={[{ name: "Part", nowrap: true }, { name: "Value" }]} rows={FACTS} />
       </Section>
       <Section name="Start">
-        <CodeBlock code="npx interspan add button" />
+        <CodeBlock code="npm i interspan" />
         <Row gap={8} align="center">
           <Button size="small" variant="primary" href="/pages/install/">
             Install
