@@ -1,9 +1,13 @@
-/* LinkCard: one hairline box. The logo sits in a small square, centered on the name and its line beside it.
+/* LinkCard: one hairline box. Its words start at the top and the logo, in a small square, centers on the name's capitals.
+   The box fills its grid cell, so cards in a row share one height, their hairlines line up and their names share a line
+   whether or not each has a logo or a line under it.
    Under a pointer the hairline darkens; nothing moves. */
 @layer interspan.components {
 .interspan-link-card {
+  box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  height: 100%;
   gap: var(--interspan-space-16);
   padding: var(--interspan-space-16);
   border: var(--interspan-size-line) solid var(--interspan-color-line);
@@ -17,6 +21,7 @@
   place-items: center;
   width: var(--interspan-space-24);
   height: var(--interspan-space-24);
+  margin-top: calc((1cap - var(--interspan-space-24)) / 2);
   overflow: hidden;
 }
 .interspan-link-card-logo > :is(img, svg) {
@@ -27,7 +32,6 @@
 .interspan-link-card-text {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--interspan-space-12);
   min-width: 0;
 }

@@ -63,7 +63,7 @@ main:focus {
   min-width: 0;
 }
 /* Anything that is not a control takes a line of its own, as wide as a line of text. A grid takes the whole stage. */
-.example-stage > :not(button, a, kbd, code) {
+.example-stage > :not(button, a, kbd, code, .interspan-split) {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }
@@ -207,30 +207,31 @@ main:focus {
     row-gap: var(--interspan-space-24);
   }
 }
-/* A block: the whole screen live in a frame, framed as an example is. The frame and the code keep one height, so
-   switching between them, or between blocks, never moves the page below. A phone is 390 wide, in the middle. */
+/* A block: one row of controls over a frame. Preview or Code on the left, the width, Open and Copy code on the right.
+   The frame is as tall as the block, measured from inside it, so nothing scrolls in a preview: the page scrolls past
+   it. Tablet is 768 and phone 390, in the middle of the frame on the wash. */
+.block-frame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-12) var(--interspan-space-24);
+}
+.block-frame-width[data-hidden] {
+  visibility: hidden;
+}
 .block-frame {
-  position: relative;
   border: var(--interspan-size-line) solid var(--interspan-color-line);
 }
-.block-frame > .interspan-tabs > .interspan-tabs-list {
-  margin-inline: 0;
-  padding-inline: var(--interspan-space-24);
+.block-frame[data-view="code"] > .block-frame-stage {
+  display: none;
 }
-.block-frame-width {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 0;
-  inset-inline-end: var(--interspan-space-24);
-  display: flex;
-  align-items: center;
-  height: var(--interspan-size-target);
+.block-frame > .interspan-code-block {
+  border: 0;
 }
-/* The frame is as tall as the block, measured from inside it, so nothing scrolls in a preview: the page scrolls past it. */
 .block-frame-stage {
   display: flex;
   justify-content: center;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-line);
   background: var(--interspan-color-wash);
 }
 .block-frame-stage iframe {
@@ -240,15 +241,16 @@ main:focus {
   border: 0;
   background: var(--interspan-color-paper);
 }
+.block-frame-stage[data-width="tablet"] iframe {
+  width: min(100%, calc(var(--interspan-space-104) * 7.3846));
+  outline: var(--interspan-size-line) solid var(--interspan-color-line);
+}
 .block-frame-stage[data-width="phone"] iframe {
-  width: calc(var(--interspan-space-104) * 3.75);
+  width: min(100%, calc(var(--interspan-space-104) * 3.75));
   outline: var(--interspan-size-line) solid var(--interspan-color-line);
 }
 /* On a phone the frame is already a phone: the width choice has nothing to change, so it is not there. */
 @media (max-width: 639px) {
-  .block-frame-stage[data-width="phone"] iframe {
-    width: 100%;
-  }
   .block-frame-width {
     display: none;
   }

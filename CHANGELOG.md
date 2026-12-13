@@ -13,6 +13,42 @@ For dense tools such as the internal dashboard, which has 590 buttons and most o
 - New size tokens `icon` (16) and `icon-large` (20).
 - Segmented takes `disabled`: every segment keeps its place and loses contrast.
 - An icon-only Button that opens a menu, popover or hover card (`aria-expanded` or `aria-haspopup` set) shows no tooltip, so the two never stack.
+- Field takes `type="number"` with `min`, `max` and `step`, `inputMode`, `unit` (a "$" before or "%" after the value, inside the box), `maxLength`, `autoFocus`, `onBlur` and `onKeyDown`. `time` joins the types.
+
+## 0.43.0 (2026-12-13)
+
+Folders, rails and API references
+
+- Nav folders: an item with `items` is a folder that opens and closes, its pages one step in on the same rhythm as the rest. The folder holding this page starts open. A page left out of the contents marks the page whose address it sits under.
+- Page `rail`: a column held in view beside the text while it scrolls. `narrow` for the page's own contents; `wide`, half the page, for a request and response kept beside an endpoint. Under 1100 a wide rail follows the text and a narrow one steps out.
+- LinkCard: logo and description are optional. Cards in a Grid share one height and their names share one line; the logo centers on the name's capitals. Cards in a Grid keep the gutter between rows.
+- Header: everything on the right centers on the name's capitals at every width. The mode switch stood 11 high beside the menu button on tablets and 2.5 low with no links; a button's label stands on the links' baseline.
+- Types: `NavItem`, and `LinkGroup` for a footer's plain groups.
+- Docs: the API reference block, with folders of endpoints and a wide rail.
+
+## 0.42.0 (2026-12-13)
+
+Menus, split buttons and badges
+
+- Menu: a button that opens a list of actions, links or things done here. SplitButton: one action joined to a square button that opens its relatives ("Copy page", then View as Markdown, Open in Claude). Two focus stops; arrows, Home, End, Escape and Tab work as in any menu, and focus moves into the rows.
+- Every menu (Picker, Menu, SplitButton, Command): rows run flush inside the border. The row under the pointer fills the menu's width, with no strip above the first row or below the last. Words still start where the button's do. A split button's menu ends on its arrow's edge.
+- Badge: a short tag in neutral, success, warning or error. Method: an HTTP method in mono, colored by what it does to data (DELETE red, PUT and PATCH orange, the rest plain).
+- Callout `tip`. Prose sets h4 to h6. InMode shows its contents only in light or only in dark, with no flash of the wrong one.
+- Prose styles reach plain elements only: Steps, tables and cards placed inside keep their own look.
+
+## 0.41.0 (2026-12-13)
+
+Footers by page type, Blocks by category
+
+- Page `footer` takes a position. `fixed`: one line held at the window's foot while the page scrolls under it, for docs, changelogs and product screens, with or without a side menu; it holds a note, links and a maker, nothing taller. `end`: after the page, for marketing. Breaking: pass the Footer's props with `position`, not a `<Footer>`.
+- Every page is at least the window's height, so a footer never stands halfway up a short page.
+- A place is offered once: Page leaves out any footer link, social link or group link the header already has.
+- Header `maker` is the maker's logo again, past a hairline, three quarters of the site's logo and soft. The name is trimmed to its capitals, so name, hairline and logo share one center line. On a phone the maker steps out. Breaking: `maker` takes `logo`, `href` and `label`.
+- ModeSwitch is an icon: a sun while the page is light, a moon while it is dark, named and tipped "Switch to dark mode" or "Switch to light mode". In the header the icons close the row together, after search.
+- Glyphs `sun` and `moon`.
+- `npx interspan add <block>` copies a block into components/blocks and installs the package it imports from. `npx interspan list` lists the blocks.
+- Docs: Blocks has categories (Featured, App, Account, Marketing, Content), each block its own page, and three new blocks: Review queue, Settings and Verify. A frame's bar holds Preview or Code, the width, the command that adds the block, and Open.
+- A build check fails on a footer stranded above the window's foot.
 
 ## 0.40.0 (2026-12-13)
 

@@ -2,7 +2,7 @@
 // and site/public/r/<name>.json for each item with its files inlined, so the source can also be read straight from the site.
 // The same files go to site/public/r/<version>/ too. Those are committed and never rewritten, so a pinned install
 // (`<site>/r/0.15.0/button.json`) always gets the same code, and so does everything it needs.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { registry, site as home, target, type RegistryItem } from "../packages/pages/registry.ts";
 
 // INTERSPAN_SITE points the registry at another address, to try it before a deploy.
@@ -58,9 +58,14 @@ function write(folder: string) {
   console.log(`registry: ${items.length} items written to site/public/${folder}`);
 }
 
+// Blocks: the docs' whole screens, one file each in site/blocks, which the package carries in dist/blocks. A block is
+// named by its file, so a block and a component can never share a name.
+const blocks = readdirSync(`${root}site/blocks`).filter((f) => f.endsWith(".tsx")).map((f) => f.replace(/\.tsx$/, "")).sort();
+const clash = blocks.filter((b) => b in registry);
+if (clash.length) throw new Error(`A block and a component share a name: ${clash.join(", ")}`);
 writeFileSync(
   `${root}packages/pages/registry.json`,
-  JSON.stringify({ version, site: home, target, items: registry }, null, 2) + "\n",
+  JSON.stringify({ version, site: home, target, items: registry, blocks, blockTarget: "components/blocks" }, null, 2) + "\n",
 );
 console.log("registry: packages/pages/registry.json written");
 

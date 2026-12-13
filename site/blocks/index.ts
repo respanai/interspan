@@ -5,14 +5,39 @@ import Article from "./article";
 import Changelog from "./changelog";
 import Dashboard from "./dashboard";
 import Pricing from "./pricing";
+import Reference from "./reference";
+import Review from "./review";
+import Settings from "./settings";
 import SignIn from "./sign-in";
+import Verify from "./verify";
 
-export type Block = { slug: string; name: string; description: string; madeOf: string[]; Screen: ComponentType };
+/** Where a block sits on the Blocks page. Featured is the first page and holds the blocks marked `featured`. */
+export const CATEGORIES = [
+  { slug: "app", name: "App" },
+  { slug: "account", name: "Account" },
+  { slug: "marketing", name: "Marketing" },
+  { slug: "content", name: "Content" },
+] as const;
+export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
+
+export type Block = {
+  slug: string;
+  name: string;
+  description: string;
+  category: CategorySlug;
+  featured: boolean;
+  madeOf: string[];
+  Screen: ComponentType;
+};
 
 export const BLOCKS: Block[] = [
-  { slug: "dashboard", name: "Dashboard", description: "Filters, four figures, a chart and a table, in an app frame.", madeOf: ["Page", "Picker", "Stat", "LineChart", "Table"], Screen: Dashboard },
-  { slug: "article", name: "Article", description: "A long read with its contents beside it.", madeOf: ["Contents", "Prose", "Sidenote", "Quote", "List", "Table", "Callout", "Code"], Screen: Article },
-  { slug: "pricing", name: "Pricing", description: "Three plans and the questions people ask.", madeOf: ["Button", "List", "Accordion"], Screen: Pricing },
-  { slug: "sign-in", name: "Sign in", description: "One narrow form, and a dialog to reset the password.", madeOf: ["Field", "Button", "Dialog"], Screen: SignIn },
-  { slug: "changelog", name: "Changelog", description: "Releases, newest first, with a warning above them.", madeOf: ["Rows", "Callout"], Screen: Changelog },
+  { slug: "dashboard", name: "Dashboard", description: "Filters, four figures, a chart and a table, in an app frame.", category: "app", featured: true, madeOf: ["Page", "Picker", "Stat", "LineChart", "Table"], Screen: Dashboard },
+  { slug: "review", name: "Review queue", description: "How far a labeling job has come, the tool and zoom, the clips, and the keys that move through them.", category: "app", featured: true, madeOf: ["Page", "Progress", "Segmented", "Slider", "Table"], Screen: Review },
+  { slug: "settings", name: "Settings", description: "Each group named in the first column, its controls beside it, and a dialog before deleting.", category: "app", featured: true, madeOf: ["Page", "Field", "Select", "Segmented", "Slider", "Meter", "RadioGroup", "Checkbox", "Dialog"], Screen: Settings },
+  { slug: "sign-in", name: "Sign in", description: "One narrow form, and a dialog to reset the password.", category: "account", featured: true, madeOf: ["Field", "Button", "Dialog"], Screen: SignIn },
+  { slug: "verify", name: "Verify", description: "A six-digit code from an email, checked once the last digit is in.", category: "account", featured: false, madeOf: ["OneTimeCode", "Button"], Screen: Verify },
+  { slug: "pricing", name: "Pricing", description: "Three plans and the questions people ask.", category: "marketing", featured: false, madeOf: ["Button", "List", "Accordion"], Screen: Pricing },
+  { slug: "article", name: "Article", description: "A long read with its contents beside it.", category: "content", featured: false, madeOf: ["Contents", "Prose", "Sidenote", "Quote", "List", "Table", "Callout", "Code"], Screen: Article },
+  { slug: "reference", name: "API reference", description: "Folders of endpoints, the text, and the request and response held beside it.", category: "content", featured: true, madeOf: ["Page", "Method", "Table", "CodeBlock", "Callout"], Screen: Reference },
+  { slug: "changelog", name: "Changelog", description: "Releases, newest first, with a warning above them.", category: "content", featured: false, madeOf: ["Rows", "Callout"], Screen: Changelog },
 ];

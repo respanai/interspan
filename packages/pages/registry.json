@@ -1,5 +1,5 @@
 {
-  "version": "0.40.0",
+  "version": "0.43.0",
   "site": "https://design.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -194,6 +194,23 @@
         "field"
       ]
     },
+    "badge": {
+      "files": [
+        "badge.tsx",
+        "styles/badge.css"
+      ]
+    },
+    "menu": {
+      "files": [
+        "menu.tsx",
+        "styles/menu.css"
+      ],
+      "needs": [
+        "picker",
+        "button",
+        "link"
+      ]
+    },
     "segmented": {
       "files": [
         "segmented.tsx",
@@ -253,7 +270,8 @@
         "styles/mode.css"
       ],
       "needs": [
-        "link"
+        "link",
+        "tooltip"
       ]
     },
     "prose": {
@@ -435,5 +453,17 @@
         "button"
       ]
     }
-  }
+  },
+  "blocks": [
+    "article",
+    "changelog",
+    "dashboard",
+    "pricing",
+    "reference",
+    "review",
+    "settings",
+    "sign-in",
+    "verify"
+  ],
+  "blockTarget": "components/blocks"
 }

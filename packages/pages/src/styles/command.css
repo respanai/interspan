@@ -19,6 +19,10 @@
     color: var(--interspan-color-ink);
   }
 }
+/* The word is trimmed to its capitals, so the trigger's middle is the middle of the word, level with the header's links. */
+.interspan-command-trigger-label {
+  text-box: trim-both cap alphabetic;
+}
 /* The caps are boxes, so they are centered on the trigger's middle, not hung from the words' line. */
 .interspan-command-trigger-keys {
   display: inline-flex;
@@ -114,14 +118,14 @@
   }
 }
 
-/* Answers scroll inside the card; the page behind stays put. */
+/* Answers scroll inside the card; the page behind stays put. Lines run flush, as in every menu: the chosen line touches the
+   search line's rule and the card's edges, never a strip short of them. */
 .interspan-command-list {
   max-height: 50dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--interspan-color-line) transparent;
-  padding-block: var(--interspan-space-8);
 }
 .interspan-command-group + .interspan-command-group {
   margin-top: var(--interspan-space-8);

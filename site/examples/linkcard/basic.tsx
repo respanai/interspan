@@ -1,4 +1,4 @@
-import { LinkCard, Stack } from "interspan/pages";
+import { Cell, Grid, LinkCard } from "interspan/pages";
 
 const Mark = () => (
   <svg viewBox="0 0 24 24" fill="currentColor">
@@ -8,9 +8,16 @@ const Mark = () => (
 
 export default function LinkCardBasic() {
   return (
-    <Stack gap={8}>
-      <LinkCard href="/docs/" logo={<Mark />} name="Name" description="One line about where it goes." />
-      <LinkCard href="https://example.com" logo={<Mark />} name="Name" description="One line about where it goes." />
-    </Stack>
+    <Grid columns={3}>
+      <Cell span={1}>
+        <LinkCard href="/docs/" logo={<Mark />} name="Quickstart" description="Open a stream and ask your first question." />
+      </Cell>
+      <Cell span={1}>
+        <LinkCard href="https://example.com" logo={<Mark />} name="Pricing" description="By the hour of video watched." />
+      </Cell>
+      <Cell span={1}>
+        <LinkCard href="/docs/errors/" name="Errors" />
+      </Cell>
+    </Grid>
   );
 }

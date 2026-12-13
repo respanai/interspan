@@ -14,11 +14,18 @@ const ROOT = `<body>
 
 const names = Object.keys(color) as ColorName[];
 
+const IN_MODE = `<InMode name="light"><img src="/shots/keys-light.png" alt="Keys" /></InMode>
+<InMode name="dark"><img src="/shots/keys-dark.png" alt="Keys" /></InMode>`;
+
 export default function Page() {
   return (
     <Doc path="/pages/mode/" name="Mode" lead={LEAD}>
       <Section name="Dark">
         <Example name="mode/dark" />
+      </Section>
+      <Section name="One mode only">
+        <Text size="body">InMode shows what is inside only while the page is in that mode, such as a screenshot and its dark twin.</Text>
+        <CodeBlock code={IN_MODE} />
       </Section>
       <Section name="Page root">
         <Text size="body">Mode adds no padding, so it can be the page root.</Text>
