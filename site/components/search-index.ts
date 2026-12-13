@@ -61,5 +61,5 @@ export const searchItems: CommandItem[] = [
       href: `/skills/${p.name.toLowerCase()}/`,
     })),
   ),
-  { group: "Actions", title: "Copy install command", keywords: "npx add base cli", copy: `npx interspan add base` },
+  { group: "Actions", title: "Copy install command", keywords: "npm install package", copy: `npm i interspan` },
 ];

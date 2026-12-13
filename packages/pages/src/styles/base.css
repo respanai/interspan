@@ -28,7 +28,17 @@
 /* An open dialog, search or menu holds the page still. The scrollbar's room is kept, so nothing jumps sideways. */
 :root:has(:is(.interspan-dialog, .interspan-command)[open], .interspan-menu[data-open]) {
   overflow: hidden;
-  scrollbar-gutter: stable;
+}
+/* Phones draw scrollbars over the page, so only wider windows keep the scrollbar's room. */
+@media (min-width: 640px) {
+  :root:has(:is(.interspan-dialog, .interspan-command)[open], .interspan-menu[data-open]) {
+    scrollbar-gutter: stable;
+  }
+}
+/* A Page that is the whole body owns it: no browser margin, and the paper reaches past the edges when the page is pulled. */
+:where(body:has(> .interspan-page)) {
+  margin: 0;
+  background: var(--interspan-color-paper);
 }
 :where(.interspan) {
   -webkit-tap-highlight-color: transparent;

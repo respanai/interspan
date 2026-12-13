@@ -8,7 +8,8 @@ export type TextTone = "ink" | "soft" | "muted" | "faint";
 
 /** Every piece of text on a page. The size carries its own weight, line height and letter spacing. `ref` reaches the element (React 19). */
 export function Text({ ref, ...props }: {
-  size: TextSize;
+  /** body when left out. */
+  size?: TextSize;
   as?: "p" | "h1" | "h2" | "h3" | "span" | "div";
   tone?: TextTone;
   id?: string;
@@ -18,7 +19,7 @@ export function Text({ ref, ...props }: {
   const Tag = props.as ?? "p";
   return (
     // Every tag Text can be is an HTMLElement, so one ref type serves them all.
-    <Tag ref={ref as Ref<never>} className="interspan-text" data-size={props.size} data-tone={props.tone ?? "ink"} id={props.id}>
+    <Tag ref={ref as Ref<never>} className="interspan-text" data-size={props.size ?? "body"} data-tone={props.tone ?? "ink"} id={props.id}>
       {props.children}
     </Tag>
   );

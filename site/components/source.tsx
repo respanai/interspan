@@ -21,15 +21,19 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           label="Install"
           variant="switch"
           tabs={[
-            { name: "CLI", content: <CodeBlock code={`npx interspan add ${props.name}`} /> },
+            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/pages/style.css";`} /> },
             {
-              name: "Manual",
-              content: <CodeBlock code={needs.flatMap((n) => (registry[n] as RegistryItem).files).map((f) => `${target}/${f}`).join("\n")} />,
+              name: "Copy",
+              content: (
+                <>
+                  <CodeBlock code={`npx interspan add ${props.name}`} />
+                  <Text size="body">To change the component itself. Load its styles once, in the root layout.</Text>
+                  <CodeBlock code={setup} />
+                </>
+              ),
             },
           ]}
         />
-        <Text size="body">Load the styles once, in the root layout.</Text>
-        <CodeBlock code={setup} />
       </Section>
       <Section name="Source">
         <Tabs label="Source" variant="switch" tabs={item.files.map((file) => ({ name: file.replace("styles/", ""), content: <CodeBlock code={read(file)} /> }))} />

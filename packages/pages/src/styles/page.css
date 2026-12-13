@@ -197,20 +197,28 @@
     display: block;
   }
 }
-/* On a phone the header is the logo and the menu, on one center line. Everything else is in the menu. */
+/* On a phone the header is the logo, the main action and the menu, on one center line. Everything else is in the menu.
+   The main action is the primary, or the first secondary when there is no primary. A bracket action is for a desk: it is left out. */
 @media (max-width: 639px) {
   .interspan-header[data-menu] .interspan-header-menu {
     display: block;
   }
-  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-mode, .interspan-command-trigger, .interspan-header-actions) {
+  .interspan-header[data-menu] :is(.interspan-header-links, .interspan-header-mode, .interspan-command-trigger) {
     display: none;
   }
-  /* A header whose only thing on the right is one primary keeps it there, with no menu to open for one button. */
-  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"]), .interspan-header-actions > [data-variant="primary"] ~ *)) .interspan-header-menu {
+  .interspan-header[data-menu] .interspan-header-end {
+    align-items: center;
+    gap: var(--interspan-space-8);
+  }
+  .interspan-header[data-menu] .interspan-header-actions > :not([data-variant="primary"], [data-variant="secondary"]),
+  .interspan-header[data-menu] .interspan-header-actions:has(> [data-variant="primary"]) > [data-variant="secondary"],
+  .interspan-header[data-menu] .interspan-header-actions > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
+  .interspan-header[data-menu] .interspan-header-actions > [data-variant="primary"] ~ [data-variant="primary"] {
     display: none;
   }
-  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode, .interspan-header-actions > :not([data-variant="primary"]), .interspan-header-actions > [data-variant="primary"] ~ *)) .interspan-header-actions {
-    display: flex;
+  /* With nothing else to hold, there is no menu. */
+  .interspan-header[data-menu="phone"]:not(:has(.interspan-header-links, .interspan-header-search, .interspan-header-mode)):has(.interspan-header-actions > :only-child:is([data-variant="primary"], [data-variant="secondary"])) .interspan-header-menu {
+    display: none;
   }
 }
 /* The menu button has no words, so it centers on the header instead of standing on the words' baseline. */
@@ -281,14 +289,10 @@
   .interspan-menu-actions > .interspan-button[data-variant="plain"] {
     padding-inline: 0;
   }
-  /* The primary closes the menu as one large button across it. A bracket action is for a desk, not a phone: it is left out. */
-  .interspan-menu-actions > .interspan-button[data-variant="primary"] {
-    order: 1;
-    justify-content: center;
-    height: var(--interspan-control-large-height);
-    margin-block-start: var(--interspan-space-24);
-  }
-  .interspan-menu-actions > .interspan-button[data-variant="bracket"] {
+  /* The main action stays in the header, so the menu leaves it out, with the bracket one. */
+  .interspan-menu-actions > [data-variant="primary"],
+  .interspan-menu-actions:not(:has(> [data-variant="primary"])) > :nth-child(1 of [data-variant="secondary"]),
+  .interspan-menu-actions > [data-variant="bracket"] {
     display: none;
   }
 }
