@@ -1,0 +1,14 @@
+// The Interspan site on Cloudflare: the static export in site/out, served as Worker assets.
+// Workers Builds runs `npm run build -w site`, then `npx wrangler deploy`, on every push to main.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "interspan",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site/out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "interspan.respan.ai", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
