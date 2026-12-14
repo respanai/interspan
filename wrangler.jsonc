@@ -10,5 +10,7 @@
     "not_found_handling": "404-page"
   },
   "routes": [{ "pattern": "interspan.respan.ai", "custom_domain": true }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Pull requests get a preview build (`npx wrangler preview`), which needs this block.
+  "previews": {}
 }
