@@ -1,4 +1,4 @@
-import { Button, Row, Stack, Text } from "interspan/pages";
+import { Button, Row, Stack, Text } from "interspan/react";
 import { Site } from "@/components/doc";
 import { CHARTS, COMPONENTS } from "@/components/nav";
 import { Wall } from "@/components/wall";

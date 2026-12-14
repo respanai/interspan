@@ -1,4 +1,4 @@
-import { Heading, Kbd, Row, Stack, Table } from "interspan/pages";
+import { Heading, Kbd, Row, Stack, Table } from "interspan/react";
 
 export default function Shortcuts() {
   return (

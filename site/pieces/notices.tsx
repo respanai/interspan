@@ -1,5 +1,5 @@
 "use client";
-import { Button, Callout, type CalloutTone } from "interspan/pages";
+import { Button, Callout, type CalloutTone } from "interspan/react";
 import type { ReactNode } from "react";
 import type { PieceProps } from "./beat";
 

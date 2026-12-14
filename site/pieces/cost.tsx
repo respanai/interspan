@@ -1,5 +1,5 @@
-import { Heading, Stack } from "interspan/pages";
-import { BarChart } from "interspan/charts";
+import { Heading, Stack } from "interspan/react";
+import { BarChart } from "interspan/react/charts";
 
 const models = [
   { model: "claude-opus-5-5", cost: 18420 },

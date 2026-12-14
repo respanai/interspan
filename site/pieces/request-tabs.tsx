@@ -1,5 +1,5 @@
 "use client";
-import { CodeBlock, Method, Row, Stack, Table, Tabs, Text } from "interspan/pages";
+import { CodeBlock, Method, Row, Stack, Table, Tabs, Text } from "interspan/react";
 import { useBeatValue, type PieceProps } from "./beat";
 
 const REQUEST = `{

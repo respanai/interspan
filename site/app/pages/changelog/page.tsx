@@ -1,4 +1,4 @@
-import { Code, Link, List, Row, Section, Stack, Text } from "interspan/pages";
+import { Code, Link, List, Row, Section, Stack, Text } from "interspan/react";
 import { Doc } from "@/components/doc";
 import { Stage } from "@/components/stage";
 import { examples } from "@/examples";

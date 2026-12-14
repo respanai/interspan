@@ -1,5 +1,5 @@
-import { Code, Table } from "interspan/pages";
-import { duration, ease, travel } from "interspan/pages/tokens";
+import { Code, Table } from "interspan/react";
+import { duration, ease, travel } from "interspan/tokens";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 

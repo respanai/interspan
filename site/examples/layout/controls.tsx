@@ -1,4 +1,4 @@
-import { Button, Controls, Field, Select } from "interspan/pages";
+import { Button, Controls, Field, Select } from "interspan/react";
 
 export default function LayoutControls() {
   return (

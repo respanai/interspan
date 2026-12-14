@@ -1,6 +1,6 @@
 "use client";
-import { Heading, Stack, Tabs } from "interspan/pages";
-import { LineChart } from "interspan/charts";
+import { Heading, Stack, Tabs } from "interspan/react";
+import { LineChart } from "interspan/react/charts";
 import { useBeatValue, type PieceProps } from "./beat";
 
 const RANGES = {

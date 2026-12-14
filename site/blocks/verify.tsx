@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Cell, Grid, OneTimeCode, Page, Row, Stack, Text } from "interspan/pages";
+import { Button, Cell, Grid, OneTimeCode, Page, Row, Stack, Text } from "interspan/react";
 
 /** The second step of signing in: a six-digit code sent by email, checked as soon as the last digit is in. */
 export default function Verify() {

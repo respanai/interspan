@@ -1,4 +1,4 @@
-import { Callout, Code, CodeBlock, Method, Page, Row, Stack, Table, Text, type NavGroup } from "interspan/pages";
+import { Callout, Code, CodeBlock, Method, Page, Row, Stack, Table, Text, type NavGroup } from "interspan/react";
 
 const NAV: NavGroup[] = [
   { name: "Start", items: [{ name: "Introduction", href: "#intro" }, { name: "Keys", href: "#keys" }] },

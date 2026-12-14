@@ -1,5 +1,5 @@
-import { Heading, Stack, Table } from "interspan/pages";
-import { Sparkline } from "interspan/charts";
+import { Heading, Stack, Table } from "interspan/react";
+import { Sparkline } from "interspan/react/charts";
 import { ModelName } from "./model-name";
 
 const DAYS = Array.from({ length: 12 }, (_, i) => `Dec ${i + 2}`);

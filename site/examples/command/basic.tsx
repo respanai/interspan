@@ -1,6 +1,6 @@
 "use client";
 
-import { Command } from "interspan/pages";
+import { Command } from "interspan/react";
 
 export default function CommandBasic() {
   return (

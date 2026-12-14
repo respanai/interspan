@@ -1,5 +1,5 @@
 "use client";
-import { Button, Menu, Row, SplitButton, Stack, Text } from "interspan/pages";
+import { Button, Menu, Row, SplitButton, Stack, Text } from "interspan/react";
 
 const noop = () => {};
 

@@ -1,6 +1,6 @@
 "use client";
 import NextLink from "next/link";
-import { Link, LinkProvider } from "interspan/pages";
+import { Link, LinkProvider } from "interspan/react";
 
 export default function LinkRouter() {
   return (

@@ -1,4 +1,4 @@
-import { Button, Cell, Figure, Figures, Grid, Page, Row, Rows, Section, Stack, Text } from "interspan/pages";
+import { Button, Cell, Figure, Figures, Grid, Page, Row, Rows, Section, Stack, Text } from "interspan/react";
 
 export const metadata = { title: "Tidewater Lab" };
 

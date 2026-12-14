@@ -4,7 +4,7 @@ import { flag } from "./flag";
 import { createPlacement, floatingHost } from "./float";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
-import { CopyLabel, useCopy } from "./copy-button";
+import { CopyLabel, createCopy } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 
 /** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
@@ -162,7 +162,7 @@ type SplitMain = { onClick: () => void; href?: never; copy?: never } | { href: s
 export function SplitButton(props: SplitMain & { children: JSX.Element; label: string; items: MenuItem[]; size?: ButtonSize }) {
   const menu = createMenuState(() => props.items);
   const size = () => props.size ?? "small";
-  const [copied, copy] = useCopy(() => props.copy ?? "");
+  const [copied, copy] = createCopy(() => props.copy ?? "");
   const Main = () => (
     <Show when={props.copy !== undefined} fallback={<span class="interspan-button-label">{props.children}</span>}>
       <CopyLabel isCopied={copied()}>{props.children}</CopyLabel>

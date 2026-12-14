@@ -1,4 +1,4 @@
-import { SplitButton } from "interspan/pages";
+import { SplitButton } from "interspan/react";
 
 const PAGE = "# Quickstart\n\nBind a key to a function in one line.";
 

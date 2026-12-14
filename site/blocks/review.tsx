@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Button, Kbd, Page, Row, Segmented, Slider, Stack, Table, Text } from "interspan/pages";
-import { Progress } from "interspan/charts";
+import { Button, Kbd, Page, Row, Segmented, Slider, Stack, Table, Text } from "interspan/react";
+import { Progress } from "interspan/react/charts";
 
 const CLIPS = [
   { id: "C-1041", stream: "Loading dock", length: "0:42", labels: "Forklift, person", state: "Labeled" },

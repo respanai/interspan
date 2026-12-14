@@ -1,4 +1,4 @@
-import { Accordion, Text } from "interspan/pages";
+import { Accordion, Text } from "interspan/react";
 
 export default function AccordionBasic() {
   return (

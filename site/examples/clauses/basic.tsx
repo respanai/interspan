@@ -1,4 +1,4 @@
-import { Clauses } from "interspan/pages";
+import { Clauses } from "interspan/react";
 
 export default function ClausesBasic() {
   return (

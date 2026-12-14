@@ -1,5 +1,5 @@
 "use client";
-import { Button, Heading, RadioGroup, Stack } from "interspan/pages";
+import { Button, Heading, RadioGroup, Stack } from "interspan/react";
 
 export default function Region() {
   return (

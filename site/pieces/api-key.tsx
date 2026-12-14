@@ -1,5 +1,5 @@
 "use client";
-import { Button, Checkbox, Field, Heading, Select, Stack } from "interspan/pages";
+import { Button, Checkbox, Field, Heading, Select, Stack } from "interspan/react";
 
 export default function ApiKey() {
   return (

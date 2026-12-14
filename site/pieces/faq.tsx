@@ -1,4 +1,4 @@
-import { Accordion, Heading, Stack, Text } from "interspan/pages";
+import { Accordion, Heading, Stack, Text } from "interspan/react";
 
 export default function Faq() {
   return (

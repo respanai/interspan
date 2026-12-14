@@ -1,4 +1,4 @@
-import { LineChart } from "interspan/charts";
+import { LineChart } from "interspan/react/charts";
 
 const days = [
   { day: "2026-12-06", p50: 420, p90: 1180, p99: 2650 },

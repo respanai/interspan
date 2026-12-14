@@ -1,4 +1,4 @@
-import { Kbd, Text } from "interspan/pages";
+import { Kbd, Text } from "interspan/react";
 
 export default function CodeKbd() {
   return (

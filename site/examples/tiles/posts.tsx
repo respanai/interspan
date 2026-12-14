@@ -1,4 +1,4 @@
-import { Tiles } from "interspan/pages";
+import { Tiles } from "interspan/react";
 
 export default function TilesPosts() {
   return (

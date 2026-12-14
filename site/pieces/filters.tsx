@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, Picker, Row, Stack, type PickerRange } from "interspan/pages";
+import { Field, Picker, Row, Stack, type PickerRange } from "interspan/react";
 
 export default function Filters() {
   const [range, setRange] = useState<PickerRange>({ preset: "7d" });

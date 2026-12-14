@@ -1,4 +1,4 @@
-import { Button, Compare, Row } from "interspan/pages";
+import { Button, Compare, Row } from "interspan/react";
 
 export default function CompareBasic() {
   return (

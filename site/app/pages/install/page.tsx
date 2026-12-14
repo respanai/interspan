@@ -1,5 +1,5 @@
-import { Code, CodeBlock, HoverCard, Link, List, Steps, Table, Text } from "interspan/pages";
-import { registry, target, type RegistryItem } from "interspan/pages/registry";
+import { Code, CodeBlock, HoverCard, Link, List, Steps, Table, Text } from "interspan/react";
+import { registry, target, type RegistryItem } from "interspan/registry";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { examples, type ExampleName } from "@/examples";
@@ -47,7 +47,7 @@ function Item(props: { name: string }) {
 
 const INSTALL = "npm i interspan";
 
-const LAYOUT = `import "interspan/pages/style.css";
+const LAYOUT = `import "interspan/style.css";
 
 export default function Layout({ children }) {
   return (
@@ -57,7 +57,7 @@ export default function Layout({ children }) {
   );
 }`;
 
-const USE = `import { Page, Section, Text, Button } from "interspan/pages";
+const USE = `import { Page, Section, Text, Button } from "interspan/react";
 
 <Page brand={{ logo: "Acme", href: "/", label: "Acme" }} home="/">
   <Section>
@@ -67,7 +67,7 @@ const USE = `import { Page, Section, Text, Button } from "interspan/pages";
 </Page>`;
 
 const ROUTER = `import NextLink from "next/link";
-import { LinkProvider } from "interspan/pages";
+import { LinkProvider } from "interspan/react";
 
 <LinkProvider component={NextLink}>{children}</LinkProvider>`;
 
@@ -136,7 +136,7 @@ export default function Page() {
       </Section>
       <Section name="Roboto Mono">
         <Text size="body">
-          Import <Code copy>interspan/pages/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
+          Import <Code copy>interspan/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
         </Text>
       </Section>
       <Section name="Your resets">

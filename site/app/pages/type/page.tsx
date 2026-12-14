@@ -1,5 +1,5 @@
-import { Code, Table, Text, type TextSize, type TextTone, type FontName } from "interspan/pages";
-import { color, font, unit } from "interspan/pages/tokens";
+import { Code, Table, Text, type TextSize, type TextTone, type FontName } from "interspan/react";
+import { color, font, unit } from "interspan/tokens";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";

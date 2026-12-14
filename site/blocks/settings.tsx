@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Button, Checkbox, Dialog, Field, Page, RadioGroup, Row, Section, Segmented, Select, Slider, Stack, Text } from "interspan/pages";
-import { Meter } from "interspan/charts";
+import { Button, Checkbox, Dialog, Field, Page, RadioGroup, Row, Section, Segmented, Select, Slider, Stack, Text } from "interspan/react";
+import { Meter } from "interspan/react/charts";
 
 const NAV = [
   { name: "Workspace", items: [{ name: "General", href: "#general" }, { name: "Members", href: "#members" }, { name: "Keys", href: "#keys" }] },

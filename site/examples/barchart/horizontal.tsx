@@ -1,4 +1,4 @@
-import { BarChart } from "interspan/charts";
+import { BarChart } from "interspan/react/charts";
 
 const models = [
   { model: "claude-opus-5-5", cost: 18420 },

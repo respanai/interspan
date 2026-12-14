@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Segmented } from "interspan/pages";
+import { Segmented } from "interspan/react";
 
 export default function SegmentedBasic() {
   const [tool, setTool] = useState("select");

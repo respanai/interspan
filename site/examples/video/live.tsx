@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { VideoBar, VideoFrame, type VideoRotation } from "interspan/pages";
+import { VideoBar, VideoFrame, type VideoRotation } from "interspan/react";
 
 export default function VideoLive() {
   const video = useRef<HTMLVideoElement>(null);

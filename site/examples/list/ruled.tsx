@@ -1,4 +1,4 @@
-import { List } from "interspan/pages";
+import { List } from "interspan/react";
 
 export default function ListRuled() {
   return (

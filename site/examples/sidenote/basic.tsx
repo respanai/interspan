@@ -1,4 +1,4 @@
-import { Sidenote, Text } from "interspan/pages";
+import { Sidenote, Text } from "interspan/react";
 
 export default function SidenoteBasic() {
   return (

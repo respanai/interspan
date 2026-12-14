@@ -4,11 +4,12 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## Unreleased
 
-SolidJS
+SolidJS, and one path per framework
 
-- `interspan/solid/pages` and `interspan/solid/charts`: every component, chart and helper of `interspan/pages` and `interspan/charts`, for Solid 1.9, with the same props and the same stylesheet. Rendered side by side with React, 19 states (rest, light, dark, phone, open picker, menu, dialog, command, date, tooltip, chart hover) are pixel for pixel the same.
+- `interspan/react` and `interspan/react/charts` are the React entries. `interspan/style.css`, `interspan/tokens` and the other shared files sit at the root. The `interspan/pages/*` and `interspan/charts` paths still work.
+- `interspan/solid` and `interspan/solid/charts`: every component, chart and helper, for Solid 1.9, with the same props and the same stylesheet. Rendered side by side with React, 22 screens and states (light, dark, phone, open picker, menu, dialog, command, date, tooltip, chart hover) are pixel for pixel the same.
 - Under the `solid` export condition the package ships its JSX, so SolidStart and vite-plugin-solid compile it with the app for the server and hydration. Other bundlers get it compiled for the browser.
-- Same names as React, hooks included: `useMode`, `useMono` and `useCopy` return accessors. `npm run typecheck` fails when the two stop exporting the same names.
+- Hooks are Solid primitives in `interspan/solid`: `createMode`, `createMono`, `createCopy`. `npm run typecheck` fails when the two entries stop exporting the same components.
 - React, React DOM and Solid are optional peers: install the one you use.
 
 ## 0.53.0 (2026-12-13)

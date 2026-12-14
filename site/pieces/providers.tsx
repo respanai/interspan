@@ -1,5 +1,5 @@
-import { Heading, Stack, Table } from "interspan/pages";
-import { Sparkline } from "interspan/charts";
+import { Heading, Stack, Table } from "interspan/react";
+import { Sparkline } from "interspan/react/charts";
 import { ModelName } from "./model-name";
 
 const MINUTES = Array.from({ length: 10 }, (_, i) => `14:${String(i * 6).padStart(2, "0")}`);

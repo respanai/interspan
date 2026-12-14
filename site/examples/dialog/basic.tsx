@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Dialog, Field, Stack } from "interspan/pages";
+import { Button, Dialog, Field, Stack } from "interspan/react";
 
 export default function DialogBasic() {
   const [open, setOpen] = useState(false);

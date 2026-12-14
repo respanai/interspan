@@ -1,5 +1,5 @@
-import { Stack } from "interspan/pages";
-import { Progress } from "interspan/charts";
+import { Stack } from "interspan/react";
+import { Progress } from "interspan/react/charts";
 
 export default function ProgressBasic() {
   return (

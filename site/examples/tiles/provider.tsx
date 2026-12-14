@@ -1,6 +1,6 @@
 "use client";
 import NextImage from "next/image";
-import { ImageProvider, Tiles, type ImageProps } from "interspan/pages";
+import { ImageProvider, Tiles, type ImageProps } from "interspan/react";
 
 /** next/image, filling the box each tile has shaped. */
 const Image = (props: ImageProps) => <NextImage {...props} fill />;

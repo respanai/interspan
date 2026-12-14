@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
-import "interspan/pages/style.css";
-import "interspan/pages/roboto-mono.css";
-import { modeScript } from "interspan/pages";
+import "interspan/style.css";
+import "interspan/roboto-mono.css";
+import { modeScript } from "interspan/react";
 import { RouterLinks } from "@/components/router-links";
 import { SkipLink } from "@/components/skip-link";
 import inter from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2";

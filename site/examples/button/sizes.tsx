@@ -1,4 +1,4 @@
-import { Button } from "interspan/pages";
+import { Button } from "interspan/react";
 
 export default function ButtonSizes() {
   return (

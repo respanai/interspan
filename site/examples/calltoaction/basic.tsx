@@ -1,4 +1,4 @@
-import { CallToAction, Prose } from "interspan/pages";
+import { CallToAction, Prose } from "interspan/react";
 
 export default function CallToActionBasic() {
   return (

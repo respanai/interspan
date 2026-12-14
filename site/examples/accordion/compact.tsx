@@ -1,4 +1,4 @@
-import { Accordion, CodeBlock } from "interspan/pages";
+import { Accordion, CodeBlock } from "interspan/react";
 
 export default function AccordionCompact() {
   return (

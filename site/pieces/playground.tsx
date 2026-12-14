@@ -1,5 +1,5 @@
 "use client";
-import { Heading, Segmented, Select, Slider, Stack } from "interspan/pages";
+import { Heading, Segmented, Select, Slider, Stack } from "interspan/react";
 import { useBeatValue, type PieceProps } from "./beat";
 
 /** Settings for a test call, being tried out: the slider and the output move on their own until someone takes over. */

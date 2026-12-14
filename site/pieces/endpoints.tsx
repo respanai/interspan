@@ -1,4 +1,4 @@
-import { Heading, Method, Row, Stack, Text } from "interspan/pages";
+import { Heading, Method, Row, Stack, Text } from "interspan/react";
 
 const ENDPOINTS = [
   { method: "POST", path: "/v1/streams" },

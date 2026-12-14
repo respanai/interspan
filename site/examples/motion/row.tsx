@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "interspan/pages";
+import { Button, Tooltip } from "interspan/react";
 
 export default function MotionRow() {
   return (

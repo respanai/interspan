@@ -1,4 +1,4 @@
-import { Heading, Stack } from "interspan/pages";
+import { Heading, Stack } from "interspan/react";
 
 export default function HeadingSection() {
   return (

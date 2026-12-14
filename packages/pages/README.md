@@ -1,6 +1,6 @@
 # Interspan
 
-An open source React design system by [Respan](https://respan.ai). One install, one stylesheet, opinionated defaults. Built from scratch, with no dependencies beyond React.
+An open source design system for React and SolidJS by [Respan](https://respan.ai). One install, one stylesheet, opinionated defaults. Built from scratch, with no dependencies beyond the framework.
 
 [Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
 
@@ -13,13 +13,13 @@ npm i interspan
 Import the stylesheet once, in your root layout. It carries the tokens, the fonts and every component.
 
 ```tsx
-import "interspan/pages/style.css";
+import "interspan/style.css";
 ```
 
 ## Use
 
 ```tsx
-import { Page, Section, Text, Button } from "interspan/pages";
+import { Page, Section, Text, Button } from "interspan/react";
 
 export default function Home() {
   return (
@@ -35,6 +35,8 @@ export default function Home() {
 
 Next.js and Vite need no config. React 19 or newer.
 
+For SolidJS, import the same components from `interspan/solid` and the charts from `interspan/solid/charts`. Solid 1.9; SolidStart renders them on the server and hydrates. Hooks are Solid primitives: `createMode`, `createMono`, `createCopy`.
+
 The defaults are the opinions. A Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
 
 ## What is in it
@@ -47,7 +49,7 @@ The defaults are the opinions. A Button is small and secondary, Text is body, a 
 | Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup |
 | Data and media | ScrollArea, Table, Figures, Rows, Figure, Tiles, FileGrid |
 | Overlays | Dialog, Tooltip |
-| Charts | LineChart, AreaChart, BarChart, Sparkline, Stat, Meter, Progress, from `interspan/charts` |
+| Charts | LineChart, AreaChart, BarChart, Sparkline, Stat, Meter, Progress, from `interspan/react/charts` or `interspan/solid/charts` |
 
 Light and dark modes, a fixed size scale for product screens and a fluid one for marketing pages (`<Page fluid>`).
 

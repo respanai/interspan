@@ -1,4 +1,4 @@
-import { HoverCard, Link, Text } from "interspan/pages";
+import { HoverCard, Link, Text } from "interspan/react";
 
 export default function TooltipHoverCard() {
   return (

@@ -1,4 +1,4 @@
-import type { LinkGroup } from "interspan/pages";
+import type { LinkGroup } from "interspan/react";
 
 /** Every component with a page of its own, in groups by what it is for, with the names people also search for. */
 const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[] }[] = [

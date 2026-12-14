@@ -1,5 +1,5 @@
-import { Heading, Row, Stack } from "interspan/pages";
-import { Stat } from "interspan/charts";
+import { Heading, Row, Stack } from "interspan/react";
+import { Stat } from "interspan/react/charts";
 import type { PieceProps } from "./beat";
 
 /** The week so far, counting up as requests come in. */

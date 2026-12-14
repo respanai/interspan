@@ -1,6 +1,6 @@
 {
   "name": "interspan-solid-src",
   "private": true,
-  "description": "Source of interspan/solid/pages and interspan/solid/charts: the SolidJS components, built into packages/pages/dist/solid by scripts/build-package.ts.",
+  "description": "Source of interspan/solid and interspan/solid/charts: the SolidJS components, built into packages/pages/dist/solid by scripts/build-package.ts.",
   "type": "module"
 }

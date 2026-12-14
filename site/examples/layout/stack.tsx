@@ -1,4 +1,4 @@
-import { Button, Row, Stack, Text } from "interspan/pages";
+import { Button, Row, Stack, Text } from "interspan/react";
 
 export default function LayoutStack() {
   return (

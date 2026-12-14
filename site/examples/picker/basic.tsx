@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Picker, Row, type PickerRange } from "interspan/pages";
+import { Picker, Row, type PickerRange } from "interspan/react";
 
 export default function PickerBasic() {
   const [range, setRange] = useState<PickerRange>({ preset: "30d" });

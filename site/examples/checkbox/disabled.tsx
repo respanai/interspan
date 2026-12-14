@@ -1,4 +1,4 @@
-import { Checkbox, Stack } from "interspan/pages";
+import { Checkbox, Stack } from "interspan/react";
 
 export default function CheckboxDisabled() {
   return (

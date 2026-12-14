@@ -1,4 +1,4 @@
-import { AreaChart } from "interspan/charts";
+import { AreaChart } from "interspan/react/charts";
 
 const days = [
   { day: "2026-12-06", input: 8.2e6, output: 2.1e6, cached: 3.4e6 },

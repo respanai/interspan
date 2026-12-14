@@ -1,4 +1,4 @@
-import { Button, Callout, Text } from "interspan/pages";
+import { Button, Callout, Text } from "interspan/react";
 
 export default function CalloutAction() {
   return (

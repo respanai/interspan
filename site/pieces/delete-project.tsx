@@ -1,5 +1,5 @@
 "use client";
-import { Button, Field, Heading, Stack } from "interspan/pages";
+import { Button, Field, Heading, Stack } from "interspan/react";
 
 export default function DeleteProject() {
   return (

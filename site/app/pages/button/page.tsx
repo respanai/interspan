@@ -1,5 +1,5 @@
-import { Button, Code, Stack, Table, Text } from "interspan/pages";
-import { control, font, radius, size } from "interspan/pages/tokens";
+import { Button, Code, Stack, Table, Text } from "interspan/react";
+import { control, font, radius, size } from "interspan/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";

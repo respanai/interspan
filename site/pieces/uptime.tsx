@@ -1,4 +1,4 @@
-import { Figures, Heading, Stack } from "interspan/pages";
+import { Figures, Heading, Stack } from "interspan/react";
 
 export default function Uptime() {
   return (

@@ -1,4 +1,4 @@
-import { Button, Row } from "interspan/pages";
+import { Button, Row } from "interspan/react";
 
 export default function ButtonCopy() {
   return (

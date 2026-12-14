@@ -1,4 +1,4 @@
-import { CodeBlock, Rows, Stack } from "interspan/pages";
+import { CodeBlock, Rows, Stack } from "interspan/react";
 import { Doc, Section } from "@/components/doc";
 import { pageMetadata } from "@/components/meta";
 import { learnedFrom, parts } from "@/craft/rules";

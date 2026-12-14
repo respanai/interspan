@@ -1,4 +1,4 @@
-import { Table } from "interspan/pages";
+import { Table } from "interspan/react";
 
 export default function TableNoHeader() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { FileButton, Row, Text } from "interspan/pages";
+import { FileButton, Row, Text } from "interspan/react";
 
 export default function FileButtonBasic() {
   const [name, setName] = useState("");

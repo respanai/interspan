@@ -1,5 +1,5 @@
-import { Heading, Stack } from "interspan/pages";
-import { Meter } from "interspan/charts";
+import { Heading, Stack } from "interspan/react";
+import { Meter } from "interspan/react/charts";
 import type { PieceProps } from "./beat";
 
 /** Limits filling as the month goes on. */

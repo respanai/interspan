@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Code, Compare, Text } from "interspan/pages";
+import { Code, Compare, Text } from "interspan/react";
 
 export type Rule = {
   /** One sentence. */

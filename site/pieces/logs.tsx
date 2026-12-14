@@ -1,4 +1,4 @@
-import { Badge, Heading, Stack, Table } from "interspan/pages";
+import { Badge, Heading, Stack, Table } from "interspan/react";
 import { ModelName } from "./model-name";
 
 export default function Logs() {

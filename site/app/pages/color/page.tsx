@@ -1,5 +1,5 @@
-import { Code, Table, type ColorName } from "interspan/pages";
-import { color, colorDark, toHex } from "interspan/pages/tokens";
+import { Code, Table, type ColorName } from "interspan/react";
+import { color, colorDark, toHex } from "interspan/tokens";
 import { Doc, Section, Swatch } from "@/components/doc";
 import { ByMode } from "@/components/by-mode";
 import { docMetadata } from "@/components/meta";

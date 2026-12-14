@@ -1,4 +1,4 @@
-import { BarChart } from "interspan/charts";
+import { BarChart } from "interspan/react/charts";
 
 const months = [
   { month: "2026-07-01", added: 42000, lost: -8000 },

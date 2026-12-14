@@ -1,5 +1,5 @@
 "use client";
-import { chooseMono, chooseMode, Command, useMono, useMode, type CommandItem } from "interspan/pages";
+import { chooseMono, chooseMode, Command, useMono, useMode, type CommandItem } from "interspan/react";
 
 /** The site's search: what was indexed at build time, plus actions that act on this page now. */
 export function SiteSearch(props: { items: CommandItem[]; dark: Record<string, { trail: string; keywords: string }> }) {

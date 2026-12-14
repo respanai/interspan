@@ -1,4 +1,4 @@
-import { Link, Page, Rows, Stack, Text } from "interspan/pages";
+import { Link, Page, Rows, Stack, Text } from "interspan/react";
 
 export const metadata = { title: "Demos" };
 

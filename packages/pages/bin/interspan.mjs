@@ -103,7 +103,7 @@ if (wantedBlocks.length) {
       if (run.status !== 0) console.log(`Install failed. Run it yourself: ${install.join(" ")}`);
     }
   }
-  console.log(`\nImport once, in the root layout:\n  import "interspan/pages/style.css";`);
+  console.log(`\nImport once, in the root layout:\n  import "interspan/style.css";`);
   if (!wanted.length) process.exit(0);
 }
 

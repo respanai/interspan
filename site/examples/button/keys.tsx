@@ -1,4 +1,4 @@
-import { Button, Kbd, Row } from "interspan/pages";
+import { Button, Kbd, Row } from "interspan/react";
 
 export default function ButtonKeys() {
   return (

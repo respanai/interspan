@@ -1,4 +1,4 @@
-import { Link } from "interspan/pages";
+import { Link } from "interspan/react";
 
 export default function LinkData() {
   return (

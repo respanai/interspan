@@ -1,5 +1,5 @@
-import { Heading, Stack } from "interspan/pages";
-import { Progress } from "interspan/charts";
+import { Heading, Stack } from "interspan/react";
+import { Progress } from "interspan/react/charts";
 import type { PieceProps } from "./beat";
 
 /** An eval run in progress: cases pass and fail beat by beat until the run ends, then the next run starts. */

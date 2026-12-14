@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Cell, Dialog, Field, Grid, Page, Row, Stack, Text } from "interspan/pages";
+import { Button, Cell, Dialog, Field, Grid, Page, Row, Stack, Text } from "interspan/react";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");

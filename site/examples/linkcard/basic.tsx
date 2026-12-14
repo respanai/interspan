@@ -1,4 +1,4 @@
-import { Cell, Grid, LinkCard, ProviderLogo } from "interspan/pages";
+import { Cell, Grid, LinkCard, ProviderLogo } from "interspan/react";
 
 export default function LinkCardBasic() {
   return (

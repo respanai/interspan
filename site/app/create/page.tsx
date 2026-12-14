@@ -1,4 +1,4 @@
-import { Stack, Text } from "interspan/pages";
+import { Stack, Text } from "interspan/react";
 import { Site } from "@/components/doc";
 import { pageMetadata } from "@/components/meta";
 import { Create } from "@/components/create";

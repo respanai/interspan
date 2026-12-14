@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Code, Link, Table, Text } from "interspan/pages";
+import { Code, Link, Table, Text } from "interspan/react";
 import { Doc, Example, Section } from "@/components/doc";
 import { Source } from "@/components/source";
 

@@ -1,4 +1,4 @@
-import { Cell, Code, Grid, Row, Separator, Stack, Table } from "interspan/pages";
+import { Cell, Code, Grid, Row, Separator, Stack, Table } from "interspan/react";
 import { Column, Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";

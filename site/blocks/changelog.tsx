@@ -1,4 +1,4 @@
-import { Callout, Cell, Grid, Page, Rows, Stack, Text } from "interspan/pages";
+import { Callout, Cell, Grid, Page, Rows, Stack, Text } from "interspan/react";
 
 export default function Changelog() {
   return (

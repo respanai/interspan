@@ -1,4 +1,4 @@
-import { Button, Code, Field, Stack, Table, Text } from "interspan/pages";
+import { Button, Code, Field, Stack, Table, Text } from "interspan/react";
 import type { Rule } from "@/components/rule";
 
 // The rules of the system, in five parts named for what you are doing when you need them.

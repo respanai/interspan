@@ -1,5 +1,5 @@
-import { Stack } from "interspan/pages";
-import { Meter } from "interspan/charts";
+import { Stack } from "interspan/react";
+import { Meter } from "interspan/react/charts";
 
 export default function MeterBasic() {
   return (

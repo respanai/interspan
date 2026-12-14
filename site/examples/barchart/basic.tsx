@@ -1,4 +1,4 @@
-import { BarChart } from "interspan/charts";
+import { BarChart } from "interspan/react/charts";
 
 const days = [
   { day: "2026-12-01", cost: 412.5 },

@@ -1,4 +1,4 @@
-import { Button, Callout, Cell, Field, Figures, Grid, List, Page, Row, Section, Stack, Text } from "interspan/pages";
+import { Button, Callout, Cell, Field, Figures, Grid, List, Page, Row, Section, Stack, Text } from "interspan/react";
 
 export const metadata = { title: "Plume 4.0" };
 

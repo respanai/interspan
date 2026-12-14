@@ -1,4 +1,4 @@
-import { Text } from "interspan/pages";
+import { Text } from "interspan/react";
 import { Section } from "./doc";
 import { GalleryFrame } from "./gallery";
 import { hrefOf } from "./nav";

@@ -1,6 +1,6 @@
-import { Accordion, Button, CodeBlock, Row, Table, Text } from "interspan/pages";
-import { control, font, fontWeight, radius, size } from "interspan/pages/tokens";
-import { site } from "interspan/pages/registry";
+import { Accordion, Button, CodeBlock, Row, Table, Text } from "interspan/react";
+import { control, font, fontWeight, radius, size } from "interspan/tokens";
+import { site } from "interspan/registry";
 import { Doc, Section } from "@/components/doc";
 import { pageMetadata } from "@/components/meta";
 

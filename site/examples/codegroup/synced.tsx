@@ -1,4 +1,4 @@
-import { CodeGroup } from "interspan/pages";
+import { CodeGroup } from "interspan/react";
 
 export default function CodeGroupSynced() {
   return (

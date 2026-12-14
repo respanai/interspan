@@ -1,4 +1,4 @@
-import { ScrollArea, Text } from "interspan/pages";
+import { ScrollArea, Text } from "interspan/react";
 
 const RUNS = Array.from({ length: 24 }, (_, i) => `Run ${String(i + 1).padStart(2, "0")}`);
 

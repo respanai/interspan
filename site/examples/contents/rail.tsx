@@ -1,4 +1,4 @@
-import { Cell, Clauses, Contents, Grid } from "interspan/pages";
+import { Cell, Clauses, Contents, Grid } from "interspan/react";
 
 const clauses = [
   { id: "rail-terms", title: "Agreement", paragraphs: ["These terms are a contract between you and Tidewater Lab. By using the service you agree to them."] },

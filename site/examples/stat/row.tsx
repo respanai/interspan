@@ -1,5 +1,5 @@
-import { Grid, Cell } from "interspan/pages";
-import { Stat } from "interspan/charts";
+import { Grid, Cell } from "interspan/react";
+import { Stat } from "interspan/react/charts";
 
 export default function StatRow() {
   return (

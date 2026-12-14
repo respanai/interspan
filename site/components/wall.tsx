@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type FocusEvent } from "react";
-import { Button, Row, Stack } from "interspan/pages";
+import { Button, Row, Stack } from "interspan/react";
 import type { PieceProps } from "@/pieces/beat";
 import Actions from "@/pieces/actions";
 import ApiKey from "@/pieces/api-key";

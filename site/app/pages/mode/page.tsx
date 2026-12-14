@@ -1,5 +1,5 @@
-import { Code, CodeBlock, Table, Text, type ColorName } from "interspan/pages";
-import { color, colorDark } from "interspan/pages/tokens";
+import { Code, CodeBlock, Table, Text, type ColorName } from "interspan/react";
+import { color, colorDark } from "interspan/tokens";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Slider, Stack } from "interspan/pages";
+import { Slider, Stack } from "interspan/react";
 
 export default function SliderBasic() {
   const [zoom, setZoom] = useState(40);

@@ -1,4 +1,4 @@
-import { Button, Controls, Field, Heading, Select, Stack, Table } from "interspan/pages";
+import { Button, Controls, Field, Heading, Select, Stack, Table } from "interspan/react";
 
 export default function Team() {
   return (

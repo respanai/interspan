@@ -1,4 +1,4 @@
-import { CodeBlock } from "interspan/pages";
+import { CodeBlock } from "interspan/react";
 
 const CODE = `function greet(name: string) {
   return \`Hello, \${name}\`;

@@ -1,4 +1,4 @@
-import { Button, Field, Row, Select } from "interspan/pages";
+import { Button, Field, Row, Select } from "interspan/react";
 
 export default function SelectSizes() {
   return (

@@ -1,4 +1,4 @@
-import { Button, Checkbox, Field, Select, Stack } from "interspan/pages";
+import { Button, Checkbox, Field, Select, Stack } from "interspan/react";
 
 export default function FieldForm() {
   return (

@@ -1,4 +1,4 @@
-import { Field, Stack } from "interspan/pages";
+import { Field, Stack } from "interspan/react";
 
 export default function FieldHint() {
   return (

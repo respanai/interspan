@@ -1,4 +1,4 @@
-import { LineChart } from "interspan/charts";
+import { LineChart } from "interspan/react/charts";
 
 const hours = Array.from({ length: 24 }, (_, h) => ({
   hour: `2026-12-12T${String(h).padStart(2, "0")}:00:00`,

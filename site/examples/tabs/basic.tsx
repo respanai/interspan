@@ -1,4 +1,4 @@
-import { Tabs, Text } from "interspan/pages";
+import { Tabs, Text } from "interspan/react";
 
 export default function TabsBasic() {
   return (

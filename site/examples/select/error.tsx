@@ -1,4 +1,4 @@
-import { Select } from "interspan/pages";
+import { Select } from "interspan/react";
 
 export default function SelectError() {
   return (

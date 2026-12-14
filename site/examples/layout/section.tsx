@@ -1,4 +1,4 @@
-import { Rows, Section } from "interspan/pages";
+import { Rows, Section } from "interspan/react";
 
 export default function LayoutSection() {
   return (

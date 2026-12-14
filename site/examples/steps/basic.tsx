@@ -1,4 +1,4 @@
-import { CodeBlock, Steps, Text } from "interspan/pages";
+import { CodeBlock, Steps, Text } from "interspan/react";
 
 export default function StepsBasic() {
   return (

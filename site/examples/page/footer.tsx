@@ -1,5 +1,5 @@
 "use client";
-import { Footer, Text } from "interspan/pages";
+import { Footer, Text } from "interspan/react";
 
 /** Opens your consent manager's settings. */
 const openCookieSettings = () => {};

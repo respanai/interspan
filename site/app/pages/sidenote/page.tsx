@@ -1,4 +1,4 @@
-import { Code, Sidenote, Table, Text } from "interspan/pages";
+import { Code, Sidenote, Table, Text } from "interspan/react";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";

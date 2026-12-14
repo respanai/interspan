@@ -1,4 +1,4 @@
-import { Accordion, Button, Cell, Grid, List, Page, Stack, Text } from "interspan/pages";
+import { Accordion, Button, Cell, Grid, List, Page, Stack, Text } from "interspan/react";
 
 const PLANS = [
   { name: "Starter", price: "$0", note: "Free", items: ["3 streams", "1 seat", "Community help"], action: "Start free", isMain: false },

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Grid, Cell, VideoBar, VideoFrame } from "interspan/pages";
+import { Grid, Cell, VideoBar, VideoFrame } from "interspan/react";
 
 function Tile(props: { label: string; poster: string }) {
   const video = useRef<HTMLVideoElement>(null);

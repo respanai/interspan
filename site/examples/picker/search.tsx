@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Picker } from "interspan/pages";
+import { Picker } from "interspan/react";
 
 const providers = ["Anthropic", "OpenAI", "Google", "Mistral", "Meta", "Cohere", "xAI", "DeepSeek", "Groq", "Together", "Fireworks", "Bedrock"];
 

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Segmented, Stack, VideoBar, VideoFrame, VideoToolbar, type VideoRotation } from "interspan/pages";
+import { Segmented, Stack, VideoBar, VideoFrame, VideoToolbar, type VideoRotation } from "interspan/react";
 
 export default function VideoClip() {
   const video = useRef<HTMLVideoElement>(null);

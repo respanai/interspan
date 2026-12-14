@@ -1,4 +1,4 @@
-import { RadioGroup } from "interspan/pages";
+import { RadioGroup } from "interspan/react";
 
 export default function RadioGroupError() {
   return (

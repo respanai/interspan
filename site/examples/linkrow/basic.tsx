@@ -1,4 +1,4 @@
-import { LinkRow } from "interspan/pages";
+import { LinkRow } from "interspan/react";
 
 export default function LinkRowBasic() {
   return (

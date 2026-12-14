@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Cell, Grid, Page, Picker, Row, Stack, Table, Text, type PickerRange } from "interspan/pages";
-import { LineChart, Stat } from "interspan/charts";
+import { Cell, Grid, Page, Picker, Row, Stack, Table, Text, type PickerRange } from "interspan/react";
+import { LineChart, Stat } from "interspan/react/charts";
 
 const days = [
   { day: "2026-12-01", requests: 31200 },

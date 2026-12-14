@@ -26,22 +26,22 @@
       "@/*": [
         "./*"
       ],
-      "interspan/pages": [
+      "interspan/react": [
         "../packages/pages/src/index.ts"
       ],
-      "interspan/pages/tokens": [
+      "interspan/tokens": [
         "../packages/pages/src/tokens.ts"
       ],
-      "interspan/pages/registry": [
+      "interspan/registry": [
         "../packages/pages/registry.ts"
       ],
-      "interspan/pages/style.css": [
+      "interspan/style.css": [
         "../packages/pages/src/style.css"
       ],
-      "interspan/pages/roboto-mono.css": [
+      "interspan/roboto-mono.css": [
         "../packages/pages/src/fonts-roboto-mono.css"
       ],
-      "interspan/charts": [
+      "interspan/react/charts": [
         "../packages/pages/src/charts.ts"
       ]
     }

@@ -1,4 +1,4 @@
-import { Contents } from "interspan/pages";
+import { Contents } from "interspan/react";
 
 export default function ContentsBasic() {
   return (

@@ -1,4 +1,4 @@
-import { Breadcrumb, Rows, Stack } from "interspan/pages";
+import { Breadcrumb, Rows, Stack } from "interspan/react";
 
 export default function Datasets() {
   return (

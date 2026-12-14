@@ -1,4 +1,4 @@
-import { Header } from "interspan/pages";
+import { Header } from "interspan/react";
 
 /** A wordmark drawn 96 by 20. */
 function Wordmark() {

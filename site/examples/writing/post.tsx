@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Stack, Writing } from "interspan/pages";
+import { Stack, Writing } from "interspan/react";
 
 export default function WritingPost() {
   const [title, setTitle] = useState("");

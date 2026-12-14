@@ -1,4 +1,4 @@
-import { BarChart } from "interspan/charts";
+import { BarChart } from "interspan/react/charts";
 
 const hours = Array.from({ length: 12 }, (_, i) => ({
   hour: `2026-12-12T${String(i * 2).padStart(2, "0")}:00:00`,

@@ -1,4 +1,4 @@
-import { Button, Callout, Row, Stack, Text, Mode } from "interspan/pages";
+import { Button, Callout, Row, Stack, Text, Mode } from "interspan/react";
 
 export default function ModeDark() {
   return (

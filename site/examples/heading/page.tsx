@@ -1,4 +1,4 @@
-import { Button, Heading } from "interspan/pages";
+import { Button, Heading } from "interspan/react";
 
 export default function HeadingPage() {
   return (

@@ -1,6 +1,6 @@
-import type { CommandItem } from "interspan/pages";
-import { color, colorDark, duration, ease, font, space, toHex } from "interspan/pages/tokens";
-import { site } from "interspan/pages/registry";
+import type { CommandItem } from "interspan/react";
+import { color, colorDark, duration, ease, font, space, toHex } from "interspan/tokens";
+import { site } from "interspan/registry";
 import { parts } from "@/craft/rules";
 import { CHART_ITEMS, COMPONENT_GROUPS, GROUPS, hrefOf } from "./nav";
 

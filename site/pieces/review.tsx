@@ -1,5 +1,5 @@
-import { Heading, Kbd, Stack, Table } from "interspan/pages";
-import { Progress } from "interspan/charts";
+import { Heading, Kbd, Stack, Table } from "interspan/react";
+import { Progress } from "interspan/react/charts";
 import type { PieceProps } from "./beat";
 
 /** A queue being worked through: the bar fills a little on every beat, then a new batch starts. */

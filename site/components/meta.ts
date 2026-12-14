@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { repo, site } from "interspan/pages/registry";
+import { repo, site } from "interspan/registry";
 import { CHARTS, COMPONENTS, FOUNDATIONS, hrefOf } from "./nav";
 
 /** The site's one address. Canonicals, the sitemap and share tags all start here. */

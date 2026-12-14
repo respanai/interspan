@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Breadcrumb, Cell, CodeBlock, Grid, LinkCard, LinkRow, Stack, Text } from "interspan/pages";
+import { Breadcrumb, Cell, CodeBlock, Grid, LinkCard, LinkRow, Stack, Text } from "interspan/react";
 import { BLOCKS, CATEGORIES, type Block, type CategorySlug } from "@/blocks";
 import { BlockFrame } from "./block-frame";
 import { Wall } from "./wall";

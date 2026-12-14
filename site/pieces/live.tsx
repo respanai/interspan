@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { VideoBar, VideoFrame, type VideoRotation } from "interspan/pages";
+import { VideoBar, VideoFrame, type VideoRotation } from "interspan/react";
 
 /** One camera on a stream, live. The wall shows two of them, one after the other. */
 function Camera(props: { name: string; src: string; time: number }) {

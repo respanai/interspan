@@ -1,4 +1,4 @@
-import { Cell, Grid, LinkCard } from "interspan/pages";
+import { Cell, Grid, LinkCard } from "interspan/react";
 
 export default function LinkCardNames() {
   return (

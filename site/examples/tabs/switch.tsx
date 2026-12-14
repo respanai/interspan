@@ -1,4 +1,4 @@
-import { Code, Tabs, Text } from "interspan/pages";
+import { Code, Tabs, Text } from "interspan/react";
 
 export default function TabsSwitch() {
   return (

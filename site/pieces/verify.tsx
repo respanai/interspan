@@ -1,4 +1,4 @@
-import { Button, Heading, OneTimeCode, Stack } from "interspan/pages";
+import { Button, Heading, OneTimeCode, Stack } from "interspan/react";
 
 export default function Verify() {
   return (

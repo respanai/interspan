@@ -1,4 +1,4 @@
-import { Code, Text } from "interspan/pages";
+import { Code, Text } from "interspan/react";
 
 export default function CodeInline() {
   return (

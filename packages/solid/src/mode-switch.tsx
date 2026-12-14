@@ -25,7 +25,7 @@ function watchRoot<T>(attribute: string, read: () => T): Accessor<T | undefined>
 const readMode = (): ModeName => (document.documentElement.dataset.mode === "dark" ? "dark" : "light");
 
 /** The mode the site is in, read from <html>. Undefined until the page runs in a browser. */
-export function useMode(): Accessor<ModeName | undefined> {
+export function createMode(): Accessor<ModeName | undefined> {
   return watchRoot("data-mode", readMode);
 }
 
@@ -47,7 +47,7 @@ export function chooseMode(name: ModeName) {
  * knows the mode, so it never shows the wrong drawing, and the mode follows the system until the first click.
  */
 export function ModeSwitch() {
-  const mode = useMode();
+  const mode = createMode();
   const next = (): ModeName => (mode() === "dark" ? "light" : "dark");
   const name = () => `Switch to ${next()} mode`;
   return (
@@ -62,7 +62,7 @@ export function ModeSwitch() {
 const readMono = (): MonoName => (document.documentElement.dataset.mono === "roboto" ? "roboto" : "respan");
 
 /** The mono typeface the page is set in, read from <html>. Undefined until the page runs in a browser. */
-export function useMono(): Accessor<MonoName | undefined> {
+export function createMono(): Accessor<MonoName | undefined> {
   return watchRoot("data-mono", readMono);
 }
 
@@ -76,7 +76,7 @@ export function chooseMono(name: MonoName) {
 
 /** The two mono typefaces by name, the one in use in ink. Takes the size of the text around it. */
 export function MonoSwitch() {
-  const current = useMono();
+  const current = createMono();
   return (
     <span class="interspan-mono-switch" role="group" aria-label="Mono typeface" data-ready={current() ? "" : undefined}>
       <For each={Object.keys(mono) as MonoName[]}>

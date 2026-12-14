@@ -1,4 +1,4 @@
-import { Field } from "interspan/pages";
+import { Field } from "interspan/react";
 
 export default function FieldError() {
   return (

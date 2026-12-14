@@ -1,5 +1,5 @@
 "use client";
-import { Tooltip, useCopy, type ColorName } from "interspan/pages";
+import { Tooltip, useCopy, type ColorName } from "interspan/react";
 
 /** A color chip that copies its variable. */
 export function Swatch(props: { name: ColorName }) {

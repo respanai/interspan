@@ -1,4 +1,4 @@
-import { Figure } from "interspan/pages";
+import { Figure } from "interspan/react";
 
 export default function FigureBasic() {
   return (

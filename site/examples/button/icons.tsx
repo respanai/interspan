@@ -1,4 +1,4 @@
-import { Button } from "interspan/pages";
+import { Button } from "interspan/react";
 
 // Any 24 by 24 line icon. The button sizes it and gives it the label's color.
 const Plus = () => (

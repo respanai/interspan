@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
+import { CodeBlock, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/react";
 
 import { examples, type ExampleName } from "@/examples";
 import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";

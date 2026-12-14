@@ -1,6 +1,6 @@
 "use client";
-import { Button, CodeBlock, Tabs } from "interspan/pages";
-import { repo, site } from "interspan/pages/registry";
+import { Button, CodeBlock, Tabs } from "interspan/react";
+import { repo, site } from "interspan/registry";
 
 const CLAUDE_CODE = `mkdir -p .claude/skills/interspan && curl -fsSL ${site}/skills/interspan/SKILL.md -o .claude/skills/interspan/SKILL.md`;
 

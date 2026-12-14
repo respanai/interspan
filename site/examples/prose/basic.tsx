@@ -1,4 +1,4 @@
-import { Prose } from "interspan/pages";
+import { Prose } from "interspan/react";
 
 export default function ProseBasic() {
   return (

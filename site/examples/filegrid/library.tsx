@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { FileGrid } from "interspan/pages";
+import { FileGrid } from "interspan/react";
 
 export default function FileGridLibrary() {
   const [selected, setSelected] = useState<string | null>(null);

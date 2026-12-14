@@ -1,5 +1,5 @@
-import { Heading, Stack } from "interspan/pages";
-import { AreaChart } from "interspan/charts";
+import { Heading, Stack } from "interspan/react";
+import { AreaChart } from "interspan/react/charts";
 
 const DAYS = Array.from({ length: 14 }, (_, i) => ({
   day: new Date(Date.UTC(2026, 10, 29 + i)).toISOString().slice(0, 10),

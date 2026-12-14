@@ -1,5 +1,5 @@
 "use client";
-import { Checkbox, Heading, Stack } from "interspan/pages";
+import { Checkbox, Heading, Stack } from "interspan/react";
 
 export default function Notifications() {
   return (

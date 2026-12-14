@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CodeBlock, Tabs, Text } from "interspan/pages";
-import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/pages/registry";
+import { CodeBlock, Tabs, Text } from "interspan/react";
+import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/registry";
 import { Section } from "./doc";
 
 const src = join(process.cwd(), "../packages/pages/src");
@@ -24,7 +24,7 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           label="Install"
           variant="switch"
           tabs={[
-            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/pages/style.css";${CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "interspan/charts";` : ""}`} /> },
+            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/style.css";${CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "interspan/react/charts";` : ""}`} /> },
             {
               name: "Copy",
               content: (

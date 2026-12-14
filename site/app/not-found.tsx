@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Button, Row, Stack, Text } from "interspan/pages";
+import { Button, Row, Stack, Text } from "interspan/react";
 import { Site } from "@/components/doc";
 
 export const metadata: Metadata = { title: { absolute: "Not found · Interspan" } };

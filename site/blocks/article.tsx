@@ -1,4 +1,4 @@
-import { Callout, Cell, CodeBlock, Contents, Grid, List, Page, Prose, Quote, Sidenote, Stack, Table, Text } from "interspan/pages";
+import { Callout, Cell, CodeBlock, Contents, Grid, List, Page, Prose, Quote, Sidenote, Stack, Table, Text } from "interspan/react";
 
 const SECTIONS = [
   { name: "Watching costs too much", id: "cost" },

@@ -29,7 +29,7 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 /** Copies text, then holds a "copied" state for a moment. Give the text as a function to copy whatever it is at the press. */
-export function useCopy(text: string | (() => string)) {
+export function createCopy(text: string | (() => string)) {
   const [copied, setCopied] = createSignal(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));
@@ -58,7 +58,7 @@ export function CopyLabel(props: { isCopied: boolean; children: JSX.Element }) {
 
 /** The Copy button in a CodeBlock's corner, on the first line of code. It says "Copied" for a moment after a click. */
 export function CopyButton(props: { text: string }) {
-  const [copied, copy] = useCopy(() => props.text);
+  const [copied, copy] = createCopy(() => props.text);
   return (
     <button class="interspan-code-copy" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
       <span aria-live="polite">{copied() ? "Copied" : "Copy"}</span>
@@ -68,7 +68,7 @@ export function CopyButton(props: { text: string }) {
 
 /** Code that copies itself on a click. A tooltip says so; once copied it says "Copied" and the chip turns to ink for a moment. */
 export function CopyCode(props: { text: string; children: JSX.Element }) {
-  const [copied, copy] = useCopy(() => props.text);
+  const [copied, copy] = createCopy(() => props.text);
   return (
     <Tooltip content={copied() ? "Copied" : "Copy"} open={copied() || undefined}>
       <button class="interspan-code" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>

@@ -1,4 +1,4 @@
-import { CodeGroup, Heading, Stack } from "interspan/pages";
+import { CodeGroup, Heading, Stack } from "interspan/react";
 
 export default function InstallTabs() {
   return (

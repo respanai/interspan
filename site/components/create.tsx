@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Button, CodeBlock, Row, Segmented, Stack, Text } from "interspan/pages";
+import { Button, CodeBlock, Row, Segmented, Stack, Text } from "interspan/react";
 import type { CreateTokens } from "./create-tokens";
 import Actions from "@/pieces/actions";
 import Budget from "@/pieces/budget";
@@ -85,8 +85,8 @@ function cssFor(tokens: CreateTokens, choice: Choice) {
   if (Object.keys(light).length) blocks.push([':root,\n.interspan[data-mode="light"] {', ...declare(light), "}"].join("\n"));
   if (Object.keys(dark).length) blocks.push(['.interspan[data-mode="dark"],\n:root[data-mode="dark"] .interspan:not([data-mode]) {', ...declare(dark), "}"].join("\n"));
   if (dark.bg) blocks.push(`:root[data-mode="dark"] {\n  background: ${dark.bg};\n}`);
-  if (!blocks.length) return `/* Interspan as it ships: nothing to add. */\nimport "interspan/pages/style.css";`;
-  return `/* After interspan/pages/style.css */\n${blocks.join("\n")}`;
+  if (!blocks.length) return `/* Interspan as it ships: nothing to add. */\nimport "interspan/style.css";`;
+  return `/* After interspan/style.css */\n${blocks.join("\n")}`;
 }
 
 /** The preview takes the theme in its own style, so the page around it keeps Interspan's. */

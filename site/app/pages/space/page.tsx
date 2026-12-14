@@ -1,5 +1,5 @@
-import { Code, Table } from "interspan/pages";
-import { breakpoint, control, layout, size, space, unit } from "interspan/pages/tokens";
+import { Code, Table } from "interspan/react";
+import { breakpoint, control, layout, size, space, unit } from "interspan/tokens";
 import { Doc, Ruler, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 

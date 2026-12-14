@@ -1,4 +1,4 @@
-import { Cell, Grid, Text } from "interspan/pages";
+import { Cell, Grid, Text } from "interspan/react";
 
 export default function LayoutGrid() {
   return (

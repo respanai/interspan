@@ -1,5 +1,5 @@
 "use client";
-import { Menu, Row, Button } from "interspan/pages";
+import { Menu, Row, Button } from "interspan/react";
 
 /** Downloads the table in a format. */
 const download = (format: string) => () => console.info(`Download ${format}`);

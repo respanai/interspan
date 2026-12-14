@@ -1,4 +1,4 @@
-import { Callout, Code, CodeBlock, CodeGroup, Kbd, Page, Pager, Row, Stack, Table, Text } from "interspan/pages";
+import { Callout, Code, CodeBlock, CodeGroup, Kbd, Page, Pager, Row, Stack, Table, Text } from "interspan/react";
 
 export const metadata = { title: "Quickstart · Keyset" };
 

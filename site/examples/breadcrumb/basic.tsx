@@ -1,4 +1,4 @@
-import { Breadcrumb } from "interspan/pages";
+import { Breadcrumb } from "interspan/react";
 
 export default function BreadcrumbBasic() {
   return (

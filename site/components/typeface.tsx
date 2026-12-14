@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
-import { Button, CodeBlock, MonoSwitch, Stack, Text, useMono, type MonoName } from "interspan/pages";
-import { site } from "interspan/pages/registry";
+import { Button, CodeBlock, MonoSwitch, Stack, Text, useMono, type MonoName } from "interspan/react";
+import { site } from "interspan/registry";
 
 const WEIGHTS = [
   [400, "Regular"],
@@ -53,11 +53,11 @@ export function Pairing() {
 const MONO: Record<MonoName, { download: { label: string; href: string }; setup: string }> = {
   respan: {
     download: { label: "Download", href: "/fonts/RespanMono.zip" },
-    setup: `import "interspan/pages/style.css";`,
+    setup: `import "interspan/style.css";`,
   },
   roboto: {
     download: { label: "Google Fonts", href: "https://fonts.google.com/specimen/Roboto+Mono" },
-    setup: `import "interspan/pages/roboto-mono.css";\n\n<html data-mono="roboto">`,
+    setup: `import "interspan/roboto-mono.css";\n\n<html data-mono="roboto">`,
   },
 };
 

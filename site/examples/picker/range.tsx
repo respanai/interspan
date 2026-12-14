@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Picker, type PickerRange } from "interspan/pages";
+import { Picker, type PickerRange } from "interspan/react";
 
 export default function PickerRangeExample() {
   const [range, setRange] = useState<PickerRange>({ from: "2026-12-01", to: "2026-12-13" });

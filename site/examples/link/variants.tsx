@@ -1,4 +1,4 @@
-import { Link, Stack, Text } from "interspan/pages";
+import { Link, Stack, Text } from "interspan/react";
 
 export default function LinkVariants() {
   return (

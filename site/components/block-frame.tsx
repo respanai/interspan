@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Button, Code, CodeBlock, Link, Row, Segmented, Stack, Text } from "interspan/pages";
+import { Button, Code, CodeBlock, Link, Row, Segmented, Stack, Text } from "interspan/react";
 import { hrefOf } from "./nav";
 
 type View = "preview" | "code";

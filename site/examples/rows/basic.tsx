@@ -1,4 +1,4 @@
-import { Rows } from "interspan/pages";
+import { Rows } from "interspan/react";
 
 export default function RowsBasic() {
   return (
