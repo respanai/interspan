@@ -376,6 +376,126 @@
         "hex": "#138231"
       },
       "$description": "Good outcome"
+    },
+    "series-1": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.579,
+          0.186,
+          268
+        ],
+        "hex": "#4c6ee6"
+      },
+      "$description": "A chart's first series: yours"
+    },
+    "series-2": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.1,
+          195
+        ],
+        "hex": "#0f9293"
+      },
+      "$description": "A chart's second series"
+    },
+    "series-3": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.56,
+          0.15,
+          305
+        ],
+        "hex": "#8959ba"
+      },
+      "$description": "A chart's third series"
+    },
+    "series-4": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.62,
+          0.16,
+          355
+        ],
+        "hex": "#cd568b"
+      },
+      "$description": "A chart's fourth series"
+    },
+    "series-5": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.52,
+          0.07,
+          60
+        ],
+        "hex": "#875f3e"
+      },
+      "$description": "A chart's fifth series; the rest are Other, in gray"
+    },
+    "provider-anthropic": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.672,
+          0.131,
+          39
+        ],
+        "hex": "#d97756"
+      },
+      "$description": "Anthropic's series"
+    },
+    "provider-google": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.63,
+          0.18,
+          260
+        ],
+        "hex": "#4285f4"
+      },
+      "$description": "Google's series"
+    },
+    "provider-mistral": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.665,
+          0.214,
+          38
+        ],
+        "hex": "#fa520b"
+      },
+      "$description": "Mistral's series"
+    },
+    "provider-meta": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.564,
+          0.24,
+          261
+        ],
+        "hex": "#0566ff"
+      },
+      "$description": "Meta's series"
+    },
+    "provider-deepseek": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.592,
+          0.22,
+          270
+        ],
+        "hex": "#4f6bfe"
+      },
+      "$description": "DeepSeek's series"
     }
   },
   "colorDark": {
@@ -723,6 +843,116 @@
           147
         ],
         "hex": "#5cbd6a"
+      }
+    },
+    "series-1": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7,
+          0.15,
+          268
+        ],
+        "hex": "#7699fb"
+      }
+    },
+    "series-2": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.75,
+          0.11,
+          195
+        ],
+        "hex": "#43c3c3"
+      }
+    },
+    "series-3": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.14,
+          305
+        ],
+        "hex": "#b98cea"
+      }
+    },
+    "series-4": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.75,
+          0.14,
+          355
+        ],
+        "hex": "#f286b2"
+      }
+    },
+    "series-5": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.68,
+          0.07,
+          60
+        ],
+        "hex": "#b98e6c"
+      }
+    },
+    "provider-anthropic": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.672,
+          0.131,
+          39
+        ],
+        "hex": "#d97756"
+      }
+    },
+    "provider-google": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.68,
+          0.15,
+          260
+        ],
+        "hex": "#5f97f4"
+      }
+    },
+    "provider-mistral": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.68,
+          0.2,
+          38
+        ],
+        "hex": "#fa5f29"
+      }
+    },
+    "provider-meta": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.64,
+          0.18,
+          261
+        ],
+        "hex": "#4987f8"
+      }
+    },
+    "provider-deepseek": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.66,
+          0.17,
+          270
+        ],
+        "hex": "#6b89f9"
       }
     }
   },

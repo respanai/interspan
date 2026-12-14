@@ -20,6 +20,7 @@ import {
   xNumber,
   type ChartProps,
   type Tick,
+  type SeriesPaint,
 } from "./chart";
 import { useLabelLine } from "./line-chart";
 
@@ -99,7 +100,7 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
   })();
 
   const names = (() => {
-    const list: { label: string; at: number; tone?: (typeof series)[number]["tone"]; shade?: number; mark?: boolean }[] = [];
+    const list: { label: string; at: number; tone?: (typeof series)[number]["tone"]; shade?: SeriesPaint; mark?: boolean }[] = [];
     if (!horizontal && series.length > 1 && n) {
       const last = segments[n - 1]?.parts ?? [];
       series.forEach((s, k) => {

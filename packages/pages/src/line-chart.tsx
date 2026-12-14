@@ -22,6 +22,7 @@ import {
   xNumber,
   type ChartProps,
   type Tick,
+  type SeriesPaint,
 } from "./chart";
 
 /**
@@ -128,7 +129,7 @@ function Lines<R extends object>(props: ChartProps<R> & { stacked: boolean }) {
     });
 
   const names = (() => {
-    const list: { label: string; at: number; tone?: (typeof series)[number]["tone"]; shade?: number; mark?: boolean }[] = [];
+    const list: { label: string; at: number; tone?: (typeof series)[number]["tone"]; shade?: SeriesPaint; mark?: boolean }[] = [];
     if (series.length > 1 && n) {
       series.forEach((s, k) => {
         if (props.stacked) {

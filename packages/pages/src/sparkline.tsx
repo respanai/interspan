@@ -3,6 +3,7 @@ import { useState, type CSSProperties, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { exact, type ChartFormat, type ChartTone } from "./chart-format";
 import { floatingHost, usePlacement } from "./float";
+import type { ProviderName } from "./provider-logo";
 
 const WIDTH = 100;
 const HEIGHT = 24;
@@ -11,11 +12,13 @@ const HEIGHT = 24;
  * A trend in the space of a word: no axes, no numbers. It fills the width it is given, at the sparkline height.
  * A dot marks the latest value. Under the pointer a dot follows the line and a tip reads the value there, with its name from
  * `points` (the day or the hour) when given; `format` says what the numbers are.
+ * `tone` colors it by outcome; `brand` in a provider's own color, for a row about that provider.
  * With a `label` it is an image that names its trend; without one it is decoration, and the text beside it carries the numbers.
  */
 export function Sparkline(props: {
   values: readonly (number | null)[];
   tone?: ChartTone;
+  brand?: ProviderName;
   label?: string;
   format?: ChartFormat;
   /** What each value is, in order: "Dec 3", "14:00". Shown in the tip above the value. */
@@ -62,6 +65,7 @@ export function Sparkline(props: {
     <span
       className="interspan-sparkline"
       data-tone={props.tone}
+      data-shade={props.brand}
       data-active={active === null ? undefined : ""}
       role={props.label ? "img" : undefined}
       aria-label={props.label}
