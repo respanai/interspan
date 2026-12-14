@@ -9,7 +9,7 @@ const PROVIDERS = [
   { name: "Anthropic", logo: "anthropic", p50: "412ms", trend: [430, 420, 418, 425, 410, 405, 412, 409, 415, 412] },
   { name: "OpenAI", logo: "openai", p50: "388ms", trend: [360, 372, 380, 395, 401, 392, 385, 390, 386, 388] },
   { name: "Google", logo: "google", p50: "521ms", trend: [480, 495, 510, 530, 545, 540, 528, 520, 518, 521] },
-  { name: "DeepSeek", logo: "deepseek", p50: "644ms", trend: [700, 690, 672, 660, 655, 650, 648, 640, 646, 644] },
+  { name: "Mistral", logo: "mistral", p50: "644ms", trend: [700, 690, 672, 660, 655, 650, 648, 640, 646, 644] },
 ] as const;
 
 export default function Providers() {
@@ -21,7 +21,7 @@ export default function Providers() {
         rows={PROVIDERS.map((p) => [
           <ModelName key={p.name} logo={p.logo} name={p.name} />,
           p.p50,
-          <Sparkline key={`${p.name}-trend`} values={p.trend} points={MINUTES} format="duration" label={`${p.name} time to first token`} />,
+          <Sparkline key={`${p.name}-trend`} values={p.trend} brand={p.logo} points={MINUTES} format="duration" label={`${p.name} time to first token`} />,
         ])}
       />
     </Stack>

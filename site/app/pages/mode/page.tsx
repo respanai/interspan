@@ -1,12 +1,16 @@
 import { Code, CodeBlock, Table, Text, type ColorName } from "interspan/pages";
 import { color, colorDark } from "interspan/pages/tokens";
-import { Doc, Example, Section } from "@/components/doc";
+import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
 const LEAD = "Light and dark. A mode changes the colors and nothing else.";
 
 export const metadata = docMetadata("Mode", LEAD, "/pages/mode/");
+
+const SECTION = `<Mode name="dark">
+  <Callout tone="warning">A warning on dark.</Callout>
+</Mode>`;
 
 const ROOT = `<body>
   <Mode name="dark">{children}</Mode>
@@ -21,7 +25,8 @@ export default function Page() {
   return (
     <Doc path="/pages/mode/" name="Mode" lead={LEAD}>
       <Section name="Dark">
-        <Example name="mode/dark" />
+        <Text size="body">Mode sets the colors of everything inside it, for a dark part of a light app. This site has one mode at a time, the one in the header.</Text>
+        <CodeBlock code={SECTION} />
       </Section>
       <Section name="One mode only">
         <Text size="body">InMode shows what is inside only while the page is in that mode, such as a screenshot and its dark twin.</Text>

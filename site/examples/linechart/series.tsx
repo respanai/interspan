@@ -1,28 +1,26 @@
 import { LineChart } from "interspan/charts";
 
 const days = [
-  { day: "2026-12-06", p50: 420, p90: 1180, p99: 2650 },
-  { day: "2026-12-07", p50: 410, p90: 1090, p99: 2380 },
-  { day: "2026-12-08", p50: 460, p90: 1320, p99: 3120 },
-  { day: "2026-12-09", p50: 450, p90: 1250, p99: 2840 },
-  { day: "2026-12-10", p50: 430, p90: 1210, p99: 2710 },
-  { day: "2026-12-11", p50: 470, p90: 1400, p99: 3380 },
-  { day: "2026-12-12", p50: 440, p90: 1260, p99: 2900 },
+  { day: "2026-12-06", chat: 18400, video: 9200, embeddings: 6100 },
+  { day: "2026-12-07", chat: 17900, video: 10400, embeddings: 5900 },
+  { day: "2026-12-08", chat: 21300, video: 12100, embeddings: 6400 },
+  { day: "2026-12-09", chat: 22800, video: 13900, embeddings: 6200 },
+  { day: "2026-12-10", chat: 21900, video: 15200, embeddings: 6800 },
+  { day: "2026-12-11", chat: 24100, video: 17800, embeddings: 7100 },
+  { day: "2026-12-12", chat: 23600, video: 19400, embeddings: 6900 },
 ];
 
 export default function LineChartSeries() {
   return (
     <LineChart
-      label="Latency per day"
+      label="Requests per day by route"
       data={days}
       x="day"
       y={[
-        { key: "p99", name: "p99" },
-        { key: "p90", name: "p90" },
-        { key: "p50", name: "p50" },
+        { key: "chat", name: "Chat" },
+        { key: "video", name: "Video" },
+        { key: "embeddings", name: "Embeddings" },
       ]}
-      format="duration"
-      marks={[{ value: 3000, label: "Target", tone: "warning" }]}
     />
   );
 }

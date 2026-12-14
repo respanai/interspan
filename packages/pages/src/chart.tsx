@@ -1,6 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { flag } from "./flag";
+import type { ProviderName } from "./provider-logo";
 
 // What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
 // A chart takes rows and reports clicks. It never fetches, filters or keeps time ranges: that is the app's.
@@ -15,8 +16,16 @@ export type NumberKey<R extends Row> = { [K in keyof R]-?: R[K] extends number |
 /** The keys of a row whose values can stand on an axis: dates, ISO date strings, numbers or names. */
 export type AxisKey<R extends Row> = { [K in keyof R]-?: R[K] extends string | number | Date ? K : never }[keyof R] & string;
 
-/** One series. `previous` names the key of the same measure a period earlier, drawn dashed behind it. */
-export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; previous?: NumberKey<R> };
+/**
+ * One series. `previous` names the key of the same measure a period earlier, drawn dashed behind it.
+ * Its color comes from what it is. `tone`: an outcome (good, at risk, failed). `brand`: a provider's own color.
+ * Otherwise one series is ink, and two or more (or one beside providers) are told apart by the series colors, the first being yours;
+ * past five, the rest are gray.
+ */
+export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; previous?: NumberKey<R> };
+
+/** How a series is drawn: a shade of ink (0 strongest), a series color (s1 to s5, s6 is the gray of the rest), or a provider's color. */
+export type SeriesPaint = 0 | 1 | 2 | 3 | 4 | "s1" | "s2" | "s3" | "s4" | "s5" | "s6" | ProviderName;
 /** A line across the chart at a value: a limit, a goal, an average. */
 export type ChartMark = { value: number; label: string; tone?: ChartTone };
 
@@ -37,12 +46,20 @@ export type ChartProps<R extends Row> = {
   onSelect?: (row: R) => void;
 };
 
-export type Series = { key: string; name: string; tone: ChartTone | undefined; previous: string | undefined; shade: number };
+export type Series = { key: string; name: string; tone: ChartTone | undefined; previous: string | undefined; shade: SeriesPaint };
 
 export function seriesOf<R extends Row>(y: ChartProps<R>["y"]): Series[] {
   // A lone key has no name to show: its tooltip gives the value alone.
-  const list = typeof y === "string" ? [{ key: y, name: "", tone: undefined, previous: undefined }] : (y as readonly ChartSeries<R>[]);
-  return list.map((s, i) => ({ key: s.key, name: s.name, tone: s.tone, previous: s.previous, shade: Math.min(i, 4) }));
+  const list: readonly ChartSeries<R>[] = typeof y === "string" ? [{ key: y, name: "" }] : (y as readonly ChartSeries<R>[]);
+  // Series that are neither outcomes nor providers take the series colors when there are two of them or more, or when one
+  // stands beside providers (yours against theirs). A lone series is ink.
+  const plain = list.filter((s) => !s.tone && !s.brand).length;
+  const isCategory = plain >= 2 || (plain === 1 && list.some((s) => s.brand));
+  let slot = 0;
+  return list.map((s, i) => {
+    const shade: SeriesPaint = s.brand ?? (isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
+    return { key: s.key, name: s.name, tone: s.tone, previous: s.previous, shade };
+  });
 }
 
 export const valueAt = (row: Row, key: string): number | null => {
@@ -215,7 +232,7 @@ export function ChartFrame({ plotRef, ...props }: {
   /** Under the plot, 0 to 1 from the left. */
   xLabels: Tick[];
   /** Beside the plot's end, 0 to 1 from the bottom. */
-  names?: { label: string; at: number; tone?: ChartTone; shade?: number; mark?: boolean }[];
+  names?: { label: string; at: number; tone?: ChartTone; shade?: SeriesPaint; mark?: boolean }[];
   /** A horizontal chart: names beside the plot, values under it, and a line of height for each row. */
   horizontal?: { rows: number };
   plotRef: React.Ref<HTMLDivElement>;
@@ -318,7 +335,7 @@ export function spreadNames<T extends { at: number }>(names: T[], height: number
 /** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
 export function ChartTip(props: {
   title: string;
-  rows: { name: string; value: string; tone?: ChartTone; shade?: number; field?: boolean; dashed?: boolean; total?: boolean }[];
+  rows: { name: string; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean }[];
   /** Where the point is, 0 to 1 across the plot. */
   at: number;
   /** For a horizontal chart, where the bar is, 0 to 1 down the plot. */
