@@ -1,10 +1,8 @@
-// Fails when interspan/solid and interspan/pages drift apart: every name one entry exports, the other exports too.
-// A React hook is a Solid primitive under Solid's own name (useMode is createMode); nothing else may differ.
+// Fails when the SolidJS and React entries drift apart: same names, same paths under interspan/solid/
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const RENAMED: Record<string, string> = { useCopy: "createCopy", useMode: "createMode", useMono: "createMono" };
 
 const exported = (file: string) =>
   new Set(
@@ -17,12 +15,11 @@ const problems: string[] = [];
 for (const entry of ["index.ts", "charts.ts"]) {
   const react = exported(join(root, "packages/pages/src", entry));
   const solid = exported(join(root, "packages/solid/src", entry));
-  for (const name of react) if (!solid.has(RENAMED[name] ?? name)) problems.push(`interspan/solid ${entry} has no ${RENAMED[name] ?? name}`);
-  const expected = new Set([...react].map((name) => RENAMED[name] ?? name));
-  for (const name of solid) if (!expected.has(name)) problems.push(`interspan/solid ${entry} exports ${name}, which interspan/pages does not`);
+  for (const name of react) if (!solid.has(name)) problems.push(`interspan/solid ${entry} is missing ${name}`);
+  for (const name of solid) if (!react.has(name)) problems.push(`interspan/solid ${entry} exports ${name}, which React does not`);
 }
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log("check-solid: interspan/solid exports what interspan/pages does");
+console.log("check-solid: SolidJS exports match React");

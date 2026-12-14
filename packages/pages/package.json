@@ -51,7 +51,7 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
-    "./solid": {
+    "./solid/pages": {
       "types": "./dist/solid/index.d.ts",
       "solid": "./dist/solid/index.jsx",
       "default": "./dist/solid/index.js"

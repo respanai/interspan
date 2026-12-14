@@ -3,7 +3,7 @@ import type { ControlSize } from "./tokens";
 import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
 import { Tooltip } from "./tooltip";
-import { CopyLabel, createCopy } from "./copy-button";
+import { CopyLabel, useCopy } from "./copy-button";
 
 export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
@@ -148,7 +148,7 @@ function CopyingButton(props: {
   ref?: HTMLButtonElement;
   disabled?: boolean;
 }) {
-  const [copied, copy] = createCopy(() => props.text);
+  const [copied, copy] = useCopy(() => props.text);
   return (
     <button {...props.shared} ref={props.ref} type="button" disabled={props.disabled} onClick={copy}>
       {props.mark()}

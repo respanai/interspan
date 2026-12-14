@@ -20,16 +20,16 @@ Next.js and Vite need no config. The defaults are the opinions: a Button is smal
 
 ### SolidJS
 
-The same components, props and stylesheet, from `interspan/solid` and `interspan/solid/charts`. Solid 1.9; SolidStart and vite-plugin-solid compile them with the app, so they render on the server and hydrate.
+The same components, props, hooks and stylesheet. Put `solid/` in front of the React path. Solid 1.9; SolidStart and vite-plugin-solid compile them with the app, so they render on the server and hydrate.
 
 ```tsx
 import "interspan/pages/style.css";
 
-import { Page, Section, Text, Button } from "interspan/solid";
+import { Page, Section, Text, Button } from "interspan/solid/pages";
 import { LineChart } from "interspan/solid/charts";
 ```
 
-Hooks take Solid's names and return accessors: `createMode()`, `createMono()`, `createCopy()`. Header and Page draw `search` and `actions` twice, in the row and in the phone menu, so write them inline. `npx interspan add` copies the React source only.
+Hooks keep their names and return accessors: `useMode()()`. Header and Page draw `search` and `actions` twice, in the row and in the phone menu, so write them inline. `npx interspan add` copies the React source only.
 
 To change a component itself, copy its source into your project with `npx interspan add button`. `npx interspan list` shows every item.
 
