@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.56.0 (2026-12-14)
+
+Panels for apps
+
+- Dock: from 1100 the panel takes its own column; under 1100 it lies over the end of the work, and on a phone over the screen. It no longer moves in, since a panel is opened and switched many times a minute.
+- Properties: `tone` on a value, for what it means: warning, success, error, or secondary for one that matters less.
+- ScrollArea: `axis="both"`, for a canvas, a timeline or a board. It fades at no edge and draws both bars.
+- Skill: two more Panels rules. Short details show in full, and an app screen never scrolls as a whole.
+
 ## 0.55.0 (2026-12-14)
 
 Side panels

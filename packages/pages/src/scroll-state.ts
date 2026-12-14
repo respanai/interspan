@@ -6,13 +6,15 @@ import { useLayoutEffect, type RefObject } from "react";
  * by that padding hides nothing, so the box gets data-fits and does not scroll (scroll.css), and never moves by a hair.
  */
 export function measureOverflow(box: HTMLElement, axis: "x" | "y") {
-  box.removeAttribute("data-fits");
+  // A box that scrolls both ways is a canvas: it never trims a hair, so it is measured and left unmarked.
+  const marks = box.getAttribute("data-axis") !== "both";
+  if (marks) box.removeAttribute("data-fits");
   const style = getComputedStyle(box);
   const past = axis === "x" ? box.scrollWidth - box.clientWidth : box.scrollHeight - box.clientHeight;
   const pad = parseFloat(axis === "x" ? style.paddingInlineEnd : style.paddingBlockEnd) || 0;
   // Two pixels of slack: a glyph's advance past the padding is side bearing, not ink.
   const hidden = past > 1 && past - pad <= 2 ? 0 : past;
-  if (past > 1 && hidden === 0) box.setAttribute("data-fits", "");
+  if (marks && past > 1 && hidden === 0) box.setAttribute("data-fits", "");
   return hidden;
 }
 
@@ -25,8 +27,8 @@ export function useScrollState(ref: RefObject<HTMLElement | null>) {
     const el = ref.current;
     if (!el) return;
     const update = () => {
-      const axis = el.getAttribute("data-axis") === "x" ? "x" : "y";
-      const scrolls = measureOverflow(el, axis) > 1;
+      const axis = el.getAttribute("data-axis");
+      const scrolls = axis === "both" ? measureOverflow(el, "x") > 1 || measureOverflow(el, "y") > 1 : measureOverflow(el, axis === "x" ? "x" : "y") > 1;
       if (scrolls) el.setAttribute("data-scrolls", "");
       else el.removeAttribute("data-scrolls");
     };

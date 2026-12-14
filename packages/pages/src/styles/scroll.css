@@ -36,6 +36,13 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
 }
+/* A canvas scrolls both ways and fades at no edge: its own axes and frames show where it ends. */
+.interspan-scroll[data-axis="both"] {
+  overflow: auto;
+}
+.interspan-scroll[data-axis="both"][data-scrolls] {
+  overscroll-behavior: contain;
+}
 /* The drawn bar: laid over the box on its end edge, inside its padding, so it never covers words and takes no room. It
    shows while the box scrolls and while the pointer is over it, grows under the pointer and can be dragged. */
 .interspan-scroll-thumb {
@@ -99,6 +106,10 @@
   .interspan-scroll[data-axis="x"] {
     --interspan-scroll-direction: to right;
     animation-timeline: scroll(self inline), scroll(self inline);
+  }
+  .interspan-scroll[data-axis="both"] {
+    mask-image: none;
+    animation: none;
   }
 }
 /* Content longer than the box only by the box's own end padding has nothing hidden: it is the padding that runs past. Such a

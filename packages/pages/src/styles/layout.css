@@ -171,17 +171,16 @@
   border: 0;
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
-/* Dock: the work, and beside it at its end a panel about what is selected in it (an Inspector). The panel never covers
-   the work: it takes its own column, and the work narrows. The dock fills the height it is given; each side scrolls in
-   its own box. On a phone there is no room beside, so the panel lies over the whole screen until it is closed. */
+/* Dock: the work, and beside it at its end a panel about what is selected in it (an Inspector). From 1100 the panel
+   takes its own column and the work narrows. Under 1100 it lies over the end of the work, and on a phone over the whole
+   screen, until it is closed. It never moves in: it is opened and switched many times a minute. The dock fills the
+   height it is given; each side scrolls in its own box. */
 .interspan-dock {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   block-size: 100%;
   min-block-size: 0;
-}
-.interspan-dock:has(> .interspan-dock-panel) {
-  grid-template-columns: minmax(0, 1fr) var(--interspan-size-inspector);
 }
 .interspan-dock-main {
   min-inline-size: 0;
@@ -190,24 +189,27 @@
 .interspan-dock-panel {
   min-block-size: 0;
   border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
-  transition:
-    opacity var(--interspan-duration-arrive) var(--interspan-ease-arrive),
-    translate var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+  background: var(--interspan-color-bg);
 }
-@starting-style {
+@media (min-width: 1100px) {
+  .interspan-dock:has(> .interspan-dock-panel) {
+    grid-template-columns: minmax(0, 1fr) var(--interspan-size-inspector);
+  }
+}
+@media (max-width: 1099px) {
   .interspan-dock-panel {
-    opacity: 0;
-    translate: var(--interspan-travel) 0;
+    position: absolute;
+    z-index: 10;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: min(var(--interspan-size-inspector), 100%);
   }
 }
 @media (max-width: 639px) {
-  .interspan-dock:has(> .interspan-dock-panel) {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .interspan-dock-panel {
     position: fixed;
     inset: 0;
-    z-index: 10;
+    inline-size: auto;
     border: 0;
   }
 }

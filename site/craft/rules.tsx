@@ -259,6 +259,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "A panel says nothing its title or the work beside it already says. What cannot apply is left out.",
       },
+      {
+        rule: "Short details show in full. A panel folds nothing a reader would open every time.",
+        kept: ["InspectorSection"],
+      },
+      {
+        rule: "An app screen is one screen: the window never scrolls, its regions do.",
+        kept: ["Dock", "ScrollArea"],
+      },
     ],
   },
 ];
