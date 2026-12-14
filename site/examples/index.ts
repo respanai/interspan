@@ -48,6 +48,7 @@ import filebutton_basic from "./filebutton/basic";
 import filegrid_library from "./filegrid/library";
 import heading_page from "./heading/page";
 import heading_section from "./heading/section";
+import inspector_docked from "./inspector/docked";
 import layout_controls from "./layout/controls";
 import layout_grid from "./layout/grid";
 import layout_section from "./layout/section";
@@ -165,6 +166,7 @@ export const examples = {
   "filegrid/library": filegrid_library,
   "heading/page": heading_page,
   "heading/section": heading_section,
+  "inspector/docked": inspector_docked,
   "layout/controls": layout_controls,
   "layout/grid": layout_grid,
   "layout/section": layout_section,

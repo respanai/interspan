@@ -1,7 +1,7 @@
 import { Button, Code, Field, Stack, Table, Text } from "interspan/pages";
 import type { Rule } from "@/components/rule";
 
-// The rules of the system, in five parts named for what you are doing when you need them.
+// The rules of the system, in six parts named for what you are doing when you need them.
 // A rule says where the system keeps it, so it is a spec, not advice. "No" specimens break the rule on purpose.
 
 const wrong = { fontFamily: "inherit" } as const;
@@ -229,6 +229,35 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "Every edge is measured at five window widths before it ships.",
         kept: ["measure"],
+      },
+    ],
+  },
+  {
+    name: "Panels",
+    lead: "Side panels, inspectors and details.",
+    rules: [
+      {
+        rule: "A panel about the selected thing docks beside the work and never covers it. On a phone it takes the screen until closed.",
+        kept: ["Dock", "--interspan-size-inspector"],
+      },
+      {
+        rule: "Three levels of text in a panel: its title, a section's name, the content. Nothing else gets a size or weight of its own.",
+        kept: ["Inspector", "InspectorSection"],
+      },
+      {
+        rule: "The state shows once, as a badge on the line under the title.",
+        kept: ["Inspector status"],
+      },
+      {
+        rule: "Named facts go one per row with their names in one column. A fact is never a sentence.",
+        kept: ["Properties"],
+      },
+      {
+        rule: "Sections part by a hairline and one space. No section sets its own gaps.",
+        kept: ["InspectorSection"],
+      },
+      {
+        rule: "A panel says nothing its title or the work beside it already says. What cannot apply is left out.",
       },
     ],
   },

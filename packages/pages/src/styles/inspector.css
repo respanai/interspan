@@ -1,0 +1,123 @@
+/* Inspector: one selected thing in detail, docked beside the work. Three levels of text and no more: the title
+   (heading), a section's name (label, secondary), the content (body). The head stays put and the sections scroll under
+   it in their own box. Every section has the same padding and parts from the next by a hairline, so nothing in a panel
+   sets its own gaps. All text is trimmed to its letters, so every gap is the space you see. */
+@layer interspan.components {
+.interspan-inspector {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
+}
+.interspan-inspector-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--interspan-space-16);
+  row-gap: var(--interspan-space-12);
+  padding: var(--interspan-space-24);
+  border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-inspector-head h2 {
+  overflow-wrap: anywhere;
+}
+/* The system's cross, centered on the title's first line of capitals. The button is a full touch target that takes no room. */
+.interspan-inspector-close {
+  position: relative;
+  align-self: start;
+  inline-size: var(--interspan-size-target);
+  block-size: var(--interspan-size-target);
+  margin-block: calc(0.5cap - var(--interspan-size-target) / 2) calc(var(--interspan-size-target) / -2);
+  margin-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+  border: 0;
+  background: none;
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-heading);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-inspector-close::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: var(--interspan-size-box);
+  block-size: var(--interspan-size-box);
+  translate: -50% -50%;
+  background: currentColor;
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
+}
+@media (hover: hover) {
+  .interspan-inspector-close:hover {
+    color: var(--interspan-color-text);
+  }
+}
+.interspan-inspector-close:focus-visible {
+  outline: none;
+}
+.interspan-inspector-close:focus-visible::after {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline-offset: var(--interspan-space-4);
+}
+/* The state, once, then the line under the title: when, where, who. */
+.interspan-inspector-meta {
+  grid-column: 1 / -1;
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-inspector-meta {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-inspector-meta > .interspan-badge {
+  margin-inline-end: var(--interspan-space-8);
+}
+.interspan-inspector-body {
+  display: flex;
+  flex-direction: column;
+}
+.interspan-inspector-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-24);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-inspector-section + .interspan-inspector-section {
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-inspector-section-name {
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  text-box: trim-both cap alphabetic;
+}
+/* Properties: names in one column as wide as a short name, values from one edge. */
+.interspan-properties {
+  display: grid;
+  grid-template-columns: var(--interspan-space-104) minmax(0, 1fr);
+  column-gap: var(--interspan-space-16);
+  row-gap: var(--interspan-space-12);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-properties > div {
+  display: contents;
+}
+.interspan-properties dt,
+.interspan-properties dd {
+  min-inline-size: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-properties dt {
+  color: var(--interspan-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.interspan-properties dd {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+}

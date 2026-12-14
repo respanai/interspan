@@ -1,0 +1,80 @@
+"use client";
+import { useId, type ReactNode } from "react";
+import { Badge, type BadgeTone } from "./badge";
+import { ScrollArea } from "./scroll-area";
+import { Text } from "./text";
+
+/** The selected thing's state, once, beside the line under the title. A word or two. */
+export type InspectorStatus = { label: string; tone: BadgeTone };
+
+/**
+ * One selected thing, in detail, in a panel docked beside the work (`Dock`). Three levels and no more: the title, a
+ * section's name, the content. The title and its line stay put; the sections scroll under them in their own box.
+ * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
+ */
+export function Inspector(props: {
+  title: string;
+  /** One line under the title: when, where, who. Never a sentence. */
+  meta?: string;
+  status?: InspectorStatus;
+  onClose: () => void;
+  /** InspectorSection, one per kind of detail. */
+  children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <aside
+      className="interspan-inspector"
+      aria-labelledby={id}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && !e.defaultPrevented) props.onClose();
+      }}
+    >
+      <header className="interspan-inspector-head">
+        <Text as="h2" size="heading" id={id}>
+          {props.title}
+        </Text>
+        <button className="interspan-inspector-close" type="button" aria-label="Close" onClick={props.onClose} />
+        {props.status || props.meta ? (
+          <p className="interspan-inspector-meta">
+            {props.status ? <Badge tone={props.status.tone}>{props.status.label}</Badge> : null}
+            {props.meta ? <span>{props.meta}</span> : null}
+          </p>
+        ) : null}
+      </header>
+      <ScrollArea axis="y" label={`${props.title}, details`}>
+        <div className="interspan-inspector-body">{props.children}</div>
+      </ScrollArea>
+    </aside>
+  );
+}
+
+/** One kind of detail in an Inspector: its name, quiet, then the content in body text. */
+export function InspectorSection(props: { name: string; children: ReactNode }) {
+  return (
+    <section className="interspan-inspector-section">
+      <h3 className="interspan-inspector-section-name">{props.name}</h3>
+      {props.children}
+    </section>
+  );
+}
+
+export type Property = {
+  name: string;
+  /** Words, a number with its unit, a link or a badge. Never a sentence. */
+  value: ReactNode;
+};
+
+/** Named facts, one per row: names in one column, values in the next, so every value starts at one edge. */
+export function Properties(props: { items: Property[] }) {
+  return (
+    <dl className="interspan-properties">
+      {props.items.map((item) => (
+        <div key={item.name}>
+          <dt>{item.name}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

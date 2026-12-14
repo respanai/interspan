@@ -46,6 +46,20 @@ export function Controls(props: {
   );
 }
 
+/**
+ * The work, with a panel docked at its end about what is selected in it: an Inspector, or nothing while nothing is.
+ * The panel takes its own column and never covers the work; on a phone it lies over the screen until closed.
+ * The dock fills the height it is given, so give its parent one (the window under the header, say).
+ */
+export function Dock(props: { panel: ReactNode; children: ReactNode }) {
+  return (
+    <div className="interspan-dock">
+      <div className="interspan-dock-main">{props.children}</div>
+      {props.panel ? <div className="interspan-dock-panel">{props.panel}</div> : null}
+    </div>
+  );
+}
+
 export type GridColumn = 1 | 2 | 3 | 4;
 
 /** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.
