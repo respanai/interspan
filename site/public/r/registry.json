@@ -978,6 +978,32 @@
       ]
     },
     {
+      "name": "interspan-inspector",
+      "type": "registry:component",
+      "title": "Interspan inspector",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/badge.json",
+        "https://interspan.respan.ai/r/scroll-area.json",
+        "https://interspan.respan.ai/r/text.json",
+        "https://interspan.respan.ai/r/layout.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/inspector.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/inspector.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/inspector.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/inspector.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/inspector.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-clauses",
       "type": "registry:component",
       "title": "Interspan clauses",

@@ -1,5 +1,5 @@
 {
-  "version": "0.54.0",
+  "version": "0.55.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -314,6 +314,18 @@
       "files": [
         "steps.tsx",
         "styles/steps.css"
+      ]
+    },
+    "inspector": {
+      "files": [
+        "inspector.tsx",
+        "styles/inspector.css"
+      ],
+      "needs": [
+        "badge",
+        "scroll-area",
+        "text",
+        "layout"
       ]
     },
     "clauses": {

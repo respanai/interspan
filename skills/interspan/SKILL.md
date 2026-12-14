@@ -1,11 +1,11 @@
 ---
 name: interspan
-description: Rules for type, color, motion and states on pages and docs. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
+description: Rules for type, color, motion, states and side panels on pages, docs and apps. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
 ---
 
 # Interspan
 
-28 rules in five parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+34 rules in six parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -68,3 +68,14 @@ Shifts, corners and tokens.
 - Two control heights. There is no third. Kept in: `--interspan-control-small-height`, `--interspan-control-large-height`.
 - Every value is a token. The build fails on one that is not. Kept in: `lint-values`.
 - Every edge is measured at five window widths before it ships. Kept in: `measure`.
+
+## Panels
+
+Side panels, inspectors and details.
+
+- A panel about the selected thing docks beside the work and never covers it. On a phone it takes the screen until closed. Kept in: `Dock`, `--interspan-size-inspector`.
+- Three levels of text in a panel: its title, a section's name, the content. Nothing else gets a size or weight of its own. Kept in: `Inspector`, `InspectorSection`.
+- The state shows once, as a badge on the line under the title. Kept in: `Inspector status`.
+- Named facts go one per row with their names in one column. A fact is never a sentence. Kept in: `Properties`.
+- Sections part by a hairline and one space. No section sets its own gaps. Kept in: `InspectorSection`.
+- A panel says nothing its title or the work beside it already says. What cannot apply is left out.
