@@ -1,0 +1,130 @@
+import { createEffect, createSignal, createUniqueId, onCleanup, Show, type JSX } from "solid-js";
+import { Portal } from "solid-js/web";
+import { createPlacement, floatingHost } from "./float";
+
+// Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
+let lastClosed = 0;
+const WARM = 300;
+
+/**
+ * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
+ * top: above its anchor, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
+ * so the line it came from stays readable.
+ */
+function createFloating(delays: { open: number; close: number }, forced: () => boolean | undefined, side: "top" | "bottom") {
+  const [anchor, setAnchor] = createSignal<HTMLSpanElement>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const [hovered, setHovered] = createSignal(false);
+  const isOpen = () => forced() ?? hovered();
+
+  const later = (next: boolean, wait: number) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      setHovered(next);
+      if (!next) lastClosed = Date.now();
+    }, wait);
+  };
+  // Opened while another had just closed: it skips the wait and arrives without moving.
+  const [isInstant, setIsInstant] = createSignal(false);
+  const show = (now = false) => {
+    const isWarm = Date.now() - lastClosed < WARM;
+    setIsInstant(isWarm);
+    later(true, now || isWarm ? 0 : delays.open);
+  };
+  const hide = () => later(false, delays.close);
+
+  const [floating, setFloating] = createPlacement(isOpen, () => anchor()?.firstElementChild ?? anchor(), side);
+
+  createEffect(() => {
+    if (!isOpen()) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && later(false, 0);
+    addEventListener("keydown", onKey);
+    onCleanup(() => removeEventListener("keydown", onKey));
+  });
+  onCleanup(() => clearTimeout(timer));
+
+  const anchorProps = {
+    ref: setAnchor,
+    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
+    onPointerLeave: hide,
+    onFocusIn: () => show(true),
+    onFocusOut: hide,
+  };
+  const host = () => floatingHost(anchor(), isOpen());
+  return { anchor, anchorProps, floating, setFloating, show, hide, host, isOpen, instant: () => (isInstant() ? "" : undefined) };
+}
+
+/** A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also describe it to a screen reader. */
+export function Tooltip(props: { content: string; open?: boolean; children: JSX.Element }) {
+  const id = createUniqueId();
+  const f = createFloating({ open: 400, close: 0 }, () => props.open, "top");
+  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
+  // thing inside changes, and when the tooltip goes, so it never points at nothing.
+  createEffect(() => {
+    const target = f.anchor()?.firstElementChild;
+    if (!target || !f.isOpen()) return;
+    target.setAttribute("aria-describedby", id);
+    onCleanup(() => {
+      if (target.getAttribute("aria-describedby") === id) target.removeAttribute("aria-describedby");
+    });
+  });
+  return (
+    <>
+      <span class="interspan-floating-anchor" {...f.anchorProps}>
+        {props.children}
+      </span>
+      <Show when={f.host().container}>
+        {(container) => (
+          <Portal mount={container()}>
+            <div ref={f.setFloating} id={id} role="tooltip" popover="manual" class="interspan interspan-tooltip" data-mode={f.host().mode} data-instant={f.instant()}>
+              {props.content}
+            </div>
+          </Portal>
+        )}
+      </Show>
+    </>
+  );
+}
+
+/**
+ * A look at what a link leads to, above it so the lines under it stay readable, before you follow it. The card stays open while the pointer is on it.
+ * Give a `title` and a `description`, and the card sets them: the title in ink at body size over a soft line at label size,
+ * at one width. Or give a `preview` of the thing itself, a specimen or a picture.
+ */
+export function HoverCard(
+  props: { children: JSX.Element } & (
+    | { title: string; description: string; preview?: never }
+    | { preview: JSX.Element; title?: never; description?: never }
+  ),
+) {
+  const f = createFloating({ open: 300, close: 150 }, () => undefined, "top");
+  return (
+    <>
+      <span class="interspan-floating-anchor" {...f.anchorProps}>
+        {props.children}
+      </span>
+      <Show when={f.host().container}>
+        {(container) => (
+          <Portal mount={container()}>
+            <div
+              ref={f.setFloating}
+              popover="manual"
+              class="interspan interspan-hover-card"
+              data-mode={f.host().mode}
+              data-instant={f.instant()}
+              onPointerEnter={() => f.show(true)}
+              onPointerLeave={f.hide}
+            >
+              {props.preview ?? (
+                <div class="interspan-hover-card-text">
+                  <span class="interspan-hover-card-title">{props.title}</span>
+                  <span class="interspan-hover-card-description">{props.description}</span>
+                </div>
+              )}
+            </div>
+          </Portal>
+        )}
+      </Show>
+    </>
+  );
+}

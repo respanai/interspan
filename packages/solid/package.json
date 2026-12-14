@@ -1,0 +1,6 @@
+{
+  "name": "interspan-solid-src",
+  "private": true,
+  "description": "Source of interspan/solid: the SolidJS components, built into packages/pages/dist/solid by scripts/build-package.ts.",
+  "type": "module"
+}

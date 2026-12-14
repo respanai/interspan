@@ -1,6 +1,6 @@
 # Interspan
 
-A design system for pages that last. React components, tokens and an agent skill, by Respan.
+A design system for pages that last. React and SolidJS components, tokens and an agent skill, by Respan.
 
 [Docs](https://interspan.respan.ai) · [Install](https://interspan.respan.ai/pages/install/) · [Components](https://interspan.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
 
@@ -17,6 +17,19 @@ import { Page, Section, Text, Button } from "interspan/pages";
 ```
 
 Next.js and Vite need no config. The defaults are the opinions: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else. React 19 or newer.
+
+### SolidJS
+
+The same components, props and stylesheet, from `interspan/solid` and `interspan/solid/charts`. Solid 1.9; SolidStart and vite-plugin-solid compile them with the app, so they render on the server and hydrate.
+
+```tsx
+import "interspan/pages/style.css";
+
+import { Page, Section, Text, Button } from "interspan/solid";
+import { LineChart } from "interspan/solid/charts";
+```
+
+Hooks take Solid's names and return accessors: `createMode()`, `createMono()`, `createCopy()`. Header and Page draw `search` and `actions` twice, in the row and in the phone menu, so write them inline. `npx interspan add` copies the React source only.
 
 To change a component itself, copy its source into your project with `npx interspan add button`. `npx interspan list` shows every item.
 

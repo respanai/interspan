@@ -3,11 +3,13 @@
 //   dist/style.css     fonts, tokens and every component in one file, with no @import left to resolve
 //   dist/fonts/        Inter and Respan Mono, the only files style.css points at
 //   dist/blocks/       the docs' blocks, one file each, copied by `npx interspan add <block>`
+//   dist/solid/        the same components for SolidJS: interspan/solid and interspan/solid/charts (scripts/build-solid.ts)
 // The source stays in src/ for `npx interspan add`, which copies it.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
+import { buildSolid } from "./build-solid.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const pkg = join(root, "packages/pages");
@@ -63,3 +65,6 @@ for (const file of blocks) copyFileSync(join(root, "site/blocks", file), join(di
 
 const size = (f: string) => readFileSync(join(dist, f)).length;
 console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);
+
+// 5. The SolidJS components, on the same stylesheet.
+buildSolid();

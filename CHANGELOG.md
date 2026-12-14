@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+SolidJS
+
+- `interspan/solid` and `interspan/solid/charts`: every component, chart and helper of `interspan/pages` and `interspan/charts`, for Solid 1.9, with the same props and the same stylesheet. Rendered side by side with React, 19 states (rest, light, dark, phone, open picker, menu, dialog, command, date, tooltip, chart hover) are pixel for pixel the same.
+- Under the `solid` export condition the package ships its JSX, so SolidStart and vite-plugin-solid compile it with the app for the server and hydration. Other bundlers get it compiled for the browser.
+- React's hooks are Solid primitives here: `createMode`, `createMono`, `createCopy`. `npm run typecheck` fails when the two entries stop exporting the same names.
+- React, React DOM and Solid are optional peers: install the one you use.
+
 ## 0.53.0 (2026-12-13)
 
 Small charts you can read

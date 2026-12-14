@@ -1,9 +1,11 @@
 {
   "name": "interspan",
   "version": "0.53.0",
-  "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
+  "description": "Open source design system by Respan, for React and SolidJS. Install it, import one stylesheet, use the components.",
   "keywords": [
     "react",
+    "solid",
+    "solidjs",
     "design-system",
     "components",
     "ui",
@@ -49,6 +51,16 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./solid": {
+      "types": "./dist/solid/index.d.ts",
+      "solid": "./dist/solid/index.jsx",
+      "default": "./dist/solid/index.js"
+    },
+    "./solid/charts": {
+      "types": "./dist/solid/charts.d.ts",
+      "solid": "./dist/solid/charts.jsx",
+      "default": "./dist/solid/charts.js"
+    },
     "./pages/style.css": "./dist/style.css",
     "./pages/roboto-mono.css": "./dist/roboto-mono.css",
     "./pages/tokens": {
@@ -66,6 +78,18 @@
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-dom": ">=19"
+    "react-dom": ">=19",
+    "solid-js": "^1.9"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
   }
 }

@@ -1,0 +1,681 @@
+import { children, createEffect, createMemo, createSignal, createUniqueId, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { flag } from "./flag";
+import { holdPage } from "./hold";
+import { scrollState } from "./scroll-state";
+import { Anchor, Link } from "./link";
+import type { ModeName } from "./tokens";
+import { Text } from "./text";
+import { ModeSwitch } from "./mode-switch";
+import { Method, type HttpMethod } from "./badge";
+
+/** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name. */
+export type NavItem =
+  | { name: string; href: string; method?: HttpMethod; items?: never }
+  | { name: string; items: NavItem[]; href?: never; method?: never };
+/** A named group of the contents. */
+export type NavGroup = { name: string; items: NavItem[] };
+/** A named group of plain links, such as a footer column. */
+export type LinkGroup = { name: string; items: { name: string; href: string }[] };
+
+const pagesOf = (items: NavItem[]): string[] => items.flatMap((i) => (i.items ? pagesOf(i.items) : [i.href]));
+
+/** Which page in the contents is this one: its own address, else the deepest page whose address it sits under
+ * (/docs/gateway/ for /docs/gateway/limits/), so a page left out of the contents still marks where it belongs. */
+function hereIn(groups: NavGroup[], current: string) {
+  const pages = groups.flatMap((g) => pagesOf(g.items));
+  if (pages.includes(current)) return current;
+  return pages.filter((h) => h !== "/" && current.startsWith(h)).sort((a, b) => b.length - a.length)[0];
+}
+
+/** One of the site's main places, on the right of the header. */
+export type HeaderLink = { name: string; href: string; current?: boolean };
+
+/** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
+export type LogoSize = "regular" | "large";
+
+/** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
+export type Brand = { logo: JSX.Element; href: string; label: string; logoSize?: LogoSize };
+
+/** Who makes the site: their logo after the site's own name in the header, past a hairline, smaller and soft. `label` is read out. */
+export type Maker = { logo: JSX.Element; href: string; label: string };
+
+/** A link to the site's place elsewhere, such as its GitHub. With an icon it shows the icon alone and reads out the name. A count follows it, muted: GitHub stars, "1.2K". */
+export type SocialLink = { name: string; href: string; icon?: JSX.Element; count?: string };
+/** The old name of SocialLink. */
+export type FooterSocial = SocialLink;
+
+/** A link on the foot's closing line, or with onClick a button in the same style: "Cookie settings". */
+export type FooterLink = { name: string; href: string; onClick?: never } | { name: string; onClick: () => void; href?: never };
+
+// The menu takes over from the side contents under the desktop width, and from the header's links under the phone width.
+// CSS cannot read a variable in a query, so these follow breakpoint in tokens.ts.
+const UNDER_DESKTOP = "(max-width: 1099px)";
+const UNDER_PHONE = "(max-width: 639px)";
+
+/** Icon links, soft, ink under a pointer. An icon link reads out its name and count. */
+function SocialList(props: { class: string; items: SocialLink[] }) {
+  return (
+    <ul class={props.class}>
+      <For each={props.items}>
+        {(s) => (
+          <li>
+            <Anchor href={s.href} aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined} data-icon={s.icon ? "" : undefined}>
+              {s.icon ?? s.name}
+              <Show when={s.count}>
+                <span class="interspan-footer-count">{s.count}</span>
+              </Show>
+            </Anchor>
+          </li>
+        )}
+      </For>
+    </ul>
+  );
+}
+
+/** A list of links in the Nav's own style. The page you are on is in ink. */
+function NavList(props: { items: HeaderLink[] }) {
+  return (
+    <ul>
+      <For each={props.items}>
+        {(i) => (
+          <li>
+            <Anchor href={i.href} aria-current={i.current ? "page" : undefined}>
+              {i.name}
+            </Anchor>
+          </li>
+        )}
+      </For>
+    </ul>
+  );
+}
+
+/** The contents as a tree: pages, and folders that open and close. A folder holding this page starts open. */
+function NavTree(props: { items: NavItem[]; here: string | undefined }) {
+  return (
+    <ul>
+      <For each={props.items}>
+        {(i) => (
+          <Show
+            when={i.items}
+            fallback={
+              <li>
+                <Anchor href={i.href ?? ""} aria-current={i.href === props.here ? "page" : undefined} data-method={i.method ? "" : undefined}>
+                  <Show when={i.method} fallback={i.name}>
+                    {(method) => (
+                      <>
+                        <span>{i.name}</span>
+                        <Method method={method()} />
+                      </>
+                    )}
+                  </Show>
+                </Anchor>
+              </li>
+            }
+          >
+            {(items) => <NavFolder name={i.name} items={items()} here={props.here} />}
+          </Show>
+        )}
+      </For>
+    </ul>
+  );
+}
+
+function NavFolder(props: { name: string; items: NavItem[]; here: string | undefined }) {
+  const holdsHere = props.here !== undefined && pagesOf(props.items).includes(props.here);
+  const [isOpen, setIsOpen] = createSignal(holdsHere);
+  const id = createUniqueId();
+  return (
+    <li class="interspan-nav-folder" data-open={flag(isOpen())}>
+      <button type="button" aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
+        {props.name}
+        <span class="interspan-nav-folder-arrow" aria-hidden="true" />
+      </button>
+      <div id={id} hidden={!isOpen()}>
+        <NavTree items={props.items} here={props.here} />
+      </div>
+    </li>
+  );
+}
+
+/**
+ * The top of every page: the logo, what this site is, and what sits on the right.
+ * The logo leads to brand.href and the name to this site's home.
+ * Under the phone width the header is the logo and a menu; the links, search, mode switch and actions move into it;
+ * with `nav`, the menu also holds the contents wherever they are not beside the page.
+ * `search` and `actions` are drawn twice, in the row and in the menu: write them inline, so each place gets its own.
+ */
+export function Header(props: {
+  brand: Brand;
+  home: string;
+  name?: string;
+  /** Who makes the site, in words after its name, soft: "by Respan". Once on a page: not also in the footer. */
+  maker?: Maker;
+  /** The site's main places. */
+  links?: HeaderLink[];
+  /** Icon links after the site's places, such as GitHub. In the menu by name on a phone. */
+  social?: SocialLink[];
+  /** A Command, before the actions. */
+  search?: JSX.Element;
+  /** Buttons at the end: plain ones, a secondary and at most one primary. On a phone the first secondary stays beside the menu (the primary when there is no secondary) and the rest move into the menu; a primary beside a secondary is left out. */
+  actions?: JSX.Element;
+  /** A light and dark switch. */
+  modeSwitch?: boolean;
+  /** Contents for the menu, where the page does not show them beside it. */
+  nav?: { groups: NavGroup[]; current: string };
+  children?: JSX.Element;
+}) {
+  const id = createUniqueId();
+  let button: HTMLButtonElement | undefined;
+  let sheet: HTMLDivElement | undefined;
+  let bar!: HTMLElement;
+  const [open, setOpen] = createSignal(false);
+  holdPage(open);
+  // Read once per change: each read of a brand written inline makes its logo again.
+  const brand = createMemo(() => props.brand);
+  // Whether there is anything for a menu, read without building what is passed: an element is made only where it is shown.
+  const hasMenu = () => Boolean(props.nav || props.links?.length || props.social?.length || "search" in props || "actions" in props);
+  const menuLinks = () => [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
+  const query = () => (props.nav ? UNDER_DESKTOP : UNDER_PHONE);
+
+  const close = (returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) button?.focus();
+  };
+
+  // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
+  // the menu instead of running past the window's edge. The width the full row needs is kept from when it was shown, so
+  // the header turns back only once that much room is there.
+  onMount(() => {
+    if (!hasMenu()) return;
+    const el = bar;
+    let needs = 0;
+    // The row's own parts only: a hit area drawn past an icon is not room the row needs.
+    const width = () => {
+      const left = el.getBoundingClientRect().left + (parseFloat(getComputedStyle(el).paddingLeft) || 0);
+      const parts = Array.from(el.querySelectorAll(":scope > *, .interspan-header-end > *")).filter((part) => part.getClientRects().length);
+      // A part set past the edge on purpose (the menu button's glyph on the margin) ends where its margin says.
+      return Math.max(0, ...parts.map((part) => part.getBoundingClientRect().right + (parseFloat(getComputedStyle(part).marginRight) || 0))) - left;
+    };
+    const room = () => {
+      const style = getComputedStyle(el);
+      return el.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+    };
+    const fit = () => {
+      if (!el.hasAttribute("data-crowded")) {
+        needs = width();
+        if (needs <= room() + 1) return;
+      } else if (room() + 1 < needs) return;
+      const crowded = !el.hasAttribute("data-crowded");
+      el.toggleAttribute("data-crowded", crowded);
+      sheet?.toggleAttribute("data-crowded", crowded);
+      if (!crowded) fit();
+    };
+    fit();
+    const resize = new ResizeObserver(fit);
+    resize.observe(el);
+    // The row's own width changes when its words do, such as once the fonts arrive.
+    for (const part of Array.from(el.children)) resize.observe(part);
+    onCleanup(() => resize.disconnect());
+  });
+
+  createEffect(
+    on([open, query], ([isOpen, media]) => {
+      if (!isOpen || !sheet) return;
+      const menu = sheet;
+      // Only a page's own header holds the page still; a header shown inside a page leaves it alone.
+      const parent = menu.parentElement;
+      const page = parent?.matches(".interspan-page") ? parent : null;
+      // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
+      const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
+      behind.forEach((el) => el.setAttribute("inert", ""));
+      menu.querySelector<HTMLElement>("a[href], button, input")?.focus({ preventScroll: true });
+      // The page you are on is in view when the menu opens.
+      const here = Array.from(menu.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
+      if (here && here.getBoundingClientRect().bottom > menu.getBoundingClientRect().bottom) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(true);
+      };
+      const wide = matchMedia(media);
+      const onWide = () => !wide.matches && close(false);
+      addEventListener("keydown", onKey);
+      wide.addEventListener("change", onWide);
+      onCleanup(() => {
+        behind.forEach((el) => el.removeAttribute("inert"));
+        removeEventListener("keydown", onKey);
+        wide.removeEventListener("change", onWide);
+      });
+    }),
+  );
+
+  return (
+    <>
+      <header ref={bar} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined}>
+        <div class="interspan-header-home" data-logo={brand().logoSize ?? "regular"}>
+          <Anchor href={brand().href} aria-label={brand().label}>
+            {brand().logo}
+          </Anchor>
+          <Show when={props.name}>
+            <Anchor href={props.home}>
+              <Text as="span" size="body">
+                {props.name}
+              </Text>
+            </Anchor>
+          </Show>
+          <Show when={props.maker}>
+            {(maker) => (
+              <>
+                <span class="interspan-header-rule" aria-hidden="true" />
+                <Anchor href={maker().href} class="interspan-header-maker" aria-label={maker().label}>
+                  {maker().logo}
+                </Anchor>
+              </>
+            )}
+          </Show>
+        </div>
+        <div class="interspan-header-end">
+          <Show when={props.links?.length}>
+            <nav class="interspan-header-links" aria-label="Site">
+              <For each={props.links}>
+                {(l) => (
+                  <Anchor href={l.href} aria-current={l.current ? "page" : undefined}>
+                    {l.name}
+                  </Anchor>
+                )}
+              </For>
+            </nav>
+          </Show>
+          <Show when={"search" in props}>
+            <div class="interspan-header-search">{props.search}</div>
+          </Show>
+          <Show when={props.social?.length}>
+            <SocialList class="interspan-header-social" items={props.social ?? []} />
+          </Show>
+          <Show when={props.modeSwitch}>
+            <div class="interspan-header-mode">
+              <ModeSwitch />
+            </div>
+          </Show>
+          {props.children}
+          <Show when={"actions" in props}>
+            <div class="interspan-header-actions">{props.actions}</div>
+          </Show>
+          <Show when={hasMenu()}>
+            <button
+              ref={button}
+              class="interspan-header-menu"
+              type="button"
+              aria-label="Menu"
+              aria-expanded={open()}
+              aria-controls={id}
+              onClick={() => (open() ? close(true) : setOpen(true))}
+            />
+          </Show>
+        </div>
+      </header>
+      <Show when={hasMenu()}>
+        <div
+          ref={sheet}
+          id={id}
+          class="interspan-menu"
+          data-open={open() ? "" : undefined}
+          data-for={props.nav ? "nav" : "phone"}
+          // A link pressed in the menu goes somewhere: the menu closes behind it.
+          onClick={(e) => e.target instanceof Element && e.target.closest("a[href]") && close(false)}
+        >
+          <Show when={"search" in props}>
+            <div class="interspan-menu-phone">{props.search}</div>
+          </Show>
+          <nav class="interspan-nav" aria-label="Menu">
+            <Show when={menuLinks().length}>
+              <div class="interspan-menu-phone">
+                <NavList items={menuLinks()} />
+              </div>
+            </Show>
+            <For each={props.nav?.groups}>
+              {(g) => (
+                <div>
+                  <div class="interspan-nav-name">
+                    <Text as="div" size="label" tone="secondary">
+                      {g.name}
+                    </Text>
+                  </div>
+                  <NavTree items={g.items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
+                </div>
+              )}
+            </For>
+          </nav>
+          <Show when={"actions" in props}>
+            <div class="interspan-menu-phone interspan-menu-actions">{props.actions}</div>
+          </Show>
+          <Show when={props.modeSwitch}>
+            <div class="interspan-menu-phone">
+              <ModeSwitch />
+            </div>
+          </Show>
+        </div>
+      </Show>
+    </>
+  );
+}
+
+/** Contents of a site, in groups, with folders that open and close. The page you are on is in ink, and the folders holding
+ * it start open. A page not in the contents marks the page it sits under. */
+export function Nav(props: { groups: NavGroup[]; current: string }) {
+  const here = () => hereIn(props.groups, props.current);
+  return (
+    <nav class="interspan-nav" aria-label="Contents">
+      <For each={props.groups}>
+        {(g) => (
+          <div>
+            <div class="interspan-nav-name">
+              <Text as="div" size="label" tone="secondary">
+                {g.name}
+              </Text>
+            </div>
+            <NavTree items={g.items} here={here()} />
+          </div>
+        )}
+      </For>
+    </nav>
+  );
+}
+
+/** What a footer holds. */
+export type FooterProps = {
+  note: JSX.Element;
+  /** Links on the note's line, or on the closing line with groups. A link with onClick is a button that looks the same. */
+  links?: FooterLink[];
+  /** The logo above the note, at the header's logo height. */
+  logo?: JSX.Element;
+  /** Up to four groups of links, each in its own column. */
+  groups?: LinkGroup[];
+  /** The copyright line. For an action beside it, such as cookie settings, give a link with onClick. */
+  legal?: JSX.Element;
+  social?: SocialLink[];
+  /** Who makes the site, at the end of a one-line foot: "by" and their logo, soft, ink under a pointer. */
+  maker?: Brand;
+};
+
+/**
+ * A Page's footer, and where it stands.
+ * fixed: one line held at the window's foot while the page scrolls under it, for docs, changelogs and product screens. It
+ * holds facts about where you are (version, license), so it takes no groups, logo or legal. On a phone it stands at the end.
+ * end: after the page, and never above the window's foot on a short page. For marketing, where a footer can be a whole site map.
+ * Either way the Page leaves out every footer link the header already has: a place is offered once.
+ */
+export type PageFooter =
+  | { position: "fixed"; note: JSX.Element; links?: FooterLink[]; maker?: Brand }
+  | ({ position: "end" } & FooterProps);
+
+/**
+ * The foot of a page. With only a note and links it is one line.
+ * With groups it is a site's foot: the logo and the note in column 1, up to four groups of links across columns 2 to 4,
+ * then a line with the legal note, the links and social links. On a phone the note stands over the groups.
+ * A logo in the note sits at the note's capital height.
+ */
+export function Footer(props: FooterProps) {
+  // Each is made once, where it is shown: asking whether there is one does not make a second.
+  const logo = children(() => props.logo);
+  const legal = children(() => props.legal);
+  const Links = () => (
+    <Show when={props.links?.length}>
+      <ul class="interspan-footer-links">
+        <For each={props.links}>
+          {(l) => (
+            <li>
+              <Show
+                when={l.onClick}
+                fallback={
+                  <Link href={l.href ?? ""} variant="subtle">
+                    {l.name}
+                  </Link>
+                }
+              >
+                {(onClick) => (
+                  <button class="interspan-link" data-variant="subtle" type="button" onClick={() => onClick()()}>
+                    {l.name}
+                  </button>
+                )}
+              </Show>
+            </li>
+          )}
+        </For>
+      </ul>
+    </Show>
+  );
+  return (
+    <Show
+      when={props.groups || logo() || legal() || props.social}
+      fallback={
+        <footer class="interspan-footer">
+          <Text size="label" tone="secondary">
+            {props.note}
+          </Text>
+          <Links />
+          <Show when={props.maker}>
+            {(maker) => (
+              <Text as="span" size="label" tone="secondary">
+                <span class="interspan-footer-maker">
+                  by
+                  <Anchor href={maker().href} aria-label={maker().label}>
+                    {maker().logo}
+                  </Anchor>
+                </span>
+              </Text>
+            )}
+          </Show>
+        </footer>
+      }
+    >
+      <footer class="interspan-footer" data-site="">
+        <div class="interspan-footer-top">
+          <div class="interspan-footer-brand">
+            <Show when={logo()}>
+              <div class="interspan-footer-logo">{logo()}</div>
+            </Show>
+            <Text size="label" tone="secondary">
+              {props.note}
+            </Text>
+          </div>
+          <Show when={props.groups?.length}>
+            <div class="interspan-footer-groups" data-groups={Math.min(props.groups?.length ?? 0, 4)}>
+              <For each={props.groups?.slice(0, 4)}>
+                {(g) => (
+                  <div class="interspan-footer-group">
+                    <Text as="div" size="label" tone="secondary">
+                      {g.name}
+                    </Text>
+                    <ul>
+                      <For each={g.items}>
+                        {(i) => (
+                          <li>
+                            <Anchor href={i.href}>{i.name}</Anchor>
+                          </li>
+                        )}
+                      </For>
+                    </ul>
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
+        </div>
+        <div class="interspan-footer-bottom">
+          <div class="interspan-footer-legal">
+            <Show when={legal()}>
+              <Text size="label" tone="secondary">
+                {legal()}
+              </Text>
+            </Show>
+            <Links />
+          </div>
+          <Show when={props.social?.length}>
+            <SocialList class="interspan-footer-social" items={props.social ?? []} />
+          </Show>
+        </div>
+      </footer>
+    </Show>
+  );
+}
+
+/**
+ * A page: the header, then the page. With `nav`, its contents sit fixed beside the text in column 1 and the page takes columns 2 to 3;
+ * on a narrower window the contents move into the header's menu. Without `nav` the page takes all four columns.
+ * The page follows the reader's light or dark setting; `modeSwitch` adds a switch to the header for a site that wants one.
+ */
+export function Page(props: {
+  brand: Brand;
+  home: string;
+  name?: string;
+  nav?: { groups: NavGroup[]; current: string };
+  /** Who makes the site: their logo after the site's name, past a hairline. */
+  maker?: Maker;
+  mode?: ModeName;
+  /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
+  modeSwitch?: boolean;
+  /** The site's main places, on the right of the header. In the menu on a phone. */
+  links?: HeaderLink[];
+  /** Icon links in the header after the links, such as GitHub. In the menu by name on a phone. */
+  social?: SocialLink[];
+  /** A Command for the header, before the mode switch. In the menu on a phone. Write it inline: it is drawn in both places. */
+  search?: JSX.Element;
+  /** Buttons at the end of the header. On a phone the primary stays and the rest move into the menu. Write them inline: they are drawn in both places. */
+  actions?: JSX.Element;
+  /** The footer and where it stands: held at the window's foot (docs, product) or after the page (marketing). */
+  footer?: PageFooter;
+  /** A column beside the text that stays in view while the text scrolls, on a desktop. narrow: the page's own contents.
+   * wide: half the page, for what a reader keeps beside the text, such as an endpoint's request and response. Under the
+   * desktop width a wide rail follows the text and a narrow one steps out. */
+  rail?: { width: "narrow" | "wide"; content: JSX.Element };
+  /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
+   * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
+  fluid?: boolean;
+  children: JSX.Element;
+}) {
+  // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
+  // side's room is the window less the header and the footer, whatever the footer holds.
+  let page!: HTMLDivElement;
+  const isFootFixed = () => props.footer?.position === "fixed";
+  createEffect(() => {
+    const foot = page.querySelector<HTMLElement>(":scope > .interspan-page-foot");
+    if (!foot || !isFootFixed()) return;
+    const keep = () => page.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height}px`);
+    keep();
+    const observer = new ResizeObserver(keep);
+    observer.observe(foot);
+    onCleanup(() => observer.disconnect());
+  });
+  // The footer is read once per change, so its note and logo are made once.
+  const footer = createMemo(() =>
+    props.footer
+      ? withoutHeaderPlaces(props.footer, [props.brand.href, props.home, props.maker?.href, ...(props.links ?? []).map((l) => l.href), ...(props.social ?? []).map((l) => l.href)])
+      : undefined,
+  );
+  return (
+    <div
+      ref={page}
+      class="interspan interspan-page"
+      data-mode={props.mode}
+      data-frame={flag(!!props.nav)}
+      data-rail={props.rail?.width}
+      data-footer={props.footer?.position}
+      data-interspan-fluid={flag(props.fluid)}
+    >
+      <Header
+        brand={props.brand}
+        home={props.home}
+        name={props.name}
+        maker={props.maker}
+        links={props.links}
+        social={props.social}
+        {...("search" in props ? { get search() { return props.search; } } : {})}
+        {...("actions" in props ? { get actions() { return props.actions; } } : {})}
+        modeSwitch={!props.mode && props.modeSwitch === true}
+        nav={props.nav}
+      />
+      {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
+      <div class="interspan-page-body">
+        <Show when={props.nav}>{(nav) => <PageSide groups={nav().groups} current={nav().current} />}</Show>
+        <main id="main" class="interspan-page-main" data-wide={props.nav ? undefined : ""}>
+          {props.children}
+        </main>
+        <Show when={props.rail}>{(rail) => <PageRail width={rail().width}>{rail().content}</PageRail>}</Show>
+      </div>
+      <Show when={footer()}>
+        {(own) => (
+          <div class="interspan-page-foot">
+            <Footer {...own()} />
+          </div>
+        )}
+      </Show>
+    </div>
+  );
+}
+
+/** A footer with every place the header already offers taken out: its links, social links, groups' links, and the maker
+ * when the header names one. A group left with no links goes too. */
+function withoutHeaderPlaces(footer: PageFooter, header: (string | undefined)[]): FooterProps {
+  const taken = new Set(header.filter(Boolean));
+  const keep = <T extends { href?: string }>(items: T[] | undefined) => items?.filter((i) => !i.href || !taken.has(i.href));
+  const { position: _position, ...rest } = footer;
+  const own: FooterProps = { ...rest, links: keep(rest.links), maker: rest.maker && taken.has(rest.maker.href) ? undefined : rest.maker };
+  if (footer.position === "end") {
+    own.social = keep(footer.social);
+    const groups = footer.groups?.map((g) => ({ ...g, items: keep(g.items) ?? [] })).filter((g) => g.items.length);
+    own.groups = groups?.length ? groups : undefined;
+  }
+  return own;
+}
+
+/** The side nav. Arriving on a page, it is where the last page left it, and the current page is in view. */
+function PageSide(props: { groups: NavGroup[]; current: string }) {
+  let side!: HTMLDivElement;
+  scrollState(() => side);
+  createEffect(
+    on(
+      () => props.current,
+      () => {
+        side.scrollTop = Number(readSaved()) || 0;
+        const here = side.querySelector<HTMLElement>('[aria-current="page"]')?.getBoundingClientRect();
+        const box = side.getBoundingClientRect();
+        if (here && (here.top < box.top || here.bottom > box.bottom)) side.scrollTop += here.top - box.top - (box.height - here.height) / 2;
+        const keep = () => save(String(side.scrollTop));
+        side.addEventListener("scroll", keep, { passive: true });
+        onCleanup(() => side.removeEventListener("scroll", keep));
+      },
+    ),
+  );
+  return (
+    <div ref={side} class="interspan-page-side interspan-scroll" data-axis="y">
+      <Nav groups={props.groups} current={props.current} />
+    </div>
+  );
+}
+
+/** The rail beside the text: it scrolls on its own when it is taller than the window. */
+function PageRail(props: { width: "narrow" | "wide"; children: JSX.Element }) {
+  let rail!: HTMLElement;
+  scrollState(() => rail);
+  return (
+    <aside ref={rail} class="interspan-page-rail interspan-scroll" data-axis="y" data-width={props.width}>
+      {props.children}
+    </aside>
+  );
+}
+
+const SIDE_KEY = "interspan-side";
+// Storage can be off (private windows, strict settings); the nav then simply starts at the top.
+const readSaved = () => {
+  try {
+    return sessionStorage.getItem(SIDE_KEY);
+  } catch {
+    return null;
+  }
+};
+const save = (value: string) => {
+  try {
+    sessionStorage.setItem(SIDE_KEY, value);
+  } catch {
+    // Nothing to keep it in.
+  }
+};
