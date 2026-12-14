@@ -54,6 +54,7 @@ export const registry = {
   sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
   contents: { files: ["contents.tsx", "styles/contents.css"] },
   steps: { files: ["steps.tsx", "styles/steps.css"] },
+  inspector: { files: ["inspector.tsx", "styles/inspector.css"], needs: ["badge", "scroll-area", "text", "layout"] },
   clauses: { files: ["clauses.tsx", "styles/clauses.css"] },
   pager: { files: ["pager.tsx", "styles/pager.css"] },
   breadcrumb: { files: ["breadcrumb.tsx", "styles/breadcrumb.css"], needs: ["link"] },

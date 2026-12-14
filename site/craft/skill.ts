@@ -1,17 +1,18 @@
 import { parts } from "@/craft/rules";
 
 const count = parts.reduce((n, p) => n + p.rules.length, 0);
+const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 
 /** The Craft rules as an agent skill: one SKILL.md, the same words as the site, generated at build time. */
 export const skill = [
   "---",
   "name: interspan",
-  "description: Rules for type, color, motion and states on pages and docs. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.",
+  "description: Rules for type, color, motion, states and side panels on pages, docs and apps. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.",
   "---",
   "",
   "# Interspan",
   "",
-  `${count} rules in five parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.`,
+  `${count} rules in ${words[parts.length] ?? parts.length} parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.`,
   "",
   "## How to use it",
   "",

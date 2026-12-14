@@ -1437,6 +1437,13 @@
       },
       "$description": "A mark drawn in lines: the menu's two lines"
     },
+    "inspector": {
+      "$value": {
+        "value": 384,
+        "unit": "px"
+      },
+      "$description": "Width of a panel docked beside the work: an Inspector"
+    },
     "box": {
       "$value": {
         "value": 16,
