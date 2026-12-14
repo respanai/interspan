@@ -10,15 +10,16 @@ const LINGER = 800;
  * (scroll.css): where bars always show, it would take room, so a box that scrolls would be taller or narrower than one that
  * does not. This one takes none. It lies inside the box's padding on its end edge, shows while the box scrolls and while
  * the pointer is over it, grows under the pointer and can be dragged. Keys, the wheel, touch and screen readers scroll the
- * box itself, as before. Render it right after the box, in a parent that is positioned: the box is the element before it.
+ * box itself, as before. Render it right after the box, in a parent that is positioned: the box is the element before it
+ * (past another bar, for a box that scrolls both ways).
  */
 export function ScrollThumb(props: { axis: "x" | "y" }) {
   const thumb = useRef<HTMLSpanElement>(null);
   const isX = props.axis === "x";
   useLayoutEffect(() => {
     const bar = thumb.current;
-    const box = bar?.previousElementSibling;
-    if (!bar || !(box instanceof HTMLElement)) return;
+    const box = bar ? boxOf(bar) : null;
+    if (!bar || !box) return;
     let linger = 0;
     const place = () => {
       const client = isX ? box.clientWidth : box.clientHeight;
@@ -65,8 +66,8 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
   // Dragging the bar moves the box by as much as the bar travels, scaled to the content.
   const onPointerDown = (e: ReactPointerEvent<HTMLSpanElement>) => {
     const bar = e.currentTarget;
-    const box = bar.previousElementSibling;
-    if (!(box instanceof HTMLElement) || e.button !== 0) return;
+    const box = boxOf(bar);
+    if (!box || e.button !== 0) return;
     e.preventDefault();
     bar.setPointerCapture(e.pointerId);
     bar.setAttribute("data-dragging", "");
@@ -93,4 +94,11 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
   };
 
   return <span ref={thumb} className="interspan-scroll-thumb" data-axis={props.axis} aria-hidden="true" onPointerDown={onPointerDown} />;
+}
+
+/** The box a bar draws for: the element before it, past any other bar. */
+function boxOf(bar: HTMLElement): HTMLElement | null {
+  let el = bar.previousElementSibling;
+  while (el?.classList.contains("interspan-scroll-thumb")) el = el.previousElementSibling;
+  return el instanceof HTMLElement ? el : null;
 }

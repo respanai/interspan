@@ -120,4 +120,16 @@
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
+.interspan-properties dd[data-tone="secondary"] {
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-properties dd[data-tone="success"] {
+  color: var(--interspan-color-success);
+}
+.interspan-properties dd[data-tone="warning"] {
+  color: var(--interspan-color-warning);
+}
+.interspan-properties dd[data-tone="error"] {
+  color: var(--interspan-color-error);
+}
 }

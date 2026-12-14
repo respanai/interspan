@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states and side panels on pages, doc
 
 # Interspan
 
-34 rules in six parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+36 rules in six parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -79,3 +79,5 @@ Side panels, inspectors and details.
 - Named facts go one per row with their names in one column. A fact is never a sentence. Kept in: `Properties`.
 - Sections part by a hairline and one space. No section sets its own gaps. Kept in: `InspectorSection`.
 - A panel says nothing its title or the work beside it already says. What cannot apply is left out.
+- Short details show in full. A panel folds nothing a reader would open every time. Kept in: `InspectorSection`.
+- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Dock`, `ScrollArea`.

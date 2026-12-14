@@ -48,7 +48,8 @@ export function Controls(props: {
 
 /**
  * The work, with a panel docked at its end about what is selected in it: an Inspector, or nothing while nothing is.
- * The panel takes its own column and never covers the work; on a phone it lies over the screen until closed.
+ * From 1100 the panel takes its own column and the work narrows; under that it lies over the end of the work, and on a
+ * phone over the screen, until closed.
  * The dock fills the height it is given, so give its parent one (the window under the header, say).
  */
 export function Dock(props: { panel: ReactNode; children: ReactNode }) {

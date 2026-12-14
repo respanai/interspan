@@ -598,13 +598,15 @@ h2[id] {
 .example-stage > .interspan-dock > .interspan-dock-main > button {
   align-self: start;
 }
-/* On a phone a docked panel lies over the screen; shown as a specimen it stays in its frame, under the work. */
+/* Under 1100 a docked panel lies over the work, and on a phone over the screen; shown as a specimen on a phone it stays in
+   its frame, under the work. */
 @media (max-width: 639px) {
   :is(.example-stage, .gallery-specimen) .interspan-dock {
     block-size: auto;
   }
   :is(.example-stage, .gallery-specimen) .interspan-dock-panel {
     position: static;
+    inline-size: auto;
     border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
   }
 }

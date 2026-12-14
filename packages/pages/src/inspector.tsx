@@ -63,6 +63,8 @@ export type Property = {
   name: string;
   /** Words, a number with its unit, a link or a badge. Never a sentence. */
   value: ReactNode;
+  /** What the value means, in color: warning (late, at risk), success, error. secondary for a value that matters less. */
+  tone?: "secondary" | "success" | "warning" | "error";
 };
 
 /** Named facts, one per row: names in one column, values in the next, so every value starts at one edge. */
@@ -72,7 +74,7 @@ export function Properties(props: { items: Property[] }) {
       {props.items.map((item) => (
         <div key={item.name}>
           <dt>{item.name}</dt>
-          <dd>{item.value}</dd>
+          <dd data-tone={item.tone}>{item.value}</dd>
         </div>
       ))}
     </dl>
