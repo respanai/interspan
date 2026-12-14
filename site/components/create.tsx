@@ -1,28 +1,19 @@
 "use client";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Button, CodeBlock, Row, Segmented, Stack, Text } from "interspan/pages";
+import { Button, CodeBlock, Row, Segmented, Stack, Text, useMode } from "interspan/pages";
 import type { CreateTokens } from "./create-tokens";
-import Actions from "@/pieces/actions";
-import Budget from "@/pieces/budget";
-import Evals from "@/pieces/evals";
-import Filters from "@/pieces/filters";
-import Models from "@/pieces/models";
-import Notices from "@/pieces/notices";
-import SignIn from "@/pieces/sign-in";
-import Tokens from "@/pieces/tokens";
-import Usage from "@/pieces/usage";
+import { Wall } from "./wall";
 
 const BRANDS = ["ink", "blue", "indigo", "violet", "teal"] as const;
 const GRAYS = ["warm", "neutral", "cool"] as const;
 const SCALES = ["compact", "default", "roomy"] as const;
-const MODES = ["light", "dark"] as const;
 type Brand = (typeof BRANDS)[number];
 type Gray = (typeof GRAYS)[number];
 type Scale = (typeof SCALES)[number];
-type ModeName = (typeof MODES)[number];
-type Choice = { brand: Brand; gray: Gray; scale: Scale; mode: ModeName };
+type ModeName = "light" | "dark";
+type Choice = { brand: Brand; gray: Gray; scale: Scale };
 
-const DEFAULT: Choice = { brand: "ink", gray: "warm", scale: "default", mode: "light" };
+const DEFAULT: Choice = { brand: "ink", gray: "warm", scale: "default" };
 
 /**
  * The fill of the one primary action, the checked box, the chosen tab and the focus ring. Never red, orange, green or yellow:
@@ -89,10 +80,10 @@ function cssFor(tokens: CreateTokens, choice: Choice) {
   return `/* After interspan/pages/style.css */\n${blocks.join("\n")}`;
 }
 
-/** The preview takes the theme in its own style, so the page around it keeps Interspan's. */
-function previewStyle(tokens: CreateTokens, choice: Choice): CSSProperties {
+/** The preview takes the theme in its own style, so the page around it keeps Interspan's. It is in the site's mode: one mode on screen. */
+function previewStyle(tokens: CreateTokens, choice: Choice, mode: ModeName): CSSProperties {
   const style: Record<string, string> = {};
-  for (const [k, v] of Object.entries(colorsFor(choice.mode === "light" ? tokens.light : tokens.dark, choice.mode, choice))) style[`--interspan-color-${k}`] = v;
+  for (const [k, v] of Object.entries(colorsFor(mode === "light" ? tokens.light : tokens.dark, mode, choice))) style[`--interspan-color-${k}`] = v;
   if (choice.scale !== "default") {
     style["--interspan-unit"] = `${UNIT[choice.scale]}px`;
     Object.assign(style, tokens.unit);
@@ -103,19 +94,19 @@ function previewStyle(tokens: CreateTokens, choice: Choice): CSSProperties {
 function read(): Choice {
   const q = new URLSearchParams(location.search);
   const pick = <T extends string>(key: string, values: readonly T[], fallback: T) => (values.find((v) => v === q.get(key)) ?? fallback);
-  return { brand: pick("brand", BRANDS, DEFAULT.brand), gray: pick("gray", GRAYS, DEFAULT.gray), scale: pick("scale", SCALES, DEFAULT.scale), mode: pick("mode", MODES, DEFAULT.mode) };
+  return { brand: pick("brand", BRANDS, DEFAULT.brand), gray: pick("gray", GRAYS, DEFAULT.gray), scale: pick("scale", SCALES, DEFAULT.scale) };
 }
 
 const query = (choice: Choice) => {
   const q = new URLSearchParams();
-  for (const key of ["brand", "gray", "scale", "mode"] as const) if (choice[key] !== DEFAULT[key]) q.set(key, choice[key]);
+  for (const key of ["brand", "gray", "scale"] as const) if (choice[key] !== DEFAULT[key]) q.set(key, choice[key]);
   const s = q.toString();
   return s ? `?${s}` : "";
 };
 
 const any = <T,>(values: readonly T[]) => values[Math.floor(Math.random() * values.length)] as T;
 
-/** Few knobs, each one changing every part at once: the brand fill, the tone of the grays, the scale and the mode. */
+/** Few knobs, each one changing every part at once: the brand fill, the tone of the grays and the scale. Light or dark is the site's toggle. */
 export function Create(props: { tokens: CreateTokens }) {
   const [choice, setChoice] = useState<Choice>(DEFAULT);
   const [origin, setOrigin] = useState("");
@@ -129,48 +120,46 @@ export function Create(props: { tokens: CreateTokens }) {
   }, [choice, origin]);
   const set = (part: Partial<Choice>) => setChoice((c) => ({ ...c, ...part }));
   const css = useMemo(() => cssFor(props.tokens, choice), [props.tokens, choice]);
-  const style = useMemo(() => previewStyle(props.tokens, choice), [props.tokens, choice]);
+  const mode = useMode() ?? "light";
+  const style = useMemo(() => previewStyle(props.tokens, choice, mode), [props.tokens, choice, mode]);
 
   const knob = (name: string, values: readonly string[], key: keyof Choice) => (
-    <Stack gap={8}>
-      <Text as="div" size="label" tone="secondary">
+    <Row gap={12} align="center">
+      <Text as="span" size="label" tone="secondary">
         {name}
       </Text>
       <Segmented label={name} options={options(values)} value={choice[key]} onChange={(v) => set({ [key]: v } as Partial<Choice>)} />
-    </Stack>
+    </Row>
   );
 
   return (
     <div className="create">
-      <div className="create-knobs">
-        {knob("Brand", BRANDS, "brand")}
-        {knob("Grays", GRAYS, "gray")}
-        {knob("Scale", SCALES, "scale")}
-        {knob("Mode", MODES, "mode")}
-        <Row>
-          <Button onClick={() => setChoice({ brand: any(BRANDS), gray: any(GRAYS), scale: any(SCALES), mode: any(MODES) })}>Shuffle</Button>
-        </Row>
-      </div>
-      <div className="create-preview interspan" data-mode={choice.mode} style={style}>
-        <div className="wall">
-          {[Usage, SignIn, Models, Notices, Budget, Actions, Evals, Filters, Tokens].map((Piece, i) => (
-            <div key={i} className="wall-cell">
-              <div className="wall-piece">
-                <div className="wall-pad">
-                  <Piece beat={0} />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <Stack gap={16} as="section">
-        <Row gap={16} align="baseline" spread>
-          <Text as="h2" size="heading">
-            Your theme
+      {/* The settings stay under the header while the canvas scrolls. */}
+      <div className="create-bar">
+        <Row gap={24} align="center">
+          <Text as="h1" size="heading">
+            Create
           </Text>
-          <Button copy={`${origin}${query(choice)}`}>Copy link</Button>
+          {knob("Brand", BRANDS, "brand")}
+          {knob("Grays", GRAYS, "gray")}
+          {knob("Scale", SCALES, "scale")}
+          <Button onClick={() => setChoice({ brand: any(BRANDS), gray: any(GRAYS), scale: any(SCALES) })}>Shuffle</Button>
         </Row>
+        <Row gap={8} align="center">
+          <Button copy={`${origin}${query(choice)}`}>Copy link</Button>
+          <Button variant="primary" copy={css}>
+            Copy theme
+          </Button>
+        </Row>
+      </div>
+      {/* The whole wall, as on the home page and Blocks, in the theme. Still until Play, so a theme can be studied. */}
+      <div className="create-canvas interspan" style={style}>
+        <Wall paused />
+      </div>
+      <Stack gap={24} as="section">
+        <Text as="h2" size="heading">
+          Your theme
+        </Text>
         <CodeBlock title="theme.css" code={css} />
       </Stack>
     </div>

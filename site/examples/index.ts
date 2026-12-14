@@ -55,6 +55,7 @@ import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
 import linechart_basic from "./linechart/basic";
 import linechart_compare from "./linechart/compare";
+import linechart_providers from "./linechart/providers";
 import linechart_series from "./linechart/series";
 import link_data from "./link/data";
 import link_provider from "./link/provider";
@@ -67,7 +68,6 @@ import list_number from "./list/number";
 import list_ruled from "./list/ruled";
 import menu_basic from "./menu/basic";
 import meter_basic from "./meter/basic";
-import mode_dark from "./mode/dark";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
 import onetimecode_basic from "./onetimecode/basic";
@@ -172,6 +172,7 @@ export const examples = {
   "layout/stack": layout_stack,
   "linechart/basic": linechart_basic,
   "linechart/compare": linechart_compare,
+  "linechart/providers": linechart_providers,
   "linechart/series": linechart_series,
   "link/data": link_data,
   "link/provider": link_provider,
@@ -184,7 +185,6 @@ export const examples = {
   "list/ruled": list_ruled,
   "menu/basic": menu_basic,
   "meter/basic": meter_basic,
-  "mode/dark": mode_dark,
   "motion/press": motion_press,
   "motion/row": motion_row,
   "onetimecode/basic": onetimecode_basic,

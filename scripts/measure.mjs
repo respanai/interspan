@@ -116,10 +116,13 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     } else {
       eq(`${at} margin`, m.mainLeft, L.margin);
     }
-    eq(`${at} head size`, m.h1.size, fontAt("display", width));
-    eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
-    eq(`${at} lead size`, m.leadSize, fontAt("lead", width));
-    eq(`${at} head to lead`, m.leadTop - m.h1.bottom, spaceAt(24, width));
+    // A tool page (Create) names itself in its bar of settings, so its canvas starts in the first screen: no display head or lead.
+    if (path !== "/create/") {
+      eq(`${at} head size`, m.h1.size, fontAt("display", width));
+      eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
+      eq(`${at} lead size`, m.leadSize, fontAt("lead", width));
+      eq(`${at} head to lead`, m.leadTop - m.h1.bottom, spaceAt(24, width));
+    }
     if (m.h2Size) eq(`${at} section heading size`, m.h2Size, fontAt("heading", width));
     if (!m.wide && m.h2Size) eq(`${at} section gap`, m.sectionGap, spaceAt(64, width));
     if (m.h2Size) eq(`${at} heading to content`, m.h2NextTop - m.h2Bottom, spaceAt(24, width));
@@ -336,6 +339,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
             if (scrolls && past > 0.5 && past - pad <= 2) out.push(`${name(e)} scrolls ${axis} by a hair (${past})`);
           }
         }
+        // One mode on screen, the visitor's: nothing on our pages sets the other mode for itself.
+        const pageMode = root.dataset.mode === "dark" ? "dark" : "light";
+        for (const e of document.querySelectorAll("body [data-mode]")) if (e.dataset.mode !== pageMode && shown(e)) out.push(`${name(e)} shows ${e.dataset.mode} on a ${pageMode} page`);
         // The bracket button is the page's one action: at most one on a page, outside the examples.
         const brackets = [...document.querySelectorAll('.interspan-button[data-variant="bracket"]')].filter((b) => !b.closest(".example-stage, .interspan-menu"));
         if (brackets.length > 1) out.push(`${brackets.length} bracket buttons on one page`);
