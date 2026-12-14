@@ -63,6 +63,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
     name: "Data and media",
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
+      { name: "Inspector", also: "side panel sheet drawer details properties dock selected" },
       { name: "Table", also: "grid columns" },
       { name: "Video", also: "player video frame scrubber playback controls toolbar rotate speed live" },
       { name: "Figures", also: "stats metrics kpi numbers" },
@@ -109,7 +110,7 @@ export const FOUNDATIONS = ["Color", "Type", "Space", "Layout", "Motion", "Mode"
 const page = (name: string) => ({ name, href: hrefOf(name) });
 
 /** The skill's rule sets, each a page. */
-export const SKILL_PARTS = ["Typography", "Emphasis", "Motion", "Interaction", "Stability"];
+export const SKILL_PARTS = ["Typography", "Emphasis", "Motion", "Interaction", "Stability", "Panels"];
 /** A rule set's name: the foundations have a Motion too. */
 export const ruleSetName = (part: string) => `${part} rules`;
 

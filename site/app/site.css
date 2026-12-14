@@ -577,3 +577,34 @@ h2[id] {
     position: static;
   }
 }
+/* A docked panel fills the stage from edge to edge, at the height of a short app window. */
+.example-stage:has(> .interspan-dock) {
+  padding: 0;
+}
+.example-stage > .interspan-dock {
+  max-inline-size: none;
+  block-size: calc(var(--interspan-space-104) * 5);
+}
+.example-stage > .interspan-dock > .interspan-dock-main {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--interspan-space-24);
+  padding: var(--interspan-space-24);
+}
+.example-stage > .interspan-dock > .interspan-dock-main > * {
+  align-self: stretch;
+}
+.example-stage > .interspan-dock > .interspan-dock-main > button {
+  align-self: start;
+}
+/* On a phone a docked panel lies over the screen; shown as a specimen it stays in its frame, under the work. */
+@media (max-width: 639px) {
+  :is(.example-stage, .gallery-specimen) .interspan-dock {
+    block-size: auto;
+  }
+  :is(.example-stage, .gallery-specimen) .interspan-dock-panel {
+    position: static;
+    border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+}

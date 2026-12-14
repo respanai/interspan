@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.55.0 (2026-12-14)
+
+Side panels
+
+- Inspector: one selected thing in detail, in a panel docked beside the work. Three levels of text and no more: the title, a section's name, the content. The state shows once, as a badge on the line under the title. The head stays put and the sections scroll in their own box. Escape closes it while focus is inside.
+- InspectorSection: a name, then its content. Every section has one padding and parts from the next by a hairline.
+- Properties: named facts, one per row, names in one column and values from one edge.
+- Dock: the work, and at its end the panel. The panel takes its own column and never covers the work; on a phone it lies over the screen until closed.
+- Tokens: `size-inspector` (384).
+- Skill: a sixth part, Panels, with the rules for side panels.
+
 ## 0.54.0 (2026-12-14)
 
 Charts in color

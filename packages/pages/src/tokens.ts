@@ -237,6 +237,7 @@ export const size = {
   logo: { value: 15, use: "Height of the logo in the header" },
   "logo-large": { value: 24, fluid: true, use: "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab" },
   mark: { value: 12, use: "A mark drawn in lines: the menu's two lines" },
+  inspector: { value: 384, use: "Width of a panel docked beside the work: an Inspector" },
   box: { value: 16, use: "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels" },
   icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
   "icon-large": { value: 20, use: "A mark in a large button" },

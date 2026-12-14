@@ -83,6 +83,7 @@
   --interspan-size-logo: 15px;
   --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
   --interspan-size-mark: 12px;
+  --interspan-size-inspector: 384px;
   --interspan-size-box: 16px;
   --interspan-size-icon: 16px;
   --interspan-size-icon-large: 20px;

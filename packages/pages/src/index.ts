@@ -1,5 +1,5 @@
 export { Text, type TextSize, type TextTone } from "./text";
-export { Stack, Row, Controls, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
+export { Stack, Row, Controls, Dock, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { PassThroughProps } from "./flag";
@@ -20,6 +20,7 @@ export { ScrollArea } from "./scroll-area";
 export { Picker, type PickerOption, type PickerRange } from "./picker";
 export { Menu, SplitButton, type MenuItem } from "./menu";
 export { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
+export { Inspector, InspectorSection, Properties, type InspectorStatus, type Property } from "./inspector";
 export { Segmented, type SegmentedOption } from "./segmented";
 export { Slider } from "./slider";
 export { Checkbox } from "./checkbox";
