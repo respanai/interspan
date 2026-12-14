@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.54.0 (2026-12-14)
+
+Charts in color
+
+- Charts pick a series' color from what it is. One series stays ink. A series with a `tone` is an outcome: green, orange or red. A series with `brand` is that provider's, in its own color (OpenAI, xAI and Vercel take the text's). Two or more other series, or one beside providers, take the series colors: blue for yours, then teal, purple, pink and brown, and gray for the rest past five.
+- Bars and areas in those colors are softened a step, and a line's name at its end takes its color.
+- Sparkline: `brand`, for a row about a provider.
+- Tokens: `color-series-1` to `-5` and `color-provider-*`, each with its dark value. No series color is green, orange, red or yellow, so none reads as good or bad.
+- Site: one mode on screen, the header's. Create has no mode setting of its own, and the Mode page no longer shows a forced dark demo. The build fails if any part of a page shows the other mode.
+- Site: Create is a canvas. The whole wall, themed live, under a bar of settings held below the header; Copy theme copies the CSS.
+
 ## 0.53.0 (2026-12-13)
 
 Small charts you can read

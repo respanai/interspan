@@ -31,6 +31,16 @@
   --interspan-color-error-pressed: oklch(0.55 0.17 28);
   --interspan-color-warning: oklch(0.64 0.14 55);
   --interspan-color-success: oklch(0.53 0.15 147);
+  --interspan-color-series-1: oklch(0.579 0.186 268);
+  --interspan-color-series-2: oklch(0.6 0.1 195);
+  --interspan-color-series-3: oklch(0.56 0.15 305);
+  --interspan-color-series-4: oklch(0.62 0.16 355);
+  --interspan-color-series-5: oklch(0.52 0.07 60);
+  --interspan-color-provider-anthropic: oklch(0.672 0.131 39);
+  --interspan-color-provider-google: oklch(0.63 0.18 260);
+  --interspan-color-provider-mistral: oklch(0.665 0.214 38);
+  --interspan-color-provider-meta: oklch(0.564 0.24 261);
+  --interspan-color-provider-deepseek: oklch(0.592 0.22 270);
 
   --interspan-unit: 8px;
   --interspan-space-4: calc(var(--interspan-unit) * 0.5);
@@ -185,6 +195,16 @@
   --interspan-color-error-pressed: oklch(0.7 0.15 28);
   --interspan-color-warning: oklch(0.72 0.15 55);
   --interspan-color-success: oklch(0.72 0.15 147);
+  --interspan-color-series-1: oklch(0.7 0.15 268);
+  --interspan-color-series-2: oklch(0.75 0.11 195);
+  --interspan-color-series-3: oklch(0.72 0.14 305);
+  --interspan-color-series-4: oklch(0.75 0.14 355);
+  --interspan-color-series-5: oklch(0.68 0.07 60);
+  --interspan-color-provider-anthropic: oklch(0.672 0.131 39);
+  --interspan-color-provider-google: oklch(0.68 0.15 260);
+  --interspan-color-provider-mistral: oklch(0.68 0.2 38);
+  --interspan-color-provider-meta: oklch(0.64 0.18 261);
+  --interspan-color-provider-deepseek: oklch(0.66 0.17 270);
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -237,6 +257,16 @@
   --interspan-color-error-pressed: oklch(0.55 0.17 28);
   --interspan-color-warning: oklch(0.64 0.14 55);
   --interspan-color-success: oklch(0.53 0.15 147);
+  --interspan-color-series-1: oklch(0.579 0.186 268);
+  --interspan-color-series-2: oklch(0.6 0.1 195);
+  --interspan-color-series-3: oklch(0.56 0.15 305);
+  --interspan-color-series-4: oklch(0.62 0.16 355);
+  --interspan-color-series-5: oklch(0.52 0.07 60);
+  --interspan-color-provider-anthropic: oklch(0.672 0.131 39);
+  --interspan-color-provider-google: oklch(0.63 0.18 260);
+  --interspan-color-provider-mistral: oklch(0.665 0.214 38);
+  --interspan-color-provider-meta: oklch(0.564 0.24 261);
+  --interspan-color-provider-deepseek: oklch(0.592 0.22 270);
   color-scheme: light;
 }
 /* Under the desktop width the unit is fixed and so is the type. */

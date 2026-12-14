@@ -546,39 +546,34 @@ h2[id] {
   height: 100%;
 }
 
-/* Create: the knobs in a column beside the preview on a desktop, above it under that. The preview is its own mode with
-   the theme in its style, so the page around it keeps Interspan's own. */
+/* Create: a bar of settings held under the header, then the whole wall as the canvas, then the theme. The canvas takes
+   the theme in its style, so the header and the bar keep Interspan's own; it is always in the site's mode. */
 .create {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--interspan-space-64) var(--interspan-layout-gutter);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--interspan-space-40);
+  margin-top: calc(var(--interspan-page-top) * -1);
 }
-.create-knobs {
+.create-bar {
   position: sticky;
-  top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+  top: var(--interspan-size-header);
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-24);
-}
-.create-preview {
-  padding: var(--interspan-space-24);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-16) var(--interspan-space-24);
+  padding-block: var(--interspan-space-16);
   background: var(--interspan-color-bg);
-  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
-.create > section {
-  grid-column: 1/-1;
+.create-canvas {
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
 }
-@media (max-width: 1099px) {
-  .create {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .create-knobs {
-    position: static;
-  }
-}
+/* On a phone the settings take several lines, so they scroll away with the page instead of covering it. */
 @media (max-width: 639px) {
-  .create-preview {
-    padding: var(--interspan-space-16);
+  .create-bar {
+    position: static;
   }
 }

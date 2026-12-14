@@ -1,0 +1,24 @@
+{
+  "name": "interspan-pager",
+  "type": "registry:component",
+  "title": "Interspan pager",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.54.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/pager.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/pager.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/pager.tsx",
+      "content": "export type PagerLink = { href: string; title: string };\n\n/** The page before and the page after, at the end of a page in a series. Next stands at the right edge, alone or not. */\nexport function Pager(props: { previous: PagerLink; next?: PagerLink } | { previous?: PagerLink; next: PagerLink }) {\n  return (\n    <nav className=\"interspan-pager\" aria-label=\"Pages\">\n      {props.previous ? (\n        <a href={props.previous.href} rel=\"prev\" data-direction=\"previous\">\n          <span className=\"interspan-pager-label\">Previous</span>\n          <span className=\"interspan-pager-title\">{props.previous.title}</span>\n        </a>\n      ) : null}\n      {props.next ? (\n        <a href={props.next.href} rel=\"next\" data-direction=\"next\">\n          <span className=\"interspan-pager-label\">Next</span>\n          <span className=\"interspan-pager-title\">{props.next.title}</span>\n        </a>\n      ) : null}\n    </nav>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/pager.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/pager.css",
+      "content": "/* Pager: two halves on one hairline. The label is small and soft, the title under it is ink and underlines under a pointer. */\n@layer interspan.components {\n.interspan-pager {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: var(--interspan-layout-gutter);\n  padding-top: var(--interspan-space-24);\n  border-top: var(--interspan-size-line) solid var(--interspan-color-border);\n}\n.interspan-pager a {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-8);\n  min-width: 0;\n  color: var(--interspan-color-text);\n  text-decoration: none;\n}\n/* The press area reaches a finger's height past the two short lines. */\n.interspan-pager a::after {\n  content: \"\";\n  position: absolute;\n  inset: calc(var(--interspan-space-8) * -1) 0;\n}\n.interspan-pager a[data-direction=\"next\"] {\n  grid-column: 2;\n  align-items: flex-end;\n  text-align: end;\n}\n.interspan-pager span {\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n.interspan-pager-label {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-pager-title {\n  text-decoration: underline transparent var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition: text-decoration-color var(--interspan-duration-fast);\n}\n@media (hover: hover) {\n  .interspan-pager a:hover .interspan-pager-title {\n    text-decoration-color: currentColor;\n  }\n}\n@media (hover: none) {\n  .interspan-pager a:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n}\n"
+    }
+  ]
+}

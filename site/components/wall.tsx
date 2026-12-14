@@ -118,10 +118,11 @@ const useIsStill = () =>
  * at a time: a piece moves on by itself (a tab, a count, a range) or gives way to the next piece. Never the place under the
  * pointer or holding focus, never while the wall is out of view, and never for anyone who asks for less motion.
  * cut: the home page's wall, cut at a fixed height and fading out, with the way to the rest under it.
+ * paused: starts still, until Play, for a page where the pieces are studied (Create).
  */
-export function Wall(props: { cut?: boolean }) {
+export function Wall(props: { cut?: boolean; paused?: boolean }) {
   const [counts, setCounts] = useState(() => SLOTS.map(() => 0));
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(props.paused ?? false);
   const [isInView, setIsInView] = useState(false);
   const isStill = useIsStill();
   const wallRef = useRef<HTMLDivElement>(null);

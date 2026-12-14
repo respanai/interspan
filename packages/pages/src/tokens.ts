@@ -62,6 +62,19 @@ export const color = {
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
   warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
   success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
+  // Series: the colors of things that are different from each other (models, routes, teams), never good or bad.
+  // The first is the reader's own: yours, or Respan's against the rest. No green, orange or red (those mean an outcome) and no yellow.
+  "series-1": oklch(0.579, 0.186, 268, "A chart's first series: yours"),
+  "series-2": oklch(0.6, 0.1, 195, "A chart's second series"),
+  "series-3": oklch(0.56, 0.15, 305, "A chart's third series"),
+  "series-4": oklch(0.62, 0.16, 355, "A chart's fourth series"),
+  "series-5": oklch(0.52, 0.07, 60, "A chart's fifth series; the rest are Other, in gray"),
+  // Providers: their own colors, for their series. The ones whose color is black or white take the text's.
+  "provider-anthropic": oklch(0.672, 0.131, 39, "Anthropic's series"),
+  "provider-google": oklch(0.63, 0.18, 260, "Google's series"),
+  "provider-mistral": oklch(0.665, 0.214, 38, "Mistral's series"),
+  "provider-meta": oklch(0.564, 0.24, 261, "Meta's series"),
+  "provider-deepseek": oklch(0.592, 0.22, 270, "DeepSeek's series"),
 };
 
 // The dark mode changes these and nothing else.
@@ -104,6 +117,17 @@ export const colorDark: Record<keyof typeof color, Color> = {
   "error-pressed": oklch(0.72 - HOVER / 2, 0.15, MEANING.error),
   warning: oklch(0.72, 0.15, MEANING.warning),
   success: oklch(0.72, 0.15, MEANING.success),
+  "series-1": oklch(0.7, 0.15, 268),
+  "series-2": oklch(0.75, 0.11, 195),
+  "series-3": oklch(0.72, 0.14, 305),
+  "series-4": oklch(0.75, 0.14, 355),
+  "series-5": oklch(0.68, 0.07, 60),
+  // A provider's color is its own in both modes, lifted only where it would sink into the dark page.
+  "provider-anthropic": oklch(0.672, 0.131, 39),
+  "provider-google": oklch(0.68, 0.15, 260),
+  "provider-mistral": oklch(0.68, 0.2, 38),
+  "provider-meta": oklch(0.64, 0.18, 261),
+  "provider-deepseek": oklch(0.66, 0.17, 270),
 };
 
 // Pairs of text and ground that must stay readable. The token build fails if one drops under 4.5 to 1.
@@ -125,7 +149,15 @@ export const readable = [
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 // Marks that must be seen but are not body text: at least 3 to 1.
-export const visible = [["warning", "bg"], ["border-strong", "bg"]] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
+export const visible = [
+  ["warning", "bg"],
+  ["border-strong", "bg"],
+  ["series-1", "bg"],
+  ["series-2", "bg"],
+  ["series-3", "bg"],
+  ["series-4", "bg"],
+  ["series-5", "bg"],
+] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 /** A color as linear sRGB, each channel 0 to 1. Outside that range the color cannot be shown on an sRGB screen. */
 export const toLinearRgb = ({ l, c, h }: { l: number; c: number; h: number }) => {

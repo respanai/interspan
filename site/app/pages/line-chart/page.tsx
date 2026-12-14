@@ -19,13 +19,16 @@ export default function Page() {
       <Section name="Several series">
         <Example name="linechart/series" />
       </Section>
+      <Section name="Providers">
+        <Example name="linechart/providers" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="a" copy>data</Code>, "Rows, in order along x. Left out while loading", "Required"],
             [<Code key="b" copy>x</Code>, "A key: dates, ISO date strings, numbers or names", "Required"],
-            [<Code key="c" copy>y</Code>, "A key, or series: key, name, tone, previous", "Required"],
+            [<Code key="c" copy>y</Code>, "A key, or series: key, name, tone, brand, previous", "Required"],
             [<Code key="d" copy>label</Code>, "What the chart is, for screen readers", "Required"],
             [<Code key="e" copy>format</Code>, "count, money, percent, duration", "count"],
             [<Code key="f" copy>size</Code>, "small, large", "large"],
