@@ -26,6 +26,7 @@ export default function InspectorDocked() {
                 items={[
                   { name: "Started", value: "14:02" },
                   { name: "Expected", value: "2h 30m" },
+                  { name: "Late by", value: "12m", tone: "warning" },
                   { name: "GPUs", value: "8 × H100" },
                   { name: "Clips", value: "2,400" },
                 ]}
