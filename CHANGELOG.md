@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.60.1 (2026-12-15)
+
+What the Plans screen found on AppFrame
+
+- The canvas starts 8 left of the toolbar and the work 8 in from it: the work still lines up with the toolbar, and a mark beside a card in the first column (a changed step's bar) shows instead of being cut.
+- The canvas is its own layer, so nothing sticky in it paints over the inspector, whatever its z-index.
+- The canvas carries data-interspan-canvas, so code outside AppFrame can find the scroller without canvasRef.
+
 ## 0.60.0 (2026-12-15)
 
 What the developer app and pricing page found

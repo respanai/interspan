@@ -31,23 +31,30 @@
   grid-row: 1;
   grid-column: 1;
   container-type: inline-size;
+  isolation: isolate;
+  margin-inline-start: calc(var(--interspan-space-8) * -1);
 }
 /* The work is as wide as the window, or as its own least width when that is wider: a timeline keeps a working width and
-   the canvas scrolls sideways to it, and the axis spans all of it. */
+   the canvas scrolls sideways to it, and the axis spans all of it. The canvas starts 8 left of the toolbar and the work
+   8 in from it, so the work lines up with the toolbar and a mark can hang outside it (a changed card's bar). */
 .interspan-app-frame-work {
   display: grid;
   grid-template-columns: minmax(min-content, 1fr);
   align-content: start;
   box-sizing: content-box;
-  min-inline-size: 100cqi;
+  min-inline-size: calc(100cqi - var(--interspan-space-8));
+  padding-inline-start: var(--interspan-space-8);
   padding-block-end: var(--interspan-space-24);
 }
-/* The axis holds still at the canvas's top. Its hairline shows only once the work has scrolled under it. */
+/* The axis holds still at the canvas's top. Its hairline shows only once the work has scrolled under it. It reaches back
+   over the 8 before the work, so a mark hanging there passes under it too. */
 .interspan-app-frame-axis {
   position: sticky;
   z-index: 2;
   inset-block-start: 0;
+  margin-inline-start: calc(var(--interspan-space-8) * -1);
   padding-block: var(--interspan-space-16) var(--interspan-space-8);
+  padding-inline-start: var(--interspan-space-8);
   border-block-end: var(--interspan-size-line) solid transparent;
   background: var(--interspan-color-bg);
 }
@@ -104,7 +111,7 @@
   /* The work is a canvas, not a page: it keeps a working width and its desktop columns, and scrolls sideways to them, as a
      timeline squeezed to a phone would show nothing. */
   .interspan-app-frame-work {
-    min-inline-size: max(100cqi, calc(var(--interspan-space-168) * 6));
+    min-inline-size: max(calc(100cqi - var(--interspan-space-8)), calc(var(--interspan-space-168) * 6));
   }
   .interspan-app-frame-work .interspan-cell[data-span] {
     grid-column: auto;
