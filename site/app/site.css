@@ -598,6 +598,26 @@ h2[id] {
 .example-stage > .interspan-dock > .interspan-dock-main > button {
   align-self: start;
 }
+/* An app frame fills the stage at the height of a short app window, so its canvas scrolls under its axis as it would on a
+   screen. Its inspector lies over the stage, not the docs window. */
+.example-stage > .interspan-app-frame {
+  max-inline-size: none;
+  block-size: calc(var(--interspan-space-104) * 5);
+}
+.example-stage:has(> .interspan-app-frame) {
+  position: relative;
+}
+.example-stage > .interspan-app-frame > .interspan-app-frame-body {
+  flex: 1;
+  min-block-size: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+@media (max-width: 1099px) {
+  .example-stage > .interspan-app-frame .interspan-app-frame-side {
+    position: absolute;
+    inset-block: 0;
+  }
+}
 /* Under 1100 a docked panel lies over the work, and on a phone over the screen; shown as a specimen on a phone it stays in
    its frame, under the work. */
 @media (max-width: 639px) {

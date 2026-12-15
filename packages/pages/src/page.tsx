@@ -496,8 +496,10 @@ export function Page(props: {
   /** What the page holds. document (the default): a read, docs or a marketing page, on the full rhythm: the text starts
    * well under the header, parts stand far apart and the page's title is set large. app: screens people work in (keys,
    * settings, usage, a sign in): the work starts close under the header, parts stand closer, the page's title is set at
-   * title size, and whatever the page holds is set one part under another, so no page picks its own gaps. */
-  layout?: "document" | "app";
+   * title size, and whatever the page holds is set one part under another, so no page picks its own gaps. screen: an app
+   * that is one screen on a desktop (a timeline, a board, an editor): the page never scrolls and an AppFrame in it takes
+   * the window under the header. No footer. */
+  layout?: "document" | "app" | "screen";
   children: ReactNode;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the

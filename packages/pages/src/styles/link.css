@@ -32,7 +32,12 @@
   color: var(--interspan-color-text-secondary);
   text-decoration: none;
 }
+/* In a dense panel a link is known by its place, a value beside its name, and an underline under every one would stripe
+   the panel. Its line shows under the pointer. A touch screen has no hover, so there it keeps its quiet line. */
 @media (hover: hover) {
+  :is(.interspan-inspector, .interspan-properties) .interspan-link[data-variant="inline"]:not(:hover) {
+    text-decoration-color: transparent;
+  }
   .interspan-link:hover {
     text-decoration-color: currentColor;
   }

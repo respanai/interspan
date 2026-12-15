@@ -1027,6 +1027,29 @@
       ]
     },
     {
+      "name": "interspan-app-frame",
+      "type": "registry:component",
+      "title": "Interspan app-frame",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/scroll-area.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/app-frame.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/app-frame.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/app-frame.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/app-frame.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/app-frame.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-inspector",
       "type": "registry:component",
       "title": "Interspan inspector",
