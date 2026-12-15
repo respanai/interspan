@@ -21,7 +21,7 @@
   padding: 0;
 }
 /* What a browser does on its own, set once for the whole system. */
-:root:has(.interspan) {
+:where(:root) {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -33,11 +33,14 @@
 :root[data-interspan-hold="gutter"] {
   scrollbar-gutter: stable;
 }
-/* A Page, or a Header on its own in a one-screen app, owns the window: no browser margin, and the paper reaches past the edges when the page is pulled. */
-:where(body:has(.interspan-page, .interspan-header)) {
+/* An app that loads Interspan owns the window: no browser margin, and the paper reaches past the edges when the page is
+   pulled. Set without a condition on purpose: a rule on the root that asks what the page contains (:has) is checked
+   again on every change anywhere in the page, so an app that updates live would restyle the whole page each time. These
+   have no weight, so an app's own rule for html or body wins. */
+:where(body) {
   margin: 0;
 }
-:where(html:has(.interspan-page, .interspan-header)) {
+:where(html) {
   background: var(--interspan-color-bg);
 }
 :where(.interspan) {
@@ -102,7 +105,7 @@
 }
 
 /* Selection: a gray wash, and the text keeps its own color. It reaches the whole page, not only the system's part. */
-:where(:root:has(.interspan)) ::selection {
+::selection {
   background: var(--interspan-color-bg-selected);
   color: var(--interspan-color-text);
 }

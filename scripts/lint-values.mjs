@@ -33,6 +33,7 @@ for (const file of css) {
       [/(^|[\s;{])scale\s*:|scale\(/, "motion that grows or shrinks"],
       [/transition(-property)?\s*:\s*all\b/, "transition on everything"],
       [/\b(ease|ease-in|ease-out|ease-in-out|linear)\b(?![-\w])|cubic-bezier\(/, "easing that is not a token"],
+      [/(^|[\s,(])(html|body|:root)(\[[^\]]*\])?:has\(/, "a :has() on the root, checked again on every change anywhere in the page"],
     ]) {
       if (re.test(body)) problems.push(`${file.replace(root, "")}:${i + 1} ${what}: ${line.trim().slice(0, 90)}`);
     }
