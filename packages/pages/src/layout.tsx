@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Space } from "./tokens";
 import { flag } from "./flag";
 
@@ -74,9 +74,23 @@ export function Dock(props: { panel: ReactNode; children: ReactNode }) {
  * its drawing. The panel keeps its width and the figure takes the rest, side by side down to the narrowest the figure can
  * still be read at, then the panel goes under it.
  */
-export function Beside(props: { panel: ReactNode; children: ReactNode }) {
+export function Beside(props: {
+  panel: ReactNode;
+  children: ReactNode;
+  /** The figure's width over its height. The figure then narrows so it never stands taller than the window under the
+   * header, less the page's top space above and below it; the room it leaves stays at the row's end. */
+  ratio?: number;
+  /** Which comes first once the panel drops under the figure. "panel" puts the controls and the answer in the first
+   * screen on a short phone. */
+  stacked?: "figure-first" | "panel-first";
+}) {
   return (
-    <div className="interspan-beside">
+    <div
+      className="interspan-beside"
+      data-stacked={props.stacked ?? "figure-first"}
+      data-ratio={flag(props.ratio !== undefined)}
+      style={props.ratio === undefined ? undefined : ({ "--interspan-beside-ratio": props.ratio } as CSSProperties)}
+    >
       <div className="interspan-beside-main">{props.children}</div>
       <div className="interspan-beside-panel">{props.panel}</div>
     </div>
