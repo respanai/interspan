@@ -422,7 +422,10 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           const c = lines(below)[0];
           if (!a || !c || c.top < a.bottom - 1 || c.left > a.right || c.right < a.left) continue;
           const clear = c.top + 0.24 * parseFloat(getComputedStyle(below).fontSize) - a.bottom;
-          if (clear < Math.max(4, 0.3 * Math.max(parseFloat(getComputedStyle(e).fontSize), parseFloat(getComputedStyle(below).fontSize)))) out.push(`${clear.toFixed(1)} clear under ${name(e)} to ${name(below)}`);
+          // An app page's title and its line read as one unit, 12 from baseline to capitals: only the title's descenders need
+          // their 4 clear there.
+          const isTitleLine = e.matches(".interspan-heading-title") && below.matches(".interspan-heading-description") && !!e.closest('.interspan-page:is([data-layout="app"], [data-layout="screen"])');
+          if (clear < (isTitleLine ? 4 : Math.max(4, 0.3 * Math.max(parseFloat(getComputedStyle(e).fontSize), parseFloat(getComputedStyle(below).fontSize))))) out.push(`${clear.toFixed(1)} clear under ${name(e)} to ${name(below)}`);
         }
         return [...new Set(out)];
       }, width >= 1100);

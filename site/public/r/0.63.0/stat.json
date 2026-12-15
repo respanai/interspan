@@ -1,0 +1,20 @@
+{
+  "name": "interspan-stat",
+  "type": "registry:component",
+  "title": "Interspan stat",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.63.0/base.json",
+    "https://interspan.respan.ai/r/0.63.0/chart.json",
+    "https://interspan.respan.ai/r/0.63.0/sparkline.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/stat.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/stat.tsx",
+      "content": "import { compact, exact, type ChartFormat } from \"./chart-format\";\nimport { Sparkline } from \"./sparkline\";\n\n/**\n * One number with its label, and how it moved against the period before. The change is green when it is good and red when it is bad,\n * which for costs, errors and latency means down: say so with `goodWhen=\"down\"`.\n */\nexport function Stat(props: {\n  label: string;\n  /** Left out while loading: the label stays and the number's place is kept. */\n  value: number | undefined;\n  format?: ChartFormat;\n  /** The same measure, the period before. */\n  previous?: number;\n  goodWhen?: \"up\" | \"down\";\n  /** The values that led here, drawn under the number. */\n  trend?: readonly (number | null)[];\n}) {\n  const format = props.format ?? \"count\";\n  const change = props.value !== undefined && props.previous ? (props.value - props.previous) / Math.abs(props.previous) : null;\n  const rounded = change === null ? null : Math.round(change * 1000) / 10;\n  const tone = rounded === null || rounded === 0 ? undefined : (rounded > 0) === ((props.goodWhen ?? \"up\") === \"up\") ? \"success\" : \"error\";\n  return (\n    <div className=\"interspan-stat\">\n      <p className=\"interspan-stat-label\">{props.label}</p>\n      <p className=\"interspan-stat-value\" title={props.value === undefined ? undefined : exact(props.value, format)}>\n        {props.value === undefined ? \" \" : compact(props.value, format)}\n      </p>\n      {props.previous !== undefined ? (\n        <p className=\"interspan-stat-change\" data-tone={tone}>\n          {rounded === null ? \" \" : `${rounded > 0 ? \"+\" : rounded < 0 ? \"−\" : \"\"}${Math.abs(rounded)}%`}\n          <span className=\"interspan-visually-hidden\"> against the period before</span>\n        </p>\n      ) : null}\n      {props.trend ? <Sparkline values={props.trend} format={format} /> : null}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

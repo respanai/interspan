@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 /**
  * A whole number set by steps: − and + on either side of the number, which can also be typed. It reads as a control, not
@@ -20,6 +20,10 @@ export function Stepper(props: {
   disabled?: boolean;
 }) {
   const id = useId();
+  // A text box matches :focus-visible on a click too, so the stepper tells keyboard focus apart itself, as a Field does:
+  // the track takes the one ring only when the number was reached from the keyboard.
+  const isPressing = useRef(false);
+  const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const step = props.step ?? 1;
   const min = props.min ?? -Infinity;
   const max = props.max ?? Infinity;
@@ -38,7 +42,7 @@ export function Stepper(props: {
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
         {props.label}
       </label>
-      <div className="interspan-stepper-track">
+      <div className="interspan-stepper-track" data-keyboard-focus={isKeyboardFocus ? "" : undefined}>
         <button
           type="button"
           aria-label={`Fewer ${props.unit ?? ""}`.trim()}
@@ -58,7 +62,15 @@ export function Stepper(props: {
           aria-valuenow={props.value}
           aria-valuetext={props.unit ? `${props.value} ${props.unit}` : undefined}
           onChange={(e) => setDraft(e.target.value)}
-          onBlur={(e) => commit(e.target.value)}
+          onPointerDown={() => (isPressing.current = true)}
+          onFocus={() => {
+            setIsKeyboardFocus(!isPressing.current);
+            isPressing.current = false;
+          }}
+          onBlur={(e) => {
+            setIsKeyboardFocus(false);
+            commit(e.target.value);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter") commit(e.currentTarget.value);
             if (e.key === "ArrowUp" || e.key === "ArrowDown") {
