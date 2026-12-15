@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.56.1 (2026-12-14)
+
+A quieter scrollbar
+
+- The drawn bar moves with the content on every frame: it rides the scroll in CSS where the browser can.
+- Only its opacity changes over time. Under the pointer it thickens at once, from 2 to 4, instead of growing.
+- It shows while the box scrolls and on its own lane, no longer whenever the pointer is over the box.
+- Inset 4 from the edge and 8 from each end, at most half the track long, one step quieter in color.
+- No drawn bar on touch screens, where the system shows its own.
+
 ## 0.56.0 (2026-12-14)
 
 Panels for apps
