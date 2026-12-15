@@ -10,6 +10,7 @@ export default function LayoutBeside() {
   const hours = streams * 24;
   return (
     <Beside
+      stacked="panel-first"
       panel={
         <Stack gap={24}>
           <Stepper label="Streams" value={streams} onChange={setStreams} min={1} unit="streams" />

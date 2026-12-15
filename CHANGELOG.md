@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.61.0 (2026-12-15)
+
+What the pricing page found on Beside
+
+- Beside `stacked="panel-first"`: once the panel drops under the figure it comes first, so the controls and the answer are in the first screen on a short phone. Side by side, the figure stays at the start.
+- Beside `ratio`: the figure's width over its height. The figure narrows so it never stands taller than the window under the header, less the page's top space above and below it.
+
 ## 0.60.1 (2026-12-15)
 
 What the Plans screen found on AppFrame

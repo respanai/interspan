@@ -149,6 +149,22 @@
   align-items: start;
   gap: var(--interspan-space-40) var(--interspan-layout-gutter);
 }
+/* Panel first once stacked: the lines run bottom to top, so the figure's line sits under the panel's, while side by side
+   the figure stays at the start. `start` aligns to the top either way. */
+.interspan-beside[data-stacked="panel-first"] {
+  flex-wrap: wrap-reverse;
+}
+/* With its shape known, the figure never stands taller than the window under the header, less the page's top space
+   above and below it. The panel keeps its width; what is left stays at the row's end. */
+.interspan-beside[data-ratio] > .interspan-beside-main {
+  max-inline-size: calc(
+    (100svh - var(--interspan-size-header) - var(--interspan-page-top, var(--interspan-space-64)) * 2) *
+      var(--interspan-beside-ratio)
+  );
+}
+.interspan-beside[data-ratio] > .interspan-beside-panel {
+  max-inline-size: var(--interspan-size-inspector);
+}
 /* The figure takes almost all the room a row has to spare, so the panel stays at its width beside it; alone on its line
    the panel takes the line. */
 .interspan-beside-main {
