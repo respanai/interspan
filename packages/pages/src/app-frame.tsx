@@ -13,7 +13,10 @@ import { ScrollThumb } from "./scroll-thumb";
  * lies over the screen's right under the header, and on a phone over the whole screen, until closed.
  * `axis` holds still at the canvas's top while the work scrolls up and down under it, and moves sideways with the work.
  * Anything else in the canvas that should hold still (a name column) is sticky at left 0: the canvas is what it sticks to.
- * The canvas marks data-scrolled-x and data-scrolled-y once the work has moved, so a pinned edge can show its hairline then.
+ * The canvas starts 8 left of the toolbar and the work 8 in from it, so a mark can hang outside the work. The canvas is
+ * its own layer: nothing sticky in it paints over the inspector, whatever its z-index. Find it from code by
+ * [data-interspan-canvas], or pass canvasRef. It marks data-scrolled-x and data-scrolled-y once the work has moved, so a
+ * pinned edge can show its hairline then.
  */
 export function AppFrame({ canvasRef: outerRef, ...props }: {
   /** What the screen is, then its figures and switches, on one baseline. Stacked under the desktop width. */
@@ -58,7 +61,7 @@ export function AppFrame({ canvasRef: outerRef, ...props }: {
       <div className="interspan-app-frame-bar">{props.toolbar}</div>
       <div className="interspan-app-frame-body">
         <div className="interspan-scroll-frame interspan-app-frame-canvas">
-          <div ref={canvas} className="interspan-scroll" data-axis="both" role="region" aria-label={props.label}>
+          <div ref={canvas} className="interspan-scroll" data-axis="both" data-interspan-canvas="" role="region" aria-label={props.label}>
             <div className="interspan-app-frame-work">
               {props.axis ? <div className="interspan-app-frame-axis">{props.axis}</div> : null}
               {props.children}
