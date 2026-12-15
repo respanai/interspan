@@ -156,14 +156,26 @@
 }
 /* With its shape known, the figure never stands taller than the window under the header, less the page's top space
    above and below it. The panel keeps its width; what is left stays at the row's end. */
-.interspan-beside[data-ratio] > .interspan-beside-main {
-  max-inline-size: calc(
+.interspan-beside[data-ratio] {
+  --interspan-beside-cap: calc(
     (100svh - var(--interspan-size-header) - var(--interspan-page-top, var(--interspan-space-64)) * 2) *
       var(--interspan-beside-ratio)
   );
 }
+.interspan-beside[data-ratio] > .interspan-beside-main {
+  max-inline-size: var(--interspan-beside-cap);
+}
+/* Side by side the panel keeps its width and the room the figure leaves stays at the row's end; once the row is too
+   narrow for both (the figure's least width, the gutter and the panel), the panel drops under it and takes the line. */
 .interspan-beside[data-ratio] > .interspan-beside-panel {
-  max-inline-size: var(--interspan-size-inspector);
+  max-inline-size: max(
+    var(--interspan-size-inspector),
+    min(
+      100%,
+      (min(calc(var(--interspan-space-104) * 4), var(--interspan-beside-cap)) + var(--interspan-layout-gutter) +
+        var(--interspan-size-inspector) - 100%) * 1000
+    )
+  );
 }
 /* The figure takes almost all the room a row has to spare, so the panel stays at its width beside it; alone on its line
    the panel takes the line. */
