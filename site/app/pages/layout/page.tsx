@@ -61,6 +61,20 @@ export default function Page() {
               "A figure with a panel of controls at an inspector's width beside it, down to where the figure would read under 416, then under it",
             ],
             [
+              <Code key="br" copy>
+                Beside
+              </Code>,
+              "ratio",
+              "The figure's width over its height: it narrows so it never stands taller than the window under the header",
+            ],
+            [
+              <Code key="bs" copy>
+                Beside
+              </Code>,
+              "stacked",
+              "figure-first, panel-first: which comes first once the panel drops under the figure",
+            ],
+            [
               <Code key="3" copy>
                 Cell
               </Code>,
