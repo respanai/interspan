@@ -1516,17 +1516,17 @@
     },
     "scrollbar": {
       "$value": {
-        "value": 3,
+        "value": 2,
         "unit": "px"
       },
       "$description": "Thickness of a scrollbar, drawn over the content so it takes no room"
     },
     "scrollbar-hover": {
       "$value": {
-        "value": 6,
+        "value": 4,
         "unit": "px"
       },
-      "$description": "Thickness of a scrollbar under the pointer, wide enough to drag"
+      "$description": "Thickness of a scrollbar under the pointer or being dragged; it changes at once, never grows"
     }
   },
   "radius": {

@@ -94,8 +94,8 @@
   --interspan-size-stroke: 1.5px;
   --interspan-size-dot: 6px;
   --interspan-size-meter: 4px;
-  --interspan-size-scrollbar: 3px;
-  --interspan-size-scrollbar-hover: 6px;
+  --interspan-size-scrollbar: 2px;
+  --interspan-size-scrollbar-hover: 4px;
   --interspan-radius: 0;
 
   --interspan-duration-fast: 150ms;
@@ -103,6 +103,7 @@
   --interspan-duration-leave: 140ms;
   --interspan-ease-arrive: cubic-bezier(0.2, 0, 0, 1);
   --interspan-ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --interspan-ease-follow: cubic-bezier(0, 0, 1, 1);
   --interspan-travel: 4px;
   --interspan-opacity-pressed: 0.64;
   --interspan-opacity-veil: 0.24;
