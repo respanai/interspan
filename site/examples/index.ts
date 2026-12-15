@@ -18,6 +18,7 @@ import button_sizes from "./button/sizes";
 import button_states from "./button/states";
 import button_variants from "./button/variants";
 import callout_action from "./callout/action";
+import callout_kind from "./callout/kind";
 import callout_tones from "./callout/tones";
 import calltoaction_basic from "./calltoaction/basic";
 import checkbox_basic from "./checkbox/basic";
@@ -110,6 +111,7 @@ import steps_basic from "./steps/basic";
 import table_basic from "./table/basic";
 import table_no_header from "./table/no-header";
 import table_paged from "./table/paged";
+import table_pinned from "./table/pinned";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
 import tiles_basic from "./tiles/basic";
@@ -142,6 +144,7 @@ export const examples = {
   "button/states": button_states,
   "button/variants": button_variants,
   "callout/action": callout_action,
+  "callout/kind": callout_kind,
   "callout/tones": callout_tones,
   "calltoaction/basic": calltoaction_basic,
   "checkbox/basic": checkbox_basic,
@@ -234,6 +237,7 @@ export const examples = {
   "table/basic": table_basic,
   "table/no-header": table_no_header,
   "table/paged": table_paged,
+  "table/pinned": table_pinned,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
   "tiles/basic": tiles_basic,

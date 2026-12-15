@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="With an action">
         <Example name="callout/action" />
       </Section>
+      <Section name="Its own word, or none">
+        <Example name="callout/kind" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -26,6 +29,13 @@ export default function Page() {
               </Code>,
               "note, tip, warning, error, success",
               "Required",
+            ],
+            [
+              <Code key="k" copy>
+                kind
+              </Code>,
+              "The word above: the matter in a few words, or false for none when the words say it all",
+              "The tone's word",
             ],
             [
               <Code key="n0" copy>

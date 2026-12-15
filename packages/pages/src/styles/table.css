@@ -13,6 +13,11 @@
   container-type: inline-size;
   padding: var(--interspan-space-4);
   margin: calc(var(--interspan-space-4) * -1);
+  /* Sideways it keeps a small button's padding, so a plain button hanging off the first or last column (Revoke) fits
+     inside it and the table never scrolls by those few pixels. */
+  --interspan-table-edge: var(--interspan-control-small-padding);
+  padding-inline: var(--interspan-table-edge);
+  margin-inline: calc(var(--interspan-table-edge) * -1);
 }
 .interspan-table {
   width: 100%;
@@ -96,9 +101,13 @@
 .interspan-table-paging .interspan-button:disabled {
   visibility: hidden;
 }
-/* A plain button that ends a row (Revoke) hangs: its words end on the table's edge, as the action above the table does. */
-.interspan-table td:last-child > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
+/* A plain button in a cell hangs, so its words line up with the words in the rows around it: at the end of a column set
+   to the end (Revoke ends on the table's edge, as the action above the table does), else at the start. */
+.interspan-table td:is(:last-child, [data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
   margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
+}
+.interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
+  margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
 }
 @container (min-width:560px) {
   .interspan-table {
@@ -128,13 +137,46 @@
 }
 @media (max-width: 639px) {
   .interspan-table-wrap {
-    margin-inline: calc(var(--interspan-layout-margin) * -1);
-    padding-inline: var(--interspan-layout-margin);
+    --interspan-table-edge: var(--interspan-layout-margin);
   }
   /* A table wider than the window swipes sideways and fades at the edge it continues past (ScrollArea's rules). */
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-layout-gutter);
   }
+}
+/* A pinned column stays at the window's edge while the rest swipes under it, on the page's ground, which also covers the
+   wrap's room past it, so nothing shows through on either side. */
+.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td):first-child {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  background: var(--interspan-color-bg);
+}
+.interspan-table-frame[data-pin="last"] .interspan-table :is(th, td):last-child {
+  position: sticky;
+  z-index: 1;
+  inset-inline-end: 0;
+  background: var(--interspan-color-bg);
+}
+/* The ground reaches over the wrap's room past the pinned column (a cell's shadow is not drawn in a collapsed table). */
+.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td):first-child::after,
+.interspan-table-frame[data-pin="last"] .interspan-table :is(th, td):last-child::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--interspan-table-edge);
+  background: var(--interspan-color-bg);
+}
+.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td):first-child::after {
+  inset-inline-end: 100%;
+}
+.interspan-table-frame[data-pin="last"] .interspan-table :is(th, td):last-child::after {
+  inset-inline-start: 100%;
+}
+/* Opening a named section with no column names, the table rises by a row's top space, so its first row's words share
+   the name's cap line, as any part's first words do. */
+.interspan-section-content > .interspan-table-frame:first-child:has(thead[data-hidden]) > .interspan-table-wrap {
+  margin-block-start: calc((var(--interspan-space-4) + var(--interspan-space-16) + var(--interspan-size-line)) * -1);
 }
 /* A row holding a drawing (a sparkline, a meter, a picture) centers every cell on the row's middle: a drawing has no
    baseline of its own, so lining up by baseline would drag the row's words down to the drawing's bottom edge. Single lines

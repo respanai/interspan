@@ -23,11 +23,14 @@ const SAMPLE: Record<TextSize, string> = {
   label: "Quiet type, set with care",
   overline: "Section",
 };
-const TONES: [TextTone, "text" | "text-secondary" | "text-tertiary" | "text-quaternary"][] = [
+const TONES: [TextTone, "text" | "text-secondary" | "text-tertiary" | "text-quaternary" | "error" | "warning" | "success"][] = [
   ["primary", "text"],
   ["secondary", "text-secondary"],
   ["tertiary", "text-tertiary"],
   ["quaternary", "text-quaternary"],
+  ["error", "error"],
+  ["warning", "warning"],
+  ["success", "success"],
 ];
 const track = (n: number) => (n === 0 ? "0" : `${n}em`);
 
