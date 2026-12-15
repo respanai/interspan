@@ -78,16 +78,20 @@ export function Beside(props: {
   panel: ReactNode;
   children: ReactNode;
   /** The figure's width over its height. The figure then narrows so it never stands taller than the window under the
-   * header, less the page's top space above and below it; the room it leaves stays at the row's end. */
+   * header, less the page's top space above and below it; the room it leaves lies between it and the panel. */
   ratio?: number;
   /** Which comes first once the panel drops under the figure. "panel" puts the controls and the answer in the first
    * screen on a short phone. */
   stacked?: "figure-first" | "panel-first";
+  /** How wide the panel stands beside the figure: an inspector's width (384), or as wide as what it holds. Either way it
+   * ends on the row's end, and takes the whole line once it drops under the figure. */
+  panelWidth?: "inspector" | "content";
 }) {
   return (
     <div
       className="interspan-beside"
       data-stacked={props.stacked ?? "figure-first"}
+      data-panel={props.panelWidth ?? "inspector"}
       data-ratio={flag(props.ratio !== undefined)}
       style={props.ratio === undefined ? undefined : ({ "--interspan-beside-ratio": props.ratio } as CSSProperties)}
     >
