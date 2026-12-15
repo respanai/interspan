@@ -5,6 +5,7 @@ import ApiKeys from "./api-keys";
 import Article from "./article";
 import Changelog from "./changelog";
 import Dashboard from "./dashboard";
+import Plans from "./plans";
 import Pricing from "./pricing";
 import Reference from "./reference";
 import Runs from "./runs";
@@ -37,6 +38,7 @@ export const BLOCKS: Block[] = [
   { slug: "review", name: "Review queue", description: "How far a labeling job has come, the tool and zoom, the clips, and the keys that move through them.", category: "app", featured: true, madeOf: ["Page", "Progress", "Segmented", "Slider", "Table"], Screen: Review },
   { slug: "settings", name: "Settings", description: "Each group named in the first column, its controls beside it, and a dialog before deleting.", category: "app", featured: true, madeOf: ["Page", "Field", "Select", "Segmented", "Slider", "Meter", "RadioGroup", "Checkbox", "Dialog"], Screen: Settings },
   { slug: "runs", name: "Runs board", description: "One screen: a toolbar, a board whose column names hold still while it scrolls, a status line, and the chosen run beside it.", category: "app", featured: true, madeOf: ["Page", "AppFrame", "Grid", "Rows", "Inspector", "Properties"], Screen: Runs },
+  { slug: "plans", name: "Sidebar app", description: "An app's places in a sidebar: search, places as rows, groups whose names are links, the mode switch at its foot.", category: "app", featured: false, madeOf: ["Page", "Command", "Heading", "Table", "Badge"], Screen: Plans },
   { slug: "api-keys", name: "API keys", description: "A titled table of keys with its action, and a dialog that makes one.", category: "app", featured: false, madeOf: ["Page", "Heading", "Table", "Dialog", "Field"], Screen: ApiKeys },
   { slug: "sign-in", name: "Sign in", description: "One narrow form, and a dialog to reset the password.", category: "account", featured: true, madeOf: ["Field", "Button", "Dialog"], Screen: SignIn },
   { slug: "verify", name: "Verify", description: "A six-digit code from an email, checked once the last digit is in.", category: "account", featured: false, madeOf: ["OneTimeCode", "Button"], Screen: Verify },

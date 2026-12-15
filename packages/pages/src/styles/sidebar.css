@@ -1,0 +1,124 @@
+/* Sidebar: an app's places at the window's start (Page header="side"), from the desktop width. The brand on the page
+   title's line, then the search and the actions, the places as rows, the contents' groups under quiet names, and the
+   mode switch at the foot. It is set on the subtle ground with no line, so the work reads as the page and the sidebar
+   as what holds it. Rows are as tall as a small control; the one you are on is filled. Under the desktop width the page
+   shows its header and menu instead. */
+@layer interspan.components {
+.interspan-sidebar {
+  display: none;
+}
+@media (min-width: 1100px) {
+  /* Nothing is held at the top: what keeps clear of a header (sticky sides, anchors) keeps clear of nothing. */
+  .interspan-page[data-header="side"] {
+    --interspan-size-header: calc(var(--interspan-space-4) * 0);
+    padding-inline-start: calc(var(--interspan-size-sidebar) + var(--interspan-layout-margin));
+  }
+  .interspan-page[data-header="side"] > .interspan-header {
+    display: none;
+  }
+  .interspan-page[data-header="side"] > .interspan-sidebar {
+    position: fixed;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--interspan-space-24);
+    inline-size: var(--interspan-size-sidebar);
+    padding: var(--interspan-page-top) var(--interspan-space-8) var(--interspan-space-16);
+    background: var(--interspan-color-bg-subtle);
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+  }
+}
+/* Every line inside starts 8 in from the rows' edge, where a row's words start. */
+.interspan-sidebar > .interspan-header-home,
+.interspan-sidebar-foot {
+  padding-inline: var(--interspan-space-8);
+}
+.interspan-sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+}
+.interspan-sidebar-actions {
+  display: flex;
+  gap: var(--interspan-space-8);
+  padding-inline: var(--interspan-space-8);
+}
+/* The search is a row like the places, at their size, its keys at the row's end. */
+.interspan-sidebar .interspan-command-trigger {
+  justify-content: space-between;
+  inline-size: 100%;
+  padding-inline: var(--interspan-space-8);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.interspan-sidebar .interspan-nav {
+  --interspan-nav-step: calc(var(--interspan-space-4) * 0);
+  flex: 1 1 auto;
+  min-block-size: 0;
+  gap: var(--interspan-space-24);
+}
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button),
+.interspan-sidebar .interspan-command-trigger {
+  display: flex;
+  align-items: center;
+  block-size: var(--interspan-control-small-height);
+  transition: color var(--interspan-duration-fast), background-color var(--interspan-duration-fast);
+}
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button) {
+  inline-size: 100%;
+  padding-inline: var(--interspan-space-8);
+  text-box: none;
+}
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)::after {
+  inset: 0;
+}
+.interspan-sidebar .interspan-nav a[aria-current="page"] {
+  background: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text);
+}
+@media (hover: hover) {
+  .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):hover,
+  .interspan-sidebar .interspan-command-trigger:hover {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
+}
+.interspan-sidebar .interspan-nav-folder > div > ul {
+  padding-inline-start: var(--interspan-space-12);
+}
+/* A group's name is quieter than its rows and stands over them, a link to the group's own page when it has one. */
+.interspan-sidebar .interspan-nav-name {
+  display: flex;
+  align-items: center;
+  block-size: var(--interspan-space-24);
+  padding-inline: var(--interspan-space-8);
+}
+.interspan-sidebar .interspan-nav-name .interspan-text {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-sidebar .interspan-nav .interspan-nav-name a {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  padding: 0;
+  color: inherit;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-sidebar .interspan-nav .interspan-nav-name a::after {
+  inset: calc(var(--interspan-space-8) * -1);
+}
+@media (hover: hover) {
+  .interspan-sidebar .interspan-nav .interspan-nav-name a:hover {
+    background: none;
+    color: var(--interspan-color-text);
+  }
+}
+.interspan-sidebar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-16);
+}
+}
