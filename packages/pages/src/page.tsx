@@ -524,6 +524,12 @@ export function Page(props: {
       html.removeAttribute("data-interspan-footer");
     };
   }, [isFootFixed]);
+  // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
+  useEffect(() => {
+    const html = document.documentElement;
+    html.setAttribute("data-interspan-page", "");
+    return () => html.removeAttribute("data-interspan-page");
+  }, []);
   return (
     <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid)}>
       <Header

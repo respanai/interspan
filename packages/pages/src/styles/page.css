@@ -1056,7 +1056,7 @@
    stand to each other, as it belongs to the title. A section's name is the data's size in strong weight, so it never
    competes with the page title. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] {
-  row-gap: var(--interspan-space-12);
+  --interspan-heading-gap: var(--interspan-space-12);
 }
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] .interspan-heading-description {
   font: var(--interspan-font-label);
