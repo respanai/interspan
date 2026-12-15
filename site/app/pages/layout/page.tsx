@@ -19,6 +19,9 @@ export default function Page() {
       <Section name="Controls">
         <Example name="layout/controls" />
       </Section>
+      <Section name="Beside">
+        <Example name="layout/beside" />
+      </Section>
       <Section name="Named section">
         <Example name="layout/section" />
       </Section>
@@ -49,6 +52,13 @@ export default function Page() {
               </Code>,
               "size",
               "small, large: every field, select and button in it takes this size",
+            ],
+            [
+              <Code key="b" copy>
+                Beside
+              </Code>,
+              "panel, children",
+              "A figure with a panel of controls at an inspector's width beside it, down to where the figure would read under 416, then under it",
             ],
             [
               <Code key="3" copy>

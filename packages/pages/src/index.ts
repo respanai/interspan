@@ -1,9 +1,9 @@
 export { Text, type TextSize, type TextTone } from "./text";
-export { Stack, Row, Controls, Dock, Narrow, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
+export { Stack, Row, Controls, Dock, Beside, Narrow, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { PassThroughProps } from "./flag";
-export { Table, type TableColumn } from "./table";
+export { Table, type TableColumn, type TablePaging } from "./table";
 export { Code, CodeBlock } from "./code";
 export { CodeGroup, type CodeGroupItem } from "./code-group";
 export { Kbd } from "./kbd";

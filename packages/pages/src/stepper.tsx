@@ -31,7 +31,8 @@ export function Stepper(props: {
     if (text.trim() !== "" && Number.isFinite(n)) props.onChange(clamp(Math.round(n / step) * step));
     setDraft(null);
   };
-  const digits = String(props.max ?? props.value).length;
+  // Room for every figure the number can take, so it never widens as it grows: the max's, or four (to 9,999) with no max.
+  const digits = Math.max(props.max === undefined ? 4 : 0, String(props.max ?? props.value).length);
   return (
     <div className="interspan-stepper" data-disabled={props.disabled ? "" : undefined}>
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>

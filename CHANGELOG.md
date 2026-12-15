@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.60.0 (2026-12-15)
+
+What the developer app and pricing page found
+
+- App and screen layouts with a side menu run the work to the window's margin, so a table and its action end where the header ends. Their menu is set at label size, 16 apart, groups 40 apart, group names tertiary: never louder than the data.
+- Table `paging`: which rows, then Newer and Older, on a line under the table. A plain button ending a row hangs on the table's edge.
+- Dialog: raised, with the quiet edge every raised surface has, so in the dark the card stands off the page.
+- Money under 1K keeps its cents ($182.40). Durations from an hour read in hours and minutes (312h, 2h 5m).
+- Stepper: a finger-wide button on touch screens; with no max it keeps room for four figures, so it never widens at 100.
+- Beside: a figure with a panel at an inspector's width beside it, side by side until the figure would read under 416.
+- Blocks: API keys sets Key and Last used narrow, so the name takes the room.
+
 ## 0.59.0 (2026-12-15)
 
 Screens you work in

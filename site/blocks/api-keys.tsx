@@ -50,8 +50,8 @@ export default function ApiKeys() {
         label="API keys"
         columns={[
           { name: "Name" },
-          { name: "Key", nowrap: true },
-          { name: "Last used", nowrap: true },
+          { name: "Key", narrow: true },
+          { name: "Last used", narrow: true },
           { name: "", narrow: true, align: "end" },
         ]}
         rows={KEYS.map((key) => [
