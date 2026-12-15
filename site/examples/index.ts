@@ -46,6 +46,8 @@ import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import filebutton_basic from "./filebutton/basic";
 import filegrid_library from "./filegrid/library";
+import form_settings from "./form/settings";
+import form_sign_in from "./form/sign-in";
 import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import inspector_docked from "./inspector/docked";
@@ -164,6 +166,8 @@ export const examples = {
   "figures/basic": figures_basic,
   "filebutton/basic": filebutton_basic,
   "filegrid/library": filegrid_library,
+  "form/settings": form_settings,
+  "form/sign-in": form_sign_in,
   "heading/page": heading_page,
   "heading/section": heading_section,
   "inspector/docked": inspector_docked,
