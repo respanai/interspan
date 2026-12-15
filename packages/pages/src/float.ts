@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
+import { zoomAt } from "./zoom";
 
 /**
  * Places a fixed popover beside what it belongs to while it is open, and again on scroll, resize and when it changes size.
@@ -22,26 +23,41 @@ export function usePlacement(
     // A popover sits in the top layer, so it shows above an open modal dialog as well as the page.
     if (typeof f.showPopover === "function" && !f.matches(":popover-open")) f.showPopover();
     const place = () => {
+      // Everything is worked out in the popover's own pixels. A page in CSS zoom measures in screen pixels, so lengths are
+      // divided by its zoom. A page pinched in shows only part of the window, so it is kept inside the part that shows.
+      const zoom = zoomAt(f);
+      const view = window.visualViewport;
+      const x0 = (view?.offsetLeft ?? 0) / zoom;
+      const y0 = (view?.offsetTop ?? 0) / zoom;
+      const viewWidth = (view?.width ?? window.innerWidth) / zoom;
+      const viewHeight = (view?.height ?? window.innerHeight) / zoom;
       // The gap comes from the stylesheet, resolved to pixels: a token is a formula, never a number to parse.
       const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;
-      const r = target.getBoundingClientRect();
+      const box = target.getBoundingClientRect();
+      const r = {
+        left: box.left / zoom - x0,
+        right: box.right / zoom - x0,
+        top: box.top / zoom - y0,
+        bottom: box.bottom / zoom - y0,
+        width: box.width / zoom,
+      };
       if (matchWidth) f.style.minWidth = `${Math.round(r.width)}px`;
       const clamp = (v: number, size: number, room: number) => Math.min(Math.max(gap, v), room - size - gap);
       const height = f.offsetHeight;
       const above = r.top - gap - height;
       const below = r.bottom + gap;
       const fitsAbove = above >= gap;
-      const fitsBelow = below + height + gap <= innerHeight;
+      const fitsBelow = below + height + gap <= viewHeight;
       // Its side when it fits there, else the other side, else the side with more room; then kept inside the window.
-      const roomier = innerHeight - r.bottom > r.top ? below : above;
+      const roomier = viewHeight - r.bottom > r.top ? below : above;
       const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
-      const top = Math.max(gap, Math.min(preferred, innerHeight - height - gap));
+      const top = Math.max(gap, Math.min(preferred, viewHeight - height - gap));
       const left =
         side === "bottom"
-          ? clamp(alignEnd ? r.right - f.offsetWidth : r.left, f.offsetWidth, innerWidth)
-          : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, innerWidth);
-      f.style.left = `${Math.round(left)}px`;
-      f.style.top = `${Math.round(top)}px`;
+          ? clamp(alignEnd ? r.right - f.offsetWidth : r.left, f.offsetWidth, viewWidth)
+          : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, viewWidth);
+      f.style.left = `${Math.round(left + x0)}px`;
+      f.style.top = `${Math.round(top + y0)}px`;
     };
     place();
     // Its content can change size after it opens (an image loads, the words change, a search narrows a list), so it is placed again.
@@ -49,10 +65,14 @@ export function usePlacement(
     observer.observe(f);
     addEventListener("scroll", place, true);
     addEventListener("resize", place);
+    window.visualViewport?.addEventListener("scroll", place);
+    window.visualViewport?.addEventListener("resize", place);
     return () => {
       observer.disconnect();
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
+      window.visualViewport?.removeEventListener("scroll", place);
+      window.visualViewport?.removeEventListener("resize", place);
     };
   }, [isOpen, target, side, matchWidth, alignEnd]);
   return floating;
