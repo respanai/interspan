@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.65.0 (2026-12-15)
+
+- The window's paper and body margin apply only while a Page is mounted (Page sets `data-interspan-page` on html). A site that also has pages built another way keeps its own root on them, also after moving between the two without a reload. An app that uses Interspan without Page sets its own html background.
+- Selection's gray wash applies only inside `.interspan`.
+- Heading: on a phone a page title's actions stand under the title and its line, at the start, 24 below them, as tall as their controls.
+
 ## 0.64.0 (2026-12-15)
 
 - Beside: the panel always ends on the row's end. With `ratio`, the room the figure leaves lies between the two, not after the panel.
