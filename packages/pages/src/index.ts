@@ -55,4 +55,5 @@ export { Dropzone } from "./dropzone";
 export { FileButton } from "./file-button";
 export { Heading, type HeadingSize } from "./heading";
 export { Form } from "./form";
+export { Stepper } from "./stepper";
 export { VideoFrame, VideoBar, VideoToolbar, formatVideoTime, type VideoAspect, type VideoRotation } from "./video";

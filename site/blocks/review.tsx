@@ -25,7 +25,7 @@ export default function Review() {
   const clip = CLIPS[at];
   const next = () => setAt((n) => Math.min(CLIPS.length - 1, n + 1));
   return (
-    <Page
+    <Page layout="app"
       brand={{ logo: <Text as="span" size="heading">Tidewater</Text>, href: "#review", label: "Tidewater" }}
       home="#review"
       nav={{ groups: NAV, current: "#review" }}

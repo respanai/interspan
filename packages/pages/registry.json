@@ -1,5 +1,5 @@
 {
-  "version": "0.57.0",
+  "version": "0.58.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -271,6 +271,12 @@
       "files": [
         "form.tsx",
         "styles/form.css"
+      ]
+    },
+    "stepper": {
+      "files": [
+        "stepper.tsx",
+        "styles/stepper.css"
       ]
     },
     "mode": {

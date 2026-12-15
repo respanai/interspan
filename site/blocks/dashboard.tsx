@@ -27,7 +27,7 @@ export default function Dashboard() {
   const [range, setRange] = useState<PickerRange>({ preset: "30d" });
   const [streams, setStreams] = useState<string[]>([]);
   return (
-    <Page
+    <Page layout="app"
       brand={{ logo: <Text as="span" size="heading">Tidewater</Text>, href: "#overview", label: "Tidewater" }}
       home="#overview"
       nav={{ groups: NAV, current: "#overview" }}

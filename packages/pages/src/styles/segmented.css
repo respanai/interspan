@@ -1,13 +1,18 @@
-/* Segmented: small buttons in a row with no gap. The chosen one takes the secondary fill, the rest are soft words.
-   Fill and color are all that change, so the row never moves. */
+/* Segmented: one group, read as one control. A quiet track holds every option, and the chosen one is a deeper fill on
+   it; the rest are soft words. The group is a small control's height, the options inset in it. Fill and color are all
+   that change, so the row never moves. */
 @layer interspan.components {
 .interspan-segmented {
+  --interspan-segmented-inset: calc(var(--interspan-space-4) / 2);
   display: inline-flex;
   flex: none;
+  padding: var(--interspan-segmented-inset);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-bg-subtle);
 }
 .interspan-segmented button {
   position: relative;
-  height: var(--interspan-control-small-height);
+  height: calc(var(--interspan-control-small-height) - var(--interspan-segmented-inset) * 2);
   padding-inline: var(--interspan-control-small-padding);
   border: 0;
   border-radius: var(--interspan-radius);
@@ -28,14 +33,15 @@
   content: "";
   position: absolute;
   inset-inline: 0;
-  inset-block: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
+  inset-block: calc((var(--interspan-control-small-height) - var(--interspan-segmented-inset) * 2 - var(--interspan-size-target)) / 2);
 }
 .interspan-segmented button[aria-checked="true"] {
-  background: var(--interspan-color-bg-subtle);
+  background: var(--interspan-color-bg-subtle-pressed);
   color: var(--interspan-color-text);
 }
 @media (hover: hover) {
   .interspan-segmented button[aria-checked="false"]:not(:disabled):hover {
+    background: var(--interspan-color-bg-subtle-hover);
     color: var(--interspan-color-text);
   }
 }
@@ -55,7 +61,7 @@
 .interspan-segmented button > .interspan-kbd {
   font-weight: var(--interspan-font-weight-regular);
 }
-.interspan-segmented button[aria-checked="true"] > .interspan-kbd {
+.interspan-segmented button > .interspan-kbd {
   background: var(--interspan-color-bg);
 }
 .interspan-segmented button:focus-visible {

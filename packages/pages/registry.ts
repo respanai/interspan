@@ -48,6 +48,7 @@ export const registry = {
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
   dialog: { files: ["dialog.tsx", "styles/dialog.css"], needs: ["text"] },
   form: { files: ["form.tsx", "styles/form.css"] },
+  stepper: { files: ["stepper.tsx", "styles/stepper.css"] },
   mode: { files: ["mode.tsx", "mode-switch.tsx", "styles/mode.css"], needs: ["link", "tooltip"] },
   prose: { files: ["prose.tsx", "styles/prose.css"] },
   rows: { files: ["rows.tsx", "styles/rows.css"], needs: ["link"] },
