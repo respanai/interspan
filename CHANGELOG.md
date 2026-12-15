@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.64.0 (2026-12-15)
+
+- Beside: the panel always ends on the row's end. With `ratio`, the room the figure leaves lies between the two, not after the panel.
+- Beside `panelWidth="content"`: the panel is as wide as what it holds. Alone on its line, either panel takes the line.
+
 ## 0.63.1 (2026-12-15)
 
 - Stepper: clicking or tabbing into the number selects all of it, so typing replaces it.

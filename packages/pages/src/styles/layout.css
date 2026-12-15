@@ -154,31 +154,8 @@
 .interspan-beside[data-stacked="panel-first"] {
   flex-wrap: wrap-reverse;
 }
-/* With its shape known, the figure never stands taller than the window under the header, less the page's top space
-   above and below it. The panel keeps its width; what is left stays at the row's end. */
-.interspan-beside[data-ratio] {
-  --interspan-beside-cap: calc(
-    (100svh - var(--interspan-size-header) - var(--interspan-page-top, var(--interspan-space-64)) * 2) *
-      var(--interspan-beside-ratio)
-  );
-}
-.interspan-beside[data-ratio] > .interspan-beside-main {
-  max-inline-size: var(--interspan-beside-cap);
-}
-/* Side by side the panel keeps its width and the room the figure leaves stays at the row's end; once the row is too
-   narrow for both (the figure's least width, the gutter and the panel), the panel drops under it and takes the line. */
-.interspan-beside[data-ratio] > .interspan-beside-panel {
-  max-inline-size: max(
-    var(--interspan-size-inspector),
-    min(
-      100%,
-      (min(calc(var(--interspan-space-104) * 4), var(--interspan-beside-cap)) + var(--interspan-layout-gutter) +
-        var(--interspan-size-inspector) - 100%) * 1000
-    )
-  );
-}
-/* The figure takes almost all the room a row has to spare, so the panel stays at its width beside it; alone on its line
-   the panel takes the line. */
+/* The figure takes almost all the room a row has to spare, so the panel keeps its width at the row's end beside it;
+   alone on its line the panel takes the line. */
 .interspan-beside-main {
   flex: 999 1 calc(var(--interspan-space-104) * 4);
   min-inline-size: 0;
@@ -186,6 +163,25 @@
 .interspan-beside-panel {
   flex: 1 1 var(--interspan-size-inspector);
   min-inline-size: 0;
+}
+/* A panel as wide as what it holds (a few short controls), still at the row's end, still taking its line once alone. */
+.interspan-beside[data-panel="content"] > .interspan-beside-panel {
+  flex: 1 0 auto;
+}
+/* With its shape known, the figure never stands taller than the window under the header, less the page's top space
+   above and below it. Its column still takes the row, so the panel stays on the row's end and the room the figure
+   leaves lies between them. */
+.interspan-beside[data-ratio] {
+  --interspan-beside-cap: calc(
+    (100svh - var(--interspan-size-header) - var(--interspan-page-top, var(--interspan-space-64)) * 2) *
+      var(--interspan-beside-ratio)
+  );
+}
+.interspan-beside[data-ratio] > .interspan-beside-main {
+  flex-basis: min(calc(var(--interspan-space-104) * 4), var(--interspan-beside-cap));
+}
+.interspan-beside[data-ratio] > .interspan-beside-main > * {
+  max-inline-size: var(--interspan-beside-cap);
 }
 
 /* Section: a part of a page, one section gap from the part before it. */

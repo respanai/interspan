@@ -75,6 +75,13 @@ export default function Page() {
               "figure-first, panel-first: which comes first once the panel drops under the figure",
             ],
             [
+              <Code key="bw" copy>
+                Beside
+              </Code>,
+              "panelWidth",
+              "inspector (384) or content: how wide the panel stands at the row's end; alone on its line it takes the line",
+            ],
+            [
               <Code key="3" copy>
                 Cell
               </Code>,
