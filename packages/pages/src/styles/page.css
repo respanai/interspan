@@ -231,7 +231,7 @@
 }
 @media (min-width: 1280px) {
   .interspan-page[data-rail] {
-    --interspan-page-rail-narrow: calc(var(--interspan-space-104) * 2);
+    --interspan-page-rail-narrow: var(--interspan-size-rail-narrow);
   }
   .interspan-page-rail[data-width="wide"]:not(:empty),
   .interspan-page-rail[data-width="narrow"]:not(:empty) {
