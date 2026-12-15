@@ -25,6 +25,8 @@ export function Select(
     error?: string;
     /** The label is read out but not shown, where a column name or a heading already says what goes here. */
     hideLabel?: boolean;
+    /** Fills what holds it, however wide, like a Field with `fill`. Without it a select stops at four columns of the grid (672). */
+    fill?: boolean;
   } & (
     | { value: string; onChange: (value: string) => void; defaultValue?: never }
     | { value?: never; onChange?: never; defaultValue?: string }
@@ -40,6 +42,7 @@ export function Select(
       data-size={props.size ?? "large"}
       data-invalid={flag(!!props.error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
+      data-fill={flag(props.fill)}
       onPointerDown={() => (isPressing.current = true)}
     >
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
