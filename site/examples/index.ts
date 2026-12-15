@@ -103,6 +103,7 @@ import slider_basic from "./slider/basic";
 import sparkline_table from "./sparkline/table";
 import splitbutton_basic from "./splitbutton/basic";
 import stat_row from "./stat/row";
+import stepper_calculator from "./stepper/calculator";
 import steps_basic from "./steps/basic";
 import table_basic from "./table/basic";
 import table_no_header from "./table/no-header";
@@ -223,6 +224,7 @@ export const examples = {
   "sparkline/table": sparkline_table,
   "splitbutton/basic": splitbutton_basic,
   "stat/row": stat_row,
+  "stepper/calculator": stepper_calculator,
   "steps/basic": steps_basic,
   "table/basic": table_basic,
   "table/no-header": table_no_header,

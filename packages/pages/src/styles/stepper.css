@@ -1,0 +1,106 @@
+/* Stepper: − and + on either side of a number, on Segmented's quiet track, at a small control's height. The number is
+   set in figures of one width and centered, so it never shifts as it changes. */
+@layer interspan.components {
+  .interspan-stepper {
+    display: inline-flex;
+    flex-direction: column;
+    flex: none;
+  }
+  .interspan-stepper > label {
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+    color: var(--interspan-color-text-secondary);
+    text-box: trim-both cap alphabetic;
+    margin-bottom: var(--interspan-space-8);
+  }
+  .interspan-stepper-track {
+    --interspan-stepper-inset: calc(var(--interspan-space-4) / 2);
+    display: inline-flex;
+    align-items: center;
+    height: var(--interspan-control-small-height);
+    padding: var(--interspan-stepper-inset);
+    border-radius: var(--interspan-radius);
+    background: var(--interspan-color-bg-subtle);
+    font: var(--interspan-font-label);
+    font-weight: var(--interspan-font-weight-strong);
+    letter-spacing: var(--interspan-tracking-label);
+  }
+  .interspan-stepper-track button {
+    position: relative;
+    flex: none;
+    width: calc(var(--interspan-control-small-height) - var(--interspan-stepper-inset) * 2);
+    height: 100%;
+    border: 0;
+    border-radius: var(--interspan-radius);
+    background: transparent;
+    color: var(--interspan-color-text-secondary);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color var(--interspan-duration-fast),
+      color var(--interspan-duration-fast);
+  }
+  .interspan-stepper-track button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--interspan-size-icon);
+    height: var(--interspan-size-icon);
+    background: currentColor;
+    mask: var(--interspan-glyph-minus) center / 100% no-repeat;
+  }
+  .interspan-stepper-track button[data-step="up"]::before {
+    mask-image: var(--interspan-glyph-plus);
+  }
+  /* A finger gets the full target without the track taking the room. */
+  .interspan-stepper-track button::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc((100% - var(--interspan-size-target)) / 2);
+  }
+  @media (hover: hover) {
+    .interspan-stepper-track button:not(:disabled):hover {
+      background: var(--interspan-color-bg-subtle-hover);
+      color: var(--interspan-color-text);
+    }
+  }
+  .interspan-stepper-track button:not(:disabled):active {
+    background: var(--interspan-color-bg-subtle-pressed);
+  }
+  .interspan-stepper-track button:disabled {
+    color: var(--interspan-color-text-quaternary);
+    cursor: not-allowed;
+  }
+  .interspan-stepper-track input {
+    inline-size: calc(var(--interspan-stepper-digits) * 1ch + var(--interspan-space-8));
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--interspan-radius);
+    background: transparent;
+    color: var(--interspan-color-text);
+    font: inherit;
+    letter-spacing: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .interspan-stepper-unit {
+    padding-inline-end: var(--interspan-space-4);
+    color: var(--interspan-color-text-secondary);
+    font-weight: var(--interspan-font-weight-regular);
+    white-space: nowrap;
+  }
+  .interspan-stepper-track:focus-within:has(input:focus-visible) {
+    outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+    outline-offset: var(--interspan-space-4);
+  }
+  .interspan-stepper-track button:focus-visible {
+    outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+    outline-offset: calc(var(--interspan-size-outline) * -1);
+  }
+  .interspan-stepper[data-disabled] .interspan-stepper-track input {
+    color: var(--interspan-color-text-tertiary);
+  }
+}
