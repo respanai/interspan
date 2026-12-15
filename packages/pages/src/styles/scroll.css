@@ -43,49 +43,88 @@
 .interspan-scroll[data-axis="both"][data-scrolls] {
   overscroll-behavior: contain;
 }
-/* The drawn bar: laid over the box on its end edge, inside its padding, so it never covers words and takes no room. It
-   shows while the box scrolls and while the pointer is over it, grows under the pointer and can be dragged. */
+/* The drawn bar: laid over the box, inset 4 from its end edge and 8 from each end, so it never touches an edge and takes
+   no room. It shows only while the box scrolls and while the pointer is on its lane, where it can be dragged. Only its
+   opacity changes over time: its thickness changes at once, and it moves with the content, never after it. */
 .interspan-scroll-thumb {
   --interspan-thumb-size: var(--interspan-size-scrollbar);
+  --interspan-thumb-edge: var(--interspan-space-4);
+  --interspan-thumb-end: var(--interspan-space-8);
   position: absolute;
   z-index: 1;
   display: none;
-  background: var(--interspan-color-text-quaternary);
+  background: var(--interspan-color-border-strong);
   opacity: 0;
   touch-action: none;
-  transition:
-    opacity var(--interspan-duration-leave) var(--interspan-ease-leave),
-    inline-size var(--interspan-duration-fast) var(--interspan-ease-arrive),
-    block-size var(--interspan-duration-fast) var(--interspan-ease-arrive);
+  transition: opacity var(--interspan-duration-leave) var(--interspan-ease-leave);
 }
 .interspan-scroll-thumb[data-scrolls] {
   display: block;
 }
-/* Room to catch it with a pointer, beyond the drawn line. */
+/* Its lane: room to catch it with a pointer, from the box's edge inward. */
 .interspan-scroll-thumb::before {
   content: "";
   position: absolute;
   inset: calc(var(--interspan-space-4) * -1);
 }
 .interspan-scroll-thumb[data-axis="x"] {
-  left: calc(var(--interspan-thumb-left) + var(--interspan-thumb-at));
-  top: calc(var(--interspan-thumb-top) + var(--interspan-thumb-height) - var(--interspan-thumb-size));
+  left: calc(var(--interspan-thumb-left) + var(--interspan-thumb-end));
+  top: calc(var(--interspan-thumb-top) + var(--interspan-thumb-height) - var(--interspan-thumb-edge) - var(--interspan-thumb-size));
   inline-size: var(--interspan-thumb-length);
   block-size: var(--interspan-thumb-size);
+  transform: translateX(var(--interspan-thumb-at, 0));
 }
 .interspan-scroll-thumb[data-axis="y"] {
-  left: calc(var(--interspan-thumb-left) + var(--interspan-thumb-width) - var(--interspan-thumb-size));
-  top: calc(var(--interspan-thumb-top) + var(--interspan-thumb-at));
+  left: calc(var(--interspan-thumb-left) + var(--interspan-thumb-width) - var(--interspan-thumb-edge) - var(--interspan-thumb-size));
+  top: calc(var(--interspan-thumb-top) + var(--interspan-thumb-end));
   inline-size: var(--interspan-thumb-size);
   block-size: var(--interspan-thumb-length);
+  transform: translateY(var(--interspan-thumb-at, 0));
 }
-.interspan-scroll-thumb:is([data-active], [data-over], [data-dragging], :hover) {
+.interspan-scroll-thumb:is([data-active], [data-dragging], :hover) {
   opacity: 1;
-  transition-duration: var(--interspan-duration-fast);
+  transition: opacity var(--interspan-duration-arrive) var(--interspan-ease-arrive);
 }
 .interspan-scroll-thumb:is(:hover, [data-dragging]) {
   --interspan-thumb-size: var(--interspan-size-scrollbar-hover);
-  background: var(--interspan-color-text-tertiary);
+}
+/* Where the browser ties an animation to a scroll, the bar rides the box's scroll on the compositor (scroll-thumb.tsx names
+   the timeline), so it is in step with the content on every frame. */
+@supports (timeline-scope: --a) {
+  .interspan-scroll-thumb[data-axis="x"] {
+    animation: interspan-thumb-x var(--interspan-ease-follow) both;
+  }
+  .interspan-scroll-thumb[data-axis="y"] {
+    animation: interspan-thumb-y var(--interspan-ease-follow) both;
+  }
+}
+@keyframes interspan-thumb-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--interspan-thumb-travel));
+  }
+}
+@keyframes interspan-thumb-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--interspan-thumb-travel));
+  }
+}
+/* On a touch screen the system shows its own bar while a finger scrolls; a drawn one would be a second. */
+@media (hover: none) {
+  .interspan-scroll-thumb[data-scrolls] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-scroll-thumb,
+  .interspan-scroll-thumb:is([data-active], [data-dragging], :hover) {
+    transition: none;
+  }
 }
 @supports (animation-timeline: scroll()) {
   .interspan-scroll {
@@ -143,6 +182,12 @@
   initial-value: 0;
 }
 @property --interspan-scroll-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+/* Registered, so the script reads the bar's end inset in pixels, not as the expression that names it. */
+@property --interspan-thumb-end {
   syntax: "<length>";
   inherits: false;
   initial-value: 0;

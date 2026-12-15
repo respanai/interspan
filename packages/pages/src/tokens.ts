@@ -248,8 +248,8 @@ export const size = {
   stroke: { value: 1.5, use: "A chart's data line" },
   dot: { value: 6, use: "A point marked on a line: the latest value, or the one under the pointer" },
   meter: { value: 4, use: "Thickness of a meter's bar" },
-  scrollbar: { value: 3, use: "Thickness of a scrollbar, drawn over the content so it takes no room" },
-  "scrollbar-hover": { value: 6, use: "Thickness of a scrollbar under the pointer, wide enough to drag" },
+  scrollbar: { value: 2, use: "Thickness of a scrollbar, drawn over the content so it takes no room" },
+  "scrollbar-hover": { value: 4, use: "Thickness of a scrollbar under the pointer or being dragged; it changes at once, never grows" },
 } as const;
 
 export const radius = { value: 0, use: "Every corner" } as const;
@@ -265,6 +265,7 @@ export const duration = {
 export const ease = {
   arrive: { value: "cubic-bezier(0.2, 0, 0, 1)", use: "Appearing, and anything already in view that moves" },
   leave: { value: "cubic-bezier(0.4, 0, 1, 1)", use: "Going" },
+  follow: { value: "cubic-bezier(0, 0, 1, 1)", use: "Something tied to a scroll, which moves exactly as far as the content" },
 } as const;
 
 /** How far a thing travels as it arrives. It is zero when the system asks for less motion, so only the fade is left. */

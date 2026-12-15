@@ -1,67 +1,91 @@
 "use client";
-import { useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { measureOverflow } from "./scroll-state";
 
 /** How long the bar stays after the last scroll, so a reader sees where they are once they stop. */
 const LINGER = 800;
+/** The bar is never longer than this share of its track: its job is to say where the reader is, not to fill the box. */
+const MOST = 0.5;
+/** Nor shorter than this, so it can always be caught. */
+const LEAST = 32;
 
 /**
  * The scrollbar of a box that scrolls, drawn by Interspan over the content. The browser's own bar is removed everywhere
  * (scroll.css): where bars always show, it would take room, so a box that scrolls would be taller or narrower than one that
- * does not. This one takes none. It lies inside the box's padding on its end edge, shows while the box scrolls and while
- * the pointer is over it, grows under the pointer and can be dragged. Keys, the wheel, touch and screen readers scroll the
- * box itself, as before. Render it right after the box, in a parent that is positioned: the box is the element before it
- * (past another bar, for a box that scrolls both ways).
+ * does not. This one takes none. It lies inside the box, inset from its end edge and its two ends, and shows only while the
+ * box scrolls and while the pointer is on the bar's own lane, where it can be dragged. Nothing about it animates but its
+ * opacity: it moves with the content, tied to the scroll in CSS where the browser can, so it never trails the text. Keys,
+ * the wheel, touch and screen readers scroll the box itself, as before. Render it right after the box, in a parent that is
+ * positioned: the box is the element before it (past another bar, for a box that scrolls both ways).
  */
 export function ScrollThumb(props: { axis: "x" | "y" }) {
   const thumb = useRef<HTMLSpanElement>(null);
   const isX = props.axis === "x";
+  const timeline = `--interspan-thumb-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   useLayoutEffect(() => {
     const bar = thumb.current;
     const box = bar ? boxOf(bar) : null;
-    if (!bar || !box) return;
+    const parent = bar?.parentElement;
+    if (!bar || !box || !parent) return;
     let linger = 0;
-    const place = () => {
+    let travel = 0;
+    // The bar follows the scroll on the compositor: the box names its scroll as a timeline, the parent lets its sibling see it.
+    const scope = parent.style.getPropertyValue("timeline-scope");
+    parent.style.setProperty("timeline-scope", scope ? `${scope}, ${timeline}` : timeline);
+    const own = box.style.getPropertyValue("scroll-timeline");
+    box.style.setProperty("scroll-timeline", `${own ? `${own}, ` : ""}${timeline} ${isX ? "inline" : "block"}`);
+    bar.style.setProperty("animation-timeline", timeline);
+    const at = () => {
       const client = isX ? box.clientWidth : box.clientHeight;
       const full = isX ? box.scrollWidth : box.scrollHeight;
+      const scrolled = (isX ? box.scrollLeft : box.scrollTop) / Math.max(1, full - client);
+      // Where the browser cannot tie the bar to the scroll, this places it; where it can, the timeline wins.
+      bar.style.setProperty("--interspan-thumb-at", `${scrolled * travel}px`);
+    };
+    const place = () => {
       const scrolls = measureOverflow(box, isX ? "x" : "y") > 1;
       bar.toggleAttribute("data-scrolls", scrolls);
       if (!scrolls) return;
-      const length = Math.max(24, (client / full) * client);
-      const at = ((isX ? box.scrollLeft : box.scrollTop) / (full - client)) * (client - length);
+      const css = getComputedStyle(bar);
+      const end = parseFloat(css.getPropertyValue("--interspan-thumb-end")) || 0;
+      const client = isX ? box.clientWidth : box.clientHeight;
+      const full = isX ? box.scrollWidth : box.scrollHeight;
+      const track = client - end * 2;
+      const length = Math.max(LEAST, Math.min(track * MOST, (client / full) * track));
+      travel = Math.max(0, track - length);
+      // Laid over the box exactly, to the fraction of a pixel, wherever the box sits in its parent.
+      const from = parent.getBoundingClientRect();
+      const rect = box.getBoundingClientRect();
       bar.style.setProperty("--interspan-thumb-length", `${length}px`);
-      bar.style.setProperty("--interspan-thumb-at", `${at}px`);
-      // Laid over the box exactly, wherever the box sits in its parent.
-      bar.style.setProperty("--interspan-thumb-left", `${box.offsetLeft}px`);
-      bar.style.setProperty("--interspan-thumb-top", `${box.offsetTop}px`);
-      bar.style.setProperty("--interspan-thumb-width", `${box.offsetWidth}px`);
-      bar.style.setProperty("--interspan-thumb-height", `${box.offsetHeight}px`);
+      bar.style.setProperty("--interspan-thumb-travel", `${travel}px`);
+      bar.style.setProperty("--interspan-thumb-left", `${rect.left - from.left - parent.clientLeft}px`);
+      bar.style.setProperty("--interspan-thumb-top", `${rect.top - from.top - parent.clientTop}px`);
+      bar.style.setProperty("--interspan-thumb-width", `${rect.width}px`);
+      bar.style.setProperty("--interspan-thumb-height", `${rect.height}px`);
+      at();
     };
     const onScroll = () => {
-      place();
+      at();
       bar.setAttribute("data-active", "");
       window.clearTimeout(linger);
       linger = window.setTimeout(() => bar.removeAttribute("data-active"), LINGER);
     };
-    const onEnter = () => bar.setAttribute("data-over", "");
-    const onLeave = () => bar.removeAttribute("data-over");
     place();
     // Text in a new font is wider or narrower, and an inline run is not something a ResizeObserver sees.
     void document.fonts?.ready.then(place);
     box.addEventListener("scroll", onScroll, { passive: true });
-    box.addEventListener("pointerenter", onEnter);
-    box.addEventListener("pointerleave", onLeave);
     const resize = new ResizeObserver(place);
     resize.observe(box);
     for (const child of Array.from(box.children)) resize.observe(child);
     return () => {
       window.clearTimeout(linger);
       box.removeEventListener("scroll", onScroll);
-      box.removeEventListener("pointerenter", onEnter);
-      box.removeEventListener("pointerleave", onLeave);
       resize.disconnect();
+      const names = (value: string) => value.split(",").map((part) => part.trim()).filter((part) => part && !part.startsWith(timeline));
+      parent.style.setProperty("timeline-scope", names(parent.style.getPropertyValue("timeline-scope")).join(", "));
+      box.style.setProperty("scroll-timeline", names(box.style.getPropertyValue("scroll-timeline")).join(", "));
     };
-  }, [isX]);
+  }, [isX, timeline]);
 
   // Dragging the bar moves the box by as much as the bar travels, scaled to the content.
   const onPointerDown = (e: ReactPointerEvent<HTMLSpanElement>) => {
@@ -75,8 +99,8 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     const from = isX ? box.scrollLeft : box.scrollTop;
     const client = isX ? box.clientWidth : box.clientHeight;
     const full = isX ? box.scrollWidth : box.scrollHeight;
-    const length = Math.max(24, (client / full) * client);
-    const ratio = (full - client) / Math.max(1, client - length);
+    const travel = parseFloat(bar.style.getPropertyValue("--interspan-thumb-travel")) || 1;
+    const ratio = (full - client) / Math.max(1, travel);
     const move = (m: PointerEvent) => {
       const delta = ((isX ? m.clientX : m.clientY) - start) * ratio;
       if (isX) box.scrollLeft = from + delta;
