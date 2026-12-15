@@ -1,0 +1,30 @@
+{
+  "name": "interspan-scroll-area",
+  "type": "registry:component",
+  "title": "Interspan scroll-area",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.64.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/scroll-area.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/scroll-area.tsx",
+      "content": "\"use client\";\nimport { useRef, type ReactNode } from \"react\";\nimport { useFocusStop } from \"./focus-stop\";\nimport { useScrollState } from \"./scroll-state\";\nimport { ScrollThumb } from \"./scroll-thumb\";\n\n/**\n * A region that scrolls on its own, up and down (y), sideways (x), or both ways (both: a canvas, a timeline, a board). Its content fades out at an edge with more past it,\n * the scrollbar shows only under the pointer, and while it has more to scroll, reaching the end never scrolls the page behind.\n * `label` names the region for a screen reader. While it scrolls and holds nothing focusable, Tab reaches it, so arrows\n * and Page Down scroll it.\n */\nexport function ScrollArea(props: { axis: \"x\" | \"y\" | \"both\"; label: string; children: ReactNode }) {\n  const region = useRef<HTMLDivElement>(null);\n  useFocusStop(region, \"scroll\");\n  useScrollState(region);\n  return (\n    <div className=\"interspan-scroll-frame\">\n      <div ref={region} className=\"interspan-scroll\" data-axis={props.axis} role=\"region\" aria-label={props.label}>\n        {props.children}\n      </div>\n      {props.axis === \"both\" ? (\n        <>\n          <ScrollThumb axis=\"y\" />\n          <ScrollThumb axis=\"x\" />\n        </>\n      ) : (\n        <ScrollThumb axis={props.axis} />\n      )}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/focus-stop.ts",
+      "type": "registry:file",
+      "target": "components/interspan/focus-stop.ts",
+      "content": "\"use client\";\nimport { useLayoutEffect, type RefObject } from \"react\";\n\nconst FOCUSABLE = \"a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1']), [contenteditable='true']\";\n\n/**\n * Makes a region a Tab stop only when the keyboard needs it to be one: when nothing inside it can take focus (so its\n * text can still be scrolled or read from the keyboard), and, for a scrolling region, only while it really scrolls.\n * A region holding a field or a button is never a stop of its own; Tab goes straight to what is in it.\n */\nexport function useFocusStop(ref: RefObject<HTMLElement | null>, kind: \"panel\" | \"scroll\") {\n  useLayoutEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const update = () => {\n      const holdsFocusable = Array.from(el.querySelectorAll(FOCUSABLE)).some((c) => c !== el);\n      const scrolls = el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;\n      const isStop = !holdsFocusable && (kind === \"panel\" || scrolls);\n      if (isStop) el.setAttribute(\"tabindex\", \"0\");\n      else el.removeAttribute(\"tabindex\");\n    };\n    update();\n    const resize = new ResizeObserver(update);\n    resize.observe(el);\n    const mutation = new MutationObserver(update);\n    mutation.observe(el, { childList: true, subtree: true });\n    return () => {\n      resize.disconnect();\n      mutation.disconnect();\n    };\n  }, [ref, kind]);\n}\n"
+    },
+    {
+      "path": "packages/pages/src/scroll-state.ts",
+      "type": "registry:file",
+      "target": "components/interspan/scroll-state.ts",
+      "content": "\"use client\";\nimport { useLayoutEffect, type RefObject } from \"react\";\n\n/**\n * How far a box's content runs past it, less the box's own end padding: what is really hidden. Content that is longer only\n * by that padding hides nothing, so the box gets data-fits and does not scroll (scroll.css), and never moves by a hair.\n */\nexport function measureOverflow(box: HTMLElement, axis: \"x\" | \"y\") {\n  // A box that scrolls both ways is a canvas: it never trims a hair, so it is measured and left unmarked.\n  const marks = box.getAttribute(\"data-axis\") !== \"both\";\n  if (marks) box.removeAttribute(\"data-fits\");\n  const style = getComputedStyle(box);\n  const past = axis === \"x\" ? box.scrollWidth - box.clientWidth : box.scrollHeight - box.clientHeight;\n  const pad = parseFloat(axis === \"x\" ? style.paddingInlineEnd : style.paddingBlockEnd) || 0;\n  // Two pixels of slack: a glyph's advance past the padding is side bearing, not ink.\n  const hidden = past > 1 && past - pad <= 2 ? 0 : past;\n  if (marks && past > 1 && hidden === 0) box.setAttribute(\"data-fits\", \"\");\n  return hidden;\n}\n\n/**\n * Marks a scrolling region with data-scrolls while its content is longer than it, so it holds the wheel only then. A\n * region with nothing to scroll hands every wheel to the page.\n */\nexport function useScrollState(ref: RefObject<HTMLElement | null>) {\n  useLayoutEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const update = () => {\n      const axis = el.getAttribute(\"data-axis\");\n      const scrolls = axis === \"both\" ? measureOverflow(el, \"x\") > 1 || measureOverflow(el, \"y\") > 1 : measureOverflow(el, axis === \"x\" ? \"x\" : \"y\") > 1;\n      if (scrolls) el.setAttribute(\"data-scrolls\", \"\");\n      else el.removeAttribute(\"data-scrolls\");\n    };\n    update();\n    // Text in a new font is wider or narrower, and an inline run is not something a ResizeObserver sees.\n    void document.fonts?.ready.then(update);\n    const resize = new ResizeObserver(update);\n    resize.observe(el);\n    for (const child of Array.from(el.children)) resize.observe(child);\n    const mutation = new MutationObserver(update);\n    mutation.observe(el, { childList: true, subtree: true });\n    return () => {\n      resize.disconnect();\n      mutation.disconnect();\n    };\n  }, [ref]);\n}\n"
+    }
+  ]
+}
