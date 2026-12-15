@@ -23,6 +23,8 @@ export function Stepper(props: {
   // A text box matches :focus-visible on a click too, so the stepper tells keyboard focus apart itself, as a Field does:
   // the track takes the one ring only when the number was reached from the keyboard.
   const isPressing = useRef(false);
+  // Reaching the number selects all of it, so typing replaces it. The press that focused it must not then drop a caret.
+  const isFreshFocus = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const step = props.step ?? 1;
   const min = props.min ?? -Infinity;
@@ -63,9 +65,15 @@ export function Stepper(props: {
           aria-valuetext={props.unit ? `${props.value} ${props.unit}` : undefined}
           onChange={(e) => setDraft(e.target.value)}
           onPointerDown={() => (isPressing.current = true)}
-          onFocus={() => {
+          onFocus={(e) => {
             setIsKeyboardFocus(!isPressing.current);
+            isFreshFocus.current = isPressing.current;
             isPressing.current = false;
+            e.currentTarget.select();
+          }}
+          onMouseUp={(e) => {
+            if (isFreshFocus.current) e.preventDefault();
+            isFreshFocus.current = false;
           }}
           onBlur={(e) => {
             setIsKeyboardFocus(false);
