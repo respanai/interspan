@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.63.0 (2026-12-15)
+
+The app page's title block, one focus ring
+
+- App and screen pages: the title's line is set at label size, the size of the data under it, 12 under the title. The part after the title stands 24 off (parts stay 40 apart, sections 64), in Narrow too. A section's name is body size in strong weight, so it never competes with the page title.
+- Stepper: one focus ring, around the whole track, and only from the keyboard. A click into the number shows the caret, no ring.
+- Beside with `ratio`: once the panel drops under the figure it takes the line.
+
 ## 0.62.0 (2026-12-15)
 
 What the developer app found, second round

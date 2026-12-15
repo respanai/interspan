@@ -1052,6 +1052,24 @@
   }
 }
 }
+/* In an app the page title's line is set at label size, the size of the data under it, 12 under the title so the two read as one unit; the part after them stands 24 off, closer than parts
+   stand to each other, as it belongs to the title. A section's name is the data's size in strong weight, so it never
+   competes with the page title. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] {
-  row-gap: var(--interspan-space-16);
+  row-gap: var(--interspan-space-12);
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] .interspan-heading-description {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"])
+  :is(.interspan-page-main, .interspan-narrow)
+  > .interspan-heading[data-size="display"]
+  + * {
+  margin-top: calc(var(--interspan-space-24) - var(--interspan-space-40));
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-name {
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
 }
