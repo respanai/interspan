@@ -843,6 +843,28 @@
       ]
     },
     {
+      "name": "interspan-stepper",
+      "type": "registry:component",
+      "title": "Interspan stepper",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/stepper.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/stepper.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/stepper.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/stepper.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/stepper.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-mode",
       "type": "registry:component",
       "title": "Interspan mode",

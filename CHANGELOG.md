@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.58.0 (2026-12-15)
+
+Controls that read as controls
+
+- Segmented: one grouped control. A quiet track holds every option and the chosen one is a deeper fill on it, so a row of options no longer reads as loose words with one highlighted. Same small height; options hover on the track.
+- Stepper: a whole number set by − and +, or typed, on the same track at a small control's height. min, max, step, unit; arrow keys step.
+- Blocks: Review and Dashboard use the app layout.
+
 ## 0.57.0 (2026-12-15)
 
 Screens that compose
