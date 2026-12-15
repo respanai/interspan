@@ -220,6 +220,31 @@ export function useActive(count: number, onPick: (index: number) => void) {
 
 export type Tick = { at: number; label: string };
 
+/** Where an x label hangs: the first, near the plot's start, starts on its point; the last, near its end, ends on it. */
+export const edgeOf = (at: number, i: number, count: number): "start" | "end" | undefined =>
+  at < 0.04 && i === 0 ? "start" : at > 0.96 && i === count - 1 ? "end" : undefined;
+
+/** An edge label hangs inward, toward its neighbour: when they would come within 12 of each other the neighbour gives way,
+ * so the last date always shows and nothing runs together. Widths are counted at 8 a character (mono at the axis size). */
+export function clearEdges(ticks: Tick[], width: number): Tick[] {
+  if (ticks.length < 2 || !width) return ticks;
+  const out = [...ticks];
+  const from = (t: Tick, edge: "start" | "end" | undefined) => {
+    const c = t.at * width;
+    const w = t.label.length * 8;
+    return edge === "start" ? [c, c + w] : edge === "end" ? [c - w, c] : [c - w / 2, c + w / 2];
+  };
+  const last = out[out.length - 1]!;
+  if (edgeOf(last.at, out.length - 1, out.length) === "end") {
+    while (out.length > 1 && from(out[out.length - 2]!, out.length === 2 ? edgeOf(out[0]!.at, 0, 2) : undefined)[1]! + 12 > from(last, "end")[0]!) out.splice(out.length - 2, 1);
+  }
+  const first = out[0]!;
+  if (out.length > 1 && edgeOf(first.at, 0, out.length) === "start") {
+    while (out.length > 2 && from(out[1]!, undefined)[0]! - 12 < from(first, "start")[1]!) out.splice(1, 1);
+  }
+  return out;
+}
+
 /**
  * The frame every chart draws in: value labels beside the plot, x labels under it, names and marks at the end of their lines.
  * The plot is measured; labels are placed in percent of it, so they sit on their lines at any size.
@@ -306,7 +331,7 @@ export function ChartFrame({ plotRef, ...props }: {
         {props.loading
           ? null
           : props.xLabels.map((t, i, all) => (
-              <span key={`${t.at}-${i}`} className="interspan-chart-tick" data-edge={t.at < 0.04 && i === 0 ? "start" : t.at > 0.96 && i === all.length - 1 ? "end" : undefined} style={{ left: `${t.at * 100}%` }}>
+              <span key={`${t.at}-${i}`} className="interspan-chart-tick" data-edge={edgeOf(t.at, i, all.length)} style={{ left: `${t.at * 100}%` }}>
                 {t.label}
               </span>
             ))}

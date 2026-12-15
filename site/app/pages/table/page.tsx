@@ -19,6 +19,9 @@ export default function Page() {
       <Section name="A page at a time">
         <Example name="table/paged" />
       </Section>
+      <Section name="A column that stays">
+        <Example name="table/pinned" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -49,6 +52,13 @@ export default function Page() {
                 paging
               </Code>,
               "A long table a page at a time: range (\"1–50 of 1,204\"), onNewer, onOlder. Leave a step out where it can't apply; it keeps its room.",
+              "None",
+            ],
+            [
+              <Code key="5" copy>
+                pin
+              </Code>,
+              "first or last: the column that stays in view while a table too wide for the window swipes sideways.",
               "None",
             ],
           ]}

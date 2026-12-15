@@ -10,6 +10,7 @@ export default function PickerRangeExample() {
       label="Range"
       value={range}
       onChange={setRange}
+      latest="2026-12-15"
       presets={[
         { value: "24h", label: "Last 24 hours" },
         { value: "7d", label: "Last 7 days" },
