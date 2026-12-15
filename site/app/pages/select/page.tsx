@@ -31,6 +31,7 @@ export default function Page() {
             [<Code key="7" copy>error</Code>, "What is wrong.", "None"],
             [<Code key="8" copy>disabled</Code>, "A choice this person may not change", "false"],
             [<Code key="9" copy>hideLabel</Code>, "Read out but not shown, where a heading or column already names it", "false"],
+            [<Code key="10" copy>fill</Code>, "Fills what holds it, past four columns, beside Fields with fill", "false"],
           ]}
         />
       </Section>
