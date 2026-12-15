@@ -7,6 +7,7 @@
 .interspan-field {
   display: flex;
   flex-direction: column;
+  max-inline-size: var(--interspan-size-measure-reading);
 }
 .interspan-field > label {
   font: var(--interspan-font-label);

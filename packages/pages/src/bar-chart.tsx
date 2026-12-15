@@ -2,6 +2,7 @@
 import type { PointerEvent } from "react";
 import {
   ChartFrame,
+  clearEdges,
   ChartTable,
   ChartTip,
   exact,
@@ -89,9 +90,11 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
       // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
       const spansYears = new Date(xs[0] ?? 0).getFullYear() !== new Date(xs.at(-1) ?? 0).getFullYear();
       const labelOf = (i: number, every: number) => shortTime(xs[i] ?? 0, step * every, spansYears);
-      // A label needs its characters (mono, 8 each at the axis size) and 12 of air before the next.
-      const longest = Math.max(...rows.map((_, i) => labelOf(i, 1).length));
-      const every = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(W / (longest * 8 + 12)))));
+      // A label needs its characters (mono, 8 each at the axis size) and 12 of air before the next. A sparser rhythm can
+      // name the month too ("Dec 13" for "13"), so each rhythm is measured with its own labels.
+      const shown = (every: number) => rows.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [i] : []));
+      let every = 1;
+      while (every < n && (W / n) * every < Math.max(...shown(every).map((i) => labelOf(i, every).length)) * 8 + 12) every++;
       return rows.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [{ at: (i + 0.5) / n, label: labelOf(i, every) }] : []));
     }
     const longest = Math.max(...rows.map((r, i) => xLabelOf(r, i).length));
@@ -151,7 +154,7 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
       size={size}
       horizontal={horizontal ? { rows: Math.max(1, n) } : undefined}
       values={horizontal ? rowTicks : valueTicks}
-      xLabels={horizontal ? valueTicks : rowTicks}
+      xLabels={horizontal ? valueTicks : clearEdges(rowTicks, W)}
       names={names}
       plotRef={plotRef}
       selectable={Boolean(props.onSelect)}

@@ -29,7 +29,14 @@ type Many = {
   noun: string;
   hideLabel?: never;
 };
-type Range = HideLabel & { kind: "range"; presets: PickerOption[]; value: PickerRange; onChange: (value: PickerRange) => void };
+type Range = HideLabel & {
+  kind: "range";
+  presets: PickerOption[];
+  value: PickerRange;
+  onChange: (value: PickerRange) => void;
+  /** The last day that can be picked (YYYY-MM-DD), such as today: days after it are shown and can't be picked. */
+  latest?: string;
+};
 
 type Row = { key: string; label: string; isSelected: boolean };
 
@@ -186,6 +193,7 @@ export function Picker(props: Common & (One | Many | Range)) {
         <Calendar
           from={from}
           to={to}
+          max={props.latest}
           onPick={(day) => {
             if (from === "" || to !== "") {
               setFrom(day);

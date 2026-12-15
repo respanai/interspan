@@ -22,6 +22,8 @@ export type TableColumn = {
  * header: false hides the row of column names, for a list of names and scores. A screen reader still reads them.
  * paging: a long table shown a page at a time. Under it, on its own line, which rows these are and Newer and Older.
  * Leave out onNewer on the first page and onOlder on the last: that button is hidden and keeps its room.
+ * pin: the column that stays in view while a table too wide for the window swipes sideways: first for the names, last for
+ * the figure the rows add up to (Amount).
  */
 export function Table(props: {
   columns: TableColumn[];
@@ -30,9 +32,10 @@ export function Table(props: {
   label?: string;
   header?: boolean;
   paging?: TablePaging;
+  pin?: "first" | "last";
 }) {
   return (
-    <div className="interspan-table-frame">
+    <div className="interspan-table-frame" data-pin={props.pin}>
       <div className="interspan-table-wrap interspan-scroll" data-axis="x">
         <table className="interspan-table" aria-label={props.caption ? undefined : props.label}>
           {props.caption ? <caption>{props.caption}</caption> : null}

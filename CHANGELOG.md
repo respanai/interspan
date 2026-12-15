@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.62.0 (2026-12-15)
+
+What the developer app found, second round
+
+- Table: a plain button hanging off the last column no longer makes the table scroll by its padding. Plain buttons line up with the words around them in any column: at the end of an end column, else at the start.
+- Table `pin`: first or last, the column that stays in view while a wide table swipes on a phone.
+- A headerless Table opening a named Section rises so its first row shares the name's cap line.
+- Callout `kind`: its own word ("Out of credits"), or false for none.
+- Charts: an x label hanging at the plot's edge never runs into its neighbour; the neighbour gives way. Each date rhythm is measured with its own labels.
+- Text tones error, warning and success.
+- Picker range `latest`: the last day that can be picked.
+- Field stops at a reading line's width.
+
 ## 0.61.0 (2026-12-15)
 
 What the pricing page found on Beside
