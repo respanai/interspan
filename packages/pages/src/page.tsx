@@ -8,6 +8,7 @@ import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
 import { Method, type HttpMethod } from "./badge";
+import { zoomAt } from "./zoom";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name. */
 export type NavItem =
@@ -175,10 +176,11 @@ export function Header(props: {
     let needs = 0;
     // The row's own parts only: a hit area drawn past an icon is not room the row needs.
     const width = () => {
-      const left = el.getBoundingClientRect().left + (parseFloat(getComputedStyle(el).paddingLeft) || 0);
+      const left = el.getBoundingClientRect().left / zoomAt(el) + (parseFloat(getComputedStyle(el).paddingLeft) || 0);
       const parts = Array.from(el.querySelectorAll(":scope > *, .interspan-header-end > *")).filter((part) => part.getClientRects().length);
       // A part set past the edge on purpose (the menu button's glyph on the margin) ends where its margin says.
-      return Math.max(0, ...parts.map((part) => part.getBoundingClientRect().right + (parseFloat(getComputedStyle(part).marginRight) || 0))) - left;
+      const zoom = zoomAt(el);
+      return Math.max(0, ...parts.map((part) => part.getBoundingClientRect().right / zoom + (parseFloat(getComputedStyle(part).marginRight) || 0))) - left;
     };
     const room = () => {
       const style = getComputedStyle(el);
@@ -502,7 +504,7 @@ export function Page(props: {
     const root = page.current;
     const foot = root?.querySelector<HTMLElement>(":scope > .interspan-page-foot");
     if (!root || !foot || !isFootFixed) return;
-    const keep = () => root.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height}px`);
+    const keep = () => root.style.setProperty("--interspan-page-foot-height", `${foot.getBoundingClientRect().height / zoomAt(foot)}px`);
     keep();
     const observer = new ResizeObserver(keep);
     observer.observe(foot);
@@ -569,7 +571,7 @@ function PageSide(props: { groups: NavGroup[]; current: string }) {
     el.scrollTop = Number(readSaved()) || 0;
     const here = el.querySelector<HTMLElement>('[aria-current="page"]')?.getBoundingClientRect();
     const box = el.getBoundingClientRect();
-    if (here && (here.top < box.top || here.bottom > box.bottom)) el.scrollTop += here.top - box.top - (box.height - here.height) / 2;
+    if (here && (here.top < box.top || here.bottom > box.bottom)) el.scrollTop += (here.top - box.top - (box.height - here.height) / 2) / zoomAt(el);
     const keep = () => save(String(el.scrollTop));
     el.addEventListener("scroll", keep, { passive: true });
     return () => el.removeEventListener("scroll", keep);

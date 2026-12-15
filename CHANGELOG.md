@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.56.2 (2026-12-15)
+
+Right where it belongs on a zoomed page
+
+- Tooltip, HoverCard, Menu, Picker and DateInput sit beside their anchor on a page in CSS `zoom`; they landed off by the zoom.
+- Pinched in, they stay inside the part of the window that shows.
+- The Tabs underline, the drawn scrollbar, the chart tip and the side nav measure the same way, so zoom no longer moves them.
+
 ## 0.56.1 (2026-12-14)
 
 A quieter scrollbar

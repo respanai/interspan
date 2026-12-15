@@ -1,6 +1,7 @@
 "use client";
 import { useFocusStop } from "./focus-stop";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { zoomAt } from "./zoom";
 
 /** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
 export type TabItem = { name: string; count?: number; content: ReactNode };
@@ -45,7 +46,8 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
       if (!tab) return;
       const from = list.getBoundingClientRect();
       const box = tab.getBoundingClientRect();
-      setMark({ x: box.left - from.left + list.scrollLeft, width: box.width });
+      const zoom = zoomAt(list);
+      setMark({ x: (box.left - from.left) / zoom + list.scrollLeft, width: box.width / zoom });
     };
     measure();
     const observer = new ResizeObserver(measure);
