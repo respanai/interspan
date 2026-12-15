@@ -265,7 +265,11 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       },
       {
         rule: "An app screen is one screen: the window never scrolls, its regions do.",
-        kept: ["Dock", "ScrollArea"],
+        kept: ['Page layout="screen"', "AppFrame", "Dock", "ScrollArea"],
+      },
+      {
+        rule: "A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is.",
+        kept: ["Link", "Properties"],
       },
     ],
   },
@@ -296,6 +300,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own.",
         kept: ["Heading", "Section", "Inspector"],
+      },
+      {
+        rule: "A screen you work in has a toolbar on one baseline, the work under it, and a status line at its foot. What holds still (a scale, a name column) stays put while the work scrolls under it.",
+        kept: ["AppFrame"],
+      },
+      {
+        rule: "Opening a panel over the work never narrows the work, so nothing under it moves or redraws.",
+        kept: ["AppFrame inspector"],
       },
     ],
   },

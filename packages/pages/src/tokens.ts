@@ -221,11 +221,12 @@ export const fontFamily = {
 export const mark = { open: '"["', close: '"]"' } as const;
 
 // Everything pressed or typed into shares these two heights, at 1440. Large is never under a finger's height; small
-// draws 32 and takes a finger's height for its tap. Both grow with the unit, and with their label.
+// draws 32 and takes a finger's height for its tap. Both grow with the unit, never with the text around them, so a
+// control set in a heading is the same height as one in a table.
 export const control = {
-  small: { height: 32, padding: 12, font: "label", em: { height: 2.286, padding: 0.857 } },
-  large: { height: 44, padding: 24, font: "body", em: null },
-} as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string; em: { height: number; padding: number } | null }>;
+  small: { height: 32, padding: 12, font: "label", tap: true },
+  large: { height: 44, padding: 24, font: "body", tap: false },
+} as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string; tap: boolean }>;
 
 export const size = {
   target: { value: 44, use: "Least height a finger presses" },

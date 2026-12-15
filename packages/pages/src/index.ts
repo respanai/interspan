@@ -17,6 +17,7 @@ export { ImageProvider, type ImageProps } from "./image";
 export { Field } from "./field";
 export { Select, type SelectOption } from "./select";
 export { ScrollArea } from "./scroll-area";
+export { AppFrame } from "./app-frame";
 export { Picker, type PickerOption, type PickerRange } from "./picker";
 export { Menu, SplitButton, type MenuItem } from "./menu";
 export { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";

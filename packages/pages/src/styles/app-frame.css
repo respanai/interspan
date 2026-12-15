@@ -1,0 +1,144 @@
+/* AppFrame: one screen to work in. A toolbar on one baseline over a hairline, a canvas that scrolls both ways on its
+   own, a status bar over a hairline at its foot, and an inspector lying over the canvas's right while something is
+   chosen. The canvas never narrows for the inspector, so the work under it never redraws. */
+@layer interspan.components {
+.interspan-app-frame {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+/* Text of different sizes in the bar shares its last baseline: a title, a line under it, figures, a switch. */
+.interspan-app-frame-bar {
+  flex: none;
+  display: flex;
+  align-items: last baseline;
+  gap: var(--interspan-space-24);
+  padding-block-end: var(--interspan-space-16);
+  border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-app-frame-bar > :first-child {
+  flex: 1;
+  min-inline-size: 0;
+}
+.interspan-app-frame-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+}
+.interspan-app-frame-canvas {
+  grid-row: 1;
+  grid-column: 1;
+  container-type: inline-size;
+}
+/* The work is as wide as the window, or as its own least width when that is wider: a timeline keeps a working width and
+   the canvas scrolls sideways to it, and the axis spans all of it. */
+.interspan-app-frame-work {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr);
+  align-content: start;
+  box-sizing: content-box;
+  min-inline-size: 100cqi;
+  padding-block-end: var(--interspan-space-24);
+}
+/* The axis holds still at the canvas's top. Its hairline shows only once the work has scrolled under it. */
+.interspan-app-frame-axis {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  padding-block: var(--interspan-space-16) var(--interspan-space-8);
+  border-block-end: var(--interspan-size-line) solid transparent;
+  background: var(--interspan-color-bg);
+}
+.interspan-scroll[data-scrolled-y] .interspan-app-frame-axis {
+  border-block-end-color: var(--interspan-color-border);
+}
+.interspan-app-frame-status {
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8) var(--interspan-space-24);
+  padding-block-start: var(--interspan-space-8);
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-app-frame-side {
+  display: grid;
+  min-block-size: 0;
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg);
+}
+/* With the inspector open the work keeps its closed width and gains room past its end as wide as the inspector, so what
+   lies under the inspector is a sideways scroll away and nothing redraws. */
+@media (min-width: 1100px) {
+  .interspan-app-frame[data-inspector] .interspan-app-frame-work {
+    padding-inline-end: var(--interspan-size-inspector);
+  }
+}
+/* A desktop: the frame fills the room the screen gives it, the canvas takes what the bars leave, and the inspector lies
+   over the canvas's right from the toolbar's line down to the status bar's. */
+@media (min-width: 1100px) {
+  .interspan-app-frame {
+    flex: 1;
+    min-block-size: 0;
+  }
+  .interspan-app-frame-body {
+    flex: 1;
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .interspan-app-frame-side {
+    position: relative;
+    z-index: 3;
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: end;
+    inline-size: var(--interspan-size-inspector);
+  }
+}
+/* Under the desktop width the bar stacks, what it is first, and the screen scrolls as a page: the canvas scrolls only
+   sideways, and the inspector lies over the screen's right under the header. */
+@media (max-width: 1099px) {
+  /* The work is a canvas, not a page: it keeps a working width and its desktop columns, and scrolls sideways to them, as a
+     timeline squeezed to a phone would show nothing. */
+  .interspan-app-frame-work {
+    min-inline-size: max(100cqi, calc(var(--interspan-space-168) * 6));
+  }
+  .interspan-app-frame-work .interspan-cell[data-span] {
+    grid-column: auto;
+  }
+  .interspan-app-frame-work .interspan-cell[data-span="2"] {
+    grid-column-end: span 2;
+  }
+  .interspan-app-frame-work .interspan-cell[data-span="3"] {
+    grid-column-end: span 3;
+  }
+  .interspan-app-frame-work .interspan-cell[data-span="4"] {
+    grid-column-end: span 4;
+  }
+  .interspan-app-frame-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--interspan-space-16);
+  }
+  .interspan-app-frame-bar > :first-child {
+    align-self: stretch;
+  }
+  .interspan-app-frame-side {
+    position: fixed;
+    z-index: 10;
+    inset-block: var(--interspan-size-header) 0;
+    inset-inline-end: 0;
+    inline-size: min(var(--interspan-size-inspector), 100%);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-app-frame-side {
+    inset: 0;
+    inline-size: auto;
+    border: 0;
+  }
+}
+}

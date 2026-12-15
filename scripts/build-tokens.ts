@@ -22,11 +22,12 @@ const layout = (l: { margin: number; gutter: number; section: number }, length: 
   `--interspan-layout-gutter: ${length(l.gutter)};`,
   `--interspan-layout-section: ${length(l.section)};`,
 ];
-// Small follows the unit and its label; large is a finger's height until five units are more.
+// Small follows the unit; large is a finger's height until five units are more. Neither is in em: a calc that uses one
+// under a larger font would get another height.
 const control = ([k, c]: [string, (typeof t.control)[keyof typeof t.control]]) => [
   // Small is drawn as the landing draws it: a finger-high box less a transparent band above and below, each band a whole pixel.
-  `--interspan-control-${k}-height: ${c.em ? `max(calc(var(--interspan-size-target) - 2 * round(down, (var(--interspan-size-target) - ${u(c.height)}) / 2, 1px)), ${c.em.height}em)` : `max(${px(c.height)}, ${u(40)})`};`,
-  `--interspan-control-${k}-padding: ${c.em ? `max(${u(c.padding)}, ${c.em.padding}em)` : u(c.padding)};`,
+  `--interspan-control-${k}-height: ${c.tap ? `calc(var(--interspan-size-target) - 2 * round(down, (var(--interspan-size-target) - ${u(c.height)}) / 2, 1px))` : `max(${px(c.height)}, ${u(40)})`};`,
+  `--interspan-control-${k}-padding: ${u(c.padding)};`,
 ];
 const size = ([k, v]: [string, { value: number; fluid?: boolean; css?: string }]) => `--interspan-size-${k}: ${v.css ?? (v.fluid ? u(v.value) : px(v.value))};`;
 

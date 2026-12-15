@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.59.0 (2026-12-15)
+
+Screens you work in
+
+- AppFrame: one screen to work in. A toolbar on one baseline over a hairline, a canvas that scrolls both ways on its own, a status line at its foot, and the chosen thing's Inspector over the canvas's right. The canvas never narrows for the inspector, so the work under it never moves. `axis` holds still at the canvas's top and shows its hairline once the work scrolls under it; the canvas marks data-scrolled-x and data-scrolled-y for anything else pinned. `canvasRef` to scroll it from code.
+- Page `layout="screen"`: an app that is one screen on a desktop. The window never scrolls; the frame takes what the header leaves. Under 1100 it scrolls as a page.
+- Small controls are no longer sized in em: one set under a larger font (a heading) was taller than one in a table.
+- Heading actions center on the title's first line of capitals, however many lines the title takes.
+- Links in an Inspector or Properties show their underline under the pointer only (touch screens keep it).
+- Blocks: Runs board. Skill: Panels and Screens rules for the frame.
+
 ## 0.58.0 (2026-12-15)
 
 Controls that read as controls
