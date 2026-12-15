@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.63.1 (2026-12-15)
+
+- Stepper: clicking or tabbing into the number selects all of it, so typing replaces it.
+
 ## 0.63.0 (2026-12-15)
 
 The app page's title block, one focus ring
