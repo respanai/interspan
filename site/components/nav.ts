@@ -16,6 +16,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
   {
     name: "Forms",
     items: [
+      { name: "Form", also: "form fields submit actions sign in sign up narrow" },
       { name: "Field", also: "input text form textarea" },
       { name: "Select", also: "dropdown form choice" },
       { name: "Picker", also: "dropdown filter multiselect date range combobox toolbar" },
@@ -110,7 +111,7 @@ export const FOUNDATIONS = ["Color", "Type", "Space", "Layout", "Motion", "Mode"
 const page = (name: string) => ({ name, href: hrefOf(name) });
 
 /** The skill's rule sets, each a page. */
-export const SKILL_PARTS = ["Typography", "Emphasis", "Motion", "Interaction", "Stability", "Panels"];
+export const SKILL_PARTS = ["Typography", "Emphasis", "Motion", "Interaction", "Stability", "Panels", "Screens"];
 /** A rule set's name: the foundations have a Motion too. */
 export const ruleSetName = (part: string) => `${part} rules`;
 

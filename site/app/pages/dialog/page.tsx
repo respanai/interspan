@@ -38,6 +38,13 @@ export default function Page() {
               "What the task is.",
               "Required",
             ],
+            [
+              <Code key="actions" copy>
+                actions
+              </Code>,
+              "Its buttons, the main one first, in a row 40 under the body. For a form, put a Form in the body instead.",
+              "None",
+            ],
           ]}
         />
       </Section>

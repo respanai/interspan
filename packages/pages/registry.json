@@ -1,5 +1,5 @@
 {
-  "version": "0.56.3",
+  "version": "0.57.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -267,6 +267,12 @@
         "text"
       ]
     },
+    "form": {
+      "files": [
+        "form.tsx",
+        "styles/form.css"
+      ]
+    },
     "mode": {
       "files": [
         "mode.tsx",
@@ -495,6 +501,7 @@
     }
   },
   "blocks": [
+    "api-keys",
     "article",
     "changelog",
     "dashboard",

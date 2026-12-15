@@ -65,6 +65,8 @@ export type Property = {
   value: ReactNode;
   /** What the value means, in color: warning (late, at risk), success, error. secondary for a value that matters less. */
   tone?: "secondary" | "success" | "warning" | "error";
+  /** The row that the others add up to or lead to: a total, or the one chosen. Its name and value are set strong. At most one. */
+  strong?: boolean;
 };
 
 /** Named facts, one per row: names in one column, values in the next, so every value starts at one edge. */
@@ -72,7 +74,7 @@ export function Properties(props: { items: Property[] }) {
   return (
     <dl className="interspan-properties">
       {props.items.map((item) => (
-        <div key={item.name}>
+        <div key={item.name} data-strong={item.strong ? "" : undefined}>
           <dt>{item.name}</dt>
           <dd data-tone={item.tone}>{item.value}</dd>
         </div>

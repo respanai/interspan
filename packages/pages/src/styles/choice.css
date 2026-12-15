@@ -26,6 +26,13 @@
   width: fit-content;
   cursor: pointer;
 }
+/* With a mouse a line needs no finger's height: options stand 32 apart, so a group reads as one list under its label
+   and not as loose lines. A touch screen keeps the full target. */
+@media (pointer: fine) {
+  .interspan-choice-option {
+    --interspan-choice-height: calc(var(--interspan-space-16) * 2);
+  }
+}
 /* Small sits in a row of small controls: a small button's height and words. A finger still gets the full target. */
 .interspan-choice[data-size="small"] .interspan-choice-option {
   --interspan-choice-height: var(--interspan-control-small-height);
