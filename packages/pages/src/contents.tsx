@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { zoomAt } from "./zoom";
 
 export type ContentsItem = { name: string; href: string };
 
@@ -34,7 +35,7 @@ export function Contents(props: { items: ContentsItem[] } & ({ columns?: 1 | 2; 
         : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
       // At the end the last part is current, even when it is too short to reach the reading line.
       if (atEnd) return setCurrent(last.href);
-      const passed = targets.filter((t) => t.element.getBoundingClientRect().top - top <= READING_LINE);
+      const passed = targets.filter((t) => (t.element.getBoundingClientRect().top - top) / zoomAt(t.element) <= READING_LINE);
       setCurrent((passed.at(-1) ?? first).href);
     };
     const release = () => {
@@ -60,7 +61,7 @@ export function Contents(props: { items: ContentsItem[] } & ({ columns?: 1 | 2; 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (scroller) {
       // Only the box moves: the window stays where the reader left it.
-      const offset = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      const offset = (target.getBoundingClientRect().top - scroller.getBoundingClientRect().top) / zoomAt(scroller);
       scroller.scrollBy({ top: offset, behavior: still ? "auto" : "smooth" });
     } else {
       target.scrollIntoView({ behavior: still ? "auto" : "smooth" });

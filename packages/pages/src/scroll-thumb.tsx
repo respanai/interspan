@@ -1,6 +1,7 @@
 "use client";
 import { useId, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { measureOverflow } from "./scroll-state";
+import { zoomAt } from "./zoom";
 
 /** How long the bar stays after the last scroll, so a reader sees where they are once they stop. */
 const LINGER = 800;
@@ -54,14 +55,15 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
       const length = Math.max(LEAST, Math.min(track * MOST, (client / full) * track));
       travel = Math.max(0, track - length);
       // Laid over the box exactly, to the fraction of a pixel, wherever the box sits in its parent.
+      const zoom = zoomAt(bar);
       const from = parent.getBoundingClientRect();
       const rect = box.getBoundingClientRect();
       bar.style.setProperty("--interspan-thumb-length", `${length}px`);
       bar.style.setProperty("--interspan-thumb-travel", `${travel}px`);
-      bar.style.setProperty("--interspan-thumb-left", `${rect.left - from.left - parent.clientLeft}px`);
-      bar.style.setProperty("--interspan-thumb-top", `${rect.top - from.top - parent.clientTop}px`);
-      bar.style.setProperty("--interspan-thumb-width", `${rect.width}px`);
-      bar.style.setProperty("--interspan-thumb-height", `${rect.height}px`);
+      bar.style.setProperty("--interspan-thumb-left", `${(rect.left - from.left) / zoom - parent.clientLeft}px`);
+      bar.style.setProperty("--interspan-thumb-top", `${(rect.top - from.top) / zoom - parent.clientTop}px`);
+      bar.style.setProperty("--interspan-thumb-width", `${rect.width / zoom}px`);
+      bar.style.setProperty("--interspan-thumb-height", `${rect.height / zoom}px`);
       at();
     };
     const onScroll = () => {
