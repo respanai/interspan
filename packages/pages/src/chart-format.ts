@@ -1,7 +1,7 @@
 // The numbers of a chart: round steps, one unit and precision for an axis, exact values for a tooltip, short ones for a headline.
 // Plain functions, no React, so a server component can use them too.
 
-/** What the numbers are. count: 48.2K. money: $4.2K. percent: a fraction, 0.12 is 12%. duration: milliseconds, 640ms, 4.6s, 1m 4s. */
+/** What the numbers are. count: 48.2K. money: $4.2K. percent: a fraction, 0.12 is 12%. duration: milliseconds, 640ms, 4.6s, 1m 4s, 2h 5m. Money under 1K keeps its cents: $182.40. */
 export type ChartFormat = "count" | "money" | "percent" | "duration";
 /** Color carries meaning only. neutral is the default; success, warning and error say good, at risk and failed. */
 export type ChartTone = "neutral" | "success" | "warning" | "error";
@@ -87,6 +87,12 @@ export function exact(v: number | null, format: ChartFormat): string {
 function duration(ms: number) {
   if (ms < 1000) return `${Math.round(ms)}ms`;
   if (ms < MINUTE) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)}s`;
+  // From an hour, hours and minutes: 312h, 2h 5m. Seconds stop mattering.
+  if (ms >= HOUR) {
+    const h = Math.floor(ms / HOUR);
+    const rest = Math.floor((ms % HOUR) / MINUTE);
+    return rest ? `${GROUPED.format(h)}h ${rest}m` : `${GROUPED.format(h)}h`;
+  }
   const m = Math.floor(ms / MINUTE);
   const s = Math.round((ms % MINUTE) / 1000);
   return s ? `${m}m ${s}s` : `${m}m`;
@@ -99,7 +105,9 @@ export function compact(v: number, format: ChartFormat): string {
   const a = Math.abs(v);
   const unit = UNITS.find((u) => a >= u.at);
   const sign = (v < 0 ? "−" : "") + (format === "money" ? "$" : "");
-  if (!unit) return `${sign}${a >= 100 || Number.isInteger(a) ? GROUPED.format(Math.round(a)) : a.toFixed(format === "money" ? 2 : 1)}`;
+  // Money under a thousand keeps its cents, so a balance reads to the cent: $182.40.
+  if (!unit && format === "money") return `${sign}${Number.isInteger(a) ? GROUPED.format(a) : a.toFixed(2)}`;
+  if (!unit) return `${sign}${a >= 100 || Number.isInteger(a) ? GROUPED.format(Math.round(a)) : a.toFixed(1)}`;
   const n = a / unit.at;
   return `${sign}${n >= 100 ? Math.round(n) : n.toFixed(1).replace(/\.0$/, "")}${unit.suffix}`;
 }

@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="No header">
         <Example name="table/no-header" />
       </Section>
+      <Section name="A page at a time">
+        <Example name="table/paged" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -40,6 +43,13 @@ export default function Page() {
               </Code>,
               "false hides the column names. A screen reader still reads them.",
               "true",
+            ],
+            [
+              <Code key="4" copy>
+                paging
+              </Code>,
+              "A long table a page at a time: range (\"1–50 of 1,204\"), onNewer, onOlder. Leave a step out where it can't apply; it keeps its room.",
+              "None",
             ],
           ]}
         />

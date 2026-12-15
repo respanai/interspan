@@ -141,6 +141,25 @@
   }
 }
 
+/* Beside: the figure takes what the panel leaves. Wrapping, not a breakpoint, decides when the panel goes under: once the
+   figure would be narrower than four steps of 104, so a laptop keeps the two side by side. */
+.interspan-beside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--interspan-space-40) var(--interspan-layout-gutter);
+}
+/* The figure takes almost all the room a row has to spare, so the panel stays at its width beside it; alone on its line
+   the panel takes the line. */
+.interspan-beside-main {
+  flex: 999 1 calc(var(--interspan-space-104) * 4);
+  min-inline-size: 0;
+}
+.interspan-beside-panel {
+  flex: 1 1 var(--interspan-size-inspector);
+  min-inline-size: 0;
+}
+
 /* Section: a part of a page, one section gap from the part before it. */
 .interspan-section + .interspan-section {
   margin-top: var(--interspan-layout-section);

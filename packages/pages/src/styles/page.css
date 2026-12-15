@@ -56,6 +56,23 @@
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
 }
+/* An app with a side menu runs its work to the window's margin, where the header's last item ends: a screen's table and
+   its action line up with the header, never stop short of it. Its menu is set at the size of the data beside it, so the
+   way around never reads louder than the work: names a step quieter than the places, closer together. */
+@media (min-width: 1100px) {
+  .interspan-page[data-frame]:is([data-layout="app"], [data-layout="screen"]) > .interspan-page-body {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-side .interspan-nav {
+  --interspan-nav-step: var(--interspan-space-16);
+  gap: var(--interspan-space-40);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-side .interspan-nav-name > * {
+  color: var(--interspan-color-text-tertiary);
+}
 /* A screen: an app that is one screen on a desktop, as an editor or a timeline is. The page is the window's height and
    never scrolls; the main takes what the header leaves, ends a gutter above the window's foot, and what it holds (an
    AppFrame) scrolls on its own. Under the desktop width it is an app page that scrolls as a page. */
