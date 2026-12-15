@@ -1,0 +1,24 @@
+{
+  "name": "interspan-callout",
+  "type": "registry:component",
+  "title": "Interspan callout",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.60.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/callout.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/callout.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/callout.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type CalloutTone = \"note\" | \"tip\" | \"warning\" | \"error\" | \"success\";\nconst CALLOUT_KIND: Record<CalloutTone, string> = { note: \"Note\", tip: \"Tip\", warning: \"Warning\", error: \"Error\", success: \"Good to know\" };\n\n/** A note beside the text. One word says what kind it is, in the color of its meaning. It is a note, not a landmark: role=\"note\". */\n/** `action`: one Button that answers the note, such as Reload or Restore, after the words. */\nexport function Callout(props: { tone: CalloutTone; action?: ReactNode; children: ReactNode }) {\n  return (\n    <div className=\"interspan-callout\" role=\"note\" data-tone={props.tone}>\n      <div className=\"interspan-callout-kind\">{CALLOUT_KIND[props.tone]}</div>\n      {props.children}\n      {props.action ? <div className=\"interspan-callout-action\">{props.action}</div> : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/callout.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/callout.css",
+      "content": "/* Callout: one word says what kind of note it is. Its rule takes the color of its meaning; the word stays readable. No box and no icon. */\n@layer interspan.components {\n.interspan-callout {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-8);\n  padding-inline-start: var(--interspan-space-16);\n  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);\n}\n.interspan-callout-kind {\n  font: var(--interspan-font-label);\n  font-weight: var(--interspan-font-weight-strong);\n  letter-spacing: var(--interspan-tracking-label);\n  text-box: trim-both cap alphabetic;\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-callout:not([data-tone=\"note\"], [data-tone=\"tip\"]) .interspan-callout-kind {\n  color: var(--interspan-color-text);\n}\n.interspan-callout[data-tone=\"warning\"] {\n  border-inline-start-color: var(--interspan-color-warning);\n}\n.interspan-callout[data-tone=\"error\"] {\n  border-inline-start-color: var(--interspan-color-error);\n}\n.interspan-callout[data-tone=\"success\"] {\n  border-inline-start-color: var(--interspan-color-success);\n}\n.interspan-callout-action {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--interspan-space-8);\n  padding-top: var(--interspan-space-4);\n}\n}\n"
+    }
+  ]
+}

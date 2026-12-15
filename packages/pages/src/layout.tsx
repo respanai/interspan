@@ -69,6 +69,20 @@ export function Dock(props: { panel: ReactNode; children: ReactNode }) {
   );
 }
 
+/**
+ * A figure or the work, with a panel of controls beside it at a fixed width (an inspector's): a price calculator beside
+ * its drawing. The panel keeps its width and the figure takes the rest, side by side down to the narrowest the figure can
+ * still be read at, then the panel goes under it.
+ */
+export function Beside(props: { panel: ReactNode; children: ReactNode }) {
+  return (
+    <div className="interspan-beside">
+      <div className="interspan-beside-main">{props.children}</div>
+      <div className="interspan-beside-panel">{props.panel}</div>
+    </div>
+  );
+}
+
 export type GridColumn = 1 | 2 | 3 | 4;
 
 /** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.

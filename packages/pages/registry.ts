@@ -21,7 +21,7 @@ export const registry = {
   layout: { files: ["layout.tsx", "styles/layout.css"] },
   button: { files: ["button.tsx", "copy-button.tsx", "styles/button.css"], needs: ["link", "tooltip"] },
   link: { files: ["link.tsx", "styles/link.css"] },
-  table: { files: ["table.tsx", "styles/table.css"] },
+  table: { files: ["table.tsx", "styles/table.css"], needs: ["button"] },
   tooltip: { files: ["tooltip.tsx", "float.ts", "styles/tooltip.css"] },
   code: { files: ["code.tsx", "styles/code.css"], needs: ["button"] },
   "code-group": { files: ["code-group.tsx", "styles/code-group.css"], needs: ["code"] },

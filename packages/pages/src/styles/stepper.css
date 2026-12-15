@@ -1,9 +1,12 @@
 /* Stepper: − and + on either side of a number, on Segmented's quiet track, at a small control's height. The number is
    set in figures of one width and centered, so it never shifts as it changes. */
 @layer interspan.components {
+  /* As wide as its number, in a column or a row: a stack never stretches its track. */
   .interspan-stepper {
     display: inline-flex;
     flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
     flex: none;
   }
   .interspan-stepper > label {
@@ -53,7 +56,13 @@
   .interspan-stepper-track button[data-step="up"]::before {
     mask-image: var(--interspan-glyph-plus);
   }
-  /* A finger gets the full target without the track taking the room. */
+  /* On a touch screen each button is a finger wide; the track grows by that much. */
+  @media (pointer: coarse) {
+    .interspan-stepper-track button {
+      width: calc(var(--interspan-size-target) - var(--interspan-stepper-inset) * 2);
+    }
+  }
+  /* A finger gets the full target height without the track taking the room. */
   .interspan-stepper-track button::after {
     content: "";
     position: absolute;
