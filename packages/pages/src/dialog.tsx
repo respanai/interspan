@@ -13,6 +13,9 @@ export function Dialog(props: {
   title: string;
   /** Read out for the cross. */
   closeLabel?: string;
+  /** Its buttons, the one it is for first: set in a row at the foot, a step further off than the body's parts are from
+   * each other, so what to do reads apart from what to read or fill in. */
+  actions?: ReactNode;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -51,7 +54,8 @@ export function Dialog(props: {
           </Text>
           <button className="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} onClick={() => ref.current?.close()} />
         </div>
-        {props.children}
+        <div className="interspan-dialog-content">{props.children}</div>
+        {props.actions ? <div className="interspan-dialog-actions">{props.actions}</div> : null}
       </div>
     </dialog>
   );

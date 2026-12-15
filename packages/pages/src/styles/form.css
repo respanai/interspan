@@ -1,0 +1,27 @@
+/* Form: fields 24 apart, then the buttons 40 under them, then a line 24 under those. The steps say what goes together:
+   the fields are one thing to fill in, the buttons what to do with it, the line a way elsewhere. */
+@layer interspan.components {
+.interspan-form {
+  display: flex;
+  flex-direction: column;
+}
+.interspan-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-24);
+}
+.interspan-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  margin-top: var(--interspan-space-40);
+}
+.interspan-form-note {
+  margin-top: var(--interspan-space-24);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+}

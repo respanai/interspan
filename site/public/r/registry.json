@@ -821,6 +821,28 @@
       ]
     },
     {
+      "name": "interspan-form",
+      "type": "registry:component",
+      "title": "Interspan form",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/form.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/form.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/form.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/form.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/form.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-mode",
       "type": "registry:component",
       "title": "Interspan mode",

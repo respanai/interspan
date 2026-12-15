@@ -269,11 +269,45 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       },
     ],
   },
+  {
+    name: "Screens",
+    lead: "How parts stand together on a page people work in.",
+    rules: [
+      {
+        rule: "A page is a document or an app, and says which. An app starts close under the header, its sections stand closer and its title is set at title size.",
+        kept: ['Page layout="app"'],
+      },
+      {
+        rule: "A page never picks a gap between its parts. The layout, Form, Narrow and Dialog set them; Stack is for inside one part.",
+        kept: ['Page layout="app"', "Form", "Narrow", "Dialog actions"],
+      },
+      {
+        rule: "Space says what belongs together: fields 24 apart, their buttons 40 under them, parts of a page 40 apart, sections further.",
+        kept: ["Form", "--interspan-layout-section"],
+      },
+      {
+        rule: "A title and its line and its actions are one unit. The action a page is for sits on its title's line.",
+        kept: ["Heading"],
+      },
+      {
+        rule: "One task alone stands in one narrow column in the middle: a title, then the form.",
+        kept: ["Narrow"],
+      },
+      {
+        rule: "Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own.",
+        kept: ["Heading", "Section", "Inspector"],
+      },
+    ],
+  },
 ];
 
 export const learnedFrom = [
   { name: "Emil Kowalski, animations.dev", topic: "Motion", href: "https://animations.dev" },
-  { name: "Apple Human Interface Guidelines", topic: "Platform", href: "https://developer.apple.com/design/human-interface-guidelines" },
+  {
+    name: "Apple Human Interface Guidelines",
+    topic: "Platform",
+    href: "https://developer.apple.com/design/human-interface-guidelines",
+  },
   { name: "Material Design, motion", topic: "Motion", href: "https://m3.material.io/styles/motion/overview" },
   { name: "IBM Carbon", topic: "Tokens", href: "https://carbondesignsystem.com" },
   { name: "Shopify Polaris", topic: "Content", href: "https://polaris.shopify.com" },

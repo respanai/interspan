@@ -39,17 +39,18 @@
 .interspan-row[data-align="end"] {
   align-items: flex-end;
 }
-/* Plain has no fill, so its side padding is empty room: at either end of a row it hangs, and its words meet the edge. */
-.interspan-row > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
+/* Plain has no fill, so its side padding is empty room: at either end of a row (a Row, a Form's buttons or note, a
+   Dialog's buttons) it hangs, and its words meet the edge. */
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
   margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
 }
-.interspan-row > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
   margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
 }
-.interspan-row > .interspan-button[data-variant="plain"][data-size="large"]:first-child {
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"][data-size="large"]:first-child {
   margin-inline-start: calc(var(--interspan-control-large-padding) * -1);
 }
-.interspan-row > .interspan-button[data-variant="plain"][data-size="large"]:last-child {
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"][data-size="large"]:last-child {
   margin-inline-end: calc(var(--interspan-control-large-padding) * -1);
 }
 .interspan-row[data-spread] {
@@ -85,6 +86,15 @@
 
 /* Grid: the page's four columns. A cell names the column it starts on and how many it spans.
    Under the desktop width every cell takes the full row. */
+/* Narrow: one column of three in the middle, never narrower than 416 (an email address and room around it) unless the
+   screen is; its parts one under another, 40 apart. */
+.interspan-narrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-40);
+  inline-size: min(100%, max(calc((100% - var(--interspan-layout-gutter) * 2) / 3), calc(var(--interspan-space-104) * 4)));
+  margin-inline: auto;
+}
 .interspan-grid {
   display: grid;
   grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));

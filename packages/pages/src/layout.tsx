@@ -12,6 +12,14 @@ export function Stack(props: { /** 24 when left out. */ gap?: Space; as?: "div" 
   );
 }
 
+/**
+ * One task alone in the middle of the page: sign in, sign up, a code, a single form. A column as wide as an email address
+ * needs, with its parts one under another 40 apart: a Heading, then a Form.
+ */
+export function Narrow(props: { children: ReactNode }) {
+  return <div className="interspan-narrow">{props.children}</div>;
+}
+
 /** Things side by side, a step of the scale apart. They wrap when the line is full. */
 export function Row(props: {
   /** 8 when left out. */

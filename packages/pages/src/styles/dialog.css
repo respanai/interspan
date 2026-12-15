@@ -59,6 +59,19 @@
   gap: var(--interspan-space-24);
   margin-bottom: var(--interspan-space-24);
 }
+/* The body's parts stand 24 apart; the buttons stand 40 off them, in a row, the main one first. */
+.interspan-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-24);
+}
+.interspan-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  margin-top: var(--interspan-space-40);
+}
 /* Close is the system's cross mark. The button around it is a full touch target that takes no room. */
 .interspan-dialog-close {
   position: relative;
