@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.56.3 (2026-12-15)
+
+Faster live pages
+
+- No style asks the whole document what it holds (`:has()` on html, body or the root). Such a rule is checked again on every change anywhere, so an app that updates live restyled every element each time. The window's margin, paper and selection are now set plainly, with no weight, and Page marks a fixed footer on the root itself.
+
 ## 0.56.2 (2026-12-15)
 
 Right where it belongs on a zoomed page

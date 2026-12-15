@@ -508,7 +508,14 @@ export function Page(props: {
     keep();
     const observer = new ResizeObserver(keep);
     observer.observe(foot);
-    return () => observer.disconnect();
+    // Marked on the root itself, so links scroll clear of the held header and footer (page.css) without asking the whole
+    // document what it holds on every change.
+    const html = document.documentElement;
+    html.setAttribute("data-interspan-footer", "fixed");
+    return () => {
+      observer.disconnect();
+      html.removeAttribute("data-interspan-footer");
+    };
   }, [isFootFixed]);
   return (
     <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-interspan-fluid={flag(props.fluid)}>
