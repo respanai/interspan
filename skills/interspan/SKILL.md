@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-42 rules in seven parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+45 rules in seven parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -80,7 +80,8 @@ Side panels, inspectors and details.
 - Sections part by a hairline and one space. No section sets its own gaps. Kept in: `InspectorSection`.
 - A panel says nothing its title or the work beside it already says. What cannot apply is left out.
 - Short details show in full. A panel folds nothing a reader would open every time. Kept in: `InspectorSection`.
-- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Dock`, `ScrollArea`.
+- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Page layout="screen"`, `AppFrame`, `Dock`, `ScrollArea`.
+- A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is. Kept in: `Link`, `Properties`.
 
 ## Screens
 
@@ -92,3 +93,5 @@ How parts stand together on a page people work in.
 - A title and its line and its actions are one unit. The action a page is for sits on its title's line. Kept in: `Heading`.
 - One task alone stands in one narrow column in the middle: a title, then the form. Kept in: `Narrow`.
 - Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own. Kept in: `Heading`, `Section`, `Inspector`.
+- A screen you work in has a toolbar on one baseline, the work under it, and a status line at its foot. What holds still (a scale, a name column) stays put while the work scrolls under it. Kept in: `AppFrame`.
+- Opening a panel over the work never narrows the work, so nothing under it moves or redraws. Kept in: `AppFrame inspector`.

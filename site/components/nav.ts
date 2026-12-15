@@ -65,6 +65,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
     name: "Data and media",
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
+      { name: "AppFrame", also: "app frame toolbar canvas status bar workspace editor timeline board screen shell" },
       { name: "Inspector", also: "side panel sheet drawer details properties dock selected" },
       { name: "Table", also: "grid columns" },
       { name: "Video", also: "player video frame scrubber playback controls toolbar rotate speed live" },
