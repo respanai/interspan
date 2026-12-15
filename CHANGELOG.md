@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.65.1 (2026-12-15)
+
+- Field: capped at four grid modules (672) instead of the reading measure (68ch), so a field ends on a column edge and fills anything narrower that holds it.
+
 ## 0.65.0 (2026-12-15)
 
 - The window's paper and body margin apply only while a Page is mounted (Page sets `data-interspan-page` on html). A site that also has pages built another way keeps its own root on them, also after moving between the two without a reload. An app that uses Interspan without Page sets its own html background.
