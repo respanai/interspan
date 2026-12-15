@@ -14,8 +14,8 @@ import { zoomAt } from "./zoom";
 export type NavItem =
   | { name: string; href: string; method?: HttpMethod; items?: never }
   | { name: string; items: NavItem[]; href?: never; method?: never };
-/** A named group of the contents. */
-export type NavGroup = { name: string; items: NavItem[] };
+/** A named group of the contents. With `href` its name is a link too, to the group's own page. */
+export type NavGroup = { name: string; href?: string; items: NavItem[] };
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
 
@@ -85,6 +85,17 @@ function NavList(props: { items: HeaderLink[] }) {
   );
 }
 
+/** A group's name over its items: quiet, and a link to the group's own page when it has one. */
+function NavName(props: { group: NavGroup }) {
+  return (
+    <div className="interspan-nav-name">
+      <Text as="div" size="label" tone="secondary">
+        {props.group.href ? <Anchor href={props.group.href}>{props.group.name}</Anchor> : props.group.name}
+      </Text>
+    </div>
+  );
+}
+
 /** The contents as a tree: pages, and folders that open and close. A folder holding this page starts open. */
 function NavTree(props: { items: NavItem[]; here: string | undefined }) {
   return (
@@ -132,6 +143,75 @@ function NavFolder(props: { item: { name: string; items: NavItem[] }; here: stri
  * Under the phone width the header is the logo and a menu; the links, search, mode switch and actions move into it;
  * with `nav`, the menu also holds the contents wherever they are not beside the page.
  */
+/** The brand, the site's name and who makes it: the header's start, and the sidebar's top. */
+function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker }) {
+  return (
+    <div className="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
+      <Anchor href={props.brand.href} aria-label={props.brand.label}>
+        {props.brand.logo}
+      </Anchor>
+      {props.name ? (
+        <Anchor href={props.home}>
+          <Text as="span" size="body">
+            {props.name}
+          </Text>
+        </Anchor>
+      ) : null}
+      {props.maker ? (
+        <>
+          <span className="interspan-header-rule" aria-hidden="true" />
+          <Anchor href={props.maker.href} className="interspan-header-maker" aria-label={props.maker.label}>
+            {props.maker.logo}
+          </Anchor>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+/** An app's sidebar (Page header="side"): the brand, the search and actions, the places as rows, the contents' groups,
+ * and the mode switch and social links at its foot. It keeps the window's height and scrolls on its own. */
+function PageSidebar(props: {
+  brand: Brand;
+  home: string;
+  name?: string;
+  maker?: Maker;
+  links?: HeaderLink[];
+  social?: SocialLink[];
+  search?: ReactNode;
+  actions?: ReactNode;
+  modeSwitch: boolean;
+  nav?: { groups: NavGroup[]; current: string };
+}) {
+  const here = props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined;
+  return (
+    <aside className="interspan-sidebar">
+      <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
+      {props.search || props.actions ? (
+        <div className="interspan-sidebar-tools">
+          {props.search}
+          {props.actions ? <div className="interspan-sidebar-actions">{props.actions}</div> : null}
+        </div>
+      ) : null}
+      <nav className="interspan-nav interspan-scroll" data-axis="y" aria-label="Site">
+        {props.links?.length ? <NavList items={props.links} /> : null}
+        {props.nav?.groups.map((g) => (
+          <div key={g.name}>
+            <NavName group={g} />
+            <NavTree items={g.items} here={here} />
+          </div>
+        ))}
+      </nav>
+      {props.social?.length || props.modeSwitch ? (
+        <div className="interspan-sidebar-foot">
+          {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
+          {props.modeSwitch ? <ModeSwitch /> : null}
+        </div>
+      ) : null}
+    </aside>
+  );
+}
+
 export function Header(props: {
   brand: Brand;
   home: string;
@@ -233,26 +313,7 @@ export function Header(props: {
   return (
     <>
       <header ref={bar} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
-        <div className="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
-          <Anchor href={props.brand.href} aria-label={props.brand.label}>
-            {props.brand.logo}
-          </Anchor>
-          {props.name ? (
-            <Anchor href={props.home}>
-              <Text as="span" size="body">
-                {props.name}
-              </Text>
-            </Anchor>
-          ) : null}
-          {props.maker ? (
-            <>
-              <span className="interspan-header-rule" aria-hidden="true" />
-              <Anchor href={props.maker.href} className="interspan-header-maker" aria-label={props.maker.label}>
-                {props.maker.logo}
-              </Anchor>
-            </>
-          ) : null}
-        </div>
+        <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
         <div className="interspan-header-end">
           {props.links?.length ? (
             <nav className="interspan-header-links" aria-label="Site">
@@ -304,11 +365,7 @@ export function Header(props: {
             ) : null}
             {props.nav?.groups.map((g) => (
               <div key={g.name}>
-                <div className="interspan-nav-name">
-                  <Text as="div" size="label" tone="secondary">
-                    {g.name}
-                  </Text>
-                </div>
+                <NavName group={g} />
                 <NavTree items={g.items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
               </div>
             ))}
@@ -333,11 +390,7 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
     <nav className="interspan-nav" aria-label="Contents">
       {props.groups.map((g) => (
         <div key={g.name}>
-          <div className="interspan-nav-name">
-            <Text as="div" size="label" tone="secondary">
-              {g.name}
-            </Text>
-          </div>
+          <NavName group={g} />
           <NavTree items={g.items} here={here} />
         </div>
       ))}
@@ -500,6 +553,10 @@ export function Page(props: {
    * that is one screen on a desktop (a timeline, a board, an editor): the page never scrolls and an AppFrame in it takes
    * the window under the header. No footer. */
   layout?: "document" | "app" | "screen";
+  /** Where the site's places stand. top (the default): a header across the page. side: for an app, a sidebar at the
+   * window's start from the desktop width, holding the brand, the search, the actions, the places as rows, the contents'
+   * groups and the mode switch at its foot. Under the desktop width it is the header, with its menu. */
+  header?: "top" | "side";
   children: ReactNode;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -530,8 +587,23 @@ export function Page(props: {
     html.setAttribute("data-interspan-page", "");
     return () => html.removeAttribute("data-interspan-page");
   }, []);
+  const isSide = props.header === "side";
   return (
-    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid)}>
+    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid)}>
+      {isSide ? (
+        <PageSidebar
+          brand={props.brand}
+          home={props.home}
+          name={props.name}
+          maker={props.maker}
+          links={props.links}
+          social={props.social}
+          search={props.search}
+          actions={props.actions}
+          modeSwitch={!props.mode && props.modeSwitch === true}
+          nav={props.nav}
+        />
+      ) : null}
       <Header
         brand={props.brand}
         home={props.home}
@@ -546,10 +618,10 @@ export function Page(props: {
       />
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
       <div className="interspan-page-body">
-        {props.nav ? (
+        {props.nav && !isSide ? (
           <PageSide groups={props.nav.groups} current={props.nav.current} />
         ) : null}
-        <main id="main" className="interspan-page-main" data-wide={props.nav ? undefined : ""}>
+        <main id="main" className="interspan-page-main" data-wide={props.nav && !isSide ? undefined : ""}>
           {props.children}
         </main>
         {props.rail ? (
