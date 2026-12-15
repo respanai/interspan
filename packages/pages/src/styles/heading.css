@@ -20,25 +20,29 @@
 .interspan-heading[data-size="display"] {
   row-gap: var(--interspan-space-24);
 }
-.interspan-heading[data-size="display"] .interspan-heading-title {
+.interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
   font: var(--interspan-font-display);
   letter-spacing: var(--interspan-tracking-display);
 }
-.interspan-heading[data-size="title"] .interspan-heading-title {
+.interspan-heading[data-size="title"] :is(.interspan-heading-title, .interspan-heading-actions) {
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
 }
-.interspan-heading[data-size="heading"] .interspan-heading-title {
+.interspan-heading[data-size="heading"] :is(.interspan-heading-title, .interspan-heading-actions) {
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
+/* The actions center on the title's first line of capitals, however many lines the title takes: they stand in a box one
+   capital high in the title's font, and the buttons, set in their own, overhang it equally above and below. */
 .interspan-heading-actions {
   grid-column: 2;
   grid-row: 1;
+  align-self: start;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: end;
   gap: var(--interspan-space-8);
+  block-size: 1cap;
 }
 .interspan-heading-description {
   grid-column: 1;

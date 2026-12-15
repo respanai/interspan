@@ -32,29 +32,47 @@
 /* An app: the work starts close under the header and parts stand closer, so a screen reads as one place to work in and not
    as a document. The page's title is set at title size, a step above what it heads. Whatever the page holds stands one
    part under another, 40 apart, so the page never chooses its own gaps; a Section still stands a section apart. */
-.interspan-page[data-layout="app"] {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) {
   --interspan-page-top: var(--interspan-space-40);
   --interspan-page-end: var(--interspan-space-104);
   --interspan-layout-section: var(--interspan-space-64);
 }
 @media (max-width: 1099px) {
-  .interspan-page[data-layout="app"] {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) {
     --interspan-page-top: var(--interspan-space-24);
     --interspan-page-end: var(--interspan-space-64);
     --interspan-layout-section: var(--interspan-space-40);
   }
 }
-.interspan-page[data-layout="app"] .interspan-page-main {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-40);
 }
-.interspan-page[data-layout="app"] .interspan-page-main > .interspan-section + .interspan-section {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-section + .interspan-section {
   margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
 }
-.interspan-page[data-layout="app"] .interspan-heading[data-size="display"] .interspan-heading-title {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
+}
+/* A screen: an app that is one screen on a desktop, as an editor or a timeline is. The page is the window's height and
+   never scrolls; the main takes what the header leaves, ends a gutter above the window's foot, and what it holds (an
+   AppFrame) scrolls on its own. Under the desktop width it is an app page that scrolls as a page. */
+@media (min-width: 1100px) {
+  .interspan-page[data-layout="screen"] {
+    block-size: 100dvh;
+    overflow: hidden;
+  }
+  .interspan-page[data-layout="screen"] .interspan-page-body {
+    flex: 1 1 0;
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .interspan-page[data-layout="screen"] .interspan-page-main {
+    min-block-size: 0;
+    padding-block-end: var(--interspan-layout-gutter);
+  }
 }
 .interspan-page-main {
   grid-column: 2/-1;
@@ -1017,6 +1035,6 @@
   }
 }
 }
-.interspan-page[data-layout="app"] .interspan-heading[data-size="display"] {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] {
   row-gap: var(--interspan-space-16);
 }
