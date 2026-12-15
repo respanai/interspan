@@ -7,7 +7,9 @@
 .interspan-field {
   display: flex;
   flex-direction: column;
-  max-inline-size: var(--interspan-size-measure-reading);
+  /* Never longer than four modules of the grid (672), so a long field still ends on a column edge, and it fills
+     anything narrower that holds it to the edge. */
+  max-inline-size: calc(var(--interspan-space-168) * 4);
 }
 .interspan-field > label {
   font: var(--interspan-font-label);
