@@ -33,15 +33,16 @@
 :root[data-interspan-hold="gutter"] {
   scrollbar-gutter: stable;
 }
-/* An app that loads Interspan owns the window: no browser margin, and the paper reaches past the edges when the page is
-   pulled. Set without a condition on purpose: a rule on the root that asks what the page contains (:has) is checked
-   again on every change anywhere in the page, so an app that updates live would restyle the whole page each time. These
-   have no weight, so an app's own rule for html or body wins. */
-:where(body) {
-  margin: 0;
-}
-:where(html) {
+/* A page built with Interspan owns the window: no browser margin, and the paper reaches past the edges when the page is
+   pulled. Page marks the root with an attribute while it is mounted, so a site that also has pages built another way
+   keeps its own root on them, even after moving between the two without a reload. An attribute, not a question about
+   what the page holds (:has), which the root would ask again on every change anywhere in the page. These have no
+   weight, so an app's own rule for html or body wins. */
+:where(html[data-interspan-page]) {
   background: var(--interspan-color-bg);
+}
+:where(html[data-interspan-page] body) {
+  margin: 0;
 }
 :where(.interspan) {
   -webkit-tap-highlight-color: transparent;
@@ -104,8 +105,8 @@
   outline-offset: var(--interspan-space-4);
 }
 
-/* Selection: a gray wash, and the text keeps its own color. It reaches the whole page, not only the system's part. */
-::selection {
+/* Selection: a gray wash, and the text keeps its own color, wherever Interspan draws. */
+:where(.interspan, .interspan *)::selection {
   background: var(--interspan-color-bg-selected);
   color: var(--interspan-color-text);
 }

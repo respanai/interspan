@@ -5,8 +5,9 @@
 .interspan-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  --interspan-heading-gap: var(--interspan-space-16);
   column-gap: var(--interspan-space-24);
-  row-gap: var(--interspan-space-16);
+  row-gap: var(--interspan-heading-gap);
   align-items: center;
 }
 .interspan-heading-title {
@@ -18,7 +19,7 @@
 }
 /* A page title is larger, so its line stands a step further off: 24. */
 .interspan-heading[data-size="display"] {
-  row-gap: var(--interspan-space-24);
+  --interspan-heading-gap: var(--interspan-space-24);
 }
 .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
   font: var(--interspan-font-display);
@@ -43,6 +44,18 @@
   justify-content: end;
   gap: var(--interspan-space-8);
   block-size: 1cap;
+}
+/* On a phone a page title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
+   is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
+@media (max-width: 639px) {
+  .interspan-heading[data-size="display"] > .interspan-heading-actions {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+    justify-content: start;
+    block-size: auto;
+    margin-block-start: calc(var(--interspan-space-24) - var(--interspan-heading-gap));
+  }
 }
 .interspan-heading-description {
   grid-column: 1;
