@@ -44,7 +44,7 @@
    deeper, it dims a chart or a table row a reader is looking at. */
 @media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
-  html:has(.interspan-page[data-footer="fixed"]) {
+  :root[data-interspan-footer="fixed"] {
     scroll-padding-block: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
   .interspan-page[data-footer="fixed"] > .interspan-page-foot {
