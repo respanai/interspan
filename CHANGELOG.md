@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.66.1 (2026-12-15)
+
+- Select `fill`, as on Field, so a panel's fields and selects fill it together.
+
 ## 0.66.0 (2026-12-15)
 
 - Field `fill`: the field fills what holds it, however wide, for a search over a list or the fields of a framed panel. Without it a field still stops at four columns (672).
