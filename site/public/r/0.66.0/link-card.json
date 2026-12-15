@@ -1,0 +1,25 @@
+{
+  "name": "interspan-link-card",
+  "type": "registry:component",
+  "title": "Interspan link-card",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.66.0/base.json",
+    "https://interspan.respan.ai/r/0.66.0/link.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/link-card.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/link-card.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/link-card.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Anchor } from \"./link\";\n\n/**\n * A link to one thing elsewhere, as a hairline box: an optional small logo, its name and an optional line about it. The\n * whole box is the link, through the app's router when there is one. A link that leaves the site says so with an arrow.\n * Cards side by side in a grid share one height and their names share a line.\n */\nexport function LinkCard(props: { href: string; name: string; logo?: ReactNode; description?: string }) {\n  const external = /^https?:\\/\\//.test(props.href);\n  return (\n    <Anchor className=\"interspan-link-card\" href={props.href} rel={external ? \"noreferrer\" : undefined} target={external ? \"_blank\" : undefined}>\n      {props.logo ? (\n        <span className=\"interspan-link-card-logo\" aria-hidden=\"true\">\n          {props.logo}\n        </span>\n      ) : null}\n      <span className=\"interspan-link-card-text\">\n        <span className=\"interspan-link-card-name\">\n          {props.name}\n          {external ? <span aria-hidden=\"true\"> ↗</span> : null}\n        </span>\n        {props.description ? <span className=\"interspan-link-card-description\">{props.description}</span> : null}\n      </span>\n    </Anchor>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/link-card.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/link-card.css",
+      "content": "/* LinkCard: one hairline box. Its words start at the top and the logo, in a small square, centers on the name's capitals.\n   The box fills its grid cell, so cards in a row share one height, their hairlines line up and their names share a line\n   whether or not each has a logo or a line under it.\n   Under a pointer the hairline darkens; nothing moves. */\n@layer interspan.components {\n.interspan-link-card {\n  box-sizing: border-box;\n  display: flex;\n  align-items: flex-start;\n  height: 100%;\n  gap: var(--interspan-space-16);\n  padding: var(--interspan-space-16);\n  border: var(--interspan-size-line) solid var(--interspan-color-border);\n  color: var(--interspan-color-text);\n  text-decoration: none;\n  transition: border-color var(--interspan-duration-fast);\n}\n.interspan-link-card-logo {\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: var(--interspan-space-24);\n  height: var(--interspan-space-24);\n  margin-top: calc((1cap - var(--interspan-space-24)) / 2);\n  overflow: hidden;\n}\n.interspan-link-card-logo > :is(img, svg) {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n.interspan-link-card-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-12);\n  min-width: 0;\n}\n.interspan-link-card-text > span {\n  text-box: trim-both cap alphabetic;\n}\n.interspan-link-card-description {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n}\n@media (hover: hover) {\n  .interspan-link-card:hover {\n    border-color: var(--interspan-color-text-quaternary);\n  }\n}\n@media (hover: none) {\n  .interspan-link-card:active {\n    opacity: var(--interspan-opacity-pressed);\n  }\n}\n}\n"
+    }
+  ]
+}

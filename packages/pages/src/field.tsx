@@ -18,6 +18,9 @@ type Common = {
   disabled?: boolean;
   /** Set in mono, for a URL, a path or data. */
   mono?: boolean;
+  /** Fills what holds it, however wide. Without it a field stops at four columns of the grid (672). For a search over a
+   *  list, or the fields of a framed panel, where everything around ends on the holder's edge. */
+  fill?: boolean;
   /** The label is read out but not shown, where a column name or a heading already says what goes here: a cell of a table, a search above a list. */
   hideLabel?: boolean;
   /** A unit set beside the value, inside the box: "$" before it, "×" or "%" after it. */
@@ -88,6 +91,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       data-invalid={flag(!!props.error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
       data-mono={flag(props.mono)}
+      data-fill={flag(props.fill)}
       data-unit={props.unit?.side}
       onPointerDown={() => (isPressing.current = true)}
     >

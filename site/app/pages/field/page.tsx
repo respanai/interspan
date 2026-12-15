@@ -97,6 +97,13 @@ export default function Page() {
               "false",
             ],
             [
+              <Code key="fill" copy>
+                fill
+              </Code>,
+              "Fills what holds it, past four columns: a search over a list, a framed panel",
+              "false",
+            ],
+            [
               <Code key="n3" copy>
                 hideLabel
               </Code>,
