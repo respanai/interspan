@@ -11,6 +11,9 @@
      anything narrower that holds it to the edge. */
   max-inline-size: calc(var(--interspan-space-168) * 4);
 }
+.interspan-field[data-fill] {
+  max-inline-size: none;
+}
 .interspan-field > label {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
