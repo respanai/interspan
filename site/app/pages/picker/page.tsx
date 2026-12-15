@@ -26,6 +26,7 @@ export default function Page() {
             [<Code key="o" copy>options</Code>, "value, label. one and many. A search line shows from nine.", "Required"],
             [<Code key="n" copy>noun</Code>, "many: the plural it counts in, as in All models and 3 models. It stands for the label.", "Required"],
             [<Code key="p" copy>presets</Code>, "range: value, label. Custom is added after them.", "Required"],
+            [<Code key="l" copy>latest</Code>, "range: the last day that can be picked, such as today (YYYY-MM-DD)", "None"],
             [<Code key="h" copy>hideLabel</Code>, "Read out but not shown, where the choice says it alone", "false"],
             [<Code key="d" copy>disabled</Code>, "true, false", "false"],
           ]}
