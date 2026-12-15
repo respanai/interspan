@@ -68,7 +68,7 @@ main:focus {
   max-inline-size: var(--interspan-size-measure);
 }
 /* What is wide by nature fills the stage: a table, a list of rows, tiles, a chart, tabs, an accordion, code. */
-.example-stage > :is(.interspan-grid, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart, .interspan-table-wrap, .interspan-rows, .interspan-tabs, .interspan-accordion, .interspan-code-block, .interspan-code-group, .interspan-file-grid, .interspan-dropzone, .interspan-compare) {
+.example-stage > :is(.interspan-grid, .interspan-beside, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart, .interspan-table-wrap, .interspan-rows, .interspan-tabs, .interspan-accordion, .interspan-code-block, .interspan-code-group, .interspan-file-grid, .interspan-dropzone, .interspan-compare) {
   max-inline-size: none;
 }
 /* A part in the other mode pads itself on the stage, since its ground differs from the stage around it. */

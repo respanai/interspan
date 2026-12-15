@@ -52,6 +52,7 @@ import form_sign_in from "./form/sign-in";
 import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import inspector_docked from "./inspector/docked";
+import layout_beside from "./layout/beside";
 import layout_controls from "./layout/controls";
 import layout_grid from "./layout/grid";
 import layout_section from "./layout/section";
@@ -108,6 +109,7 @@ import stepper_calculator from "./stepper/calculator";
 import steps_basic from "./steps/basic";
 import table_basic from "./table/basic";
 import table_no_header from "./table/no-header";
+import table_paged from "./table/paged";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
 import tiles_basic from "./tiles/basic";
@@ -174,6 +176,7 @@ export const examples = {
   "heading/page": heading_page,
   "heading/section": heading_section,
   "inspector/docked": inspector_docked,
+  "layout/beside": layout_beside,
   "layout/controls": layout_controls,
   "layout/grid": layout_grid,
   "layout/section": layout_section,
@@ -230,6 +233,7 @@ export const examples = {
   "steps/basic": steps_basic,
   "table/basic": table_basic,
   "table/no-header": table_no_header,
+  "table/paged": table_paged,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
   "tiles/basic": tiles_basic,

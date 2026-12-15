@@ -77,6 +77,29 @@
 .interspan-table [data-nowrap] {
   white-space: nowrap;
 }
+/* Paging: its own line under the table, which rows these are at the start and the steps at the end, hanging so their words
+   end on the table's edge. A step that cannot apply keeps its room, so the other never moves. */
+.interspan-table-paging {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-24);
+  margin-top: var(--interspan-space-16);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-table-paging-steps {
+  display: flex;
+  margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
+}
+.interspan-table-paging .interspan-button:disabled {
+  visibility: hidden;
+}
+/* A plain button that ends a row (Revoke) hangs: its words end on the table's edge, as the action above the table does. */
+.interspan-table td:last-child > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
+  margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
+}
 @container (min-width:560px) {
   .interspan-table {
     table-layout: fixed;
