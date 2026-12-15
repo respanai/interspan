@@ -1444,6 +1444,20 @@
       },
       "$description": "Width of a panel docked beside the work: an Inspector"
     },
+    "sidebar": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "Width of an app's sidebar, where a Page with header=\"side\" keeps its places"
+    },
+    "rail-narrow": {
+      "$value": {
+        "value": 208,
+        "unit": "px"
+      },
+      "$description": "Width of a page's narrow rail: its own contents beside the text"
+    },
     "box": {
       "$value": {
         "value": 16,

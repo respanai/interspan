@@ -239,6 +239,8 @@ export const size = {
   "logo-large": { value: 24, fluid: true, use: "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab" },
   mark: { value: 12, use: "A mark drawn in lines: the menu's two lines" },
   inspector: { value: 384, use: "Width of a panel docked beside the work: an Inspector" },
+  sidebar: { value: 240, use: "Width of an app's sidebar, where a Page with header=\"side\" keeps its places" },
+  "rail-narrow": { value: 208, use: "Width of a page's narrow rail: its own contents beside the text" },
   box: { value: 16, use: "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels" },
   icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
   "icon-large": { value: 20, use: "A mark in a large button" },

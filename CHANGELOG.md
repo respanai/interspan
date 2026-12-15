@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.67.0 (2026-12-15)
+
+- Page `header="side"`: an app's places in a sidebar at the window's start from the desktop width (240, token `size-sidebar`). The brand on the page title's line, then the search and actions, the places (`links`) as rows with the current one filled, the contents' groups, and social links and the mode switch at its foot. Under the desktop width the page keeps its header and menu.
+- NavGroup `href`: a group's name is a link to the group's own page, in Nav, the side nav, the menu and the sidebar.
+- In the sidebar the Command trigger is a row at label size, its keys at the end.
+- Token `size-rail-narrow` (208), defined everywhere, for the narrow rail's width outside a page.
+- New block: Sidebar app.
+
 ## 0.66.1 (2026-12-15)
 
 - Select `fill`, as on Field, so a panel's fields and selects fill it together.
