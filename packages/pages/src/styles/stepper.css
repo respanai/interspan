@@ -101,7 +101,12 @@
     font-weight: var(--interspan-font-weight-regular);
     white-space: nowrap;
   }
-  .interspan-stepper-track:focus-within:has(input:focus-visible) {
+  /* One ring: around the whole track when the number is reached from the keyboard, never on the number itself, and
+     none after a click, where the caret says where the typing goes. */
+  .interspan-stepper-track input:focus {
+    outline: none;
+  }
+  .interspan-stepper-track[data-keyboard-focus] {
     outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
     outline-offset: var(--interspan-space-4);
   }
