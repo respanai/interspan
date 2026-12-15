@@ -7,6 +7,7 @@ import type { ProviderName } from "./provider-logo";
 // A chart takes rows and reports clicks. It never fetches, filters or keeps time ranges: that is the app's.
 
 import { exact, type ChartFormat, type ChartTone } from "./chart-format";
+import { zoomAt } from "./zoom";
 export { compact, exact, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
 export type ChartSize = "small" | "large";
 
@@ -351,7 +352,7 @@ export function ChartTip(props: {
     tip.style.marginInlineStart = "";
     const t = tip.getBoundingClientRect();
     const f = figure.getBoundingClientRect();
-    const shift = t.left < f.left ? f.left - t.left : t.right > f.right ? f.right - t.right : 0;
+    const shift = (t.left < f.left ? f.left - t.left : t.right > f.right ? f.right - t.right : 0) / zoomAt(tip);
     tip.style.marginInlineStart = shift ? `${shift}px` : "";
   });
   return (

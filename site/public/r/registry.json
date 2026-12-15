@@ -56,6 +56,11 @@
           "path": "packages/pages/src/scroll-thumb.tsx",
           "type": "registry:file",
           "target": "components/interspan/scroll-thumb.tsx"
+        },
+        {
+          "path": "packages/pages/src/zoom.ts",
+          "type": "registry:file",
+          "target": "components/interspan/zoom.ts"
         }
       ]
     },
