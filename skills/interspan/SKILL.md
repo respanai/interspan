@@ -1,11 +1,11 @@
 ---
 name: interspan
-description: Rules for type, color, motion, states and side panels on pages, docs and apps. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
+description: Rules for type, color, motion, states, side panels and how parts stand together on pages, docs and apps. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.
 ---
 
 # Interspan
 
-36 rules in six parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+42 rules in seven parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -81,3 +81,14 @@ Side panels, inspectors and details.
 - A panel says nothing its title or the work beside it already says. What cannot apply is left out.
 - Short details show in full. A panel folds nothing a reader would open every time. Kept in: `InspectorSection`.
 - An app screen is one screen: the window never scrolls, its regions do. Kept in: `Dock`, `ScrollArea`.
+
+## Screens
+
+How parts stand together on a page people work in.
+
+- A page is a document or an app, and says which. An app starts close under the header, its sections stand closer and its title is set at title size. Kept in: `Page layout="app"`.
+- A page never picks a gap between its parts. The layout, Form, Narrow and Dialog set them; Stack is for inside one part. Kept in: `Page layout="app"`, `Form`, `Narrow`, `Dialog actions`.
+- Space says what belongs together: fields 24 apart, their buttons 40 under them, parts of a page 40 apart, sections further. Kept in: `Form`, `--interspan-layout-section`.
+- A title and its line and its actions are one unit. The action a page is for sits on its title's line. Kept in: `Heading`.
+- One task alone stands in one narrow column in the middle: a title, then the form. Kept in: `Narrow`.
+- Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own. Kept in: `Heading`, `Section`, `Inspector`.

@@ -7,7 +7,7 @@ const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eig
 export const skill = [
   "---",
   "name: interspan",
-  "description: Rules for type, color, motion, states and side panels on pages, docs and apps. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.",
+  "description: Rules for type, color, motion, states, side panels and how parts stand together on pages, docs and apps. Use when building, styling or reviewing any page or component, or when Interspan components are in the project.",
   "---",
   "",
   "# Interspan",

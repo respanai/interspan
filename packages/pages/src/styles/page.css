@@ -29,6 +29,33 @@
     --interspan-page-end: var(--interspan-space-104);
   }
 }
+/* An app: the work starts close under the header and parts stand closer, so a screen reads as one place to work in and not
+   as a document. The page's title is set at title size, a step above what it heads. Whatever the page holds stands one
+   part under another, 40 apart, so the page never chooses its own gaps; a Section still stands a section apart. */
+.interspan-page[data-layout="app"] {
+  --interspan-page-top: var(--interspan-space-40);
+  --interspan-page-end: var(--interspan-space-104);
+  --interspan-layout-section: var(--interspan-space-64);
+}
+@media (max-width: 1099px) {
+  .interspan-page[data-layout="app"] {
+    --interspan-page-top: var(--interspan-space-24);
+    --interspan-page-end: var(--interspan-space-64);
+    --interspan-layout-section: var(--interspan-space-40);
+  }
+}
+.interspan-page[data-layout="app"] .interspan-page-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-40);
+}
+.interspan-page[data-layout="app"] .interspan-page-main > .interspan-section + .interspan-section {
+  margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
+}
+.interspan-page[data-layout="app"] .interspan-heading[data-size="display"] .interspan-heading-title {
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+}
 .interspan-page-main {
   grid-column: 2/-1;
   grid-row: 1;
@@ -989,4 +1016,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+}
+.interspan-page[data-layout="app"] .interspan-heading[data-size="display"] {
+  row-gap: var(--interspan-space-16);
 }

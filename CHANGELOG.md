@@ -2,6 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.57.0 (2026-12-15)
+
+Screens that compose
+
+Parts were right alone and wrong together: app screens used a document's rhythm (the work 104 under the header, sections 104 apart, a display title over a table) and every page picked its own gaps. Now the system sets them.
+
+- Page `layout="app"`: the work starts 40 under the header, sections stand 64 apart, the page title is set at title size with its line 16 under it, and the page's parts stand 40 apart on their own. `document` stays the default.
+- Form: fields 24 apart, their buttons in a row 40 under them, an optional note 24 under that. Takes `action` (an address or a server action) or `onSubmit`.
+- Narrow: one task alone in the middle (sign in, sign up, a code). A column as wide as an email address needs, its parts 40 apart.
+- Dialog `actions`: its buttons in a row 40 under the body; the body's parts stand 24 apart.
+- Properties: `strong` on the row the others add up to, a total or the chosen one.
+- Checkbox and RadioGroup: with a mouse, options stand 32 apart instead of a finger's 44, so a group reads as one list. Touch keeps 44.
+- A plain button at the start or end of a Form's buttons or note, or a Dialog's buttons, hangs so its words meet the edge.
+- Skill: a seventh part, Screens.
+- Blocks: API keys (new), Sign in and Settings now use the app layout, Form, Narrow and Dialog actions.
+
 ## 0.56.3 (2026-12-15)
 
 Faster live pages

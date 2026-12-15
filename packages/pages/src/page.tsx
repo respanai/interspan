@@ -493,6 +493,11 @@ export function Page(props: {
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
+  /** What the page holds. document (the default): a read, docs or a marketing page, on the full rhythm: the text starts
+   * well under the header, parts stand far apart and the page's title is set large. app: screens people work in (keys,
+   * settings, usage, a sign in): the work starts close under the header, parts stand closer, the page's title is set at
+   * title size, and whatever the page holds is set one part under another, so no page picks its own gaps. */
+  layout?: "document" | "app";
   children: ReactNode;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -518,7 +523,7 @@ export function Page(props: {
     };
   }, [isFootFixed]);
   return (
-    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-interspan-fluid={flag(props.fluid)}>
+    <div ref={page} className="interspan interspan-page" data-mode={props.mode} data-frame={flag(hasNav)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid)}>
       <Header
         brand={props.brand}
         home={props.home}
