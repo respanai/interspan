@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.67.1 (2026-12-16)
+
+- Sidebar: the brand and search sit 16 apart and the places 24 under them. Rows are one line, ending in an ellipsis when a name is too long, and a finger's height on touch. The pointer only inks a row, so only the current row is filled. Focus rings draw inside rows, so the sidebar's edges never cut them. The places fade at the edge while they scroll. A group name's descenders are no longer cut.
+
 ## 0.67.0 (2026-12-15)
 
 - Page `header="side"`: an app's places in a sidebar at the window's start from the desktop width (240, token `size-sidebar`). The brand on the page title's line, then the search and actions, the places (`links`) as rows with the current one filled, the contents' groups, and social links and the mode switch at its foot. Under the desktop width the page keeps its header and menu.

@@ -184,6 +184,8 @@ function PageSidebar(props: {
   nav?: { groups: NavGroup[]; current: string };
 }) {
   const here = props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined;
+  const places = useRef<HTMLElement>(null);
+  useScrollState(places);
   return (
     <aside className="interspan-sidebar">
       <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
@@ -193,7 +195,7 @@ function PageSidebar(props: {
           {props.actions ? <div className="interspan-sidebar-actions">{props.actions}</div> : null}
         </div>
       ) : null}
-      <nav className="interspan-nav interspan-scroll" data-axis="y" aria-label="Site">
+      <nav ref={places} className="interspan-nav interspan-scroll" data-axis="y" aria-label="Site">
         {props.links?.length ? <NavList items={props.links} /> : null}
         {props.nav?.groups.map((g) => (
           <div key={g.name}>
