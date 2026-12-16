@@ -81,7 +81,19 @@ A new component has the fewest props it can, takes no `className` or `style`, is
 
 Semantic versions, one for the whole package. Before 1.0, a minor can break. Notes live in [CHANGELOG.md](CHANGELOG.md).
 
-To release, add the notes to `CHANGELOG.md`, set the same version in `packages/pages/package.json` and merge a pull request named `Release x.y.z`. The release workflow tags it and publishes the notes.
+To release, add the notes to `CHANGELOG.md`, set the same version in `packages/pages/package.json` and squash-merge the pull request. The release workflow tags it and publishes the notes.
+
+## Commits
+
+Every commit and pull request title reads `type(scope): subject`.
+
+- Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert. `!` after the scope marks a break.
+- Scope: the component or area in kebab case (`field`, `app-frame`, `tokens`, `site`).
+- Subject: lowercase, says what changes, no period, the whole line at most 72 characters.
+- Pull requests are squash-merged, so main has one commit per pull request, titled by the pull request.
+- One author on every commit. No co-author, session or "generated with" trailers.
+
+`scripts/check-commits.mjs` checks all of it on every pull request.
 
 ## License
 

@@ -106,8 +106,8 @@
   font-variant-numeric: tabular-nums;
 }
 :is(.interspan-file-grid-folder, .interspan-file-grid-file):focus-visible {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: var(--interspan-size-outline);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-space-4) * 0);
 }
 @media (hover: hover) {
   .interspan-file-grid-folder:hover {

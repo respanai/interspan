@@ -95,14 +95,15 @@
   box-shadow: inset 0 0 0 100vmax var(--interspan-color-bg);
 }
 
-/* Focus, from the keyboard only, and one mark for everything: a 2px ink ring a step off the edge. The page shows
-   through the gap, so it reads on paper, on wash and around an ink button alike. A click shows nothing extra. */
+/* Focus, from the keyboard only, and one mark for everything: a soft gray ring, 3px wide, round the control's own edge.
+   Half see-through, so it reads on paper, on wash and around an ink button alike without shouting. A click shows
+   nothing extra. */
 :where(.interspan) :focus {
   outline: none;
 }
 :where(.interspan) :focus-visible {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: var(--interspan-space-4);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-space-4) * 0);
 }
 
 /* Selection: a gray wash, and the text keeps its own color, wherever Interspan draws. */

@@ -1,5 +1,6 @@
-/* Dialog: a square card of paper on a flat veil. Never full screen, no shadow. Raised as every surface over the page is,
-   with the same quiet edge, so in the dark the card never melts into the page under the veil. Closes on Escape, on the
+/* Dialog: a square card of paper on a flat veil. Never full screen. Raised as every surface over the page is, with the
+   same quiet edge and the same soft shadow as a menu, so the card parts from the page in light and never melts into it
+   in the dark. Closes on Escape, on the
    cross and on a press of the veil. */
 @layer interspan.components {
 .interspan-dialog {
@@ -11,6 +12,7 @@
   border-radius: var(--interspan-radius);
   background: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
+  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
 }
 /* It rises a short way and fades in; the veil fades with it on the same curve. It leaves faster than it came. */
 .interspan-dialog,

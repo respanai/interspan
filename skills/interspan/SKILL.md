@@ -31,7 +31,7 @@ Type, measure and alignment.
 
 Color, weight and words.
 
-- Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus`.
+- Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus-ring`.
 - One filled action in view, and at most one bracket button on a page. Everything beside it is quieter. Kept in: `Button primary`, `Button bracket`, `Button secondary`.
 - Sentence case and the fewest words. Never “successfully”, never “please”.
 - A button names what it does.
@@ -54,7 +54,7 @@ States, touch and the keyboard.
 
 - Rest, hover, press and focus each look different, and none of them changes a size. Kept in: `--interspan-color-bg-inverse-hover`, `--interspan-color-bg-inverse-pressed`.
 - A finger gets 44 pixels, whatever the size of the control. Kept in: `--interspan-size-target`.
-- Focus shows from the keyboard only, as a ring in the text color or the component's own rule or tint. Kept in: `:focus-visible`, `--interspan-color-focus`.
+- Focus shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint. Kept in: `:focus-visible`, `--interspan-color-focus-ring`, `--interspan-size-focus`.
 - An error sits under its field and says what to do. Kept in: `Field error`.
 - Hover effects only where there is a pointer that hovers. Kept in: `@media (hover: hover)`.
 - A copy answers in place. No toast. Kept in: `Code copy`, `CodeBlock`.

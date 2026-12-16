@@ -21,7 +21,7 @@ body {
 }
 .skip-link:focus {
   translate: none;
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
   outline-offset: var(--interspan-space-4);
 }
 .skip-link:focus:not(:focus-visible) {

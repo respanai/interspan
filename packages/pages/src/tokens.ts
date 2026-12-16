@@ -47,7 +47,8 @@ export const color = {
   border: oklch(0.921, 0.001, HUE, "Rules and borders"),
   "border-strong": oklch(0.65, TINT, HUE, "The line a field or select stands on"),
   "border-raised": oklch(0.87, TINT, HUE, "The hairline round a menu, firmer than a rule"),
-  focus: oklch(0.226, 0.004, HUE, "Keyboard focus"),
+  focus: oklch(0.708, TINT, HUE, "The edge of a field reached from the keyboard"),
+  "focus-ring": oklch(0.708, TINT, HUE, "Keyboard focus: the soft ring round a control", 0.5),
   shadow: oklch(0.2, 0, HUE, "The soft shadow under a menu", 0.08),
   // Video
   "bg-media": oklch(0, 0, HUE, "The frame round a video, black in both modes"),
@@ -102,7 +103,8 @@ export const colorDark: Record<keyof typeof color, Color> = {
   border: oklch(0.28, TINT, HUE),
   "border-strong": oklch(0.5, TINT, HUE),
   "border-raised": oklch(0.32, TINT, HUE),
-  focus: oklch(0.98, 0.002, HUE),
+  focus: oklch(0.556, TINT, HUE),
+  "focus-ring": oklch(0.556, TINT, HUE, "", 0.5),
   shadow: oklch(0, 0, HUE, "", 0.4),
   // Video
   // A video looks the same in both modes.
@@ -231,7 +233,8 @@ export const control = {
 export const size = {
   target: { value: 44, use: "Least height a finger presses" },
   line: { value: 1, use: "Every rule and border" },
-  outline: { value: 2, use: "Focus outline" },
+  outline: { value: 2, use: "A drawn edge: a drop zone, a chart's selection" },
+  focus: { value: 3, use: "Width of the focus ring" },
   header: { value: 64, fluid: true, use: "Header height" },
   measure: { value: 440, fluid: true, use: "Longest line of text" },
   "measure-reading": { value: 600, css: "68ch", use: "Longest line of a post or document: 68 characters" },

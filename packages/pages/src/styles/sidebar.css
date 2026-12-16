@@ -97,7 +97,7 @@
 }
 /* Rows fill the sidebar's width, so a ring drawn outside them would be cut at its edges: it is drawn just inside. */
 .interspan-sidebar :is(.interspan-nav a, .interspan-nav-folder > button, .interspan-command-trigger):focus-visible {
-  outline-offset: calc(var(--interspan-size-outline) * -1);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-sidebar .interspan-nav a[aria-current="page"] {
   background: var(--interspan-color-bg-subtle-hover);
