@@ -85,6 +85,10 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ],
       },
       {
+        rule: "One palette. Every color is a gray, black, white or a hue from it, or a mix of two. Nothing has colors of its own: not video, borders or focus.",
+        kept: ["--interspan-color-gray-1…9", "--interspan-color-black", "--interspan-color-white", "color-mix(in oklch, …)"],
+      },
+      {
         rule: "One filled action in view, and at most one bracket button on a page. Everything beside it is quieter.",
         kept: ["Button primary", "Button bracket", "Button secondary"],
         yes: (

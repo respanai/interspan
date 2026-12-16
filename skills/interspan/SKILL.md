@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-45 rules in seven parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+46 rules in seven parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -32,6 +32,7 @@ Type, measure and alignment.
 Color, weight and words.
 
 - Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus-ring`.
+- One palette. Every color is a gray, black, white or a hue from it, or a mix of two. Nothing has colors of its own: not video, borders or focus. Kept in: `--interspan-color-gray-1…9`, `--interspan-color-black`, `--interspan-color-white`, `color-mix(in oklch, …)`.
 - One filled action in view, and at most one bracket button on a page. Everything beside it is quieter. Kept in: `Button primary`, `Button bracket`, `Button secondary`.
 - Sentence case and the fewest words. Never “successfully”, never “please”.
 - A button names what it does.

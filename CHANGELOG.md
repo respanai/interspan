@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.70.0 (2026-12-16)
+
+- One palette. Colors are written in one place: `gray-1` (the page) to `gray-9` (the ink), `black`, `white`, the hues `red`, `orange`, `green`, `blue`, `teal`, `purple`, `pink`, `brown`, and the providers' own colors. Dark mode changes the palette only.
+- Every role points at the palette or mixes two of its colors (`color-mix(in oklch, …)`): `bg` is `gray-1`, `text` is `gray-9`, `border-strong` and `focus` are `gray-6`, `error` is `red`, `series-1` is `blue`. Override a gray and every role on it follows.
+- Breaking: the video tokens are gone (`bg-media`, `bg-media-overlay`, `bg-media-track`, `text-on-media`, `text-on-media-secondary`). Video uses `black` and `white`, see-through where it needs it.
+- Near-equal grays merged: `bg-selected`, `bg-subtle-pressed` and `border-raised` are one step (`gray-4`), and so are `bg-subtle-hover` and `border` (`gray-3`). In dark, menus sit on `gray-2`.
+- The color page shows the whole palette, chart and provider colors included, then each role with the color it comes from.
+- Table: a column that is both `narrow` and `nowrap` never wraps at any width. The table then sizes its columns by what they hold, so token names stay on one line.
+
 ## 0.69.0 (2026-12-16)
 
 - Dialog `kind`, typed per kind, so a missing or stray prop fails the type check:

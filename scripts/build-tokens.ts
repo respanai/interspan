@@ -33,7 +33,7 @@ const size = ([k, v]: [string, { value: number; fluid?: boolean; css?: string }]
 
 const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
-${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
+${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
 
   --interspan-unit: ${px(t.unit.value)};
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`))}
@@ -75,7 +75,7 @@ ${lines(fonts("fluid"), "    ")}
 }
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
-${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
+${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -97,7 +97,7 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
   color-scheme: dark;
 }
 .interspan[data-mode="light"] {
-${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.value};`))}
+${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
   color-scheme: light;
 }
 /* Under the desktop width the unit is fixed and so is the type. */
