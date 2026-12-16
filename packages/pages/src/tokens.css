@@ -19,7 +19,8 @@
   --interspan-color-border: oklch(0.921 0.001 90);
   --interspan-color-border-strong: oklch(0.65 0.004 90);
   --interspan-color-border-raised: oklch(0.87 0.004 90);
-  --interspan-color-focus: oklch(0.226 0.004 90);
+  --interspan-color-focus: oklch(0.708 0.004 90);
+  --interspan-color-focus-ring: oklch(0.708 0.004 90 / 0.5);
   --interspan-color-shadow: oklch(0.2 0 90 / 0.08);
   --interspan-color-bg-media: oklch(0 0 90);
   --interspan-color-bg-media-overlay: oklch(0 0 90 / 0.56);
@@ -77,6 +78,7 @@
   --interspan-size-target: 44px;
   --interspan-size-line: 1px;
   --interspan-size-outline: 2px;
+  --interspan-size-focus: 3px;
   --interspan-size-header: calc(var(--interspan-unit) * 8);
   --interspan-size-measure: calc(var(--interspan-unit) * 55);
   --interspan-size-measure-reading: 68ch;
@@ -187,7 +189,8 @@
   --interspan-color-border: oklch(0.28 0.004 90);
   --interspan-color-border-strong: oklch(0.5 0.004 90);
   --interspan-color-border-raised: oklch(0.32 0.004 90);
-  --interspan-color-focus: oklch(0.98 0.002 90);
+  --interspan-color-focus: oklch(0.556 0.004 90);
+  --interspan-color-focus-ring: oklch(0.556 0.004 90 / 0.5);
   --interspan-color-shadow: oklch(0 0 90 / 0.4);
   --interspan-color-bg-media: oklch(0 0 90);
   --interspan-color-bg-media-overlay: oklch(0 0 90 / 0.56);
@@ -249,7 +252,8 @@
   --interspan-color-border: oklch(0.921 0.001 90);
   --interspan-color-border-strong: oklch(0.65 0.004 90);
   --interspan-color-border-raised: oklch(0.87 0.004 90);
-  --interspan-color-focus: oklch(0.226 0.004 90);
+  --interspan-color-focus: oklch(0.708 0.004 90);
+  --interspan-color-focus-ring: oklch(0.708 0.004 90 / 0.5);
   --interspan-color-shadow: oklch(0.2 0 90 / 0.08);
   --interspan-color-bg-media: oklch(0 0 90);
   --interspan-color-bg-media-overlay: oklch(0 0 90 / 0.56);

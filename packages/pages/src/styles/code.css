@@ -95,7 +95,7 @@ button.interspan-code[data-copied] {
   color: var(--interspan-color-text);
 }
 .interspan-code-copy:focus-visible {
-  outline-offset: calc(var(--interspan-size-outline) * -1);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 @media (hover: hover) {
   .interspan-code-copy:hover {

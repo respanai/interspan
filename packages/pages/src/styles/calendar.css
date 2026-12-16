@@ -94,11 +94,7 @@
 }
 .interspan-calendar-step:focus-visible,
 .interspan-calendar-days button:focus-visible {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: calc(var(--interspan-size-outline) * -1);
-}
-.interspan-calendar-days button[aria-pressed="true"]:focus-visible {
-  outline-color: var(--interspan-color-bg);
-  outline-offset: calc(var(--interspan-size-outline) * -2);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 }

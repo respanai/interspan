@@ -233,13 +233,26 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.226,
+          0.708,
           0.004,
           90
         ],
-        "hex": "#1d1c1a"
+        "hex": "#a2a19e"
       },
-      "$description": "Keyboard focus"
+      "$description": "The edge of a field reached from the keyboard"
+    },
+    "focus-ring": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.708,
+          0.004,
+          90
+        ],
+        "alpha": 0.5,
+        "hex": "#a2a19e"
+      },
+      "$description": "Keyboard focus: the soft ring round a control"
     },
     "shadow": {
       "$value": {
@@ -713,11 +726,23 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.98,
-          0.002,
+          0.556,
+          0.004,
           90
         ],
-        "hex": "#f9f8f7"
+        "hex": "#747371"
+      }
+    },
+    "focus-ring": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.556,
+          0.004,
+          90
+        ],
+        "alpha": 0.5,
+        "hex": "#747371"
       }
     },
     "shadow": {
@@ -1393,7 +1418,14 @@
         "value": 2,
         "unit": "px"
       },
-      "$description": "Focus outline"
+      "$description": "A drawn edge: a drop zone, a chart's selection"
+    },
+    "focus": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Width of the focus ring"
     },
     "header": {
       "$value": {

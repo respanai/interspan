@@ -48,8 +48,8 @@
   background: var(--interspan-color-bg-inverse);
 }
 .interspan-slider input:focus-visible {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: var(--interspan-space-4);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-space-4) * 0);
 }
 .interspan-slider input:disabled {
   cursor: not-allowed;

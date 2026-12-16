@@ -81,7 +81,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
           "--interspan-color-error",
           "--interspan-color-warning",
           "--interspan-color-success",
-          "--interspan-color-focus",
+          "--interspan-color-focus-ring",
         ],
       },
       {
@@ -186,8 +186,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-size-target"],
       },
       {
-        rule: "Focus shows from the keyboard only, as a ring in the text color or the component's own rule or tint.",
-        kept: [":focus-visible", "--interspan-color-focus"],
+        rule: "Focus shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint.",
+        kept: [":focus-visible", "--interspan-color-focus-ring", "--interspan-size-focus"],
       },
       {
         rule: "An error sits under its field and says what to do.",

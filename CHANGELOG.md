@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.68.0 (2026-12-16)
+
+- Focus: one soft ring everywhere, 3px of half see-through gray round the control's own edge (tokens `color-focus-ring`, `size-focus`), in place of the 2px ink ring a step away. Small controls get a ring their size: a checkbox's is 22, not 28.
+- A field reached from the keyboard turns its edge the focus gray and takes the ring outside. A field with an error keeps its red edge on focus, with a red ring.
+- Every component's ring is the same one: calendar days, chart, code copy, code tabs, file grid, inspector close, segmented, sidebar, slider, stepper, tabs, video. A pressed calendar day no longer needs a ring of its own.
+- Tabs: the ring sits round the name's line, a step either side, and stays clear of the chosen tab's underline. Code tabs the same.
+- Checkbox and radio stand on the same line as other controls (`border-strong`), not a dark edge.
+- Dialog: the card takes the soft shadow every raised surface has, so it parts from the page in light.
+- `color-focus` is now the gray edge of a focused field. `size-outline` stays for drawn edges (drop zone, chart selection).
+
 ## 0.67.1 (2026-12-16)
 
 - Sidebar: the brand and search sit 16 apart and the places 24 under them. Rows are one line, ending in an ellipsis when a name is too long, and a finger's height on touch. The pointer only inks a row, so only the current row is filled. Focus rings draw inside rows, so the sidebar's edges never cut them. The places fade at the edge while they scroll. A group name's descenders are no longer cut.

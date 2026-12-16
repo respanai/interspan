@@ -48,17 +48,17 @@
   height: var(--interspan-size-line);
   background: var(--interspan-color-bg-inverse);
 }
-/* Focus: the system's ring, around the name. */
+/* Focus: the system's ring, round the name's line and a step either side of it, so it stays clear of the chosen
+   tab's underline. */
 .interspan-tab:focus-visible {
   outline: none;
 }
 .interspan-tab:focus-visible::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
+  inset-inline: calc(var(--interspan-space-4) * -1);
   inset-block: calc((100% - 1lh) / 2);
-  outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-  outline-offset: var(--interspan-space-4);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
 }
 @media (hover: hover) {
   .interspan-tab:hover {

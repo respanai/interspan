@@ -107,12 +107,12 @@
     outline: none;
   }
   .interspan-stepper-track[data-keyboard-focus] {
-    outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-    outline-offset: var(--interspan-space-4);
+    outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+    outline-offset: calc(var(--interspan-space-4) * 0);
   }
   .interspan-stepper-track button:focus-visible {
-    outline: var(--interspan-size-outline) solid var(--interspan-color-focus);
-    outline-offset: calc(var(--interspan-size-outline) * -1);
+    outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+    outline-offset: calc(var(--interspan-size-focus) * -1);
   }
   .interspan-stepper[data-disabled] .interspan-stepper-track input {
     color: var(--interspan-color-text-tertiary);

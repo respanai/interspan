@@ -4,6 +4,18 @@ on:
   push:
     branches: [main]
 jobs:
+  # Every commit is Andy's, with no co-author or tool trailers, and reads type(scope): subject. The pull request title
+  # is checked too, since a squash merge takes it as the commit's subject.
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: node scripts/check-commits.mjs "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" "$TITLE"
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
   check:
     runs-on: ubuntu-latest
     steps:

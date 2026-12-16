@@ -112,7 +112,7 @@
   height: var(--interspan-space-4);
 }
 .interspan-video-scrubber:focus-visible .interspan-video-track {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-text-on-media);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-text-on-media-secondary);
   outline-offset: var(--interspan-size-line);
 }
 .interspan-video-played {
@@ -193,8 +193,8 @@
   transition: none;
 }
 .interspan-video-control:focus-visible {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-text-on-media);
-  outline-offset: calc(var(--interspan-size-outline) * -1);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-text-on-media-secondary);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-video-control .interspan-kbd {
   background: var(--interspan-color-bg-media-track);
