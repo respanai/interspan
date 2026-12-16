@@ -30,6 +30,15 @@ export default function Page() {
           The fields go in the body; Submit and Cancel are drawn for you. <Code>onSubmit</Code> gets the form&apos;s data. Submit
           with the name empty to see the error.
         </Text>
+        <Text size="body">
+          A refusal about one field, such as an email that is already a member, is thrown as{" "}
+          <Code>{"new FieldError({ email: \"Already a member\" })"}</Code>: it shows under that field and focus goes there. Any other
+          error shows over the buttons.
+        </Text>
+        <Text size="body">
+          In Next, a server action that calls <Code>redirect()</Code> rejects with a redirect while the page is already leaving. Pass
+          it on with <Code>unstable_rethrow</Code> before you throw anything of your own, so the dialog stays held until the page goes.
+        </Text>
       </Section>
       <Section name="Secret">
         <Example name="dialog/secret" />
@@ -57,7 +66,7 @@ export default function Page() {
             [prop("actions"), "task", "Its buttons, the main one first, in a row 40 under the body.", "None"],
             [prop("width"), "task, form", "measure or wide.", "measure"],
             [prop("submitLabel"), "form", "What Submit says.", "Required"],
-            [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong.", "Required"],
+            [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong; throw a FieldError to show it under a field.", "Required"],
             [prop("consequence"), "confirm", "What happens if they go ahead, in one line.", "Required"],
             [prop("confirmLabel"), "confirm", "What the step is called.", "Required"],
             [prop("tone"), "confirm", "danger for a step that deletes or cannot be undone, primary for one that can.", "Required"],

@@ -5,6 +5,7 @@ import { Text } from "./text";
 import { Button } from "./button";
 import { CodeBlock } from "./code";
 import { ScrollArea } from "./scroll-area";
+import { FieldError, FieldErrors } from "./field-error";
 
 type Base = {
   open: boolean;
@@ -27,7 +28,8 @@ type TaskDialog = Base & {
 };
 
 /** A form: its fields in the body; Submit and Cancel are drawn for you. The card stays open, Submit held, while
- * `onSubmit` runs, closes when it resolves, and shows what went wrong over the buttons when it throws. */
+ * `onSubmit` runs, closes when it resolves, and shows what went wrong over the buttons when it throws. A refusal about
+ * one field is thrown as `new FieldError({ name: message })`: it shows under that field instead, and focus goes there. */
 type FormDialog = Base & {
   kind: "form";
   width?: DialogWidth;
@@ -73,6 +75,7 @@ export function Dialog(props: DialogProps) {
   const kind = props.kind ?? "task";
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Readonly<Record<string, string>>>({});
   // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
   // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
   const isPressOnVeil = useRef(false);
@@ -83,6 +86,7 @@ export function Dialog(props: DialogProps) {
     if (!el) return;
     if (props.open && !el.open) {
       setError(null);
+      setFieldErrors({});
       setIsPending(false);
       el.showModal();
       // Focus starts on the first thing to fill in or press in the body, not on the cross. A confirm starts on Cancel.
@@ -98,6 +102,7 @@ export function Dialog(props: DialogProps) {
   const close = () => ref.current?.close();
   const run = async (step: () => Promise<void> | void) => {
     setError(null);
+    setFieldErrors({});
     setIsPending(true);
     try {
       await step();
@@ -105,6 +110,15 @@ export function Dialog(props: DialogProps) {
       close();
     } catch (caught) {
       setIsPending(false);
+      if (caught instanceof FieldError) {
+        setFieldErrors(caught.fields);
+        // Focus goes to the first field that was refused, in the order they stand.
+        requestAnimationFrame(() => {
+          const named = Array.from(ref.current?.querySelectorAll<HTMLElement>(".interspan-dialog-form [name]") ?? []);
+          named.find((el) => el.getAttribute("name") as string in caught.fields)?.focus();
+        });
+        return;
+      }
       setError(caught instanceof Error && caught.message ? caught.message : FALLBACK_ERROR);
       // The pressed button was held while the step ran, so focus left it: give it back, to try again.
       requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("[data-dialog-primary]")?.focus());
@@ -160,8 +174,13 @@ export function Dialog(props: DialogProps) {
           e.preventDefault();
           if (!isPending) void run(() => submit(new FormData(e.currentTarget)));
         }}
+        // Writing in a refused field takes its message away.
+        onInput={(e) => {
+          const name = (e.target as HTMLInputElement).name;
+          if (name in fieldErrors) setFieldErrors((all) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)));
+        }}
       >
-        {props.children}
+        <FieldErrors value={fieldErrors}>{props.children}</FieldErrors>
       </form>
     );
     actions = (
