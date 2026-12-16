@@ -127,8 +127,13 @@
     width: var(--interspan-space-40);
   }
   /* A column set by rule wraps what it holds: words break onto the next line, never past the edge. */
-  .interspan-table :is(th, td):is([data-narrow], [data-nowrap]) {
+  .interspan-table :is(th, td):is([data-narrow], [data-nowrap]):not([data-narrow][data-nowrap]) {
     white-space: normal;
+  }
+  /* A narrow column that never wraps (a token, a value) is as wide as its longest line, so a table with one sizes its
+     columns by what they hold and the rest share what is left. */
+  .interspan-table:has(th[data-narrow][data-nowrap]) {
+    table-layout: auto;
   }
   /* When every other column is narrow, the first takes what is left. */
   .interspan-table:not(:has(th:not(:first-child, [data-narrow], [data-align="end"]))) th:first-child {
