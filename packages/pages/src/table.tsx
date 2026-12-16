@@ -11,6 +11,7 @@ export type TableColumn = {
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
   tone?: "primary" | "secondary";
+  /** With narrow: never wraps, at any width (tokens, values). The table then sizes its columns by what they hold. */
   nowrap?: boolean;
   /** A mark or a few words: the column is 104 wide, and longer words wrap inside it. */
   narrow?: boolean;
@@ -42,7 +43,7 @@ export function Table(props: {
           <thead data-hidden={flag(props.header === false)}>
             <tr>
               {props.columns.map((c, j) => (
-                <th key={j} scope="col" data-align={c.align ?? "start"} data-narrow={flag(c.narrow)}>
+                <th key={j} scope="col" data-align={c.align ?? "start"} data-narrow={flag(c.narrow)} data-nowrap={flag(c.nowrap)}>
                   {props.header === false ? <span className="interspan-visually-hidden">{c.name}</span> : c.name}
                 </th>
               ))}

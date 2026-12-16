@@ -6,9 +6,13 @@
 // Colors are named by role, then variant, then state: bg-subtle-hover is a background, the quiet one, under a pointer.
 
 // Colors are written in OKLCH: lightness, chroma, hue. Equal lightness looks equally light to the eye, which hex
-// and HSL cannot promise. So the grays share one hue and step in lightness only, and the meaning colors share one
-// lightness where they can, so none of them shouts over the others.
-type Color = { l: number; c: number; h: number; alpha?: number; use: string; value: string };
+// and HSL cannot promise. So the grays share one hue and step in lightness only, and the hues share one lightness
+// where they can, so none of them shouts over the others.
+//
+// There are two layers. The palette is the only place a color is written: nine grays, black and white, eight hues and
+// the providers' own colors. Every role (bg, text, border, error, series-1…) points at one of them, or mixes two.
+// Nothing has a color of its own: not video, not focus, not borders.
+type Color = { l: number; c: number; h: number; alpha?: number; use: string; value: string; css?: string; ref?: string };
 const round = (n: number) => Math.round(n * 1000) / 1000;
 const oklch = (l: number, c: number, h: number, use = "", alpha?: number): Color => ({
   l: round(l),
@@ -21,55 +25,31 @@ const oklch = (l: number, c: number, h: number, use = "", alpha?: number): Color
 
 const HUE = 90; // every gray, in both modes: a faint warmth
 const TINT = 0.004; // the chroma of every gray
-const MEANING = { error: 28, warning: 55, success: 147 }; // hues
-const HOVER = 0.04; // a fill under a pointer moves this far in lightness, toward the text
+const gray = (l: number, use = "") => oklch(l, TINT, HUE, use);
 
-export const color = {
-  // Backgrounds
-  bg: oklch(0.991, 0.002, HUE, "The page"),
-  "bg-subtle": oklch(0.961, TINT, HUE, "Quiet fill: secondary button, code"),
-  "bg-subtle-hover": oklch(0.961 - HOVER, TINT, HUE, "Secondary button under a pointer"),
-  "bg-subtle-pressed": oklch(0.961 - HOVER * 2, TINT, HUE, "Secondary button held down"),
-  "bg-raised": oklch(1, 0, HUE, "Menus, lists and cards that open over the page"),
-  "bg-raised-hover": oklch(0.961, TINT, HUE, "The row under a pointer or the keys, in a menu"),
-  "bg-inverse": oklch(0.226, TINT, HUE, "The dark fill: primary button, tooltip, checked box, selected tab"),
-  "bg-inverse-hover": oklch(0.226 + HOVER * 3, TINT, HUE, "Primary button under a pointer"),
-  "bg-inverse-pressed": oklch(0.226 + HOVER, TINT, HUE, "Primary button held down"),
-  "bg-selected": oklch(0.89, TINT, HUE, "Selected text, and a focused link or row"),
-  "bg-overlay": oklch(0.1, 0, HUE, "The veil behind a dialog, dark in both modes"),
-  // Text
-  text: oklch(0.226, TINT, HUE, "Body text and headings"),
-  "text-secondary": oklch(0.46, TINT, HUE, "Descriptions and labels"),
-  "text-tertiary": oklch(0.555, TINT, HUE, "Counts, times and meta"),
-  "text-quaternary": oklch(0.767, TINT, HUE, "Placeholders, markers, inline underlines"),
-  "text-inverse": oklch(1, 0, HUE, "Text on the dark fill"),
-  // Borders
-  border: oklch(0.921, 0.001, HUE, "Rules and borders"),
-  "border-strong": oklch(0.65, TINT, HUE, "The line a field or select stands on"),
-  "border-raised": oklch(0.87, TINT, HUE, "The hairline round a menu, firmer than a rule"),
-  focus: oklch(0.708, TINT, HUE, "The edge of a field reached from the keyboard"),
-  "focus-ring": oklch(0.708, TINT, HUE, "Keyboard focus: the soft ring round a control", 0.5),
-  shadow: oklch(0.2, 0, HUE, "The soft shadow under a menu", 0.08),
-  // Video
-  "bg-media": oklch(0, 0, HUE, "The frame round a video, black in both modes"),
-  "bg-media-overlay": oklch(0, 0, HUE, "The shade under a video's controls", 0.56),
-  "bg-media-track": oklch(1, 0, HUE, "The unplayed part of a scrubber, and a control under a pointer", 0.24),
-  "text-on-media": oklch(1, 0, HUE, "Words and marks over a video"),
-  "text-on-media-secondary": oklch(1, 0, HUE, "Quieter words over a video: the total time", 0.64),
-  // Meaning
-  error: oklch(0.53, 0.17, MEANING.error, "Failed"),
-  "error-hover": oklch(0.53 + HOVER, 0.17, MEANING.error, "Danger button under a pointer"),
-  "error-pressed": oklch(0.53 + HOVER / 2, 0.17, MEANING.error, "Danger button held down"),
+export const palette = {
+  // Grays: 1 is the page, 9 is the ink. Dark mode turns the ramp over, so a step keeps its job in both.
+  "gray-1": gray(0.991, "The page"),
+  "gray-2": gray(0.961, "A quiet fill"),
+  "gray-3": gray(0.921, "A fill under a pointer, a rule"),
+  "gray-4": gray(0.88, "A fill held down or chosen, a menu's edge"),
+  "gray-5": gray(0.767, "Faint marks: placeholders"),
+  "gray-6": gray(0.65, "A field's line, the focus ring"),
+  "gray-7": gray(0.555, "Meta text"),
+  "gray-8": gray(0.46, "Secondary text"),
+  "gray-9": gray(0.226, "Ink"),
+  black: oklch(0, 0, HUE, "Video, the veil, shadows: the same in both modes"),
+  white: oklch(1, 0, HUE, "Menus in light, words over video"),
+  // Hues. Red, orange and green mean an outcome and nothing else. The rest tell things apart. No yellow.
+  red: oklch(0.53, 0.17, 28, "Failed"),
   // Orange only reads as orange when it is lighter than red or blue. At the shared lightness it turns brown, so it sits higher.
-  warning: oklch(0.64, 0.14, MEANING.warning, "Warning"),
-  success: oklch(0.53, 0.15, MEANING.success, "Good outcome"),
-  // Series: the colors of things that are different from each other (models, routes, teams), never good or bad.
-  // The first is the reader's own: yours, or Respan's against the rest. No green, orange or red (those mean an outcome) and no yellow.
-  "series-1": oklch(0.579, 0.186, 268, "A chart's first series: yours"),
-  "series-2": oklch(0.6, 0.1, 195, "A chart's second series"),
-  "series-3": oklch(0.56, 0.15, 305, "A chart's third series"),
-  "series-4": oklch(0.62, 0.16, 355, "A chart's fourth series"),
-  "series-5": oklch(0.52, 0.07, 60, "A chart's fifth series; the rest are Other, in gray"),
+  orange: oklch(0.64, 0.14, 55, "Warning"),
+  green: oklch(0.53, 0.15, 147, "Good outcome"),
+  blue: oklch(0.579, 0.186, 268, "Yours: the first series"),
+  teal: oklch(0.6, 0.1, 195, "A series"),
+  purple: oklch(0.56, 0.15, 305, "A series"),
+  pink: oklch(0.62, 0.16, 355, "A series"),
+  brown: oklch(0.52, 0.07, 60, "A series"),
   // Providers: their own colors, for their series. The ones whose color is black or white take the text's.
   "provider-anthropic": oklch(0.672, 0.131, 39, "Anthropic's series"),
   "provider-google": oklch(0.63, 0.18, 260, "Google's series"),
@@ -77,60 +57,116 @@ export const color = {
   "provider-meta": oklch(0.564, 0.24, 261, "Meta's series"),
   "provider-deepseek": oklch(0.592, 0.22, 270, "DeepSeek's series"),
 };
+export type PaletteName = keyof typeof palette;
 
-// The dark mode changes these and nothing else.
-export const colorDark: Record<keyof typeof color, Color> = {
-  // Backgrounds
-  bg: oklch(0.14, 0.002, HUE),
-  "bg-subtle": oklch(0.21, TINT, HUE),
-  "bg-subtle-hover": oklch(0.21 + HOVER, TINT, HUE),
-  "bg-subtle-pressed": oklch(0.21 + HOVER * 2, TINT, HUE),
-  // Over a dark page a menu sits one step lighter: higher is lighter.
-  "bg-raised": oklch(0.19, TINT, HUE),
-  "bg-raised-hover": oklch(0.25, TINT, HUE),
-  "bg-inverse": oklch(0.98, 0.002, HUE),
-  "bg-inverse-hover": oklch(0.98 - HOVER * 3, TINT, HUE),
-  "bg-inverse-pressed": oklch(0.98 - HOVER, TINT, HUE),
-  "bg-selected": oklch(0.34, TINT, HUE),
-  "bg-overlay": oklch(0, 0, HUE),
-  // Text
-  text: oklch(0.98, 0.002, HUE),
-  "text-secondary": oklch(0.74, TINT, HUE),
-  "text-tertiary": oklch(0.61, TINT, HUE),
-  "text-quaternary": oklch(0.45, TINT, HUE),
-  "text-inverse": oklch(0.14, 0.002, HUE),
-  // Borders
-  border: oklch(0.28, TINT, HUE),
-  "border-strong": oklch(0.5, TINT, HUE),
-  "border-raised": oklch(0.32, TINT, HUE),
-  focus: oklch(0.556, TINT, HUE),
-  "focus-ring": oklch(0.556, TINT, HUE, "", 0.5),
-  shadow: oklch(0, 0, HUE, "", 0.4),
-  // Video
-  // A video looks the same in both modes.
-  "bg-media": oklch(0, 0, HUE),
-  "bg-media-overlay": oklch(0, 0, HUE, "", 0.56),
-  "bg-media-track": oklch(1, 0, HUE, "", 0.24),
-  "text-on-media": oklch(1, 0, HUE),
-  "text-on-media-secondary": oklch(1, 0, HUE, "", 0.64),
-  // Meaning
-  error: oklch(0.72, 0.15, MEANING.error),
-  "error-hover": oklch(0.72 - HOVER, 0.15, MEANING.error),
-  "error-pressed": oklch(0.72 - HOVER / 2, 0.15, MEANING.error),
-  warning: oklch(0.72, 0.15, MEANING.warning),
-  success: oklch(0.72, 0.15, MEANING.success),
-  "series-1": oklch(0.7, 0.15, 268),
-  "series-2": oklch(0.75, 0.11, 195),
-  "series-3": oklch(0.72, 0.14, 305),
-  "series-4": oklch(0.75, 0.14, 355),
-  "series-5": oklch(0.68, 0.07, 60),
-  // A provider's color is its own in both modes, lifted only where it would sink into the dark page.
+// The dark palette changes lightness and nothing else, except where a hue would sink into the dark page.
+export const paletteDark: Record<PaletteName, Color> = {
+  "gray-1": gray(0.14),
+  "gray-2": gray(0.21),
+  "gray-3": gray(0.26),
+  "gray-4": gray(0.32),
+  "gray-5": gray(0.45),
+  "gray-6": gray(0.5),
+  "gray-7": gray(0.61),
+  "gray-8": gray(0.74),
+  "gray-9": gray(0.98),
+  black: oklch(0, 0, HUE),
+  white: oklch(1, 0, HUE),
+  red: oklch(0.72, 0.15, 28),
+  orange: oklch(0.72, 0.15, 55),
+  green: oklch(0.72, 0.15, 147),
+  blue: oklch(0.7, 0.15, 268),
+  teal: oklch(0.75, 0.11, 195),
+  purple: oklch(0.72, 0.14, 305),
+  pink: oklch(0.75, 0.14, 355),
+  brown: oklch(0.68, 0.07, 60),
   "provider-anthropic": oklch(0.672, 0.131, 39),
   "provider-google": oklch(0.68, 0.15, 260),
   "provider-mistral": oklch(0.68, 0.2, 38),
   "provider-meta": oklch(0.64, 0.18, 261),
   "provider-deepseek": oklch(0.66, 0.17, 270),
 };
+
+// A role points at a palette color or an earlier role, or mixes one into another (or into nothing, for a see-through color).
+type Ref = string | { mix: string; amount: number; into: string | "transparent" };
+const role = (use: string, light: Ref, dark: Ref = light) => ({ use, light, dark });
+// A fill under a pointer moves toward the page; held down it moves half as far.
+const HOVER = 92;
+const PRESSED = 96;
+
+const roles = {
+  // Backgrounds
+  bg: role("The page", "gray-1"),
+  "bg-subtle": role("Quiet fill: secondary button, code", "gray-2"),
+  "bg-subtle-hover": role("Secondary button under a pointer", "gray-3"),
+  "bg-subtle-pressed": role("Secondary button held down", "gray-4"),
+  // Menus sit lighter than the page in both modes: white in light, one step up in dark.
+  "bg-raised": role("Menus, lists and cards that open over the page", "white", "gray-2"),
+  "bg-raised-hover": role("The row under a pointer or the keys, in a menu", "gray-2", "gray-3"),
+  "bg-inverse": role("The dark fill: primary button, tooltip, checked box, selected tab", "gray-9"),
+  "bg-inverse-hover": role("Primary button under a pointer", { mix: "bg-inverse", amount: 88, into: "bg" }),
+  "bg-inverse-pressed": role("Primary button held down", { mix: "bg-inverse", amount: 95, into: "bg" }),
+  "bg-selected": role("Selected text, and a focused link or row", "gray-4"),
+  "bg-overlay": role("The veil behind a dialog, dark in both modes", "black"),
+  // Text
+  text: role("Body text and headings", "gray-9"),
+  "text-secondary": role("Descriptions and labels", "gray-8"),
+  "text-tertiary": role("Counts, times and meta", "gray-7"),
+  "text-quaternary": role("Placeholders, markers, inline underlines", "gray-5"),
+  "text-inverse": role("Text on the dark fill", "gray-1"),
+  // Borders and focus
+  border: role("Rules and borders", "gray-3"),
+  "border-strong": role("The line a field or select stands on", "gray-6"),
+  "border-raised": role("The hairline round a menu, firmer than a rule", "gray-4"),
+  focus: role("The edge of a field reached from the keyboard", "gray-6"),
+  "focus-ring": role("Keyboard focus: the soft ring round a control", { mix: "focus", amount: 50, into: "transparent" }),
+  shadow: role("The soft shadow under a menu", { mix: "black", amount: 8, into: "transparent" }, { mix: "black", amount: 40, into: "transparent" }),
+  // Meaning
+  error: role("Failed", "red"),
+  "error-hover": role("Danger button under a pointer", { mix: "error", amount: HOVER, into: "bg" }),
+  "error-pressed": role("Danger button held down", { mix: "error", amount: PRESSED, into: "bg" }),
+  warning: role("Warning", "orange"),
+  success: role("Good outcome", "green"),
+  // Series: the colors of things that are different from each other (models, routes, teams), never good or bad.
+  // The first is the reader's own: yours, or Respan's against the rest. The sixth on are Other, in gray.
+  "series-1": role("A chart's first series: yours", "blue"),
+  "series-2": role("A chart's second series", "teal"),
+  "series-3": role("A chart's third series", "purple"),
+  "series-4": role("A chart's fourth series", "pink"),
+  "series-5": role("A chart's fifth series; the rest are Other, in gray", "brown"),
+};
+export type RoleName = keyof typeof roles;
+
+/** A role resolved against one palette: its OKLCH for checks and docs, and the CSS that points at the palette. */
+function resolve(set: Record<PaletteName, Color>, mode: "light" | "dark") {
+  const out: Record<string, Color> = { ...set };
+  const name = (r: string) => `var(--interspan-color-${r})`;
+  for (const [key, spec] of Object.entries(roles)) {
+    const ref = spec[mode];
+    const base = spec.use;
+    if (typeof ref === "string") {
+      const to = out[ref] as Color;
+      out[key] = { ...to, use: base, css: name(ref), ref };
+      continue;
+    }
+    const a = out[ref.mix] as Color;
+    const k = ref.amount / 100;
+    const mixed =
+      ref.into === "transparent"
+        ? oklch(a.l, a.c, a.h, base, round(k * (a.alpha ?? 1)))
+        : (() => {
+            const b = out[ref.into] as Color;
+            return oklch(a.l * k + b.l * (1 - k), round(a.c * k + b.c * (1 - k)), a.h, base);
+          })();
+    const into = ref.into === "transparent" ? "transparent" : name(ref.into);
+    out[key] = { ...mixed, css: `color-mix(in oklch, ${name(ref.mix)} ${ref.amount}%, ${into})`, ref: `${ref.mix} ${ref.amount}% into ${ref.into}` };
+  }
+  return out as Record<PaletteName | RoleName, Color>;
+}
+
+export const color = resolve(palette, "light");
+// The dark mode changes the palette; the roles keep pointing where they point, but for the few marked above.
+export const colorDark = resolve(paletteDark, "dark");
 
 // Pairs of text and ground that must stay readable. The token build fails if one drops under 4.5 to 1.
 export const readable = [
@@ -145,7 +181,7 @@ export const readable = [
   ["text-tertiary", "bg"],
   ["text-inverse", "bg-inverse"],
   ["text-inverse", "error"],
-  ["text-on-media", "bg-media"],
+  ["white", "black"],
   ["error", "bg"],
   ["success", "bg"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];

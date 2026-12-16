@@ -1,5 +1,5 @@
 /* Video: a black frame of a fixed shape, the picture letterboxed in it, and controls over its foot. A video looks the same
-   in both modes, so every color here is a media token. The controls sit on the scrubber's 16 inset: glyphs and words start
+   in both modes, so every color here is black or white from the palette. The controls sit on the scrubber's 16 inset: glyphs and words start
    where the line starts. */
 @layer interspan.components {
 .interspan-video {
@@ -8,8 +8,8 @@
   overflow: hidden;
   container-type: size;
   aspect-ratio: 16 / 9;
-  background: var(--interspan-color-bg-media);
-  color: var(--interspan-color-text-on-media);
+  background: var(--interspan-color-black);
+  color: var(--interspan-color-white);
 }
 .interspan-video[data-aspect="4/3"] { aspect-ratio: 4 / 3; }
 .interspan-video[data-aspect="1/1"] { aspect-ratio: 1; }
@@ -57,7 +57,7 @@
   max-width: calc(100% - var(--interspan-space-16) * 2);
   padding: var(--interspan-space-8);
   overflow-x: clip;
-  background: var(--interspan-color-bg-media-overlay);
+  background: color-mix(in oklch, var(--interspan-color-black) 56%, transparent);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   text-box: trim-both cap alphabetic;
@@ -71,7 +71,7 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  background: var(--interspan-color-bg-media-overlay);
+  background: color-mix(in oklch, var(--interspan-color-black) 56%, transparent);
   transition: opacity var(--interspan-duration-fast);
 }
 .interspan-video-bar[data-playing]:not(:has([data-dragging])) {
@@ -105,14 +105,14 @@
   position: relative;
   flex: 1;
   height: calc(var(--interspan-size-line) * 2);
-  background: var(--interspan-color-bg-media-track);
+  background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
   transition: height var(--interspan-duration-fast);
 }
 .interspan-video-scrubber:is(:hover, [data-dragging], :focus-visible) .interspan-video-track {
   height: var(--interspan-space-4);
 }
 .interspan-video-scrubber:focus-visible .interspan-video-track {
-  outline: var(--interspan-size-focus) solid var(--interspan-color-text-on-media-secondary);
+  outline: var(--interspan-size-focus) solid color-mix(in oklch, var(--interspan-color-white) 64%, transparent);
   outline-offset: var(--interspan-size-line);
 }
 .interspan-video-played {
@@ -120,7 +120,7 @@
   inset-block: 0;
   left: 0;
   width: calc(var(--interspan-video-share) * 100%);
-  background: var(--interspan-color-text-on-media);
+  background: var(--interspan-color-white);
 }
 .interspan-video-tip {
   position: absolute;
@@ -133,7 +133,7 @@
   );
   translate: -50% 0;
   padding: var(--interspan-space-4);
-  background: var(--interspan-color-bg-media-overlay);
+  background: color-mix(in oklch, var(--interspan-color-black) 56%, transparent);
   font: var(--interspan-font-small);
   font-family: var(--interspan-font-family-mono);
   font-variant-numeric: tabular-nums;
@@ -160,7 +160,7 @@
   padding: 0 var(--interspan-space-8);
   border: 0;
   background: none;
-  color: var(--interspan-color-text-on-media);
+  color: var(--interspan-color-white);
   font: var(--interspan-font-label);
   font-family: var(--interspan-font-family-mono);
   font-variant-numeric: tabular-nums;
@@ -185,20 +185,20 @@
 }
 @media (hover: hover) {
   .interspan-video-control:hover {
-    background: var(--interspan-color-bg-media-track);
+    background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
   }
 }
 .interspan-video-control:active {
-  background: var(--interspan-color-bg-media-track);
+  background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
   transition: none;
 }
 .interspan-video-control:focus-visible {
-  outline: var(--interspan-size-focus) solid var(--interspan-color-text-on-media-secondary);
+  outline: var(--interspan-size-focus) solid color-mix(in oklch, var(--interspan-color-white) 64%, transparent);
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-video-control .interspan-kbd {
-  background: var(--interspan-color-bg-media-track);
-  color: var(--interspan-color-text-on-media);
+  background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
+  color: var(--interspan-color-white);
 }
 .interspan-video-glyph {
   flex: none;
@@ -219,7 +219,7 @@
   white-space: nowrap;
 }
 .interspan-video-time-total {
-  color: var(--interspan-color-text-on-media-secondary);
+  color: color-mix(in oklch, var(--interspan-color-white) 64%, transparent);
 }
 .interspan-video-live {
   font-family: var(--interspan-font-family-sans);
