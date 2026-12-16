@@ -12,6 +12,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Every dialog keeps its head and buttons still while a long body scrolls, and is never taller than the window.
 - Dialog `width="wide"` (task and form): four modules of the grid, for a brief or a table.
 - The api-keys and settings blocks use the form, secret and confirm kinds.
+- Tabs: the focus ring rings the tab, 8 past the name on each side and clear of the underline.
 - Accordion: under a pointer only the mark goes to ink. The wash that crossed the hairlines and covered an open answer is gone.
 
 ## 0.68.0 (2026-12-16)
