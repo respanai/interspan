@@ -1,4 +1,4 @@
-import { Code, Table } from "interspan/pages";
+import { Code, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
@@ -7,44 +7,63 @@ const LEAD = "A card over the page for one short task.";
 
 export const metadata = docMetadata("Dialog", LEAD, "/pages/dialog/");
 
+const prop = (name: string) => (
+  <Code key={name} copy>
+    {name}
+  </Code>
+);
+
 export default function Page() {
   return (
     <Doc path="/pages/dialog/" name="Dialog" lead={LEAD}>
-      <Section name="Example">
+      <Section name="Confirm">
         <Example name="dialog/basic" />
+        <Text size="body">
+          A question before a step that is hard to take back. Focus starts on Cancel, so Enter never takes the step. While{" "}
+          <Code>onConfirm</Code> runs the card holds and cannot be closed. It closes when the step resolves, and shows the
+          error in place when it throws.
+        </Text>
+      </Section>
+      <Section name="Form">
+        <Example name="dialog/form" />
+        <Text size="body">
+          The fields go in the body; Submit and Cancel are drawn for you. <Code>onSubmit</Code> gets the form&apos;s data. Submit
+          with the name empty to see the error.
+        </Text>
+      </Section>
+      <Section name="Secret">
+        <Example name="dialog/secret" />
+        <Text size="body">
+          A value shown once, such as a new key. A press on the veil or Escape does not close it, so the value is never lost
+          to a stray press.
+        </Text>
+      </Section>
+      <Section name="Wide">
+        <Example name="dialog/wide" />
+        <Text size="body">
+          Every dialog keeps its head and buttons still while a long body scrolls. Wide is four modules of the grid, for a
+          task that holds more.
+        </Text>
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
-            [
-              <Code key="1" copy>
-                open
-              </Code>,
-              "Whether it is open.",
-              "Required",
-            ],
-            [
-              <Code key="2" copy>
-                onClose
-              </Code>,
-              "Runs on Escape, backdrop or close.",
-              "Required",
-            ],
-            [
-              <Code key="3" copy>
-                title
-              </Code>,
-              "What the task is.",
-              "Required",
-            ],
-            [
-              <Code key="actions" copy>
-                actions
-              </Code>,
-              "Its buttons, the main one first, in a row 40 under the body. For a form, put a Form in the body instead.",
-              "None",
-            ],
+            [prop("open"), "All", "Whether it is open.", "Required"],
+            [prop("onClose"), "All", "Runs once it has closed, however it closed.", "Required"],
+            [prop("title"), "All", "What the task is. For a confirm, the question.", "Required"],
+            [prop("kind"), "All", "task, form, confirm or secret.", "task"],
+            [prop("children"), "task, form", "The body. For a form, its fields.", "Required"],
+            [prop("actions"), "task", "Its buttons, the main one first, in a row 40 under the body.", "None"],
+            [prop("width"), "task, form", "measure or wide.", "measure"],
+            [prop("submitLabel"), "form", "What Submit says.", "Required"],
+            [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong.", "Required"],
+            [prop("consequence"), "confirm", "What happens if they go ahead, in one line.", "Required"],
+            [prop("confirmLabel"), "confirm", "What the step is called.", "Required"],
+            [prop("tone"), "confirm", "danger for a step that deletes or cannot be undone, primary for one that can.", "Required"],
+            [prop("onConfirm"), "confirm", "Takes the step. Throw to show what went wrong.", "Required"],
+            [prop("secret"), "secret", "The value, with Copy.", "Required"],
+            [prop("note"), "secret", "Why to copy it now, in one line.", "Required"],
           ]}
         />
       </Section>

@@ -38,7 +38,7 @@ const rows = (names: ColorName[]) =>
   ]);
 const columns = [
   { name: "", narrow: true },
-  { name: "Token", narrow: true },
+  { name: "Token", narrow: true, nowrap: true },
   { name: "OKLCH", nowrap: true },
   { name: "Hex", narrow: true },
   { name: "Use" },

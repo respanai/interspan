@@ -1,49 +1,201 @@
 "use client";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "./hold";
 import { Text } from "./text";
+import { Button } from "./button";
+import { CodeBlock } from "./code";
+import { ScrollArea } from "./scroll-area";
 
-/**
- * A card of paper over the page for one short task. Never full screen.
- * The page owns whether it is open. It closes on Escape, on the cross and on a press outside the card.
- */
-export function Dialog(props: {
+type Base = {
   open: boolean;
+  /** Runs once the card has closed: on Escape, the cross, a press on the veil, Cancel, Done, or a confirm or submit that worked. */
   onClose: () => void;
+  /** What the task is. For a confirm, the question. */
   title: string;
   /** Read out for the cross. */
   closeLabel?: string;
-  /** Its buttons, the one it is for first: set in a row at the foot, a step further off than the body's parts are from
-   * each other, so what to do reads apart from what to read or fill in. */
+};
+
+/** A task: anything in the body, its buttons in `actions`, the one it is for first. */
+type TaskDialog = Base & {
+  kind?: "task";
+  /** measure (the default) for a short task, wide for one that holds more: a brief, a table. */
+  width?: DialogWidth;
+  /** Its buttons, set in a row 40 under the body. */
   actions?: ReactNode;
   children: ReactNode;
-}) {
+};
+
+/** A form: its fields in the body; Submit and Cancel are drawn for you. The card stays open, Submit held, while
+ * `onSubmit` runs, closes when it resolves, and shows what went wrong over the buttons when it throws. */
+type FormDialog = Base & {
+  kind: "form";
+  width?: DialogWidth;
+  submitLabel: string;
+  onSubmit: (data: FormData) => Promise<void> | void;
+  children: ReactNode;
+};
+
+/** A question before a step that is hard to take back. Focus starts on Cancel, so Enter never takes the step. While
+ * `onConfirm` runs the card cannot be closed; it closes when it resolves and shows the error in place when it throws. */
+type ConfirmDialog = Base & {
+  kind: "confirm";
+  /** What happens if they go ahead, in one line. */
+  consequence: string;
+  confirmLabel: string;
+  /** danger for a step that deletes or cannot be undone, primary for one that can. */
+  tone: "danger" | "primary";
+  onConfirm: () => Promise<void> | void;
+};
+
+/** A secret shown once, such as a new key: a warning, the value with Copy, and Done. A press on the veil or Escape
+ * does not close it, so the value is never lost to a stray press. */
+type SecretDialog = Base & {
+  kind: "secret";
+  secret: string;
+  /** Why to copy it now, in one line: it reads as a warning. */
+  note: string;
+};
+
+export type DialogWidth = "measure" | "wide";
+export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog;
+
+const FALLBACK_ERROR = "That didn't work. Try again.";
+
+/**
+ * A card of paper over the page for one short task. Never full screen. The page owns whether it is open.
+ * Its head holds still while a long body scrolls. When it closes, focus goes back to what opened it.
+ * `kind` picks what it is for: a task (the default), a form, a confirm or a secret shown once.
+ */
+export function Dialog(props: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const kind = props.kind ?? "task";
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
   // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
   const isPressOnVeil = useRef(false);
+  const isVeilClosing = kind !== "secret";
   useHoldPage(props.open);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (props.open && !el.open) {
+      setError(null);
+      setIsPending(false);
       el.showModal();
-      // Focus starts on the first thing to fill in or press in the body, not on the cross.
-      el.querySelector<HTMLElement>(".interspan-dialog-head ~ * :is(input, textarea, select, button, a[href]), .interspan-dialog-head ~ :is(input, textarea, select, button, a[href])")?.focus();
+      // Focus starts on the first thing to fill in or press in the body, not on the cross. A confirm starts on Cancel.
+      const start =
+        kind === "confirm"
+          ? el.querySelector<HTMLElement>("[data-dialog-cancel]")
+          : el.querySelector<HTMLElement>(".interspan-dialog-content :is(input, textarea, select, button, a[href]), .interspan-dialog-actions :is(button, a[href])");
+      start?.focus();
     }
     if (!props.open && el.open) el.close();
-  }, [props.open]);
+  }, [props.open, kind]);
+
+  const close = () => ref.current?.close();
+  const run = async (step: () => Promise<void> | void) => {
+    setError(null);
+    setIsPending(true);
+    try {
+      await step();
+      setIsPending(false);
+      close();
+    } catch (caught) {
+      setIsPending(false);
+      setError(caught instanceof Error && caught.message ? caught.message : FALLBACK_ERROR);
+      // The pressed button was held while the step ran, so focus left it: give it back, to try again.
+      requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("[data-dialog-primary]")?.focus());
+    }
+  };
+
+  const errorLine = error ? (
+    <p className="interspan-dialog-error" role="alert">
+      {error}
+    </p>
+  ) : null;
+
+  let body: ReactNode;
+  let actions: ReactNode = null;
+  if (props.kind === "confirm") {
+    body = (
+      <Text size="body" tone="secondary">
+        {props.consequence}
+      </Text>
+    );
+    actions = (
+      <>
+        <Button variant={props.tone} disabled={isPending} onClick={() => run(props.onConfirm)} data-dialog-primary="">
+          {props.confirmLabel}
+        </Button>
+        <Button variant="plain" disabled={isPending} onClick={close} data-dialog-cancel="">
+          Cancel
+        </Button>
+      </>
+    );
+  } else if (props.kind === "secret") {
+    body = (
+      <>
+        <Text size="body" tone="warning">
+          {props.note}
+        </Text>
+        <CodeBlock code={props.secret} />
+      </>
+    );
+    actions = (
+      <Button variant="primary" onClick={close}>
+        Done
+      </Button>
+    );
+  } else if (props.kind === "form") {
+    const formId = `${id}-form`;
+    const submit = props.onSubmit;
+    body = (
+      <form
+        id={formId}
+        className="interspan-dialog-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!isPending) void run(() => submit(new FormData(e.currentTarget)));
+        }}
+      >
+        {props.children}
+      </form>
+    );
+    actions = (
+      <>
+        <Button variant="primary" type="submit" form={formId} disabled={isPending} data-dialog-primary="">
+          {props.submitLabel}
+        </Button>
+        <Button variant="plain" disabled={isPending} onClick={close}>
+          Cancel
+        </Button>
+      </>
+    );
+  } else {
+    body = props.children;
+    actions = props.actions ?? null;
+  }
+  const width: DialogWidth = ("width" in props && props.width) || "measure";
+
   return (
     <dialog
       ref={ref}
       className="interspan-dialog"
+      data-width={width}
       aria-labelledby={id}
+      aria-busy={isPending || undefined}
       onClose={props.onClose}
+      // Escape: not while a step runs, and never on a secret.
+      onCancel={(e) => {
+        if (isPending || !isVeilClosing) e.preventDefault();
+      }}
       onPointerDown={(e) => (isPressOnVeil.current = e.target === e.currentTarget)}
       // The veil, the cross and Escape all close the element, and its close event tells the page once.
       onClick={(e) => {
-        if (isPressOnVeil.current && e.target === e.currentTarget) e.currentTarget.close();
+        if (isPressOnVeil.current && e.target === e.currentTarget && isVeilClosing && !isPending) e.currentTarget.close();
         isPressOnVeil.current = false;
       }}
     >
@@ -52,10 +204,23 @@ export function Dialog(props: {
           <Text as="h2" size="heading" id={id}>
             {props.title}
           </Text>
-          <button className="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} onClick={() => ref.current?.close()} />
+          <button
+            className="interspan-dialog-close"
+            type="button"
+            aria-label={props.closeLabel ?? "Close"}
+            disabled={isPending}
+            onClick={close}
+          />
         </div>
-        <div className="interspan-dialog-content">{props.children}</div>
-        {props.actions ? <div className="interspan-dialog-actions">{props.actions}</div> : null}
+        <ScrollArea axis="y" label={props.title}>
+          <div className="interspan-dialog-content">{body}</div>
+        </ScrollArea>
+        {actions || errorLine ? (
+          <div className="interspan-dialog-foot">
+            {errorLine}
+            {actions ? <div className="interspan-dialog-actions">{actions}</div> : null}
+          </div>
+        ) : null}
       </div>
     </dialog>
   );

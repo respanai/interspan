@@ -7,6 +7,8 @@
   margin: auto;
   width: calc(100% - var(--interspan-layout-margin) * 2);
   max-width: var(--interspan-size-measure);
+  max-height: none;
+  overflow: visible;
   padding: 0;
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius);
@@ -52,29 +54,62 @@
     opacity: 0;
   }
 }
-/* The padding lives inside, so a press on it is a press on the card, never on the veil. */
+/* Wide: four modules of the grid, for a task that holds more, such as a brief or a table. */
+.interspan-dialog[data-width="wide"] {
+  max-width: calc(var(--interspan-space-168) * 4);
+}
+/* The padding lives inside, so a press on it is a press on the card, never on the veil. The card is never taller than
+   the window: its head and buttons hold still and the body between them scrolls. */
 .interspan-dialog-body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-block-size: calc(100svh - var(--interspan-layout-margin) * 2);
   padding: var(--interspan-space-24);
 }
 .interspan-dialog-head {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--interspan-space-24);
   margin-bottom: var(--interspan-space-24);
 }
-/* The body's parts stand 24 apart; the buttons stand 40 off them, in a row, the main one first. */
-.interspan-dialog-content {
+/* The body's parts stand 24 apart; the buttons stand 40 off them, in a row, the main one first. The body keeps a step of
+   room inside its scroll edge, so a focus ring on a field is never cut. */
+.interspan-dialog-content,
+.interspan-dialog-form {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-24);
+}
+.interspan-dialog-body > .interspan-scroll-frame {
+  flex: 0 1 auto;
+  margin: calc(var(--interspan-space-4) * -1);
+}
+.interspan-dialog-content {
+  padding: var(--interspan-space-4);
+}
+.interspan-dialog-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+  margin-top: var(--interspan-space-40);
 }
 .interspan-dialog-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--interspan-space-8);
-  margin-top: var(--interspan-space-40);
+}
+/* What went wrong, in place over the buttons, so they can try again without losing what they filled in. */
+.interspan-dialog-error {
+  margin: 0;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-error);
+  text-box: trim-both cap alphabetic;
 }
 /* Close is the system's cross mark. The button around it is a full touch target that takes no room. */
 .interspan-dialog-close {
@@ -88,6 +123,10 @@
   color: var(--interspan-color-text-secondary);
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
+}
+.interspan-dialog-close:disabled {
+  color: var(--interspan-color-text-quaternary);
+  cursor: not-allowed;
 }
 .interspan-dialog-close::after {
   content: "";

@@ -17,17 +17,10 @@
   cursor: pointer;
   list-style: none;
 }
-/* Under a pointer the row takes a wash and the mark goes to ink. The wash reaches past the text on both sides,
-   so the words stay on the column's edge and nothing moves. */
+/* Under a pointer only the mark goes to ink: no wash, so nothing crosses the hairlines or covers an open answer. */
 @media (hover: hover) {
-  .interspan-accordion summary {
-    margin-inline: calc(var(--interspan-space-12) * -1);
-    padding-inline: var(--interspan-space-12);
-    border-radius: var(--interspan-radius);
+  .interspan-accordion summary::after {
     transition: background-color var(--interspan-duration-fast);
-  }
-  .interspan-accordion summary:hover {
-    background: var(--interspan-color-bg-subtle);
   }
   .interspan-accordion summary:hover::after {
     background: var(--interspan-color-text);
@@ -85,7 +78,6 @@
 }
 @media (hover: hover) {
   .interspan-accordion[data-variant="compact"] summary:hover {
-    background: none;
     color: var(--interspan-color-text);
   }
   .interspan-accordion[data-variant="compact"] summary:hover::after {

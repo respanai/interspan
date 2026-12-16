@@ -141,24 +141,15 @@ export default function Settings() {
         </Stack>
       </Section>
       <Dialog
+        kind="confirm"
         open={isDeleteOpen}
         onClose={() => setIsDeleteOpen(false)}
         title="Delete Tidewater Lab?"
-        actions={
-          <>
-            <Button variant="danger" onClick={() => setIsDeleteOpen(false)}>
-              Delete
-            </Button>
-            <Button variant="plain" onClick={() => setIsDeleteOpen(false)}>
-              Keep it
-            </Button>
-          </>
-        }
-      >
-        <Text size="body" tone="secondary">
-          Every stream, clip and label goes with it.
-        </Text>
-      </Dialog>
+        consequence="Every stream, clip and label goes with it."
+        confirmLabel="Delete"
+        tone="danger"
+        onConfirm={() => {}}
+      />
     </Page>
   );
 }
