@@ -38,6 +38,9 @@ import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
 import dialog_basic from "./dialog/basic";
+import dialog_form from "./dialog/form";
+import dialog_secret from "./dialog/secret";
+import dialog_wide from "./dialog/wide";
 import dropzone_upload from "./dropzone/upload";
 import field_basic from "./field/basic";
 import field_error from "./field/error";
@@ -164,6 +167,9 @@ export const examples = {
   "contents/columns": contents_columns,
   "contents/rail": contents_rail,
   "dialog/basic": dialog_basic,
+  "dialog/form": dialog_form,
+  "dialog/secret": dialog_secret,
+  "dialog/wide": dialog_wide,
   "dropzone/upload": dropzone_upload,
   "field/basic": field_basic,
   "field/error": field_error,

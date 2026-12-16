@@ -63,7 +63,7 @@ main:focus {
   min-width: 0;
 }
 /* Anything that is not a control takes a line of its own, as wide as a line of text. A grid takes the whole stage. */
-.example-stage > :not(button, a, kbd, code, .interspan-split) {
+.example-stage > :not(button, a, kbd, code, .interspan-split, dialog) {
   flex-basis: 100%;
   max-inline-size: var(--interspan-size-measure);
 }

@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.69.0 (2026-12-16)
+
+- Dialog `kind`, typed per kind, so a missing or stray prop fails the type check:
+  - `confirm`: `consequence`, `confirmLabel`, `tone` (danger or primary) and `onConfirm`. Focus starts on Cancel, so Enter never takes the step. While the step runs the card holds and cannot close; it closes when the step resolves and shows the error over the buttons when it throws, with focus back on the button.
+  - `form`: fields as children, `submitLabel` and `onSubmit` (gets the form's data). Submit and Cancel are drawn for you, with the same hold, close and error.
+  - `secret`: `secret` and `note`. A warning line, the value with Copy, and Done. The veil and Escape do not close it.
+  - `task` (the default): as before, with `actions`.
+- Every dialog keeps its head and buttons still while a long body scrolls, and is never taller than the window.
+- Dialog `width="wide"` (task and form): four modules of the grid, for a brief or a table.
+- The api-keys and settings blocks use the form, secret and confirm kinds.
+
 ## 0.68.0 (2026-12-16)
 
 - Focus: one soft ring everywhere, 3px of half see-through gray round the control's own edge (tokens `color-focus-ring`, `size-focus`), in place of the 2px ink ring a step away. Small controls get a ring their size: a checkbox's is 22, not 28.

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Dialog, Text } from "interspan/pages";
+import { Button, Dialog } from "interspan/pages";
 
 export default function DialogBasic() {
   const [open, setOpen] = useState(false);
@@ -10,24 +10,15 @@ export default function DialogBasic() {
         Revoke key
       </Button>
       <Dialog
+        kind="confirm"
         open={open}
         onClose={() => setOpen(false)}
         title="Revoke Production?"
-        actions={
-          <>
-            <Button variant="danger" onClick={() => setOpen(false)}>
-              Revoke
-            </Button>
-            <Button variant="plain" onClick={() => setOpen(false)}>
-              Keep it
-            </Button>
-          </>
-        }
-      >
-        <Text size="body" tone="secondary">
-          Apps using it stop working at once.
-        </Text>
-      </Dialog>
+        consequence="Apps using it stop working at once."
+        confirmLabel="Revoke"
+        tone="danger"
+        onConfirm={() => new Promise((done) => setTimeout(done, 600))}
+      />
     </>
   );
 }

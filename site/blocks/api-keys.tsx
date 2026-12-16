@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Code, Dialog, Field, Form, Heading, Page, Table, Text } from "interspan/pages";
+import { Button, Code, Dialog, Field, Heading, Page, Table, Text } from "interspan/pages";
 
 const NAV = [
   {
@@ -22,6 +22,7 @@ const KEYS = [
 /** An app page: its title and the action it is for, then the table. The app layout sets every gap. */
 export default function ApiKeys() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [newKey, setNewKey] = useState<string | null>(null);
   return (
     <Page
       layout="app"
@@ -63,23 +64,24 @@ export default function ApiKeys() {
           </Button>,
         ])}
       />
-      <Dialog open={isCreateOpen} onClose={() => setIsCreateOpen(false)} title="Create key">
-        <Form
-          onSubmit={(e) => (e.preventDefault(), setIsCreateOpen(false))}
-          actions={
-            <>
-              <Button variant="primary" type="submit">
-                Create
-              </Button>
-              <Button variant="plain" onClick={() => setIsCreateOpen(false)}>
-                Cancel
-              </Button>
-            </>
-          }
-        >
-          <Field label="Name" name="name" placeholder="Production" />
-        </Form>
+      <Dialog
+        kind="form"
+        open={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        title="Create key"
+        submitLabel="Create"
+        onSubmit={() => setNewKey("sk_live_4f9c2a7e81b6d03f5a9e")}
+      >
+        <Field label="Name" name="name" placeholder="Production" />
       </Dialog>
+      <Dialog
+        kind="secret"
+        open={newKey !== null}
+        onClose={() => setNewKey(null)}
+        title="Your new key"
+        secret={newKey ?? ""}
+        note="Copy it now. It is not shown again."
+      />
     </Page>
   );
 }
