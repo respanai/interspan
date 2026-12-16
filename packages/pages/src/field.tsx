@@ -2,6 +2,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { DateInput } from "./date-input";
 import { flag } from "./flag";
+import { useFieldError } from "./field-error";
 
 type Common = {
   /** large (the default) in a form; small beside small buttons, as in a filter row. Same heights as Button. */
@@ -57,6 +58,7 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: 
  */
 export function Field({ ref, ...props }: Common & (Line | Lines)) {
   const id = useId();
+  const error = useFieldError(props.name, props.error);
   const isPressing = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
@@ -70,8 +72,8 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
     value: props.value,
     defaultValue: props.defaultValue,
     onChange: props.onChange && ((e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value)),
-    "aria-invalid": props.error ? true : undefined,
-    "aria-describedby": props.error ? errorId : props.hint ? hintId : undefined,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? errorId : props.hint ? hintId : undefined,
     onFocus: () => {
       setIsKeyboardFocus(!isPressing.current);
       isPressing.current = false;
@@ -88,7 +90,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
     <div
       className="interspan-field"
       data-size={props.size ?? "large"}
-      data-invalid={flag(!!props.error)}
+      data-invalid={flag(!!error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
       data-mono={flag(props.mono)}
       data-fill={flag(props.fill)}
@@ -109,7 +111,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
           required={props.required}
           disabled={props.disabled}
           describedBy={shared["aria-describedby"]}
-          isInvalid={!!props.error}
+          isInvalid={!!error}
           onFocus={shared.onFocus}
           onBlur={shared.onBlur}
         />
@@ -132,9 +134,9 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
           {props.unit.text}
         </span>
       ) : null}
-      {props.error ? (
+      {error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
-          {props.error}
+          {error}
         </p>
       ) : props.hint ? (
         <p className="interspan-field-hint" id={hintId}>

@@ -1,6 +1,7 @@
 "use client";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { flag } from "./flag";
+import { useFieldError } from "./field-error";
 
 /**
  * A code sent by email or text, one box per character.
@@ -26,6 +27,7 @@ export function OneTimeCode(props: {
   const length = props.length ?? 6;
   const hasLetters = props.characters === "letters and digits";
   const id = useId();
+  const error = useFieldError(props.name, props.error);
   const errorId = `${id}-error`;
   const input = useRef<HTMLInputElement>(null);
   const clean = (raw: string) => (hasLetters ? raw.toUpperCase().replace(/[^A-Z0-9]/g, "") : raw.replace(/\D/g, "")).slice(0, length);
@@ -45,7 +47,7 @@ export function OneTimeCode(props: {
   const at = Math.min(code.length, length - 1);
 
   return (
-    <div className="interspan-one-time-code" data-invalid={flag(!!props.error)}>
+    <div className="interspan-one-time-code" data-invalid={flag(!!error)}>
       <label htmlFor={id}>{props.label}</label>
       <div className="interspan-one-time-code-boxes" style={{ "--interspan-code-length": length } as CSSProperties}>
         <input
@@ -66,8 +68,8 @@ export function OneTimeCode(props: {
           autoComplete="one-time-code"
           pattern={hasLetters ? "[A-Za-z0-9]*" : "[0-9]*"}
           spellCheck={false}
-          aria-invalid={props.error ? true : undefined}
-          aria-describedby={props.error ? errorId : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
         />
         {Array.from({ length }, (_, i) => (
           <span
@@ -81,9 +83,9 @@ export function OneTimeCode(props: {
           </span>
         ))}
       </div>
-      {props.error ? (
+      {error ? (
         <p className="interspan-one-time-code-error" id={errorId} role="alert">
-          {props.error}
+          {error}
         </p>
       ) : null}
     </div>

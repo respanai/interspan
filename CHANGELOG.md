@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.71.0 (2026-12-16)
+
+- `FieldError`: a form dialog's `onSubmit` throws `new FieldError({ email: "Already a member" })` and each message shows under the field of that name (Field, Select, OneTimeCode), red edge and all. The dialog stays open with no line over the buttons, focus goes to the first refused field, and writing in it takes the message away.
+- Dialog docs: in Next, pass a `redirect()` on with `unstable_rethrow` so the dialog stays held while the page leaves.
+
 ## 0.70.0 (2026-12-16)
 
 - One palette. Colors are written in one place: `gray-1` (the page) to `gray-9` (the ink), `black`, `white`, the hues `red`, `orange`, `green`, `blue`, `teal`, `purple`, `pink`, `brown`, and the providers' own colors. Dark mode changes the palette only.

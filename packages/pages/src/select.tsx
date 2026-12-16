@@ -1,6 +1,7 @@
 "use client";
 import { useId, useRef, useState } from "react";
 import { flag } from "./flag";
+import { useFieldError } from "./field-error";
 
 export type SelectOption = { value: string; label: string };
 
@@ -33,6 +34,7 @@ export function Select(
   ),
 ) {
   const id = useId();
+  const error = useFieldError(props.name, props.error);
   const isPressing = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
@@ -40,7 +42,7 @@ export function Select(
     <div
       className="interspan-field interspan-select"
       data-size={props.size ?? "large"}
-      data-invalid={flag(!!props.error)}
+      data-invalid={flag(!!error)}
       data-keyboard-focus={flag(isKeyboardFocus)}
       data-fill={flag(props.fill)}
       onPointerDown={() => (isPressing.current = true)}
@@ -57,8 +59,8 @@ export function Select(
           value={props.value}
           defaultValue={props.value === undefined ? (props.defaultValue ?? (props.placeholder ? "" : undefined)) : undefined}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.value))}
-          aria-invalid={props.error ? true : undefined}
-          aria-describedby={props.error ? errorId : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           onFocus={() => {
             setIsKeyboardFocus(!isPressing.current);
             isPressing.current = false;
@@ -77,9 +79,9 @@ export function Select(
           ))}
         </select>
       </span>
-      {props.error ? (
+      {error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
-          {props.error}
+          {error}
         </p>
       ) : null}
     </div>
