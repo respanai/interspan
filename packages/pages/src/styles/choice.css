@@ -34,13 +34,15 @@
   }
 }
 /* Small sits in a row of small controls: a small button's height and words. A finger still gets the full target. */
-.interspan-choice[data-size="small"] .interspan-choice-option {
+.interspan-choice[data-size="small"] .interspan-choice-option,
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice .interspan-choice-option {
   --interspan-choice-height: var(--interspan-control-small-height);
   position: relative;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-.interspan-choice[data-size="small"] .interspan-choice-option::after {
+.interspan-choice[data-size="small"] .interspan-choice-option::after,
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice .interspan-choice-option::after {
   content: "";
   position: absolute;
   inset-inline: 0;

@@ -139,7 +139,8 @@
    label size and its height, to stand in a row of small buttons; in a Controls row on a phone every field is large. */
 @media (max-width: 639px) {
   .interspan-field:not([data-size="small"]) > :is(input, textarea, .interspan-field-date),
-  .interspan-sized[data-size] .interspan-field > :is(input, textarea, .interspan-field-date) {
+  .interspan-sized[data-size] .interspan-field > :is(input, textarea, .interspan-field-date),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);
   }
 }
