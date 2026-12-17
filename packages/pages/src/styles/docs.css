@@ -1,0 +1,550 @@
+/* A docs site's layout on Interspan, written the way Interspan writes its own: its tokens only, square corners,
+   hairlines, no shadow, nothing that moves or changes size. */
+@layer interspan.components {
+  /* Root: a box around the whole page that takes no part in its layout. It only hears clicks. */
+  .interspan-docs {
+    display: contents;
+  }
+  /* Lead: fixed words inside a field's box, before what is written. They are set as the field's own words are, and the
+   field starts writing one space after them. The field has no line under it, so its box is the last thing in it. */
+  .interspan-docs-lead {
+    position: relative;
+  }
+  .interspan-docs-lead-words {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: var(--interspan-space-16);
+    display: flex;
+    align-items: center;
+    height: var(--interspan-control-large-height);
+    font: var(--interspan-font-body);
+    font-family: var(--interspan-font-family-mono);
+    letter-spacing: var(--interspan-tracking-code);
+    color: var(--interspan-color-text-secondary);
+    pointer-events: none;
+  }
+  .interspan-docs-lead[data-words="Bearer"] > .interspan-field > input {
+    padding-inline-start: calc(var(--interspan-field-padding) + 6.5ch);
+  }
+  @media (max-width: 639px) {
+    .interspan-docs-lead-words {
+      font-size: var(--interspan-size-input-phone);
+    }
+  }
+  /* Beside: the text, and beside it a rail that stays in view while the text scrolls past: the page's contents, or an
+   endpoint's examples. The rail has one width for words and a wider one for code. Under the desktop width the rail
+   stands after the text or steps out. */
+  .interspan-docs-beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--interspan-space-40);
+  }
+  .interspan-docs-beside-text,
+  .interspan-docs-beside-rail {
+    min-width: 0;
+  }
+  @media (max-width: 1099px) {
+    .interspan-docs-beside[data-narrow="hidden"] > .interspan-docs-beside-rail {
+      display: none;
+    }
+  }
+  @media (min-width: 1100px) {
+    /* The text and its rail sit on the frame's columns: the text in the middle one, the rail at the start of the last. */
+    .interspan-docs-beside {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+    .interspan-docs-beside-rail {
+      width: var(--interspan-docs-rail);
+      margin-inline-start: var(--interspan-docs-rail-gap);
+    }
+    /* The request panel takes all the room to the page's right edge, so it ends where the header and the footer end
+     and is never narrower than its laptop width. Contents keep their own width. */
+    .interspan-docs-beside[data-rail="code"] > .interspan-docs-beside-rail {
+      width: auto;
+      min-width: var(--interspan-docs-rail);
+    }
+    /* The rail holds where it starts, under the header, and ends over the held footer. A tall one scrolls in its own column. */
+    .interspan-docs-beside-stick {
+      position: sticky;
+      top: calc(var(--interspan-size-header) + var(--interspan-page-top));
+      max-height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-space-64));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+    }
+    /* The page's contents never scroll on their own: Interspan's rail closes its lines up to fit the window. Only a
+     request panel, which holds a form, scrolls inside. */
+    .interspan-docs-beside-stick:not(:has(> .interspan-docs-panel)) {
+      display: flow-root;
+      max-height: none;
+      overflow: visible;
+    }
+  }
+  /* Everything in the text's column ends on one edge: paragraphs, code, pictures and tables run to the same right
+   edge as the cards, the pager and Copy page. The column itself is the reading width. */
+  .interspan-docs-beside-text .interspan-prose {
+    max-width: none;
+  }
+  /* Panel: a framed column whose head and foot hold while its middle scrolls: the request panel beside an endpoint.
+   Beside the text it is as tall as the room under the header; under the desktop width it is as tall as what it holds. */
+  .interspan-docs-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  .interspan-docs-panel-head {
+    display: flex;
+    align-items: center;
+    gap: var(--interspan-space-8);
+    min-width: 0;
+    padding: var(--interspan-space-12) var(--interspan-space-16);
+    border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+    overflow-wrap: anywhere;
+  }
+  .interspan-docs-panel-body {
+    min-height: 0;
+    padding: 0 var(--interspan-space-16) var(--interspan-space-24);
+  }
+  /* Every rule in the panel runs from edge to edge: the one under the tab names reaches the frame like the head's and
+   the foot's, while the names stay on the panel's text edge. */
+  .interspan-docs-panel-body > .interspan-tabs > .interspan-tabs-list {
+    --interspan-tabs-reach: var(--interspan-space-16);
+    background-position: 0 100%;
+    background-size: 100% var(--interspan-size-line);
+  }
+  .interspan-docs-panel-foot {
+    display: flex;
+    gap: var(--interspan-space-8);
+    padding: var(--interspan-space-12) var(--interspan-space-16);
+    border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  @media (min-width: 1100px) {
+    /* One height on every tab, so Send request never moves. */
+    .interspan-docs-beside-stick:has(> .interspan-docs-panel) {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - var(--interspan-size-header) - var(--interspan-page-top) - var(--interspan-space-64));
+      overflow: hidden;
+    }
+    .interspan-docs-panel {
+      flex: 1;
+    }
+    /* The tab names hold with the head; only the open tab's content scrolls. */
+    .interspan-docs-panel-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-block-end: 0;
+    }
+    .interspan-docs-panel-body > .interspan-tabs {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .interspan-docs-panel-body > .interspan-tabs > .interspan-tabs-list {
+      flex: none;
+    }
+    .interspan-docs-panel-body > .interspan-tabs > .interspan-tab-panel:not([hidden]) {
+      flex: 1;
+      min-height: 0;
+      margin-inline: calc(var(--interspan-space-16) * -1);
+      padding: var(--interspan-space-24) var(--interspan-space-16);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+  }
+  /* End: a page's last line, past a hairline: the icon links at its start and the credit at its end, on one middle line. */
+  .interspan-docs-end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--interspan-space-24);
+    padding-top: var(--interspan-space-40);
+    border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  .interspan-docs-socials {
+    display: flex;
+    align-items: center;
+    gap: var(--interspan-space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .interspan-docs-socials a,
+  .interspan-docs-credit {
+    position: relative;
+    display: flex;
+    color: var(--interspan-color-text-secondary);
+    text-decoration: none;
+    transition: color var(--interspan-duration-fast);
+  }
+  .interspan-docs-socials a::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+  }
+  .interspan-docs-socials svg {
+    display: block;
+    width: var(--interspan-size-box);
+    height: var(--interspan-size-box);
+  }
+  .interspan-docs-credit {
+    gap: 0.25em;
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+    text-box: trim-both cap alphabetic;
+  }
+  .interspan-docs-credit b {
+    font-weight: var(--interspan-font-weight-strong);
+  }
+  @media (hover: hover) {
+    .interspan-docs-socials a:hover,
+    .interspan-docs-credit:hover {
+      color: var(--interspan-color-text);
+    }
+  }
+  /* An optional value: its field, and at the field's end whether it is sent. The row shares the field's three lines
+   (label, box, error), and Include stands on the box's line, so an error under the field never moves it. It is centred
+   on the box's first line, one control high: with a mouse an option is lower than the box, and a box of many lines keeps
+   Include at its top. */
+  .interspan-docs-param {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    column-gap: var(--interspan-space-12);
+  }
+  .interspan-docs-param > .interspan-field {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+  .interspan-docs-param > .interspan-choice {
+    grid-area: 2 / 2;
+    align-self: start;
+    justify-content: center;
+    min-height: var(--interspan-control-large-height);
+  }
+  /* Wide: a table keeps to the text's width. Long code in the last cell, the description, breaks where it must, and a table that is still
+   too wide scrolls in its own box, so the page never scrolls sideways and nothing runs under the rail. */
+  [data-docs-wide] {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--interspan-color-border) transparent;
+  }
+  [data-docs-wide] td:last-child code {
+    overflow-wrap: anywhere;
+  }
+
+  /* Header: two lines from a tablet up, as docs sites lay theirs out. First the logo, a search box in the middle of the
+   window, and the actions and the mode switch at the end. Then the docs sets as tabs, the open
+   one underlined. Interspan's header is one line of links, so the parts are placed on a grid here and the header's
+   height, which every held part measures from, takes in the tabs. A phone keeps Interspan's logo and menu. */
+  .interspan-header-links > a {
+    white-space: nowrap;
+  }
+  @media (min-width: 640px) {
+    .interspan-docs,
+    .interspan-docs .interspan {
+      --interspan-docs-bar: calc(var(--interspan-unit) * 8);
+      --interspan-docs-tabs: var(--interspan-size-target);
+      --interspan-size-header: calc(var(--interspan-docs-bar) + var(--interspan-docs-tabs));
+    }
+    .interspan-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--interspan-space-64) * 6)) minmax(0, 1fr);
+      grid-template-rows: var(--interspan-docs-bar) var(--interspan-docs-tabs);
+      row-gap: 0;
+      align-items: center;
+    }
+    .interspan-header-end,
+    .interspan-header-actions {
+      display: contents;
+    }
+    .interspan-header-home {
+      grid-area: 1 / 1;
+      justify-self: start;
+    }
+    .interspan-header .interspan-command-trigger {
+      grid-area: 1 / 2;
+      justify-content: space-between;
+      width: 100%;
+      height: var(--interspan-control-large-height);
+      padding-inline: var(--interspan-space-16) var(--interspan-space-8);
+      background: var(--interspan-color-bg-subtle);
+      transition:
+        background-color var(--interspan-duration-fast),
+        color var(--interspan-duration-fast);
+    }
+    @media (hover: hover) {
+      .interspan-header .interspan-command-trigger:hover {
+        background: var(--interspan-color-bg-subtle-hover);
+      }
+    }
+    /* The end column holds the actions, the mode switch and the menu button at its end. */
+    .interspan-header-actions > button,
+    .interspan-header-actions > .interspan-docs-bar-end,
+    .interspan-header-mode,
+    .interspan-header-menu {
+      grid-area: 1 / 3;
+      justify-self: end;
+    }
+    .interspan-header-actions > button {
+      justify-self: start;
+    }
+    .interspan-header-actions > .interspan-docs-bar-end {
+      margin-inline-end: calc(var(--interspan-space-16) + var(--interspan-space-24));
+    }
+    .interspan-header-mode {
+      margin-inline-end: 0;
+    }
+    .interspan-header-links {
+      grid-area: 2 / 1 / 3 / -1;
+      align-self: stretch;
+      gap: var(--interspan-space-24);
+      /* One line, under the tabs: the bar and its tabs read as one header. */
+      background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 100% / 100%
+        var(--interspan-size-line);
+    }
+    .interspan-header-links > a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .interspan-header-links > a[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: var(--interspan-size-line);
+      background: var(--interspan-color-text);
+    }
+  }
+  /* One docs set has no tabs: the bar is the whole header. */
+  @media (min-width: 640px) {
+    .interspan-docs:not([data-tabs]),
+    .interspan-docs:not([data-tabs]) .interspan {
+      --interspan-docs-tabs: calc(var(--interspan-space-4) * 0);
+    }
+    .interspan-docs:not([data-tabs]) .interspan-header {
+      grid-template-rows: var(--interspan-docs-bar);
+    }
+  }
+  /* Under the desktop width the end also holds the contents' menu button: the search box takes the room that is left,
+   the actions step out, and under 700 the word Docs steps out. */
+  @media (min-width: 640px) and (max-width: 1099px) {
+    .interspan-header {
+      grid-template-columns: auto minmax(0, calc(var(--interspan-space-64) * 6)) minmax(
+          calc(var(--interspan-space-64) * 3),
+          1fr
+        );
+    }
+    .interspan-header-actions > .interspan-docs-bar-end {
+      display: none;
+    }
+    .interspan-header-mode {
+      margin-inline-end: var(--interspan-size-target);
+    }
+  }
+  @media (min-width: 640px) and (max-width: 699px) {
+    .interspan-header-home > a + a,
+    .interspan-header-home::before {
+      display: none;
+    }
+  }
+
+  /* Frame: the side menu, the text and its rail. Interspan's frame centers the text and its rail together and gives the
+   rail half the page at most. Here the text alone stands in the middle of the window, at its reading width: the menu
+   hangs off its left and the rail off its right, and a request panel runs to the page's right edge. Two equal columns
+   hold the text there. Neither gets narrower than what it holds, so on a laptop the text takes what is left between
+   them. The menu's column has one width on every page, so the text does not move from one section to the next. */
+  @media (min-width: 1100px) {
+    .interspan-page[data-frame] {
+      --interspan-docs-tree: calc(var(--interspan-space-64) * 4);
+      --interspan-docs-rail: calc(var(--interspan-space-64) * 4);
+      --interspan-docs-rail-gap: var(--interspan-space-64);
+    }
+    .interspan-page[data-frame]:has(.interspan-docs-beside[data-rail="code"]) {
+      --interspan-docs-rail: calc(var(--interspan-space-64) * 6);
+      --interspan-docs-rail-gap: var(--interspan-space-40);
+    }
+    .interspan-page[data-frame] > .interspan-page-body {
+      grid-template-columns:
+        minmax(calc(var(--interspan-docs-tree) + var(--interspan-space-64)), 1fr)
+        minmax(0, calc(var(--interspan-space-64) * 10.5))
+        minmax(calc(var(--interspan-docs-rail) + var(--interspan-docs-rail-gap)), 1fr);
+      column-gap: 0;
+    }
+    /* The text and the rail sit on the frame's own columns, so the page's column passes them down. */
+    .interspan-page[data-frame] .interspan-page-main {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      container-type: normal;
+    }
+    /* The side scrolls in its own box, which starts on its first line's capitals and so cuts that line's taller
+     letters. One small step of room over the line, taken back so the line stays where it was. */
+    .interspan-page[data-frame] .interspan-page-side {
+      width: calc(var(--interspan-docs-tree) + var(--interspan-space-16));
+      top: calc(var(--interspan-size-header) + var(--interspan-page-top) - var(--interspan-space-4));
+      margin-block-start: calc(var(--interspan-space-4) * -1);
+      padding-block-start: var(--interspan-space-4);
+    }
+  }
+  /* As in Interspan's Page (0.52): a page's own contents take a column only from 1400 wide, and an empty rail never does,
+   so on a small laptop the text keeps its reading width. */
+  .interspan-page[data-frame]:has(.interspan-docs-beside[data-rail="words"] > .interspan-docs-beside-rail:empty) {
+    --interspan-docs-rail: calc(var(--interspan-space-4) * 0);
+    --interspan-docs-rail-gap: calc(var(--interspan-space-4) * 0);
+  }
+  @media (min-width: 1100px) and (max-width: 1399px) {
+    .interspan-page[data-frame]:has(.interspan-docs-beside[data-rail="words"]) {
+      --interspan-docs-rail: calc(var(--interspan-space-4) * 0);
+      --interspan-docs-rail-gap: calc(var(--interspan-space-4) * 0);
+    }
+    .interspan-docs-beside[data-rail="words"] > .interspan-docs-beside-rail {
+      display: none;
+    }
+  }
+  /* A closed folder inside an open one keeps its arrow down: Interspan turns every arrow under an open folder. */
+  .interspan-nav-folder:not([data-open]) > button > .interspan-nav-folder-arrow {
+    rotate: none;
+  }
+
+  /* A small laptop has no room for the tree, the text and the request panel side by side: there the panel stands after
+   the text, as it does on a tablet, and the text keeps its width. */
+  @media (min-width: 1100px) and (max-width: 1359px) {
+    .interspan-page[data-frame]:has(.interspan-docs-beside[data-rail="code"]) {
+      --interspan-docs-rail: calc(var(--interspan-space-4) * 0);
+      --interspan-docs-rail-gap: calc(var(--interspan-space-4) * 0);
+    }
+    .interspan-docs-beside[data-rail="code"] > .interspan-docs-beside-rail {
+      grid-column: 1;
+      width: auto;
+      margin-inline-start: 0;
+    }
+    .interspan-docs-beside[data-rail="code"] .interspan-docs-beside-stick {
+      position: static;
+      height: auto;
+      max-height: none;
+    }
+    .interspan-docs-beside[data-rail="code"]
+      .interspan-docs-panel-body
+      > .interspan-tabs
+      > .interspan-tab-panel:not([hidden]) {
+      overflow: visible;
+    }
+  }
+}
+
+/* InMode has no box of its own, so the space Prose sets over it falls on what it holds. */
+.interspan-docs .interspan-prose > .interspan-in-mode:not(:first-child) > * {
+  margin-top: var(--interspan-space-24);
+}
+
+/* Rail: the headings inside the part being read, one step in. Interspan's rail rules reach every list in it, so the
+   inner list gives back what only the outer one needs: its place under the header and the lift onto the text's top. */
+.interspan-docs-rail ol ol {
+  position: relative;
+  top: auto;
+  margin-block-start: 0;
+  padding-inline-start: var(--interspan-space-12);
+}
+
+/* A hairline beside what a folder or an open part holds, so the eye can tell where it ends and whose it is. It is drawn
+   over the list, a link's reach above the first row and below the last, and takes no room: nothing moves. */
+.interspan-docs .interspan-nav-folder > div > ul {
+  position: relative;
+}
+.interspan-docs .interspan-nav-folder > div > ul::before,
+.interspan-docs-rail ol ol::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--interspan-space-8) * -1);
+  inset-inline-start: 0;
+  width: var(--interspan-size-line);
+  background: var(--interspan-color-border);
+}
+/* The rail's rows carry their own room above and below, so its line ends on the rows. */
+.interspan-docs-rail ol ol::before {
+  inset-block: 0;
+}
+
+/* The bar's end: its actions, the main one last. Under the desktop width the bar has room for the main one only. */
+.interspan-docs-bar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .interspan-docs-bar-end > :not(:last-child) {
+    display: none;
+  }
+}
+/* On a phone the bar keeps the main action and the menu's end holds the others. */
+@media (max-width: 639px) {
+  .interspan-header-actions .interspan-docs-bar-end > :not(:last-child),
+  .interspan-menu-actions .interspan-docs-bar-end > :last-child {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .interspan-header-actions > .interspan-docs-bar-end {
+    display: none;
+  }
+}
+
+/* A set's lead link, which opens its menu, is drawn as a quiet button, set apart from the pages. It keeps its row's
+   place in the menu: the button's extra height hangs above and below the row, so the rows under it stay where they were. */
+.interspan-docs[data-lead] .interspan-nav > div:last-child > ul > li:first-child > a {
+  /* A block, not inline: an inline box would sit on the row's line and stretch the row past its pitch. */
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  height: var(--interspan-control-small-height);
+  margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
+  /* The words stay on the menu's edge with the rest; the fill reaches out past them. */
+  margin-inline-start: calc(var(--interspan-space-12) * -1);
+  padding-inline: var(--interspan-space-12);
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
+  text-box: none;
+  transition: background-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-docs[data-lead] .interspan-nav > div:last-child > ul > li:first-child > a:hover {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
+}
+
+/* Code in a field reads at the code blocks' size, so a request typed in the playground matches the same request shown
+   beside it. Interspan keeps a mono field at the field's own size; on a phone the field keeps its phone size so typing never
+   zooms the page. */
+@media (min-width: 640px) {
+  .interspan-docs .interspan-field[data-mono] > :is(input, textarea),
+  .interspan-docs .interspan-docs-lead-words {
+    font: var(--interspan-font-code);
+  }
+}
+
+/* A section's way back stands above the section's name, apart from its pages: it leaves the section, it is not one of
+   them. The group's list lends its rows to the group, so the first row can go ahead of the name. The section is the
+   nav's last group: alone on a desktop, after the docs sets in the phone's menu. */
+.interspan-docs[data-back] .interspan-nav > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-nav-step);
+}
+.interspan-docs[data-back] .interspan-nav > div:last-child > ul {
+  display: contents;
+}
+.interspan-docs[data-back] .interspan-nav > div:last-child > .interspan-nav-name {
+  margin-bottom: 0;
+}
+.interspan-docs[data-back] .interspan-nav > div:last-child > ul > li:first-child {
+  order: -1;
+  margin-bottom: var(--interspan-space-24);
+}

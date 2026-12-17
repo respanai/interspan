@@ -1,6 +1,6 @@
 {
   "name": "@interspan/react",
-  "version": "0.83.0",
+  "version": "0.84.0",
   "description": "Interspan for React: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "react",
@@ -42,6 +42,11 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./docs": {
+      "types": "./dist/docs/index.d.ts",
+      "default": "./dist/docs/index.js"
+    },
+    "./docs/style.css": "./dist/docs/style.css",
     "./highlight": {
       "types": "./dist/highlight.d.ts",
       "default": "./dist/highlight.js"
@@ -64,10 +69,14 @@
     "react": ">=19",
     "react-dom": ">=19",
     "mermaid": ">=13",
+    "next": ">=15",
     "shiki": ">=4"
   },
   "peerDependenciesMeta": {
     "mermaid": {
+      "optional": true
+    },
+    "next": {
       "optional": true
     },
     "shiki": {

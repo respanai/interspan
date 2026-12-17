@@ -1,5 +1,6 @@
 /* Prose: plain HTML set for long reading. Its rules reach plain elements only: a component placed inside (Steps, a Table,
-   a LinkCard) and everything in it keep their own look, with no second number or stray underline.
+   a LinkCard) and everything in it keep their own look, with no second number or stray underline. A Prose placed inside such a
+   component (the words of a Step, a Tab, a Callout) is a reading of its own again.
    Set for long reading, 15/24 on a 600 measure, on one rhythm. Blocks sit 24 apart; a second-level heading takes a section's space above, a third-level 40, and each holds the block after it. */
 @layer interspan.components {
 .interspan-prose {
@@ -9,6 +10,7 @@
   letter-spacing: var(--interspan-tracking-reading);
   color: var(--interspan-color-text);
 }
+/* The rhythm reaches every block, a component too. */
 .interspan-prose > * {
   margin-block: var(--interspan-space-24) 0;
 }
@@ -22,150 +24,153 @@
 .interspan-prose:first-child > :first-child {
   margin-top: 0;
 }
-.interspan-prose :is(h2, h3, p, li, blockquote, figcaption):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  text-box: trim-both cap alphabetic;
-  text-wrap: pretty;
-}
-/* A second-level heading opens a section: as far from what came before as one Section from the next, 104 on a desktop and 64
-   under it, so a docs page set in Prose reads on the same rhythm as one built from Sections. */
-.interspan-prose h2:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  margin-top: var(--interspan-layout-section);
-  font: var(--interspan-font-heading);
-  letter-spacing: var(--interspan-tracking-heading);
-}
-.interspan-prose h3:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  margin-top: var(--interspan-space-40);
-  font: var(--interspan-font-reading);
-  font-weight: var(--interspan-font-weight-strong);
-}
-/* Fourth level and below: the reading size, strong, closer to what it heads. Documents written for other tools go that deep. */
-.interspan-prose :is(h4, h5, h6):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  margin-top: var(--interspan-space-24);
-  font: var(--interspan-font-reading);
-  font-weight: var(--interspan-font-weight-strong);
-  color: var(--interspan-color-text-secondary);
-  text-box: trim-both cap alphabetic;
-  break-after: avoid;
-}
-.interspan-prose :is(h2, h3):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  break-after: avoid;
-  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
-}
-.interspan-prose strong:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  font-weight: var(--interspan-font-weight-strong);
-}
-/* A link written in the text. A component placed in Prose (a Button, a LinkCard) keeps its own look. */
-.interspan-prose a:not([class]) {
-  color: inherit;
-  text-decoration: underline var(--interspan-color-text-quaternary) var(--interspan-size-line);
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--interspan-duration-fast);
-}
-@media (hover: hover) {
-  .interspan-prose a:not([class]):hover {
-    text-decoration-color: currentColor;
+/* The look of plain elements ends at a component, and starts again at a Prose inside one. */
+@scope (.interspan-prose) to ([class*="interspan-"]:not(.interspan-prose)) {
+  :scope :is(h2, h3, p, li, blockquote, figcaption):where(:not([class*="interspan-"])) {
+    text-box: trim-both cap alphabetic;
+    text-wrap: pretty;
   }
-}
-.interspan-prose :is(ul, ol):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-16);
-  list-style: none;
-  counter-reset: interspan-prose;
-}
-.interspan-prose li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  position: relative;
-  padding-inline-start: var(--interspan-space-24);
-}
-.interspan-prose ul > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: calc(0.5cap - var(--interspan-space-4) / 2);
-  width: var(--interspan-space-4);
-  height: var(--interspan-space-4);
-  background: var(--interspan-color-text-quaternary);
-}
-.interspan-prose ol > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  counter-increment: interspan-prose;
-}
-.interspan-prose ol > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::before {
-  content: counter(interspan-prose);
-  position: absolute;
-  top: 0;
-  text-box: inherit;
-  inset-inline-start: 0;
-  color: var(--interspan-color-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.interspan-prose blockquote:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  font: var(--interspan-font-lead);
-  letter-spacing: var(--interspan-tracking-lead);
-}
-.interspan-prose :not(pre) > code:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  padding: 0 var(--interspan-space-4);
-  background: var(--interspan-color-bg-subtle);
-  font: var(--interspan-font-code);
-  line-height: 1;
-  letter-spacing: var(--interspan-tracking-code);
-}
-.interspan-prose pre:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: var(--interspan-space-16);
-  background: var(--interspan-color-bg-subtle);
-  font: var(--interspan-font-code);
-  letter-spacing: var(--interspan-tracking-code);
-  tab-size: 2;
-}
-.interspan-prose pre:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::-webkit-scrollbar {
-  display: none;
-}
-.interspan-prose :is(img, video):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-.interspan-prose figure:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-16);
-}
-.interspan-prose figcaption:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-  color: var(--interspan-color-text-secondary);
-}
-.interspan-prose hr:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  border: 0;
-  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
-}
-.interspan-prose table:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  width: 100%;
-  border-collapse: collapse;
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-  font-variant-numeric: tabular-nums;
-}
-.interspan-prose :is(th, td):where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  padding-block: var(--interspan-space-16);
-  padding-inline: var(--interspan-space-24) 0;
-  text-align: start;
-  vertical-align: baseline;
-  font-weight: var(--interspan-font-weight-regular);
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
-}
-.interspan-prose :is(th, td):first-child:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  padding-inline-start: 0;
-}
-.interspan-prose th:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *)) {
-  padding-top: 0;
-  color: var(--interspan-color-text-secondary);
-}
-/* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */
-@supports not (text-box: trim-both cap alphabetic) {
-  .interspan-prose ul > li:where(:not([class*="interspan-"], .interspan-prose [class*="interspan-"] *))::before {
-    top: calc(0.5lh - var(--interspan-space-4) / 2);
+  /* A second-level heading opens a section: as far from what came before as one Section from the next, 104 on a desktop and 64
+     under it, so a docs page set in Prose reads on the same rhythm as one built from Sections. */
+  :scope h2:where(:not([class*="interspan-"])) {
+    margin-top: var(--interspan-layout-section);
+    font: var(--interspan-font-heading);
+    letter-spacing: var(--interspan-tracking-heading);
+  }
+  :scope h3:where(:not([class*="interspan-"])) {
+    margin-top: var(--interspan-space-40);
+    font: var(--interspan-font-reading);
+    font-weight: var(--interspan-font-weight-strong);
+  }
+  /* Fourth level and below: the reading size, strong, closer to what it heads. Documents written for other tools go that deep. */
+  :scope :is(h4, h5, h6):where(:not([class*="interspan-"])) {
+    margin-top: var(--interspan-space-24);
+    font: var(--interspan-font-reading);
+    font-weight: var(--interspan-font-weight-strong);
+    color: var(--interspan-color-text-secondary);
+    text-box: trim-both cap alphabetic;
+    break-after: avoid;
+  }
+  :scope :is(h2, h3):where(:not([class*="interspan-"])) {
+    break-after: avoid;
+    scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+  }
+  :scope strong:where(:not([class*="interspan-"])) {
+    font-weight: var(--interspan-font-weight-strong);
+  }
+  /* A link written in the text. A component placed in Prose (a Button, a LinkCard) keeps its own look. */
+  :scope a:not([class]) {
+    color: inherit;
+    text-decoration: underline var(--interspan-color-text-quaternary) var(--interspan-size-line);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--interspan-duration-fast);
+  }
+  @media (hover: hover) {
+    :scope a:not([class]):hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  :scope :is(ul, ol):where(:not([class*="interspan-"])) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--interspan-space-16);
+    list-style: none;
+    counter-reset: interspan-prose;
+  }
+  :scope li:where(:not([class*="interspan-"])) {
+    position: relative;
+    padding-inline-start: var(--interspan-space-24);
+  }
+  :scope ul > li:where(:not([class*="interspan-"]))::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.5cap - var(--interspan-space-4) / 2);
+    width: var(--interspan-space-4);
+    height: var(--interspan-space-4);
+    background: var(--interspan-color-text-quaternary);
+  }
+  :scope ol > li:where(:not([class*="interspan-"])) {
+    counter-increment: interspan-prose;
+  }
+  :scope ol > li:where(:not([class*="interspan-"]))::before {
+    content: counter(interspan-prose);
+    position: absolute;
+    top: 0;
+    text-box: inherit;
+    inset-inline-start: 0;
+    color: var(--interspan-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  :scope blockquote:where(:not([class*="interspan-"])) {
+    font: var(--interspan-font-lead);
+    letter-spacing: var(--interspan-tracking-lead);
+  }
+  :scope :not(pre) > code:where(:not([class*="interspan-"])) {
+    padding: 0 var(--interspan-space-4);
+    background: var(--interspan-color-bg-subtle);
+    font: var(--interspan-font-code);
+    line-height: 1;
+    letter-spacing: var(--interspan-tracking-code);
+  }
+  :scope pre:where(:not([class*="interspan-"])) {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: var(--interspan-space-16);
+    background: var(--interspan-color-bg-subtle);
+    font: var(--interspan-font-code);
+    letter-spacing: var(--interspan-tracking-code);
+    tab-size: 2;
+  }
+  :scope pre:where(:not([class*="interspan-"]))::-webkit-scrollbar {
+    display: none;
+  }
+  :scope :is(img, video):where(:not([class*="interspan-"])) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  :scope figure:where(:not([class*="interspan-"])) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--interspan-space-16);
+  }
+  :scope figcaption:where(:not([class*="interspan-"])) {
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+    color: var(--interspan-color-text-secondary);
+  }
+  :scope hr:where(:not([class*="interspan-"])) {
+    border: 0;
+    border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  :scope table:where(:not([class*="interspan-"])) {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+    font-variant-numeric: tabular-nums;
+  }
+  :scope :is(th, td):where(:not([class*="interspan-"])) {
+    padding-block: var(--interspan-space-16);
+    padding-inline: var(--interspan-space-24) 0;
+    text-align: start;
+    vertical-align: baseline;
+    font-weight: var(--interspan-font-weight-regular);
+    border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  :scope :is(th, td):first-child:where(:not([class*="interspan-"])) {
+    padding-inline-start: 0;
+  }
+  :scope th:where(:not([class*="interspan-"])) {
+    padding-top: 0;
+    color: var(--interspan-color-text-secondary);
+  }
+  /* Without trimming the line keeps its half-leading above the capitals, so the mark centers on the line instead. */
+  @supports not (text-box: trim-both cap alphabetic) {
+    :scope ul > li:where(:not([class*="interspan-"]))::before {
+      top: calc(0.5lh - var(--interspan-space-4) / 2);
+    }
   }
 }
 }

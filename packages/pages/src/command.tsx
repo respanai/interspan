@@ -216,7 +216,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
         </span>
       </>
     );
-    const key = `${hit.item.group}-${hit.item.title}`;
+    const key = `${hit.item.group}-${hit.item.title}-${hit.item.href ?? hit.item.copy ?? hit.item.trail ?? ""}`;
     // A page is a real link, so the browser's own ways to open it (middle click, ⌘ or Ctrl click) all work.
     // A plain click follows it and closes the card; a click that opens a new tab leaves the card open.
     if (hit.item.href !== undefined)

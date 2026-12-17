@@ -4,6 +4,7 @@
 //   dist/*.js, *.d.ts  the components, compiled, "use client" kept, so no transpile step in the project
 //   dist/style.css     fonts, tokens and every component in one file, with no @import left to resolve
 //   dist/fonts/        Inter and Respan Mono, the only files style.css points at
+//   dist/docs/          interspan/docs: a docs site's shell, pages, MDX parts and API reference, and its style.css
 //   dist/blocks/       the docs' blocks, one file each, copied by `npx interspan add <block>`
 // packages/react/dist: the same components, stylesheet and fonts, without the blocks.
 // packages/solid/dist: the SolidJS components (scripts/build-solid.ts), with the same stylesheet and fonts.
@@ -26,10 +27,10 @@ mkdirSync(join(dist, "fonts"), { recursive: true });
 
 // 1. Components. Relative imports get their .js, so every bundler and Node resolve them as written.
 execFileSync(join(root, "node_modules/.bin/tsc"), ["-p", join(pkg, "tsconfig.build.json")], { stdio: "inherit" });
-for (const file of readdirSync(dist)) {
+for (const file of readdirSync(dist, { recursive: true }) as string[]) {
   if (!/\.(js|d\.ts)$/.test(file)) continue;
   const path = join(dist, file);
-  const text = readFileSync(path, "utf8").replace(/(from\s+|import\s*\(\s*)"(\.\/[^"]+?)"/g, (_, lead, spec) =>
+  const text = readFileSync(path, "utf8").replace(/(from\s+|import\s*\(\s*)"(\.\.?\/[^"]+?)"/g, (_, lead, spec) =>
     spec.endsWith(".js") ? `${lead}"${spec}"` : `${lead}"${spec}.js"`,
   );
   writeFileSync(path, text);
@@ -56,6 +57,8 @@ function inline(file: string): string {
 }
 const header = `/* Interspan ${JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version}. Fonts, tokens and every component. */\n`;
 writeFileSync(join(dist, "style.css"), header + inline(join(src, "style.css")));
+// The docs layout has its own stylesheet: it sets the header and the frame for a docs site, so it is not in style.css.
+writeFileSync(join(dist, "docs/style.css"), inline(join(src, "styles/docs.css")));
 writeFileSync(join(dist, "roboto-mono.css"), inline(join(src, "fonts-roboto-mono.css")));
 // Every typeface travels with its license: the fonts are under the SIL Open Font License, not MIT.
 copyFileSync(join(root, "site/public/fonts/respan-mono/OFL.txt"), join(dist, "fonts", "OFL-respan-mono.txt"));
