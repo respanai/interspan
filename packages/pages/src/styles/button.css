@@ -1,4 +1,4 @@
-/* Button: two sizes, five variants. The size is the button's own; only a Controls group around it sets another, so a row of controls is one height. */
+/* Button: two sizes, five variants. The size is the button's own; a group around it (Controls, a Form) sets the group's instead, so a button is as tall as the fields beside it. */
 @layer interspan.components {
 .interspan-button {
   position: relative;
@@ -16,7 +16,7 @@
   touch-action: manipulation;
   transition: background-color var(--interspan-duration-fast);
 }
-/* The size sets four values a control reads (see base.css). Inside Controls the group's size sets them instead. */
+/* The size sets the values a control reads (see base.css). Inside a group the group's size sets them instead. */
 .interspan-button {
   height: var(--interspan-control-height);
   padding-inline: var(--interspan-control-padding);
@@ -28,16 +28,16 @@
 }
 /* In a row of controls on a phone, words the size of the fields' words beside it. */
 @media (max-width: 639px) {
-  .interspan-controls[data-size] .interspan-button {
+  .interspan-sized[data-size] .interspan-button {
     font-size: var(--interspan-size-input-phone);
   }
 }
-/* A small button still gives a finger the full target, without taking the room. */
-.interspan-button[data-size="small"]:not(.interspan-controls[data-size="large"] *)::after {
+/* A button shorter or narrower than a finger still gives it the full target, without taking the room. */
+.interspan-button::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+  inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
 }
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
@@ -78,25 +78,10 @@
   width: var(--interspan-button-icon-size);
   height: var(--interspan-button-icon-size);
 }
-.interspan-button[data-size="small"] {
-  --interspan-button-icon-size: var(--interspan-size-icon);
-}
-.interspan-button[data-size="large"] {
-  --interspan-button-icon-size: var(--interspan-size-icon-large);
-}
 /* A mark alone: square, its height across. */
 .interspan-button[data-icon-only] {
+  width: var(--interspan-control-height);
   padding-inline: 0;
-}
-.interspan-button[data-icon-only][data-size="small"] {
-  width: var(--interspan-control-small-height);
-}
-.interspan-button[data-icon-only][data-size="large"] {
-  width: var(--interspan-control-large-height);
-}
-/* A small button gives a finger the full width too. */
-.interspan-button[data-icon-only][data-size="small"]::after {
-  inset-inline: calc((var(--interspan-control-small-height) - var(--interspan-size-target)) / 2);
 }
 .interspan-button[data-variant="primary"] {
   background-color: var(--interspan-color-bg-inverse);

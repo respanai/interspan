@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.85.0 (2026-12-17)
+
+Buttons as tall as the fields beside them
+
+- BREAKING: Form sets one size for its fields and its buttons, `size`, large unless given. A Form's Save or Continue is now as tall as its fields; it was small by default under large fields. Its note keeps its own size, in label text. `size="large"` on a Form's buttons and fields can go.
+- A form Dialog's fields and buttons are large together. Confirm and secret dialogs, with no fields, keep small buttons.
+- Controls and Form share one size rule: inside a group a control takes the nearest group's size, whatever it was given. A Controls inside a Form takes the Controls' size.
+- A button's icon, an icon-only button's width, a field's unit and a text area's padding follow the group's size too, and a plain button at a row's end hangs by its padding at either size.
+
 ## 0.84.2 (2026-12-17)
 
 - Form's note ("Have an account? Sign in") is set in label text, secondary, so it never reads bigger than the buttons above it. It was in body text, larger than a small button's label.

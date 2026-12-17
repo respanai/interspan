@@ -144,32 +144,43 @@
 }
 }
 
-/* A control's size: the four values Button, Field and Select read. Its own size sets them, unless a Controls group
-   around it sets the group's, so side by side every control is one height and one text size. */
+/* A control's size: the values Button, Field and Select read. Its own size sets them, unless a group around it
+   (Controls, a Form's fields and buttons, a form Dialog) sets one: then the nearest group's values reach it by
+   inheritance, so side by side every control is one height and one text size, and a button is never smaller than the
+   field beside it. */
 @layer interspan.base {
-:is(.interspan-button, .interspan-field, .interspan-select)[data-size="small"],
-.interspan-controls[data-size="small"] :is(.interspan-button, .interspan-field, .interspan-select) {
+:is(.interspan-button, .interspan-field, .interspan-select)[data-size="small"]:not(.interspan-sized *),
+.interspan-sized[data-size="small"] {
   --interspan-control-height: var(--interspan-control-small-height);
   --interspan-control-padding: var(--interspan-control-small-padding);
   --interspan-control-font: var(--interspan-font-label);
   --interspan-control-tracking: var(--interspan-tracking-label);
+  --interspan-button-icon-size: var(--interspan-size-icon);
+  --interspan-field-padding: var(--interspan-control-small-padding);
+  --interspan-field-padding-block: var(--interspan-space-8);
 }
-:is(.interspan-button, .interspan-field, .interspan-select)[data-size="large"],
-.interspan-controls[data-size="large"] :is(.interspan-button, .interspan-field, .interspan-select) {
+:is(.interspan-button, .interspan-field, .interspan-select)[data-size="large"]:not(.interspan-sized *),
+.interspan-sized[data-size="large"] {
   --interspan-control-height: var(--interspan-control-large-height);
   --interspan-control-padding: var(--interspan-control-large-padding);
   --interspan-control-font: var(--interspan-font-body);
   --interspan-control-tracking: var(--interspan-tracking-body);
+  --interspan-button-icon-size: var(--interspan-size-icon-large);
+  --interspan-field-padding: var(--interspan-space-16);
+  --interspan-field-padding-block: var(--interspan-space-12);
 }
 }
-/* On a phone a row of controls takes a finger's height, and the field's phone text size, so the row stays one height. */
+/* On a phone a group of controls takes a finger's height, and the field's phone text size, so the row stays one height. */
 @layer interspan.base {
 @media (max-width: 639px) {
-  .interspan-controls[data-size] :is(.interspan-button, .interspan-field, .interspan-select) {
+  .interspan-sized[data-size] {
     --interspan-control-height: var(--interspan-control-large-height);
     --interspan-control-padding: var(--interspan-control-large-padding);
     --interspan-control-font: var(--interspan-font-body);
     --interspan-control-tracking: var(--interspan-tracking-body);
+    --interspan-button-icon-size: var(--interspan-size-icon-large);
+    --interspan-field-padding: var(--interspan-space-16);
+    --interspan-field-padding-block: var(--interspan-space-12);
   }
 }
 }

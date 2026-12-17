@@ -198,7 +198,8 @@ export function Dialog(props: DialogProps) {
     body = (
       <form
         id={formId}
-        className="interspan-dialog-form"
+        className="interspan-dialog-form interspan-sized"
+        data-size="large"
         onSubmit={(e) => {
           e.preventDefault();
           if (!isPending) void run(() => submit(new FormData(e.currentTarget)));
@@ -291,7 +292,12 @@ export function Dialog(props: DialogProps) {
         {actions || errorLine ? (
           <div className="interspan-dialog-foot">
             {errorLine}
-            {actions ? <div className="interspan-dialog-actions">{actions}</div> : null}
+            {actions ? (
+              // A form's buttons take its fields' size; a confirm or a secret has no fields, so its buttons stay small.
+              <div className={props.kind === "form" ? "interspan-dialog-actions interspan-sized" : "interspan-dialog-actions"} data-size={props.kind === "form" ? "large" : undefined}>
+                {actions}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>

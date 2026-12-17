@@ -13,7 +13,7 @@ export default function FormSignIn() {
         <Form
           onSubmit={(e) => e.preventDefault()}
           actions={
-            <Button size="large" variant="primary" type="submit" fullWidth>
+            <Button variant="primary" type="submit" fullWidth>
               Continue
             </Button>
           }
@@ -26,8 +26,8 @@ export default function FormSignIn() {
             </>
           }
         >
-          <Field size="large" label="Email" name="email" type="email" autoComplete="email" />
-          <Field size="large" label="Password" name="password" type="password" autoComplete="current-password" />
+          <Field label="Email" name="email" type="email" autoComplete="email" />
+          <Field label="Password" name="password" type="password" autoComplete="current-password" />
         </Form>
       </Stack>
     </Narrow>

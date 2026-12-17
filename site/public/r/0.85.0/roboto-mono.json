@@ -1,0 +1,20 @@
+{
+  "name": "interspan-roboto-mono",
+  "type": "registry:component",
+  "title": "Interspan roboto-mono",
+  "dependencies": [
+    "@fontsource-variable/roboto-mono"
+  ],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.85.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/fonts-roboto-mono.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/fonts-roboto-mono.css",
+      "type": "registry:file",
+      "target": "components/interspan/fonts-roboto-mono.css",
+      "content": "/*\n * Roboto Mono, for data-mono=\"roboto\" on <html>. Load it instead of nothing else: the browser fetches a face only\n * when text is set in it, so a page on Respan Mono never downloads these files. SIL Open Font License 1.1.\n */\n@import \"@fontsource-variable/roboto-mono/wght.css\";\n@import \"@fontsource-variable/roboto-mono/wght-italic.css\";\n"
+    }
+  ]
+}

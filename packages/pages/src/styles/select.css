@@ -65,7 +65,7 @@
 }
 @media (max-width: 639px) {
   .interspan-select:not([data-size="small"]) select,
-  .interspan-controls[data-size] .interspan-select select {
+  .interspan-sized[data-size] .interspan-select select {
     font-size: var(--interspan-size-input-phone);
   }
 }
