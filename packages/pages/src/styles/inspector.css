@@ -78,6 +78,18 @@
   display: flex;
   flex-direction: column;
 }
+/* Standing open in a column of the page: no panel edge, so its text starts on the column's edges and its title on the
+   top line the column next to it starts on. The hairlines still part the head and the sections. */
+.interspan-inspector[data-standing] {
+  block-size: auto;
+  background: none;
+}
+.interspan-inspector[data-standing] .interspan-inspector-head {
+  padding: 0 0 var(--interspan-space-24);
+}
+.interspan-inspector[data-standing] .interspan-inspector-section {
+  padding-inline: 0;
+}
 .interspan-inspector-section {
   display: flex;
   flex-direction: column;

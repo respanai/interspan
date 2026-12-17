@@ -2,6 +2,7 @@ import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, ReactNode, Re
 import type { ControlSize } from "./tokens";
 import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
+import { opening, type LinkOpening } from "./link-opening";
 import { Tooltip } from "./tooltip";
 import { CopyingButton } from "./copy-button";
 
@@ -23,8 +24,9 @@ type Labelled = { children: ReactNode; icon?: ReactNode; label?: never };
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
 type IconOnly = { icon: ReactNode; label: string; children?: never };
 
-type AsLink = { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
-type AsButton = {
+type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type NotALink = { download?: never; prefetch?: never; newTab?: never };
+type AsButton = NotALink & {
   href?: never;
   copy?: never;
   /** The element, for a menu or popover anchored to it (React 19 ref). */
@@ -46,7 +48,7 @@ type AsButton = {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 
 export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 
@@ -93,7 +95,7 @@ export function Button({ ref, ...props }: ButtonProps) {
         {inner}
       </a>
     ) : (
-      <Anchor {...shared} ref={ref as Ref<HTMLAnchorElement>} href={props.href}>
+      <Anchor {...shared} {...opening(props)} ref={ref as Ref<HTMLAnchorElement>} href={props.href}>
         {inner}
       </Anchor>
     );

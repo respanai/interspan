@@ -191,6 +191,27 @@ export default function Page() {
               "None",
             ],
             [
+              <Code key="dl" copy>
+                download
+              </Code>,
+              "With href, saves the file instead of opening it. A string names the file. Always a plain a.",
+              "None",
+            ],
+            [
+              <Code key="nt" copy>
+                newTab
+              </Code>,
+              "With href, opens a page of this site in a new tab. Links that leave the site always do.",
+              "false",
+            ],
+            [
+              <Code key="pf" copy>
+                prefetch
+              </Code>,
+              "With href, passed to the LinkProvider component, for one Next.js Link's prefetch.",
+              "The component's own",
+            ],
+            [
               <Code key="4" copy>
                 fullWidth
               </Code>,

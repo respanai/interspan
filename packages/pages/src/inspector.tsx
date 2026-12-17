@@ -8,7 +8,7 @@ import { Text } from "./text";
 export type InspectorStatus = { label: string; tone: BadgeTone };
 
 /**
- * One selected thing, in detail, in a panel docked beside the work (`Dock`). Three levels and no more: the title, a
+ * One selected thing, in detail, in a panel docked beside the work (`Dock`), or standing open in a column of the page. Three levels and no more: the title, a
  * section's name, the content. The title and its line stay put; the sections scroll under them in their own box.
  * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
  */
@@ -17,7 +17,8 @@ export function Inspector(props: {
   /** One line under the title: when, where, who. Never a sentence. */
   meta?: string;
   status?: InspectorStatus;
-  onClose: () => void;
+  /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
+  onClose?: () => void;
   /** InspectorSection, one per kind of detail. */
   children: ReactNode;
 }) {
@@ -25,16 +26,17 @@ export function Inspector(props: {
   return (
     <aside
       className="interspan-inspector"
+      data-standing={props.onClose ? undefined : ""}
       aria-labelledby={id}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && !e.defaultPrevented) props.onClose();
+        if (e.key === "Escape" && !e.defaultPrevented && props.onClose) props.onClose();
       }}
     >
       <header className="interspan-inspector-head">
         <Text as="h2" size="heading" id={id}>
           {props.title}
         </Text>
-        <button className="interspan-inspector-close" type="button" aria-label="Close" onClick={props.onClose} />
+        {props.onClose ? <button className="interspan-inspector-close" type="button" aria-label="Close" onClick={props.onClose} /> : null}
         {props.status || props.meta ? (
           <p className="interspan-inspector-meta">
             {props.status ? <Badge tone={props.status.tone}>{props.status.label}</Badge> : null}

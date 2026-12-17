@@ -56,6 +56,7 @@ import form_settings from "./form/settings";
 import form_sign_in from "./form/sign-in";
 import heading_page from "./heading/page";
 import heading_section from "./heading/section";
+import inspector_column from "./inspector/column";
 import inspector_docked from "./inspector/docked";
 import layout_beside from "./layout/beside";
 import layout_controls from "./layout/controls";
@@ -187,6 +188,7 @@ export const examples = {
   "form/sign-in": form_sign_in,
   "heading/page": heading_page,
   "heading/section": heading_section,
+  "inspector/column": inspector_column,
   "inspector/docked": inspector_docked,
   "layout/beside": layout_beside,
   "layout/controls": layout_controls,

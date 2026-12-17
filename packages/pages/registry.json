@@ -1,5 +1,5 @@
 {
-  "version": "0.73.0",
+  "version": "0.74.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -14,6 +14,7 @@
         "styles/marks.css",
         "styles/scroll.css",
         "scroll-thumb.tsx",
+        "scroll-state.ts",
         "zoom.ts"
       ],
       "packages": [
@@ -37,8 +38,7 @@
     "scroll-area": {
       "files": [
         "scroll-area.tsx",
-        "focus-stop.ts",
-        "scroll-state.ts"
+        "focus-stop.ts"
       ]
     },
     "layout": {
@@ -61,6 +61,7 @@
     "link": {
       "files": [
         "link.tsx",
+        "link-opening.ts",
         "styles/link.css"
       ]
     },
@@ -164,6 +165,7 @@
     "field": {
       "files": [
         "field.tsx",
+        "field-error.ts",
         "date-input.tsx",
         "styles/field.css"
       ],
@@ -175,6 +177,7 @@
     "select": {
       "files": [
         "select.tsx",
+        "field-error.ts",
         "styles/select.css"
       ],
       "needs": [
@@ -245,6 +248,7 @@
     "one-time-code": {
       "files": [
         "one-time-code.tsx",
+        "field-error.ts",
         "styles/one-time-code.css"
       ]
     },
@@ -253,6 +257,9 @@
         "tabs.tsx",
         "focus-stop.ts",
         "styles/tabs.css"
+      ],
+      "needs": [
+        "scroll-area"
       ]
     },
     "accordion": {
@@ -264,10 +271,15 @@
     "dialog": {
       "files": [
         "dialog.tsx",
+        "field-error.ts",
         "styles/dialog.css"
       ],
       "needs": [
-        "text"
+        "text",
+        "button",
+        "code",
+        "scroll-area",
+        "tabs"
       ]
     },
     "form": {
@@ -302,10 +314,12 @@
     "rows": {
       "files": [
         "rows.tsx",
+        "rows-choice.tsx",
         "styles/rows.css"
       ],
       "needs": [
-        "link"
+        "link",
+        "badge"
       ]
     },
     "figures": {
@@ -415,7 +429,8 @@
       "needs": [
         "text",
         "link",
-        "mode"
+        "mode",
+        "badge"
       ]
     },
     "chart": {
@@ -423,6 +438,9 @@
         "chart.tsx",
         "chart-format.ts",
         "styles/chart.css"
+      ],
+      "needs": [
+        "provider-logo"
       ]
     },
     "line-chart": {
@@ -444,7 +462,8 @@
     },
     "sparkline": {
       "files": [
-        "sparkline.tsx"
+        "sparkline.tsx",
+        "float.ts"
       ],
       "needs": [
         "chart"
