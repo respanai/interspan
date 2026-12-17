@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-46 rules in seven parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+51 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -84,13 +84,23 @@ Side panels, inspectors and details.
 - An app screen is one screen: the window never scrolls, its regions do. Kept in: `Page layout="screen"`, `AppFrame`, `Dock`, `ScrollArea`.
 - A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is. Kept in: `Link`, `Properties`.
 
+## Proximity
+
+What stands close belongs together.
+
+- Space says what belongs together. Every step out is wider than every step inside: the gaps within a part are always smaller than the gap around it. Kept in: `measure`.
+- One ladder of steps: 8 from a thing to its label or note, 16 between lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Kept in: `--interspan-space-8`, `--interspan-space-16`, `--interspan-space-24`, `--interspan-space-40`, `--interspan-layout-section`.
+- A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room. Kept in: `Field`, `Select`, `Slider`, `Meter`, `Progress`, `RadioGroup`, `Segmented showLabel`, `Stat`.
+- A note stands 8 under what it is about: a hint or an error under its field, a key under its bar. Kept in: `Field hint`, `Field error`, `Progress`.
+- The lines of one list stand closer than the list stands to anything else. Checkboxes in a run are one list, as a RadioGroup's options are. Kept in: `RadioGroup`, `Checkbox`.
+- A container lays out its own parts: Form its fields, a named Section its settings, Narrow a door, Dialog its body. A page puts parts in them and never picks a gap; Stack is for inside one part. Kept in: `Form`, `Section`, `Narrow`, `Dialog actions`, `Page layout="app"`.
+- A gap is measured between what is seen: words from their capitals to their baseline, a control from its fill, a finger's empty target given back. Kept in: `text-box: trim-both cap alphabetic`, `Slider`, `Checkbox`, `measure`.
+
 ## Screens
 
 How parts stand together on a page people work in.
 
 - A page is a document or an app, and says which. An app starts close under the header, its sections stand closer and its title is set at title size. Kept in: `Page layout="app"`.
-- A page never picks a gap between its parts. The layout, Form, Narrow and Dialog set them; Stack is for inside one part. Kept in: `Page layout="app"`, `Form`, `Narrow`, `Dialog actions`.
-- Space says what belongs together: fields 24 apart, their buttons 40 under them, parts of a page 40 apart, sections further. Kept in: `Form`, `--interspan-layout-section`.
 - A title and its line and its actions are one unit. The action a page is for sits on its title's line. Kept in: `Heading`.
 - One task alone stands in one narrow column in the middle of the window, at the site's scale: a title, then the form. Kept in: `Page layout="door"`, `Narrow`.
 - Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own. Kept in: `Heading`, `Section`, `Inspector`.

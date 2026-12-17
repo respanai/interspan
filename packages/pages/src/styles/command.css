@@ -140,9 +140,10 @@
 }
 /* A line: the title, what it is, and on the chosen line what Enter does. Typed letters are ink, the rest soft. */
 .interspan-command-item {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--interspan-space-16);
+  column-gap: var(--interspan-space-16);
   height: var(--interspan-control-small-height);
   padding-inline: var(--interspan-space-16);
   font: var(--interspan-font-body);
@@ -174,17 +175,19 @@
   background: none;
   color: var(--interspan-color-text);
 }
+/* The trail and what Enter does share one place at the line's end, so every line ends on one edge: the chosen line
+   shows what Enter does there, the others their trail. Both keep their room, so nothing moves as the choice moves. */
+.interspan-command-trail,
+.interspan-command-does {
+  grid-area: 1 / 2;
+  justify-self: end;
+}
 .interspan-command-trail {
-  flex: none;
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-text-secondary);
 }
-/* What Enter does keeps its room on every line, so the trail never moves as the choice moves. */
 .interspan-command-does {
-  flex: none;
-  width: var(--interspan-space-40);
-  text-align: end;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
@@ -193,6 +196,11 @@
 .interspan-command-item[aria-selected="true"] .interspan-command-does {
   visibility: visible;
 }
+@media (pointer: fine) {
+  .interspan-command-item[aria-selected="true"] .interspan-command-trail {
+    visibility: hidden;
+  }
+}
 /* What Enter does means nothing without a keyboard; only "Copied" still shows, as the answer to a tap. */
 @media (pointer: coarse) {
   .interspan-command-does:not([data-copied]) {
@@ -200,6 +208,9 @@
   }
   .interspan-command-does[data-copied] {
     visibility: visible;
+  }
+  .interspan-command-item:has(.interspan-command-does[data-copied]) .interspan-command-trail {
+    visibility: hidden;
   }
 }
 .interspan-command-empty {

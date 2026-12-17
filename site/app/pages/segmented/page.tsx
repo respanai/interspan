@@ -23,6 +23,7 @@ export default function Page() {
             [<Code key="0" copy>label</Code>, "What the modes are, read out.", "Required"],
             [<Code key="1" copy>options</Code>, "value, label, keys (the tool's shortcut, shown as a cap); two to five", "Required"],
             [<Code key="2" copy>value, onChange</Code>, "The chosen mode, owned by the page.", "Required"],
+            [<Code key="3" copy>showLabel</Code>, "Shows the label 8 over the options, as a field's: a setting in a form, not a tool in a toolbar.", "false"],
           ]}
         />
       </Section>

@@ -474,10 +474,10 @@
   margin-block-start: var(--interspan-space-4);
 }
 
-/* Meter: the label and the amount on one baseline, then the bar. */
+/* Meter: the label and the amount on one baseline, then the bar 8 under them, as a field's box stands under its label. */
 .interspan-meter {
   display: grid;
-  row-gap: var(--interspan-space-12);
+  row-gap: var(--interspan-space-8);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -528,10 +528,11 @@
 }
 
 /* Progress: a meter's head, one bar of parts from ink to soft, and a key of counts under it. Gray by default: how far
-   work has come is not good or bad. */
+   work has come is not good or bad. The head and the key are the bar's own, each 8 off it; the key's lines stand 12
+   apart, further than the key stands from its bar. */
 .interspan-progress {
   display: grid;
-  row-gap: var(--interspan-space-12);
+  row-gap: var(--interspan-space-8);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -560,7 +561,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--interspan-space-12) var(--interspan-space-24);
-  margin-block-start: var(--interspan-space-4);
   list-style: none;
 }
 .interspan-progress-key li {

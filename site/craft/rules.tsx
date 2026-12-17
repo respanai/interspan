@@ -1,7 +1,7 @@
 import { Button, Code, Field, Stack, Table, Text } from "interspan/pages";
 import type { Rule } from "@/components/rule";
 
-// The rules of the system, in six parts named for what you are doing when you need them.
+// The rules of the system, in parts named for what you are doing when you need them.
 // A rule says where the system keeps it, so it is a spec, not advice. "No" specimens break the rule on purpose.
 
 const wrong = { fontFamily: "inherit" } as const;
@@ -278,20 +278,60 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
     ],
   },
   {
+    name: "Proximity",
+    lead: "What stands close belongs together.",
+    rules: [
+      {
+        rule: "Space says what belongs together. Every step out is wider than every step inside: the gaps within a part are always smaller than the gap around it.",
+        kept: ["measure"],
+        yes: (
+          <Stack gap={24}>
+            <Field label="Name" name="yes-name" placeholder="Tidewater Lab" />
+            <Field label="Region" name="yes-region" placeholder="US West" />
+          </Stack>
+        ),
+        no: (
+          <div style={{ ...wrong, display: "grid", gap: 6 }}>
+            <Text size="label" tone="secondary">Name</Text>
+            <div style={{ marginTop: 18, height: 32, background: "var(--interspan-color-bg-subtle)" }} />
+            <Text size="label" tone="secondary">Region</Text>
+            <div style={{ marginTop: 18, height: 32, background: "var(--interspan-color-bg-subtle)" }} />
+          </div>
+        ),
+      },
+      {
+        rule: "One ladder of steps: 8 from a thing to its label or note, 16 between lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections.",
+        kept: ["--interspan-space-8", "--interspan-space-16", "--interspan-space-24", "--interspan-space-40", "--interspan-layout-section"],
+      },
+      {
+        rule: "A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room.",
+        kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented showLabel", "Stat"],
+      },
+      {
+        rule: "A note stands 8 under what it is about: a hint or an error under its field, a key under its bar.",
+        kept: ["Field hint", "Field error", "Progress"],
+      },
+      {
+        rule: "The lines of one list stand closer than the list stands to anything else. Checkboxes in a run are one list, as a RadioGroup's options are.",
+        kept: ["RadioGroup", "Checkbox"],
+      },
+      {
+        rule: "A container lays out its own parts: Form its fields, a named Section its settings, Narrow a door, Dialog its body. A page puts parts in them and never picks a gap; Stack is for inside one part.",
+        kept: ["Form", "Section", "Narrow", "Dialog actions", 'Page layout="app"'],
+      },
+      {
+        rule: "A gap is measured between what is seen: words from their capitals to their baseline, a control from its fill, a finger's empty target given back.",
+        kept: ["text-box: trim-both cap alphabetic", "Slider", "Checkbox", "measure"],
+      },
+    ],
+  },
+  {
     name: "Screens",
     lead: "How parts stand together on a page people work in.",
     rules: [
       {
         rule: "A page is a document or an app, and says which. An app starts close under the header, its sections stand closer and its title is set at title size.",
         kept: ['Page layout="app"'],
-      },
-      {
-        rule: "A page never picks a gap between its parts. The layout, Form, Narrow and Dialog set them; Stack is for inside one part.",
-        kept: ['Page layout="app"', "Form", "Narrow", "Dialog actions"],
-      },
-      {
-        rule: "Space says what belongs together: fields 24 apart, their buttons 40 under them, parts of a page 40 apart, sections further.",
-        kept: ["Form", "--interspan-layout-section"],
       },
       {
         rule: "A title and its line and its actions are one unit. The action a page is for sits on its title's line.",

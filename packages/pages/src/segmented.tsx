@@ -1,5 +1,5 @@
 "use client";
-import { useRef, type KeyboardEvent } from "react";
+import { useId, useRef, type KeyboardEvent } from "react";
 import { Kbd } from "./kbd";
 
 /** keys: the tool's shortcut, shown as a cap after the words inside the segment ("A", "I"). */
@@ -17,8 +17,11 @@ export function Segmented(props: {
   onChange: (value: string) => void;
   /** Shown, not pressable: while the choice cannot change, such as during a request. */
   disabled?: boolean;
+  /** Show the label over the options, 8 above them as a field's label stands, where it is a setting in a form and not a tool in a toolbar. */
+  showLabel?: boolean;
 }) {
   const row = useRef<HTMLDivElement>(null);
+  const labelId = useId();
   const move = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
@@ -29,8 +32,14 @@ export function Segmented(props: {
     props.onChange(next.value);
     row.current?.querySelectorAll<HTMLButtonElement>("button")[(i + step + n) % n]?.focus();
   };
-  return (
-    <div ref={row} className="interspan-segmented" role="radiogroup" aria-label={props.label}>
+  const group = (
+    <div
+      ref={row}
+      className="interspan-segmented"
+      role="radiogroup"
+      aria-label={props.showLabel ? undefined : props.label}
+      aria-labelledby={props.showLabel ? labelId : undefined}
+    >
       {props.options.map((o, i) => {
         const isChosen = o.value === props.value;
         return (
@@ -49,6 +58,15 @@ export function Segmented(props: {
           </button>
         );
       })}
+    </div>
+  );
+  if (!props.showLabel) return group;
+  return (
+    <div className="interspan-segmented-field">
+      <span className="interspan-segmented-label" id={labelId}>
+        {props.label}
+      </span>
+      {group}
     </div>
   );
 }
