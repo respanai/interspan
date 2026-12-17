@@ -27,7 +27,7 @@ export { Slider } from "./slider";
 export { Checkbox } from "./checkbox";
 export { RadioGroup, type RadioOption } from "./radio-group";
 export { OneTimeCode } from "./one-time-code";
-export { Tabs, type TabItem } from "./tabs";
+export { Tabs, type TabItem, type TabsProps } from "./tabs";
 export { Accordion, type AccordionItem, type AccordionVariant } from "./accordion";
 export { Dialog, type DialogProps, type DialogWidth } from "./dialog";
 export { FieldError } from "./field-error";

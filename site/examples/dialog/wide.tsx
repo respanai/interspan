@@ -9,7 +9,7 @@ export default function DialogWide() {
   return (
     <>
       <Button size="small" onClick={() => setOpen(true)}>
-        Open brief
+        Open streams
       </Button>
       <Dialog
         open={open}

@@ -6,6 +6,7 @@ import { Button } from "./button";
 import { CodeBlock } from "./code";
 import { ScrollArea } from "./scroll-area";
 import { FieldError, FieldErrors } from "./field-error";
+import { Tabs, type TabsProps } from "./tabs";
 
 type Base = {
   open: boolean;
@@ -13,6 +14,8 @@ type Base = {
   onClose: () => void;
   /** What the task is. For a confirm, the question. */
   title: string;
+  /** One line under the title: what it is about, such as a brief's market and audience. */
+  description?: string;
   /** Read out for the cross. */
   closeLabel?: string;
 };
@@ -20,12 +23,18 @@ type Base = {
 /** A task: anything in the body, its buttons in `actions`, the one it is for first. */
 type TaskDialog = Base & {
   kind?: "task";
-  /** measure (the default) for a short task, wide for one that holds more: a brief, a table. */
+  /** measure (the default) for a short task, wide for one that holds more (a table), page for a brief of its own. */
   width?: DialogWidth;
   /** Its buttons, set in a row 40 under the body. */
   actions?: ReactNode;
-  children: ReactNode;
-};
+} & (
+    | { children: ReactNode; views?: never }
+    | {
+        /** Views of one thing, as tabs held in the head: the names stay put and the open view scrolls under them. */
+        views: TabsProps extends infer T ? (T extends unknown ? Omit<T, "variant" | "scroll"> : never) : never;
+        children?: never;
+      }
+  );
 
 /** A form: its fields in the body; Submit and Cancel are drawn for you. The card stays open, Submit held, while
  * `onSubmit` runs, closes when it resolves, and shows what went wrong over the buttons when it throws. A refusal about
@@ -59,7 +68,7 @@ type SecretDialog = Base & {
   note: string;
 };
 
-export type DialogWidth = "measure" | "wide";
+export type DialogWidth = "measure" | "wide" | "page";
 export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog;
 
 const FALLBACK_ERROR = "That didn't work. Try again.";
@@ -197,6 +206,7 @@ export function Dialog(props: DialogProps) {
     body = props.children;
     actions = props.actions ?? null;
   }
+  const views = props.kind === undefined || props.kind === "task" ? props.views : undefined;
   const width: DialogWidth = ("width" in props && props.width) || "measure";
 
   return (
@@ -231,9 +241,16 @@ export function Dialog(props: DialogProps) {
             onClick={close}
           />
         </div>
-        <ScrollArea axis="y" label={props.title}>
-          <div className="interspan-dialog-content">{body}</div>
-        </ScrollArea>
+        {props.description ? (
+          <p className="interspan-dialog-description">{props.description}</p>
+        ) : null}
+        {views ? (
+          <Tabs {...views} variant="line" scroll />
+        ) : (
+          <ScrollArea axis="y" label={props.title}>
+            <div className="interspan-dialog-content">{body}</div>
+          </ScrollArea>
+        )}
         {actions || errorLine ? (
           <div className="interspan-dialog-foot">
             {errorLine}

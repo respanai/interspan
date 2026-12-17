@@ -1,0 +1,24 @@
+{
+  "name": "interspan-form",
+  "type": "registry:component",
+  "title": "Interspan form",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.72.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/form.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/form.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/form.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/**\n * A form, set out for you: its fields one under another 24 apart, its buttons in a row 40 under the last field, the one it\n * is for first, and an optional line under them (a way to the other door, say). Put its fields in as children and its\n * buttons in `actions`; the page never picks a gap. `action` takes what a form's action does: an address, or a server\n * action that gets the form's data.\n */\nexport function Form(props: {\n  action?: string | ((data: FormData) => void | Promise<void>);\n  onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;\n  id?: string;\n  /** Buttons, the submit first. A single large primary fills the width. */\n  actions: ReactNode;\n  /** One line under the buttons, in secondary text. */\n  note?: ReactNode;\n  children: ReactNode;\n}) {\n  return (\n    <form className=\"interspan-form\" action={props.action} onSubmit={props.onSubmit} id={props.id}>\n      <div className=\"interspan-form-fields\">{props.children}</div>\n      <div className=\"interspan-form-actions\">{props.actions}</div>\n      {props.note ? <p className=\"interspan-form-note\">{props.note}</p> : null}\n    </form>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/form.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/form.css",
+      "content": "/* Form: fields 24 apart, then the buttons 40 under them, then a line 24 under those. The steps say what goes together:\n   the fields are one thing to fill in, the buttons what to do with it, the line a way elsewhere. */\n@layer interspan.components {\n.interspan-form {\n  display: flex;\n  flex-direction: column;\n}\n.interspan-form-fields {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-24);\n}\n.interspan-form-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--interspan-space-8);\n  margin-top: var(--interspan-space-40);\n}\n.interspan-form-note {\n  margin-top: var(--interspan-space-24);\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  color: var(--interspan-color-text-secondary);\n  text-box: trim-both cap alphabetic;\n}\n}\n"
+    }
+  ]
+}
