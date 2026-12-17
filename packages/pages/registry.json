@@ -1,5 +1,5 @@
 {
-  "version": "0.81.0",
+  "version": "0.82.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -88,10 +88,34 @@
     "code": {
       "files": [
         "code.tsx",
+        "code-types.ts",
         "styles/code.css"
       ],
       "needs": [
         "button"
+      ]
+    },
+    "highlight": {
+      "files": [
+        "highlight.ts",
+        "code-types.ts"
+      ],
+      "needs": [
+        "code"
+      ],
+      "packages": [
+        "shiki"
+      ]
+    },
+    "diagram": {
+      "files": [
+        "diagram-figure.tsx",
+        "diagram.ts",
+        "code-types.ts",
+        "styles/diagram.css"
+      ],
+      "packages": [
+        "mermaid"
       ]
     },
     "code-group": {

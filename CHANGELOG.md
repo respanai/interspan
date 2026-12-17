@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.82.0 (2026-12-17)
+
+Colored code and diagrams
+
+- `highlight(code, lang, theme)` from `/highlight` colors code with Shiki, on the server, at build time or in the browser. Pass what it returns to CodeBlock or CodeGroup where a string went. Optional: install `shiki` to use it; nothing else changes.
+- The default theme, `interspan`, takes its colors from the tokens: keywords purple, functions and constants blue, strings teal, comments and punctuation in the grays. It follows the mode. Any theme from shiki.style/themes works too, one for both modes or a light and dark pair, and the block takes its wash and ink.
+- A language Shiki doesn't know, and `text`, stay plain, so any code fence can go through it.
+- `Diagram` with `drawDiagram(code)` from `/diagram`: a Mermaid diagram (flowchart, sequence, state and the rest), drawn to SVG without a browser, so it reaches the page finished. Its colors are the system's, in both modes. Optional: install `mermaid` 13.
+- The same in `@interspan/solid`.
+
 ## 0.81.0 (2026-12-17)
 
 - Page `apps` (with `header="side"`): the apps one sign-in reaches, such as a model's console and a gateway, as rows under the brand. The one you are in is in ink; each other ends in ↗ and opens in place. Under the desktop width they lead the menu.

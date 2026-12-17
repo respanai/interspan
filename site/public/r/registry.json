@@ -283,9 +283,73 @@
           "target": "components/interspan/code.tsx"
         },
         {
+          "path": "packages/pages/src/code-types.ts",
+          "type": "registry:file",
+          "target": "components/interspan/code-types.ts"
+        },
+        {
           "path": "packages/pages/src/styles/code.css",
           "type": "registry:file",
           "target": "components/interspan/styles/code.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-highlight",
+      "type": "registry:component",
+      "title": "Interspan highlight",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/code.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/highlight.ts",
+          "type": "registry:file",
+          "target": "components/interspan/highlight.ts"
+        },
+        {
+          "path": "packages/pages/src/code-types.ts",
+          "type": "registry:file",
+          "target": "components/interspan/code-types.ts"
+        }
+      ]
+    },
+    {
+      "name": "interspan-diagram",
+      "type": "registry:component",
+      "title": "Interspan diagram",
+      "dependencies": [
+        "mermaid"
+      ],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/diagram.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/diagram-figure.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/diagram-figure.tsx"
+        },
+        {
+          "path": "packages/pages/src/diagram.ts",
+          "type": "registry:file",
+          "target": "components/interspan/diagram.ts"
+        },
+        {
+          "path": "packages/pages/src/code-types.ts",
+          "type": "registry:file",
+          "target": "components/interspan/code-types.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/diagram.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/diagram.css"
         }
       ]
     },

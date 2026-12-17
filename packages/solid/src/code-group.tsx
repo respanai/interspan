@@ -1,8 +1,11 @@
 import { createSignal, createUniqueId, For, onCleanup, onMount } from "solid-js";
 import { CopyButton } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
+import { CodeLines, codeStyle } from "./code";
+import { codeText, type HighlightedCode } from "./code-types";
 
-export type CodeGroupItem = { name: string; code: string };
+/** One way of writing the code. `code` is a string, or colored by `highlight` from @interspan/solid/highlight. */
+export type CodeGroupItem = { name: string; code: string | HighlightedCode };
 
 const MOVE: Record<string, (at: number, count: number) => number> = {
   ArrowRight: (at, count) => (at + 1) % count,
@@ -78,7 +81,7 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
   };
   const code = () => props.items[open()]?.code ?? "";
   return (
-    <div class="interspan-code-block interspan-code-group">
+    <div class="interspan-code-block interspan-code-group" style={codeStyle(code())}>
       <div class="interspan-code-group-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         <For each={props.items}>
           {(tab, i) => (
@@ -97,10 +100,10 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
         </For>
       </div>
       <pre class="interspan-scroll" data-axis="x" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open()}`}>
-        <code>{code()}</code>
+        <CodeLines code={code()} />
       </pre>
       <ScrollThumb axis="x" />
-      <CopyButton text={code()} />
+      <CopyButton text={codeText(code())} />
     </div>
   );
 }

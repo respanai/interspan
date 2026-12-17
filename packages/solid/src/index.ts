@@ -6,6 +6,8 @@ export type { LinkOpening } from "./link-opening";
 export type { PassThroughProps } from "./flag";
 export { Table, type TableColumn, type TablePaging } from "./table";
 export { Code, CodeBlock } from "./code";
+export { Diagram } from "./diagram-figure";
+export type { HighlightedCode, CodeToken, DrawnDiagram } from "./code-types";
 export { CodeGroup, type CodeGroupItem } from "./code-group";
 export { Kbd } from "./kbd";
 export { List, type ListVariant } from "./list";

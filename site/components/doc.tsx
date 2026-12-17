@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodeBlock, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
+import { highlight } from "interspan/highlight";
 import { examples, type ExampleName } from "@/examples";
 import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
 import { SiteSearch } from "./search";
@@ -132,7 +133,7 @@ export function Section(props: { name: string; id?: string; children: ReactNode 
 }
 
 /** A specimen on a stage, and the file that makes it. Both come from site/examples/<name>.tsx, so they cannot drift. */
-export function Example(props: { name: ExampleName }) {
+export async function Example(props: { name: ExampleName }) {
   const Specimen = examples[props.name];
   const source = readFileSync(join(process.cwd(), "examples", `${props.name}.tsx`), "utf8").trimEnd();
   return (
@@ -149,7 +150,7 @@ export function Example(props: { name: ExampleName }) {
               </Stage>
             ),
           },
-          { name: "Code", content: <CodeBlock code={source} /> },
+          { name: "Code", content: <CodeBlock code={await highlight(source, "tsx")} /> },
         ]}
       />
     </div>
