@@ -14,6 +14,7 @@ import {
   Select,
   Slider,
   Stack,
+  Table,
   Text,
 } from "interspan/pages";
 import { Meter } from "interspan/charts";
@@ -36,11 +37,18 @@ const NAV = [
   },
 ];
 
+const MEMBERS = [
+  { name: "Alex Chen", email: "alex@tidewater.dev", role: "Owner" },
+  { name: "Maya Patel", email: "maya@tidewater.dev", role: "Member" },
+  { name: "Sam Ortiz", email: "sam@tidewater.dev", role: "Member" },
+];
+
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** Workspace settings: each group named in the first column, its controls in the rest, and a dialog that asks before deleting. */
 export default function Settings() {
   const [name, setName] = useState("Tidewater Lab");
+  const [saved, setSaved] = useState("Tidewater Lab");
   const [region, setRegion] = useState("us-west");
   const [retention, setRetention] = useState("30");
   const [limit, setLimit] = useState(4000);
@@ -64,9 +72,13 @@ export default function Settings() {
       <Heading title="General" />
       <Section name="Workspace">
         <Stack gap={24}>
-          <Field size="large" label="Name" name="name" value={name} onChange={setName} />
+          <Row>
+            <Field label="Name" name="name" value={name} onChange={setName} />
+            <Button disabled={name === saved} onClick={() => setSaved(name)}>
+              Save
+            </Button>
+          </Row>
           <Select
-            size="large"
             label="Region"
             name="region"
             value={region}
@@ -77,6 +89,26 @@ export default function Settings() {
               { value: "eu", label: "Europe" },
             ]}
           />
+        </Stack>
+      </Section>
+      <Section name="Members">
+        <Stack gap={16}>
+          <Table
+            columns={[{ name: "Member" }, { name: "Role" }, { name: "", align: "end" }]}
+            rows={MEMBERS.map((m) => [
+              <>
+                {m.name}{" "}
+                <Text as="span" size="label" tone="tertiary">
+                  {m.email}
+                </Text>
+              </>,
+              m.role,
+              m.role === "Owner" ? "" : <Button variant="plain">Remove</Button>,
+            ])}
+          />
+          <Row>
+            <Button>Invite</Button>
+          </Row>
         </Stack>
       </Section>
       <Section name="Footage">

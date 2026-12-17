@@ -147,8 +147,11 @@
 /* A control's size: the four values Button, Field and Select read. Its own size sets them, unless a Controls group
    around it sets the group's, so side by side every control is one height and one text size. */
 @layer interspan.base {
+/* In an app a named section is a settings group: every control in it takes the small size, the size of the buttons,
+   the segments and the table beside it, whatever size each was given, so one column never mixes two heights. */
 :is(.interspan-button, .interspan-field, .interspan-select)[data-size="small"],
-.interspan-controls[data-size="small"] :is(.interspan-button, .interspan-field, .interspan-select) {
+.interspan-controls[data-size="small"] :is(.interspan-button, .interspan-field, .interspan-select),
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] :is(.interspan-button, .interspan-field, .interspan-select) {
   --interspan-control-height: var(--interspan-control-small-height);
   --interspan-control-padding: var(--interspan-control-small-padding);
   --interspan-control-font: var(--interspan-font-label);
@@ -162,10 +165,28 @@
   --interspan-control-tracking: var(--interspan-tracking-body);
 }
 }
+/* A Row that holds a field or a select is a line of controls, as Controls is: its buttons take the field's size, so a
+   field and its Save button are one height and one text size, whatever size the button was given. */
+@layer interspan.base {
+.interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size="small"]) > .interspan-button {
+  --interspan-control-height: var(--interspan-control-small-height);
+  --interspan-control-padding: var(--interspan-control-small-padding);
+  --interspan-control-font: var(--interspan-font-label);
+  --interspan-control-tracking: var(--interspan-tracking-label);
+}
+.interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size="large"]) > .interspan-button {
+  --interspan-control-height: var(--interspan-control-large-height);
+  --interspan-control-padding: var(--interspan-control-large-padding);
+  --interspan-control-font: var(--interspan-font-body);
+  --interspan-control-tracking: var(--interspan-tracking-body);
+}
+}
 /* On a phone a row of controls takes a finger's height, and the field's phone text size, so the row stays one height. */
 @layer interspan.base {
 @media (max-width: 639px) {
-  .interspan-controls[data-size] :is(.interspan-button, .interspan-field, .interspan-select) {
+  .interspan-controls[data-size] :is(.interspan-button, .interspan-field, .interspan-select),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] :is(.interspan-field, .interspan-select),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-row:has(> :is(.interspan-field, .interspan-select)) > .interspan-button {
     --interspan-control-height: var(--interspan-control-large-height);
     --interspan-control-padding: var(--interspan-control-large-padding);
     --interspan-control-font: var(--interspan-font-body);
