@@ -20,8 +20,8 @@
 }
 .interspan-form-note {
   margin-top: var(--interspan-space-24);
-  font: var(--interspan-font-body);
-  letter-spacing: var(--interspan-tracking-body);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
