@@ -1,0 +1,75 @@
+/* Diagram: a Mermaid drawing on the code wash. Mermaid draws its colors as custom properties; these set them from the tokens, so
+   one drawing takes either mode. Shapes are raised paper on the wash with a hairline, lines and labels are secondary ink, and a
+   chart's slices take the series colors in order. */
+@layer interspan.components {
+.interspan-diagram {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--interspan-space-24) var(--interspan-space-16);
+  background: var(--interspan-color-bg-subtle);
+  overflow-x: auto;
+  --mermaid-fontFamily: var(--interspan-font-family-sans);
+  --mermaid-background: var(--interspan-color-bg-subtle);
+  --mermaid-textColor: var(--interspan-color-text);
+  --mermaid-titleColor: var(--interspan-color-text);
+  --mermaid-primaryColor: var(--interspan-color-bg-raised);
+  --mermaid-primaryTextColor: var(--interspan-color-text);
+  --mermaid-primaryBorderColor: var(--interspan-color-border-strong);
+  --mermaid-secondaryColor: var(--interspan-color-bg);
+  --mermaid-tertiaryColor: var(--interspan-color-bg);
+  --mermaid-mainBkg: var(--interspan-color-bg-raised);
+  --mermaid-nodeBorder: var(--interspan-color-border-strong);
+  --mermaid-nodeTextColor: var(--interspan-color-text);
+  --mermaid-lineColor: var(--interspan-color-text-tertiary);
+  --mermaid-arrowheadColor: var(--interspan-color-text-tertiary);
+  --mermaid-strokeWidth: var(--interspan-size-line);
+  --mermaid-dropShadow: none;
+  --mermaid-edgeLabelBackground: var(--interspan-color-bg-subtle);
+  --mermaid-flowchartEdgeLabelBackground: var(--interspan-color-bg-subtle);
+  --mermaid-flowchartEdgeLabelColor: var(--interspan-color-text-secondary);
+  --mermaid-erEdgeLabelBackground: var(--interspan-color-bg-subtle);
+  --mermaid-erEdgeLabelColor: var(--interspan-color-text-secondary);
+  --mermaid-erMarkerFill: var(--interspan-color-text-tertiary);
+  --mermaid-clusterBkg: var(--interspan-color-bg);
+  --mermaid-clusterBorder: var(--interspan-color-border);
+  --mermaid-noteBkgColor: var(--interspan-color-bg);
+  --mermaid-noteBorderColor: var(--interspan-color-border);
+  --mermaid-noteTextColor: var(--interspan-color-text-secondary);
+  --mermaid-actorBkg: var(--interspan-color-bg-raised);
+  --mermaid-actorBorder: var(--interspan-color-border-strong);
+  --mermaid-actorTextColor: var(--interspan-color-text);
+  --mermaid-actorLineColor: var(--interspan-color-border-strong);
+  --mermaid-signalColor: var(--interspan-color-text-tertiary);
+  --mermaid-signalTextColor: var(--interspan-color-text);
+  --mermaid-stateBkg: var(--interspan-color-bg-raised);
+  --mermaid-stateLabelColor: var(--interspan-color-text);
+  --mermaid-transitionColor: var(--interspan-color-text-tertiary);
+  --mermaid-classText: var(--interspan-color-text);
+  --mermaid-gridColor: var(--interspan-color-border);
+  --mermaid-sectionBkgColor: var(--interspan-color-bg);
+  --mermaid-taskBkgColor: var(--interspan-color-bg-raised);
+  --mermaid-taskBorderColor: var(--interspan-color-border-strong);
+  --mermaid-taskTextColor: var(--interspan-color-text);
+  --mermaid-pie1: var(--interspan-color-series-1);
+  --mermaid-pie2: var(--interspan-color-series-2);
+  --mermaid-pie3: var(--interspan-color-series-3);
+  --mermaid-pie4: var(--interspan-color-series-4);
+  --mermaid-pie5: var(--interspan-color-series-5);
+  --mermaid-pieStrokeColor: var(--interspan-color-bg-subtle);
+  --mermaid-pieOuterStrokeColor: var(--interspan-color-bg-subtle);
+  --mermaid-pieTitleTextColor: var(--interspan-color-text);
+  --mermaid-pieSectionTextColor: var(--interspan-color-text-inverse);
+  --mermaid-pieLegendTextColor: var(--interspan-color-text-secondary);
+}
+/* The drawing keeps its own width up to the column's, centered; past that it scales down to fit. */
+.interspan-diagram-drawing {
+  display: flex;
+  justify-content: center;
+}
+.interspan-diagram-drawing svg {
+  display: block;
+  flex: 0 1 auto;
+  height: auto;
+}
+}

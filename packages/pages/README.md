@@ -46,10 +46,11 @@ The defaults are the opinions. A Button is small and secondary, Text is body, a 
 | Actions | Button, Menu, SplitButton, Link, LinkCard, CallToAction |
 | Forms | Field, Select, Picker, Checkbox, RadioGroup, Segmented, Slider, OneTimeCode, Writing, FileButton, Dropzone |
 | Navigation | Page, Breadcrumb, Contents, Tabs, LinkRow, Pager, Command |
-| Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup |
+| Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup, Diagram |
 | Data and media | ScrollArea, Table, Figures, Rows, Figure, Tiles, FileGrid |
 | Overlays | Dialog, Tooltip |
 | Charts | LineChart, AreaChart, BarChart, Sparkline, Stat, Meter, Progress, from `interspan/charts` |
+| Code colors and diagrams | `highlight` from `interspan/highlight` (with `shiki`), `drawDiagram` from `interspan/diagram` (with `mermaid`), for CodeBlock, CodeGroup and Diagram. Both optional |
 
 Light and dark modes, a fixed size scale for product screens and a fluid one for marketing pages (`<Page fluid>`).
 

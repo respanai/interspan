@@ -1,0 +1,19 @@
+{
+  "name": "interspan-meter",
+  "type": "registry:component",
+  "title": "Interspan meter",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.82.0/base.json",
+    "https://interspan.respan.ai/r/0.82.0/chart.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/meter.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/meter.tsx",
+      "content": "import { compact, type ChartFormat } from \"./chart-format\";\n\n/**\n * How much of a limit is used: a budget, a quota, a plan. The bar turns orange at 80 percent and red at the limit.\n */\nexport function Meter(props: { label: string; value: number; max: number; format?: ChartFormat }) {\n  const format = props.format ?? \"count\";\n  const share = props.max > 0 ? props.value / props.max : 0;\n  const tone = share >= 1 ? \"error\" : share >= 0.8 ? \"warning\" : undefined;\n  return (\n    <div className=\"interspan-meter\" data-tone={tone}>\n      <div className=\"interspan-meter-head\">\n        <span className=\"interspan-meter-label\">{props.label}</span>\n        <span className=\"interspan-meter-value\">\n          {compact(props.value, format)} of {compact(props.max, format)}\n        </span>\n      </div>\n      <div\n        className=\"interspan-meter-track\"\n        role=\"meter\"\n        aria-label={props.label}\n        aria-valuemin={0}\n        aria-valuemax={props.max}\n        aria-valuenow={Math.min(props.value, props.max)}\n        aria-valuetext={`${compact(props.value, format)} of ${compact(props.max, format)}`}\n      >\n        <span className=\"interspan-meter-fill\" style={{ inlineSize: `${Math.min(1, Math.max(0, share)) * 100}%` }} />\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

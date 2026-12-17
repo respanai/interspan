@@ -13,7 +13,19 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  background: var(--interspan-color-bg-subtle);
+  background: var(--interspan-code-wash, var(--interspan-color-bg-subtle));
+  color: var(--interspan-code-ink, var(--interspan-color-text));
+  /* The Interspan theme for highlight(): ink, with one hue for each kind of word. Comments step back; punctuation recedes. */
+  --interspan-code-foreground: var(--interspan-color-text);
+  --interspan-code-token-comment: var(--interspan-color-text-tertiary);
+  --interspan-code-token-punctuation: var(--interspan-color-text-secondary);
+  --interspan-code-token-keyword: var(--interspan-color-purple);
+  --interspan-code-token-function: var(--interspan-color-blue);
+  --interspan-code-token-string: var(--interspan-color-teal);
+  --interspan-code-token-string-expression: var(--interspan-color-teal);
+  --interspan-code-token-constant: var(--interspan-color-blue);
+  --interspan-code-token-parameter: var(--interspan-color-text);
+  --interspan-code-token-link: var(--interspan-color-blue);
 }
 .interspan-code-block pre {
   flex: 1;
@@ -78,7 +90,7 @@ button.interspan-code[data-copied] {
   text-align: end;
   border: 0;
   background: none;
-  color: var(--interspan-color-text-secondary);
+  color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   cursor: pointer;
@@ -92,14 +104,14 @@ button.interspan-code[data-copied] {
   height: var(--interspan-size-target);
 }
 .interspan-code-copy[data-copied] {
-  color: var(--interspan-color-text);
+  color: var(--interspan-code-ink, var(--interspan-color-text));
 }
 .interspan-code-copy:focus-visible {
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 @media (hover: hover) {
   .interspan-code-copy:hover {
-    color: var(--interspan-color-text);
+    color: var(--interspan-code-ink, var(--interspan-color-text));
   }
 }
 
@@ -115,7 +127,7 @@ button.interspan-code[data-copied] {
   min-width: 0;
   padding: var(--interspan-space-16) 0 var(--interspan-space-16) var(--interspan-space-16);
   overflow: hidden;
-  color: var(--interspan-color-text-secondary);
+  color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   white-space: nowrap;
@@ -131,6 +143,6 @@ button.interspan-code[data-copied] {
 }
 .interspan-code-block[data-titled] :is(.interspan-code-title, .interspan-code-copy),
 .interspan-code-group :is(.interspan-code-group-list, .interspan-code-copy) {
-  border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-bottom: var(--interspan-size-line) solid var(--interspan-code-line, var(--interspan-color-border));
 }
 }

@@ -2,8 +2,11 @@
 import { useId, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { CopyButton } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
+import { CodeLines, codeStyle } from "./code";
+import { codeText, type HighlightedCode } from "./code-types";
 
-export type CodeGroupItem = { name: string; code: string };
+/** One way of writing the code. `code` is a string, or colored by `highlight` from interspan/highlight. */
+export type CodeGroupItem = { name: string; code: string | HighlightedCode };
 
 const MOVE: Record<string, (at: number, count: number) => number> = {
   ArrowRight: (at, count) => (at + 1) % count,
@@ -73,7 +76,7 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
   };
   const code = props.items[open]?.code ?? "";
   return (
-    <div className="interspan-code-block interspan-code-group">
+    <div className="interspan-code-block interspan-code-group" style={codeStyle(code)}>
       <div className="interspan-code-group-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.items.map((tab, i) => (
           <button
@@ -91,10 +94,10 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
         ))}
       </div>
       <pre className="interspan-scroll" data-axis="x" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open}`}>
-        <code>{code}</code>
+        <CodeLines code={code} />
       </pre>
       <ScrollThumb axis="x" />
-      <CopyButton text={code} />
+      <CopyButton text={codeText(code)} />
     </div>
   );
 }

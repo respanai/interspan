@@ -43,6 +43,12 @@
       ],
       "interspan/charts": [
         "../packages/pages/src/charts.ts"
+      ],
+      "interspan/highlight": [
+        "../packages/pages/src/highlight.ts"
+      ],
+      "interspan/diagram": [
+        "../packages/pages/src/diagram.ts"
       ]
     }
   },
