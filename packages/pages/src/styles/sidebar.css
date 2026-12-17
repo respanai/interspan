@@ -57,6 +57,10 @@
   gap: var(--interspan-space-8);
   padding-inline: var(--interspan-sidebar-inset);
 }
+/* The plain buttons hang, so their words start on the edge every row's words start on. */
+.interspan-sidebar-actions > .interspan-button[data-variant="plain"]:first-child {
+  margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
+}
 .interspan-sidebar .interspan-nav {
   --interspan-nav-step: calc(var(--interspan-space-4) * 0);
   flex: 1 1 auto;
@@ -64,6 +68,27 @@
   gap: var(--interspan-space-24);
   margin-block-start: var(--interspan-space-24);
   padding-inline: var(--interspan-sidebar-inset);
+}
+/* The apps one sign-in reaches stand right under the brand, before the tools and the places: a way across, never a place
+   in this app. The one you are in is in ink, unfilled, so the place you are on stays the one filled row. */
+.interspan-sidebar .interspan-apps {
+  flex: none;
+  margin-block-start: var(--interspan-space-16);
+}
+.interspan-sidebar .interspan-apps a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.interspan-apps-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-box: none;
+}
+.interspan-sidebar .interspan-apps-mark {
+  flex: none;
+  text-box: none;
 }
 /* A row: one line, as tall as a small control, its words 8 in. */
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button),
@@ -101,6 +126,9 @@
 }
 .interspan-sidebar .interspan-nav a[aria-current="page"] {
   background: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text);
+}
+.interspan-sidebar .interspan-apps a[aria-current="true"] {
   color: var(--interspan-color-text);
 }
 @media (hover: hover) {
@@ -150,5 +178,51 @@
   gap: var(--interspan-space-16);
   margin-block-start: var(--interspan-space-16);
   padding-inline: calc(var(--interspan-sidebar-inset) * 2);
+}
+/* Who is signed in: a row whose words start on the rows' edge, the arrow at its end turned up toward the menu it opens
+   above it. It takes the line; the mode switch keeps its own place at the end. */
+.interspan-account {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  block-size: var(--interspan-sidebar-row);
+  margin-inline-start: calc(var(--interspan-sidebar-inset) * -1);
+  padding: 0 var(--interspan-sidebar-inset);
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--interspan-color-text-secondary);
+  text-align: start;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: var(--interspan-duration-fast);
+}
+.interspan-account:focus-visible {
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+.interspan-account[aria-expanded="true"] {
+  background: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text);
+}
+@media (hover: hover) {
+  .interspan-account:hover {
+    color: var(--interspan-color-text);
+  }
+}
+.interspan-account-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.interspan-account > .interspan-picker-arrow {
+  rotate: 180deg;
+}
+.interspan-account[aria-expanded="true"] > .interspan-picker-arrow {
+  rotate: 0deg;
 }
 }

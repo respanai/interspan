@@ -1,5 +1,5 @@
 {
-  "version": "0.80.1",
+  "version": "0.81.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -441,7 +441,8 @@
         "text",
         "link",
         "mode",
-        "badge"
+        "badge",
+        "menu"
       ]
     },
     "chart": {

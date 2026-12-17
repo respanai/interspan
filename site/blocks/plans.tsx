@@ -33,8 +33,9 @@ const SEARCH = [
   ...NAV.flatMap((g) => g.items.map((i) => ({ group: g.name, title: i.name, href: i.href }))),
 ];
 
-/** An app with its places in a sidebar: the brand, search and an action, the places as rows, the groups under quiet names
- * that are links themselves, and the mode switch at the foot. Under the desktop width it is the header and its menu. */
+/** An app with its places in a sidebar: the brand, the way across to the other app the same sign-in reaches, search, the
+ * places as rows, the groups under quiet names that are links themselves, and at the foot who is signed in, with the mode
+ * switch. Under the desktop width it is the header and its menu. */
 export default function Plans() {
   return (
     <Page
@@ -43,11 +44,11 @@ export default function Plans() {
       brand={{
         logo: (
           <Text as="span" size="heading">
-            Labwork
+            Respan
           </Text>
         ),
         href: "#plans",
-        label: "Labwork",
+        label: "Respan",
       }}
       home="#plans"
       search={<Command items={SEARCH} placeholder="Search plans and projects" />}
@@ -57,8 +58,23 @@ export default function Plans() {
         { name: "Runs", href: "#runs" },
       ]}
       nav={{ groups: NAV, current: "#plans" }}
+      apps={{
+        items: [
+          { name: "Labwork", href: "#plans" },
+          { name: "Gateway platform", href: "#gateway" },
+        ],
+        current: "#plans",
+      }}
+      account={{
+        name: "mira@labwork.dev",
+        items: [
+          { name: "Settings", href: "#settings" },
+          { name: "Sign out", form: "sign-out" },
+        ],
+      }}
       modeSwitch
     >
+      <form id="sign-out" action="#signed-out" hidden />
       <Heading
         title="Plans"
         description="Dock safety · 4 plans"

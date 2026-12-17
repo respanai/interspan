@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.81.0 (2026-12-17)
+
+- Page `apps` (with `header="side"`): the apps one sign-in reaches, such as a model's console and a gateway, as rows under the brand. The one you are in is in ink; each other ends in ↗ and opens in place. Under the desktop width they lead the menu.
+- Page `account`: who is signed in and what the account does. At the sidebar's foot a row with the name, beside the mode switch, opens a menu above it; under the desktop width the name and its rows close the menu.
+- Menu items take `form`, the id of a form on the page to submit, for a Sign out that posts to the server.
+- Sidebar: a plain button among the actions hangs, so its words start on the edge the brand, places, groups and foot share.
+
 ## 0.80.1 (2026-12-17)
 
 - A Dialog placed right after an app page's title opens in the middle of the window again. The title's 16 pull toward what follows it had landed on the dialog, which sat 12 above the window's top; it now lands on what follows the dialog.
