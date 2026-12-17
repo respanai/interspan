@@ -6,7 +6,7 @@ import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
-import { AccountMenu, type MenuItem } from "./menu";
+import { AccountMenu, AppMenu, type MenuItem } from "./menu";
 import { Method, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
@@ -38,6 +38,9 @@ export type LogoSize = "regular" | "large";
 /** The apps one sign-in reaches, such as a model's console and a gateway: `current` is the href of the one you are in.
  * The others open in place, as one product. */
 export type AppSwitch = { items: { name: string; href: string }[]; current: string };
+
+/** A row at the foot of an app's sidebar, above the account: Docs, Support. */
+export type SecondaryLink = { name: string; href: string };
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
@@ -114,18 +117,25 @@ function NavName(props: { group: NavGroup }) {
 }
 
 /** The brand, the site's name and who makes it: the header's start, and the sidebar's top. */
-function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker }) {
+function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker; apps?: AppSwitch }) {
   return (
     <div class="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
       <Anchor href={props.brand.href} aria-label={props.brand.label}>
         {props.brand.logo}
       </Anchor>
-      <Show when={props.name}>
-        <Anchor href={props.home}>
-          <Text as="span" size="body">
-            {props.name}
-          </Text>
-        </Anchor>
+      <Show
+        when={props.apps}
+        fallback={
+          <Show when={props.name}>
+            <Anchor href={props.home}>
+              <Text as="span" size="body">
+                {props.name}
+              </Text>
+            </Anchor>
+          </Show>
+        }
+      >
+        {(apps) => <AppMenu items={apps().items} current={apps().current} />}
       </Show>
       <Show when={props.maker}>
         {(maker) => (
@@ -193,9 +203,38 @@ function AccountRows(props: { items: MenuItem[] }) {
   );
 }
 
-/** An app's sidebar (Page header="side"): the brand, the app switch, the search and actions, the places as rows, the
- * contents' groups, and at its foot the account, social links and the mode switch. It keeps the window's height and
- * scrolls on its own. */
+/** Rows that leave the work for a moment, at the foot of an app's sidebar above the account: Docs, Support, What's new.
+ * One off the site ends in ↗ and opens in a new tab. */
+function SecondaryRows(props: { items: SecondaryLink[] }) {
+  return (
+    <nav class="interspan-nav interspan-sidebar-links" aria-label="More">
+      <ul>
+        <For each={props.items}>
+          {(l) => {
+            const isOut = () => /^https?:\/\//.test(l.href);
+            return (
+              <li>
+                <Anchor href={l.href} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
+                  <span class="interspan-apps-name">{l.name}</span>
+                  <Show when={isOut()}>
+                    <span class="interspan-apps-mark" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Show>
+                </Anchor>
+              </li>
+            );
+          }}
+        </For>
+      </ul>
+    </nav>
+  );
+}
+
+/** An app's sidebar (Page header="side"), as the best app sidebars hold it: the logo and the app switch on one line, the
+ * search and actions, the places as rows and the contents' groups, then at its foot the secondary rows (Docs) and the
+ * account. No mode switch: an app keeps the mode in its Settings (ModeSetting). It keeps the window's height and scrolls
+ * on its own. */
 function PageSidebar(props: {
   brand: Brand;
   home: string;
@@ -205,9 +244,9 @@ function PageSidebar(props: {
   social?: SocialLink[];
   search?: JSX.Element;
   actions?: JSX.Element;
-  modeSwitch: boolean;
   nav?: { groups: NavGroup[]; current: string };
   apps?: AppSwitch;
+  secondary?: SecondaryLink[];
   account?: Account;
 }) {
   const here = () => (props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined);
@@ -215,8 +254,7 @@ function PageSidebar(props: {
   scrollState(() => places);
   return (
     <aside class="interspan-sidebar">
-      <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
-      <Show when={props.apps}>{(apps) => <AppRows apps={apps()} />}</Show>
+      <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} apps={props.apps} />
       <Show when={"search" in props || "actions" in props}>
         <div class="interspan-sidebar-tools">
           {props.search}
@@ -238,14 +276,14 @@ function PageSidebar(props: {
           )}
         </For>
       </nav>
-      <Show when={props.account || props.social?.length || props.modeSwitch}>
+      <Show when={props.secondary?.length}>
+        <SecondaryRows items={props.secondary ?? []} />
+      </Show>
+      <Show when={props.account || props.social?.length}>
         <div class="interspan-sidebar-foot">
           <Show when={props.account}>{(account) => <AccountMenu name={account().name} items={account().items} />}</Show>
           <Show when={props.social?.length}>
             <SocialList class="interspan-header-social" items={props.social ?? []} />
-          </Show>
-          <Show when={props.modeSwitch}>
-            <ModeSwitch />
           </Show>
         </div>
       </Show>
@@ -327,6 +365,8 @@ export function Header(props: {
   nav?: { groups: NavGroup[]; current: string };
   /** The apps one sign-in reaches, at the top of the menu. */
   apps?: AppSwitch;
+  /** Rows that leave the work for a moment (Docs), in the menu before the account. */
+  secondary?: SecondaryLink[];
   /** Who is signed in, at the foot of the menu, with what the account does. */
   account?: Account;
   children?: JSX.Element;
@@ -340,7 +380,7 @@ export function Header(props: {
   // Read once per change: each read of a brand written inline makes its logo again.
   const brand = createMemo(() => props.brand);
   // Whether there is anything for a menu, read without building what is passed: an element is made only where it is shown.
-  const hasMenu = () => Boolean(props.nav || props.links?.length || props.social?.length || "search" in props || "actions" in props || props.apps || props.account);
+  const hasMenu = () => Boolean(props.nav || props.links?.length || props.social?.length || "search" in props || "actions" in props || props.apps || props.secondary?.length || props.account);
   const menuLinks = () => [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
   const query = () => (props.nav ? UNDER_DESKTOP : UNDER_PHONE);
 
@@ -490,6 +530,9 @@ export function Header(props: {
           </nav>
           <Show when={"actions" in props}>
             <div class="interspan-menu-phone interspan-menu-actions">{props.actions}</div>
+          </Show>
+          <Show when={props.secondary?.length}>
+            <SecondaryRows items={props.secondary ?? []} />
           </Show>
           <Show when={props.account}>
             {(account) => (
@@ -668,12 +711,53 @@ export function Footer(props: FooterProps) {
   );
 }
 
+/** What the page holds. document (the default): a read, docs or a marketing page, on the full rhythm: the text starts well
+ * under the header, parts stand far apart and the page's title is set large. app: screens people work in (keys, settings,
+ * usage): the work starts close under the header, parts stand closer, the page's title is set at title size, and whatever
+ * the page holds is set one part under another, so no page picks its own gaps. screen: an app that is one screen on a
+ * desktop (a timeline, a board, an editor): the page never scrolls and an AppFrame in it takes the window under the header.
+ * No footer. door: one task alone (sign in, sign up, verify, early access), held in a Narrow in the middle of the window.
+ * It is the way in from the site, so it keeps the site's scale: it is always fluid. */
+export type PageLayout = "document" | "app" | "screen" | "door";
+
+/** Where the site's places stand, and what the page may hold for it. A mode switch belongs to a site's header only: an app
+ * (header side, or an app, screen or door layout) keeps the mode in its Settings, with ModeSetting, and follows the system
+ * until the reader picks. */
+type PageShape =
+  | {
+      /** top (the default): a header across the page. */
+      header?: "top";
+      layout?: "document";
+      /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
+      modeSwitch?: boolean;
+      apps?: never;
+      secondary?: never;
+      account?: never;
+    }
+  | { header?: "top"; layout: Exclude<PageLayout, "document">; modeSwitch?: never; apps?: never; secondary?: never; account?: never }
+  | {
+      /** side: for an app, a sidebar at the window's start from the desktop width: the logo and the app switch, the search, the
+       * actions, the places as rows, the contents' groups, and at its foot the secondary rows and the account. Under the
+       * desktop width it is the header, with its menu. The brand is then drawn in both: write it inline, so each gets its own logo. */
+      header: "side";
+      layout?: PageLayout;
+      modeSwitch?: never;
+      /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
+       * of the others, which open in place. At the top of the menu under the desktop width. */
+      apps?: AppSwitch;
+      /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
+      secondary?: SecondaryLink[];
+      /** Who is signed in and what the account does (Settings, Sign out), the last row of the sidebar, its menu opening above. */
+      account?: Account;
+    };
+
 /**
  * A page: the header, then the page. With `nav`, its contents sit fixed beside the text in column 1 and the page takes columns 2 to 3;
  * on a narrower window the contents move into the header's menu. Without `nav` the page takes all four columns.
- * The page follows the reader's light or dark setting; `modeSwitch` adds a switch to the header for a site that wants one.
+ * The page follows the reader's light or dark setting; `modeSwitch` adds a switch to a site's header. An app keeps the mode in
+ * its Settings (ModeSetting) instead.
  */
-export function Page(props: {
+export function Page(props: PageShape & {
   brand: Brand;
   home: string;
   name?: string;
@@ -681,8 +765,6 @@ export function Page(props: {
   /** Who makes the site: their logo after the site's name, past a hairline. */
   maker?: Maker;
   mode?: ModeName;
-  /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
-  modeSwitch?: boolean;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
   /** Icon links in the header after the links, such as GitHub. In the menu by name on a phone. */
@@ -700,24 +782,6 @@ export function Page(props: {
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
-  /** What the page holds. document (the default): a read, docs or a marketing page, on the full rhythm: the text starts
-   * well under the header, parts stand far apart and the page's title is set large. app: screens people work in (keys,
-   * settings, usage, a sign in): the work starts close under the header, parts stand closer, the page's title is set at
-   * title size, and whatever the page holds is set one part under another, so no page picks its own gaps. screen: an app
-   * that is one screen on a desktop (a timeline, a board, an editor): the page never scrolls and an AppFrame in it takes
-   * the window under the header. No footer. door: one task alone (sign in, sign up, verify, early access), held in a
-   * Narrow in the middle of the window. It is the way in from the site, so it keeps the site's scale: it is always fluid. */
-  layout?: "document" | "app" | "screen" | "door";
-  /** Where the site's places stand. top (the default): a header across the page. side: for an app, a sidebar at the
-   * window's start from the desktop width, holding the brand, the search, the actions, the places as rows, the contents'
-   * groups and the mode switch at its foot. Under the desktop width it is the header, with its menu.
-   * The brand is then drawn in both: write it inline, so each gets its own logo. */
-  header?: "top" | "side";
-  /** The apps one sign-in reaches (a console and a gateway), as rows under the brand in the sidebar and at the top of the
-   * menu. The others open in place. */
-  apps?: AppSwitch;
-  /** Who is signed in and what the account does, at the sidebar's foot beside the mode switch and at the menu's foot. */
-  account?: Account;
   children: JSX.Element;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -775,9 +839,9 @@ export function Page(props: {
           social={props.social}
           {...("search" in props ? { get search() { return props.search; } } : {})}
           {...("actions" in props ? { get actions() { return props.actions; } } : {})}
-          modeSwitch={!props.mode && props.modeSwitch === true}
           nav={props.nav}
           apps={props.apps}
+          secondary={props.secondary}
           account={props.account}
         />
       </Show>
@@ -793,6 +857,7 @@ export function Page(props: {
         modeSwitch={!props.mode && props.modeSwitch === true}
         nav={props.nav}
         apps={props.apps}
+        secondary={props.secondary}
         account={props.account}
       />
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}

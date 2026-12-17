@@ -86,6 +86,7 @@ import list_number from "./list/number";
 import list_ruled from "./list/ruled";
 import menu_basic from "./menu/basic";
 import meter_basic from "./meter/basic";
+import mode_setting from "./mode/setting";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
 import onetimecode_basic from "./onetimecode/basic";
@@ -226,6 +227,7 @@ export const examples = {
   "list/ruled": list_ruled,
   "menu/basic": menu_basic,
   "meter/basic": meter_basic,
+  "mode/setting": mode_setting,
   "motion/press": motion_press,
   "motion/row": motion_row,
   "onetimecode/basic": onetimecode_basic,

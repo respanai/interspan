@@ -395,7 +395,7 @@
   overflow: visible;
 }
 /* With no name, the logo stands alone: no hairline. */
-.interspan-header-home:not(:has(a + a:not(.interspan-header-maker)))::before {
+.interspan-header-home:not(:has(a + a:not(.interspan-header-maker), .interspan-app-menu))::before {
   display: none;
 }
 .interspan-header-home::before {
@@ -411,8 +411,47 @@
   color: var(--interspan-color-text);
   text-decoration: none;
 }
-.interspan-header-home a + a {
+.interspan-header-home :is(a + a, .interspan-app-menu) {
   order: 2;
+}
+/* The app switch takes the name's place: the app you are in, in the name's words, and one arrow that says it opens the
+   others. Its hit area is a finger's height on the name's line. */
+.interspan-app-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--interspan-color-text);
+  cursor: pointer;
+}
+.interspan-app-menu::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-8) * -1);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+}
+.interspan-app-menu:focus-visible {
+  outline-offset: var(--interspan-space-4);
+}
+.interspan-app-menu > .interspan-text {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-app-menu[aria-expanded="true"] > .interspan-picker-arrow {
+  rotate: 180deg;
+}
+@media (hover: hover) {
+  .interspan-app-menu:hover > .interspan-text {
+    color: var(--interspan-color-text-secondary);
+  }
 }
 .interspan-header-home a::after {
   content: "";
@@ -764,6 +803,13 @@
 }
 .interspan-apps-mark {
   margin-inline-start: var(--interspan-space-4);
+}
+.interspan-picker-option[aria-current="true"] .interspan-picker-tick {
+  visibility: visible;
+}
+/* The secondary rows (Docs) are one more group: as far off the contents as their groups stand from each other. */
+.interspan-menu > .interspan-sidebar-links {
+  margin-block-start: calc(var(--interspan-space-64) - var(--interspan-space-40));
 }
 /* Who is signed in closes the menu, as far off the contents as their groups stand from each other: their name, quiet,
    one step over what the account does. */

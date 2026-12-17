@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const RENAMED: Record<string, string> = { useCopy: "createCopy", useMode: "createMode", useMono: "createMono" };
+const RENAMED: Record<string, string> = { useCopy: "createCopy", useMode: "createMode", useMono: "createMono", useModeChoice: "createModeChoice" };
 
 // A framework-free entry is one file for both: its Solid source only re-exports the React package's.
 const sourceOf = (file: string) => {

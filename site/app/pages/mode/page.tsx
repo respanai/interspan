@@ -1,6 +1,6 @@
 import { Code, CodeBlock, Table, Text, type ColorName } from "interspan/pages";
 import { color, colorDark } from "interspan/pages/tokens";
-import { Doc, Section } from "@/components/doc";
+import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
@@ -27,6 +27,10 @@ export default function Page() {
       <Section name="Dark">
         <Text size="body">Mode sets the colors of everything inside it, for a dark part of a light app. This site has one mode at a time, the one in the header.</Text>
         <CodeBlock code={SECTION} />
+      </Section>
+      <Section name="In an app's settings">
+        <Text size="body">An app keeps the mode in its Settings and nowhere else: no switch in its sidebar or on its sign in. ModeSetting is that setting. Everyone starts on System, which follows the device as it turns light or dark through the day; Light or Dark holds until the reader picks again. modeScript in the head applies the choice before the first paint.</Text>
+        <Example name="mode/setting" />
       </Section>
       <Section name="One mode only">
         <Text size="body">InMode shows what is inside only while the page is in that mode, such as a screenshot and its dark twin.</Text>

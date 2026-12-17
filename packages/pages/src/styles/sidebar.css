@@ -1,6 +1,6 @@
 /* Sidebar: an app's places at the window's start (Page header="side"), from the desktop width. The brand on the page
-   title's line, then the search and the actions, the places as rows, the contents' groups under quiet names, and the
-   mode switch at the foot. It is set on the subtle ground with no line, so the work reads as the page and the sidebar
+   title's line with the app switch beside it, then the search and the actions, the places as rows, the contents' groups
+   under quiet names, and at the foot the secondary rows and the account. No mode switch: an app keeps it in Settings. It is set on the subtle ground with no line, so the work reads as the page and the sidebar
    as what holds it. Rows are as tall as a small control, a finger's height on touch; the one you are on is filled and in
    ink, and the pointer only inks a row, so a row under the pointer never reads as the current one. A name too long for
    the row ends in an ellipsis. Under the desktop width the page shows its header and menu instead. */
@@ -69,13 +69,12 @@
   margin-block-start: var(--interspan-space-24);
   padding-inline: var(--interspan-sidebar-inset);
 }
-/* The apps one sign-in reaches stand right under the brand, before the tools and the places: a way across, never a place
-   in this app. The one you are in is in ink, unfilled, so the place you are on stays the one filled row. */
-.interspan-sidebar .interspan-apps {
+/* The secondary rows stand at the foot, over the account: ways out of the work for a moment, never places in it. */
+.interspan-sidebar .interspan-sidebar-links {
   flex: none;
   margin-block-start: var(--interspan-space-16);
 }
-.interspan-sidebar .interspan-apps a {
+.interspan-sidebar .interspan-sidebar-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,9 +127,6 @@
   background: var(--interspan-color-bg-subtle-hover);
   color: var(--interspan-color-text);
 }
-.interspan-sidebar .interspan-apps a[aria-current="true"] {
-  color: var(--interspan-color-text);
-}
 @media (hover: hover) {
   .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):hover,
   .interspan-sidebar .interspan-command-trigger:hover {
@@ -176,11 +172,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--interspan-space-16);
-  margin-block-start: var(--interspan-space-16);
+  margin-block-start: var(--interspan-space-8);
   padding-inline: calc(var(--interspan-sidebar-inset) * 2);
 }
-/* Who is signed in: a row whose words start on the rows' edge, the arrow at its end turned up toward the menu it opens
-   above it. It takes the line; the mode switch keeps its own place at the end. */
+/* Who is signed in: the last row, its words on the rows' edge, the arrow at its end turned up toward the menu it opens
+   above it. It takes the line. */
 .interspan-account {
   display: flex;
   flex: 1 1 auto;
