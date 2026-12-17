@@ -1,0 +1,20 @@
+/* FileButton: the button, then what was chosen beside it in label words, so the person sees what they picked. The
+   name comes after the button, so choosing never moves the button, and it ends in an ellipsis rather than wrap. */
+@layer interspan.components {
+.interspan-file-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  min-width: 0;
+  max-width: 100%;
+}
+.interspan-file-button-name {
+  min-width: 0;
+  overflow: hidden;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+}

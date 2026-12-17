@@ -73,6 +73,8 @@ ${lines(layout(t.layout.desktop, u), "    ")}
 ${lines(fonts("fluid"), "    ")}
   }
 }
+/* Dark: on <html> itself too, so the page's own CSS outside an .interspan element reads the dark values. */
+:root[data-mode="dark"],
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
 ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}

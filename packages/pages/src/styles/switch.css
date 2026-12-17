@@ -1,0 +1,42 @@
+/* Switch: a Checkbox's line, with a track for the box. The line, its sizes, the hover edge and the disabled look are
+   choice.css's; this file draws only the track and its thumb. Off is a quiet gray track with the thumb at the start; on
+   is the ink fill a primary button has, with the thumb at the end. */
+@layer interspan.components {
+.interspan-choice-option input[role="switch"] {
+  --interspan-switch-inset: calc((var(--interspan-size-box) - var(--interspan-size-mark)) / 2);
+  width: calc(var(--interspan-size-box) * 2);
+}
+.interspan-choice-option input[role="switch"]:not(:checked) {
+  background: var(--interspan-color-bg-subtle);
+}
+/* The thumb: a small square, as a slider's, placed on the outer edge so it lands on the grid with the border included. */
+.interspan-choice-option input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--interspan-switch-inset) - var(--interspan-size-line));
+  inset-inline-start: calc(var(--interspan-switch-inset) - var(--interspan-size-line));
+  width: var(--interspan-size-mark);
+  height: var(--interspan-size-mark);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-border-strong);
+  transition:
+    translate var(--interspan-duration-fast) var(--interspan-ease-arrive),
+    background-color var(--interspan-duration-fast);
+}
+.interspan-choice-option input[role="switch"]:checked::after {
+  translate: var(--interspan-size-box) 0;
+  background: var(--interspan-color-text-inverse);
+}
+/* Right to left, on is at the left end. */
+.interspan-choice-option input[role="switch"]:checked:dir(rtl)::after {
+  translate: calc(var(--interspan-size-box) * -1) 0;
+}
+.interspan-choice-option input[role="switch"]:disabled:not(:checked)::after {
+  background: var(--interspan-color-text-quaternary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-choice-option input[role="switch"]::after {
+    transition: none;
+  }
+}
+}

@@ -1,11 +1,12 @@
-import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Calendar } from "./calendar";
 import { ScrollThumb } from "./scroll-thumb";
 import { flag } from "./flag";
 import { createPlacement, floatingHost } from "./float";
 
-export type PickerOption = { value: string; label: string };
+/** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
+export type PickerOption = { value: string; label: string; icon?: JSX.Element };
 /** A preset by its value, or a custom span of days as yyyy-mm-dd, both ends included. */
 export type PickerRange = { preset: string } | { from: string; to: string };
 
@@ -37,7 +38,7 @@ type Range = HideLabel & {
   latest?: string;
 };
 
-type Row = { key: string; label: string; isSelected: boolean };
+type Row = { key: string; label: string; icon?: JSX.Element; isSelected: boolean };
 
 // A list longer than this gets a search line above it.
 const SEARCH_FROM = 9;
@@ -67,6 +68,8 @@ export function Picker(props: Common & (One | Many | Range)) {
   const options = () => (props.kind === "range" ? props.presets : props.options);
   const isCustomValue = () => props.kind === "range" && "from" in props.value;
   const isSearchable = () => props.kind !== "range" && options().length >= SEARCH_FROM;
+  // When one option has a mark, every row keeps its room, so labels start on one edge whether a row has a mark or not.
+  const hasIcons = () => options().some((o) => o.icon);
 
   const rows = createMemo(() => {
     const words = query().trim().toLowerCase();
@@ -80,13 +83,18 @@ export function Picker(props: Common & (One | Many | Range)) {
           : props.kind === "many"
             ? props.value.includes(option.value)
             : "preset" in props.value && props.value.preset === option.value;
-      list.push({ key: option.value, label: option.label, isSelected });
+      list.push({ key: option.value, label: option.label, icon: option.icon, isSelected });
     }
     if (props.kind === "range") list.push({ key: "custom", label: "Custom", isSelected: isCustomValue() });
     return list;
   });
 
   const isUnfiltered = () => props.kind === "one" && props.value === "" && options().some((o) => o.value === "");
+  // A mark is a node, and a node stands in one place: the closed picker shows a copy, so the open list keeps its own.
+  const shownIcon = () => {
+    const mark = props.kind === "one" && !isUnfiltered() ? options().find((o) => o.value === props.value)?.icon : undefined;
+    return typeof Node !== "undefined" && mark instanceof Node ? mark.cloneNode(true) : mark;
+  };
   const shown = () => {
     if (isUnfiltered()) return props.label;
     if (props.kind === "one") return options().find((o) => o.value === props.value)?.label ?? "";
@@ -199,6 +207,11 @@ export function Picker(props: Common & (One | Many | Range)) {
         onClick={() => (isOpen() ? close(false) : open())}
         onKeyDown={onKeyDown}
       >
+        <Show when={shownIcon()}>
+          <span class="interspan-button-icon" data-side="left" aria-hidden="true">
+            {shownIcon()}
+          </span>
+        </Show>
         <span class="interspan-button-label">
           <Show when={!(props.hideLabel || props.kind === "many" || isUnfiltered())}>
             <span class="interspan-picker-label">{props.label} </span>
@@ -252,7 +265,14 @@ export function Picker(props: Common & (One | Many | Range)) {
                       onPointerMove={() => index() !== active() && setActive(index())}
                       onClick={() => choose(row)}
                     >
-                      <span>{row.label}</span>
+                      <span class="interspan-picker-option-label">
+                        <Show when={hasIcons()}>
+                          <span class="interspan-picker-icon" aria-hidden="true">
+                            {row.icon}
+                          </span>
+                        </Show>
+                        {row.label}
+                      </span>
                       <span class="interspan-picker-tick" aria-hidden="true" />
                     </div>
                   )}

@@ -10,7 +10,7 @@ const PICK: Record<string, ExampleName> = {
   Writing: "writing/post", Dropzone: "dropzone/upload", FileGrid: "filegrid/library", Heading: "heading/page", Video: "video/clip", Inspector: "inspector/docked", AppFrame: "appframe/board", Form: "form/sign-in", Stepper: "stepper/calculator",
 };
 /** Controls keep their own width; everything else takes the frame's width. */
-const NATURAL = new Set(["FileButton", "Button", "Link", "Checkbox", "RadioGroup", "Segmented", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager"]);
+const NATURAL = new Set(["FileButton", "Button", "Link", "Checkbox", "Switch", "RadioGroup", "Segmented", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager"]);
 
 /** These are laid out for a line of text, so they are set on one and scaled down, as a picture of the real thing. */
 const WIDE = new Set(["FileGrid", "Dropzone", "Writing", "Page", "Steps", "Sidenote", "Clauses", "Figures", "Rows", "Tiles"]);

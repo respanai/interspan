@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "A button that opens the file picker.";
+const LEAD = "A button that opens the file picker, and names what was chosen beside it.";
 
 export const metadata = docMetadata("FileButton", LEAD, "/pages/file-button/");
 
@@ -12,6 +12,9 @@ export default function Page() {
     <Doc path="/pages/file-button/" name="FileButton" lead={LEAD}>
       <Section name="Basic">
         <Example name="filebutton/basic" />
+      </Section>
+      <Section name="Owned by the page">
+        <Example name="filebutton/owned" />
       </Section>
       <Section name="Props">
         <Table
@@ -51,6 +54,13 @@ export default function Page() {
               </Code>,
               "The files chosen",
               "Required",
+            ],
+            [
+              <Code key="5" copy>
+                files
+              </Code>,
+              "The files named beside the button, when the page owns them: dropped on a Dropzone, or cleared after an upload",
+              "Its own last choice",
             ],
           ]}
         />

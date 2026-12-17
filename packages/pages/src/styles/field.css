@@ -145,17 +145,16 @@
   }
 }
 
-/* A unit sits inside the box at the step the words start from, in the muted ink, and the words make room for it. The
-   field is a grid of one cell so the unit can share the input's row without taking it out of the flow. */
-.interspan-field[data-unit] {
+/* A unit or a mark sits inside the box at the step the words start from, in the muted ink, and the words make room for
+   it. The field is a grid of one cell so either can share the input's row without taking it out of the flow. */
+.interspan-field:is([data-unit], [data-icon]) {
   display: grid;
   grid-template-columns: 100%;
 }
-.interspan-field[data-unit] > :is(label, .interspan-field-error, .interspan-field-hint) {
+.interspan-field:is([data-unit], [data-icon]) > :is(label, .interspan-field-error, .interspan-field-hint) {
   grid-column: 1;
 }
-.interspan-field[data-unit] > input,
-.interspan-field[data-unit] > .interspan-field-unit {
+.interspan-field:is([data-unit], [data-icon]) > :is(input, .interspan-field-date, .interspan-field-unit, .interspan-field-icon) {
   grid-row: 2;
   grid-column: 1;
 }
@@ -178,5 +177,22 @@
 }
 .interspan-field[data-unit="after"] > input {
   padding-inline-end: calc(var(--interspan-field-padding) * 2 + 1ch);
+}
+/* A mark before the words, as a search's magnifier: at the icon size of a button of the field's size, in the ink of the
+   date's arrow, read by no one. The words start a button's step after it. */
+.interspan-field-icon {
+  display: flex;
+  align-self: center;
+  justify-self: start;
+  padding-inline-start: var(--interspan-field-padding);
+  pointer-events: none;
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-field-icon > svg {
+  width: var(--interspan-button-icon-size);
+  height: var(--interspan-button-icon-size);
+}
+.interspan-field[data-icon] > :is(input, .interspan-field-date) {
+  padding-inline-start: calc(var(--interspan-field-padding) + var(--interspan-button-icon-size) + var(--interspan-space-8));
 }
 }

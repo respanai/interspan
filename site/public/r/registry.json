@@ -223,7 +223,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
-        "https://interspan.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/table.css.",
       "files": [
@@ -810,6 +811,33 @@
           "path": "packages/pages/src/styles/choice.css",
           "type": "registry:file",
           "target": "components/interspan/styles/choice.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-switch",
+      "type": "registry:component",
+      "title": "Interspan switch",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css, @/components/interspan/styles/switch.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/switch.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/switch.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/choice.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/choice.css"
+        },
+        {
+          "path": "packages/pages/src/styles/switch.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/switch.css"
         }
       ]
     },
@@ -1660,12 +1688,17 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/button.json"
       ],
-      "docs": "Import once, in the root layout: .",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/file-button.css.",
       "files": [
         {
           "path": "packages/pages/src/file-button.tsx",
           "type": "registry:file",
           "target": "components/interspan/file-button.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/file-button.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/file-button.css"
         }
       ]
     }
