@@ -54,6 +54,13 @@ export default function Page() {
           task that holds more.
         </Text>
       </Section>
+      <Section name="Brief">
+        <Example name="dialog/brief" />
+        <Text size="body">
+          Page is six modules, for a brief of its own. <Code>description</Code> sets one line under the title, and{" "}
+          <Code>views</Code> holds tab names in the head while the open view scrolls under them.
+        </Text>
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -64,7 +71,9 @@ export default function Page() {
             [prop("kind"), "All", "task, form, confirm or secret.", "task"],
             [prop("children"), "task, form", "The body. For a form, its fields.", "Required"],
             [prop("actions"), "task", "Its buttons, the main one first, in a row 40 under the body.", "None"],
-            [prop("width"), "task, form", "measure or wide.", "measure"],
+            [prop("width"), "task, form", "measure, wide or page.", "measure"],
+            [prop("description"), "All", "One line under the title.", "None"],
+            [prop("views"), "task", "Tabs held in the head: label, tabs, and value with onValueChange to hold the open one. In place of children.", "None"],
             [prop("submitLabel"), "form", "What Submit says.", "Required"],
             [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong; throw a FieldError to show it under a field.", "Required"],
             [prop("consequence"), "confirm", "What happens if they go ahead, in one line.", "Required"],

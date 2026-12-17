@@ -54,9 +54,12 @@
     opacity: 0;
   }
 }
-/* Wide: four modules of the grid, for a task that holds more, such as a brief or a table. */
+/* Wide: four modules of the grid, for a task that holds more, such as a table. Page: six, for a brief of its own. */
 .interspan-dialog[data-width="wide"] {
   max-width: calc(var(--interspan-space-168) * 4);
+}
+.interspan-dialog[data-width="page"] {
+  max-width: calc(var(--interspan-space-168) * 6);
 }
 /* The padding lives inside, so a press on it is a press on the card, never on the veil. The card is never taller than
    the window: its head and buttons hold still and the body between them scrolls. */
@@ -82,6 +85,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-24);
+}
+/* A line under the title, as under a page's title: label size, 12 below it. */
+.interspan-dialog-head:has(+ .interspan-dialog-description) {
+  margin-bottom: var(--interspan-space-12);
+}
+.interspan-dialog-description {
+  flex: none;
+  margin: 0 0 var(--interspan-space-24);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+/* Views: the tab names hold still under the head and the open view scrolls. */
+.interspan-dialog-body > .interspan-tabs {
+  flex: 0 1 auto;
 }
 .interspan-dialog-body > .interspan-scroll-frame {
   flex: 0 1 auto;

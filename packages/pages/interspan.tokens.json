@@ -990,11 +990,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.21,
+          0.189,
           0.004,
           90
         ],
-        "hex": "#191816"
+        "hex": "#141312"
       }
     },
     "bg-raised-hover": {

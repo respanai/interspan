@@ -70,6 +70,24 @@
 .interspan-tab-panel {
   padding-top: var(--interspan-space-24);
 }
+/* Scroll: the names hold still and the open panel scrolls under them, keeping a step of room inside its edge so a focus
+   ring is never cut. */
+.interspan-tabs[data-scroll] {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+.interspan-tabs[data-scroll] > .interspan-tabs-list {
+  flex: none;
+}
+.interspan-tabs[data-scroll] > .interspan-scroll-frame {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  margin: 0 calc(var(--interspan-space-4) * -1) calc(var(--interspan-space-4) * -1);
+}
+.interspan-tabs[data-scroll] .interspan-tab-panel {
+  padding: var(--interspan-space-24) var(--interspan-space-4) var(--interspan-space-4);
+}
 .interspan-tab-panel[hidden] {
   display: none;
 }

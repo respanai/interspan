@@ -1,0 +1,19 @@
+{
+  "name": "interspan-file-button",
+  "type": "registry:component",
+  "title": "Interspan file-button",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.72.0/base.json",
+    "https://interspan.respan.ai/r/0.72.0/button.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/file-button.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/file-button.tsx",
+      "content": "\"use client\";\nimport { useRef } from \"react\";\nimport type { ButtonSize, ButtonVariant } from \"./button\";\n\n/**\n * A Button that opens the file picker. `accept` limits the kinds (\"image/png,image/jpeg\"). The files chosen go to\n * `onFiles`, and the picker is cleared so the same file can be chosen again.\n */\nexport function FileButton(props: {\n  /** small when left out, as Button. */\n  size?: ButtonSize;\n  variant: Exclude<ButtonVariant, \"bracket\">;\n  accept: string;\n  multiple?: boolean;\n  disabled?: boolean;\n  onFiles: (files: File[]) => void;\n  children: string;\n}) {\n  const input = useRef<HTMLInputElement>(null);\n  return (\n    <>\n      <input\n        ref={input}\n        className=\"interspan-visually-hidden\"\n        type=\"file\"\n        tabIndex={-1}\n        aria-hidden=\"true\"\n        accept={props.accept}\n        multiple={props.multiple}\n        onChange={(e) => {\n          const files = Array.from(e.currentTarget.files ?? []);\n          e.currentTarget.value = \"\";\n          if (files.length) props.onFiles(files);\n        }}\n      />\n      <button\n        type=\"button\"\n        className=\"interspan-button\"\n        data-size={props.size ?? \"small\"}\n        data-variant={props.variant}\n        disabled={props.disabled}\n        onClick={() => input.current?.click()}\n      >\n        <span className=\"interspan-button-label\">{props.children}</span>\n      </button>\n    </>\n  );\n}\n"
+    }
+  ]
+}

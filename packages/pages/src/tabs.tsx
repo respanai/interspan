@@ -2,6 +2,7 @@
 import { useFocusStop } from "./focus-stop";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { zoomAt } from "./zoom";
+import { ScrollArea } from "./scroll-area";
 
 /** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
 export type TabItem = { name: string; count?: number; content: ReactNode };
@@ -25,7 +26,15 @@ type TabsState =
  * Tabs are told apart by name, so names must differ. An open panel of plain text takes focus with Tab, so it can be read and
  * scrolled from the keyboard; a panel holding a field, a button or a link is no stop of its own.
  */
-export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: TabItem[] } & TabsState) {
+export type TabsProps = {
+  label: string;
+  variant: "line" | "switch";
+  tabs: TabItem[];
+  /** The names hold still and the open panel scrolls under them. For tabs in a box of fixed or capped height: a dialog, a panel. */
+  scroll?: boolean;
+} & TabsState;
+
+export function Tabs(props: TabsProps) {
   const id = useId();
   const [ownValue, setOwnValue] = useState(props.defaultValue ?? props.tabs[0]?.name);
   const value = props.value ?? ownValue;
@@ -70,8 +79,13 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
     choose(next);
     e.currentTarget.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]')[next]?.focus();
   };
+  const panels = props.tabs.map((tab, i) => (
+    <TabPanel key={tab.name} id={`${id}-panel-${i}`} labelledBy={`${id}-tab-${i}`} isOpen={i === open}>
+      {tab.content}
+    </TabPanel>
+  ));
   return (
-    <div className="interspan-tabs" data-variant={props.variant} data-switched={isSwitched ? "" : undefined}>
+    <div className="interspan-tabs" data-variant={props.variant} data-switched={isSwitched ? "" : undefined} data-scroll={props.scroll ? "" : undefined}>
       <div ref={listRef} className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.tabs.map((tab, i) => (
           <button
@@ -97,11 +111,7 @@ export function Tabs(props: { label: string; variant: "line" | "switch"; tabs: T
           />
         ) : null}
       </div>
-      {props.tabs.map((tab, i) => (
-        <TabPanel key={tab.name} id={`${id}-panel-${i}`} labelledBy={`${id}-tab-${i}`} isOpen={i === open}>
-          {tab.content}
-        </TabPanel>
-      ))}
+      {props.scroll ? <ScrollArea axis="y" label={props.label}>{panels}</ScrollArea> : panels}
     </div>
   );
 }

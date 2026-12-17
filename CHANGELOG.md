@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.72.0 (2026-12-17)
+
+- Dialog `width="page"`: six modules of the grid (1008), for a brief of its own.
+- Dialog `description`: one line under the title, label size, 12 below it.
+- Dialog `views` (task kind, in place of children): tab names held in the head while the open view scrolls under them.
+- Tabs `scroll`: the names hold still and the open panel scrolls under them, in a box of fixed or capped height. `TabsProps` is exported.
+- Fix: in dark, a dialog or menu sits between the page and a quiet fill again (`gray-2` 70% into `gray-1`), so code and secondary buttons show on it. 0.70.0 had put both on `gray-2`.
+- ScrollArea: trimmed text at the end of a region no longer makes it scroll by a few pixels with a fade; only boxes that run past the edge count.
+
 ## 0.71.0 (2026-12-16)
 
 - `FieldError`: a form dialog's `onSubmit` throws `new FieldError({ email: "Already a member" })` and each message shows under the field of that name (Field, Select, OneTimeCode), red edge and all. The dialog stays open with no line over the buttons, focus goes to the first refused field, and writing in it takes the message away.
