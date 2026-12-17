@@ -48,6 +48,13 @@ export default function Page() {
               "columns: 3, 4. views: one name per Cell, shown one at a time under the desktop width",
             ],
             [
+              <Code key="s" copy>
+                Separator
+              </Code>,
+              "label",
+              "A word between two hairlines, such as \"or\" between two ways to sign in",
+            ],
+            [
               <Code key="1" copy>
                 Stack
               </Code>,

@@ -86,13 +86,14 @@
 
 /* Grid: the page's four columns. A cell names the column it starts on and how many it spans.
    Under the desktop width every cell takes the full row. */
-/* Narrow: one column of three in the middle, never narrower than 416 (an email address and room around it) unless the
-   screen is; its parts one under another, 40 apart. */
+/* Narrow: a door, one task alone in the middle. 416 wide (an email address and room around it) at any window width, so
+   its fields and its button never stretch on a wide screen; the screen's width on a phone. Its parts one under another,
+   40 apart. */
 .interspan-narrow {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-40);
-  inline-size: min(100%, max(calc((100% - var(--interspan-layout-gutter) * 2) / 3), calc(var(--interspan-space-104) * 4)));
+  inline-size: min(100%, calc(var(--interspan-space-104) * 4));
   margin-inline: auto;
 }
 .interspan-grid {
@@ -242,6 +243,23 @@
 /* Separator: a hairline. Use it only where the structure needs one. */
 .interspan-separator {
   border: 0;
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+/* A separator with a word ("or") between two ways to do one thing: the word in the middle, a hairline either side. */
+.interspan-separator[data-label] {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-16);
+  border-top: 0;
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-separator[data-label]::before,
+.interspan-separator[data-label]::after {
+  content: "";
+  flex: 1;
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 /* Dock: the work, and beside it at its end a panel about what is selected in it (an Inspector). From 1100 the panel

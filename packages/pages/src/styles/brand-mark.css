@@ -1,0 +1,9 @@
+/* Brand mark: as tall as a capital beside it unless a slot sizes it, like a provider logo. */
+@layer interspan.components {
+.interspan-brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 1cap;
+  height: 1cap;
+}
+}
