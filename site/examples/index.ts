@@ -29,8 +29,12 @@ import checkbox_error from "./checkbox/error";
 import clauses_basic from "./clauses/basic";
 import clauses_numbered from "./clauses/numbered";
 import code_block from "./code/block";
+import code_diagram from "./code/diagram";
+import code_highlight from "./code/highlight";
 import code_inline from "./code/inline";
 import code_kbd from "./code/kbd";
+import code_sequence from "./code/sequence";
+import code_theme from "./code/theme";
 import code_title from "./code/title";
 import codegroup_basic from "./codegroup/basic";
 import codegroup_synced from "./codegroup/synced";
@@ -165,8 +169,12 @@ export const examples = {
   "clauses/basic": clauses_basic,
   "clauses/numbered": clauses_numbered,
   "code/block": code_block,
+  "code/diagram": code_diagram,
+  "code/highlight": code_highlight,
   "code/inline": code_inline,
   "code/kbd": code_kbd,
+  "code/sequence": code_sequence,
+  "code/theme": code_theme,
   "code/title": code_title,
   "codegroup/basic": codegroup_basic,
   "codegroup/synced": codegroup_synced,

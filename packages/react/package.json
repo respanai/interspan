@@ -1,6 +1,6 @@
 {
   "name": "@interspan/react",
-  "version": "0.82.0",
+  "version": "0.83.0",
   "description": "Interspan for React: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "react",
@@ -47,6 +47,14 @@
       "default": "./dist/docs/index.js"
     },
     "./docs/style.css": "./dist/docs/style.css",
+    "./highlight": {
+      "types": "./dist/highlight.d.ts",
+      "default": "./dist/highlight.js"
+    },
+    "./diagram": {
+      "types": "./dist/diagram.d.ts",
+      "default": "./dist/diagram.js"
+    },
     "./style.css": "./dist/style.css",
     "./roboto-mono.css": "./dist/roboto-mono.css",
     "./tokens": {
@@ -60,10 +68,18 @@
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19",
-    "next": ">=15"
+    "mermaid": ">=13",
+    "next": ">=15",
+    "shiki": ">=4"
   },
   "peerDependenciesMeta": {
+    "mermaid": {
+      "optional": true
+    },
     "next": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   }

@@ -1,6 +1,6 @@
 {
   "name": "@interspan/solid",
-  "version": "0.82.0",
+  "version": "0.83.0",
   "description": "Interspan for SolidJS: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "solid",
@@ -45,6 +45,14 @@
       "solid": "./dist/charts.jsx",
       "default": "./dist/charts.js"
     },
+    "./highlight": {
+      "types": "./dist/highlight.d.ts",
+      "default": "./dist/highlight.js"
+    },
+    "./diagram": {
+      "types": "./dist/diagram.d.ts",
+      "default": "./dist/diagram.js"
+    },
     "./style.css": "./dist/style.css",
     "./roboto-mono.css": "./dist/roboto-mono.css",
     "./tokens": {
@@ -56,6 +64,16 @@
     "prepack": "node ../../scripts/build-package.ts"
   },
   "peerDependencies": {
-    "solid-js": "^1.9"
+    "solid-js": "^1.9",
+    "mermaid": ">=13",
+    "shiki": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "mermaid": {
+      "optional": true
+    },
+    "shiki": {
+      "optional": true
+    }
   }
 }

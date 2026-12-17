@@ -2,13 +2,25 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.82.0 (2026-12-17)
+## 0.83.0 (2026-12-17)
 
-- Docs sites: `interspan/docs` (and `@interspan/react/docs`) is the layout of Respan's docs, for any docs site on Next.js. `DocsShell` puts the docs sets in tabs under a bar with search in its middle, the open set's pages beside the text (as folders, as named groups, or one section at a time) and the actions at the bar's end. `DocsPage` sets a page: its title with Copy page, the text, a contents rail that opens the part being read, the pages before and after, and an end line with the site's places elsewhere. An endpoint's page reads its OpenAPI spec and stands a request panel beside the text. `docsComponents()` renders Markdown and MDX (Steps, Tabs, Note, Tip, Warning, Accordion, Cards, Frame) with Interspan's parts; `readSummary()` reads a GitBook SUMMARY.md into a sidebar. Its stylesheet is `docs/style.css`.
+Docs sites
+
+- `interspan/docs` (and `@interspan/react/docs`) is the layout of Respan's docs, for any docs site on Next.js. `DocsShell` puts the docs sets in tabs under a bar with search in its middle, the open set's pages beside the text (as folders, as named groups, or one section at a time) and the actions at the bar's end. `DocsPage` sets a page: its title with Copy page, the text, a contents rail that opens the part being read, the pages before and after, and an end line with the site's places elsewhere. An endpoint's page reads its OpenAPI spec and stands a request panel beside the text. `docsComponents()` renders Markdown and MDX (Steps, Tabs, Note, Tip, Warning, Accordion, Cards, Frame) with Interspan's parts; `readSummary()` reads a GitBook SUMMARY.md into a sidebar. Its stylesheet is `docs/style.css`.
 - Prose: Markdown inside a component (a step, a tab, a callout) reads as prose again.
 - Steps: their rules reach only their own items, so a list inside a step keeps its own bullets.
 - Page: a folder's arrow turns for its own folder only.
 - Command: two items with one title keep their own keys.
+
+## 0.82.0 (2026-12-17)
+
+Colored code and diagrams
+
+- `highlight(code, lang, theme)` from `/highlight` colors code with Shiki, on the server, at build time or in the browser. Pass what it returns to CodeBlock or CodeGroup where a string went. Optional: install `shiki` to use it; nothing else changes.
+- The default theme, `interspan`, takes its colors from the tokens: keywords purple, functions and constants blue, strings teal, comments and punctuation in the grays. It follows the mode. Any theme from shiki.style/themes works too, one for both modes or a light and dark pair, and the block takes its wash and ink.
+- A language Shiki doesn't know, and `text`, stay plain, so any code fence can go through it.
+- `Diagram` with `drawDiagram(code)` from `/diagram`: a Mermaid diagram (flowchart, sequence, state and the rest), drawn to SVG without a browser, so it reaches the page finished. Its colors are the system's, in both modes. Optional: install `mermaid` 13.
+- The same in `@interspan/solid`.
 
 ## 0.81.0 (2026-12-17)
 

@@ -83,6 +83,15 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       return {
         wide,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        // What sticks out past the window, with no box between it and the page that clips it: named when overflow is off.
+        past: [...document.querySelectorAll("body *")]
+          .filter((el) => {
+            if (r(el).right <= document.documentElement.clientWidth + 0.5 || !el.getClientRects().length) return false;
+            for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (cs(a).overflowX !== "visible") return false;
+            return true;
+          })
+          .slice(0, 3)
+          .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} right ${Math.round(r(el).right)}`),
         mainLeft: r(main).left, mainRight: r(main).right, sideRight: (() => { const n = document.querySelector(".interspan-page-side nav"); return n ? r(n).right : 0; })(), bar: r(document.querySelector(".interspan-header")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
         leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
@@ -101,7 +110,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
     });
-    eq(`${at} sideways overflow`, m.overflow, 0);
+    eq(`${at} sideways overflow${m.overflow ? ` (${m.past.join(", ") || "nothing named"})` : ""}`, m.overflow, 0);
     const L = mode === "desktop" ? Object.fromEntries(Object.entries(t.layout.desktop).map(([k, v]) => [k, spaceAt(v, width)])) : t.layout[mode];
     eq(`${at} bar height`, m.bar, spaceAt(t.size.header.value, width));
     if (m.wide) {

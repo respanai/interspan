@@ -3,7 +3,7 @@ import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "Code in a sentence, in a block, or a key to press.";
+const LEAD = "Code in a sentence or a block, colored or drawn as a diagram, or a key to press.";
 
 export const metadata = docMetadata("Code", LEAD, "/pages/code/");
 
@@ -18,6 +18,16 @@ export default function Page() {
       </Section>
       <Section name="File name">
         <Example name="code/title" />
+      </Section>
+      <Section name="Highlighting">
+        <Example name="code/highlight" />
+      </Section>
+      <Section name="Theme">
+        <Example name="code/theme" />
+      </Section>
+      <Section name="Diagram">
+        <Example name="code/diagram" />
+        <Example name="code/sequence" />
       </Section>
       <Section name="Key">
         <Example name="code/kbd" />
@@ -40,7 +50,7 @@ export default function Page() {
               <Code key="c" copy>
                 code
               </Code>,
-              "The lines, as one string.",
+              "The lines, as one string, or colored by highlight.",
             ],
             [
               <Code key="4" copy>
@@ -50,6 +60,31 @@ export default function Page() {
                 title
               </Code>,
               "The file the lines belong in.",
+            ],
+            [
+              <Code key="5" copy>
+                highlight
+              </Code>,
+              "code, lang, theme",
+              "Colors code with Shiki. From /highlight, with shiki installed. Any Shiki language; an unknown one stays plain. Theme: interspan, any Shiki theme, or a light and dark pair.",
+            ],
+            [
+              <Code key="6" copy>
+                Diagram
+              </Code>,
+              <Code key="d" copy>
+                diagram
+              </Code>,
+              "A drawing from drawDiagram, Mermaid source in. From /diagram, with mermaid installed.",
+            ],
+            [
+              <Code key="7" copy>
+                Diagram
+              </Code>,
+              <Code key="l" copy>
+                label
+              </Code>,
+              "What the diagram shows, for a screen reader.",
             ],
             [
               <Code key="3" copy>

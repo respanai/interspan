@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CodeBlock, Tabs, Text } from "interspan/pages";
+import { highlight } from "interspan/highlight";
 import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/pages/registry";
 import { Section } from "./doc";
 
@@ -12,7 +13,7 @@ const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkl
 const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
 
 /** How to add a component to a project, then every line of it: the component and its styles. */
-export function Source(props: { name: Exclude<RegistryName, "base"> }) {
+export async function Source(props: { name: Exclude<RegistryName, "base"> }) {
   const item: RegistryItem = registry[props.name];
   const needs: RegistryName[] = ["base", ...((item.needs ?? []) as RegistryName[]), props.name];
   const css = needs.flatMap(stylesOf);
@@ -46,7 +47,12 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
         />
       </Section>
       <Section name="Source">
-        <Tabs label="Source" variant="switch" tabs={item.files.map((file) => ({ name: file.replace("styles/", ""), content: <CodeBlock code={read(file)} /> }))} />
+        <Tabs label="Source" variant="switch" tabs={await Promise.all(
+            item.files.map(async (file) => ({
+              name: file.replace("styles/", ""),
+              content: <CodeBlock code={await highlight(read(file), file.split(".").pop() ?? "text")} />,
+            })),
+          )} />
       </Section>
     </>
   );

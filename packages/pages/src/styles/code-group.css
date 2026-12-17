@@ -12,14 +12,14 @@
   padding: var(--interspan-space-16) var(--interspan-space-8);
   border: 0;
   background: none;
-  color: var(--interspan-color-text-secondary);
+  color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }
 .interspan-code-group-list [role="tab"][aria-selected="true"] {
-  color: var(--interspan-color-text);
+  color: var(--interspan-code-ink, var(--interspan-color-text));
 }
 .interspan-code-group-list [role="tab"][aria-selected="true"]::after {
   content: "";
@@ -27,7 +27,7 @@
   inset-inline: var(--interspan-space-8);
   bottom: calc(var(--interspan-size-line) * -1);
   height: var(--interspan-size-line);
-  background: var(--interspan-color-bg-inverse);
+  background: var(--interspan-code-ink, var(--interspan-color-bg-inverse));
 }
 /* Focus: the system's ring, around the name. */
 .interspan-code-group-list [role="tab"]:focus-visible {
@@ -42,7 +42,7 @@
 }
 @media (hover: hover) {
   .interspan-code-group-list [role="tab"]:hover {
-    color: var(--interspan-color-text);
+    color: var(--interspan-code-ink, var(--interspan-color-text));
   }
 }
 }
