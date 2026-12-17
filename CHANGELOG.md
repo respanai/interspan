@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+- VideoBar: play shows a key only when the page passes `playKeys` (Space, K, any shortcut it binds). It no longer shows Space on every bar.
+
 ## 0.84.0 (2026-12-17)
 
 Docs sites

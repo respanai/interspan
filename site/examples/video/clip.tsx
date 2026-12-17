@@ -58,6 +58,7 @@ export default function VideoClip() {
                 if (video.current) video.current.currentTime = t;
                 setTime(t);
               }}
+              playKeys="Space"
               rate={{ value: rate, options: [0.5, 1, 2], onChange: setRate }}
               rotation={{ value: rotation, onChange: setRotation }}
               actions={[{ label: "Copy link", keys: "L", onPress: copyLink }]}
