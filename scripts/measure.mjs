@@ -391,7 +391,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const e of document.querySelectorAll("body *")) {
           if (!shown(e) || e.closest("pre, .interspan-scroll")) continue;
           const o = getComputedStyle(e).overflowX;
-          if ((o === "hidden" || o === "clip") && !e.matches(".interspan-visually-hidden") && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
+          // An ellipsis is a cut the design asks for: the line says it goes on.
+          if ((o === "hidden" || o === "clip") && !e.matches(".interspan-visually-hidden") && getComputedStyle(e).textOverflow !== "ellipsis" && e.scrollWidth > e.clientWidth + 1 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) out.push(`text cut: ${name(e)}`);
         }
         if (desktop) {
           for (const sec of document.querySelectorAll("section, main")) {

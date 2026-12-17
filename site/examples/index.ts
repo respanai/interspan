@@ -99,6 +99,7 @@ import radiogroup_basic from "./radiogroup/basic";
 import radiogroup_error from "./radiogroup/error";
 import radiogroup_small from "./radiogroup/small";
 import rows_basic from "./rows/basic";
+import rows_choose from "./rows/choose";
 import scrollarea_basic from "./scrollarea/basic";
 import segmented_basic from "./segmented/basic";
 import segmented_keys from "./segmented/keys";
@@ -229,6 +230,7 @@ export const examples = {
   "radiogroup/error": radiogroup_error,
   "radiogroup/small": radiogroup_small,
   "rows/basic": rows_basic,
+  "rows/choose": rows_choose,
   "scrollarea/basic": scrollarea_basic,
   "segmented/basic": segmented_basic,
   "segmented/keys": segmented_keys,

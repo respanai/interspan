@@ -1,4 +1,5 @@
 import { Anchor } from "./link";
+import { ChoiceRows, type ChoiceRowsProps } from "./rows-choice";
 
 export type RowItem = {
   href: string;
@@ -9,8 +10,13 @@ export type RowItem = {
   trail?: string;
 };
 
-/** A list of things to open, one per ruled line: posts, roles, documents. The whole line is the link. */
-export function Rows(props: { items: RowItem[] }) {
+/**
+ * A list of things, one per line. Give `href`s and each line is a link to open: posts, roles, documents, on ruled lines.
+ * Give `value` and `onValueChange` instead and the rows are chosen in place, as a list beside its detail: the chosen
+ * row is filled, a second line can sit under each title, and a count or a badge ends it. Up, Down, Home and End move.
+ */
+export function Rows(props: { items: RowItem[] } | ChoiceRowsProps) {
+  if ("onValueChange" in props) return <ChoiceRows {...props} />;
   return (
     <ul className="interspan-rows">
       {props.items.map((item) => (

@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.73.0 (2026-12-17)
+
+- Rows that choose: give `label`, `value` and `onValueChange` instead of links, and each item a `value`. The chosen row is filled and in ink, like the sidebar's current place; a row can carry a second line (`detail`), a count (`trail`) and a `badge`. It is a listbox: one Tab stop, Up, Down, Home and End move the choice, and the chosen row stays in view. Long titles end in an ellipsis.
+
 ## 0.72.0 (2026-12-17)
 
 - Dialog `width="page"`: six modules of the grid (1008), for a brief of its own.
