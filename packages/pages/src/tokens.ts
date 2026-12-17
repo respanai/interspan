@@ -100,8 +100,9 @@ const roles = {
   "bg-subtle": role("Quiet fill: secondary button, code", "gray-2"),
   "bg-subtle-hover": role("Secondary button under a pointer", "gray-3"),
   "bg-subtle-pressed": role("Secondary button held down", "gray-4"),
-  // Menus sit lighter than the page in both modes: white in light, one step up in dark.
-  "bg-raised": role("Menus, lists and cards that open over the page", "white", "gray-2"),
+  // Menus sit lighter than the page in both modes: white in light; in dark between the page and a quiet fill, so a quiet
+  // fill (a secondary button, code) still shows on a menu or a dialog.
+  "bg-raised": role("Menus, lists and cards that open over the page", "white", { mix: "gray-2", amount: 70, into: "gray-1" }),
   "bg-raised-hover": role("The row under a pointer or the keys, in a menu", "gray-2", "gray-3"),
   "bg-inverse": role("The dark fill: primary button, tooltip, checked box, selected tab", "gray-9"),
   "bg-inverse-hover": role("Primary button under a pointer", { mix: "bg-inverse", amount: 88, into: "bg" }),
@@ -195,6 +196,15 @@ export const visible = [
   ["series-3", "bg"],
   ["series-4", "bg"],
   ["series-5", "bg"],
+] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
+
+// Fills that sit on each other and must be told apart: at least 0.015 apart in lightness, in both modes.
+export const distinct = [
+  ["bg-subtle", "bg"],
+  ["bg-subtle", "bg-raised"],
+  ["bg-raised-hover", "bg-raised"],
+  ["border", "bg-raised"],
+  ["bg-subtle-hover", "bg-subtle"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 /** A color as linear sRGB, each channel 0 to 1. Outside that range the color cannot be shown on an sRGB screen. */

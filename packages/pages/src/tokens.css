@@ -212,7 +212,7 @@
   --interspan-color-bg-subtle: var(--interspan-color-gray-2);
   --interspan-color-bg-subtle-hover: var(--interspan-color-gray-3);
   --interspan-color-bg-subtle-pressed: var(--interspan-color-gray-4);
-  --interspan-color-bg-raised: var(--interspan-color-gray-2);
+  --interspan-color-bg-raised: color-mix(in oklch, var(--interspan-color-gray-2) 70%, var(--interspan-color-gray-1));
   --interspan-color-bg-raised-hover: var(--interspan-color-gray-3);
   --interspan-color-bg-inverse: var(--interspan-color-gray-9);
   --interspan-color-bg-inverse-hover: color-mix(in oklch, var(--interspan-color-bg-inverse) 88%, var(--interspan-color-bg));

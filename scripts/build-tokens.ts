@@ -127,6 +127,9 @@ for (const [mode, set] of [["light", t.color], ["dark", t.colorDark]] as const) 
   for (const [name, v] of Object.entries(set)) {
     if (t.toLinearRgb(v).some((x) => x < -0.002 || x > 1.002)) problems.push(`${mode} ${name} ${v.value} is outside sRGB`);
   }
+  for (const [a, b] of t.distinct) {
+    if (Math.abs(set[a].l - set[b].l) < 0.015) problems.push(`${mode} ${a} and ${b} are too close to tell apart`);
+  }
   for (const [pairs, least] of [[t.readable, 4.5], [t.visible, 3]] as const) {
     for (const [text, ground] of pairs) {
       const [hi, lo] = [luminance(set[text]), luminance(set[ground])].sort((x, y) => y - x);
