@@ -2,6 +2,20 @@
    it; the rest are soft words. The group is a small control's height, the options inset in it. Fill and color are all
    that change, so the row never moves. */
 @layer interspan.components {
+/* With its label shown, a setting in a form: the label over the options, 8 above them, as a field's label stands. */
+.interspan-segmented-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
+.interspan-segmented-label {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
 .interspan-segmented {
   --interspan-segmented-inset: calc(var(--interspan-space-4) / 2);
   display: inline-flex;

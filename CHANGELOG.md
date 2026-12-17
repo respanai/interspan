@@ -2,6 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.86.0 (2026-12-17)
+
+What belongs together stands together
+
+- Proximity: a part's own gaps are always smaller than the gap around it, and a label stands 8 from what it names, measured between what is seen. `measure` now fails a build that breaks either, on every block at a desktop and a phone width.
+- Slider: the label stands 8 over the thumb, as a field's label over its box, instead of 28 over the track. The control keeps its small height for rows of controls; the room the thumb does not fill is given back above and below.
+- Meter and Progress: the bar stands 8 under its label and amount (was 12), and a Progress key 8 under its bar (was 16), closer than the key's own lines.
+- Checkbox: stands as far from what is around it as a field does, measured from its box, and a checkbox after a checkbox is the next line of one list, 32 apart like a RadioGroup's options, whatever gap the Stack or Form gives.
+- Stack, Row and Form keep their gap in `--interspan-gap`, so a part can read what it stands in.
+- Section: in an app, a named section lays out its own parts 24 apart, as Form does its fields. A page puts fields, tables, buttons and notes in it without a Stack and never picks a gap. Under the desktop width the name stands 16 over its parts, closer than they stand to each other.
+- Segmented: `showLabel` shows its label 8 over the options, as a field's: a setting in a form, not a tool in a toolbar.
+- Grid: a row of stats stays two to a row under the desktop width, a gutter apart, never one tall column.
+- Skill: a new Proximity part, seven rules: the ladder of steps (8, 16, 24, 40, 64), labels and notes at 8, lists closer than what is around them, containers that lay out their own parts, and gaps measured from what is seen.
+- Blocks: Settings drops every hand-picked gap; Verify takes a Form, so its button stands 40 under the code and the new code link 24 under the button, as on Sign in; Pricing sets the price and its period on one line.
+- The same in `@interspan/solid`.
+
 ## 0.85.0 (2026-12-17)
 
 Settings that line up

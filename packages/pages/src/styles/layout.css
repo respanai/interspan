@@ -1,8 +1,15 @@
-/* Stack and Row: the only way space is put between things. */
+/* Stack and Row: the only way space is put between things. The gap is kept in --interspan-gap, so a part inside can
+   read what it stands in: a run of checkboxes takes back the gap and stands as one list. */
+@property --interspan-gap {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
 @layer interspan.components {
 .interspan-stack {
   display: flex;
   flex-direction: column;
+  gap: var(--interspan-gap);
   min-width: 0;
 }
 .interspan-stack > * {
@@ -25,6 +32,7 @@
 .interspan-row {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--interspan-gap);
   min-width: 0;
 }
 .interspan-row[data-align="center"] {
@@ -69,31 +77,31 @@
   justify-content: space-between;
 }
 :is(.interspan-stack, .interspan-row)[data-gap="4"] {
-  gap: var(--interspan-space-4);
+  --interspan-gap: var(--interspan-space-4);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="8"] {
-  gap: var(--interspan-space-8);
+  --interspan-gap: var(--interspan-space-8);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="12"] {
-  gap: var(--interspan-space-12);
+  --interspan-gap: var(--interspan-space-12);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="16"] {
-  gap: var(--interspan-space-16);
+  --interspan-gap: var(--interspan-space-16);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="24"] {
-  gap: var(--interspan-space-24);
+  --interspan-gap: var(--interspan-space-24);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="40"] {
-  gap: var(--interspan-space-40);
+  --interspan-gap: var(--interspan-space-40);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="64"] {
-  gap: var(--interspan-space-64);
+  --interspan-gap: var(--interspan-space-64);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="104"] {
-  gap: var(--interspan-space-104);
+  --interspan-gap: var(--interspan-space-104);
 }
 :is(.interspan-stack, .interspan-row)[data-gap="168"] {
-  gap: var(--interspan-space-168);
+  --interspan-gap: var(--interspan-space-168);
 }
 
 /* Grid: the page's four columns. A cell names the column it starts on and how many it spans.
@@ -151,6 +159,17 @@
 @media (max-width: 1099px) {
   .interspan-cell[data-span] {
     grid-column: 1/-1;
+  }
+}
+/* A row of stats is one reading of numbers: under the desktop width they stand two to a row, as Figures do, and their
+   rows a gutter apart, closer than the parts of the page stand, never one tall column of single numbers. */
+@media (max-width: 1099px) {
+  .interspan-grid:has(> .interspan-cell > .interspan-stat:only-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--interspan-layout-gutter);
+  }
+  .interspan-grid:has(> .interspan-cell > .interspan-stat:only-child) > .interspan-cell[data-span="1"] {
+    grid-column: auto;
   }
 }
 /* A Grid with views: under the desktop width one Cell at a time, the one the switch over it names. From the desktop

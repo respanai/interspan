@@ -1,7 +1,14 @@
 /* Checkbox and RadioGroup: a mark beside its words. Each line is a finger high and pressed whole.
    The label over a group and the error under it are a Field's. */
 @layer interspan.components {
+/* A line's height is set on the group, so the group can take back the room its lines leave round their marks: above and
+   under, the slack a finger's target keeps past the 16 box is given back, and a checkbox stands as far from what is
+   around it as a field does, measured from what is seen. A checkbox after a checkbox is the next line of one list: it
+   takes back whatever gap the Stack or Form gives (read from --interspan-gap) and stands a line under, as a
+   RadioGroup's options do. An error under the group keeps its room. */
 .interspan-choice {
+  --interspan-choice-height: var(--interspan-size-target);
+  --interspan-choice-slack: calc((var(--interspan-choice-height) - var(--interspan-size-box)) / 2);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -18,7 +25,6 @@
 /* The words are trimmed to their capitals and padded to a finger's height, so one line sits in the middle and a second
    line grows the row downward. The mark centers on the first line, never between two. */
 .interspan-choice-option {
-  --interspan-choice-height: var(--interspan-size-target);
   display: flex;
   align-items: flex-start;
   gap: var(--interspan-space-8);
@@ -29,14 +35,27 @@
 /* With a mouse a line needs no finger's height: options stand 32 apart, so a group reads as one list under its label
    and not as loose lines. A touch screen keeps the full target. */
 @media (pointer: fine) {
-  .interspan-choice-option {
+  .interspan-choice {
     --interspan-choice-height: calc(var(--interspan-space-16) * 2);
   }
 }
+div.interspan-choice:not([data-invalid]) {
+  margin-block: calc(var(--interspan-choice-slack) * -1);
+}
+fieldset.interspan-choice:not([data-invalid]) {
+  margin-block-end: calc(var(--interspan-choice-slack) * -1);
+}
+div.interspan-choice:not([data-invalid]) + div.interspan-choice {
+  --interspan-gap: inherit;
+  margin-block-start: calc(var(--interspan-choice-slack) - var(--interspan-gap));
+}
 /* Small sits in a row of small controls: a small button's height and words. A finger still gets the full target. */
+.interspan-choice[data-size="small"],
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice {
+  --interspan-choice-height: var(--interspan-control-small-height);
+}
 .interspan-choice[data-size="small"] .interspan-choice-option,
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice .interspan-choice-option {
-  --interspan-choice-height: var(--interspan-control-small-height);
   position: relative;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);

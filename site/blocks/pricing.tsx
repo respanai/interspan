@@ -1,9 +1,9 @@
-import { Accordion, Button, Cell, Grid, List, Page, Stack, Text } from "interspan/pages";
+import { Accordion, Button, Cell, Grid, List, Page, Row, Stack, Text } from "interspan/pages";
 
 const PLANS = [
-  { name: "Starter", price: "$0", note: "Free", items: ["3 streams", "1 seat", "Community help"], action: "Start free", isMain: false },
-  { name: "Team", price: "$240", note: "Per month", items: ["Unlimited streams", "10 seats", "Email help"], action: "Start a trial", isMain: true },
-  { name: "Company", price: "$960", note: "Per month", items: ["Single sign-on", "Audit log", "A named contact"], action: "Talk to us", isMain: false },
+  { name: "Starter", price: "$0", note: "a month", items: ["3 streams", "1 seat", "Community help"], action: "Start free", isMain: false },
+  { name: "Team", price: "$240", note: "a month", items: ["Unlimited streams", "10 seats", "Email help"], action: "Start a trial", isMain: true },
+  { name: "Company", price: "$960", note: "a month", items: ["Single sign-on", "Audit log", "A named contact"], action: "Talk to us", isMain: false },
 ];
 
 export default function Pricing() {
@@ -33,12 +33,12 @@ export default function Pricing() {
               <Stack gap={24}>
                 <Stack gap={16}>
                   <Text size="heading">{plan.name}</Text>
-                  <Stack gap={16}>
+                  <Row gap={8} align="baseline">
                     <Text size="title">{plan.price}</Text>
                     <Text size="label" tone="secondary">
                       {plan.note}
                     </Text>
-                  </Stack>
+                  </Row>
                 </Stack>
                 <List variant="bullet" items={plan.items} />
                 <Button size="large" variant={plan.isMain ? "primary" : "secondary"} fullWidth>
