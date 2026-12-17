@@ -29,6 +29,7 @@ jobs:
       - run: npm ci
       # The release carries the packed package, so a project can install a version from it before or without npm.
       - name: Release this version
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -40,13 +41,19 @@ jobs:
           awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
           (cd packages/pages && npm pack --pack-destination ../..)
           gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz"
-      # Publishes the package, which carries `npx interspan add`, once an npm token is set as the NPM_TOKEN secret.
+          echo "released=true" >> "$GITHUB_OUTPUT"
+      # Publishes the packages at one version, once an npm token is set as the NPM_TOKEN secret: @interspan/react and
+      # @interspan/solid, one per framework, and interspan, which carries `npx interspan add`.
+      # Only a new version publishes, so a merge with no version bump leaves npm as it is.
       - name: Publish to npm
+        if: steps.release.outputs.released == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then echo "No NPM_TOKEN secret: not published"; exit 0; fi
-          cd packages/pages
-          version=$(node -p "require('./package.json').version")
-          if npm view "interspan@$version" version >/dev/null 2>&1; then echo "interspan@$version is on npm"; exit 0; fi
-          npm publish --access public
+          for dir in packages/pages packages/react packages/solid; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
+            (cd "$dir" && npm publish --access public)
+          done

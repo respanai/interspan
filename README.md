@@ -1,24 +1,30 @@
 # Interspan
 
-A design system for pages that last. React components, tokens and an agent skill, by Respan.
+A design system for pages that last. React and SolidJS components, tokens and an agent skill, by Respan.
 
 [Docs](https://interspan.respan.ai) · [Install](https://interspan.respan.ai/pages/install/) · [Components](https://interspan.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
 
 ## Install
 
+One package per framework, with the same components, props and stylesheet.
+
 ```
-npm i interspan
+npm i @interspan/react    # React 19 or newer
+npm i @interspan/solid    # SolidJS 1.9
 ```
 
 ```tsx
-import "interspan/pages/style.css"; // once, in the root layout: tokens, fonts and every component
+import "@interspan/react/style.css"; // once, in the root layout: tokens, fonts and every component
 
-import { Page, Section, Text, Button } from "interspan/pages";
+import { Page, Section, Text, Button } from "@interspan/react";
+import { LineChart } from "@interspan/react/charts";
 ```
 
-Next.js and Vite need no config. The defaults are the opinions: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else. React 19 or newer.
+For SolidJS, write `@interspan/solid` where this says `@interspan/react`. Next.js, Vite and SolidStart need no config; SolidStart renders the components on the server and hydrates them. The defaults are the opinions: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
 
-To change a component itself, copy its source into your project with `npx interspan add button`. `npx interspan list` shows every item.
+In SolidJS the hooks are Solid primitives that return accessors: `createMode()`, `createMono()`, `createCopy()`. Header and Page draw `search` and `actions` in the row and in the phone menu, and a Page with `header="side"` draws its brand in the sidebar too, so write them inline.
+
+To change a component itself, copy its React source into your project with `npx interspan add button`. `npx interspan list` shows every item.
 
 ## Components
 

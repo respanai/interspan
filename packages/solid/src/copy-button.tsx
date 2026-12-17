@@ -1,0 +1,79 @@
+import { createSignal, onCleanup, type JSX } from "solid-js";
+import { Tooltip } from "./tooltip";
+import { flag } from "./flag";
+
+/**
+ * Copies text. Where the clipboard API is refused (an insecure page, a frame without permission), the older
+ * selection copy still works. Inside an open dialog the helper sits in the dialog, since the page behind is inert.
+ */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // The selection copy moves focus to its helper; focus goes back where it was, with no scroll, and with a ring only if it had one.
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const hadRing = previous?.matches(":focus-visible") ?? false;
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    (document.activeElement?.closest("dialog") ?? document.body).append(area);
+    area.select();
+    const isCopied = document.execCommand("copy");
+    area.remove();
+    previous?.focus({ preventScroll: true, focusVisible: hadRing } as FocusOptions);
+    return isCopied;
+  }
+}
+
+/** Copies text, then holds a "copied" state for a moment. Give the text as a function to copy whatever it is at the press. */
+export function createCopy(text: string | (() => string)) {
+  const [copied, setCopied] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
+  const copy = () =>
+    copyText(typeof text === "function" ? text() : text).then((isCopied) => {
+      if (!isCopied) return;
+      clearTimeout(timer);
+      setCopied(true);
+      timer = setTimeout(() => setCopied(false), 1200);
+    });
+  return [copied, copy] as const;
+}
+
+/**
+ * A button's words while it copies: its own words, then "Copied" for a moment. Both sit in one cell, so the button keeps
+ * the width of the longer and nothing beside it moves. A second press restarts the moment and changes nothing on screen.
+ */
+export function CopyLabel(props: { isCopied: boolean; children: JSX.Element }) {
+  return (
+    <span class="interspan-button-label" data-swap="" data-copied={flag(props.isCopied)} aria-live="polite">
+      <span>{props.children}</span>
+      <span>Copied</span>
+    </span>
+  );
+}
+
+/** The Copy button in a CodeBlock's corner, on the first line of code. It says "Copied" for a moment after a click. */
+export function CopyButton(props: { text: string }) {
+  const [copied, copy] = createCopy(() => props.text);
+  return (
+    <button class="interspan-code-copy" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
+      <span aria-live="polite">{copied() ? "Copied" : "Copy"}</span>
+    </button>
+  );
+}
+
+/** Code that copies itself on a click. A tooltip says so; once copied it says "Copied" and the chip turns to ink for a moment. */
+export function CopyCode(props: { text: string; children: JSX.Element }) {
+  const [copied, copy] = createCopy(() => props.text);
+  return (
+    <Tooltip content={copied() ? "Copied" : "Copy"} open={copied() || undefined}>
+      <button class="interspan-code" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
+        {props.children}
+      </button>
+    </Tooltip>
+  );
+}

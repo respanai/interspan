@@ -1,0 +1,49 @@
+import { For, Show } from "solid-js";
+import type { FigureRatio } from "./figure";
+import { Image } from "./image";
+import { Anchor } from "./link";
+
+export type TileItem = {
+  href: string;
+  /** The picture. The title names the link, so the picture needs no words of its own. */
+  src: string;
+  title: string;
+  /** What goes with the title: a client, a year, a category. */
+  meta?: string;
+};
+
+/** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
+export type TileOrder = "title-meta" | "meta-title";
+
+// How wide a tile shows at each window width, so the browser picks the smallest file that is sharp.
+const SIZES = {
+  2: "(max-width: 639px) 100vw, 50vw",
+  3: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw",
+  4: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 25vw",
+};
+
+/**
+ * Pictures that open something, each over its title: work, projects, posts. Two to four to a row, one on a phone.
+ * Images render through ImageProvider when there is one. `priority` loads the first tiles at once: those in view when the page opens.
+ */
+export function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: FigureRatio; order?: TileOrder; priority?: number }) {
+  return (
+    <ul class="interspan-tiles" data-columns={props.columns} data-ratio={props.ratio} data-order={props.order ?? "title-meta"}>
+      <For each={props.items}>
+        {(item, i) => (
+          <li>
+            <Anchor href={item.href}>
+              <span class="interspan-tiles-image">
+                <Image src={item.src} alt="" sizes={SIZES[props.columns]} priority={i() < (props.priority ?? 0)} />
+              </span>
+              <span class="interspan-tiles-title">{item.title}</span>
+              <Show when={item.meta}>
+                <span class="interspan-tiles-meta">{item.meta}</span>
+              </Show>
+            </Anchor>
+          </li>
+        )}
+      </For>
+    </ul>
+  );
+}

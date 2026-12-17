@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "Interspan", template: "%s · Interspan" },
   description:
-    "Interspan is Respan's open source design system. React components, design tokens and an agent skill, installed with npm i interspan and one stylesheet. MIT license.",
+    "Interspan is Respan's open source design system. React and SolidJS components, design tokens and an agent skill, installed with npm and one stylesheet. MIT license.",
   applicationName: "Interspan",
 };
 

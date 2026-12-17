@@ -1,4 +1,4 @@
-import { Code, CodeBlock, HoverCard, Link, List, Steps, Table, Text } from "interspan/pages";
+import { Code, CodeBlock, CodeGroup, HoverCard, Link, List, Steps, Table, Text } from "interspan/pages";
 import { registry, target, type RegistryItem } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
@@ -45,9 +45,19 @@ function Item(props: { name: string }) {
   return <HoverCard preview={<Specimen />}>{link}</HoverCard>;
 }
 
-const INSTALL = "npm i interspan";
+// One package per framework, the same components, props and stylesheet. The tabs remember the reader's framework.
+const FRAMEWORKS = [
+  { name: "React", pkg: "@interspan/react" },
+  { name: "SolidJS", pkg: "@interspan/solid" },
+] as const;
+const SYNC = "interspan-framework";
 
-const LAYOUT = `import "interspan/pages/style.css";
+const INSTALL = FRAMEWORKS.map((f) => ({ name: f.name, code: `npm i ${f.pkg}` }));
+
+const LAYOUT = [
+  {
+    name: "React",
+    code: `import "@interspan/react/style.css";
 
 export default function Layout({ children }) {
   return (
@@ -55,21 +65,53 @@ export default function Layout({ children }) {
       <body>{children}</body>
     </html>
   );
-}`;
+}`,
+  },
+  {
+    name: "SolidJS",
+    code: `import "@interspan/solid/style.css";
+import { Router } from "@solidjs/router";
+import { FileRoutes } from "@solidjs/start/router";
+import { Suspense } from "solid-js";
 
-const USE = `import { Page, Section, Text, Button } from "interspan/pages";
+export default function App() {
+  return (
+    <Router root={(props) => <Suspense>{props.children}</Suspense>}>
+      <FileRoutes />
+    </Router>
+  );
+}`,
+  },
+];
+
+const USE = FRAMEWORKS.map((f) => ({
+  name: f.name,
+  code: `import { Page, Section, Text, Button } from "${f.pkg}";
 
 <Page brand={{ logo: "Acme", href: "/", label: "Acme" }} home="/">
   <Section>
     <Text size="display" as="h1">Hello</Text>
     <Button variant="primary">Start</Button>
   </Section>
-</Page>`;
+</Page>`,
+}));
 
-const ROUTER = `import NextLink from "next/link";
-import { LinkProvider } from "interspan/pages";
+const ROUTER = [
+  {
+    name: "React",
+    code: `import NextLink from "next/link";
+import { LinkProvider } from "@interspan/react";
 
-<LinkProvider component={NextLink}>{children}</LinkProvider>`;
+<LinkProvider component={NextLink}>{children}</LinkProvider>`,
+  },
+  {
+    name: "SolidJS",
+    code: `import { A } from "@solidjs/router";
+import { LinkProvider } from "@interspan/solid";
+
+<LinkProvider component={A}>{props.children}</LinkProvider>`,
+  },
+];
 
 const FONT_LAYOUT = `import { Geist } from "next/font/google";
 
@@ -91,7 +133,7 @@ const RESETS = `/* Name your layers first, yours before Interspan's, so Interspa
   }
 }`;
 
-const HTML = `<link rel="stylesheet" href="node_modules/interspan/dist/style.css" />
+const HTML = `<link rel="stylesheet" href="node_modules/@interspan/react/dist/style.css" />
 
 <body class="interspan">
   <a class="interspan-button" data-variant="primary" data-size="large" href="/start">
@@ -103,22 +145,22 @@ export default function Page() {
   return (
     <Doc path="/pages/install/" name="Install" lead={LEAD}>
       <Section name="Requirements">
-        <List variant="bullet" items={["React 19 or newer", "A bundler that loads CSS: Next.js and Vite need no config"]} />
+        <List variant="bullet" items={["React 19 or newer, or SolidJS 1.9", "A bundler that loads CSS: Next.js, Vite and SolidStart need no config"]} />
       </Section>
       <Section name="Set up">
         <Steps hang
           items={[
-            { title: "Install", content: <CodeBlock code={INSTALL} /> },
+            { title: "Install", content: <CodeGroup label="Install" items={INSTALL} syncKey={SYNC} /> },
             {
               title: "Import the stylesheet",
               content: (
                 <>
                   <Text size="body">Once, in the root layout. It carries the tokens, every component and both typefaces.</Text>
-                  <CodeBlock title="app/layout.tsx" code={LAYOUT} />
+                  <CodeGroup label="Root layout" items={LAYOUT} syncKey={SYNC} />
                 </>
               ),
             },
-            { title: "Use it", content: <CodeBlock code={USE} /> },
+            { title: "Use it", content: <CodeGroup label="Use it" items={USE} syncKey={SYNC} /> },
           ]}
         />
         <Text size="body">
@@ -130,13 +172,13 @@ export default function Page() {
           Page and Mode carry the base: type, color and reset. Components outside them need it on an element around them, usually <Code>body</Code>: the class <Code copy>interspan</Code>.
         </Text>
       </Section>
-      <Section name="Next.js links">
+      <Section name="Router links">
         <Text size="body">Links are plain anchors. For client-side navigation, hand them the router’s link once.</Text>
-        <CodeBlock code={ROUTER} />
+        <CodeGroup label="Router links" items={ROUTER} syncKey={SYNC} />
       </Section>
       <Section name="Roboto Mono">
         <Text size="body">
-          Import <Code copy>interspan/pages/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
+          Import <Code copy>@interspan/react/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
         </Text>
       </Section>
       <Section name="Your resets">
@@ -152,14 +194,14 @@ export default function Page() {
       </Section>
       <Section name="Own the code">
         <Text size="body">
-          To change a component itself, copy its source into your project. Files land in <Code copy>{target}</Code>, with their stylesheets; the CLI lists what to import.
+          To change a component itself, copy its React source into your project. Files land in <Code copy>{target}</Code>, with their stylesheets; the CLI lists what to import.
         </Text>
         <CodeBlock code={add("button")} />
         <Text size="body">
           Pin a version: <Code copy={`npx interspan@${current} add button`}>{`npx interspan@${current} add button`}</Code>. Edit <Code copy>tokens.ts</Code> and <Code copy>tokens.css</Code>, and every component follows.
         </Text>
       </Section>
-      <Section name="Without React">
+      <Section name="Without a framework">
         <Text size="body">Every component is classes and data attributes, so the stylesheet works alone.</Text>
         <CodeBlock code={HTML} />
       </Section>

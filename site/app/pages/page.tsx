@@ -4,12 +4,12 @@ import { site } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
 import { pageMetadata } from "@/components/meta";
 
-const LEAD = "React components and tokens. One install, one stylesheet.";
+const LEAD = "React and SolidJS components and tokens. One install, one stylesheet.";
 
 export const metadata = pageMetadata({
   title: "Overview · Interspan design system",
   description:
-    "React components and design tokens. One install and one stylesheet, no setup. Plain CSS, light and dark, MIT license.",
+    "React and SolidJS components and design tokens. One install and one stylesheet, no setup. Plain CSS, light and dark, MIT license.",
   path: "/pages/",
 });
 
@@ -40,7 +40,7 @@ export default function Page() {
         <Table columns={[{ name: "Part", nowrap: true }, { name: "Value" }]} rows={FACTS} />
       </Section>
       <Section name="Start">
-        <CodeBlock code="npm i interspan" />
+        <CodeBlock code="npm i @interspan/react" />
         <Row gap={8} align="center">
           <Button size="small" variant="primary" href="/pages/install/">
             Install

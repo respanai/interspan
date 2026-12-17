@@ -1,0 +1,61 @@
+{
+  "name": "@interspan/solid",
+  "version": "0.80.0",
+  "description": "Interspan for SolidJS: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
+  "keywords": [
+    "solid",
+    "solidjs",
+    "solid-start",
+    "design-system",
+    "components",
+    "ui",
+    "css",
+    "tokens",
+    "dark-mode",
+    "vite",
+    "charts",
+    "respan"
+  ],
+  "homepage": "https://interspan.respan.ai",
+  "bugs": {
+    "url": "https://github.com/respanai/interspan/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/respanai/interspan.git",
+    "directory": "packages/solid"
+  },
+  "license": "MIT",
+  "author": "Respan (https://respan.ai)",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "solid": "./dist/index.jsx",
+      "default": "./dist/index.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "solid": "./dist/charts.jsx",
+      "default": "./dist/charts.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./roboto-mono.css": "./dist/roboto-mono.css",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    }
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-package.ts"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9"
+  }
+}

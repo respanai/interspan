@@ -1,0 +1,106 @@
+import { createSignal, createUniqueId, For, onCleanup, onMount } from "solid-js";
+import { CopyButton } from "./copy-button";
+import { ScrollThumb } from "./scroll-thumb";
+
+export type CodeGroupItem = { name: string; code: string };
+
+const MOVE: Record<string, (at: number, count: number) => number> = {
+  ArrowRight: (at, count) => (at + 1) % count,
+  ArrowLeft: (at, count) => (at - 1 + count) % count,
+  Home: () => 0,
+  End: (_, count) => count - 1,
+};
+const KEY = "interspan-code-group:";
+const EVENT = "interspan-code-group";
+
+const read = (key: string) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+/** A choice kept in the browser and shared by every group with the same key, on this page and the next. Read once
+ * mounted, so the server and the first paint agree. */
+function createChoice(syncKey: () => string | undefined) {
+  const [stored, setStored] = createSignal<string | null>(null);
+  onMount(() => {
+    const changed = () => {
+      const key = syncKey();
+      setStored(key ? read(KEY + key) : null);
+    };
+    changed();
+    window.addEventListener("storage", changed);
+    window.addEventListener(EVENT, changed);
+    onCleanup(() => {
+      window.removeEventListener("storage", changed);
+      window.removeEventListener(EVENT, changed);
+    });
+  });
+  const choose = (name: string) => {
+    const key = syncKey();
+    if (!key) return;
+    try {
+      localStorage.setItem(KEY + key, name);
+    } catch {
+      // Storage refused (a private window): the choice holds for this group only.
+    }
+    window.dispatchEvent(new Event(EVENT));
+  };
+  return [stored, choose] as const;
+}
+
+/**
+ * One piece of code written several ways, such as an install line for npm, pnpm and bun. The names sit on the wash
+ * above the code, and Copy copies the one in view. Groups with the same `syncKey` show the same choice, and keep it.
+ */
+export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKey?: string }) {
+  const id = createUniqueId();
+  const [stored, store] = createChoice(() => props.syncKey);
+  const [local, setLocal] = createSignal(0);
+  const open = () => {
+    const storedAt = props.items.findIndex((item) => item.name === stored());
+    return storedAt >= 0 ? storedAt : local();
+  };
+  const choose = (i: number) => {
+    setLocal(i);
+    const name = props.items[i]?.name;
+    if (name) store(name);
+  };
+  const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement }) => {
+    const move = MOVE[e.key];
+    if (!move) return;
+    e.preventDefault();
+    const next = move(open(), props.items.length);
+    choose(next);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  };
+  const code = () => props.items[open()]?.code ?? "";
+  return (
+    <div class="interspan-code-block interspan-code-group">
+      <div class="interspan-code-group-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
+        <For each={props.items}>
+          {(tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`${id}-tab-${i()}`}
+              aria-selected={i() === open()}
+              aria-controls={`${id}-panel`}
+              tabIndex={i() === open() ? 0 : -1}
+              onClick={() => choose(i())}
+            >
+              {tab.name}
+            </button>
+          )}
+        </For>
+      </div>
+      <pre class="interspan-scroll" data-axis="x" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open()}`}>
+        <code>{code()}</code>
+      </pre>
+      <ScrollThumb axis="x" />
+      <CopyButton text={code()} />
+    </div>
+  );
+}

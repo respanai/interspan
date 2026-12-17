@@ -1,13 +1,19 @@
-// Builds packages/pages/dist: what `npm i interspan` gives a project, so it needs no setup.
+// Builds the packages a project installs, so it needs no setup: @interspan/react (packages/react), @interspan/solid
+// (packages/solid), and interspan (packages/pages), which carries `npx interspan add` and the React source it copies.
+// packages/pages/dist:
 //   dist/*.js, *.d.ts  the components, compiled, "use client" kept, so no transpile step in the project
 //   dist/style.css     fonts, tokens and every component in one file, with no @import left to resolve
 //   dist/fonts/        Inter and Respan Mono, the only files style.css points at
 //   dist/blocks/       the docs' blocks, one file each, copied by `npx interspan add <block>`
+// packages/react/dist: the same components, stylesheet and fonts, without the blocks.
+// packages/solid/dist: the SolidJS components (scripts/build-solid.ts), with the same stylesheet and fonts.
+// All three carry packages/pages' version: they are released together.
 // The source stays in src/ for `npx interspan add`, which copies it.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
+import { buildSolid } from "./build-solid.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const pkg = join(root, "packages/pages");
@@ -63,3 +69,20 @@ for (const file of blocks) copyFileSync(join(root, "site/blocks", file), join(di
 
 const size = (f: string) => readFileSync(join(dist, f)).length;
 console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);
+
+// 5. One package per framework, on the same stylesheet and fonts, at the same version.
+const shared = ["style.css", "roboto-mono.css", "fonts"];
+const version = JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version as string;
+const stamp = (dir: string) => {
+  const file = join(dir, "package.json");
+  const manifest = JSON.parse(readFileSync(file, "utf8")) as { version: string };
+  if (manifest.version !== version) writeFileSync(file, JSON.stringify({ ...manifest, version }, null, 2) + "\n");
+};
+const react = join(root, "packages/react");
+rmSync(join(react, "dist"), { recursive: true, force: true });
+cpSync(dist, join(react, "dist"), { recursive: true, filter: (from) => !from.startsWith(join(dist, "blocks")) });
+stamp(react);
+buildSolid();
+const solid = join(root, "packages/solid");
+for (const part of shared) cpSync(join(dist, part), join(solid, "dist", part), { recursive: true });
+stamp(solid);
