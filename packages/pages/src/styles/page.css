@@ -1081,9 +1081,15 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
+/* A dialog takes no room, so the pull lands on what follows it. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
   :is(.interspan-page-main, .interspan-narrow)
   > .interspan-heading[data-size="display"]
+  + :not(dialog),
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
+  :is(.interspan-page-main, .interspan-narrow)
+  > .interspan-heading[data-size="display"]
+  + dialog
   + * {
   margin-top: calc(var(--interspan-space-24) - var(--interspan-space-40));
 }

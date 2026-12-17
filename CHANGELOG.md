@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.80.1 (2026-12-17)
+
+- A Dialog placed right after an app page's title opens in the middle of the window again. The title's 16 pull toward what follows it had landed on the dialog, which sat 12 above the window's top; it now lands on what follows the dialog.
+
 ## 0.80.0 (2026-12-17)
 
 SolidJS, and one package per framework
