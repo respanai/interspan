@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## Unreleased
+## 0.80.0 (2026-12-17)
 
 SolidJS, and one package per framework
 
@@ -10,6 +10,8 @@ SolidJS, and one package per framework
 - `@interspan/solid` is for Solid 1.9. Under the `solid` export condition it ships its JSX, so SolidStart and vite-plugin-solid compile it with the app for the server and hydration; other bundlers get it compiled for the browser. Hooks are Solid primitives: `createMode`, `createMono`, `createCopy`.
 - `interspan` keeps `interspan/pages` and `npx interspan add` working. New projects install `@interspan/react`.
 - The three packages are released together, at one version. `npm run typecheck` fails when the SolidJS components stop exporting what the React ones do.
+- Dialog `kind="held"`: a card the page holds open until something changes, such as an account without access over the app it can't use yet. No cross; Escape and the veil do nothing (a second Escape that a browser forces through opens it again). Its own `actions` are the only way on, and it takes no `onClose`: the page closes it with `open`.
+- Rows that choose or open: when a list stacks, a row's brand mark centers on the title and detail, as on one line, not on the trail under them.
 
 ## 0.79.0 (2026-12-17)
 

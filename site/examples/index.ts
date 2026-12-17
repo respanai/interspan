@@ -42,6 +42,7 @@ import contents_rail from "./contents/rail";
 import dialog_basic from "./dialog/basic";
 import dialog_brief from "./dialog/brief";
 import dialog_form from "./dialog/form";
+import dialog_held from "./dialog/held";
 import dialog_secret from "./dialog/secret";
 import dialog_wide from "./dialog/wide";
 import dropzone_upload from "./dropzone/upload";
@@ -177,6 +178,7 @@ export const examples = {
   "dialog/basic": dialog_basic,
   "dialog/brief": dialog_brief,
   "dialog/form": dialog_form,
+  "dialog/held": dialog_held,
   "dialog/secret": dialog_secret,
   "dialog/wide": dialog_wide,
   "dropzone/upload": dropzone_upload,

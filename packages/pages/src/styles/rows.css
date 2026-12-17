@@ -152,6 +152,14 @@
 .interspan-rows[data-stacked] .interspan-rows-end {
   flex-basis: 100%;
 }
+/* A stacked row stands from its top, and its mark centers on the title and detail it names, as it does on one line. */
+.interspan-rows[data-stacked][data-choose] li,
+.interspan-rows[data-stacked][data-open] button {
+  align-items: flex-start;
+}
+.interspan-rows[data-stacked] .interspan-rows-brand {
+  margin-block-start: calc((var(--interspan-rows-words, var(--interspan-space-16)) - var(--interspan-space-16)) / 2);
+}
 .interspan-rows-end > .interspan-badge {
   flex: none;
 }

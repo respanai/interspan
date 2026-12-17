@@ -50,6 +50,12 @@ function useStacked(list: RefObject<HTMLUListElement | null>) {
         return words + gap + end.scrollWidth > body.clientWidth + 0.5;
       });
       ul.toggleAttribute("data-stacked", needs);
+      // A stacked row's mark stays centered on its words, not on the words and the end under them.
+      for (const body of Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body"))) {
+        const text = body.querySelector<HTMLElement>(".interspan-rows-text");
+        if (needs && text) body.parentElement?.style.setProperty("--interspan-rows-words", `${text.offsetHeight}px`);
+        else body.parentElement?.style.removeProperty("--interspan-rows-words");
+      }
     };
     measure();
     const observer = new ResizeObserver(measure);

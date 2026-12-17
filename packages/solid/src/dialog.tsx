@@ -7,14 +7,17 @@ import { ScrollArea } from "./scroll-area";
 import { FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
 
-type Base = {
+type Shared = {
   open: boolean;
-  /** Runs once the card has closed: on Escape, the cross, a press on the veil, Cancel, Done, or a confirm or submit that worked. */
-  onClose: () => void;
   /** What the task is. For a confirm, the question. */
   title: string;
   /** One line under the title: what it is about, such as a brief's market and audience. */
   description?: string;
+};
+
+type Base = Shared & {
+  /** Runs once the card has closed: on Escape, the cross, a press on the veil, Cancel, Done, or a confirm or submit that worked. */
+  onClose: () => void;
   /** Read out for the cross. */
   closeLabel?: string;
 };
@@ -67,15 +70,28 @@ type SecretDialog = Base & {
   note: string;
 };
 
+/** A card the page holds open until something changes, such as an account without access over the app it can't use
+ * yet. No cross; Escape and the veil do nothing. Its only way out is its own `actions`, and the page closes it by
+ * setting `open` to false. */
+type HeldDialog = Shared & {
+  kind: "held";
+  width?: DialogWidth;
+  children: JSX.Element;
+  /** Its buttons, the one it is for first. They are the only way on. */
+  actions: JSX.Element;
+  onClose?: never;
+  closeLabel?: never;
+};
+
 export type DialogWidth = "measure" | "wide" | "page";
-export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog;
+export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog | HeldDialog;
 
 const FALLBACK_ERROR = "That didn't work. Try again.";
 
 /**
  * A card of paper over the page for one short task. Never full screen. The page owns whether it is open.
  * Its head holds still while a long body scrolls. When it closes, focus goes back to what opened it.
- * `kind` picks what it is for: a task (the default), a form, a confirm or a secret shown once.
+ * `kind` picks what it is for: a task (the default), a form, a confirm, a secret shown once, or a card held open.
  */
 export function Dialog(props: DialogProps) {
   let dialog!: HTMLDialogElement;
@@ -87,7 +103,8 @@ export function Dialog(props: DialogProps) {
   // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
   // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
   let isPressOnVeil = false;
-  const isVeilClosing = () => kind() !== "secret";
+  const isVeilClosing = () => kind() !== "secret" && kind() !== "held";
+  const isHeld = () => kind() === "held";
   holdPage(() => props.open);
   createEffect(
     on([() => props.open, kind], ([isOpen, k]) => {
@@ -137,7 +154,7 @@ export function Dialog(props: DialogProps) {
 
   const formId = `${id}-form`;
   const Body = () => (
-    <Switch fallback={(props as TaskDialog).children}>
+    <Switch fallback={(props as TaskDialog | HeldDialog).children}>
       <Match when={props.kind === "confirm" && props}>
         {(p) => (
           <Text size="body" tone="secondary">
@@ -177,9 +194,9 @@ export function Dialog(props: DialogProps) {
       </Match>
     </Switch>
   );
-  const hasActions = () => props.kind === "confirm" || props.kind === "secret" || props.kind === "form" || (props as TaskDialog).actions !== undefined;
+  const hasActions = () => props.kind === "confirm" || props.kind === "secret" || props.kind === "form" || (props as TaskDialog | HeldDialog).actions !== undefined;
   const Actions = () => (
-    <Switch fallback={(props as TaskDialog).actions}>
+    <Switch fallback={(props as TaskDialog | HeldDialog).actions}>
       <Match when={props.kind === "confirm" && props}>
         {(p) => (
           <>
@@ -222,10 +239,21 @@ export function Dialog(props: DialogProps) {
       data-width={width()}
       aria-labelledby={id}
       aria-busy={isPending() || undefined}
-      onClose={() => props.onClose()}
-      // Escape: not while a step runs, and never on a secret.
+      onClose={(e) => {
+        // A held card closes only when the page says so. Browsers let a second Escape close a modal whatever the page
+        // asks, so a held card that closes while the page still holds it open opens again.
+        if (isHeld()) {
+          if (props.open) e.currentTarget.showModal();
+          return;
+        }
+        props.onClose?.();
+      }}
+      // Escape: not while a step runs, and never on a secret or a held card.
       onCancel={(e) => {
         if (isPending() || !isVeilClosing()) e.preventDefault();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && (isPending() || !isVeilClosing())) e.preventDefault();
       }}
       onPointerDown={(e) => (isPressOnVeil = e.target === e.currentTarget)}
       // The veil, the cross and Escape all close the element, and its close event tells the page once.
@@ -239,7 +267,9 @@ export function Dialog(props: DialogProps) {
           <Text as="h2" size="heading" id={id}>
             {props.title}
           </Text>
-          <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} disabled={isPending()} onClick={close} />
+          <Show when={!isHeld()}>
+            <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} disabled={isPending()} onClick={close} />
+          </Show>
         </div>
         <Show when={props.description}>
           <p class="interspan-dialog-description">{props.description}</p>
