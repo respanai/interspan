@@ -67,7 +67,7 @@ export default function Page() {
               <Code key="5" copy>
                 pin
               </Code>,
-              "first or last: the column that stays in view while a table too wide for the window swipes sideways.",
+              "first or last: the column that stays in view while a table too wide for the window swipes sideways. It is painted with the ground it sits on: the page background, a Dialog's, or --interspan-ground where a host page has a background of its own.",
               "None",
             ],
             [
