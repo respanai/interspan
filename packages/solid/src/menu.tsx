@@ -8,7 +8,10 @@ import { CopyLabel, createCopy } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 
 /** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
-export type MenuItem = { name: string; href: string; onSelect?: never } | { name: string; onSelect: () => void; href?: never };
+export type MenuItem =
+  | { name: string; href: string; onSelect?: never; form?: never }
+  | { name: string; onSelect: () => void; href?: never; form?: never }
+  | { name: string; form: string; href?: never; onSelect?: never };
 
 /** Whether the menu is open and where its keys start: the part the opener and the list share. */
 function createMenuState(items: () => MenuItem[]) {
@@ -51,10 +54,10 @@ type MenuState = ReturnType<typeof createMenuState>;
  * arrows move, Home and End jump, Enter or Space picks, Escape closes and gives focus back, Tab closes and moves on.
  * It is made when the menu opens and gone when it closes.
  */
-function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean }) {
+function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom" }) {
   const state = props.state;
   const [active, setActive] = createSignal(state.start());
-  const [panel, setPanel] = createPlacement(() => true, state.anchor, "bottom", true, props.alignEnd);
+  const [panel, setPanel] = createPlacement(() => true, state.anchor, props.side ?? "bottom", true, props.alignEnd);
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
   createEffect(() => {
     panel()?.querySelectorAll<HTMLElement>('[role="menuitem"]')[active()]?.focus({ preventScroll: true });
@@ -69,6 +72,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
   const pick = (item: MenuItem) => {
     state.close(!item.href);
     item.onSelect?.();
+    if (item.form) (document.getElementById(item.form) as HTMLFormElement | null)?.requestSubmit();
   };
   const onKeyDown = (e: KeyboardEvent) => {
     const count = props.items.length;
@@ -146,6 +150,34 @@ export function Menu(props: { label: string; items: MenuItem[]; size?: ButtonSiz
       </button>
       <Show when={menu.isOpen()}>
         <MenuList state={menu} items={props.items} label={props.label} />
+      </Show>
+    </>
+  );
+}
+
+/**
+ * Who is signed in, as a row: their name or email, cut with an ellipsis when long, and one arrow that says it opens a menu
+ * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
+ * it at its foot.
+ */
+export function AccountMenu(props: { name: string; items: MenuItem[] }) {
+  const menu = createMenuState(() => props.items);
+  return (
+    <>
+      <button
+        {...menu.openerProps}
+        ref={(el) => {
+          menu.setOpener(el);
+          menu.setAnchor(el);
+        }}
+        type="button"
+        class="interspan-account"
+      >
+        <span class="interspan-account-name">{props.name}</span>
+        <span class="interspan-picker-arrow" aria-hidden="true" />
+      </button>
+      <Show when={menu.isOpen()}>
+        <MenuList state={menu} items={props.items} label="Account" side="top" />
       </Show>
     </>
   );

@@ -7,6 +7,7 @@ import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
+import { AccountMenu, type MenuItem } from "./menu";
 import { Method, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
@@ -34,6 +35,14 @@ export type HeaderLink = { name: string; href: string; current?: boolean };
 
 /** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
 export type LogoSize = "regular" | "large";
+
+/** The apps one sign-in reaches, such as a model's console and a gateway: `current` is the href of the one you are in.
+ * The others open in place, as one product. */
+export type AppSwitch = { items: { name: string; href: string }[]; current: string };
+
+/** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
+ * server is `{ name: "Sign out", form: "<id of its form>" }`. */
+export type Account = { name: string; items: MenuItem[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = { logo: ReactNode; href: string; label: string; logoSize?: LogoSize };
@@ -169,8 +178,31 @@ function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Ma
   );
 }
 
-/** An app's sidebar (Page header="side"): the brand, the search and actions, the places as rows, the contents' groups,
- * and the mode switch and social links at its foot. It keeps the window's height and scrolls on its own. */
+/** The apps one sign-in reaches, as rows under the brand: the one you are in in ink, each other ending in the arrow that says
+ * it leaves for another app. They open in place. */
+function AppRows(props: { apps: AppSwitch }) {
+  return (
+    <nav className="interspan-nav interspan-apps" aria-label="Apps">
+      <ul>
+        {props.apps.items.map((a) => {
+          const isCurrent = a.href === props.apps.current;
+          return (
+            <li key={a.href}>
+              <Anchor href={a.href} aria-current={isCurrent ? "true" : undefined}>
+                <span className="interspan-apps-name">{a.name}</span>
+                {isCurrent ? null : <span className="interspan-apps-mark" aria-hidden="true">↗</span>}
+              </Anchor>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** An app's sidebar (Page header="side"): the brand, the app switch, the search and actions, the places as rows, the
+ * contents' groups, and at its foot the account, social links and the mode switch. It keeps the window's height and
+ * scrolls on its own. */
 function PageSidebar(props: {
   brand: Brand;
   home: string;
@@ -182,6 +214,8 @@ function PageSidebar(props: {
   actions?: ReactNode;
   modeSwitch: boolean;
   nav?: { groups: NavGroup[]; current: string };
+  apps?: AppSwitch;
+  account?: Account;
 }) {
   const here = props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined;
   const places = useRef<HTMLElement>(null);
@@ -189,6 +223,7 @@ function PageSidebar(props: {
   return (
     <aside className="interspan-sidebar">
       <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
+      {props.apps ? <AppRows apps={props.apps} /> : null}
       {props.search || props.actions ? (
         <div className="interspan-sidebar-tools">
           {props.search}
@@ -204,8 +239,9 @@ function PageSidebar(props: {
           </div>
         ))}
       </nav>
-      {props.social?.length || props.modeSwitch ? (
+      {props.account || props.social?.length || props.modeSwitch ? (
         <div className="interspan-sidebar-foot">
+          {props.account ? <AccountMenu name={props.account.name} items={props.account.items} /> : null}
           {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
           {props.modeSwitch ? <ModeSwitch /> : null}
         </div>
@@ -232,6 +268,10 @@ export function Header(props: {
   modeSwitch?: boolean;
   /** Contents for the menu, where the page does not show them beside it. */
   nav?: { groups: NavGroup[]; current: string };
+  /** The apps one sign-in reaches, at the top of the menu. */
+  apps?: AppSwitch;
+  /** Who is signed in, at the foot of the menu, with what the account does. */
+  account?: Account;
   children?: ReactNode;
 }) {
   const id = useId();
@@ -239,7 +279,7 @@ export function Header(props: {
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   useHoldPage(open);
-  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions);
+  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.account);
   const menuLinks = [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
   const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
 
@@ -358,6 +398,7 @@ export function Header(props: {
           // A link pressed in the menu goes somewhere: the menu closes behind it.
           onClick={(e) => e.target instanceof Element && e.target.closest("a[href]") && close(false)}
         >
+          {props.apps ? <AppRows apps={props.apps} /> : null}
           {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}
           <nav className="interspan-nav" aria-label="Menu">
             {menuLinks.length ? (
@@ -373,6 +414,14 @@ export function Header(props: {
             ))}
           </nav>
           {props.actions ? <div className="interspan-menu-phone interspan-menu-actions">{props.actions}</div> : null}
+          {props.account ? (
+            <div className="interspan-menu-account">
+              <Text as="div" size="label" tone="tertiary">
+                {props.account.name}
+              </Text>
+              <AccountRows items={props.account.items} />
+            </div>
+          ) : null}
           {props.modeSwitch ? (
             <div className="interspan-menu-phone">
               <ModeSwitch />
@@ -381,6 +430,31 @@ export function Header(props: {
         </div>
       ) : null}
     </>
+  );
+}
+
+/** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. */
+function AccountRows(props: { items: MenuItem[] }) {
+  return (
+    <nav className="interspan-nav" aria-label="Account">
+      <ul>
+        {props.items.map((i) => (
+          <li key={i.name}>
+            {i.href ? (
+              <Anchor href={i.href}>{i.name}</Anchor>
+            ) : i.form ? (
+              <button type="submit" form={i.form}>
+                {i.name}
+              </button>
+            ) : (
+              <button type="button" onClick={i.onSelect}>
+                {i.name}
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -560,6 +634,11 @@ export function Page(props: {
    * window's start from the desktop width, holding the brand, the search, the actions, the places as rows, the contents'
    * groups and the mode switch at its foot. Under the desktop width it is the header, with its menu. */
   header?: "top" | "side";
+  /** The apps one sign-in reaches (a console and a gateway), as rows under the brand in the sidebar and at the top of the
+   * menu. The others open in place. */
+  apps?: AppSwitch;
+  /** Who is signed in and what the account does, at the sidebar's foot beside the mode switch and at the menu's foot. */
+  account?: Account;
   children: ReactNode;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -605,6 +684,8 @@ export function Page(props: {
           actions={props.actions}
           modeSwitch={!props.mode && props.modeSwitch === true}
           nav={props.nav}
+          apps={props.apps}
+          account={props.account}
         />
       ) : null}
       <Header
@@ -618,6 +699,8 @@ export function Page(props: {
         actions={props.actions}
         modeSwitch={!props.mode && props.modeSwitch === true}
         nav={props.nav}
+        apps={props.apps}
+        account={props.account}
       />
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
       <div className="interspan-page-body">
