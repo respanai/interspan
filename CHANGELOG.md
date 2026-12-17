@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.86.0 (2026-12-17)
+## 0.87.0 (2026-12-17)
 
 What belongs together stands together
 
@@ -20,14 +20,24 @@ What belongs together stands together
 - Blocks: Pricing names its questions as a section of their own, so they no longer read as more of the plans. Settings drops every hand-picked gap; Verify takes a Form, so its button stands 40 under the code and the new code link 24 under the button, as on Sign in; Pricing sets the price and its period on one line.
 - The same in `@interspan/solid`.
 
-## 0.85.0 (2026-12-17)
+## 0.86.0 (2026-12-17)
 
 Settings that line up
 
 - Section: in an app, named sections are settings. The first stands a section gap under the page title, not glued to it. Each part stops at a field's width (672), so fields, tables and buttons end on one edge. Every control in it (fields, selects, buttons, choices) takes the small size and its words the label size, whatever size each was given, so one column never mixes 44 and 32 high controls or 15 and 13 point words. A table there shares its first column's room with the others, so a name and an email stay on one line.
 - Row: a Row holding a Field or a Select is one line of controls, as Controls is. The field takes the room, a button beside it takes the field's height and words, and the line ends where a field alone would.
 - Section: a part that opens with a row of controls (a Segmented, a button) rises so their words share the name's cap line, as a field's label does.
+- On a phone a settings group is a finger's height throughout: every field, button and Segmented in it is 44 high with the phone's input size, so a Save beside a field and a button on its own line match. Words keep the body size there.
 - The same in `@interspan/solid`.
+
+## 0.85.0 (2026-12-17)
+
+Buttons as tall as the fields beside them
+
+- BREAKING: Form sets one size for its fields and its buttons, `size`, large unless given. A Form's Save or Continue is now as tall as its fields; it was small by default under large fields. Its note keeps its own size, in label text. `size="large"` on a Form's buttons and fields can go.
+- A form Dialog's fields and buttons are large together. Confirm and secret dialogs, with no fields, keep small buttons.
+- Controls and Form share one size rule: inside a group a control takes the nearest group's size, whatever it was given. A Controls inside a Form takes the Controls' size.
+- A button's icon, an icon-only button's width, a field's unit and a text area's padding follow the group's size too, and a plain button at a row's end hangs by its padding at either size.
 
 ## 0.84.2 (2026-12-17)
 

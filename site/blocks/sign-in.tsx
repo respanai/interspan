@@ -30,7 +30,7 @@ export default function SignIn() {
           <Form
             onSubmit={(e) => e.preventDefault()}
             actions={
-              <Button size="large" variant="primary" type="submit" fullWidth>
+              <Button variant="primary" type="submit" fullWidth>
                 Continue
               </Button>
             }
@@ -41,7 +41,6 @@ export default function SignIn() {
             }
           >
             <Field
-              size="large"
               label="Email"
               name="email"
               type="email"
@@ -49,7 +48,7 @@ export default function SignIn() {
               value={email}
               onChange={setEmail}
             />
-            <Field size="large" label="Password" name="password" type="password" />
+            <Field label="Password" name="password" type="password" />
           </Form>
         </Stack>
       </Narrow>

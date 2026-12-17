@@ -44,7 +44,7 @@ export function Row(props: {
 /**
  * Controls side by side: fields, selects and buttons that act together, like a filter row or a one-line form.
  * The group sets one size for every control in it, whatever size each was given, so they share one height and one
- * text size; their boxes end on one line under their labels.
+ * text size; their boxes end on one line under their labels. Inside a Form its size wins for what it holds.
  */
 export function Controls(props: {
   /** small for a filter or toolbar row, large for a form. */
@@ -52,7 +52,7 @@ export function Controls(props: {
   children: ReactNode;
 }) {
   return (
-    <div className="interspan-controls" data-size={props.size}>
+    <div className="interspan-controls interspan-sized" data-size={props.size}>
       {props.children}
     </div>
   );
