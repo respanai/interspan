@@ -48,7 +48,8 @@
   --interspan-field-padding: var(--interspan-space-16);
 }
 :is(.interspan-field, .interspan-select)[data-size="small"],
-.interspan-controls[data-size="small"] :is(.interspan-field, .interspan-select) {
+.interspan-controls[data-size="small"] :is(.interspan-field, .interspan-select),
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] :is(.interspan-field, .interspan-select) {
   --interspan-field-padding: var(--interspan-control-small-padding);
 }
 /* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it.
@@ -62,7 +63,8 @@
   field-sizing: content;
   padding-block: var(--interspan-space-12);
 }
-.interspan-field[data-size="small"] > textarea {
+.interspan-field[data-size="small"] > textarea,
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-field > textarea {
   padding-block: var(--interspan-space-8);
 }
 .interspan-field > :is(input, textarea, .interspan-field-date)::placeholder {
@@ -150,7 +152,8 @@
    label size and its height, to stand in a row of small buttons; in a Controls row on a phone every field is large. */
 @media (max-width: 639px) {
   .interspan-field:not([data-size="small"]) > :is(input, textarea, .interspan-field-date),
-  .interspan-controls[data-size] .interspan-field > :is(input, textarea, .interspan-field-date) {
+  .interspan-controls[data-size] .interspan-field > :is(input, textarea, .interspan-field-date),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);
   }
 }
@@ -177,7 +180,8 @@
   letter-spacing: var(--interspan-tracking-body);
   padding-inline: var(--interspan-field-padding);
 }
-.interspan-field[data-size="small"] > .interspan-field-unit {
+.interspan-field[data-size="small"] > .interspan-field-unit,
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-field > .interspan-field-unit {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
