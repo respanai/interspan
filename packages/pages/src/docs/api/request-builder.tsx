@@ -355,17 +355,14 @@ export function RequestBuilder({ model: first, responses }: { model: RequestMode
           {draft.contentType.includes("form") ? (
             fields.map((field) =>
               field.binary ? (
-                <Row key={field.name} gap={16}>
-                  <FileButton
-                    size="small"
-                    variant="secondary"
-                    accept=""
-                    onFiles={(files) => patch({ files: { ...draft.files, [field.name]: files[0] } })}
-                  >{`Choose ${field.name}`}</FileButton>
-                  <Text as="span" size="label" tone="secondary">
-                    {draft.files[field.name]?.name ?? "No file chosen"}
-                  </Text>
-                </Row>
+                <FileButton
+                  key={field.name}
+                  size="small"
+                  variant="secondary"
+                  accept=""
+                  files={[draft.files[field.name]].filter((file) => file !== undefined)}
+                  onFiles={(files) => patch({ files: { ...draft.files, [field.name]: files[0] } })}
+                >{`Choose ${field.name}`}</FileButton>
               ) : (
                 <div key={field.name} className={field.required ? undefined : "interspan-docs-param"}>
                   <Field

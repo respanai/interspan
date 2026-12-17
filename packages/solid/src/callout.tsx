@@ -1,24 +1,46 @@
 import { children, Show, type JSX } from "solid-js";
+import { passThrough, type DataProps } from "./flag";
 
 export type CalloutTone = "note" | "tip" | "warning" | "error" | "success";
 const CALLOUT_KIND: Record<CalloutTone, string> = { note: "Note", tip: "Tip", warning: "Warning", error: "Error", success: "Good to know" };
 
 /** A note beside the text. One word says what kind it is, in the color of its meaning. It is a note, not a landmark: role="note".
- * `action`: one Button that answers the note, such as Reload or Restore, after the words. */
-export function Callout(props: {
-  tone: CalloutTone;
-  /** The word above, in the tone's color: the tone's own word when left out, the matter in a few words ("Out of credits"),
-   * or false for none when the words say it all. */
-  kind?: string | false;
-  action?: JSX.Element;
-  children: JSX.Element;
-}) {
+ * `action`: one Button that answers the note, such as Reload or Restore, after the words. Any data-* attribute is passed on
+ * to its root, for analytics. */
+export function Callout(
+  props: {
+    tone: CalloutTone;
+    action?: JSX.Element;
+    children: JSX.Element;
+  } & (
+    | {
+        /** The word above, in the tone's color: the tone's own word when left out, or the matter in a few words ("Out of credits"). */
+        kind?: string;
+        /** A mark before the word, in the tone's color, read by no one: the word says it. */
+        icon?: JSX.Element;
+      }
+    | {
+        /** No word, when the words say it all. A mark stands before a word, so it goes too. */
+        kind: false;
+        icon?: never;
+      }
+  ) &
+    DataProps,
+) {
   const action = children(() => props.action);
+  const icon = children(() => props.icon);
   const kind = () => props.kind ?? CALLOUT_KIND[props.tone];
   return (
-    <div class="interspan-callout" role="note" data-tone={props.tone}>
+    <div {...passThrough(props)} class="interspan-callout" role="note" data-tone={props.tone}>
       <Show when={kind() !== false}>
-        <div class="interspan-callout-kind">{kind()}</div>
+        <Show when={icon()} fallback={<div class="interspan-callout-kind">{kind()}</div>}>
+          <div class="interspan-callout-head">
+            <span class="interspan-callout-icon" aria-hidden="true">
+              {icon()}
+            </span>
+            <div class="interspan-callout-kind">{kind()}</div>
+          </div>
+        </Show>
       </Show>
       {props.children}
       <Show when={action()}>

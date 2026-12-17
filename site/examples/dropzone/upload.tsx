@@ -3,14 +3,14 @@ import { useState } from "react";
 import { Dropzone, FileButton, Stack, Text } from "interspan/pages";
 
 export default function DropzoneUpload() {
-  const [names, setNames] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   return (
-    <Dropzone label="Drop to upload" onFiles={(files) => setNames(files.map((file) => file.name))}>
+    <Dropzone label="Drop to upload" onFiles={setFiles}>
       <Stack gap={16}>
         <Text size="body" tone="secondary">
-          {names.length ? `Chose ${names.join(", ")}` : "Drop images here, or choose them."}
+          Drop images here, or choose them.
         </Text>
-        <FileButton size="small" variant="secondary" accept="image/*" multiple onFiles={(files) => setNames(files.map((file) => file.name))}>
+        <FileButton size="small" variant="secondary" accept="image/*" multiple files={files} onFiles={setFiles}>
           Choose images
         </FileButton>
       </Stack>

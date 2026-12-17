@@ -2,9 +2,38 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.85.0 (2026-12-17)
+## 0.87.0 (2026-12-17)
 
 - BREAKING: VideoBar's play shows a key only when the page passes `playKeys` (Space, K, any shortcut it binds). It no longer shows Space on every bar.
+
+## 0.86.1 (2026-12-17)
+
+- Table: a pinned column is painted with the ground it sits on: the page's background, a Dialog's inside one, or `--interspan-ground`, which a host page on a background of its own sets once. It was always the page background, so on another ground it showed as a strip. The line that stands for no rows is never pinned.
+
+## 0.86.0 (2026-12-17)
+
+What a marketing site needed once its Tailwind kit was gone
+
+- Switch: on or off, at once, for a setting that applies as it changes: billed yearly, a kind of cookie. It is a Checkbox's line with a track for the box: a quiet gray track when off, the ink fill when on, and a square thumb that slides from one end to the other. A choice sent later with a form is still a Checkbox.
+- Field takes an `icon`, a mark inside the box before the words, as a search's magnifier, at the size of a button's mark for the field's size. It goes with a unit after the value, not before.
+- Field passes `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, `aria-autocomplete`, `enterKeyHint` and any `data-*` attribute on to its input, so a search that suggests as it is written is read out as one. Its own `aria-invalid` and `aria-describedby` still win. A date field takes none of them.
+- Picker options take an `icon`, as a provider's logo. When one option has a mark, every row keeps its room, so labels start on one edge. Picked in a kind one Picker, the mark leads the closed picker too.
+- Table: a column can be `sortable`; its name is a button that asks the page for a sort through `onSort`, and the page passes `sort` back. The sorted column gets `aria-sort` and a mark that hangs outside its name, so no name moves. A column's `hint` shows in a tooltip on its name. A `wide` column takes the room left over.
+- Table: `state` puts one line across the table in place of the rows (none match, or they failed to load, with Retry). `loading` marks it busy: rows in view go faint and keep their place, and with none the body stays blank at the state line's height.
+- Mode `background="none"`: the mode's colors without its background, for controls on footage or a dark band.
+- The dark tokens now apply on html itself when the mode is set there, so a page's own CSS outside an Interspan element reads them too.
+- Callout takes an `icon` before its word, in the tone's color, and passes `data-*` to its root.
+- Button passes `aria-busy` and `aria-live`.
+- FileButton names what was chosen beside it, the file's name or "3 files", in label text on one line. Give `files` when the page owns them (dropped on a Dropzone, or cleared after an upload).
+
+## 0.85.0 (2026-12-17)
+
+Buttons as tall as the fields beside them
+
+- BREAKING: Form sets one size for its fields and its buttons, `size`, large unless given. A Form's Save or Continue is now as tall as its fields; it was small by default under large fields. Its note keeps its own size, in label text. `size="large"` on a Form's buttons and fields can go.
+- A form Dialog's fields and buttons are large together. Confirm and secret dialogs, with no fields, keep small buttons.
+- Controls and Form share one size rule: inside a group a control takes the nearest group's size, whatever it was given. A Controls inside a Form takes the Controls' size.
+- A button's icon, an icon-only button's width, a field's unit and a text area's padding follow the group's size too, and a plain button at a row's end hangs by its padding at either size.
 
 ## 0.84.2 (2026-12-17)
 

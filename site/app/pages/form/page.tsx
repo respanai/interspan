@@ -39,10 +39,17 @@ export default function Page() {
               "Required",
             ],
             [
+              <Code key="s" copy>
+                size
+              </Code>,
+              "small, large. Every field and button in the form takes it, so a button is never smaller than the fields above it",
+              "large",
+            ],
+            [
               <Code key="c" copy>
                 note
               </Code>,
-              "One line under the buttons in secondary text, such as a way to the other door",
+              "One line under the buttons in secondary text, such as a way to the other door. Its buttons keep their own size",
               "None",
             ],
             [
