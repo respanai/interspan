@@ -20,6 +20,13 @@ export default function Page() {
           beside the chosen one&apos;s detail. Up, Down, Home and End move the choice, and the chosen row stays in view.
         </Text>
       </Section>
+      <Section name="Open">
+        <Example name="rows/open" />
+        <Text size="body">
+          Give each item an <Code>onOpen</Code> and the list a <Code>label</Code>, and every row is a button that opens
+          something in place, such as a dialog. It has the same second line, count and badge, and nothing stays chosen.
+        </Text>
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -54,11 +61,12 @@ export default function Page() {
             ],
             ...(
               [
-                ["label", "Choose: what the list is, read out.", "Required"],
+                ["label", "Choose and open: what the list is, read out.", "Required"],
                 ["value", "Choose: the chosen row's value. Each item has its own value instead of href.", "Required"],
                 ["onValueChange", "Choose: runs with a row's value when it is chosen.", "Required"],
-                ["detail", "Choose: a second line under the title.", "None"],
-                ["badge", "Choose: a state at the end, as { tone, label }.", "None"],
+                ["detail", "Choose and open: a second line under the title.", "None"],
+                ["badge", "Choose and open: a state at the end, as { tone, label }.", "None"],
+                ["onOpen", "Open: runs when the row is pressed. Each item has an id instead of href.", "Required"],
               ] as const
             ).map(([name, values, fallback]) => [
               <Code key={name} copy>

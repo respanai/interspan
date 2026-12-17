@@ -16,6 +16,10 @@
   color: var(--interspan-color-text);
   box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
 }
+/* The card holds focus only when it has nothing to press: it never rings. */
+.interspan-dialog:focus-visible {
+  outline: none;
+}
 /* It rises a short way and fades in; the veil fades with it on the same curve. It leaves faster than it came. */
 .interspan-dialog,
 .interspan-dialog::backdrop {

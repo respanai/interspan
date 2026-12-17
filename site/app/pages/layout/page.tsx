@@ -1,4 +1,4 @@
-import { Cell, Code, Grid, Row, Separator, Stack, Table } from "interspan/pages";
+import { Cell, Code, Grid, Row, Separator, Stack, Table, Text } from "interspan/pages";
 import { Column, Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
@@ -12,6 +12,14 @@ export default function Page() {
     <Doc path="/pages/layout/" name="Layout" lead={LEAD}>
       <Section name="Grid">
         <Example name="layout/grid" />
+      </Section>
+      <Section name="Views">
+        <Example name="inspector/column" />
+        <Text size="body">
+          Under the desktop width a Grid&apos;s Cells stack. Give <Code>views</Code>, one name per Cell, and one Cell shows at a
+          time there instead, picked by a switch over it. Hold it with <Code>view</Code> and <Code>onViewChange</Code> to show
+          the detail once a row is chosen.
+        </Text>
       </Section>
       <Section name="Stack and Row">
         <Example name="layout/stack" />
@@ -32,6 +40,13 @@ export default function Page() {
         <Table
           columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values" }]}
           rows={[
+            [
+              <Code key="g" copy>
+                Grid
+              </Code>,
+              "columns, views, view, onViewChange",
+              "columns: 3, 4. views: one name per Cell, shown one at a time under the desktop width",
+            ],
             [
               <Code key="1" copy>
                 Stack

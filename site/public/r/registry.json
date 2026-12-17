@@ -138,7 +138,8 @@
       "title": "Interspan layout",
       "dependencies": [],
       "registryDependencies": [
-        "https://interspan.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/segmented.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css.",
       "files": [
@@ -146,6 +147,11 @@
           "path": "packages/pages/src/layout.tsx",
           "type": "registry:file",
           "target": "components/interspan/layout.tsx"
+        },
+        {
+          "path": "packages/pages/src/grid-views.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/grid-views.tsx"
         },
         {
           "path": "packages/pages/src/styles/layout.css",

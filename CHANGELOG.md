@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.75.0 (2026-12-17)
+
+- Rows that open: give each item an `onOpen` (and an `id`) and the list a `label`, and every row is a button that opens something in place, such as a dialog, with the same second line, count and badge as rows that choose. `RowOpen` is exported.
+- Rows that choose or open hang their fill 8 past the column on both sides, so titles sit on the column's edge with the text around them.
+- Grid `views`: one name per Cell. Under the desktop width one Cell shows at a time, picked by a switch over it; `view` and `onViewChange` hold it, such as to show a detail once a row is chosen.
+- Dialog: focus never starts on the cross. Views start on the open view's tab; a dialog with nothing to press holds focus itself, with no ring.
+
 ## 0.74.0 (2026-12-17)
 
 - Inspector without `onClose` stands open in a column of the page: no cross, Escape does nothing, no panel edge, and its text starts on the column's edges with its title on the top line of the column beside it.

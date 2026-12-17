@@ -2,8 +2,7 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { Badge, type BadgeTone } from "./badge";
 
-export type RowChoice = {
-  value: string;
+type RowLine = {
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
   detail?: string;
@@ -13,6 +12,11 @@ export type RowChoice = {
   badge?: { tone: BadgeTone; label: string };
 };
 
+export type RowChoice = RowLine & { value: string };
+
+/** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others. */
+export type RowOpen = RowLine & { id: string; onOpen: () => void };
+
 export type ChoiceRowsProps = {
   /** Read out for the list. */
   label: string;
@@ -20,6 +24,12 @@ export type ChoiceRowsProps = {
   /** The chosen row's value. */
   value: string;
   onValueChange: (value: string) => void;
+};
+
+export type OpenRowsProps = {
+  /** Read out for the list. */
+  label: string;
+  items: RowOpen[];
 };
 
 const MOVE: Record<string, (at: number, count: number) => number> = {
@@ -59,17 +69,41 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
             onClick={() => item.value !== props.value && props.onValueChange(item.value)}
           >
-            <span className="interspan-rows-text">
-              <span className="interspan-rows-title">{item.title}</span>
-              {item.detail ? <span className="interspan-rows-detail">{item.detail}</span> : null}
-            </span>
-            {item.trail === undefined ? null : (
-              <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
-            )}
-            {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+            <Line item={item} />
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+function Line(props: { item: RowLine }) {
+  const { item } = props;
+  return (
+    <>
+      <span className="interspan-rows-text">
+        <span className="interspan-rows-title">{item.title}</span>
+        {item.detail ? <span className="interspan-rows-detail">{item.detail}</span> : null}
+      </span>
+      {item.trail === undefined ? null : (
+        <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
+      )}
+      {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+    </>
+  );
+}
+
+/** Rows that each open something on a press, a dialog or a panel, and choose nothing: one button per row. */
+export function OpenRows(props: OpenRowsProps) {
+  return (
+    <ul className="interspan-rows" data-open="" aria-label={props.label}>
+      {props.items.map((item) => (
+        <li key={item.id}>
+          <button type="button" onClick={item.onOpen}>
+            <Line item={item} />
+          </button>
+        </li>
+      ))}
     </ul>
   );
 }

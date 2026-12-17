@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Space } from "./tokens";
 import { flag } from "./flag";
+import { GridViews, type GridViewsProps } from "./grid-views";
 
 /** Things one under another, a step of the scale apart. */
 export function Stack(props: { /** 24 when left out. */ gap?: Space; as?: "div" | "section" | "header"; children: ReactNode }) {
@@ -104,8 +105,10 @@ export function Beside(props: {
 export type GridColumn = 1 | 2 | 3 | 4;
 
 /** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.
- * Content that has nothing for the fourth column uses three, so nothing is left blank on the right. */
-export function Grid(props: { columns?: 3 | 4; children: ReactNode }) {
+ * Content that has nothing for the fourth column uses three, so nothing is left blank on the right. Under the desktop width
+ * the Cells stack; give `views`, one name per Cell, and one Cell shows at a time there instead, picked by a switch over it. */
+export function Grid(props: { columns?: 3 | 4; children: ReactNode } & (Partial<Record<keyof GridViewsProps, never>> | GridViewsProps)) {
+  if (props.views) return <GridViews {...props} columns={props.columns ?? 4} />;
   return (
     <div className="interspan-grid" data-columns={props.columns ?? 4}>
       {props.children}
