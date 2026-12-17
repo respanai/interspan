@@ -43,18 +43,22 @@ export default function AppFrameBoard() {
     <AppFrame
       label="Runs by stage"
       toolbar={
-        <>
-          <Heading size="title" title="Training runs" description="Dock safety · updated 2 minutes ago" />
-          <Segmented
-            label="View"
-            value={view}
-            onChange={setView}
-            options={[
-              { value: "board", label: "Board" },
-              { value: "list", label: "List" },
-            ]}
-          />
-        </>
+        <Heading
+          size="title"
+          title="Training runs"
+          description="Dock safety · updated 2 minutes ago"
+          actions={
+            <Segmented
+              label="View"
+              value={view}
+              onChange={setView}
+              options={[
+                { value: "board", label: "Board" },
+                { value: "list", label: "List" },
+              ]}
+            />
+          }
+        />
       }
       axis={
         view === "board" ? (

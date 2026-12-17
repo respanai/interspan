@@ -1,4 +1,4 @@
-import { Accordion, Button, Cell, Grid, List, Page, Row, Stack, Text } from "interspan/pages";
+import { Accordion, Button, Cell, Grid, List, Page, Row, Section, Stack, Text } from "interspan/pages";
 
 const PLANS = [
   { name: "Starter", price: "$0", note: "a month", items: ["3 streams", "1 seat", "Community help"], action: "Start free", isMain: false },
@@ -47,16 +47,17 @@ export default function Pricing() {
               </Stack>
             </Cell>
           ))}
-          <Cell span={3}>
-            <Accordion
-              items={[
-                { name: "Can I change plans?", content: "Any day. The difference is worked out to the day." },
-                { name: "What counts as a stream?", content: "One camera or feed, however long it runs." },
-                { name: "Do you offer discounts?", content: "Half price for schools and nonprofits." },
-              ]}
-            />
-          </Cell>
         </Grid>
+        {/* The questions are a part of their own: a named section, not more of the plans. */}
+        <Section name="Questions">
+          <Accordion
+            items={[
+              { name: "Can I change plans?", content: "Any day. The difference is worked out to the day." },
+              { name: "What counts as a stream?", content: "One camera or feed, however long it runs." },
+              { name: "Do you offer discounts?", content: "Half price for schools and nonprofits." },
+            ]}
+          />
+        </Section>
       </Stack>
     </Page>
   );

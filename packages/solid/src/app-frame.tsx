@@ -18,7 +18,7 @@ import { ScrollThumb } from "./scroll-thumb";
  * pinned edge can show its hairline then.
  */
 export function AppFrame(props: {
-  /** What the screen is, then its figures and switches, on one baseline. Stacked under the desktop width. */
+  /** What the screen is, then its figures and switches, on one baseline. Stacked under the desktop width. A Heading with a line takes its switches as `actions`, so they sit on the title's line and not the line's. */
   toolbar: JSX.Element;
   /** Names the canvas for a screen reader: "Timeline", "Board". */
   label: string;

@@ -15,7 +15,9 @@ What belongs together stands together
 - Segmented: `showLabel` shows its label 8 over the options, as a field's: a setting in a form, not a tool in a toolbar.
 - Grid: a row of stats stays two to a row under the desktop width, a gutter apart, never one tall column.
 - Skill: a new Proximity part, seven rules: the ladder of steps (8, 16, 24, 40, 64), labels and notes at 8, lists closer than what is around them, containers that lay out their own parts, and gaps measured from what is seen.
-- Blocks: Settings drops every hand-picked gap; Verify takes a Form, so its button stands 40 under the code and the new code link 24 under the button, as on Sign in; Pricing sets the price and its period on one line.
+- Command: a line's trail and what Enter does share one place at its end, so every line ends on one edge; the chosen line shows what Enter does there.
+- AppFrame: a toolbar's Heading takes its switches as `actions`, so they sit on the title's line, not its description's (Runs board, AppFrame example).
+- Blocks: Pricing names its questions as a section of their own, so they no longer read as more of the plans. Settings drops every hand-picked gap; Verify takes a Form, so its button stands 40 under the code and the new code link 24 under the button, as on Sign in; Pricing sets the price and its period on one line.
 - The same in `@interspan/solid`.
 
 ## 0.85.0 (2026-12-17)
