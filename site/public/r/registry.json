@@ -1277,6 +1277,28 @@
       ]
     },
     {
+      "name": "interspan-brand-mark",
+      "type": "registry:component",
+      "title": "Interspan brand-mark",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/brand-mark.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/brand-mark.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/brand-mark.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/brand-mark.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/brand-mark.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-page",
       "type": "registry:component",
       "title": "Interspan page",

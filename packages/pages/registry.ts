@@ -65,6 +65,7 @@ export const registry = {
   "call-to-action": { files: ["call-to-action.tsx", "styles/call-to-action.css"], needs: ["button"] },
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"], needs: ["link"] },
   "provider-logo": { files: ["provider-logo.tsx", "styles/provider-logo.css"] },
+  "brand-mark": { files: ["brand-mark.tsx", "styles/brand-mark.css"] },
   page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "mode", "badge"] },
   chart: { files: ["chart.tsx", "chart-format.ts", "styles/chart.css"], needs: ["provider-logo"] },
   "line-chart": { files: ["line-chart.tsx"], needs: ["chart"] },

@@ -1,5 +1,5 @@
 {
-  "version": "0.75.0",
+  "version": "0.76.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -423,6 +423,12 @@
       "files": [
         "provider-logo.tsx",
         "styles/provider-logo.css"
+      ]
+    },
+    "brand-mark": {
+      "files": [
+        "brand-mark.tsx",
+        "styles/brand-mark.css"
       ]
     },
     "page": {

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Dialog, Field, Form, Heading, Narrow, Page, Text } from "interspan/pages";
+import { BrandMark, Button, Dialog, Field, Form, Heading, Narrow, Page, Separator, Stack, Text } from "interspan/pages";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -19,33 +19,39 @@ export default function SignIn() {
       }}
       home="#home"
     >
-      {/* One task alone in the middle: its title, then the form. Narrow and Form set every gap. */}
+      {/* One task alone in the middle: its title, then the ways in. Narrow, Stack and Form set every gap. */}
       <Narrow>
         <Heading title="Sign in" description="Use the email you signed up with." />
-        <Form
-          onSubmit={(e) => e.preventDefault()}
-          actions={
-            <Button size="large" variant="primary" type="submit" fullWidth>
-              Continue
-            </Button>
-          }
-          note={
-            <Button size="small" variant="plain" onClick={() => setIsForgotOpen(true)}>
-              Forgot password
-            </Button>
-          }
-        >
-          <Field
-            size="large"
-            label="Email"
-            name="email"
-            type="email"
-            placeholder="name@example.com"
-            value={email}
-            onChange={setEmail}
-          />
-          <Field size="large" label="Password" name="password" type="password" />
-        </Form>
+        <Stack gap={24}>
+          <Button size="large" icon={<BrandMark name="google" decorative />} fullWidth>
+            Continue with Google
+          </Button>
+          <Separator label="or" />
+          <Form
+            onSubmit={(e) => e.preventDefault()}
+            actions={
+              <Button size="large" variant="primary" type="submit" fullWidth>
+                Continue
+              </Button>
+            }
+            note={
+              <Button size="small" variant="plain" onClick={() => setIsForgotOpen(true)}>
+                Forgot password
+              </Button>
+            }
+          >
+            <Field
+              size="large"
+              label="Email"
+              name="email"
+              type="email"
+              placeholder="name@example.com"
+              value={email}
+              onChange={setEmail}
+            />
+            <Field size="large" label="Password" name="password" type="password" />
+          </Form>
+        </Stack>
       </Narrow>
       <Dialog
         open={isForgotOpen}

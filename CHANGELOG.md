@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.76.0 (2026-12-17)
+
+- Narrow is a door: 416 wide at any window width (the screen's width on a phone), so a sign-in's fields and button never stretch on a wide screen. Before, it took a third of the page.
+- `BrandMark`: google (its own four colors, for Continue with Google), github, x, linkedin, youtube, reddit and instagram (the text's color), sized like ProviderLogo.
+- Separator `label`: a word between two hairlines, such as "or" between two ways to sign in.
+- Blocks: Sign in offers Continue with Google, then "or", then email and password. Verify is the same door: Page layout app, Narrow, Heading.
+
 ## 0.75.0 (2026-12-17)
 
 - Rows that open: give each item an `onOpen` (and an `id`) and the list a `label`, and every row is a button that opens something in place, such as a dialog, with the same second line, count and badge as rows that choose. `RowOpen` is exported.

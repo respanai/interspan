@@ -33,6 +33,16 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section name="BrandMark">
+        <Example name="brandmark/basic" />
+        <Table
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          rows={[
+            [<Code key="0" copy>name</Code>, "google (its own four colors, for Continue with Google), github, x, linkedin, youtube, reddit, instagram (the text's color)", "Required"],
+            [<Code key="1" copy>decorative</Code>, "Not read out, for a mark beside its written name.", "false"],
+          ]}
+        />
+      </Section>
       <Source name="link-card" />
     </Doc>
   );
