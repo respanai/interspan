@@ -12,11 +12,19 @@ const CREATORS: Creator[] = [
 
 export default function InspectorColumn() {
   const [chosen, setChosen] = useState("li");
+  const [view, setView] = useState("Creators");
   const creator = CREATORS.find((c) => c.value === chosen) ?? CREATORS[0];
   return (
-    <Grid columns={3}>
+    <Grid columns={3} views={["Creators", "Detail"]} view={view} onViewChange={setView}>
       <Cell span={1}>
-        <Rows label="Creators" items={CREATORS.map(({ value, title, detail, trail }) => ({ value, title, detail, trail }))} value={chosen} onValueChange={setChosen} />
+        <Rows
+          label="Creators"
+          items={CREATORS.map(({ value, title, detail, trail }) => ({ value, title, detail, trail }))} value={chosen}
+          onValueChange={(value) => {
+            setChosen(value);
+            setView("Detail");
+          }}
+        />
       </Cell>
       <Cell span={2}>
         <Inspector title={creator.title} status={{ label: creator.verdict, tone: creator.tone }} meta={`${creator.detail} · since ${creator.since}`}>

@@ -47,53 +47,67 @@
   }
 }
 @media (max-width: 639px) {
-  .interspan-rows:not([data-choose]) a {
+  .interspan-rows:not([data-choose], [data-open]) a {
     flex-wrap: wrap;
     gap: var(--interspan-space-16);
   }
-  .interspan-rows:not([data-choose]) .interspan-rows-lead {
+  .interspan-rows:not([data-choose], [data-open]) .interspan-rows-lead {
     width: auto;
     flex: 1;
   }
-  .interspan-rows:not([data-choose]) .interspan-rows-title {
+  .interspan-rows:not([data-choose], [data-open]) .interspan-rows-title {
     order: 1;
     flex-basis: 100%;
   }
 }
 
-/* Rows to choose from, beside the chosen one's detail: no rules, a small control's height (a finger's on touch), the words
-   8 in. The chosen row is filled and in ink, like the sidebar's current place; the pointer only lays the quiet fill. A
-   title too long for the row ends in an ellipsis, and so does its second line. */
-.interspan-rows[data-choose] {
+/* Rows to choose from or to open, beside or over their detail: no rules, a small control's height (a finger's on touch).
+   The fill hangs 8 past the column on both sides, so the words sit on the column's edges like every text around them.
+   A chosen row is filled and in ink, like the sidebar's current place; the pointer only lays the quiet fill. A title too
+   long for the row ends in an ellipsis, and so does its second line. */
+.interspan-rows:is([data-choose], [data-open]) {
   --interspan-rows-row: var(--interspan-control-small-height);
+  margin-inline: calc(var(--interspan-space-8) * -1);
   border-bottom: 0;
 }
 @media (pointer: coarse) {
-  .interspan-rows[data-choose] {
+  .interspan-rows:is([data-choose], [data-open]) {
     --interspan-rows-row: var(--interspan-size-target);
   }
 }
-.interspan-rows[data-choose] li {
+.interspan-rows:is([data-choose], [data-open]) li {
+  border-top: 0;
+}
+.interspan-rows[data-choose] li,
+.interspan-rows[data-open] button {
   display: flex;
   align-items: center;
   gap: var(--interspan-space-12);
+  inline-size: 100%;
   min-block-size: var(--interspan-rows-row);
   padding: var(--interspan-space-4) var(--interspan-space-8);
   box-sizing: border-box;
-  border-top: 0;
+  border: 0;
+  background: none;
   color: var(--interspan-color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
   cursor: pointer;
   transition-property: background-color;
   transition-duration: var(--interspan-duration-fast);
 }
-.interspan-rows[data-choose] li:focus-visible {
+.interspan-rows[data-choose] li:focus-visible,
+.interspan-rows[data-open] button:focus-visible {
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
-.interspan-rows[data-choose] li[aria-selected="true"] {
+.interspan-rows[data-choose] li[aria-selected="true"],
+.interspan-rows[data-open] button:active {
   background: var(--interspan-color-bg-subtle-hover);
 }
 @media (hover: hover) {
-  .interspan-rows[data-choose] li:not([aria-selected="true"]):hover {
+  .interspan-rows[data-choose] li:not([aria-selected="true"]):hover,
+  .interspan-rows[data-open] button:hover:not(:active) {
     background: var(--interspan-color-bg-subtle);
   }
 }
@@ -104,10 +118,10 @@
   flex-direction: column;
 }
 /* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. */
-.interspan-rows[data-choose] span {
+.interspan-rows:is([data-choose], [data-open]) span {
   text-box: none;
 }
-.interspan-rows[data-choose] :is(.interspan-rows-title, .interspan-rows-detail) {
+.interspan-rows:is([data-choose], [data-open]) :is(.interspan-rows-title, .interspan-rows-detail) {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -118,7 +132,7 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
-.interspan-rows[data-choose] .interspan-rows-trail {
+.interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);

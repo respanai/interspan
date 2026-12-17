@@ -140,6 +140,26 @@
     grid-column: 1/-1;
   }
 }
+/* A Grid with views: under the desktop width one Cell at a time, the one the switch over it names. From the desktop
+   width every Cell stands side by side and the switch is gone. */
+.interspan-grid-views {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-24);
+}
+@media (min-width: 1100px) {
+  .interspan-grid-switch {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .interspan-grid[data-shown="1"] > :not(:nth-child(1)),
+  .interspan-grid[data-shown="2"] > :not(:nth-child(2)),
+  .interspan-grid[data-shown="3"] > :not(:nth-child(3)),
+  .interspan-grid[data-shown="4"] > :not(:nth-child(4)) {
+    display: none;
+  }
+}
 
 /* Beside: the figure takes what the panel leaves. Wrapping, not a breakpoint, decides when the panel goes under: once the
    figure would be narrower than four steps of 104, so a laptop keeps the two side by side. */

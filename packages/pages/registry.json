@@ -1,5 +1,5 @@
 {
-  "version": "0.74.0",
+  "version": "0.75.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -44,7 +44,11 @@
     "layout": {
       "files": [
         "layout.tsx",
+        "grid-views.tsx",
         "styles/layout.css"
+      ],
+      "needs": [
+        "segmented"
       ]
     },
     "button": {

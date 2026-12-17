@@ -18,7 +18,7 @@ export const registry = {
   "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
   text: { files: ["text.tsx", "styles/text.css"] },
   "scroll-area": { files: ["scroll-area.tsx", "focus-stop.ts"] },
-  layout: { files: ["layout.tsx", "styles/layout.css"] },
+  layout: { files: ["layout.tsx", "grid-views.tsx", "styles/layout.css"], needs: ["segmented"] },
   button: { files: ["button.tsx", "copy-button.tsx", "styles/button.css"], needs: ["link", "tooltip"] },
   link: { files: ["link.tsx", "link-opening.ts", "styles/link.css"] },
   table: { files: ["table.tsx", "styles/table.css"], needs: ["button"] },

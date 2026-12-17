@@ -37,7 +37,7 @@ export { Tooltip, HoverCard } from "./tooltip";
 export { Mode, InMode } from "./mode";
 export { Prose } from "./prose";
 export { Rows, type RowItem } from "./rows";
-export type { RowChoice } from "./rows-choice";
+export type { RowChoice, RowOpen } from "./rows-choice";
 export { Contents, type ContentsItem } from "./contents";
 export { Figures, type FigureItem } from "./figures";
 export { Sidenote } from "./sidenote";
