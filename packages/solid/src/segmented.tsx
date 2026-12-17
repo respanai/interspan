@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { createUniqueId, For, Show } from "solid-js";
 import { Kbd } from "./kbd";
 
 /** keys: the tool's shortcut, shown as a cap after the words inside the segment ("A", "I"). */
@@ -16,8 +16,11 @@ export function Segmented(props: {
   onChange: (value: string) => void;
   /** Shown, not pressable: while the choice cannot change, such as during a request. */
   disabled?: boolean;
+  /** Show the label over the options, 8 above them as a field's label stands, where it is a setting in a form and not a tool in a toolbar. */
+  showLabel?: boolean;
 }) {
   let row!: HTMLDivElement;
+  const labelId = createUniqueId();
   const move = (e: KeyboardEvent, i: number) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
@@ -28,8 +31,14 @@ export function Segmented(props: {
     props.onChange(next.value);
     row.querySelectorAll<HTMLButtonElement>("button")[(i + step + n) % n]?.focus();
   };
-  return (
-    <div ref={row} class="interspan-segmented" role="radiogroup" aria-label={props.label}>
+  const group = () => (
+    <div
+      ref={row}
+      class="interspan-segmented"
+      role="radiogroup"
+      aria-label={props.showLabel ? undefined : props.label}
+      aria-labelledby={props.showLabel ? labelId : undefined}
+    >
       <For each={props.options}>
         {(o, i) => (
           <button
@@ -47,5 +56,15 @@ export function Segmented(props: {
         )}
       </For>
     </div>
+  );
+  return (
+    <Show when={props.showLabel} fallback={group()}>
+      <div class="interspan-segmented-field">
+        <span class="interspan-segmented-label" id={labelId}>
+          {props.label}
+        </span>
+        {group()}
+      </div>
+    </Show>
   );
 }

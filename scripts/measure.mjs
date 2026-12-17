@@ -487,6 +487,57 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   }
   await ctx.close();
 }
+// Proximity: a label, a note and the thing they belong to stand 8 apart, measured between what is seen; and on every
+// block, the gaps inside a part are smaller than the gap around it. proximity.js reads the page.
+{
+  const ink = await readFile(new URL("./proximity.js", import.meta.url), "utf8");
+  // Each part's first gaps, label to thing to note, are 8: [page, part, how many gaps from its start].
+  const labels = [
+    ["/pages/field/", ".interspan-field", 2],
+    ["/pages/select/", ".interspan-select", 2],
+    ["/pages/slider/", ".interspan-slider", 1],
+    ["/pages/stepper/", ".interspan-stepper", 1],
+    ["/pages/one-time-code/", ".interspan-one-time-code", 2],
+    ["/pages/radio-group/", ".interspan-choice", 1],
+    ["/pages/meter/", ".interspan-meter", 1],
+    ["/pages/progress/", ".interspan-progress", 2],
+    ["/blocks/settings/view/", ".interspan-segmented-field", 1],
+  ];
+  // What is not a part of a page: a table's head and body, a chart's marks, code. A Form's buttons stand 40 under its
+  // fields by rule, further than a door's title stands from them.
+  const skip = "pre, svg, table, .interspan-code, .interspan-code-block, .interspan-chart, .interspan-visually-hidden, .interspan-form";
+  const blocks = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "plans", "api-keys", "runs"];
+  for (const width of [1440, 390]) {
+    const ctx = await b.newContext({ viewport: { width, height: 900 } });
+    await ctx.addInitScript(ink);
+    const p = await ctx.newPage();
+    for (const [path, sel, n] of width === 1440 ? labels : []) {
+      await p.goto(base + path);
+      await p.evaluate(() => document.fonts.ready);
+      const found = await p.evaluate(([sel, n]) => {
+        const { ink, gap } = window.__proximity;
+        return [...document.querySelectorAll(sel)].filter((el) => !el.closest(".interspan-code")).flatMap((el) => {
+          // A mark laid over the box (a search's magnifier) shares the box's place: it is part of the box, not under it.
+          const kids = [...el.children].filter((c) => ink(c) && !c.matches(".interspan-field-icon"));
+          return kids.slice(1, n + 1).map((c, i) => [(el.innerText || "").trim().split("\n")[0], Math.round(gap(kids[i], c) * 10) / 10]);
+        });
+      }, [sel, n]);
+      for (const [what, g] of found) {
+        checks++;
+        if (Math.abs(g - 8) > 1) fails.push(`${path} ${sel} “${what}”: a label or note stands ${g} off (want 8)`);
+      }
+    }
+    for (const name of blocks) {
+      const path = `/blocks/${name}/view/`;
+      await p.goto(base + path);
+      await p.evaluate(() => document.fonts.ready);
+      const found = await p.evaluate((skip) => window.__proximity.groups(skip), skip);
+      checks++;
+      if (found.length) fails.push(`${width} ${path}: ${found.join("; ")}`);
+    }
+    await ctx.close();
+  }
+}
 await b.close();
 server.close();
 if (fails.length) {

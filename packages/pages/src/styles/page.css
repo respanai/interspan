@@ -1181,6 +1181,22 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
   max-inline-size: calc(var(--interspan-space-168) * 4);
 }
+/* A named section lays out its own parts, as a Form does its fields: each 24 under the last, so a field, a table, its
+   button and a note stand one step apart whoever writes the page, and no section picks a gap of its own. A label and
+   its control, or a list's lines, are one part, and keep their own closer step inside it. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
+  --interspan-gap: var(--interspan-space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-gap);
+}
+/* Under the desktop width a section's name stands over its parts: 16 over them, closer than they stand to each other,
+   so it heads them all and never reads as one of them. */
+@media (max-width: 1099px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] {
+    row-gap: var(--interspan-space-16);
+  }
+}
 @media (min-width: 640px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-text[data-size="body"] {
     font: var(--interspan-font-label);
