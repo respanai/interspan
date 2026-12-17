@@ -6,7 +6,8 @@ import { ScrollThumb } from "./scroll-thumb";
 import { flag } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 
-export type PickerOption = { value: string; label: string };
+/** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
+export type PickerOption = { value: string; label: string; icon?: ReactNode };
 /** A preset by its value, or a custom span of days as yyyy-mm-dd, both ends included. */
 export type PickerRange = { preset: string } | { from: string; to: string };
 
@@ -38,7 +39,7 @@ type Range = HideLabel & {
   latest?: string;
 };
 
-type Row = { key: string; label: string; isSelected: boolean };
+type Row = { key: string; label: string; icon?: ReactNode; isSelected: boolean };
 
 // A list longer than this gets a search line above it.
 const SEARCH_FROM = 9;
@@ -68,6 +69,8 @@ export function Picker(props: Common & (One | Many | Range)) {
   const options = props.kind === "range" ? props.presets : props.options;
   const isCustomValue = props.kind === "range" && "from" in props.value;
   const isSearchable = props.kind !== "range" && options.length >= SEARCH_FROM;
+  // When one option has a mark, every row keeps its room, so labels start on one edge whether a row has a mark or not.
+  const hasIcons = options.some((o) => o.icon);
   const words = query.trim().toLowerCase();
 
   const rows: Row[] = [];
@@ -80,15 +83,19 @@ export function Picker(props: Common & (One | Many | Range)) {
         : props.kind === "many"
           ? props.value.includes(option.value)
           : "preset" in props.value && props.value.preset === option.value;
-    rows.push({ key: option.value, label: option.label, isSelected });
+    rows.push({ key: option.value, label: option.label, icon: option.icon, isSelected });
   }
   if (props.kind === "range") rows.push({ key: "custom", label: "Custom", isSelected: isCustomValue });
 
   let shown: string;
+  let shownIcon: ReactNode = null;
   const isUnfiltered = props.kind === "one" && props.value === "" && options.some((o) => o.value === "");
   if (isUnfiltered) shown = props.label;
-  else if (props.kind === "one") shown = options.find((o) => o.value === props.value)?.label ?? "";
-  else if (props.kind === "many")
+  else if (props.kind === "one") {
+    const picked = options.find((o) => o.value === props.value);
+    shown = picked?.label ?? "";
+    shownIcon = picked?.icon ?? null;
+  } else if (props.kind === "many")
     shown =
       props.value.length === 0
         ? `All ${props.noun}`
@@ -229,6 +236,11 @@ export function Picker(props: Common & (One | Many | Range)) {
         onClick={() => (isOpen ? close(false) : open())}
         onKeyDown={onKeyDown}
       >
+        {shownIcon ? (
+          <span className="interspan-button-icon" data-side="left" aria-hidden="true">
+            {shownIcon}
+          </span>
+        ) : null}
         <span className="interspan-button-label">
           {props.hideLabel || props.kind === "many" || isUnfiltered ? null : <span className="interspan-picker-label">{props.label} </span>}
           {shown}
@@ -273,7 +285,14 @@ export function Picker(props: Common & (One | Many | Range)) {
                     onPointerMove={() => index !== active && setActive(index)}
                     onClick={() => choose(row)}
                   >
-                    <span>{row.label}</span>
+                    <span className="interspan-picker-option-label">
+                      {hasIcons ? (
+                        <span className="interspan-picker-icon" aria-hidden="true">
+                          {row.icon}
+                        </span>
+                      ) : null}
+                      {row.label}
+                    </span>
                     <span className="interspan-picker-tick" aria-hidden="true" />
                   </div>
                 ))}

@@ -20,6 +20,7 @@ import button_sizes from "./button/sizes";
 import button_states from "./button/states";
 import button_variants from "./button/variants";
 import callout_action from "./callout/action";
+import callout_icon from "./callout/icon";
 import callout_kind from "./callout/kind";
 import callout_tones from "./callout/tones";
 import calltoaction_basic from "./calltoaction/basic";
@@ -54,10 +55,12 @@ import field_basic from "./field/basic";
 import field_error from "./field/error";
 import field_form from "./field/form";
 import field_hint from "./field/hint";
+import field_icon from "./field/icon";
 import figure_basic from "./figure/basic";
 import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import filebutton_basic from "./filebutton/basic";
+import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
 import form_settings from "./form/settings";
 import form_sign_in from "./form/sign-in";
@@ -99,6 +102,7 @@ import page_logo from "./page/logo";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
+import picker_icons from "./picker/icons";
 import picker_range from "./picker/range";
 import picker_search from "./picker/search";
 import progress_basic from "./progress/basic";
@@ -123,10 +127,15 @@ import splitbutton_basic from "./splitbutton/basic";
 import stat_row from "./stat/row";
 import stepper_calculator from "./stepper/calculator";
 import steps_basic from "./steps/basic";
+import switch_basic from "./switch/basic";
+import switch_settings from "./switch/settings";
 import table_basic from "./table/basic";
+import table_empty from "./table/empty";
 import table_no_header from "./table/no-header";
 import table_paged from "./table/paged";
 import table_pinned from "./table/pinned";
+import table_retry from "./table/retry";
+import table_sortable from "./table/sortable";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
 import tiles_basic from "./tiles/basic";
@@ -161,6 +170,7 @@ export const examples = {
   "button/states": button_states,
   "button/variants": button_variants,
   "callout/action": callout_action,
+  "callout/icon": callout_icon,
   "callout/kind": callout_kind,
   "callout/tones": callout_tones,
   "calltoaction/basic": calltoaction_basic,
@@ -195,10 +205,12 @@ export const examples = {
   "field/error": field_error,
   "field/form": field_form,
   "field/hint": field_hint,
+  "field/icon": field_icon,
   "figure/basic": figure_basic,
   "figure/video": figure_video,
   "figures/basic": figures_basic,
   "filebutton/basic": filebutton_basic,
+  "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,
   "form/settings": form_settings,
   "form/sign-in": form_sign_in,
@@ -240,6 +252,7 @@ export const examples = {
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "picker/basic": picker_basic,
+  "picker/icons": picker_icons,
   "picker/range": picker_range,
   "picker/search": picker_search,
   "progress/basic": progress_basic,
@@ -264,10 +277,15 @@ export const examples = {
   "stat/row": stat_row,
   "stepper/calculator": stepper_calculator,
   "steps/basic": steps_basic,
+  "switch/basic": switch_basic,
+  "switch/settings": switch_settings,
   "table/basic": table_basic,
+  "table/empty": table_empty,
   "table/no-header": table_no_header,
   "table/paged": table_paged,
   "table/pinned": table_pinned,
+  "table/retry": table_retry,
+  "table/sortable": table_sortable,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
   "tiles/basic": tiles_basic,

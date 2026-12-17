@@ -19,6 +19,9 @@ export default function Page() {
       <Section name="Its own word, or none">
         <Example name="callout/kind" />
       </Section>
+      <Section name="With a mark">
+        <Example name="callout/icon" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -38,10 +41,24 @@ export default function Page() {
               "The tone's word",
             ],
             [
+              <Code key="i" copy>
+                icon
+              </Code>,
+              "A mark before the word, in the tone's color, read by no one. Not with kind false",
+              "None",
+            ],
+            [
               <Code key="n0" copy>
                 action
               </Code>,
               "One Button that answers the note",
+              "None",
+            ],
+            [
+              <Code key="d" copy>
+                data-*
+              </Code>,
+              "Passed on to its root, for analytics",
               "None",
             ],
           ]}

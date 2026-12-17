@@ -3,8 +3,8 @@ export { Stack, Row, Controls, Dock, Beside, Narrow, Grid, Cell, Section, Separa
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { LinkOpening } from "./link-opening";
-export type { PassThroughProps } from "./flag";
-export { Table, type TableColumn, type TablePaging } from "./table";
+export type { DataProps, FieldPassThroughProps, PassThroughProps } from "./flag";
+export { Table, type TableColumn, type TablePaging, type TableSort, type TableState } from "./table";
 export { Code, CodeBlock } from "./code";
 export { Diagram } from "./diagram-figure";
 export type { HighlightedCode, CodeToken, DrawnDiagram } from "./code-types";
@@ -29,6 +29,7 @@ export { Segmented, type SegmentedOption } from "./segmented";
 export { Slider } from "./slider";
 export { Checkbox } from "./checkbox";
 export { RadioGroup, type RadioOption } from "./radio-group";
+export { Switch } from "./switch";
 export { OneTimeCode } from "./one-time-code";
 export { Tabs, type TabItem, type TabsProps } from "./tabs";
 export { Accordion, type AccordionItem, type AccordionVariant } from "./accordion";

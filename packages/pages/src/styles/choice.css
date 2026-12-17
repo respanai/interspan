@@ -1,4 +1,4 @@
-/* Checkbox and RadioGroup: a mark beside its words. Each line is a finger high and pressed whole.
+/* Checkbox, RadioGroup and Switch: a mark beside its words. Each line is a finger high and pressed whole.
    The label over a group and the error under it are a Field's. */
 @layer interspan.components {
 .interspan-choice {
@@ -73,8 +73,9 @@
   border-color: var(--interspan-color-text);
   background: var(--interspan-color-bg-inverse);
 }
-/* The tick: the system's mark, over the whole box, border included, so it lands on the 16 grid it was drawn on. */
-.interspan-choice-option input[type="checkbox"]:checked::after {
+/* The tick: the system's mark, over the whole box, border included, so it lands on the 16 grid it was drawn on. A Switch
+   shows its thumb instead. */
+.interspan-choice-option input[type="checkbox"]:not([role="switch"]):checked::after {
   content: "";
   position: absolute;
   inset: calc(var(--interspan-size-line) * -1);

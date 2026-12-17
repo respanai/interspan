@@ -1,4 +1,5 @@
-/* Callout: one word says what kind of note it is. Its rule takes the color of its meaning; the word stays readable. No box and no icon. */
+/* Callout: one word says what kind of note it is. Its rule takes the color of its meaning; the word stays readable. No box,
+   and a mark only when one is given. */
 @layer interspan.components {
 .interspan-callout {
   display: flex;
@@ -25,6 +26,33 @@
 }
 .interspan-callout[data-tone="success"] {
   border-inline-start-color: var(--interspan-color-success);
+}
+/* A mark before the word, a step from it, at the small icon size and centered on the word. It takes the tone's color;
+   a note or a tip has none, so its mark is gray like its word. */
+.interspan-callout-head {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-callout-icon {
+  flex: none;
+  display: flex;
+  width: var(--interspan-size-icon);
+  height: var(--interspan-size-icon);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-callout-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.interspan-callout[data-tone="warning"] .interspan-callout-icon {
+  color: var(--interspan-color-warning);
+}
+.interspan-callout[data-tone="error"] .interspan-callout-icon {
+  color: var(--interspan-color-error);
+}
+.interspan-callout[data-tone="success"] .interspan-callout-icon {
+  color: var(--interspan-color-success);
 }
 .interspan-callout-action {
   display: flex;

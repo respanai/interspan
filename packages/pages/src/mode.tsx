@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
 import type { ModeName } from "./tokens";
 
-/** Everything inside takes the mode: a dark part on a light page, or the reverse. */
-export function Mode(props: { name: ModeName; children: ReactNode }) {
+/**
+ * Everything inside takes the mode: a dark part on a light page, or the reverse. It paints the mode's background, unless
+ * `background` is "none": then only its colors change, for controls laid on a surface that is always dark (footage, a
+ * dark band of the page's own).
+ */
+export function Mode(props: { name: ModeName; background?: "mode" | "none"; children: ReactNode }) {
   return (
-    <div className="interspan interspan-mode" data-mode={props.name}>
+    <div className="interspan interspan-mode" data-mode={props.name} data-background={props.background === "none" ? "none" : undefined}>
       {props.children}
     </div>
   );
