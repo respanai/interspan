@@ -7,7 +7,7 @@ export default function Verify() {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | undefined>(undefined);
   return (
-    <Page layout="app" brand={{ logo: <Text as="span" size="heading">Tidewater</Text>, href: "#home", label: "Tidewater" }} home="#home">
+    <Page layout="door" brand={{ logo: <Text as="span" size="heading">Tidewater</Text>, href: "#home", label: "Tidewater" }} home="#home">
       {/* The same door as signing in: the title, then the code. Narrow and Stack set every gap. */}
       <Narrow>
         <Heading title="Check your email" description="We sent a code to ana@tidewater.dev. It works for ten minutes." />

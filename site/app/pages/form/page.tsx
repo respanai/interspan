@@ -63,7 +63,7 @@ export default function Page() {
               <Code key="f" copy>
                 Narrow
               </Code>,
-              "One task alone in the middle of the page, a door: 416 wide at any window width, its parts 40 apart. Put a Heading and a Form in it",
+              "One task alone in the middle of the page, a door: 416 wide at any window width, its parts 40 apart. Put a Heading and a Form in it, in a Page with layout \"door\"",
               "From layout",
             ],
           ]}

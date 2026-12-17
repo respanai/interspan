@@ -298,8 +298,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Heading"],
       },
       {
-        rule: "One task alone stands in one narrow column in the middle: a title, then the form.",
-        kept: ["Narrow"],
+        rule: "One task alone stands in one narrow column in the middle of the window, at the site's scale: a title, then the form.",
+        kept: ['Page layout="door"', "Narrow"],
       },
       {
         rule: "Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own.",

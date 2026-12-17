@@ -7,7 +7,7 @@ export default function SignIn() {
   const [isForgotOpen, setIsForgotOpen] = useState(false);
   return (
     <Page
-      layout="app"
+      layout="door"
       brand={{
         logo: (
           <Text as="span" size="heading">

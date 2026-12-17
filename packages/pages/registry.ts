@@ -51,7 +51,7 @@ export const registry = {
   stepper: { files: ["stepper.tsx", "styles/stepper.css"] },
   mode: { files: ["mode.tsx", "mode-switch.tsx", "styles/mode.css"], needs: ["link", "tooltip"] },
   prose: { files: ["prose.tsx", "styles/prose.css"] },
-  rows: { files: ["rows.tsx", "rows-choice.tsx", "styles/rows.css"], needs: ["link", "badge"] },
+  rows: { files: ["rows.tsx", "rows-choice.tsx", "styles/rows.css"], needs: ["link", "badge", "brand-mark"] },
   figures: { files: ["figures.tsx", "styles/figures.css"] },
   sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
   contents: { files: ["contents.tsx", "styles/contents.css"] },

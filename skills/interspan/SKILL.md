@@ -92,7 +92,7 @@ How parts stand together on a page people work in.
 - A page never picks a gap between its parts. The layout, Form, Narrow and Dialog set them; Stack is for inside one part. Kept in: `Page layout="app"`, `Form`, `Narrow`, `Dialog actions`.
 - Space says what belongs together: fields 24 apart, their buttons 40 under them, parts of a page 40 apart, sections further. Kept in: `Form`, `--interspan-layout-section`.
 - A title and its line and its actions are one unit. The action a page is for sits on its title's line. Kept in: `Heading`.
-- One task alone stands in one narrow column in the middle: a title, then the form. Kept in: `Narrow`.
+- One task alone stands in one narrow column in the middle of the window, at the site's scale: a title, then the form. Kept in: `Page layout="door"`, `Narrow`.
 - Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own. Kept in: `Heading`, `Section`, `Inspector`.
 - A screen you work in has a toolbar on one baseline, the work under it, and a status line at its foot. What holds still (a scale, a name column) stays put while the work scrolls under it. Kept in: `AppFrame`.
 - Opening a panel over the work never narrows the work, so nothing under it moves or redraws. Kept in: `AppFrame inspector`.

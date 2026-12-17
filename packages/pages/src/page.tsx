@@ -553,8 +553,9 @@ export function Page(props: {
    * settings, usage, a sign in): the work starts close under the header, parts stand closer, the page's title is set at
    * title size, and whatever the page holds is set one part under another, so no page picks its own gaps. screen: an app
    * that is one screen on a desktop (a timeline, a board, an editor): the page never scrolls and an AppFrame in it takes
-   * the window under the header. No footer. */
-  layout?: "document" | "app" | "screen";
+   * the window under the header. No footer. door: one task alone (sign in, sign up, verify, early access), held in a
+   * Narrow in the middle of the window. It is the way in from the site, so it keeps the site's scale: it is always fluid. */
+  layout?: "document" | "app" | "screen" | "door";
   /** Where the site's places stand. top (the default): a header across the page. side: for an app, a sidebar at the
    * window's start from the desktop width, holding the brand, the search, the actions, the places as rows, the contents'
    * groups and the mode switch at its foot. Under the desktop width it is the header, with its menu. */
@@ -591,7 +592,7 @@ export function Page(props: {
   }, []);
   const isSide = props.header === "side";
   return (
-    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid)}>
+    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
       {isSide ? (
         <PageSidebar
           brand={props.brand}

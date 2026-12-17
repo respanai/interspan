@@ -111,28 +111,66 @@
     background: var(--interspan-color-bg-subtle);
   }
 }
-.interspan-rows-text {
+/* A brand's mark leads the row, in the quiet ink of the line under the title. Every row keeps its room, so titles start
+   on one edge whether a row has a mark or not. */
+.interspan-rows-brand {
+  flex: none;
+  display: flex;
+  inline-size: var(--interspan-space-16);
+  block-size: var(--interspan-space-16);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-rows-brand > .interspan-brand-mark {
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* The title never gives way to what ends the row. When the row cannot hold the whole title and the trail and badge on
+   one line, they drop to their own line under the detail, on the title's edge. Only the title asks for room: the detail
+   takes the width the title leaves, and is cut first. */
+.interspan-rows-body {
   flex: 1;
   min-inline-size: 0;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-4) var(--interspan-space-12);
+}
+.interspan-rows-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
   flex-direction: column;
+}
+.interspan-rows-end {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-12);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.interspan-rows-end > .interspan-badge {
+  flex: none;
 }
 /* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. */
 .interspan-rows:is([data-choose], [data-open]) span {
   text-box: none;
 }
-.interspan-rows:is([data-choose], [data-open]) :is(.interspan-rows-title, .interspan-rows-detail) {
+.interspan-rows:is([data-choose], [data-open]) :is(.interspan-rows-title, .interspan-rows-detail, .interspan-rows-trail) {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   text-decoration: none;
 }
 .interspan-rows-detail {
+  inline-size: 0;
+  min-inline-size: 100%;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
 .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail {
+  flex: 0 1 auto;
+  min-inline-size: 0;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);

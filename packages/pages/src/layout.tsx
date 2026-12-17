@@ -16,6 +16,7 @@ export function Stack(props: { /** 24 when left out. */ gap?: Space; as?: "div" 
 /**
  * One task alone in the middle of the page, a door: sign in, sign up, a code, early access. 416 wide at any window width,
  * as an email address needs, so fields never stretch; its parts one under another 40 apart: a Heading, then a Form.
+ * In a Page with layout "door" it stands in the middle of the window.
  */
 export function Narrow(props: { children: ReactNode }) {
   return <div className="interspan-narrow">{props.children}</div>;

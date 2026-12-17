@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.77.0 (2026-12-17)
+
+- Page `layout="door"`: one task alone (sign in, sign up, verify, early access). Its Narrow stands in the middle of the window, not under the header, and the page is always fluid, so the logo and the door keep the site's scale when a reader comes in from it. A door taller than the window starts under the header and scrolls.
+- Rows that choose or open: the title never gives way to the trail. When the row can't hold both on one line, the trail and badge drop under the detail, on the title's edge.
+- Rows that choose or open take `brand`: a BrandMark leading the row, such as the channel it came from. Rows without one keep its room, so titles stay on one edge.
+- ScrollArea leaves room for rows that choose or open, so their hanging fill and keyboard ring are never cut.
+- Blocks: Sign in and Verify use the door.
+
 ## 0.76.0 (2026-12-17)
 
 - Narrow is a door: 416 wide at any window width (the screen's width on a phone), so a sign-in's fields and button never stretch on a wide screen. Before, it took a third of the page.
