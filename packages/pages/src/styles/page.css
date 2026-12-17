@@ -340,7 +340,7 @@
   background: currentColor;
   mask: var(--interspan-glyph-chevron-down) center / var(--interspan-size-box) no-repeat;
 }
-.interspan-nav-folder[data-open] .interspan-nav-folder-arrow {
+.interspan-nav-folder[data-open] > button > .interspan-nav-folder-arrow {
   rotate: 180deg;
 }
 .interspan-nav-folder > div > ul {
