@@ -1,5 +1,5 @@
 {
-  "version": "0.82.0",
+  "version": "0.83.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -246,7 +246,8 @@
       "needs": [
         "picker",
         "button",
-        "link"
+        "link",
+        "text"
       ]
     },
     "segmented": {
@@ -330,7 +331,8 @@
       ],
       "needs": [
         "link",
-        "tooltip"
+        "tooltip",
+        "segmented"
       ]
     },
     "prose": {

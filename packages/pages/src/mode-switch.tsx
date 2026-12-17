@@ -2,12 +2,19 @@
 import { useSyncExternalStore } from "react";
 import { mono, type MonoName, type ModeName } from "./tokens";
 import { Tooltip } from "./tooltip";
+import { Segmented } from "./segmented";
 
 const MODE_KEY = "interspan-mode";
 const MONO_KEY = "interspan-mono";
 
-/** Runs in <head>, before the first paint: the mode and mono saved last time, else the system's mode and Respan Mono. */
-export const modeScript = `try{var d=document.documentElement.dataset;d.mode=localStorage.getItem("${MODE_KEY}")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var m=localStorage.getItem("${MONO_KEY}");if(m)d.mono=m}catch(e){}`;
+/** The reader's choice of mode: `system` follows their device, light or dark at any hour, and is where everyone starts. */
+export type ModeChoice = "system" | ModeName;
+
+const SYSTEM_DARK = "(prefers-color-scheme: dark)";
+
+/** Runs in <head>, before the first paint: the mode chosen last time, else the system's, which it keeps following while the
+ * choice is system (the device turning dark at sunset turns the page with it). Then the mono chosen last time. */
+export const modeScript = `try{var d=document.documentElement.dataset,q=matchMedia("${SYSTEM_DARK}"),c=localStorage.getItem("${MODE_KEY}");d.modeChoice=c||"system";d.mode=c||(q.matches?"dark":"light");q.addEventListener("change",function(e){if(d.modeChoice==="system")d.mode=e.matches?"dark":"light"});var m=localStorage.getItem("${MONO_KEY}");if(m)d.mono=m}catch(e){}`;
 
 const watch = (attribute: string) => (change: () => void) => {
   const observer = new MutationObserver(change);
@@ -16,23 +23,52 @@ const watch = (attribute: string) => (change: () => void) => {
 };
 const watchMode = watch("data-mode");
 const watchMono = watch("data-mono");
+const watchChoice = watch("data-mode-choice");
 const readMode = (): ModeName => (document.documentElement.dataset.mode === "dark" ? "dark" : "light");
+const readChoice = (): ModeChoice => {
+  const choice = document.documentElement.dataset.modeChoice;
+  return choice === "light" || choice === "dark" ? choice : "system";
+};
 
 /** The mode the site is in, read from <html>. Undefined until the page runs in a browser. */
 export function useMode(): ModeName | undefined {
   return useSyncExternalStore(watchMode, readMode, () => undefined);
 }
 
-/** Turns the whole site light or dark and remembers the choice. Every color changes at once: transitions are held for the two frames the switch takes. */
-export function chooseMode(name: ModeName) {
+/** The reader's choice, read from <html>: system until they pick light or dark. Undefined until the page runs in a browser. */
+export function useModeChoice(): ModeChoice | undefined {
+  return useSyncExternalStore(watchChoice, readChoice, () => undefined);
+}
+
+/** Turns the whole site light or dark, or back to following the system, and remembers the choice. Every color changes at
+ * once: transitions are held for the two frames the switch takes. */
+export function chooseMode(choice: ModeChoice) {
   const root = document.documentElement;
   root.dataset.switching = "";
   requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.switching));
-  root.dataset.mode = name;
+  root.dataset.mode = choice === "system" ? (matchMedia(SYSTEM_DARK).matches ? "dark" : "light") : choice;
+  root.dataset.modeChoice = choice;
   // Storage can be refused (private windows, blocked cookies): the mode still changes, it is only not remembered.
   try {
-    localStorage.setItem(MODE_KEY, name);
+    if (choice === "system") localStorage.removeItem(MODE_KEY);
+    else localStorage.setItem(MODE_KEY, choice);
   } catch {}
+}
+
+const choices: { value: ModeChoice; label: string }[] = [
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+
+/**
+ * The mode as a setting, for an app's Settings: System, Light or Dark, System until the reader picks. An app keeps the
+ * choice here and nowhere else: no switch in its sidebar or on its way in. Nothing is chosen until the page knows the
+ * choice, so the wrong one never shows. Needs modeScript in <head> to follow the system while System is chosen.
+ */
+export function ModeSetting() {
+  const choice = useModeChoice();
+  return <Segmented label="Mode" options={choices} value={choice ?? ""} onChange={(value) => chooseMode(value as ModeChoice)} />;
 }
 
 /**

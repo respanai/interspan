@@ -6,6 +6,7 @@ import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { CopyLabel, createCopy } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
+import { Text } from "./text";
 
 /** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
 export type MenuItem =
@@ -54,7 +55,7 @@ type MenuState = ReturnType<typeof createMenuState>;
  * arrows move, Home and End jump, Enter or Space picks, Escape closes and gives focus back, Tab closes and moves on.
  * It is made when the menu opens and gone when it closes.
  */
-function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom" }) {
+function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string }) {
   const state = props.state;
   const [active, setActive] = createSignal(state.start());
   const [panel, setPanel] = createPlacement(() => true, state.anchor, props.side ?? "bottom", true, props.alignEnd);
@@ -108,11 +109,19 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
                   };
                   return (
                     <Show when={item.href} fallback={<button {...shared} type="button">{item.name}</button>}>
-                      {(href) => (
-                        <Anchor {...shared} href={href()}>
-                          {item.name}
-                        </Anchor>
-                      )}
+                      {(href) => {
+                        // An app switch: the app you are in ends in the tick a Picker gives what is picked; each other in the
+                        // arrow that says it leaves for another app.
+                        const isCurrent = () => props.current !== undefined && href() === props.current;
+                        return (
+                          <Anchor {...shared} href={href()} aria-current={isCurrent() ? "true" : undefined}>
+                            {item.name}
+                            <Show when={isCurrent()} fallback={<Show when={props.current !== undefined}><span class="interspan-menu-away" aria-hidden="true">↗</span></Show>}>
+                              <span class="interspan-picker-tick" aria-hidden="true" />
+                            </Show>
+                          </Anchor>
+                        );
+                      }}
                     </Show>
                   );
                 }}
@@ -150,6 +159,37 @@ export function Menu(props: { label: string; items: MenuItem[]; size?: ButtonSiz
       </button>
       <Show when={menu.isOpen()}>
         <MenuList state={menu} items={props.items} label={props.label} />
+      </Show>
+    </>
+  );
+}
+
+/**
+ * The app you are in, by name, and one arrow that says it opens the apps one sign-in reaches (a model's console, a
+ * gateway), as an app's sidebar holds it beside the logo. In the list the app you are in carries the tick and each other
+ * ends in ↗; they open in place, as one product.
+ */
+export function AppMenu(props: { items: { name: string; href: string }[]; current: string }) {
+  const menu = createMenuState(() => props.items);
+  const here = () => props.items.find((a) => a.href === props.current);
+  return (
+    <>
+      <button
+        {...menu.openerProps}
+        ref={(el) => {
+          menu.setOpener(el);
+          menu.setAnchor(el);
+        }}
+        type="button"
+        class="interspan-app-menu"
+      >
+        <Text as="span" size="body">
+          {here()?.name}
+        </Text>
+        <span class="interspan-picker-arrow" aria-hidden="true" />
+      </button>
+      <Show when={menu.isOpen()}>
+        <MenuList state={menu} items={props.items} label="Apps" current={props.current} />
       </Show>
     </>
   );

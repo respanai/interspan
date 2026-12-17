@@ -72,12 +72,13 @@ export default function Page() {
             prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under. An endpoint's page takes a method, shown after its name in the method's color.", "None"),
             prop("rail", "A column held in view beside the text from 1100 wide. narrow: the page's own contents. wide: half the page, for a request and response, and after the text under 1100. narrow is left out under 1100.", "None"),
             prop("mode", "light or dark, always.", "The reader's setting"),
-            prop("modeSwitch", "A sun or moon switch at the end of the header. Not with mode.", "false"),
+            prop("modeSwitch", "A sun or moon switch at the end of a site's header. Not with mode, header side, or an app, screen or door layout: an app keeps the mode in Settings with ModeSetting.", "false"),
             prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
             prop("fluid", "Sizes grow with the window, for marketing.", "false"),
-            prop("header", "top: a header across the page. side: an app's sidebar from 1100 wide (the brand, the apps, search and actions, the places as rows, the groups, and the account and mode switch at its foot); the header and its menu under 1100.", "top"),
-            prop("apps", "The apps one sign-in reaches: items (name, href) and current, the href of this one. Rows under the brand, the others ending in ↗ and opening in place. At the top of the menu under 1100.", "None"),
-            prop("account", "Who is signed in: name (often the email) and items, as Menu takes them. form: the id of a form to submit, for Sign out. A row at the sidebar's foot opening a menu above it; at the menu's foot under 1100.", "None"),
+            prop("header", "top: a header across the page. side: an app's sidebar from 1100 wide (the logo and the app switch, search and actions, the places as rows, the groups, and the secondary rows and the account at its foot); the header and its menu under 1100.", "top"),
+            prop("apps", "With header side. The apps one sign-in reaches: items (name, href) and current, the href of this one. Beside the logo, this app's name opens a menu of them: this one ticked, the others ending in ↗ and opening in place. At the top of the menu under 1100.", "None"),
+            prop("secondary", "With header side. Rows that leave the work for a moment (Docs, Support): name, href. At the sidebar's foot above the account; one off the site ends in ↗ and opens in a new tab.", "None"),
+            prop("account", "With header side. Who is signed in: name (often the email) and items, as Menu takes them. form: the id of a form to submit, for Sign out. A row at the sidebar's foot opening a menu above it; at the menu's foot under 1100.", "None"),
             prop("layout", "document: a read, docs or marketing, on the full rhythm. app: screens people work in. The work starts 40 under the header, sections stand 64 apart, the page title is set at title size, and the page's parts stand 40 apart on their own, so no page picks a gap. screen: an app that is one screen, which never scrolls. door: one task alone (sign in, sign up, verify), its Narrow in the middle of the window, always fluid so it keeps the site's scale.", "document"),
           ]}
         />
@@ -85,7 +86,7 @@ export default function Page() {
           columns={[{ name: "Header", nowrap: true }, PROPS[1], PROPS[2]]}
           rows={[
             prop("brand, home, name", "As on Page.", "Required"),
-            prop("links, search, actions, nav, apps, account", "As on Page.", "None"),
+            prop("links, search, actions, nav, apps, secondary, account", "As on Page.", "None"),
             prop("modeSwitch", "A light and dark switch.", "false"),
           ]}
         />
