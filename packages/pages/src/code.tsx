@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { CopyButton, CopyCode } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
-import { codeColors, codeText, type HighlightedCode } from "./code-types";
+import { codeColors, codeHtml, codeText, type HighlightedCode } from "./code-types";
 
 /**
  * A name from code inside a sentence.
@@ -16,24 +16,7 @@ export function Code(props: { children: string; copy?: true | string }) {
 export function CodeLines(props: { code: string | HighlightedCode }) {
   const code = props.code;
   if (typeof code === "string") return <code>{code}</code>;
-  return (
-    <code>
-      {code.lines.map((line, i) => (
-        <span key={i}>
-          {i > 0 ? "\n" : null}
-          {line.map((token, j) =>
-            token.color ? (
-              <span key={j} style={{ color: token.color }}>
-                {token.text}
-              </span>
-            ) : (
-              token.text
-            ),
-          )}
-        </span>
-      ))}
-    </code>
-  );
+  return <code dangerouslySetInnerHTML={{ __html: codeHtml(code) }} />;
 }
 
 /** A colored block's theme, as custom properties on the block. */

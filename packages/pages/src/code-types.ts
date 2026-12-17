@@ -24,3 +24,25 @@ export const codeColors = (code: string | HighlightedCode): Record<string, strin
   const { wash, ink, muted, line } = code.colors;
   return { "--interspan-code-wash": wash, "--interspan-code-ink": ink, "--interspan-code-muted": muted, "--interspan-code-line": line };
 };
+
+/** The Interspan theme's kinds of word. code.css colors each from the tokens. */
+const KINDS = new Set(["comment", "punctuation", "keyword", "function", "string", "string-expression", "constant", "parameter", "link"]);
+const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * Colored code as markup, one span per run of color. As a string it costs a page little: thousands of runs would otherwise
+ * each be an element the framework sends twice, once as HTML and once to hydrate. A run of the Interspan theme names its kind.
+ */
+export const codeHtml = (code: HighlightedCode) =>
+  code.lines
+    .map((line) =>
+      line
+        .map((token) => {
+          if (!token.color) return escape(token.text);
+          const kind = /^var\(--interspan-code-token-([a-z-]+)\)$/.exec(token.color)?.[1];
+          const open = kind && KINDS.has(kind) ? `<span data-token="${kind}">` : `<span style="color:${token.color.replace(/["<>&]/g, "")}">`;
+          return `${open}${escape(token.text)}</span>`;
+        })
+        .join(""),
+    )
+    .join("\n");

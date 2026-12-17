@@ -1,148 +1,175 @@
 /* Code: Respan Mono on a wash. In a sentence it takes the size of the text around it, since Respan Mono is drawn to Inter's heights. */
 @layer interspan.components {
-.interspan-code {
-  padding: 0 var(--interspan-space-4);
-  background: var(--interspan-color-bg-subtle);
-  font-family: var(--interspan-font-family-mono);
-  font-size: 1em;
-  line-height: 1;
-  letter-spacing: var(--interspan-tracking-code);
-}
-/* A block is the code and its Copy side by side on one wash. Only the code scrolls, so a long line is never hidden under Copy. */
-.interspan-code-block {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  background: var(--interspan-code-wash, var(--interspan-color-bg-subtle));
-  color: var(--interspan-code-ink, var(--interspan-color-text));
-  /* The Interspan theme for highlight(): ink, with one hue for each kind of word. Comments step back; punctuation recedes. */
-  --interspan-code-foreground: var(--interspan-color-text);
-  --interspan-code-token-comment: var(--interspan-color-text-tertiary);
-  --interspan-code-token-punctuation: var(--interspan-color-text-secondary);
-  --interspan-code-token-keyword: var(--interspan-color-purple);
-  --interspan-code-token-function: var(--interspan-color-blue);
-  --interspan-code-token-string: var(--interspan-color-teal);
-  --interspan-code-token-string-expression: var(--interspan-color-teal);
-  --interspan-code-token-constant: var(--interspan-color-blue);
-  --interspan-code-token-parameter: var(--interspan-color-text);
-  --interspan-code-token-link: var(--interspan-color-blue);
-}
-.interspan-code-block pre {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  padding: var(--interspan-space-16);
-  font: var(--interspan-font-code);
-  letter-spacing: var(--interspan-tracking-code);
-  white-space: pre;
-  tab-size: 2;
-}
-.interspan-code-block code {
-  font: inherit;
-}
-/* A line longer than the block scrolls sideways and fades at the edge it continues past (ScrollArea's rules). */
-/* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
-button.interspan-code::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block: calc((100% - var(--interspan-space-24)) / 2);
-}
-/* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
-button.interspan-code {
-  position: relative;
-  border: 0;
-  border-radius: var(--interspan-radius);
-  color: inherit;
-  text-align: start;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  transition:
-    background-color var(--interspan-duration-fast),
-    color var(--interspan-duration-fast);
-}
-/* On a touch screen a chip's press area reaches the touch target above, below and, for a short one, beside it. */
-@media (pointer: coarse) {
+  .interspan-code {
+    padding: 0 var(--interspan-space-4);
+    background: var(--interspan-color-bg-subtle);
+    font-family: var(--interspan-font-family-mono);
+    font-size: 1em;
+    line-height: 1;
+    letter-spacing: var(--interspan-tracking-code);
+  }
+  /* A block is the code and its Copy side by side on one wash. Only the code scrolls, so a long line is never hidden under Copy. */
+  .interspan-code-block {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    background: var(--interspan-code-wash, var(--interspan-color-bg-subtle));
+    color: var(--interspan-code-ink, var(--interspan-color-text));
+    /* The Interspan theme for highlight(): ink, with one hue for each kind of word. Comments step back; punctuation recedes. */
+    --interspan-code-foreground: var(--interspan-color-text);
+    --interspan-code-token-comment: var(--interspan-color-text-tertiary);
+    --interspan-code-token-punctuation: var(--interspan-color-text-secondary);
+    --interspan-code-token-keyword: var(--interspan-color-purple);
+    --interspan-code-token-function: var(--interspan-color-blue);
+    --interspan-code-token-string: var(--interspan-color-teal);
+    --interspan-code-token-string-expression: var(--interspan-color-teal);
+    --interspan-code-token-constant: var(--interspan-color-blue);
+    --interspan-code-token-parameter: var(--interspan-color-text);
+    --interspan-code-token-link: var(--interspan-color-blue);
+  }
+  .interspan-code-block [data-token="comment"] {
+    color: var(--interspan-code-token-comment);
+  }
+  .interspan-code-block [data-token="punctuation"] {
+    color: var(--interspan-code-token-punctuation);
+  }
+  .interspan-code-block [data-token="keyword"] {
+    color: var(--interspan-code-token-keyword);
+  }
+  .interspan-code-block [data-token="function"] {
+    color: var(--interspan-code-token-function);
+  }
+  .interspan-code-block [data-token="string"] {
+    color: var(--interspan-code-token-string);
+  }
+  .interspan-code-block [data-token="string-expression"] {
+    color: var(--interspan-code-token-string-expression);
+  }
+  .interspan-code-block [data-token="constant"] {
+    color: var(--interspan-code-token-constant);
+  }
+  .interspan-code-block [data-token="parameter"] {
+    color: var(--interspan-code-token-parameter);
+  }
+  .interspan-code-block [data-token="link"] {
+    color: var(--interspan-code-token-link);
+  }
+  .interspan-code-block pre {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    padding: var(--interspan-space-16);
+    font: var(--interspan-font-code);
+    letter-spacing: var(--interspan-tracking-code);
+    white-space: pre;
+    tab-size: 2;
+  }
+  .interspan-code-block code {
+    font: inherit;
+  }
+  /* A line longer than the block scrolls sideways and fades at the edge it continues past (ScrollArea's rules). */
+  /* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
   button.interspan-code::after {
     content: "";
     position: absolute;
-    inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
-    inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+    inset-inline: 0;
+    inset-block: calc((100% - var(--interspan-space-24)) / 2);
   }
-}
-button.interspan-code[data-copied] {
-  background: var(--interspan-color-bg-inverse);
-  color: var(--interspan-color-text-inverse);
-}
-@media (hover: hover) {
-  button.interspan-code:not([data-copied]):hover {
-    background: var(--interspan-color-bg-subtle-hover);
+  /* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
+  button.interspan-code {
+    position: relative;
+    border: 0;
+    border-radius: var(--interspan-radius);
+    color: inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      background-color var(--interspan-duration-fast),
+      color var(--interspan-duration-fast);
   }
-}
+  /* On a touch screen a chip's press area reaches the touch target above, below and, for a short one, beside it. */
+  @media (pointer: coarse) {
+    button.interspan-code::after {
+      content: "";
+      position: absolute;
+      inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+      inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+    }
+  }
+  button.interspan-code[data-copied] {
+    background: var(--interspan-color-bg-inverse);
+    color: var(--interspan-color-text-inverse);
+  }
+  @media (hover: hover) {
+    button.interspan-code:not([data-copied]):hover {
+      background: var(--interspan-color-bg-subtle-hover);
+    }
+  }
 
-/* Copy stands beside the code on its first line: same font, same line, same top inset. It is as wide as "Copied", so the word changes and nothing moves, and the code keeps a gap from it. Its press area reaches the touch target past the letters. */
-.interspan-code-copy {
-  position: relative;
-  flex: none;
-  box-sizing: content-box;
-  width: 6ch;
-  padding: var(--interspan-space-16) var(--interspan-space-16) 0 var(--interspan-space-8);
-  text-align: end;
-  border: 0;
-  background: none;
-  color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
-  font: var(--interspan-font-code);
-  letter-spacing: var(--interspan-tracking-code);
-  cursor: pointer;
-  transition: color var(--interspan-duration-fast);
-}
-.interspan-code-copy::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: calc(var(--interspan-space-16) + (1lh - var(--interspan-size-target)) / 2);
-  height: var(--interspan-size-target);
-}
-.interspan-code-copy[data-copied] {
-  color: var(--interspan-code-ink, var(--interspan-color-text));
-}
-.interspan-code-copy:focus-visible {
-  outline-offset: calc(var(--interspan-size-focus) * -1);
-}
-@media (hover: hover) {
-  .interspan-code-copy:hover {
+  /* Copy stands beside the code on its first line: same font, same line, same top inset. It is as wide as "Copied", so the word changes and nothing moves, and the code keeps a gap from it. Its press area reaches the touch target past the letters. */
+  .interspan-code-copy {
+    position: relative;
+    flex: none;
+    box-sizing: content-box;
+    width: 6ch;
+    padding: var(--interspan-space-16) var(--interspan-space-16) 0 var(--interspan-space-8);
+    text-align: end;
+    border: 0;
+    background: none;
+    color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
+    font: var(--interspan-font-code);
+    letter-spacing: var(--interspan-tracking-code);
+    cursor: pointer;
+    transition: color var(--interspan-duration-fast);
+  }
+  .interspan-code-copy::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--interspan-space-16) + (1lh - var(--interspan-size-target)) / 2);
+    height: var(--interspan-size-target);
+  }
+  .interspan-code-copy[data-copied] {
     color: var(--interspan-code-ink, var(--interspan-color-text));
   }
-}
+  .interspan-code-copy:focus-visible {
+    outline-offset: calc(var(--interspan-size-focus) * -1);
+  }
+  @media (hover: hover) {
+    .interspan-code-copy:hover {
+      color: var(--interspan-code-ink, var(--interspan-color-text));
+    }
+  }
 
-/* A block with a title: the file name and Copy share the first line, in the same font, and a hairline runs under them. */
-.interspan-code-block:is([data-titled], .interspan-code-group) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "title copy" "code code";
-}
-.interspan-code-title {
-  grid-area: title;
-  min-width: 0;
-  padding: var(--interspan-space-16) 0 var(--interspan-space-16) var(--interspan-space-16);
-  overflow: hidden;
-  color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
-  font: var(--interspan-font-code);
-  letter-spacing: var(--interspan-tracking-code);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.interspan-code-block:is([data-titled], .interspan-code-group) pre {
-  grid-area: code;
-}
-/* The rule under the title row sits on the row, outside the code's scroll fade. */
-.interspan-code-block:is([data-titled], .interspan-code-group) .interspan-code-copy {
-  grid-area: copy;
-  padding-bottom: var(--interspan-space-16);
-}
-.interspan-code-block[data-titled] :is(.interspan-code-title, .interspan-code-copy),
-.interspan-code-group :is(.interspan-code-group-list, .interspan-code-copy) {
-  border-bottom: var(--interspan-size-line) solid var(--interspan-code-line, var(--interspan-color-border));
-}
+  /* A block with a title: the file name and Copy share the first line, in the same font, and a hairline runs under them. */
+  .interspan-code-block:is([data-titled], .interspan-code-group) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "title copy" "code code";
+  }
+  .interspan-code-title {
+    grid-area: title;
+    min-width: 0;
+    padding: var(--interspan-space-16) 0 var(--interspan-space-16) var(--interspan-space-16);
+    overflow: hidden;
+    color: var(--interspan-code-muted, var(--interspan-color-text-secondary));
+    font: var(--interspan-font-code);
+    letter-spacing: var(--interspan-tracking-code);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .interspan-code-block:is([data-titled], .interspan-code-group) pre {
+    grid-area: code;
+  }
+  /* The rule under the title row sits on the row, outside the code's scroll fade. */
+  .interspan-code-block:is([data-titled], .interspan-code-group) .interspan-code-copy {
+    grid-area: copy;
+    padding-bottom: var(--interspan-space-16);
+  }
+  .interspan-code-block[data-titled] :is(.interspan-code-title, .interspan-code-copy),
+  .interspan-code-group :is(.interspan-code-group-list, .interspan-code-copy) {
+    border-bottom: var(--interspan-size-line) solid var(--interspan-code-line, var(--interspan-color-border));
+  }
 }

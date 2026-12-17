@@ -1,7 +1,7 @@
-import { For, Show, type JSX } from "solid-js";
+import { Show, type JSX } from "solid-js";
 import { CopyButton, CopyCode } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
-import { codeColors, codeText, type HighlightedCode } from "./code-types";
+import { codeColors, codeHtml, codeText, type HighlightedCode } from "./code-types";
 
 /**
  * A name from code inside a sentence.
@@ -19,18 +19,7 @@ export function Code(props: { children: string; copy?: true | string }) {
 export function CodeLines(props: { code: string | HighlightedCode }) {
   return (
     <Show when={typeof props.code !== "string" && props.code} fallback={<code>{props.code as string}</code>}>
-      {(code) => (
-        <code>
-          <For each={code().lines}>
-            {(line, i) => (
-              <span>
-                {i() > 0 ? "\n" : null}
-                <For each={line}>{(token) => (token.color ? <span style={{ color: token.color }}>{token.text}</span> : token.text)}</For>
-              </span>
-            )}
-          </For>
-        </code>
-      )}
+      {(code) => <code innerHTML={codeHtml(code())} />}
     </Show>
   );
 }
