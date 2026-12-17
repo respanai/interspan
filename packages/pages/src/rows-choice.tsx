@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type RefObject } from "react";
 import { Badge, type BadgeTone } from "./badge";
 import { BrandMark, type BrandName } from "./brand-mark";
 
@@ -35,6 +35,35 @@ export type OpenRowsProps = {
   items: RowOpen[];
 };
 
+/** One list reads as one rhythm: when any row can't hold its words and its end on one line, every row puts its end
+ * under its words. Measured from the words' full widths, so the answer never depends on the layout it sets. */
+function useStacked(list: RefObject<HTMLUListElement | null>) {
+  useLayoutEffect(() => {
+    const ul = list.current;
+    if (!ul) return;
+    const measure = () => {
+      const needs = Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body")).some((body) => {
+        const end = body.querySelector<HTMLElement>(".interspan-rows-end");
+        if (!end) return false;
+        const words = Math.max(...Array.from(body.querySelectorAll<HTMLElement>(".interspan-rows-title, .interspan-rows-detail"), (w) => w.scrollWidth));
+        const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
+        return words + gap + end.scrollWidth > body.clientWidth + 0.5;
+      });
+      ul.toggleAttribute("data-stacked", needs);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(ul);
+    const observed = new MutationObserver(measure);
+    observed.observe(ul, { subtree: true, childList: true, characterData: true });
+    document.fonts?.ready.then(measure);
+    return () => {
+      observer.disconnect();
+      observed.disconnect();
+    };
+  }, [list]);
+}
+
 const MOVE: Record<string, (at: number, count: number) => number> = {
   ArrowDown: (at, count) => Math.min(at + 1, count - 1),
   ArrowUp: (at) => Math.max(at - 1, 0),
@@ -44,6 +73,7 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
 
 export function ChoiceRows(props: ChoiceRowsProps) {
   const list = useRef<HTMLUListElement>(null);
+  useStacked(list);
   const chosen = props.items.findIndex((item) => item.value === props.value);
   const hasBrands = props.items.some((item) => item.brand);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
@@ -106,9 +136,11 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
 
 /** Rows that each open something on a press, a dialog or a panel, and choose nothing: one button per row. */
 export function OpenRows(props: OpenRowsProps) {
+  const list = useRef<HTMLUListElement>(null);
+  useStacked(list);
   const hasBrands = props.items.some((item) => item.brand);
   return (
-    <ul className="interspan-rows" data-open="" aria-label={props.label}>
+    <ul ref={list} className="interspan-rows" data-open="" aria-label={props.label}>
       {props.items.map((item) => (
         <li key={item.id}>
           <button type="button" onClick={item.onOpen}>
