@@ -1,0 +1,51 @@
+import { createUniqueId, Show, untrack } from "solid-js";
+import { flag } from "./flag";
+
+/**
+ * A box to tick beside what it means, and a place for one error. The whole line is pressed.
+ * Give `checked` and `onChange` to own it, or `defaultChecked` to let the box keep it.
+ */
+export function Checkbox(
+  props: {
+    label: string;
+    name: string;
+    /** large (the default) for a form; small for a row of small controls, a small button high with label-size words. */
+    size?: "small" | "large";
+    required?: boolean;
+    /** Shown but not pressable: the words go faint and the box is dashed. */
+    disabled?: boolean;
+    /** What is wrong, in a few words. It turns the box red and is read out. */
+    error?: string;
+    /** The label is read out but not shown, where a column name or the row already says what the box turns on: a cell of a table, a row of keys. */
+    hideLabel?: boolean;
+  } & (
+    | { checked: boolean; onChange: (checked: boolean) => void; defaultChecked?: never }
+    | { checked?: never; onChange?: never; defaultChecked?: boolean }
+  ),
+) {
+  const id = createUniqueId();
+  const errorId = `${id}-error`;
+  const initial = untrack(() => props.defaultChecked);
+  return (
+    <div class="interspan-choice" data-size={props.size ?? "large"} data-invalid={flag(!!props.error)}>
+      <label class="interspan-choice-option">
+        <input
+          type="checkbox"
+          name={props.name}
+          required={props.required}
+          disabled={props.disabled}
+          checked={props.checked ?? initial}
+          onChange={(e) => props.onChange?.(e.currentTarget.checked)}
+          aria-invalid={props.error ? true : undefined}
+          aria-describedby={props.error ? errorId : undefined}
+        />
+        <span class={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
+      </label>
+      <Show when={props.error}>
+        <p class="interspan-field-error" id={errorId} role="alert">
+          {props.error}
+        </p>
+      </Show>
+    </div>
+  );
+}

@@ -1,0 +1,276 @@
+import { createEffect, createSignal, createUniqueId, Match, on, Show, Switch, type JSX } from "solid-js";
+import { holdPage } from "./hold";
+import { Text } from "./text";
+import { Button } from "./button";
+import { CodeBlock } from "./code";
+import { ScrollArea } from "./scroll-area";
+import { FieldError, FieldErrors } from "./field-error";
+import { Tabs, type TabsProps } from "./tabs";
+
+type Base = {
+  open: boolean;
+  /** Runs once the card has closed: on Escape, the cross, a press on the veil, Cancel, Done, or a confirm or submit that worked. */
+  onClose: () => void;
+  /** What the task is. For a confirm, the question. */
+  title: string;
+  /** One line under the title: what it is about, such as a brief's market and audience. */
+  description?: string;
+  /** Read out for the cross. */
+  closeLabel?: string;
+};
+
+/** A task: anything in the body, its buttons in `actions`, the one it is for first. */
+type TaskDialog = Base & {
+  kind?: "task";
+  /** measure (the default) for a short task, wide for one that holds more (a table), page for a brief of its own. */
+  width?: DialogWidth;
+  /** Its buttons, set in a row 40 under the body. */
+  actions?: JSX.Element;
+} & (
+    | { children: JSX.Element; views?: never }
+    | {
+        /** Views of one thing, as tabs held in the head: the names stay put and the open view scrolls under them. */
+        views: TabsProps extends infer T ? (T extends unknown ? Omit<T, "variant" | "scroll"> : never) : never;
+        children?: never;
+      }
+  );
+
+/** A form: its fields in the body; Submit and Cancel are drawn for you. The card stays open, Submit held, while
+ * `onSubmit` runs, closes when it resolves, and shows what went wrong over the buttons when it throws. A refusal about
+ * one field is thrown as `new FieldError({ name: message })`: it shows under that field instead, and focus goes there. */
+type FormDialog = Base & {
+  kind: "form";
+  width?: DialogWidth;
+  submitLabel: string;
+  onSubmit: (data: FormData) => Promise<void> | void;
+  children: JSX.Element;
+};
+
+/** A question before a step that is hard to take back. Focus starts on Cancel, so Enter never takes the step. While
+ * `onConfirm` runs the card cannot be closed; it closes when it resolves and shows the error in place when it throws. */
+type ConfirmDialog = Base & {
+  kind: "confirm";
+  /** What happens if they go ahead, in one line. */
+  consequence: string;
+  confirmLabel: string;
+  /** danger for a step that deletes or cannot be undone, primary for one that can. */
+  tone: "danger" | "primary";
+  onConfirm: () => Promise<void> | void;
+};
+
+/** A secret shown once, such as a new key: a warning, the value with Copy, and Done. A press on the veil or Escape
+ * does not close it, so the value is never lost to a stray press. */
+type SecretDialog = Base & {
+  kind: "secret";
+  secret: string;
+  /** Why to copy it now, in one line: it reads as a warning. */
+  note: string;
+};
+
+export type DialogWidth = "measure" | "wide" | "page";
+export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog;
+
+const FALLBACK_ERROR = "That didn't work. Try again.";
+
+/**
+ * A card of paper over the page for one short task. Never full screen. The page owns whether it is open.
+ * Its head holds still while a long body scrolls. When it closes, focus goes back to what opened it.
+ * `kind` picks what it is for: a task (the default), a form, a confirm or a secret shown once.
+ */
+export function Dialog(props: DialogProps) {
+  let dialog!: HTMLDialogElement;
+  const id = createUniqueId();
+  const kind = () => props.kind ?? "task";
+  const [isPending, setIsPending] = createSignal(false);
+  const [error, setError] = createSignal<string | null>(null);
+  const [fieldErrors, setFieldErrors] = createSignal<Readonly<Record<string, string>>>({});
+  // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
+  // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
+  let isPressOnVeil = false;
+  const isVeilClosing = () => kind() !== "secret";
+  holdPage(() => props.open);
+  createEffect(
+    on([() => props.open, kind], ([isOpen, k]) => {
+      if (isOpen && !dialog.open) {
+        setError(null);
+        setFieldErrors({});
+        setIsPending(false);
+        dialog.showModal();
+        // Focus never starts on the cross. A confirm starts on Cancel; views start on the open view's tab; anything else on
+        // the first thing to fill in or press. A dialog with nothing to press holds focus itself, so no ring shows.
+        const start =
+          k === "confirm"
+            ? dialog.querySelector<HTMLElement>("[data-dialog-cancel]")
+            : (dialog.querySelector<HTMLElement>('.interspan-dialog-body [role="tab"][aria-selected="true"]') ??
+              dialog.querySelector<HTMLElement>(".interspan-dialog-content :is(input, textarea, select, button, a[href]), .interspan-dialog-actions :is(button, a[href])"));
+        (start ?? dialog).focus();
+      }
+      if (!isOpen && dialog.open) dialog.close();
+    }),
+  );
+
+  const close = () => dialog.close();
+  const run = async (step: () => Promise<void> | void) => {
+    setError(null);
+    setFieldErrors({});
+    setIsPending(true);
+    try {
+      await step();
+      setIsPending(false);
+      close();
+    } catch (caught) {
+      setIsPending(false);
+      if (caught instanceof FieldError) {
+        setFieldErrors(caught.fields);
+        // Focus goes to the first field that was refused, in the order they stand.
+        requestAnimationFrame(() => {
+          const named = Array.from(dialog.querySelectorAll<HTMLElement>(".interspan-dialog-form [name]"));
+          named.find((el) => (el.getAttribute("name") as string) in caught.fields)?.focus();
+        });
+        return;
+      }
+      setError(caught instanceof Error && caught.message ? caught.message : FALLBACK_ERROR);
+      // The pressed button was held while the step ran, so focus left it: give it back, to try again.
+      requestAnimationFrame(() => dialog.querySelector<HTMLElement>("[data-dialog-primary]")?.focus());
+    }
+  };
+
+  const formId = `${id}-form`;
+  const Body = () => (
+    <Switch fallback={(props as TaskDialog).children}>
+      <Match when={props.kind === "confirm" && props}>
+        {(p) => (
+          <Text size="body" tone="secondary">
+            {p().consequence}
+          </Text>
+        )}
+      </Match>
+      <Match when={props.kind === "secret" && props}>
+        {(p) => (
+          <>
+            <Text size="body" tone="warning">
+              {p().note}
+            </Text>
+            <CodeBlock code={p().secret} />
+          </>
+        )}
+      </Match>
+      <Match when={props.kind === "form" && props}>
+        {(p) => (
+          <form
+            id={formId}
+            class="interspan-dialog-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              if (!isPending()) void run(() => p().onSubmit(data));
+            }}
+            // Writing in a refused field takes its message away.
+            onInput={(e) => {
+              const name = (e.target as HTMLInputElement).name;
+              if (name in fieldErrors()) setFieldErrors((all) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)));
+            }}
+          >
+            <FieldErrors.Provider value={fieldErrors}>{p().children}</FieldErrors.Provider>
+          </form>
+        )}
+      </Match>
+    </Switch>
+  );
+  const hasActions = () => props.kind === "confirm" || props.kind === "secret" || props.kind === "form" || (props as TaskDialog).actions !== undefined;
+  const Actions = () => (
+    <Switch fallback={(props as TaskDialog).actions}>
+      <Match when={props.kind === "confirm" && props}>
+        {(p) => (
+          <>
+            <Button variant={p().tone} disabled={isPending()} onClick={() => run(p().onConfirm)} data-dialog-primary="">
+              {p().confirmLabel}
+            </Button>
+            <Button variant="plain" disabled={isPending()} onClick={close} data-dialog-cancel="">
+              Cancel
+            </Button>
+          </>
+        )}
+      </Match>
+      <Match when={props.kind === "secret"}>
+        <Button variant="primary" onClick={close}>
+          Done
+        </Button>
+      </Match>
+      <Match when={props.kind === "form" && props}>
+        {(p) => (
+          <>
+            <Button variant="primary" type="submit" form={formId} disabled={isPending()} data-dialog-primary="">
+              {p().submitLabel}
+            </Button>
+            <Button variant="plain" disabled={isPending()} onClick={close}>
+              Cancel
+            </Button>
+          </>
+        )}
+      </Match>
+    </Switch>
+  );
+  const views = () => (props.kind === undefined || props.kind === "task" ? props.views : undefined);
+  const width = (): DialogWidth => ("width" in props && props.width) || "measure";
+
+  return (
+    <dialog
+      ref={dialog}
+      class="interspan-dialog"
+      tabIndex={-1}
+      data-width={width()}
+      aria-labelledby={id}
+      aria-busy={isPending() || undefined}
+      onClose={() => props.onClose()}
+      // Escape: not while a step runs, and never on a secret.
+      onCancel={(e) => {
+        if (isPending() || !isVeilClosing()) e.preventDefault();
+      }}
+      onPointerDown={(e) => (isPressOnVeil = e.target === e.currentTarget)}
+      // The veil, the cross and Escape all close the element, and its close event tells the page once.
+      onClick={(e) => {
+        if (isPressOnVeil && e.target === e.currentTarget && isVeilClosing() && !isPending()) e.currentTarget.close();
+        isPressOnVeil = false;
+      }}
+    >
+      <div class="interspan-dialog-body">
+        <div class="interspan-dialog-head">
+          <Text as="h2" size="heading" id={id}>
+            {props.title}
+          </Text>
+          <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} disabled={isPending()} onClick={close} />
+        </div>
+        <Show when={props.description}>
+          <p class="interspan-dialog-description">{props.description}</p>
+        </Show>
+        <Show
+          when={views()}
+          fallback={
+            <ScrollArea axis="y" label={props.title}>
+              <div class="interspan-dialog-content">
+                <Body />
+              </div>
+            </ScrollArea>
+          }
+        >
+          {(v) => <Tabs {...v()} variant="line" scroll />}
+        </Show>
+        <Show when={hasActions() || error()}>
+          <div class="interspan-dialog-foot">
+            <Show when={error()}>
+              <p class="interspan-dialog-error" role="alert">
+                {error()}
+              </p>
+            </Show>
+            <Show when={hasActions()}>
+              <div class="interspan-dialog-actions">
+                <Actions />
+              </div>
+            </Show>
+          </div>
+        </Show>
+      </div>
+    </dialog>
+  );
+}

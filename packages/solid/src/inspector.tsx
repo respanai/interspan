@@ -1,0 +1,91 @@
+import { createUniqueId, For, Show, type JSX } from "solid-js";
+import { Badge, type BadgeTone } from "./badge";
+import { ScrollArea } from "./scroll-area";
+import { Text } from "./text";
+
+/** The selected thing's state, once, beside the line under the title. A word or two. */
+export type InspectorStatus = { label: string; tone: BadgeTone };
+
+/**
+ * One selected thing, in detail, in a panel docked beside the work (`Dock`), or standing open in a column of the page. Three levels and no more: the title, a
+ * section's name, the content. The title and its line stay put; the sections scroll under them in their own box.
+ * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
+ */
+export function Inspector(props: {
+  title: string;
+  /** One line under the title: when, where, who. Never a sentence. */
+  meta?: string;
+  status?: InspectorStatus;
+  /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
+  onClose?: () => void;
+  /** InspectorSection, one per kind of detail. */
+  children: JSX.Element;
+}) {
+  const id = createUniqueId();
+  return (
+    <aside
+      class="interspan-inspector"
+      data-standing={props.onClose ? undefined : ""}
+      aria-labelledby={id}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && !e.defaultPrevented && props.onClose) props.onClose();
+      }}
+    >
+      <header class="interspan-inspector-head">
+        <Text as="h2" size="heading" id={id}>
+          {props.title}
+        </Text>
+        <Show when={props.onClose}>
+          <button class="interspan-inspector-close" type="button" aria-label="Close" onClick={() => props.onClose?.()} />
+        </Show>
+        <Show when={props.status || props.meta}>
+          <p class="interspan-inspector-meta">
+            <Show when={props.status}>{(status) => <Badge tone={status().tone}>{status().label}</Badge>}</Show>
+            <Show when={props.meta}>
+              <span>{props.meta}</span>
+            </Show>
+          </p>
+        </Show>
+      </header>
+      <ScrollArea axis="y" label={`${props.title}, details`}>
+        <div class="interspan-inspector-body">{props.children}</div>
+      </ScrollArea>
+    </aside>
+  );
+}
+
+/** One kind of detail in an Inspector: its name, quiet, then the content in body text. */
+export function InspectorSection(props: { name: string; children: JSX.Element }) {
+  return (
+    <section class="interspan-inspector-section">
+      <h3 class="interspan-inspector-section-name">{props.name}</h3>
+      {props.children}
+    </section>
+  );
+}
+
+export type Property = {
+  name: string;
+  /** Words, a number with its unit, a link or a badge. Never a sentence. */
+  value: JSX.Element;
+  /** What the value means, in color: warning (late, at risk), success, error. secondary for a value that matters less. */
+  tone?: "secondary" | "success" | "warning" | "error";
+  /** The row that the others add up to or lead to: a total, or the one chosen. Its name and value are set strong. At most one. */
+  strong?: boolean;
+};
+
+/** Named facts, one per row: names in one column, values in the next, so every value starts at one edge. */
+export function Properties(props: { items: Property[] }) {
+  return (
+    <dl class="interspan-properties">
+      <For each={props.items}>
+        {(item) => (
+          <div data-strong={item.strong ? "" : undefined}>
+            <dt>{item.name}</dt>
+            <dd data-tone={item.tone}>{item.value}</dd>
+          </div>
+        )}
+      </For>
+    </dl>
+  );
+}

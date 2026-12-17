@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## Unreleased
+
+SolidJS, and one package per framework
+
+- `@interspan/react` and `@interspan/solid`: the same components, charts, props and stylesheet, one package per framework. Each carries its own `style.css`, fonts and `/charts`. Rendered side by side, React and SolidJS are pixel for pixel the same.
+- `@interspan/solid` is for Solid 1.9. Under the `solid` export condition it ships its JSX, so SolidStart and vite-plugin-solid compile it with the app for the server and hydration; other bundlers get it compiled for the browser. Hooks are Solid primitives: `createMode`, `createMono`, `createCopy`.
+- `interspan` keeps `interspan/pages` and `npx interspan add` working. New projects install `@interspan/react`.
+- The three packages are released together, at one version. `npm run typecheck` fails when the SolidJS components stop exporting what the React ones do.
+
 ## 0.79.0 (2026-12-17)
 
 - Button: words whose `href` leaves the site end in the ↗ Link draws; the page never types it. Not with a `rightIcon`.

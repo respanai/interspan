@@ -2,6 +2,8 @@
 
 An open source React design system by [Respan](https://respan.ai). One install, one stylesheet, opinionated defaults. Built from scratch, with no dependencies beyond React.
 
+New projects install [@interspan/react](https://www.npmjs.com/package/@interspan/react) or [@interspan/solid](https://www.npmjs.com/package/@interspan/solid). This package carries `npx interspan add`, and keeps `interspan/pages` working for projects already on it.
+
 [Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
 
 ## Install
