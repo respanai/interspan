@@ -47,17 +47,81 @@
   }
 }
 @media (max-width: 639px) {
-  .interspan-rows a {
+  .interspan-rows:not([data-choose]) a {
     flex-wrap: wrap;
     gap: var(--interspan-space-16);
   }
-  .interspan-rows-lead {
+  .interspan-rows:not([data-choose]) .interspan-rows-lead {
     width: auto;
     flex: 1;
   }
-  .interspan-rows-title {
+  .interspan-rows:not([data-choose]) .interspan-rows-title {
     order: 1;
     flex-basis: 100%;
   }
+}
+
+/* Rows to choose from, beside the chosen one's detail: no rules, a small control's height (a finger's on touch), the words
+   8 in. The chosen row is filled and in ink, like the sidebar's current place; the pointer only lays the quiet fill. A
+   title too long for the row ends in an ellipsis, and so does its second line. */
+.interspan-rows[data-choose] {
+  --interspan-rows-row: var(--interspan-control-small-height);
+  border-bottom: 0;
+}
+@media (pointer: coarse) {
+  .interspan-rows[data-choose] {
+    --interspan-rows-row: var(--interspan-size-target);
+  }
+}
+.interspan-rows[data-choose] li {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-12);
+  min-block-size: var(--interspan-rows-row);
+  padding: var(--interspan-space-4) var(--interspan-space-8);
+  box-sizing: border-box;
+  border-top: 0;
+  color: var(--interspan-color-text);
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--interspan-duration-fast);
+}
+.interspan-rows[data-choose] li:focus-visible {
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+.interspan-rows[data-choose] li[aria-selected="true"] {
+  background: var(--interspan-color-bg-subtle-hover);
+}
+@media (hover: hover) {
+  .interspan-rows[data-choose] li:not([aria-selected="true"]):hover {
+    background: var(--interspan-color-bg-subtle);
+  }
+}
+.interspan-rows-text {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. */
+.interspan-rows[data-choose] span {
+  text-box: none;
+}
+.interspan-rows[data-choose] :is(.interspan-rows-title, .interspan-rows-detail) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+.interspan-rows-detail {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-rows[data-choose] .interspan-rows-trail {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 }

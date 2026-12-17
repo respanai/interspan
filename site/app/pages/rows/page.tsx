@@ -1,17 +1,24 @@
-import { Code, Rows, Table } from "interspan/pages";
+import { Code, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
 
-const LEAD = "A list of links, such as posts or releases.";
+const LEAD = "A list of things, one per line: links to open, or rows to choose from beside their detail.";
 
 export const metadata = docMetadata("Rows", LEAD, "/pages/rows/");
 
 export default function Page() {
   return (
     <Doc path="/pages/rows/" name="Rows" lead={LEAD}>
-      <Section name="Example">
+      <Section name="Links">
         <Example name="rows/basic" />
+      </Section>
+      <Section name="Choose">
+        <Example name="rows/choose" />
+        <Text size="body">
+          Give <Code>value</Code> and <Code>onValueChange</Code> instead of links, and the rows are chosen in place, as a list
+          beside the chosen one&apos;s detail. Up, Down, Home and End move the choice, and the chosen row stays in view.
+        </Text>
       </Section>
       <Section name="Props">
         <Table
@@ -42,9 +49,24 @@ export default function Page() {
               <Code key="4" copy>
                 trail
               </Code>,
-              "A category or a place, at the end.",
+              "A category or a place at the end; a count when choosing.",
               "None",
             ],
+            ...(
+              [
+                ["label", "Choose: what the list is, read out.", "Required"],
+                ["value", "Choose: the chosen row's value. Each item has its own value instead of href.", "Required"],
+                ["onValueChange", "Choose: runs with a row's value when it is chosen.", "Required"],
+                ["detail", "Choose: a second line under the title.", "None"],
+                ["badge", "Choose: a state at the end, as { tone, label }.", "None"],
+              ] as const
+            ).map(([name, values, fallback]) => [
+              <Code key={name} copy>
+                {name}
+              </Code>,
+              values,
+              fallback,
+            ]),
           ]}
         />
       </Section>
