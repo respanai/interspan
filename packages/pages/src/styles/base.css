@@ -185,8 +185,7 @@
 @layer interspan.base {
 @media (max-width: 639px) {
   .interspan-controls[data-size] :is(.interspan-button, .interspan-field, .interspan-select),
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] :is(.interspan-field, .interspan-select),
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-row:has(> :is(.interspan-field, .interspan-select)) > .interspan-button {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] :is(.interspan-button:not(.interspan-table *), .interspan-field, .interspan-select) {
     --interspan-control-height: var(--interspan-control-large-height);
     --interspan-control-padding: var(--interspan-control-large-padding);
     --interspan-control-font: var(--interspan-font-body);

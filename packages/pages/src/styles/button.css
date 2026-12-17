@@ -28,7 +28,8 @@
 }
 /* In a row of controls on a phone, words the size of the fields' words beside it. */
 @media (max-width: 639px) {
-  .interspan-controls[data-size] .interspan-button {
+  .interspan-controls[data-size] .interspan-button,
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-button:not(.interspan-table *) {
     font-size: var(--interspan-size-input-phone);
   }
 }

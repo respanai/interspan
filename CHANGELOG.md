@@ -9,6 +9,7 @@ Settings that line up
 - Section: in an app, named sections are settings. The first stands a section gap under the page title, not glued to it. Each part stops at a field's width (672), so fields, tables and buttons end on one edge. Every control in it (fields, selects, buttons, choices) takes the small size and its words the label size, whatever size each was given, so one column never mixes 44 and 32 high controls or 15 and 13 point words. A table there shares its first column's room with the others, so a name and an email stay on one line.
 - Row: a Row holding a Field or a Select is one line of controls, as Controls is. The field takes the room, a button beside it takes the field's height and words, and the line ends where a field alone would.
 - Section: a part that opens with a row of controls (a Segmented, a button) rises so their words share the name's cap line, as a field's label does.
+- On a phone a settings group is a finger's height throughout: every field, button and Segmented in it is 44 high with the phone's input size, so a Save beside a field and a button on its own line match. Words keep the body size there.
 - The same in `@interspan/solid`.
 
 ## 0.84.2 (2026-12-17)

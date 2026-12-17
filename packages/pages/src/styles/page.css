@@ -1178,9 +1178,11 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
   max-inline-size: calc(var(--interspan-space-168) * 4);
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-text[data-size="body"] {
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
+@media (min-width: 640px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-text[data-size="body"] {
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+  }
 }
 @container (min-width:560px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table th:first-child:not([data-narrow]) {
