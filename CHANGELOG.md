@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.79.0 (2026-12-17)
+
+- Button: words whose `href` leaves the site end in the ↗ Link draws; the page never types it. Not with a `rightIcon`.
+- `newTab={false}` opens a link off the site in place, such as a switch to another app of yours. Left out, off-site links still open a new tab.
+- Rows that choose or open: the detail asks for its room too. When the title, the detail and the trail can't share a line, the trail and badge drop under the detail, so a row's question is never cut to two words. When one row needs this, every row in the list does it, so the list keeps one rhythm. Only words longer than the whole row are cut.
+
 ## 0.78.0 (2026-12-17)
 
 - Button: `icon` on a button with words is now `leftIcon`, and `rightIcon` puts a mark after the words (an arrow, a chevron). Breaking: rename `icon` to `leftIcon` on buttons with words. A button with a mark alone keeps `icon` and `label`.

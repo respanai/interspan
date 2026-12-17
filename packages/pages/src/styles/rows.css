@@ -124,9 +124,9 @@
   inline-size: 100%;
   block-size: 100%;
 }
-/* The title never gives way to what ends the row. When the row cannot hold the whole title and the trail and badge on
-   one line, they drop to their own line under the detail, on the title's edge. Only the title asks for room: the detail
-   takes the width the title leaves, and is cut first. */
+/* The words never give way to what ends the row. When the row cannot hold the whole title, the whole detail and the trail
+   and badge on one line, the trail and badge drop to their own line under the detail, on the title's edge, and every
+   other row in the list does the same. Only words longer than the whole row are cut. */
 .interspan-rows-body {
   flex: 1;
   min-inline-size: 0;
@@ -148,6 +148,10 @@
   min-inline-size: 0;
   max-inline-size: 100%;
 }
+/* When one row needs it, every row in the list puts its end under its words (set from the script), so the list keeps one rhythm. */
+.interspan-rows[data-stacked] .interspan-rows-end {
+  flex-basis: 100%;
+}
 .interspan-rows-end > .interspan-badge {
   flex: none;
 }
@@ -162,8 +166,6 @@
   text-decoration: none;
 }
 .interspan-rows-detail {
-  inline-size: 0;
-  min-inline-size: 100%;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);

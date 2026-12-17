@@ -47,6 +47,12 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section name="Off the site">
+        <Example name="button/out" />
+        <Text size="body">
+          A button whose <Code>href</Code> leaves the site ends in an arrow, drawn by the button. It opens a new tab; <Code copy>newTab=&#123;false&#125;</Code> opens it in place, for a switch to another app of yours.
+        </Text>
+      </Section>
       <Section name="States">
         <Example name="button/states" />
         <Example name="button/full-width" />
@@ -202,8 +208,8 @@ export default function Page() {
               <Code key="nt" copy>
                 newTab
               </Code>,
-              "With href, opens a page of this site in a new tab. Links that leave the site always do.",
-              "false",
+              "With href: true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.",
+              "Off the site: new tab",
             ],
             [
               <Code key="pf" copy>

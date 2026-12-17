@@ -56,6 +56,8 @@ export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | 
 /** A button owns its size. It takes no class name and no style, so a page cannot give it another one. */
 export function Button({ ref, ...props }: ButtonProps) {
   const isIconOnly = props.label !== undefined;
+  // Words that leave the site end in the arrow Link draws, so a reader knows before the press. The page never types it.
+  const isOut = props.href !== undefined && /^https?:\/\//.test(props.href);
   const variant = props.variant ?? "secondary";
   // The brand's mark (tokens: mark-open, mark-close), drawn by the stylesheet, so a brand with no mark gets a plain primary.
   const mark = variant === "bracket" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;
@@ -73,7 +75,10 @@ export function Button({ ref, ...props }: ButtonProps) {
     <>
       {mark}
       {left}
-      <span className="interspan-button-label">{props.children}</span>
+      <span className="interspan-button-label">
+        {props.children}
+        {isOut && !props.rightIcon ? <span aria-hidden="true"> ↗</span> : null}
+      </span>
       {right}
       {mark}
     </>

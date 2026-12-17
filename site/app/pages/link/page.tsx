@@ -56,8 +56,8 @@ export default function Page() {
               <Code key="nt" copy>
                 newTab
               </Code>,
-              "Opens a page of this site in a new tab. Links that leave the site always do.",
-              "false",
+              "true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.",
+              "Off the site: new tab",
             ],
             [
               <Code key="pf" copy>
