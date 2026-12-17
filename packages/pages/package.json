@@ -1,6 +1,6 @@
 {
   "name": "interspan",
-  "version": "0.84.2",
+  "version": "0.85.0",
   "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
   "keywords": [
     "react",
