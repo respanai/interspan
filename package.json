@@ -9,7 +9,7 @@
     "tokens": "node scripts/build-tokens.ts",
     "lint": "node scripts/lint-values.mjs",
     "lint:react": "eslint --max-warnings 0 packages/pages/src",
-    "typecheck": "tsc -p packages/pages && tsc -p site",
+    "typecheck": "tsc -p packages/pages && tsc -p packages/solid && node scripts/check-solid.ts && tsc -p site",
     "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",
     "build": "npm run tokens && npm run lint && npm run registry && npm run examples && npm run package && npm run build -w site && npm run skill",
     "measure": "node scripts/measure.mjs",
@@ -25,10 +25,14 @@
   },
   "type": "module",
   "devDependencies": {
+    "@babel/core": "^7.29.19",
+    "@babel/preset-typescript": "^7.29.17",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/roboto-mono": "^5",
     "@typescript-eslint/parser": "^8.75.0",
+    "babel-preset-solid": "^1.9.19",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "@fontsource-variable/inter": "^5",
-    "@fontsource-variable/roboto-mono": "^5"
+    "solid-js": "^1.9.21"
   }
 }

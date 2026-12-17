@@ -1,0 +1,59 @@
+{
+  "name": "@interspan/react",
+  "version": "0.79.0",
+  "description": "Interspan for React: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "ui",
+    "css",
+    "tokens",
+    "dark-mode",
+    "nextjs",
+    "vite",
+    "charts",
+    "respan"
+  ],
+  "homepage": "https://interspan.respan.ai",
+  "bugs": {
+    "url": "https://github.com/respanai/interspan/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/respanai/interspan.git",
+    "directory": "packages/react"
+  },
+  "license": "MIT",
+  "author": "Respan (https://respan.ai)",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "default": "./dist/charts.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./roboto-mono.css": "./dist/roboto-mono.css",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    }
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-package.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  }
+}

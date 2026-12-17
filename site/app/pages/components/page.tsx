@@ -9,7 +9,7 @@ const LEAD = "Every component, live, in groups by what it is for.";
 
 export const metadata = pageMetadata({
   title: "Components · Interspan",
-  description: "React components for pages, docs and dashboards. All in one package, with props and source on each page.",
+  description: "React and SolidJS components for pages, docs and dashboards. One package per framework, with props and source on each page.",
   path: "/pages/components/",
 });
 

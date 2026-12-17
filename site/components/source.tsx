@@ -24,7 +24,14 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           label="Install"
           variant="switch"
           tabs={[
-            { name: "Package", content: <CodeBlock code={`npm i interspan\n\nimport "interspan/pages/style.css";${CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "interspan/charts";` : ""}`} /> },
+            ...(["react", "solid"] as const).map((framework) => {
+              const pkg = `@interspan/${framework}`;
+              const charts = CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "${pkg}/charts";` : "";
+              return {
+                name: framework === "react" ? "React" : "SolidJS",
+                content: <CodeBlock code={`npm i ${pkg}\n\nimport "${pkg}/style.css";${charts}`} />,
+              };
+            }),
             {
               name: "Copy",
               content: (

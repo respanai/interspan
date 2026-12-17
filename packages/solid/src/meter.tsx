@@ -1,0 +1,31 @@
+import { compact, type ChartFormat } from "./chart-format";
+
+/**
+ * How much of a limit is used: a budget, a quota, a plan. The bar turns orange at 80 percent and red at the limit.
+ */
+export function Meter(props: { label: string; value: number; max: number; format?: ChartFormat }) {
+  const format = () => props.format ?? "count";
+  const share = () => (props.max > 0 ? props.value / props.max : 0);
+  const tone = () => (share() >= 1 ? "error" : share() >= 0.8 ? "warning" : undefined);
+  return (
+    <div class="interspan-meter" data-tone={tone()}>
+      <div class="interspan-meter-head">
+        <span class="interspan-meter-label">{props.label}</span>
+        <span class="interspan-meter-value">
+          {compact(props.value, format())} of {compact(props.max, format())}
+        </span>
+      </div>
+      <div
+        class="interspan-meter-track"
+        role="meter"
+        aria-label={props.label}
+        aria-valuemin={0}
+        aria-valuemax={props.max}
+        aria-valuenow={Math.min(props.value, props.max)}
+        aria-valuetext={`${compact(props.value, format())} of ${compact(props.max, format())}`}
+      >
+        <span class="interspan-meter-fill" style={{ "inline-size": `${Math.min(1, Math.max(0, share())) * 100}%` }} />
+      </div>
+    </div>
+  );
+}

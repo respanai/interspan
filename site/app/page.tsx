@@ -7,9 +7,9 @@ import { ldJson, NAME, pageMetadata, REPO, SITE } from "@/components/meta";
 import { current } from "@/changelog";
 
 export const metadata = pageMetadata({
-  title: "Interspan · Open source React design system",
+  title: "Interspan · Open source design system for React and SolidJS",
   description:
-    "Interspan is Respan's open source design system. React components, design tokens and an agent skill, installed with npm i interspan and one stylesheet. MIT license.",
+    "Interspan is Respan's open source design system. React and SolidJS components, design tokens and an agent skill, installed with npm and one stylesheet. MIT license.",
   path: "/",
 });
 
@@ -24,7 +24,7 @@ const DATA = {
     {
       "@type": "SoftwareSourceCode",
       name: NAME,
-      description: "Open source React design system for pages and docs.",
+      description: "Open source design system for React and SolidJS, for pages and docs.",
       url: `${SITE}/`,
       codeRepository: REPO,
       programmingLanguage: ["TypeScript", "CSS"],
@@ -47,7 +47,7 @@ export default function Page() {
             <Stack gap={40} as="header">
               <Stack gap={24}>
                 <Text as="h1" size="display">
-                  The design system for React.
+                  The design system for React and SolidJS.
                 </Text>
                 <Text size="lead" tone="secondary">
                   Open source components, charts and page layouts that work together.
