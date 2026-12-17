@@ -4,10 +4,10 @@ export default function BrandMarkBasic() {
   return (
     <Stack gap={24}>
       <Stack gap={8}>
-        <Button size="large" icon={<BrandMark name="google" decorative />} fullWidth>
+        <Button size="large" leftIcon={<BrandMark name="google" decorative />} fullWidth>
           Continue with Google
         </Button>
-        <Button size="large" icon={<BrandMark name="github" decorative />} fullWidth>
+        <Button size="large" leftIcon={<BrandMark name="github" decorative />} fullWidth>
           Continue with GitHub
         </Button>
       </Stack>

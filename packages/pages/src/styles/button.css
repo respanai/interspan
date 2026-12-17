@@ -63,11 +63,16 @@
   margin-inline-start: var(--interspan-space-4);
   vertical-align: middle;
 }
-/* A mark before the words, as tall as a capital and a half, a step of space from them. It takes the label's color. */
+/* A mark before or after the words, as tall as a capital and a half, a step of space from them. It takes the label's color. */
 .interspan-button-icon {
   display: inline-flex;
   flex: none;
+}
+.interspan-button-icon[data-side="left"] {
   margin-inline-end: var(--interspan-space-8);
+}
+.interspan-button-icon[data-side="right"] {
+  margin-inline-start: var(--interspan-space-8);
 }
 .interspan-button-icon > svg {
   width: var(--interspan-button-icon-size);
@@ -88,9 +93,6 @@
 }
 .interspan-button[data-icon-only][data-size="large"] {
   width: var(--interspan-control-large-height);
-}
-.interspan-button[data-icon-only] .interspan-button-icon {
-  margin-inline-end: 0;
 }
 /* A small button gives a finger the full width too. */
 .interspan-button[data-icon-only][data-size="small"]::after {

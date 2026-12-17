@@ -6,6 +6,8 @@
   --interspan-segmented-inset: calc(var(--interspan-space-4) / 2);
   display: inline-flex;
   flex: none;
+  /* As wide as its options and never wider, even where a column or a row would stretch it. */
+  max-inline-size: max-content;
   padding: var(--interspan-segmented-inset);
   border-radius: var(--interspan-radius);
   background: var(--interspan-color-bg-subtle);

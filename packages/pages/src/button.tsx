@@ -19,10 +19,11 @@ type Common = {
   disabled?: boolean;
 } & PassThroughProps;
 
-/** Words, with a mark before them if it helps tell the action apart. The mark is decoration: the words name the action. */
-type Labelled = { children: ReactNode; icon?: ReactNode; label?: never };
+/** Words, with a mark before them (`leftIcon`, to tell the action apart) or after them (`rightIcon`, where it leads: an
+ * arrow, a chevron). A mark is decoration: the words name the action. */
+type Labelled = { children: ReactNode; leftIcon?: ReactNode; rightIcon?: ReactNode; icon?: never; label?: never };
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
-type IconOnly = { icon: ReactNode; label: string; children?: never };
+type IconOnly = { icon: ReactNode; label: string; children?: never; leftIcon?: never; rightIcon?: never };
 
 type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 type NotALink = { download?: never; prefetch?: never; newTab?: never };
@@ -58,18 +59,22 @@ export function Button({ ref, ...props }: ButtonProps) {
   const variant = props.variant ?? "secondary";
   // The brand's mark (tokens: mark-open, mark-close), drawn by the stylesheet, so a brand with no mark gets a plain primary.
   const mark = variant === "bracket" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;
-  const icon = props.icon ? (
-    <span className="interspan-button-icon" aria-hidden="true">
-      {props.icon}
-    </span>
-  ) : null;
+  const iconOf = (node: ReactNode, side: "left" | "right" | "only") =>
+    node ? (
+      <span className="interspan-button-icon" data-side={side} aria-hidden="true">
+        {node}
+      </span>
+    ) : null;
+  const left = iconOf(props.leftIcon, "left");
+  const right = iconOf(props.rightIcon, "right");
   const inner = isIconOnly ? (
-    icon
+    iconOf(props.icon, "only")
   ) : (
     <>
       {mark}
-      {icon}
+      {left}
       <span className="interspan-button-label">{props.children}</span>
+      {right}
       {mark}
     </>
   );
@@ -85,7 +90,7 @@ export function Button({ ref, ...props }: ButtonProps) {
   let element: ReactNode;
   if (props.copy !== undefined) {
     element = (
-      <CopyingButton text={props.copy} shared={shared} ref={ref as Ref<HTMLButtonElement>} disabled={props.disabled} before={<>{mark}{icon}</>} after={mark}>
+      <CopyingButton text={props.copy} shared={shared} ref={ref as Ref<HTMLButtonElement>} disabled={props.disabled} before={<>{mark}{left}</>} after={<>{right}{mark}</>}>
         {props.children}
       </CopyingButton>
     );

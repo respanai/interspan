@@ -69,6 +69,16 @@
   text-box: trim-both cap alphabetic;
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+/* Words larger than the row's own (a type sample, a big figure) are trimmed to their own capitals instead, so the row grows
+   to hold them and they never run up into the rule above. Their baseline stays the row's baseline. */
+.interspan-table tbody :is(th, td):has(> .interspan-text:is([data-size="display"], [data-size="title"], [data-size="heading"], [data-size="lead"])) {
+  text-box: none;
+  line-height: 0;
+}
+.interspan-table tbody :is(th, td) > .interspan-text:is([data-size="display"], [data-size="title"], [data-size="heading"], [data-size="lead"]) {
+  display: inline-block;
+  text-box: trim-both cap alphabetic;
+}
 .interspan-table tbody tr:last-child :is(th, td) {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }

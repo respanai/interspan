@@ -1,12 +1,15 @@
-/* LinkCard: one hairline box. Its words start at the top and the logo, in a small square, centers on the name's capitals.
+/* LinkCard: one hairline box. Its words start at the top. The logo, in a small square, centers on the words beside it:
+   on the name and its line together, or on the name's capitals when it stands alone.
    The box fills its grid cell, so cards in a row share one height, their hairlines line up and their names share a line
    whether or not each has a logo or a line under it.
    Under a pointer the hairline darkens; nothing moves. */
 @layer interspan.components {
 .interspan-link-card {
   box-sizing: border-box;
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
   height: 100%;
   gap: var(--interspan-space-16);
   padding: var(--interspan-space-16);
@@ -15,14 +18,20 @@
   text-decoration: none;
   transition: border-color var(--interspan-duration-fast);
 }
+.interspan-link-card:not(:has(.interspan-link-card-logo)) {
+  grid-template-columns: minmax(0, 1fr);
+}
 .interspan-link-card-logo {
-  flex: none;
   display: grid;
   place-items: center;
   width: var(--interspan-space-24);
   height: var(--interspan-space-24);
   margin-top: calc((1cap - var(--interspan-space-24)) / 2);
   overflow: hidden;
+}
+.interspan-link-card:has(.interspan-link-card-description) .interspan-link-card-logo {
+  align-self: center;
+  margin-top: 0;
 }
 .interspan-link-card-logo > :is(img, svg) {
   width: 100%;
@@ -37,6 +46,10 @@
 }
 .interspan-link-card-text > span {
   text-box: trim-both cap alphabetic;
+}
+/* The name is set strong, as a section's name is, so it leads its quieter line. */
+.interspan-link-card-name {
+  font-weight: var(--interspan-font-weight-strong);
 }
 .interspan-link-card-description {
   font: var(--interspan-font-label);

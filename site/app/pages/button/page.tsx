@@ -41,7 +41,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Use" }]}
           rows={[
-            ["icon", "A mark before the words. 16 in a small button, 20 in a large one, in the label's color."],
+            ["leftIcon", "A mark before the words, to tell the action apart. 16 in a small button, 20 in a large one, in the label's color."],
+            ["rightIcon", "A mark after the words, for where it leads: an arrow, a chevron. Same size and color."],
             ["icon and label", "A mark alone, square. The label is read out and shown in a tooltip under a pointer."],
           ]}
         />
