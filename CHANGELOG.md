@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.84.2 (2026-12-17)
+
+- Form's note ("Have an account? Sign in") is set in label text, secondary, so it never reads bigger than the buttons above it. It was in body text, larger than a small button's label.
+
 ## 0.84.1 (2026-12-17)
 
 - A Dialog's focus starts on the first field it can take: a hidden or disabled input is passed over, so focus never falls back to the cross.
