@@ -47,6 +47,14 @@ export default function Page() {
           to a stray press.
         </Text>
       </Section>
+      <Section name="Held">
+        <Example name="dialog/held" />
+        <Text size="body">
+          A card the page holds open until something changes, such as an account without access over the app it can't use
+          yet. It has no cross, and Escape and the veil do nothing: its own buttons are the only way on. The page closes it
+          by setting <Code>open</Code> to false, so it takes no <Code>onClose</Code>.
+        </Text>
+      </Section>
       <Section name="Wide">
         <Example name="dialog/wide" />
         <Text size="body">
@@ -66,12 +74,12 @@ export default function Page() {
           columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [prop("open"), "All", "Whether it is open.", "Required"],
-            [prop("onClose"), "All", "Runs once it has closed, however it closed.", "Required"],
+            [prop("onClose"), "All but held", "Runs once it has closed, however it closed.", "Required"],
             [prop("title"), "All", "What the task is. For a confirm, the question.", "Required"],
-            [prop("kind"), "All", "task, form, confirm or secret.", "task"],
-            [prop("children"), "task, form", "The body. For a form, its fields.", "Required"],
-            [prop("actions"), "task", "Its buttons, the main one first, in a row 40 under the body.", "None"],
-            [prop("width"), "task, form", "measure, wide or page.", "measure"],
+            [prop("kind"), "All", "task, form, confirm, secret or held.", "task"],
+            [prop("children"), "task, form, held", "The body. For a form, its fields.", "Required"],
+            [prop("actions"), "task, held", "Its buttons, the main one first, in a row 40 under the body. Required on held: the only way on.", "None"],
+            [prop("width"), "task, form, held", "measure, wide or page.", "measure"],
             [prop("description"), "All", "One line under the title.", "None"],
             [prop("views"), "task", "Tabs held in the head: label, tabs, and value with onValueChange to hold the open one. In place of children.", "None"],
             [prop("submitLabel"), "form", "What Submit says.", "Required"],

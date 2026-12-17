@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.80.0 (2026-12-17)
+
+- Dialog `kind="held"`: a card the page holds open until something changes, such as an account without access over the app it can't use yet. No cross; Escape and the veil do nothing (a second Escape that a browser forces through opens it again). Its own `actions` are the only way on, and it takes no `onClose`: the page closes it with `open`.
+- Rows that choose or open: when a list stacks, a row's brand mark centers on the title and detail, as on one line, not on the trail under them.
+
 ## 0.79.0 (2026-12-17)
 
 - Button: words whose `href` leaves the site end in the ↗ Link draws; the page never types it. Not with a `rightIcon`.
