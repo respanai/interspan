@@ -22,7 +22,9 @@ export function Narrow(props: { children: ReactNode }) {
   return <div className="interspan-narrow">{props.children}</div>;
 }
 
-/** Things side by side, a step of the scale apart. They wrap when the line is full. */
+/** Things side by side, a step of the scale apart. They wrap when the line is full.
+ * A Row holding a Field or a Select is one line of controls: the field takes the room, the buttons beside it take its
+ * size, and the line ends where a field alone would (672), so a field and its Save button are one height. */
 export function Row(props: {
   /** 8 when left out. */
   gap?: Space;
@@ -129,6 +131,9 @@ export function Cell(props: { span: GridColumn; start?: GridColumn; children: Re
 /**
  * A part of a page. Sections sit one section gap apart, so a page never sets that gap itself.
  * With a `name`, the name heads the first column and the part fills the other three. Under the desktop width the name stands over it.
+ * In an app (`layout="app"` or `"screen"`) named sections are settings: the first stands a section gap under the page
+ * title, each part stops at a field's width (672) so its fields, tables and buttons end on one edge, and every control
+ * and line of words in it takes the small size, whatever size each was given, so one column never mixes two heights.
  */
 export function Section(props: { id?: string; name?: string; children: ReactNode }) {
   if (!props.name) {

@@ -364,10 +364,13 @@
 }
 
 /* Header */
+/* The header never widens the page: a row its parts outgrow for a moment (the fonts arriving, a wider rendering of
+   the same words) is clipped at the window's edge until the header takes its phone form, never scrolled sideways. */
 .interspan-header {
   position: sticky;
   top: 0;
   z-index: 1;
+  overflow-x: clip;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1158,8 +1161,34 @@
   + * {
   margin-top: calc(var(--interspan-space-24) - var(--interspan-space-40));
 }
+/* Named sections under the title are the page's parts, not the title's line: the first stands as far under the title as
+   the parts stand from each other, so the title heads them all and never reads as the first part's own. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
+  .interspan-page-main
+  > .interspan-heading[data-size="display"]
+  + .interspan-section[data-named] {
+  margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
+}
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-section-name {
   font: var(--interspan-font-body);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
+}
+/* In an app, named sections are settings: each part's controls, tables and words stand in one column that ends where a
+   field does (four modules, 672), so a field with its Save button, a table and a row of buttons all end on one edge, as
+   they do in a system's settings. A table there leads with what it lists (a member, a key): its first column shares
+   the room with the others instead of keeping a document table's 168, so a name and an email stay on one line. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
+  max-inline-size: calc(var(--interspan-space-168) * 4);
+}
+@media (min-width: 640px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-text[data-size="body"] {
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+  }
+}
+@container (min-width:560px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table th:first-child:not([data-narrow]) {
+    width: auto;
+  }
 }
