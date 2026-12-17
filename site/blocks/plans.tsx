@@ -65,6 +65,7 @@ export default function Plans() {
         ],
         current: "#plans",
       }}
+      secondary={[{ name: "Docs", href: "https://labwork.dev/docs" }]}
       account={{
         name: "mira@labwork.dev",
         items: [
@@ -72,7 +73,6 @@ export default function Plans() {
           { name: "Sign out", form: "sign-out" },
         ],
       }}
-      modeSwitch
     >
       <form id="sign-out" action="#signed-out" hidden />
       <Heading

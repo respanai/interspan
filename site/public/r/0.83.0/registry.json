@@ -728,7 +728,8 @@
         "https://interspan.respan.ai/r/0.83.0/base.json",
         "https://interspan.respan.ai/r/0.83.0/picker.json",
         "https://interspan.respan.ai/r/0.83.0/button.json",
-        "https://interspan.respan.ai/r/0.83.0/link.json"
+        "https://interspan.respan.ai/r/0.83.0/link.json",
+        "https://interspan.respan.ai/r/0.83.0/text.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/menu.css.",
       "files": [
@@ -973,7 +974,8 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/0.83.0/base.json",
         "https://interspan.respan.ai/r/0.83.0/link.json",
-        "https://interspan.respan.ai/r/0.83.0/tooltip.json"
+        "https://interspan.respan.ai/r/0.83.0/tooltip.json",
+        "https://interspan.respan.ai/r/0.83.0/segmented.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/mode.css.",
       "files": [

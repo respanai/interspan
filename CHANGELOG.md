@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.83.0 (2026-12-17)
+## 0.84.0 (2026-12-17)
 
 Docs sites
 
@@ -12,6 +12,17 @@ Docs sites
 - Steps: their rules reach only their own items, so a list inside a step keeps its own bullets.
 - Page: a folder's arrow turns for its own folder only.
 - Command: two items with one title keep their own keys.
+
+## 0.83.0 (2026-12-17)
+
+An app's sidebar, and the mode as a setting
+
+- BREAKING: `modeSwitch` is for a site's header only. With `header="side"`, or an `app`, `screen` or `door` layout, it is a type error: an app keeps the mode in its Settings, and its sign in shows none.
+- `ModeSetting`: System, Light or Dark, for an app's Settings. Everyone starts on System. `chooseMode("system")` goes back to following the device, and `useModeChoice()` reads the choice. `modeScript` now follows the device as it turns light or dark while the choice is System.
+- Sidebar: `apps` moves beside the logo, where the name stood. The app you are in, by name, opens a menu of the apps: this one ticked, the others ending in ↗ and opening in place. Two rows under the brand become none.
+- Page `secondary` (with `header="side"`): rows that leave the work for a moment, such as Docs, at the sidebar's foot above the account. One off the site ends in ↗ and opens in a new tab. Under the desktop width they sit in the menu before the account.
+- The account is the sidebar's last row, the whole width, with nothing beside it.
+- The same in `@interspan/solid`.
 
 ## 0.82.0 (2026-12-17)
 
