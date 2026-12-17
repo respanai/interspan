@@ -1,6 +1,6 @@
 {
   "name": "interspan",
-  "version": "0.81.0",
+  "version": "0.82.0",
   "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
   "keywords": [
     "react",
@@ -49,6 +49,11 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./docs": {
+      "types": "./dist/docs/index.d.ts",
+      "default": "./dist/docs/index.js"
+    },
+    "./docs/style.css": "./dist/docs/style.css",
     "./pages/style.css": "./dist/style.css",
     "./pages/roboto-mono.css": "./dist/roboto-mono.css",
     "./pages/tokens": {
@@ -66,6 +71,12 @@
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-dom": ">=19"
+    "react-dom": ">=19",
+    "next": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@interspan/react",
-  "version": "0.81.0",
+  "version": "0.82.0",
   "description": "Interspan for React: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "react",
@@ -42,6 +42,11 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./docs": {
+      "types": "./dist/docs/index.d.ts",
+      "default": "./dist/docs/index.js"
+    },
+    "./docs/style.css": "./dist/docs/style.css",
     "./style.css": "./dist/style.css",
     "./roboto-mono.css": "./dist/roboto-mono.css",
     "./tokens": {
@@ -54,6 +59,12 @@
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-dom": ">=19"
+    "react-dom": ">=19",
+    "next": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   }
 }

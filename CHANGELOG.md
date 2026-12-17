@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.82.0 (2026-12-17)
+
+- Docs sites: `interspan/docs` (and `@interspan/react/docs`) is the layout of Respan's docs, for any docs site on Next.js. `DocsShell` puts the docs sets in tabs under a bar with search in its middle, the open set's pages beside the text (as folders, as named groups, or one section at a time) and the actions at the bar's end. `DocsPage` sets a page: its title with Copy page, the text, a contents rail that opens the part being read, the pages before and after, and an end line with the site's places elsewhere. An endpoint's page reads its OpenAPI spec and stands a request panel beside the text. `docsComponents()` renders Markdown and MDX (Steps, Tabs, Note, Tip, Warning, Accordion, Cards, Frame) with Interspan's parts; `readSummary()` reads a GitBook SUMMARY.md into a sidebar. Its stylesheet is `docs/style.css`.
+- Prose: Markdown inside a component (a step, a tab, a callout) reads as prose again.
+- Steps: their rules reach only their own items, so a list inside a step keeps its own bullets.
+- Page: a folder's arrow turns for its own folder only.
+- Command: two items with one title keep their own keys.
+
 ## 0.81.0 (2026-12-17)
 
 - Page `apps` (with `header="side"`): the apps one sign-in reaches, such as a model's console and a gateway, as rows under the brand. The one you are in is in ink; each other ends in ↗ and opens in place. Under the desktop width they lead the menu.
