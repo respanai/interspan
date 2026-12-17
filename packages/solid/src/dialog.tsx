@@ -114,12 +114,13 @@ export function Dialog(props: DialogProps) {
         setIsPending(false);
         dialog.showModal();
         // Focus never starts on the cross. A confirm starts on Cancel; views start on the open view's tab; anything else on
-        // the first thing to fill in or press. A dialog with nothing to press holds focus itself, so no ring shows.
+        // the first thing to fill in or press (a hidden or disabled field takes no focus, so it is passed over). A dialog with
+        // nothing to press holds focus itself, so no ring shows.
         const start =
           k === "confirm"
             ? dialog.querySelector<HTMLElement>("[data-dialog-cancel]")
             : (dialog.querySelector<HTMLElement>('.interspan-dialog-body [role="tab"][aria-selected="true"]') ??
-              dialog.querySelector<HTMLElement>(".interspan-dialog-content :is(input, textarea, select, button, a[href]), .interspan-dialog-actions :is(button, a[href])"));
+              dialog.querySelector<HTMLElement>(".interspan-dialog-content :is(input:not([type=hidden]), textarea, select, button, a[href]):not(:disabled), .interspan-dialog-actions :is(button, a[href]):not(:disabled)"));
         (start ?? dialog).focus();
       }
       if (!isOpen && dialog.open) dialog.close();
