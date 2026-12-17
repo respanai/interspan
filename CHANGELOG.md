@@ -10,6 +10,7 @@ Settings that line up
 - Row: a Row holding a Field or a Select is one line of controls, as Controls is. The field takes the room, a button beside it takes the field's height and words, and the line ends where a field alone would.
 - Section: a part that opens with a row of controls (a Segmented, a button) rises so their words share the name's cap line, as a field's label does.
 - On a phone a settings group is a finger's height throughout: every field, button and Segmented in it is 44 high with the phone's input size, so a Save beside a field and a button on its own line match. Words keep the body size there.
+- Header: a row its parts outgrow for a moment (fonts arriving, wider text on another system) no longer scrolls the page sideways before it folds into the menu.
 - The same in `@interspan/solid`.
 
 ## 0.85.0 (2026-12-17)

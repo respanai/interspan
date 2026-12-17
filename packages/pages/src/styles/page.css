@@ -364,10 +364,13 @@
 }
 
 /* Header */
+/* The header never widens the page: a row its parts outgrow for a moment (the fonts arriving, a wider rendering of
+   the same words) is clipped at the window's edge until the header takes its phone form, never scrolled sideways. */
 .interspan-header {
   position: sticky;
   top: 0;
   z-index: 1;
+  overflow-x: clip;
   display: flex;
   align-items: center;
   justify-content: space-between;
