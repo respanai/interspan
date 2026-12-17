@@ -92,6 +92,84 @@
 .interspan-table [data-nowrap] {
   white-space: nowrap;
 }
+/* A sortable column's name is a button in the column names' own voice: soft, ink under a pointer and while it sorts the
+   rows, as a compact accordion's line. It is trimmed to its capitals, so the header row keeps its height. */
+.interspan-table-sort {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  color: inherit;
+  text-box: trim-both cap alphabetic;
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-table-sort[data-direction] {
+  color: var(--interspan-color-text);
+}
+@media (hover: hover) {
+  .interspan-table-sort:hover {
+    color: var(--interspan-color-text);
+  }
+}
+/* A name shorter than a finger still gives it the full target, as a small button does. */
+.interspan-table-sort::before {
+  content: "";
+  position: absolute;
+  inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+}
+/* The sorted column's mark hangs beside its name, after it or before a number's, so no name moves when the sort
+   changes. Down for descending, turned up for ascending. */
+.interspan-table-sort[data-direction]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  translate: 0 -50%;
+  background: currentColor;
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+}
+.interspan-table th[data-align="end"] .interspan-table-sort::after {
+  inset-inline: auto 100%;
+}
+.interspan-table-sort[data-direction="ascending"]::after {
+  rotate: 180deg;
+}
+/* A name with a hint stands on a dotted line, so a reader knows there is more under it. */
+.interspan-table thead [data-hint] {
+  text-decoration: underline dotted var(--interspan-color-text-quaternary) var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+}
+/* While rows load, the rows in view go faint, as a disabled control's words do, and keep their place. */
+.interspan-table[aria-busy="true"] tbody td {
+  color: var(--interspan-color-text-quaternary);
+}
+/* No rows: one line across the table that says why, with Retry after a failure. It keeps a button's height whatever it
+   holds, so a blank body while loading, the line and its button all take one room. */
+.interspan-table tbody td[data-state] {
+  text-box: none;
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-table tbody td[data-state="error"] {
+  color: var(--interspan-color-error);
+}
+.interspan-table-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--interspan-space-12);
+  min-height: var(--interspan-control-small-height);
+}
+.interspan-table-state > span {
+  text-box: trim-both cap alphabetic;
+}
 /* Paging: its own line under the table, which rows these are at the start and the steps at the end, hanging so their words
    end on the table's edge. A step that cannot apply keeps its room, so the other never moves. */
 .interspan-table-paging {
@@ -147,6 +225,14 @@
   }
   /* When every other column is narrow, the first takes what is left. */
   .interspan-table:not(:has(th:not(:first-child, [data-narrow], [data-align="end"]))) th:first-child {
+    width: auto;
+  }
+  /* A wide column takes what is left, and the other columns of words keep the first column's width, so the names in a
+     catalog get the room and the rest still line up with other tables. */
+  .interspan-table:has(th[data-wide]) th:not([data-wide], [data-narrow], [data-align="end"]) {
+    width: var(--interspan-space-168);
+  }
+  .interspan-table th[data-wide] {
     width: auto;
   }
 }

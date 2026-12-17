@@ -83,6 +83,31 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* A row's mark sits before its label, a step from it, at the small icon size and centered on the words, in the quiet ink.
+   When one option has a mark every row keeps its room, so labels start on one edge and rows keep one height. */
+.interspan-picker-option-label {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-picker-icon {
+  flex: none;
+  display: flex;
+  width: var(--interspan-size-icon);
+  height: var(--interspan-size-icon);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-picker-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+/* Picked, the option's mark leads the closed picker in the same quiet ink, in the place a button's left mark takes. */
+.interspan-picker > .interspan-button-icon {
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-picker:disabled > .interspan-button-icon {
+  color: inherit;
+}
 /* One highlight for the pointer and the keys: the row Enter would pick. What is picked shows only by its tick, so the two
    never look alike. */
 .interspan-picker-option[data-active] {

@@ -182,6 +182,8 @@
     --interspan-font-code: 400 max(12px, calc(var(--interspan-unit) * 1.5))/1.6667 var(--interspan-font-family-mono);
   }
 }
+/* Dark: on <html> itself too, so the page's own CSS outside an .interspan element reads the dark values. */
+:root[data-mode="dark"],
 .interspan[data-mode="dark"],
 :root[data-mode="dark"] .interspan:not([data-mode]) {
   --interspan-color-gray-1: oklch(0.14 0.004 90);

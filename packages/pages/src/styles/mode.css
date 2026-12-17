@@ -1,5 +1,9 @@
 /* Mode: a part of a page, or the whole page, in a mode. It adds no padding, so it can be the page root. */
 @layer interspan.components {
+/* A Mode with background "none" takes the mode's colors and leaves the surface under it showing. */
+.interspan-mode[data-background="none"] {
+  background: none;
+}
 /* ModeSwitch: an icon button, the glyph at size-box in soft ink, ink under a pointer; its press area is a full target.
    Hidden until it knows the mode, so it never shows the wrong drawing; it keeps its room while hidden. */
 .interspan-mode-switch {

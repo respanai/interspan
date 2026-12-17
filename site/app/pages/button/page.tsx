@@ -243,7 +243,7 @@ export default function Page() {
               <Code key="7" copy>
                 aria-*
               </Code>,
-              "label, describedby, controls, expanded, haspopup, current.",
+              "label, describedby, controls, expanded, haspopup, current; busy while its step runs, live for words that change in place.",
               "None",
             ],
           ]}

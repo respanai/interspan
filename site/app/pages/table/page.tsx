@@ -22,6 +22,15 @@ export default function Page() {
       <Section name="A column that stays">
         <Example name="table/pinned" />
       </Section>
+      <Section name="Sorting">
+        <Example name="table/sortable" />
+      </Section>
+      <Section name="No rows">
+        <Example name="table/empty" />
+      </Section>
+      <Section name="Loading">
+        <Example name="table/retry" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -30,7 +39,7 @@ export default function Page() {
               <Code key="1" copy>
                 columns
               </Code>,
-              "name, align (end), tone (soft), narrow, nowrap",
+              "name, align (end), tone (soft), narrow, wide (takes what is left), nowrap, hint (a few words in a tooltip on the name), sortable",
               "Required",
             ],
             [
@@ -60,6 +69,34 @@ export default function Page() {
               </Code>,
               "first or last: the column that stays in view while a table too wide for the window swipes sideways.",
               "None",
+            ],
+            [
+              <Code key="6" copy>
+                sort
+              </Code>,
+              "The column the rows are sorted by, from 0, and its direction (ascending, descending). A mark beside its name shows which way.",
+              "None",
+            ],
+            [
+              <Code key="7" copy>
+                onSort
+              </Code>,
+              "Called with the sort a sortable column's name asks for: the other way on the sorted column, else ascending. The page sorts the rows.",
+              "None",
+            ],
+            [
+              <Code key="8" copy>
+                state
+              </Code>,
+              "One line in place of the rows: kind empty or error, a message, and for an error a retry that shows Retry.",
+              "None",
+            ],
+            [
+              <Code key="9" copy>
+                loading
+              </Code>,
+              "Rows are on their way. Rows in view go faint and keep their place; with none, the body stays blank at the state line's height.",
+              "false",
             ],
           ]}
         />
