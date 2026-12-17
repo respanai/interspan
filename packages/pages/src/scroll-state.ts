@@ -13,9 +13,16 @@ export function measureOverflow(box: HTMLElement, axis: "x" | "y") {
   const past = axis === "x" ? box.scrollWidth - box.clientWidth : box.scrollHeight - box.clientHeight;
   const pad = parseFloat(axis === "x" ? style.paddingInlineEnd : style.paddingBlockEnd) || 0;
   // Two pixels of slack: a glyph's advance past the padding is side bearing, not ink.
-  const hidden = past > 1 && past - pad <= 2 ? 0 : past;
+  // Down the page, trimmed text (text-box) still counts its whole line box: the boxes themselves are what can be hidden.
+  const hidden = past > 1 && (past - pad <= 2 || (axis === "y" && boxesFit(box))) ? 0 : past;
   if (marks && past > 1 && hidden === 0) box.setAttribute("data-fits", "");
   return hidden;
+}
+
+/** Whether every box in it ends inside it, whatever the line boxes of trimmed text below them do. */
+function boxesFit(box: HTMLElement) {
+  const edge = box.getBoundingClientRect().top + box.clientHeight + 1;
+  return Array.from(box.children).every((child) => child.getBoundingClientRect().bottom + box.scrollTop <= edge);
 }
 
 /**
