@@ -12,7 +12,7 @@ export function Form(props: {
   id?: string;
   /** Buttons, the submit first. A single large primary fills the width. */
   actions: ReactNode;
-  /** One line under the buttons, in secondary text. */
+  /** One line under the buttons, in label text like the buttons, secondary. */
   note?: ReactNode;
   children: ReactNode;
 }) {
