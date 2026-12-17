@@ -69,6 +69,13 @@ export default function Page() {
           <Code>views</Code> holds tab names in the head while the open view scrolls under them.
         </Text>
       </Section>
+      <Section name="Outside a Page">
+        <Text size="body">
+          A Dialog takes its type, focus ring and colors from the Interspan element around it. Inside a Page that is the page.
+          On a page that is not one, such as a sign in opened over another site, hold it in <Code>Mode</Code>, which adds
+          nothing else.
+        </Text>
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}

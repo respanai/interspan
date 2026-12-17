@@ -2,9 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## Unreleased
+## 0.85.0 (2026-12-17)
 
-- VideoBar: play shows a key only when the page passes `playKeys` (Space, K, any shortcut it binds). It no longer shows Space on every bar.
+- BREAKING: VideoBar's play shows a key only when the page passes `playKeys` (Space, K, any shortcut it binds). It no longer shows Space on every bar.
+
+## 0.84.1 (2026-12-17)
+
+- A Dialog's focus starts on the first field it can take: a hidden or disabled input is passed over, so focus never falls back to the cross.
+- Dialog docs: outside a Page, hold the Dialog in Mode for its type, focus ring and colors.
 
 ## 0.84.0 (2026-12-17)
 
