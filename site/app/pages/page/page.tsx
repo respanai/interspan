@@ -75,7 +75,7 @@ export default function Page() {
             prop("modeSwitch", "A sun or moon switch at the end of the header. Not with mode.", "false"),
             prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
             prop("fluid", "Sizes grow with the window, for marketing.", "false"),
-            prop("layout", "document: a read, docs or marketing, on the full rhythm. app: screens people work in. The work starts 40 under the header, sections stand 64 apart, the page title is set at title size, and the page's parts stand 40 apart on their own, so no page picks a gap.", "document"),
+            prop("layout", "document: a read, docs or marketing, on the full rhythm. app: screens people work in. The work starts 40 under the header, sections stand 64 apart, the page title is set at title size, and the page's parts stand 40 apart on their own, so no page picks a gap. screen: an app that is one screen, which never scrolls. door: one task alone (sign in, sign up, verify), its Narrow in the middle of the window, always fluid so it keeps the site's scale.", "document"),
           ]}
         />
         <Table

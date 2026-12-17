@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { Badge, type BadgeTone } from "./badge";
+import { BrandMark, type BrandName } from "./brand-mark";
 
 type RowLine = {
+  /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
+  brand?: BrandName;
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
   detail?: string;
@@ -42,6 +45,7 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
 export function ChoiceRows(props: ChoiceRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   const chosen = props.items.findIndex((item) => item.value === props.value);
+  const hasBrands = props.items.some((item) => item.brand);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   useEffect(() => {
     list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
@@ -69,7 +73,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
             onClick={() => item.value !== props.value && props.onValueChange(item.value)}
           >
-            <Line item={item} />
+            <Line item={item} hasBrands={hasBrands} />
           </li>
         );
       })}
@@ -77,30 +81,38 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   );
 }
 
-function Line(props: { item: RowLine }) {
+function Line(props: { item: RowLine; hasBrands: boolean }) {
   const { item } = props;
   return (
     <>
-      <span className="interspan-rows-text">
-        <span className="interspan-rows-title">{item.title}</span>
-        {item.detail ? <span className="interspan-rows-detail">{item.detail}</span> : null}
+      {props.hasBrands ? <span className="interspan-rows-brand">{item.brand ? <BrandMark name={item.brand} /> : null}</span> : null}
+      <span className="interspan-rows-body">
+        <span className="interspan-rows-text">
+          <span className="interspan-rows-title">{item.title}</span>
+          {item.detail ? <span className="interspan-rows-detail">{item.detail}</span> : null}
+        </span>
+        {item.trail === undefined && !item.badge ? null : (
+          <span className="interspan-rows-end">
+            {item.trail === undefined ? null : (
+              <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
+            )}
+            {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+          </span>
+        )}
       </span>
-      {item.trail === undefined ? null : (
-        <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
-      )}
-      {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
     </>
   );
 }
 
 /** Rows that each open something on a press, a dialog or a panel, and choose nothing: one button per row. */
 export function OpenRows(props: OpenRowsProps) {
+  const hasBrands = props.items.some((item) => item.brand);
   return (
     <ul className="interspan-rows" data-open="" aria-label={props.label}>
       {props.items.map((item) => (
         <li key={item.id}>
           <button type="button" onClick={item.onOpen}>
-            <Line item={item} />
+            <Line item={item} hasBrands={hasBrands} />
           </button>
         </li>
       ))}

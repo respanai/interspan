@@ -66,6 +66,7 @@ export default function Page() {
                 ["onValueChange", "Choose: runs with a row's value when it is chosen.", "Required"],
                 ["detail", "Choose and open: a second line under the title.", "None"],
                 ["badge", "Choose and open: a state at the end, as { tone, label }.", "None"],
+                ["brand", "Choose and open: a BrandMark name, leading the row, such as the channel it came from. Rows without one keep its room.", "None"],
                 ["onOpen", "Open: runs when the row is pressed. Each item has an id instead of href.", "Required"],
               ] as const
             ).map(([name, values, fallback]) => [

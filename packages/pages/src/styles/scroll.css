@@ -22,6 +22,14 @@
   min-width: 0;
   min-height: 0;
 }
+/* Rows to choose from or to open hang their fill 8 past the column. An area that holds them leaves that room on both
+   sides, so the fill and the keyboard ring are never cut, and the rows' words still sit on the column's edges. */
+.interspan-scroll-frame:has(> .interspan-scroll > .interspan-rows:is([data-choose], [data-open])) {
+  margin-inline: calc(var(--interspan-space-8) * -1);
+}
+.interspan-scroll:has(> .interspan-rows:is([data-choose], [data-open])) {
+  padding-inline: var(--interspan-space-8);
+}
 /* It holds a scroll only along its own axis: a sideways area hands an up-and-down wheel straight to the page, and back. */
 .interspan-scroll[data-axis="y"] {
   overflow-x: hidden;

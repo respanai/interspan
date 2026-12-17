@@ -32,27 +32,27 @@
 /* An app: the work starts close under the header and parts stand closer, so a screen reads as one place to work in and not
    as a document. The page's title is set at title size, a step above what it heads. Whatever the page holds stands one
    part under another, 40 apart, so the page never chooses its own gaps; a Section still stands a section apart. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) {
   --interspan-page-top: var(--interspan-space-40);
   --interspan-page-end: var(--interspan-space-104);
   --interspan-layout-section: var(--interspan-space-64);
 }
 @media (max-width: 1099px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) {
     --interspan-page-top: var(--interspan-space-24);
     --interspan-page-end: var(--interspan-space-64);
     --interspan-layout-section: var(--interspan-space-40);
   }
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-main {
   display: flex;
   flex-direction: column;
   gap: var(--interspan-space-40);
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-section + .interspan-section {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-main > .interspan-section + .interspan-section {
   margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
 }
@@ -60,18 +60,37 @@
    its action line up with the header, never stop short of it. Its menu is set at the size of the data beside it, so the
    way around never reads louder than the work: names a step quieter than the places, closer together. */
 @media (min-width: 1100px) {
-  .interspan-page[data-frame]:is([data-layout="app"], [data-layout="screen"]) > .interspan-page-body {
+  .interspan-page[data-frame]:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) > .interspan-page-body {
     grid-template-columns: max-content minmax(0, 1fr);
   }
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-side .interspan-nav {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-side .interspan-nav {
   --interspan-nav-step: var(--interspan-space-16);
   gap: var(--interspan-space-40);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-side .interspan-nav-name > * {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-side .interspan-nav-name > * {
   color: var(--interspan-color-text-tertiary);
+}
+/* A door: one task alone, in the middle of the window. As much room is kept under the work as the header and the page's
+   top take above it, so the door sits on the window's own middle and not low in it. Two equal spacers and not centring,
+   so a door taller than the window (a phone held sideways) starts under the header and scrolls, never cut at its top, and
+   a closed dialog after the Narrow takes no part. */
+.interspan-page[data-layout="door"] .interspan-page-main {
+  padding-block-end: calc(var(--interspan-size-header) + var(--interspan-page-top));
+}
+.interspan-page[data-layout="door"] .interspan-page-main::before,
+.interspan-page[data-layout="door"] .interspan-page-main::after {
+  content: "";
+  flex: 1 0 0;
+}
+/* The spacers take back the gap the main puts between its parts, so a door that fills the window has none extra. */
+.interspan-page[data-layout="door"] .interspan-page-main::before {
+  margin-block-end: calc(var(--interspan-space-40) * -1);
+}
+.interspan-page[data-layout="door"] .interspan-page-main::after {
+  margin-block-start: calc(var(--interspan-space-40) * -1);
 }
 /* A screen: an app that is one screen on a desktop, as an editor or a timeline is. The page is the window's height and
    never scrolls; the main takes what the header leaves, ends a gutter above the window's foot, and what it holds (an
@@ -1055,20 +1074,20 @@
 /* In an app the page title's line is set at label size, the size of the data under it, 12 under the title so the two read as one unit; the part after them stands 24 off, closer than parts
    stand to each other, as it belongs to the title. A section's name is the data's size in strong weight, so it never
    competes with the page title. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] {
   --interspan-heading-gap: var(--interspan-space-12);
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] .interspan-heading-description {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] .interspan-heading-description {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"])
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
   :is(.interspan-page-main, .interspan-narrow)
   > .interspan-heading[data-size="display"]
   + * {
   margin-top: calc(var(--interspan-space-24) - var(--interspan-space-40));
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-name {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-section-name {
   font: var(--interspan-font-body);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
