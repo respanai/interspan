@@ -6,7 +6,7 @@ export default function FormSignIn() {
     <Narrow>
       <Heading size="title" title="Sign in" description="Your Respan account works here." />
       <Stack gap={24}>
-        <Button size="large" icon={<BrandMark name="google" decorative />} fullWidth>
+        <Button size="large" leftIcon={<BrandMark name="google" decorative />} fullWidth>
           Continue with Google
         </Button>
         <Separator label="or" />

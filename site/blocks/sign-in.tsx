@@ -23,7 +23,7 @@ export default function SignIn() {
       <Narrow>
         <Heading title="Sign in" description="Use the email you signed up with." />
         <Stack gap={24}>
-          <Button size="large" icon={<BrandMark name="google" decorative />} fullWidth>
+          <Button size="large" leftIcon={<BrandMark name="google" decorative />} fullWidth>
             Continue with Google
           </Button>
           <Separator label="or" />

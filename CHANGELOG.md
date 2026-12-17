@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.78.0 (2026-12-17)
+
+- Button: `icon` on a button with words is now `leftIcon`, and `rightIcon` puts a mark after the words (an arrow, a chevron). Breaking: rename `icon` to `leftIcon` on buttons with words. A button with a mark alone keeps `icon` and `label`.
+- LinkCard: the logo centers on the name and its line together (on the name alone when there is no line), and the name is set strong.
+- Table: a cell holding words larger than the row's own (display, title, heading, lead) grows its row to hold them, so they never run into the rule above. Its baseline stays the row's.
+- Segmented is never wider than its options, even in a row or column that stretches its parts. The docs showed it full width.
+
 ## 0.77.0 (2026-12-17)
 
 - Page `layout="door"`: one task alone (sign in, sign up, verify, early access). Its Narrow stands in the middle of the window, not under the header, and the page is always fluid, so the logo and the door keep the site's scale when a reader comes in from it. A door taller than the window starts under the header and scrolls.
