@@ -6,6 +6,7 @@ import {
   Grid,
   CodeBlock,
   CodeGroup,
+  Diagram,
   InMode,
   Link,
   LinkCard,
@@ -15,6 +16,8 @@ import {
   Steps as Sequence,
   Tabs as Views,
   type CalloutTone,
+  type DrawnDiagram,
+  type HighlightedCode,
   type HttpMethod,
 } from "../index";
 
@@ -81,16 +84,29 @@ export function Pairs({ children }: { children: ReactNode[] }) {
   );
 }
 
-/** A fenced block: Interspan's CodeBlock takes the lines as one string, so the highlighter's markup is read back to text. */
-function Pre({ children, ...props }: ComponentProps<"pre">) {
-  return (
-    <CodeBlock
-      code={text(children).replace(/\n$/, "")}
-      title={(props as { "data-filename"?: string })["data-filename"]}
-    />
-  );
+/** A fenced block as Markdown wrote it: its lines, its language and the file it names. */
+type Fence = { code: string; lang: string; title?: string };
+
+/**
+ * A fence's parts. A highlighter that ran while compiling (Nextra's) has already split the lines into markup, so they are
+ * read back to text; the language is the `data-language` it sets, or the `language-*` class Markdown puts on `<code>`.
+ */
+function fenceOf({ children, ...props }: ComponentProps<"pre">): Fence {
+  const data = props as { "data-language"?: string; "data-filename"?: string };
+  const inner = Children.toArray(children)[0];
+  const className = isValidElement<{ className?: string; "data-language"?: string }>(inner) ? inner.props : {};
+  const lang =
+    data["data-language"] ??
+    className["data-language"] ??
+    /(?:^|\s)language-(\S+)/.exec(className.className ?? "")?.[1] ??
+    "text";
+  return { code: text(children).replace(/\n$/, ""), lang, title: data["data-filename"] };
 }
 
+/** What a diagram shows, for a screen reader: its `accTitle` or `title` line, else its kind. */
+const diagramLabel = (source: string) =>
+  /^\s*(?:accTitle|title)\s*:?\s*(.+)$/m.exec(source)?.[1]?.trim() ??
+  `${/^\s*(\w+)/.exec(source.replace(/^---[\s\S]*?---/, ""))?.[1] ?? "Mermaid"} diagram`;
 /**
  * A page's top-level blocks. Some pages wrap everything in one plain div that only carries an anchor (each changelog
  * entry does): the blocks inside it are the page's blocks, and the anchor is set down on its own before them.
@@ -183,40 +199,6 @@ function Step({ children }: Content) {
   return <>{children}</>;
 }
 
-function Tabs({ children }: Content) {
-  const tabs = named(
-    childrenOf<Content>(children, Tab, "Tabs"),
-    (tab, index) => tab.props.title || `Example ${index + 1}`,
-  );
-  // The same code written several ways is a CodeGroup: the choice is kept and shared by every group with the same names.
-  const blocks = tabs.map(({ item }) => {
-    const inner = Children.toArray(item.props.children).filter(
-      (child) => !(typeof child === "string" && !child.trim()),
-    );
-    return inner.length === 1 && isValidElement<ComponentProps<"pre">>(inner[0]) && inner[0].type === Pre
-      ? text(inner[0].props.children).replace(/\n$/, "")
-      : null;
-  });
-  if (blocks.every((block) => block !== null)) {
-    return (
-      <CodeGroup
-        label="Code"
-        syncKey={tabs.map((tab) => tab.name).join("|")}
-        items={tabs.map((tab, index) => ({ name: tab.name, code: blocks[index]! }))}
-      />
-    );
-  }
-  return (
-    <>
-      {aliases(children)}
-      <Views
-        label="Options"
-        variant="line"
-        tabs={tabs.map(({ item, name }) => ({ name, content: <Flow>{item.props.children}</Flow> }))}
-      />
-    </>
-  );
-}
 function Tab({ children }: Content) {
   return <>{children}</>;
 }
@@ -364,6 +346,10 @@ export type DocsResolve = {
   href?: (href: string) => string;
   /** An image's attributes, such as its size or its address on a CDN. */
   image?: (props: ComponentProps<"img">) => ComponentProps<"img">;
+  /** Colors a fence: `highlight` from interspan/highlight. Without it, code stays plain. */
+  highlight?: (code: string, lang: string) => Promise<HighlightedCode>;
+  /** Draws a ```mermaid fence: `drawDiagram` from interspan/diagram. Without it, the source shows as code. */
+  diagram?: (source: string) => Promise<DrawnDiagram>;
 };
 
 /**
@@ -372,6 +358,54 @@ export type DocsResolve = {
  */
 export function docsComponents(resolve: DocsResolve = {}) {
   const href = resolve.href ?? ((value: string) => value);
+  const color = async (fence: Fence) => (resolve.highlight ? resolve.highlight(fence.code, fence.lang) : fence.code);
+  /** A Mermaid diagram, drawn on the server, from a ```mermaid fence or Nextra's `<Mermaid chart>`. */
+  async function Mermaid({ chart }: { chart: string }) {
+    if (!resolve.diagram) return <CodeBlock code={chart} />;
+    return <Diagram diagram={await resolve.diagram(chart)} label={diagramLabel(chart)} />;
+  }
+  /** A fenced block, colored when the site passes a highlighter. */
+  async function Pre(props: ComponentProps<"pre">) {
+    const fence = fenceOf(props);
+    if (fence.lang === "mermaid" && resolve.diagram) return <Mermaid chart={fence.code} />;
+    return <CodeBlock code={await color(fence)} title={fence.title} />;
+  }
+  /** Tabs of code are a CodeGroup; any other tabs hold their own text. */
+  async function Tabs({ children }: Content) {
+    const tabs = named(
+      childrenOf<Content>(children, Tab, "Tabs"),
+      (tab, index) => tab.props.title || `Example ${index + 1}`,
+    );
+    // The same code written several ways is a CodeGroup: the choice is kept and shared by every group with the same names.
+    const blocks = tabs.map(({ item }) => {
+      const inner = Children.toArray(item.props.children).filter(
+        (child) => !(typeof child === "string" && !child.trim()),
+      );
+      return inner.length === 1 && isValidElement<ComponentProps<"pre">>(inner[0]) && inner[0].type === Pre
+        ? fenceOf(inner[0].props)
+        : null;
+    });
+    if (blocks.every((block) => block !== null)) {
+      const code = await Promise.all(blocks.map((block) => color(block!)));
+      return (
+        <CodeGroup
+          label="Code"
+          syncKey={tabs.map((tab) => tab.name).join("|")}
+          items={tabs.map((tab, index) => ({ name: tab.name, code: code[index]! }))}
+        />
+      );
+    }
+    return (
+      <>
+        {aliases(children)}
+        <Views
+          label="Options"
+          variant="line"
+          tabs={tabs.map(({ item, name }) => ({ name, content: <Flow>{item.props.children}</Flow> }))}
+        />
+      </>
+    );
+  }
   /** A link in the text. */
   function Anchor({ href: to = "", children }: ComponentProps<"a">) {
     return (
@@ -403,6 +437,7 @@ export function docsComponents(resolve: DocsResolve = {}) {
     h4: "h4",
     h5: "h5",
     h6: "h6",
+    Mermaid,
     Steps,
     Step,
     Tabs,
