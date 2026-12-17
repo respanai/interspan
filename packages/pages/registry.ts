@@ -21,7 +21,7 @@ export const registry = {
   layout: { files: ["layout.tsx", "grid-views.tsx", "styles/layout.css"], needs: ["segmented"] },
   button: { files: ["button.tsx", "copy-button.tsx", "styles/button.css"], needs: ["link", "tooltip"] },
   link: { files: ["link.tsx", "link-opening.ts", "styles/link.css"] },
-  table: { files: ["table.tsx", "styles/table.css"], needs: ["button"] },
+  table: { files: ["table.tsx", "styles/table.css"], needs: ["button", "tooltip"] },
   tooltip: { files: ["tooltip.tsx", "float.ts", "styles/tooltip.css"] },
   code: { files: ["code.tsx", "code-types.ts", "styles/code.css"], needs: ["button"] },
   highlight: { files: ["highlight.ts", "code-types.ts"], needs: ["code"], packages: ["shiki"] },
@@ -45,6 +45,7 @@ export const registry = {
   segmented: { files: ["segmented.tsx", "styles/segmented.css"], needs: ["kbd"] },
   slider: { files: ["slider.tsx", "styles/slider.css"] },
   "radio-group": { files: ["radio-group.tsx", "styles/choice.css"], needs: ["field"] },
+  switch: { files: ["switch.tsx", "styles/choice.css", "styles/switch.css"] },
   "one-time-code": { files: ["one-time-code.tsx", "field-error.ts", "styles/one-time-code.css"] },
   tabs: { files: ["tabs.tsx", "focus-stop.ts", "styles/tabs.css"], needs: ["scroll-area"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
@@ -81,7 +82,7 @@ export const registry = {
   writing: { files: ["writing.tsx", "styles/writing.css"] },
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
-  "file-button": { files: ["file-button.tsx"], needs: ["button"] },
+  "file-button": { files: ["file-button.tsx", "styles/file-button.css"], needs: ["button"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;

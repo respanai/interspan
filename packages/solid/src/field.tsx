@@ -1,6 +1,6 @@
-import { createSignal, createUniqueId, Match, Show, Switch, untrack } from "solid-js";
+import { children, createSignal, createUniqueId, Match, Show, Switch, untrack, type JSX } from "solid-js";
 import { DateInput } from "./date-input";
-import { flag } from "./flag";
+import { flag, passThrough, type FieldPassThroughProps } from "./flag";
 import { fieldError } from "./field-error";
 
 type Common = {
@@ -23,8 +23,6 @@ type Common = {
   fill?: boolean;
   /** The label is read out but not shown, where a column name or a heading already says what goes here: a cell of a table, a search above a list. */
   hideLabel?: boolean;
-  /** A unit set beside the value, inside the box: "$" before it, "×" or "%" after it. */
-  unit?: { text: string; side: "before" | "after" };
   /** The most characters it takes. */
   maxLength?: number;
   autoFocus?: boolean;
@@ -35,28 +33,51 @@ type Common = {
 } & (
   | { value: string; onChange: (value: string) => void; defaultValue?: never }
   | { value?: never; onChange?: never; defaultValue?: string }
-);
+) &
+  (
+    | {
+        /** A mark inside the box before the words, as a magnifier on a search: at the icon size of a button beside it, in
+         *  the muted ink, and read by no one. It takes the place a unit before the value would, so it goes with a unit
+         *  after only. */
+        icon: JSX.Element;
+        /** A unit set beside the value, inside the box: "×" or "%" after it. */
+        unit?: { text: string; side: "after" };
+      }
+    | {
+        icon?: never;
+        /** A unit set beside the value, inside the box: "$" before it, "×" or "%" after it. */
+        unit?: { text: string; side: "before" | "after" };
+      }
+  );
+
+/** A date's box is a button that opens a month: it takes nothing passed on. */
+type NoPassThrough = { [Key in keyof FieldPassThroughProps as Key extends `data-${string}` ? never : Key]?: never };
 
 type Line = { multiline?: false; ref?: HTMLInputElement | ((el: HTMLInputElement) => void); autoComplete?: string } & (
-  | { /** date opens a month to pick from; the value is yyyy-mm-dd. */
-      type?: "text" | "email" | "url" | "search" | "password" | "date" | "time";
+  | ({ type?: "text" | "email" | "url" | "search" | "password" | "time";
       /** The keys a phone shows: numeric for whole numbers, decimal for amounts. The value stays text. */
       inputMode?: "numeric" | "decimal";
-      min?: never; max?: never; step?: never }
-  | { /** A number with steps; the value is still the text written. */
-      type: "number"; min?: number; max?: number; step?: number | "any"; inputMode?: never }
+      min?: never; max?: never; step?: never } & FieldPassThroughProps)
+  | ({ /** A number with steps; the value is still the text written. */
+      type: "number"; min?: number; max?: number; step?: number | "any"; inputMode?: never } & FieldPassThroughProps)
+  | ({ /** date opens a month to pick from; the value is yyyy-mm-dd. */
+      type: "date"; inputMode?: never; min?: never; max?: never; step?: never } & NoPassThrough)
 );
-type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; ref?: HTMLTextAreaElement | ((el: HTMLTextAreaElement) => void) };
+type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; icon?: never;
+  ref?: HTMLTextAreaElement | ((el: HTMLTextAreaElement) => void) } & FieldPassThroughProps;
 
 /**
  * A label, a box to write in and a place for one error.
  * A `hint` under it says what to write; an error takes its place. `disabled` shows a value that cannot change here.
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
+ * `icon` sets a mark before the words, as a search's magnifier. A search that suggests as it is written passes role,
+ * aria-* and enterKeyHint on to its input, typed (FieldPassThroughProps), and so does any data-* attribute.
  * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
  * not start with a press on the field draws the heavier rule.
  */
 export function Field(props: Common & (Line | Lines)) {
   const id = createUniqueId();
+  const icon = children(() => props.icon);
   let isPressing = false;
   const [isKeyboardFocus, setIsKeyboardFocus] = createSignal(false);
   const error = fieldError(() => props.name, () => props.error);
@@ -72,6 +93,8 @@ export function Field(props: Common & (Line | Lines)) {
     setIsKeyboardFocus(false);
     props.onBlur?.();
   };
+  // What was passed on, spread before the field's own attributes so they win. Read in the spread, it stays live.
+  const passed = () => ({ ...passThrough(props), role: props.role, enterkeyhint: props.enterKeyHint });
   // What a text box and a box of lines share. A getter per value, so each stays live.
   const shared = {
     id,
@@ -98,6 +121,7 @@ export function Field(props: Common & (Line | Lines)) {
       data-mono={flag(props.mono)}
       data-fill={flag(props.fill)}
       data-unit={props.unit?.side}
+      data-icon={flag(!!icon())}
       onPointerDown={() => (isPressing = true)}
     >
       <label for={id} class={props.hideLabel ? "interspan-visually-hidden" : undefined}>
@@ -106,6 +130,7 @@ export function Field(props: Common & (Line | Lines)) {
       <Switch
         fallback={
           <input
+            {...passed()}
             {...shared}
             ref={props.ref as HTMLInputElement}
             type={props.type ?? "text"}
@@ -134,9 +159,14 @@ export function Field(props: Common & (Line | Lines)) {
           />
         </Match>
         <Match when={props.multiline}>
-          <textarea {...shared} ref={props.ref as HTMLTextAreaElement} rows={1} />
+          <textarea {...passed()} {...shared} ref={props.ref as HTMLTextAreaElement} rows={1} />
         </Match>
       </Switch>
+      <Show when={icon()}>
+        <span class="interspan-field-icon" aria-hidden="true">
+          {icon()}
+        </span>
+      </Show>
       <Show when={props.unit && !props.multiline}>
         <span class="interspan-field-unit" aria-hidden="true">
           {props.unit?.text}

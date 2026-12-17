@@ -24,6 +24,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
       { name: "RadioGroup", also: "radio options choice" },
       { name: "Segmented", also: "segmented control toggle group button group mode tool switch" },
       { name: "Slider", also: "range zoom volume threshold" },
+      { name: "Switch", also: "toggle on off setting preference cookie billing" },
       { name: "Stepper", also: "number input counter quantity plus minus spin" },
       { name: "OneTimeCode", also: "otp 2fa verification code pin" },
       { name: "Writing", also: "textarea editor title" },

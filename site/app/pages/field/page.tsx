@@ -22,6 +22,9 @@ export default function Page() {
       <Section name="Hint, mono and fixed">
         <Example name="field/hint" />
       </Section>
+      <Section name="Search with a mark">
+        <Example name="field/icon" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -109,6 +112,27 @@ export default function Page() {
               </Code>,
               "Read out but not shown, where a heading or column already names it",
               "false",
+            ],
+            [
+              <Code key="unit" copy>
+                unit
+              </Code>,
+              "text, side: before or after the value, inside the box",
+              "None",
+            ],
+            [
+              <Code key="icon" copy>
+                icon
+              </Code>,
+              "A mark before the words, as a search's magnifier, at the size of a button's mark. Not with a unit before or with multiline",
+              "None",
+            ],
+            [
+              <Code key="pass" copy>
+                role, aria-*, enterKeyHint, data-*
+              </Code>,
+              "Passed on to the input, for a search that suggests: role combobox, aria-expanded, aria-controls, aria-activedescendant, aria-autocomplete. Not on a date",
+              "None",
             ],
             [
               <Code key="n3" copy>

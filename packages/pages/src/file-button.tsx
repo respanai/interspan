@@ -1,10 +1,14 @@
 "use client";
-import { useRef } from "react";
+import { useId, useRef, useState } from "react";
 import type { ButtonSize, ButtonVariant } from "./button";
 
+/** What was chosen, in a few words: the file's name, or how many. */
+const chosenName = (files: File[]) => (files.length > 1 ? `${files.length} files` : files[0]?.name);
+
 /**
- * A Button that opens the file picker. `accept` limits the kinds ("image/png,image/jpeg"). The files chosen go to
- * `onFiles`, and the picker is cleared so the same file can be chosen again.
+ * A Button that opens the file picker, with what was chosen beside it: the file's name, or "3 files". `accept` limits the
+ * kinds ("image/png,image/jpeg"). The files chosen go to `onFiles`, and the picker is cleared so the same file can be
+ * chosen again.
  */
 export function FileButton(props: {
   /** small when left out, as Button. */
@@ -14,11 +18,19 @@ export function FileButton(props: {
   multiple?: boolean;
   disabled?: boolean;
   onFiles: (files: File[]) => void;
+  /**
+   * The files to name beside the button, owned by the page: give it when files also arrive another way (dropped on a
+   * Dropzone) or are cleared after an upload. Left out, the button names its own last choice.
+   */
+  files?: File[];
   children: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const nameId = useId();
+  const [chosen, setChosen] = useState<File[]>([]);
+  const name = chosenName(props.files ?? chosen);
   return (
-    <>
+    <span className="interspan-file-button">
       <input
         ref={input}
         className="interspan-visually-hidden"
@@ -30,7 +42,9 @@ export function FileButton(props: {
         onChange={(e) => {
           const files = Array.from(e.currentTarget.files ?? []);
           e.currentTarget.value = "";
-          if (files.length) props.onFiles(files);
+          if (!files.length) return;
+          setChosen(files);
+          props.onFiles(files);
         }}
       />
       <button
@@ -39,10 +53,16 @@ export function FileButton(props: {
         data-size={props.size ?? "small"}
         data-variant={props.variant}
         disabled={props.disabled}
+        aria-describedby={name ? nameId : undefined}
         onClick={() => input.current?.click()}
       >
         <span className="interspan-button-label">{props.children}</span>
       </button>
-    </>
+      {name ? (
+        <span className="interspan-file-button-name" id={nameId}>
+          {name}
+        </span>
+      ) : null}
+    </span>
   );
 }

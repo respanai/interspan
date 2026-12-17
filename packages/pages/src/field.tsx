@@ -1,7 +1,7 @@
 "use client";
-import { useId, useRef, useState, type KeyboardEvent, type Ref } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { DateInput } from "./date-input";
-import { flag } from "./flag";
+import { flag, passThrough, type FieldPassThroughProps } from "./flag";
 import { useFieldError } from "./field-error";
 
 type Common = {
@@ -24,8 +24,6 @@ type Common = {
   fill?: boolean;
   /** The label is read out but not shown, where a column name or a heading already says what goes here: a cell of a table, a search above a list. */
   hideLabel?: boolean;
-  /** A unit set beside the value, inside the box: "$" before it, "×" or "%" after it. */
-  unit?: { text: string; side: "before" | "after" };
   /** The most characters it takes. */
   maxLength?: number;
   autoFocus?: boolean;
@@ -36,23 +34,45 @@ type Common = {
 } & (
   | { value: string; onChange: (value: string) => void; defaultValue?: never }
   | { value?: never; onChange?: never; defaultValue?: string }
-);
+) &
+  (
+    | {
+        /** A mark inside the box before the words, as a magnifier on a search: at the icon size of a button beside it, in
+         *  the muted ink, and read by no one. It takes the place a unit before the value would, so it goes with a unit
+         *  after only. */
+        icon: ReactNode;
+        /** A unit set beside the value, inside the box: "×" or "%" after it. */
+        unit?: { text: string; side: "after" };
+      }
+    | {
+        icon?: never;
+        /** A unit set beside the value, inside the box: "$" before it, "×" or "%" after it. */
+        unit?: { text: string; side: "before" | "after" };
+      }
+  );
+
+/** A date's box is a button that opens a month: it takes nothing passed on. */
+type NoPassThrough = { [Key in keyof FieldPassThroughProps as Key extends `data-${string}` ? never : Key]?: never };
 
 type Line = { multiline?: false; ref?: Ref<HTMLInputElement>; autoComplete?: string } & (
-  | { /** date opens the system's own month to pick from; the value is yyyy-mm-dd. */
-      type?: "text" | "email" | "url" | "search" | "password" | "date" | "time";
+  | ({ type?: "text" | "email" | "url" | "search" | "password" | "time";
       /** The keys a phone shows: numeric for whole numbers, decimal for amounts. The value stays text. */
       inputMode?: "numeric" | "decimal";
-      min?: never; max?: never; step?: never }
-  | { /** A number with steps; the value is still the text written. */
-      type: "number"; min?: number; max?: number; step?: number | "any"; inputMode?: never }
+      min?: never; max?: never; step?: never } & FieldPassThroughProps)
+  | ({ /** A number with steps; the value is still the text written. */
+      type: "number"; min?: number; max?: number; step?: number | "any"; inputMode?: never } & FieldPassThroughProps)
+  | ({ /** date opens the system's own month to pick from; the value is yyyy-mm-dd. */
+      type: "date"; inputMode?: never; min?: never; max?: never; step?: never } & NoPassThrough)
 );
-type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; ref?: Ref<HTMLTextAreaElement> };
+type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; icon?: never;
+  ref?: Ref<HTMLTextAreaElement> } & FieldPassThroughProps;
 
 /**
  * A label, a box to write in and a place for one error.
  * A `hint` under it says what to write; an error takes its place. `disabled` shows a value that cannot change here.
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
+ * `icon` sets a mark before the words, as a search's magnifier. A search that suggests as it is written passes role,
+ * aria-* and enterKeyHint on to its input, typed (FieldPassThroughProps), and so does any data-* attribute.
  * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
  * not start with a press on the field draws the heavier rule.
  */
@@ -63,7 +83,11 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
+  // What was passed on comes first, so the field's own attributes win.
   const shared = {
+    ...passThrough(props),
+    role: props.role,
+    enterKeyHint: props.enterKeyHint,
     id,
     name: props.name,
     placeholder: props.placeholder,
@@ -95,6 +119,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       data-mono={flag(props.mono)}
       data-fill={flag(props.fill)}
       data-unit={props.unit?.side}
+      data-icon={flag(!!props.icon)}
       onPointerDown={() => (isPressing.current = true)}
     >
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
@@ -129,6 +154,11 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
           step={props.step}
         />
       )}
+      {props.icon ? (
+        <span className="interspan-field-icon" aria-hidden="true">
+          {props.icon}
+        </span>
+      ) : null}
       {props.unit && !props.multiline ? (
         <span className="interspan-field-unit" aria-hidden="true">
           {props.unit.text}
