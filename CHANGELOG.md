@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.74.0 (2026-12-17)
+
+- Inspector without `onClose` stands open in a column of the page: no cross, Escape does nothing, no panel edge, and its text starts on the column's edges with its title on the top line of the column beside it.
+- Link and a Button with an `href` take `download` (true, or the file's name), `newTab` (a page of this site in a new tab) and `prefetch` (passed to the LinkProvider component, for Next.js Link). A download is always a plain `a`. `LinkOpening` is exported.
+
 ## 0.73.0 (2026-12-17)
 
 - Rows that choose: give `label`, `value` and `onValueChange` instead of links, and each item a `value`. The chosen row is filled and in ink, like the sidebar's current place; a row can carry a second line (`detail`), a count (`trail`) and a `badge`. It is a listbox: one Tab stop, Up, Down, Home and End move the choice, and the chosen row stays in view. Long titles end in an ellipsis.

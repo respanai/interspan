@@ -46,6 +46,27 @@ export default function Page() {
               "Required",
             ],
             [
+              <Code key="dl" copy>
+                download
+              </Code>,
+              "Saves the file instead of opening it. A string names the file. Always a plain a.",
+              "None",
+            ],
+            [
+              <Code key="nt" copy>
+                newTab
+              </Code>,
+              "Opens a page of this site in a new tab. Links that leave the site always do.",
+              "false",
+            ],
+            [
+              <Code key="pf" copy>
+                prefetch
+              </Code>,
+              "Passed to the LinkProvider component, for one Next.js Link's prefetch.",
+              "The component's own",
+            ],
+            [
               <Code key="3" copy>
                 data-*
               </Code>,

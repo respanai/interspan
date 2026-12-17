@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Docked">
         <Example name="inspector/docked" />
       </Section>
+      <Section name="Column">
+        <Example name="inspector/column" />
+      </Section>
       <Section name="Inspector">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -20,7 +23,7 @@ export default function Page() {
             [<Code key="a" copy>title</Code>, "The selected thing's name", "Required"],
             [<Code key="b" copy>status</Code>, "Its state, once: label and tone", "None"],
             [<Code key="c" copy>meta</Code>, "One line under the title: when, where, who", "None"],
-            [<Code key="d" copy>onClose</Code>, "The cross, and Escape while focus is inside", "Required"],
+            [<Code key="d" copy>onClose</Code>, "The cross, and Escape while focus is inside. Left out, it stands open in a column", "None"],
             [<Code key="e" copy>children</Code>, "InspectorSection, one per kind of detail", "Required"],
           ]}
         />

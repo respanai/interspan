@@ -7,7 +7,8 @@
     "https://interspan.respan.ai/r/base.json",
     "https://interspan.respan.ai/r/text.json",
     "https://interspan.respan.ai/r/link.json",
-    "https://interspan.respan.ai/r/mode.json"
+    "https://interspan.respan.ai/r/mode.json",
+    "https://interspan.respan.ai/r/badge.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/page.css.",
   "files": [

@@ -2,6 +2,7 @@ export { Text, type TextSize, type TextTone } from "./text";
 export { Stack, Row, Controls, Dock, Beside, Narrow, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
+export type { LinkOpening } from "./link-opening";
 export type { PassThroughProps } from "./flag";
 export { Table, type TableColumn, type TablePaging } from "./table";
 export { Code, CodeBlock } from "./code";

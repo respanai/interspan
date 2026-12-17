@@ -58,6 +58,26 @@ function write(folder: string) {
   console.log(`registry: ${items.length} items written to site/public/${folder}`);
 }
 
+// Every file an item copies brings what it imports: each "./x" import must be one of the item's files or of the items it
+// needs, so an install never copies a file that points at one it left behind.
+const filesOf = (name: string, seen = new Set<string>()): Set<string> => {
+  if (seen.has(name)) return new Set();
+  seen.add(name);
+  const item = (registry as Record<string, RegistryItem>)[name];
+  const own = new Set(item.files.map((f) => f.replace(/\.(tsx?|css)$/, "")));
+  for (const n of ["base", ...(item.needs ?? [])]) for (const f of filesOf(n, seen)) own.add(f);
+  return own;
+};
+const missing: string[] = [];
+for (const [name, item] of Object.entries(registry) as [string, RegistryItem][]) {
+  const reach = filesOf(name);
+  for (const file of item.files.filter((f) => /\.tsx?$/.test(f))) {
+    const source = readFileSync(`${root}packages/pages/src/${file}`, "utf8");
+    for (const [, dep] of source.matchAll(/from "\.\/([^"]+)"/g)) if (!reach.has(dep)) missing.push(`${name}: ${file} imports ./${dep}`);
+  }
+}
+if (missing.length) throw new Error(`Registry items leave out files they import:\n${missing.join("\n")}`);
+
 // Blocks: the docs' whole screens, one file each in site/blocks, which the package carries in dist/blocks. A block is
 // named by its file, so a block and a component can never share a name.
 const blocks = readdirSync(`${root}site/blocks`).filter((f) => f.endsWith(".tsx")).map((f) => f.replace(/\.tsx$/, "")).sort();

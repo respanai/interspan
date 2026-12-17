@@ -1,11 +1,13 @@
 "use client";
 import { passThrough, type PassThroughProps } from "./flag";
 import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode, type Ref } from "react";
+import { opening, type LinkOpening } from "./link-opening";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
 
-/** What every component hands its link: an href and the attributes of an <a>. */
-export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; ref?: Ref<HTMLAnchorElement> };
+/** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
+ * (Next.js Link takes it); a plain <a> never gets it. */
+export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; ref?: Ref<HTMLAnchorElement>; prefetch?: boolean };
 
 const LinkComponent = createContext<ComponentType<AnchorProps> | null>(null);
 
@@ -22,7 +24,10 @@ const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || /^(mailto|t
 /** An <a>, or the provider's link for a page on this site. Every component that renders an href renders it through this. */
 export function Anchor(props: AnchorProps) {
   const Provided = useContext(LinkComponent);
-  if (!Provided || isExternal(props.href) || props.href.startsWith("#")) return <a {...props} />;
+  if (!Provided || isExternal(props.href) || props.href.startsWith("#") || props.download !== undefined) {
+    const { prefetch: _prefetch, ...plain } = props;
+    return <a {...plain} />;
+  }
   // The provider's component is one per app, not made here, so it keeps its state across renders.
   return createElement(Provided, props);
 }
@@ -32,10 +37,10 @@ export function Anchor(props: AnchorProps) {
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
-export function Link(props: { href: string; variant: LinkVariant; children: ReactNode } & PassThroughProps) {
+export function Link(props: { href: string; variant: LinkVariant; children: ReactNode } & LinkOpening & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
-    <Anchor {...passThrough(props)} className="interspan-link" data-variant={props.variant} href={props.href} rel={external ? "noreferrer" : undefined} target={external ? "_blank" : undefined}>
+    <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} href={props.href}>
       {props.children}
       {props.variant === "standalone" || (external && props.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>
