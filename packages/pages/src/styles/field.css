@@ -41,17 +41,8 @@
     background-color var(--interspan-duration-fast),
     outline-color var(--interspan-duration-fast);
 }
-/* Words start a step in from the box's edge: the small step in a small field, the next in a large one. */
-/* A Controls group sets it for every field and select in it, as it sets their size. */
-:is(.interspan-field, .interspan-select),
-.interspan-controls[data-size="large"] :is(.interspan-field, .interspan-select) {
-  --interspan-field-padding: var(--interspan-space-16);
-}
-:is(.interspan-field, .interspan-select)[data-size="small"],
-.interspan-controls[data-size="small"] :is(.interspan-field, .interspan-select),
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] :is(.interspan-field, .interspan-select) {
-  --interspan-field-padding: var(--interspan-control-small-padding);
-}
+/* Words start a step in from the box's edge: the small step in a small field, the next in a large one (base.css sets
+   --interspan-field-padding with the size). */
 /* A one-line field is exactly one control high, whatever it holds: hover, focus, typing and autofill never move it.
    The browser centers its one line, so it needs no padding. */
 .interspan-field > :is(input, .interspan-field-date) {
@@ -61,11 +52,7 @@
 /* Only many lines grow, with the text. */
 .interspan-field > textarea {
   field-sizing: content;
-  padding-block: var(--interspan-space-12);
-}
-.interspan-field[data-size="small"] > textarea,
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-field > textarea {
-  padding-block: var(--interspan-space-8);
+  padding-block: var(--interspan-field-padding-block);
 }
 .interspan-field > :is(input, textarea, .interspan-field-date)::placeholder {
   color: var(--interspan-color-text-tertiary);
@@ -152,8 +139,8 @@
    label size and its height, to stand in a row of small buttons; in a Controls row on a phone every field is large. */
 @media (max-width: 639px) {
   .interspan-field:not([data-size="small"]) > :is(input, textarea, .interspan-field-date),
-  .interspan-controls[data-size] .interspan-field > :is(input, textarea, .interspan-field-date),
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-field > :is(input, textarea, .interspan-field-date) {
+  .interspan-sized[data-size] .interspan-field > :is(input, textarea, .interspan-field-date),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);
   }
 }
@@ -176,14 +163,9 @@
   align-self: center;
   pointer-events: none;
   color: var(--interspan-color-text-tertiary);
-  font: var(--interspan-font-body);
-  letter-spacing: var(--interspan-tracking-body);
+  font: var(--interspan-control-font);
+  letter-spacing: var(--interspan-control-tracking);
   padding-inline: var(--interspan-field-padding);
-}
-.interspan-field[data-size="small"] > .interspan-field-unit,
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-field > .interspan-field-unit {
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
 }
 .interspan-field[data-unit="before"] > .interspan-field-unit {
   justify-self: start;
