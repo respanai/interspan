@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.86.1 (2026-12-17)
+
+- Table: a pinned column is painted with the ground it sits on: the page's background, a Dialog's inside one, or `--interspan-ground`, which a host page on a background of its own sets once. It was always the page background, so on another ground it showed as a strip. The line that stands for no rows is never pinned.
+
 ## 0.86.0 (2026-12-17)
 
 What a marketing site needed once its Tailwind kit was gone
