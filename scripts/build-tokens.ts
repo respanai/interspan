@@ -45,6 +45,7 @@ ${lines(Object.entries(t.font).map(([name, f]) => `--interspan-tracking-${name}:
 
 ${lines(Object.entries(t.control).flatMap(control))}
 ${lines(Object.entries(t.size).map(size))}
+${lines(Object.entries(t.gap).map(([k, v]) => `--interspan-gap-${k}: var(--interspan-space-${v.value});`))}
   --interspan-radius: ${px(t.radius.value)};
 
 ${lines(Object.entries(t.duration).map(([k, v]) => `--interspan-duration-${k}: ${v.value}ms;`))}
@@ -176,6 +177,7 @@ const json = {
   fontWeight: group("fontWeight", Object.entries(t.fontWeight), (v) => v),
   control: Object.fromEntries(Object.entries(t.control).map(([k, c]) => [k, { $type: "dimension", height: { $value: dim(c.height) }, padding: { $value: dim(c.padding) } }])),
   size: group("dimension", Object.entries(t.size), (v) => dim(v.value), (v) => v.use),
+  gap: group("dimension", Object.entries(t.gap), (v) => dim(v.value), (v) => v.use),
   radius: { $type: "dimension", $value: dim(t.radius.value), $description: t.radius.use },
   duration: group("duration", Object.entries(t.duration), (v) => ({ value: v.value, unit: "ms" }), (v) => v.use),
   opacity: group("number", Object.entries(t.opacity), (v) => v.value, (v) => v.use),

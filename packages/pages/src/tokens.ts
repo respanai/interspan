@@ -276,6 +276,15 @@ export const control = {
   large: { height: 44, padding: 24, font: "body", tap: false },
 } as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string; tap: boolean }>;
 
+// The steps of grouping, from inside a part out: a label stands further from what it names than the lines it names
+// stand from each other, and parts stand further from each other than either. Every component reads these, so a label
+// over a field, a list, a slider or a bar stands the same, and a page that mixes them keeps one rhythm.
+export const gap = {
+  item: { value: 8, use: "Between the lines of one list, and from a box to its note: the closest step" },
+  label: { value: 12, use: "From a label to what it names: a field's box, a list's first line, a slider, a bar" },
+  part: { value: 24, use: "Between the parts of a group: fields, lists, tables, a row of buttons" },
+} as const satisfies Record<string, { value: (typeof space)[number]; use: string }>;
+
 export const size = {
   target: { value: 44, use: "Least height a finger presses" },
   line: { value: 1, use: "Every rule and border" },

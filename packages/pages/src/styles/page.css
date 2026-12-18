@@ -1185,7 +1185,7 @@
    button and a note stand one step apart whoever writes the page, and no section picks a gap of its own. A label and
    its control, or a list's lines, are one part, and keep their own closer step inside it. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
-  --interspan-gap: var(--interspan-space-24);
+  --interspan-gap: var(--interspan-gap-part);
   display: flex;
   flex-direction: column;
   gap: var(--interspan-gap);

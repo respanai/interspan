@@ -300,19 +300,19 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
-        rule: "One ladder of steps: 8 from a thing to its label or note, 12 between the lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Each step is half again or more the one before it, so it reads as a step.",
-        kept: ["--interspan-space-8", "--interspan-space-12", "--interspan-space-24", "--interspan-space-40", "--interspan-layout-section"],
+        rule: "One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from fields to their buttons and between the parts of a page, 64 and more between sections.",
+        kept: ["--interspan-gap-item", "--interspan-gap-label", "--interspan-gap-part", "--interspan-space-40", "--interspan-layout-section"],
       },
       {
-        rule: "A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room.",
+        rule: "A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room.",
         kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented showLabel", "Stat"],
       },
       {
-        rule: "A note stands 8 under what it is about: a hint or an error under its field, a key under its bar.",
+        rule: "A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off.",
         kept: ["Field hint", "Field error", "Progress"],
       },
       {
-        rule: "The lines of one list stand closer than the list stands to anything else, and its label closer still: 8 to the first mark, 12 between marks, 24 to what follows. Checkboxes in a run are one list, as a RadioGroup's options are. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows stays further off than its lines.",
+        rule: "The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target.",
         kept: ["RadioGroup", "Checkbox"],
       },
       {

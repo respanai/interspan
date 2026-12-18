@@ -19,7 +19,7 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
-  margin-bottom: var(--interspan-space-8);
+  margin-bottom: var(--interspan-gap-label);
 }
 .interspan-field > :is(input, textarea, .interspan-field-date) {
   display: block;
@@ -82,14 +82,14 @@
   box-shadow: 0 0 0 var(--interspan-size-focus) color-mix(in oklch, var(--interspan-color-error) 24%, transparent);
 }
 .interspan-field-error {
-  margin-top: var(--interspan-space-8);
+  margin-top: var(--interspan-gap-item);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-error);
   text-box: trim-both cap alphabetic;
 }
 .interspan-field-hint {
-  margin-top: var(--interspan-space-8);
+  margin-top: var(--interspan-gap-item);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);

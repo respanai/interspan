@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.90.0 (2026-12-18)
+
+A label stands further off than what it names
+
+- Gaps: three tokens every component reads, `--interspan-gap-item` (8), `--interspan-gap-label` (12) and `--interspan-gap-part` (24). A label stands further from what it names than the lines it names stand from each other, and parts stand further apart than either, so a field, a list, a slider and a bar under one another keep one rhythm.
+- Labels: every label stands 12 over what it names (was 8): Field, Select, Stepper, OneTimeCode, Slider, Meter, Progress, RadioGroup, Segmented `showLabel`.
+- RadioGroup and Checkbox: a list's lines stand 8 apart, mark to mark (a line every 24, was 28 with a mouse and 44 on touch), closer than its label over them. Lines touch, so each is a 24 high target.
+- Progress: the key stands a label's step under the bar and its lines 8 apart, closer than the key to the bar.
+- Hints and errors stay 8 under their box, closer than the label over it.
+- Skill: the Proximity rules name the three tokens, and a label is never closer than the lines it names. `measure` checks labels at 12, notes at 8 and a list's lines at 8.
+- The same in `@interspan/solid`.
+
 ## 0.89.1 (2026-12-18)
 
 - RadioGroup and Checkbox: a list's marks stand 12 apart with a mouse (a line every 28, was 32), its label 8 over the first mark and what follows 24 under the last: 8, 12, 24, each a clear step, as Carbon and the Mac lay out their lists. The app section's small lines take the same 28. A checkbox after a checkbox is the next line of one list, whatever gap the Stack or Form gives. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows still stands further off than its lines.

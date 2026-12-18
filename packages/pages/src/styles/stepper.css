@@ -14,7 +14,7 @@
     letter-spacing: var(--interspan-tracking-label);
     color: var(--interspan-color-text-secondary);
     text-box: trim-both cap alphabetic;
-    margin-bottom: var(--interspan-space-8);
+    margin-bottom: var(--interspan-gap-label);
   }
   .interspan-stepper-track {
     --interspan-stepper-inset: calc(var(--interspan-space-4) / 2);
