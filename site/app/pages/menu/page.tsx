@@ -17,6 +17,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
+            [<Code key="icon" copy>icon</Code>, "Show only the icon. The label remains the accessible name.", "None"],
             [<Code key="0" copy>label</Code>, "Names the group of actions, on the button.", "Required"],
             [<Code key="1" copy>items</Code>, "name, and href for a place, onSelect for an action, or form, the id of a form to submit (Sign out).", "Required"],
             [<Code key="2" copy>size</Code>, "small, large", "small"],

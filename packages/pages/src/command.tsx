@@ -79,7 +79,7 @@ const keepsStill = () => () => {};
  * A line that opens a page is a real link: a middle click or ⌘-click opens it in a new tab.
  * Groups whose best answer matches by name come before groups that match only by value or hidden words.
  */
-export function Command(props: { items: CommandItem[]; placeholder: string }) {
+export function Command(props: { items: CommandItem[]; placeholder: string; icon?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -246,6 +246,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   return (
     <>
       <button className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
+        {props.icon ? <span className="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
         <span className="interspan-command-trigger-label">Search</span>
         <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
           {hasCommandKey === false ? <kbd className="interspan-kbd">Ctrl</kbd> : <Kbd>Command</Kbd>}

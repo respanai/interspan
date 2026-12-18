@@ -9,6 +9,10 @@ export type MessageRunProps = {
   authorHref?: string;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
+  /** Omit the avatar and its column while retaining the linked author and tag. */
+  hideAvatar?: boolean;
+  /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
+  hideSender?: boolean;
   tag?: string;
   meta?: JSX.Element;
   actions?: JSX.Element;
@@ -22,19 +26,32 @@ export type MessageRunProps = {
 export function MessageRun(props: MessageRunProps) {
   const kind = () => props.role === "user" ? "person" : props.role === "assistant" ? "agent" : "system";
   return (
-    <article class="interspan-message-run" data-role={props.role} data-variant={props.variant ?? "plain"} data-dimmed={props.dimmed ? "true" : undefined}>
-      <span class="interspan-message-run-avatar"><Avatar name={props.identity ?? props.author} kind={kind()} size="small" /></span>
+    <article
+      class="interspan-message-run"
+      data-role={props.role}
+      data-variant={props.variant ?? "plain"}
+      data-dimmed={props.dimmed ? "true" : undefined}
+      data-hide-avatar={props.hideAvatar || props.hideSender ? "" : undefined}
+      aria-label={props.hideSender ? props.author : undefined}
+    >
+      {!props.hideSender && !props.hideAvatar ? (
+        <span class="interspan-message-run-avatar"><Avatar name={props.identity ?? props.author} kind={kind()} size="small" /></span>
+      ) : null}
       <div class="interspan-message-run-main">
-        <header class="interspan-message-run-head">
-          <span class="interspan-message-run-who">
-            {props.authorHref ? (
-              <a class="interspan-message-run-author" href={props.authorHref}>{props.author}</a>
-            ) : <span class="interspan-message-run-author">{props.author}</span>}
-            <Show when={props.tag}><span class="interspan-message-run-tag">{props.tag}</span></Show>
-            <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
-          </span>
-          <Show when={props.actions}><span class="interspan-message-run-actions">{props.actions}</span></Show>
-        </header>
+        {!props.hideSender || props.meta || props.actions ? (
+          <header class="interspan-message-run-head">
+            <span class="interspan-message-run-who">
+              {!props.hideSender ? <>
+                {props.authorHref ? (
+                  <a class="interspan-message-run-author" href={props.authorHref}>{props.author}</a>
+                ) : <span class="interspan-message-run-author">{props.author}</span>}
+                <Show when={props.tag}><span class="interspan-message-run-tag">{props.tag}</span></Show>
+              </> : null}
+              <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
+            </span>
+            <Show when={props.actions}><span class="interspan-message-run-actions">{props.actions}</span></Show>
+          </header>
+        ) : null}
         <div class="interspan-message-run-items">{props.children}</div>
       </div>
     </article>

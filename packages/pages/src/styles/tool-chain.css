@@ -12,6 +12,7 @@
 .interspan-toolchain-line + .interspan-toolchain-line {
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+.interspan-toolchain-summary,
 .interspan-toolchain-head,
 .interspan-toolchain-line {
   display: flex;
@@ -23,13 +24,17 @@
   color: var(--interspan-color-text-secondary);
   min-width: 0;
 }
+.interspan-toolchain-summary,
 .interspan-toolchain-head {
+  overflow-wrap: anywhere;
   list-style: none;
   cursor: pointer;
 }
+.interspan-toolchain-summary::-webkit-details-marker,
 .interspan-toolchain-head::-webkit-details-marker {
   display: none;
 }
+.interspan-toolchain-summary::before,
 .interspan-toolchain-head::after {
   content: "";
   flex: none;
@@ -40,14 +45,20 @@
   transform: rotate(-90deg);
   transition: transform var(--interspan-duration-fast) var(--interspan-ease-arrive);
 }
+.interspan-toolchain-group[open] > .interspan-toolchain-summary::before,
 .interspan-toolchain-step[open] > .interspan-toolchain-head::after {
   transform: rotate(0deg);
 }
 @media (hover: hover) {
+  .interspan-toolchain-summary:hover,
   .interspan-toolchain-head:hover {
     color: var(--interspan-color-text);
   }
 }
+@media (pointer: coarse) {
+  .interspan-toolchain-summary, .interspan-toolchain-head { min-block-size: var(--interspan-size-target); }
+}
+.interspan-toolchain-summary:focus-visible,
 .interspan-toolchain-head:focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus-ring);
   outline-offset: var(--interspan-space-4);
@@ -58,6 +69,7 @@
   height: var(--interspan-size-dot);
   background: var(--interspan-color-text-quaternary);
 }
+.interspan-toolchain [data-status="neutral"] .interspan-toolchain-dot { background: transparent; }
 [data-status="done"] > .interspan-toolchain-head > .interspan-toolchain-dot,
 .interspan-toolchain-line[data-status="done"] > .interspan-toolchain-dot {
   background: var(--interspan-color-success);
@@ -76,7 +88,10 @@
   overflow-wrap: anywhere;
 }
 .interspan-toolchain-detail {
-  flex: none;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 50%;
+  overflow-wrap: anywhere;
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-text-tertiary);

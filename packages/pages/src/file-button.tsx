@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import type { ButtonSize, ButtonVariant } from "./button";
 
 /** What was chosen, in a few words: the file's name, or how many. */
@@ -24,6 +24,8 @@ export function FileButton(props: {
    * Dropzone) or are cleared after an upload. Left out, the button names its own last choice.
    */
   files?: File[];
+  /** Show only the icon. The text remains the accessible name. */
+  icon?: ReactNode;
   children: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -54,13 +56,15 @@ export function FileButton(props: {
         className="interspan-button"
         data-size={props.size ?? "small"}
         data-variant={props.variant}
+        data-icon-only={props.icon ? "" : undefined}
+        aria-label={props.icon ? props.children : undefined}
         disabled={props.disabled || props.pending}
         data-pending={props.pending ? "" : undefined}
         aria-busy={props.pending || undefined}
         aria-describedby={name ? nameId : undefined}
         onClick={() => input.current?.click()}
       >
-        <span className="interspan-button-label">{props.children}</span>
+        {props.icon ? <span className="interspan-button-icon" data-side="only" aria-hidden="true">{props.icon}</span> : <span className="interspan-button-label">{props.children}</span>}
         {props.pending ? <span className="interspan-button-spinner" aria-hidden="true" /> : null}
       </button>
       {name ? (

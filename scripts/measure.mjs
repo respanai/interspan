@@ -660,6 +660,65 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   if (pageErrors.length) fails.push(`${at}: ${pageErrors.join("; ")}`);
   await ctx.close();
 }
+// A narrow list must be able to unstack without remounting. A compact list may truncate the
+// detail as long as the title still fits. Both choices and buttons end at the same edge.
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 900 } });
+  await p.goto(base + "/pages/rows/");
+  await p.evaluate(() => document.fonts.ready);
+  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]");
+  await p.locator(".interspan-rows[data-choose][data-stacked]").waitFor();
+  const aligned = () => rows.evaluateAll((lists) => lists.every((list) => {
+    const stacked = list.hasAttribute("data-stacked");
+    return [...list.querySelectorAll(".interspan-rows-body")].every((body) => {
+      const text = body.querySelector(".interspan-rows-text").getBoundingClientRect();
+      const end = body.querySelector(".interspan-rows-end").getBoundingClientRect();
+      return stacked ? end.top >= text.bottom && Math.abs(end.left - text.left) < 0.5
+        : end.left > text.right && Math.abs(end.right - body.getBoundingClientRect().right) < 0.5;
+    });
+  }));
+  eq("Rows examples", await rows.count(), 2);
+  eq("Rows narrow end alignment", Number(await aligned()), 1);
+  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 1);
+  await p.setViewportSize({ width: 320, height: 900 });
+  await p.locator(".interspan-rows[data-open][data-stacked]").waitFor();
+  eq("Rows stacked end alignment", Number(await aligned()), 1);
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.locator(".interspan-rows[data-stacked]").first().waitFor({ state: "hidden" });
+  eq("Rows wide end alignment after resize", Number(await aligned()), 1);
+  await p.getByRole("option", { name: /Li Wen/ }).press("Home");
+  eq("Rows Home chooses the first row", await p.locator('.interspan-rows [aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
+  await p.locator(".interspan-rows[data-open] button").first().click();
+  await p.getByRole("dialog").waitFor();
+  await p.goto(base + "/pages/file-button/");
+  const file = p.getByRole("button", { name: "Choose PDFs", exact: true });
+  eq("FileButton offers a labelled icon", await file.locator(".interspan-button-icon").count(), 1);
+  const chooser = p.waitForEvent("filechooser");
+  await file.click();
+  await (await chooser).setFiles({ name: "review.pdf", mimeType: "application/pdf", buffer: Buffer.from("test") });
+  await p.getByText("review.pdf", { exact: true }).waitFor();
+  await p.getByRole("button", { name: "Clear", exact: true }).click();
+  eq("FileButton clears the chosen file", await p.getByText("review.pdf", { exact: true }).count(), 0);
+  await p.goto(base + "/blocks/plans/view/");
+  await p.evaluate(() => document.fonts.ready);
+  // Exercise the plain-action slot with the existing example's button.
+  const edges = await p.locator(".interspan-sidebar").evaluate((sidebar) => {
+    const slot = document.createElement("div");
+    slot.className = "interspan-sidebar-actions";
+    const action = document.querySelector("main .interspan-button").cloneNode(true);
+    action.dataset.variant = "plain";
+    slot.append(action);
+    sidebar.querySelector(".interspan-sidebar-tools").append(slot);
+    const left = (sel) => sidebar.querySelector(sel).getBoundingClientRect().left;
+    const nav = sidebar.querySelector(".interspan-nav a");
+    return {
+      brand: left(".interspan-header-home .interspan-text"), search: left(".interspan-command-trigger-label"),
+      action: left(".interspan-button-label"), nav: nav.getBoundingClientRect().left + parseFloat(getComputedStyle(nav).paddingLeft),
+    };
+  });
+  for (const [part, edge] of Object.entries(edges)) eq("Sidebar aligns " + part, edge, edges.brand);
+  await p.close();
+}
 // A chat keeps one readable transcript aligned with its prompt. Speaker groups and attachments have no card rules.
 for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
@@ -696,7 +755,52 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} footer rules`, before.footerRule, 0);
   eq(`${at} reference card rules`, before.referenceRule, 0);
   eq(`${at} tool feed rules`, before.toolRule, 0);
-  eq(`${at} one avatar per speaker run`, before.avatars, before.runs);
+  eq(`${at} one avatar unless hidden`, before.avatars, before.runs - 1);
+  const assistant = p.locator('.interspan-message-run[data-role="assistant"][data-hide-avatar]');
+  eq(`${at} hidden avatar keeps author link`, await assistant.locator("a.interspan-message-run-author").count(), 1);
+  eq(`${at} no avatar gutter`, (await assistant.locator(".interspan-message-run-body").first().boundingBox()).x, before.contentX);
+  // Even a toolbar without top padding must contain its controls at every heading size.
+  const contained = await p.locator(".interspan-heading").first().evaluate((original) => {
+    const heading = original.cloneNode(true);
+    const actions = heading.querySelector(".interspan-heading-actions");
+    actions.prepend(actions.firstElementChild.cloneNode(true));
+    actions.firstElementChild.querySelector(".interspan-button-label").textContent = "Resume";
+    heading.querySelector(".interspan-heading-title").textContent = "Fails at the limit";
+    const description = document.createElement("p");
+    description.className = "interspan-heading-description";
+    description.textContent = "This failed";
+    heading.append(description);
+    original.after(heading);
+    const results = ["display", "title", "heading"].map((size) => {
+      heading.dataset.size = size;
+      const bounds = heading.getBoundingClientRect();
+      return [...actions.children].every((button) => {
+        const r = button.getBoundingClientRect();
+        return r.top >= bounds.top && r.bottom <= bounds.bottom && r.left >= bounds.left && r.right <= bounds.right;
+      });
+    });
+    heading.remove();
+    return results;
+  });
+  for (const [index, fits] of contained.entries()) eq(`${at} heading ${index} contains actions`, Number(fits), 1);
+  if (width >= 1100) {
+    const starts = await p.locator(".interspan-sidebar").evaluate((sidebar) => {
+      const left = (selector) => sidebar.querySelector(selector).getBoundingClientRect().left;
+      return [left(".interspan-command-trigger-label"), left(".interspan-button-label"),
+        left(".interspan-nav-icon + span"), left(".interspan-nav-icon + .interspan-apps-name")];
+    });
+    for (const x of starts.slice(1)) eq(`${at} sidebar icon label alignment`, x, starts[0]);
+  }
+  const outgoing = await p.locator('.interspan-message-run[data-variant="bubble"]').evaluate((run) => {
+    const right = (el) => el.getBoundingClientRect().right;
+    return {
+      avatar: right(run.querySelector(".interspan-message-run-avatar")),
+      textEdge: right(run.querySelector(".interspan-message-run-main")),
+      bodies: [...run.querySelectorAll(".interspan-message-run-body")].map(right),
+    };
+  });
+  eq(`${at} outgoing avatar on reading edge`, outgoing.avatar, before.contentX + before.contentWidth);
+  for (const edge of outgoing.bodies) eq(`${at} grouped message ends`, edge, outgoing.textEdge);
   checks++;
   if (before.youMark !== "AL" || before.items <= before.runs || before.promptTop < 0 || before.promptBottom > 900) fails.push(`${at}: grouped identity or fixed prompt failed`);
   await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = el.scrollHeight; });
@@ -739,6 +843,20 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await p.getByRole("textbox", { name: "Message", exact: true }).press("Enter");
   await p.getByText("Keep this in the conversation.", { exact: true }).waitFor();
   eq(`${at} sent new run`, (await metrics()).runs, before.runs + 1);
+  const sent = p.getByRole("article", { name: "You", exact: true });
+  eq(`${at} no sender row or avatar`, await sent.locator(".interspan-message-run-head, .interspan-message-run-avatar").count(), 0);
+  const sentBody = sent.locator(".interspan-message-run-body");
+  const body = await sentBody.boundingBox();
+  eq(`${at} bubble right edge`, body.x + body.width, before.contentX + before.contentWidth);
+  eq(`${at} outgoing corner`, await sentBody.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), spaceAt(20, width));
+  eq(`${at} no empty hover row`, (await sent.boundingBox()).height, body.height);
+  eq(`${at} chat prompt corner`, await p.locator(".interspan-promptbox").evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), spaceAt(20, width));
+  await sent.getByRole("button", { name: "Message actions" }).focus();
+  eq(`${at} keyboard reveals actions`, await sent.locator(".interspan-message-run-actions").evaluate((el) => Number(getComputedStyle(el).opacity)), 1);
+  await p.keyboard.press("Enter");
+  await p.getByRole("menuitem", { name: "Reuse" }).waitFor();
+  await p.keyboard.press("Enter");
+  eq(`${at} reuses message`, Number(await p.getByRole("textbox", { name: "Message", exact: true }).inputValue() === "Keep this in the conversation."), 1);
   checks++;
   if (width < 1100) await p.getByRole("button", { name: "Menu", exact: true }).click();
   const urgentLink = p.getByRole("link", { name: /Review the empty state.*Needs you/ });

@@ -64,7 +64,7 @@ export default function Page() {
             prop("brand.logoSize", "regular (15 high), large (20 high).", "regular"),
             prop("home", "Where the name leads.", "Required"),
             prop("name", "The site's name beside the logo.", "None"),
-            prop("links", "The site's main places.", "None"),
+            prop("links", "The site's main places. An optional icon precedes the name in a sidebar or menu.", "None"),
             prop("maker", "Who makes the site: logo, href and label, after a hairline.", "None"),
             prop("social", "Icon links, such as GitHub, at the end of the header.", "None"),
             prop("search", "A Command.", "None"),
@@ -77,7 +77,7 @@ export default function Page() {
             prop("fluid", "Sizes grow with the window, for marketing.", "false"),
             prop("header", "top: a header across the page. side: an app's sidebar from 1100 wide (the logo and the app switch, search and actions, the places as rows, the groups, and the secondary rows and the account at its foot); the header and its menu under 1100.", "top"),
             prop("apps", "With header side. The apps one sign-in reaches: items (name, href) and current, the href of this one. Beside the logo, this app's name opens a menu of them: this one ticked, the others ending in ↗ and opening in place. At the top of the menu under 1100.", "None"),
-            prop("secondary", "With header side. Rows that leave the work for a moment (Docs, Support): name, href. At the sidebar's foot above the account; one off the site ends in ↗ and opens in a new tab.", "None"),
+            prop("secondary", "With header side. Rows above the account for places like Docs and Support. Provide a name, href and optional icon. External links open in a new tab.", "None"),
             prop("account", "With header side. Who is signed in: name (often the email) and items, as Menu takes them. form: the id of a form to submit, for Sign out. A row at the sidebar's foot opening a menu above it; at the menu's foot under 1100.", "None"),
             prop("layout", "document: a read, docs or marketing, on the full rhythm. app: screens people work in. The work starts 40 under the header, sections stand 64 apart, the page title is set at title size, and the page's parts stand 40 apart on their own, so no page picks a gap. screen: an app that is one screen, which never scrolls. door: one task alone (sign in, sign up, verify), its Narrow in the middle of the window, always fluid so it keeps the site's scale.", "document"),
           ]}

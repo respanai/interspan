@@ -1,4 +1,5 @@
 import { createEffect, For, on, onCleanup, onMount, Show } from "solid-js";
+import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { BrandMark, type BrandName } from "./brand-mark";
 
@@ -22,6 +23,8 @@ export type RowOpen = RowLine & { id: string; onOpen: () => void };
 export type ChoiceRowsProps = {
   /** Read out for the list. */
   label: string;
+  /** Keep the status beside the title when only the second line is too long. */
+  compact?: boolean;
   items: RowChoice[];
   /** The chosen row's value. */
   value: string;
@@ -31,6 +34,8 @@ export type ChoiceRowsProps = {
 export type OpenRowsProps = {
   /** Read out for the list. */
   label: string;
+  /** Keep the status beside the title when only the second line is too long. */
+  compact?: boolean;
   items: RowOpen[];
 };
 
@@ -39,13 +44,21 @@ export type OpenRowsProps = {
 function stacked(list: () => HTMLUListElement) {
   onMount(() => {
     const ul = list();
+    // Flexed text can occupy the whole row once stacked. Measure the text itself so widening
+    // the list or changing the detail allows the end to return to the title line.
+    const range = document.createRange();
+    const width = (el: Element) => {
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect().width;
+    };
     const measure = () => {
+      const wordsSelector = ul.hasAttribute("data-compact") ? ".interspan-rows-title" : ".interspan-rows-title, .interspan-rows-detail";
       const needs = Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body")).some((body) => {
         const end = body.querySelector<HTMLElement>(".interspan-rows-end");
         if (!end) return false;
-        const words = Math.max(...Array.from(body.querySelectorAll<HTMLElement>(".interspan-rows-title, .interspan-rows-detail"), (w) => w.scrollWidth));
+        const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), width));
         const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
-        return words + gap + end.scrollWidth > body.clientWidth + 0.5;
+        return words + gap + end.getBoundingClientRect().width > body.getBoundingClientRect().width + 0.5;
       });
       ul.toggleAttribute("data-stacked", needs);
       // A stacked row's mark stays centered on its words, not on the words and the end under them.
@@ -59,7 +72,7 @@ function stacked(list: () => HTMLUListElement) {
     const observer = new ResizeObserver(measure);
     observer.observe(ul);
     const observed = new MutationObserver(measure);
-    observed.observe(ul, { subtree: true, childList: true, characterData: true });
+    observed.observe(ul, { subtree: true, childList: true, characterData: true, attributeFilter: ["data-compact"] });
     document.fonts?.ready.then(measure);
     onCleanup(() => {
       observer.disconnect();
@@ -98,7 +111,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     list.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
-    <ul ref={list} class="interspan-rows" data-choose="" role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
+    <ul ref={list} class="interspan-rows" data-choose="" data-compact={flag(props.compact)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
       <For each={props.items}>
         {(item, i) => (
           <li
@@ -150,7 +163,7 @@ export function OpenRows(props: OpenRowsProps) {
   stacked(() => list);
   const hasBrands = () => props.items.some((item) => item.brand);
   return (
-    <ul ref={list} class="interspan-rows" data-open="" aria-label={props.label}>
+    <ul ref={list} class="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
       <For each={props.items}>
         {(item) => (
           <li>

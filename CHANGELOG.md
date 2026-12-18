@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.103.0 (2026-12-18)
+
+Sidebar actions, row statuses and outgoing messages
+
+- Rows in React and Solid keep counts and badges on the same edge. A stacked list moves them back beside the titles when space returns. Set `compact` to shorten long secondary text before stacking.
+- A single plain or secondary sidebar action lines up with Search and navigation. Command, HeaderLink and SecondaryLink accept optional icons. The Page registry includes the sidebar stylesheet.
+- MessageRun aligns rounded outgoing bubbles to the end of the conversation. Use `hideAvatar` to keep just the linked author or `hideSender` to leave the speaker label to assistive technology. Hover actions no longer reserve empty rows.
+- Heading reserves space for its buttons even inside a clipped workspace toolbar.
+- Menu and FileButton accept icons with accessible names. ChatWorkspace rounds the prompt to match outgoing messages.
+- ToolChain keeps disclosures aligned and wraps long details on narrow screens.
+
 ## 0.102.0 (2026-12-18)
 
 An app holds its top
