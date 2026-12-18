@@ -17,6 +17,9 @@ export function Heading(props: {
   description?: ReactNode;
   /** Buttons for what the page or part is for. One primary at most. */
   actions?: ReactNode;
+  /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app the
+   * title and its tools hold at the window's top while the work scrolls. */
+  tools?: ReactNode;
   id?: string;
 }) {
   const size = props.size ?? "display";
@@ -28,6 +31,7 @@ export function Heading(props: {
       </Tag>
       {props.actions ? <div className="interspan-heading-actions">{props.actions}</div> : null}
       {props.description ? <p className="interspan-heading-description">{props.description}</p> : null}
+      {props.tools ? <div className="interspan-heading-tools">{props.tools}</div> : null}
     </div>
   );
 }

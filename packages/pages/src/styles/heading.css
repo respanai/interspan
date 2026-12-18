@@ -57,6 +57,14 @@
     margin-block-start: calc(var(--interspan-space-24) - var(--interspan-heading-gap));
   }
 }
+/* A page title's tools (filters, a search) span the line under the title and its words, a part's step below: they shape
+   what follows and belong to the title, never to the list. */
+.interspan-heading-tools {
+  grid-column: 1 / -1;
+  order: 2;
+  min-inline-size: 0;
+  margin-block-start: calc(var(--interspan-gap-part) - var(--interspan-heading-gap));
+}
 .interspan-heading-description {
   grid-column: 1;
   margin: 0;

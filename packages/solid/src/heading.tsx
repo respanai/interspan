@@ -18,11 +18,15 @@ export function Heading(props: {
   description?: JSX.Element;
   /** Buttons for what the page or part is for. One primary at most. */
   actions?: JSX.Element;
+  /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app the
+   * title and its tools hold at the window's top while the work scrolls. */
+  tools?: JSX.Element;
   id?: string;
 }) {
   const size = () => props.size ?? "display";
   const actions = children(() => props.actions);
   const description = children(() => props.description);
+  const tools = children(() => props.tools);
   return (
     <div class="interspan-heading" data-size={size()}>
       <Dynamic component={TAG[size()]} class="interspan-heading-title" id={props.id}>
@@ -33,6 +37,9 @@ export function Heading(props: {
       </Show>
       <Show when={description()}>
         <p class="interspan-heading-description">{description()}</p>
+      </Show>
+      <Show when={tools()}>
+        <div class="interspan-heading-tools">{tools()}</div>
       </Show>
     </div>
   );
