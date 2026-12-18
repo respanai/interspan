@@ -1,5 +1,5 @@
 {
-  "version": "0.88.0",
+  "version": "0.89.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -585,6 +585,7 @@
     }
   },
   "blocks": [
+    "admin",
     "api-keys",
     "article",
     "changelog",

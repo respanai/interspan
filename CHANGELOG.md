@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.89.0 (2026-12-18)
+
+An admin sidebar
+
+- Nav: a page can lead with an `icon` (16, in the row's ink), and a folder too. In an app's sidebar the words start after the icon's room on every row.
+- Nav: a page can hold pages under it (`{ name, href, items }`). They show under it while you are on it or one of them, start on its name's edge and, with icons, stand beside a hairline down the icon's middle. The page holding the one you are on is in ink, unfilled: only the page you are on is filled.
+- Focus stays inside every sidebar row, its sub-pages included, so a row under the pointer never paints over the ring.
+- Header: on a phone the menu button, and the focus ring round it, were cut at the header's edge. The header clips a margin out now, so neither is cut and the header still never scrolls sideways.
+- Blocks: Admin sidebar, a console's pages with icons in sections and a page holding pages.
+- The same in `@interspan/solid`.
+
 ## 0.88.0 (2026-12-17)
 
 What belongs together stands together

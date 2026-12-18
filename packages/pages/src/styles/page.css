@@ -365,12 +365,14 @@
 
 /* Header */
 /* The header never widens the page: a row its parts outgrow for a moment (the fonts arriving, a wider rendering of
-   the same words) is clipped at the window's edge until the header takes its phone form, never scrolled sideways. */
+   the same words) is clipped at the window's edge until the header takes its phone form, never scrolled sideways. The clip
+   stands a margin out on every side (a clip margin needs both axes), so the menu button that hangs past the header's edge, and the focus ring round it, are never cut. */
 .interspan-header {
   position: sticky;
   top: 0;
   z-index: 1;
-  overflow-x: clip;
+  overflow: clip;
+  overflow-clip-margin: var(--interspan-layout-margin);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -879,6 +881,37 @@
 .interspan-nav a[aria-current="page"] {
   color: var(--interspan-color-text);
 }
+/* A page's icon leads its name, 8 before it, an icon's size, in the name's own ink. The name keeps its trim, so a line with
+   an icon is as tall as one without. */
+.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow) {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-nav-icon {
+  flex: none;
+  display: flex;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  margin-block: calc(var(--interspan-size-icon) * -1);
+}
+.interspan-nav-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* A page's own pages stand one step under it and one step in, as a folder's do. The page that holds the one you are on is
+   in ink, unfilled: only the page you are on is marked as here. */
+.interspan-nav-sub > ul {
+  margin-top: var(--interspan-nav-step);
+  padding-inline-start: var(--interspan-space-12);
+}
+.interspan-nav a[data-holds] {
+  color: var(--interspan-color-text);
+}
+
 @media (hover: hover) {
   .interspan-nav a:hover {
     color: var(--interspan-color-text);

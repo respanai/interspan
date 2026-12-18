@@ -123,6 +123,9 @@
 .interspan-sidebar :is(.interspan-nav a, .interspan-nav-folder > button, .interspan-command-trigger):focus-visible {
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
+.interspan-sidebar .interspan-nav a[data-holds] {
+  color: var(--interspan-color-text);
+}
 .interspan-sidebar .interspan-nav a[aria-current="page"] {
   background: var(--interspan-color-bg-subtle-hover);
   color: var(--interspan-color-text);
@@ -134,6 +137,39 @@
   }
 }
 .interspan-sidebar .interspan-nav-folder > div > ul {
+  padding-inline-start: var(--interspan-space-12);
+}
+/* With icons, a row's words start after the icon's room, and a page's own pages start on its name's edge, with a hairline
+   down the icon's middle beside them, so the eye sees whose they are and where they end. The hairline takes no room. */
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) {
+  display: flex;
+}
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow) {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-box: none;
+}
+.interspan-sidebar .interspan-nav-sub > ul,
+.interspan-sidebar .interspan-nav-folder > div > ul {
+  position: relative;
+  margin-top: 0;
+}
+.interspan-sidebar li:has(> a > .interspan-nav-icon) > .interspan-nav-sub > ul,
+.interspan-sidebar .interspan-nav-folder:has(> button > .interspan-nav-icon) > div > ul {
+  padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-8));
+}
+.interspan-sidebar li:has(> a > .interspan-nav-icon) > .interspan-nav-sub > ul::before,
+.interspan-sidebar .interspan-nav-folder:has(> button > .interspan-nav-icon) > div > ul::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--interspan-sidebar-inset) + (var(--interspan-size-icon) - var(--interspan-size-line)) / 2);
+  inline-size: var(--interspan-size-line);
+  background: var(--interspan-color-border);
+}
+.interspan-sidebar .interspan-nav-sub > ul {
   padding-inline-start: var(--interspan-space-12);
 }
 /* A group's name is quieter than its rows and stands over them, a link to the group's own page when it has one. */
