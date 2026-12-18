@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
 import { useScrollState } from "./scroll-state";
@@ -342,6 +342,12 @@ export function Header(props: {
     if (returnFocus) button.current?.focus();
   };
 
+  // On tablets some links remain in the header above the open menu.
+  const closeForLink = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (e.target instanceof Element && e.target.closest("a[href]")) close(false);
+  };
+
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
   // the menu instead of running past the window's edge. The width the full row needs is kept from when it was shown, so
   // the header turns back only once that much room is there.
@@ -393,7 +399,7 @@ export function Header(props: {
     const here = Array.from(sheet.current?.querySelectorAll<HTMLElement>('[aria-current="page"]') ?? []).pop();
     if (here && sheet.current && here.getBoundingClientRect().bottom > sheet.current.getBoundingClientRect().bottom) sheet.current.scrollTop = here.offsetTop - sheet.current.clientHeight / 2;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(true);
+      if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) close(true);
     };
     const wide = matchMedia(query);
     const onWide = () => !wide.matches && close(false);
@@ -408,7 +414,7 @@ export function Header(props: {
 
   return (
     <>
-      <header ref={bar} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
+      <header ref={bar} onClick={closeForLink} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
         <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
         <div className="interspan-header-end">
           {props.links?.length ? (
@@ -449,8 +455,7 @@ export function Header(props: {
           className="interspan-menu"
           data-open={open ? "" : undefined}
           data-for={props.nav ? "nav" : "phone"}
-          // A link pressed in the menu goes somewhere: the menu closes behind it.
-          onClick={(e) => e.target instanceof Element && e.target.closest("a[href]") && close(false)}
+          onClick={closeForLink}
         >
           {props.apps ? <AppRows apps={props.apps} /> : null}
           {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}

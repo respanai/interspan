@@ -417,6 +417,12 @@ export function Header(props: {
     if (returnFocus) button?.focus();
   };
 
+  // On tablets some links remain in the header above the open menu.
+  const closeForLink = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (e.target instanceof Element && e.target.closest("a[href]")) close(false);
+  };
+
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
   // the menu instead of running past the window's edge. The width the full row needs is kept from when it was shown, so
   // the header turns back only once that much room is there.
@@ -469,7 +475,7 @@ export function Header(props: {
       const here = Array.from(menu.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
       if (here && here.getBoundingClientRect().bottom > menu.getBoundingClientRect().bottom) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
       const onKey = (e: KeyboardEvent) => {
-        if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(true);
+        if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) close(true);
       };
       const wide = matchMedia(media);
       const onWide = () => !wide.matches && close(false);
@@ -485,7 +491,7 @@ export function Header(props: {
 
   return (
     <>
-      <header ref={bar} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined}>
+      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined}>
         <HomeMark brand={brand()} home={props.home} name={props.name} maker={props.maker} />
         <div class="interspan-header-end">
           <Show when={props.links?.length}>
@@ -534,8 +540,7 @@ export function Header(props: {
           class="interspan-menu"
           data-open={open() ? "" : undefined}
           data-for={props.nav ? "nav" : "phone"}
-          // A link pressed in the menu goes somewhere: the menu closes behind it.
-          onClick={(e) => e.target instanceof Element && e.target.closest("a[href]") && close(false)}
+          onClick={closeForLink}
         >
           <Show when={props.apps}>{(apps) => <AppRows apps={apps()} />}</Show>
           <Show when={"search" in props}>
