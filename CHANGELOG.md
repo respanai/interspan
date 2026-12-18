@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.100.0 (2026-12-18)
+
+Reading and responding while inspecting a conversation
+
+- ChatWorkspace keeps the transcript and composer together beside a desktop inspector. Full-screen inspectors contain keyboard focus and restore access on close.
+- MessageRun supports linked authors. ToolChain can group activity under a summary and distinguish steps with no recorded outcome.
+- Dialog respects roving focus. Menu keeps keyboard choices in view. Picker has larger touch targets. Disabled actions use a quiet surface and FileButton supports pending uploads.
+- ArtifactFrame accepts an inline document with an empty sandbox for static previews. React and Solid share these changes.
+
 ## 0.99.0 (2026-12-18)
 
 One size per level

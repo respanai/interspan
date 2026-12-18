@@ -1,6 +1,6 @@
 import { For, Show, type JSX } from "solid-js";
 
-export type ToolStepStatus = "running" | "done" | "error" | "pending";
+export type ToolStepStatus = "running" | "done" | "error" | "pending" | "neutral";
 
 export type ToolStep = {
   id: string;
@@ -11,7 +11,16 @@ export type ToolStep = {
 };
 
 /** A chain of tool calls, thoughts or intermediate agent steps. Built on details so it opens without scripts. */
-export function ToolChain(props: { items: ToolStep[] }) {
+export function ToolChain(props: { items: ToolStep[]; summary?: string }) {
+  return <Show when={props.summary} fallback={<Steps items={props.items} />}>
+    <details class="interspan-toolchain-group">
+      <summary class="interspan-toolchain-summary">{props.summary}</summary>
+      <Steps items={props.items} />
+    </details>
+  </Show>;
+}
+
+function Steps(props: { items: ToolStep[] }) {
   return (
     <div class="interspan-toolchain">
       <For each={props.items}>

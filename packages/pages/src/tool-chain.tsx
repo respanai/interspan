@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type ToolStepStatus = "running" | "done" | "error" | "pending";
+export type ToolStepStatus = "running" | "done" | "error" | "pending" | "neutral";
 
 export type ToolStep = {
   id: string;
@@ -11,7 +11,16 @@ export type ToolStep = {
 };
 
 /** A chain of tool calls, thoughts or intermediate agent steps. Built on details so it opens without scripts. */
-export function ToolChain(props: { items: ToolStep[] }) {
+export function ToolChain(props: { items: ToolStep[]; summary?: string }) {
+  return props.summary ? (
+    <details className="interspan-toolchain-group">
+      <summary className="interspan-toolchain-summary">{props.summary}</summary>
+      <Steps items={props.items} />
+    </details>
+  ) : <Steps items={props.items} />;
+}
+
+function Steps(props: { items: ToolStep[] }) {
   return (
     <div className="interspan-toolchain">
       {props.items.map((item) =>

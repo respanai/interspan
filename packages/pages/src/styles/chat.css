@@ -13,9 +13,11 @@
 }
 .interspan-chat-workspace .interspan-app-frame-status {
   border-block-start: 0;
-  padding-block-start: var(--interspan-space-16);
+  padding-block: var(--interspan-space-8) var(--interspan-space-4);
+  min-inline-size: 0;
+  justify-content: center;
 }
-.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-prompt, .interspan-agent-workspace-status) {
+.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-foot) {
   inline-size: 100%;
   max-inline-size: var(--interspan-size-measure-reading);
   margin-inline: auto;
@@ -93,7 +95,10 @@
 }
 @media (hover: hover) {
   .interspan-message-run-actions { opacity: 0; }
-  .interspan-message-run:is(:hover, :focus-within) .interspan-message-run-actions { opacity: 1; }
+  .interspan-message-run:is(:hover, :focus-within) > .interspan-message-run-main > .interspan-message-run-head > .interspan-message-run-actions,
+  .interspan-message-run-item:is(:hover, :focus-within) > .interspan-message-run-foot > .interspan-message-run-actions { opacity: 1; }
+  .interspan-message-run-foot { align-items: center; min-block-size: 1lh; }
+  .interspan-message-run-foot > .interspan-message-run-actions { margin-block: calc((1lh - var(--interspan-control-small-height)) / 2); }
 }
 .interspan-message-run[data-variant="bubble"] {
   inline-size: fit-content;
@@ -131,5 +136,46 @@
 .interspan-chat-reference:focus-visible { outline-offset: var(--interspan-space-4); }
 @media (pointer: coarse) {
   .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-items: center; }
+}
+/* Reflow reading content alongside details. Wide editing canvases retain AppFrame's behavior. */
+@media (min-width: 1100px) {
+  .interspan-chat-workspace .interspan-app-frame[data-inspector] .interspan-app-frame-body {
+    grid-template-columns: minmax(0, 1fr) min(var(--interspan-size-inspector), 38%);
+    column-gap: var(--interspan-space-24);
+  }
+  .interspan-chat-workspace .interspan-app-frame-side {
+    grid-area: 1 / 2 / -1 / 3;
+    inline-size: 100%;
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interspan-chat-workspace .interspan-app-frame[data-inspector] .interspan-app-frame-work {
+    padding-inline-end: 0;
+  }
+}
+@media (max-width: 1099px) {
+  .interspan-chat-workspace .interspan-app-frame-side {
+    inset: 0;
+    inline-size: auto;
+    border: 0;
+  }
+}
+.interspan-chat-workspace .interspan-promptbox-input {
+  max-block-size: min(var(--interspan-size-chart-large), 22dvh);
+}
+.interspan-chat-workspace .interspan-promptbox-attachments {
+  max-block-size: 16dvh;
+  overflow-y: auto;
+}
+.interspan-toolchain-summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font: var(--interspan-font-label);
+  color: var(--interspan-color-text-secondary);
+  padding-block: var(--interspan-space-8);
+}
+.interspan-toolchain [data-status="neutral"] .interspan-toolchain-dot { background: transparent; }
+@media (pointer: coarse) {
+  .interspan-toolchain-summary { min-block-size: var(--interspan-size-target); }
 }
 }

@@ -6,6 +6,7 @@ export type MessageRunProps = {
   role: MessageRole;
   /** Display label, such as You or Claude Code. */
   author: string;
+  authorHref?: string;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
   tag?: string;
@@ -26,7 +27,9 @@ export function MessageRun(props: MessageRunProps) {
       <div class="interspan-message-run-main">
         <header class="interspan-message-run-head">
           <span class="interspan-message-run-who">
-            <span class="interspan-message-run-author">{props.author}</span>
+            {props.authorHref ? (
+              <a class="interspan-message-run-author" href={props.authorHref}>{props.author}</a>
+            ) : <span class="interspan-message-run-author">{props.author}</span>}
             <Show when={props.tag}><span class="interspan-message-run-tag">{props.tag}</span></Show>
             <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
           </span>

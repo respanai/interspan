@@ -1,8 +1,57 @@
 "use client";
-import { useId, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useId, type ReactNode } from "react";
 import { Badge, type BadgeTone } from "./badge";
 import { ScrollArea } from "./scroll-area";
 import { Text } from "./text";
+
+/** When an inspector fills the window it owns focus. Leave nested dialogs and body portals usable. */
+function watchInspector(panel: HTMLElement) {
+  const chat = panel.closest(".interspan-chat-workspace");
+  const query = window.matchMedia(chat ? "(max-width: 1099px)" : "(max-width: 639px)");
+  const blocked = new Set<HTMLElement>();
+  const cycle = (event: KeyboardEvent) => {
+    if (event.key !== "Tab" || event.defaultPrevented || !(event.target instanceof Node) || !panel.contains(event.target)) return;
+    const targets = Array.from(panel.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, [tabindex], summary, iframe"))
+      .filter((node) => node.tabIndex >= 0 && !node.matches(":disabled") && node.getClientRects().length && !node.closest("[inert]"));
+    const first = targets[0], last = targets.at(-1);
+    if (first && last && event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  };
+  const release = () => {
+    panel.removeEventListener("keydown", cycle);
+    panel.removeAttribute("role");
+    panel.removeAttribute("aria-modal");
+    blocked.forEach((node) => { node.inert = false; });
+    blocked.clear();
+  };
+  const update = () => {
+    release();
+    if (!query.matches || !panel.closest(".interspan-app-frame-side, .interspan-dock-panel")) return;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.addEventListener("keydown", cycle);
+    for (let node = panel; node.parentElement && node !== document.body && !node.matches(".interspan-page"); node = node.parentElement) {
+      for (const sibling of Array.from(node.parentElement.children)) {
+        if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert && !sibling.matches("dialog, script, style")) {
+          sibling.inert = true;
+          blocked.add(sibling);
+        }
+      }
+    }
+    if (!panel.contains(document.activeElement)) panel.querySelector<HTMLButtonElement>(".interspan-inspector-close")?.focus({ preventScroll: true });
+  };
+  // Let the workspace remember the opener before it becomes inert.
+  let mounted = true;
+  queueMicrotask(() => { if (mounted) update(); });
+  query.addEventListener("change", update);
+  return () => {
+    mounted = false;
+    query.removeEventListener("change", update);
+    release();
+  };
+}
 
 /** The selected thing's state, once, beside the line under the title. A word or two. */
 export type InspectorStatus = { label: string; tone: BadgeTone };
@@ -23,8 +72,14 @@ export function Inspector(props: {
   children: ReactNode;
 }) {
   const id = useId();
+  const panel = useRef<HTMLElement>(null);
+  const closable = Boolean(props.onClose);
+  useLayoutEffect(() => {
+    if (closable && panel.current) return watchInspector(panel.current);
+  }, [closable]);
   return (
     <aside
+      ref={panel}
       className="interspan-inspector"
       data-standing={props.onClose ? undefined : ""}
       aria-labelledby={id}

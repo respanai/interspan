@@ -110,11 +110,9 @@
 .interspan-button:is(:disabled, [aria-disabled="true"]) {
   cursor: default;
 }
-.interspan-button[data-variant="primary"]:is(:disabled, [aria-disabled="true"]) {
-  background-color: var(--interspan-color-text-secondary);
-}
-.interspan-button[data-variant="danger"]:is(:disabled, [aria-disabled="true"]) {
-  background-color: var(--interspan-color-text-secondary);
+.interspan-button:is([data-variant="primary"], [data-variant="danger"]):is(:disabled, [aria-disabled="true"]):not([data-pending]) {
+  background-color: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text-tertiary);
 }
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
   color: var(--interspan-color-text-quaternary);

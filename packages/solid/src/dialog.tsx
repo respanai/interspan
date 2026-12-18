@@ -120,7 +120,7 @@ export function Dialog(props: DialogProps) {
           k === "confirm"
             ? dialog.querySelector<HTMLElement>("[data-dialog-cancel]")
             : (dialog.querySelector<HTMLElement>('.interspan-dialog-body [role="tab"][aria-selected="true"]') ??
-              dialog.querySelector<HTMLElement>(".interspan-dialog-content :is(input:not([type=hidden]), textarea, select, button, a[href]):not(:disabled), .interspan-dialog-actions :is(button, a[href]):not(:disabled)"));
+              dialog.querySelector<HTMLElement>(".interspan-dialog-content :is(input:not([type=hidden]), textarea, select, button, a[href], [tabindex='0']):not(:disabled, [tabindex='-1']), .interspan-dialog-actions :is(button, a[href]):not(:disabled)"));
         (start ?? dialog).focus();
       }
       if (!isOpen && dialog.open) dialog.close();
