@@ -1,3 +1,4 @@
+import { flag } from "./flag";
 /**
  * A setting that is on or off and applies as it changes: billed yearly, a kind of cookie. The whole line is pressed. A
  * choice sent later with a form is a Checkbox.
@@ -6,7 +7,7 @@ export function Switch(props: {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
-  /** large (the default) beside a form's fields; small for a row of small controls, a small button high with label-size words. */
+  /** Left out, the page decides: small in an app or screen Page, large elsewhere. large beside a form's fields; small for a row of small controls, a small button high with label-size words. */
   size?: "small" | "large";
   /** Shown but not pressable: the words go faint and the track is dashed. */
   disabled?: boolean;
@@ -14,7 +15,7 @@ export function Switch(props: {
   hideLabel?: boolean;
 }) {
   return (
-    <div class="interspan-choice" data-size={props.size ?? "large"}>
+    <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}>
       <label class="interspan-choice-option">
         <input
           type="checkbox"

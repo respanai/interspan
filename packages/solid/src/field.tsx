@@ -4,7 +4,7 @@ import { flag, passThrough, type FieldPassThroughProps } from "./flag";
 import { fieldError } from "./field-error";
 
 type Common = {
-  /** large (the default) in a form; small beside small buttons, as in a filter row. Same heights as Button. */
+  /** Left out, the page decides: small in an app or screen Page, large elsewhere. large in a form; small beside small buttons, as in a filter row. Same heights as Button. */
   size?: "small" | "large";
   label: string;
   name: string;
@@ -115,7 +115,7 @@ export function Field(props: Common & (Line | Lines)) {
   return (
     <div
       class="interspan-field"
-      data-size={props.size ?? "large"}
+      data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       data-invalid={flag(!!error())}
       data-keyboard-focus={flag(isKeyboardFocus())}
       data-mono={flag(props.mono)}

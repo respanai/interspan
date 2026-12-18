@@ -46,7 +46,7 @@ export default function Page() {
                 size
               </Code>,
               "small, large. Every field and button in the form takes it, so a button is never smaller than the fields above it",
-              "large",
+              "small in an app, else large",
             ],
             [
               <Code key="density" copy>density</Code>,

@@ -13,7 +13,7 @@ export function RadioGroup(
     name: string;
     options: RadioOption[];
     required?: boolean;
-    /** large (the default) for a form; small for a row of small controls, a small button high with label-size words. */
+    /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
     size?: "small" | "large";
     /** Shown but not pressable: the words go faint and the circles are dashed. */
     disabled?: boolean;
@@ -30,7 +30,7 @@ export function RadioGroup(
     <fieldset
       className="interspan-choice"
       role="radiogroup"
-      data-size={props.size ?? "large"}
+      data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       disabled={props.disabled}
       data-invalid={flag(!!props.error)}
       aria-invalid={props.error ? true : undefined}

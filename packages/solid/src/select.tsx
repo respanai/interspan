@@ -12,7 +12,7 @@ export type SelectOption = { value: string; label: string };
  */
 export function Select(
   props: {
-    /** large (the default) in a form; small beside small buttons, as in a filter row. Same heights as Button. */
+    /** Left out, the page decides: small in an app or screen Page, large elsewhere. large in a form; small beside small buttons, as in a filter row. Same heights as Button. */
     size?: "small" | "large";
     label: string;
     name: string;
@@ -48,7 +48,7 @@ export function Select(
   return (
     <div
       class="interspan-field interspan-select"
-      data-size={props.size ?? "large"}
+      data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       data-invalid={flag(!!error())}
       data-fill={flag(props.fill)}
       data-keyboard-focus={flag(isKeyboardFocus())}

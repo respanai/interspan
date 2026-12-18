@@ -20,7 +20,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
-            [<Code key="s" copy>size</Code>, "small in a dense form row, large in a form: the heights and text of Button", "large"],
+            [<Code key="s" copy>size</Code>, "small in a dense form row, large in a form: the heights and text of Button", "small in an app, else large"],
             [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],
             [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
             [<Code key="2" copy>options</Code>, "value, label", "Required"],

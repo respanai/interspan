@@ -6,6 +6,7 @@ import { CodeBlock } from "./code";
 import { ScrollArea } from "./scroll-area";
 import { FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
+import { flag } from "./flag";
 
 type Shared = {
   open: boolean;
@@ -179,6 +180,7 @@ export function Dialog(props: DialogProps) {
             id={formId}
             class="interspan-dialog-form interspan-sized"
             data-size="large"
+            data-size-default=""
             onSubmit={(e) => {
               e.preventDefault();
               const data = new FormData(e.currentTarget);
@@ -297,7 +299,7 @@ export function Dialog(props: DialogProps) {
             </Show>
             <Show when={hasActions()}>
               {/* A form's buttons take its fields' size; a confirm or a secret has no fields, so its buttons stay small. */}
-              <div class={props.kind === "form" ? "interspan-dialog-actions interspan-sized" : "interspan-dialog-actions"} data-size={props.kind === "form" ? "large" : undefined}>
+              <div class={props.kind === "form" ? "interspan-dialog-actions interspan-sized" : "interspan-dialog-actions"} data-size={props.kind === "form" ? "large" : undefined} data-size-default={flag(props.kind === "form")}>
                 <Actions />
               </div>
             </Show>

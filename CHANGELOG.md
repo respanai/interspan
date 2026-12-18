@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.105.0 (2026-12-18)
+
+- An app works at the small size. In a Page with layout `app` or `screen`, a Field, Select, Form, form Dialog, Checkbox, RadioGroup or Switch given no `size` is small (32), as its buttons already are, so a signed-in app no longer mixes 44 fields with 32 buttons. On a phone they keep a finger's height, as groups do. A `size` given still wins, and every other page (a site, a door, a docs page) keeps large.
+- The same in `@interspan/solid`.
+
 ## 0.104.2 (2026-12-18)
 
 PromptBox marks focus once

@@ -1,4 +1,5 @@
 import { Show, type JSX } from "solid-js";
+import { flag } from "./flag";
 
 /**
  * A form, set out for you: its fields one under another 24 apart, its buttons in a row 40 under the last field, the one it
@@ -10,7 +11,7 @@ export function Form(props: {
   action?: string;
   onSubmit?: JSX.EventHandler<HTMLFormElement, SubmitEvent>;
   id?: string;
-  /** large (the default) for a form of its own, small for a few fields inside a dense panel. */
+  /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form of its own, small for a few fields inside a dense panel. */
   size?: "small" | "large";
   /** compact keeps fields and actions 16 apart inside an inspector or small panel. */
   density?: "default" | "compact";
@@ -22,8 +23,8 @@ export function Form(props: {
 }) {
   return (
     <form class="interspan-form" data-density={props.density ?? "default"} action={props.action} onSubmit={(e) => props.onSubmit?.(e)} id={props.id}>
-      <div class="interspan-form-fields interspan-sized" data-size={props.size ?? "large"}>{props.children}</div>
-      <div class="interspan-form-actions interspan-sized" data-size={props.size ?? "large"}>{props.actions}</div>
+      <div class="interspan-form-fields interspan-sized" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}>{props.children}</div>
+      <div class="interspan-form-actions interspan-sized" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}>{props.actions}</div>
       <Show when={props.note}>
         <p class="interspan-form-note">{props.note}</p>
       </Show>
