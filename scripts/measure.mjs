@@ -527,6 +527,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         if (Math.abs(g - 8) > 1) fails.push(`${path} ${sel} “${what}”: a label or note stands ${g} off (want 8)`);
       }
     }
+    // A list's marks stand 12 apart: closer than the list to what follows (24), further than its label (8).
+    if (width === 1440) {
+      await p.goto(base + "/pages/radio-group/");
+      await p.evaluate(() => document.fonts.ready);
+      const pitches = await p.evaluate(() => {
+        const { gap } = window.__proximity;
+        return [...document.querySelectorAll("fieldset.interspan-choice")].flatMap((f) => {
+          const marks = [...f.querySelectorAll(".interspan-choice-option input")];
+          return marks.slice(1).map((m, i) => [f.querySelector("legend")?.innerText || "", Math.round(gap(marks[i], m) * 10) / 10]);
+        });
+      });
+      for (const [what, g] of pitches) {
+        checks++;
+        if (Math.abs(g - 12) > 1) fails.push(`/pages/radio-group/ “${what}”: options stand ${g} apart (want 12)`);
+      }
+    }
     for (const name of blocks) {
       const path = `/blocks/${name}/view/`;
       await p.goto(base + path);
