@@ -409,7 +409,7 @@ main:focus {
 @media (max-width: 639px) {
   .rules > li {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--interspan-space-8);
+    gap: var(--interspan-gap-label);
   }
 }
 /* On a stage there is no margin column: a sidenote follows its paragraph. */

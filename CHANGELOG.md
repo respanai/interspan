@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.99.0 (2026-12-18)
+
+One size per level
+
+- Type: on a phone, body and reading text are 16, the input's size (were 15). A field's words, a large button's, a paragraph's and a list's are one size, and a field never reads larger than the words around it.
+- Section: in an app settings group, every item (a field's words, a button's, a segment, an option, a table's row, a line of words) takes the group's control size: 13 on a desktop, 16 on a phone. Labels and column names stay at 13. On a phone a section's name is the heading's 18, over its items (was 15, under the fields at 16).
+- Sign in: Continue with Google and Continue are one size on a phone (were 15 and 16).
+- Callout and Pager: the kind and the Previous or Next label stand a label's step (12) over what they name (were 8).
+- Skill: one size per level; a parent never reads smaller than what it holds, except a number made to be the hero; on a phone body is the input's size. `measure` checks every block at 1440 and 390.
+
 ## 0.98.0 (2026-12-18)
 
 Conversations with fewer lines

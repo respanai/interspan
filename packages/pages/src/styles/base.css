@@ -206,14 +206,12 @@
   --interspan-control-tracking: var(--interspan-tracking-body);
   --interspan-button-icon-size: var(--interspan-size-icon-large);
 }
-/* A table in a settings group keeps a table's own small actions (Remove), on a phone too: the row's words set its size. */
+/* A table in a settings group keeps a table's own small actions (Remove) at a small height, on a phone too, in the
+   words of the row they sit in. */
 @media (max-width: 639px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-table-frame {
     --interspan-control-height: var(--interspan-control-small-height);
     --interspan-control-padding: var(--interspan-control-small-padding);
-    --interspan-control-font: var(--interspan-font-label);
-    --interspan-control-tracking: var(--interspan-tracking-label);
-    --interspan-button-icon-size: var(--interspan-size-icon);
   }
 }
 }
