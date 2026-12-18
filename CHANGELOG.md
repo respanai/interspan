@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.102.0 (2026-12-18)
+
+An app holds its top
+
+- Page: in an app layout, the page's title (Heading display) stays where it rests while the work scrolls, from a tablet up, with a hairline once the work passes under it. On a phone it scrolls away.
+- Heading: `tools` holds a page title's filters and search on lines under the title, so they hold with it. React and Solid.
+
 ## 0.101.0 (2026-12-18)
 
 One size per surface

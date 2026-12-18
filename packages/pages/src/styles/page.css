@@ -73,6 +73,44 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-side .interspan-nav-name > * {
   color: var(--interspan-color-text-tertiary);
 }
+/* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
+   under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
+   above it. Its hairline shows once the work has passed under it. On a phone the title scrolls away and leaves the window
+   to the work. */
+@media (min-width: 640px) {
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
+    position: sticky;
+    top: calc(var(--interspan-size-header) + var(--interspan-page-top));
+    z-index: 1;
+    padding-block-end: var(--interspan-space-16);
+    margin-block-end: calc(var(--interspan-space-16) * -1);
+    background: var(--interspan-color-bg);
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before,
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before {
+    bottom: 100%;
+    height: var(--interspan-page-top);
+    background: var(--interspan-color-bg);
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
+    bottom: 0;
+    border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+    opacity: 0;
+  }
+  @supports (animation-timeline: scroll()) {
+    .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
+      animation: interspan-page-fade both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--interspan-space-12);
+    }
+  }
+}
 /* A door: one task alone, in the middle of the window. As much room is kept under the work as the header and the page's
    top take above it, so the door sits on the window's own middle and not low in it. Two equal spacers and not centring,
    so a door taller than the window (a phone held sideways) starts under the header and scrolls, never cut at its top, and
