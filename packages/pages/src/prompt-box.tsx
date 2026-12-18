@@ -77,7 +77,7 @@ export type PromptBoxProps = {
 /**
  * A framed multi-line agent composer that stands alone (such as `variant="hero"` on a home screen) or inside a PromptBar.
  * Supports auto-growing text, top attachments, an optional contextual strip, a quiet bottom toolbar, an unclipped popover
- * slot for `@`/`/` menus, and keyboard-only focus rings matching Field.
+ * slot for `@`/`/` menus, and a single focus edge on the active control.
  */
 export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
   const internalRef = useRef<HTMLTextAreaElement>(null);

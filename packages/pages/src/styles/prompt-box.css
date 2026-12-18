@@ -35,12 +35,12 @@
     border-color: var(--interspan-color-border-strong);
   }
 }
-.interspan-promptbox:focus-within {
+/* Use the existing edge for input focus. Toolbar buttons own their own keyboard outline. */
+.interspan-promptbox:has(> .interspan-promptbox-input:focus) {
   border-color: var(--interspan-color-border-strong);
 }
-.interspan-promptbox[data-keyboard-focus]:focus-within {
+.interspan-promptbox[data-keyboard-focus]:has(> .interspan-promptbox-input:focus) {
   border-color: var(--interspan-color-focus);
-  box-shadow: 0 0 0 var(--interspan-size-focus) var(--interspan-color-focus-ring);
 }
 .interspan-promptbox[data-disabled="true"] {
   background: var(--interspan-color-bg-subtle);

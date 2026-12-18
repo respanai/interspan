@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.104.2 (2026-12-18)
+
+PromptBox marks focus once
+
+- Focusing the text area by keyboard, pointer or on page load changes the existing border. Tabbing to an action highlights only that action.
+
 ## 0.104.1 (2026-12-18)
 
 Command search and chat prompts
