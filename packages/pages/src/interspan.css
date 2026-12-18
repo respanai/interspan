@@ -61,3 +61,11 @@
 @import "./styles/file-button.css";
 @import "./styles/heading.css";
 @import "./styles/video.css";
+@import "./styles/message.css";
+@import "./styles/tool-chain.css";
+@import "./styles/prompt-bar.css";
+@import "./styles/terminal-frame.css";
+@import "./styles/artifact-frame.css";
+@import "./styles/comment.css";
+@import "./styles/avatar.css";
+@import "./styles/empty-state.css";

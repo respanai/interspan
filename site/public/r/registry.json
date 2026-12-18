@@ -1702,6 +1702,184 @@
           "target": "components/interspan/styles/file-button.css"
         }
       ]
+    },
+    {
+      "name": "interspan-avatar",
+      "type": "registry:component",
+      "title": "Interspan avatar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/avatar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/avatar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/avatar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/avatar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/avatar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-empty-state",
+      "type": "registry:component",
+      "title": "Interspan empty-state",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/empty-state.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/empty-state.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/empty-state.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/empty-state.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/empty-state.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-message",
+      "type": "registry:component",
+      "title": "Interspan message",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/message.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/message.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/message.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/message.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-tool-chain",
+      "type": "registry:component",
+      "title": "Interspan tool-chain",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tool-chain.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/tool-chain.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tool-chain.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/tool-chain.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tool-chain.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-prompt-bar",
+      "type": "registry:component",
+      "title": "Interspan prompt-bar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/prompt-bar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/prompt-bar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/prompt-bar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/prompt-bar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/prompt-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-terminal-frame",
+      "type": "registry:component",
+      "title": "Interspan terminal-frame",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/terminal-frame.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/terminal-frame.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/terminal-frame.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/terminal-frame.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/terminal-frame.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-artifact-frame",
+      "type": "registry:component",
+      "title": "Interspan artifact-frame",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/artifact-frame.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/artifact-frame.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/artifact-frame.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/artifact-frame.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/artifact-frame.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-comment",
+      "type": "registry:component",
+      "title": "Interspan comment",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/badge.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/comment.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/comment.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/comment.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/comment.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/comment.css"
+        }
+      ]
     }
   ]
 }

@@ -83,6 +83,14 @@ export const registry = {
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
   "file-button": { files: ["file-button.tsx", "styles/file-button.css"], needs: ["button"] },
+  avatar: { files: ["avatar.tsx", "styles/avatar.css"] },
+  "empty-state": { files: ["empty-state.tsx", "styles/empty-state.css"] },
+  message: { files: ["message.tsx", "styles/message.css"], needs: ["avatar"] },
+  "tool-chain": { files: ["tool-chain.tsx", "styles/tool-chain.css"] },
+  "prompt-bar": { files: ["prompt-bar.tsx", "styles/prompt-bar.css"] },
+  "terminal-frame": { files: ["terminal-frame.tsx", "styles/terminal-frame.css"] },
+  "artifact-frame": { files: ["artifact-frame.tsx", "styles/artifact-frame.css"] },
+  comment: { files: ["comment.tsx", "styles/comment.css"], needs: ["badge"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;

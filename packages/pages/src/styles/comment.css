@@ -1,0 +1,58 @@
+/* Comment: review comment with optional spot quote and hairline-indented replies. */
+@layer interspan.components {
+.interspan-comment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  padding-top: var(--interspan-space-16);
+  min-width: 0;
+}
+.interspan-comment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-comment-author {
+  color: var(--interspan-color-text);
+}
+.interspan-comment-meta {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-comment-quote {
+  margin: 0;
+  padding-inline-start: var(--interspan-space-12);
+  border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-border-strong);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-comment-body {
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-text);
+  overflow-wrap: anywhere;
+}
+.interspan-comment-replies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  padding-inline-start: var(--interspan-space-16);
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-comment-reply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-4);
+}
+.interspan-comment-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  padding-top: var(--interspan-space-8);
+}
+}

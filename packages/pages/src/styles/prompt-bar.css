@@ -1,0 +1,35 @@
+/* PromptBar: sticky composer bar at the foot of a thread. */
+@layer interspan.components {
+.interspan-promptbar {
+  background: var(--interspan-color-bg);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  padding-block: var(--interspan-space-12);
+}
+.interspan-promptbar[data-sticky="true"] {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.interspan-promptbar-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-width: 0;
+}
+.interspan-promptbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-promptbar-hint {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+@media (pointer: coarse) {
+  .interspan-promptbar-hint {
+    display: none;
+  }
+}
+}
