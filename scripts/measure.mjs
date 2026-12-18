@@ -850,6 +850,31 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     return { chat, hero, plain, bubble };
   });
   eq(at + " chat and hero radii", Number([...radii.chat, ...radii.hero].every((r) => r === radii.bubble && r !== radii.plain)), 1);
+  // The focused text area changes the border. A toolbar button has its own outline instead.
+  if (width === 1440 || width === 390) {
+    const box = p.locator(".interspan-promptbox");
+    const input = box.locator("textarea");
+    const resting = await box.evaluate((el) => getComputedStyle(el).borderColor);
+    const singleCue = () => box.evaluate(async (el, idle) => {
+      await Promise.allSettled(el.getAnimations().map((a) => a.finished));
+      const frame = getComputedStyle(el);
+      const active = document.activeElement;
+      if (!el.contains(active) || frame.boxShadow !== "none" || frame.outlineStyle !== "none") return false;
+      const outlined = getComputedStyle(active).outlineStyle !== "none";
+      return active.matches("textarea") ? !outlined && frame.borderColor !== idle
+        : active.matches("button") && outlined && frame.borderColor === idle;
+    }, resting);
+    await input.focus();
+    eq(at + " prompt programmatic focus", Number(await singleCue()), 1);
+    await input.blur();
+    await input.click();
+    eq(at + " prompt pointer focus", Number(await singleCue()), 1);
+    await p.keyboard.press("Tab");
+    eq(at + " prompt action focus", Number(await singleCue()), 1);
+    await p.keyboard.press("Shift+Tab");
+    eq(at + " prompt keyboard focus", Number(await singleCue()), 1);
+    await input.blur();
+  }
   const outgoing = await p.locator('.interspan-message-run[data-variant="bubble"]').evaluate((run) => {
     const right = (el) => el.getBoundingClientRect().right;
     return {
