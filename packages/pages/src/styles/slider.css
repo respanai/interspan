@@ -57,6 +57,24 @@
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
   outline-offset: calc(var(--interspan-space-4) * 0);
 }
+/* With its value: the track, then the value a label's step after it, in the width of the longest value, in the type of a Meter's value. The label spans both. */
+.interspan-slider[data-value] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--interspan-gap-label);
+  align-items: center;
+}
+.interspan-slider[data-value] label {
+  grid-column: 1 / -1;
+}
+.interspan-slider output {
+  min-width: calc(var(--interspan-slider-widest) * 1ch);
+  font: var(--interspan-font-label);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  text-align: end;
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
+}
 .interspan-slider input:disabled {
   cursor: not-allowed;
 }

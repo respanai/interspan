@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-55 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+57 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -33,7 +33,7 @@ Color, weight and words.
 
 - Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus-ring`.
 - One palette. Every color is a gray, black, white or a hue from it, or a mix of two. Nothing has colors of its own: not video, borders or focus. Kept in: `--interspan-color-gray-1…9`, `--interspan-color-black`, `--interspan-color-white`, `color-mix(in oklch, …)`.
-- An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that. Kept in: `Button danger`, `Dialog tone="danger"`.
+- An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that. In a row of a table, where it repeats on every line, it is a plain button that opens that dialog: a red fill per row shouts. Kept in: `Button danger`, `Dialog tone="danger"`.
 - One filled action in view, and at most one bracket button on a page. Everything beside it is quieter. Kept in: `Button primary`, `Button bracket`, `Button secondary`.
 - Sentence case and the fewest words. Never “successfully”, never “please”.
 - A button names what it does.
@@ -94,6 +94,8 @@ What stands close belongs together.
 - A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room. Kept in: `Field`, `Select`, `Slider`, `Meter`, `Progress`, `RadioGroup`, `Segmented showLabel`, `Stat`.
 - A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off. Kept in: `Field hint`, `Field error`, `Progress`.
 - The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target. Kept in: `RadioGroup`, `Checkbox`.
+- Items that can run to two lines stand further apart than the lines inside one item, or a wrapped item reads as two. So a List of sentences steps 16 where a list of single choices steps 8. Kept in: `List`, `RadioGroup`.
+- A value that moves with a control sits beside it in a width kept for its longest value, never inside the label, so neither the label nor the track moves as it changes. Kept in: `Slider format`, `Meter`.
 - A page title heads what it names, so it stands at least as far over the first part as the parts stand from each other (40), never closer, or it reads as one more part. Kept in: `Heading`, `Narrow`, `Page layout="app"`, `measure`.
 - Words that say what a button does are its label: a label's step (12) over the row of buttons, not a part's step off. A Section in an app sets this for words over a Row. Kept in: `Section`, `Row`, `Text`.
 - In a grid of small groups (stats, figures), rows stand a part's step apart, at least twice what a group holds inside, so each reads as one. Kept in: `Grid`, `Stat`.

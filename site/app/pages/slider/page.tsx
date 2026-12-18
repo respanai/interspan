@@ -22,6 +22,7 @@ export default function Page() {
             [<Code key="2" copy>value, onChange</Code>, "The value, owned by the page.", "Required"],
             [<Code key="3" copy>step</Code>, "How far one move goes.", "1"],
             [<Code key="4" copy>hideLabel</Code>, "true, false", "false"],
+            [<Code key="6" copy>format</Code>, "count, money, percent, duration: shows the value after the track", "None"],
             [<Code key="5" copy>disabled</Code>, "true, false", "false"],
           ]}
         />

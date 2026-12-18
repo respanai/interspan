@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.92.0 (2026-12-18)
+
+A slider shows its value
+
+- Slider: `format` (count, money, percent, duration, as Meter takes) shows the value after the track, a label's step off, in a Meter value's type and a width kept for the longest value, so the track never moves as it changes. A count keeps the step's decimals. Settings, Review and the playground use it in place of a value in the label or a loose text beside the slider.
+- Blocks: API keys' Revoke asks first, in a danger confirm.
+- Skill: a row action that cannot be undone is plain in the row and danger in its confirm; items that can wrap stand further apart than an item's own lines; a moving value sits beside its control, never in its label.
+- The same in `@interspan/solid`.
+
 ## 0.91.0 (2026-12-18)
 
 A label stands further off than what it names
