@@ -314,6 +314,7 @@
   box-sizing: border-box;
   background: var(--interspan-color-bg-raised);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
   box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
   color: var(--interspan-color-text);
   white-space: nowrap;

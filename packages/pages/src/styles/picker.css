@@ -49,7 +49,7 @@
   background: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
-  border-radius: var(--interspan-radius);
+  border-radius: var(--interspan-radius-surface);
   box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
   /* The gap to the picker and the window's edge, read by the script in pixels. */
   scroll-margin: var(--interspan-space-4);
@@ -143,7 +143,7 @@
   padding-inline: var(--interspan-control-small-padding);
   border: 0;
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border-raised);
-  border-radius: var(--interspan-radius);
+  border-radius: 0;
   background: none;
   color: var(--interspan-color-text);
   font: var(--interspan-font-label);

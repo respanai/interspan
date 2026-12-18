@@ -223,8 +223,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["CodeBlock", "measure"],
       },
       {
-        rule: "Square corners and hairlines. Depth is a line, never a shadow.",
-        kept: ["--interspan-radius", "--interspan-size-line"],
+        rule: "Square corners and hairlines. Depth is a line, never a shadow. A site that wants round corners sets data-shape=\"round\" on html once; never round one part by hand.",
+        kept: ["--interspan-radius", "--interspan-radius-surface", "--interspan-radius-mark", "--interspan-size-line"],
       },
       {
         rule: "Two control heights. There is no third.",

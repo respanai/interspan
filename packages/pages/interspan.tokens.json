@@ -1921,7 +1921,33 @@
       "value": 0,
       "unit": "px"
     },
-    "$description": "Every corner"
+    "$description": "Every corner, unless the site chooses round"
+  },
+  "shape": {
+    "round": {
+      "$type": "dimension",
+      "control": {
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$description": "A button, field, select or the track of a Segmented or Stepper"
+      },
+      "surface": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "What floats: a dialog, menu, tooltip or command"
+      },
+      "mark": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "A small mark: a checkbox, badge, slider thumb, day or code chip"
+      }
+    }
   },
   "duration": {
     "$type": "duration",

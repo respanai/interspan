@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.90.0 (2026-12-18)
+## 0.91.0 (2026-12-18)
 
 A label stands further off than what it names
 
@@ -16,6 +16,12 @@ A label stands further off than what it names
 - Grid: under the desktop width, rows of stats stand 24 apart (was 16), twice what a stat holds inside.
 - Blocks: Settings' Delete workspace is a danger button, as its confirm is. Dashboard drops the one sparkline that repeated the chart under it.
 - Skill: the Proximity rules name the three tokens, and a label is never closer than the lines it names; new rules for a page title over its parts, words over buttons, rows of small groups, and danger for what cannot be undone. `measure` checks labels at 12, notes at 8 and a list's lines at 8.
+- The same in `@interspan/solid`.
+
+## 0.90.0 (2026-12-18)
+
+- Round corners, by choice: `data-shape="round"` on `html` rounds buttons, fields, selects and tracks by 6, what floats (dialogs, menus, pickers, tooltips, a chart's card) by 8, and small marks (checkboxes, switches, badges, slider thumbs, days, code chips) by 4. Set it on any element to round only what is inside. A box inside a track keeps the track's curve. Square stays the default.
+- Tokens: `--interspan-radius-surface` and `--interspan-radius-mark` join `--interspan-radius`, and `shape` in tokens.ts holds the round values.
 - The same in `@interspan/solid`.
 
 ## 0.89.1 (2026-12-18)

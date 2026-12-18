@@ -118,6 +118,8 @@
   --interspan-gap-label: var(--interspan-space-12);
   --interspan-gap-part: var(--interspan-space-24);
   --interspan-radius: 0;
+  --interspan-radius-surface: var(--interspan-radius);
+  --interspan-radius-mark: var(--interspan-radius);
 
   --interspan-duration-fast: 150ms;
   --interspan-duration-arrive: 200ms;
@@ -257,6 +259,12 @@
 :root[data-switching] *::before,
 :root[data-switching] *::after {
   transition: none !important;
+}
+/* Round, chosen by the site: on <html>, or on any part of a page. */
+[data-shape="round"] {
+  --interspan-radius: 6px;
+  --interspan-radius-surface: 8px;
+  --interspan-radius-mark: 4px;
 }
 :root[data-mono="roboto"] {
   --interspan-font-family-mono: "Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;

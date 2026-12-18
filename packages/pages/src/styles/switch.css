@@ -17,7 +17,7 @@
   inset-inline-start: calc(var(--interspan-switch-inset) - var(--interspan-size-line));
   width: var(--interspan-size-mark);
   height: var(--interspan-size-mark);
-  border-radius: var(--interspan-radius);
+  border-radius: max(0%, calc(var(--interspan-radius-mark) - var(--interspan-switch-inset)));
   background: var(--interspan-color-border-strong);
   transition:
     translate var(--interspan-duration-fast) var(--interspan-ease-arrive),
