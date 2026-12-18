@@ -49,6 +49,7 @@ export default function Demos() {
         </Stack>
         <Rows
           items={[
+            { href: "/demos/chat/", lead: "Chat", title: "A shared conversation", trail: "ChatWorkspace, MessageRun" },
             { href: "/demos/agent-workspace/", lead: "Workspace", title: "An agent conversation", trail: "AgentWorkspace, PromptBox" },
             { href: "/demos/lab/", lead: "Lab", title: "A research lab’s home", trail: "Rows, Figures" },
             { href: "/demos/docs/", lead: "Docs", title: "A quickstart for a small library", trail: "CodeGroup, Pager" },

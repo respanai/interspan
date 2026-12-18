@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.98.0 (2026-12-18)
+
+Conversations with fewer lines
+
+- ChatWorkspace: a centered transcript and matching fixed prompt, without the toolbar and footer separator lines of a canvas editor. It keeps AgentWorkspace's viewport, scrolling and inspector focus behavior.
+- MessageRun and MessageRunItem: consecutive messages under one speaker identity. Avatar identity is separate from the displayed name. Open turns, optional quiet human bubbles and inline timestamps use space instead of borders.
+- ChatReference: a compact linked thread, artifact or file inside a conversation, without a surrounding card.
+- Inspector sections and headers use 16 of padding, with 12 between a section name and its content. Sidebar navigation groups use 16 between groups. A divider no longer comes with a full extra section's worth of space.
+- Nav items can carry a compact readable status badge beside their label.
+- Form gains an optional compact density with fields and actions 16 apart. List gains a plain variant with no marks, rules or insets and items 8 apart. Existing spacing and variants stay unchanged.
+- React and Solid parity, registry, docs and responsive chat examples.
+
 ## 0.97.0 (2026-12-18)
 
 An agent workspace that stays on screen

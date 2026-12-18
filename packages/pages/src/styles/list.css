@@ -53,6 +53,14 @@
 .interspan-list[data-variant="ruled"] li:last-child {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+/* Plain: a compact list with no marks, rules or insets. */
+.interspan-list[data-variant="plain"] {
+  gap: var(--interspan-space-8);
+}
+.interspan-list[data-variant="plain"] li {
+  padding: 0;
+  text-box: normal;
+}
 /* Two columns read across, row by row, on the full width: each column keeps a line under the measure. */
 .interspan-list[data-columns="2"] {
   display: grid;

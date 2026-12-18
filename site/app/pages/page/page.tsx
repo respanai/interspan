@@ -69,7 +69,7 @@ export default function Page() {
             prop("social", "Icon links, such as GitHub, at the end of the header.", "None"),
             prop("search", "A Command.", "None"),
             prop("actions", "Buttons at the end of the header.", "None"),
-            prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under. An endpoint's page takes a method, shown after its name in the method's color.", "None"),
+            prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under. An endpoint's page takes a method, shown after its name in the method's color. An optional badge with label and tone gives a row a readable status beside its name.", "None"),
             prop("rail", "A column held in view beside the text from 1100 wide. narrow: the page's own contents. wide: half the page, for a request and response, and after the text under 1100. narrow is left out under 1100.", "None"),
             prop("mode", "light or dark, always.", "The reader's setting"),
             prop("modeSwitch", "A sun or moon switch at the end of a site's header. Not with mode, header side, or an app, screen or door layout: an app keeps the mode in Settings with ModeSetting.", "false"),

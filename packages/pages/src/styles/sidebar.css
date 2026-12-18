@@ -65,7 +65,7 @@
   --interspan-nav-step: calc(var(--interspan-space-4) * 0);
   flex: 1 1 auto;
   min-block-size: 0;
-  gap: var(--interspan-space-24);
+  gap: var(--interspan-space-16);
   margin-block-start: var(--interspan-space-24);
   padding-inline: var(--interspan-sidebar-inset);
 }
@@ -141,10 +141,10 @@
 }
 /* With icons, a row's words start after the icon's room, and a page's own pages start on its name's edge, with a hairline
    down the icon's middle beside them, so the eye sees whose they are and where they end. The hairline takes no room. */
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) {
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):is(:has(> .interspan-nav-icon), [data-badge]) {
   display: flex;
 }
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow) {
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   min-inline-size: 0;
   overflow: hidden;
   white-space: nowrap;

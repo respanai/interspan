@@ -35,7 +35,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading", "video"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading", "video"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -613,6 +613,105 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   checks++;
   if (pageErrors.length) fails.push(`${at}: ${pageErrors.join("; ")}`);
   await ctx.close();
+}
+// A chat keeps one readable transcript aligned with its prompt. Speaker groups and attachments have no card rules.
+for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
+  const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
+  const p = await ctx.newPage();
+  const at = `${width} ${colorScheme} ChatWorkspace`;
+  const errors = [];
+  p.on("pageerror", (error) => errors.push(error.message));
+  await p.goto(base + "/demos/chat/");
+  await p.evaluate(() => document.fonts.ready);
+  const metrics = () => p.evaluate(() => {
+    const r = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const content = r(".interspan-agent-workspace-content"), prompt = r(".interspan-agent-workspace-prompt");
+    const canvas = document.querySelector("[data-interspan-canvas]");
+    const cs = (selector) => getComputedStyle(document.querySelector(selector));
+    return {
+      x: document.documentElement.scrollWidth - innerWidth, y: document.documentElement.scrollHeight - innerHeight,
+      contentX: content.x, contentWidth: content.width, promptX: prompt.x, promptWidth: prompt.width,
+      promptTop: prompt.top, promptBottom: prompt.bottom, scrollTop: canvas.scrollTop,
+      toolbarRule: parseFloat(cs(".interspan-app-frame-bar").borderBottomWidth), footerRule: parseFloat(cs(".interspan-app-frame-status").borderTopWidth),
+      referenceRule: parseFloat(cs(".interspan-chat-reference").borderTopWidth),
+      toolRule: parseFloat(cs(".interspan-toolchain").borderTopWidth),
+      runs: document.querySelectorAll(".interspan-message-run").length,
+      avatars: document.querySelectorAll(".interspan-message-run-avatar").length,
+      items: document.querySelectorAll(".interspan-message-run-item").length,
+      youMark: document.querySelector('.interspan-message-run[data-variant="bubble"] .interspan-avatar-mark').textContent,
+    };
+  });
+  const before = await metrics();
+  eq(`${at} window x`, before.x, 0);
+  eq(`${at} window y`, before.y, 0);
+  eq(`${at} transcript/prompt start`, before.contentX, before.promptX);
+  eq(`${at} transcript/prompt width`, before.contentWidth, before.promptWidth);
+  eq(`${at} toolbar rules`, before.toolbarRule, 0);
+  eq(`${at} footer rules`, before.footerRule, 0);
+  eq(`${at} reference card rules`, before.referenceRule, 0);
+  eq(`${at} tool feed rules`, before.toolRule, 0);
+  eq(`${at} one avatar per speaker run`, before.avatars, before.runs);
+  checks++;
+  if (before.youMark !== "AL" || before.items <= before.runs || before.promptTop < 0 || before.promptBottom > 900) fails.push(`${at}: grouped identity or fixed prompt failed`);
+  await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  eq(`${at} fixed composer while scrolling`, (await metrics()).promptTop, before.promptTop);
+  await p.getByRole("button", { name: "Details", exact: true }).click();
+  await p.getByRole("heading", { name: "Conversation", exact: true }).waitFor();
+  eq(`${at} inspector keeps conversation width`, (await metrics()).contentWidth, before.contentWidth);
+  const density = await p.locator(".interspan-inspector-section").first().evaluate((el) => {
+    const s = getComputedStyle(el); return { padding: parseFloat(s.paddingTop), gap: parseFloat(s.rowGap) };
+  });
+  eq(`${at} inspector compact padding`, density.padding, spaceAt(16, width));
+  eq(`${at} inspector name/content step`, density.gap, spaceAt(12, width));
+  const compact = await p.locator('.interspan-inspector').evaluate((el) => {
+    const list = el.querySelector('.interspan-list[data-variant="plain"]'), item = list.firstElementChild;
+    const form = el.querySelector('.interspan-form[data-density="compact"]');
+    return { listGap: parseFloat(getComputedStyle(list).rowGap), itemInset: parseFloat(getComputedStyle(item).paddingInlineStart), itemRule: parseFloat(getComputedStyle(item).borderTopWidth), actionsGap: parseFloat(getComputedStyle(form.querySelector('.interspan-form-actions')).marginTop) };
+  });
+  eq(`${at} plain people list step`, compact.listGap, spaceAt(8, width));
+  eq(`${at} plain people list inset`, compact.itemInset, 0);
+  eq(`${at} plain people list rules`, compact.itemRule, 0);
+  eq(`${at} compact comment action step`, compact.actionsGap, spaceAt(16, width));
+  eq(`${at} inspector keyboard focus`, await p.locator(".interspan-inspector").evaluate((el) => Number(el.contains(document.activeElement))), 1);
+  await p.keyboard.press("Escape");
+  await p.locator(".interspan-inspector").waitFor({ state: "hidden" });
+  eq(`${at} restores details focus`, await p.getByRole("button", { name: "Details", exact: true }).evaluate((el) => Number(el === document.activeElement)), 1);
+  await p.getByRole("textbox", { name: "Message", exact: true }).fill("Keep this in the conversation.");
+  await p.getByRole("textbox", { name: "Message", exact: true }).press("Enter");
+  await p.getByText("Keep this in the conversation.", { exact: true }).waitFor();
+  eq(`${at} sent new run`, (await metrics()).runs, before.runs + 1);
+  checks++;
+  if (width < 1100) await p.getByRole("button", { name: "Menu", exact: true }).click();
+  const urgentLink = p.getByRole("link", { name: /Review the empty state.*Needs you/ });
+  await urgentLink.waitFor();
+  checks++;
+  if (!await urgentLink.locator(".interspan-badge").isVisible()) fails.push(`${at}: status is not readable beside its nav row`);
+  const navBadge = await urgentLink.evaluate((el) => {
+    const label = el.querySelector('span:not([class])').getBoundingClientRect(), badge = el.querySelector('.interspan-nav-badge').getBoundingClientRect(), row = el.getBoundingClientRect();
+    return { labelRight: label.right, badgeLeft: badge.left, badgeRight: badge.right, rowRight: row.right, flex: getComputedStyle(el).display };
+  });
+  checks++;
+  if (navBadge.flex !== "flex" || navBadge.labelRight > navBadge.badgeLeft || navBadge.badgeRight > navBadge.rowRight) fails.push(`${at}: status badge overlaps its navigation title or clips`);
+  if (errors.length) fails.push(`${at}: ${errors.join("; ")}`);
+  await ctx.close();
+}
+// Compact form density changes group spacing only. Standalone forms retain their existing 24/40 rhythm.
+for (const width of [1440, 390]) {
+  const p = await b.newPage({ viewport: { width, height: 900 } });
+  await p.goto(base + "/pages/form/");
+  const forms = await p.locator('.interspan-form').evaluateAll((els) => els.map((el) => {
+    const style = (selector) => getComputedStyle(el.querySelector(selector));
+    return { density: el.dataset.density, fields: parseFloat(style('.interspan-form-fields').rowGap), actions: parseFloat(style('.interspan-form-actions').marginTop), note: el.querySelector('.interspan-form-note') ? parseFloat(style('.interspan-form-note').marginTop) : null, label: parseFloat(style('.interspan-field > label').marginBottom), hint: el.querySelector('.interspan-field-hint') ? parseFloat(style('.interspan-field-hint').marginTop) : null };
+  }));
+  for (const [index, form] of forms.entries()) {
+    const compact = form.density === "compact", at = `${width} Form ${index}`;
+    eq(`${at} field step`, form.fields, spaceAt(compact ? 16 : 24, width));
+    eq(`${at} action step`, form.actions, spaceAt(compact ? 16 : 40, width));
+    eq(`${at} label step`, form.label, spaceAt(12, width));
+    if (form.note !== null) eq(`${at} note step`, form.note, spaceAt(compact ? 12 : 24, width));
+    if (form.hint !== null) eq(`${at} hint step`, form.hint, spaceAt(8, width));
+  }
+  await p.close();
 }
 await b.close();
 server.close();

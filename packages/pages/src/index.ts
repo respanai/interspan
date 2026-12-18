@@ -76,3 +76,6 @@ export { EmptyState, type EmptySuggestion } from "./empty-state";
 export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type PromptBoxProps } from "./prompt-box";
 export { DiffBlock, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";
 export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from "./agent-workspace";
+export { ChatWorkspace, type ChatWorkspaceProps } from "./chat-workspace";
+export { MessageRun, MessageRunItem, type MessageRunProps, type MessageRunItemProps } from "./message-run";
+export { ChatReference, type ChatReferenceProps } from "./chat-reference";

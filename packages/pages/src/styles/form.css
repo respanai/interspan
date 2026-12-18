@@ -18,6 +18,15 @@
   gap: var(--interspan-space-8);
   margin-top: var(--interspan-space-40);
 }
+.interspan-form[data-density="compact"] .interspan-form-fields {
+  --interspan-gap: var(--interspan-space-16);
+}
+.interspan-form[data-density="compact"] .interspan-form-actions {
+  margin-top: var(--interspan-space-16);
+}
+.interspan-form[data-density="compact"] .interspan-form-note {
+  margin-top: var(--interspan-space-12);
+}
 .interspan-form-note {
   margin-top: var(--interspan-space-24);
   font: var(--interspan-font-label);

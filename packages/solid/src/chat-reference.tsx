@@ -1,0 +1,14 @@
+import { Show } from "solid-js";
+import { Anchor } from "./link";
+
+export type ChatReferenceProps = { href: string; title: string; kind?: string; detail?: string };
+
+/** A linked artifact, thread or file within a conversation. One quiet row, with no surrounding card or rule. */
+export function ChatReference(props: ChatReferenceProps) {
+  return <Anchor href={props.href} class="interspan-chat-reference">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 10.5 5-5M6 5l1.5-1.5a3 3 0 0 1 4.25 4.25L10 9.5M6 6.5 4.25 8.25a3 3 0 0 0 4.25 4.25L10 11" /></svg>
+    <span class="interspan-chat-reference-title">{props.title}</span>
+    <Show when={props.kind}><span class="interspan-chat-reference-detail">{props.kind}</span></Show>
+    <Show when={props.detail}><span class="interspan-chat-reference-detail">{props.detail}</span></Show>
+  </Anchor>;
+}

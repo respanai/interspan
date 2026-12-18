@@ -83,7 +83,7 @@ Side panels, inspectors and details.
 - Sections part by a hairline and one space. No section sets its own gaps. Kept in: `InspectorSection`.
 - A panel says nothing its title or the work beside it already says. What cannot apply is left out.
 - Short details show in full. A panel folds nothing a reader would open every time. Kept in: `InspectorSection`.
-- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Page layout="screen"`, `AgentWorkspace`, `AppFrame`, `Dock`, `ScrollArea`.
+- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Page layout="screen"`, `ChatWorkspace`, `AgentWorkspace`, `AppFrame`, `Dock`, `ScrollArea`.
 - A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is. Kept in: `Link`, `Properties`.
 
 ## Proximity
@@ -91,7 +91,7 @@ Side panels, inspectors and details.
 What stands close belongs together.
 
 - Space says what belongs together. Every step out is wider than every step inside: the gaps within a part are always smaller than the gap around it. Kept in: `measure`.
-- One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Kept in: `--interspan-gap-item`, `--interspan-gap-label`, `--interspan-gap-part`, `--interspan-space-40`, `--interspan-layout-section`.
+- One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from standalone fields to their buttons and between the parts of a page, 64 and more between sections. Compact forms inside panels keep fields and actions 16 apart. Kept in: `--interspan-gap-item`, `--interspan-gap-label`, `--interspan-gap-part`, `--interspan-space-40`, `--interspan-layout-section`.
 - A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room. Kept in: `Field`, `Select`, `Slider`, `Meter`, `Progress`, `RadioGroup`, `Segmented showLabel`, `Stat`.
 - A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off. Kept in: `Field hint`, `Field error`, `Progress`.
 - The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target. Kept in: `RadioGroup`, `Checkbox`.

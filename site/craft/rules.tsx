@@ -277,7 +277,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       },
       {
         rule: "An app screen is one screen: the window never scrolls, its regions do.",
-        kept: ['Page layout="screen"', "AgentWorkspace", "AppFrame", "Dock", "ScrollArea"],
+        kept: ['Page layout="screen"', "ChatWorkspace", "AgentWorkspace", "AppFrame", "Dock", "ScrollArea"],
       },
       {
         rule: "A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is.",
@@ -308,7 +308,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
-        rule: "One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from fields to their buttons and between the parts of a page, 64 and more between sections.",
+        rule: "One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from standalone fields to their buttons and between the parts of a page, 64 and more between sections. Compact forms inside panels keep fields and actions 16 apart.",
         kept: ["--interspan-gap-item", "--interspan-gap-label", "--interspan-gap-part", "--interspan-space-40", "--interspan-layout-section"],
       },
       {

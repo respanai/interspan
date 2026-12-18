@@ -1,5 +1,5 @@
 {
-  "version": "0.97.0",
+  "version": "0.98.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -386,6 +386,34 @@
       "files": [
         "steps.tsx",
         "styles/steps.css"
+      ]
+    },
+    "chat-workspace": {
+      "files": [
+        "chat-workspace.tsx",
+        "styles/chat.css"
+      ],
+      "needs": [
+        "agent-workspace"
+      ]
+    },
+    "message-run": {
+      "files": [
+        "message-run.tsx",
+        "styles/chat.css"
+      ],
+      "needs": [
+        "avatar",
+        "message"
+      ]
+    },
+    "chat-reference": {
+      "files": [
+        "chat-reference.tsx",
+        "styles/chat.css"
+      ],
+      "needs": [
+        "link"
       ]
     },
     "agent-workspace": {

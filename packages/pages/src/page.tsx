@@ -8,15 +8,15 @@ import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, type MenuItem } from "./menu";
-import { Method, type HttpMethod } from "./badge";
+import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
  * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; method?: HttpMethod; icon?: ReactNode; items?: NavItem[] }
-  | { name: string; items: NavItem[]; icon?: ReactNode; href?: never; method?: never };
+  | { name: string; href: string; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
 export type NavGroup = { name: string; href?: string; items: NavItem[] };
 /** A named group of plain links, such as a footer column. */
@@ -136,11 +136,13 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         href={i.href}
         aria-current={i.href === props.here ? "page" : undefined}
         data-method={i.method ? "" : undefined}
+        data-badge={i.badge ? "" : undefined}
         data-holds={isOpen && i.href !== props.here ? "" : undefined}
       >
         {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
-        {i.method || i.icon ? <span>{i.name}</span> : i.name}
+        {i.method || i.icon || i.badge ? <span>{i.name}</span> : i.name}
         {i.method ? <Method method={i.method} /> : null}
+        {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}
       </Anchor>
       {isOpen && i.items ? (
         <div className="interspan-nav-sub">
@@ -151,15 +153,16 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
   );
 }
 
-function NavFolder(props: { item: { name: string; items: NavItem[]; icon?: ReactNode }; here: string | undefined }) {
+function NavFolder(props: { item: { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone } }; here: string | undefined }) {
   const holdsHere = props.here !== undefined && pagesOf(props.item.items).includes(props.here);
   const [isOpen, setIsOpen] = useState(holdsHere);
   const id = useId();
   return (
     <li className="interspan-nav-folder" data-open={flag(isOpen)}>
-      <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(!isOpen)}>
+      <button type="button" data-badge={props.item.badge ? "" : undefined} aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(!isOpen)}>
         {props.item.icon ? <span className="interspan-nav-icon" aria-hidden="true">{props.item.icon}</span> : null}
-        {props.item.icon ? <span>{props.item.name}</span> : props.item.name}
+        {props.item.icon || props.item.badge ? <span>{props.item.name}</span> : props.item.name}
+        {props.item.badge ? <span className="interspan-nav-badge"><Badge tone={props.item.badge.tone}>{props.item.badge.label}</Badge></span> : null}
         <span className="interspan-nav-folder-arrow" aria-hidden="true" />
       </button>
       <div id={id} hidden={!isOpen}>
