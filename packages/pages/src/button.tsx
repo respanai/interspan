@@ -25,13 +25,16 @@ type Labelled = { children: ReactNode; leftIcon?: ReactNode; rightIcon?: ReactNo
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
 type IconOnly = { icon: ReactNode; label: string; children?: never; leftIcon?: never; rightIcon?: never };
 
-type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; pending?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 type NotALink = { download?: never; prefetch?: never; newTab?: never };
 type AsButton = NotALink & {
   href?: never;
   copy?: never;
   /** The element, for a menu or popover anchored to it (React 19 ref). */
   ref?: Ref<HTMLButtonElement>;
+  /** Its action is running: a ring turns where the words were and presses do nothing. The button keeps its size, place
+   * and fill, so nothing beside it moves. Announce the outcome on the page; never swap the words for "Saving…". */
+  pending?: boolean;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   type?: "button" | "submit";
   /** The id of the form it submits, when it sits outside that form, such as in a dialog's footer. */
@@ -49,7 +52,7 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 
 export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 
@@ -91,6 +94,8 @@ export function Button({ ref, ...props }: ButtonProps) {
     "data-variant": variant,
     "data-full-width": flag(props.fullWidth),
     "data-icon-only": flag(isIconOnly),
+    "data-pending": flag(props.pending),
+    "aria-busy": props.pending || passThrough(props)["aria-busy"],
   };
   let element: ReactNode;
   if (props.copy !== undefined) {
@@ -118,7 +123,7 @@ export function Button({ ref, ...props }: ButtonProps) {
         form={props.form}
         name={props.name}
         value={props.value}
-        disabled={props.disabled}
+        disabled={props.disabled || props.pending}
         onClick={props.onClick}
         id={props.id}
         onPointerDown={props.onPointerDown}
@@ -129,6 +134,7 @@ export function Button({ ref, ...props }: ButtonProps) {
         onBlur={props.onBlur}
       >
         {inner}
+        {props.pending ? <span className="interspan-button-spinner" aria-hidden="true" /> : null}
       </button>
     );
   }

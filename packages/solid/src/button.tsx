@@ -28,13 +28,16 @@ type Labelled = { children: JSX.Element; leftIcon?: JSX.Element; rightIcon?: JSX
 type IconOnly = { icon: JSX.Element; label: string; children?: never; leftIcon?: never; rightIcon?: never };
 
 type NoButtonProps = { onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
-type AsLink = LinkOpening & { href: string; ref?: HTMLAnchorElement | ((el: HTMLAnchorElement) => void); copy?: never } & NoButtonProps;
+type AsLink = LinkOpening & { href: string; ref?: HTMLAnchorElement | ((el: HTMLAnchorElement) => void); copy?: never; pending?: never } & NoButtonProps;
 type NotALink = { download?: never; prefetch?: never; newTab?: never };
 type AsButton = NotALink & {
   href?: never;
   copy?: never;
   /** The element, for a menu or popover anchored to it. */
   ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void);
+  /** Its action is running: a ring turns where the words were and presses do nothing. The button keeps its size, place
+   * and fill, so nothing beside it moves. Announce the outcome on the page; never swap the words for "Saving…". */
+  pending?: boolean;
   onClick?: Handler<MouseEvent>;
   type?: "button" | "submit";
   /** The id of the form it submits, when it sits outside that form, such as in a dialog's footer. */
@@ -52,7 +55,7 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never } & NoButtonProps;
+type AsCopy = NotALink & { copy: string; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never; pending?: never } & NoButtonProps;
 
 export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 
@@ -100,6 +103,8 @@ export function Button(props: ButtonProps) {
     "data-variant": variant(),
     "data-full-width": flag(props.fullWidth),
     "data-icon-only": flag(isIconOnly()),
+    "data-pending": flag(props.pending),
+    "aria-busy": props.pending || props["aria-busy"],
   });
   const element = () => (
     <Switch
@@ -111,7 +116,7 @@ export function Button(props: ButtonProps) {
           form={props.form}
           name={props.name}
           value={props.value}
-          disabled={props.disabled}
+          disabled={props.disabled || props.pending}
           onClick={props.onClick}
           id={props.id}
           onPointerDown={props.onPointerDown}
@@ -122,6 +127,9 @@ export function Button(props: ButtonProps) {
           onBlur={props.onBlur}
         >
           <Inner />
+          <Show when={props.pending}>
+            <span class="interspan-button-spinner" aria-hidden="true" />
+          </Show>
         </button>
       }
     >

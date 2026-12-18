@@ -170,7 +170,7 @@ export function Dialog(props: DialogProps) {
     );
     actions = (
       <>
-        <Button variant={props.tone} disabled={isPending} onClick={() => run(props.onConfirm)} data-dialog-primary="">
+        <Button variant={props.tone} pending={isPending} onClick={() => run(props.onConfirm)} data-dialog-primary="">
           {props.confirmLabel}
         </Button>
         <Button variant="plain" disabled={isPending} onClick={close} data-dialog-cancel="">
@@ -215,7 +215,7 @@ export function Dialog(props: DialogProps) {
     );
     actions = (
       <>
-        <Button variant="primary" type="submit" form={formId} disabled={isPending} data-dialog-primary="">
+        <Button variant="primary" type="submit" form={formId} pending={isPending} data-dialog-primary="">
           {props.submitLabel}
         </Button>
         <Button variant="plain" disabled={isPending} onClick={close}>

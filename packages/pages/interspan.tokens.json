@@ -1971,6 +1971,13 @@
         "unit": "ms"
       },
       "$description": "Something goes"
+    },
+    "spin": {
+      "$value": {
+        "value": 800,
+        "unit": "ms"
+      },
+      "$description": "One turn of a pending button's ring"
     }
   },
   "opacity": {

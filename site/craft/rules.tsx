@@ -93,6 +93,10 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Button danger", "Dialog tone=\"danger\""],
       },
       {
+        rule: "A button whose action runs stays the same size, in the same place and fill, with a ring where its words were. Its words never change to Saving, and nothing beside it moves.",
+        kept: ["Button pending"],
+      },
+      {
         rule: "One filled action in view, and at most one bracket button on a page. Everything beside it is quieter.",
         kept: ["Button primary", "Button bracket", "Button secondary"],
         yes: (

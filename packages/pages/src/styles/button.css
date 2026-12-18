@@ -207,4 +207,40 @@
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
   background-color: var(--interspan-color-bg-inverse-pressed);
 }
+/* Pending: its action runs. The button keeps its size, its place and its resting fill (it is busy, not unavailable);
+   a ring turns where its words were, centred on the button, so the words never change and nothing beside it moves. */
+.interspan-button[data-pending] {
+  cursor: progress;
+}
+.interspan-button[data-pending] > :not(.interspan-button-spinner) {
+  visibility: hidden;
+}
+.interspan-button:is([data-variant="primary"], [data-variant="bracket"])[data-pending] {
+  background-color: var(--interspan-color-bg-inverse);
+}
+.interspan-button[data-variant="danger"][data-pending] {
+  background-color: var(--interspan-color-error);
+}
+.interspan-button[data-variant="secondary"][data-pending] {
+  color: var(--interspan-color-text);
+}
+.interspan-button[data-variant="plain"][data-pending] {
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-button-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--interspan-button-icon-size);
+  height: var(--interspan-button-icon-size);
+  border: var(--interspan-size-stroke) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: interspan-button-spin var(--interspan-duration-spin) var(--interspan-ease-follow) infinite;
+}
+@keyframes interspan-button-spin {
+  to {
+    rotate: 1turn;
+  }
+}
 }
