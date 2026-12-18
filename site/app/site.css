@@ -630,3 +630,17 @@ h2[id] {
     border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
   }
 }
+/* The agent workspace specimen gets its own short window. Its inspector stays in the specimen at narrow widths. */
+.example-stage > .interspan-agent-workspace {
+  max-inline-size: none;
+  block-size: calc(var(--interspan-space-104) * 5);
+}
+.example-stage:has(> .interspan-agent-workspace) {
+  position: relative;
+}
+@media (max-width: 1099px) {
+  .example-stage > .interspan-agent-workspace .interspan-app-frame-side {
+    position: absolute;
+    inset-block: 0;
+  }
+}

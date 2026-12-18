@@ -75,3 +75,4 @@ export { Avatar, type AvatarKind } from "./avatar";
 export { EmptyState, type EmptySuggestion } from "./empty-state";
 export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type PromptBoxProps } from "./prompt-box";
 export { DiffBlock, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";
+export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from "./agent-workspace";

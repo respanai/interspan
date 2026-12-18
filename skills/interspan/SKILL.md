@@ -83,7 +83,7 @@ Side panels, inspectors and details.
 - Sections part by a hairline and one space. No section sets its own gaps. Kept in: `InspectorSection`.
 - A panel says nothing its title or the work beside it already says. What cannot apply is left out.
 - Short details show in full. A panel folds nothing a reader would open every time. Kept in: `InspectorSection`.
-- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Page layout="screen"`, `AppFrame`, `Dock`, `ScrollArea`.
+- An app screen is one screen: the window never scrolls, its regions do. Kept in: `Page layout="screen"`, `AgentWorkspace`, `AppFrame`, `Dock`, `ScrollArea`.
 - A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is. Kept in: `Link`, `Properties`.
 
 ## Proximity

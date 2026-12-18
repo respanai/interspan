@@ -277,7 +277,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       },
       {
         rule: "An app screen is one screen: the window never scrolls, its regions do.",
-        kept: ['Page layout="screen"', "AppFrame", "Dock", "ScrollArea"],
+        kept: ['Page layout="screen"', "AgentWorkspace", "AppFrame", "Dock", "ScrollArea"],
       },
       {
         rule: "A link in a panel shows its line under the pointer only. Its place, a value beside a name, says what it is.",
