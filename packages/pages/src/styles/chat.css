@@ -99,10 +99,24 @@
   justify-content: flex-end;
   max-inline-size: 100%;
   align-items: center;
-  gap: var(--interspan-space-4);
+  /* Buttons extend their hit area for every pointer. Reserve that reach even when the row wraps. */
+  padding-inline: calc((var(--interspan-size-target) - var(--interspan-control-small-height)) / 2);
+  gap: max(var(--interspan-space-4), var(--interspan-size-target) - var(--interspan-control-small-height));
   flex: none;
 }
+.interspan-message-run-actions .interspan-menu-opener[data-icon-only] {
+  color: var(--interspan-color-text-secondary);
+  background: transparent;
+}
+.interspan-message-run-actions .interspan-menu-opener[data-icon-only]:is(:focus-visible, [aria-expanded="true"]) {
+  color: var(--interspan-color-text);
+  background: var(--interspan-color-bg-subtle-hover);
+}
 @media (hover: hover) {
+  .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:hover {
+    color: var(--interspan-color-text);
+    background: var(--interspan-color-bg-subtle-hover);
+  }
   .interspan-message-run-actions { opacity: 0; }
   .interspan-message-run-actions:has([aria-expanded="true"]),
   .interspan-message-run:is(:hover, :focus-within) > .interspan-message-run-main > .interspan-message-run-head > .interspan-message-run-actions,
@@ -152,7 +166,7 @@
   max-inline-size: 100%;
   background: var(--interspan-color-bg-subtle-hover);
   padding: var(--interspan-space-12) var(--interspan-space-16);
-  border-radius: var(--interspan-radius-bubble);
+  border-radius: var(--interspan-radius-surface);
 }
 .interspan-chat-reference {
   display: inline-flex;

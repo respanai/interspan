@@ -52,7 +52,7 @@ ${lines(Object.entries(t.gap).map(([k, v]) => `--interspan-gap-${k}: var(--inter
   --interspan-radius: ${px(t.radius.value)};
   --interspan-radius-surface: var(--interspan-radius);
   --interspan-radius-mark: var(--interspan-radius);
-  --interspan-radius-bubble: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  --interspan-radius-bubble: var(--interspan-radius-surface);
 
 ${lines(Object.entries(t.duration).map(([k, v]) => `--interspan-duration-${k}: ${v.value}ms;`))}
 ${lines(Object.entries(t.ease).map(([k, v]) => `--interspan-ease-${k}: ${v.value};`))}

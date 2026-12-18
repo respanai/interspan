@@ -15,7 +15,7 @@ export default function ChatDemo() {
     nav={{ current: "/demos/chat/", groups: [
       { name: "Needs you", items: [{ name: "Review the empty state", href: "#review", badge: { label: "Needs you", tone: "warning" } }] },
       { name: "Threads", items: [{ name: "Search on a phone", href: "#search" }, { name: "Results layout", href: "#results" }] },
-      { name: "Channels", items: [{ name: "#design", href: "/demos/chat/" }, { name: "#engineering", href: "#engineering" }] },
+      { name: "Channels", items: [{ name: "#design", href: "/demos/chat/" }, { name: "#engineering", href: "#engineering", badge: { label: "Unread", tone: "unread" } }] },
     ] }}
     secondary={[{ name: "Docs", href: "/pages/chat-workspace/", icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 3h5l2 1 2-1h5v10h-5l-2 1-2-1H1zM8 4v10" /></svg> }]}
   ><ChatWorkspaceBasic /></Page>;

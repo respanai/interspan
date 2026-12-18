@@ -13,6 +13,22 @@
   white-space: nowrap;
   vertical-align: baseline;
 }
+/* The word remains readable without color. The square marks new activity, including in a narrow rail. */
+.interspan-badge[data-tone="unread"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  padding-inline: 0;
+  background: transparent;
+  color: var(--interspan-color-text);
+}
+.interspan-badge[data-tone="unread"]::before {
+  content: "";
+  flex: none;
+  inline-size: var(--interspan-space-8);
+  block-size: var(--interspan-space-8);
+  background: var(--interspan-color-blue);
+}
 .interspan-badge[data-mono] {
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);

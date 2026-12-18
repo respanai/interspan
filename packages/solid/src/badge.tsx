@@ -1,8 +1,8 @@
 import type { JSX } from "solid-js";
 
 /** neutral for a plain tag. The others carry their meaning: error for what fails or destroys, warning for what changes,
- * success for a good outcome. */
-export type BadgeTone = "neutral" | "success" | "warning" | "error";
+ * success for a good outcome, unread for new activity. */
+export type BadgeTone = "neutral" | "success" | "warning" | "error" | "unread";
 
 /** A short tag beside a name: a state, a kind, a version. A word or two, never a sentence. `mono` for codes and methods. */
 export function Badge(props: { tone: BadgeTone; mono?: boolean; children: JSX.Element }) {

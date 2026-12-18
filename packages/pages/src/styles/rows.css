@@ -164,6 +164,9 @@
 .interspan-rows[data-stacked] .interspan-rows-brand {
   margin-block-start: calc((var(--interspan-rows-words, var(--interspan-space-16)) - var(--interspan-space-16)) / 2);
 }
+.interspan-rows-body:has(> .interspan-rows-end > .interspan-badge[data-tone="unread"]) .interspan-rows-title {
+  font-weight: var(--interspan-font-weight-strong);
+}
 .interspan-rows-end > .interspan-badge {
   flex: none;
 }

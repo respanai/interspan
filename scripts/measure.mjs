@@ -683,6 +683,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     });
   }));
   eq("Rows examples", await rows.count(), 2);
+  const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
+    const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
+    const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
+    return badge?.textContent === "Unread" && title.fontWeight === title.getPropertyValue("--interspan-font-weight-strong").trim();
+  });
+  eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
   eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 1);
   await p.setViewportSize({ width: 320, height: 900 });
@@ -838,7 +844,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     });
     for (const x of starts.slice(1)) eq(`${at} sidebar icon label alignment`, x, starts[0]);
   }
-  // The same radius belongs to hero and chat composers, including their icon-only controls.
+  // The default shape stays square across hero and chat composers, icon buttons and outgoing messages.
   const radii = await p.locator(".interspan-promptbox").first().evaluate((box) => {
     const probe = box.cloneNode(true);
     const icon = probe.querySelector(".interspan-button");
@@ -854,7 +860,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     probe.remove();
     return { chat, hero, plain, bubble };
   });
-  eq(at + " chat and hero radii", Number([...radii.chat, ...radii.hero].every((r) => r === radii.bubble && r !== radii.plain)), 1);
+  eq(at + " square chat controls", Number([radii.plain, radii.bubble, ...radii.chat, ...radii.hero].every((r) => r === "0px")), 1);
   // The focused text area changes the border. A toolbar button has its own outline instead.
   if (width === 1440 || width === 390) {
     const box = p.locator(".interspan-promptbox");
@@ -937,10 +943,19 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const sentBody = sent.locator(".interspan-message-run-body");
   const body = await sentBody.boundingBox();
   eq(`${at} bubble right edge`, body.x + body.width, before.contentX + before.contentWidth);
-  eq(`${at} outgoing corner`, await sentBody.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), spaceAt(20, width));
+  eq(`${at} outgoing corner`, await sentBody.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), 0);
   eq(`${at} no empty hover row`, (await sent.boundingBox()).height, body.height);
-  eq(`${at} chat prompt corner`, await p.locator(".interspan-promptbox").evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), spaceAt(20, width));
-  await sent.getByRole("button", { name: "Message actions" }).focus();
+  eq(`${at} chat prompt corner`, await p.locator(".interspan-promptbox").evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), 0);
+  const action = sent.getByRole("button", { name: "Message actions" });
+  await p.mouse.move(0, 0);
+  const actionFill = () => action.evaluate(async (button) => {
+    await Promise.allSettled(button.getAnimations().map((a) => a.finished));
+    return getComputedStyle(button).backgroundColor;
+  });
+  const idleFill = await actionFill();
+  eq(at + " quiet action", Number(idleFill === "rgba(0, 0, 0, 0)"), 1);
+  await action.focus();
+  eq(at + " keyboard action highlight", Number(await actionFill() !== idleFill), 1);
   eq(`${at} keyboard reveals actions`, await sent.locator(".interspan-message-run-actions").evaluate((el) => Number(getComputedStyle(el).opacity)), 1);
   await p.keyboard.press("Enter");
   await p.getByRole("menuitem", { name: "Reuse" }).waitFor();
@@ -948,6 +963,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} reuses message`, Number(await p.getByRole("textbox", { name: "Message", exact: true }).inputValue() === "Keep this in the conversation."), 1);
   checks++;
   if (width < 1100) await p.getByRole("button", { name: "Menu", exact: true }).click();
+  const unreadLink = p.getByRole("link", { name: /#engineering.*Unread/ });
+  const mark = await unreadLink.evaluate((link) => {
+    const badge = link.querySelector('.interspan-badge[data-tone="unread"]');
+    const dot = getComputedStyle(badge, "::before");
+    const probe = document.createElement("span");
+    probe.style.color = "var(--interspan-color-blue)";
+    link.append(probe);
+    const result = {
+      square: dot.width === dot.height && parseFloat(dot.width) > 0 && dot.borderRadius === "0px",
+      blue: dot.backgroundColor === getComputedStyle(probe).color,
+      strong: getComputedStyle(link).fontWeight === getComputedStyle(badge).fontWeight,
+    };
+    probe.remove();
+    return result;
+  });
+  eq(at + " unread marker and title", Number(mark.square && mark.blue && mark.strong), 1);
   const urgentLink = p.getByRole("link", { name: /Review the empty state.*Needs you/ });
   await urgentLink.waitFor();
   checks++;
@@ -960,6 +991,28 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   if (navBadge.flex !== "flex" || navBadge.labelRight > navBadge.badgeLeft || navBadge.badgeRight > navBadge.rowRight) fails.push(`${at}: status badge overlaps its navigation title or clips`);
   if (errors.length) fails.push(`${at}: ${errors.join("; ")}`);
   await ctx.close();
+}
+// The invisible part of each button also has to fit the message, in both directions.
+for (const width of [320, 390, 768, 1100, 1440]) {
+  const p = await b.newPage({ viewport: { width, height: 820 }, hasTouch: width < 1100 });
+  await p.goto(base + "/demos/chat/");
+  await p.locator(".interspan-command-trigger-keys[data-ready]").first().waitFor({ state: "attached" });
+  const input = p.getByRole("textbox", { name: "Message", exact: true });
+  if (width >= 1100) await p.getByRole("button", { name: "Details", exact: true }).click();
+  await input.fill("Message actions");
+  await input.press("Enter");
+  const actions = p.locator(".interspan-message-run-actions").last();
+  const fits = await actions.evaluate((strip) => {
+    const opener = strip.querySelector("button");
+    for (let i = 0; i < 7; i++) strip.append(opener.cloneNode(true));
+    const row = strip.getBoundingClientRect();
+    return [...strip.querySelectorAll("button")].every((button) => {
+      const hit = getComputedStyle(button, "::after"), rect = button.getBoundingClientRect();
+      return rect.left + parseFloat(hit.left) >= row.left - 0.5 && rect.right - parseFloat(hit.right) <= row.right + 0.5;
+    });
+  });
+  eq(width + " message action targets contained", Number(fits), 1);
+  await p.close();
 }
 // Compact form density changes group spacing only. Standalone forms retain their existing 24/40 rhythm.
 for (const width of [1440, 390]) {

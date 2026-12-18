@@ -1296,5 +1296,9 @@
 .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] { display: flex; align-items: center; gap: var(--interspan-space-8); }
 .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { min-inline-size: 0; }
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { flex: 1; min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
+.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-badge > .interspan-badge[data-tone="unread"]) {
+  color: var(--interspan-color-text);
+  font-weight: var(--interspan-font-weight-strong);
+}
 .interspan-nav-badge { display: inline-flex; flex: none; margin-inline-start: auto; }
 }
