@@ -1,5 +1,5 @@
 "use client";
-import type { ReactNode, RefObject } from "react";
+import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { AppFrame } from "./app-frame";
 
 export type AgentWorkspaceFit = "content" | "screen";
@@ -28,8 +28,26 @@ export type AgentWorkspaceProps = {
  * in the app; canvasRef exposes the viewport without assuming how messages are stored or loaded.
  */
 export function AgentWorkspace(props: AgentWorkspaceProps) {
+  const workspace = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const wasOpen = useRef(false);
+  const isOpen = !!props.inspector;
+  useLayoutEffect(() => {
+    if (isOpen === wasOpen.current) return;
+    wasOpen.current = isOpen;
+    if (isOpen) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const panel = workspace.current?.querySelector<HTMLElement>(".interspan-app-frame-side");
+      const target = panel?.querySelector<HTMLElement>("button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex='0']");
+      if (target) target.focus({ preventScroll: true });
+      else if (panel) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
+    } else {
+      if (opener.current?.isConnected) opener.current.focus({ preventScroll: true });
+      opener.current = null;
+    }
+  }, [isOpen]);
   return (
-    <div className="interspan-agent-workspace" data-fit={props.fit ?? "content"}>
+    <div ref={workspace} className="interspan-agent-workspace" data-fit={props.fit ?? "content"}>
       <AppFrame
         toolbar={props.toolbar}
         label={props.label}

@@ -600,7 +600,10 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const panel = await p.locator(".interspan-inspector").boundingBox();
   checks++;
   if (!panel || panel.x < -1 || panel.x + panel.width > width + 1 || panel.y < -1 || panel.y + panel.height > 901) fails.push(`${at}: inspector outside viewport`);
-  await p.locator(".interspan-inspector").getByRole("button", { name: "Close", exact: true }).click();
+  eq(`${at} inspector receives focus`, await p.locator(".interspan-inspector").evaluate((el) => el.contains(document.activeElement) ? 1 : 0), 1);
+  await p.keyboard.press("Escape");
+  await p.locator(".interspan-inspector").waitFor({ state: "hidden" });
+  eq(`${at} inspector restores focus`, await p.getByRole("button", { name: "Details", exact: true }).evaluate((el) => el === document.activeElement ? 1 : 0), 1);
   await p.getByRole("textbox", { name: "Message", exact: true }).fill("Check the keyboard flow too.");
   await p.getByRole("textbox", { name: "Message", exact: true }).press("Enter");
   await p.getByText("Check the keyboard flow too.", { exact: true }).waitFor();

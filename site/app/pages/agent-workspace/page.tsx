@@ -25,7 +25,7 @@ export default function Page() {
           [<Code key="children">children</Code>, "Transcript or other work. Wide code and media scroll inside the work viewport", "Required"],
           [<Code key="prompt">prompt</Code>, "A composer held below the work", "None"],
           [<Code key="status">status</Code>, "One quiet line below the prompt", "None"],
-          [<Code key="inspector">inspector</Code>, "An Inspector using AppFrame’s panel behavior. On a phone it fills the screen until closed", "None"],
+          [<Code key="inspector">inspector</Code>, "An Inspector using AppFrame’s panel behavior. Focus moves inside when opened and returns to its opener when closed. On a phone it fills the screen until closed", "None"],
           [<Code key="canvasRef">canvasRef</Code>, "React ref object, or a ref callback in Solid, receiving the scrolling viewport", "None"],
           [<Code key="fit">fit</Code>, "content: work grows and scrolls. screen: children can fill the available work height, for a terminal or preview", "content"],
         ]} />
