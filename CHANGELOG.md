@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.88.1 (2026-12-18)
+
+- RadioGroup and Checkbox: a list's marks stand 12 apart with a mouse (a line every 28, was 32), its label 8 over the first mark and what follows 24 under the last: 8, 12, 24, each a clear step, as Carbon and the Mac lay out their lists. The app section's small lines take the same 28. A checkbox after a checkbox is the next line of one list, whatever gap the Stack or Form gives. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows still stands further off than its lines.
+- Skill: the ladder's list step is 12 (8, 12, 24, 40, 64), and a list's label stands closer than its lines.
+- The same in `@interspan/solid`.
+
 ## 0.88.0 (2026-12-17)
 
 What belongs together stands together
@@ -9,12 +15,12 @@ What belongs together stands together
 - Proximity: a part's own gaps are always smaller than the gap around it, and a label stands 8 from what it names, measured between what is seen. `measure` now fails a build that breaks either, on every block at a desktop and a phone width.
 - Slider: the label stands 8 over the thumb, as a field's label over its box, instead of 28 over the track. The control keeps its small height for rows of controls; the room the thumb does not fill is given back above and below.
 - Meter and Progress: the bar stands 8 under its label and amount (was 12), and a Progress key 8 under its bar (was 16), closer than the key's own lines.
-- RadioGroup and Checkbox: a list's marks stand 12 apart with a mouse (a line every 28, was 32), its label 8 over the first mark and what follows 24 under the last: 8, 12, 24, each a clear step, as Carbon and the Mac lay out their lists. The app section's small lines take the same 28. A checkbox after a checkbox is the next line of one list, whatever gap the Stack or Form gives. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows still stands further off than its lines.
+- Checkbox: stands as far from what is around it as a field does, measured from its box, and a checkbox after a checkbox is the next line of one list, 32 apart like a RadioGroup's options, whatever gap the Stack or Form gives.
 - Stack, Row and Form keep their gap in `--interspan-gap`, so a part can read what it stands in.
 - Section: in an app, a named section lays out its own parts 24 apart, as Form does its fields. A page puts fields, tables, buttons and notes in it without a Stack and never picks a gap. Under the desktop width the name stands 16 over its parts, closer than they stand to each other.
 - Segmented: `showLabel` shows its label 8 over the options, as a field's: a setting in a form, not a tool in a toolbar.
 - Grid: a row of stats stays two to a row under the desktop width, a gutter apart, never one tall column.
-- Skill: a new Proximity part, seven rules: the ladder of steps (8, 12, 24, 40, 64), labels and notes at 8, lists closer than what is around them, containers that lay out their own parts, and gaps measured from what is seen.
+- Skill: a new Proximity part, seven rules: the ladder of steps (8, 16, 24, 40, 64), labels and notes at 8, lists closer than what is around them, containers that lay out their own parts, and gaps measured from what is seen.
 - Command: a line's trail and what Enter does share one place at its end, so every line ends on one edge; the chosen line shows what Enter does there.
 - AppFrame: a toolbar's Heading takes its switches as `actions`, so they sit on the title's line, not its description's (Runs board, AppFrame example).
 - Blocks: Pricing names its questions as a section of their own, so they no longer read as more of the plans. Settings drops every hand-picked gap; Verify takes a Form, so its button stands 40 under the code and the new code link 24 under the button, as on Sign in; Pricing sets the price and its period on one line.
