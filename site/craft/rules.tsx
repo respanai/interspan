@@ -89,6 +89,10 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-color-gray-1…9", "--interspan-color-black", "--interspan-color-white", "color-mix(in oklch, …)"],
       },
       {
+        rule: "An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that.",
+        kept: ["Button danger", "Dialog tone=\"danger\""],
+      },
+      {
         rule: "One filled action in view, and at most one bracket button on a page. Everything beside it is quieter.",
         kept: ["Button primary", "Button bracket", "Button secondary"],
         yes: (
@@ -316,6 +320,18 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["RadioGroup", "Checkbox"],
       },
       {
+        rule: "A page title heads what it names, so it stands at least as far over the first part as the parts stand from each other (40), never closer, or it reads as one more part.",
+        kept: ["Heading", "Narrow", 'Page layout="app"', "measure"],
+      },
+      {
+        rule: "Words that say what a button does are its label: a label's step (12) over the row of buttons, not a part's step off. A Section in an app sets this for words over a Row.",
+        kept: ["Section", "Row", "Text"],
+      },
+      {
+        rule: "In a grid of small groups (stats, figures), rows stand a part's step apart, at least twice what a group holds inside, so each reads as one.",
+        kept: ["Grid", "Stat"],
+      },
+      {
         rule: "A container lays out its own parts: Form its fields, a named Section its settings, Narrow a door, Dialog its body. A page puts parts in them and never picks a gap; Stack is for inside one part.",
         kept: ["Form", "Section", "Narrow", "Dialog actions", 'Page layout="app"'],
       },
@@ -365,7 +381,8 @@ export const learnedFrom = [
     href: "https://developer.apple.com/design/human-interface-guidelines",
   },
   { name: "Material Design, motion", topic: "Motion", href: "https://m3.material.io/styles/motion/overview" },
-  { name: "IBM Carbon", topic: "Tokens", href: "https://carbondesignsystem.com" },
+  { name: "IBM Carbon", topic: "Tokens, spacing", href: "https://carbondesignsystem.com" },
+  { name: "Nielsen Norman Group, form white space", topic: "Proximity", href: "https://www.nngroup.com/articles/form-design-white-space/" },
   { name: "Shopify Polaris", topic: "Content", href: "https://polaris.shopify.com" },
   { name: "GitHub Primer", topic: "Access", href: "https://primer.style" },
   { name: "Vercel Web Interface Guidelines", topic: "Web defaults", href: "https://vercel.com/design/guidelines" },

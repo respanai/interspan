@@ -440,7 +440,7 @@
 /* Stat: the label, the number in mono at title size, the change, then the trend. */
 .interspan-stat {
   display: grid;
-  row-gap: var(--interspan-space-12);
+  row-gap: var(--interspan-gap-label);
   align-content: start;
 }
 .interspan-stat-label {

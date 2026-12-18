@@ -74,9 +74,9 @@ window.__proximity = (() => {
       if (sib.length > 1) {
         const g = stacked(sib);
         if (!g) return null;
-        // A title or a section's name pulls the part after it close, as the part belongs to it: that gap heads the part,
-        // it does not part it from the title.
-        const mine = g.filter((x) => (x.a === e || x.b === e) && !x.a.matches(".interspan-heading, .interspan-section-name, h1, h2, h3, h4")).map((x) => x.gap);
+        // A section's name stands beside its parts on a desktop and over them on a phone, a name's step: that gap heads
+        // the part, it does not part it. A page title is not exempt: it stands at least as far as the parts it heads.
+        const mine = g.filter((x) => (x.a === e || x.b === e) && !x.a.matches(".interspan-section-name")).map((x) => x.gap);
         return mine.length ? Math.min(...mine) : null;
       }
     }

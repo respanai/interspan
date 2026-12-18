@@ -151,7 +151,9 @@ export default function Settings() {
           Deletes every stream, clip and label. It cannot be undone.
         </Text>
         <Row>
-          <Button onClick={() => setIsDeleteOpen(true)}>Delete workspace</Button>
+          <Button variant="danger" onClick={() => setIsDeleteOpen(true)}>
+            Delete workspace
+          </Button>
         </Row>
       </Section>
       <Dialog
