@@ -1880,6 +1880,51 @@
           "target": "components/interspan/styles/comment.css"
         }
       ]
+    },
+    {
+      "name": "interspan-prompt-box",
+      "type": "registry:component",
+      "title": "Interspan prompt-box",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/prompt-box.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/prompt-box.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/prompt-box.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/prompt-box.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/prompt-box.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-diff-block",
+      "type": "registry:component",
+      "title": "Interspan diff-block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/code.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/diff-block.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/diff-block.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/diff-block.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/diff-block.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/diff-block.css"
+        }
+      ]
     }
   ]
 }

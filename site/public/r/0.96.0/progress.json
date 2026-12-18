@@ -1,0 +1,19 @@
+{
+  "name": "interspan-progress",
+  "type": "registry:component",
+  "title": "Interspan progress",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.96.0/base.json",
+    "https://interspan.respan.ai/r/0.96.0/chart.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/progress.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/progress.tsx",
+      "content": "import { compact } from \"./chart-format\";\n\nexport type ProgressPart = { name: string; value: number };\n\n/**\n * How far a body of work has come: done, started, not started. The parts stack along one bar in order, from ink to soft,\n * and what is left of the total is the bare track. Each part's count and share are named under it.\n */\nexport function Progress(props: {\n  label: string;\n  parts: ProgressPart[];\n  total: number;\n  /** The name of what is left: \"New\", \"To review\". Not counted when left out. */\n  rest?: string;\n  /** A muted line beside the total, such as the time left at the current pace: \"About 12 min left\". */\n  note?: string;\n}) {\n  const total = Math.max(props.total, 0);\n  const counted = props.parts.reduce((sum, p) => sum + Math.max(p.value, 0), 0);\n  const rest = Math.max(total - counted, 0);\n  const shareOf = (n: number) => (total > 0 ? n / total : 0);\n  const percent = (n: number) => `${Math.round(shareOf(n) * 100)}%`;\n  const summary = props.parts.map((p) => `${p.name} ${compact(p.value, \"count\")}`).join(\", \");\n  return (\n    <div className=\"interspan-progress\">\n      <div className=\"interspan-meter-head\">\n        <span className=\"interspan-meter-label\">{props.label}</span>\n        <span className=\"interspan-meter-value\">\n          {props.note ? <span className=\"interspan-progress-note\">{props.note}</span> : null}\n          {compact(total, \"count\")}\n        </span>\n      </div>\n      <div\n        className=\"interspan-progress-track\"\n        role=\"meter\"\n        aria-label={props.label}\n        aria-valuemin={0}\n        aria-valuemax={total}\n        aria-valuenow={Math.min(counted, total)}\n        aria-valuetext={`${summary}, of ${compact(total, \"count\")}`}\n      >\n        {props.parts.map((p, i) => (\n          <span key={p.name} className=\"interspan-progress-part\" data-step={Math.min(i, 2)} style={{ inlineSize: `${shareOf(Math.max(p.value, 0)) * 100}%` }} />\n        ))}\n      </div>\n      <ul className=\"interspan-progress-key\">\n        {props.parts.map((p, i) => (\n          <li key={p.name}>\n            <span className=\"interspan-progress-swatch\" data-step={Math.min(i, 2)} aria-hidden=\"true\" />\n            <span>{p.name}</span>\n            <span className=\"interspan-progress-count\">\n              {compact(p.value, \"count\")} · {percent(p.value)}\n            </span>\n          </li>\n        ))}\n        {rest > 0 ? (\n          <li>\n            <span className=\"interspan-progress-swatch\" data-step=\"rest\" aria-hidden=\"true\" />\n            <span>{props.rest ?? \"Not counted\"}</span>\n            <span className=\"interspan-progress-count\">\n              {compact(rest, \"count\")} · {percent(rest)}\n            </span>\n          </li>\n        ) : null}\n      </ul>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

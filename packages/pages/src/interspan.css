@@ -69,3 +69,5 @@
 @import "./styles/comment.css";
 @import "./styles/avatar.css";
 @import "./styles/empty-state.css";
+@import "./styles/prompt-box.css";
+@import "./styles/diff-block.css";
