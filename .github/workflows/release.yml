@@ -1,12 +1,16 @@
-# Tags and publishes a release when main carries a version that has no tag yet.
+# Tags new versions and retries missing npm publications for the version on main.
 # The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md.
 # Releases made before this workflow are listed in scripts/release-history.txt and tagged once.
 name: release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: release-main
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -34,19 +38,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./packages/pages/package.json').version")
-          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
-            echo "v$version is already released"
-            exit 0
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version already has a GitHub release; checking npm publication below"
+          else
+            awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+            (cd packages/pages && npm pack --pack-destination ../..)
+            gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz"
           fi
-          awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-          (cd packages/pages && npm pack --pack-destination ../..)
-          gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz"
-          echo "released=true" >> "$GITHUB_OUTPUT"
       # Publishes the packages at one version, once an npm token is set as the NPM_TOKEN secret: @interspan/react and
       # @interspan/solid, one per framework, and interspan, which carries `npx interspan add`.
-      # Only a new version publishes, so a merge with no version bump leaves npm as it is.
+      # Each package is checked independently so a failed npm publish can be retried after its GitHub release exists.
       - name: Publish to npm
-        if: steps.release.outputs.released == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -54,6 +56,6 @@ jobs:
           for dir in packages/pages packages/react packages/solid; do
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
-            if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
+            if npm view --prefer-online "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
             (cd "$dir" && npm publish --access public)
           done
