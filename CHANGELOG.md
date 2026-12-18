@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.104.0 (2026-12-18)
+
+One line under a held top
+
+- Page: a held app title whose tools end in Tabs shows only the tabs' rule, not a second hairline under it.
+
 ## 0.103.0 (2026-12-18)
 
 Sidebar actions, row statuses and outgoing messages
