@@ -61,8 +61,8 @@ function Title(props: { hit: Hit }) {
   );
 }
 
-/** The keys belong to the first menu on the page; any other opens from its button. */
-const owners: object[] = [];
+/** A page can mount search in its sidebar, header and menu. Only one owns a shortcut at a time. */
+const owners: { trigger: HTMLButtonElement; dialog: HTMLDialogElement; show: () => void; hide: () => void }[] = [];
 
 /** Whether the keyboard has a Command key. */
 const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
@@ -74,6 +74,7 @@ const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || 
  * Groups whose best answer matches by name come before groups that match only by value or hidden words.
  */
 export function Command(props: { items: CommandItem[]; placeholder: string; icon?: JSX.Element }) {
+  let trigger!: HTMLButtonElement;
   let dialog!: HTMLDialogElement;
   let input!: HTMLInputElement;
   let list!: HTMLDivElement;
@@ -108,8 +109,16 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
   });
   const flat = () => groups().flatMap((g) => g.hits.map((h) => h.hit));
 
+  // The browser can still paint a closed dialog during its fade. Reset before the next
+  // opening so the default group never replaces the filtered results on the way out.
+  const show = () => {
+    setQuery("");
+    setActive(0);
+    setOpen(true);
+  };
+
   onMount(() => {
-    const me = {};
+    const me = { trigger, dialog, show, hide: () => setOpen(false) };
     owners.push(me);
     const onKey = (e: KeyboardEvent) => {
       if (owners[0] !== me || e.defaultPrevented || e.isComposing) return;
@@ -118,7 +127,9 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
-        setOpen((o) => !o);
+        const current = owners.find((owner) => owner.dialog.open);
+        if (current) current.hide();
+        else (owners.find((owner) => owner.trigger.getClientRects().length) ?? me).show();
       }
     };
     addEventListener("keydown", onKey);
@@ -246,7 +257,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
 
   return (
     <>
-      <button class="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
+      <button ref={trigger} class="interspan-command-trigger" type="button" onClick={show}>
         {props.icon ? <span class="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
         <span class="interspan-command-trigger-label">Search</span>
         <span class="interspan-command-trigger-keys" data-ready={hasCommandKey() === undefined ? undefined : ""}>
@@ -260,10 +271,8 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
         ref={dialog}
         class="interspan-command"
         aria-label={props.placeholder}
-        onClose={() => {
-          setOpen(false);
-          if (query()) setActive(0);
-          setQuery("");
+        onClose={(e) => {
+          if (!e.currentTarget.open) setOpen(false);
         }}
         // Only a press that starts and ends on the veil closes it: selecting the query and letting go outside keeps it open.
         onPointerDown={(e) => (isPressOnVeil = e.target === e.currentTarget)}

@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.104.1 (2026-12-18)
+
+Command search and chat prompts
+
+- Command preserves the current results while it fades out. Reopening starts with an empty query and the first option selected.
+- Pressing the shortcut again closes the active search even when it opened inside the phone menu. Escape dismisses one layer at a time and the menu keeps the page still. Following a header link also dismisses the menu.
+- PromptBox uses the outgoing message radius for the hero and ChatWorkspace composers and their icon buttons. Other prompts keep the default surface radius.
+
 ## 0.104.0 (2026-12-18)
 
 One line under a held top

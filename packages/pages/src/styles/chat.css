@@ -204,9 +204,6 @@
     border: 0;
   }
 }
-.interspan-chat-workspace .interspan-promptbox {
-  border-radius: var(--interspan-radius-bubble);
-}
 .interspan-chat-workspace .interspan-promptbox-input {
   max-block-size: min(var(--interspan-size-chart-large), 22dvh);
 }

@@ -719,6 +719,48 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   for (const [part, edge] of Object.entries(edges)) eq("Sidebar aligns " + part, edge, edges.brand);
   await p.close();
 }
+// A closing search still paints during the exit transition. It must never expand back to its unfiltered list.
+for (const width of [1440, 940, 390]) {
+  const p = await b.newPage({ viewport: { width, height: 900 }, reducedMotion: width === 390 ? "reduce" : "no-preference" });
+  await p.goto(base + "/demos/chat/");
+  await p.locator(".interspan-command-trigger-keys[data-ready]").first().waitFor({ state: "attached" });
+  // The demo ignores links to missing targets. Supply a target for the keyboard selection.
+  await p.locator(".interspan-agent-workspace-content").evaluate((el) => { el.id = "results"; });
+  if (width < 1100) await p.locator(".interspan-header-menu").click();
+  const trigger = p.locator(".interspan-command-trigger:visible");
+  const search = p.locator(".interspan-command[open]");
+  for (const key of ["Escape", "Control+k", "backdrop", "Enter"]) {
+    const at = width + " Command " + key;
+    if (key === "Control+k") await p.keyboard.press(key);
+    else await trigger.click();
+    const input = search.locator("input");
+    eq(at + " fresh query", (await input.inputValue()).length, 0);
+    eq(at + " first option selected", await search.locator('[role="option"]').first().evaluate((el) => Number(el.getAttribute("aria-selected") === "true")), 1);
+    await input.fill("results");
+    const dialog = await search.elementHandle();
+    await dialog.evaluate((el) => Promise.allSettled(el.getAnimations().map((a) => a.finished)));
+    const h = (await dialog.boundingBox()).height;
+    if (key === "backdrop") await p.mouse.click(2, 2);
+    else await p.keyboard.press(key);
+    await search.waitFor({ state: "detached", timeout: 3000 });
+    const jumped = await dialog.evaluate(async (el, height) => {
+      for (let frame = 0; frame < 60; frame++) {
+        if (!el.getClientRects().length) return false;
+        if (el.querySelector("input").value !== "results" || Math.abs(el.getBoundingClientRect().height - height) > 1) return true;
+        await new Promise(requestAnimationFrame);
+      }
+      return true;
+    }, h);
+    eq(at + " keeps filtered results throughout exit", Number(jumped), 0);
+    if (width < 1100 && key !== "Enter") {
+      eq(at + " menu remains open", await p.locator(".interspan-menu[data-open]").count(), 1);
+      eq(at + " keeps the page held", await p.locator("html[data-interspan-hold]").count(), 1);
+    }
+  }
+  eq(width + " Command followed the result", Number(p.url().endsWith("#results")), 1);
+  await p.locator("html[data-interspan-hold]").waitFor({ state: "detached", timeout: 3000 });
+  await p.close();
+}
 // A chat keeps one readable transcript aligned with its prompt. Speaker groups and attachments have no card rules.
 for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
@@ -791,6 +833,23 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     });
     for (const x of starts.slice(1)) eq(`${at} sidebar icon label alignment`, x, starts[0]);
   }
+  // The same radius belongs to hero and chat composers, including their icon-only controls.
+  const radii = await p.locator(".interspan-promptbox").first().evaluate((box) => {
+    const probe = box.cloneNode(true);
+    const icon = probe.querySelector(".interspan-button");
+    icon.setAttribute("data-icon-only", "");
+    const radius = (el) => getComputedStyle(el).borderTopLeftRadius;
+    const bubble = radius(document.querySelector('.interspan-message-run[data-variant="bubble"] .interspan-message-run-body'));
+    box.after(probe);
+    const chat = [radius(probe), radius(icon)];
+    document.querySelector(".interspan-page-main").append(probe);
+    const plain = radius(probe);
+    probe.dataset.variant = "hero";
+    const hero = [radius(probe), radius(icon)];
+    probe.remove();
+    return { chat, hero, plain, bubble };
+  });
+  eq(at + " chat and hero radii", Number([...radii.chat, ...radii.hero].every((r) => r === radii.bubble && r !== radii.plain)), 1);
   const outgoing = await p.locator('.interspan-message-run[data-variant="bubble"]').evaluate((run) => {
     const right = (el) => el.getBoundingClientRect().right;
     return {

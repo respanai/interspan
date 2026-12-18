@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
@@ -65,8 +65,8 @@ function Title(props: { hit: Hit }) {
   );
 }
 
-/** The keys belong to the first menu on the page; any other opens from its button. */
-const owners: object[] = [];
+/** A page can mount search in its sidebar, header and menu. Only one owns a shortcut at a time. */
+const owners: { trigger: HTMLButtonElement; dialog: HTMLDialogElement; show: () => void; hide: () => void }[] = [];
 
 /** Whether the keyboard has a Command key. Undefined until the page runs in a browser. */
 const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
@@ -80,6 +80,7 @@ const keepsStill = () => () => {};
  * Groups whose best answer matches by name come before groups that match only by value or hidden words.
  */
 export function Command(props: { items: CommandItem[]; placeholder: string; icon?: ReactNode }) {
+  const trigger = useRef<HTMLButtonElement>(null);
   const ref = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -110,8 +111,17 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
   }, [props.items, query]);
   const flat = groups.flatMap((g) => g.hits);
 
+  // The browser can still paint a closed dialog during its fade. Reset before the next
+  // opening so the default group never replaces the filtered results on the way out.
+  const show = useCallback(() => {
+    setQuery("");
+    setActive(0);
+    setOpen(true);
+  }, []);
+
   useEffect(() => {
-    const me = {};
+    if (!trigger.current || !ref.current) return;
+    const me = { trigger: trigger.current, dialog: ref.current, show, hide: () => setOpen(false) };
     owners.push(me);
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (owners[0] !== me || e.defaultPrevented || e.isComposing) return;
@@ -120,7 +130,9 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
-        setOpen((o) => !o);
+        const current = owners.find((owner) => owner.dialog.open);
+        if (current) current.hide();
+        else (owners.find((owner) => owner.trigger.getClientRects().length) ?? me).show();
       }
     };
     addEventListener("keydown", onKey);
@@ -128,7 +140,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
       removeEventListener("keydown", onKey);
       owners.splice(owners.indexOf(me), 1);
     };
-  }, []);
+  }, [show]);
 
   useEffect(() => {
     const el = ref.current;
@@ -245,7 +257,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
 
   return (
     <>
-      <button className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
+      <button ref={trigger} className="interspan-command-trigger" type="button" onClick={show}>
         {props.icon ? <span className="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
         <span className="interspan-command-trigger-label">Search</span>
         <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
@@ -257,10 +269,8 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
         ref={ref}
         className="interspan-command"
         aria-label={props.placeholder}
-        onClose={() => {
-          setOpen(false);
-          if (query) setActive(0);
-          setQuery("");
+        onClose={(e) => {
+          if (!e.currentTarget.open) setOpen(false);
         }}
         // Only a press that starts and ends on the veil closes it: selecting the query and letting go outside keeps it open.
         onPointerDown={(e) => (isPressOnVeil.current = e.target === e.currentTarget)}
