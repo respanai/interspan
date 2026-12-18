@@ -50,6 +50,18 @@ mkdir -p .claude/skills/interspan && curl -fsSL https://interspan.respan.ai/skil
 
 Inter for text. Respan Mono for code and numbers: Roboto Mono tuned to sit level with Inter. Download it from the [Type page](https://interspan.respan.ai/pages/type/), or use Roboto Mono with `data-mono="roboto"` on `html`. Both fonts are under the SIL Open Font License 1.1.
 
+Each level's size is one token, `--interspan-text-<level>` (display, title, heading, lead, reading, body, small, label, overline, code), and the surface writes it: fixed on an app or docs page, following the window under `Page fluid`, smaller on a phone. Read sizes only from these tokens, so a surface is one mode, never both. With Tailwind 4, map its scale in `@theme inline` (inline, so each element reads its own surface's size):
+
+```css
+@theme inline {
+  --text-xs: var(--interspan-text-label);
+  --text-sm: var(--interspan-text-body);
+  --text-lg: var(--interspan-text-heading);
+  --text-2xl: var(--interspan-text-title);
+  --text-3xl: var(--interspan-text-display);
+}
+```
+
 ## Develop
 
 ```

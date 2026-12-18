@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.101.0 (2026-12-18)
+
+One size per surface
+
+- Tokens: each level's size is one token, `--interspan-text-<level>`, which the surface writes: fixed on an app or docs page, following the window under Page fluid, smaller under the desktop width and on a phone. The `--interspan-font-*` shorthands read it, so a component and a utility on one surface are always the same size. Nothing renders differently.
+- README: map Tailwind's scale to these tokens in `@theme inline`.
+
 ## 0.100.0 (2026-12-18)
 
 Reading and responding while inspecting a conversation

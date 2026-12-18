@@ -10,13 +10,16 @@ const lines = (rows: string[], indent = "  ") => rows.map((r) => indent + r).joi
 
 const ratio = (f: { desktop: readonly [number, number] }) => num(f.desktop[1] / f.desktop[0]);
 const family = (f: object) => `var(--interspan-font-family-${"family" in f ? f.family : "sans"})`;
-// product: an app or docs on a desktop, fixed, never smaller than the same text on a phone. fluid: a marketing page, following the unit.
-const fonts = (key: "product" | "fluid" | "touch") =>
+// Each role's size is one token, --interspan-text-<role>, and the surface's mode writes it. product: an app or docs on a
+// desktop, fixed, never smaller than the same text on a phone. fluid: a marketing page, following the unit. touch, phone: under
+// the desktop width. The font shorthands only read the size, so a surface has one size per role, whatever reads it.
+const texts = (key: "product" | "fluid" | "touch") =>
   Object.entries(t.font).map(([name, f]) => {
     const fluid = `max(${px(f.floor)}, ${u(f.desktop[0])})`;
     const size = key === "touch" ? px(f.touch) : key === "product" ? px(Math.max(f.touch, f.desktop[0])) : "cap" in f ? `min(${fluid}, ${px(f.cap)})` : fluid;
-    return `--interspan-font-${name}: ${f.weight} ${size}/${ratio(f)} ${family(f)};`;
+    return `--interspan-text-${name}: ${size};`;
   });
+const fonts = () => Object.entries(t.font).map(([name, f]) => `--interspan-font-${name}: ${f.weight} var(--interspan-text-${name})/${ratio(f)} ${family(f)};`);
 const layout = (l: { margin: number; gutter: number; section: number }, length: (n: number) => string = px) => [
   `--interspan-layout-margin: ${length(l.margin)};`,
   `--interspan-layout-gutter: ${length(l.gutter)};`,
@@ -58,10 +61,16 @@ ${lines(Object.entries(t.opacity).map(([k, v]) => `--interspan-opacity-${k}: ${v
   --interspan-layout-columns: ${t.columns};
 ${lines(layout(t.layout.desktop, u))}
 }
-/* The font tokens resolve again at every .interspan root, so a family set on body or any element around it is used. */
+/* The sizes, as an app or docs page sets them. A fluid surface (below) and narrower windows write the same tokens instead. */
+:root {
+${lines(texts("product"))}
+}
+/* The font tokens resolve again at every .interspan root and every fluid surface, so a family set on body or any element
+   around it is used, and the sizes are the surface's own. */
 :root,
-.interspan {
-${lines(fonts("product"))}
+.interspan,
+[data-interspan-fluid] {
+${lines(fonts())}
 }
 /* Fluid, for a marketing page only (Page fluid): on a desktop the unit follows the window, from ${px(t.unit.min)} to ${px(t.unit.max)},
    so a wide screen reads at a laptop's proportion, as the lab does. Everything made of the unit is worked out again here.
@@ -73,7 +82,7 @@ ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`), "    ")}
 ${lines(Object.entries(t.control).flatMap(control), "    ")}
 ${lines(Object.entries(t.size).filter(([, v]) => "fluid" in v && v.fluid).map(size), "    ")}
 ${lines(layout(t.layout.desktop, u), "    ")}
-${lines(fonts("fluid"), "    ")}
+${lines(texts("fluid"), "    ")}
   }
 }
 /* Dark: on <html> itself too, so the page's own CSS outside an .interspan element reads the dark values. */
@@ -116,19 +125,13 @@ ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css
   :root {
     --interspan-unit: ${px(t.unit.touch)};
 ${lines(layout(t.layout.tablet), "    ")}
-  }
-  :root,
-  .interspan {
-${lines(fonts("touch"), "    ")}
+${lines(texts("touch"), "    ")}
   }
 }
 @media (max-width: ${t.breakpoint.phone - 1}px) {
   :root {
 ${lines(layout(t.layout.phone), "    ")}
-  }
-  :root,
-  .interspan {
-${lines(Object.entries(t.font).flatMap(([name, f]) => ("phone" in f ? [`--interspan-font-${name}: ${f.weight} ${px(f.phone)}/${ratio(f)} ${family(f)};`] : [])), "    ")}
+${lines(Object.entries(t.font).flatMap(([name, f]) => ("phone" in f ? [`--interspan-text-${name}: ${px(f.phone)};`] : [])), "    ")}
   }
 }
 `;
