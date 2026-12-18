@@ -102,7 +102,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
           size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
-          font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
+          font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
         inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-controls")?.dataset.size ?? el.closest(".interspan-field").dataset.size ?? "large", phoneRow: !!el.closest(".interspan-controls"), height: r(el).height })),
@@ -149,7 +149,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       }
       eq(`${at} button ${i} label size`, bn.font, c.font, 0.05);
       eq(`${at} button ${i} weight`, bn.weight, 500, 0);
-      eq(`${at} button ${i} corner`, bn.radius, 0, 0);
+      // Square unless the page chose round (data-shape="round"), where a control takes the round control corner.
+      eq(`${at} button ${i} corner`, bn.radius, bn.round ? t.shape.control.value : 0, 0);
       eq(`${at} button ${i} touch target`, bn.tap, Math.max(t.size.target.value, c.height), 0.05);
     }
     for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.phoneRow && width < t.breakpoint.phone ? "large" : i.size, width).height, 0.05);

@@ -27,7 +27,7 @@ const TYPE_SIZES = Object.keys(font).length - 1;
 const FACTS: [string, string][] = [
   ["Type", `${TYPE_SIZES} sizes, ${Object.keys(fontWeight).length} weights`],
   ["Buttons", `${control.small.height} and ${control.large.height}`],
-  ["Corners", `${radius.value}`],
+  ["Corners", `${radius.value}, or round by choice`],
   ["Lines", `${size.line.value} hairline`],
   ["Modes", "Light, dark"],
   ["Runtime", "None"],

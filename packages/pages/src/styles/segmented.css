@@ -31,7 +31,7 @@
   height: calc(var(--interspan-control-small-height) - var(--interspan-segmented-inset) * 2);
   padding-inline: var(--interspan-control-small-padding);
   border: 0;
-  border-radius: var(--interspan-radius);
+  border-radius: max(0%, calc(var(--interspan-radius) - var(--interspan-segmented-inset)));
   background: transparent;
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);

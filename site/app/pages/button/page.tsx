@@ -36,6 +36,12 @@ export default function Page() {
           The brackets are the brand’s mark, from <Code copy>--interspan-mark-open</Code> and <Code copy>--interspan-mark-close</Code>. Set both to <Code>none</Code> for a bracket button with no mark.
         </Text>
       </Section>
+      <Section name="Round">
+        <Text size="body">
+          Corners are square. A site that wants round ones sets <Code copy>{'data-shape="round"'}</Code> on <Code>html</Code>, once: buttons, fields and tracks take a 6 corner, what floats (dialogs, menus, tooltips) 8, and small marks (checkboxes, badges, thumbs) 4. Set it on any element to round only what is inside.
+        </Text>
+        <Example name="button/round" />
+      </Section>
       <Section name="Icons">
         <Example name="button/icons" />
         <Table
