@@ -235,14 +235,16 @@ export const space = [4, 8, 12, 16, 24, 40, 64, 104, 168] as const;
 
 // [size, line height] at 1440; the line height keeps its ratio. An app or docs page on a desktop sets the larger of
 // desktop and touch, fixed, so a desktop never reads smaller than a phone. A fluid page follows the unit, never under
-// its floor (nor over its cap, where it has one). Under the desktop width the size is fixed at touch.
+// its floor (nor over its cap, where it has one). Under the desktop width the size is fixed at touch. On a phone body
+// and reading take the input's size (phone), so a field's words, a button's, a row's and a paragraph's are one size, as
+// a phone's own settings are, and the browser never zooms into a field.
 export const font = {
   display: { weight: 500, desktop: [36, 42], floor: 30, touch: 28, tracking: -0.022, use: "Page title" },
   title: { weight: 500, desktop: [26, 34], floor: 23, touch: 22, tracking: -0.016, use: "Statement" },
   heading: { weight: 500, desktop: [19, 25], floor: 18, touch: 18, tracking: -0.012, use: "Section heading" },
   lead: { weight: 400, desktop: [19, 27], floor: 18, touch: 18, tracking: -0.01, use: "Opening line" },
-  reading: { weight: 400, desktop: [14, 22.75], floor: 14, touch: 15, tracking: -0.006, use: "Paragraphs of a post or document" },
-  body: { weight: 400, desktop: [14, 21], floor: 14, touch: 15, tracking: -0.006, use: "Text" },
+  reading: { weight: 400, desktop: [14, 22.75], floor: 14, touch: 15, phone: 16, tracking: -0.006, use: "Paragraphs of a post or document" },
+  body: { weight: 400, desktop: [14, 21], floor: 14, touch: 15, phone: 16, tracking: -0.006, use: "Text" },
   small: { weight: 400, desktop: [11, 16], floor: 11, cap: 12, touch: 12, tracking: -0.006, use: "Contents rail, fine print" },
   label: { weight: 400, desktop: [12, 18], floor: 12, touch: 13, tracking: -0.006, use: "Tables, buttons, notes" },
   overline: { weight: 400, desktop: [11, 16], floor: 11, touch: 12, tracking: 0.1, use: "Capital labels", family: "mono" },

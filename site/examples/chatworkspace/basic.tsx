@@ -46,7 +46,7 @@ export default function ChatWorkspaceBasic() {
     </MessageRun>
     <MessageRun role="assistant" author="Claude Code" identity="Claude Code" tag="Agent" meta="9:45">
       <MessageRunItem>I’ll check narrow windows, long queries and keyboard navigation before handing it back.</MessageRunItem>
-      <MessageRunItem><Text tone="secondary">Messages share a reading column. The composer holds its place while the conversation scrolls. Opening details keeps this column’s width.</Text></MessageRunItem>
+      <MessageRunItem><Text tone="secondary">Messages share a reading column. The composer holds its place while the conversation scrolls. On desktop, details open beside the conversation.</Text></MessageRunItem>
     </MessageRun>
     {sent.map((message, index) => <MessageRun key={index} role="user" author="You" identity="Alex Li" variant="bubble" meta="Just now"><MessageRunItem plain>{message}</MessageRunItem></MessageRun>)}
   </ChatWorkspace>;

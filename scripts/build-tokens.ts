@@ -126,6 +126,10 @@ ${lines(fonts("touch"), "    ")}
   :root {
 ${lines(layout(t.layout.phone), "    ")}
   }
+  :root,
+  .interspan {
+${lines(Object.entries(t.font).flatMap(([name, f]) => ("phone" in f ? [`--interspan-font-${name}: ${f.weight} ${px(f.phone)}/${ratio(f)} ${family(f)};`] : [])), "    ")}
+  }
 }
 `;
 // Colors must fit an sRGB screen, and text must be readable on its ground, in both modes.
