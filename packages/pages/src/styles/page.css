@@ -75,7 +75,7 @@
 }
 /* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
    under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
-   above it. Its hairline shows once the work has passed under it. On a phone the title scrolls away and leaves the window
+   above it. Its hairline shows once the work has passed under it, unless its tabs already end it in one. On a phone the title scrolls away and leaves the window
    to the work. */
 @media (min-width: 640px) {
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
@@ -97,6 +97,10 @@
     bottom: 100%;
     height: var(--interspan-page-top);
     background: var(--interspan-color-bg);
+  }
+  /* Tabs under the title draw their own rule: that is the one line, never a second. */
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(.interspan-tabs-list)::after {
+    display: none;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
     bottom: 0;
