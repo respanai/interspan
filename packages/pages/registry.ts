@@ -92,7 +92,7 @@ export const registry = {
   "artifact-frame": { files: ["artifact-frame.tsx", "styles/artifact-frame.css"] },
   comment: { files: ["comment.tsx", "styles/comment.css"], needs: ["badge"] },
   "prompt-box": { files: ["prompt-box.tsx", "styles/prompt-box.css"] },
-  "diff-block": { files: ["diff-block.tsx", "styles/diff-block.css"], needs: ["button"] },
+  "diff-block": { files: ["diff-block.tsx", "styles/diff-block.css"], needs: ["code"] },
 } as const satisfies Record<string, RegistryItem>;
 
 export type RegistryName = keyof typeof registry;

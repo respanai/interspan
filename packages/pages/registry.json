@@ -652,7 +652,7 @@
         "styles/diff-block.css"
       ],
       "needs": [
-        "button"
+        "code"
       ]
     }
   },

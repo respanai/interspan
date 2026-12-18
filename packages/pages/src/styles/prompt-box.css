@@ -19,10 +19,8 @@
   background: var(--interspan-color-bg-raised);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius-surface);
-  box-shadow: 0 var(--interspan-size-line) var(--interspan-space-8) var(--interspan-color-shadow);
   transition:
     border-color var(--interspan-duration-fast),
-    box-shadow var(--interspan-duration-fast),
     background-color var(--interspan-duration-fast);
 }
 @media (hover: hover) {
@@ -41,7 +39,6 @@
   background: var(--interspan-color-bg-subtle);
   border-style: dashed;
   border-color: var(--interspan-color-border);
-  box-shadow: none;
 }
 .interspan-promptbox-attachments {
   display: flex;
@@ -51,11 +48,13 @@
   padding: var(--interspan-space-12) var(--interspan-space-16) 0;
   min-width: 0;
 }
+/* The box is as tall as its rows of text at least (one by default, three in a hero), then grows with what is written up to
+   a cap and scrolls. Where the browser sizes a field to its content, it does; elsewhere PromptBox measures it. */
 .interspan-promptbox-input {
   display: block;
   width: 100%;
   min-width: 0;
-  min-block-size: var(--interspan-control-large-height);
+  min-block-size: calc(var(--interspan-promptbox-rows, 1) * 1lh + var(--interspan-space-12) * 2);
   max-block-size: var(--interspan-size-chart-large);
   margin: 0;
   padding: var(--interspan-space-12) var(--interspan-space-16);
@@ -68,9 +67,8 @@
   resize: none;
   overflow-y: auto;
 }
-.interspan-promptbox[data-variant="hero"] > .interspan-promptbox-input {
-  min-block-size: calc(var(--interspan-control-large-height) + var(--interspan-space-24));
-  padding-top: var(--interspan-space-16);
+.interspan-promptbox-input[data-grow] {
+  field-sizing: content;
 }
 .interspan-promptbox-input::placeholder {
   color: var(--interspan-color-text-tertiary);

@@ -1910,7 +1910,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
-        "https://interspan.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/code.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/diff-block.css.",
       "files": [

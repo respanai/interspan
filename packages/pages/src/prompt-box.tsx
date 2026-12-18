@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type ClipboardEventHandler,
+  type CSSProperties,
   type FocusEventHandler,
   type KeyboardEventHandler,
   type ReactEventHandler,
@@ -14,6 +15,8 @@ import {
 import { flag } from "./flag";
 
 export type PromptBoxVariant = "default" | "hero";
+
+const sizesToContent = () => typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("field-sizing", "content");
 
 export type PromptBoxTextareaProps = Pick<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -36,12 +39,13 @@ export type PromptBoxProps = {
   name?: string;
   /** Accessible name for the textarea (set as aria-label). */
   label: string;
+  /** Rows of text the box is tall at least before it grows. Defaults to 1, and 3 for `hero`. */
   rows?: number;
   disabled?: boolean;
   readOnly?: boolean;
   /** Grow the textarea vertically with its content up to the composer cap. Defaults to true. */
   autoGrow?: boolean;
-  /** hero gives the composer extra breathing room on a landing or empty screen. */
+  /** hero gives the composer more rows to start with, on a landing or empty screen. */
   variant?: PromptBoxVariant;
   /** Fill its container width instead of stopping at four columns (672). */
   fill?: boolean;
@@ -82,6 +86,7 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
 
   const variant = props.variant ?? "default";
   const autoGrow = props.autoGrow ?? true;
+  const rows = props.rows ?? (variant === "hero" ? 3 : 1);
   const hasBar = Boolean(props.leading || props.trailing);
 
   useLayoutEffect(() => {
@@ -96,7 +101,8 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
   useLayoutEffect(() => {
     const el = internalRef.current;
     if (!el) return;
-    if (!autoGrow) {
+    // Where the browser sizes a field to its content (CSS field-sizing), it grows by itself.
+    if (!autoGrow || sizesToContent()) {
       el.style.height = "";
       return;
     }
@@ -114,7 +120,7 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [props.value, autoGrow, variant, props.rows]);
+  }, [props.value, autoGrow, rows]);
 
   return (
     <div className="interspan-promptbox-wrap" data-variant={variant} data-fill={flag(props.fill)}>
@@ -136,7 +142,9 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
           name={props.name}
           aria-label={props.label}
           placeholder={props.placeholder}
-          rows={props.rows ?? 1}
+          rows={rows}
+          data-grow={flag(autoGrow)}
+          style={{ "--interspan-promptbox-rows": rows } as CSSProperties}
           disabled={props.disabled}
           readOnly={props.readOnly}
           value={props.value}

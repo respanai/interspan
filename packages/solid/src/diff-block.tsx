@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { CopyButton } from "./copy-button";
+import { flag } from "./flag";
 import { ScrollThumb } from "./scroll-thumb";
 
 export type DiffMaxHeight = "compact" | "full";
@@ -66,6 +67,14 @@ function parseDiff(diff: string): { lines: DiffLine[]; added: number; removed: n
   return { lines, added, removed };
 }
 
+/** The counts in words, for a screen reader: "12 lines added, 4 removed". */
+function statWords(added: number, removed: number): string {
+  const lines = (n: number) => `${n} ${n === 1 ? "line" : "lines"}`;
+  if (added > 0 && removed > 0) return `${lines(added)} added, ${removed} removed`;
+  if (added > 0) return `${lines(added)} added`;
+  return `${lines(removed)} removed`;
+}
+
 /**
  * Semantic unified code diff block for agent file edits, patches and pull request reviews.
  * Parses unified diff lines into additions, deletions, hunks, file headers and context without raw HTML injection.
@@ -78,28 +87,27 @@ export function DiffBlock(props: DiffBlockProps) {
   const parsed = createMemo(() => parseDiff(props.diff));
   const hasStats = () => showStats() && (parsed().added > 0 || parsed().removed > 0);
   const hasHeader = () => Boolean(props.title || hasStats() || showCopy());
-  const statsLabel = () => {
-    const parts: string[] = [];
-    const { added, removed } = parsed();
-    if (added > 0) parts.push(`${added} ${added === 1 ? "addition" : "additions"}`);
-    if (removed > 0) parts.push(`${removed} ${removed === 1 ? "deletion" : "deletions"}`);
-    return parts.join(", ");
-  };
 
   return (
     <div class="interspan-diff" data-max-height={maxHeight()}>
       <Show when={hasHeader()}>
-        <div class="interspan-diff-head">
+        <div class="interspan-diff-head" data-copy={flag(showCopy())}>
           <span class="interspan-diff-title">{props.title ?? ""}</span>
           <span class="interspan-diff-actions">
             <Show when={hasStats()}>
-              <span class="interspan-diff-stats" aria-label={statsLabel()}>
+              <span class="interspan-diff-stats">
                 <Show when={parsed().added > 0}>
-                  <span class="interspan-diff-stat-add">+{parsed().added}</span>
+                  <span class="interspan-diff-stat-add" aria-hidden="true">
+                    +{parsed().added}
+                  </span>
                 </Show>
                 <Show when={parsed().removed > 0}>
-                  <span class="interspan-diff-stat-del">{"\u2212"}{parsed().removed}</span>
+                  <span class="interspan-diff-stat-del" aria-hidden="true">
+                    {"\u2212"}
+                    {parsed().removed}
+                  </span>
                 </Show>
+                <span class="interspan-visually-hidden">{statWords(parsed().added, parsed().removed)}</span>
               </span>
             </Show>
             <Show when={showCopy()}>
@@ -114,7 +122,14 @@ export function DiffBlock(props: DiffBlockProps) {
             <For each={parsed().lines}>
               {(line) => (
                 <span class="interspan-diff-line" data-kind={line.kind}>
-                  {line.text}
+                  {line.kind === "add" || line.kind === "del" ? (
+                    <>
+                      <span class="interspan-diff-mark">{line.text.slice(0, 1)}</span>
+                      {line.text.slice(1)}
+                    </>
+                  ) : (
+                    line.text
+                  )}
                 </span>
               )}
             </For>

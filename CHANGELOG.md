@@ -6,8 +6,8 @@ Semantic versions. Before 1.0, a minor can break.
 
 Agent composer and code diffs
 
-- PromptBox: a framed multi-line agent composer (`default` and `hero` variants) with auto-growing input, top attachment strip, contextual banner slot, quiet inline bottom toolbar (`leading` and `trailing`), unclipped popover slot for `@`/`/` menus, touch-hidden keyboard hint, and keyboard-only focus ring.
-- DiffBlock: a semantic unified code diff block on CodeBlock's wash with `+added` / `−removed` line counts, copy button, subtle OKLCH row tints with start accents, and `compact` or `full` vertical sizing.
+- PromptBox: a framed multi-line agent composer with a top strip for attachments, a quiet context strip, a toolbar at its foot (`leading` and `trailing`), a slot for `@` and `/` menus that is never clipped, and a keyboard hint hidden on touch. Its frame is a hairline, never a shadow, and focus from the keyboard rings it as it rings a Field. It is `rows` tall at least (1, or 3 for `hero`), then grows with what is written up to a cap: by CSS `field-sizing` where the browser has it, measured where it does not.
+- DiffBlock: a unified diff on CodeBlock's wash. An added or removed line keeps the wash, with a rule at its start and its mark in green or red; nothing else is tinted. The head is CodeBlock's title row: the path, the counts (+12 −4, read out as “12 lines added, 4 removed”) and Copy. `compact` caps its height and scrolls, `full` shows every line.
 - The same in `@interspan/solid`.
 
 ## 0.95.0 (2026-12-18)

@@ -1,4 +1,5 @@
-/* DiffBlock: semantic unified code diff on CodeBlock's wash, with subtle OKLCH tints for additions and deletions. */
+/* DiffBlock: a unified diff on CodeBlock's wash. An added or removed line keeps the wash and is marked by a rule at its start
+   and its + or - in the color that means it: green worked, red failed. Nothing else is tinted. */
 @layer interspan.components {
 .interspan-diff {
   position: relative;
@@ -11,19 +12,24 @@
   border-radius: var(--interspan-radius-surface);
   overflow: clip;
 }
+/* The head is CodeBlock's title row: the path, the counts and Copy share one line of code type, 16 in, with a hairline
+   under. Copy brings its own top and end inset, so the head only sets the start and the foot. */
 .interspan-diff-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: var(--interspan-space-12);
-  padding: var(--interspan-space-8) var(--interspan-space-16);
+  padding: 0 0 var(--interspan-space-16) var(--interspan-space-16);
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
   min-width: 0;
+}
+.interspan-diff-head:not([data-copy]) {
+  padding-inline-end: var(--interspan-space-16);
 }
 .interspan-diff-title {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
+  padding-top: var(--interspan-space-16);
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
@@ -33,13 +39,12 @@
 .interspan-diff-actions {
   display: inline-flex;
   flex: none;
-  align-items: center;
-  gap: var(--interspan-space-12);
+  align-items: flex-start;
 }
 .interspan-diff-stats {
   display: inline-flex;
-  align-items: center;
   gap: var(--interspan-space-8);
+  padding-top: var(--interspan-space-16);
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   font-variant-numeric: tabular-nums;
@@ -49,12 +54,6 @@
 }
 .interspan-diff-stat-del {
   color: var(--interspan-color-error);
-}
-.interspan-diff-head .interspan-code-copy {
-  padding: 0;
-}
-.interspan-diff-head .interspan-code-copy::after {
-  top: calc((1lh - var(--interspan-size-target)) / 2);
 }
 .interspan-diff-scroll {
   position: relative;
@@ -66,12 +65,11 @@
   font: var(--interspan-font-code);
   letter-spacing: var(--interspan-tracking-code);
   white-space: pre;
-  tab-size: 2;
 }
 .interspan-diff[data-max-height="compact"] .interspan-diff-body {
   max-block-size: var(--interspan-size-chart-large);
 }
-/* Full-width inner code container so line tints span the entire scrollable width on long lines. */
+/* Full-width inner code container so a hunk's band spans the entire scrollable width on long lines. */
 .interspan-diff-code {
   display: block;
   min-width: 100%;
@@ -85,12 +83,16 @@
   border-inline-start: var(--interspan-size-outline) solid transparent;
 }
 .interspan-diff-line[data-kind="add"] {
-  background: color-mix(in oklch, var(--interspan-color-success) 10%, transparent);
   border-inline-start-color: var(--interspan-color-success);
 }
 .interspan-diff-line[data-kind="del"] {
-  background: color-mix(in oklch, var(--interspan-color-error) 10%, transparent);
   border-inline-start-color: var(--interspan-color-error);
+}
+.interspan-diff-line[data-kind="add"] > .interspan-diff-mark {
+  color: var(--interspan-color-success);
+}
+.interspan-diff-line[data-kind="del"] > .interspan-diff-mark {
+  color: var(--interspan-color-error);
 }
 .interspan-diff-line[data-kind="hunk"] {
   background: var(--interspan-color-bg-raised);
