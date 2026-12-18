@@ -888,7 +888,7 @@
   align-items: center;
   gap: var(--interspan-space-8);
 }
-.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow) {
+.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   text-box: trim-both cap alphabetic;
 }
 .interspan-nav-icon {
@@ -1234,4 +1234,11 @@
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table th:first-child:not([data-narrow]) {
     width: auto;
   }
+}
+
+@layer interspan.components {
+.interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] { display: flex; align-items: center; gap: var(--interspan-space-8); }
+.interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { min-inline-size: 0; }
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { flex: 1; min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
+.interspan-nav-badge { display: inline-flex; flex: none; margin-inline-start: auto; }
 }

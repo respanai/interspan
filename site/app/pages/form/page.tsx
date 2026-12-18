@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="In a page">
         <Example name="form/settings" />
       </Section>
+      <Section name="Inside a panel">
+        <Example name="form/compact" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[
@@ -44,6 +47,11 @@ export default function Page() {
               </Code>,
               "small, large. Every field and button in the form takes it, so a button is never smaller than the fields above it",
               "large",
+            ],
+            [
+              <Code key="density" copy>density</Code>,
+              "default, compact. Compact keeps fields and actions 16 apart, with an optional note 12 under the buttons. Labels and hints keep their usual gaps",
+              "default",
             ],
             [
               <Code key="c" copy>

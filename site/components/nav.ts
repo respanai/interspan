@@ -66,6 +66,9 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
     name: "Data and media",
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
+      { name: "ChatWorkspace", also: "chat conversation messages composer" },
+      { name: "MessageRun", also: "chat speaker grouped messages bubble avatar" },
+      { name: "ChatReference", also: "chat thread artifact file attachment link" },
       { name: "AgentWorkspace", also: "agent workspace chat transcript composer fixed prompt screen phone" },
       { name: "AppFrame", also: "app frame toolbar canvas status bar workspace editor timeline board screen shell" },
       { name: "Inspector", also: "side panel sheet drawer details properties dock selected" },

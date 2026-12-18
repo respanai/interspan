@@ -1,0 +1,135 @@
+/* Conversation regions stand apart with space, not stacked separator lines. */
+@layer interspan.components {
+.interspan-chat-workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.interspan-chat-workspace .interspan-app-frame-bar {
+  border-block-end: 0;
+  padding-block-end: var(--interspan-space-8);
+}
+.interspan-chat-workspace .interspan-app-frame-status {
+  border-block-start: 0;
+  padding-block-start: var(--interspan-space-16);
+}
+.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-prompt, .interspan-agent-workspace-status) {
+  inline-size: 100%;
+  max-inline-size: var(--interspan-size-measure-reading);
+  margin-inline: auto;
+}
+.interspan-chat-workspace .interspan-agent-workspace-content {
+  box-sizing: border-box;
+  gap: var(--interspan-space-24);
+}
+.interspan-chat-workspace .interspan-agent-workspace-prompt > .interspan-promptbox-wrap {
+  max-inline-size: none;
+}
+/* Tool activity is context inside a conversation, not another bordered feed. */
+.interspan-chat-workspace .interspan-toolchain,
+.interspan-chat-workspace .interspan-toolchain-step + .interspan-toolchain-step,
+.interspan-chat-workspace .interspan-toolchain-step + .interspan-toolchain-line,
+.interspan-chat-workspace .interspan-toolchain-line + .interspan-toolchain-step,
+.interspan-chat-workspace .interspan-toolchain-line + .interspan-toolchain-line { border-block: 0; }
+.interspan-chat-workspace .interspan-toolchain-body { border-inline-start: 0; }
+.interspan-chat-workspace .interspan-toolchain [data-status="running"] .interspan-toolchain-dot { background: var(--interspan-color-text-quaternary); }
+.interspan-chat-workspace .interspan-agent-workspace[data-fit="screen"] .interspan-agent-workspace-content { max-inline-size: none; }
+.interspan-message-run {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--interspan-space-12);
+  align-items: start;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.interspan-message-run[data-dimmed="true"] { opacity: var(--interspan-opacity-pressed); }
+.interspan-message-run-avatar { padding-block-start: var(--interspan-space-4); }
+.interspan-message-run .interspan-message-run-avatar .interspan-avatar-mark {
+  border: 0;
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-message-run-main, .interspan-message-run-items, .interspan-message-run-item, .interspan-message-run-body {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.interspan-message-run-main { gap: var(--interspan-space-8); }
+.interspan-message-run-items { gap: var(--interspan-space-8); }
+.interspan-message-run-item { gap: var(--interspan-space-4); }
+.interspan-message-run-body { gap: var(--interspan-space-8); overflow-wrap: anywhere; }
+.interspan-message-run-body[data-plain="true"] { white-space: pre-wrap; }
+.interspan-message-run-head, .interspan-message-run-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--interspan-space-8) var(--interspan-space-12);
+  min-inline-size: 0;
+}
+.interspan-message-run-head { justify-content: space-between; }
+.interspan-message-run-who {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+}
+.interspan-message-run-author {
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  color: var(--interspan-color-text);
+}
+.interspan-message-run-tag, .interspan-message-run-meta {
+  font: var(--interspan-font-label);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-message-run-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  flex: none;
+}
+@media (hover: hover) {
+  .interspan-message-run-actions { opacity: 0; }
+  .interspan-message-run:is(:hover, :focus-within) .interspan-message-run-actions { opacity: 1; }
+}
+.interspan-message-run[data-variant="bubble"] {
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--interspan-space-40));
+  align-self: flex-end;
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-body {
+  background: var(--interspan-color-bg-subtle);
+  padding: var(--interspan-space-12) var(--interspan-space-16);
+  border-radius: var(--interspan-radius-surface);
+}
+.interspan-chat-reference {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.interspan-chat-reference > svg {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  align-self: center;
+  flex: none;
+}
+.interspan-chat-reference-detail { color: var(--interspan-color-text-tertiary); }
+@media (hover: hover) {
+  .interspan-chat-reference:hover { color: var(--interspan-color-text); }
+  .interspan-chat-reference:hover .interspan-chat-reference-title { text-decoration: underline; text-underline-offset: var(--interspan-space-4); }
+}
+.interspan-chat-reference:focus-visible { outline-offset: var(--interspan-space-4); }
+@media (pointer: coarse) {
+  .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-items: center; }
+}
+}

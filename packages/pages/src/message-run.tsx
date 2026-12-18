@@ -1,0 +1,59 @@
+import type { ReactNode } from "react";
+import { Avatar } from "./avatar";
+import type { MessageRole } from "./message";
+
+export type MessageRunProps = {
+  role: MessageRole;
+  /** Display label, such as You or Claude Code. */
+  author: string;
+  /** Stable person or agent name for the avatar, independent of the display label. */
+  identity?: string;
+  tag?: string;
+  meta?: ReactNode;
+  actions?: ReactNode;
+  dimmed?: boolean;
+  /** plain is an open conversation; bubble gives a person's turn a quiet wash and aligns it to the end. */
+  variant?: "plain" | "bubble";
+  children: ReactNode;
+};
+
+/** Consecutive messages from one speaker, with one identity and no rules between messages. */
+export function MessageRun(props: MessageRunProps) {
+  const kind = props.role === "user" ? "person" : props.role === "assistant" ? "agent" : "system";
+  return (
+    <article className="interspan-message-run" data-role={props.role} data-variant={props.variant ?? "plain"} data-dimmed={props.dimmed ? "true" : undefined}>
+      <span className="interspan-message-run-avatar"><Avatar name={props.identity ?? props.author} kind={kind} size="small" /></span>
+      <div className="interspan-message-run-main">
+        <header className="interspan-message-run-head">
+          <span className="interspan-message-run-who">
+            <span className="interspan-message-run-author">{props.author}</span>
+            {props.tag ? <span className="interspan-message-run-tag">{props.tag}</span> : null}
+            {props.meta ? <span className="interspan-message-run-meta">{props.meta}</span> : null}
+          </span>
+          {props.actions ? <span className="interspan-message-run-actions">{props.actions}</span> : null}
+        </header>
+        <div className="interspan-message-run-items">{props.children}</div>
+      </div>
+    </article>
+  );
+}
+
+export type MessageRunItemProps = {
+  meta?: ReactNode;
+  actions?: ReactNode;
+  plain?: boolean;
+  children: ReactNode;
+};
+
+/** A message body inside a run. Optional time and actions belong to this message rather than the whole speaker group. */
+export function MessageRunItem(props: MessageRunItemProps) {
+  return (
+    <div className="interspan-message-run-item">
+      <div className="interspan-message-run-body" data-plain={props.plain ? "true" : undefined}>{props.children}</div>
+      {props.meta || props.actions ? <div className="interspan-message-run-foot">
+        {props.meta ? <span className="interspan-message-run-meta">{props.meta}</span> : null}
+        {props.actions ? <span className="interspan-message-run-actions">{props.actions}</span> : null}
+      </div> : null}
+    </div>
+  );
+}

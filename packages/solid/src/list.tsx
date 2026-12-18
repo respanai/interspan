@@ -1,8 +1,8 @@
 import { For, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
-/** bullet for things in no order, number for steps, ruled for things set apart by a hairline and no mark. */
-export type ListVariant = "bullet" | "number" | "ruled";
+/** bullet for things in no order, number for steps, ruled for things set apart by a hairline, plain for a compact list with no marks or rules. */
+export type ListVariant = "bullet" | "number" | "ruled" | "plain";
 
 /** A list. With two columns it reads across, row by row, and is one column on a phone. */
 export function List(props: { variant: ListVariant; items: JSX.Element[]; columns?: 1 | 2 }) {

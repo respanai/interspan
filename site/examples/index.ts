@@ -27,6 +27,8 @@ import callout_icon from "./callout/icon";
 import callout_kind from "./callout/kind";
 import callout_tones from "./callout/tones";
 import calltoaction_basic from "./calltoaction/basic";
+import chatreference_basic from "./chatreference/basic";
+import chatworkspace_basic from "./chatworkspace/basic";
 import checkbox_basic from "./checkbox/basic";
 import checkbox_disabled from "./checkbox/disabled";
 import checkbox_error from "./checkbox/error";
@@ -65,6 +67,7 @@ import figures_basic from "./figures/basic";
 import filebutton_basic from "./filebutton/basic";
 import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
+import form_compact from "./form/compact";
 import form_settings from "./form/settings";
 import form_sign_in from "./form/sign-in";
 import heading_page from "./heading/page";
@@ -89,8 +92,10 @@ import linkcard_names from "./linkcard/names";
 import linkrow_basic from "./linkrow/basic";
 import list_bullet from "./list/bullet";
 import list_number from "./list/number";
+import list_plain from "./list/plain";
 import list_ruled from "./list/ruled";
 import menu_basic from "./menu/basic";
+import messagerun_basic from "./messagerun/basic";
 import meter_basic from "./meter/basic";
 import mode_setting from "./mode/setting";
 import motion_press from "./motion/press";
@@ -180,6 +185,8 @@ export const examples = {
   "callout/kind": callout_kind,
   "callout/tones": callout_tones,
   "calltoaction/basic": calltoaction_basic,
+  "chatreference/basic": chatreference_basic,
+  "chatworkspace/basic": chatworkspace_basic,
   "checkbox/basic": checkbox_basic,
   "checkbox/disabled": checkbox_disabled,
   "checkbox/error": checkbox_error,
@@ -218,6 +225,7 @@ export const examples = {
   "filebutton/basic": filebutton_basic,
   "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,
+  "form/compact": form_compact,
   "form/settings": form_settings,
   "form/sign-in": form_sign_in,
   "heading/page": heading_page,
@@ -242,8 +250,10 @@ export const examples = {
   "linkrow/basic": linkrow_basic,
   "list/bullet": list_bullet,
   "list/number": list_number,
+  "list/plain": list_plain,
   "list/ruled": list_ruled,
   "menu/basic": menu_basic,
+  "messagerun/basic": messagerun_basic,
   "meter/basic": meter_basic,
   "mode/setting": mode_setting,
   "motion/press": motion_press,

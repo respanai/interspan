@@ -12,6 +12,8 @@ export function Form(props: {
   id?: string;
   /** large (the default) for a form of its own, small for a few fields inside a dense panel. */
   size?: "small" | "large";
+  /** compact keeps fields and actions 16 apart inside an inspector or small panel. */
+  density?: "default" | "compact";
   /** Buttons, the submit first. */
   actions: JSX.Element;
   /** One line under the buttons, in label text, secondary. Its buttons keep their own size. */
@@ -19,7 +21,7 @@ export function Form(props: {
   children: JSX.Element;
 }) {
   return (
-    <form class="interspan-form" action={props.action} onSubmit={(e) => props.onSubmit?.(e)} id={props.id}>
+    <form class="interspan-form" data-density={props.density ?? "default"} action={props.action} onSubmit={(e) => props.onSubmit?.(e)} id={props.id}>
       <div class="interspan-form-fields interspan-sized" data-size={props.size ?? "large"}>{props.children}</div>
       <div class="interspan-form-actions interspan-sized" data-size={props.size ?? "large"}>{props.actions}</div>
       <Show when={props.note}>

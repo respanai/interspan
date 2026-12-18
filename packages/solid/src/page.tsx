@@ -7,15 +7,15 @@ import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, type MenuItem } from "./menu";
-import { Method, type HttpMethod } from "./badge";
+import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
  * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; method?: HttpMethod; icon?: JSX.Element; items?: NavItem[] }
-  | { name: string; items: NavItem[]; icon?: JSX.Element; href?: never; method?: never };
+  | { name: string; href: string; method?: HttpMethod; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
 export type NavGroup = { name: string; href?: string; items: NavItem[] };
 /** A named group of plain links, such as a footer column. */
@@ -300,7 +300,7 @@ function NavTree(props: { items: NavItem[]; here: string | undefined }) {
       <For each={props.items}>
         {(i) =>
           i.href === undefined ? (
-            <NavFolder name={i.name} icon={i.icon} items={i.items} here={props.here} />
+            <NavFolder name={i.name} icon={i.icon} badge={i.badge} items={i.items} here={props.here} />
           ) : (
             <NavPage item={i} here={props.here} />
           )
@@ -318,15 +318,17 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         href={props.item.href}
         aria-current={props.item.href === props.here ? "page" : undefined}
         data-method={props.item.method ? "" : undefined}
+        data-badge={props.item.badge ? "" : undefined}
         data-holds={isOpen() && props.item.href !== props.here ? "" : undefined}
       >
         <Show when={props.item.icon}>
           <span class="interspan-nav-icon" aria-hidden="true">{props.item.icon}</span>
         </Show>
-        <Show when={props.item.method || props.item.icon} fallback={props.item.name}>
+        <Show when={props.item.method || props.item.icon || props.item.badge} fallback={props.item.name}>
           <span>{props.item.name}</span>
         </Show>
         <Show when={props.item.method}>{(method) => <Method method={method()} />}</Show>
+        <Show when={props.item.badge}>{(badge) => <span class="interspan-nav-badge"><Badge tone={badge().tone}>{badge().label}</Badge></span>}</Show>
       </Anchor>
       <Show when={isOpen() && props.item.items}>
         {(items) => (
@@ -339,19 +341,20 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
   );
 }
 
-function NavFolder(props: { name: string; icon?: JSX.Element; items: NavItem[]; here: string | undefined }) {
+function NavFolder(props: { name: string; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items: NavItem[]; here: string | undefined }) {
   const holdsHere = props.here !== undefined && pagesOf(props.items).includes(props.here);
   const [isOpen, setIsOpen] = createSignal(holdsHere);
   const id = createUniqueId();
   return (
     <li class="interspan-nav-folder" data-open={flag(isOpen())}>
-      <button type="button" aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
+      <button type="button" data-badge={props.badge ? "" : undefined} aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
         <Show when={props.icon}>
           <span class="interspan-nav-icon" aria-hidden="true">{props.icon}</span>
         </Show>
-        <Show when={props.icon} fallback={props.name}>
+        <Show when={props.icon || props.badge} fallback={props.name}>
           <span>{props.name}</span>
         </Show>
+        <Show when={props.badge}>{(badge) => <span class="interspan-nav-badge"><Badge tone={badge().tone}>{badge().label}</Badge></span>}</Show>
         <span class="interspan-nav-folder-arrow" aria-hidden="true" />
       </button>
       <div id={id} hidden={!isOpen()}>

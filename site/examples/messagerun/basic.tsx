@@ -1,0 +1,15 @@
+import { ChatReference, MessageRun, MessageRunItem, Stack } from "interspan/pages";
+
+export default function MessageRunBasic() {
+  return <Stack gap={24}>
+    <MessageRun role="user" author="Alex" identity="Alex Li" meta="9:41">
+      <MessageRunItem>Can we simplify the review?</MessageRunItem>
+      <MessageRunItem>Keep the conversation beside the changes.</MessageRunItem>
+    </MessageRun>
+    <MessageRun role="assistant" author="Claude Code" identity="Claude Code" tag="Agent" meta="9:42">
+      <MessageRunItem>I’ll group related changes and keep the review in this thread.</MessageRunItem>
+      <MessageRunItem><ChatReference href="#review" title="Review changes" kind="Artifact" detail="Version 2" /></MessageRunItem>
+    </MessageRun>
+    <MessageRun role="user" author="You" identity="Alex Li" variant="bubble" meta="9:43"><MessageRunItem>Start with the empty state.</MessageRunItem></MessageRun>
+  </Stack>;
+}

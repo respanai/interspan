@@ -1166,6 +1166,76 @@
       ]
     },
     {
+      "name": "interspan-chat-workspace",
+      "type": "registry:component",
+      "title": "Interspan chat-workspace",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/agent-workspace.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chat-workspace.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chat-workspace.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/chat.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-message-run",
+      "type": "registry:component",
+      "title": "Interspan message-run",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/message.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/message-run.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message-run.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/chat.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-chat-reference",
+      "type": "registry:component",
+      "title": "Interspan chat-reference",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chat-reference.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chat-reference.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/chat.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-agent-workspace",
       "type": "registry:component",
       "title": "Interspan agent-workspace",
