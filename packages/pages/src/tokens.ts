@@ -330,6 +330,7 @@ export const duration = {
   fast: { value: 150, use: "Color under the pointer" },
   arrive: { value: 200, use: "Something appears" },
   leave: { value: 140, use: "Something goes" },
+  spin: { value: 800, use: "One turn of a pending button's ring" },
 } as const;
 
 export const ease = {

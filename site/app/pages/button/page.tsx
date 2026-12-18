@@ -63,6 +63,12 @@ export default function Page() {
         <Example name="button/states" />
         <Example name="button/full-width" />
       </Section>
+      <Section name="Pending">
+        <Example name="button/pending" />
+        <Text size="body">
+          <Code copy>pending</Code> while its action runs: a ring turns in place of the words and presses do nothing. Size, place and fill stay, so nothing beside it moves. Dialog's buttons do this on their own.
+        </Text>
+      </Section>
       <Section name="Copy">
         <Example name="button/copy" />
         <Text size="body">
@@ -236,6 +242,13 @@ export default function Page() {
                 disabled
               </Code>,
               "Cannot be pressed.",
+              "false",
+            ],
+            [
+              <Code key="pending" copy>
+                pending
+              </Code>,
+              "Its action runs: a ring turns in its place, at its size, and presses do nothing. Not on a link or a copy button.",
               "false",
             ],
             [

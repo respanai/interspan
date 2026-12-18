@@ -202,7 +202,7 @@ export function Dialog(props: DialogProps) {
       <Match when={props.kind === "confirm" && props}>
         {(p) => (
           <>
-            <Button variant={p().tone} disabled={isPending()} onClick={() => run(p().onConfirm)} data-dialog-primary="">
+            <Button variant={p().tone} pending={isPending()} onClick={() => run(p().onConfirm)} data-dialog-primary="">
               {p().confirmLabel}
             </Button>
             <Button variant="plain" disabled={isPending()} onClick={close} data-dialog-cancel="">
@@ -219,7 +219,7 @@ export function Dialog(props: DialogProps) {
       <Match when={props.kind === "form" && props}>
         {(p) => (
           <>
-            <Button variant="primary" type="submit" form={formId} disabled={isPending()} data-dialog-primary="">
+            <Button variant="primary" type="submit" form={formId} pending={isPending()} data-dialog-primary="">
               {p().submitLabel}
             </Button>
             <Button variant="plain" disabled={isPending()} onClick={close}>

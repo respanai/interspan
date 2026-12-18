@@ -16,6 +16,7 @@ import button_full_width from "./button/full-width";
 import button_icons from "./button/icons";
 import button_keys from "./button/keys";
 import button_out from "./button/out";
+import button_pending from "./button/pending";
 import button_round from "./button/round";
 import button_sizes from "./button/sizes";
 import button_states from "./button/states";
@@ -167,6 +168,7 @@ export const examples = {
   "button/icons": button_icons,
   "button/keys": button_keys,
   "button/out": button_out,
+  "button/pending": button_pending,
   "button/round": button_round,
   "button/sizes": button_sizes,
   "button/states": button_states,

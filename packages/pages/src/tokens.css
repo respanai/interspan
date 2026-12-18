@@ -124,6 +124,7 @@
   --interspan-duration-fast: 150ms;
   --interspan-duration-arrive: 200ms;
   --interspan-duration-leave: 140ms;
+  --interspan-duration-spin: 800ms;
   --interspan-ease-arrive: cubic-bezier(0.2, 0, 0, 1);
   --interspan-ease-leave: cubic-bezier(0.4, 0, 1, 1);
   --interspan-ease-follow: cubic-bezier(0, 0, 1, 1);

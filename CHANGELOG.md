@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.95.0 (2026-12-18)
+
+A button that waits
+
+- Button: `pending` while its action runs. A ring turns where the words were, centred, and presses do nothing; the button keeps its size, place and resting fill, so the button beside it never moves. Not on a link or a copy button.
+- Dialog: confirm and submit buttons turn pending while their step runs, in place of a gray disabled fill.
+- Token: `--interspan-duration-spin`, one turn of the ring.
+- Skill: a running button never swaps its words for Saving, and nothing beside it moves.
+- The same in `@interspan/solid`.
+
 ## 0.94.0 (2026-12-18)
 
 An admin sidebar

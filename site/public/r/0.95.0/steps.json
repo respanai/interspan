@@ -1,0 +1,24 @@
+{
+  "name": "interspan-steps",
+  "type": "registry:component",
+  "title": "Interspan steps",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.95.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/steps.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/steps.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/steps.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { flag } from \"./flag\";\n\nexport type StepItem = {\n  /** What to do, in a few words. It is the step's heading and, made into a slug, its anchor. */\n  title: string;\n  /** The words, code and pictures of the step. */\n  content: ReactNode;\n};\n\n/**\n * Steps to follow in order. Each number stands in a column inside the steps' own box, beside its heading.\n * `hang` moves the numbers out into the page's margin, so the headings line up with the page's other text: for a full\n * page, where that margin is empty. A phone has no margin to spare, so there they always stand inside.\n */\nexport function Steps(props: { items: StepItem[]; hang?: boolean }) {\n  return (\n    <ol className=\"interspan-steps\" data-hang={flag(props.hang)}>\n      {props.items.map((item, i) => (\n        <li key={item.title}>\n          <h3 id={slug(item.title)}>\n            <span className=\"interspan-steps-number\" aria-hidden=\"true\">\n              {i + 1}\n            </span>\n            <a href={`#${slug(item.title)}`}>{item.title}</a>\n          </h3>\n          <div className=\"interspan-steps-content\">{item.content}</div>\n        </li>\n      ))}\n    </ol>\n  );\n}\n\n/** \"Add the styles\" becomes \"add-the-styles\". */\nconst slug = (text: string) =>\n  text\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, \"-\")\n    .replace(/^-|-$/g, \"\");\n"
+    },
+    {
+      "path": "packages/pages/src/styles/steps.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/steps.css",
+      "content": "/* Steps: a heading per step, its number on the same baseline in a column inside the box, then what to do.\n   With hang, on a page, the number moves out into the margin and the heading takes the text's left edge. */\n@layer interspan.components {\n.interspan-steps {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-40);\n  list-style: none;\n}\n.interspan-steps > li {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  padding-inline-start: var(--interspan-space-24);\n}\n.interspan-steps > li > h3 {\n  font: var(--interspan-font-body);\n  font-weight: var(--interspan-font-weight-strong);\n  letter-spacing: var(--interspan-tracking-body);\n  text-box: trim-both cap alphabetic;\n  scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));\n}\n/* The number stands where a list's number stands: at the start of a gutter as wide as a list's.\n   Its top is set and it is trimmed like the title, so both stand on one baseline in every engine, with or without trimming. */\n.interspan-steps-number {\n  position: absolute;\n  top: 0;\n  text-box: inherit;\n  inset-inline-start: 0;\n  color: var(--interspan-color-text-secondary);\n  font-weight: var(--interspan-font-weight-regular);\n  font-variant-numeric: tabular-nums;\n}\n.interspan-steps > li > h3 a {\n  color: inherit;\n  text-decoration: underline transparent var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition: text-decoration-color var(--interspan-duration-fast);\n}\n@media (hover: hover) {\n  .interspan-steps > li > h3 a:hover {\n    text-decoration-color: var(--interspan-color-text-quaternary);\n  }\n}\n.interspan-steps-content {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-16);\n  min-width: 0;\n}\n/* Hung, on a page wider than a phone: the number stands a list's gutter to the left of the heading. */\n@media (min-width: 640px) {\n  .interspan-steps[data-hang] > li {\n    padding-inline-start: 0;\n  }\n  .interspan-steps[data-hang] .interspan-steps-number {\n    inset-inline-start: calc(var(--interspan-space-24) * -1);\n  }\n}\n}\n"
+    }
+  ]
+}
