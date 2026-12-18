@@ -1,0 +1,62 @@
+name: Auto-merge
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize, edited]
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+permissions: {}
+jobs:
+  enable:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # The base branch owns this workflow. Never check out or execute pull request code with this token.
+      - name: Enable squash auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR_NUMBER" --auto --squash
+  release:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    concurrency:
+      group: auto-merge-release
+      cancel-in-progress: false
+    steps:
+      # A merge enabled with GITHUB_TOKEN does not trigger push workflows. Dispatch the trusted main release explicitly.
+      - name: Release an automatically merged pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          numbers=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" --jq '.[].number')
+          for number in $numbers; do
+            for attempt in $(seq 1 12); do
+              pr=$(gh api "repos/$GH_REPO/pulls/$number")
+              if [ "$(jq -r '.base.ref' <<< "$pr")" != "$BASE_BRANCH" ]; then break; fi
+              if [ "$(jq -r '.merged' <<< "$pr")" = true ]; then
+                gh workflow run release.yml --ref "$BASE_BRANCH"
+                exit 0
+              fi
+              if [ "$(jq -r '.state' <<< "$pr")" != open ]; then break; fi
+              sleep 5
+            done
+          done
+          echo "No merged default-branch pull request for this check run."
