@@ -114,6 +114,9 @@
   --interspan-size-meter: 4px;
   --interspan-size-scrollbar: 2px;
   --interspan-size-scrollbar-hover: 4px;
+  --interspan-gap-item: var(--interspan-space-8);
+  --interspan-gap-label: var(--interspan-space-12);
+  --interspan-gap-part: var(--interspan-space-24);
   --interspan-radius: 0;
   --interspan-radius-surface: var(--interspan-radius);
   --interspan-radius-mark: var(--interspan-radius);

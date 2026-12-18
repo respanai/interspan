@@ -2,6 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.91.0 (2026-12-18)
+
+A label stands further off than what it names
+
+- Gaps: three tokens every component reads, `--interspan-gap-item` (8), `--interspan-gap-label` (12) and `--interspan-gap-part` (24). A label stands further from what it names than the lines it names stand from each other, and parts stand further apart than either, so a field, a list, a slider and a bar under one another keep one rhythm.
+- Labels: every label stands 12 over what it names (was 8): Field, Select, Stepper, OneTimeCode, Slider, Meter, Progress, RadioGroup, Segmented `showLabel`.
+- RadioGroup and Checkbox: a list's lines stand 8 apart, mark to mark (a line every 24, was 28 with a mouse and 44 on touch), closer than its label over them. Lines touch, so each is a 24 high target.
+- Progress: the key stands a label's step under the bar and its lines 8 apart, closer than the key to the bar.
+- Hints and errors stay 8 under their box, closer than the label over it.
+- Heading: a page title stands 40 over the first part it heads (was 24, the same step as the parts under it), in apps and doors: sign in, API keys, plans.
+- Section: in an app, words over a Row of buttons are the buttons' label, 12 over them, not a part 24 off.
+- Grid: under the desktop width, rows of stats stand 24 apart (was 16), twice what a stat holds inside.
+- Blocks: Settings' Delete workspace is a danger button, as its confirm is. Dashboard drops the one sparkline that repeated the chart under it.
+- Skill: the Proximity rules name the three tokens, and a label is never closer than the lines it names; new rules for a page title over its parts, words over buttons, rows of small groups, and danger for what cannot be undone. `measure` checks labels at 12, notes at 8 and a list's lines at 8.
+- The same in `@interspan/solid`.
+
 ## 0.90.0 (2026-12-18)
 
 - Round corners, by choice: `data-shape="round"` on `html` rounds buttons, fields, selects and tracks by 6, what floats (dialogs, menus, pickers, tooltips, a chart's card) by 8, and small marks (checkboxes, switches, badges, slider thumbs, days, code chips) by 4. Set it on any element to round only what is inside. A box inside a track keeps the track's curve. Square stays the default.

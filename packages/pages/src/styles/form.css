@@ -6,7 +6,7 @@
   flex-direction: column;
 }
 .interspan-form-fields {
-  --interspan-gap: var(--interspan-space-24);
+  --interspan-gap: var(--interspan-gap-part);
   display: flex;
   flex-direction: column;
   gap: var(--interspan-gap);

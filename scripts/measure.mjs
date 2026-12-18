@@ -488,11 +488,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   }
   await ctx.close();
 }
-// Proximity: a label, a note and the thing they belong to stand 8 apart, measured between what is seen; and on every
-// block, the gaps inside a part are smaller than the gap around it. proximity.js reads the page.
+// Proximity: a label stands 12 (--interspan-gap-label) over what it names and a note 8 (--interspan-gap-item) under its
+// box, measured between what is seen; a list's lines stand 8 apart, closer than its label; and on every block, the gaps
+// inside a part are smaller than the gap around it. proximity.js reads the page.
 {
   const ink = await readFile(new URL("./proximity.js", import.meta.url), "utf8");
-  // Each part's first gaps, label to thing to note, are 8: [page, part, how many gaps from its start].
+  // Each part's first gaps, label to thing to note: [page, part, how many gaps from its start].
   const labels = [
     ["/pages/field/", ".interspan-field", 2],
     ["/pages/select/", ".interspan-select", 2],
@@ -520,15 +521,16 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         return [...document.querySelectorAll(sel)].filter((el) => !el.closest(".interspan-code")).flatMap((el) => {
           // A mark laid over the box (a search's magnifier) shares the box's place: it is part of the box, not under it.
           const kids = [...el.children].filter((c) => ink(c) && !c.matches(".interspan-field-icon"));
-          return kids.slice(1, n + 1).map((c, i) => [(el.innerText || "").trim().split("\n")[0], Math.round(gap(kids[i], c) * 10) / 10]);
+          const note = ".interspan-field-hint, .interspan-field-error, .interspan-one-time-code-error";
+          return kids.slice(1, n + 1).map((c, i) => [(el.innerText || "").trim().split("\n")[0], Math.round(gap(kids[i], c) * 10) / 10, c.matches(note) ? 8 : 12]);
         });
       }, [sel, n]);
-      for (const [what, g] of found) {
+      for (const [what, g, want] of found) {
         checks++;
-        if (Math.abs(g - 8) > 1) fails.push(`${path} ${sel} “${what}”: a label or note stands ${g} off (want 8)`);
+        if (Math.abs(g - want) > 1) fails.push(`${path} ${sel} “${what}”: a label or note stands ${g} off (want ${want})`);
       }
     }
-    // A list's marks stand 12 apart: closer than the list to what follows (24), further than its label (8).
+    // A list's marks stand 8 apart: closer than its label stands over them (12), and the list to what follows (24).
     if (width === 1440) {
       await p.goto(base + "/pages/radio-group/");
       await p.evaluate(() => document.fonts.ready);
@@ -541,7 +543,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       });
       for (const [what, g] of pitches) {
         checks++;
-        if (Math.abs(g - 12) > 1) fails.push(`/pages/radio-group/ “${what}”: options stand ${g} apart (want 12)`);
+        if (Math.abs(g - 8) > 1) fails.push(`/pages/radio-group/ “${what}”: options stand ${g} apart (want 8)`);
       }
     }
     for (const name of blocks) {

@@ -89,6 +89,10 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-color-gray-1…9", "--interspan-color-black", "--interspan-color-white", "color-mix(in oklch, …)"],
       },
       {
+        rule: "An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that.",
+        kept: ["Button danger", "Dialog tone=\"danger\""],
+      },
+      {
         rule: "One filled action in view, and at most one bracket button on a page. Everything beside it is quieter.",
         kept: ["Button primary", "Button bracket", "Button secondary"],
         yes: (
@@ -300,20 +304,32 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
-        rule: "One ladder of steps: 8 from a thing to its label or note, 12 between the lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Each step is half again or more the one before it, so it reads as a step.",
-        kept: ["--interspan-space-8", "--interspan-space-12", "--interspan-space-24", "--interspan-space-40", "--interspan-layout-section"],
+        rule: "One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from fields to their buttons and between the parts of a page, 64 and more between sections.",
+        kept: ["--interspan-gap-item", "--interspan-gap-label", "--interspan-gap-part", "--interspan-space-40", "--interspan-layout-section"],
       },
       {
-        rule: "A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room.",
+        rule: "A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room.",
         kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented showLabel", "Stat"],
       },
       {
-        rule: "A note stands 8 under what it is about: a hint or an error under its field, a key under its bar.",
+        rule: "A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off.",
         kept: ["Field hint", "Field error", "Progress"],
       },
       {
-        rule: "The lines of one list stand closer than the list stands to anything else, and its label closer still: 8 to the first mark, 12 between marks, 24 to what follows. Checkboxes in a run are one list, as a RadioGroup's options are. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows stays further off than its lines.",
+        rule: "The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target.",
         kept: ["RadioGroup", "Checkbox"],
+      },
+      {
+        rule: "A page title heads what it names, so it stands at least as far over the first part as the parts stand from each other (40), never closer, or it reads as one more part.",
+        kept: ["Heading", "Narrow", 'Page layout="app"', "measure"],
+      },
+      {
+        rule: "Words that say what a button does are its label: a label's step (12) over the row of buttons, not a part's step off. A Section in an app sets this for words over a Row.",
+        kept: ["Section", "Row", "Text"],
+      },
+      {
+        rule: "In a grid of small groups (stats, figures), rows stand a part's step apart, at least twice what a group holds inside, so each reads as one.",
+        kept: ["Grid", "Stat"],
       },
       {
         rule: "A container lays out its own parts: Form its fields, a named Section its settings, Narrow a door, Dialog its body. A page puts parts in them and never picks a gap; Stack is for inside one part.",
@@ -365,7 +381,8 @@ export const learnedFrom = [
     href: "https://developer.apple.com/design/human-interface-guidelines",
   },
   { name: "Material Design, motion", topic: "Motion", href: "https://m3.material.io/styles/motion/overview" },
-  { name: "IBM Carbon", topic: "Tokens", href: "https://carbondesignsystem.com" },
+  { name: "IBM Carbon", topic: "Tokens, spacing", href: "https://carbondesignsystem.com" },
+  { name: "Nielsen Norman Group, form white space", topic: "Proximity", href: "https://www.nngroup.com/articles/form-design-white-space/" },
   { name: "Shopify Polaris", topic: "Content", href: "https://polaris.shopify.com" },
   { name: "GitHub Primer", topic: "Access", href: "https://primer.style" },
   { name: "Vercel Web Interface Guidelines", topic: "Web defaults", href: "https://vercel.com/design/guidelines" },

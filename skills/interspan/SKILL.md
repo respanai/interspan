@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-51 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+55 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -33,6 +33,7 @@ Color, weight and words.
 
 - Color means something or it is gray. Red failed, orange warns, green worked. Kept in: `--interspan-color-error`, `--interspan-color-warning`, `--interspan-color-success`, `--interspan-color-focus-ring`.
 - One palette. Every color is a gray, black, white or a hue from it, or a mix of two. Nothing has colors of its own: not video, borders or focus. Kept in: `--interspan-color-gray-1…9`, `--interspan-color-black`, `--interspan-color-white`, `color-mix(in oklch, …)`.
+- An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that. Kept in: `Button danger`, `Dialog tone="danger"`.
 - One filled action in view, and at most one bracket button on a page. Everything beside it is quieter. Kept in: `Button primary`, `Button bracket`, `Button secondary`.
 - Sentence case and the fewest words. Never “successfully”, never “please”.
 - A button names what it does.
@@ -89,10 +90,13 @@ Side panels, inspectors and details.
 What stands close belongs together.
 
 - Space says what belongs together. Every step out is wider than every step inside: the gaps within a part are always smaller than the gap around it. Kept in: `measure`.
-- One ladder of steps: 8 from a thing to its label or note, 12 between the lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Each step is half again or more the one before it, so it reads as a step. Kept in: `--interspan-space-8`, `--interspan-space-12`, `--interspan-space-24`, `--interspan-space-40`, `--interspan-layout-section`.
-- A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room. Kept in: `Field`, `Select`, `Slider`, `Meter`, `Progress`, `RadioGroup`, `Segmented showLabel`, `Stat`.
-- A note stands 8 under what it is about: a hint or an error under its field, a key under its bar. Kept in: `Field hint`, `Field error`, `Progress`.
-- The lines of one list stand closer than the list stands to anything else, and its label closer still: 8 to the first mark, 12 between marks, 24 to what follows. Checkboxes in a run are one list, as a RadioGroup's options are. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows stays further off than its lines. Kept in: `RadioGroup`, `Checkbox`.
+- One ladder of steps, from inside a part out: 8 between the lines of one list and from a box to its note (--interspan-gap-item), 12 from a label to what it names (--interspan-gap-label), 24 between the parts of a group (--interspan-gap-part), 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Kept in: `--interspan-gap-item`, `--interspan-gap-label`, `--interspan-gap-part`, `--interspan-space-40`, `--interspan-layout-section`.
+- A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room. Kept in: `Field`, `Select`, `Slider`, `Meter`, `Progress`, `RadioGroup`, `Segmented showLabel`, `Stat`.
+- A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off. Kept in: `Field hint`, `Field error`, `Progress`.
+- The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target. Kept in: `RadioGroup`, `Checkbox`.
+- A page title heads what it names, so it stands at least as far over the first part as the parts stand from each other (40), never closer, or it reads as one more part. Kept in: `Heading`, `Narrow`, `Page layout="app"`, `measure`.
+- Words that say what a button does are its label: a label's step (12) over the row of buttons, not a part's step off. A Section in an app sets this for words over a Row. Kept in: `Section`, `Row`, `Text`.
+- In a grid of small groups (stats, figures), rows stand a part's step apart, at least twice what a group holds inside, so each reads as one. Kept in: `Grid`, `Stat`.
 - A container lays out its own parts: Form its fields, a named Section its settings, Narrow a door, Dialog its body. A page puts parts in them and never picks a gap; Stack is for inside one part. Kept in: `Form`, `Section`, `Narrow`, `Dialog actions`, `Page layout="app"`.
 - A gap is measured between what is seen: words from their capitals to their baseline, a control from its fill, a finger's empty target given back. Kept in: `text-box: trim-both cap alphabetic`, `Slider`, `Checkbox`, `measure`.
 

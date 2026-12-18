@@ -1139,8 +1139,9 @@
   }
 }
 }
-/* In an app the page title's line is set at label size, the size of the data under it, 12 under the title so the two read as one unit; the part after them stands 24 off, closer than parts
-   stand to each other, as it belongs to the title. A section's name is the data's size in strong weight, so it never
+/* In an app the page title's line is set at label size, the size of the data under it, 12 under the title so the two
+   read as one unit. The title heads what follows: the part after it stands as far off as parts stand from each other
+   (40), never closer, or the title reads as one more of the parts it names. A section's name is the data's size in strong weight, so it never
    competes with the page title. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] {
   --interspan-heading-gap: var(--interspan-space-12);
@@ -1148,18 +1149,6 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] .interspan-heading-description {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-}
-/* A dialog takes no room, so the pull lands on what follows it. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
-  :is(.interspan-page-main, .interspan-narrow)
-  > .interspan-heading[data-size="display"]
-  + :not(dialog),
-.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
-  :is(.interspan-page-main, .interspan-narrow)
-  > .interspan-heading[data-size="display"]
-  + dialog
-  + * {
-  margin-top: calc(var(--interspan-space-24) - var(--interspan-space-40));
 }
 /* Named sections under the title are the page's parts, not the title's line: the first stands as far under the title as
    the parts stand from each other, so the title heads them all and never reads as the first part's own. */
@@ -1185,10 +1174,15 @@
    button and a note stand one step apart whoever writes the page, and no section picks a gap of its own. A label and
    its control, or a list's lines, are one part, and keep their own closer step inside it. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
-  --interspan-gap: var(--interspan-space-24);
+  --interspan-gap: var(--interspan-gap-part);
   display: flex;
   flex-direction: column;
   gap: var(--interspan-gap);
+}
+/* Words over a row of buttons say what the buttons do: they are its label, a label's step over it, not a part of their
+   own a part's step off ("Deletes every stream..." over Delete workspace). */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content > .interspan-text + .interspan-row {
+  margin-block-start: calc(var(--interspan-gap-label) - var(--interspan-gap-part));
 }
 /* Under the desktop width a section's name stands over its parts: 16 over them, closer than they stand to each other,
    so it heads them all and never reads as one of them. */

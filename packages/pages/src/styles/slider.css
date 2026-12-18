@@ -1,12 +1,12 @@
 /* Slider: a label over a hairline track; the part before the thumb in ink. The thumb is a small square in ink, a finger
    high to grab. The input is a small control high, so a slider sits level in a row of small controls; over and under it
-   the slack the thumb does not fill is taken back, so its label stands 8 over the thumb, as a field's label does over its
+   the slack the thumb does not fill is taken back, so its label stands a label's step over the thumb, as a field's label does over its
    box, and what follows is measured from the track and not from empty room. */
 @layer interspan.components {
 .interspan-slider {
   --interspan-slider-slack: calc((var(--interspan-control-small-height) - var(--interspan-size-mark)) / 2);
   display: grid;
-  row-gap: var(--interspan-space-8);
+  row-gap: var(--interspan-gap-label);
   min-width: calc(var(--interspan-space-104) + var(--interspan-space-24));
 }
 .interspan-slider label {
