@@ -14,12 +14,12 @@ export default function Page() {
       [<Code key="role">role</Code>, "user, assistant or system."],
       [<Code key="author">author</Code>, "Displayed speaker label."],
       [<Code key="identity">identity</Code>, "Actual person or agent name for the avatar. Defaults to author."],
-      [<Code key="variant">variant</Code>, "Use plain for incoming conversation and bubble for the signed-in person’s rounded messages at the end of the line."],
+      [<Code key="variant">variant</Code>, "Use plain for incoming conversation and bubble for the signed-in person’s messages at the end of the line."],
       [<Code key="hideAvatar">hideAvatar</Code>, "Remove the avatar column. The author and optional link stay visible."],
       [<Code key="hideSender">hideSender</Code>, "Hide the avatar, author and tag. Assistive technology can still read the author."],
       [<Code key="meta">meta</Code>, "A timestamp or other short context."],
       [<Code key="tag">tag</Code>, "Agent or model label. No colored pill."],
-      [<Code key="actions">actions</Code>, "Controls that remain in place, appearing under hover or keyboard focus."],
+      [<Code key="actions">actions</Code>, "Controls appear on hover and keyboard focus. On touch screens they stay visible. An icon menu gains a fill on interaction."],
       [<Code key="item">MessageRunItem</Code>, "One body inside the group. Optional meta, actions and plain text wrapping."],
     ]} /></Section>
     <Source name="message-run" />

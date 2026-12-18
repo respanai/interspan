@@ -120,7 +120,7 @@
   --interspan-radius: 0;
   --interspan-radius-surface: var(--interspan-radius);
   --interspan-radius-mark: var(--interspan-radius);
-  --interspan-radius-bubble: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  --interspan-radius-bubble: var(--interspan-radius-surface);
 
   --interspan-duration-fast: 150ms;
   --interspan-duration-arrive: 200ms;

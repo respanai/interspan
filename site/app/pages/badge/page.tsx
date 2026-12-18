@@ -12,6 +12,7 @@ export default function Page() {
     <Doc path="/pages/badge/" name="Badge" lead={LEAD}>
       <Section name="Badge">
         <Example name="badge/basic" />
+        <p>Use <Code>unread</Code> with a short label such as Unread. A blue square marks new activity. Navigation and Rows also emphasize the title.</p>
       </Section>
       <Section name="Method colors">
         <Table
@@ -28,7 +29,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
-            [<Code key="0" copy>tone</Code>, "neutral, success, warning, error", "Required"],
+            [<Code key="0" copy>tone</Code>, "neutral, success, warning, error, unread", "Required"],
             [<Code key="1" copy>mono</Code>, "For codes and versions.", "false"],
             [<Code key="2" copy>method</Code>, "Method only: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS", "Required"],
           ]}

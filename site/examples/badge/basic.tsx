@@ -8,6 +8,7 @@ export default function BadgeBasic() {
         <Badge tone="success">Live</Badge>
         <Badge tone="warning">Deprecated</Badge>
         <Badge tone="error">Removed</Badge>
+        <Badge tone="unread">Unread</Badge>
       </Row>
       <Stack gap={12}>
         {(["GET", "POST", "PATCH", "DELETE"] as const).map((m) => (
