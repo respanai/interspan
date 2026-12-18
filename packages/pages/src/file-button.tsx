@@ -17,6 +17,7 @@ export function FileButton(props: {
   accept: string;
   multiple?: boolean;
   disabled?: boolean;
+  pending?: boolean;
   onFiles: (files: File[]) => void;
   /**
    * The files to name beside the button, owned by the page: give it when files also arrive another way (dropped on a
@@ -35,6 +36,7 @@ export function FileButton(props: {
         ref={input}
         className="interspan-visually-hidden"
         type="file"
+        disabled={props.disabled || props.pending}
         tabIndex={-1}
         aria-hidden="true"
         accept={props.accept}
@@ -52,11 +54,14 @@ export function FileButton(props: {
         className="interspan-button"
         data-size={props.size ?? "small"}
         data-variant={props.variant}
-        disabled={props.disabled}
+        disabled={props.disabled || props.pending}
+        data-pending={props.pending ? "" : undefined}
+        aria-busy={props.pending || undefined}
         aria-describedby={name ? nameId : undefined}
         onClick={() => input.current?.click()}
       >
         <span className="interspan-button-label">{props.children}</span>
+        {props.pending ? <span className="interspan-button-spinner" aria-hidden="true" /> : null}
       </button>
       {name ? (
         <span className="interspan-file-button-name" id={nameId}>

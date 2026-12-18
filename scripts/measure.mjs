@@ -657,7 +657,20 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} fixed composer while scrolling`, (await metrics()).promptTop, before.promptTop);
   await p.getByRole("button", { name: "Details", exact: true }).click();
   await p.getByRole("heading", { name: "Conversation", exact: true }).waitFor();
-  eq(`${at} inspector keeps conversation width`, (await metrics()).contentWidth, before.contentWidth);
+  const docked = await metrics();
+  eq(`${at} docked alignment`, docked.promptX, docked.contentX);
+  eq(`${at} docked measure`, docked.promptWidth, docked.contentWidth);
+  const side = await p.locator(".interspan-inspector").boundingBox();
+  if (width >= 1100) {
+    checks++;
+    if (docked.promptX + docked.promptWidth > side.x + 1) fails.push(`${at}: inspector covers composer`);
+    eq(`${at} no horizontal panning`, await p.locator("[data-interspan-canvas]").evaluate((el) => el.scrollWidth - el.clientWidth), 0);
+  } else {
+    eq(`${at} full width inspector`, side.width, width);
+    await p.keyboard.press("Shift+Tab");
+    eq(`${at} keeps backward focus`, await p.locator(".interspan-inspector").evaluate((el) => Number(el.contains(document.activeElement))), 1);
+    await p.keyboard.press("Tab");
+  }
   const density = await p.locator(".interspan-inspector-section").first().evaluate((el) => {
     const s = getComputedStyle(el); return { padding: parseFloat(s.paddingTop), gap: parseFloat(s.rowGap) };
   });

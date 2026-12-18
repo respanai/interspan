@@ -62,7 +62,9 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
   const panel = usePlacement(true, state.anchor, props.side ?? "bottom", true, props.alignEnd);
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
   useEffect(() => {
-    panel.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')[active]?.focus({ preventScroll: true });
+    const row = panel.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')[active];
+    row?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [active, panel]);
   // A press anywhere else closes it.
   useEffect(() => {

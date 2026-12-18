@@ -1,7 +1,4 @@
-/* Dialog: a square card of paper on a flat veil. Never full screen. Raised as every surface over the page is, with the
-   same quiet edge and the same soft shadow as a menu, so the card parts from the page in light and never melts into it
-   in the dark. Closes on Escape, on the
-   cross and on a press of the veil. */
+/* A flat veil and a raised border separate a dialog from the page. */
 @layer interspan.components {
 .interspan-dialog {
   margin: auto;
@@ -15,7 +12,6 @@
   background: var(--interspan-color-bg-raised);
   --interspan-ground: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
-  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
 }
 /* The card holds focus only when it has nothing to press: it never rings. */
 .interspan-dialog:focus-visible {

@@ -793,6 +793,9 @@
 }
 
 /* In the menu every line is a full touch target, as wide as the menu. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-menu .interspan-nav {
+  gap: var(--interspan-space-16);
+}
 .interspan-menu .interspan-nav {
   --interspan-nav-step: calc(var(--interspan-size-target) - 1cap);
 }
