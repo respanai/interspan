@@ -1,5 +1,5 @@
 {
-  "version": "0.95.0",
+  "version": "0.96.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -638,6 +638,21 @@
       ],
       "needs": [
         "badge"
+      ]
+    },
+    "prompt-box": {
+      "files": [
+        "prompt-box.tsx",
+        "styles/prompt-box.css"
+      ]
+    },
+    "diff-block": {
+      "files": [
+        "diff-block.tsx",
+        "styles/diff-block.css"
+      ],
+      "needs": [
+        "button"
       ]
     }
   },

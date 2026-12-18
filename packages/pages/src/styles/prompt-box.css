@@ -1,0 +1,155 @@
+/* PromptBox: a framed multi-line agent composer with attachments, context strip, quiet toolbar and unclipped popover slot. */
+@layer interspan.components {
+.interspan-promptbox-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  width: 100%;
+  max-inline-size: calc(var(--interspan-space-168) * 4);
+  min-width: 0;
+}
+.interspan-promptbox-wrap[data-fill] {
+  max-inline-size: none;
+}
+.interspan-promptbox {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--interspan-color-bg-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
+  box-shadow: 0 var(--interspan-size-line) var(--interspan-space-8) var(--interspan-color-shadow);
+  transition:
+    border-color var(--interspan-duration-fast),
+    box-shadow var(--interspan-duration-fast),
+    background-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-promptbox:not([data-disabled="true"], :focus-within):hover {
+    border-color: var(--interspan-color-border-strong);
+  }
+}
+.interspan-promptbox:focus-within {
+  border-color: var(--interspan-color-border-strong);
+}
+.interspan-promptbox[data-keyboard-focus]:focus-within {
+  border-color: var(--interspan-color-focus);
+  box-shadow: 0 0 0 var(--interspan-size-focus) var(--interspan-color-focus-ring);
+}
+.interspan-promptbox[data-disabled="true"] {
+  background: var(--interspan-color-bg-subtle);
+  border-style: dashed;
+  border-color: var(--interspan-color-border);
+  box-shadow: none;
+}
+.interspan-promptbox-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-12) var(--interspan-space-16) 0;
+  min-width: 0;
+}
+.interspan-promptbox-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-block-size: var(--interspan-control-large-height);
+  max-block-size: var(--interspan-size-chart-large);
+  margin: 0;
+  padding: var(--interspan-space-12) var(--interspan-space-16);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--interspan-color-text);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  resize: none;
+  overflow-y: auto;
+}
+.interspan-promptbox[data-variant="hero"] > .interspan-promptbox-input {
+  min-block-size: calc(var(--interspan-control-large-height) + var(--interspan-space-24));
+  padding-top: var(--interspan-space-16);
+}
+.interspan-promptbox-input::placeholder {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-promptbox-input:focus,
+.interspan-promptbox-input:focus-visible {
+  outline: none;
+}
+.interspan-promptbox-input:disabled {
+  color: var(--interspan-color-text-secondary);
+  cursor: not-allowed;
+}
+@media (max-width: 639px) {
+  .interspan-promptbox-input {
+    font-size: var(--interspan-size-input-phone);
+  }
+}
+.interspan-promptbox-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  min-width: 0;
+}
+.interspan-promptbox-context:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+/* Bar inset by 8 so a quiet inline picker (padding 8) or icon-only small button lines up with the textarea text edge at 16. */
+.interspan-promptbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-4) var(--interspan-space-8) var(--interspan-space-8);
+  min-width: 0;
+}
+.interspan-promptbox-leading,
+.interspan-promptbox-trailing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-width: 0;
+}
+.interspan-promptbox-trailing {
+  margin-inline-start: auto;
+}
+/* Pickers and menu openers inside the composer drop their resting fill so they read quietly inside the raised frame. */
+.interspan-promptbox-bar :is(.interspan-picker, .interspan-menu-opener) {
+  padding-inline: var(--interspan-space-8);
+  background-color: transparent;
+  color: var(--interspan-color-text-secondary);
+}
+@media (hover: hover) {
+  .interspan-promptbox-bar :is(.interspan-picker, .interspan-menu-opener):not(:disabled, [aria-disabled="true"]):hover {
+    background-color: var(--interspan-color-bg-subtle);
+    color: var(--interspan-color-text);
+  }
+}
+.interspan-promptbox-bar :is(.interspan-picker, .interspan-menu-opener):not(:disabled, [aria-disabled="true"]):is(:active, [aria-expanded="true"]) {
+  background-color: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text);
+}
+.interspan-promptbox-hint {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+@media (pointer: coarse) {
+  .interspan-promptbox-hint {
+    display: none;
+  }
+}
+}

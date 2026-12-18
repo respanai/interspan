@@ -1,0 +1,116 @@
+import { CopyButton } from "./copy-button";
+import { ScrollThumb } from "./scroll-thumb";
+
+export type DiffMaxHeight = "compact" | "full";
+
+export type DiffBlockProps = {
+  /** Unified diff text (`---`, `+++`, `@@ ... @@`, `+...`, `-...`, context lines). */
+  diff: string;
+  /** Optional file path or header title shown above the diff. */
+  title?: string;
+  /** Show a Copy button in the header. Defaults to true. */
+  copy?: boolean;
+  /** Compute and display `+added` / `−removed` line counts in the header. Defaults to true. */
+  showStats?: boolean;
+  /** Cap vertical height at the large chart size with vertical scrolling (`compact`), or expand (`full`). Defaults to `compact`. */
+  maxHeight?: DiffMaxHeight;
+};
+
+type DiffLineKind = "add" | "del" | "hunk" | "meta" | "ctx";
+type DiffLine = { kind: DiffLineKind; text: string };
+
+function isMetaLine(line: string): boolean {
+  return (
+    line === "---" ||
+    line === "+++" ||
+    line.startsWith("--- ") ||
+    line.startsWith("+++ ") ||
+    line.startsWith("---\t") ||
+    line.startsWith("+++\t") ||
+    line.startsWith("diff --git ") ||
+    line.startsWith("index ") ||
+    line.startsWith("new file mode ") ||
+    line.startsWith("deleted file mode ") ||
+    line.startsWith("old mode ") ||
+    line.startsWith("new mode ") ||
+    line.startsWith("rename from ") ||
+    line.startsWith("rename to ") ||
+    line.startsWith("similarity index ") ||
+    line.startsWith("Binary files ") ||
+    line.startsWith("\\ No newline")
+  );
+}
+
+function parseDiff(diff: string): { lines: DiffLine[]; added: number; removed: number } {
+  if (!diff) return { lines: [], added: 0, removed: 0 };
+  const raw = diff.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  const lines: DiffLine[] = [];
+  let added = 0;
+  let removed = 0;
+  for (const text of raw) {
+    if (text.startsWith("@@")) {
+      lines.push({ kind: "hunk", text });
+    } else if (isMetaLine(text)) {
+      lines.push({ kind: "meta", text });
+    } else if (text.startsWith("+")) {
+      added += 1;
+      lines.push({ kind: "add", text });
+    } else if (text.startsWith("-")) {
+      removed += 1;
+      lines.push({ kind: "del", text });
+    } else {
+      lines.push({ kind: "ctx", text });
+    }
+  }
+  return { lines, added, removed };
+}
+
+/**
+ * Semantic unified code diff block for agent file edits, patches and pull request reviews.
+ * Parses unified diff lines into additions, deletions, hunks, file headers and context without raw HTML injection.
+ */
+export function DiffBlock(props: DiffBlockProps) {
+  const showCopy = props.copy ?? true;
+  const showStats = props.showStats ?? true;
+  const maxHeight = props.maxHeight ?? "compact";
+  const isFull = maxHeight === "full";
+  const { lines, added, removed } = parseDiff(props.diff);
+  const hasStats = showStats && (added > 0 || removed > 0);
+  const hasHeader = Boolean(props.title || hasStats || showCopy);
+
+  const statParts: string[] = [];
+  if (added > 0) statParts.push(`${added} ${added === 1 ? "addition" : "additions"}`);
+  if (removed > 0) statParts.push(`${removed} ${removed === 1 ? "deletion" : "deletions"}`);
+
+  return (
+    <div className="interspan-diff" data-max-height={maxHeight}>
+      {hasHeader ? (
+        <div className="interspan-diff-head">
+          <span className="interspan-diff-title">{props.title ?? ""}</span>
+          <span className="interspan-diff-actions">
+            {hasStats ? (
+              <span className="interspan-diff-stats" aria-label={statParts.join(", ")}>
+                {added > 0 ? <span className="interspan-diff-stat-add">+{added}</span> : null}
+                {removed > 0 ? <span className="interspan-diff-stat-del">{"\u2212"}{removed}</span> : null}
+              </span>
+            ) : null}
+            {showCopy ? <CopyButton text={props.diff} /> : null}
+          </span>
+        </div>
+      ) : null}
+      <div className="interspan-diff-scroll">
+        <pre className="interspan-diff-body interspan-scroll" data-axis={isFull ? "x" : "both"}>
+          <code className="interspan-diff-code">
+            {lines.map((line, index) => (
+              <span key={index} className="interspan-diff-line" data-kind={line.kind}>
+                {line.text}
+              </span>
+            ))}
+          </code>
+        </pre>
+        {isFull ? null : <ScrollThumb axis="y" />}
+        <ScrollThumb axis="x" />
+      </div>
+    </div>
+  );
+}

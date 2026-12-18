@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.96.0 (2026-12-18)
+
+Agent composer and code diffs
+
+- PromptBox: a framed multi-line agent composer (`default` and `hero` variants) with auto-growing input, top attachment strip, contextual banner slot, quiet inline bottom toolbar (`leading` and `trailing`), unclipped popover slot for `@`/`/` menus, touch-hidden keyboard hint, and keyboard-only focus ring.
+- DiffBlock: a semantic unified code diff block on CodeBlock's wash with `+added` / `−removed` line counts, copy button, subtle OKLCH row tints with start accents, and `compact` or `full` vertical sizing.
+- The same in `@interspan/solid`.
+
 ## 0.95.0 (2026-12-18)
 
 A button that waits

@@ -1,0 +1,188 @@
+import { createEffect, createSignal, onCleanup, Show, type JSX } from "solid-js";
+import { flag } from "./flag";
+
+export type PromptBoxVariant = "default" | "hero";
+
+export type PromptBoxTextareaProps = Pick<
+  JSX.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  | "aria-autocomplete"
+  | "aria-controls"
+  | "aria-activedescendant"
+  | "aria-expanded"
+  | "aria-haspopup"
+  | "role"
+> & {
+  enterKeyHint?: "enter" | "done" | "go" | "next" | "previous" | "search" | "send";
+} & Record<`data-${string}`, string | undefined>;
+
+export type PromptBoxProps = {
+  /** Controlled text value in the composer. */
+  value: string;
+  /** Called whenever the user edits the text. */
+  onChange: (value: string) => void;
+  placeholder?: string;
+  name?: string;
+  /** Accessible name for the textarea (set as aria-label). */
+  label: string;
+  rows?: number;
+  disabled?: boolean;
+  readOnly?: boolean;
+  /** Grow the textarea vertically with its content up to the composer cap. Defaults to true. */
+  autoGrow?: boolean;
+  /** hero gives the composer extra breathing room on a landing or empty screen. */
+  variant?: PromptBoxVariant;
+  /** Fill its container width instead of stopping at four columns (672). */
+  fill?: boolean;
+  /** Ref forwarded to the underlying textarea element. */
+  textareaRef?: (el: HTMLTextAreaElement) => void;
+  /** Called on Enter (without Shift/Alt, outside IME composition) unless prevented in onKeyDown. */
+  onSubmit?: () => void;
+  onKeyDown?: JSX.EventHandler<HTMLTextAreaElement, KeyboardEvent>;
+  onFocus?: JSX.EventHandler<HTMLTextAreaElement, FocusEvent>;
+  onBlur?: JSX.EventHandler<HTMLTextAreaElement, FocusEvent>;
+  onSelect?: JSX.EventHandler<HTMLTextAreaElement, Event>;
+  onPaste?: JSX.EventHandler<HTMLTextAreaElement, ClipboardEvent>;
+  /** Extra ARIA combobox / enterKeyHint / data-* attributes forwarded onto the textarea. */
+  textareaProps?: PromptBoxTextareaProps;
+  /** Anchored popover or floating pill rendered in the outer wrapper without clipping. */
+  popover?: JSX.Element;
+  /** Top strip inside the frame for attached files, images or chips. */
+  attachments?: JSX.Element;
+  /** Quiet contextual strip inside the frame above the bottom toolbar. */
+  context?: JSX.Element;
+  /** Bottom-left toolbar controls (attach, @, model/effort pickers). */
+  leading?: JSX.Element;
+  /** Bottom-right actions (steer, stop, primary send). */
+  trailing?: JSX.Element;
+  /** Quiet keyboard hint below the frame; hidden automatically on coarse pointers. */
+  hint?: JSX.Element;
+};
+
+/**
+ * A framed multi-line agent composer that stands alone (such as `variant="hero"` on a home screen) or inside a PromptBar.
+ * Supports auto-growing text, top attachments, an optional contextual strip, a quiet bottom toolbar, an unclipped popover
+ * slot for `@`/`/` menus, and keyboard-only focus rings matching Field.
+ */
+export function PromptBox(props: PromptBoxProps) {
+  let textarea!: HTMLTextAreaElement;
+  let isPressing = false;
+  const [isKeyboardFocus, setIsKeyboardFocus] = createSignal(false);
+
+  const variant = () => props.variant ?? "default";
+  const autoGrow = () => props.autoGrow ?? true;
+  const passed = () => {
+    if (!props.textareaProps) return {};
+    const { enterKeyHint, ...rest } = props.textareaProps;
+    return enterKeyHint ? { ...rest, enterkeyhint: enterKeyHint } : rest;
+  };
+
+  createEffect(() => {
+    void props.value;
+    void variant();
+    void props.rows;
+    const el = textarea;
+    if (!el) return;
+    if (!autoGrow()) {
+      el.style.height = "";
+      return;
+    }
+    const resize = () => {
+      el.style.height = "auto";
+      if (el.scrollHeight > 0) el.style.height = `${el.scrollHeight}px`;
+    };
+    resize();
+    let width = el.clientWidth;
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      resize();
+    });
+    observer.observe(el);
+    onCleanup(() => observer.disconnect());
+  });
+
+  return (
+    <div class="interspan-promptbox-wrap" data-variant={variant()} data-fill={flag(props.fill)}>
+      {props.popover}
+      <div
+        class="interspan-promptbox"
+        data-variant={variant()}
+        data-disabled={props.disabled ? "true" : undefined}
+        data-keyboard-focus={flag(isKeyboardFocus())}
+        onKeyDown={() => {
+          isPressing = false;
+        }}
+      >
+        <Show when={props.attachments}>
+          <div class="interspan-promptbox-attachments">{props.attachments}</div>
+        </Show>
+        <textarea
+          {...passed()}
+          ref={(el) => {
+            textarea = el;
+            props.textareaRef?.(el);
+          }}
+          class="interspan-promptbox-input"
+          name={props.name}
+          aria-label={props.label}
+          placeholder={props.placeholder}
+          rows={props.rows ?? 1}
+          disabled={props.disabled}
+          readOnly={props.readOnly}
+          value={props.value}
+          onPointerDown={() => {
+            isPressing = true;
+          }}
+          onPointerCancel={() => {
+            isPressing = false;
+          }}
+          onInput={(e) => props.onChange(e.currentTarget.value)}
+          onKeyDown={(e) => {
+            props.onKeyDown?.(e);
+            if (
+              !e.defaultPrevented &&
+              props.onSubmit &&
+              !props.disabled &&
+              !props.readOnly &&
+              e.key === "Enter" &&
+              !e.shiftKey &&
+              !e.altKey &&
+              !e.isComposing
+            ) {
+              e.preventDefault();
+              props.onSubmit();
+            }
+          }}
+          onFocus={(e) => {
+            setIsKeyboardFocus(!isPressing);
+            isPressing = false;
+            props.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setIsKeyboardFocus(false);
+            props.onBlur?.(e);
+          }}
+          onSelect={(e) => props.onSelect?.(e)}
+          onPaste={(e) => props.onPaste?.(e)}
+        />
+        <Show when={props.context}>
+          <div class="interspan-promptbox-context">{props.context}</div>
+        </Show>
+        <Show when={props.leading || props.trailing}>
+          <div class="interspan-promptbox-bar">
+            <Show when={props.leading}>
+              <div class="interspan-promptbox-leading">{props.leading}</div>
+            </Show>
+            <Show when={props.trailing}>
+              <div class="interspan-promptbox-trailing">{props.trailing}</div>
+            </Show>
+          </div>
+        </Show>
+      </div>
+      <Show when={props.hint}>
+        <div class="interspan-promptbox-hint">{props.hint}</div>
+      </Show>
+    </div>
+  );
+}
