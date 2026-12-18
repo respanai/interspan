@@ -45,7 +45,10 @@ ${lines(Object.entries(t.font).map(([name, f]) => `--interspan-tracking-${name}:
 
 ${lines(Object.entries(t.control).flatMap(control))}
 ${lines(Object.entries(t.size).map(size))}
+${lines(Object.entries(t.gap).map(([k, v]) => `--interspan-gap-${k}: var(--interspan-space-${v.value});`))}
   --interspan-radius: ${px(t.radius.value)};
+  --interspan-radius-surface: var(--interspan-radius);
+  --interspan-radius-mark: var(--interspan-radius);
 
 ${lines(Object.entries(t.duration).map(([k, v]) => `--interspan-duration-${k}: ${v.value}ms;`))}
 ${lines(Object.entries(t.ease).map(([k, v]) => `--interspan-ease-${k}: ${v.value};`))}
@@ -90,6 +93,12 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
 :root[data-switching] *::before,
 :root[data-switching] *::after {
   transition: none !important;
+}
+/* Round, chosen by the site: on <html>, or on any part of a page. */
+[data-shape="round"] {
+  --interspan-radius: ${px(t.shape.control.value)};
+  --interspan-radius-surface: ${px(t.shape.surface.value)};
+  --interspan-radius-mark: ${px(t.shape.mark.value)};
 }
 :root[data-mono="roboto"] {
   --interspan-font-family-mono: ${t.mono.roboto.family};
@@ -176,7 +185,9 @@ const json = {
   fontWeight: group("fontWeight", Object.entries(t.fontWeight), (v) => v),
   control: Object.fromEntries(Object.entries(t.control).map(([k, c]) => [k, { $type: "dimension", height: { $value: dim(c.height) }, padding: { $value: dim(c.padding) } }])),
   size: group("dimension", Object.entries(t.size), (v) => dim(v.value), (v) => v.use),
+  gap: group("dimension", Object.entries(t.gap), (v) => dim(v.value), (v) => v.use),
   radius: { $type: "dimension", $value: dim(t.radius.value), $description: t.radius.use },
+  shape: { round: group("dimension", Object.entries(t.shape), (v) => dim(v.value), (v) => v.use) },
   duration: group("duration", Object.entries(t.duration), (v) => ({ value: v.value, unit: "ms" }), (v) => v.use),
   opacity: group("number", Object.entries(t.opacity), (v) => v.value, (v) => v.use),
   breakpoint: group("dimension", Object.entries(t.breakpoint), dim),

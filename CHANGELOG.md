@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.89.0 (2026-12-18)
+## 0.94.0 (2026-12-18)
 
 An admin sidebar
 
@@ -12,6 +12,61 @@ An admin sidebar
 - Header: on a phone the menu button, and the focus ring round it, were cut at the header's edge. The header clips a margin out now, so neither is cut and the header still never scrolls sideways.
 - Blocks: Admin sidebar, a console's pages with icons in sections and a page holding pages.
 - The same in `@interspan/solid`.
+
+## 0.93.0 (2026-12-18)
+
+A slider shows its value
+
+- Slider: `format` (count, money, percent, duration, as Meter takes) shows the value after the track, a label's step off, in a Meter value's type and a width kept for the longest value, so the track never moves as it changes. A count keeps the step's decimals. Settings, Review and the playground use it in place of a value in the label or a loose text beside the slider.
+- Blocks: API keys' Revoke asks first, in a danger confirm.
+- Skill: a row action that cannot be undone is plain in the row and danger in its confirm; items that can wrap stand further apart than an item's own lines; a moving value sits beside its control, never in its label.
+- The same in `@interspan/solid`.
+
+## 0.92.0 (2026-12-18)
+
+Agent workspaces and reviews
+
+- Avatar: a square monogram for a person, an agent, or the system. Agents sit in inverse ink, people on a quiet wash, and the system in a dashed hairline, so turns read apart at a glance.
+- EmptyState: a hairline canvas with a title, description, action, and clickable starter suggestions for a fresh screen or thread.
+- Message: one turn in an agent conversation, carrying an Avatar, an optional `tag`, metadata, and quiet hover actions. Human turns sit on a wash with an ink rail; agent turns sit open; system notices wear a dashed rail.
+- ToolChain: a hairline list of tool calls, thoughts, or intermediate steps with status dots (`running`, `done`, `error`, `pending`), built on `<details>` so steps open without scripts.
+- PromptBar: a composer container that sticks to the foot of a thread over a hairline, with slots for attachments, actions, and keyboard hints that hide on touch screens.
+- TerminalFrame: a square hairline frame for an embedded terminal canvas, with an optional drag grip, key bar, and status line.
+- ArtifactFrame: a sandboxed preview frame for agent artifacts (HTML pages, reports, prototypes), with a hairline empty state before a source loads.
+- Comment: a review comment anchored to an artifact or diff, with an optional spot quote, status badge, hairline-indented replies, and actions.
+- The same in `@interspan/solid`.
+
+## 0.91.0 (2026-12-18)
+
+A label stands further off than what it names
+
+- Gaps: three tokens every component reads, `--interspan-gap-item` (8), `--interspan-gap-label` (12) and `--interspan-gap-part` (24). A label stands further from what it names than the lines it names stand from each other, and parts stand further apart than either, so a field, a list, a slider and a bar under one another keep one rhythm.
+- Labels: every label stands 12 over what it names (was 8): Field, Select, Stepper, OneTimeCode, Slider, Meter, Progress, RadioGroup, Segmented `showLabel`.
+- RadioGroup and Checkbox: a list's lines stand 8 apart, mark to mark (a line every 24, was 28 with a mouse and 44 on touch), closer than its label over them. Lines touch, so each is a 24 high target.
+- Progress: the key stands a label's step under the bar and its lines 8 apart, closer than the key to the bar.
+- Hints and errors stay 8 under their box, closer than the label over it.
+- Heading: a page title stands 40 over the first part it heads (was 24, the same step as the parts under it), in apps and doors: sign in, API keys, plans.
+- Section: in an app, words over a Row of buttons are the buttons' label, 12 over them, not a part 24 off.
+- Grid: under the desktop width, rows of stats stand 24 apart (was 16), twice what a stat holds inside.
+- Blocks: Settings' Delete workspace is a danger button, as its confirm is. Dashboard drops the one sparkline that repeated the chart under it.
+- Skill: the Proximity rules name the three tokens, and a label is never closer than the lines it names; new rules for a page title over its parts, words over buttons, rows of small groups, and danger for what cannot be undone. `measure` checks labels at 12, notes at 8 and a list's lines at 8.
+- The same in `@interspan/solid`.
+
+## 0.90.0 (2026-12-18)
+
+- Round corners, by choice: `data-shape="round"` on `html` rounds buttons, fields, selects and tracks by 6, what floats (dialogs, menus, pickers, tooltips, a chart's card) by 8, and small marks (checkboxes, switches, badges, slider thumbs, days, code chips) by 4. Set it on any element to round only what is inside. A box inside a track keeps the track's curve. Square stays the default.
+- Tokens: `--interspan-radius-surface` and `--interspan-radius-mark` join `--interspan-radius`, and `shape` in tokens.ts holds the round values.
+- The same in `@interspan/solid`.
+
+## 0.89.1 (2026-12-18)
+
+- RadioGroup and Checkbox: a list's marks stand 12 apart with a mouse (a line every 28, was 32), its label 8 over the first mark and what follows 24 under the last: 8, 12, 24, each a clear step, as Carbon and the Mac lay out their lists. The app section's small lines take the same 28. A checkbox after a checkbox is the next line of one list, whatever gap the Stack or Form gives. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows still stands further off than its lines.
+- Skill: the ladder's list step is 12 (8, 12, 24, 40, 64), and a list's label stands closer than its lines.
+- The same in `@interspan/solid`.
+
+## 0.89.0 (2026-12-17)
+
+- BREAKING: VideoBar's play shows a key only when the page passes `playKeys` (Space, K, any shortcut it binds). It no longer shows Space on every bar.
 
 ## 0.88.0 (2026-12-17)
 

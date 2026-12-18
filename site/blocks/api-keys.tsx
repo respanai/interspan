@@ -23,6 +23,7 @@ const KEYS = [
 export default function ApiKeys() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newKey, setNewKey] = useState<string | null>(null);
+  const [revoking, setRevoking] = useState<string | null>(null);
   return (
     <Page
       layout="app"
@@ -59,7 +60,7 @@ export default function ApiKeys() {
           key.name,
           <Code key="k">{`…${key.suffix}`}</Code>,
           key.used,
-          <Button key="r" size="small" variant="plain">
+          <Button key="r" size="small" variant="plain" onClick={() => setRevoking(key.name)}>
             Revoke
           </Button>,
         ])}
@@ -74,6 +75,16 @@ export default function ApiKeys() {
       >
         <Field label="Name" name="name" placeholder="Production" />
       </Dialog>
+      <Dialog
+        kind="confirm"
+        open={revoking !== null}
+        onClose={() => setRevoking(null)}
+        title={`Revoke ${revoking ?? ""}?`}
+        consequence="Calls with this key fail at once. This cannot be undone."
+        confirmLabel="Revoke"
+        tone="danger"
+        onConfirm={() => setRevoking(null)}
+      />
       <Dialog
         kind="secret"
         open={newKey !== null}

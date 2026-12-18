@@ -314,6 +314,7 @@
   box-sizing: border-box;
   background: var(--interspan-color-bg-raised);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
   box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
   color: var(--interspan-color-text);
   white-space: nowrap;
@@ -440,7 +441,7 @@
 /* Stat: the label, the number in mono at title size, the change, then the trend. */
 .interspan-stat {
   display: grid;
-  row-gap: var(--interspan-space-12);
+  row-gap: var(--interspan-gap-label);
   align-content: start;
 }
 .interspan-stat-label {
@@ -474,10 +475,11 @@
   margin-block-start: var(--interspan-space-4);
 }
 
-/* Meter: the label and the amount on one baseline, then the bar 8 under them, as a field's box stands under its label. */
+/* Meter: the label and the amount on one baseline, then the bar a label's step under them, as a field's box stands under
+   its label. */
 .interspan-meter {
   display: grid;
-  row-gap: var(--interspan-space-8);
+  row-gap: var(--interspan-gap-label);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -528,11 +530,11 @@
 }
 
 /* Progress: a meter's head, one bar of parts from ink to soft, and a key of counts under it. Gray by default: how far
-   work has come is not good or bad. The head and the key are the bar's own, each 8 off it; the key's lines stand 12
-   apart, further than the key stands from its bar. */
+   work has come is not good or bad. The head and the key each stand a label's step off the bar; the key's lines stand
+   closer, an item's step apart, so they read as one key. */
 .interspan-progress {
   display: grid;
-  row-gap: var(--interspan-space-8);
+  row-gap: var(--interspan-gap-label);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -560,7 +562,7 @@
 .interspan-progress-key {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--interspan-space-12) var(--interspan-space-24);
+  gap: var(--interspan-gap-item) var(--interspan-space-24);
   list-style: none;
 }
 .interspan-progress-key li {

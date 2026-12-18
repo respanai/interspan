@@ -156,11 +156,11 @@
   }
 }
 /* A row of stats is one reading of numbers: under the desktop width they stand two to a row, as Figures do, and their
-   rows a gutter apart, closer than the parts of the page stand, never one tall column of single numbers. */
+   rows a part's step apart, twice what a stat holds inside, so each reads as one; never one tall column. */
 @media (max-width: 1099px) {
   .interspan-grid:has(> .interspan-cell > .interspan-stat:only-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--interspan-layout-gutter);
+    row-gap: var(--interspan-gap-part);
   }
   .interspan-grid:has(> .interspan-cell > .interspan-stat:only-child) > .interspan-cell[data-span="1"] {
     grid-column: auto;

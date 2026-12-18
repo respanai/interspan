@@ -1,5 +1,5 @@
 {
-  "version": "0.89.0",
+  "version": "0.94.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -264,6 +264,9 @@
       "files": [
         "slider.tsx",
         "styles/slider.css"
+      ],
+      "needs": [
+        "chart"
       ]
     },
     "radio-group": {
@@ -581,6 +584,60 @@
       ],
       "needs": [
         "button"
+      ]
+    },
+    "avatar": {
+      "files": [
+        "avatar.tsx",
+        "styles/avatar.css"
+      ]
+    },
+    "empty-state": {
+      "files": [
+        "empty-state.tsx",
+        "styles/empty-state.css"
+      ]
+    },
+    "message": {
+      "files": [
+        "message.tsx",
+        "styles/message.css"
+      ],
+      "needs": [
+        "avatar"
+      ]
+    },
+    "tool-chain": {
+      "files": [
+        "tool-chain.tsx",
+        "styles/tool-chain.css"
+      ]
+    },
+    "prompt-bar": {
+      "files": [
+        "prompt-bar.tsx",
+        "styles/prompt-bar.css"
+      ]
+    },
+    "terminal-frame": {
+      "files": [
+        "terminal-frame.tsx",
+        "styles/terminal-frame.css"
+      ]
+    },
+    "artifact-frame": {
+      "files": [
+        "artifact-frame.tsx",
+        "styles/artifact-frame.css"
+      ]
+    },
+    "comment": {
+      "files": [
+        "comment.tsx",
+        "styles/comment.css"
+      ],
+      "needs": [
+        "badge"
       ]
     }
   },

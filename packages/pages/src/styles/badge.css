@@ -4,7 +4,7 @@
 .interspan-badge {
   display: inline-block;
   padding: 0 var(--interspan-space-4);
-  border-radius: var(--interspan-radius);
+  border-radius: var(--interspan-radius-mark);
   background: var(--interspan-color-bg-subtle);
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);

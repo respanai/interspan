@@ -20,7 +20,7 @@ const NAV = [
 /** A review queue for a labeling team: how far the job has come, the tool and zoom, the clips, and the keys that move through them. */
 export default function Review() {
   const [tool, setTool] = useState("select");
-  const [zoom, setZoom] = useState(100);
+  const [zoom, setZoom] = useState(1);
   const [at, setAt] = useState(2);
   const clip = CLIPS[at];
   const next = () => setAt((n) => Math.min(CLIPS.length - 1, n + 1));
@@ -56,10 +56,7 @@ export default function Review() {
               { value: "track", label: "Track", keys: "T" },
             ]}
           />
-          <Slider label="Zoom" hideLabel min={50} max={200} step={10} value={zoom} onChange={setZoom} />
-          <Text size="label" tone="tertiary">
-            {zoom}%
-          </Text>
+          <Slider label="Zoom" hideLabel min={0.5} max={2} step={0.1} value={zoom} onChange={setZoom} format="percent" />
         </Row>
         <Table
           columns={[{ name: "Clip", nowrap: true }, { name: "Stream" }, { name: "Length", align: "end" }, { name: "Labels" }, { name: "State", tone: "secondary", narrow: true }]}

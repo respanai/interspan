@@ -1,12 +1,12 @@
 /* Slider: a label over a hairline track; the part before the thumb in ink. The thumb is a small square in ink, a finger
    high to grab. The input is a small control high, so a slider sits level in a row of small controls; over and under it
-   the slack the thumb does not fill is taken back, so its label stands 8 over the thumb, as a field's label does over its
+   the slack the thumb does not fill is taken back, so its label stands a label's step over the thumb, as a field's label does over its
    box, and what follows is measured from the track and not from empty room. */
 @layer interspan.components {
 .interspan-slider {
   --interspan-slider-slack: calc((var(--interspan-control-small-height) - var(--interspan-size-mark)) / 2);
   display: grid;
-  row-gap: var(--interspan-space-8);
+  row-gap: var(--interspan-gap-label);
   min-width: calc(var(--interspan-space-104) + var(--interspan-space-24));
 }
 .interspan-slider label {
@@ -43,19 +43,37 @@
   height: var(--interspan-size-mark);
   margin-top: calc((var(--interspan-size-line) - var(--interspan-size-mark)) / 2);
   border: 0;
-  border-radius: var(--interspan-radius);
+  border-radius: var(--interspan-radius-mark);
   background: var(--interspan-color-bg-inverse);
 }
 .interspan-slider input::-moz-range-thumb {
   width: var(--interspan-size-mark);
   height: var(--interspan-size-mark);
   border: 0;
-  border-radius: var(--interspan-radius);
+  border-radius: var(--interspan-radius-mark);
   background: var(--interspan-color-bg-inverse);
 }
 .interspan-slider input:focus-visible {
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
   outline-offset: calc(var(--interspan-space-4) * 0);
+}
+/* With its value: the track, then the value a label's step after it, in the width of the longest value, in the type of a Meter's value. The label spans both. */
+.interspan-slider[data-value] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--interspan-gap-label);
+  align-items: center;
+}
+.interspan-slider[data-value] label {
+  grid-column: 1 / -1;
+}
+.interspan-slider output {
+  min-width: calc(var(--interspan-slider-widest) * 1ch);
+  font: var(--interspan-font-label);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  text-align: end;
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
 }
 .interspan-slider input:disabled {
   cursor: not-allowed;

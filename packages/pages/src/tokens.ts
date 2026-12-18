@@ -276,6 +276,15 @@ export const control = {
   large: { height: 44, padding: 24, font: "body", tap: false },
 } as const satisfies Record<string, { height: number; padding: (typeof space)[number]; font: string; tap: boolean }>;
 
+// The steps of grouping, from inside a part out: a label stands further from what it names than the lines it names
+// stand from each other, and parts stand further from each other than either. Every component reads these, so a label
+// over a field, a list, a slider or a bar stands the same, and a page that mixes them keeps one rhythm.
+export const gap = {
+  item: { value: 8, use: "Between the lines of one list, and from a box to its note: the closest step" },
+  label: { value: 12, use: "From a label to what it names: a field's box, a list's first line, a slider, a bar" },
+  part: { value: 24, use: "Between the parts of a group: fields, lists, tables, a row of buttons" },
+} as const satisfies Record<string, { value: (typeof space)[number]; use: string }>;
+
 export const size = {
   target: { value: 44, use: "Least height a finger presses" },
   line: { value: 1, use: "Every rule and border" },
@@ -304,7 +313,16 @@ export const size = {
   "scrollbar-hover": { value: 4, use: "Thickness of a scrollbar under the pointer or being dragged; it changes at once, never grows" },
 } as const;
 
-export const radius = { value: 0, use: "Every corner" } as const;
+export const radius = { value: 0, use: "Every corner, unless the site chooses round" } as const;
+
+// Round is a choice, not the default: data-shape="round" on <html> (or on any part of a page) rounds what is pressed,
+// what floats and the small marks, each by its own amount, so a box inside a box stays concentric.
+export const shape = {
+  control: { value: 6, use: "A button, field, select or the track of a Segmented or Stepper" },
+  surface: { value: 8, use: "What floats: a dialog, menu, tooltip or command" },
+  mark: { value: 4, use: "A small mark: a checkbox, badge, slider thumb, day or code chip" },
+} as const;
+export type ShapeName = "square" | "round";
 
 // Motion. Something moves only because someone did something. Nothing grows or shrinks:
 // a thing arrives a short way and fades in, and leaves faster than it came.

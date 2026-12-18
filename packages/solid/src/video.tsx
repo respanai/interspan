@@ -60,19 +60,21 @@ type BarBase = {
   hidden?: boolean;
 };
 type BarTools = {
+  /** The page's shortcut for play and pause (Space, K), shown as a cap after it. None when the page binds none. */
+  playKeys?: string;
   /** Speeds to step through, and the one playing. A press moves to the next. */
   rate?: { value: number; options: readonly number[]; onChange: (rate: number) => void };
   /** Quarter turns. Once turned, the angle shows beside the button and a press on it turns back. */
   rotation?: { value: VideoRotation; onChange: (rotation: VideoRotation) => void };
   /** The page's own presses, after the tools (Copy link), drawn as the bar's controls so they read on the picture. `keys` shows
-   * the page's shortcut for it as a cap, as play shows Space; the page binds it. */
+   * the page's shortcut for it as a cap, as `playKeys` does for play; the page binds both. */
   actions?: readonly { label: string; onPress: () => void; keys?: string }[];
 };
 
 /**
- * The controls inside a VideoFrame, along its foot: a scrubber on the bottom edge, play with its key and the time on the
+ * The controls inside a VideoFrame, along its foot: a scrubber on the bottom edge, play with the page's key for it and the time on the
  * left, speed, rotation and the page's actions on the right. Shown while paused, pointed at or focused; out of the way
- * while playing. Every press keeps focus where it was, so the page's keys (Space, the arrows) keep working.
+ * while playing. Every press keeps focus where it was, so the page's keys keep working.
  * clip: a recorded video. tile: a small one in a grid, the scrubber and play only. live: a stream, no scrubber, a Live
  * mark and the time since it started.
  */
@@ -97,9 +99,7 @@ export function VideoBar(
       <div class="interspan-video-tools">
         <button type="button" class="interspan-video-control" aria-label={props.playing ? "Pause" : "Play"} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
           <span class="interspan-video-glyph" data-glyph={props.playing ? "pause" : "play"} aria-hidden="true" />
-          <Show when={props.kind !== "tile"}>
-            <Kbd>Space</Kbd>
-          </Show>
+          <Show when={tools()?.playKeys}>{(keys) => <Kbd>{keys()}</Kbd>}</Show>
         </button>
         <Show
           when={props.kind === "live"}

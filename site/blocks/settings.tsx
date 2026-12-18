@@ -42,7 +42,6 @@ const MEMBERS = [
   { name: "Sam Ortiz", email: "sam@tidewater.dev", role: "Member" },
 ];
 
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** Workspace settings: each group named in the first column, its controls in the rest, and a dialog that asks before deleting. */
 export default function Settings() {
@@ -138,12 +137,13 @@ export default function Settings() {
       <Section name="Spending">
         <Meter label="This month" value={2610} max={limit} format="money" />
         <Slider
-          label={`Monthly limit, ${money(limit)}`}
+          label="Monthly limit"
           min={1000}
           max={10000}
           step={500}
           value={limit}
           onChange={setLimit}
+          format="money"
         />
       </Section>
       <Section name="Delete">
@@ -151,7 +151,9 @@ export default function Settings() {
           Deletes every stream, clip and label. It cannot be undone.
         </Text>
         <Row>
-          <Button onClick={() => setIsDeleteOpen(true)}>Delete workspace</Button>
+          <Button variant="danger" onClick={() => setIsDeleteOpen(true)}>
+            Delete workspace
+          </Button>
         </Row>
       </Section>
       <Dialog

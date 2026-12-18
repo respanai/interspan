@@ -102,7 +102,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
           size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
-          font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius),
+          font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
         inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-controls")?.dataset.size ?? el.closest(".interspan-field").dataset.size ?? "large", phoneRow: !!el.closest(".interspan-controls"), height: r(el).height })),
@@ -149,7 +149,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       }
       eq(`${at} button ${i} label size`, bn.font, c.font, 0.05);
       eq(`${at} button ${i} weight`, bn.weight, 500, 0);
-      eq(`${at} button ${i} corner`, bn.radius, 0, 0);
+      // Square unless the page chose round (data-shape="round"), where a control takes the round control corner.
+      eq(`${at} button ${i} corner`, bn.radius, bn.round ? t.shape.control.value : 0, 0);
       eq(`${at} button ${i} touch target`, bn.tap, Math.max(t.size.target.value, c.height), 0.05);
     }
     for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.phoneRow && width < t.breakpoint.phone ? "large" : i.size, width).height, 0.05);
@@ -487,11 +488,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   }
   await ctx.close();
 }
-// Proximity: a label, a note and the thing they belong to stand 8 apart, measured between what is seen; and on every
-// block, the gaps inside a part are smaller than the gap around it. proximity.js reads the page.
+// Proximity: a label stands 12 (--interspan-gap-label) over what it names and a note 8 (--interspan-gap-item) under its
+// box, measured between what is seen; a list's lines stand 8 apart, closer than its label; and on every block, the gaps
+// inside a part are smaller than the gap around it. proximity.js reads the page.
 {
   const ink = await readFile(new URL("./proximity.js", import.meta.url), "utf8");
-  // Each part's first gaps, label to thing to note, are 8: [page, part, how many gaps from its start].
+  // Each part's first gaps, label to thing to note: [page, part, how many gaps from its start].
   const labels = [
     ["/pages/field/", ".interspan-field", 2],
     ["/pages/select/", ".interspan-select", 2],
@@ -519,12 +521,29 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         return [...document.querySelectorAll(sel)].filter((el) => !el.closest(".interspan-code")).flatMap((el) => {
           // A mark laid over the box (a search's magnifier) shares the box's place: it is part of the box, not under it.
           const kids = [...el.children].filter((c) => ink(c) && !c.matches(".interspan-field-icon"));
-          return kids.slice(1, n + 1).map((c, i) => [(el.innerText || "").trim().split("\n")[0], Math.round(gap(kids[i], c) * 10) / 10]);
+          const note = ".interspan-field-hint, .interspan-field-error, .interspan-one-time-code-error";
+          return kids.slice(1, n + 1).map((c, i) => [(el.innerText || "").trim().split("\n")[0], Math.round(gap(kids[i], c) * 10) / 10, c.matches(note) ? 8 : 12]);
         });
       }, [sel, n]);
-      for (const [what, g] of found) {
+      for (const [what, g, want] of found) {
         checks++;
-        if (Math.abs(g - 8) > 1) fails.push(`${path} ${sel} “${what}”: a label or note stands ${g} off (want 8)`);
+        if (Math.abs(g - want) > 1) fails.push(`${path} ${sel} “${what}”: a label or note stands ${g} off (want ${want})`);
+      }
+    }
+    // A list's marks stand 8 apart: closer than its label stands over them (12), and the list to what follows (24).
+    if (width === 1440) {
+      await p.goto(base + "/pages/radio-group/");
+      await p.evaluate(() => document.fonts.ready);
+      const pitches = await p.evaluate(() => {
+        const { gap } = window.__proximity;
+        return [...document.querySelectorAll("fieldset.interspan-choice")].flatMap((f) => {
+          const marks = [...f.querySelectorAll(".interspan-choice-option input")];
+          return marks.slice(1).map((m, i) => [f.querySelector("legend")?.innerText || "", Math.round(gap(marks[i], m) * 10) / 10]);
+        });
+      });
+      for (const [what, g] of pitches) {
+        checks++;
+        if (Math.abs(g - 8) > 1) fails.push(`/pages/radio-group/ “${what}”: options stand ${g} apart (want 8)`);
       }
     }
     for (const name of blocks) {
