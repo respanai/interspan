@@ -149,10 +149,14 @@
    inheritance, so side by side every control is one height and one text size, and a button is never smaller than the
    field beside it. */
 @layer interspan.base {
+/* In an app or screen page a field, select, Form or form Dialog given no size is small, as its buttons are: the app's
+   working size. A size given still wins. */
 /* In an app a named section is a settings group, small: every control in it takes a small button's height, the size of
    the segments and the table beside it, whatever size each was given, so one column never mixes two heights. */
 :is(.interspan-button, .interspan-field, .interspan-select)[data-size="small"]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
 .interspan-sized[data-size="small"],
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) :is(.interspan-field, .interspan-select)[data-size-default]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-sized[data-size-default],
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
   --interspan-control-height: var(--interspan-control-small-height);
   --interspan-control-padding: var(--interspan-control-small-padding);
@@ -162,8 +166,8 @@
   --interspan-field-padding: var(--interspan-control-small-padding);
   --interspan-field-padding-block: var(--interspan-space-8);
 }
-:is(.interspan-button, .interspan-field, .interspan-select)[data-size="large"]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
-.interspan-sized[data-size="large"] {
+:is(.interspan-button, .interspan-field, .interspan-select)[data-size="large"]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) [data-size-default]),
+.interspan-sized[data-size="large"]:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) [data-size-default]) {
   --interspan-control-height: var(--interspan-control-large-height);
   --interspan-control-padding: var(--interspan-control-large-padding);
   --interspan-control-font: var(--interspan-font-body);
@@ -177,6 +181,8 @@
 @layer interspan.base {
 @media (max-width: 639px) {
   .interspan-sized[data-size],
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-sized[data-size-default],
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) :is(.interspan-field, .interspan-select)[data-size-default]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
     --interspan-control-height: var(--interspan-control-large-height);
     --interspan-control-padding: var(--interspan-control-large-padding);
@@ -192,19 +198,30 @@
    Save button are one height and one text size, whatever size the button was given. Inside a group, the group's size
    already reaches both. */
 @layer interspan.base {
-.interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size="small"]) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *) {
+.interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size="small"]) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size-default]) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *) {
   --interspan-control-height: var(--interspan-control-small-height);
   --interspan-control-padding: var(--interspan-control-small-padding);
   --interspan-control-font: var(--interspan-font-label);
   --interspan-control-tracking: var(--interspan-tracking-label);
   --interspan-button-icon-size: var(--interspan-size-icon);
 }
-.interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size="large"]) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *) {
+.interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size="large"]:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) [data-size-default])) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *) {
   --interspan-control-height: var(--interspan-control-large-height);
   --interspan-control-padding: var(--interspan-control-large-padding);
   --interspan-control-font: var(--interspan-font-body);
   --interspan-control-tracking: var(--interspan-tracking-body);
   --interspan-button-icon-size: var(--interspan-size-icon-large);
+}
+/* On a phone the app's fields take a finger's height, as a group does, and so do the buttons in their row. */
+@media (max-width: 639px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size-default]) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *) {
+    --interspan-control-height: var(--interspan-control-large-height);
+    --interspan-control-padding: var(--interspan-control-large-padding);
+    --interspan-control-font: var(--interspan-font-body);
+    --interspan-control-tracking: var(--interspan-tracking-body);
+    --interspan-button-icon-size: var(--interspan-size-icon-large);
+  }
 }
 /* A table in a settings group keeps a table's own small actions (Remove) at a small height, on a phone too, in the
    words of the row they sit in. */

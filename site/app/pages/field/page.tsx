@@ -34,7 +34,7 @@ export default function Page() {
                 size
               </Code>,
               "small, large: the heights and text of Button",
-              "Required",
+              "small in an app, else large",
             ],
             [
               <Code key="1" copy>

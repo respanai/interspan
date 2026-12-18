@@ -9,7 +9,7 @@ export function Checkbox(
   props: {
     label: string;
     name: string;
-    /** large (the default) for a form; small for a row of small controls, a small button high with label-size words. */
+    /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
     size?: "small" | "large";
     required?: boolean;
     /** Shown but not pressable: the words go faint and the box is dashed. */
@@ -27,7 +27,7 @@ export function Checkbox(
   const errorId = `${id}-error`;
   const initial = untrack(() => props.defaultChecked);
   return (
-    <div class="interspan-choice" data-size={props.size ?? "large"} data-invalid={flag(!!props.error)}>
+    <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!props.error)}>
       <label class="interspan-choice-option">
         <input
           type="checkbox"

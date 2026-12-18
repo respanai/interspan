@@ -31,7 +31,7 @@ export default function Page() {
           rows={[
             [<Code key="0" copy>label</Code>, "What turning it on means.", "Required"],
             [<Code key="1" copy>checked, onChange</Code>, "On or off, owned by the page.", "Required"],
-            [<Code key="s" copy>size</Code>, "small, large", "large"],
+            [<Code key="s" copy>size</Code>, "small, large", "small in an app, else large"],
             [<Code key="d" copy>disabled</Code>, "true, false", "false"],
             [<Code key="h" copy>hideLabel</Code>, "true, false", "false"],
           ]}

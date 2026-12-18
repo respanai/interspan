@@ -106,7 +106,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
-        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => ({ size: el.closest(".interspan-controls")?.dataset.size ?? el.closest(".interspan-field").dataset.size ?? "large", phoneRow: !!el.closest(".interspan-controls"), height: r(el).height })),
+        inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => {
+          // In an app or screen page a field or group given no size is small, and a finger's height on a phone.
+          const holder = el.closest(".interspan-controls") ?? el.closest(".interspan-sized") ?? el.closest(".interspan-field");
+          const appDefault = holder.hasAttribute("data-size-default") && !!el.closest('.interspan-page:is([data-layout="app"], [data-layout="screen"])');
+          return { size: appDefault ? "small" : holder.dataset.size ?? "large", phoneRow: !!el.closest(".interspan-sized") || appDefault, height: r(el).height };
+        }),
         tabs: [...document.querySelectorAll(".interspan-tab")].filter((el) => el.getClientRects().length).map((el) => r(el).height),
         rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth)),
       };
