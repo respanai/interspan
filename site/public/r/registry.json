@@ -775,7 +775,8 @@
       "title": "Interspan slider",
       "dependencies": [],
       "registryDependencies": [
-        "https://interspan.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/slider.css.",
       "files": [

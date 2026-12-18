@@ -43,7 +43,7 @@ export const registry = {
   badge: { files: ["badge.tsx", "styles/badge.css"] },
   menu: { files: ["menu.tsx", "styles/menu.css"], needs: ["picker", "button", "link", "text"] },
   segmented: { files: ["segmented.tsx", "styles/segmented.css"], needs: ["kbd"] },
-  slider: { files: ["slider.tsx", "styles/slider.css"] },
+  slider: { files: ["slider.tsx", "styles/slider.css"], needs: ["chart"] },
   "radio-group": { files: ["radio-group.tsx", "styles/choice.css"], needs: ["field"] },
   switch: { files: ["switch.tsx", "styles/choice.css", "styles/switch.css"] },
   "one-time-code": { files: ["one-time-code.tsx", "field-error.ts", "styles/one-time-code.css"] },

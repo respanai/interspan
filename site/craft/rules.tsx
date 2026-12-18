@@ -89,7 +89,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-color-gray-1…9", "--interspan-color-black", "--interspan-color-white", "color-mix(in oklch, …)"],
       },
       {
-        rule: "An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that.",
+        rule: "An action that deletes or cannot be undone is a danger button where it is offered, and again in the dialog that confirms it. Red means only that. In a row of a table, where it repeats on every line, it is a plain button that opens that dialog: a red fill per row shouts.",
         kept: ["Button danger", "Dialog tone=\"danger\""],
       },
       {
@@ -318,6 +318,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target.",
         kept: ["RadioGroup", "Checkbox"],
+      },
+      {
+        rule: "Items that can run to two lines stand further apart than the lines inside one item, or a wrapped item reads as two. So a List of sentences steps 16 where a list of single choices steps 8.",
+        kept: ["List", "RadioGroup"],
+      },
+      {
+        rule: "A value that moves with a control sits beside it in a width kept for its longest value, never inside the label, so neither the label nor the track moves as it changes.",
+        kept: ["Slider format", "Meter"],
       },
       {
         rule: "A page title heads what it names, so it stands at least as far over the first part as the parts stand from each other (40), never closer, or it reads as one more part.",

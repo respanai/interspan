@@ -20,7 +20,7 @@ export default function Playground({ beat }: PieceProps) {
           { value: "gpt-5.2", label: "gpt-5.2" },
         ]}
       />
-      <Slider label="Temperature" min={0} max={2} step={0.1} value={temperature} onChange={setTemperature} />
+      <Slider label="Temperature" min={0} max={2} step={0.1} value={temperature} onChange={setTemperature} format="count" />
       <Segmented
         label="Output"
         value={output}
