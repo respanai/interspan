@@ -124,9 +124,9 @@
   inline-size: 100%;
   block-size: 100%;
 }
-/* The words never give way to what ends the row. When the row cannot hold the whole title, the whole detail and the trail
-   and badge on one line, the trail and badge drop to their own line under the detail, on the title's edge, and every
-   other row in the list does the same. Only words longer than the whole row are cut. */
+/* Give every title the space up to the end column. Compact lists allow the secondary line to
+   truncate here. When stacking is necessary, let the text take the full line so the end can keep
+   its natural width and move back beside the title as soon as there is room. */
 .interspan-rows-body {
   flex: 1;
   min-inline-size: 0;
@@ -136,21 +136,25 @@
   gap: var(--interspan-space-4) var(--interspan-space-12);
 }
 .interspan-rows-text {
-  flex: 1 1 auto;
+  flex: 1;
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
 }
 .interspan-rows-end {
+  flex: none;
   display: flex;
   align-items: center;
   gap: var(--interspan-space-12);
   min-inline-size: 0;
   max-inline-size: 100%;
+  margin-inline-start: auto;
 }
-/* When one row needs it, every row in the list puts its end under its words (set from the script), so the list keeps one rhythm. */
-.interspan-rows[data-stacked] .interspan-rows-end {
+.interspan-rows[data-stacked] .interspan-rows-text {
   flex-basis: 100%;
+}
+.interspan-rows[data-stacked] .interspan-rows-end {
+  margin-inline-start: 0;
 }
 /* A stacked row stands from its top, and its mark centers on the title and detail it names, as it does on one line. */
 .interspan-rows[data-stacked][data-choose] li,

@@ -33,7 +33,7 @@ function hereIn(groups: NavGroup[], current: string) {
 }
 
 /** One of the site's main places, on the right of the header. */
-export type HeaderLink = { name: string; href: string; current?: boolean };
+export type HeaderLink = { name: string; href: string; icon?: JSX.Element; current?: boolean };
 
 /** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
 export type LogoSize = "regular" | "large";
@@ -43,7 +43,7 @@ export type LogoSize = "regular" | "large";
 export type AppSwitch = { items: { name: string; href: string }[]; current: string };
 
 /** A row at the foot of an app's sidebar, above the account: Docs, Support. */
-export type SecondaryLink = { name: string; href: string };
+export type SecondaryLink = { name: string; href: string; icon?: JSX.Element };
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
@@ -96,7 +96,8 @@ function NavList(props: { items: HeaderLink[] }) {
         {(i) => (
           <li>
             <Anchor href={i.href} aria-current={i.current ? "page" : undefined}>
-              {i.name}
+              {i.icon ? <span class="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
+              {i.icon ? <span>{i.name}</span> : i.name}
             </Anchor>
           </li>
         )}
@@ -218,6 +219,7 @@ function SecondaryRows(props: { items: SecondaryLink[] }) {
             return (
               <li>
                 <Anchor href={l.href} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
+                  {l.icon ? <span class="interspan-nav-icon" aria-hidden="true">{l.icon}</span> : null}
                   <span class="interspan-apps-name">{l.name}</span>
                   <Show when={isOut()}>
                     <span class="interspan-apps-mark" aria-hidden="true">

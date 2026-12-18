@@ -19,6 +19,7 @@ export default function Page() {
           rows={[
             [<Code key="1" copy>items</Code>, "group, title, trail, keywords, and one of href, copy or run.", "Required"],
             [<Code key="2" copy>placeholder</Code>, "What the field asks for.", "Required"],
+            [<Code key="icon" copy>icon</Code>, "A decorative icon before Search in the desktop sidebar.", "None"],
           ]}
         />
       </Section>

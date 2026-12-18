@@ -20,6 +20,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
+            [<Code key="icon" copy>icon</Code>, "Show only the icon. The button text remains the accessible name.", "None"],
             [
               <Code key="0" copy>
                 size, variant

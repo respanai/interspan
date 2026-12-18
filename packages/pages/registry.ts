@@ -73,7 +73,7 @@ export const registry = {
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"], needs: ["link"] },
   "provider-logo": { files: ["provider-logo.tsx", "styles/provider-logo.css"] },
   "brand-mark": { files: ["brand-mark.tsx", "styles/brand-mark.css"] },
-  page: { files: ["page.tsx", "styles/page.css"], needs: ["text", "link", "mode", "badge", "menu"] },
+  page: { files: ["page.tsx", "styles/page.css", "styles/sidebar.css"], needs: ["text", "link", "mode", "badge", "menu"] },
   chart: { files: ["chart.tsx", "chart-format.ts", "styles/chart.css"], needs: ["provider-logo"] },
   "line-chart": { files: ["line-chart.tsx"], needs: ["chart"] },
   "bar-chart": { files: ["bar-chart.tsx"], needs: ["chart", "line-chart"] },

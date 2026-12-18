@@ -10,12 +10,16 @@
   row-gap: var(--interspan-heading-gap);
   align-items: center;
 }
+.interspan-heading:has(> .interspan-heading-actions) {
+  grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) auto;
+}
 .interspan-heading-title {
   grid-column: 1;
   margin: 0;
   color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 /* A page title is larger, so its line stands a step further off: 24. */
 .interspan-heading[data-size="display"] {
@@ -33,21 +37,24 @@
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
-/* The actions center on the title's first line of capitals, however many lines the title takes: they stand in a box one
-   capital high in the title's font, and the buttons, set in their own, overhang it equally above and below. */
+/* The controls determine the row's minimum height, including in a clipped workspace toolbar. */
 .interspan-heading-actions {
   grid-column: 2;
   grid-row: 1;
-  align-self: start;
+  align-self: center;
+  min-inline-size: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: end;
   gap: var(--interspan-space-8);
-  block-size: 1cap;
 }
 /* On a phone a page title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
    is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
 @media (max-width: 639px) {
+  .interspan-heading[data-size="display"]:has(> .interspan-heading-actions) {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .interspan-heading[data-size="display"] > .interspan-heading-actions {
     grid-column: 1;
     grid-row: auto;

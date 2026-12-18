@@ -133,7 +133,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
  * A button that opens a list of actions, for a row that would otherwise hold too many buttons. Its words name the group
  * ("Export") and one arrow says it opens. Closed it is a small secondary button, so it lines up with buttons and pickers.
  */
-export function Menu(props: { label: string; items: MenuItem[]; size?: ButtonSize }) {
+export function Menu(props: { label: string; icon?: ReactNode; items: MenuItem[]; size?: ButtonSize }) {
   const menu = useMenuState(props.items);
   return (
     <>
@@ -146,10 +146,14 @@ export function Menu(props: { label: string; items: MenuItem[]; size?: ButtonSiz
         type="button"
         className="interspan-button interspan-menu-opener"
         data-size={props.size ?? "small"}
-        data-variant="secondary"
+        data-variant={props.icon ? "plain" : "secondary"}
+        data-icon-only={props.icon ? "" : undefined}
+        aria-label={props.icon ? props.label : undefined}
       >
-        <span className="interspan-button-label">{props.label}</span>
-        <span className="interspan-picker-arrow" aria-hidden="true" />
+        {props.icon ? <span className="interspan-button-icon" data-side="only" aria-hidden="true">{props.icon}</span> : <>
+          <span className="interspan-button-label">{props.label}</span>
+          <span className="interspan-picker-arrow" aria-hidden="true" />
+        </>}
       </button>
       {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} /> : null}
     </>

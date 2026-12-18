@@ -1,5 +1,5 @@
 {
-  "version": "0.102.0",
+  "version": "0.103.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -509,7 +509,8 @@
     "page": {
       "files": [
         "page.tsx",
-        "styles/page.css"
+        "styles/page.css",
+        "styles/sidebar.css"
       ],
       "needs": [
         "text",

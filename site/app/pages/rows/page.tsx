@@ -65,6 +65,7 @@ export default function Page() {
                 ["value", "Choose: the chosen row's value. Each item has its own value instead of href.", "Required"],
                 ["onValueChange", "Choose: runs with a row's value when it is chosen.", "Required"],
                 ["detail", "Choose and open: a second line under the title.", "None"],
+                ["compact", "Choose and open: shorten the second line with an ellipsis to keep the status beside the title. If a title still needs more room, every status moves below its row.", "Off"],
                 ["badge", "Choose and open: a state at the end, as { tone, label }.", "None"],
                 ["brand", "Choose and open: a BrandMark name, leading the row, such as the channel it came from. Rows without one keep its room.", "None"],
                 ["onOpen", "Open: runs when the row is pressed. Each item has an id instead of href.", "Required"],

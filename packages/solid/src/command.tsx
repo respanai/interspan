@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { holdPage } from "./hold";
 import { Kbd } from "./kbd";
 import { copyText } from "./copy-button";
@@ -73,7 +73,7 @@ const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || 
  * A line that opens a page is a real link: a middle click or ⌘-click opens it in a new tab.
  * Groups whose best answer matches by name come before groups that match only by value or hidden words.
  */
-export function Command(props: { items: CommandItem[]; placeholder: string }) {
+export function Command(props: { items: CommandItem[]; placeholder: string; icon?: JSX.Element }) {
   let dialog!: HTMLDialogElement;
   let input!: HTMLInputElement;
   let list!: HTMLDivElement;
@@ -247,6 +247,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string }) {
   return (
     <>
       <button class="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
+        {props.icon ? <span class="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
         <span class="interspan-command-trigger-label">Search</span>
         <span class="interspan-command-trigger-keys" data-ready={hasCommandKey() === undefined ? undefined : ""}>
           <Show when={hasCommandKey() === false} fallback={<Kbd>Command</Kbd>}>

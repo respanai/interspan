@@ -59,14 +59,30 @@
 }
 /* The plain buttons hang, so their words start on the edge every row's words start on. */
 .interspan-sidebar-actions > .interspan-button[data-variant="plain"]:first-child {
-  margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
+  margin-inline-start: calc(var(--interspan-control-padding) * -1);
+}
+/* A single action reads and presses like the search and navigation rows beside it. */
+.interspan-sidebar-actions:has(> .interspan-button:is([data-variant="plain"], [data-variant="secondary"]):not([data-icon-only]):only-child) {
+  padding-inline: 0;
+}
+.interspan-sidebar-actions > .interspan-button:is([data-variant="plain"], [data-variant="secondary"]):not([data-icon-only]):only-child {
+  margin-inline-start: 0;
+  inline-size: 100%;
+  padding-inline: var(--interspan-sidebar-inset);
+  justify-content: flex-start;
+}
+.interspan-sidebar-actions > .interspan-button:only-child .interspan-button-icon[data-side="right"]:has(> .interspan-kbd) {
+  margin-inline-start: auto;
+}
+.interspan-sidebar-actions > .interspan-button[data-variant="secondary"] .interspan-kbd {
+  background: transparent;
 }
 .interspan-sidebar .interspan-nav {
   --interspan-nav-step: calc(var(--interspan-space-4) * 0);
   flex: 1 1 auto;
   min-block-size: 0;
   gap: var(--interspan-space-16);
-  margin-block-start: var(--interspan-space-24);
+  margin-block-start: var(--interspan-space-16);
   padding-inline: var(--interspan-sidebar-inset);
 }
 /* The secondary rows stand at the foot, over the account: ways out of the work for a moment, never places in it. */
@@ -112,6 +128,20 @@
   justify-content: space-between;
   font: inherit;
   letter-spacing: inherit;
+}
+.interspan-sidebar .interspan-command-trigger-icon {
+  display: flex;
+  flex: none;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+.interspan-sidebar .interspan-command-trigger-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.interspan-sidebar .interspan-command-trigger-icon + .interspan-command-trigger-label,
+.interspan-sidebar .interspan-nav-icon + .interspan-apps-name {
+  margin-inline-end: auto;
 }
 .interspan-sidebar .interspan-command-trigger-label {
   text-box: none;

@@ -1500,7 +1500,7 @@
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/menu.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/page.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/page.css, @/components/interspan/styles/sidebar.css.",
       "files": [
         {
           "path": "packages/pages/src/page.tsx",
@@ -1511,6 +1511,11 @@
           "path": "packages/pages/src/styles/page.css",
           "type": "registry:file",
           "target": "components/interspan/styles/page.css"
+        },
+        {
+          "path": "packages/pages/src/styles/sidebar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sidebar.css"
         }
       ]
     },

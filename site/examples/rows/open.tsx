@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Dialog, Properties, Rows } from "interspan/pages";
 
 const BRIEFS = [
-  { id: "falls", brand: "youtube" as const, title: "Falls at night", detail: "Elder care", trail: "7 nights", audience: "Night managers" },
+  { id: "falls", brand: "youtube" as const, title: "Falls at night", detail: "Elder care · Record every incident and discuss follow-up with night staff", trail: "7 nights", audience: "Night managers" },
   { id: "doors", brand: "linkedin" as const, title: "Doors left open", detail: "Security", trail: "3 sites", audience: "Site leads" },
   { id: "queues", brand: "x" as const, title: "Queues at the counter", detail: "Retail", trail: "2 stores", audience: "Store managers" },
 ];
@@ -13,7 +13,7 @@ export default function RowsOpen() {
   const brief = BRIEFS.find((b) => b.id === open);
   return (
     <>
-      <Rows label="Briefs" items={BRIEFS.map(({ id, brand, title, detail, trail }) => ({ id, brand, title, detail, trail, onOpen: () => setOpen(id) }))} />
+      <Rows compact label="Briefs" items={BRIEFS.map(({ id, brand, title, detail, trail }) => ({ id, brand, title, detail, trail, onOpen: () => setOpen(id) }))} />
       <Dialog
         open={brief !== undefined}
         onClose={() => setOpen(null)}

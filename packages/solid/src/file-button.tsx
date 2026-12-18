@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId, Show } from "solid-js";
+import { createSignal, createUniqueId, Show, type JSX } from "solid-js";
 import type { ButtonSize, ButtonVariant } from "./button";
 
 /** What was chosen, in a few words: the file's name, or how many. */
@@ -23,6 +23,8 @@ export function FileButton(props: {
    * Dropzone) or are cleared after an upload. Left out, the button names its own last choice.
    */
   files?: File[];
+  /** Show only the icon. The text remains the accessible name. */
+  icon?: JSX.Element;
   children: string;
 }) {
   let input!: HTMLInputElement;
@@ -53,13 +55,15 @@ export function FileButton(props: {
         class="interspan-button"
         data-size={props.size ?? "small"}
         data-variant={props.variant}
+        data-icon-only={props.icon ? "" : undefined}
+        aria-label={props.icon ? props.children : undefined}
         disabled={props.disabled || props.pending}
         data-pending={props.pending ? "" : undefined}
         aria-busy={props.pending || undefined}
         aria-describedby={name() ? nameId : undefined}
         onClick={() => input.click()}
       >
-        <span class="interspan-button-label">{props.children}</span>
+        {props.icon ? <span class="interspan-button-icon" data-side="only" aria-hidden="true">{props.icon}</span> : <span class="interspan-button-label">{props.children}</span>}
         {props.pending ? <span class="interspan-button-spinner" aria-hidden="true" /> : null}
       </button>
       <Show when={name()}>
