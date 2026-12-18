@@ -7,7 +7,7 @@ const PICK: Record<string, ExampleName> = {
   Button: "button/variants", Link: "link/variants", Callout: "callout/tones", List: "list/bullet", Code: "code/block",
   Page: "page/header", LineChart: "linechart/basic", AreaChart: "areachart/stacked", BarChart: "barchart/basic",
   Sparkline: "sparkline/table", Stat: "stat/row", Meter: "meter/basic",
-  Writing: "writing/post", Dropzone: "dropzone/upload", FileGrid: "filegrid/library", Heading: "heading/page", Video: "video/clip", Inspector: "inspector/docked", AppFrame: "appframe/board", Form: "form/sign-in", Stepper: "stepper/calculator",
+  Writing: "writing/post", Dropzone: "dropzone/upload", FileGrid: "filegrid/library", Heading: "heading/page", Video: "video/clip", Inspector: "inspector/docked", AppFrame: "appframe/board", AgentWorkspace: "agentworkspace/basic", Form: "form/sign-in", Stepper: "stepper/calculator",
 };
 /** Controls keep their own width; everything else takes the frame's width. */
 const NATURAL = new Set(["FileButton", "Button", "Link", "Checkbox", "Switch", "RadioGroup", "Segmented", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager"]);

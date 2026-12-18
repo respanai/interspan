@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.97.0 (2026-12-18)
+
+An agent workspace that stays on screen
+
+- AgentWorkspace: a new AppFrame composition with a prompt held below its scrolling work, a quiet status line and an optional Inspector. The transcript fits its viewport on a phone. A containing Page with layout="screen" fills the window at every width. Existing AppFrame and Page screens keep their behavior.
+- `fit="screen"` lets a terminal or preview fill the work region. `canvasRef` exposes the work viewport while apps own scroll-follow and history policy.
+- React and Solid components, registry, docs and measured responsive examples.
+
 ## 0.96.0 (2026-12-18)
 
 Agent composer and code diffs

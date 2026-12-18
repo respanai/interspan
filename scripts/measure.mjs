@@ -35,7 +35,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading", "video"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading", "video"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -556,6 +556,63 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     }
     await ctx.close();
   }
+}
+// AgentWorkspace is a viewport screen at every width. Exercise it in both modes and verify that its prompt stays
+// visible while work scrolls, and that opening details keeps the work's width instead of redrawing the transcript.
+for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
+  const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
+  const p = await ctx.newPage();
+  const at = `${width} ${colorScheme} AgentWorkspace`;
+  const pageErrors = [];
+  p.on("pageerror", (error) => pageErrors.push(error.message));
+  await p.goto(base + "/demos/agent-workspace/");
+  await p.evaluate(() => document.fonts.ready);
+  const sizes = () => p.evaluate(() => {
+    const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const canvas = document.querySelector("[data-interspan-canvas]");
+    const prompt = box(".interspan-agent-workspace-prompt");
+    return {
+      overflowX: document.documentElement.scrollWidth - innerWidth,
+      overflowY: document.documentElement.scrollHeight - innerHeight,
+      canvasHeight: canvas.clientHeight,
+      contentWidth: box(".interspan-agent-workspace-content").width,
+      promptTop: prompt.top,
+      promptBottom: prompt.bottom,
+      scrollTop: canvas.scrollTop,
+      windowTop: scrollY,
+    };
+  });
+  const before = await sizes();
+  eq(`${at} window x`, before.overflowX, 0);
+  eq(`${at} window y`, before.overflowY, 0);
+  checks++;
+  if (before.canvasHeight <= 0 || before.promptTop < 0 || before.promptBottom > 900) fails.push(`${at}: work or prompt outside viewport`);
+  await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = 300; });
+  const scrolled = await sizes();
+  eq(`${at} fixed prompt`, scrolled.promptTop, before.promptTop);
+  eq(`${at} window stayed`, scrolled.windowTop, 0);
+  checks++;
+  if (scrolled.scrollTop <= 0) fails.push(`${at}: work did not scroll independently`);
+  await p.getByRole("button", { name: "Details", exact: true }).click();
+  await p.getByRole("heading", { name: "Session", exact: true }).waitFor();
+  const opened = await sizes();
+  eq(`${at} inspector preserves work width`, opened.contentWidth, before.contentWidth);
+  const panel = await p.locator(".interspan-inspector").boundingBox();
+  checks++;
+  if (!panel || panel.x < -1 || panel.x + panel.width > width + 1 || panel.y < -1 || panel.y + panel.height > 901) fails.push(`${at}: inspector outside viewport`);
+  eq(`${at} inspector receives focus`, await p.locator(".interspan-inspector").evaluate((el) => el.contains(document.activeElement) ? 1 : 0), 1);
+  await p.keyboard.press("Escape");
+  await p.locator(".interspan-inspector").waitFor({ state: "hidden" });
+  eq(`${at} inspector restores focus`, await p.getByRole("button", { name: "Details", exact: true }).evaluate((el) => el === document.activeElement ? 1 : 0), 1);
+  await p.getByRole("textbox", { name: "Message", exact: true }).fill("Check the keyboard flow too.");
+  await p.getByRole("textbox", { name: "Message", exact: true }).press("Enter");
+  await p.getByText("Check the keyboard flow too.", { exact: true }).waitFor();
+  const sent = await sizes();
+  eq(`${at} prompt after send`, sent.promptTop, before.promptTop);
+  eq(`${at} window after send`, sent.overflowY, 0);
+  checks++;
+  if (pageErrors.length) fails.push(`${at}: ${pageErrors.join("; ")}`);
+  await ctx.close();
 }
 await b.close();
 server.close();

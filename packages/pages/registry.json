@@ -1,5 +1,5 @@
 {
-  "version": "0.96.0",
+  "version": "0.97.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -386,6 +386,15 @@
       "files": [
         "steps.tsx",
         "styles/steps.css"
+      ]
+    },
+    "agent-workspace": {
+      "files": [
+        "agent-workspace.tsx",
+        "styles/agent-workspace.css"
+      ],
+      "needs": [
+        "app-frame"
       ]
     },
     "app-frame": {

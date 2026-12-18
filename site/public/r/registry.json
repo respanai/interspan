@@ -1166,6 +1166,29 @@
       ]
     },
     {
+      "name": "interspan-agent-workspace",
+      "type": "registry:component",
+      "title": "Interspan agent-workspace",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/app-frame.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/agent-workspace.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/agent-workspace.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/agent-workspace.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/agent-workspace.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/agent-workspace.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-app-frame",
       "type": "registry:component",
       "title": "Interspan app-frame",
