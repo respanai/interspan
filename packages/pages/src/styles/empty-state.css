@@ -1,0 +1,78 @@
+/* EmptyState: a structured hairline canvas for a fresh screen or thread, with optional clickable starter suggestions. */
+@layer interspan.components {
+.interspan-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-24);
+  padding: var(--interspan-space-24);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-bg);
+}
+.interspan-empty-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  max-inline-size: var(--interspan-size-measure-reading);
+}
+.interspan-empty-title {
+  margin: 0;
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-empty-description {
+  margin: 0;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-empty-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8);
+}
+.interspan-empty-suggestions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--interspan-space-168), 1fr));
+  gap: var(--interspan-space-8);
+}
+.interspan-empty-suggestion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--interspan-space-4);
+  padding: var(--interspan-space-12);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--interspan-duration-fast),
+    border-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-empty-suggestion:hover {
+    background: var(--interspan-color-bg-subtle-hover);
+    border-color: var(--interspan-color-border-strong);
+  }
+}
+.interspan-empty-suggestion:focus-visible {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-focus-ring);
+  outline-offset: var(--interspan-size-line);
+}
+.interspan-empty-suggestion-label {
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text);
+}
+.interspan-empty-suggestion-detail {
+  font: var(--interspan-font-small);
+  letter-spacing: var(--interspan-tracking-small);
+  color: var(--interspan-color-text-tertiary);
+}
+}

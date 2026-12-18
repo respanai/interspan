@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.92.0 (2026-12-18)
+
+Agent workspaces and reviews
+
+- Avatar: a square monogram for a person, an agent, or the system. Agents sit in inverse ink, people on a quiet wash, and the system in a dashed hairline, so turns read apart at a glance.
+- EmptyState: a hairline canvas with a title, description, action, and clickable starter suggestions for a fresh screen or thread.
+- Message: one turn in an agent conversation, carrying an Avatar, an optional `tag`, metadata, and quiet hover actions. Human turns sit on a wash with an ink rail; agent turns sit open; system notices wear a dashed rail.
+- ToolChain: a hairline list of tool calls, thoughts, or intermediate steps with status dots (`running`, `done`, `error`, `pending`), built on `<details>` so steps open without scripts.
+- PromptBar: a composer container that sticks to the foot of a thread over a hairline, with slots for attachments, actions, and keyboard hints that hide on touch screens.
+- TerminalFrame: a square hairline frame for an embedded terminal canvas, with an optional drag grip, key bar, and status line.
+- ArtifactFrame: a sandboxed preview frame for agent artifacts (HTML pages, reports, prototypes), with a hairline empty state before a source loads.
+- Comment: a review comment anchored to an artifact or diff, with an optional spot quote, status badge, hairline-indented replies, and actions.
+- The same in `@interspan/solid`.
+
 ## 0.91.0 (2026-12-18)
 
 A label stands further off than what it names

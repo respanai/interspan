@@ -1,0 +1,40 @@
+/* TerminalFrame: hairline frame around an embedded terminal canvas, with a square drag grip. */
+@layer interspan.components {
+.interspan-terminal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-width: 0;
+}
+.interspan-terminal-canvas {
+  width: 100%;
+  overflow: hidden;
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+}
+.interspan-terminal-grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--interspan-space-16);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.interspan-terminal-grip::after {
+  content: "";
+  width: var(--interspan-space-40);
+  height: var(--interspan-size-meter);
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-border-strong);
+}
+.interspan-terminal-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8);
+}
+.interspan-terminal-status {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+}

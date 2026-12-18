@@ -1,0 +1,87 @@
+/* Message: one turn in an agent conversation. Human turns sit on a wash with an ink rail; agent turns sit open with an inverse mark. */
+@layer interspan.components {
+.interspan-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-width: 0;
+}
+.interspan-message[data-role="user"] {
+  background: var(--interspan-color-bg-subtle);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-text);
+  padding: var(--interspan-space-16);
+}
+.interspan-message[data-role="assistant"] {
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border-strong);
+  padding-inline-start: var(--interspan-space-16);
+}
+.interspan-message[data-role="system"] {
+  border-inline-start: var(--interspan-size-line) dashed var(--interspan-color-border-strong);
+  padding-inline-start: var(--interspan-space-12);
+}
+.interspan-message[data-dimmed="true"] {
+  opacity: var(--interspan-opacity-pressed);
+}
+.interspan-message-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-12);
+  min-width: 0;
+}
+.interspan-message-who {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
+.interspan-message-author {
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text);
+}
+.interspan-message-tag {
+  padding: 0 var(--interspan-space-4);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  font: var(--interspan-font-overline);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-message[data-role="assistant"] .interspan-message-tag {
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
+}
+.interspan-message-meta {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-message-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  flex: none;
+}
+@media (hover: hover) {
+  .interspan-message-actions {
+    opacity: 0;
+  }
+  .interspan-message:hover .interspan-message-actions,
+  .interspan-message:focus-within .interspan-message-actions {
+    opacity: 1;
+  }
+}
+.interspan-message-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
+.interspan-message-body[data-plain="true"] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+}
