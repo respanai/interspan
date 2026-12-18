@@ -41,6 +41,7 @@ export default function Page() {
             [<Code key="1" copy>playing, onPlay</Code>, "Owned by the page.", "Required"],
             [<Code key="2" copy>time</Code>, "Seconds played, or since a live video started.", "Required"],
             [<Code key="3" copy>duration, onSeek</Code>, "Clip and tile.", "Required"],
+            [<Code key="8" copy>playKeys</Code>, "The page's shortcut for play (Space, K), shown as a cap; clip and live", "None"],
             [<Code key="4" copy>rate</Code>, "value, options, onChange; a press steps to the next", "None"],
             [<Code key="5" copy>rotation</Code>, "value, onChange; a quarter turn a press", "None"],
             [<Code key="6" copy>actions</Code>, "label, onPress, keys (the page's shortcut, shown as a cap)", "None"],
@@ -60,7 +61,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Key", nowrap: true }, { name: "Does" }]}
           rows={[
-            ["Space", "Plays and pauses, where the page binds it."],
+            ["Space", "Plays and pauses in the clip above: the page binds it and passes it as playKeys."],
             ["Arrow keys", "On the scrubber, a second back or on."],
             ["Home, End", "On the scrubber, to the start or the end."],
           ]}
