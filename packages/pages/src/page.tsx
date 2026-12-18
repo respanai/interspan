@@ -11,16 +11,19 @@ import { AccountMenu, AppMenu, type MenuItem } from "./menu";
 import { Method, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
-/** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name. */
+/** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
+ * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
+ * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; method?: HttpMethod; items?: never }
-  | { name: string; items: NavItem[]; href?: never; method?: never };
+  | { name: string; href: string; method?: HttpMethod; icon?: ReactNode; items?: NavItem[] }
+  | { name: string; items: NavItem[]; icon?: ReactNode; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
 export type NavGroup = { name: string; href?: string; items: NavItem[] };
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
 
-const pagesOf = (items: NavItem[]): string[] => items.flatMap((i) => (i.items ? pagesOf(i.items) : [i.href]));
+const pagesOf = (items: NavItem[]): string[] =>
+  items.flatMap((i) => [...(i.href === undefined ? [] : [i.href]), ...(i.items ? pagesOf(i.items) : [])]);
 
 /** Which page in the contents is this one: its own address, else the deepest page whose address it sits under
  * (/docs/gateway/ for /docs/gateway/limits/), so a page left out of the contents still marks where it belongs. */
@@ -108,38 +111,55 @@ function NavName(props: { group: NavGroup }) {
   );
 }
 
-/** The contents as a tree: pages, and folders that open and close. A folder holding this page starts open. */
+/** The contents as a tree: pages, pages holding pages, and folders that open and close. A folder holding this page starts
+ * open; a page's own pages show while you are on it or one of them. */
 function NavTree(props: { items: NavItem[]; here: string | undefined }) {
   return (
     <ul>
       {props.items.map((i) =>
-        i.items ? (
+        i.href === undefined ? (
           <NavFolder key={i.name} item={i} here={props.here} />
         ) : (
-          <li key={i.href}>
-            <Anchor
-              href={i.href}
-              aria-current={i.href === props.here ? "page" : undefined}
-              data-method={i.method ? "" : undefined}
-            >
-              {i.method ? <span>{i.name}</span> : i.name}
-              {i.method ? <Method method={i.method} /> : null}
-            </Anchor>
-          </li>
+          <NavPage key={i.href} item={i} here={props.here} />
         ),
       )}
     </ul>
   );
 }
 
-function NavFolder(props: { item: { name: string; items: NavItem[] }; here: string | undefined }) {
+function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined }) {
+  const i = props.item;
+  const isOpen = i.items !== undefined && props.here !== undefined && pagesOf([i]).includes(props.here);
+  return (
+    <li>
+      <Anchor
+        href={i.href}
+        aria-current={i.href === props.here ? "page" : undefined}
+        data-method={i.method ? "" : undefined}
+        data-holds={isOpen && i.href !== props.here ? "" : undefined}
+      >
+        {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
+        {i.method || i.icon ? <span>{i.name}</span> : i.name}
+        {i.method ? <Method method={i.method} /> : null}
+      </Anchor>
+      {isOpen && i.items ? (
+        <div className="interspan-nav-sub">
+          <NavTree items={i.items} here={props.here} />
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+function NavFolder(props: { item: { name: string; items: NavItem[]; icon?: ReactNode }; here: string | undefined }) {
   const holdsHere = props.here !== undefined && pagesOf(props.item.items).includes(props.here);
   const [isOpen, setIsOpen] = useState(holdsHere);
   const id = useId();
   return (
     <li className="interspan-nav-folder" data-open={flag(isOpen)}>
       <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(!isOpen)}>
-        {props.item.name}
+        {props.item.icon ? <span className="interspan-nav-icon" aria-hidden="true">{props.item.icon}</span> : null}
+        {props.item.icon ? <span>{props.item.name}</span> : props.item.name}
         <span className="interspan-nav-folder-arrow" aria-hidden="true" />
       </button>
       <div id={id} hidden={!isOpen}>

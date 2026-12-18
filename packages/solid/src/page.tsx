@@ -10,16 +10,19 @@ import { AccountMenu, AppMenu, type MenuItem } from "./menu";
 import { Method, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
-/** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name. */
+/** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
+ * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
+ * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; method?: HttpMethod; items?: never }
-  | { name: string; items: NavItem[]; href?: never; method?: never };
+  | { name: string; href: string; method?: HttpMethod; icon?: JSX.Element; items?: NavItem[] }
+  | { name: string; items: NavItem[]; icon?: JSX.Element; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
 export type NavGroup = { name: string; href?: string; items: NavItem[] };
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
 
-const pagesOf = (items: NavItem[]): string[] => items.flatMap((i) => (i.items ? pagesOf(i.items) : [i.href]));
+const pagesOf = (items: NavItem[]): string[] =>
+  items.flatMap((i) => [...(i.href === undefined ? [] : [i.href]), ...(i.items ? pagesOf(i.items) : [])]);
 
 /** Which page in the contents is this one: its own address, else the deepest page whose address it sits under
  * (/docs/gateway/ for /docs/gateway/limits/), so a page left out of the contents still marks where it belongs. */
@@ -295,40 +298,60 @@ function NavTree(props: { items: NavItem[]; here: string | undefined }) {
   return (
     <ul>
       <For each={props.items}>
-        {(i) => (
-          <Show
-            when={i.items}
-            fallback={
-              <li>
-                <Anchor href={i.href ?? ""} aria-current={i.href === props.here ? "page" : undefined} data-method={i.method ? "" : undefined}>
-                  <Show when={i.method} fallback={i.name}>
-                    {(method) => (
-                      <>
-                        <span>{i.name}</span>
-                        <Method method={method()} />
-                      </>
-                    )}
-                  </Show>
-                </Anchor>
-              </li>
-            }
-          >
-            {(items) => <NavFolder name={i.name} items={items()} here={props.here} />}
-          </Show>
-        )}
+        {(i) =>
+          i.href === undefined ? (
+            <NavFolder name={i.name} icon={i.icon} items={i.items} here={props.here} />
+          ) : (
+            <NavPage item={i} here={props.here} />
+          )
+        }
       </For>
     </ul>
   );
 }
 
-function NavFolder(props: { name: string; items: NavItem[]; here: string | undefined }) {
+function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined }) {
+  const isOpen = () => props.item.items !== undefined && props.here !== undefined && pagesOf([props.item]).includes(props.here);
+  return (
+    <li>
+      <Anchor
+        href={props.item.href}
+        aria-current={props.item.href === props.here ? "page" : undefined}
+        data-method={props.item.method ? "" : undefined}
+        data-holds={isOpen() && props.item.href !== props.here ? "" : undefined}
+      >
+        <Show when={props.item.icon}>
+          <span class="interspan-nav-icon" aria-hidden="true">{props.item.icon}</span>
+        </Show>
+        <Show when={props.item.method || props.item.icon} fallback={props.item.name}>
+          <span>{props.item.name}</span>
+        </Show>
+        <Show when={props.item.method}>{(method) => <Method method={method()} />}</Show>
+      </Anchor>
+      <Show when={isOpen() && props.item.items}>
+        {(items) => (
+          <div class="interspan-nav-sub">
+            <NavTree items={items()} here={props.here} />
+          </div>
+        )}
+      </Show>
+    </li>
+  );
+}
+
+function NavFolder(props: { name: string; icon?: JSX.Element; items: NavItem[]; here: string | undefined }) {
   const holdsHere = props.here !== undefined && pagesOf(props.items).includes(props.here);
   const [isOpen, setIsOpen] = createSignal(holdsHere);
   const id = createUniqueId();
   return (
     <li class="interspan-nav-folder" data-open={flag(isOpen())}>
       <button type="button" aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
-        {props.name}
+        <Show when={props.icon}>
+          <span class="interspan-nav-icon" aria-hidden="true">{props.icon}</span>
+        </Show>
+        <Show when={props.icon} fallback={props.name}>
+          <span>{props.name}</span>
+        </Show>
         <span class="interspan-nav-folder-arrow" aria-hidden="true" />
       </button>
       <div id={id} hidden={!isOpen()}>
