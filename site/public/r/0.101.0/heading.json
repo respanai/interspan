@@ -1,0 +1,24 @@
+{
+  "name": "interspan-heading",
+  "type": "registry:component",
+  "title": "Interspan heading",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.101.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/heading.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/heading.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/heading.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type HeadingSize = \"display\" | \"title\" | \"heading\";\nconst TAG = { display: \"h1\", title: \"h2\", heading: \"h3\" } as const;\n\n/**\n * A title, the line that says what it is about and the actions that belong to it, set as one unit: the line stands\n * 24 under a page title and 16 under the others, and the actions sit on the title's line at the end.\n * Use it for every page and section title that has words or actions with it, so no page picks its own gap.\n * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3).\n */\nexport function Heading(props: {\n  /** display when left out. */\n  size?: HeadingSize;\n  title: string;\n  /** One or two plain sentences. */\n  description?: ReactNode;\n  /** Buttons for what the page or part is for. One primary at most. */\n  actions?: ReactNode;\n  id?: string;\n}) {\n  const size = props.size ?? \"display\";\n  const Tag = TAG[size];\n  return (\n    <div className=\"interspan-heading\" data-size={size}>\n      <Tag className=\"interspan-heading-title\" id={props.id}>\n        {props.title}\n      </Tag>\n      {props.actions ? <div className=\"interspan-heading-actions\">{props.actions}</div> : null}\n      {props.description ? <p className=\"interspan-heading-description\">{props.description}</p> : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/heading.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/heading.css",
+      "content": "/* Heading: a title, its line and its actions. Text is trimmed to its letters, so the gap between the title and its line (24 under a page title, 16 under the others)\n   is measured from the title's baseline to the line's capitals: more than the line's own leading, so the two read as\n   two things that belong together, never as one cramped block. */\n@layer interspan.components {\n.interspan-heading {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  --interspan-heading-gap: var(--interspan-space-16);\n  column-gap: var(--interspan-space-24);\n  row-gap: var(--interspan-heading-gap);\n  align-items: center;\n}\n.interspan-heading-title {\n  grid-column: 1;\n  margin: 0;\n  color: var(--interspan-color-text);\n  text-box: trim-both cap alphabetic;\n  text-wrap: balance;\n}\n/* A page title is larger, so its line stands a step further off: 24. */\n.interspan-heading[data-size=\"display\"] {\n  --interspan-heading-gap: var(--interspan-space-24);\n}\n.interspan-heading[data-size=\"display\"] :is(.interspan-heading-title, .interspan-heading-actions) {\n  font: var(--interspan-font-display);\n  letter-spacing: var(--interspan-tracking-display);\n}\n.interspan-heading[data-size=\"title\"] :is(.interspan-heading-title, .interspan-heading-actions) {\n  font: var(--interspan-font-title);\n  letter-spacing: var(--interspan-tracking-title);\n}\n.interspan-heading[data-size=\"heading\"] :is(.interspan-heading-title, .interspan-heading-actions) {\n  font: var(--interspan-font-heading);\n  letter-spacing: var(--interspan-tracking-heading);\n}\n/* The actions center on the title's first line of capitals, however many lines the title takes: they stand in a box one\n   capital high in the title's font, and the buttons, set in their own, overhang it equally above and below. */\n.interspan-heading-actions {\n  grid-column: 2;\n  grid-row: 1;\n  align-self: start;\n  display: flex;\n  align-items: center;\n  justify-content: end;\n  gap: var(--interspan-space-8);\n  block-size: 1cap;\n}\n/* On a phone a page title keeps the whole line: its actions stand under it and its line, at the start, 24 below what\n   is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */\n@media (max-width: 639px) {\n  .interspan-heading[data-size=\"display\"] > .interspan-heading-actions {\n    grid-column: 1;\n    grid-row: auto;\n    order: 1;\n    justify-content: start;\n    block-size: auto;\n    margin-block-start: calc(var(--interspan-space-24) - var(--interspan-heading-gap));\n  }\n}\n.interspan-heading-description {\n  grid-column: 1;\n  margin: 0;\n  max-inline-size: var(--interspan-size-measure);\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  color: var(--interspan-color-text-secondary);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n}\n"
+    }
+  ]
+}
