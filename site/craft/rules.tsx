@@ -300,8 +300,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
-        rule: "One ladder of steps: 8 from a thing to its label or note, 16 between lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections.",
-        kept: ["--interspan-space-8", "--interspan-space-16", "--interspan-space-24", "--interspan-space-40", "--interspan-layout-section"],
+        rule: "One ladder of steps: 8 from a thing to its label or note, 12 between the lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Each step is half again or more the one before it, so it reads as a step.",
+        kept: ["--interspan-space-8", "--interspan-space-12", "--interspan-space-24", "--interspan-space-40", "--interspan-layout-section"],
       },
       {
         rule: "A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room.",
@@ -312,7 +312,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Field hint", "Field error", "Progress"],
       },
       {
-        rule: "The lines of one list stand closer than the list stands to anything else. Checkboxes in a run are one list, as a RadioGroup's options are.",
+        rule: "The lines of one list stand closer than the list stands to anything else, and its label closer still: 8 to the first mark, 12 between marks, 24 to what follows. Checkboxes in a run are one list, as a RadioGroup's options are. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows stays further off than its lines.",
         kept: ["RadioGroup", "Checkbox"],
       },
       {

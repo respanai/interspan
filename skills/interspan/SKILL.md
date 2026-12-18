@@ -89,10 +89,10 @@ Side panels, inspectors and details.
 What stands close belongs together.
 
 - Space says what belongs together. Every step out is wider than every step inside: the gaps within a part are always smaller than the gap around it. Kept in: `measure`.
-- One ladder of steps: 8 from a thing to its label or note, 16 between lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Kept in: `--interspan-space-8`, `--interspan-space-16`, `--interspan-space-24`, `--interspan-space-40`, `--interspan-layout-section`.
+- One ladder of steps: 8 from a thing to its label or note, 12 between the lines of one list, 24 between the parts of a group, 40 from fields to their buttons and between the parts of a page, 64 and more between sections. Each step is half again or more the one before it, so it reads as a step. Kept in: `--interspan-space-8`, `--interspan-space-12`, `--interspan-space-24`, `--interspan-space-40`, `--interspan-layout-section`.
 - A label stands 8 from what it names, whatever it names: a field's box, a slider's thumb, a meter's bar, a group's options. Next to type at title size the step grows, so its descenders keep their room. Kept in: `Field`, `Select`, `Slider`, `Meter`, `Progress`, `RadioGroup`, `Segmented showLabel`, `Stat`.
 - A note stands 8 under what it is about: a hint or an error under its field, a key under its bar. Kept in: `Field hint`, `Field error`, `Progress`.
-- The lines of one list stand closer than the list stands to anything else. Checkboxes in a run are one list, as a RadioGroup's options are. Kept in: `RadioGroup`, `Checkbox`.
+- The lines of one list stand closer than the list stands to anything else, and its label closer still: 8 to the first mark, 12 between marks, 24 to what follows. Checkboxes in a run are one list, as a RadioGroup's options are. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows stays further off than its lines. Kept in: `RadioGroup`, `Checkbox`.
 - A container lays out its own parts: Form its fields, a named Section its settings, Narrow a door, Dialog its body. A page puts parts in them and never picks a gap; Stack is for inside one part. Kept in: `Form`, `Section`, `Narrow`, `Dialog actions`, `Page layout="app"`.
 - A gap is measured between what is seen: words from their capitals to their baseline, a control from its fill, a finger's empty target given back. Kept in: `text-box: trim-both cap alphabetic`, `Slider`, `Checkbox`, `measure`.
 
