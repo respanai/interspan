@@ -11,7 +11,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-8);
+  /* The label names the page under it: a label's step over it. */
+  gap: var(--interspan-gap-label);
   min-width: 0;
   color: var(--interspan-color-text);
   text-decoration: none;

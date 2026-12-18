@@ -4,7 +4,8 @@
 .interspan-callout {
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-8);
+  /* The kind is the note's label: a label's step over it. */
+  gap: var(--interspan-gap-label);
   padding-inline-start: var(--interspan-space-16);
   border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }

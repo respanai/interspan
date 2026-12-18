@@ -32,6 +32,18 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
+        rule: "One size per level. Things a person reads as peers (a field's words, a button's, an option, a row of a table, a line in the same group) are one size, whatever component draws them. Labels and column names sit a step under them.",
+        kept: ["--interspan-control-font", "Section", "Form", "measure"],
+      },
+      {
+        rule: "A parent never reads smaller than what it holds: a section's name is at least its items' size, a page title at least a section's. Only a number made to be the hero (a stat, a price) stands over its name, on purpose.",
+        kept: ["Section", "Heading", "measure"],
+      },
+      {
+        rule: "On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. A section's name steps up to the heading's size over them.",
+        kept: ["--interspan-font-body", "--interspan-size-input-phone"],
+      },
+      {
         rule: "Two weights. Hierarchy comes from size and space before weight.",
         kept: ["--interspan-font-weight-regular", "--interspan-font-weight-strong"],
       },

@@ -50,7 +50,8 @@ const unitAt = (w) => (w >= t.breakpoint.desktop ? t.unit.value : t.unit.touch);
 const fontAt = (name, w) => {
   const f = t.font[name];
   // An app or docs page on a desktop: the larger of desktop and touch, so it never reads smaller than a phone.
-  return w >= t.breakpoint.desktop ? Math.max(f.touch, f.desktop[0]) : f.touch;
+  // On a phone body and reading take the input's size.
+  return w >= t.breakpoint.desktop ? Math.max(f.touch, f.desktop[0]) : w < t.breakpoint.phone && "phone" in f ? f.phone : f.touch;
 };
 const spaceAt = (n, w) => (n / t.unit.value) * unitAt(w);
 const controlAt = (k, w) => {
@@ -555,6 +556,51 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       if (found.length) fails.push(`${width} ${path}: ${found.join("; ")}`);
     }
     await ctx.close();
+  }
+}
+// Type hierarchy: one size per level, and a parent never reads smaller than what it holds. In a settings group every item
+// (a field's words, a button's, a segment, an option, a table's row, a line of words) is one size, under the group's
+// name and over its labels; in a Form or a group of controls the fields and buttons share one size; and a page's title
+// is never under a section's name. Measured on every block at a desktop and a phone width.
+{
+  const blocks = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "plans", "api-keys", "runs"];
+  for (const width of [1440, 390]) {
+    const p = await b.newPage({ viewport: { width, height: 900 } });
+    for (const name of blocks) {
+      const path = `/blocks/${name}/view/`;
+      await p.goto(base + path);
+      await p.evaluate(() => document.fonts.ready);
+      const found = await p.evaluate(() => {
+        const size = (el) => Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10;
+        const seen = (el) => el.getClientRects().length > 0 && !el.closest(".interspan-visually-hidden, [hidden]");
+        const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        const out = [];
+        const items = "input:not([type=range], [type=radio], [type=checkbox]), select, .interspan-button-label, .interspan-segmented button, .interspan-choice-option > span, td, .interspan-section-content > .interspan-text[data-size=body]";
+        const labels = ".interspan-field > label, .interspan-select > label, legend, th, .interspan-segmented-label, .interspan-slider > label, .interspan-meter-label";
+        for (const section of document.querySelectorAll(".interspan-page:is([data-layout=app], [data-layout=screen]) .interspan-section[data-named]")) {
+          const name = section.querySelector(".interspan-section-name");
+          const its = [...section.querySelectorAll(items)].filter((el) => seen(el) && (el.matches("input, select") || own(el)));
+          const sizes = [...new Set(its.map(size))];
+          const what = name?.innerText.trim() || "section";
+          if (sizes.length > 1) out.push(`“${what}” sets its items at ${sizes.join(", ")} (want one size)`);
+          if (!sizes.length) continue;
+          const top = Math.max(...sizes);
+          if (name && size(name) < top) out.push(`“${what}” is ${size(name)}, under its items at ${top}`);
+          for (const l of [...section.querySelectorAll(labels)].filter(seen)) if (size(l) > top) out.push(`“${what}” label “${l.innerText.trim()}” is ${size(l)}, over its items at ${top}`);
+        }
+        for (const group of document.querySelectorAll(".interspan-form, .interspan-sized")) {
+          const its = [...group.querySelectorAll("input:not([type=range], [type=radio], [type=checkbox]):not(.interspan-one-time-code input), select, .interspan-button:not([data-variant=plain]) .interspan-button-label")].filter(seen);
+          const sizes = [...new Set(its.map(size))];
+          if (sizes.length > 1) out.push(`a group of controls mixes ${sizes.join(", ")} (want one size)`);
+        }
+        const title = document.querySelector(".interspan-heading-title, h1");
+        for (const n of document.querySelectorAll(".interspan-section-name")) if (title && seen(n) && size(n) > size(title)) out.push(`section “${n.innerText.trim()}” is over the page title`);
+        return out;
+      });
+      checks++;
+      if (found.length) fails.push(`${width} ${path}: ${found.join("; ")}`);
+    }
+    await p.close();
   }
 }
 // AgentWorkspace is a viewport screen at every width. Exercise it in both modes and verify that its prompt stays
