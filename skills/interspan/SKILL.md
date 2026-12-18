@@ -65,7 +65,7 @@ States, touch and the keyboard.
 Shifts, corners and tokens.
 
 - Nothing on the page shifts when something loads, changes state or is pointed at. Kept in: `CodeBlock`, `measure`.
-- Square corners and hairlines. Depth is a line, never a shadow. Kept in: `--interspan-radius`, `--interspan-size-line`.
+- Square corners and hairlines. Depth is a line, never a shadow. A site that wants round corners sets data-shape="round" on html once; never round one part by hand. Kept in: `--interspan-radius`, `--interspan-radius-surface`, `--interspan-radius-mark`, `--interspan-size-line`.
 - Two control heights. There is no third. Kept in: `--interspan-control-small-height`, `--interspan-control-large-height`.
 - Every value is a token. The build fails on one that is not. Kept in: `lint-values`.
 - Every edge is measured at five window widths before it ships. Kept in: `measure`.

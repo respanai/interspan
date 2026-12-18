@@ -33,7 +33,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--interspan-radius);
+  border-radius: var(--interspan-radius-mark);
   background: none;
   color: inherit;
   font: inherit;

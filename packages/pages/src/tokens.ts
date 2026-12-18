@@ -304,7 +304,16 @@ export const size = {
   "scrollbar-hover": { value: 4, use: "Thickness of a scrollbar under the pointer or being dragged; it changes at once, never grows" },
 } as const;
 
-export const radius = { value: 0, use: "Every corner" } as const;
+export const radius = { value: 0, use: "Every corner, unless the site chooses round" } as const;
+
+// Round is a choice, not the default: data-shape="round" on <html> (or on any part of a page) rounds what is pressed,
+// what floats and the small marks, each by its own amount, so a box inside a box stays concentric.
+export const shape = {
+  control: { value: 6, use: "A button, field, select or the track of a Segmented or Stepper" },
+  surface: { value: 8, use: "What floats: a dialog, menu, tooltip or command" },
+  mark: { value: 4, use: "A small mark: a checkbox, badge, slider thumb, day or code chip" },
+} as const;
+export type ShapeName = "square" | "round";
 
 // Motion. Something moves only because someone did something. Nothing grows or shrinks:
 // a thing arrives a short way and fades in, and leaves faster than it came.

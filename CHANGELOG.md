@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.90.0 (2026-12-18)
+
+- Round corners, by choice: `data-shape="round"` on `html` rounds buttons, fields, selects and tracks by 6, what floats (dialogs, menus, pickers, tooltips, a chart's card) by 8, and small marks (checkboxes, switches, badges, slider thumbs, days, code chips) by 4. Set it on any element to round only what is inside. A box inside a track keeps the track's curve. Square stays the default.
+- Tokens: `--interspan-radius-surface` and `--interspan-radius-mark` join `--interspan-radius`, and `shape` in tokens.ts holds the round values.
+- The same in `@interspan/solid`.
+
 ## 0.89.1 (2026-12-18)
 
 - RadioGroup and Checkbox: a list's marks stand 12 apart with a mouse (a line every 28, was 32), its label 8 over the first mark and what follows 24 under the last: 8, 12, 24, each a clear step, as Carbon and the Mac lay out their lists. The app section's small lines take the same 28. A checkbox after a checkbox is the next line of one list, whatever gap the Stack or Form gives. On a touch screen a line keeps a finger's height and the list keeps that room round it, so what follows still stands further off than its lines.
