@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.89.0 (2026-12-17)
+
+- BREAKING: VideoBar's play shows a key only when the page passes `playKeys` (Space, K, any shortcut it binds). It no longer shows Space on every bar.
+
 ## 0.88.0 (2026-12-17)
 
 What belongs together stands together
