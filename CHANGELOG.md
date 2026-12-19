@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.107.1 (2026-12-18)
+
+- Mark the current row in a list that opens a panel. Keep chat headings on the same edge as the conversation and allow long composer labels to shrink.
+- Fade in docked inspector content and skip command and dialog transitions when reduced motion is on.
+
 ## 0.107.0 (2026-12-18)
 
 - Allow search beside the sidebar title and a person’s avatar at the start of a row.

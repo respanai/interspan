@@ -16,7 +16,7 @@ export type RowItem = {
  * Give `value` and `onValueChange` instead and the rows are chosen in place, as a list beside its detail: the chosen
  * row is filled, a second line can sit under each title, and a count or a badge ends it. Up, Down, Home and End move.
  * Give each item an `onOpen` instead, with a `label` for the list, and each row is a button that opens something in
- * place (a dialog, a panel) with the same second line, count and badge, and nothing stays chosen.
+ * place (a dialog, a panel) with the same second line, count and badge, and optional `current` marks the open item.
  */
 export function Rows(props: { items: RowItem[]; label?: never } | ChoiceRowsProps | OpenRowsProps) {
   return (

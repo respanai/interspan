@@ -13,7 +13,7 @@ export default function RowsOpen() {
   const brief = BRIEFS.find((b) => b.id === open);
   return (
     <>
-      <Rows compact label="Briefs" items={BRIEFS.map(({ id, brand, title, detail, trail }) => ({ id, brand, title, detail, trail, onOpen: () => setOpen(id) }))} />
+      <Rows compact label="Briefs" current={open ?? undefined} items={BRIEFS.map(({ id, brand, title, detail, trail }) => ({ id, brand, title, detail, trail, onOpen: () => setOpen(id) }))} />
       <Dialog
         open={brief !== undefined}
         onClose={() => setOpen(null)}

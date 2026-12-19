@@ -39,6 +39,8 @@ export type OpenRowsProps = {
   label: string;
   /** Keep the status beside the title when only the second line is too long. */
   compact?: boolean;
+  /** Id of the item currently shown in the adjacent panel or dialog. */
+  current?: string;
   items: RowOpen[];
 };
 
@@ -172,7 +174,7 @@ export function OpenRows(props: OpenRowsProps) {
       <For each={props.items}>
         {(item) => (
           <li>
-            <button type="button" onClick={() => item.onOpen()}>
+            <button type="button" aria-current={props.current === item.id ? "true" : undefined} onClick={() => item.onOpen()}>
               <Line item={item} hasBrands={hasBrands()} />
             </button>
           </li>

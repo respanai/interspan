@@ -723,6 +723,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq("Rows Home chooses the first row", await p.locator('.interspan-rows [aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
   await p.locator(".interspan-rows[data-open] button").first().click();
   await p.getByRole("dialog").waitFor();
+  const current = p.locator('.interspan-rows[data-open] [aria-current="true"]');
+  eq("Rows mark the open item", await current.count(), 1);
+  await p.keyboard.press("Escape");
+  await p.getByRole("dialog").waitFor({ state: "hidden" });
+  eq("Rows clear the current item on close", await current.count(), 0);
   await p.goto(base + "/pages/file-button/");
   const file = p.getByRole("button", { name: "Choose PDFs", exact: true });
   eq("FileButton offers a labelled icon", await file.locator(".interspan-button-icon").count(), 1);

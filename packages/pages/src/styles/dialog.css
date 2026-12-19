@@ -164,4 +164,10 @@
     color: var(--interspan-color-text);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .interspan-dialog,
+  .interspan-dialog::backdrop {
+    transition: none;
+  }
+}
 }
