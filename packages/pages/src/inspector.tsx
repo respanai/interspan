@@ -10,7 +10,7 @@ function watchInspector(panel: HTMLElement) {
   const query = window.matchMedia(chat ? "(max-width: 1099px)" : "(max-width: 639px)");
   const blocked = new Set<HTMLElement>();
   const cycle = (event: KeyboardEvent) => {
-    if (event.key !== "Tab" || event.defaultPrevented || !(event.target instanceof Node) || !panel.contains(event.target)) return;
+    if (event.key !== "Tab" || event.defaultPrevented || !(event.target instanceof Element) || event.target.closest("dialog[open], .interspan-inspector") !== panel) return;
     const targets = Array.from(panel.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, [tabindex], summary, iframe"))
       .filter((node) => node.tabIndex >= 0 && !node.matches(":disabled") && node.getClientRects().length && !node.closest("[inert]"));
     const first = targets[0], last = targets.at(-1);
@@ -84,7 +84,9 @@ export function Inspector(props: {
       data-standing={props.onClose ? undefined : ""}
       aria-labelledby={id}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && !e.defaultPrevented && props.onClose) props.onClose();
+        if (e.key !== "Escape" || e.defaultPrevented || !(e.target instanceof Element)) return;
+        // A nested dialog owns Escape until it closes, including previews mounted in a portal.
+        if (e.target.closest("dialog[open], .interspan-inspector") === e.currentTarget) props.onClose?.();
       }}
     >
       <header className="interspan-inspector-head">

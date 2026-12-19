@@ -938,6 +938,15 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} plain people list inset`, compact.itemInset, 0);
   eq(`${at} plain people list rules`, compact.itemRule, 0);
   eq(`${at} compact comment action step`, compact.actionsGap, spaceAt(16, width));
+  await p.locator(".interspan-inspector").evaluate((panel) => {
+    const dialog = document.createElement("dialog");
+    dialog.append(document.createElement("button"));
+    panel.append(dialog);
+    dialog.showModal();
+  });
+  await p.keyboard.press("Escape");
+  await p.locator(".interspan-inspector > dialog[open]").waitFor({ state: "hidden" });
+  eq(`${at} Escape only closes the preview`, await p.locator(".interspan-inspector").count(), 1);
   eq(`${at} inspector keyboard focus`, await p.locator(".interspan-inspector").evaluate((el) => Number(el.contains(document.activeElement))), 1);
   await p.keyboard.press("Escape");
   await p.locator(".interspan-inspector").waitFor({ state: "hidden" });
