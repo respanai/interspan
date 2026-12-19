@@ -234,4 +234,10 @@
     display: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .interspan-command,
+  .interspan-command::backdrop {
+    transition: none;
+  }
+}
 }

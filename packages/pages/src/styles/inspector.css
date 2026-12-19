@@ -11,6 +11,17 @@
   background: var(--interspan-color-bg);
   color: var(--interspan-color-text);
 }
+/* Keep the panel opaque over the page while its contents settle into place. */
+@media (prefers-reduced-motion: no-preference) {
+  .interspan-inspector:not([data-standing]) :is(.interspan-inspector-head, .interspan-inspector-body) {
+    transition: opacity var(--interspan-duration-fast) var(--interspan-ease-arrive);
+  }
+  @starting-style {
+    .interspan-inspector:not([data-standing]) :is(.interspan-inspector-head, .interspan-inspector-body) {
+      opacity: 0;
+    }
+  }
+}
 .interspan-inspector-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

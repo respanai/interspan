@@ -102,12 +102,12 @@
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-rows[data-choose] li[aria-selected="true"],
-.interspan-rows[data-open] button:active {
+.interspan-rows[data-open] button:is(:active, [aria-current="true"]) {
   background: var(--interspan-color-bg-subtle-hover);
 }
 @media (hover: hover) {
   .interspan-rows[data-choose] li:not([aria-selected="true"]):hover,
-  .interspan-rows[data-open] button:hover:not(:active) {
+  .interspan-rows[data-open] button:hover:not(:active, [aria-current="true"]) {
     background: var(--interspan-color-bg-subtle);
   }
 }

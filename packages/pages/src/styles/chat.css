@@ -17,6 +17,7 @@
   min-inline-size: 0;
   justify-content: center;
 }
+.interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"]) .interspan-app-frame:not([data-inspector]) > .interspan-app-frame-bar,
 .interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-foot) {
   inline-size: 100%;
   max-inline-size: var(--interspan-size-measure-reading);
