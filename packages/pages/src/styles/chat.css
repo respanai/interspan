@@ -290,7 +290,7 @@
   overflow: auto;
 }
 .interspan-chat-workspace .interspan-agent-workspace .interspan-app-frame-body {
-  grid-template-rows: minmax(0, 1fr) fit-content(78%);
+  grid-template-rows: minmax(0, 1fr) fit-content(min(78%, max(0%, 100% - var(--interspan-size-target))));
 }
 .interspan-chat-workspace .interspan-app-frame-status {
   min-block-size: 0;
@@ -311,6 +311,9 @@
 }
 /* With a short viewport, preview alongside the draft instead of underneath it. */
 @media (max-height: 420px) {
+  .interspan-page[data-layout="screen"]:has(.interspan-chat-workspace) {
+    --interspan-page-top: var(--interspan-space-4);
+  }
   .interspan-chat-workspace .interspan-promptbox:has(> .interspan-promptbox-preview) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
