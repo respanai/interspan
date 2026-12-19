@@ -1,0 +1,25 @@
+{
+  "name": "interspan-file-button",
+  "type": "registry:component",
+  "title": "Interspan file-button",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.106.2/base.json",
+    "https://interspan.respan.ai/r/0.106.2/button.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/file-button.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/file-button.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/file-button.tsx",
+      "content": "\"use client\";\nimport { useId, useRef, useState, type ReactNode } from \"react\";\nimport type { ButtonSize, ButtonVariant } from \"./button\";\n\n/** What was chosen, in a few words: the file's name, or how many. */\nconst chosenName = (files: File[]) => (files.length > 1 ? `${files.length} files` : files[0]?.name);\n\n/**\n * A Button that opens the file picker, with what was chosen beside it: the file's name, or \"3 files\". `accept` limits the\n * kinds (\"image/png,image/jpeg\"). The files chosen go to `onFiles`, and the picker is cleared so the same file can be\n * chosen again.\n */\nexport function FileButton(props: {\n  /** small when left out, as Button. */\n  size?: ButtonSize;\n  variant: Exclude<ButtonVariant, \"bracket\">;\n  accept: string;\n  multiple?: boolean;\n  disabled?: boolean;\n  pending?: boolean;\n  onFiles: (files: File[]) => void;\n  /**\n   * The files to name beside the button, owned by the page: give it when files also arrive another way (dropped on a\n   * Dropzone) or are cleared after an upload. Left out, the button names its own last choice.\n   */\n  files?: File[];\n  /** Show only the icon. The text remains the accessible name. */\n  icon?: ReactNode;\n  children: string;\n}) {\n  const input = useRef<HTMLInputElement>(null);\n  const nameId = useId();\n  const [chosen, setChosen] = useState<File[]>([]);\n  const name = chosenName(props.files ?? chosen);\n  return (\n    <span className=\"interspan-file-button\">\n      <input\n        ref={input}\n        className=\"interspan-visually-hidden\"\n        type=\"file\"\n        disabled={props.disabled || props.pending}\n        tabIndex={-1}\n        aria-hidden=\"true\"\n        accept={props.accept}\n        multiple={props.multiple}\n        onChange={(e) => {\n          const files = Array.from(e.currentTarget.files ?? []);\n          e.currentTarget.value = \"\";\n          if (!files.length) return;\n          setChosen(files);\n          props.onFiles(files);\n        }}\n      />\n      <button\n        type=\"button\"\n        className=\"interspan-button\"\n        data-size={props.size ?? \"small\"}\n        data-variant={props.variant}\n        data-icon-only={props.icon ? \"\" : undefined}\n        aria-label={props.icon ? props.children : undefined}\n        disabled={props.disabled || props.pending}\n        data-pending={props.pending ? \"\" : undefined}\n        aria-busy={props.pending || undefined}\n        aria-describedby={name ? nameId : undefined}\n        onClick={() => input.current?.click()}\n      >\n        {props.icon ? <span className=\"interspan-button-icon\" data-side=\"only\" aria-hidden=\"true\">{props.icon}</span> : <span className=\"interspan-button-label\">{props.children}</span>}\n        {props.pending ? <span className=\"interspan-button-spinner\" aria-hidden=\"true\" /> : null}\n      </button>\n      {name ? (\n        <span className=\"interspan-file-button-name\" id={nameId}>\n          {name}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/file-button.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/file-button.css",
+      "content": "/* FileButton: the button, then what was chosen beside it in label words, so the person sees what they picked. The\n   name comes after the button, so choosing never moves the button, and it ends in an ellipsis rather than wrap. */\n@layer interspan.components {\n.interspan-file-button {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--interspan-space-16);\n  min-width: 0;\n  max-width: 100%;\n}\n.interspan-file-button-name {\n  min-width: 0;\n  overflow: hidden;\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n}\n"
+    }
+  ]
+}
