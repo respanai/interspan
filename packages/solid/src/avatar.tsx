@@ -9,6 +9,11 @@ function initialsOf(name: string): string {
   return clean.slice(0, 2).toUpperCase() || "?";
 }
 
+// The load or error event can precede hydration. Check the mounted image too.
+function syncPhoto(image: HTMLImageElement | null) {
+  if (image) image.toggleAttribute("data-loaded", image.complete && image.naturalWidth > 0);
+}
+
 /** A square identity mark for a person, an AI agent, or the system. Agents wear inverse ink so human and agent turns read apart at a glance. */
 export function Avatar(props: {
   name: string;
@@ -23,7 +28,10 @@ export function Avatar(props: {
     <span class="interspan-avatar" data-kind={props.kind ?? "person"} data-size={props.size ?? "small"}>
       <span class="interspan-avatar-mark" aria-hidden="true">
         {initialsOf(props.name)}
-        {props.src && <img src={props.src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onLoad={e => { e.currentTarget.hidden = false; }} onError={e => { e.currentTarget.hidden = true; }} />}
+        <Show when={props.src} keyed>
+          {src => <img ref={syncPhoto} src={src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+            onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />}
+        </Show>
       </span>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">

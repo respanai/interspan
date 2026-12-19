@@ -67,6 +67,10 @@
 :is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:last-child {
   margin-inline-end: calc(var(--interspan-control-padding) * -1);
 }
+/* Clipped workspaces cannot lend a button the margin outside a row. */
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:is(:first-child, :last-child) {
+  margin-inline: 0;
+}
 .interspan-row[data-spread] {
   justify-content: space-between;
 }

@@ -68,7 +68,8 @@
 :where(.interspan) :is(h1, h2, h3) {
   text-wrap: balance;
 }
-:where(.interspan) :is(img, svg, video) {
+/* A display rule also overrides the browser’s [hidden] state. */
+:where(.interspan) :is(img, svg, video):where(:not([hidden])) {
   display: block;
   max-width: 100%;
 }
@@ -104,6 +105,12 @@
 :where(.interspan) :focus-visible {
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
   outline-offset: calc(var(--interspan-space-4) * 0);
+}
+
+/* Padded controls can sit flush against a clipped panel. Keep the keyboard
+   mark inside their edge. Inline text keeps the space around its letters. */
+:where(.interspan) :where(button, .interspan-button, [role="button"], [role="combobox"]):focus-visible {
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 
 /* Selection: a gray wash, and the text keeps its own color, wherever Interspan draws. */

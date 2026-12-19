@@ -806,8 +806,16 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const at = `${width} ${colorScheme} ChatWorkspace`;
   const errors = [];
   p.on("pageerror", (error) => errors.push(error.message));
+  // A workspace can answer a missing profile photo with 204. Exercise both states in the same demo.
+  const missingPhoto = colorScheme === "dark";
+  if (missingPhoto) await p.route("**/icon.svg", route => route.fulfill({ status: 204 }));
   await p.goto(base + "/demos/chat/");
   await p.evaluate(() => document.fonts.ready);
+  const photo = p.locator(".interspan-message-run-avatar img").first();
+  await p.waitForFunction(() => document.querySelector(".interspan-message-run-avatar img")?.complete);
+  await photo.waitFor({ state: missingPhoto ? "hidden" : "visible", timeout: 3000 });
+  eq(at + " avatar shows only loaded images", await photo.evaluate(img => Number(img.naturalWidth > 0)), Number(!missingPhoto));
+  eq(at + " avatar keeps initials", await photo.evaluate(img => Number(img.parentElement.textContent === "PK")), 1);
   const metrics = () => p.evaluate(() => {
     const r = (selector) => document.querySelector(selector).getBoundingClientRect();
     const content = r(".interspan-agent-workspace-content"), prompt = r(".interspan-agent-workspace-prompt");
@@ -909,6 +917,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(at + " prompt pointer focus", Number(await singleCue()), 1);
     await p.keyboard.press("Tab");
     eq(at + " prompt action focus", Number(await singleCue()), 1);
+    const excess = await p.evaluate(() => {
+      const style = getComputedStyle(document.activeElement);
+      return Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset));
+    });
+    eq(at + " keyboard ring stays within the action", excess, 0);
     await p.keyboard.press("Shift+Tab");
     eq(at + " prompt keyboard focus", Number(await singleCue()), 1);
     await input.blur();

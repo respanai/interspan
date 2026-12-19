@@ -1,6 +1,9 @@
 /* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */
 @layer interspan.components {
 .interspan-link {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   color: var(--interspan-color-text);
   text-decoration: underline var(--interspan-color-text-quaternary) var(--interspan-size-line);
   text-underline-offset: 0.2em;
@@ -15,7 +18,7 @@
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   text-box: trim-both cap alphabetic;
-  white-space: nowrap;
+  white-space: normal;
 }
 .interspan-link:is([data-variant="standalone"], [data-variant="subtle"])::after {
   content: "";

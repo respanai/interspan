@@ -12,6 +12,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  background: inherit;
+}
+/* Leave the initials exposed until a valid image is ready, including before hydration. */
+.interspan-avatar-mark > img:not([data-loaded]) {
+  visibility: hidden;
 }
 .interspan-avatar-mark {
   position: relative;
@@ -59,6 +64,7 @@
   overflow-wrap: anywhere;
 }
 .interspan-avatar-detail {
+  overflow-wrap: anywhere;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);

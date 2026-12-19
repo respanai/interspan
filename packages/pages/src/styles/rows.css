@@ -70,6 +70,10 @@
   margin-inline: calc(var(--interspan-space-8) * -1);
   border-bottom: 0;
 }
+/* Only a direct child of ScrollArea has extra room on both sides. */
+.interspan-app-frame-work .interspan-rows:is([data-choose], [data-open]):not(.interspan-scroll > *) {
+  margin-inline: 0;
+}
 @media (pointer: coarse) {
   .interspan-rows:is([data-choose], [data-open]) {
     --interspan-rows-row: var(--interspan-size-target);

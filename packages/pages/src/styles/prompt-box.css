@@ -134,10 +134,17 @@
   gap: var(--interspan-space-4);
   min-width: 0;
 }
+.interspan-promptbox-leading {
+  max-inline-size: 100%;
+}
 .interspan-promptbox-trailing {
   margin-inline-start: auto;
   max-inline-size: 100%;
   justify-content: flex-end;
+}
+/* Keep the actions beside a single model selector even when its name is long. */
+.interspan-promptbox-trailing:has(> .interspan-button:not([data-icon-only])):not(:has(> :nth-child(4))) {
+  flex-wrap: nowrap;
 }
 /* A long model name may shrink. Icon actions retain their full targets. */
 .interspan-promptbox-trailing > .interspan-button:not([data-icon-only]) {

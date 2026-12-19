@@ -90,6 +90,32 @@
   font-weight: var(--interspan-font-weight-strong);
   color: var(--interspan-color-text);
 }
+.interspan-message-run-who > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.interspan-message-run-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+}
+.interspan-message-run-mark,
+.interspan-message-run-tag > [aria-hidden] {
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  font: var(--interspan-font-body);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-message-run-mark { margin-inline-end: calc(var(--interspan-space-4) * -1); }
+.interspan-message-run-source {
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .interspan-message-run-tag, .interspan-message-run-meta {
   font: var(--interspan-font-label);
   color: var(--interspan-color-text-tertiary);
@@ -178,6 +204,8 @@
 .interspan-message-run-thread { display: inline-flex; min-inline-size: 0; }
 .interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
 @container (max-width: 479px) {
+  .interspan-message-run-who:has(.interspan-message-run-source) { row-gap: var(--interspan-space-4); }
+  .interspan-message-run-source { order: 1; flex-basis: 100%; }
   .interspan-message-run-actions .interspan-emoji-quick { display: none; }
 }
 @container (max-width: 359px) {
@@ -253,5 +281,46 @@
 .interspan-chat-workspace .interspan-promptbox-attachments {
   max-block-size: 16dvh;
   overflow-y: auto;
+}
+/* A wrapped toolbar and a tall draft must still leave a scrollable history.
+   The footer has a single child. Anchor it at the bottom so a queue or
+   attachment list can scroll up without covering the textarea or Send. */
+.interspan-chat-workspace .interspan-app-frame-bar {
+  max-block-size: 40%;
+  overflow: auto;
+}
+.interspan-chat-workspace .interspan-agent-workspace .interspan-app-frame-body {
+  grid-template-rows: minmax(0, 1fr) fit-content(min(78%, max(0%, 100% - var(--interspan-size-target))));
+}
+.interspan-chat-workspace .interspan-app-frame-status {
+  min-block-size: 0;
+  overflow-y: auto;
+  flex-flow: column-reverse nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.interspan-chat-workspace .interspan-agent-workspace-foot { flex: none; }
+.interspan-chat-workspace .interspan-promptbox-trailing:has(> .interspan-button:not([data-icon-only])) {
+  flex: 1 1 calc(var(--interspan-space-104) + var(--interspan-space-40));
+}
+@media (max-height: 600px) {
+  .interspan-chat-workspace .interspan-promptbox-hint { display: none; }
+  .interspan-chat-workspace .interspan-promptbox-preview { max-block-size: 10dvh; }
+  .interspan-chat-workspace .interspan-promptbox-input { max-block-size: 12dvh; }
+  .interspan-chat-workspace .interspan-agent-workspace-content { padding-block: var(--interspan-space-8); }
+}
+/* With a short viewport, preview alongside the draft instead of underneath it. */
+@media (max-height: 420px) {
+  .interspan-page[data-layout="screen"]:has(.interspan-chat-workspace) {
+    --interspan-page-top: var(--interspan-space-4);
+  }
+  .interspan-chat-workspace .interspan-promptbox:has(> .interspan-promptbox-preview) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .interspan-chat-workspace .interspan-promptbox > :is(.interspan-promptbox-attachments, .interspan-promptbox-context, .interspan-promptbox-bar) {
+    grid-column: 1 / -1;
+  }
+  .interspan-chat-workspace .interspan-promptbox-preview { max-block-size: calc(var(--interspan-space-24) * 2); }
 }
 }
