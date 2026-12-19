@@ -58,7 +58,7 @@
   color: var(--interspan-color-text-tertiary);
 }
 /* Under a pointer the fill takes a step. Writing in it: a hairline of ink inside the box. Reached from the keyboard, the
-   hairline turns the focus gray and the system's soft ring sits round the box: one ring. A text field matches
+   hairline turns the focus gray and the system's soft ring sits inside the box: one ring. A text field matches
    :focus-visible on a click as well, so Field marks keyboard focus itself (data-keyboard-focus). Select shares the ring.
    A field with an error keeps its red edge, and its ring is red too. */
 @media (hover: hover) {
@@ -72,14 +72,14 @@
 .interspan-field[data-keyboard-focus] :is(input, textarea, select, .interspan-field-date):focus {
   outline: var(--interspan-size-line) solid var(--interspan-color-focus);
   outline-offset: calc(var(--interspan-size-line) * -1);
-  box-shadow: 0 0 0 var(--interspan-size-focus) var(--interspan-color-focus-ring);
+  box-shadow: inset 0 0 0 var(--interspan-size-focus) var(--interspan-color-focus-ring);
 }
 .interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date) {
   outline-color: var(--interspan-color-error);
 }
 .interspan-field[data-invalid][data-keyboard-focus] :is(input, textarea, select, .interspan-field-date):focus {
   outline-color: var(--interspan-color-error);
-  box-shadow: 0 0 0 var(--interspan-size-focus) color-mix(in oklch, var(--interspan-color-error) 24%, transparent);
+  box-shadow: inset 0 0 0 var(--interspan-size-focus) color-mix(in oklch, var(--interspan-color-error) 24%, transparent);
 }
 .interspan-field-error {
   margin-top: var(--interspan-gap-item);

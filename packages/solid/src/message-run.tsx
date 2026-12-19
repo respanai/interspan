@@ -15,6 +15,10 @@ export type MessageRunProps = {
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
   hideSender?: boolean;
   tag?: string;
+  /** Decorative mark beside the tag, or the author when there is no tag. */
+  tagIcon?: JSX.Element;
+  /** Source label, such as the workspace and account that ran this turn. */
+  source?: string;
   meta?: JSX.Element;
   actions?: JSX.Element;
   dimmed?: boolean;
@@ -43,10 +47,12 @@ export function MessageRun(props: MessageRunProps) {
           <header class="interspan-message-run-head">
             <span class="interspan-message-run-who">
               {!props.hideSender ? <>
+                {props.tagIcon && !props.tag ? <span aria-hidden="true" class="interspan-message-run-mark">{props.tagIcon}</span> : null}
                 {props.authorHref ? (
                   <a class="interspan-message-run-author" href={props.authorHref}>{props.author}</a>
                 ) : <span class="interspan-message-run-author">{props.author}</span>}
-                <Show when={props.tag}><span class="interspan-message-run-tag">{props.tag}</span></Show>
+                <Show when={props.tag}><span class="interspan-message-run-tag">{props.tagIcon ? <span aria-hidden="true">{props.tagIcon}</span> : null}<span>{props.tag}</span></span></Show>
+                {props.source ? <span class="interspan-message-run-source" title={props.source}>{props.source}</span> : null}
               </> : null}
               <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
             </span>

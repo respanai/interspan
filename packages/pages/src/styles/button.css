@@ -40,6 +40,16 @@
   inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
   inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
 }
+/* Icons and disclosure arrows keep their size when the label is long. */
+.interspan-button:not([data-icon-only]) {
+  max-inline-size: 100%;
+}
+.interspan-button-label:not([data-swap]) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-block: var(--interspan-space-4);
+}
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
 }

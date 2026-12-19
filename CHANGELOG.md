@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.107.2 (2026-12-18)
+
+- Keep a person’s initials visible until their profile image loads. Missing and broken images keep the same fallback.
+- Keep keyboard focus inside controls. Wrap long links and fit labels and actions inside narrow workspaces.
+- MessageRun can show a model icon and a source label beside the author.
+- Leave space for the conversation on short screens and keep Send accessible while drafting.
+
 ## 0.107.1 (2026-12-18)
 
 - Mark the current row in a list that opens a panel. Keep chat headings on the same edge as the conversation and allow long composer labels to shrink.
