@@ -124,7 +124,7 @@
   .interspan-message-run-foot { align-items: center; min-block-size: 1lh; }
   /* A row of hover controls with no timestamp takes no space between consecutive messages.
      Keep the controls reachable by Tab and leave touch actions in the document flow. */
-  .interspan-message-run-foot:not(:has(> .interspan-message-run-meta)) {
+  .interspan-message-run-foot:not(:has(> .interspan-message-run-meta, > .interspan-message-run-thread)) {
     position: absolute;
     inset-block-start: 100%;
     inset-inline-end: 0;
@@ -168,6 +168,34 @@
   padding: var(--interspan-space-12) var(--interspan-space-16);
   border-radius: var(--interspan-radius-surface);
 }
+/* Keep the thread link visible when the action strip is at rest. */
+.interspan-message-run-foot:has(> .interspan-message-run-thread) {
+  container-type: inline-size;
+  align-items: center;
+  gap: var(--interspan-space-4);
+}
+.interspan-message-run-thread { display: inline-flex; min-inline-size: 0; }
+.interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
+@container (max-width: 479px) {
+  .interspan-message-run-actions .interspan-emoji-quick { display: none; }
+}
+@container (max-width: 359px) {
+  .interspan-message-run-foot:has(> .interspan-message-run-thread) > .interspan-message-run-actions > .interspan-text {
+    position: absolute;
+    clip-path: inset(50%);
+    width: var(--interspan-size-line);
+    height: var(--interspan-size-line);
+    overflow: hidden;
+  }
+}
+.interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread) {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+.interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread) .interspan-message-run-body {
+  max-inline-size: calc(100% - var(--interspan-space-40));
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-thread { order: 1; }
 .interspan-chat-reference {
   display: inline-flex;
   flex-wrap: wrap;

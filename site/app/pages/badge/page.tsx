@@ -12,7 +12,7 @@ export default function Page() {
     <Doc path="/pages/badge/" name="Badge" lead={LEAD}>
       <Section name="Badge">
         <Example name="badge/basic" />
-        <p>Use <Code>unread</Code> with a short label such as Unread. A blue square marks new activity. Navigation and Rows also emphasize the title.</p>
+        <p>Use <Code>unread</Code> with a short screen reader label such as Unread. A blue square marks new activity. Navigation and Rows also emphasize the title.</p>
       </Section>
       <Section name="Method colors">
         <Table

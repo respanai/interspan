@@ -1,11 +1,14 @@
 import { createEffect, For, on, onCleanup, onMount, Show } from "solid-js";
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
+import { Avatar } from "./avatar";
 import { BrandMark, type BrandName } from "./brand-mark";
 
 type RowLine = {
   /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
   brand?: BrandName;
+  /** A person instead of a brand, with a fallback when no photo is available. */
+  avatar?: { name: string; src?: string };
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
   detail?: string;
@@ -92,7 +95,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   let list!: HTMLUListElement;
   stacked(() => list);
   const chosen = () => props.items.findIndex((item) => item.value === props.value);
-  const hasBrands = () => props.items.some((item) => item.brand);
+  const hasBrands = () => props.items.some((item) => item.brand || item.avatar);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   createEffect(
     on(
@@ -134,7 +137,9 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
     <>
       <Show when={props.hasBrands}>
         <span class="interspan-rows-brand">
-          <Show when={props.item.brand}>{(brand) => <BrandMark name={brand()} />}</Show>
+          <Show when={props.item.avatar} fallback={<Show when={props.item.brand}>{(brand) => <BrandMark name={brand()} />}</Show>}>
+            {(person) => <Avatar {...person()} />}
+          </Show>
         </span>
       </Show>
       <span class="interspan-rows-body">
@@ -161,7 +166,7 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
 export function OpenRows(props: OpenRowsProps) {
   let list!: HTMLUListElement;
   stacked(() => list);
-  const hasBrands = () => props.items.some((item) => item.brand);
+  const hasBrands = () => props.items.some((item) => item.brand || item.avatar);
   return (
     <ul ref={list} class="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
       <For each={props.items}>

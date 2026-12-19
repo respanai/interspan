@@ -139,12 +139,57 @@
   inline-size: 100%;
   block-size: 100%;
 }
+/* An avatar shares the icon column. Center it without moving the row label. */
+.interspan-nav-icon > .interspan-avatar {
+  justify-content: center;
+  inline-size: 100%;
+}
+.interspan-nav-icon > .interspan-avatar .interspan-avatar-mark {
+  inline-size: calc(var(--interspan-size-icon) + var(--interspan-space-4));
+  block-size: calc(var(--interspan-size-icon) + var(--interspan-space-4));
+}
 .interspan-sidebar .interspan-command-trigger-icon + .interspan-command-trigger-label,
 .interspan-sidebar .interspan-nav-icon + .interspan-apps-name {
   margin-inline-end: auto;
 }
 .interspan-sidebar .interspan-command-trigger-label {
   text-box: none;
+}
+/* An app may keep search beside the brand. Keep the full target and accessible name.
+   A Command without an icon still shows its label. */
+.interspan-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  padding-inline: calc(var(--interspan-sidebar-inset) * 2) var(--interspan-sidebar-inset);
+}
+.interspan-sidebar-brand > .interspan-header-home {
+  min-inline-size: 0;
+}
+.interspan-sidebar-brand .interspan-header-home > a {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.interspan-sidebar-brand .interspan-command-trigger {
+  position: relative;
+  flex: none;
+  inline-size: auto;
+  justify-content: center;
+}
+.interspan-sidebar-brand .interspan-command-trigger:has(.interspan-command-trigger-icon) {
+  inline-size: var(--interspan-sidebar-row);
+  padding-inline: 0;
+}
+.interspan-sidebar-brand .interspan-command-trigger-icon + .interspan-command-trigger-label,
+.interspan-sidebar-brand .interspan-command-trigger-keys {
+  position: absolute;
+  inline-size: var(--interspan-size-line);
+  block-size: var(--interspan-size-line);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)::after {
   inset: 0;

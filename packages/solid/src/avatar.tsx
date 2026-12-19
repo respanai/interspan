@@ -12,6 +12,8 @@ function initialsOf(name: string): string {
 /** A square identity mark for a person, an AI agent, or the system. Agents wear inverse ink so human and agent turns read apart at a glance. */
 export function Avatar(props: {
   name: string;
+  /** Optional profile image. Initials remain visible if the image cannot be loaded. */
+  src?: string;
   kind?: AvatarKind;
   size?: "small" | "medium";
   showName?: boolean;
@@ -21,6 +23,7 @@ export function Avatar(props: {
     <span class="interspan-avatar" data-kind={props.kind ?? "person"} data-size={props.size ?? "small"}>
       <span class="interspan-avatar-mark" aria-hidden="true">
         {initialsOf(props.name)}
+        {props.src && <img src={props.src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onLoad={e => { e.currentTarget.hidden = false; }} onError={e => { e.currentTarget.hidden = true; }} />}
       </span>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">

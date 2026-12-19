@@ -1,5 +1,5 @@
 {
-  "version": "0.106.2",
+  "version": "0.107.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -213,6 +213,16 @@
         "field"
       ]
     },
+    "emoji-picker": {
+      "files": [
+        "emoji-picker.tsx",
+        "styles/emoji-picker.css"
+      ],
+      "needs": [
+        "button",
+        "picker"
+      ]
+    },
     "picker": {
       "files": [
         "picker.tsx",
@@ -361,7 +371,8 @@
       "needs": [
         "link",
         "badge",
-        "brand-mark"
+        "brand-mark",
+        "avatar"
       ]
     },
     "figures": {

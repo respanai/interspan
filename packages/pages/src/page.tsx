@@ -257,6 +257,7 @@ function SecondaryRows(props: { items: SecondaryLink[] }) {
  * account. No mode switch: an app keeps the mode in its Settings (ModeSetting). It keeps the window's height and scrolls
  * on its own. */
 function PageSidebar(props: {
+  sidebarSearch?: "row" | "brand";
   brand: Brand;
   home: string;
   name?: string;
@@ -273,12 +274,14 @@ function PageSidebar(props: {
   const here = props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined;
   const places = useRef<HTMLElement>(null);
   useScrollState(places);
+  const brand = <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} apps={props.apps} />;
+  const atBrand = props.sidebarSearch === "brand" && !!props.search;
   return (
     <aside className="interspan-sidebar">
-      <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} apps={props.apps} />
-      {props.search || props.actions ? (
+      {atBrand ? <div className="interspan-sidebar-brand">{brand}{props.search}</div> : brand}
+      {(!atBrand && props.search) || props.actions ? (
         <div className="interspan-sidebar-tools">
-          {props.search}
+          {!atBrand && props.search}
           {props.actions ? <div className="interspan-sidebar-actions">{props.actions}</div> : null}
         </div>
       ) : null}
@@ -670,10 +673,11 @@ type PageShape =
       /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
       modeSwitch?: boolean;
       apps?: never;
+      sidebarSearch?: never;
       secondary?: never;
       account?: never;
     }
-  | { header?: "top"; layout: Exclude<PageLayout, "document">; modeSwitch?: never; apps?: never; secondary?: never; account?: never }
+  | { header?: "top"; layout: Exclude<PageLayout, "document">; modeSwitch?: never; apps?: never; sidebarSearch?: never; secondary?: never; account?: never }
   | {
       /** side: for an app, a sidebar at the window's start from the desktop width: the logo and the app switch, the search, the
        * actions, the places as rows, the contents' groups, and at its foot the secondary rows and the account. Under the
@@ -684,6 +688,8 @@ type PageShape =
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
        * of the others, which open in place. At the top of the menu under the desktop width. */
       apps?: AppSwitch;
+      /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
+      sidebarSearch?: "row" | "brand";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
       secondary?: SecondaryLink[];
       /** Who is signed in and what the account does (Settings, Sign out), the last row of the sidebar, its menu opening above. */
@@ -756,6 +762,7 @@ export function Page(props: PageShape & {
     <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
       {isSide ? (
         <PageSidebar
+          sidebarSearch={props.sidebarSearch}
           brand={props.brand}
           home={props.home}
           name={props.name}

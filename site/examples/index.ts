@@ -96,6 +96,7 @@ import list_plain from "./list/plain";
 import list_ruled from "./list/ruled";
 import menu_basic from "./menu/basic";
 import messagerun_basic from "./messagerun/basic";
+import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
 import mode_setting from "./mode/setting";
 import motion_press from "./motion/press";
@@ -254,6 +255,7 @@ export const examples = {
   "list/ruled": list_ruled,
   "menu/basic": menu_basic,
   "messagerun/basic": messagerun_basic,
+  "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
   "mode/setting": mode_setting,
   "motion/press": motion_press,

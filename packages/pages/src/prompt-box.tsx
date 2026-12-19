@@ -64,6 +64,8 @@ export type PromptBoxProps = {
   popover?: ReactNode;
   /** Top strip inside the frame for attached files, images or chips. */
   attachments?: ReactNode;
+  /** Live formatted draft, inside the composer. Only supply it for rich content. */
+  preview?: ReactNode;
   /** Quiet contextual strip inside the frame above the bottom toolbar. */
   context?: ReactNode;
   /** Bottom-left toolbar controls (attach, @, model/effort pickers). */
@@ -192,6 +194,7 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
           onSelect={props.onSelect}
           onPaste={props.onPaste}
         />
+        {props.preview ? <div className="interspan-promptbox-preview">{props.preview}</div> : null}
         {props.context ? <div className="interspan-promptbox-context">{props.context}</div> : null}
         {hasBar ? (
           <div className="interspan-promptbox-bar">
