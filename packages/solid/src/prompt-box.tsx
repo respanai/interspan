@@ -114,6 +114,15 @@ export function PromptBox(props: PromptBoxProps) {
         data-variant={variant()}
         data-disabled={props.disabled ? "true" : undefined}
         data-keyboard-focus={flag(isKeyboardFocus())}
+        onClick={(e) => {
+          // The frame and gaps between tools belong to the input. Leave slotted controls and native caret placement alone.
+          if (props.disabled || e.defaultPrevented || !(e.target instanceof Element) || !e.currentTarget.contains(e.target)) return;
+          const control = e.target.closest("textarea,input,select,button,a,label,summary,[contenteditable],[tabindex],[role=button],[role=option]");
+          if (control && e.currentTarget.contains(control)) return;
+          isPressing = true;
+          textarea?.focus({ preventScroll: true });
+          isPressing = false;
+        }}
         onKeyDown={() => {
           isPressing = false;
         }}

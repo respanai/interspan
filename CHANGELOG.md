@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.106.1 (2026-12-18)
+
+- Click or tap the empty space inside PromptBox to focus the text field. The toolbar and attachments keep their own actions in React and Solid.
+
 ## 0.106.0 (2026-12-18)
 
 Unread activity and chat controls

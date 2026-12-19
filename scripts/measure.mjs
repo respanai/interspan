@@ -885,6 +885,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     await p.keyboard.press("Shift+Tab");
     eq(at + " prompt keyboard focus", Number(await singleCue()), 1);
     await input.blur();
+    const bar = box.locator(".interspan-promptbox-bar");
+    const position = await bar.evaluate((el) => ({ x: 2, y: el.clientHeight - 2 }));
+    await bar.click({ position });
+    eq(at + " prompt toolbar space focuses input", Number(await input.evaluate((el) => document.activeElement === el)), 1);
+    await input.blur();
+    await box.click({ position: { x: 0, y: 1 } });
+    eq(at + " prompt frame focuses input", Number(await input.evaluate((el) => document.activeElement === el)), 1);
+    await input.blur();
   }
   const outgoing = await p.locator('.interspan-message-run[data-variant="bubble"]').evaluate((run) => {
     const right = (el) => el.getBoundingClientRect().right;
