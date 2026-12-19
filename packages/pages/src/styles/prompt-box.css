@@ -89,6 +89,16 @@
     font-size: var(--interspan-size-input-phone);
   }
 }
+.interspan-promptbox-preview {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+  max-block-size: min(20dvh, var(--interspan-space-168));
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+  background: var(--interspan-color-bg-subtle);
+}
+.interspan-promptbox-preview .interspan-prose { gap: var(--interspan-space-8); }
 .interspan-promptbox-context {
   display: flex;
   flex-wrap: wrap;

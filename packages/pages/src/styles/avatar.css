@@ -6,7 +6,15 @@
   gap: var(--interspan-space-8);
   min-width: 0;
 }
+.interspan-avatar-mark > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .interspan-avatar-mark {
+  position: relative;
   flex: none;
   display: inline-flex;
   align-items: center;

@@ -8,7 +8,7 @@ export type BadgeTone = "neutral" | "success" | "warning" | "error" | "unread";
 export function Badge(props: { tone: BadgeTone; mono?: boolean; children: JSX.Element }) {
   return (
     <span class="interspan-badge" data-tone={props.tone} data-mono={props.mono ? "" : undefined}>
-      {props.children}
+      {props.tone === "unread" ? <span class="interspan-visually-hidden">{props.children}</span> : props.children}
     </span>
   );
 }

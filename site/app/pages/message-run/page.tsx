@@ -9,6 +9,7 @@ export const metadata = docMetadata("MessageRun", LEAD, "/pages/message-run/");
 export default function Page() {
   return <Doc path="/pages/message-run/" name="MessageRun" lead={LEAD}>
     <Section name="Grouped messages"><Example name="messagerun/basic" /></Section>
+    <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person's selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
     <Section name="Props"><Table columns={[{ name: "Prop" }, { name: "Use" }]} rows={[
       [<Code key="role">role</Code>, "user, assistant or system."],
@@ -20,7 +21,7 @@ export default function Page() {
       [<Code key="meta">meta</Code>, "A timestamp or other short context."],
       [<Code key="tag">tag</Code>, "Agent or model label. No colored pill."],
       [<Code key="actions">actions</Code>, "Controls appear on hover and keyboard focus. On touch screens they stay visible. An icon menu gains a fill on interaction."],
-      [<Code key="item">MessageRunItem</Code>, "One body inside the group. Optional meta, actions and plain text wrapping."],
+      [<Code key="item">MessageRunItem</Code>, "One body inside the group. Use thread for a persistent reply action or count. Use actions for extra controls."],
     ]} /></Section>
     <Source name="message-run" />
   </Doc>;

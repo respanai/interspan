@@ -51,6 +51,8 @@ export type PromptBoxProps = {
   popover?: JSX.Element;
   /** Top strip inside the frame for attached files, images or chips. */
   attachments?: JSX.Element;
+  /** Live formatted draft, inside the composer. Only supply it for rich content. */
+  preview?: JSX.Element;
   /** Quiet contextual strip inside the frame above the bottom toolbar. */
   context?: JSX.Element;
   /** Bottom-left toolbar controls (attach, @, model/effort pickers). */
@@ -181,6 +183,7 @@ export function PromptBox(props: PromptBoxProps) {
           onSelect={(e) => props.onSelect?.(e)}
           onPaste={(e) => props.onPaste?.(e)}
         />
+        <Show when={props.preview}><div class="interspan-promptbox-preview">{props.preview}</div></Show>
         <Show when={props.context}>
           <div class="interspan-promptbox-context">{props.context}</div>
         </Show>

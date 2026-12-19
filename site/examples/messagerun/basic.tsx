@@ -3,7 +3,7 @@ import { ChatReference, MessageRun, MessageRunItem, Stack } from "interspan/page
 export default function MessageRunBasic() {
   return <Stack gap={24}>
     <MessageRun role="user" author="Pat" identity="Pat Kim" meta="9:41">
-      <MessageRunItem>Can we simplify the review?</MessageRunItem>
+      <MessageRunItem thread={<ChatReference href="#review" title="2 replies" />}>Can we simplify the review?</MessageRunItem>
       <MessageRunItem>Keep the conversation beside the changes.</MessageRunItem>
     </MessageRun>
     <MessageRun role="assistant" author="Claude Code" identity="Claude Code" hideAvatar tag="Agent" meta="9:42">

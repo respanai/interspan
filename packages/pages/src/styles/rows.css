@@ -120,6 +120,10 @@
   block-size: var(--interspan-space-16);
   color: var(--interspan-color-text-secondary);
 }
+.interspan-rows:has(.interspan-rows-brand > .interspan-avatar) .interspan-rows-brand {
+  inline-size: var(--interspan-space-24);
+  block-size: var(--interspan-space-24);
+}
 .interspan-rows-brand > .interspan-brand-mark {
   inline-size: 100%;
   block-size: 100%;

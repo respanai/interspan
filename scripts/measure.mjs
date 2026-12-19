@@ -665,6 +665,28 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   if (pageErrors.length) fails.push(`${at}: ${pageErrors.join("; ")}`);
   await ctx.close();
 }
+// A reaction picker is a single keyboard stop into the grid and never toggles a choice off.
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  await p.goto(base + "/pages/message-run/");
+  const trigger = p.getByRole("button", { name: "Add reaction", exact: true });
+  const panel = p.getByRole("dialog", { name: "Add reaction" });
+  await trigger.click();
+  await panel.getByLabel("Search emoji").fill("rock");
+  await p.keyboard.press("ArrowDown");
+  await p.keyboard.press("Enter");
+  await p.getByRole("button", { name: "🚀 1" }).waitFor();
+  await trigger.click();
+  await panel.getByRole("button", { name: "Travel" }).click();
+  const rocket = panel.getByRole("button", { name: "Rocket" });
+  eq("picker reflects selected reaction", Number(await rocket.getAttribute("aria-pressed") === "true"), 1);
+  await rocket.click();
+  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "🚀 1" }).count(), 1);
+  await trigger.click();
+  await p.keyboard.press("Escape");
+  eq("picker restores keyboard focus", await trigger.evaluate(el => Number(el === document.activeElement)), 1);
+  await p.close();
+}
 // A narrow list must be able to unstack without remounting. A compact list may truncate the
 // detail as long as the title still fits. Both choices and buttons end at the same edge.
 {
@@ -686,7 +708,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
-    return badge?.textContent === "Unread" && title.fontWeight === title.getPropertyValue("--interspan-font-weight-strong").trim();
+    return badge?.textContent === "Unread" && badge.offsetWidth === badge.offsetHeight && title.fontWeight === title.getPropertyValue("--interspan-font-weight-strong").trim();
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
@@ -988,7 +1010,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     probe.style.color = "var(--interspan-color-blue)";
     link.append(probe);
     const result = {
-      square: dot.width === dot.height && parseFloat(dot.width) > 0 && dot.borderRadius === "0px",
+      square: badge.offsetWidth === badge.offsetHeight && dot.width === dot.height && parseFloat(dot.width) > 0 && dot.borderRadius === "0px",
       blue: dot.backgroundColor === getComputedStyle(probe).color,
       strong: getComputedStyle(link).fontWeight === getComputedStyle(badge).fontWeight,
     };

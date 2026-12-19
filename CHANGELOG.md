@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.107.0 (2026-12-18)
+
+- Allow search beside the sidebar title and a person’s avatar at the start of a row.
+
+- Add EmojiPicker with quick reactions, keyboard navigation, search and categories in React and Solid.
+- Keep thread links visible alongside message actions. Avatar and MessageRun accept profile images with initials as fallback.
+- Add a live preview slot to PromptBox. Show unread activity with a square and a screen reader label.
+
 ## 0.106.2 (2026-12-18)
 
 - Keep the Inspector open when Escape closes a nested dialog. Tab stays in the dialog until it closes.

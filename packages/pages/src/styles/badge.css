@@ -13,11 +13,11 @@
   white-space: nowrap;
   vertical-align: baseline;
 }
-/* The word remains readable without color. The square marks new activity, including in a narrow rail. */
+/* Keep the accessible label, with a square and a stronger title in lists. */
 .interspan-badge[data-tone="unread"] {
   display: inline-flex;
   align-items: center;
-  gap: var(--interspan-space-4);
+  vertical-align: middle;
   padding-inline: 0;
   background: transparent;
   color: var(--interspan-color-text);

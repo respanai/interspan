@@ -647,6 +647,30 @@
       ]
     },
     {
+      "name": "interspan-emoji-picker",
+      "type": "registry:component",
+      "title": "Interspan emoji-picker",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/picker.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/emoji-picker.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/emoji-picker.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/emoji-picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/emoji-picker.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/emoji-picker.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-picker",
       "type": "registry:component",
       "title": "Interspan picker",
@@ -1056,7 +1080,8 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/badge.json",
-        "https://interspan.respan.ai/r/brand-mark.json"
+        "https://interspan.respan.ai/r/brand-mark.json",
+        "https://interspan.respan.ai/r/avatar.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
       "files": [

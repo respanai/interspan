@@ -9,6 +9,7 @@ export type MessageRunProps = {
   authorHref?: string;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
+  avatarSrc?: string;
   /** Omit the avatar and its column while retaining the linked author and tag. */
   hideAvatar?: boolean;
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
@@ -35,7 +36,7 @@ export function MessageRun(props: MessageRunProps) {
       aria-label={props.hideSender ? props.author : undefined}
     >
       {!props.hideSender && !props.hideAvatar ? (
-        <span class="interspan-message-run-avatar"><Avatar name={props.identity ?? props.author} kind={kind()} size="small" /></span>
+        <span class="interspan-message-run-avatar"><Avatar src={props.avatarSrc} name={props.identity ?? props.author} kind={kind()} size="small" /></span>
       ) : null}
       <div class="interspan-message-run-main">
         {!props.hideSender || props.meta || props.actions ? (
@@ -59,6 +60,8 @@ export function MessageRun(props: MessageRunProps) {
 }
 
 export type MessageRunItemProps = {
+  /** Persistent thread entry, separate from hover actions. */
+  thread?: JSX.Element;
   meta?: JSX.Element;
   actions?: JSX.Element;
   plain?: boolean;
@@ -70,7 +73,8 @@ export function MessageRunItem(props: MessageRunItemProps) {
   return (
     <div class="interspan-message-run-item">
       <div class="interspan-message-run-body" data-plain={props.plain ? "true" : undefined}>{props.children}</div>
-      <Show when={props.meta || props.actions}><div class="interspan-message-run-foot">
+      <Show when={props.meta || props.thread || props.actions}><div class="interspan-message-run-foot">
+        <Show when={props.thread}><span class="interspan-message-run-thread">{props.thread}</span></Show>
         <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
         <Show when={props.actions}><span class="interspan-message-run-actions">{props.actions}</span></Show>
       </div></Show>

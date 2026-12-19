@@ -2,11 +2,14 @@
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type RefObject } from "react";
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
+import { Avatar } from "./avatar";
 import { BrandMark, type BrandName } from "./brand-mark";
 
 type RowLine = {
   /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
   brand?: BrandName;
+  /** A person instead of a brand, with a fallback when no photo is available. */
+  avatar?: { name: string; src?: string };
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
   detail?: string;
@@ -94,7 +97,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   useStacked(list);
   const chosen = props.items.findIndex((item) => item.value === props.value);
-  const hasBrands = props.items.some((item) => item.brand);
+  const hasBrands = props.items.some((item) => item.brand || item.avatar);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   useEffect(() => {
     list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
@@ -134,7 +137,7 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
   const { item } = props;
   return (
     <>
-      {props.hasBrands ? <span className="interspan-rows-brand">{item.brand ? <BrandMark name={item.brand} /> : null}</span> : null}
+      {props.hasBrands ? <span className="interspan-rows-brand">{item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : null}</span> : null}
       <span className="interspan-rows-body">
         <span className="interspan-rows-text">
           <span className="interspan-rows-title">{item.title}</span>
@@ -157,7 +160,7 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
 export function OpenRows(props: OpenRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   useStacked(list);
-  const hasBrands = props.items.some((item) => item.brand);
+  const hasBrands = props.items.some((item) => item.brand || item.avatar);
   return (
     <ul ref={list} className="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
       {props.items.map((item) => (

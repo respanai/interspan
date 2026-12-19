@@ -1,0 +1,73 @@
+@layer interspan.components {
+.interspan-picker-panel.interspan-emoji-panel {
+  width: var(--interspan-size-inspector);
+  max-width: calc(100vw - var(--interspan-space-16));
+  height: calc(var(--interspan-size-chart-large) + var(--interspan-space-104));
+  max-height: min(70dvh, calc(100dvh - var(--interspan-space-16)));
+  padding: var(--interspan-space-8);
+  gap: var(--interspan-space-4);
+}
+.interspan-emoji-panel:focus { outline: none; }
+.interspan-emoji-quick, .interspan-emoji-top, .interspan-emoji-tabs {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.interspan-emoji-quick { gap: var(--interspan-space-4); }
+.interspan-emoji-top input {
+  min-width: 0;
+  flex: 1;
+  margin-inline-start: var(--interspan-space-4);
+  padding-inline: var(--interspan-space-8);
+  height: var(--interspan-control-small-height);
+  border: 0;
+  background: var(--interspan-color-bg-subtle);
+  color: var(--interspan-color-text);
+  font: var(--interspan-font-body);
+}
+.interspan-emoji-tabs { overflow-x: auto; }
+.interspan-emoji-tabs button { flex: 1; }
+.interspan-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--interspan-control-small-height), 1fr));
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-block-size: 0;
+}
+.interspan-emoji-grid > span {
+  grid-column: 1 / -1;
+  padding: var(--interspan-space-16);
+  text-align: center;
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+}
+:is(.interspan-emoji-quick, .interspan-emoji-panel) button {
+  padding: 0;
+  min-inline-size: var(--interspan-control-small-height);
+  block-size: var(--interspan-control-small-height);
+  background: transparent;
+  color: var(--interspan-color-text);
+  border: 0;
+  font-size: var(--interspan-size-icon-large);
+  line-height: 1;
+  cursor: pointer;
+}
+.interspan-emoji-quick button, .interspan-emoji-tabs button { font-size: var(--interspan-size-icon); }
+:is(.interspan-emoji-quick, .interspan-emoji-panel) button[aria-pressed="true"] { background: var(--interspan-color-bg-selected); }
+:is(.interspan-emoji-quick, .interspan-emoji-panel) button:focus-visible { outline-offset: calc(-1 * var(--interspan-space-4)); }
+@media (hover: hover) {
+  :is(.interspan-emoji-quick, .interspan-emoji-panel) button:hover { background: var(--interspan-color-bg-raised-hover); }
+}
+@media (hover: none), (max-width: 639px) {
+  .interspan-emoji-quick { display: none; }
+}
+@media (pointer: coarse) {
+  .interspan-emoji-panel :is(.interspan-emoji-grid, .interspan-emoji-top) button {
+    min-inline-size: var(--interspan-size-target);
+    block-size: var(--interspan-size-target);
+  }
+  .interspan-emoji-grid { grid-template-columns: repeat(auto-fill, minmax(var(--interspan-size-target), 1fr)); }
+  .interspan-emoji-top input { font-size: var(--interspan-size-input-phone); }
+}
+}
