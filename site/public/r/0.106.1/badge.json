@@ -1,0 +1,24 @@
+{
+  "name": "interspan-badge",
+  "type": "registry:component",
+  "title": "Interspan badge",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.106.1/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/badge.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/badge.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/badge.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** neutral for a plain tag. The others carry their meaning: error for what fails or destroys, warning for what changes,\n * success for a good outcome, unread for new activity. */\nexport type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"error\" | \"unread\";\n\n/** A short tag beside a name: a state, a kind, a version. A word or two, never a sentence. `mono` for codes and methods. */\nexport function Badge(props: { tone: BadgeTone; mono?: boolean; children: ReactNode }) {\n  return (\n    <span className=\"interspan-badge\" data-tone={props.tone} data-mono={props.mono ? \"\" : undefined}>\n      {props.children}\n    </span>\n  );\n}\n\nexport type HttpMethod = \"GET\" | \"POST\" | \"PUT\" | \"PATCH\" | \"DELETE\" | \"HEAD\" | \"OPTIONS\";\n\n// Color says what a call does to data: deleting is red, changing is orange, adding is green, reading is plain.\nconst METHOD_TONE: Record<HttpMethod, BadgeTone> = { GET: \"neutral\", POST: \"success\", PUT: \"warning\", PATCH: \"warning\", DELETE: \"error\", HEAD: \"neutral\", OPTIONS: \"neutral\" };\n\n/** An HTTP method before an endpoint's address, in mono, colored by what it does to data. */\nexport function Method(props: { method: HttpMethod }) {\n  return (\n    <Badge tone={METHOD_TONE[props.method]} mono>\n      {props.method}\n    </Badge>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/badge.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/badge.css",
+      "content": "/* Badge: a tag on a quiet fill, in the size of a label, sitting on the line of the text around it. A tone colors the words\n   and tints the fill with the same color, so the meaning reads in both modes. */\n@layer interspan.components {\n.interspan-badge {\n  display: inline-block;\n  padding: 0 var(--interspan-space-4);\n  border-radius: var(--interspan-radius-mark);\n  background: var(--interspan-color-bg-subtle);\n  color: var(--interspan-color-text-secondary);\n  font: var(--interspan-font-label);\n  font-weight: var(--interspan-font-weight-strong);\n  letter-spacing: var(--interspan-tracking-label);\n  white-space: nowrap;\n  vertical-align: baseline;\n}\n/* The word remains readable without color. The square marks new activity, including in a narrow rail. */\n.interspan-badge[data-tone=\"unread\"] {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--interspan-space-4);\n  padding-inline: 0;\n  background: transparent;\n  color: var(--interspan-color-text);\n}\n.interspan-badge[data-tone=\"unread\"]::before {\n  content: \"\";\n  flex: none;\n  inline-size: var(--interspan-space-8);\n  block-size: var(--interspan-space-8);\n  background: var(--interspan-color-blue);\n}\n.interspan-badge[data-mono] {\n  font-family: var(--interspan-font-family-mono);\n  letter-spacing: var(--interspan-tracking-code);\n}\n.interspan-badge[data-tone=\"success\"] {\n  color: var(--interspan-color-success);\n  background: color-mix(in oklch, var(--interspan-color-success) 12%, transparent);\n}\n.interspan-badge[data-tone=\"warning\"] {\n  color: var(--interspan-color-warning);\n  background: color-mix(in oklch, var(--interspan-color-warning) 14%, transparent);\n}\n.interspan-badge[data-tone=\"error\"] {\n  color: var(--interspan-color-error);\n  background: color-mix(in oklch, var(--interspan-color-error) 12%, transparent);\n}\n}\n"
+    }
+  ]
+}

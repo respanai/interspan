@@ -23,6 +23,9 @@
     border-color var(--interspan-duration-fast),
     background-color var(--interspan-duration-fast);
 }
+.interspan-promptbox:not([data-disabled="true"]) {
+  cursor: text;
+}
 @media (hover: hover) {
   .interspan-promptbox:not([data-disabled="true"], :focus-within):hover {
     border-color: var(--interspan-color-border-strong);
