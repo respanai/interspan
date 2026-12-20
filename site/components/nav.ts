@@ -75,6 +75,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
       { name: "Table", also: "grid columns" },
       { name: "Video", also: "player video frame scrubber playback controls toolbar rotate speed live" },
       { name: "Figures", also: "stats metrics kpi numbers" },
+      { name: "WorkBoard", also: "kanban list issues cards workflow status worktag priority labels" },
       { name: "Rows", also: "posts releases list" },
       { name: "Figure", also: "image video caption" },
       { name: "Tiles", also: "cards gallery grid" },

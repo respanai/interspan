@@ -1,0 +1,243 @@
+@layer interspan.components {
+/* A label's hue is supplied by the workspace. Keep the words close to the
+   theme's ink even with near-white, near-black or missing category colors. */
+.interspan-work-tag {
+  --interspan-work-color: var(--interspan-color-text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline: var(--interspan-space-4);
+  border-radius: var(--interspan-radius-mark);
+  background: color-mix(in oklch, var(--interspan-work-color) 12%, transparent);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: color-mix(in oklch, var(--interspan-work-color) 22%, var(--interspan-color-text));
+}
+.interspan-work-tag::before {
+  content: "";
+  flex: none;
+  inline-size: var(--interspan-size-dot);
+  block-size: var(--interspan-size-dot);
+  background: color-mix(in oklch, var(--interspan-work-color) 85%, var(--interspan-color-text));
+}
+.interspan-work-tag[data-tone="violet"] { --interspan-work-color: var(--interspan-color-purple); }
+.interspan-work-tag[data-tone="blue"] { --interspan-work-color: var(--interspan-color-blue); }
+.interspan-work-tag[data-tone="green"] { --interspan-work-color: var(--interspan-color-green); }
+.interspan-work-tag[data-tone="orange"] { --interspan-work-color: var(--interspan-color-orange); }
+.interspan-work-tag[data-tone="red"] { --interspan-work-color: var(--interspan-color-red); }
+.interspan-work-tag[data-tone="teal"] { --interspan-work-color: var(--interspan-color-teal); }
+.interspan-work-tag[data-tone="pink"] { --interspan-work-color: var(--interspan-color-pink); }
+.interspan-work-tag[data-tone="brown"] { --interspan-work-color: var(--interspan-color-brown); }
+
+.interspan-work {
+  container: work / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  flex: none;
+  --work-cell: var(--interspan-space-12);
+  --work-edge: var(--interspan-space-12);
+  --work-hit: var(--interspan-control-small-height);
+}
+.interspan-work :is(ul, li) { list-style: none; }
+.interspan-work-group { min-inline-size: 0; }
+.interspan-work-heading {
+  display: flex;
+  gap: var(--interspan-space-8);
+  align-items: center;
+  min-block-size: var(--work-hit);
+  padding-inline: var(--work-edge) 0;
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-work-count { margin-inline-end: auto; }
+.interspan-work :is(.interspan-button, .interspan-menu-opener)[data-icon-only] {
+  min-inline-size: var(--work-hit);
+  block-size: var(--work-hit);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-work .interspan-button::after { inset: 0; }
+.interspan-work-status, .interspan-work-priority, .interspan-work-person > svg {
+  flex: none;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-work-status { color: color-mix(in oklch, var(--interspan-work-color, var(--interspan-color-text-tertiary)) 80%, var(--interspan-color-text)); }
+.interspan-work-status[data-state="started"] { color: var(--interspan-work-color, var(--interspan-color-warning)); }
+.interspan-work-status[data-state="completed"] { color: var(--interspan-work-color, var(--interspan-color-success)); }
+.interspan-work-status[data-state="triage"] { color: var(--interspan-work-color, var(--interspan-color-blue)); }
+.interspan-work-priority[data-priority="1"] { color: var(--interspan-color-warning); }
+.interspan-work-count, .interspan-work-open {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-work-tag > span, .interspan-work-name, .interspan-work-id, .interspan-work-project, .interspan-work-meta {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interspan-work-open {
+  background: none;
+  color: var(--interspan-color-text-secondary);
+  border: 0;
+  text-align: start;
+  inline-size: 100%;
+  cursor: pointer;
+}
+.interspan-work-open:disabled { cursor: default; opacity: var(--interspan-opacity-pressed); }
+.interspan-work-title {
+  min-inline-size: 0;
+  color: var(--interspan-color-text);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-work-person {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--interspan-space-24);
+  block-size: var(--interspan-space-24);
+}
+.interspan-work-person .interspan-avatar-mark {
+  border: 0;
+  background: var(--interspan-color-bg-subtle-hover);
+}
+.interspan-work-tags {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+}
+.interspan-work-item {
+  transition: background-color var(--interspan-duration-fast);
+  border-radius: var(--interspan-radius);
+  position: relative;
+}
+
+/* One fixed identifier column across groups. Hide optional properties as the
+   inspector opens. At the narrowest width keep the whole line for the title. */
+.interspan-work[data-view="list"] .interspan-work-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--interspan-color-bg-subtle);
+}
+.interspan-work[data-view="list"] .interspan-work-open {
+  display: flex;
+  align-items: center;
+  gap: var(--work-cell);
+  padding-inline: var(--work-edge);
+  min-block-size: max(var(--work-hit), var(--interspan-space-40));
+  scroll-margin-block-start: var(--work-hit);
+}
+.interspan-work[data-view="list"] .interspan-work-id { flex: 0 0 calc(var(--interspan-space-64) + var(--interspan-space-12)); }
+.interspan-work[data-view="list"] .interspan-work-title {
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.interspan-work[data-view="list"] .interspan-work-project { flex: 0 0 min(16%, var(--interspan-space-168)); }
+.interspan-work[data-view="list"] .interspan-work-meta { flex: 0 0 var(--interspan-space-64); text-align: end; }
+.interspan-work[data-view="list"] .interspan-work-tags { max-inline-size: 26%; }
+.interspan-work[data-view="list"] .interspan-work-person { flex: none; }
+.interspan-work:not(:has(.interspan-work-project:not(:empty))) .interspan-work-project,
+.interspan-work:not(:has(.interspan-work-id:not(:empty))) .interspan-work-id,
+.interspan-work:not(:has(.interspan-work-meta:not(:empty))) .interspan-work-meta { display: none; }
+
+@container work (max-width: 959px) {
+  .interspan-work[data-view="list"] .interspan-work-project { display: none; }
+}
+@container work (max-width: 719px) {
+  .interspan-work[data-view="list"] .interspan-work-meta { display: none; }
+  .interspan-work[data-view="list"] .interspan-work-open { --work-cell: var(--interspan-space-8); }
+}
+@container work (max-width: 559px) {
+  .interspan-work[data-view="list"] .interspan-work-tags { display: none; }
+}
+@container work (max-width: 479px) {
+  .interspan-work[data-view="list"] .interspan-work-open {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "priority id person" "title title title";
+    row-gap: 0;
+    padding-block: var(--interspan-space-8);
+  }
+  .interspan-work[data-view="list"] .interspan-work-open .interspan-work-status { display: none; }
+  .interspan-work[data-view="list"] .interspan-work-id { grid-area: id; }
+  .interspan-work[data-view="list"] .interspan-work-person { grid-area: person; }
+  .interspan-work[data-view="list"] .interspan-work-title { grid-area: title; }
+}
+
+/* The horizontal scroller belongs to the board. Keep room to drop into an empty
+   group, and leave each card's title at the same edge regardless of metadata. */
+.interspan-work-lanes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(100%, calc(var(--interspan-size-sidebar) + var(--interspan-space-40))), 1fr);
+  gap: var(--interspan-space-16);
+  padding-block-end: var(--interspan-space-8);
+}
+.interspan-work-lanes .interspan-work-group {
+  min-block-size: var(--interspan-space-168);
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-work-lanes .interspan-work-group[data-target] { background: var(--interspan-color-bg-subtle-hover); }
+.interspan-work-lanes .interspan-work-heading { padding-inline-start: 0; }
+.interspan-work-lanes ul { display: grid; gap: var(--interspan-space-8); margin-block-start: var(--interspan-space-8); }
+.interspan-work-lanes .interspan-work-item {
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg-raised);
+  border-radius: var(--interspan-radius-surface);
+}
+.interspan-work-lanes .interspan-work-open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "id id person" "title title title" "tags tags tags" "priority project meta";
+  align-items: center;
+  column-gap: var(--interspan-space-8);
+  padding: var(--interspan-space-8) var(--work-edge) var(--work-edge);
+  border-radius: inherit;
+}
+.interspan-work-lanes .interspan-work-open[data-dragging] { opacity: var(--interspan-opacity-pressed); }
+.interspan-work-lanes .interspan-work-open > .interspan-work-status { display: none; }
+.interspan-work-lanes .interspan-work-title {
+  grid-area: title;
+  margin-block: var(--interspan-space-4) var(--interspan-space-12);
+  font-weight: var(--interspan-font-weight-strong);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.interspan-work-lanes .interspan-work-id { grid-area: id; }
+.interspan-work-lanes .interspan-work-priority { grid-area: priority; }
+.interspan-work-lanes .interspan-work-tags { grid-area: tags; margin-block-end: var(--interspan-space-12); }
+.interspan-work-lanes .interspan-work-person { grid-area: person; justify-self: end; }
+.interspan-work-lanes .interspan-work-project { grid-area: project; }
+.interspan-work-lanes .interspan-work-meta { grid-area: meta; max-inline-size: var(--interspan-space-104); justify-self: end; }
+.interspan-work-lanes .interspan-work-open[draggable="true"] .interspan-work-person {
+  margin-inline-end: calc(var(--work-hit) - var(--interspan-space-4));
+}
+.interspan-work-lanes .interspan-menu-opener {
+  position: absolute;
+  inset-inline-end: var(--interspan-space-4);
+  inset-block-start: var(--interspan-space-4);
+}
+@media (pointer: coarse) {
+  .interspan-work { --work-hit: var(--interspan-size-target); }
+  .interspan-work-lanes .interspan-work-open[draggable="true"] { padding-block-start: var(--interspan-space-16); }
+}
+@media (hover: hover) {
+  .interspan-work-item:has(.interspan-work-open:enabled):hover { background: var(--interspan-color-bg-subtle); }
+}
+.interspan-work .interspan-work-item:is([data-selected], :has(.interspan-work-open:enabled:active)) {
+  background: var(--interspan-color-bg-subtle-hover);
+  border-color: var(--interspan-color-border-raised);
+}
+}

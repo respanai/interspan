@@ -40,6 +40,8 @@ export { Page, Header, Nav, Footer, type AppSwitch, type Account, type Secondary
 export { Tooltip, HoverCard } from "./tooltip";
 export { Mode, InMode } from "./mode";
 export { Prose } from "./prose";
+export { WorkBoard, WorkTag } from "./work-board";
+export type { WorkBoardProps, WorkTagProps, WorkItem, WorkGroup } from "./work";
 export { Rows, type RowItem } from "./rows";
 export type { RowChoice, RowOpen } from "./rows-choice";
 export { Contents, type ContentsItem } from "./contents";

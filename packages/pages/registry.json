@@ -1,5 +1,5 @@
 {
-  "version": "0.107.2",
+  "version": "0.108.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -360,6 +360,19 @@
       "files": [
         "prose.tsx",
         "styles/prose.css"
+      ]
+    },
+    "work-board": {
+      "files": [
+        "work-board.tsx",
+        "work.ts",
+        "styles/work-board.css"
+      ],
+      "needs": [
+        "avatar",
+        "button",
+        "menu",
+        "scroll-area"
       ]
     },
     "rows": {
