@@ -1113,6 +1113,28 @@ for (const width of [320, 390, 768, 1100, 1440]) {
   await input.fill("Message actions");
   await input.press("Enter");
   const actions = p.locator(".interspan-message-run-actions").last();
+  if (width < 1100) {
+    // The tooltip introduces an anchor between the thread slot and its icon button.
+    const replyFits = await actions.evaluate((actions) => {
+      const slot = document.createElement("span");
+      slot.className = "interspan-message-run-thread";
+      const anchor = document.createElement("span");
+      anchor.className = "interspan-floating-anchor";
+      const button = document.createElement("button");
+      button.className = "interspan-button";
+      button.dataset.iconOnly = "";
+      button.dataset.size = "small";
+      anchor.append(button);
+      slot.append(anchor);
+      actions.before(slot);
+      const bounds = slot.getBoundingClientRect(), rect = button.getBoundingClientRect();
+      const hit = getComputedStyle(button, "::after");
+      const left = rect.left + parseFloat(hit.left), right = rect.right - parseFloat(hit.right);
+      slot.remove();
+      return left >= bounds.left - 0.5 && right <= bounds.right + 0.5 && right - left >= 44;
+    });
+    eq(width + " thread reply with tooltip contains full hit area", Number(replyFits), 1);
+  }
   const fits = await actions.evaluate((strip) => {
     const opener = strip.querySelector("button");
     for (let i = 0; i < 7; i++) strip.append(opener.cloneNode(true));

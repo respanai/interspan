@@ -15,7 +15,9 @@ export type MessageRunProps = {
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
   hideSender?: boolean;
   tag?: string;
-  /** Decorative identity mark before the author. */
+  /** Full tag value when its visible label is shortened. */
+  tagTitle?: string;
+  /** Decorative mark grouped with the tag, such as a model provider. */
   tagIcon?: ReactNode;
   /** Source label, such as the workspace and account that ran this turn. */
   source?: string;
@@ -48,11 +50,15 @@ export function MessageRun(props: MessageRunProps) {
             <span className="interspan-message-run-who">
               {!props.hideSender ? <>
                 <span className="interspan-message-run-identity">
-                  {props.tagIcon ? <span aria-hidden="true" className="interspan-message-run-mark">{props.tagIcon}</span> : null}
                   {props.authorHref ? (
                     <a className="interspan-message-run-author" href={props.authorHref}>{props.author}</a>
                   ) : <span className="interspan-message-run-author">{props.author}</span>}
-                  {props.tag ? <span className="interspan-message-run-tag">{props.tag}</span> : null}
+                  {props.tagIcon || props.tag ? (
+                    <span className="interspan-message-run-label" title={props.tagTitle ?? props.tag}>
+                      {props.tagIcon ? <span aria-hidden="true" className="interspan-message-run-mark">{props.tagIcon}</span> : null}
+                      {props.tag ? <span className="interspan-message-run-tag">{props.tag}</span> : null}
+                    </span>
+                  ) : null}
                 </span>
                 {props.source ? <span className="interspan-message-run-source" title={props.source}>{props.source}</span> : null}
               </> : null}

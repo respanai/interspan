@@ -67,6 +67,8 @@
   max-height: calc(var(--interspan-control-small-height) * 10.5);
   padding: 0;
 }
+/* Action menus fit all commands when the surrounding popover has enough room. */
+.interspan-picker-list[role="menu"] { max-height: none; }
 .interspan-picker-option {
   display: flex;
   align-items: center;

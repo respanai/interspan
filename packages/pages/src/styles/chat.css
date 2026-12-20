@@ -98,8 +98,15 @@
 .interspan-message-run-identity {
   display: inline-flex;
   align-items: baseline;
-  gap: var(--interspan-space-4);
+  gap: var(--interspan-space-8);
   font: var(--interspan-font-label);
+}
+.interspan-message-run-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-message-run-mark {
   flex: none;
@@ -143,7 +150,9 @@
     grid-template-columns: minmax(0, auto) auto;
     row-gap: 0;
   }
-  .interspan-message-run-source { grid-column: 1 / -1; grid-row: 2; }
+  .interspan-message-run-who:has(> .interspan-message-run-source) .interspan-message-run-identity { grid-column: 1 / -1; }
+  .interspan-message-run-source { grid-column: 1; grid-row: 2; }
+  .interspan-message-run-source + .interspan-message-run-meta { grid-column: 2; grid-row: 2; }
   .interspan-message-run-source::before { display: none; }
 }
 .interspan-message-run-actions {
@@ -233,7 +242,7 @@
 .interspan-message-run-thread { display: inline-flex; min-inline-size: 0; }
 /* Reserve the button's extended hit area at either edge of a touch transcript. */
 @media (hover: none), (pointer: coarse) {
-  .interspan-message-run-thread:has(> .interspan-button[data-icon-only]) {
+  .interspan-message-run-thread:has(.interspan-button[data-icon-only]) {
     padding-inline: calc((var(--interspan-size-target) - var(--interspan-control-small-height)) / 2);
   }
 }

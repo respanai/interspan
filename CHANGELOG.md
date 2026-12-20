@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.108.1 (2026-12-19)
+
+- Align the author with the message text. Pair the provider icon with the model. On small screens keep source and time together on the second line.
+- Fit action menus to available space. Give narrow issue titles two lines and show the edge of the next board column.
+- Keep the full Reply touch target inside narrow conversations when a tooltip wraps the button.
+
 ## 0.108.0 (2026-12-19)
 
 - Add WorkBoard for grouped issue lists and boards with keyboard navigation and drag or menu moves. Use WorkTag for shared colored labels.
