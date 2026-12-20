@@ -27,6 +27,22 @@
   box-sizing: border-box;
   gap: var(--interspan-space-24);
 }
+/* Leave the scrollbar a lane outside the reading column, including when
+   the dock is open. Keep the composer and the toolbar on that same edge. */
+@media (hover: hover) and (pointer: fine) {
+  .interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"])
+    :is(.interspan-agent-workspace-content, .interspan-agent-workspace-foot, .interspan-app-frame:not([data-inspector]) > .interspan-app-frame-bar) {
+    max-inline-size: min(var(--interspan-size-measure-reading), 100% - var(--interspan-space-16));
+  }
+  .interspan-chat-workspace .interspan-app-frame-canvas > .interspan-scroll-thumb[data-axis="y"] {
+    --interspan-thumb-edge: 0%;
+  }
+  .interspan-chat-workspace .interspan-app-frame-canvas > .interspan-scroll-thumb[data-axis="y"]::before {
+    /* The rail is flush with the physical right edge. Keep the full hit area inside it. */
+    right: 0;
+    left: calc(var(--interspan-thumb-size) - var(--interspan-space-8));
+  }
+}
 .interspan-chat-workspace .interspan-agent-workspace-prompt > .interspan-promptbox-wrap {
   max-inline-size: none;
 }
@@ -152,7 +168,20 @@
   font: var(--interspan-font-label);
 }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head { container: speaker / inline-size; }
-.interspan-message-run[data-role="assistant"] .interspan-message-run-who { flex-wrap: nowrap; }
+/* An icon alone has no text baseline. Center against the label line with
+   and without an accompanying model, including the two-line layout. */
+.interspan-message-run[data-role="assistant"] .interspan-message-run-who {
+  flex-wrap: nowrap;
+  align-items: center;
+  max-inline-size: 100%;
+}
+.interspan-message-run[data-role="assistant"] .interspan-message-run-author {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.interspan-message-run-identity:has(> .interspan-message-run-author:only-child > .interspan-message-run-mark) + .interspan-message-run-source::before {
+  display: none;
+}
 .interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: 0 1 auto; }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head .interspan-message-run-meta {
   flex: none;
@@ -162,7 +191,7 @@
   font: var(--interspan-font-small);
 }
 @container speaker (max-width: 479px) {
-  .interspan-message-run[data-role="assistant"] .interspan-message-run-who {
+  .interspan-message-run[data-role="assistant"] .interspan-message-run-who:not(:has(.interspan-message-run-author:only-child > .interspan-message-run-mark)) {
     display: grid;
     grid-template-columns: minmax(0, auto) auto;
     row-gap: 0;
@@ -178,7 +207,7 @@
   justify-content: flex-end;
   max-inline-size: 100%;
   align-items: center;
-  /* Buttons extend their hit area for every pointer. Reserve that reach even when the row wraps. */
+  /* On touch, buttons extend their hit area. Reserve that reach even when the row wraps. */
   padding-inline: calc((var(--interspan-size-target) - var(--interspan-control-small-height)) / 2);
   gap: max(var(--interspan-space-4), var(--interspan-size-target) - var(--interspan-control-small-height));
   flex: none;
@@ -196,32 +225,20 @@
     color: var(--interspan-color-text);
     background: var(--interspan-color-bg-subtle-hover);
   }
-  .interspan-message-run-actions { opacity: 0; }
+  .interspan-message-run-actions { opacity: 0; pointer-events: none; }
   .interspan-message-run-actions:has([aria-expanded="true"]),
   .interspan-message-run:is(:hover, :focus-within) > .interspan-message-run-main > .interspan-message-run-head > .interspan-message-run-actions,
-  .interspan-message-run-item:is(:hover, :focus-within) > .interspan-message-run-foot > .interspan-message-run-actions { opacity: 1; }
+  .interspan-message-run-item:is(:hover, :focus-within) > .interspan-message-run-foot > .interspan-message-run-actions { opacity: 1; pointer-events: auto; }
   .interspan-message-run-foot { align-items: center; min-block-size: 1lh; }
-  /* A row of hover controls with no timestamp takes no space between consecutive messages.
-     Keep the controls reachable by Tab and leave touch actions in the document flow. */
-  .interspan-message-run-foot:not(:has(> .interspan-message-run-meta, > .interspan-message-run-thread)) {
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline-end: 0;
-    z-index: 1;
-    pointer-events: none;
-    /* Even a short outgoing message has the whole column for its actions.
-       A docked reply may have much less room than the viewport. */
-    inline-size: 100%;
+  /* The strip owns its actual height, including wrapped controls. Hover and
+     focus change only its visibility. Never paint over the following row. */
+  .interspan-message-run-foot:has(> .interspan-message-run-actions) {
     container-type: inline-size;
     justify-content: flex-end;
   }
-  .interspan-message-run-item:is(:hover, :focus-within, :has([aria-expanded="true"])) > .interspan-message-run-foot {
-    pointer-events: auto;
+  .interspan-message-run-foot:has(> .interspan-message-run-actions):has(> .interspan-message-run-meta, > .interspan-message-run-thread) {
+    justify-content: space-between;
   }
-  .interspan-message-run-foot .interspan-message-run-actions {
-    background: var(--interspan-color-bg);
-  }
-  .interspan-message-run-foot:has(> .interspan-message-run-meta) > .interspan-message-run-actions { margin-block: calc((1lh - var(--interspan-control-small-height)) / 2); }
 }
 /* Outgoing messages meet the end of the reading column even when an app wraps each run
    in a block. Keep text inside each bubble in reading order. */
@@ -256,7 +273,7 @@
   align-items: center;
   gap: var(--interspan-space-4);
 }
-.interspan-message-run-thread { display: inline-flex; min-inline-size: 0; }
+.interspan-message-run-thread { display: inline-flex; min-inline-size: 0; max-inline-size: 100%; }
 /* Reserve the button's extended hit area at either edge of a touch transcript. */
 @media (hover: none), (pointer: coarse) {
   .interspan-message-run-thread:has(.interspan-button[data-icon-only]) {
@@ -295,8 +312,11 @@
     block-size: var(--interspan-space-24);
     font-size: var(--interspan-text-label);
   }
-  .interspan-message-run-foot:has(> .interspan-message-run-meta) > .interspan-message-run-actions {
-    margin-block: calc((1lh - var(--interspan-space-24)) / 2);
+  /* Count the reserved strip as part of a 24px group gap. Always leave
+     one step between controls, even when the strip wraps. */
+  :is(.interspan-chat-workspace .interspan-agent-workspace-content, .interspan-stack[data-gap="24"])
+    > .interspan-message-run:not(:last-child):has(.interspan-message-run-item:last-child > .interspan-message-run-foot > .interspan-message-run-actions) {
+    margin-block-end: calc(-1 * var(--interspan-space-16));
   }
 }
 .interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread, .interspan-message-run-actions) {
@@ -320,28 +340,48 @@
   background: var(--interspan-color-bg-raised);
 }
 @media (hover: hover) and (pointer: fine) {
+  /* Each raised strip gets a cell next to its own footer. The previous
+     message can have a reply target or a link immediately above this one. */
   .interspan-message-run-item[data-floating-actions] {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--interspan-space-8);
   }
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body { grid-area: 1 / 1; }
+  /* Extra actions wrap before they squeeze a reply count out of the footer. */
+  .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
+    grid-template-columns: minmax(0, 1fr) fit-content(max(50%, 100% - var(--interspan-space-104)));
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
+    grid-area: 1 / 1 / auto / -1;
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
+    grid-area: 2 / 1;
+    justify-content: start;
+    gap: var(--interspan-space-4);
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    grid-area: 2 / 2;
+    place-self: center end;
+    padding: var(--interspan-size-outline) var(--interspan-space-4);
+    gap: var(--interspan-size-outline);
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  }
   .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
     justify-self: end;
   }
-  /* Share the body cell without reserving a row. Sticky keeps the controls in
-     reach at the scroll edge, including on messages taller than the pane. */
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
-    --interspan-action-height: calc(var(--interspan-space-24) + 2 * (var(--interspan-size-outline) + var(--interspan-size-line)));
-    grid-area: 1 / 1;
-    place-self: start end;
-    position: sticky;
-    inset-block-start: 0;
-    margin-block: calc(-1 * var(--interspan-action-height));
-    padding: var(--interspan-size-outline) var(--interspan-space-4);
-    gap: var(--interspan-size-outline);
-    flex-wrap: nowrap;
-    z-index: 1;
-    pointer-events: none;
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
+    grid-column: 2;
+    container-type: normal;
+    justify-content: end;
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    grid-column: 1;
+  }
+  @container (max-width: 359px) {
+    .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
   }
   .interspan-message-run-item[data-floating-actions]:hover > .interspan-message-run-actions,
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions:is(:focus-within, :has([aria-expanded="true"])) {
@@ -351,19 +391,9 @@
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button:not(:disabled, [aria-expanded="true"]):hover {
     background: var(--interspan-color-bg-raised-hover);
   }
-  /* Bridge diagonal travel to the toolbar without blocking the previous
-     message's thread link at the start of the line. */
-  .interspan-message-run-item[data-floating-actions]:hover::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 100%;
-    block-size: var(--interspan-space-16);
-    clip-path: polygon(0 100%, 100% 0, 100% 100%);
-  }
 }
 @media (hover: none), (pointer: coarse) {
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions { opacity: 1; }
+  .interspan-message-run-actions { opacity: 1; pointer-events: auto; }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-icon-only] {
     --interspan-control-height: var(--interspan-size-target);
   }
@@ -398,7 +428,18 @@
   .interspan-chat-reference:hover { color: var(--interspan-color-text); }
   .interspan-chat-reference:hover .interspan-chat-reference-title { text-decoration: underline; text-underline-offset: var(--interspan-space-4); }
 }
-.interspan-chat-reference:focus-visible { outline-offset: var(--interspan-space-4); }
+/* Text links can meet either edge of a clipped reading pane. Mark the text
+   itself and keep its focus cue visible in high contrast mode. */
+:is(.interspan-chat-reference, a.interspan-message-run-author, .interspan-heading-description .interspan-link):focus-visible {
+  outline-color: transparent;
+  background: var(--interspan-color-bg-selected);
+  text-decoration: underline var(--interspan-size-outline);
+  text-underline-offset: var(--interspan-size-outline);
+}
+.interspan-chat-reference:focus-visible > .interspan-chat-reference-title {
+  text-decoration: underline var(--interspan-size-outline);
+  text-underline-offset: var(--interspan-size-outline);
+}
 @media (pointer: coarse) {
   .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-items: center; }
 }
@@ -438,6 +479,11 @@
 .interspan-chat-workspace .interspan-app-frame-bar {
   max-block-size: 40%;
   overflow: auto;
+}
+/* Without a composer or status line the toolbar can use the extra room.
+   A 40% cap cuts through the third row of filters on a landscape phone. */
+.interspan-chat-workspace [data-fit="screen"] > .interspan-app-frame:not(:has(> .interspan-app-frame-body > .interspan-app-frame-status)) > .interspan-app-frame-bar {
+  max-block-size: 60%;
 }
 .interspan-chat-workspace .interspan-agent-workspace .interspan-app-frame-body {
   grid-template-rows: minmax(0, 1fr) fit-content(min(78%, max(0%, 100% - var(--interspan-size-target))));

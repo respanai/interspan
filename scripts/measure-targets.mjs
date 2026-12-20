@@ -1,0 +1,59 @@
+// A matching layout box alone cannot prove that an edge click reaches the
+// intended control. Exercise the real target, including its pseudo-element.
+export async function measureTargets(browser, base, eq) {
+  for (const hasTouch of [false, true]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 }, hasTouch });
+    try {
+      await page.goto(base + "/pages/button/");
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [390, 768]) {
+        await page.setViewportSize({ width, height: 700 });
+        const result = await page.evaluate(() => {
+          const host = document.createElement("div");
+          document.querySelector(".interspan").prepend(host);
+          const icon = '<button class="interspan-button" data-size="small" data-icon-only></button>';
+          const save = '<button class="interspan-button" data-size="small">Save</button>';
+          const field = '<div class="interspan-field" data-size="small"><input></div>';
+          host.innerHTML = [
+            [4, field + save], [4, '<form method="get">' + save + '</form>' + icon],
+            [8, icon + icon], [4, save + '<span class="interspan-floating-anchor">' + icon + '</span>'],
+          ].map(([gap, html]) => '<div class="interspan-row" data-gap="' + gap + '" data-align="center">' + html + '</div>').join("");
+          host.scrollIntoView({ block: "center" });
+          const fits = [...host.children].map(row => {
+            const [first, second] = row.querySelectorAll("button,input");
+            const a = first.getBoundingClientRect(), b = second.getBoundingClientRect();
+            const right = parseFloat(getComputedStyle(first, "::after").right) || 0;
+            const left = parseFloat(getComputedStyle(second, "::after").left) || 0;
+            return Number(a.height === b.height && a.top === b.top &&
+              a.right - right <= b.left + left + 0.1 &&
+              first.contains(document.elementFromPoint(a.right - 1, a.top + a.height / 2)) &&
+              second.contains(document.elementFromPoint(b.left + 1, b.top + b.height / 2)));
+          });
+          host.remove();
+          return fits;
+        });
+        for (const [i, ok] of result.entries()) eq("peer targets " + i + " at " + width + (hasTouch ? " touch" : " pointer"), ok, 1);
+      }
+      if (hasTouch) continue;
+      await page.goto(base + "/pages/message-run/");
+      const row = page.locator(".interspan-message-run-item[data-floating-actions]").first();
+      const fits = await row.evaluate(el => {
+        el.style.inlineSize = "220px";
+        const actions = el.querySelector(".interspan-message-run-actions");
+        const foot = document.createElement("div");
+        foot.className = "interspan-message-run-foot";
+        foot.innerHTML = '<span class="interspan-message-run-thread"><button class="interspan-button" data-size="small"><span class="interspan-button-label">6 replies</span></button></span>';
+        el.querySelector(".interspan-message-run-foot")?.remove();
+        actions.before(foot);
+        actions.innerHTML = '<button class="interspan-button" data-size="small" data-icon-only></button>'.repeat(8);
+        const label = foot.querySelector(".interspan-button-label");
+        const bar = actions.getBoundingClientRect(), body = el.querySelector(".interspan-message-run-body").getBoundingClientRect();
+        return Number(label.clientWidth > 0 && label.scrollWidth <= label.clientWidth + 1 &&
+          bar.left >= foot.getBoundingClientRect().right && bar.top >= body.bottom && bar.bottom <= el.getBoundingClientRect().bottom + 1);
+      });
+      eq("narrow action strip wraps without hiding the reply count", fits, 1);
+    } finally {
+      await page.close();
+    }
+  }
+}

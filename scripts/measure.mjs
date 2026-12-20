@@ -1,5 +1,9 @@
 // Measures the built site in a browser and fails when a rendered value is not its token.
 // It serves site/out itself. Run `npm run measure` after a build.
+import { measureTargets } from "./measure-targets.mjs";
+import { measureOverlays } from "./measure-overlays.mjs";
+import { measureGlyphs } from "./measure-glyphs.mjs";
+import { measureRows } from "./measure-rows.mjs";
 import { createServer } from "node:http";
 import { execSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
@@ -102,7 +106,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         } : {}),
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
-          promptAction: !!el.closest(".interspan-promptbox-bar") && matchMedia("(pointer: fine)").matches,
+          coarse: matchMedia("(pointer: coarse)").matches,
           compactAction: el.matches('.interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-size="small"][data-icon-only]') && matchMedia("(hover: hover) and (pointer: fine)").matches,
           size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
@@ -161,7 +165,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} button ${i} weight`, bn.weight, 500, 0);
       // Square unless the page chose round (data-shape="round"), where a control takes the round control corner.
       eq(`${at} button ${i} corner`, bn.radius, bn.round ? t.shape.control.value : 0, 0);
-      eq(`${at} button ${i} touch target`, bn.tap, bn.compactAction || bn.promptAction ? height : Math.max(t.size.target.value, height), 0.05);
+      eq(`${at} button ${i} pointer target`, bn.tap, bn.coarse ? Math.max(t.size.target.value, height) : height, 0.05);
     }
     for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.phoneRow && width < t.breakpoint.phone ? "large" : i.size, width).height, 0.05);
     for (const h of m.tabs) eq(`${at} tab height`, h, t.size.target.value, 0.01);
@@ -1181,7 +1185,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const body = await sentBody.boundingBox();
   eq(`${at} bubble right edge`, body.x + body.width, before.contentX + before.contentWidth);
   eq(`${at} outgoing corner`, await sentBody.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), 0);
-  eq(`${at} no empty hover row`, (await sent.boundingBox()).height, body.height);
+  const runHeight = (await sent.boundingBox()).height;
+  await sentBody.hover();
+  eq(`${at} hover keeps run height`, (await sent.boundingBox()).height, runHeight);
+  eq(`${at} action strip follows body`, await sent.evaluate(el => {
+    const strip = el.querySelector(".interspan-message-run-actions").getBoundingClientRect();
+    return Number(strip.top >= el.querySelector(".interspan-message-run-body").getBoundingClientRect().bottom
+      && strip.bottom <= el.getBoundingClientRect().bottom + 0.5);
+  }), 1);
   eq(`${at} chat prompt corner`, await p.locator(".interspan-promptbox").evaluate((el) => parseFloat(getComputedStyle(el).borderRadius)), 0);
   const action = sent.getByRole("button", { name: "Message actions" });
   await p.mouse.move(0, 0);
@@ -1354,6 +1365,10 @@ for (const colorScheme of ["light", "dark"]) {
   await checkContrast("Picker search", p.locator(".interspan-picker-search:visible").first(), "bg-raised");
   await p.close();
 }
+await measureOverlays(b, base, eq);
+await measureRows(b, base, eq);
+await measureGlyphs(b, base, eq);
+await measureTargets(b, base, eq);
 await b.close();
 server.close();
 if (fails.length) {

@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.110.2 (2026-12-20)
+
+- Give message actions their own space beside the timestamp and reply count. Keep activity focus inside the disclosure and align agent marks when the model is unknown.
+- Contain pointer targets in dense groups. Align list rows with their headings and preserve keyboard focus at scroll edges.
+- Fit long labels, dialog titles, inspectors, pickers and tooltips to the available space. Respect zoom and right-to-left anchors.
+- Keep keyboard focus clear of pinned headers and release tall headings in short windows.
+- Keep checkmarks, arrows and close controls visible in forced colors.
+
 ## 0.110.1 (2026-12-20)
 
 - Keep a single divider below Command search when a host header outlines focused controls. High contrast mode keeps the system focus indicator.

@@ -98,6 +98,16 @@
     height: var(--interspan-page-top);
     background: var(--interspan-color-bg);
   }
+  /* In short windows a tall title scrolls with the page. Keep its dimensions
+     unchanged so measuring it again cannot toggle stickiness back and forth. */
+  .interspan-page[data-layout="app"] .interspan-page-main[data-scroll-heading] > .interspan-heading[data-size="display"] {
+    position: static;
+    z-index: auto;
+  }
+  .interspan-page-main[data-scroll-heading] > .interspan-heading[data-size="display"]::before,
+  .interspan-page-main[data-scroll-heading] > .interspan-heading[data-size="display"]::after {
+    display: none;
+  }
   /* Tabs under the title draw their own rule: that is the one line, never a second. */
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(.interspan-tabs-list)::after {
     display: none;
@@ -161,6 +171,10 @@
   /* Two of the document's three columns: where a paragraph with a margin note keeps its words. */
   --interspan-page-reading: calc((100cqi - var(--interspan-layout-gutter) * 2) / 3 * 2 + var(--interspan-layout-gutter));
 }
+/* The browser scrolls focused items clear of the app header and title. */
+:root[data-interspan-page] {
+  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-space-4));
+}
 /* A page with a fixed footer is a frame on anything wider than a phone: the header holds the top, the footer holds the
    foot, and between them the side and the document scroll, each on its own. On a phone the footer stands at the end. The window still scrolls the document, so keys, links to a part,
    Back and printing work as on any page. Content passing under the header or the footer fades into the paper over one small step, an edge and not a veil:
@@ -168,7 +182,8 @@
 @media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
   :root[data-interspan-footer="fixed"] {
-    scroll-padding-block: calc(var(--interspan-size-header) + var(--interspan-space-16));
+    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-space-4)));
+    scroll-padding-block-end: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
   .interspan-page[data-footer="fixed"] > .interspan-page-foot {
     position: sticky;

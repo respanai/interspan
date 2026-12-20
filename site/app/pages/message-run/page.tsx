@@ -17,7 +17,7 @@ export default function Page() {
       [<Code key="authorIcon">authorIcon</Code>, "Show an agent logo in place of the name. The name stays available on hover and to screen readers."],
       [<Code key="quote">MessageQuote</Code>, "Pass author, excerpt and onOpen to link a reply to its original. Supply a cancel button for a draft."],
       [<Code key="reaction">MessageReaction</Code>, "Give the emoji, its name, users, pressed and onChange. A check marks your reaction. Use icon for a custom image."],
-      [<Code key="floating">floatingActions</Code>, "On a MessageRunItem, float icon actions above the message on hover or focus. Touch controls stay in the reading flow."],
+      [<Code key="floating">floatingActions</Code>, "On a MessageRunItem, show a raised toolbar beside its footer on hover or focus. Touch controls stay in the reading flow."],
       [<Code key="identity">identity</Code>, "Actual person or agent name for the avatar. Defaults to author."],
       [<Code key="variant">variant</Code>, "Use plain for incoming conversation and bubble for the signed-in person’s messages at the end of the line."],
       [<Code key="hideAvatar">hideAvatar</Code>, "Remove the avatar column. The author and optional link stay visible."],

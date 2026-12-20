@@ -1,9 +1,9 @@
 @layer interspan.components {
 .interspan-picker-panel.interspan-emoji-panel {
   width: var(--interspan-size-inspector);
-  max-width: calc(100vw - var(--interspan-space-16));
+  max-width: min(calc(100vw - var(--interspan-space-16)), var(--interspan-float-width, 100vw));
   height: calc(var(--interspan-size-chart-large) + var(--interspan-space-104));
-  max-height: min(70dvh, calc(100dvh - var(--interspan-space-16)));
+  max-height: min(70dvh, var(--interspan-float-height, 100dvh), calc(100dvh - var(--interspan-space-16)));
   padding: var(--interspan-space-8);
   gap: var(--interspan-space-4);
 }

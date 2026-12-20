@@ -25,3 +25,28 @@
   --interspan-glyph-key-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M13.5 8H3.5M7 4.5 3.5 8 7 11.5'/%3E%3C/svg%3E");
   --interspan-glyph-key-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M2.5 8H12.5M9 4.5 12.5 8 9 11.5'/%3E%3C/svg%3E");
 }
+
+/* A forced palette replaces a mask's fill with the canvas color. Restore system
+   ink on the drawing alone. Keep the control, text and focus ring under browser
+   control. The layer follows interspan.components so hover fills cannot erase it. */
+@layer interspan.forced-colors {
+  @media (forced-colors: active) {
+    .interspan-accordion summary::after,
+    .interspan-calendar-step::before,
+    .interspan-choice-option input[type="checkbox"]:not([role="switch"]):checked::after,
+    .interspan-compare figcaption::before,
+    .interspan-field-date::after,
+    .interspan-kbd-glyph,
+    .interspan-mode-switch-glyph,
+    .interspan-nav-folder-arrow,
+    .interspan-select-control::after,
+    .interspan-stepper-track button::before,
+    .interspan-table-sort[data-direction]::after,
+    .interspan-toolchain-summary::before,
+    .interspan-toolchain-head::after,
+    .interspan-video-glyph {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

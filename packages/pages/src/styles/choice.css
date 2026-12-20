@@ -78,6 +78,10 @@ div.interspan-choice:not([data-invalid]) + div.interspan-choice {
     background-color var(--interspan-duration-fast),
     border-color var(--interspan-duration-fast);
 }
+/* A check at the start of a scroller has no outside gutter for focus. */
+.interspan-scroll .interspan-choice-option input:focus-visible {
+  outline-offset: calc(-1 * var(--interspan-size-focus));
+}
 /* A radio is round: the one shape that says "one of these". */
 .interspan-choice-option input[type="radio"] {
   border-radius: 50%;
