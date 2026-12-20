@@ -302,11 +302,17 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.interspan-chat-reference > svg {
+/* Keep the mark beside the first line even in a narrow reply pane. */
+.interspan-chat-reference-title {
+  position: relative;
+  padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-8));
+}
+.interspan-chat-reference-title > svg {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc((1lh - var(--interspan-size-icon)) / 2);
   inline-size: var(--interspan-size-icon);
   block-size: var(--interspan-size-icon);
-  align-self: center;
-  flex: none;
 }
 .interspan-chat-reference-detail { color: var(--interspan-color-text-tertiary); }
 @media (hover: hover) {

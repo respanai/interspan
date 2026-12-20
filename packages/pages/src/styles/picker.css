@@ -154,7 +154,8 @@
   appearance: none;
 }
 .interspan-picker-search::placeholder {
-  color: var(--interspan-color-text-quaternary);
+  color: var(--interspan-color-text-tertiary);
+  opacity: 1;
 }
 .interspan-picker-search::-webkit-search-cancel-button {
   display: none;

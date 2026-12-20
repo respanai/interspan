@@ -33,16 +33,17 @@
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
 }
+/* Move the words toward the text color so the tint stays readable on a selected row. */
 .interspan-badge[data-tone="success"] {
-  color: var(--interspan-color-success);
+  color: color-mix(in oklch, var(--interspan-color-success) 68%, var(--interspan-color-text));
   background: color-mix(in oklch, var(--interspan-color-success) 12%, transparent);
 }
 .interspan-badge[data-tone="warning"] {
-  color: var(--interspan-color-warning);
+  color: color-mix(in oklch, var(--interspan-color-warning) 52%, var(--interspan-color-text));
   background: color-mix(in oklch, var(--interspan-color-warning) 14%, transparent);
 }
 .interspan-badge[data-tone="error"] {
-  color: var(--interspan-color-error);
+  color: color-mix(in oklch, var(--interspan-color-error) 72%, var(--interspan-color-text));
   background: color-mix(in oklch, var(--interspan-color-error) 12%, transparent);
 }
 }

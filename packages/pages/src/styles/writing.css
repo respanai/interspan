@@ -15,7 +15,8 @@
   field-sizing: content;
 }
 .interspan-writing::placeholder {
-  color: var(--interspan-color-text-quaternary);
+  color: var(--interspan-color-text-tertiary);
+  opacity: 1;
 }
 .interspan-writing[data-size="title"] {
   font: var(--interspan-font-display);
