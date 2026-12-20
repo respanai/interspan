@@ -912,6 +912,8 @@ for (const width of [1440, 940, 390]) {
   const p = await b.newPage({ viewport: { width, height: 900 }, reducedMotion: width === 390 ? "reduce" : "no-preference" });
   await p.goto(base + "/demos/chat/");
   await p.locator(".interspan-command-trigger-keys[data-ready]").first().waitFor({ state: "attached" });
+  // A host header may give every focused descendant a ring outside its box.
+  await p.addStyleTag({ content: ".interspan :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }" });
   // The demo ignores links to missing targets. Supply a target for the keyboard selection.
   await p.locator(".interspan-agent-workspace-content").evaluate((el) => { el.id = "results"; });
   if (width < 1100) await p.locator(".interspan-header-menu").click();
@@ -923,6 +925,12 @@ for (const width of [1440, 940, 390]) {
     else await trigger.click();
     const input = search.locator("input");
     eq(at + " fresh query", (await input.inputValue()).length, 0);
+    const singleEdge = await input.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return el === document.activeElement && style.outlineStyle === "none" && style.boxShadow === "none"
+        && parseFloat(style.borderBottomWidth) > 0 && style.borderBottomStyle === "solid";
+    });
+    eq(at + " focused search has a single divider", Number(singleEdge), 1);
     eq(at + " first option selected", await search.locator('[role="option"]').first().evaluate((el) => Number(el.getAttribute("aria-selected") === "true")), 1);
     await input.fill("results");
     const dialog = await search.elementHandle();

@@ -108,7 +108,14 @@
   background: none;
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
-  outline: none;
+}
+/* The field fills the dialog edge to edge. Use its existing divider for focus.
+   A host header's unlayered focus ring would draw across the first result. */
+@media (forced-colors: none) {
+  .interspan-command-input:focus {
+    outline: none !important;
+    border-bottom-color: var(--interspan-color-border-strong);
+  }
 }
 .interspan-command-input::placeholder {
   color: var(--interspan-color-text-tertiary);
