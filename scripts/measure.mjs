@@ -35,7 +35,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading", "video"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "split-button", "badge", "heading", "video"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -665,6 +665,54 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   if (pageErrors.length) fails.push(`${at}: ${pageErrors.join("; ")}`);
   await ctx.close();
 }
+// Each link keeps its native destination alongside its own actions.
+{
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(base + "/pages/page/");
+  const page = p.getByRole("link", { name: "Research notes", exact: true });
+  const field = p.getByRole("textbox", { name: "Thread name" });
+  await page.click({ button: "right" });
+  await p.getByRole("menuitem", { name: "Rename" }).click();
+  eq("right click offers rename", Number(await field.inputValue() === "Research notes"), 1);
+  await p.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.press("Shift+F10");
+  await p.getByRole("menuitem", { name: "Rename" }).waitFor();
+  await p.keyboard.press("Escape");
+  await page.dblclick();
+  await field.fill("Project ideas");
+  await p.getByRole("button", { name: "Save name" }).click();
+  await p.getByRole("link", { name: "Project ideas", exact: true }).waitFor();
+  await p.getByRole("button", { name: "New thread", exact: true }).click();
+  eq("group action creates a thread", Number(await field.inputValue() === ""), 1);
+  await p.close();
+}
+// The list and board share a selection. Docked boards scroll within their own bounds.
+for (const width of [320, 1440]) {
+  const p = await b.newPage({ viewport: { width, height: 900 } });
+  await p.goto(base + "/pages/work-board/");
+  const at = "work-board " + width;
+  const work = p.locator(".interspan-work");
+  await work.locator('[data-item="122"]').focus();
+  await p.keyboard.press("j");
+  await p.keyboard.press("Enter");
+  await work.locator('[data-item="123"][aria-current="true"]').waitFor();
+  await p.getByRole("radio", { name: "Board", exact: true }).click();
+  await work.locator(".interspan-work-lanes").waitFor();
+  eq(at + " selection", await work.locator('[data-item="123"][aria-current="true"]').count(), 1);
+  eq(at + " viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
+  await work.locator('[data-item="122"]').focus();
+  await p.keyboard.press("ArrowRight");
+  eq(at + " next column", await work.locator('[data-item="116"]:focus').count(), 1);
+  await p.getByRole("button", { name: "Move ENG-116" }).click();
+  await p.getByRole("menuitem", { name: "To do" }).click();
+  await work.locator('[data-group="todo"] [data-item="116"]').waitFor();
+  eq(at + " moved", await work.locator('[data-group="todo"] [data-item]').count(), 3);
+  if (width > 1000) {
+    await work.locator('[data-item="122"]').dragTo(work.locator('[data-group="doing"] .interspan-work-heading'));
+    eq(at + " drop into empty column", await work.locator('[data-group="doing"] [data-item="122"]').count(), 1);
+  }
+  await p.close();
+}
 // A reaction picker is a single keyboard stop into the grid and never toggles a choice off.
 {
   const p = await b.newPage({ viewport: { width: 390, height: 800 } });
@@ -1009,6 +1057,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     await Promise.allSettled(button.getAnimations().map((a) => a.finished));
     return getComputedStyle(button).backgroundColor;
   });
+  eq(at + " compact hover action", (await action.boundingBox()).width, 24);
+  eq(at + " contained action strip", await sent.evaluate(el => {
+    const strip = el.querySelector(".interspan-message-run-actions").getBoundingClientRect();
+    const run = el.getBoundingClientRect();
+    return Number(strip.left >= run.left && strip.right <= run.right);
+  }), 1);
   const idleFill = await actionFill();
   eq(at + " quiet action", Number(idleFill === "rgba(0, 0, 0, 0)"), 1);
   await action.focus();

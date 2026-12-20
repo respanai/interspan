@@ -108,6 +108,7 @@ import page_actions from "./page/actions";
 import page_footer from "./page/footer";
 import page_header from "./page/header";
 import page_logo from "./page/logo";
+import page_navigation from "./page/navigation";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
@@ -155,6 +156,7 @@ import tooltip_hover_card from "./tooltip/hover-card";
 import video_clip from "./video/clip";
 import video_live from "./video/live";
 import video_tile from "./video/tile";
+import workboard_basic from "./workboard/basic";
 import writing_post from "./writing/post";
 
 export const examples = {
@@ -267,6 +269,7 @@ export const examples = {
   "page/footer": page_footer,
   "page/header": page_header,
   "page/logo": page_logo,
+  "page/navigation": page_navigation,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "picker/basic": picker_basic,
@@ -314,6 +317,7 @@ export const examples = {
   "video/clip": video_clip,
   "video/live": video_live,
   "video/tile": video_tile,
+  "workboard/basic": workboard_basic,
   "writing/post": writing_post,
 };
 

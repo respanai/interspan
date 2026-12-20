@@ -846,6 +846,7 @@
 }
 .interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button, li > button)::after {
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset-inline: 0;
 }
 /* The apps one sign-in reaches lead the menu; the one you are on is in ink, the others end in the arrow that leaves. */
 .interspan-apps a[aria-current="true"] {
@@ -891,6 +892,65 @@
 }
 .interspan-nav-name {
   margin-bottom: var(--interspan-nav-step);
+}
+.interspan-nav .interspan-nav-name:has(.interspan-button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  block-size: auto;
+}
+.interspan-menu .interspan-nav-name:has(.interspan-button) {
+  margin-bottom: calc(var(--interspan-nav-step) / 2);
+  padding-inline-end: var(--interspan-space-4);
+}
+.interspan-nav-name:has(.interspan-button) > .interspan-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.interspan-sidebar .interspan-nav-name:has(.interspan-button) {
+  padding-inline-end: var(--interspan-space-4);
+}
+:is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-size-target); }
+:is(.interspan-sidebar, .interspan-menu) :is(.interspan-nav-name, .interspan-nav-actions) .interspan-button[data-size="small"] {
+  --interspan-control-height: var(--nav-action);
+}
+:is(.interspan-sidebar, .interspan-menu) :is(.interspan-nav-name, .interspan-nav-actions) .interspan-button::after { inset: 0; }
+/* Keep the menu beside the link, never inside it. Match the link's original
+   height in both a dense sidebar and the mobile menu's full touch rows. */
+.interspan-nav li[data-actions] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.interspan-nav li[data-actions] > a,
+.interspan-nav-actions {
+  grid-area: 1 / 1;
+}
+.interspan-nav ul > li[data-actions] > a,
+.interspan-sidebar .interspan-nav li[data-actions] > a {
+  padding-inline-end: calc(var(--nav-action, var(--interspan-size-target)) + var(--interspan-space-8));
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.interspan-nav-actions {
+  position: relative;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  block-size: 0;
+  margin-inline-end: var(--interspan-space-4);
+  transition: opacity var(--interspan-duration-fast);
+}
+.interspan-nav-actions > .interspan-button[data-size="small"] {
+  color: var(--interspan-color-text-secondary);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-space-24); }
+  .interspan-nav li[data-actions]:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions {
+    opacity: 0;
+  }
 }
 .interspan-nav a {
   position: relative;

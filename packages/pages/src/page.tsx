@@ -6,8 +6,9 @@ import { useScrollState } from "./scroll-state";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
+import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
-import { AccountMenu, AppMenu, type MenuItem } from "./menu";
+import { AccountMenu, AppMenu, Menu, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
 
@@ -15,10 +16,17 @@ import { zoomAt } from "./zoom";
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
  * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
   | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
-export type NavGroup = { name: string; href?: string; items: NavItem[] };
+export type NavGroup = {
+  name: string;
+  href?: string;
+  items: NavItem[];
+  /** Show an add button beside the heading, including in the mobile menu. */
+  onAction?: () => void;
+  actionLabel?: string;
+};
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
 
@@ -102,12 +110,26 @@ function NavList(props: { items: HeaderLink[] }) {
 }
 
 /** A group's name over its items: quiet, and a link to the group's own page when it has one. */
-function NavName(props: { group: NavGroup }) {
+function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
   return (
     <div className="interspan-nav-name">
       <Text as="div" size="label" tone="secondary">
         {props.group.href ? <Anchor href={props.group.href}>{props.group.name}</Anchor> : props.group.name}
       </Text>
+      {props.group.onAction ? (
+        <Button
+          size="small"
+          variant="plain"
+          label={props.group.actionLabel ?? `Add to ${props.group.name}`}
+          onClick={() => {
+            props.closeMenu?.();
+            props.group.onAction?.();
+          }}
+          icon={<svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" strokeWidth="1.5">
+            <path d="M8 2v12M2 8h12" />
+          </svg>}
+        />
+      ) : null}
     </div>
   );
 }
@@ -128,14 +150,36 @@ function NavTree(props: { items: NavItem[]; here: string | undefined }) {
   );
 }
 
+// Context-click and keyboard commands use the same menu as the touch button.
+function navContext(event: { currentTarget: HTMLAnchorElement; preventDefault: () => void }) {
+  const button = event.currentTarget.nextElementSibling?.querySelector<HTMLButtonElement>(".interspan-menu-opener");
+  if (!button) return;
+  event.preventDefault();
+  if (button.getAttribute("aria-expanded") !== "true") button.click();
+}
+
 function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined }) {
   const i = props.item;
   const isOpen = i.items !== undefined && props.here !== undefined && pagesOf([i]).includes(props.here);
   return (
-    <li>
+    <li data-actions={i.actions?.length ? "" : undefined}>
       <Anchor
         href={i.href}
         aria-current={i.href === props.here ? "page" : undefined}
+        onContextMenu={i.actions?.length ? navContext : undefined}
+        onKeyDown={event => {
+          if (i.actions?.length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+            navContext(event);
+          } else if (event.key === "F2" && i.onRename) {
+            event.preventDefault();
+            i.onRename();
+          }
+        }}
+        onDoubleClick={event => {
+          if (!i.onRename || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          i.onRename();
+        }}
         data-method={i.method ? "" : undefined}
         data-badge={i.badge ? "" : undefined}
         data-holds={isOpen && i.href !== props.here ? "" : undefined}
@@ -145,6 +189,15 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         {i.method ? <Method method={i.method} /> : null}
         {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}
       </Anchor>
+      {i.actions?.length ? (
+        <span className="interspan-nav-actions">
+          <Menu label={"Actions for " + i.name} items={i.actions} icon={
+            <svg viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
+            </svg>
+          } />
+        </span>
+      ) : null}
       {isOpen && i.items ? (
         <div className="interspan-nav-sub">
           <NavTree items={i.items} here={props.here} />
@@ -348,7 +401,7 @@ export function Header(props: {
   // On tablets some links remain in the header above the open menu.
   const closeForLink = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    if (e.target instanceof Element && e.target.closest("a[href]")) close(false);
+    if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]')) close(false);
   };
 
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
@@ -397,7 +450,7 @@ export function Header(props: {
     // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
     const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
     behind.forEach((el) => el.setAttribute("inert", ""));
-    sheet.current?.querySelector<HTMLElement>("a[href], button, input")?.focus({ preventScroll: true });
+    sheet.current?.querySelector<HTMLElement>("a[href], button:not(.interspan-nav-name *), input")?.focus({ preventScroll: true });
     // The page you are on is in view when the menu opens.
     const here = Array.from(sheet.current?.querySelectorAll<HTMLElement>('[aria-current="page"]') ?? []).pop();
     if (here && sheet.current && here.getBoundingClientRect().bottom > sheet.current.getBoundingClientRect().bottom) sheet.current.scrollTop = here.offsetTop - sheet.current.clientHeight / 2;
@@ -470,7 +523,7 @@ export function Header(props: {
             ) : null}
             {props.nav?.groups.map((g) => (
               <div key={g.name}>
-                <NavName group={g} />
+                <NavName group={g} closeMenu={() => close(false)} />
                 <NavTree items={g.items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
               </div>
             ))}

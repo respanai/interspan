@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.108.0 (2026-12-19)
+
+- Add WorkBoard for grouped issue lists and boards with keyboard navigation and drag or menu moves. Use WorkTag for shared colored labels.
+- Add an optional create button to navigation group headings in the sidebar and mobile menu. Each link can open its own actions menu or respond to double click and F2 for renaming.
+- Group the provider, author and model before the source and timestamp. Keep message actions aligned in narrow panels. Compact the desktop reply and reaction controls while retaining touch targets.
+
 ## 0.107.2 (2026-12-18)
 
 - Keep a person’s initials visible until their profile image loads. Missing and broken images keep the same fallback.

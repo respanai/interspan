@@ -95,30 +95,56 @@
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
-.interspan-message-run-tag {
+.interspan-message-run-identity {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--interspan-space-4);
+  font: var(--interspan-font-label);
 }
-.interspan-message-run-mark,
-.interspan-message-run-tag > [aria-hidden] {
+.interspan-message-run-mark {
   flex: none;
   align-self: center;
   display: inline-flex;
-  font: var(--interspan-font-body);
-  color: var(--interspan-color-text-secondary);
+  color: var(--interspan-color-text);
 }
-.interspan-message-run-mark { margin-inline-end: calc(var(--interspan-space-4) * -1); }
-.interspan-message-run-source {
+.interspan-message-run-mark > svg {
+  inline-size: var(--interspan-text-label);
+  block-size: var(--interspan-text-label);
+}
+.interspan-message-run-source, .interspan-message-run-tag {
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.interspan-message-run-tag, .interspan-message-run-meta {
-  font: var(--interspan-font-label);
+.interspan-message-run-source::before {
+  content: "\00b7";
+  margin-inline-end: var(--interspan-space-8);
   color: var(--interspan-color-text-tertiary);
+}
+.interspan-message-run-meta {
+  color: var(--interspan-color-text-tertiary);
+  font: var(--interspan-font-label);
+}
+.interspan-message-run[data-role="assistant"] .interspan-message-run-head { container: speaker / inline-size; }
+.interspan-message-run[data-role="assistant"] .interspan-message-run-who { flex-wrap: nowrap; }
+.interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: 0 1 auto; }
+.interspan-message-run[data-role="assistant"] .interspan-message-run-head .interspan-message-run-meta {
+  flex: none;
+  margin-inline-start: var(--interspan-space-4);
+}
+.interspan-message-run[data-role="assistant"] .interspan-message-run-head :is(.interspan-message-run-meta, .interspan-message-run-meta .interspan-text) {
+  font: var(--interspan-font-small);
+}
+@container speaker (max-width: 479px) {
+  .interspan-message-run[data-role="assistant"] .interspan-message-run-who {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto;
+    row-gap: 0;
+  }
+  .interspan-message-run-source { grid-column: 1 / -1; grid-row: 2; }
+  .interspan-message-run-source::before { display: none; }
 }
 .interspan-message-run-actions {
   display: inline-flex;
@@ -157,8 +183,11 @@
     inset-inline-end: 0;
     z-index: 1;
     pointer-events: none;
-    inline-size: max-content;
-    max-inline-size: min(var(--interspan-size-measure-reading), calc(100vw - var(--interspan-space-40)));
+    /* Even a short outgoing message has the whole column for its actions.
+       A docked reply may have much less room than the viewport. */
+    inline-size: 100%;
+    container-type: inline-size;
+    justify-content: flex-end;
   }
   .interspan-message-run-item:is(:hover, :focus-within, :has([aria-expanded="true"])) > .interspan-message-run-foot {
     pointer-events: auto;
@@ -203,25 +232,46 @@
 }
 .interspan-message-run-thread { display: inline-flex; min-inline-size: 0; }
 .interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
-@container (max-width: 479px) {
-  .interspan-message-run-who:has(.interspan-message-run-source) { row-gap: var(--interspan-space-4); }
-  .interspan-message-run-source { order: 1; flex-basis: 100%; }
+@container (max-width: 219px) {
   .interspan-message-run-actions .interspan-emoji-quick { display: none; }
 }
 @container (max-width: 359px) {
-  .interspan-message-run-foot:has(> .interspan-message-run-thread) > .interspan-message-run-actions > .interspan-text {
-    position: absolute;
-    clip-path: inset(50%);
-    width: var(--interspan-size-line);
-    height: var(--interspan-size-line);
-    overflow: hidden;
+  .interspan-message-run-foot:has(> .interspan-message-run-thread) .interspan-emoji-quick { display: none; }
+  .interspan-message-run-foot > .interspan-message-run-actions > .interspan-text {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
 }
-.interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread) {
+/* The desktop strip fits six independent controls in a dock. Limit their hit
+   regions to their cells so neighboring actions never catch a click. */
+@media (hover: hover) and (pointer: fine) {
+  .interspan-message-run-foot:has(> .interspan-message-run-thread),
+  .interspan-message-run-actions,
+  .interspan-message-run-actions .interspan-emoji-quick {
+    gap: var(--interspan-size-outline);
+    padding-inline: 0;
+  }
+  :is(.interspan-message-run-thread, .interspan-message-run-actions) .interspan-button[data-size="small"] {
+    --interspan-control-height: var(--interspan-space-24);
+    --interspan-button-icon-size: var(--interspan-text-label);
+  }
+  :is(.interspan-message-run-thread, .interspan-message-run-actions) .interspan-button::after { inset: 0; }
+  .interspan-message-run-thread .interspan-button-icon[data-side="left"] { margin-inline-end: var(--interspan-space-4); }
+  .interspan-message-run-actions .interspan-emoji-quick button {
+    min-inline-size: var(--interspan-space-24);
+    block-size: var(--interspan-space-24);
+    font-size: var(--interspan-text-label);
+  }
+  .interspan-message-run-foot:has(> .interspan-message-run-meta) > .interspan-message-run-actions {
+    margin-block: calc((1lh - var(--interspan-space-24)) / 2);
+  }
+}
+.interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread, .interspan-message-run-actions) {
   inline-size: 100%;
   max-inline-size: 100%;
 }
-.interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread) .interspan-message-run-body {
+.interspan-message-run[data-variant="bubble"]:has(.interspan-message-run-thread, .interspan-message-run-actions) .interspan-message-run-body {
   max-inline-size: calc(100% - var(--interspan-space-40));
 }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-thread { order: 1; }
