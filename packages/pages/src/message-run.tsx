@@ -85,7 +85,7 @@ export type MessageRunItemProps = {
   thread?: ReactNode;
   meta?: ReactNode;
   actions?: ReactNode;
-  /** Float compact icon actions above this message on hover or keyboard focus. Touch keeps them in flow. */
+  /** Reveal a raised toolbar beside this message’s footer on hover or keyboard focus. Touch keeps them in flow. */
   floatingActions?: boolean;
   plain?: boolean;
   children: ReactNode;

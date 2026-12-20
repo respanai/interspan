@@ -43,9 +43,10 @@
   margin: 0;
   padding: 0;
   width: max-content;
-  max-width: calc(100vw - var(--interspan-layout-margin) * 2);
-  max-height: calc(100dvh - var(--interspan-space-16));
-  overflow: hidden;
+  max-width: min(calc(100vw - var(--interspan-layout-margin) * 2), var(--interspan-float-width, 100vw));
+  max-height: min(calc(100dvh - var(--interspan-space-16)), var(--interspan-float-height, 100dvh));
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
@@ -67,6 +68,11 @@
   max-height: calc(var(--interspan-control-small-height) * 10.5);
   padding: 0;
 }
+/* Keep a preset reachable above the calendar. In a short window the panel
+   scrolls to Apply instead of collapsing the preset list to zero. */
+.interspan-picker-list:has(~ .interspan-picker-custom) {
+  min-height: var(--interspan-size-target);
+}
 /* Action menus fit all commands when the surrounding popover has enough room. */
 .interspan-picker-list[role="menu"] { max-height: none; }
 .interspan-picker-option {
@@ -74,12 +80,14 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--interspan-space-24);
-  height: var(--interspan-control-small-height);
+  min-height: var(--interspan-control-small-height);
+  padding-block: var(--interspan-space-4);
   /* Less the menu's border, so the words start where the picker's do. */
   padding-inline: calc(var(--interspan-control-small-padding) - var(--interspan-size-line));
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -169,12 +177,25 @@
 .interspan-picker-custom > .interspan-button {
   margin: 0 var(--interspan-space-4) var(--interspan-space-4);
 }
+/* A forced palette removes the active row fill and the ink inside masks. */
+@media (forced-colors: active) {
+  .interspan-picker-option[data-active] {
+    outline: var(--interspan-size-focus) solid Highlight;
+    outline-offset: calc(var(--interspan-size-focus) * -1);
+  }
+  .interspan-picker-arrow,
+  [aria-expanded="true"] > .interspan-picker-arrow,
+  .interspan-picker-tick {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+}
 @media (max-width: 639px) {
   .interspan-picker-search {
     font-size: var(--interspan-size-input-phone);
   }
 }
 @media (pointer: coarse) {
-  .interspan-picker-option { height: var(--interspan-size-target); }
+  .interspan-picker-option { min-height: var(--interspan-size-target); }
 }
 }

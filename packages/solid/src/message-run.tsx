@@ -85,7 +85,7 @@ export type MessageRunItemProps = {
   thread?: JSX.Element;
   meta?: JSX.Element;
   actions?: JSX.Element;
-  /** Float compact icon actions above this message on hover or keyboard focus. Touch keeps them in flow. */
+  /** Reveal a raised toolbar beside this message’s footer on hover or keyboard focus. Touch keeps them in flow. */
   floatingActions?: boolean;
   plain?: boolean;
   children: JSX.Element;

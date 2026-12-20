@@ -1564,6 +1564,11 @@
           "target": "components/interspan/page.tsx"
         },
         {
+          "path": "packages/pages/src/page-scroll.ts",
+          "type": "registry:file",
+          "target": "components/interspan/page-scroll.ts"
+        },
+        {
           "path": "packages/pages/src/rename.ts",
           "type": "registry:file",
           "target": "components/interspan/rename.ts"

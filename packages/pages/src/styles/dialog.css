@@ -69,6 +69,10 @@
   flex-direction: column;
   box-sizing: border-box;
   max-block-size: calc(100svh - var(--interspan-layout-margin) * 2);
+  /* Keep the actions reachable when the title and description alone outgrow the window. */
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   padding: var(--interspan-space-24);
 }
 .interspan-dialog-head {
@@ -102,9 +106,12 @@
 /* Views: the tab names hold still under the head and the open view scrolls. */
 .interspan-dialog-body > .interspan-tabs {
   flex: 0 1 auto;
+  min-block-size: calc(var(--interspan-size-target) * 2 + var(--interspan-space-24));
 }
 .interspan-dialog-body > .interspan-scroll-frame {
   flex: 0 1 auto;
+  min-block-size: var(--interspan-size-target);
+  min-block-size: calc-size(max-content, min(size, var(--interspan-space-104)));
   margin: calc(var(--interspan-space-4) * -1);
 }
 .interspan-dialog-content {
@@ -135,14 +142,21 @@
 .interspan-dialog-close {
   position: relative;
   flex: none;
+  align-self: flex-start;
+  font: var(--interspan-font-heading);
   width: var(--interspan-size-target);
   height: var(--interspan-size-target);
-  margin: calc((var(--interspan-space-8) - var(--interspan-size-target)) / 2);
+  /* Center the cross on the first line, even for a wrapped title. */
+  margin-block: calc(0.5cap - var(--interspan-size-target) / 2) calc(var(--interspan-size-target) / -2);
+  margin-inline: calc((var(--interspan-space-8) - var(--interspan-size-target)) / 2);
   border: 0;
   background: none;
   color: var(--interspan-color-text-secondary);
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
+}
+.interspan-dialog-close:focus-visible {
+  outline-offset: calc(var(--interspan-space-8) * -1);
 }
 .interspan-dialog-close:disabled {
   color: var(--interspan-color-text-quaternary);
@@ -158,6 +172,13 @@
   translate: -50% -50%;
   background: currentColor;
   mask: var(--interspan-glyph-close) center / 100% no-repeat;
+}
+/* A forced canvas background erases a masked glyph. Keep only the mark in system ink. */
+@media (forced-colors: active) {
+  .interspan-dialog-close::after {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
 }
 @media (hover: hover) {
   .interspan-dialog-close:hover {

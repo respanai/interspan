@@ -41,8 +41,14 @@ export function createPlacement(
         bottom: box.bottom / zoom - y0,
         width: box.width / zoom,
       };
-      if (matchWidth) f.style.minWidth = `${Math.round(r.width)}px`;
-      const clamp = (v: number, size: number, room: number) => Math.min(Math.max(gap, v), room - size - gap);
+      // CSS viewport units still describe the layout viewport when pinching or typing.
+      // Constrain the surface before measuring it. A trigger wider than the usable
+      // viewport must never force its menu past the edge.
+      const width = Math.max(0, Math.floor(viewWidth - gap * 2));
+      f.style.setProperty("--interspan-float-width", `${width}px`);
+      f.style.setProperty("--interspan-float-height", `${Math.max(0, Math.floor(viewHeight - gap * 2))}px`);
+      if (matchWidth) f.style.minWidth = `${Math.min(width, Math.round(r.width))}px`;
+      const clamp = (v: number, size: number, room: number) => Math.max(gap, Math.min(v, room - size - gap));
       const height = f.offsetHeight;
       const above = r.top - gap - height;
       const below = r.bottom + gap;
@@ -52,9 +58,10 @@ export function createPlacement(
       const roomier = viewHeight - r.bottom > r.top ? below : above;
       const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
       const top = Math.max(gap, Math.min(preferred, viewHeight - height - gap));
+      const fromRight = alignEnd !== (getComputedStyle(t).direction === "rtl");
       const left =
         side === "bottom"
-          ? clamp(alignEnd ? r.right - f.offsetWidth : r.left, f.offsetWidth, viewWidth)
+          ? clamp(fromRight ? r.right - f.offsetWidth : r.left, f.offsetWidth, viewWidth)
           : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, viewWidth);
       f.style.left = `${Math.round(left + x0)}px`;
       f.style.top = `${Math.round(top + y0)}px`;

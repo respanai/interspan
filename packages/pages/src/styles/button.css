@@ -33,12 +33,23 @@
     font-size: var(--interspan-size-input-phone);
   }
 }
-/* A button shorter or narrower than a finger still gives it the full target, without taking the room. */
+/* Fine pointers stay inside the painted cell. A touch target may extend into
+   whitespace, but a tightly packed row needs real room for every finger. */
 .interspan-button::after {
   content: "";
   position: absolute;
-  inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
-  inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  inset: 0;
+}
+@media (pointer: coarse) {
+  .interspan-button::after {
+    inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+    inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+  }
+  /* Reserve room between targets without changing the height of just one
+     peer. Include buttons wrapped by native forms and floating anchors. */
+  .interspan-row:has(> .interspan-button, > :is(form, .interspan-floating-anchor) > .interspan-button) {
+    gap: max(var(--interspan-gap), var(--interspan-size-target) - var(--interspan-control-small-height));
+  }
 }
 /* Icons and disclosure arrows keep their size when the label is long. */
 .interspan-button:not([data-icon-only]) {

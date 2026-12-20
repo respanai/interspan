@@ -58,11 +58,25 @@
 @media (pointer: coarse) {
   .interspan-toolchain-summary, .interspan-toolchain-head { min-block-size: var(--interspan-size-target); }
 }
+/* Only the disclosure needs a ring. Keep it inside the row even when the
+   neighboring message is hovered or the timeline sits at the pane edge. */
+.interspan-toolchain-summary {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding-inline-end: var(--interspan-space-8);
+}
+.interspan-toolchain-summary,
+.interspan-toolchain-head {
+  scroll-margin-block: var(--interspan-space-8);
+}
 .interspan-toolchain-summary:focus-visible,
 .interspan-toolchain-head:focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus-ring);
-  outline-offset: var(--interspan-space-4);
+  outline-offset: calc(-1 * var(--interspan-size-outline));
+  background: var(--interspan-color-bg-subtle);
 }
+:where(details:not([open])) > .interspan-toolchain-summary:dir(rtl)::before,
+:where(details:not([open])) > .interspan-toolchain-head:dir(rtl)::after { transform: rotate(90deg); }
 .interspan-toolchain-dot {
   flex: none;
   width: var(--interspan-size-dot);

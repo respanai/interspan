@@ -13,6 +13,7 @@ import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, Menu, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
+import { observeAppScroll } from "./page-scroll";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
@@ -828,6 +829,9 @@ export function Page(props: PageShape & {
       html.removeAttribute("data-interspan-footer");
     };
   }, [isFootFixed]);
+  useEffect(() => {
+    if (page.current && props.layout === "app") return observeAppScroll(page.current);
+  }, [props.layout]);
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   useEffect(() => {
     const html = document.documentElement;

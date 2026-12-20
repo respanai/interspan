@@ -5,11 +5,21 @@
 @layer interspan.components {
 .interspan-inspector {
   display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   block-size: 100%;
   min-block-size: 0;
   background: var(--interspan-color-bg);
   color: var(--interspan-color-text);
+}
+/* A filename or issue title can wrap well beyond the panel. In a dock the header
+   can scroll once it would otherwise crowd the content out of the panel. */
+.interspan-inspector:not([data-standing]) {
+  grid-template-rows: fit-content(50%) minmax(0, 1fr);
+}
+.interspan-inspector:not([data-standing]) > .interspan-inspector-head {
+  overflow: auto;
 }
 /* Keep the panel opaque over the page while its contents settle into place. */
 @media (prefers-reduced-motion: no-preference) {
@@ -59,21 +69,26 @@
   background: currentColor;
   mask: var(--interspan-glyph-close) center / 100% no-repeat;
 }
+/* A forced canvas background erases a masked glyph. Keep only the mark in system ink. */
+@media (forced-colors: active) {
+  .interspan-inspector-close::after {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+}
 @media (hover: hover) {
   .interspan-inspector-close:hover {
     color: var(--interspan-color-text);
   }
 }
+/* The mask clips a ring on the glyph. Inset the button's own ring around the cross. */
 .interspan-inspector-close:focus-visible {
-  outline: none;
-}
-.interspan-inspector-close:focus-visible::after {
-  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
-  outline-offset: var(--interspan-space-4);
+  outline-offset: calc(var(--interspan-space-8) * -1);
 }
 /* The state, once, then the line under the title: when, where, who. */
 .interspan-inspector-meta {
   grid-column: 1 / -1;
+  overflow-wrap: anywhere;
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);

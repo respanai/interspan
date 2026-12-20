@@ -11,7 +11,11 @@
   z-index: 10;
   margin: 0;
   border: 0;
-  overflow: visible;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(calc(100vw - var(--interspan-space-16)), var(--interspan-float-width, 100vw));
+  max-height: var(--interspan-float-height, 100dvh);
+  overflow-wrap: anywhere;
   min-height: 0;
   /* The gap to the anchor and the window's edge. The script reads it resolved, in pixels, as the unit is fluid. */
   scroll-margin: var(--interspan-space-8);
@@ -28,15 +32,15 @@
   color: var(--interspan-color-text-inverse);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  white-space: nowrap;
+  white-space: normal;
   pointer-events: none;
 }
 /* HoverCard: a small sheet of paper on a hairline, padded like a cell. */
 .interspan-hover-card {
-  width: max-content;
-  max-width: calc(100vw - var(--interspan-layout-margin) * 2);
+  max-width: min(calc(100vw - var(--interspan-layout-margin) * 2), var(--interspan-float-width, 100vw));
   padding: var(--interspan-space-16);
-  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--interspan-color-bg-raised);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius-surface);

@@ -10,6 +10,7 @@ import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, Menu, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
+import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
 
@@ -938,6 +939,11 @@ export function Page(props: PageShape & {
       observer.disconnect();
       html.removeAttribute("data-interspan-footer");
     });
+  });
+  createEffect(() => {
+    if (props.layout !== "app") return;
+    const stop = observeAppScroll(page);
+    if (stop) onCleanup(stop);
   });
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   onMount(() => {
