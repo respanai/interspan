@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.110.1 (2026-12-20)
+
+- Keep a single divider below Command search when a host header outlines focused controls. High contrast mode keeps the system focus indicator.
+
 ## 0.110.0 (2026-12-20)
 
 - Rename a navigation item or heading in place. Double click or press F2 to select the name. Enter or leaving the field saves it. Escape cancels.
