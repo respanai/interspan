@@ -886,7 +886,8 @@ function PageSide(props: { groups: NavGroup[]; current: string }) {
   const side = useRef<HTMLDivElement>(null);
   useScrollState(side);
   const { current } = props;
-  useEffect(() => {
+  // Restore the selected row during layout so the user never sees it jump after paint.
+  useLayoutEffect(() => {
     const el = side.current;
     if (!el) return;
     el.scrollTop = Number(readSaved()) || 0;

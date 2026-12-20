@@ -196,6 +196,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   for (const height of [900, 700]) {
     await p.setViewportSize({ width: 1440, height });
     await p.goto(base + "/pages/tooltip/");
+    // Server HTML has no scroll position. Wait for the side rail to mount,
+    // then measure the actual selected row without scrolling it into view.
+    await p.locator(".interspan-page-side[data-scrolls]").waitFor({ timeout: 5000 });
     const side = () => p.evaluate(() => {
       const nav = document.querySelector(".interspan-page-side");
       const here = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
