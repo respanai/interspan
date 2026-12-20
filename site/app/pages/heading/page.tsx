@@ -32,6 +32,11 @@ export default function Page() {
               "Required",
             ],
             [
+              <Code key="rename" copy>rename</Code>,
+              "Set label, editing and onEditingChange to edit the title in place on double-click or from a menu. Save the trimmed title in onSave. Throw an error to keep the draft visible.",
+              "None",
+            ],
+            [
               <Code key="1" copy>
                 size
               </Code>,

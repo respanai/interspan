@@ -14,6 +14,8 @@ export type MenuItem = {
   /** Start a new group when this row follows another group. */
   group?: string;
   danger?: boolean;
+  /** Keep the surrounding mobile navigation open for an action inside it. */
+  keepNavOpen?: boolean;
 } & (
   | { name: string; href: string; onSelect?: never; form?: never }
   | { name: string; onSelect: () => void; href?: never; form?: never }
@@ -114,6 +116,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
                     get "data-active"() { return flag(index() === active()); },
                     get "data-divider"() { return flag(index() > 0 && item.group !== props.items[index() - 1]?.group); },
                     get "data-danger"() { return flag(item.danger); },
+                    get "data-keep-nav-open"() { return flag(item.keepNavOpen); },
                     onPointerMove: () => index() !== active() && setActive(index()),
                     onClick: () => pick(item),
                   };

@@ -27,6 +27,10 @@ export default function Page() {
         <Example name="page/actions" />
       </Section>
       <Section name="Navigation actions">
+        <Text size="body" tone="secondary">
+          Double-click a thread name, press F2 on a focused thread or choose Rename… from its menu. The name is selected in place.
+          Press Enter or click away to save. Press Escape to cancel.
+        </Text>
         <Example name="page/navigation" />
       </Section>
       <Section name="Menu">
@@ -74,7 +78,8 @@ export default function Page() {
             prop("actions", "Buttons at the end of the header.", "None"),
             prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under. An endpoint's page takes a method, shown after its name in the method's color. An optional badge with label and tone gives a row a readable status beside its name.", "None"),
             prop("nav.groups", "Give a group onAction and actionLabel to add a button beside its name. The menu closes on mobile when the button is pressed.", "None"),
-            prop("nav.items", "Give a page actions for a menu opened with the ellipsis, right click or Shift+F10. In an app with client-side navigation, onRename handles double click and F2.", "None"),
+            prop("nav.items", "Give a page actions for a menu opened with the ellipsis, right click or Shift+F10. For a custom editor, onRename handles double-click and F2 when rename is absent.", "None"),
+            prop("nav.items.rename", "Adds Rename… to the menu and enables inline editing. Set label to name the field. Update the item’s name in onSave(value), which receives the trimmed text and can return a promise. Throw an Error to show its message and keep the draft. Optional onStart can hold a list in place and return a cleanup function.", "None"),
             prop("rail", "A column held in view beside the text from 1100 wide. narrow: the page's own contents. wide: half the page, for a request and response, and after the text under 1100. narrow is left out under 1100.", "None"),
             prop("mode", "light or dark, always.", "The reader's setting"),
             prop("modeSwitch", "A sun or moon switch at the end of a site's header. Not with mode, header side, or an app, screen or door layout: an app keeps the mode in Settings with ModeSetting.", "false"),

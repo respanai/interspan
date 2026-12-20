@@ -1,0 +1,79 @@
+@layer interspan.components {
+.interspan-nav-rename {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  min-block-size: var(--interspan-sidebar-row, var(--interspan-control-small-height));
+  padding-inline: var(--interspan-sidebar-inset, 0);
+}
+.interspan-rename-input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  display: block;
+  margin: 0;
+  padding: 0 var(--interspan-space-4);
+  block-size: 1lh;
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-bg-raised);
+  color: var(--interspan-color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  outline: var(--interspan-size-line) solid var(--interspan-color-focus);
+  outline-offset: calc(var(--interspan-size-line) * -1);
+}
+/* Preserve the original wrapping. The clamp ellipsis belongs to the heading itself. */
+.interspan-heading-title:has(> .interspan-rename-sizer) {
+  position: relative;
+  color: transparent;
+}
+.interspan-rename-sizer {
+  visibility: hidden;
+}
+.interspan-heading-title > .interspan-rename-input {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: 0;
+  margin-block: auto;
+  padding: 0;
+  outline: none;
+  box-shadow: inset 0 calc(-1 * var(--interspan-size-line)) var(--interspan-color-focus);
+}
+.interspan-heading-title > .interspan-rename-input[aria-invalid="true"] {
+  box-shadow: inset 0 calc(-1 * var(--interspan-size-line)) var(--interspan-color-error);
+}
+.interspan-nav-rename .interspan-rename-input {
+  block-size: var(--interspan-control-small-height);
+}
+/* Match the label's start. The mobile row already reserves the rest of its
+   touch target in the list gap, so the editor must not add that space twice. */
+.interspan-nav-rename .interspan-nav-icon + .interspan-rename-input {
+  margin-inline-start: calc(-1 * var(--interspan-space-4));
+}
+.interspan-menu .interspan-nav-rename {
+  min-block-size: var(--interspan-size-target);
+  margin-block: calc((1cap - var(--interspan-size-target)) / 2);
+}
+.interspan-menu .interspan-nav-rename + .interspan-rename-error {
+  margin-block-start: var(--interspan-space-24);
+}
+@media (pointer: coarse) {
+  .interspan-nav-rename .interspan-rename-input {
+    font-size: var(--interspan-size-input-phone);
+    block-size: var(--interspan-size-target);
+  }
+}
+.interspan-rename-input[aria-invalid="true"] {
+  outline-color: var(--interspan-color-error);
+}
+.interspan-rename-error {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-error);
+  overflow-wrap: anywhere;
+}
+}

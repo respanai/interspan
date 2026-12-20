@@ -1,5 +1,7 @@
-import { children, Show, type JSX } from "solid-js";
+import { children, createSignal, Show, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
+import type { RenameOptions } from "./rename";
+import { RenameInput } from "./rename-input";
 
 export type HeadingSize = "display" | "title" | "heading";
 const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
@@ -14,6 +16,8 @@ export function Heading(props: {
   /** display when left out. */
   size?: HeadingSize;
   title: string;
+  /** Double click to edit in place. The same state can open it from an action or shortcut. */
+  rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
   /** One or two plain sentences. */
   description?: JSX.Element;
   /** Buttons for what the page or part is for. One primary at most. */
@@ -27,13 +31,45 @@ export function Heading(props: {
   const actions = children(() => props.actions);
   const description = children(() => props.description);
   const tools = children(() => props.tools);
+  let heading!: HTMLHeadingElement;
+  const [error, setError] = createSignal("");
+  const finish = (focus: boolean) => {
+    setError("");
+    props.rename?.onEditingChange(false);
+    if (focus) heading.focus({ preventScroll: true });
+  };
   return (
     <div class="interspan-heading" data-size={size()}>
-      <Dynamic component={TAG[size()]} class="interspan-heading-title" id={props.id}>
-        {props.title}
+      <Dynamic
+        component={TAG[size()]}
+        class="interspan-heading-title"
+        id={props.id}
+        ref={heading}
+        tabIndex={props.rename ? -1 : undefined}
+        onDblClick={event => {
+          if (!props.rename || props.rename.editing || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          props.rename.onEditingChange(true);
+        }}
+        onKeyDown={event => {
+          if (props.rename && !props.rename.editing && event.key === "F2") {
+            event.preventDefault();
+            props.rename.onEditingChange(true);
+          }
+        }}
+      >
+        <Show when={props.rename?.editing && props.rename} fallback={props.title}>
+          {(options) => <>
+            <span aria-hidden="true" class="interspan-rename-sizer">{props.title}</span>
+            <RenameInput value={props.title} options={options()} onClose={finish} onError={setError} />
+          </>}
+        </Show>
       </Dynamic>
       <Show when={actions()}>
         <div class="interspan-heading-actions">{actions()}</div>
+      </Show>
+      <Show when={props.rename?.editing && error()}>
+        <span role="alert" class="interspan-rename-error">{error()}</span>
       </Show>
       <Show when={description()}>
         <p class="interspan-heading-description">{description()}</p>

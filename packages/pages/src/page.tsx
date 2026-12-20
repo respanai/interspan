@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import type { RenameOptions } from "./rename";
+import { RenameInput } from "./rename-input";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
 import { useScrollState } from "./scroll-state";
@@ -16,7 +18,7 @@ import { zoomAt } from "./zoom";
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
  * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
   | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
 export type NavGroup = {
@@ -160,44 +162,66 @@ function navContext(event: { currentTarget: HTMLAnchorElement; preventDefault: (
 
 function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined }) {
   const i = props.item;
+  const row = useRef<HTMLLIElement>(null);
+  const [editing, setEditing] = useState(false);
+  const [error, setError] = useState("");
+  const start = i.rename ? () => setEditing(true) : i.onRename;
+  const actions = i.rename && start
+    ? [{ name: "Rename…", onSelect: start, keepNavOpen: true }, ...(i.actions ?? [])]
+    : i.actions;
+  const finish = (focus: boolean) => {
+    setEditing(false);
+    setError("");
+    if (focus) requestAnimationFrame(() => {
+      if (document.activeElement === document.body) row.current?.querySelector<HTMLAnchorElement>(":scope > a")?.focus({ preventScroll: true });
+    });
+  };
   const isOpen = i.items !== undefined && props.here !== undefined && pagesOf([i]).includes(props.here);
   return (
-    <li data-actions={i.actions?.length ? "" : undefined}>
-      <Anchor
-        href={i.href}
-        aria-current={i.href === props.here ? "page" : undefined}
-        onContextMenu={i.actions?.length ? navContext : undefined}
-        onKeyDown={event => {
-          if (i.actions?.length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
-            navContext(event);
-          } else if (event.key === "F2" && i.onRename) {
-            event.preventDefault();
-            i.onRename();
-          }
-        }}
-        onDoubleClick={event => {
-          if (!i.onRename || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-          event.preventDefault();
-          i.onRename();
-        }}
-        data-method={i.method ? "" : undefined}
-        data-badge={i.badge ? "" : undefined}
-        data-holds={isOpen && i.href !== props.here ? "" : undefined}
-      >
-        {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
-        {i.method || i.icon || i.badge ? <span>{i.name}</span> : i.name}
-        {i.method ? <Method method={i.method} /> : null}
-        {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}
-      </Anchor>
-      {i.actions?.length ? (
-        <span className="interspan-nav-actions">
-          <Menu label={"Actions for " + i.name} items={i.actions} icon={
-            <svg viewBox="0 0 16 16" fill="currentColor">
-              <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
-            </svg>
-          } />
+    <li ref={row} data-actions={actions?.length ? "" : undefined}>
+      {editing && i.rename ? <>
+        <span className="interspan-nav-rename">
+          {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
+          <RenameInput value={i.name} options={i.rename} onClose={finish} onError={setError} />
         </span>
-      ) : null}
+        {error && <span role="alert" className="interspan-rename-error">{error}</span>}
+      </> : <>
+        <Anchor
+          href={i.href}
+          aria-current={i.href === props.here ? "page" : undefined}
+          onContextMenu={actions?.length ? navContext : undefined}
+          onKeyDown={event => {
+            if (actions?.length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+              navContext(event);
+            } else if (event.key === "F2" && start) {
+              event.preventDefault();
+              start();
+            }
+          }}
+          onDoubleClick={event => {
+            if (!start || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+            event.preventDefault();
+            start();
+          }}
+          data-method={i.method ? "" : undefined}
+          data-badge={i.badge ? "" : undefined}
+          data-holds={isOpen && i.href !== props.here ? "" : undefined}
+        >
+          {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
+          {i.method || i.icon || i.badge ? <span>{i.name}</span> : i.name}
+          {i.method ? <Method method={i.method} /> : null}
+          {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}
+        </Anchor>
+        {actions?.length ? (
+          <span className="interspan-nav-actions">
+            <Menu label={"Actions for " + i.name} items={actions} icon={
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
+              </svg>
+            } />
+          </span>
+        ) : null}
+      </>}
       {isOpen && i.items ? (
         <div className="interspan-nav-sub">
           <NavTree items={i.items} here={props.here} />
@@ -401,7 +425,7 @@ export function Header(props: {
   // On tablets some links remain in the header above the open menu.
   const closeForLink = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]')) close(false);
+    if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]:not([data-keep-nav-open])')) close(false);
   };
 
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into

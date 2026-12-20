@@ -1556,12 +1556,27 @@
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/menu.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/page.css, @/components/interspan/styles/sidebar.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/rename.css, @/components/interspan/styles/page.css, @/components/interspan/styles/sidebar.css.",
       "files": [
         {
           "path": "packages/pages/src/page.tsx",
           "type": "registry:file",
           "target": "components/interspan/page.tsx"
+        },
+        {
+          "path": "packages/pages/src/rename.ts",
+          "type": "registry:file",
+          "target": "components/interspan/rename.ts"
+        },
+        {
+          "path": "packages/pages/src/rename-input.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rename-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/rename.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/rename.css"
         },
         {
           "path": "packages/pages/src/styles/page.css",
@@ -1726,12 +1741,27 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/heading.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/rename.css, @/components/interspan/styles/heading.css.",
       "files": [
         {
           "path": "packages/pages/src/heading.tsx",
           "type": "registry:file",
           "target": "components/interspan/heading.tsx"
+        },
+        {
+          "path": "packages/pages/src/rename.ts",
+          "type": "registry:file",
+          "target": "components/interspan/rename.ts"
+        },
+        {
+          "path": "packages/pages/src/rename-input.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rename-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/rename.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/rename.css"
         },
         {
           "path": "packages/pages/src/styles/heading.css",

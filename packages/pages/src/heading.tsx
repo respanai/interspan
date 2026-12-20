@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+import { useRef, useState, type ReactNode } from "react";
+import type { RenameOptions } from "./rename";
+import { RenameInput } from "./rename-input";
 
 export type HeadingSize = "display" | "title" | "heading";
 const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
@@ -13,6 +16,8 @@ export function Heading(props: {
   /** display when left out. */
   size?: HeadingSize;
   title: string;
+  /** Double click to edit in place. The same state can open it from an action or shortcut. */
+  rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
   /** One or two plain sentences. */
   description?: ReactNode;
   /** Buttons for what the page or part is for. One primary at most. */
@@ -24,12 +29,37 @@ export function Heading(props: {
 }) {
   const size = props.size ?? "display";
   const Tag = TAG[size];
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [error, setError] = useState("");
+  const rename = props.rename;
+  const finish = (focus: boolean) => {
+    setError("");
+    rename?.onEditingChange(false);
+    if (focus) heading.current?.focus({ preventScroll: true });
+  };
   return (
     <div className="interspan-heading" data-size={size}>
-      <Tag className="interspan-heading-title" id={props.id}>
-        {props.title}
+      <Tag className="interspan-heading-title" id={props.id} ref={heading}
+        tabIndex={rename ? -1 : undefined}
+        onDoubleClick={rename && !rename.editing ? event => {
+          if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          rename.onEditingChange(true);
+        } : undefined}
+        onKeyDown={rename && !rename.editing ? event => {
+          if (event.key === "F2") {
+            event.preventDefault();
+            rename.onEditingChange(true);
+          }
+        } : undefined}
+      >
+        {rename?.editing ? <>
+          <span aria-hidden="true" className="interspan-rename-sizer">{props.title}</span>
+          <RenameInput value={props.title} options={rename} onClose={finish} onError={setError} />
+        </> : props.title}
       </Tag>
       {props.actions ? <div className="interspan-heading-actions">{props.actions}</div> : null}
+      {rename?.editing && error ? <span role="alert" className="interspan-rename-error">{error}</span> : null}
       {props.description ? <p className="interspan-heading-description">{props.description}</p> : null}
       {props.tools ? <div className="interspan-heading-tools">{props.tools}</div> : null}
     </div>

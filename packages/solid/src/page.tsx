@@ -10,12 +10,14 @@ import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, Menu, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { zoomAt } from "./zoom";
+import type { RenameOptions } from "./rename";
+import { RenameInput } from "./rename-input";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
  * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; method?: HttpMethod; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
   | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. */
 export type NavGroup = {
@@ -349,47 +351,86 @@ function navContext(event: { currentTarget: HTMLAnchorElement; preventDefault: (
 
 function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined }) {
   const isOpen = () => props.item.items !== undefined && props.here !== undefined && pagesOf([props.item]).includes(props.here);
-  return (
-    <li data-actions={props.item.actions?.length ? "" : undefined}>
+  let row!: HTMLLIElement;
+  const [editing, setEditing] = createSignal(false);
+  const [error, setError] = createSignal("");
+  const canRename = () => props.item.rename || props.item.onRename;
+  const begin = () => {
+    if (props.item.rename) setEditing(true);
+    else props.item.onRename?.();
+  };
+  const close = (focus: boolean) => {
+    setError("");
+    setEditing(false);
+    if (focus) requestAnimationFrame(() => {
+      if (document.activeElement === document.body) row.querySelector<HTMLAnchorElement>(":scope > a")?.focus({ preventScroll: true });
+    });
+  };
+  const actions = createMemo<MenuItem[]>(() => {
+    const items = props.item.actions ?? [];
+    return props.item.rename ? [{ name: "Rename…", onSelect: begin, keepNavOpen: true }, ...items] : items;
+  });
+  const icon = () => (
+    <Show when={props.item.icon}>
+      <span class="interspan-nav-icon" aria-hidden="true">{props.item.icon}</span>
+    </Show>
+  );
+  const link = () => (
+    <>
       <Anchor
         href={props.item.href}
         aria-current={props.item.href === props.here ? "page" : undefined}
-        onContextMenu={props.item.actions?.length ? navContext : undefined}
+        onContextMenu={actions().length ? navContext : undefined}
         onKeyDown={event => {
-          if (props.item.actions?.length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+          if (actions().length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
             navContext(event);
-          } else if (event.key === "F2" && props.item.onRename) {
+          } else if (event.key === "F2" && canRename()) {
             event.preventDefault();
-            props.item.onRename();
+            begin();
           }
         }}
         onDblClick={event => {
-          if (!props.item.onRename || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          if (!canRename() || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
           event.preventDefault();
-          props.item.onRename();
+          begin();
         }}
         data-method={props.item.method ? "" : undefined}
         data-badge={props.item.badge ? "" : undefined}
         data-holds={isOpen() && props.item.href !== props.here ? "" : undefined}
       >
-        <Show when={props.item.icon}>
-          <span class="interspan-nav-icon" aria-hidden="true">{props.item.icon}</span>
-        </Show>
+        {icon()}
         <Show when={props.item.method || props.item.icon || props.item.badge} fallback={props.item.name}>
           <span>{props.item.name}</span>
         </Show>
         <Show when={props.item.method}>{(method) => <Method method={method()} />}</Show>
         <Show when={props.item.badge}>{(badge) => <span class="interspan-nav-badge"><Badge tone={badge().tone}>{badge().label}</Badge></span>}</Show>
       </Anchor>
-      {props.item.actions?.length ? (
+      <Show when={actions().length}>
         <span class="interspan-nav-actions">
-          <Menu label={"Actions for " + props.item.name} items={props.item.actions} icon={
+          <Menu label={"Actions for " + props.item.name} items={actions()} icon={
             <svg viewBox="0 0 16 16" fill="currentColor">
               <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
             </svg>
           } />
         </span>
-      ) : null}
+      </Show>
+    </>
+  );
+  return (
+    <li ref={row} data-actions={actions().length ? "" : undefined}>
+      <Show when={editing() && props.item.rename} fallback={link()}>
+        {(options) => (
+          <>
+            <span class="interspan-nav-rename">
+              {icon()}
+              <RenameInput value={props.item.name} options={options()} onClose={close} onError={setError} />
+            </span>
+            <Show when={error()}>
+              <span role="alert" class="interspan-rename-error">{error()}</span>
+            </Show>
+          </>
+        )}
+      </Show>
       <Show when={isOpen() && props.item.items}>
         {(items) => (
           <div class="interspan-nav-sub">
@@ -478,7 +519,7 @@ export function Header(props: {
   // On tablets some links remain in the header above the open menu.
   const closeForLink = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]')) close(false);
+    if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]:not([data-keep-nav-open])')) close(false);
   };
 
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
