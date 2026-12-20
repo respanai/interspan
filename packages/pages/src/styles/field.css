@@ -54,8 +54,10 @@
   field-sizing: content;
   padding-block: var(--interspan-field-padding-block);
 }
-.interspan-field > :is(input, textarea, .interspan-field-date)::placeholder {
-  color: var(--interspan-color-text-tertiary);
+.interspan-field > :is(input, textarea)::placeholder,
+.interspan-field-date[data-empty] {
+  color: var(--interspan-color-text-secondary);
+  opacity: 1;
 }
 /* Under a pointer the fill takes a step. Writing in it: a hairline of ink inside the box. Reached from the keyboard, the
    hairline turns the focus gray and the system's soft ring sits inside the box: one ring. A text field matches
@@ -115,9 +117,6 @@
   gap: var(--interspan-space-8);
   text-align: start;
   cursor: pointer;
-}
-.interspan-field-date[data-empty] {
-  color: var(--interspan-color-text-tertiary);
 }
 .interspan-field-date::after {
   content: "";

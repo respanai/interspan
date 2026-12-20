@@ -889,6 +889,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} transcript/prompt width`, before.contentWidth, before.promptWidth);
   eq(`${at} toolbar rules`, before.toolbarRule, 0);
   eq(`${at} footer rules`, before.footerRule, 0);
+  // Force a title wrap in the space available to a link inside a narrow reply.
+  const linked = await p.locator(".interspan-chat-reference").first().evaluate(reference => {
+    const css = reference.style.cssText;
+    reference.style.inlineSize = "100px";
+    const icon = reference.querySelector("svg").getBoundingClientRect();
+    const title = reference.querySelector(".interspan-chat-reference-title");
+    const range = document.createRange();
+    range.selectNodeContents(title.lastChild);
+    const first = range.getClientRects()[0];
+    const aligned = Math.abs(icon.y + icon.height / 2 - first.y - first.height / 2) < 3;
+    const contained = reference.scrollWidth <= reference.clientWidth + 1;
+    reference.style.cssText = css;
+    return { aligned, contained };
+  });
+  eq(`${at} link icon beside first line`, Number(linked.aligned), 1);
+  eq(`${at} wrapped link fits`, Number(linked.contained), 1);
   eq(`${at} reference card rules`, before.referenceRule, 0);
   eq(`${at} tool feed rules`, before.toolRule, 0);
   eq(`${at} one avatar unless hidden`, before.avatars, before.runs - 1);
@@ -1163,6 +1179,63 @@ for (const width of [1440, 390]) {
     if (form.note !== null) eq(`${at} note step`, form.note, spaceAt(compact ? 12 : 24, width));
     if (form.hint !== null) eq(`${at} hint step`, form.hint, spaceAt(8, width));
   }
+  await p.close();
+}
+// Let the browser convert the palette to sRGB and composite translucent badge fills before measuring text contrast.
+for (const colorScheme of ["light", "dark"]) {
+  const p = await b.newPage({ colorScheme });
+  const checkContrast = async (label, el, surface = "bg") => {
+    const ratio = await el.evaluate((el, surface) => {
+      const style = getComputedStyle(el);
+      const text = el.hasAttribute("placeholder") ? getComputedStyle(el, "::placeholder") : style;
+      const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+      const paint = (color) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
+      };
+      const luminance = () => {
+        const [r, g, b] = Array.from(ctx.getImageData(0, 0, 1, 1).data, (byte) => {
+          const c = byte / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      paint(style.getPropertyValue("--interspan-color-" + surface));
+      paint(style.backgroundColor);
+      const bg = luminance();
+      ctx.globalAlpha = Number(text.opacity);
+      paint(text.color);
+      const fg = luminance();
+      return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
+    }, surface);
+    checks++;
+    if (!(ratio >= 4.5)) fails.push(`${colorScheme} ${label} on ${surface}: ${ratio.toFixed(2)}:1 (want 4.5:1)`);
+  };
+  await p.goto(base + "/pages/badge/");
+  for (const tone of ["neutral", "success", "warning", "error"]) {
+    const badge = p.locator(`.interspan-badge[data-tone="${tone}"]`).first();
+    if (tone !== "neutral") {
+      const colored = await badge.evaluate(el => getComputedStyle(el).color !== getComputedStyle(el.parentElement).color);
+      eq(`${colorScheme} ${tone} badge keeps its own color`, Number(colored), 1);
+    }
+    for (const surface of ["bg", "bg-raised", "bg-subtle", "bg-subtle-hover", "bg-selected"]) {
+      await checkContrast(tone + " badge", badge, surface);
+    }
+  }
+  await p.goto(base + "/pages/field/");
+  await p.addStyleTag({ content: "* { transition: none !important }" });
+  for (const selector of ["input[placeholder]", "textarea[placeholder]", 'select:has(option[value=""]:checked)', ".interspan-field-date"]) {
+    const field = p.locator(".interspan-field " + selector).first();
+    if (selector === ".interspan-field-date") await field.evaluate(el => el.setAttribute("data-empty", ""));
+    await checkContrast(selector + " placeholder", field);
+    await field.hover();
+    await checkContrast(selector + " placeholder on hover", field);
+  }
+  await p.goto(base + "/pages/writing/");
+  await checkContrast("Writing placeholder", p.locator(".interspan-writing[placeholder]").first());
+  await p.goto(base + "/pages/picker/");
+  await p.locator(".interspan-picker").filter({ hasText: "Providers" }).first().click();
+  await checkContrast("Picker search", p.locator(".interspan-picker-search:visible").first(), "bg-raised");
   await p.close();
 }
 await b.close();

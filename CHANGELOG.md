@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.108.2 (2026-12-19)
+
+- Increase contrast for status badges and form placeholders in both light and dark mode.
+- Keep the link icon on the first line of a chat reference when the title wraps.
+
 ## 0.108.1 (2026-12-19)
 
 - Align the author with the message text. Pair the provider icon with the model. On small screens keep source and time together on the second line.

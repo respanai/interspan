@@ -22,7 +22,7 @@
     outline-color var(--interspan-duration-fast);
 }
 .interspan-select select:has(option[value=""]:checked) {
-  color: var(--interspan-color-text-tertiary);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-select select option {
   color: var(--interspan-color-text);
