@@ -231,6 +231,12 @@
   gap: var(--interspan-space-4);
 }
 .interspan-message-run-thread { display: inline-flex; min-inline-size: 0; }
+/* Reserve the button's extended hit area at either edge of a touch transcript. */
+@media (hover: none), (pointer: coarse) {
+  .interspan-message-run-thread:has(> .interspan-button[data-icon-only]) {
+    padding-inline: calc((var(--interspan-size-target) - var(--interspan-control-small-height)) / 2);
+  }
+}
 .interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
 @container (max-width: 219px) {
   .interspan-message-run-actions .interspan-emoji-quick { display: none; }

@@ -900,6 +900,7 @@
   gap: var(--interspan-space-8);
   block-size: auto;
 }
+.interspan-menu .interspan-nav-name { overflow-wrap: anywhere; }
 .interspan-menu .interspan-nav-name:has(.interspan-button) {
   margin-bottom: calc(var(--interspan-nav-step) / 2);
   padding-inline-end: var(--interspan-space-4);

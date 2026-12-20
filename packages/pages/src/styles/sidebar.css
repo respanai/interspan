@@ -257,6 +257,12 @@
 .interspan-sidebar .interspan-nav-name .interspan-text {
   color: var(--interspan-color-text-tertiary);
 }
+.interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a)) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .interspan-sidebar .interspan-nav .interspan-nav-name a {
   display: block;
   inline-size: auto;
