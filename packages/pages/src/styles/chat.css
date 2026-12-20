@@ -450,8 +450,9 @@
   justify-content: flex-start;
 }
 .interspan-chat-workspace .interspan-agent-workspace-foot { flex: none; }
+/* Wrap the group at its natural width before shrinking a model label to zero. */
 .interspan-chat-workspace .interspan-promptbox-trailing:has(> .interspan-button:not([data-icon-only])) {
-  flex: 1 1 calc(var(--interspan-space-104) + var(--interspan-space-40));
+  flex: 1 1 auto;
 }
 @media (max-height: 600px) {
   .interspan-chat-workspace .interspan-promptbox-hint { display: none; }
