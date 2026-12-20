@@ -1,5 +1,5 @@
 {
-  "version": "0.109.0",
+  "version": "0.110.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -533,6 +533,9 @@
     "page": {
       "files": [
         "page.tsx",
+        "rename.ts",
+        "rename-input.tsx",
+        "styles/rename.css",
         "styles/page.css",
         "styles/sidebar.css"
       ],
@@ -608,6 +611,9 @@
     "heading": {
       "files": [
         "heading.tsx",
+        "rename.ts",
+        "rename-input.tsx",
+        "styles/rename.css",
         "styles/heading.css"
       ]
     },

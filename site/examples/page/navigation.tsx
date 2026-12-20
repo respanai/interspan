@@ -4,35 +4,33 @@ import { Button, Field, Form, Nav, Stack } from "interspan/pages";
 
 export default function Navigation() {
   const [threads, setThreads] = useState(["Research notes", "Release plan"]);
-  const [index, edit] = useState<number>();
-  const [value, change] = useState("");
-  const start = (id: number) => {
-    edit(id);
-    change(threads[id] ?? "");
-  };
+  const [draft, setDraft] = useState<string>();
   return <Stack gap={16}>
     <Nav current="#thread-0" groups={[{
       name: "Threads",
-      onAction: () => start(threads.length),
+      onAction: () => setDraft(""),
       actionLabel: "New thread",
       items: threads.map((name, id) => ({
         name, href: "#thread-" + id,
-        actions: [{ name: "Rename", onSelect: () => start(id) }],
-        onRename: () => start(id),
+        rename: {
+          label: "Thread name",
+          onSave: (value: string) => {
+            if (!value) throw new Error("Enter a thread name.");
+            setThreads(current => current.map((title, i) => i === id ? value : title));
+          },
+        },
       })),
     }]} />
-    {index !== undefined && <Form size="small" onSubmit={event => {
+    {draft !== undefined && <Form size="small" onSubmit={event => {
       event.preventDefault();
-      if (!value.trim()) return;
-      const next = [...threads];
-      next[index] = value.trim();
-      setThreads(next);
-      edit(undefined);
+      if (!draft.trim()) return;
+      setThreads(current => [...current, draft.trim()]);
+      setDraft(undefined);
     }} actions={<>
-      <Button onClick={() => edit(undefined)}>Cancel</Button>
-      <Button type="submit" variant="primary" disabled={!value.trim()}>Save name</Button>
+      <Button onClick={() => setDraft(undefined)}>Cancel</Button>
+      <Button type="submit" variant="primary" disabled={!draft.trim()}>Create thread</Button>
     </>}>
-      <Field name="thread" label="Thread name" value={value} onChange={change} />
+      <Field name="thread" label="New thread name" value={draft} onChange={setDraft} />
     </Form>}
   </Stack>;
 }

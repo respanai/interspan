@@ -679,25 +679,47 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   if (pageErrors.length) fails.push(`${at}: ${pageErrors.join("; ")}`);
   await ctx.close();
 }
-// Each link keeps its native destination alongside its own actions.
+// Renaming edits the link in its row. Creating a thread uses a separate form.
 {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await p.goto(base + "/pages/page/");
-  const page = p.getByRole("link", { name: "Research notes", exact: true });
-  const field = p.getByRole("textbox", { name: "Thread name" });
-  await page.click({ button: "right" });
-  await p.getByRole("menuitem", { name: "Rename" }).click();
+  const thread = name => p.getByRole("link", { name, exact: true });
+  const original = thread("Research notes");
+  const href = await original.getAttribute("href");
+  const rename = p.getByRole("menuitem", { name: "Rename…", exact: true });
+  const field = p.locator(".interspan-nav li").getByRole("textbox", { name: "Thread name", exact: true });
+  await original.click({ button: "right" });
+  await rename.click();
   eq("right click offers rename", Number(await field.inputValue() === "Research notes"), 1);
-  await p.getByRole("button", { name: "Cancel", exact: true }).click();
-  await page.press("Shift+F10");
-  await p.getByRole("menuitem", { name: "Rename" }).waitFor();
+  await field.fill("Discard me");
+  await field.press("Escape");
+  await original.waitFor();
+  eq("Escape cancels inline rename", await field.count(), 0);
+  await original.press("Shift+F10");
+  await rename.waitFor();
   await p.keyboard.press("Escape");
-  await page.dblclick();
-  await field.fill("Project ideas");
-  await p.getByRole("button", { name: "Save name" }).click();
-  await p.getByRole("link", { name: "Project ideas", exact: true }).waitFor();
+  await original.dblclick();
+  eq("double-click selects the whole name", await field.evaluate(el =>
+    Number(el === document.activeElement && el.selectionStart === 0 && el.selectionEnd === el.value.length)), 1);
+  await p.keyboard.type("Project ideas");
+  await p.keyboard.press("Enter");
+  const renamed = thread("Project ideas");
+  eq("Enter saves without changing the destination", Number(await renamed.getAttribute("href") === href), 1);
+  await renamed.press("F2");
+  eq("F2 edits the saved name", Number(await field.inputValue() === "Project ideas"), 1);
+  await field.fill("   ");
+  await field.press("Enter");
+  await p.getByRole("alert").filter({ hasText: "Enter a thread name." }).waitFor();
+  eq("rejected rename keeps the draft", Number(await field.inputValue() === "   "), 1);
+  await field.fill("Project outline");
+  await thread("Release plan").focus();
+  eq("blur saves the new name", Number(await thread("Project outline").getAttribute("href") === href), 1);
   await p.getByRole("button", { name: "New thread", exact: true }).click();
-  eq("group action creates a thread", Number(await field.inputValue() === ""), 1);
+  const draft = p.getByRole("textbox", { name: "New thread name", exact: true });
+  eq("group action starts a blank thread", Number(await draft.inputValue() === ""), 1);
+  await draft.fill("Meeting notes");
+  await p.getByRole("button", { name: "Create thread", exact: true }).click();
+  await thread("Meeting notes").waitFor();
   await p.close();
 }
 // The list and board share a selection. Docked boards scroll within their own bounds.

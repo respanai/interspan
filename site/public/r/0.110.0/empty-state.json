@@ -1,0 +1,24 @@
+{
+  "name": "interspan-empty-state",
+  "type": "registry:component",
+  "title": "Interspan empty-state",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.110.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/empty-state.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/empty-state.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/empty-state.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type EmptySuggestion = {\n  label: string;\n  detail?: string;\n  onSelect: () => void;\n};\n\n/** An empty canvas with a clear next step and optional starter prompts. */\nexport function EmptyState(props: {\n  title: string;\n  description?: ReactNode;\n  action?: ReactNode;\n  suggestions?: EmptySuggestion[];\n}) {\n  return (\n    <section className=\"interspan-empty\" aria-label={props.title}>\n      <div className=\"interspan-empty-head\">\n        <h2 className=\"interspan-empty-title\">{props.title}</h2>\n        {props.description && <p className=\"interspan-empty-description\">{props.description}</p>}\n      </div>\n      {props.action && <div className=\"interspan-empty-action\">{props.action}</div>}\n      {props.suggestions && props.suggestions.length > 0 && (\n        <div className=\"interspan-empty-suggestions\">\n          {props.suggestions.map((s) => (\n            <button key={s.label} type=\"button\" className=\"interspan-empty-suggestion\" onClick={s.onSelect}>\n              <span className=\"interspan-empty-suggestion-label\">{s.label}</span>\n              {s.detail && <span className=\"interspan-empty-suggestion-detail\">{s.detail}</span>}\n            </button>\n          ))}\n        </div>\n      )}\n    </section>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/empty-state.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/empty-state.css",
+      "content": "/* EmptyState: a structured hairline canvas for a fresh screen or thread, with optional clickable starter suggestions. */\n@layer interspan.components {\n.interspan-empty {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-24);\n  padding: var(--interspan-space-24);\n  border: var(--interspan-size-line) solid var(--interspan-color-border);\n  border-radius: var(--interspan-radius);\n  background: var(--interspan-color-bg);\n}\n.interspan-empty-head {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-8);\n  max-inline-size: var(--interspan-size-measure-reading);\n}\n.interspan-empty-title {\n  margin: 0;\n  font: var(--interspan-font-heading);\n  letter-spacing: var(--interspan-tracking-heading);\n  color: var(--interspan-color-text);\n  text-box: trim-both cap alphabetic;\n}\n.interspan-empty-description {\n  margin: 0;\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-empty-action {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--interspan-space-8);\n}\n.interspan-empty-suggestions {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(var(--interspan-space-168), 1fr));\n  gap: var(--interspan-space-8);\n}\n.interspan-empty-suggestion {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: var(--interspan-space-4);\n  padding: var(--interspan-space-12);\n  border: var(--interspan-size-line) solid var(--interspan-color-border);\n  border-radius: var(--interspan-radius);\n  background: var(--interspan-color-bg-subtle);\n  color: var(--interspan-color-text);\n  text-align: left;\n  cursor: pointer;\n  transition:\n    background-color var(--interspan-duration-fast),\n    border-color var(--interspan-duration-fast);\n}\n@media (hover: hover) {\n  .interspan-empty-suggestion:hover {\n    background: var(--interspan-color-bg-subtle-hover);\n    border-color: var(--interspan-color-border-strong);\n  }\n}\n.interspan-empty-suggestion:focus-visible {\n  outline: var(--interspan-size-outline) solid var(--interspan-color-focus-ring);\n  outline-offset: var(--interspan-size-line);\n}\n.interspan-empty-suggestion-label {\n  font: var(--interspan-font-label);\n  font-weight: var(--interspan-font-weight-strong);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text);\n}\n.interspan-empty-suggestion-detail {\n  font: var(--interspan-font-small);\n  letter-spacing: var(--interspan-tracking-small);\n  color: var(--interspan-color-text-tertiary);\n}\n}\n"
+    }
+  ]
+}
