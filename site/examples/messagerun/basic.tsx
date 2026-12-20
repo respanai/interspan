@@ -6,7 +6,7 @@ export default function MessageRunBasic() {
       <MessageRunItem thread={<ChatReference href="#review" title="2 replies" />}>Can we simplify the review?</MessageRunItem>
       <MessageRunItem>Keep the conversation beside the changes.</MessageRunItem>
     </MessageRun>
-    <MessageRun role="assistant" author="Claude Code" identity="Claude Code" hideAvatar tagIcon={<ProviderLogo name="anthropic" decorative />} tag="Opus 5.5" source="Studio / Pat" meta="9:42">
+    <MessageRun role="assistant" author="Claude Code" hideAvatar authorIcon={<ProviderLogo name="claude-code" decorative />} tag="Opus 5.5" source="Studio / Pat" meta="9:42">
       <MessageRunItem>I’ll group related changes and keep the review in this thread.</MessageRunItem>
       <MessageRunItem><ChatReference href="#review" title="Review changes" kind="Artifact" detail="Version 2" /></MessageRunItem>
     </MessageRun>

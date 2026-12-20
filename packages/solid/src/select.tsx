@@ -1,4 +1,4 @@
-import { createEffect, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
+import { type JSX, createEffect, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { flag } from "./flag";
 import { fieldError } from "./field-error";
 
@@ -28,8 +28,10 @@ export function Select(
     /** Fills what holds it, however wide, like a Field with `fill`. Without it a select stops at four columns of the grid (672). */
     fill?: boolean;
   } & (
-    | { value: string; onChange: (value: string) => void; defaultValue?: never }
-    | { value?: never; onChange?: never; defaultValue?: string }
+    | { value: string; onChange: (value: string) => void; defaultValue?: never;
+        /** In a compact toolbar, show a mark for the selected value. Native options retain their names. */
+        valueIcon?: JSX.Element }
+    | { valueIcon?: never; value?: never; onChange?: never; defaultValue?: string }
   ),
 ) {
   const id = createUniqueId();
@@ -58,7 +60,9 @@ export function Select(
         {props.label}
       </label>
       <span class="interspan-select-control">
+        {props.valueIcon && <span class="interspan-select-mark" aria-hidden="true">{props.valueIcon}</span>}
         <select
+          title={props.valueIcon ? props.options.find(option => option.value === props.value)?.label : undefined}
           ref={select}
           id={id}
           name={props.name}

@@ -80,5 +80,5 @@ export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type Pro
 export { DiffBlock, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";
 export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from "./agent-workspace";
 export { ChatWorkspace, type ChatWorkspaceProps } from "./chat-workspace";
-export { MessageRun, MessageRunItem, type MessageRunProps, type MessageRunItemProps } from "./message-run";
+export { MessageRun, MessageRunItem, MessageQuote, type MessageQuoteProps, MessageReaction, type MessageRunProps, type MessageRunItemProps, type MessageReactionProps } from "./message-run";
 export { ChatReference, type ChatReferenceProps } from "./chat-reference";

@@ -90,6 +90,23 @@
   font-weight: var(--interspan-font-weight-strong);
   color: var(--interspan-color-text);
 }
+.interspan-message-run-author:has(> .interspan-message-run-mark) {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+}
+.interspan-message-run-author > .interspan-message-run-mark > svg {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+.interspan-message-run-identity:has(.interspan-message-run-author > .interspan-message-run-mark) {
+  gap: var(--interspan-space-4);
+  min-block-size: 1lh;
+}
+.interspan-message-run-identity:has(.interspan-message-run-author > .interspan-message-run-mark) .interspan-message-run-tag {
+  color: var(--interspan-color-text);
+  font-weight: var(--interspan-font-weight-strong);
+}
 .interspan-message-run-who > * {
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -290,6 +307,68 @@
   max-inline-size: calc(100% - var(--interspan-space-40));
 }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-thread { order: 1; }
+
+/* Team chat keeps the toolbar independent of the timestamp and the thread link.
+   The item's width controls quick reactions even in a narrow desktop inspector. */
+.interspan-message-run-item[data-floating-actions] { container-type: inline-size; }
+.interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+  align-self: flex-end;
+  gap: 0;
+  padding: 0;
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
+  background: var(--interspan-color-bg-raised);
+}
+@media (hover: hover) and (pointer: fine) {
+  .interspan-message-run-item[data-floating-actions] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body { grid-area: 1 / 1; }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
+    justify-self: end;
+  }
+  /* Share the body cell without reserving a row. Sticky keeps the controls in
+     reach at the scroll edge, including on messages taller than the pane. */
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    --interspan-action-height: calc(var(--interspan-space-24) + 2 * (var(--interspan-size-outline) + var(--interspan-size-line)));
+    grid-area: 1 / 1;
+    place-self: start end;
+    position: sticky;
+    inset-block-start: 0;
+    margin-block: calc(-1 * var(--interspan-action-height));
+    padding: var(--interspan-size-outline) var(--interspan-space-4);
+    gap: var(--interspan-size-outline);
+    flex-wrap: nowrap;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .interspan-message-run-item[data-floating-actions]:hover > .interspan-message-run-actions,
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions:is(:focus-within, :has([aria-expanded="true"])) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button:not(:disabled, [aria-expanded="true"]):hover {
+    background: var(--interspan-color-bg-raised-hover);
+  }
+  /* Bridge diagonal travel to the toolbar without blocking the previous
+     message's thread link at the start of the line. */
+  .interspan-message-run-item[data-floating-actions]:hover::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: var(--interspan-space-16);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions { opacity: 1; }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-icon-only] {
+    --interspan-control-height: var(--interspan-size-target);
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
+}
 .interspan-chat-reference {
   display: inline-flex;
   flex-wrap: wrap;
@@ -371,8 +450,9 @@
   justify-content: flex-start;
 }
 .interspan-chat-workspace .interspan-agent-workspace-foot { flex: none; }
+/* Wrap the group at its natural width before shrinking a model label to zero. */
 .interspan-chat-workspace .interspan-promptbox-trailing:has(> .interspan-button:not([data-icon-only])) {
-  flex: 1 1 calc(var(--interspan-space-104) + var(--interspan-space-40));
+  flex: 1 1 auto;
 }
 @media (max-height: 600px) {
   .interspan-chat-workspace .interspan-promptbox-hint { display: none; }
@@ -393,5 +473,128 @@
     grid-column: 1 / -1;
   }
   .interspan-chat-workspace .interspan-promptbox-preview { max-block-size: calc(var(--interspan-space-24) * 2); }
+}
+/* Keep the compact face inside its button so touch targets never overlap adjacent reactions. */
+.interspan-message-quote {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+  inline-size: 100%;
+  container: quote / inline-size;
+}
+.interspan-message-quote[data-draft] {
+  padding-inline: var(--interspan-space-8) var(--interspan-space-4);
+  background: var(--interspan-color-bg-subtle-hover);
+  border-inline-start: var(--interspan-size-focus) solid var(--interspan-color-blue);
+}
+.interspan-message-quote-open {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--interspan-control-small-height);
+  color: var(--interspan-color-text-secondary);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--interspan-font-label);
+  cursor: pointer;
+  text-align: start;
+}
+/* Dismiss and jump are separate actions. Keep the expanded target out of the quote. */
+.interspan-message-quote[data-draft] .interspan-button::after { inset: 0; }
+.interspan-message-quote-open > svg { flex: none; }
+.interspan-message-quote-open > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.interspan-message-quote-author { flex: none; max-inline-size: 55%; }
+.interspan-message-quote-author strong {
+  color: var(--interspan-color-text);
+  font-weight: var(--interspan-font-weight-strong);
+}
+@media (hover: hover) {
+  .interspan-message-quote-open:hover .interspan-message-quote-author strong { text-decoration: underline; }
+}
+@media (pointer: coarse) {
+  .interspan-message-quote-open { min-block-size: var(--interspan-size-target); }
+  .interspan-message-quote[data-draft] .interspan-button[data-icon-only] {
+    --interspan-control-height: var(--interspan-size-target);
+  }
+}
+@container quote (max-width: 360px) {
+  .interspan-message-quote-open {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+    padding-block: var(--interspan-space-4);
+  }
+  .interspan-message-quote-author { max-inline-size: none; }
+  .interspan-message-quote-excerpt { grid-column: 2; }
+}
+.interspan-message-reaction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.interspan-message-reaction:disabled { cursor: default; }
+.interspan-message-reaction-face {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--interspan-space-24);
+  padding-inline: var(--interspan-space-4);
+  background: var(--interspan-color-bg-subtle);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-radius: var(--interspan-radius);
+}
+.interspan-message-reaction-face > span {
+  display: inline-grid;
+  place-items: center;
+  margin-inline-end: var(--interspan-space-4);
+  line-height: 1;
+}
+.interspan-message-reaction-face > span > :is(svg, img) { inline-size: 1em; block-size: 1em; }
+.interspan-message-reaction-face > svg {
+  inline-size: var(--interspan-space-12);
+  block-size: var(--interspan-space-12);
+  color: var(--interspan-color-blue);
+}
+/* Divide the checkmark's space between the two edges until the viewer reacts. */
+.interspan-message-reaction[aria-pressed="false"] .interspan-message-reaction-face {
+  padding-inline: calc(var(--interspan-space-4) + var(--interspan-space-12) / 2);
+}
+.interspan-message-reaction[aria-pressed="true"] .interspan-message-reaction-face {
+  color: var(--interspan-color-text);
+  border-color: var(--interspan-color-blue);
+  background: color-mix(in oklch, var(--interspan-color-blue) 14%, transparent);
+}
+@media (hover: hover) {
+  .interspan-message-reaction:enabled:hover .interspan-message-reaction-face {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
+  .interspan-message-reaction[aria-pressed="true"]:enabled:hover .interspan-message-reaction-face {
+    background: color-mix(in oklch, var(--interspan-color-blue) 22%, transparent);
+  }
+}
+.interspan-message-reaction:enabled:active .interspan-message-reaction-face {
+  background: var(--interspan-color-bg-subtle-pressed);
+}
+.interspan-message-reaction[aria-pressed="true"]:enabled:active .interspan-message-reaction-face {
+  background: color-mix(in oklch, var(--interspan-color-blue) 30%, transparent);
+}
+@media (pointer: coarse) {
+  .interspan-message-reaction {
+    min-inline-size: var(--interspan-size-target);
+    min-block-size: var(--interspan-size-target);
+  }
 }
 }

@@ -43,6 +43,8 @@
   font: var(--interspan-font-label);
 }
 :is(.interspan-emoji-quick, .interspan-emoji-panel) button {
+  display: grid;
+  place-items: center;
   padding: 0;
   min-inline-size: var(--interspan-control-small-height);
   block-size: var(--interspan-control-small-height);

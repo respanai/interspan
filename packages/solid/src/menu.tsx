@@ -9,10 +9,15 @@ import { ScrollThumb } from "./scroll-thumb";
 import { Text } from "./text";
 
 /** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
-export type MenuItem =
+export type MenuItem = {
+  icon?: JSX.Element;
+  /** Start a new group when this row follows another group. */
+  group?: string;
+  danger?: boolean;
+} & (
   | { name: string; href: string; onSelect?: never; form?: never }
   | { name: string; onSelect: () => void; href?: never; form?: never }
-  | { name: string; form: string; href?: never; onSelect?: never };
+  | { name: string; form: string; href?: never; onSelect?: never });
 
 /** Whether the menu is open and where its keys start: the part the opener and the list share. */
 function createMenuState(items: () => MenuItem[]) {
@@ -93,6 +98,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
     } else if (e.key === "Tab") state.close(false);
   };
   const host = () => floatingHost(state.anchor(), true);
+  const withIcons = () => props.items.some(item => item.icon);
   return (
     <Show when={host().container}>
       {(container) => (
@@ -106,18 +112,23 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
                     role: "menuitem" as const,
                     tabIndex: -1,
                     get "data-active"() { return flag(index() === active()); },
+                    get "data-divider"() { return flag(index() > 0 && item.group !== props.items[index() - 1]?.group); },
+                    get "data-danger"() { return flag(item.danger); },
                     onPointerMove: () => index() !== active() && setActive(index()),
                     onClick: () => pick(item),
                   };
+                  const content = () => withIcons() ? <span class="interspan-picker-option-label">
+                    <span class="interspan-picker-icon" aria-hidden="true">{item.icon}</span>{item.name}
+                  </span> : item.name;
                   return (
-                    <Show when={item.href} fallback={<button {...shared} type="button">{item.name}</button>}>
+                    <Show when={item.href} fallback={<button {...shared} type="button">{content()}</button>}>
                       {(href) => {
                         // An app switch: the app you are in ends in the tick a Picker gives what is picked; each other in the
                         // arrow that says it leaves for another app.
                         const isCurrent = () => props.current !== undefined && href() === props.current;
                         return (
                           <Anchor {...shared} href={href()} aria-current={isCurrent() ? "true" : undefined}>
-                            {item.name}
+                            {content()}
                             <Show when={isCurrent()} fallback={<Show when={props.current !== undefined}><span class="interspan-menu-away" aria-hidden="true">↗</span></Show>}>
                               <span class="interspan-picker-tick" aria-hidden="true" />
                             </Show>

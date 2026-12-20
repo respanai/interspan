@@ -4,7 +4,8 @@ import { createPortal } from "react-dom";
 import { Button } from "./button";
 import { floatingHost, usePlacement } from "./float";
 
-export type EmojiChoice = { emoji: string; name: string };
+/** The value is the stable reaction key. A custom emoji can supply its own mark. */
+export type EmojiChoice = { emoji: string; name: string; icon?: () => ReactNode };
 export type EmojiGroup = { label: string; icon: string; items: readonly EmojiChoice[] };
 export type EmojiPickerProps = {
   label: string;
@@ -32,7 +33,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   return <>
     {props.quick?.length ? <span className="interspan-emoji-quick">
       {props.quick.map(item => <button key={item.emoji} type="button" aria-label={item.name}
-        aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => choose(item.emoji)}>{item.emoji}</button>)}
+        aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => choose(item.emoji)}>{item.icon?.() ?? item.emoji}</button>)}
     </span> : null}
     <Button size="small" variant="plain" label={props.label} icon={props.icon} aria-haspopup="dialog"
       aria-expanded={!!anchor} aria-controls={anchor ? id : undefined}
@@ -71,7 +72,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
     (props.groups[category]?.items ?? []).filter(item => !props.quick?.some(q => q.emoji === item.emoji));
   const button = (item: EmojiChoice, index: number) =>
     <button key={item.emoji} type="button" tabIndex={index === 0 ? 0 : -1} aria-label={item.name}
-      aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => props.onSelect(item.emoji)}>{item.emoji}</button>;
+      aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => props.onSelect(item.emoji)}>{item.icon?.() ?? item.emoji}</button>;
   const keys = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); props.close(true); return; }
     const target = event.target as HTMLElement;

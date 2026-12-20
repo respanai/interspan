@@ -20,6 +20,9 @@ export default function Page() {
             [<Code key="icon" copy>icon</Code>, "Show only the icon. The label remains the accessible name.", "None"],
             [<Code key="0" copy>label</Code>, "Names the group of actions, on the button.", "Required"],
             [<Code key="1" copy>items</Code>, "name, and href for a place, onSelect for an action, or form, the id of a form to submit (Sign out).", "Required"],
+            [<Code key="group" copy>items[].group</Code>, "A change of group separates adjacent sets of actions.", "None"],
+            [<Code key="mark" copy>items[].icon</Code>, "A mark in the leading column. Text stays aligned across rows.", "None"],
+            [<Code key="risk" copy>items[].danger</Code>, "Use for destructive actions that open a confirmation.", "false"],
             [<Code key="2" copy>size</Code>, "small, large", "small"],
           ]}
         />

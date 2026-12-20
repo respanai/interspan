@@ -12,6 +12,21 @@
   text-decoration: none;
   outline: none;
 }
+.interspan-menu-item[data-divider] {
+  position: relative;
+  margin-block-start: var(--interspan-space-8);
+}
+.interspan-menu-item[data-divider]::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--interspan-space-8);
+  inset-block-start: calc(-1 * var(--interspan-space-4));
+  block-size: var(--interspan-size-line);
+  background: var(--interspan-color-border);
+}
+.interspan-menu-item[data-danger], .interspan-menu-item[data-danger] .interspan-picker-icon {
+  color: var(--interspan-color-error);
+}
 /* Focus is the active row: the keys move both, so the row's fill is its focus and no ring is drawn on top. */
 .interspan-menu-item:focus-visible {
   background: var(--interspan-color-bg-raised-hover);

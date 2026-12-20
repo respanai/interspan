@@ -42,6 +42,9 @@
 }
 /* The brand and the tools belong together, 16 apart; the places start a step further off. Every line's words start
    16 in, where a row's words do. */
+.interspan-sidebar > :is(.interspan-header-home, .interspan-sidebar-brand) {
+  flex: none;
+}
 .interspan-sidebar > .interspan-header-home {
   padding-inline: calc(var(--interspan-sidebar-inset) * 2);
 }
@@ -97,7 +100,7 @@
 }
 .interspan-apps-name {
   min-inline-size: 0;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   text-box: none;
 }
@@ -114,7 +117,7 @@
   padding-inline: var(--interspan-sidebar-inset);
   line-height: var(--interspan-sidebar-row);
   white-space: nowrap;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   text-align: start;
   text-box: none;
@@ -164,11 +167,18 @@
   gap: var(--interspan-space-8);
   padding-inline: calc(var(--interspan-sidebar-inset) * 2) var(--interspan-sidebar-inset);
 }
-.interspan-sidebar-brand > .interspan-header-home {
+.interspan-sidebar-brand > .interspan-header-home,
+.interspan-sidebar-brand .interspan-header-home > a {
   min-inline-size: 0;
 }
-.interspan-sidebar-brand .interspan-header-home > a {
-  overflow: hidden;
+.interspan-sidebar-brand .interspan-header-home > :is(a + a, .interspan-app-menu) {
+  flex: 1 1 var(--interspan-space-40);
+}
+/* The logo's box measures its capitals. Its ink and the link target extend
+   above and below it. Only the text of a long site name needs clipping. */
+.interspan-sidebar-brand .interspan-header-home > a > .interspan-text {
+  min-inline-size: 0;
+  overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -221,7 +231,7 @@
 }
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   min-inline-size: 0;
-  overflow: hidden;
+  overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
   text-box: none;
@@ -259,7 +269,7 @@
 }
 .interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a)) {
   min-inline-size: 0;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -328,7 +338,7 @@
 }
 .interspan-account-name {
   min-inline-size: 0;
-  overflow: hidden;
+  overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
 }

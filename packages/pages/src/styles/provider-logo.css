@@ -6,4 +6,9 @@
   width: 1cap;
   height: 1cap;
 }
+.interspan-provider-logo[data-size="icon"] {
+  width: var(--interspan-size-icon);
+  height: var(--interspan-size-icon);
+  vertical-align: middle;
+}
 }

@@ -157,6 +157,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* An expanded button target must never intercept an adjacent picker or action.
+   On touch, let the leading controls wrap individually beside the send group. */
+.interspan-promptbox-bar .interspan-button::after { inset: 0; }
+@media (pointer: coarse) {
+  .interspan-promptbox-bar {
+    justify-content: flex-start;
+    gap: 0;
+    padding-inline: var(--interspan-space-4);
+  }
+  .interspan-promptbox-leading { display: contents; }
+  .interspan-promptbox-bar :is(.interspan-button, .interspan-select)[data-size="small"] {
+    --interspan-control-height: var(--interspan-size-target);
+    min-inline-size: var(--interspan-size-target);
+  }
+}
 /* Pickers and menu openers inside the composer drop their resting fill so they read quietly inside the raised frame. */
 .interspan-promptbox-bar :is(.interspan-picker, .interspan-menu-opener) {
   padding-inline: var(--interspan-space-8);
