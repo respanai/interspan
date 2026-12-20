@@ -3,7 +3,8 @@ import { Portal } from "solid-js/web";
 import { Button } from "./button";
 import { createPlacement, floatingHost } from "./float";
 
-export type EmojiChoice = { emoji: string; name: string };
+/** The value is the stable reaction key. A custom emoji can supply its own mark. */
+export type EmojiChoice = { emoji: string; name: string; icon?: () => JSX.Element };
 export type EmojiGroup = { label: string; icon: string; items: readonly EmojiChoice[] };
 export type EmojiPickerProps = {
   label: string;
@@ -35,7 +36,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
           <For each={props.quick}>
             {(item) => (
               <button type="button" aria-label={item.name} aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => choose(item.emoji)}>
-                {item.emoji}
+                {item.icon?.() ?? item.emoji}
               </button>
             )}
           </For>
@@ -94,7 +95,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
   const button = (item: EmojiChoice, index: () => number) => (
     <button type="button" tabIndex={index() === 0 ? 0 : -1} aria-label={item.name}
       aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => props.onSelect(item.emoji)}>
-      {item.emoji}
+      {item.icon?.() ?? item.emoji}
     </button>
   );
   let grid!: HTMLDivElement;

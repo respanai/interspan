@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.109.0 (2026-12-20)
+
+- Let headers grow for tall children and keep wordmarks and text descenders visible in narrow sidebars.
+- Keep composer buttons inside their own hit areas and give touch controls more room.
+- Add compact agent marks for Claude Code, Codex and Antigravity. MessageRun and Select can show a mark while retaining the accessible name.
+- Add an optional floating message toolbar, compact reaction counts with a personal check, custom emoji icons and a reply preview that links to the original.
+- Group menu actions and align their icons. Destructive actions can use the danger color.
+
 ## 0.108.2 (2026-12-19)
 
 - Increase contrast for status badges and form placeholders in both light and dark mode.

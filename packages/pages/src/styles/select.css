@@ -33,6 +33,36 @@
   position: relative;
   display: block;
 }
+.interspan-select-mark {
+  position: absolute;
+  inset-inline-start: var(--interspan-field-padding);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: flex;
+  pointer-events: none;
+  color: var(--interspan-color-text);
+}
+.interspan-select-mark > svg {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+/* Full-width forms keep the label beside the mark. Only compact controls
+   replace it, and their arrow must stay inside the clickable select. */
+.interspan-select[data-fill] .interspan-select-mark + select {
+  padding-inline-start: calc(var(--interspan-field-padding) + var(--interspan-size-icon) + var(--interspan-space-8));
+}
+.interspan-select:not([data-fill]) .interspan-select-control:has(.interspan-select-mark) {
+  width: fit-content;
+  max-inline-size: 100%;
+}
+.interspan-select:not([data-fill]) .interspan-select-mark + select {
+  inline-size: calc(2 * var(--interspan-field-padding) + var(--interspan-size-icon) + var(--interspan-size-box) + var(--interspan-space-4));
+  padding: 0;
+  color: transparent;
+  text-indent: 100%;
+}
+.interspan-select .interspan-select-mark + select option { text-indent: 0; }
+.interspan-select-mark:has(+ select:disabled) { color: var(--interspan-color-text-secondary); }
 .interspan-select-control::after {
   content: "";
   position: absolute;

@@ -28,7 +28,8 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
-            [<Code key="0" copy>name</Code>, "openai, anthropic, google, mistral, meta, deepseek, xai, vercel", "Required"],
+            [<Code key="0" copy>name</Code>, "openai, anthropic, google, mistral, meta, deepseek, xai, vercel, claude-code, codex, antigravity", "Required"],
+            [<Code key="size" copy>size</Code>, "icon for an independent mark", "Capital height"],
             [<Code key="1" copy>decorative</Code>, "Not read out, for a logo beside its written name.", "false"],
           ]}
         />

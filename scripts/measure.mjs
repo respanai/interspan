@@ -102,6 +102,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         } : {}),
         headerTop: r(header).top, headerBottom: r(header).bottom, nameTop: r(name).top, nameBottom: r(name).bottom,
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
+          promptAction: !!el.closest(".interspan-promptbox-bar") && matchMedia("(pointer: fine)").matches,
+          compactAction: el.matches('.interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-size="small"][data-icon-only]') && matchMedia("(hover: hover) and (pointer: fine)").matches,
           size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
@@ -146,7 +148,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       // In a Controls row the row's size wins; on a phone the row is large, its words the phone's input size like the fields'.
       const phoneRow = bn.inControls && width < t.breakpoint.phone;
       const c = phoneRow ? { ...controlAt("large", width), font: t.size["input-phone"].value } : controlAt(bn.size, width);
-      eq(`${at} button ${i} ${bn.size} height`, bn.h, c.height, 0.05);
+      // Only fine pointers use the compact icon row. Touch controls keep the full target.
+      const height = bn.compactAction ? spaceAt(24, width) : c.height;
+      eq(`${at} button ${i} ${bn.size} height`, bn.h, height, 0.05);
       // An arrow-only opener or a mark alone is square; every button with words has the size's padding.
       if (bn.square) eq(`${at} button ${i} square`, bn.w, bn.h, 0.05);
       else {
@@ -157,7 +161,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       eq(`${at} button ${i} weight`, bn.weight, 500, 0);
       // Square unless the page chose round (data-shape="round"), where a control takes the round control corner.
       eq(`${at} button ${i} corner`, bn.radius, bn.round ? t.shape.control.value : 0, 0);
-      eq(`${at} button ${i} touch target`, bn.tap, Math.max(t.size.target.value, c.height), 0.05);
+      eq(`${at} button ${i} touch target`, bn.tap, bn.compactAction || bn.promptAction ? height : Math.max(t.size.target.value, height), 0.05);
     }
     for (const i of m.inputs) eq(`${at} ${i.size} input height`, i.height, controlAt(i.phoneRow && width < t.breakpoint.phone ? "large" : i.size, width).height, 0.05);
     for (const h of m.tabs) eq(`${at} tab height`, h, t.size.target.value, 0.01);
@@ -713,23 +717,48 @@ for (const width of [320, 1440]) {
   }
   await p.close();
 }
+{
+  const p = await b.newPage({ viewport: { width: 320, height: 700 }, hasTouch: true });
+  await p.goto(base + "/pages/message-run/");
+  const bar = p.locator(".interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions").first();
+  eq("touch actions visible without hover", await bar.evaluate(el => Number(getComputedStyle(el).opacity)), 1);
+  const target = await bar.locator(".interspan-button[data-icon-only]").first().evaluate(el => {
+    const style = getComputedStyle(el, "::after");
+    return el.getBoundingClientRect().height - parseFloat(style.top) - parseFloat(style.bottom);
+  });
+  eq("floating toolbar touch target", target, t.size.target.value);
+  await p.close();
+}
 // A reaction picker is a single keyboard stop into the grid and never toggles a choice off.
 {
   const p = await b.newPage({ viewport: { width: 390, height: 800 } });
   await p.goto(base + "/pages/message-run/");
   const trigger = p.getByRole("button", { name: "Add reaction", exact: true });
   const panel = p.getByRole("dialog", { name: "Add reaction" });
+  const actor = p.getByRole("img", { name: "Claude Code", exact: true }).first();
+  eq("agent mark has accessible name and hover title", Number(await actor.getAttribute("title") === "Claude Code"), 1);
+  const reaction = p.getByRole("button", { name: "Heart · 1 · You" });
+  eq("my reaction is pressed", Number(await reaction.getAttribute("aria-pressed") === "true"), 1);
+  eq("my reaction has a visible check", await reaction.locator(".interspan-message-reaction-face > svg").count(), 1);
+  eq("a teammate's reaction has no check", await p.getByRole("button", { name: "Thumbs up · 1 · Pat" }).locator(".interspan-message-reaction-face > svg").count(), 0);
+  const row = p.locator(".interspan-message-run-item[data-floating-actions]").first();
+  const height = (await row.boundingBox()).height;
+  await row.hover();
+  eq("floating actions do not shift the message", (await row.boundingBox()).height, height);
+  await trigger.focus();
+  eq("toolbar visible on keyboard focus", await row.locator(".interspan-message-run-actions").evaluate(el => Number(getComputedStyle(el).opacity)), 1);
   await trigger.click();
   await panel.getByLabel("Search emoji").fill("rock");
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Enter");
-  await p.getByRole("button", { name: "🚀 1" }).waitFor();
+  await p.getByRole("button", { name: "Rocket · 1 · You" }).waitFor();
+  await row.hover();
   await trigger.click();
   await panel.getByRole("button", { name: "Travel" }).click();
   const rocket = panel.getByRole("button", { name: "Rocket" });
   eq("picker reflects selected reaction", Number(await rocket.getAttribute("aria-pressed") === "true"), 1);
   await rocket.click();
-  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "🚀 1" }).count(), 1);
+  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "Rocket · 1 · You" }).count(), 1);
   await trigger.click();
   await p.keyboard.press("Escape");
   eq("picker restores keyboard focus", await trigger.evaluate(el => Number(el === document.activeElement)), 1);
@@ -785,6 +814,7 @@ for (const width of [320, 1440]) {
   await p.getByText("review.pdf", { exact: true }).waitFor();
   await p.getByRole("button", { name: "Clear", exact: true }).click();
   eq("FileButton clears the chosen file", await p.getByText("review.pdf", { exact: true }).count(), 0);
+  const wordmark = await p.locator(".interspan-header-maker svg").first().evaluate(el => el.outerHTML);
   await p.goto(base + "/blocks/plans/view/");
   await p.evaluate(() => document.fonts.ready);
   // Exercise the plain-action slot with the existing example's button.
@@ -803,6 +833,46 @@ for (const width of [320, 1440]) {
     };
   });
   for (const [part, edge] of Object.entries(edges)) eq("Sidebar aligns " + part, edge, edges.brand);
+  // Exercise sidebarSearch="brand" with a real cap-height wordmark. Its brackets
+  // and descenders extend beyond the SVG box in both directions.
+  const brand = await p.locator(".interspan-sidebar").evaluate((sidebar, wordmark) => {
+    const row = document.createElement("div");
+    row.className = "interspan-sidebar-brand";
+    const home = sidebar.querySelector(".interspan-header-home");
+    const link = home.querySelector("a");
+    link.innerHTML = wordmark;
+    home.replaceChildren(link);
+    sidebar.prepend(row);
+    row.append(home, sidebar.querySelector(".interspan-command-trigger"));
+    const svg = link.querySelector("svg");
+    const ink = [...svg.querySelectorAll("path")].map(path => path.getBoundingClientRect());
+    const top = Math.min(...ink.map(r => r.top)), bottom = Math.max(...ink.map(r => r.bottom));
+    const box = svg.getBoundingClientRect(), bar = row.getBoundingClientRect();
+    return {
+      extends: top < box.top && bottom > box.bottom,
+      visible: top >= bar.top && bottom <= bar.bottom && getComputedStyle(svg).overflowY === "visible"
+        && [top, bottom].every(y => link.contains(document.elementFromPoint(box.left + box.width / 2, y))),
+    };
+  }, wordmark);
+  eq("Sidebar mark extends past its capitals", Number(brand.extends), 1);
+  eq("Sidebar shows the full mark and link target", Number(brand.visible), 1);
+  await p.setViewportSize({ width: 390, height: 800 });
+  const fits = await p.locator(".interspan-header").evaluate(header => {
+    const home = header.querySelector(".interspan-header-home");
+    home.style.minBlockSize = "var(--interspan-space-104)";
+    return header.offsetHeight >= home.offsetHeight;
+  });
+  eq("Header grows with a taller child", Number(fits), 1);
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(base + "/blocks/admin/view/");
+  const label = p.locator(".interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a))").first();
+  const truncation = await label.evaluate(el => {
+    el.textContent = "Gateway ".repeat(20);
+    const style = getComputedStyle(el);
+    return el.scrollWidth > el.clientWidth && style.textOverflow === "ellipsis"
+      && style.overflowX === "clip" && style.overflowY === "visible";
+  });
+  eq("Sidebar headings ellipsize without cutting off descenders", Number(truncation), 1);
   await p.close();
 }
 // A closing search still paints during the exit transition. It must never expand back to its unfiltered list.
@@ -990,6 +1060,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(at + " prompt keyboard focus", Number(await singleCue()), 1);
     await input.blur();
     const bar = box.locator(".interspan-promptbox-bar");
+    const containedTargets = await bar.locator(".interspan-button").evaluateAll(buttons => buttons.length > 0 &&
+      buttons.every(button => {
+        const style = getComputedStyle(button, "::after");
+        return style.content === "none" || [style.top, style.right, style.bottom, style.left].every(value => parseFloat(value) >= 0);
+      }));
+    eq(at + " composer actions stay within their cells", Number(containedTargets), 1);
     const position = await bar.evaluate((el) => ({ x: 2, y: el.clientHeight - 2 }));
     await bar.click({ position });
     eq(at + " prompt toolbar space focuses input", Number(await input.evaluate((el) => document.activeElement === el)), 1);

@@ -419,7 +419,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--interspan-space-24);
-  height: var(--interspan-size-header);
+  flex: none;
+  min-block-size: var(--interspan-size-header);
   background: var(--interspan-color-bg);
 }
 /* The logo, a hairline, then the site's name: each its own link. The logo is the one large thing; the name is body size in ink.
@@ -487,7 +488,7 @@
 }
 .interspan-app-menu > .interspan-text {
   min-inline-size: 0;
-  overflow: hidden;
+  overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
   transition: color var(--interspan-duration-fast);
@@ -1356,7 +1357,7 @@
 @layer interspan.components {
 .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] { display: flex; align-items: center; gap: var(--interspan-space-8); }
 .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { min-inline-size: 0; }
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { flex: 1; min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow) { flex: 1; min-inline-size: 0; overflow-x: clip; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
 .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-badge > .interspan-badge[data-tone="unread"]) {
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-strong);

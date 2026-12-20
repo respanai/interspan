@@ -11,10 +11,15 @@ import { Text } from "./text";
 
 /** An action in a menu: a place with `href`, with `onSelect` something done here ("Copy as Markdown"), or with `form` the
  * id of a form on the page that it submits, such as Sign out posting to the server. */
-export type MenuItem =
+export type MenuItem = {
+  icon?: ReactNode;
+  /** Start a new group when this row follows another group. */
+  group?: string;
+  danger?: boolean;
+} & (
   | { name: string; href: string; onSelect?: never; form?: never }
   | { name: string; onSelect: () => void; href?: never; form?: never }
-  | { name: string; form: string; href?: never; onSelect?: never };
+  | { name: string; form: string; href?: never; onSelect?: never });
 
 /** Whether the menu is open and where its keys start: the part the opener and the list share. */
 function useMenuState(items: MenuItem[]) {
@@ -58,6 +63,7 @@ type MenuState = ReturnType<typeof useMenuState>;
  */
 function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string }) {
   const { state, items } = props;
+  const withIcons = items.some(item => item.icon);
   const [active, setActive] = useState(state.start);
   const panel = usePlacement(true, state.anchor, props.side ?? "bottom", true, props.alignEnd);
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
@@ -105,20 +111,25 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
             role: "menuitem",
             tabIndex: -1,
             "data-active": flag(index === active),
+            "data-divider": flag(index > 0 && item.group !== items[index - 1]?.group),
+            "data-danger": flag(item.danger),
             onPointerMove: () => index !== active && setActive(index),
             onClick: () => pick(item),
           };
           // An app switch: the app you are in ends in the tick a Picker gives what is picked; each other in the arrow that says
           // it leaves for another app.
           const isCurrent = props.current !== undefined && item.href === props.current;
+          const content = withIcons ? <span className="interspan-picker-option-label">
+            <span className="interspan-picker-icon" aria-hidden="true">{item.icon}</span>{item.name}
+          </span> : item.name;
           return item.href ? (
             <Anchor key={item.name} {...shared} href={item.href} aria-current={isCurrent ? "true" : undefined}>
-              {item.name}
+              {content}
               {isCurrent ? <span className="interspan-picker-tick" aria-hidden="true" /> : props.current !== undefined ? <span className="interspan-menu-away" aria-hidden="true">↗</span> : null}
             </Anchor>
           ) : (
             <button key={item.name} {...shared} type="button">
-              {item.name}
+              {content}
             </button>
           );
         })}

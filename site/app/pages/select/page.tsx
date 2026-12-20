@@ -25,6 +25,7 @@ export default function Page() {
             [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
             [<Code key="2" copy>options</Code>, "value, label", "Required"],
             [<Code key="3" copy>value, onChange</Code>, "The choice, owned by the page.", "None"],
+            [<Code key="mark" copy>valueIcon</Code>, "Show a mark for the current value. A filled select keeps the label beside it. Native options keep their names.", "None"],
             [<Code key="4" copy>defaultValue</Code>, "The first choice, kept by the select.", "None"],
             [<Code key="5" copy>placeholder</Code>, "Shown faint until something is chosen.", "None"],
             [<Code key="6" copy>required</Code>, "true, false", "false"],
