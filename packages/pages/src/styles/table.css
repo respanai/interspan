@@ -194,6 +194,14 @@
 .interspan-table td:is(:last-child, [data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
   margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
 }
+/* A button in a cell keeps its whole word: the column is at least as wide as the button, and a table too wide for its
+   room scrolls sideways, so "Remove" never reads "Re…" on a phone. */
+.interspan-table td .interspan-button {
+  max-inline-size: none;
+}
+.interspan-table td .interspan-button-label {
+  flex: none;
+}
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
   margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
 }

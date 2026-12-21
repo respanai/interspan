@@ -66,6 +66,14 @@ npx interspan list
 
 Blocks are whole screens (dashboard, settings, sign in, pricing, API reference) built only from Interspan parts.
 
+## Strict styling
+
+Optional. Run it in your build to fail where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration.
+
+```
+npx interspan lint
+```
+
 ## Agent skill
 
 The Interspan rules as one `SKILL.md`, for coding agents:
