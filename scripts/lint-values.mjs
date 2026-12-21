@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import * as t from "../packages/pages/src/tokens.ts";
+import { rawValues } from "../packages/pages/bin/lint.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const walk = (dir) =>
@@ -25,11 +26,7 @@ for (const file of css) {
     if (/^\s*(\/\*|\*)/.test(line)) return;
     const body = code.replace(/@(media|container)[^{]*\{/, "");
     for (const [re, what] of [
-      [/(?<![\w-])\d*\.?\d+px/, "raw px"],
-      [/#[0-9a-fA-F]{3,8}\b/, "raw color"],
-      [/\b(rgba?|hsla?|oklch)\(/, "raw color"],
-      [/(?<![\w-])\d*\.?\d+m?s\b/, "raw duration"],
-      [/(?<![\w-])\d*\.?\d+rem\b/, "raw rem"],
+      ...rawValues,
       [/(^|[\s;{])scale\s*:|scale\(/, "motion that grows or shrinks"],
       [/transition(-property)?\s*:\s*all\b/, "transition on everything"],
       [/\b(ease|ease-in|ease-out|ease-in-out|linear)\b(?![-\w])|cubic-bezier\(/, "easing that is not a token"],

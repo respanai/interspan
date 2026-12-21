@@ -133,6 +133,12 @@ const RESETS = `/* Name your layers first, yours before Interspan's, so Interspa
   }
 }`;
 
+const STRICT = `{
+  "scripts": {
+    "build": "interspan lint && next build"
+  }
+}`;
+
 const HTML = `<link rel="stylesheet" href="node_modules/@interspan/react/dist/style.css" />
 
 <body class="interspan">
@@ -191,6 +197,12 @@ export default function Page() {
         </Text>
         <CodeBlock title="app/layout.tsx" code={FONT_LAYOUT} />
         <CodeBlock title="app/globals.css" code={FONT_CSS} />
+      </Section>
+      <Section name="Strict styling">
+        <Text size="body">
+          Optional. <Code copy>npx interspan lint</Code> fails where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration. Run it in your build and every component stays as Interspan draws it. Nothing runs it unless you do.
+        </Text>
+        <CodeBlock title="package.json" code={STRICT} />
       </Section>
       <Section name="Own the code">
         <Text size="body">

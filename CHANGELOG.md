@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.0 (2026-12-21)
+
+- `npx interspan lint`: strict styling, opt in. Fails where an app's stylesheet restyles a component: a selector that names an Interspan class or an element a component draws (button, input, td, label…), a declaration that sets an Interspan variable, or a raw px, rem, color or duration. Skips copied Interspan source. Nothing runs it unless an app adds it to its build, so it blocks no one else.
+- Interspan's own value lint and `interspan lint` share one list of raw values.
+
 ## 0.110.4 (2026-12-21)
 
 - Focus: a click never leaves a ring. A menu, picker or dialog that hands focus back after a click or Escape no longer outlines its opener, in Safari or anywhere else. Tab or an arrow key brings the ring back. modeScript notes which one moved focus last, so apps that already run it get this with no change.

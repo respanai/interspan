@@ -6,6 +6,7 @@
 //   npx interspan add dashboard     copy a block, a whole screen, and install the package it imports from
 //   npx interspan add --all         copy every component
 //   npx interspan list              show what can be added
+//   npx interspan lint [paths]      strict styling: fail where a stylesheet restyles a component (opt in)
 //
 // Options: --dir <path> (default components/interspan), --overwrite, --no-install.
 import { spawnSync } from "node:child_process";
@@ -34,6 +35,7 @@ function usage(code) {
   npx interspan add <block>     copy a block into ${manifest.blockTarget} and install interspan
   npx interspan add --all       copy every component
   npx interspan list            show what can be added
+  npx interspan lint [paths]    strict styling: fail where a stylesheet restyles a component
 
   --dir <path>    where the files go (default ${manifest.target}, blocks ${manifest.blockTarget})
   --overwrite     replace files that are already there
@@ -51,6 +53,10 @@ if (command === "list") {
     for (const name of blocks) console.log(name);
   }
   process.exit(0);
+}
+if (command === "lint") {
+  const { run } = await import("./lint.mjs");
+  process.exit(run(args.slice(1), { vendored: manifest.target }));
 }
 if (command !== "add") usage(command ? 1 : 0);
 

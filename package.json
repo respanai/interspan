@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
-    "lint": "node scripts/lint-values.mjs",
+    "lint": "node scripts/lint-values.mjs && node scripts/check-lint-cli.mjs",
     "lint:react": "eslint --max-warnings 0 packages/pages/src",
     "typecheck": "tsc -p packages/pages && tsc -p packages/solid && node scripts/check-solid.ts && tsc -p site",
     "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",
