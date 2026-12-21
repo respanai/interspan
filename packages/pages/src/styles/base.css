@@ -113,6 +113,13 @@
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 
+/* A click, or a script returning focus after one (a menu handing focus back to its opener), draws no ring: Safari and
+   Escape would otherwise mark it as keyboard focus. Tab or an arrow key brings the ring back. Fields keep theirs.
+   modeScript sets data-input. */
+:root[data-input="pointer"] :where(.interspan) :focus-visible:not(input, textarea, select, [contenteditable]) {
+  outline: none !important;
+}
+
 /* Selection: a gray wash, and the text keeps its own color, wherever Interspan draws. */
 :where(.interspan, .interspan *)::selection {
   background: var(--interspan-color-bg-selected);
