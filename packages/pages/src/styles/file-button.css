@@ -8,6 +8,10 @@
   min-width: 0;
   max-width: 100%;
 }
+/* Stretched by its layout (a column of equal buttons), the button fills the room; beside a chosen name it keeps its own. */
+.interspan-file-button > .interspan-button:last-child {
+  flex-grow: 1;
+}
 .interspan-file-button-name {
   min-width: 0;
   overflow: hidden;
