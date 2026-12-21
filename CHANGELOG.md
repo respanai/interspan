@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.110.4 (2026-12-21)
+
+- Focus: a click never leaves a ring. A menu, picker or dialog that hands focus back after a click or Escape no longer outlines its opener, in Safari or anywhere else. Tab or an arrow key brings the ring back. modeScript notes which one moved focus last, so apps that already run it get this with no change.
+- The same in `@interspan/solid`.
+
 ## 0.110.3 (2026-12-21)
 
 - ProviderLogo: every logo reads at one size. A mark as tall as it is wide (OpenAI, Gemini, Claude Code, Codex) keeps a margin in its square, so it no longer looks larger than a wide one (Anthropic, Meta), which still fills the width.
