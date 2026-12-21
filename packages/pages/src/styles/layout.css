@@ -25,6 +25,11 @@
   min-width: 0;
   max-inline-size: var(--interspan-size-measure-reading);
 }
+/* In an app's named section the section is the column: a row of controls spans it, as a table beside it does, so the
+   field's Save ends where the table ends. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-controls {
+  max-inline-size: none;
+}
 .interspan-controls > :is(.interspan-field, .interspan-select) {
   flex: 1 1 0;
   min-inline-size: var(--interspan-space-168);
