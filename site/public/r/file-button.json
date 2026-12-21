@@ -19,7 +19,7 @@
       "path": "packages/pages/src/styles/file-button.css",
       "type": "registry:file",
       "target": "components/interspan/styles/file-button.css",
-      "content": "/* FileButton: the button, then what was chosen beside it in label words, so the person sees what they picked. The\n   name comes after the button, so choosing never moves the button, and it ends in an ellipsis rather than wrap. */\n@layer interspan.components {\n.interspan-file-button {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--interspan-space-16);\n  min-width: 0;\n  max-width: 100%;\n}\n.interspan-file-button-name {\n  min-width: 0;\n  overflow: hidden;\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n}\n"
+      "content": "/* FileButton: the button, then what was chosen beside it in label words, so the person sees what they picked. The\n   name comes after the button, so choosing never moves the button, and it ends in an ellipsis rather than wrap. */\n@layer interspan.components {\n.interspan-file-button {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--interspan-space-16);\n  min-width: 0;\n  max-width: 100%;\n}\n/* Stretched by its layout (a column of equal buttons), the button fills the room; beside a chosen name it keeps its own. */\n.interspan-file-button > .interspan-button:last-child {\n  flex-grow: 1;\n}\n.interspan-file-button-name {\n  min-width: 0;\n  overflow: hidden;\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n}\n"
     }
   ]
 }

@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.1 (2026-12-21)
+
+- Side menu: the logo, hairline and app switch stand 12 apart, not 16, so an app's name such as "Span-03" reads whole beside a wordmark in the 240 menu.
+
 ## 0.111.0 (2026-12-21)
 
 - `npx interspan lint`: strict styling, opt in. Fails where an app's stylesheet restyles a component: a selector that names an Interspan class or an element a component draws (button, input, td, label…), a declaration that sets an Interspan variable, or a raw px, rem, color or duration. Skips copied Interspan source. Nothing runs it unless an app adds it to its build, so it blocks no one else.
