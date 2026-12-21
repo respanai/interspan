@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.110.3 (2026-12-21)
+
+- ProviderLogo: every logo reads at one size. A mark as tall as it is wide (OpenAI, Gemini, Claude Code, Codex) keeps a margin in its square, so it no longer looks larger than a wide one (Anthropic, Meta), which still fills the width.
+- The same in `@interspan/solid`.
+
 ## 0.110.2 (2026-12-20)
 
 - Give message actions their own space beside the timestamp and reply count. Keep activity focus inside the disclosure and align agent marks when the model is unknown.
