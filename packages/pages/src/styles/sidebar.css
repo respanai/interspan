@@ -48,6 +48,10 @@
 .interspan-sidebar > .interspan-header-home {
   padding-inline: calc(var(--interspan-sidebar-inset) * 2);
 }
+/* The side menu is narrower than a header: the logo, hairline and app name close up a step so an app's name reads whole. */
+.interspan-sidebar .interspan-header-home {
+  gap: var(--interspan-space-12);
+}
 .interspan-sidebar-tools {
   display: flex;
   flex-direction: column;
