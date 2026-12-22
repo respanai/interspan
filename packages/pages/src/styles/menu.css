@@ -12,17 +12,10 @@
   text-decoration: none;
   outline: none;
 }
+/* Between parts, a line from edge to edge in the menu's own border. The rows on either side touch it, so a lit row fills
+   its part to the line. */
 :is(.interspan-menu-item, .interspan-menu-heading)[data-divider] {
-  position: relative;
-  margin-block-start: var(--interspan-space-8);
-}
-:is(.interspan-menu-item, .interspan-menu-heading)[data-divider]::before {
-  content: "";
-  position: absolute;
-  inset-inline: var(--interspan-space-8);
-  inset-block-start: calc(-1 * var(--interspan-space-4));
-  block-size: var(--interspan-size-line);
-  background: var(--interspan-color-border);
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
 }
 .interspan-menu-item[data-danger], .interspan-menu-item[data-danger] .interspan-picker-icon {
   color: var(--interspan-color-error);

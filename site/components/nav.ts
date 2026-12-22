@@ -115,7 +115,7 @@ export const CHART_ITEMS = [
   { name: "AreaChart", also: "stacked area graph" },
   { name: "BarChart", also: "column histogram graph" },
   { name: "Sparkline", also: "trend mini chart" },
-  { name: "Stat", also: "kpi metric number" },
+  { name: "Stat", also: "kpi metric number change delta" },
   { name: "Meter", also: "usage limit quota" },
   { name: "Progress", also: "progress bar stacked done labeled completion" },
 ].sort((a, b) => a.name.localeCompare(b.name));

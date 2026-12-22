@@ -17,7 +17,7 @@
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
 }
 /* Plain, the choice reads as the words around it do: a cell's value, a row's name. */
-.interspan-picker[data-variant="plain"] {
+.interspan-picker[data-variant="plain"]:not([data-icon-only]) {
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-regular);
 }
@@ -104,6 +104,44 @@
   align-items: center;
   gap: var(--interspan-space-8);
 }
+/* Two lines: what it is, then the quiet one that tells it from its likes. */
+.interspan-picker-option:has(.interspan-picker-note) {
+  padding-block: var(--interspan-space-8);
+}
+.interspan-picker-words {
+  display: grid;
+  min-width: 0;
+}
+.interspan-picker-note {
+  color: var(--interspan-color-text-secondary);
+}
+/* A part's name over its rows: a row's height, in the quiet ink, and nothing to press. */
+.interspan-picker-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--interspan-control-small-height);
+  padding-inline: calc(var(--interspan-control-small-padding) - var(--interspan-size-line));
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-picker-group[data-divider] {
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+}
+/* The step that leads on holds the list's foot while the rows scroll under it. */
+.interspan-picker-option[data-kind="action"] {
+  position: sticky;
+  inset-block-end: 0;
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  background: var(--interspan-color-bg-raised);
+}
+.interspan-picker-option[data-kind="action"][data-active] {
+  background: var(--interspan-color-bg-raised-hover);
+}
+.interspan-picker-option[data-kind="action"] > .interspan-picker-tick {
+  display: none;
+}
 .interspan-picker-icon {
   flex: none;
   display: flex;
@@ -121,6 +159,19 @@
 }
 .interspan-picker:disabled > .interspan-button-icon {
   color: inherit;
+}
+/* In a form, the choice in a field's box: its mark and its words on one line, cut where the box ends. */
+.interspan-picker-chosen {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
+.interspan-picker-chosen > span:last-child {
+  overflow: clip;
+  overflow-clip-margin: var(--interspan-space-4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* One highlight for the pointer and the keys: the row Enter would pick. What is picked shows only by its tick, so the two
    never look alike. */
@@ -146,6 +197,53 @@
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-picker-retry {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--interspan-size-line);
+  text-underline-offset: var(--interspan-space-4);
+  cursor: pointer;
+}
+.interspan-picker-retry::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-8) * -1);
+}
+/* A list that is searched elsewhere keeps one width, so it never changes as the answers do. */
+.interspan-picker-panel[data-width="panel"] {
+  width: calc(var(--interspan-space-64) * 5);
+}
+/* While it looks, a line runs along the search line's foot and holds near its end until the answer is in. */
+.interspan-picker-find {
+  flex: none;
+  position: relative;
+  overflow-x: clip;
+}
+.interspan-picker-find[data-loading]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  block-size: var(--interspan-size-line);
+  background: var(--interspan-color-text-secondary);
+  translate: -10% 0;
+  animation: interspan-picker-finding calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-arrive);
+}
+@keyframes interspan-picker-finding {
+  from {
+    translate: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-picker-find[data-loading]::after {
+    animation: none;
+  }
 }
 /* Search: a line at the top that stays while the list scrolls under it. */
 .interspan-picker-search {
@@ -179,6 +277,62 @@
   flex-direction: column;
   border-top: var(--interspan-size-line) solid var(--interspan-color-border-raised);
 }
+/* The two times stand under the month, each half of it, on the days' own edges. */
+.interspan-picker-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-8) var(--interspan-space-4);
+}
+.interspan-picker-time {
+  display: grid;
+  gap: var(--interspan-gap-label);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-picker-time > span {
+  padding-inline-start: var(--interspan-space-8);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-picker-time > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--interspan-control-small-height);
+  margin: 0;
+  padding: 0 var(--interspan-space-8);
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-bg-raised-hover);
+  color: var(--interspan-color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+  outline: var(--interspan-size-line) solid transparent;
+  outline-offset: calc(var(--interspan-size-line) * -1);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.interspan-picker-time > input:focus {
+  outline-color: var(--interspan-color-text);
+}
+.interspan-picker-time > input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+:is(.interspan-picker-zone, .interspan-picker-wrong) {
+  /* Never what sets the menu's width. */
+  contain: inline-size;
+  margin: 0;
+  padding: var(--interspan-space-4) var(--interspan-space-12) var(--interspan-space-12);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-picker-wrong {
+  color: var(--interspan-color-error);
+}
 .interspan-picker-custom > .interspan-button {
   margin: 0 var(--interspan-space-4) var(--interspan-space-4);
 }
@@ -196,11 +350,12 @@
   }
 }
 @media (max-width: 639px) {
-  .interspan-picker-search {
+  :is(.interspan-picker-search, .interspan-picker-time > input) {
     font-size: var(--interspan-size-input-phone);
   }
 }
 @media (pointer: coarse) {
   .interspan-picker-option { min-height: var(--interspan-size-target); }
+  .interspan-picker-time > input { height: var(--interspan-size-target); }
 }
 }

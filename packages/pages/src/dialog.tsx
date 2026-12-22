@@ -53,8 +53,8 @@ type FormDialog = Base & {
   children: ReactNode;
 };
 
-/** A question before a step that is hard to take back. Focus starts on Cancel, so Enter never takes the step. While
- * `onConfirm` runs the card cannot be closed; it closes when it resolves and shows the error in place when it throws. */
+/** A question before a step that is hard to take back. Focus starts on Cancel, or on its first field, and Enter
+ * never takes the step: only its button does. While `onConfirm` runs the card cannot be closed; it closes when it resolves and shows the error in place when it throws. */
 type ConfirmDialog = Base & {
   kind: "confirm";
   /** What happens if they go ahead, in one line. */
@@ -62,7 +62,10 @@ type ConfirmDialog = Base & {
   confirmLabel: string;
   /** danger for a step that deletes or cannot be undone, primary for one that can. */
   tone: "danger" | "primary";
-  onConfirm: () => Promise<void> | void;
+  /** Under the consequence: what changes, as `Properties` with a `before`, or a field the step needs. */
+  children?: ReactNode;
+  /** Takes the step, with what its fields hold. A refusal about one field is thrown as a `FieldError`. */
+  onConfirm: (data: FormData) => Promise<void> | void;
 };
 
 /** A secret shown once, such as a new key: a warning, the value with Copy, and Done. A press on the veil or Escape
@@ -90,6 +93,7 @@ type HeldDialog = Shared & {
 export type DialogWidth = "measure" | "wide" | "page";
 export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog | HeldDialog;
 
+const FIRST_FIELD = ".interspan-dialog-form :is(input:not([type=hidden]), textarea, select, [role=combobox]):not(:disabled)";
 const FALLBACK_ERROR = "That didn't work. Try again.";
 
 /**
@@ -121,12 +125,12 @@ export function Dialog(props: DialogProps) {
       setIsPending(false);
       el.showModal();
       opened.current = writtenIn(el);
-      // Focus never starts on the cross. A confirm starts on Cancel; views start on the open view's tab; anything else on
+      // Focus never starts on the cross. A confirm starts on its first field, or on Cancel; views start on the open view's tab; anything else on
       // the first thing to fill in or press (a hidden or disabled field takes no focus, so it is passed over). A dialog with
       // nothing to press holds focus itself, so no ring shows.
       const start =
         kind === "confirm"
-          ? el.querySelector<HTMLElement>("[data-dialog-cancel]")
+          ? (el.querySelector<HTMLElement>(FIRST_FIELD) ?? el.querySelector<HTMLElement>("[data-dialog-cancel]"))
           : (el.querySelector<HTMLElement>('.interspan-dialog-body [role="tab"][aria-selected="true"]') ??
             el.querySelector<HTMLElement>(".interspan-dialog-content :is(input:not([type=hidden]), textarea, select, button, a[href], [tabindex='0']):not(:disabled, [tabindex='-1']), .interspan-dialog-actions :is(button, a[href]):not(:disabled)"));
       (start ?? el).focus();
@@ -169,17 +173,45 @@ export function Dialog(props: DialogProps) {
     </p>
   ) : null;
 
+  const formId = `${id}-form`;
+  /** The fields of a form or a confirm, which send what they hold to `step`. */
+  const fields = (size: "small" | "large", step: (data: FormData) => Promise<void> | void, children: ReactNode) => (
+    <form
+      id={formId}
+      className="interspan-dialog-form interspan-sized"
+      data-size={size}
+      data-size-default=""
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!isPending) void run(() => step(new FormData(e.currentTarget)));
+      }}
+      onKeyDown={(e) => {
+        if (kind === "confirm" && e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault();
+      }}
+      // Writing in a refused field takes its message away.
+      onInput={(e) => {
+        const name = (e.target as HTMLInputElement).name;
+        if (name in fieldErrors) setFieldErrors((all) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)));
+      }}
+    >
+      <FieldErrors value={fieldErrors}>{children}</FieldErrors>
+    </form>
+  );
+
   let body: ReactNode;
   let actions: ReactNode = null;
   if (props.kind === "confirm") {
     body = (
-      <Text size="body" tone="secondary">
-        {props.consequence}
-      </Text>
+      <>
+        <Text size="body" tone="secondary">
+          {props.consequence}
+        </Text>
+        {fields("small", props.onConfirm, props.children)}
+      </>
     );
     actions = (
       <>
-        <Button variant={props.tone} pending={isPending} onClick={() => run(props.onConfirm)} data-dialog-primary="">
+        <Button variant={props.tone} type="submit" form={formId} pending={isPending} data-dialog-primary="">
           {props.confirmLabel}
         </Button>
         <Button variant="plain" disabled={isPending} onClick={close} data-dialog-cancel="">
@@ -202,27 +234,7 @@ export function Dialog(props: DialogProps) {
       </Button>
     );
   } else if (props.kind === "form") {
-    const formId = `${id}-form`;
-    const submit = props.onSubmit;
-    body = (
-      <form
-        id={formId}
-        className="interspan-dialog-form interspan-sized"
-        data-size="large"
-        data-size-default=""
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!isPending) void run(() => submit(new FormData(e.currentTarget)));
-        }}
-        // Writing in a refused field takes its message away.
-        onInput={(e) => {
-          const name = (e.target as HTMLInputElement).name;
-          if (name in fieldErrors) setFieldErrors((all) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)));
-        }}
-      >
-        <FieldErrors value={fieldErrors}>{props.children}</FieldErrors>
-      </form>
-    );
+    body = fields("large", props.onSubmit, props.children);
     actions = (
       <>
         <Button variant="primary" type="submit" form={formId} pending={isPending} data-dialog-primary="">

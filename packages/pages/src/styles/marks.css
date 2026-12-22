@@ -42,6 +42,7 @@
     .interspan-nav-folder-arrow,
     .interspan-select-control::after,
     .interspan-stepper-track button::before,
+    .interspan-table-arrow::after,
     .interspan-table-sort[data-direction]::after,
     .interspan-toast-mark,
     .interspan-toast-close::before,

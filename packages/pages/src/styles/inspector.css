@@ -166,6 +166,12 @@
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-strong);
 }
+.interspan-property-before {
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-property-arrow {
+  color: var(--interspan-color-text-tertiary);
+}
 .interspan-properties dd[data-tone="secondary"] {
   color: var(--interspan-color-text-secondary);
 }
