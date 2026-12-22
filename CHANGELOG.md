@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.4 (2026-12-22)
+
+- Focus: a click leaves no ring in an app that keeps the `interspan` class on `html`, as it already left none where the class sits lower on the page.
+
 ## 0.111.3 (2026-12-22)
 
 - Checkbox: in a Row, checkboxes share one line. The first stood 4 lower than the rest at a gap of 16, because the rule that joins a column of checkboxes into one list also reached a Row.
