@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Calendar } from "./calendar";
 import { ScrollThumb } from "./scroll-thumb";
@@ -41,10 +41,34 @@ type Range = HideLabel & {
   latest?: string;
 };
 
-type Row = { key: string; label: string; icon?: ReactNode; isSelected: boolean };
+/** The project an app shows and the workspace it is in: two layers in one control, each a list that switches in place. A workspace or project
+ * that is the only one is left out of the list. */
+export type ProjectScope = {
+  workspace: ScopeLayer;
+  project: ScopeLayer;
+  /** The switch is under way: the list stays closed until it lands. */
+  pending?: boolean;
+};
+export type ScopeLayer = { items: { name: string; id: string }[]; current: string; onChange: (id: string) => void };
+
+/** Page's scope: one choice from each of two lists, in one control. */
+type Scope = { kind: "scope"; scope: ProjectScope };
+
+type Row = {
+  key: string;
+  label: string;
+  icon?: ReactNode;
+  isSelected: boolean;
+  /** kind scope: the list the row is in, and its name over the list's first row. */
+  layer?: ScopeLayer;
+  heading?: string;
+};
 
 // A list longer than this gets a search line above it.
 const SEARCH_FROM = 9;
+/** The lists a scope's switcher opens: a layer with one item has nothing to pick. */
+const scopeLists = ({ project, workspace }: ProjectScope) => [{ name: "Projects", layer: project }, { name: "Workspaces", layer: workspace }].filter((l) => l.layer.items.length > 1);
+const nameIn = ({ items, current }: ScopeLayer) => (items.find((i) => i.id === current) ?? items[0])?.name;
 const day = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
 const formatDay = (iso: string) => day.format(new Date(`${iso}T00:00:00Z`));
 
@@ -56,6 +80,34 @@ const formatDay = (iso: string) => day.format(new Date(`${iso}T00:00:00Z`));
  * In a form, where a choice sits on a line with a label above it, use Select.
  */
 export function Picker(props: Common & (One | Many | Range)) {
+  return <PickerControl {...props} />;
+}
+
+/**
+ * The project an app shows and the workspace it is in (Page `scope`), as one control: the workspace, then the project in
+ * ink, and one arrow. Beside the logo in a header, or in the sidebar with the workspace over the project. It opens one list: the projects, then the workspaces, each with its tick and one
+ * search over both when they are many. A layer with one item is left out of the list. With nothing to switch to it is the two names.
+ */
+export function ScopePicker(props: { scope: ProjectScope }) {
+  const { workspace, project, pending } = props.scope;
+  if (scopeLists(props.scope).length > 0) return <PickerControl kind="scope" label="Project" scope={props.scope} disabled={pending} />;
+  return (
+    <div className="interspan-scope">
+      <ScopeNames workspace={workspace} project={project} />
+    </div>
+  );
+}
+
+function ScopeNames(props: { workspace: ScopeLayer; project: ScopeLayer }) {
+  return (
+    <span className="interspan-scope-names">
+      <span className="interspan-scope-workspace">{nameIn(props.workspace)}</span>
+      <span className="interspan-scope-project">{nameIn(props.project)}</span>
+    </span>
+  );
+}
+
+function PickerControl(props: Common & (One | Many | Range | Scope)) {
   const id = useId();
   const listId = `${id}-list`;
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
@@ -68,9 +120,10 @@ export function Picker(props: Common & (One | Many | Range)) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
 
-  const options = props.kind === "range" ? props.presets : props.options;
+  const lists = props.kind === "scope" ? scopeLists(props.scope) : [];
+  const options: PickerOption[] = props.kind === "scope" ? [] : props.kind === "range" ? props.presets : props.options;
   const isCustomValue = props.kind === "range" && "from" in props.value;
-  const isSearchable = props.kind !== "range" && options.length >= SEARCH_FROM;
+  const isSearchable = props.kind !== "range" && options.length + lists.reduce((n, l) => n + l.layer.items.length, 0) >= SEARCH_FROM;
   // When one option has a mark, every row keeps its room, so labels start on one edge whether a row has a mark or not.
   const hasIcons = options.some((o) => o.icon);
   const words = query.trim().toLowerCase();
@@ -84,12 +137,16 @@ export function Picker(props: Common & (One | Many | Range)) {
         ? props.value === option.value
         : props.kind === "many"
           ? props.value.includes(option.value)
-          : "preset" in props.value && props.value.preset === option.value;
+          : props.kind === "range" && "preset" in props.value && props.value.preset === option.value;
     rows.push({ key: option.value, label: option.label, icon: option.icon, isSelected });
   }
   if (props.kind === "range") rows.push({ key: "custom", label: "Custom", isSelected: isCustomValue });
+  for (const { name, layer } of lists)
+    layer.items
+      .filter((i) => i.name.toLowerCase().includes(words))
+      .forEach((i, at) => rows.push({ key: i.id, label: i.name, isSelected: i.id === layer.current, layer, heading: at === 0 && lists.length > 1 ? name : undefined }));
 
-  let shown: string;
+  let shown = "";
   let shownIcon: ReactNode = null;
   const isUnfiltered = props.kind === "one" && props.value === "" && options.some((o) => o.value === "");
   if (isUnfiltered) shown = props.label;
@@ -104,7 +161,7 @@ export function Picker(props: Common & (One | Many | Range)) {
         : props.value.length === 1
           ? (options.find((o) => o.value === props.value[0])?.label ?? "")
           : `${props.value.length} ${props.noun}`;
-  else shown = "from" in props.value ? `${formatDay(props.value.from)} to ${formatDay(props.value.to)}` : (options.find((o) => "preset" in props.value && o.value === props.value.preset)?.label ?? "");
+  else if (props.kind === "range") shown = "from" in props.value ? `${formatDay(props.value.from)} to ${formatDay(props.value.to)}` : (options.find((o) => "preset" in props.value && o.value === props.value.preset)?.label ?? "");
 
   const open = () => {
     setQuery("");
@@ -123,7 +180,10 @@ export function Picker(props: Common & (One | Many | Range)) {
 
   const choose = (row: Row | undefined) => {
     if (!row) return;
-    if (props.kind === "one") {
+    if (props.kind === "scope") {
+      close(true);
+      if (!row.isSelected) row.layer?.onChange(row.key);
+    } else if (props.kind === "one") {
       props.onChange(row.key);
       close(true);
     } else if (props.kind === "many") {
@@ -224,9 +284,9 @@ export function Picker(props: Common & (One | Many | Range)) {
       <button
         ref={setTrigger}
         type="button"
-        className="interspan-button interspan-picker"
-        data-size="small"
-        data-variant={props.variant ?? "secondary"}
+        className={props.kind === "scope" ? "interspan-scope" : "interspan-button interspan-picker"}
+        data-size={props.kind === "scope" ? undefined : "small"}
+        data-variant={props.kind === "scope" ? undefined : (props.variant ?? "secondary")}
         data-open={flag(isOpen)}
         role="combobox"
         aria-label={props.label}
@@ -243,10 +303,14 @@ export function Picker(props: Common & (One | Many | Range)) {
             {shownIcon}
           </span>
         ) : null}
-        <span className="interspan-button-label">
-          {props.hideLabel || props.kind === "many" || isUnfiltered ? null : <span className="interspan-picker-label">{props.label} </span>}
-          {shown}
-        </span>
+        {props.kind === "scope" ? (
+          <ScopeNames workspace={props.scope.workspace} project={props.scope.project} />
+        ) : (
+          <span className="interspan-button-label">
+            {props.hideLabel || props.kind === "many" || isUnfiltered ? null : <span className="interspan-picker-label">{props.label} </span>}
+            {shown}
+          </span>
+        )}
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>
       {container
@@ -271,32 +335,39 @@ export function Picker(props: Common & (One | Many | Range)) {
                   onKeyDown={onKeyDown}
                 />
               ) : null}
-              <div className="interspan-picker-list interspan-scroll" data-axis="y" id={listId} role="listbox" aria-label={props.label} aria-multiselectable={props.kind === "many" || undefined}
+              <div className="interspan-picker-list interspan-scroll" data-axis="y" id={listId} role="listbox" aria-label={props.label} aria-multiselectable={props.kind === "many" || lists.length > 1 || undefined}
                 // A press on a row keeps focus where the keys go.
                 onMouseDown={(e) => e.preventDefault()}
               >
                 {rows.map((row, index) => (
-                  <div
-                    key={row.key}
-                    id={`${id}-row-${index}`}
-                    data-index={index}
-                    className="interspan-picker-option"
-                    role="option"
-                    aria-selected={row.isSelected}
-                    data-active={flag(index === active)}
-                    onPointerMove={() => index !== active && setActive(index)}
-                    onClick={() => choose(row)}
-                  >
-                    <span className="interspan-picker-option-label">
-                      {hasIcons ? (
-                        <span className="interspan-picker-icon" aria-hidden="true">
-                          {row.icon}
-                        </span>
-                      ) : null}
-                      {row.label}
-                    </span>
-                    <span className="interspan-picker-tick" aria-hidden="true" />
-                  </div>
+                  <Fragment key={`${row.layer === undefined ? "" : lists.findIndex((l) => l.layer === row.layer)}${row.key}`}>
+                    {row.heading ? (
+                      <div className="interspan-menu-heading" data-divider={flag(index > 0)} aria-hidden="true">
+                        {row.heading}
+                      </div>
+                    ) : null}
+                    <div
+                      id={`${id}-row-${index}`}
+                      data-index={index}
+                      className="interspan-picker-option"
+                      role="option"
+                      aria-selected={row.isSelected}
+                      aria-description={lists.length > 1 ? lists.find((l) => l.layer === row.layer)?.name : undefined}
+                      data-active={flag(index === active)}
+                      onPointerMove={() => index !== active && setActive(index)}
+                      onClick={() => choose(row)}
+                    >
+                      <span className="interspan-picker-option-label">
+                        {hasIcons ? (
+                          <span className="interspan-picker-icon" aria-hidden="true">
+                            {row.icon}
+                          </span>
+                        ) : null}
+                        {row.label}
+                      </span>
+                      <span className="interspan-picker-tick" aria-hidden="true" />
+                    </div>
+                  </Fragment>
                 ))}
                 {rows.length === 0 ? <p className="interspan-picker-none">No matches</p> : null}
               </div>

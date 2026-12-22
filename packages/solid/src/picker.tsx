@@ -40,10 +40,35 @@ type Range = HideLabel & {
   latest?: string;
 };
 
-type Row = { key: string; label: string; icon?: JSX.Element; isSelected: boolean };
+/** The project an app shows and the workspace it is in: two layers in one control, each a list that switches in place. A workspace or project
+ * that is the only one is left out of the list. */
+export type ProjectScope = {
+  workspace: ScopeLayer;
+  project: ScopeLayer;
+  /** The switch is under way: the list stays closed until it lands. */
+  pending?: boolean;
+};
+export type ScopeLayer = { items: { name: string; id: string }[]; current: string; onChange: (id: string) => void };
+
+/** Page's scope: one choice from each of two lists, in one control. */
+type Scope = { kind: "scope"; scope: ProjectScope };
+
+type Row = {
+  key: string;
+  label: string;
+  icon?: JSX.Element;
+  isSelected: boolean;
+  /** kind scope: the list the row is in, that list's name, and whether the name stands over this row. */
+  layer?: ScopeLayer;
+  list?: string;
+  isFirst?: boolean;
+};
 
 // A list longer than this gets a search line above it.
 const SEARCH_FROM = 9;
+/** The lists a scope's switcher opens: a layer with one item has nothing to pick. */
+const scopeLists = ({ project, workspace }: ProjectScope) => [{ name: "Projects", layer: project }, { name: "Workspaces", layer: workspace }].filter((l) => l.layer.items.length > 1);
+const nameIn = ({ items, current }: ScopeLayer) => (items.find((i) => i.id === current) ?? items[0])?.name;
 const day = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
 const formatDay = (iso: string) => day.format(new Date(`${iso}T00:00:00Z`));
 
@@ -55,6 +80,39 @@ const formatDay = (iso: string) => day.format(new Date(`${iso}T00:00:00Z`));
  * In a form, where a choice sits on a line with a label above it, use Select.
  */
 export function Picker(props: Common & (One | Many | Range)) {
+  return <PickerControl {...props} />;
+}
+
+/**
+ * The project an app shows and the workspace it is in (Page `scope`), as one control: the workspace, then the project in
+ * ink, and one arrow. Beside the logo in a header, or in the sidebar with the workspace over the project. It opens one list: the projects, then the workspaces, each with its tick and one
+ * search over both when they are many. A layer with one item is left out of the list. With nothing to switch to it is the two names.
+ */
+export function ScopePicker(props: { scope: ProjectScope }) {
+  return (
+    <Show
+      when={scopeLists(props.scope).length > 0}
+      fallback={
+        <div class="interspan-scope">
+          <ScopeNames scope={props.scope} />
+        </div>
+      }
+    >
+      <PickerControl kind="scope" label="Project" scope={props.scope} disabled={props.scope.pending} />
+    </Show>
+  );
+}
+
+function ScopeNames(props: { scope: ProjectScope }) {
+  return (
+    <span class="interspan-scope-names">
+      <span class="interspan-scope-workspace">{nameIn(props.scope.workspace)}</span>
+      <span class="interspan-scope-project">{nameIn(props.scope.project)}</span>
+    </span>
+  );
+}
+
+function PickerControl(props: Common & (One | Many | Range | Scope)) {
   const id = createUniqueId();
   const listId = `${id}-list`;
   const [trigger, setTrigger] = createSignal<HTMLButtonElement>();
@@ -67,9 +125,10 @@ export function Picker(props: Common & (One | Many | Range)) {
   const [from, setFrom] = createSignal("");
   const [to, setTo] = createSignal("");
 
-  const options = () => (props.kind === "range" ? props.presets : props.options);
+  const lists = () => (props.kind === "scope" ? scopeLists(props.scope) : []);
+  const options = (): PickerOption[] => (props.kind === "scope" ? [] : props.kind === "range" ? props.presets : props.options);
   const isCustomValue = () => props.kind === "range" && "from" in props.value;
-  const isSearchable = () => props.kind !== "range" && options().length >= SEARCH_FROM;
+  const isSearchable = () => props.kind !== "range" && options().length + lists().reduce((n, l) => n + l.layer.items.length, 0) >= SEARCH_FROM;
   // When one option has a mark, every row keeps its room, so labels start on one edge whether a row has a mark or not.
   const hasIcons = () => options().some((o) => o.icon);
 
@@ -84,10 +143,14 @@ export function Picker(props: Common & (One | Many | Range)) {
           ? props.value === option.value
           : props.kind === "many"
             ? props.value.includes(option.value)
-            : "preset" in props.value && props.value.preset === option.value;
+            : props.kind === "range" && "preset" in props.value && props.value.preset === option.value;
       list.push({ key: option.value, label: option.label, icon: option.icon, isSelected });
     }
     if (props.kind === "range") list.push({ key: "custom", label: "Custom", isSelected: isCustomValue() });
+    for (const { name, layer } of lists())
+      layer.items
+        .filter((i) => i.name.toLowerCase().includes(words))
+        .forEach((i, at) => list.push({ key: i.id, label: i.name, isSelected: i.id === layer.current, layer, list: lists().length > 1 ? name : undefined, isFirst: at === 0 }));
     return list;
   });
 
@@ -104,6 +167,7 @@ export function Picker(props: Common & (One | Many | Range)) {
       const value = props.value;
       return value.length === 0 ? `All ${props.noun}` : value.length === 1 ? (options().find((o) => o.value === value[0])?.label ?? "") : `${value.length} ${props.noun}`;
     }
+    if (props.kind === "scope") return "";
     const value = props.value;
     return "from" in value ? `${formatDay(value.from)} to ${formatDay(value.to)}` : (options().find((o) => o.value === value.preset)?.label ?? "");
   };
@@ -125,7 +189,10 @@ export function Picker(props: Common & (One | Many | Range)) {
 
   const choose = (row: Row | undefined) => {
     if (!row) return;
-    if (props.kind === "one") {
+    if (props.kind === "scope") {
+      close(true);
+      if (!row.isSelected) row.layer?.onChange(row.key);
+    } else if (props.kind === "one") {
       props.onChange(row.key);
       close(true);
     } else if (props.kind === "many") {
@@ -195,9 +262,9 @@ export function Picker(props: Common & (One | Many | Range)) {
       <button
         ref={setTrigger}
         type="button"
-        class="interspan-button interspan-picker"
-        data-size="small"
-        data-variant={props.variant ?? "secondary"}
+        class={props.kind === "scope" ? "interspan-scope" : "interspan-button interspan-picker"}
+        data-size={props.kind === "scope" ? undefined : "small"}
+        data-variant={props.kind === "scope" ? undefined : (props.variant ?? "secondary")}
         data-open={flag(isOpen())}
         role="combobox"
         aria-label={props.label}
@@ -214,12 +281,19 @@ export function Picker(props: Common & (One | Many | Range)) {
             {shownIcon()}
           </span>
         </Show>
-        <span class="interspan-button-label">
-          <Show when={!(props.hideLabel || props.kind === "many" || isUnfiltered())}>
-            <span class="interspan-picker-label">{props.label} </span>
-          </Show>
-          {shown()}
-        </span>
+        <Show
+          when={props.kind === "scope" && props.scope}
+          fallback={
+            <span class="interspan-button-label">
+              <Show when={!((props as HideLabel).hideLabel || props.kind === "many" || isUnfiltered())}>
+                <span class="interspan-picker-label">{props.label} </span>
+              </Show>
+              {shown()}
+            </span>
+          }
+        >
+          {(scope) => <ScopeNames scope={scope()} />}
+        </Show>
         <span class="interspan-picker-arrow" aria-hidden="true" />
       </button>
       <Show when={host().container}>
@@ -251,32 +325,40 @@ export function Picker(props: Common & (One | Many | Range)) {
                 id={listId}
                 role="listbox"
                 aria-label={props.label}
-                aria-multiselectable={props.kind === "many" || undefined}
+                aria-multiselectable={props.kind === "many" || lists().length > 1 || undefined}
                 // A press on a row keeps focus where the keys go.
                 onMouseDown={(e) => e.preventDefault()}
               >
                 <For each={rows()}>
                   {(row, index) => (
-                    <div
-                      id={`${id}-row-${index()}`}
-                      data-index={index()}
-                      class="interspan-picker-option"
-                      role="option"
-                      aria-selected={row.isSelected}
-                      data-active={flag(index() === active())}
-                      onPointerMove={() => index() !== active() && setActive(index())}
-                      onClick={() => choose(row)}
-                    >
-                      <span class="interspan-picker-option-label">
-                        <Show when={hasIcons()}>
-                          <span class="interspan-picker-icon" aria-hidden="true">
-                            {row.icon}
-                          </span>
-                        </Show>
-                        {row.label}
-                      </span>
-                      <span class="interspan-picker-tick" aria-hidden="true" />
-                    </div>
+                    <>
+                      <Show when={row.list && row.isFirst}>
+                        <div class="interspan-menu-heading" data-divider={flag(index() > 0)} aria-hidden="true">
+                          {row.list}
+                        </div>
+                      </Show>
+                      <div
+                        id={`${id}-row-${index()}`}
+                        data-index={index()}
+                        class="interspan-picker-option"
+                        role="option"
+                        aria-selected={row.isSelected}
+                        aria-description={row.list}
+                        data-active={flag(index() === active())}
+                        onPointerMove={() => index() !== active() && setActive(index())}
+                        onClick={() => choose(row)}
+                      >
+                        <span class="interspan-picker-option-label">
+                          <Show when={hasIcons()}>
+                            <span class="interspan-picker-icon" aria-hidden="true">
+                              {row.icon}
+                            </span>
+                          </Show>
+                          {row.label}
+                        </span>
+                        <span class="interspan-picker-tick" aria-hidden="true" />
+                      </div>
+                    </>
                   )}
                 </For>
                 <Show when={rows().length === 0}>
