@@ -1105,16 +1105,18 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const at = `${width} ${colorScheme} ChatWorkspace`;
   const errors = [];
   p.on("pageerror", (error) => errors.push(error.message));
-  // An award's mark is 40 beside its name and an icon's size after one, and one not earned yet is a line, not a fill.
+  // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
   const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].map((el) => {
-    const mark = el.querySelector(".interspan-award-mark");
-    return { size: el.dataset.size, unearned: el.hasAttribute("data-unearned"), width: mark.getBoundingClientRect().width, clear: getComputedStyle(mark).backgroundColor === "rgba(0, 0, 0, 0)" };
+    const steps = el.querySelectorAll(".interspan-award-steps > span");
+    return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 4);
-  for (const award of awards) {
-    eq(`${at} ${award.size} award mark`, award.width, award.size === "large" ? 40 : 16);
-    eq(`${at} award filled when earned`, Number(award.clear), Number(award.unearned));
+  eq(at + " awards shown", awards.length, 13);
+  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
+  for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
+    eq(`${at} award ${i} level`, Number(awards[i].level), level);
+    eq(`${at} award ${i} steps`, awards[i].steps, steps);
+    eq(`${at} award ${i} filled`, awards[i].filled, filled);
   }
   // A workspace can answer a missing profile photo with 204. Exercise both states in the same demo.
   const missingPhoto = colorScheme === "dark";

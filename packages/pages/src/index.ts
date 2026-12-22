@@ -80,6 +80,7 @@ export { ArtifactFrame } from "./artifact-frame";
 export { Comment, type CommentReply } from "./comment";
 export { Avatar, type AvatarKind } from "./avatar";
 export { Award } from "./award";
+export type { AwardArt } from "./award-art";
 export { EmptyState, type EmptyPlace, type EmptySuggestion } from "./empty-state";
 export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type PromptBoxProps } from "./prompt-box";
 export { DiffBlock, DiffStat, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";

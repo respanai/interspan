@@ -1,39 +1,66 @@
-/* Award: a filled square with its icon, as an agent's mark is filled. Not earned yet, it is a line. Beside its name the
-   words start level with the square. */
+/* Award: a pixel picture in three shades of its level's color. The pixels stay whole, so its size is a multiple of the 16
+   it is drawn on. Not earned yet, it is one gray shape. */
 @layer interspan.components {
 .interspan-award {
+  --interspan-award-body: var(--interspan-color-border-raised);
+  --interspan-award-edge: var(--interspan-award-body);
+  --interspan-award-light: var(--interspan-award-body);
   display: inline-flex;
-  gap: var(--interspan-space-12);
+  gap: var(--interspan-space-8);
   min-width: 0;
   vertical-align: middle;
 }
-.interspan-award-mark {
+.interspan-award:not([data-level="0"]) {
+  --interspan-award-edge: color-mix(in oklab, var(--interspan-award-body) 60%, var(--interspan-color-black));
+  --interspan-award-light: color-mix(in oklab, var(--interspan-award-body) 40%, var(--interspan-color-white));
+}
+.interspan-award[data-level="1"] {
+  --interspan-award-body: var(--interspan-color-blue);
+}
+.interspan-award[data-level="2"] {
+  --interspan-award-body: var(--interspan-color-purple);
+}
+.interspan-award[data-level="3"] {
+  --interspan-award-body: var(--interspan-color-pink);
+}
+.interspan-award[data-size="large"] {
+  flex-direction: column;
+  gap: var(--interspan-space-16);
+}
+@media (max-width: 639px) {
+  .interspan-award[data-size="large"] {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.interspan-award-art {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: var(--interspan-size-icon);
   height: var(--interspan-size-icon);
-  border: var(--interspan-size-line) solid var(--interspan-color-bg-inverse);
-  background: var(--interspan-color-bg-inverse);
-  color: var(--interspan-color-text-inverse);
 }
-.interspan-award-mark > svg {
-  width: var(--interspan-size-mark);
-  height: var(--interspan-size-mark);
+.interspan-award[data-size="large"] .interspan-award-art {
+  width: calc(4 * var(--interspan-size-icon));
+  height: calc(4 * var(--interspan-size-icon));
 }
-.interspan-award[data-size="large"] .interspan-award-mark {
-  width: var(--interspan-space-40);
-  height: var(--interspan-space-40);
+.interspan-award-art > [data-shade="edge"] {
+  fill: var(--interspan-award-edge);
 }
-.interspan-award[data-size="large"] .interspan-award-mark > svg {
-  width: var(--interspan-size-icon-large);
-  height: var(--interspan-size-icon-large);
+.interspan-award-art > [data-shade="body"] {
+  fill: var(--interspan-award-body);
 }
-.interspan-award[data-unearned] .interspan-award-mark {
-  border-color: var(--interspan-color-border-raised);
-  background: none;
-  color: var(--interspan-color-text-tertiary);
+.interspan-award-art > [data-shade="light"] {
+  fill: var(--interspan-award-light);
+}
+/* Under a pointer an earned one hops once, a pixel of its own at a time. */
+@media (hover: hover) {
+  .interspan-award[data-size="large"]:not([data-level="0"]):hover .interspan-award-art {
+    animation: interspan-award-hop var(--interspan-duration-arrive) steps(2, jump-none) 2 alternate;
+  }
+}
+@keyframes interspan-award-hop {
+  to {
+    translate: 0 calc(-2 * var(--interspan-travel));
+  }
 }
 .interspan-award-text {
   display: grid;
@@ -62,9 +89,29 @@
   color: var(--interspan-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
-.interspan-award-description {
+.interspan-award-description,
+.interspan-award-progress {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);
+}
+.interspan-award-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--interspan-space-8);
+  margin-block-start: var(--interspan-space-8);
+}
+.interspan-award-steps {
+  display: inline-flex;
+  gap: var(--interspan-size-outline);
+}
+.interspan-award-steps > span {
+  width: var(--interspan-size-dot);
+  height: var(--interspan-size-dot);
+  background: var(--interspan-color-border-raised);
+}
+.interspan-award-steps > [data-filled] {
+  background: var(--interspan-award-body);
 }
 }

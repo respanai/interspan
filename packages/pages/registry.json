@@ -1,5 +1,5 @@
 {
-  "version": "0.134.1",
+  "version": "0.135.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -730,6 +730,7 @@
     "award": {
       "files": [
         "award.tsx",
+        "award-art.ts",
         "styles/award.css"
       ],
       "needs": [
