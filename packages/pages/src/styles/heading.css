@@ -76,10 +76,10 @@
   }
   /* In an app one button shares the title's line. Two never fit beside it, and nor does one once the reader's text is
      larger: they stand under the title and its line, as a document's do. */
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading:has(> .interspan-heading-actions .interspan-button ~ .interspan-button) {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading:has(> .interspan-heading-actions :is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button)) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(.interspan-button ~ .interspan-button) {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button)) {
     grid-column: 1;
     grid-row: auto;
     order: 1;
