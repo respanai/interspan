@@ -627,6 +627,16 @@ a.interspan-stat:focus-visible {
 .interspan-stat .interspan-sparkline {
   margin-block-start: var(--interspan-space-4);
 }
+/* Trends in one row of stats share a line, also beside a stat with no change under its number. */
+.interspan-cell > .interspan-stat:only-child:has(> .interspan-sparkline) {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+.interspan-cell > .interspan-stat:only-child > .interspan-sparkline {
+  margin-block-start: auto;
+  padding-block-start: var(--interspan-space-4);
+}
 
 /* Meter: the label and the amount on one baseline, then the bar a label's step under them, as a field's box stands under
    its label. */

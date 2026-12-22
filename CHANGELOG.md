@@ -2,6 +2,23 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.140.0 (2026-12-22)
+
+- `interspan lint` also reads components: a borrowed Interspan class, a class that reaches into a component, an Interspan variable set in place. `!important` fails too. `--overrides` leaves an app's own raw values alone.
+- `interspan lint`: a theme for the whole app, under `[data-theme]`, may set `--interspan-color-*`.
+- Install: a layer order that makes Interspan's components win over every style in an app.
+- Table: `roomy` gives rows of 52, and of 72 where the first cell holds a second line under its name.
+- Table: a sparkline beside a figure fills its room, a checkbox in a cell of its own is centered, icons grouped at a row's end line up, and the line for no rows stays in view in a wide table.
+- Button: several parts in one label stand side by side. At full width they share the row, with a closing mark at the end.
+- Badge: an icon stands on the words' line.
+- Heading: in an app on a phone, a picker or a menu beside a button moves the actions under the title. Badges that wrap keep their height.
+- Breadcrumb: in an app on a phone, one line with the page and what is above it.
+- Stat: trends in one row share a line.
+- Tooltip: hidden while a picker or a popover is open.
+- Properties: outside an inspector the names take more room, so a longer one keeps to one line.
+- Page: an app's menu sets its groups further apart than its rows, and search shows no keys on a phone.
+- The same in `@interspan/solid`.
+
 ## 0.139.0 (2026-12-22)
 
 - Filters: one row that narrows a page or a table. A field picks one, picks many, takes words, compares, or runs from one number to another. Not set, it says what it lets through ("All projects"). Set, it names itself ("Project Acme") and a cross clears it.

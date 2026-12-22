@@ -183,6 +183,12 @@
   column-gap: var(--interspan-space-12);
   min-height: var(--interspan-control-small-height);
 }
+/* In a table wider than its room the line stays in view while the columns swipe. */
+.interspan-table-wrap .interspan-table-state {
+  position: sticky;
+  inset-inline-start: 0;
+  max-inline-size: calc(100cqi - var(--interspan-table-edge));
+}
 .interspan-table-state > span {
   text-box: trim-both cap alphabetic;
 }
@@ -233,6 +239,14 @@
 }
 .interspan-table td .interspan-button-label {
   flex: none;
+}
+/* Several marks grouped at a row's end are centered by their group, so none needs that shift, and they add nothing to its height. */
+.interspan-table td > :is(span, div):not(.interspan-floating-anchor) .interspan-button[data-icon-only] {
+  inset-block-start: 0;
+}
+.interspan-table td:last-child > :is(span, div):has(> .interspan-button[data-icon-only]:last-child, > .interspan-floating-anchor:last-child > .interspan-button[data-icon-only]) {
+  margin-block: calc(var(--interspan-space-4) * -1.5);
+  justify-content: flex-end;
 }
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):first-child {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
@@ -410,6 +424,10 @@
   inset-inline-end: 0;
   background: var(--interspan-ground, var(--interspan-color-bg));
 }
+/* A pinned name stands clear of the figures passing beside it. */
+.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td:not([data-state])):first-child {
+  padding-inline-end: var(--interspan-space-12);
+}
 /* The ground reaches over the wrap's room past the pinned column (a cell's shadow is not drawn in a collapsed table). */
 .interspan-table-frame[data-pin="first"] .interspan-table :is(th, td:not([data-state])):first-child::after,
 .interspan-table-frame[data-pin="last"] .interspan-table :is(th, td:not([data-state])):last-child::after {
@@ -436,9 +454,13 @@
 .interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, :is(img, svg):not(.interspan-button *)) > td {
   vertical-align: middle;
 }
-/* A sparkline in a cell keeps a sparkline's width, at the start of its column, so twelve points read as a shape, not a
-   chart pulled across the page. */
-.interspan-table .interspan-sparkline {
+/* A checkbox in a cell of its own has no words to share a line with, so its row is centered too. */
+.interspan-table tbody tr:has(> td > .interspan-choice, > td > :not(.interspan-table-lead) > .interspan-choice) > td {
+  vertical-align: middle;
+}
+/* A sparkline alone in its cell keeps a sparkline's width, at the start of its column, so twelve points read as a shape, not
+   a chart pulled across the page. One set beside a figure takes the room it is given there. */
+.interspan-table td > .interspan-sparkline {
   inline-size: calc(var(--interspan-space-104) + var(--interspan-space-16));
 }
 /* Numbers in a column take equal widths, so their digits line up. */
@@ -518,6 +540,7 @@ button.interspan-table-arrow::before {
    through it. The keyboard's ring stands on the words. */
 .interspan-table-open {
   display: inline;
+  max-inline-size: 100%;
   padding: 0;
   border: 0;
   background: none;
@@ -699,6 +722,40 @@ button.interspan-table-arrow::before {
 .interspan-table-frame[data-fill][data-pin="first"] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :first-child,
 .interspan-table-frame[data-fill][data-pin="last"] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :last-child {
   z-index: 3;
+}
+/* The names keep room above them for the box that chooses every row, whose ring the frame would clip. */
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead:not([data-hidden]) > tr > th {
+  padding-block-start: var(--interspan-space-4);
+}
+/* roomy: a row is 52 for one line and 72 where a second stands under its name. The name's block keeps its lines' own
+   height, so the two heights come from the words and never from a count of them. */
+@media (min-width: 640px) {
+  .interspan-table[data-roomy] > tbody > tr:not([data-detail], [data-group]) > td:not([data-state]) {
+    height: calc(var(--interspan-space-40) + var(--interspan-space-12));
+  }
+  /* A button at the end of a row adds nothing to its height. */
+  .interspan-table[data-roomy] > tbody > tr:not([data-detail]) > td:last-child .interspan-button:not([data-icon-only]) {
+    margin-block: calc(var(--interspan-space-4) * -1.5);
+  }
+}
+.interspan-table[data-roomy] > tbody > tr > td:has(> .interspan-table-name, > .interspan-table-open > .interspan-table-name) {
+  text-box: none;
+  line-height: 0;
+}
+.interspan-table-name {
+  display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.interspan-table-name > span {
+  display: block;
+  min-inline-size: 0;
+  line-height: 1.5;
+}
+@media (max-width: 639px) {
+  .interspan-table-name > span {
+    text-box: trim-both cap alphabetic;
+  }
 }
 /* Rows fade as they pass under the names and over the totals, as at every scroll edge; with no totals they fade at the foot. */
 @supports (animation-timeline: scroll()) {

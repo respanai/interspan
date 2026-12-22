@@ -68,7 +68,7 @@ Blocks are whole screens (dashboard, settings, sign in, pricing, API reference) 
 
 ## Strict styling
 
-Optional. Run it in your build to fail where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration.
+Optional. Run it in your build to fail where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration. It also reads your components for a class that reaches into one. `--overrides` leaves your own raw values alone.
 
 ```
 npx interspan lint

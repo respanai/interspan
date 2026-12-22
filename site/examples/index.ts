@@ -198,6 +198,7 @@ import table_paged from "./table/paged";
 import table_people from "./table/people";
 import table_pinned from "./table/pinned";
 import table_retry from "./table/retry";
+import table_roomy from "./table/roomy";
 import table_select from "./table/select";
 import table_sortable from "./table/sortable";
 import table_unfold from "./table/unfold";
@@ -421,6 +422,7 @@ export const examples = {
   "table/people": table_people,
   "table/pinned": table_pinned,
   "table/retry": table_retry,
+  "table/roomy": table_roomy,
   "table/select": table_select,
   "table/sortable": table_sortable,
   "table/unfold": table_unfold,

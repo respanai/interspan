@@ -35,6 +35,11 @@
   white-space: normal;
   pointer-events: none;
 }
+/* A list or panel open from a control covers what its tooltip said, and on a phone the tip would cover the controls above it. */
+.interspan-picker-panel:popover-open ~ .interspan-tooltip,
+.interspan-tooltip:has(~ .interspan-picker-panel:popover-open) {
+  visibility: hidden;
+}
 /* The keys that do the same stand after the words, in the caps of an ink button. */
 .interspan-tooltip-words {
   display: flex;

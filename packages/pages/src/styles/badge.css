@@ -13,6 +13,14 @@
   white-space: nowrap;
   vertical-align: baseline;
 }
+/* An icon in a tag stands on the words' line, a capital and a half tall. */
+.interspan-badge > svg {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline-end: var(--interspan-space-4);
+  vertical-align: -0.125em;
+}
 /* Keep the accessible label, with a square and a stronger title in lists. */
 .interspan-badge[data-tone="unread"] {
   display: inline-flex;

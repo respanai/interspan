@@ -8,7 +8,7 @@
 //   npx interspan list              show what can be added
 //   npx interspan lint [paths]      strict styling: fail where a stylesheet restyles a component (opt in)
 //
-// Options: --dir <path> (default components/interspan), --overwrite, --no-install.
+// Options: --dir <path> (default components/interspan), --overwrite, --no-install, --overrides (lint).
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -39,7 +39,8 @@ function usage(code) {
 
   --dir <path>    where the files go (default ${manifest.target}, blocks ${manifest.blockTarget})
   --overwrite     replace files that are already there
-  --no-install    copy only; print the packages to install`);
+  --no-install    copy only; print the packages to install
+  --overrides     lint: leave out raw values, report only what restyles a component`);
   process.exit(code);
 }
 

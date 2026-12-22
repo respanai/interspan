@@ -95,6 +95,7 @@ const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"]
  * selection: boxes at the start of the rows. The page keeps the ids and shows what can be done with them.
  * footer: the totals, one cell per column, under the rows.
  * fill: as tall as the room it is given and no taller. The rows scroll under the column names and over the totals.
+ * roomy: rows of 52, and of 72 where the first cell holds a second line under its name (an owner under a project).
  * state: in place of the rows, one line that says why there are none, and Retry after a failure.
  * loading: rows are on their way. With rows, they go faint and keep their place; without, the body is blank at the
  * state line's height, so nothing jumps when the rows or the state arrive.
@@ -114,6 +115,7 @@ export function Table(props: {
   selection?: TableSelection;
   footer?: ReactNode[];
   fill?: boolean;
+  roomy?: boolean;
   state?: TableState;
   loading?: boolean;
 }) {
@@ -179,7 +181,13 @@ export function Table(props: {
     const { row, cells } = line;
     const opens = row && (row.href !== undefined || row.onOpen !== undefined);
     const isChosen = row !== undefined && chosen.has(row.id);
-    const first = cells[lead];
+    const first = props.roomy ? (
+      <span className="interspan-table-name">
+        <span>{cells[lead]}</span>
+      </span>
+    ) : (
+      cells[lead]
+    );
     const current = row?.current ? "true" : undefined;
     return (
       <tr
@@ -277,6 +285,7 @@ export function Table(props: {
           aria-label={props.caption ? undefined : props.label}
           aria-busy={props.loading || undefined}
           data-sized={flag(sized.length > 0)}
+          data-roomy={flag(props.roomy)}
           style={style}
         >
           {props.caption ? <caption>{props.caption}</caption> : null}

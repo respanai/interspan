@@ -139,6 +139,15 @@ const STRICT = `{
   }
 }`;
 
+const STRICT_LAYERS = `/* Your styles between Interspan's base and its components: nothing in them can restyle a component. */
+@layer theme, base, interspan.base, interspan.app, interspan.components;
+
+@import "interspan/pages/style.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(interspan.app);
+@import "./app.css" layer(interspan.app);`;
+
 const HTML = `<link rel="stylesheet" href="node_modules/@interspan/react/dist/style.css" />
 
 <body class="interspan">
@@ -200,9 +209,14 @@ export default function Page() {
       </Section>
       <Section name="Strict styling">
         <Text size="body">
-          Optional. <Code copy>npx interspan lint</Code> fails where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration. Run it in your build and every component stays as Interspan draws it. Nothing runs it unless you do.
+          Optional. <Code copy>npx interspan lint</Code> fails where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration. It also reads your components for a class that reaches into one. Run it in your build and every component stays as Interspan draws it. Nothing runs it unless you do.
         </Text>
         <CodeBlock title="package.json" code={STRICT} />
+        <Text size="body">
+          <Code copy>--overrides</Code> leaves your own raw values alone. A theme may still set <Code copy>--interspan-color-*</Code> for the whole app, under <Code copy>[data-theme]</Code>.
+        </Text>
+        <Text size="body">Name the layers in this order and the browser holds the same line: Interspan’s components win over every style in yours.</Text>
+        <CodeBlock title="app/globals.css" code={STRICT_LAYERS} />
       </Section>
       <Section name="Own the code">
         <Text size="body">
