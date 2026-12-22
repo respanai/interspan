@@ -749,10 +749,10 @@
   background: currentColor;
 }
 .interspan-header-menu::before {
-  translate: -50% calc(-50% - var(--interspan-size-mark) / 3);
+  translate: -50% calc(-50% - var(--interspan-space-4));
 }
 .interspan-header-menu::after {
-  translate: -50% calc(-50% + var(--interspan-size-mark) / 3);
+  translate: -50% calc(-50% + var(--interspan-space-4));
 }
 .interspan-header-menu[aria-expanded="true"]::before {
   translate: -50% -50%;

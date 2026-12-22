@@ -8,7 +8,6 @@ Semantic versions. Before 1.0, a minor can break.
 - Dialog: in an app on a phone, its buttons keep the size of the words on the page's buttons and stay a finger high.
 - Heading: on a phone a button beside an app's or a screen's title is a finger high, also when it was given `size="small"`.
 - LineChart, AreaChart and BarChart: when the dates don't all fit, every other one shows, counted from the last. No single date is skipped.
-- Header: the menu mark's two lines move apart as the reader's text grows.
 - The same in `@interspan/solid`.
 
 ## 0.125.0 (2026-12-22)

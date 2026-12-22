@@ -11,7 +11,7 @@
 }
 @media (pointer: coarse) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-rows a {
-    padding-block: calc((var(--interspan-size-target) - 1cap) / 2);
+    padding-block: max(var(--interspan-space-16), calc((var(--interspan-size-target) - 1cap) / 2));
   }
 }
 .interspan-rows li {
