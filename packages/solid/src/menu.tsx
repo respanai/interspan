@@ -1,35 +1,113 @@
-import { createEffect, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, Index, onCleanup, Show, type JSX } from "solid-js";
 import { Portal } from "solid-js/web";
 import { flag } from "./flag";
 import { createPlacement, floatingHost } from "./float";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
+import { Kbd } from "./kbd";
 import { CopyLabel, createCopy } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 import { Text } from "./text";
 
-/** An action in a menu: a place with `href`, or with `onSelect` something done here ("Copy as Markdown"). */
-export type MenuItem = {
+type Shared = {
+  name: string;
   icon?: JSX.Element;
   /** Start a new group when this row follows another group. */
   group?: string;
   danger?: boolean;
+  /** Shown soft and not pressed, for an action that will be there again. Leave out one that can't apply. */
+  disabled?: boolean;
+  /** The keys that do the same, at the row's end, each by its name: ["Command", "K"]. It shows them; the page listens for them. */
+  keys?: string[];
   /** Keep the surrounding mobile navigation open for an action inside it. */
   keepNavOpen?: boolean;
-} & (
-  | { name: string; href: string; onSelect?: never; form?: never }
-  | { name: string; onSelect: () => void; href?: never; form?: never }
-  | { name: string; form: string; href?: never; onSelect?: never });
+};
+type Kinds = { href?: never; onSelect?: never; form?: never; checked?: never; options?: never; value?: never; onChange?: never };
+type Kind<K> = K & Omit<Kinds, keyof K>;
+
+/** A row that does one thing: a place with `href`, with `onSelect` something done here ("Copy as Markdown"), or with `form`
+ * the id of a form on the page that it submits, such as Sign out posting to the server. */
+export type MenuAction = Shared & (Kind<{ href: string }> | Kind<{ onSelect: () => void }> | Kind<{ form: string }>);
+
+/**
+ * A row in a menu: an action, or a setting.
+ * With `checked` it is on or off: it carries a tick, and the menu stays open, so several can be set.
+ * With `options` it is one choice of several: its name stands over them and the picked one carries the tick.
+ */
+export type MenuItem =
+  | MenuAction
+  | (Shared & Kind<{ checked: boolean; onChange: (checked: boolean) => void }>)
+  | (Pick<Shared, "name" | "group"> &
+      Kind<{ options: MenuOption[]; value: string; onChange: (value: string) => void }> & { icon?: never; danger?: never; disabled?: never; keys?: never; keepNavOpen?: never });
+
+export type MenuOption = { value: string; label: string; icon?: JSX.Element; disabled?: boolean };
+
+/** One line of the open list: an action, or one option of a choice. */
+type MenuRow = {
+  key: string;
+  name: string;
+  icon?: JSX.Element;
+  role: "menuitem" | "menuitemcheckbox" | "menuitemradio";
+  isChecked?: boolean;
+  isDisabled: boolean;
+  /** Parted from the row before it by a hairline. */
+  isApart: boolean;
+  /** The choice's name, over its first option. */
+  heading?: string;
+  item: MenuItem;
+  pick: (close: (isReturningFocus: boolean) => void) => void;
+};
+
+function rowsOf(items: MenuItem[]): MenuRow[] {
+  return items.flatMap((item, index): MenuRow[] => {
+    const before = items[index - 1];
+    const isApart = index > 0 && (item.group !== before?.group || item.options !== undefined || before?.options !== undefined);
+    if (item.options)
+      return item.options.map((option, at) => ({
+        key: `${item.name} ${option.value}`,
+        name: option.label,
+        icon: option.icon,
+        role: "menuitemradio",
+        isChecked: option.value === item.value,
+        isDisabled: option.disabled ?? false,
+        isApart: at === 0 && isApart,
+        heading: at === 0 ? item.name : undefined,
+        item,
+        pick: (close) => {
+          close(true);
+          item.onChange(option.value);
+        },
+      }));
+    return [
+      {
+        key: item.name,
+        name: item.name,
+        icon: item.icon,
+        role: item.checked === undefined ? "menuitem" : "menuitemcheckbox",
+        isChecked: item.checked,
+        isDisabled: item.disabled ?? false,
+        isApart,
+        item,
+        pick: (close) => {
+          if (item.checked !== undefined) return item.onChange(!item.checked);
+          close(!item.href);
+          item.onSelect?.();
+          if (item.form) (document.getElementById(item.form) as HTMLFormElement | null)?.requestSubmit();
+        },
+      },
+    ];
+  });
+}
 
 /** Whether the menu is open and where its keys start: the part the opener and the list share. */
-function createMenuState(items: () => MenuItem[]) {
+function createMenuState() {
   const id = createUniqueId();
   const [anchor, setAnchor] = createSignal<HTMLElement>();
-  let opener: HTMLButtonElement | undefined;
-  const setOpener = (el: HTMLButtonElement) => (opener = el);
+  let opener: HTMLElement | undefined;
+  const setOpener = (el: HTMLElement | undefined) => (opener = el);
   const [isOpen, setIsOpen] = createSignal(false);
-  const [start, setStart] = createSignal(0);
-  const open = (at: number) => {
+  const [start, setStart] = createSignal<"first" | "last">("first");
+  const open = (at: "first" | "last") => {
     setStart(at);
     setIsOpen(true);
   };
@@ -42,112 +120,227 @@ function createMenuState(items: () => MenuItem[]) {
     get "aria-expanded"() { return isOpen(); },
     get "aria-controls"() { return isOpen() ? id : undefined; },
     get "data-open"() { return flag(isOpen()); },
-    onClick: () => (isOpen() ? close(false) : open(0)),
+    onClick: () => (isOpen() ? close(false) : open("first")),
     onKeyDown: (e: KeyboardEvent) => {
       if (isOpen()) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        open(e.key === "ArrowUp" ? items().length - 1 : 0);
+        open(e.key === "ArrowUp" ? "last" : "first");
       }
     },
   };
-  return { id, anchor, setAnchor, setOpener, isOpen, start, close, openerProps };
+  return { id, anchor, setAnchor, setOpener, isOpen, start, open, close, openerProps };
 }
 
 type MenuState = ReturnType<typeof createMenuState>;
 
 /**
- * The open list both Menu and SplitButton use: the one raised surface everything that opens over the page shares (Picker,
- * the date panel), its rows a small control high. Focus moves into the rows, so a screen reader names each one:
- * arrows move, Home and End jump, Enter or Space picks, Escape closes and gives focus back, Tab closes and moves on.
+ * The open list every menu uses: the one raised surface everything that opens over the page shares (Picker, the date
+ * panel), its rows a small control high. Focus moves into the rows, so a screen reader names each one: arrows move, Home
+ * and End jump, a letter goes to the next row that starts with it, Enter or Space picks, Escape closes and gives focus
+ * back, Tab closes and moves on. A disabled row is reached, so it is read out, and does nothing.
  * It is made when the menu opens and gone when it closes.
  */
-function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string }) {
-  const state = props.state;
-  const [active, setActive] = createSignal(state.start());
-  const [panel, setPanel] = createPlacement(() => true, state.anchor, props.side ?? "bottom", true, props.alignEnd);
+function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string; point?: { x: number; y: number } }) {
+  const { state, point } = props;
+  const rows = createMemo(() => rowsOf(props.items));
+  const withIcons = () => rows().some((row) => row.icon);
+  const [active, setActive] = createSignal(state.start() === "last" ? rows().length - 1 : 0);
+  const [panel, setPanel] = createPlacement(() => true, state.anchor, props.side ?? "bottom", !point, props.alignEnd, point);
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
   createEffect(() => {
-    const row = panel()?.querySelectorAll<HTMLElement>('[role="menuitem"]')[active()];
+    const row = panel()?.querySelectorAll<HTMLElement>('[role^="menuitem"]')[active()];
     row?.focus({ preventScroll: true });
     row?.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
-  // A press anywhere else closes it.
+  // A press anywhere else closes it. For a right click's menu that is a press on what it opened over, too.
   const onPress = (e: PointerEvent) => {
     const target = e.target as Node;
-    if (!state.anchor()?.contains(target) && !panel()?.contains(target)) state.close(false);
+    if ((point || !state.anchor()?.contains(target)) && !panel()?.contains(target)) state.close(false);
   };
   addEventListener("pointerdown", onPress, true);
   onCleanup(() => removeEventListener("pointerdown", onPress, true));
-  const pick = (item: MenuItem) => {
-    state.close(!item.href);
-    item.onSelect?.();
-    if (item.form) (document.getElementById(item.form) as HTMLFormElement | null)?.requestSubmit();
-  };
   const onKeyDown = (e: KeyboardEvent) => {
-    const count = props.items.length;
+    const all = rows();
     const move = (to: number) => {
       e.preventDefault();
-      setActive((to + count) % count);
+      setActive((to + all.length) % all.length);
     };
     if (e.key === "ArrowDown") move(active() + 1);
     else if (e.key === "ArrowUp") move(active() - 1);
     else if (e.key === "Home") move(0);
-    else if (e.key === "End") move(count - 1);
+    else if (e.key === "End") move(all.length - 1);
     else if (e.key === "Escape") {
       e.preventDefault();
       state.close(true);
     } else if (e.key === "Tab") state.close(false);
+    else if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const letter = e.key.toLowerCase();
+      const next = all.findIndex((_, i) => all[(active() + 1 + i) % all.length]?.name.toLowerCase().startsWith(letter));
+      if (next >= 0) move(active() + 1 + next);
+    }
   };
   const host = () => floatingHost(state.anchor(), true);
-  const withIcons = () => props.items.some(item => item.icon);
+  // Rows are kept by their place, so a tick that changes changes only itself and the row keeps focus.
   return (
     <Show when={host().container}>
       {(container) => (
         <Portal mount={container()}>
-          <div ref={setPanel} popover="manual" class="interspan interspan-picker-panel" data-mode={host().mode}>
+          {/* A press in the menu is not a press on the row it opened from, though Solid hands it on. */}
+          <div ref={setPanel} popover="manual" class="interspan interspan-picker-panel" data-mode={host().mode} onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
             <div class="interspan-picker-list interspan-scroll" data-axis="y" id={state.id} role="menu" aria-label={props.label} onKeyDown={onKeyDown}>
-              <For each={props.items}>
-                {(item, index) => {
+              <Index each={rows()}>
+                {(row, index) => {
+                  const item = () => row().item;
                   const shared = {
                     class: "interspan-picker-option interspan-menu-item",
-                    role: "menuitem" as const,
                     tabIndex: -1,
-                    get "data-active"() { return flag(index() === active()); },
-                    get "data-divider"() { return flag(index() > 0 && item.group !== props.items[index() - 1]?.group); },
-                    get "data-danger"() { return flag(item.danger); },
-                    get "data-keep-nav-open"() { return flag(item.keepNavOpen); },
-                    onPointerMove: () => index() !== active() && setActive(index()),
-                    onClick: () => pick(item),
+                    get role() { return row().role; },
+                    get "aria-checked"() { return row().isChecked; },
+                    get "aria-disabled"() { return row().isDisabled || undefined; },
+                    get "aria-description"() { return row().role === "menuitemradio" ? item().name : undefined; },
+                    get "data-active"() { return flag(index === active()); },
+                    get "data-divider"() { return flag(row().isApart && !row().heading); },
+                    get "data-danger"() { return flag(item().danger); },
+                    get "data-keep-nav-open"() { return flag(item().keepNavOpen); },
+                    onPointerMove: () => index !== active() && setActive(index),
+                    onClick: (e: MouseEvent) => (row().isDisabled ? e.preventDefault() : row().pick(state.close)),
                   };
-                  const content = () => withIcons() ? <span class="interspan-picker-option-label">
-                    <span class="interspan-picker-icon" aria-hidden="true">{item.icon}</span>{item.name}
-                  </span> : item.name;
+                  const Content = () => (
+                    <>
+                      <Show when={withIcons()} fallback={row().name}>
+                        <span class="interspan-picker-option-label">
+                          <span class="interspan-picker-icon" aria-hidden="true">
+                            {row().icon}
+                          </span>
+                          {row().name}
+                        </span>
+                      </Show>
+                      <Show when={item().keys}>
+                        {(keys) => (
+                          <span class="interspan-menu-keys">
+                            <For each={keys()}>{(key) => <Kbd>{key}</Kbd>}</For>
+                          </span>
+                        )}
+                      </Show>
+                      {/* A row that can carry a tick keeps its room, so a menu never widens as ticks change. */}
+                      <Show when={row().isChecked !== undefined}>
+                        <span class="interspan-picker-tick" data-on={flag(row().isChecked)} aria-hidden="true" />
+                      </Show>
+                    </>
+                  );
                   return (
-                    <Show when={item.href} fallback={<button {...shared} type="button">{content()}</button>}>
-                      {(href) => {
-                        // An app switch: the app you are in ends in the tick a Picker gives what is picked; each other in the
-                        // arrow that says it leaves for another app.
-                        const isCurrent = () => props.current !== undefined && href() === props.current;
-                        return (
-                          <Anchor {...shared} href={href()} aria-current={isCurrent() ? "true" : undefined}>
-                            {content()}
-                            <Show when={isCurrent()} fallback={<Show when={props.current !== undefined}><span class="interspan-menu-away" aria-hidden="true">↗</span></Show>}>
-                              <span class="interspan-picker-tick" aria-hidden="true" />
-                            </Show>
-                          </Anchor>
-                        );
-                      }}
-                    </Show>
+                    <>
+                      <Show when={row().heading}>
+                        <div class="interspan-menu-heading" data-divider={flag(row().isApart)} aria-hidden="true">
+                          {row().heading}
+                        </div>
+                      </Show>
+                      <Show
+                        when={item().href}
+                        fallback={
+                          <button {...shared} type="button">
+                            <Content />
+                          </button>
+                        }
+                      >
+                        {(href) => {
+                          // An app switch: the app you are in ends in the tick a Picker gives what is picked; each other in the
+                          // arrow that says it leaves for another app.
+                          const isCurrent = () => props.current !== undefined && href() === props.current;
+                          return (
+                            <Anchor {...shared} href={href()} aria-current={isCurrent() ? "true" : undefined}>
+                              <Content />
+                              <Show when={isCurrent()} fallback={<Show when={props.current !== undefined}><span class="interspan-menu-away" aria-hidden="true">↗</span></Show>}>
+                                <span class="interspan-picker-tick" aria-hidden="true" />
+                              </Show>
+                            </Anchor>
+                          );
+                        }}
+                      </Show>
+                    </>
                   );
                 }}
-              </For>
+              </Index>
             </div>
             <ScrollThumb axis="y" />
           </div>
         </Portal>
       )}
     </Show>
+  );
+}
+
+/** How long a finger rests before it counts as a right click. */
+const LONG_PRESS = 500;
+
+/**
+ * The menu a right click opens over what it wraps: a file, a card, a chart. A long press opens it on a touch screen, and
+ * Shift F10 or the Menu key from whatever in it has focus. Every action in it must also be reachable without it, such as
+ * from a Menu in the row's end, since nothing on the page says it is there. For a table's rows use Table's own `menu`.
+ */
+export function ContextMenu(props: { label: string; items: MenuItem[]; children: JSX.Element }) {
+  const menu = createMenuState();
+  const [point, setPoint] = createSignal({ x: 0, y: 0 });
+  let press: ReturnType<typeof setTimeout> | undefined;
+  let wasLong = false;
+  onCleanup(() => clearTimeout(press));
+
+  const openAt = (wrap: HTMLElement, at: { x: number; y: number } | "focus") => {
+    const over = wrap.firstElementChild as HTMLElement | null;
+    if (!over) return;
+    const box = over.getBoundingClientRect();
+    const focused = wrap.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+    const from = (focused ?? over).getBoundingClientRect();
+    setPoint(at === "focus" ? { x: from.left - box.left, y: from.bottom - box.top } : { x: at.x - box.left, y: at.y - box.top });
+    menu.setAnchor(over);
+    menu.setOpener(focused ?? undefined);
+    menu.open("first");
+  };
+  return (
+    <>
+      <span
+        class="interspan-floating-anchor"
+        onContextMenu={(e) => {
+          e.preventDefault();
+          clearTimeout(press);
+          // The keyboard's own event follows the key handled below, and a long press's follows the timer.
+          if (!menu.isOpen() && e.button === 2) openAt(e.currentTarget, { x: e.clientX, y: e.clientY });
+          else if (!menu.isOpen() && e instanceof PointerEvent && e.pointerType === "touch") openAt(e.currentTarget, { x: e.clientX, y: e.clientY });
+        }}
+        onKeyDown={(e) => {
+          if (e.key !== "ContextMenu" && !(e.key === "F10" && e.shiftKey)) return;
+          e.preventDefault();
+          openAt(e.currentTarget, "focus");
+        }}
+        onPointerDown={(e) => {
+          wasLong = false;
+          if (e.pointerType !== "touch") return;
+          const wrap = e.currentTarget;
+          const at = { x: e.clientX, y: e.clientY };
+          clearTimeout(press);
+          press = setTimeout(() => {
+            wasLong = true;
+            openAt(wrap, at);
+          }, LONG_PRESS);
+        }}
+        onPointerMove={(e) => (Math.abs(e.movementX) > 2 || Math.abs(e.movementY) > 2) && clearTimeout(press)}
+        onPointerUp={() => clearTimeout(press)}
+        onPointerCancel={() => clearTimeout(press)}
+        // Letting go after a long press is not a press on what is under the finger.
+        on:click={{ capture: true, handleEvent: (e: MouseEvent) => {
+          if (!wasLong) return;
+          wasLong = false;
+          e.preventDefault();
+          e.stopPropagation();
+        } }}
+      >
+        {props.children}
+      </span>
+      <Show when={menu.isOpen() && point()} keyed>
+        {(at) => <MenuList state={menu} items={props.items} label={props.label} point={at} />}
+      </Show>
+    </>
   );
 }
 
@@ -165,7 +358,7 @@ export function Menu(props: {
   /** The edge of the opener the list lines up with: end for a menu at the end of a row, such as a header's. */
   align?: "start" | "end";
 }) {
-  const menu = createMenuState(() => props.items);
+  const menu = createMenuState();
   return (
     <>
       <button
@@ -199,7 +392,7 @@ export function Menu(props: {
  * ends in ↗; they open in place, as one product.
  */
 export function AppMenu(props: { items: { name: string; href: string }[]; current: string }) {
-  const menu = createMenuState(() => props.items);
+  const menu = createMenuState();
   const here = () => props.items.find((a) => a.href === props.current);
   return (
     <>
@@ -229,8 +422,8 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
  * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
  * it at its foot.
  */
-export function AccountMenu(props: { name: string; items: MenuItem[] }) {
-  const menu = createMenuState(() => props.items);
+export function AccountMenu(props: { name: string; items: MenuAction[] }) {
+  const menu = createMenuState();
   return (
     <>
       <button
@@ -261,7 +454,7 @@ type SplitMain = { onClick: () => void; href?: never; copy?: never } | { href: s
  * reader ("More ways to copy"). The menu opens under both, as wide as both at least, its end on the opener's end.
  */
 export function SplitButton(props: SplitMain & { children: JSX.Element; label: string; items: MenuItem[]; size?: ButtonSize }) {
-  const menu = createMenuState(() => props.items);
+  const menu = createMenuState();
   const size = () => props.size ?? "small";
   const [copied, copy] = createCopy(() => props.copy ?? "");
   const Main = () => (

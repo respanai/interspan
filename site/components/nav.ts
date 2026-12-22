@@ -7,6 +7,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
     items: [
       { name: "Button", also: "cta" },
       { name: "Menu", also: "dropdown actions overflow more export" },
+      { name: "ContextMenu", also: "right click long press actions" },
       { name: "SplitButton", also: "split button dropdown copy page menu" },
       { name: "Link", also: "anchor href" },
       { name: "LinkCard", also: "card integration partner" },
@@ -86,6 +87,8 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
     name: "Overlays",
     items: [
       { name: "Dialog", also: "modal popup" },
+      { name: "Popover", also: "panel floating flyout filter disclosure" },
+      { name: "Toast", also: "toaster snackbar notification sonner alert undo" },
       { name: "Tooltip", also: "hover card popover hint" },
     ],
   },

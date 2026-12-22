@@ -59,6 +59,67 @@ export async function measureOverlays(browser, base, eq) {
     eq("Tooltip wraps its label", await tip.evaluate(el => el.scrollWidth - el.clientWidth), 0, 1);
     await p.keyboard.press("Escape");
 
+    // A Popover: fields in it, focus in and back, a Picker inside it, all inside a dialog, one Escape at a time.
+    const stage = p.locator(".example-stage"), panel0 = p.locator(".interspan-popover");
+    const has = async (name, locator, want) => eq(name, await locator.count(), want);
+    const focused = async (name, locator) => eq(name, await locator.evaluate(el => Number(el.contains(document.activeElement))), 1);
+    await visit("/pages/popover/");
+    const members = stage.getByRole("button", { name: "Members" });
+    await members.press("Enter");
+    await inside(panel0, "Popover");
+    await focused("Popover focuses its first field", panel0.locator('[name="min"]'));
+    await reachable(panel0.getByRole("button", { name: "Apply" }), "Popover action in a short window");
+    await panel0.getByRole("button", { name: "Clear" }).press("Tab");
+    await has("Tab past the end closes a popover", panel0, 0);
+    await members.press("Enter");
+    await panel0.locator('[name="min"]').press("Enter");
+    await has("Applying closes a popover", panel0, 0);
+    await focused("Popover gives focus back", members);
+    await stage.getByRole("button", { name: "New alert" }).press("Enter");
+    await p.locator("dialog[open]").getByRole("button", { name: "Threshold" }).press("Enter");
+    await panel0.getByRole("combobox", { name: "Every" }).click();
+    await p.getByRole("option", { name: "Month" }).click();
+    await has("Picking inside a popover keeps it open", panel0, 1);
+    await panel0.getByRole("combobox", { name: "Every" }).click();
+    await p.keyboard.press("Escape");
+    await has("The first Escape closes the list only", panel0, 1);
+    await p.keyboard.press("Escape");
+    await has("The next Escape closes the popover", panel0, 0);
+    await has("and leaves the dialog", p.locator("dialog[open]"), 1);
+
+    // Toasts: three at most, pressable over a modal dialog, reached with F6.
+    await visit("/pages/toast/");
+    const toasts = p.locator(".interspan-toast:not([data-leaving])");
+    for (const name of ["Note", "Success", "Warning", "Error"]) await stage.getByRole("button", { name, exact: true }).press("Enter");
+    await has("Three toasts show at once", toasts, 3);
+    await inside(toasts.last(), "Toast");
+    await p.keyboard.press("F6");
+    await focused("F6 reaches the toasts", p.locator(".interspan-toaster-list"));
+    await p.keyboard.press("F6");
+    await focused("F6 goes back", stage.getByRole("button", { name: "Error", exact: true }));
+    await stage.getByRole("button", { name: "Webhook" }).press("Enter");
+    await has("Toasts move into the dialog", p.locator("dialog[open] .interspan-toast:not([data-leaving])"), 3);
+    await toasts.last().getByRole("button", { name: "Close" }).click();
+    await has("Closing a toast leaves the dialog", p.locator("dialog[open]"), 1);
+
+    // Menu: a tick stays open, a right click opens at the pointer, Shift F10 under what has focus.
+    await visit("/pages/menu/");
+    await stage.getByRole("button", { name: "View" }).press("Enter");
+    const tick = p.getByRole("menuitemcheckbox", { name: "Latency" });
+    await tick.click();
+    eq("A ticked item stays open and on", Number((await tick.getAttribute("aria-checked")) === "true"), 1);
+    await inside(p.locator(".interspan-picker-panel:popover-open"), "Menu with a choice");
+    await visit("/pages/context-menu/");
+    const card = stage.locator("a").first();
+    await card.click({ button: "right", position: { x: 40, y: 20 } });
+    const at = await card.boundingBox(), opened = await p.locator(".interspan-picker-panel:popover-open").boundingBox();
+    eq("A right click opens at the pointer", opened.x - at.x, 40, 2);
+    await p.keyboard.press("Escape");
+    await card.press("Shift+F10");
+    await has("Shift F10 opens it", p.getByRole("menu"), 1);
+    await p.keyboard.press("Escape");
+    await focused("and focus goes back", card);
+
     await visit("/pages/picker/");
     const trigger = p.locator(".example-stage .interspan-picker").filter({ hasText: "providers" }).first();
     await trigger.click();
