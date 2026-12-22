@@ -21,7 +21,7 @@
   color: var(--interspan-color-text);
   font: inherit;
   letter-spacing: inherit;
-  outline: var(--interspan-size-line) solid var(--interspan-color-focus);
+  outline: var(--interspan-size-line) solid var(--interspan-color-text);
   outline-offset: calc(var(--interspan-size-line) * -1);
 }
 /* Preserve the original wrapping. The clamp ellipsis belongs to the heading itself. */

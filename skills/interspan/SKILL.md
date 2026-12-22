@@ -60,7 +60,7 @@ States, touch and the keyboard.
 
 - Rest, hover, press and focus each look different, and none of them changes a size. Kept in: `--interspan-color-bg-inverse-hover`, `--interspan-color-bg-inverse-pressed`.
 - A finger gets 44 pixels, whatever the size of the control. Kept in: `--interspan-size-target`.
-- Focus shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint. Kept in: `:focus-visible`, `--interspan-color-focus-ring`, `--interspan-size-focus`.
+- Focus on a field is one hairline of ink, however it was reached. On anything pressed it shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint. Kept in: `:focus-visible`, `--interspan-color-focus-ring`, `--interspan-size-focus`.
 - An error sits under its field and says what to do. Kept in: `Field error`.
 - Hover effects only where there is a pointer that hovers. Kept in: `@media (hover: hover)`.
 - A copy answers in place. No toast. Kept in: `Code copy`, `CodeBlock`.

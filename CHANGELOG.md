@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.6 (2026-12-22)
+
+- Field: one focus look. The box takes a hairline of ink however it is reached, by a click, Tab or a dialog that opens on it. The thick gray ring is gone. A Select and a Stepper take the same line, a Select from the keyboard only. A name edited in place does too.
+- A field with an error doubles its red edge while focused.
+- The same in `@interspan/solid`.
+
 ## 0.111.5 (2026-12-22)
 
 - Command: the line under the search field keeps the card's own hairline color while the field is focused. The caret is enough. High contrast mode keeps the system focus indicator.

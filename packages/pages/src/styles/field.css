@@ -59,10 +59,9 @@
   color: var(--interspan-color-text-secondary);
   opacity: 1;
 }
-/* Under a pointer the fill takes a step. Writing in it: a hairline of ink inside the box. Reached from the keyboard, the
-   hairline turns the focus gray and the system's soft ring sits inside the box: one ring. A text field matches
-   :focus-visible on a click as well, so Field marks keyboard focus itself (data-keyboard-focus). Select shares the ring.
-   A field with an error keeps its red edge, and its ring is red too. */
+/* Under a pointer the fill takes a step. Focused: a hairline of ink inside the box, the same however it was reached (a click,
+   Tab, a dialog that opens on it). Nothing is written in a Select, so it marks focus from the keyboard only. A field with
+   an error keeps its red edge, drawn twice as wide while focused. */
 @media (hover: hover) {
   .interspan-field > :is(input, textarea, .interspan-field-date):not(:disabled, :focus):hover {
     background-color: var(--interspan-color-bg-subtle-hover);
@@ -71,17 +70,17 @@
 .interspan-field > :is(input, textarea, .interspan-field-date):focus {
   outline-color: var(--interspan-color-text);
 }
-.interspan-field[data-keyboard-focus] :is(input, textarea, select, .interspan-field-date):focus {
-  outline: var(--interspan-size-line) solid var(--interspan-color-focus);
+.interspan-select[data-keyboard-focus] select:focus {
+  outline: var(--interspan-size-line) solid var(--interspan-color-text);
   outline-offset: calc(var(--interspan-size-line) * -1);
-  box-shadow: inset 0 0 0 var(--interspan-size-focus) var(--interspan-color-focus-ring);
 }
 .interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date) {
   outline-color: var(--interspan-color-error);
 }
-.interspan-field[data-invalid][data-keyboard-focus] :is(input, textarea, select, .interspan-field-date):focus {
-  outline-color: var(--interspan-color-error);
-  box-shadow: inset 0 0 0 var(--interspan-size-focus) color-mix(in oklch, var(--interspan-color-error) 24%, transparent);
+.interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date):focus,
+.interspan-select[data-invalid][data-keyboard-focus] select:focus {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-error);
+  outline-offset: calc(var(--interspan-size-outline) * -1);
 }
 .interspan-field-error {
   margin-top: var(--interspan-gap-item);
