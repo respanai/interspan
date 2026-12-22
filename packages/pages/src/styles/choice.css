@@ -8,7 +8,8 @@
    every point of the list picks one line, each 24 high. The room a line keeps past its mark is given back above and
    under the group, so the list is measured from what is seen. A checkbox after a checkbox is the next line of one list:
    it takes back whatever gap the Stack or Form gives (read from --interspan-gap) and stands a line under, as a
-   RadioGroup's options do. An error keeps its room. */
+   RadioGroup's options do. In a Row they stand side by side, so nothing is taken back and their marks share one line.
+   An error keeps its room. */
 .interspan-choice {
   --interspan-choice-height: calc(var(--interspan-size-box) + var(--interspan-gap-item));
   --interspan-choice-slack: calc((var(--interspan-choice-height) - var(--interspan-size-box)) / 2);
@@ -43,7 +44,7 @@ div.interspan-choice:not([data-invalid]) {
 fieldset.interspan-choice:not([data-invalid]) {
   margin-block-end: calc(var(--interspan-choice-slack) * -1);
 }
-div.interspan-choice:not([data-invalid]) + div.interspan-choice {
+:not(.interspan-row) > div.interspan-choice:not([data-invalid]) + div.interspan-choice {
   --interspan-gap: inherit;
   margin-block-start: calc(var(--interspan-choice-slack) - var(--interspan-gap));
 }
