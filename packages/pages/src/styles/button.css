@@ -116,9 +116,11 @@
   background-color: var(--interspan-color-bg-subtle);
   color: var(--interspan-color-text);
 }
-/* Current: the place someone is in, where the button to it stands elsewhere. Words in ink with no fill, as the
-   current link in a row of soft ones, and no pointer. Soft words on a fill would read as disabled. */
+/* Current: the place someone is in, where the button to it stands elsewhere. Words in ink inside a line, with
+   no fill and no pointer. Soft words on a fill would read as disabled. The line takes no room, so nothing beside it moves. */
 .interspan-button[data-variant="current"] {
+  outline: var(--interspan-size-line) solid var(--interspan-color-border);
+  outline-offset: calc(var(--interspan-size-line) * -1);
   background-color: transparent;
   color: var(--interspan-color-text);
   cursor: default;

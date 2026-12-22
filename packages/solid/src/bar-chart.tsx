@@ -115,8 +115,9 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const run = horizontal ? H : W;
     const reach = horizontal ? W : H;
     const band = n ? run / n : 0;
-    // A quarter of each band is gap, never under a pixel and a half, so bars never touch.
-    const thickness = Math.max(1, band - Math.max(1.5, band / 4));
+    // Two fifths of each band is gap, never under a pixel and a half, and no bar is over 40: a week of days is seven bars, not
+    // seven blocks.
+    const thickness = Math.max(1, Math.min(40, band - Math.max(1.5, band * 0.4)));
     const bandStart = (i: number) => i * band + (band - thickness) / 2;
     const toPx = (v: number) => valueAtAxis(v) * reach;
     const second = line?.format ? matchScale(lineValues, scale, line.format) : undefined;
@@ -141,7 +142,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
         // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
         const spansYears = new Date(xs[0] ?? 0).getFullYear() !== new Date(xs.at(-1) ?? 0).getFullYear();
         const labelOf = (i: number, every: number) => shortTime(xs[i] ?? 0, step * every, spansYears);
-        // A label needs its characters (mono, 8 each at the axis size) and 12 of air before the next. A sparser rhythm can
+        // A label needs its characters (mono, 8 each at the axis size) and 40 of air before the next. A sparser rhythm can
         // name the month too ("Dec 13" for "13"), so each rhythm is measured with its own labels.
         const shown = (every: number) => data.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [i] : []));
         let every = 1;
@@ -149,7 +150,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
         // The last label moves in from the plot's end, so a rhythm must leave it that room too.
         const isTight = (every: number) => {
           const ticks = ticksAt(every);
-          return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 12 || clearLabels(ticks, W).length < ticks.length;
+          return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
         };
         while (every < n && isTight(every)) every++;
         return ticksAt(every);
