@@ -26,10 +26,13 @@ type RowLine = {
 export type RowChoice = RowLine & { value: string };
 
 /** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others.
+ * `topic` leads the description in ink: a message's subject before its first words.
+ * `expanded` says whether the row's own list is open under it, for a row that opens in place; open, its title is strong.
+ * `note` is a word in a column of its own before the trail, when `across`: which account, which list.
  * `actions` act on the row without opening it, as Archive on a message: with a pointer they show over the row's end while
  * it is pointed at or holds focus, in the end's own room, so nothing moves; on touch a swipe toward the start shows them,
  * and a swipe across most of the row does the first. The first is the one done most. */
-export type RowOpen = RowLine & { id: string; onOpen: () => void; actions?: { label: string; icon: JSX.Element; onSelect: () => void }[] };
+export type RowOpen = RowLine & { id: string; topic?: string; note?: string; expanded?: boolean; onOpen: () => void; actions?: { label: string; icon: JSX.Element; onSelect: () => void }[] };
 
 export type ChoiceRowsProps = {
   /** Read out for the list. */
@@ -49,6 +52,10 @@ export type OpenRowsProps = {
   label: string;
   /** Keep the status beside the title when only the second line is too long. */
   compact?: boolean;
+  /** Many rows to scan, as an inbox: each on one line in columns, the title, then its topic and description, then its
+   * note and trail, so names line up under names and times under times. An unread mark stands before the title. A list
+   * under 560 wide folds each row in two: the title and its trail, then the rest. */
+  across?: boolean;
   /** Id of the item currently shown in the adjacent panel or dialog. */
   current?: string;
   items: RowOpen[];
@@ -187,26 +194,59 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
   );
 }
 
+/** A row's words in columns. The mark's column holds what tells the row apart: its own mark, or unread. */
+function AcrossLine(props: { item: RowOpen }) {
+  const unread = () => (props.item.badge?.tone === "unread" ? props.item.badge : undefined);
+  const badge = () => (unread() ? undefined : props.item.badge);
+  return (
+    <span class="interspan-rows-line" data-unread={flag(unread() !== undefined)}>
+      <span class="interspan-rows-mark">
+        <Show
+          when={props.item.avatar}
+          fallback={<Show when={props.item.brand} fallback={props.item.icon}>{(brand) => <BrandMark name={brand()} />}</Show>}
+        >
+          {(person) => <Avatar {...person()} />}
+        </Show>
+        <Show when={unread()}>{(mark) => <Badge tone="unread">{mark().label}</Badge>}</Show>
+      </span>
+      <span class="interspan-rows-title">{props.item.title}</span>
+      <span class="interspan-rows-detail">
+        <Show when={props.item.topic}>
+          <span class="interspan-rows-topic">{props.item.topic}</span>
+        </Show>
+        {props.item.description ?? props.item.detail}
+      </span>
+      <span class="interspan-rows-note">{props.item.note}</span>
+      <span class="interspan-rows-trail">
+        <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
+        {typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}
+      </span>
+    </span>
+  );
+}
+
 /** Rows that each open something on a press, a dialog or a panel, and choose nothing: one button per row. */
 export function OpenRows(props: OpenRowsProps) {
   let list!: HTMLUListElement;
   stacked(() => list);
   const hasBrands = () => props.items.some((item) => item.brand || item.avatar || item.icon);
   return (
-    <ul ref={list} class="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
+    <ul ref={list} class="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} aria-label={props.label}>
       <For each={props.items}>
         {(item) => (
           <Show
             when={item.actions?.length}
             fallback={
               <li>
-                <button type="button" aria-current={props.current === item.id ? "true" : undefined} onClick={() => item.onOpen()}>
-                  <Line item={item} hasBrands={hasBrands()} />
+                <button type="button" aria-expanded={item.expanded} aria-current={props.current === item.id ? "true" : undefined} onClick={() => item.onOpen()}>
+                  <Show when={props.across} fallback={<Line item={item} hasBrands={hasBrands()} />}>
+                    <AcrossLine item={item} />
+                  </Show>
                 </button>
               </li>
             }
           >
-            <ActingRow item={item} isCurrent={props.current === item.id} hasBrands={hasBrands()} />
+            <ActingRow item={item} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands()} />
           </Show>
         )}
       </For>
@@ -219,7 +259,7 @@ const SLOP = 8;
 const THROUGH = 0.55;
 
 /** A row with actions of its own. The row and each action are separate buttons, side by side, never one inside another. */
-function ActingRow(props: { item: RowOpen; isCurrent: boolean; hasBrands: boolean }) {
+function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean; hasBrands: boolean }) {
   let row!: HTMLLIElement;
   let drag: { x: number; y: number; at: number; open: number; moved: boolean; sideways?: boolean } | null = null;
   let swiped = false;
@@ -283,6 +323,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; hasBrands: boolea
     >
       <button
         type="button"
+        aria-expanded={props.item.expanded}
         aria-current={props.isCurrent ? "true" : undefined}
         onClick={() => {
           // The press that ends a swipe is not a press on the row.
@@ -291,7 +332,9 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; hasBrands: boolea
           else props.item.onOpen();
         }}
       >
-        <Line item={props.item} hasBrands={props.hasBrands} />
+        <Show when={props.isAcross} fallback={<Line item={props.item} hasBrands={props.hasBrands} />}>
+          <AcrossLine item={props.item} />
+        </Show>
       </button>
       <span class="interspan-rows-actions">
         <For each={props.item.actions}>
