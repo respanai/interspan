@@ -195,8 +195,11 @@
     background-color: ButtonText;
   }
 }
+/* On a phone an option reads at the size of the value it becomes in the closed picker. */
 @media (max-width: 639px) {
-  .interspan-picker-search {
+  .interspan-picker-search,
+  .interspan-picker-option,
+  .interspan-picker-none {
     font-size: var(--interspan-size-input-phone);
   }
 }

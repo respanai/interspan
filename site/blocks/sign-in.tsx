@@ -45,10 +45,11 @@ export default function SignIn() {
               name="email"
               type="email"
               placeholder="name@example.com"
+              required
               value={email}
               onChange={setEmail}
             />
-            <Field label="Password" name="password" type="password" />
+            <Field label="Password" name="password" type="password" required />
           </Form>
         </Stack>
       </Narrow>

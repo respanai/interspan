@@ -231,7 +231,8 @@
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
   margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
 }
-@container (min-width:560px) {
+/* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
+@container (min-width: 35rem) {
   .interspan-table {
     table-layout: fixed;
   }

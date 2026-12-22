@@ -3,7 +3,9 @@
    so each stands centered on its line. One series is ink. A series that is an outcome takes its meaning (good, at risk, failed); a provider's series
    takes the provider's own color; two or more different things take the series colors, the first being yours. */
 @layer interspan.components {
+/* Values and dates run from the left in every language, so a page that reads from the right never parts the names from the line. */
 .interspan-chart {
+  direction: ltr;
   --interspan-chart-0: var(--interspan-color-text);
   --interspan-chart-1: color-mix(in oklch, var(--interspan-color-text) 62%, var(--interspan-color-bg));
   --interspan-chart-2: color-mix(in oklch, var(--interspan-color-text) 42%, var(--interspan-color-bg));
@@ -455,7 +457,10 @@
   color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
+/* A signed number reads from the left in every language, so its sign leads. */
 .interspan-stat-change {
+  direction: ltr;
+  inline-size: fit-content;
   font: var(--interspan-font-label);
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);

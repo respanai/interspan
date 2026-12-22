@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.114.1 (2026-12-22)
+
+- Picker and Menu: on a phone an option is 16, the size of the value it becomes in the closed picker.
+- Table: with a larger browser text size a table keeps its words whole and scrolls sideways, in place of breaking names letter by letter.
+- Charts: values and dates run from the left on a page that reads from the right too, so each date stays under its point. A Stat's change keeps its sign in front.
+- AgentWorkspace: messages and the work between them stand 24 apart, more than anything inside one.
+- Sign in block: both fields are required.
+
 ## 0.114.0 (2026-12-22)
 
 Every issue from a full audit of the system, fixed.
