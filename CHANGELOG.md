@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.129.0 (2026-12-22)
+
+- BarChart: thinner bars, two fifths of each step is air, and none is over 40 wide. Dates stand further apart.
+- LineChart, AreaChart and BarChart: the grid lines above the base are a step fainter.
+- Figures: with `value`, the chosen one is in ink and the others a step softer.
+- Share: a row's part of the whole for a cell of a Table, the percent, then a bar.
+- Button `current`: words in ink inside a line, the size it was.
+- The same in `@interspan/solid`.
+
 ## 0.128.0 (2026-12-22)
 
 - Figures: `value`, `onChange` and `label` make them choose what the chart under them draws. Names stand over their numbers on one hairline, and the chosen one's is ink. `still` keeps one that has nothing to draw as words.
