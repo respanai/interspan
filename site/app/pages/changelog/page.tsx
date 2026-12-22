@@ -18,6 +18,15 @@ export const metadata = docMetadata(
 
 /** What a release added, shown live: the component's own example, with its page one click away. */
 const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
+  "0.121.0": [
+    { name: "Command", example: "command/live" },
+    { name: "Inspector", example: "inspector/sheet" },
+    { name: "BarChart", example: "barchart/line" },
+    { name: "Tooltip", example: "tooltip/keys" },
+    { name: "TabLinks", example: "tabs/links" },
+    { name: "Heading", example: "heading/facts" },
+    { name: "Status", example: "badge/status" },
+  ],
   "0.117.0": [
     { name: "Table", example: "table/unfold" },
     { name: "Picker", example: "picker/load" },

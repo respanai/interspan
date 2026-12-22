@@ -353,6 +353,7 @@ export const travel = { value: 4, use: "Distance of an arrival" } as const;
 export const opacity = {
   pressed: { value: 0.64, use: "A press on a touch screen" },
   veil: { value: 0.24, use: "The veil behind a dialog" },
+  held: { value: 0.4, use: "What stays in view while its next contents load" },
 } as const;
 
 // Window widths where the layout changes, and the width a table needs before its columns follow the column rule.

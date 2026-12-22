@@ -14,6 +14,9 @@ export default function Page() {
         <Example name="badge/basic" />
         <p>Use <Code>unread</Code> with a short screen reader label such as Unread. A blue square marks new activity. Navigation and Rows also emphasize the title.</p>
       </Section>
+      <Section name="Status">
+        <Example name="badge/status" />
+      </Section>
       <Section name="Method colors">
         <Table
           columns={[{ name: "Method", nowrap: true }, { name: "Color" }]}
@@ -31,6 +34,7 @@ export default function Page() {
           rows={[
             [<Code key="0" copy>tone</Code>, "neutral, success, warning, error, unread", "Required"],
             [<Code key="1" copy>mono</Code>, "For codes and versions.", "false"],
+            [<Code key="status" copy>Status</Code>, "tone: neutral, success, warning, error. For a column or running text.", "Required"],
             [<Code key="2" copy>method</Code>, "Method only: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS", "Required"],
           ]}
         />

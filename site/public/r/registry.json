@@ -270,7 +270,8 @@
       "title": "Interspan tooltip",
       "dependencies": [],
       "registryDependencies": [
-        "https://interspan.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/kbd.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tooltip.css.",
       "files": [
@@ -439,6 +440,16 @@
           "path": "packages/pages/src/command.tsx",
           "type": "registry:file",
           "target": "components/interspan/command.tsx"
+        },
+        {
+          "path": "packages/pages/src/command-match.ts",
+          "type": "registry:file",
+          "target": "components/interspan/command-match.ts"
+        },
+        {
+          "path": "packages/pages/src/option-loader.ts",
+          "type": "registry:file",
+          "target": "components/interspan/option-loader.ts"
         },
         {
           "path": "packages/pages/src/styles/command.css",

@@ -134,6 +134,7 @@
   --interspan-travel: 4px;
   --interspan-opacity-pressed: 0.64;
   --interspan-opacity-veil: 0.24;
+  --interspan-opacity-held: 0.4;
 
   --interspan-layout-columns: 4;
   --interspan-layout-margin: calc(var(--interspan-unit) * 8);

@@ -13,6 +13,19 @@ export function Badge(props: { tone: BadgeTone; mono?: boolean; children: JSX.El
   );
 }
 
+export type StatusTone = Exclude<BadgeTone, "unread">;
+
+/** How a thing stands, in running text or a column of a table: a square in the color of what it means, then the words. A
+ * color only for what someone should see: error for what failed or is blocked, warning for what needs a look, success for a
+ * good outcome worth marking. neutral is the normal state, and steps back. In a page's title use a Badge. */
+export function Status(props: { tone: StatusTone; children: JSX.Element }) {
+  return (
+    <span class="interspan-status" data-tone={props.tone}>
+      {props.children}
+    </span>
+  );
+}
+
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS";
 
 // Color says what a call does to data: deleting is red, changing is orange, adding is green, reading is plain.

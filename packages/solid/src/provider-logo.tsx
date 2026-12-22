@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 
 /**
  * Provider logos, one color: each takes the color of the text around it, so it works on any background, light or dark.
@@ -77,12 +77,32 @@ const LOGOS = {
 
 export type ProviderName = keyof typeof LOGOS;
 
-/** A provider's logo, square, as tall as the box it sits in. Read out by name unless `decorative`, as beside its written name. */
-export function ProviderLogo(props: { name: ProviderName; decorative?: boolean; size?: "icon" }) {
+/**
+ * A provider's logo, square, as tall as the box it sits in. Read out by name unless `decorative`, as beside its written name.
+ * A `name` from the set draws in the color of the text, or `colored` in the provider's own. For any other provider give its
+ * picture as `src` and its name as `label`: it stands on a white ground in both modes, as brand art is drawn for, and until
+ * it is there, or when there is none, the first letter stands in.
+ */
+export function ProviderLogo(
+  props: { decorative?: boolean; size?: "icon" } & (
+    | { name: ProviderName; colored?: boolean; src?: never; label?: never }
+    | { src: string | null; label: string; name?: never; colored?: never }
+  ),
+) {
+  return (
+    <Show when={props.name} fallback={<ProviderPicture src={props.src ?? null} label={props.label ?? ""} decorative={props.decorative} size={props.size} />}>
+      {(name) => <ProviderMark name={name()} decorative={props.decorative} size={props.size} colored={props.colored} />}
+    </Show>
+  );
+}
+
+function ProviderMark(props: { name: ProviderName; decorative?: boolean; size?: "icon"; colored?: boolean }) {
   const logo = () => LOGOS[props.name];
   return (
     <svg
-      class="interspan-provider-logo" data-size={props.size}
+      class="interspan-provider-logo"
+      data-size={props.size}
+      data-provider={props.colored ? props.name : undefined}
       viewBox={logo().viewBox}
       fill="currentColor"
       role={props.decorative ? undefined : "img"}
@@ -92,4 +112,27 @@ export function ProviderLogo(props: { name: ProviderName; decorative?: boolean; 
       <For each={logo().paths as readonly string[]}>{(d) => <path d={d} />}</For>
     </svg>
   );
+}
+
+function ProviderPicture(props: { src: string | null; label: string; decorative?: boolean; size?: "icon" }) {
+  return (
+    <span
+      class="interspan-provider-logo"
+      data-size={props.size}
+      data-picture=""
+      role={props.decorative ? undefined : "img"}
+      aria-label={props.decorative ? undefined : props.label}
+      aria-hidden={props.decorative ? true : undefined}
+    >
+      {props.label.trim().slice(0, 1).toUpperCase()}
+      <Show when={props.src} keyed>
+        {(src) => <img ref={syncPicture} src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => syncPicture(e.currentTarget)} onError={(e) => syncPicture(e.currentTarget)} />}
+      </Show>
+    </span>
+  );
+}
+
+// The load or error event can precede hydration. Check the mounted image too.
+function syncPicture(image: HTMLImageElement) {
+  image.toggleAttribute("data-loaded", image.complete && image.naturalWidth > 0);
 }

@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Inline">
         <Example name="code/inline" />
       </Section>
+      <Section name="A value to copy">
+        <Example name="code/copy-text" />
+      </Section>
       <Section name="Block">
         <Example name="code/block" />
       </Section>
@@ -42,6 +45,13 @@ export default function Page() {
               </Code>,
               "children",
               "The name, as text.",
+            ],
+            [
+              <Code key="copy-text" copy>
+                CopyText
+              </Code>,
+              "children, text",
+              "The value as shown, and what it copies when that differs.",
             ],
             [
               <Code key="2" copy>

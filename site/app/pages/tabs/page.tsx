@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="Switch">
         <Example name="tabs/switch" />
       </Section>
+      <Section name="Links">
+        <Example name="tabs/links" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -61,6 +64,13 @@ export default function Page() {
               </Code>,
               "Runs with the name of the tab chosen.",
               "None",
+            ],
+            [
+              <Code key="links" copy>
+                TabLinks
+              </Code>,
+              "Views that are pages. label, tabs with name, href and count, and current, the open one's name.",
+              "",
             ],
             [
               <Code key="n0" copy>

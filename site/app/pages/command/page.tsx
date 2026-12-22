@@ -13,13 +13,19 @@ export default function Page() {
       <Section name="Example">
         <Example name="command/basic" />
       </Section>
+      <Section name="Live results">
+        <Example name="command/live" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
-            [<Code key="1" copy>items</Code>, "group, title, trail, keywords, and one of href, copy or run.", "Required"],
+            [<Code key="1" copy>items</Code>, "group, title, icon, detail, trail or keys, keywords, and one of href, copy or run.", "Required"],
+            [<Code key="sources" copy>sources</Code>, "name and load, for what is looked up while typing. Each shows as it answers and can fail on its own.", "None"],
+            [<Code key="start" copy>start</Code>, "The groups listed before anything is typed.", "The first"],
             [<Code key="2" copy>placeholder</Code>, "What the field asks for.", "Required"],
             [<Code key="icon" copy>icon</Code>, "A decorative icon before Search in the desktop sidebar.", "None"],
+            [<Code key="open" copy>open, onOpenChange</Code>, "Held by the page, which draws its own opener. The keys still open it.", "Its own trigger"],
           ]}
         />
       </Section>

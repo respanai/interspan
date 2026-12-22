@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode } from "react";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
 
+export type HeadingFact = { name: string; value: ReactNode };
 export type HeadingSize = "display" | "title" | "heading";
 const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
 
@@ -20,8 +21,12 @@ export function Heading(props: {
   title: string;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
+  /** What it is or stands at, on the title's line: a Badge, a star. */
+  badges?: ReactNode;
   /** One or two plain sentences. */
   description?: ReactNode;
+  /** What there is to know of it at a glance, on one line under the title, the most important first. */
+  facts?: HeadingFact[];
   /** Buttons for what the page or part is for. One primary at most. */
   actions?: ReactNode;
   /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app the
@@ -39,30 +44,50 @@ export function Heading(props: {
     rename?.onEditingChange(false);
     if (focus) heading.current?.focus({ preventScroll: true });
   };
-  return (
-    <div className="interspan-heading" data-size={size}>
-      <Tag className="interspan-heading-title" id={props.id} ref={heading}
-        tabIndex={rename ? -1 : undefined}
-        onDoubleClick={rename && !rename.editing ? event => {
-          if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const title = (
+    <Tag className="interspan-heading-title" id={props.id} ref={heading}
+      tabIndex={rename ? -1 : undefined}
+      onDoubleClick={rename && !rename.editing ? event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        rename.onEditingChange(true);
+      } : undefined}
+      onKeyDown={rename && !rename.editing ? event => {
+        if (event.key === "F2") {
           event.preventDefault();
           rename.onEditingChange(true);
-        } : undefined}
-        onKeyDown={rename && !rename.editing ? event => {
-          if (event.key === "F2") {
-            event.preventDefault();
-            rename.onEditingChange(true);
-          }
-        } : undefined}
-      >
-        {rename?.editing ? <>
-          <span aria-hidden="true" className="interspan-rename-sizer">{props.title}</span>
-          <RenameInput value={props.title} options={rename} onClose={finish} onError={setError} />
-        </> : props.title}
-      </Tag>
+        }
+      } : undefined}
+    >
+      {rename?.editing ? <>
+        <span aria-hidden="true" className="interspan-rename-sizer">{props.title}</span>
+        <RenameInput value={props.title} options={rename} onClose={finish} onError={setError} />
+      </> : props.title}
+    </Tag>
+  );
+  return (
+    <div className="interspan-heading" data-size={size}>
+      {props.badges ? (
+        <div className="interspan-heading-name">
+          {title}
+          <div className="interspan-heading-badges">{props.badges}</div>
+        </div>
+      ) : (
+        title
+      )}
       {props.actions ? <div className="interspan-heading-actions">{props.actions}</div> : null}
       {rename?.editing && error ? <span role="alert" className="interspan-rename-error">{error}</span> : null}
       {props.description ? <p className="interspan-heading-description">{props.description}</p> : null}
+      {props.facts?.length ? (
+        <dl className="interspan-heading-facts">
+          {props.facts.map((fact) => (
+            <div key={fact.name}>
+              <dt>{fact.name}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       {props.tools ? <div className="interspan-heading-tools">{props.tools}</div> : null}
     </div>
   );

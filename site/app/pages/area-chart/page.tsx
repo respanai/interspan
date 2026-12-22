@@ -26,6 +26,7 @@ export default function Page() {
             [<Code key="g" copy>marks</Code>, "Lines at values: value, label, tone", "None"],
             [<Code key="h" copy>partial</Code>, "The last row is a period still running", "false"],
             [<Code key="i" copy>onSelect</Code>, "A point or bar pressed, or Enter on the one in focus", "None"],
+            [<Code key="h1" copy>onHiddenChange</Code>, "Makes each series' name a button that hides it. hidden holds the keys", "None"],
           ]}
         />
       </Section>

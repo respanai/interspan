@@ -40,6 +40,28 @@
 .interspan-chart-names {
   grid-column: 3;
 }
+/* A second value axis stands at the plot's end, before the names. */
+.interspan-chart[data-second] {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+.interspan-chart-values[data-end] {
+  grid-column: 3;
+}
+.interspan-chart[data-second] .interspan-chart-names {
+  grid-column: 4;
+}
+/* Lying down, long names take up to half the chart, then end in dots. */
+.interspan-chart[data-horizontal] {
+  grid-template-columns: fit-content(50%) minmax(0, 1fr) auto;
+}
+.interspan-chart[data-horizontal] .interspan-chart-values {
+  min-inline-size: 0;
+}
+.interspan-chart[data-horizontal] .interspan-chart-value {
+  max-inline-size: 100%;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+}
 .interspan-chart-plot {
   position: relative;
   grid-row: 1;
@@ -113,6 +135,40 @@
 }
 .interspan-chart[data-horizontal] .interspan-chart-value {
   color: var(--interspan-color-text-secondary);
+}
+/* A row that leads somewhere: its name is the link, a line of the chart high. The one chosen is set in ink. */
+.interspan-chart[data-horizontal] :is(a.interspan-chart-value, .interspan-chart-value:is([data-current], [data-pressed])) {
+  text-decoration: none;
+  cursor: pointer;
+}
+a.interspan-chart-value::after,
+button.interspan-chart-name::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc(50% - var(--interspan-space-24) / 2);
+}
+.interspan-chart[data-horizontal] .interspan-chart-value:is([aria-current], [data-current]) {
+  color: var(--interspan-color-text);
+}
+/* A name that hides its series. Hidden, it waits at the foot of the names, struck through. */
+button.interspan-chart-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+button.interspan-chart-name[aria-pressed="false"] {
+  color: var(--interspan-color-text-tertiary);
+  text-decoration: line-through;
+}
+@media (hover: hover) {
+  .interspan-chart[data-horizontal] .interspan-chart-value:is(a, [data-pressed]):hover,
+  button.interspan-chart-name:hover {
+    color: var(--interspan-color-text);
+  }
 }
 
 .interspan-chart-svg {
