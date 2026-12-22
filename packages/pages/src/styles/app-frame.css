@@ -119,8 +119,9 @@
    sideways, and the inspector lies over the screen's right under the header. */
 @media (max-width: 1099px) {
   /* The work is a canvas, not a page: it keeps a working width and its desktop columns, and scrolls sideways to them, as a
-     timeline squeezed to a phone would show nothing. Work that fits the window itself (`fit`) takes the canvas's width instead. */
-  .interspan-app-frame:not([data-fit]) .interspan-app-frame-work {
+     timeline squeezed to a phone would show nothing. Work that fits the window itself (`fit`) takes the canvas's width instead. No stronger than
+     one class, so a frame made of this one (AgentWorkspace) still says its own. */
+  :where(.interspan-app-frame:not([data-fit])) .interspan-app-frame-work {
     min-inline-size: max(calc(100cqi - var(--interspan-space-8)), calc(var(--interspan-space-168) * 6));
   }
   .interspan-app-frame-work .interspan-cell[data-span] {
