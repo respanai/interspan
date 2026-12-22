@@ -58,6 +58,7 @@
   grid-row: 2;
   grid-column: 2;
   block-size: 1cap;
+  container-type: inline-size;
 }
 
 /* Numbers are mono, so a column of them lines up; names stay in the text face. */
@@ -77,13 +78,10 @@
 .interspan-chart-tick {
   position: absolute;
   inset-block-start: 0;
-  translate: -50% 0;
-}
-.interspan-chart-tick[data-edge="start"] {
-  translate: 0 0;
-}
-.interspan-chart-tick[data-edge="end"] {
-  translate: -100% 0;
+  inset-inline-start: calc(var(--interspan-chart-at) * 100cqi);
+  /* Centered on its point. One that would run past either end of the plot moves in by just as much, so it stays under its
+     own point and never under its neighbour's. */
+  translate: max(var(--interspan-chart-at) * -100cqi, min(-50%, (1 - var(--interspan-chart-at)) * 100cqi - 100%)) 0;
 }
 /* Every label again, with no height and unseen: the widest sets its column's width. */
 .interspan-chart-sizer {

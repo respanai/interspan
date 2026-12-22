@@ -50,7 +50,7 @@ export const registry = {
   "one-time-code": { files: ["one-time-code.tsx", "field-error.ts", "styles/one-time-code.css"] },
   tabs: { files: ["tabs.tsx", "focus-stop.ts", "styles/tabs.css"], needs: ["scroll-area"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
-  dialog: { files: ["dialog.tsx", "field-error.ts", "styles/dialog.css"], needs: ["text", "button", "code", "scroll-area", "tabs"] },
+  dialog: { files: ["dialog.tsx", "dialog-place.ts", "field-error.ts", "styles/dialog.css"], needs: ["text", "button", "code", "scroll-area", "tabs"] },
   form: { files: ["form.tsx", "styles/form.css"] },
   stepper: { files: ["stepper.tsx", "styles/stepper.css"] },
   mode: { files: ["mode.tsx", "mode-switch.tsx", "mode-script.ts", "styles/mode.css"], needs: ["link", "tooltip", "segmented"] },

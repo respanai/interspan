@@ -94,7 +94,7 @@ export default function Settings() {
           rows={MEMBERS.map((m) => [
             <>
               {m.name}{" "}
-              <Text as="span" size="body" tone="tertiary">
+              <Text as="span" size="label" tone="tertiary">
                 {m.email}
               </Text>
             </>,

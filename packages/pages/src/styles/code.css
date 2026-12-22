@@ -68,6 +68,16 @@
   .interspan-code-block code {
     font: inherit;
   }
+  /* A value with no lines of its own (a key, a token) wraps instead: the whole of it shows, broken wherever the line ends. */
+  .interspan-code-block[data-wrap] pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  /* The mark for what is left out ("…9f2c") is drawn in the text face: mono squeezes its three dots into one letter. */
+  .interspan-code-cut {
+    font-family: var(--interspan-font-family-sans);
+    letter-spacing: normal;
+  }
   /* A line longer than the block scrolls sideways and fades at the edge it continues past (ScrollArea's rules). */
   /* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
   button.interspan-code::after {

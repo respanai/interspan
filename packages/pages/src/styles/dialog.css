@@ -12,6 +12,15 @@
   background: var(--interspan-color-bg-raised);
   --interspan-ground: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
+  /* A dialog can stand outside the page's own root (a sign-in card), so its words bring their font. */
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  /* Fields and quiet buttons sit on the raised card, so their fill is the raised one: in dark it is a step up, or they vanish into it. */
+  --interspan-color-bg-subtle: var(--interspan-color-bg-raised-hover);
+}
+:is(:root[data-mode="dark"], .interspan[data-mode="dark"]) .interspan-dialog {
+  --interspan-color-bg-subtle-hover: var(--interspan-color-gray-4);
+  --interspan-color-bg-subtle-pressed: color-mix(in oklch, var(--interspan-color-gray-4) 60%, var(--interspan-color-gray-5));
 }
 /* The card holds focus only when it has nothing to press: it never rings. */
 .interspan-dialog:focus-visible {

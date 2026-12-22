@@ -52,16 +52,22 @@
   justify-content: end;
   gap: var(--interspan-space-8);
 }
-.interspan-app-frame-bar .interspan-heading-actions {
+/* In an app on a phone every control is a finger high, so it overhangs the title by that much more. */
+@media (max-width: 639px) {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading-actions {
+    margin-block: calc((1cap - var(--interspan-control-large-height)) / 2);
+  }
+}
+.interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
   margin-block: 0;
 }
-/* On a phone a page title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
+/* On a phone a document's title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
    is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
 @media (max-width: 639px) {
-  .interspan-heading[data-size="display"]:has(> .interspan-heading-actions) {
+  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *):has(> .interspan-heading-actions) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .interspan-heading[data-size="display"] > .interspan-heading-actions {
+  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *) > .interspan-heading-actions {
     grid-column: 1;
     grid-row: auto;
     order: 1;

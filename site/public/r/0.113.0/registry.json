@@ -63,11 +63,6 @@
           "target": "components/interspan/scroll-state.ts"
         },
         {
-          "path": "packages/pages/src/focus-stop.ts",
-          "type": "registry:file",
-          "target": "components/interspan/focus-stop.ts"
-        },
-        {
           "path": "packages/pages/src/zoom.ts",
           "type": "registry:file",
           "target": "components/interspan/zoom.ts"
@@ -612,11 +607,6 @@
           "target": "components/interspan/field-error.ts"
         },
         {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
-        },
-        {
           "path": "packages/pages/src/date-input.tsx",
           "type": "registry:file",
           "target": "components/interspan/date-input.tsx"
@@ -648,11 +638,6 @@
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
-        },
-        {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
         },
         {
           "path": "packages/pages/src/styles/select.css",
@@ -729,16 +714,6 @@
           "path": "packages/pages/src/checkbox.tsx",
           "type": "registry:file",
           "target": "components/interspan/checkbox.tsx"
-        },
-        {
-          "path": "packages/pages/src/field-error.ts",
-          "type": "registry:file",
-          "target": "components/interspan/field-error.ts"
-        },
-        {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
         },
         {
           "path": "packages/pages/src/styles/choice.css",
@@ -856,16 +831,6 @@
           "path": "packages/pages/src/radio-group.tsx",
           "type": "registry:file",
           "target": "components/interspan/radio-group.tsx"
-        },
-        {
-          "path": "packages/pages/src/field-error.ts",
-          "type": "registry:file",
-          "target": "components/interspan/field-error.ts"
-        },
-        {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
         },
         {
           "path": "packages/pages/src/styles/choice.css",
@@ -999,6 +964,11 @@
           "target": "components/interspan/dialog.tsx"
         },
         {
+          "path": "packages/pages/src/dialog-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/dialog-place.ts"
+        },
+        {
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
@@ -1076,11 +1046,6 @@
           "path": "packages/pages/src/mode-switch.tsx",
           "type": "registry:file",
           "target": "components/interspan/mode-switch.tsx"
-        },
-        {
-          "path": "packages/pages/src/mode-script.ts",
-          "type": "registry:file",
-          "target": "components/interspan/mode-script.ts"
         },
         {
           "path": "packages/pages/src/styles/mode.css",

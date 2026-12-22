@@ -62,6 +62,15 @@ export default function Page() {
               "The file the lines belong in.",
             ],
             [
+              <Code key="wrap-block" copy>
+                CodeBlock
+              </Code>,
+              <Code key="wrap" copy>
+                wrap
+              </Code>,
+              "Long lines break to the next, for a key or an address that must be seen whole.",
+            ],
+            [
               <Code key="5" copy>
                 highlight
               </Code>,

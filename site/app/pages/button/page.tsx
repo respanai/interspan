@@ -69,6 +69,12 @@ export default function Page() {
           <Code copy>pending</Code> while its action runs: a ring turns in place of the words and presses do nothing. Size, place and fill stay, so nothing beside it moves. Dialog's buttons do this on their own.
         </Text>
       </Section>
+      <Section name="Saved">
+        <Example name="button/saved" />
+        <Text size="body">
+          <Code copy>saved</Code> for a moment after a Save worked: the button says Saved in its own width, so nothing beside it moves. Give it false from the start, so the width already holds both words.
+        </Text>
+      </Section>
       <Section name="Copy">
         <Example name="button/copy" />
         <Text size="body">
@@ -250,6 +256,13 @@ export default function Page() {
               </Code>,
               "Its action runs: a ring turns in its place, at its size, and presses do nothing. Not on a link or a copy button.",
               "false",
+            ],
+            [
+              <Code key="saved" copy>
+                saved
+              </Code>,
+              "It worked: the button says Saved in its own width, for as long as this is true. Not on a link or a copy button.",
+              "None",
             ],
             [
               <Code key="6" copy>

@@ -605,7 +605,10 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         const labels = ".interspan-field > label, .interspan-select > label, legend, th, .interspan-segmented-label, .interspan-slider > label, .interspan-meter-label";
         for (const section of document.querySelectorAll(".interspan-page:is([data-layout=app], [data-layout=screen]) .interspan-section[data-named]")) {
           const name = section.querySelector(".interspan-section-name");
-          const its = [...section.querySelectorAll(items)].filter((el) => seen(el) && (el.matches("input, select") || own(el)));
+          const its = [...section.querySelectorAll(items)].filter((el) => seen(el) && (el.matches("input, select") || own(el)))
+            // A table and the buttons in it are label sized in every group. On a phone the fields and buttons around it are
+            // finger sized, so only there it stands apart.
+            .filter((el) => innerWidth >= 640 || !el.closest("td"));
           const sizes = [...new Set(its.map(size))];
           const what = name?.innerText.trim() || "section";
           if (sizes.length > 1) out.push(`“${what}” sets its items at ${sizes.join(", ")} (want one size)`);

@@ -1,4 +1,4 @@
-import { For, Show, type JSX } from "solid-js";
+import { createSignal, For, onMount, onCleanup, Show, type JSX } from "solid-js";
 import { Button } from "./button";
 import { flag } from "./flag";
 import { ScrollThumb } from "./scroll-thumb";
@@ -14,6 +14,7 @@ export type TableSort = { column: number; direction: "ascending" | "descending" 
 export type TableState = { kind: "empty"; message: string } | { kind: "error"; message: string; retry?: () => void };
 
 export type TableColumn = {
+  /** Empty for a column of actions: it is read out as Actions. */
   name: string;
   /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
   hideName?: boolean;
@@ -27,6 +28,8 @@ export type TableColumn = {
   under?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;
+  /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window. */
+  fold?: boolean;
   /** Its name is a button that sorts the rows by it, through the table's onSort. */
   sortable?: boolean;
 } & (
@@ -69,6 +72,17 @@ export function Table(props: {
   state?: TableState;
   loading?: boolean;
 }) {
+  // An element stands in one place at a time, so a folded cell's words move to the first column on a phone and back.
+  const [isPhone, setIsPhone] = createSignal(false);
+  onMount(() => {
+    if (!props.columns.some((c) => c.fold)) return;
+    const phone = window.matchMedia("(max-width: 639px)");
+    const read = () => setIsPhone(phone.matches);
+    read();
+    phone.addEventListener("change", read);
+    onCleanup(() => phone.removeEventListener("change", read));
+  });
+  const folded = () => (isPhone() ? props.columns.flatMap((c, j) => (c.fold && j > 0 ? [j] : [])) : []);
   const isBlank = () => props.loading === true && (props.state !== undefined || props.rows.length === 0);
   const state = () => (isBlank() ? undefined : props.state);
   const directionOf = (j: number) => (props.sort?.column === j ? props.sort.direction : undefined);
@@ -98,7 +112,7 @@ export function Table(props: {
         c.name
       );
     return (
-      <Show when={props.header !== false && !c.hideName} fallback={<span class="interspan-visually-hidden">{c.name}</span>}>
+      <Show when={c.name && !c.hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{c.name || "Actions"}</span>}>
         <Show when={c.hint} fallback={name()}>
           {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
         </Show>
@@ -123,6 +137,7 @@ export function Table(props: {
                     data-wide={flag(c.wide)}
                     data-under={flag(c.under)}
                     data-nowrap={flag(c.nowrap)}
+                    data-fold={flag(c.fold && j() > 0)}
                     aria-sort={isSortable(c) && props.header !== false ? directionOf(j()) : undefined}
                   >
                     {nameOf(c, j)}
@@ -156,8 +171,13 @@ export function Table(props: {
                   <tr>
                     <For each={props.columns}>
                       {(c, j) => (
-                        <td data-align={c.align ?? "start"} data-tone={c.tone ?? "primary"} data-nowrap={flag(c.nowrap)} data-narrow={flag(c.narrow)} data-under={flag(c.under)}>
-                          {row[j()]}
+                        <td data-align={c.align ?? "start"} data-tone={c.tone ?? "primary"} data-nowrap={flag(c.nowrap)} data-narrow={flag(c.narrow)} data-under={flag(c.under)} data-fold={flag(c.fold && j() > 0)}>
+                          <Show when={!folded().includes(j())}>{row[j()]}</Show>
+                          <Show when={j() === 0 && folded().some((k) => row[k])}>
+                            <span class="interspan-table-folded">
+                              <For each={folded().filter((k) => row[k])}>{(k) => <span>{row[k]}</span>}</For>
+                            </span>
+                          </Show>
                         </td>
                       )}
                     </For>

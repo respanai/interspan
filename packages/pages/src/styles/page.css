@@ -178,6 +178,54 @@
   /* Two of the document's three columns: where a paragraph with a margin note keeps its words. */
   --interspan-page-reading: calc((100cqi - var(--interspan-layout-gutter) * 2) / 3 * 2 + var(--interspan-layout-gutter));
 }
+/* Skip to content: an app's first tab stop, seen only while it has focus. The main it moves to shows no ring of its own. */
+.interspan-page-skip {
+  position: fixed;
+  z-index: 3;
+  inset-block-start: var(--interspan-space-8);
+  inset-inline-start: var(--interspan-space-8);
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  text-decoration: none;
+}
+.interspan-page-skip:not(:focus) {
+  opacity: 0;
+  translate: 0 calc(-100% - var(--interspan-space-16));
+}
+.interspan-page-main:focus {
+  outline: none;
+}
+/* While the next page loads: a hairline across the window's top that runs most of the way and waits, so a press answers at
+   once. It lies over the page and moves nothing. */
+.interspan-page-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  block-size: var(--interspan-size-outline);
+  overflow: clip;
+  pointer-events: none;
+}
+.interspan-page-progress::before {
+  content: "";
+  display: block;
+  block-size: 100%;
+  background: var(--interspan-color-text-secondary);
+  translate: -10% 0;
+  animation: interspan-page-progress calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-arrive);
+}
+@keyframes interspan-page-progress {
+  from {
+    translate: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-page-progress::before {
+    animation: none;
+  }
+}
 /* The browser scrolls focused items clear of the app header and title. */
 :root[data-interspan-page] {
   scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-space-4));
@@ -1337,6 +1385,25 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
   max-inline-size: calc(var(--interspan-space-168) * 4);
 }
+/* One column: every part of an app page ends on one edge, six modules in (1008), so the title's button, a chart, a table
+   and a settings group line up on any window, and names never stand far from their numbers. A page of settings is one
+   always; Page's width sets it for the whole app. A section's name takes what its part leaves. */
+.interspan-page[data-layout="app"][data-width="column"] .interspan-page-main,
+.interspan-page[data-layout="app"] .interspan-page-main:has(> .interspan-section[data-named]) {
+  inline-size: 100%;
+  max-inline-size: calc(var(--interspan-space-168) * 6);
+}
+@media (min-width: 1100px) {
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-section[data-named] {
+    grid-template-columns: minmax(var(--interspan-space-104), 1fr) minmax(0, calc(var(--interspan-space-168) * 4));
+  }
+}
+/* Under the desktop width the name stands over its part, so in one column the part runs to the same edge as a table or a chart on the next page. */
+@media (max-width: 1099px) {
+  .interspan-page[data-layout="app"][data-width="column"] .interspan-section[data-named] > .interspan-section-content {
+    max-inline-size: none;
+  }
+}
 /* A named section lays out its own parts, as a Form does its fields: each 24 under the last, so a field, a table, its
    button and a note stand one step apart whoever writes the page, and no section picks a gap of its own. A label and
    its control, or a list's lines, are one part, and keep their own closer step inside it. */
@@ -1359,13 +1426,17 @@
   }
 }
 /* One size per level: in a settings group, everything a person reads as an item (a field's words, a button's, an
-   option, a row of a table, a line of words) is set at the group's control size, so nothing in the group outsizes
+   option, a line of words) is set at the group's control size, so nothing in the group outsizes
    another item: the label size on a desktop, the input's size on a phone. Labels and column names stay a step under. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-text[data-size="body"],
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice .interspan-choice-option,
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-table td {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice .interspan-choice-option {
   font: var(--interspan-control-font);
   letter-spacing: var(--interspan-control-tracking);
+}
+/* A table reads at one size wherever it stands, in a settings group or on its own, and on a phone too. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table .interspan-text[data-size="body"] {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
 }
 /* A parent never reads smaller than what it holds: on a phone, where the items take the input's size, a section's name
    takes the heading's. */

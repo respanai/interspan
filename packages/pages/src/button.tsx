@@ -4,7 +4,7 @@ import { flag, passThrough, type PassThroughProps } from "./flag";
 import { Anchor } from "./link";
 import { opening, type LinkOpening } from "./link-opening";
 import { Tooltip } from "./tooltip";
-import { CopyingButton } from "./copy-button";
+import { CopyingButton, CopyLabel } from "./copy-button";
 
 export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
@@ -25,7 +25,7 @@ type Labelled = { children: ReactNode; leftIcon?: ReactNode; rightIcon?: ReactNo
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
 type IconOnly = { icon: ReactNode; label: string; children?: never; leftIcon?: never; rightIcon?: never };
 
-type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; pending?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 type NotALink = { download?: never; prefetch?: never; newTab?: never };
 type AsButton = NotALink & {
   href?: never;
@@ -35,6 +35,9 @@ type AsButton = NotALink & {
   /** Its action is running: a ring turns where the words were and presses do nothing. The button keeps its size, place
    * and fill, so nothing beside it moves. Announce the outcome on the page; never swap the words for "Saving…". */
   pending?: boolean;
+  /** For a Save: true for a moment after it worked. The button says "Saved" in its own width, so nothing beside it moves.
+   * Give it from the start (false), so the width already holds both words. */
+  saved?: boolean;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   type?: "button" | "submit";
   /** The id of the form it submits, when it sits outside that form, such as in a dialog's footer. */
@@ -52,7 +55,7 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 
 export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 
@@ -79,10 +82,16 @@ export function Button({ ref, ...props }: ButtonProps) {
     <>
       {mark}
       {left}
-      <span className="interspan-button-label">
-        {props.children}
-        {isOut && !props.rightIcon ? <span aria-hidden="true"> ↗</span> : null}
-      </span>
+      {props.saved === undefined ? (
+        <span className="interspan-button-label">
+          {props.children}
+          {isOut && !props.rightIcon ? <span aria-hidden="true"> ↗</span> : null}
+        </span>
+      ) : (
+        <CopyLabel isCopied={props.saved} done="Saved">
+          {props.children}
+        </CopyLabel>
+      )}
       {right}
       {mark}
     </>
@@ -92,6 +101,7 @@ export function Button({ ref, ...props }: ButtonProps) {
     "aria-label": isIconOnly ? props.label : passThrough(props)["aria-label"],
     className: "interspan-button",
     "data-size": props.size ?? "small",
+    "data-size-default": flag(props.size === undefined),
     "data-variant": variant,
     "data-full-width": flag(props.fullWidth),
     "data-icon-only": flag(isIconOnly),

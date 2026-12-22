@@ -21,6 +21,7 @@ import button_keys from "./button/keys";
 import button_out from "./button/out";
 import button_pending from "./button/pending";
 import button_round from "./button/round";
+import button_saved from "./button/saved";
 import button_sizes from "./button/sizes";
 import button_states from "./button/states";
 import button_variants from "./button/variants";
@@ -148,6 +149,7 @@ import switch_basic from "./switch/basic";
 import switch_settings from "./switch/settings";
 import table_basic from "./table/basic";
 import table_empty from "./table/empty";
+import table_fold from "./table/fold";
 import table_no_header from "./table/no-header";
 import table_paged from "./table/paged";
 import table_people from "./table/people";
@@ -192,6 +194,7 @@ export const examples = {
   "button/out": button_out,
   "button/pending": button_pending,
   "button/round": button_round,
+  "button/saved": button_saved,
   "button/sizes": button_sizes,
   "button/states": button_states,
   "button/variants": button_variants,
@@ -319,6 +322,7 @@ export const examples = {
   "switch/settings": switch_settings,
   "table/basic": table_basic,
   "table/empty": table_empty,
+  "table/fold": table_fold,
   "table/no-header": table_no_header,
   "table/paged": table_paged,
   "table/people": table_people,

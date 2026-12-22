@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.113.0 (2026-12-22)
+## 0.114.0 (2026-12-22)
 
 Every issue from a full audit of the system, fixed.
 
@@ -21,6 +21,20 @@ Every issue from a full audit of the system, fixed.
 - One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).
 - Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
 - The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
+
+## 0.113.0 (2026-12-22)
+
+- Page: `width="column"` for an app of forms and reports. Everything stops at 1008 in the middle of the window, so a form, a table and a chart share their edges on a wide screen. A page title stands at one height with or without a button beside it, and keeps the button on its line on a phone.
+- Page: with `header="side"`, the first Tab offers Skip to content. `PageProgress` is a hairline at the top while the next page or filter loads, for links and transitions.
+- Table: a column with `fold` stands under the first on a phone, so a row fits instead of swiping. Tables in an app use one text size. A column with no name is read as Actions, and a row's menu mark centers on the row's words. A link in a cell takes a 44 target under a finger.
+- Button: `saved` says Saved in the button's own width for a moment after a Save.
+- Buttons and pickers in an app are 44 high on a phone wherever they stand, not only in a form. FileButton too.
+- Dialog: the top stays put while the words inside change. A press outside no longer closes a form that was written in; Escape and Cancel still do. A secret wraps, so the whole key shows. In dark, fields and quiet buttons in a dialog stand a step off the card.
+- CodeBlock: `wrap` breaks long lines.
+- EmptyState: `place` (`card`, `page`, `row` or `frame`) says where it stands, and `art` takes a drawing that follows the mode.
+- Charts: the first and last date labels stay inside the plot and keep an even rhythm.
+- Warning words are darker on light grounds: 5.6 to 1 on white.
+- The same in `@interspan/solid`.
 
 ## 0.112.1 (2026-12-22)
 

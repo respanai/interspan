@@ -25,6 +25,9 @@ export default function Page() {
       <Section name="A column that stays">
         <Example name="table/pinned" />
       </Section>
+      <Section name="Folded on a phone">
+        <Example name="table/fold" />
+      </Section>
       <Section name="Sorting">
         <Example name="table/sortable" />
       </Section>
@@ -42,7 +45,7 @@ export default function Page() {
               <Code key="1" copy>
                 columns
               </Code>,
-              "name, align (end), tone (soft), narrow, wide (takes what is left), under (its own line on a phone), nowrap, hint (a few words in a tooltip on the name), sortable",
+              "name, align (end), tone (soft), narrow, wide (takes what is left), under (its own line on a phone, as wide as the table), nowrap, fold (under 640 it stands under the first column in small soft words, so the row fits), hint (a few words in a tooltip on the name), sortable",
               "Required",
             ],
             [
