@@ -112,6 +112,13 @@
 .interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
   margin-block: 0;
 }
+/* The same at the top of a ScrollArea, straight in it or first in what it holds: its edge would cut them. */
+.interspan-heading-actions:is(
+  .interspan-scroll > .interspan-heading:first-child > *,
+  .interspan-scroll > :first-child > .interspan-heading:first-child > *
+) {
+  margin-block: 0;
+}
 /* On a phone a document's title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
    is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
 @media (max-width: 639px) {
