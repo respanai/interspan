@@ -5,7 +5,7 @@ Semantic versions. Before 1.0, a minor can break.
 ## 0.113.2 (2026-12-22)
 
 - Page: on a phone an app sets its words in three sizes: a 22 title, 16 for a section's name and what is typed, 13 for the rest. Buttons, pickers, switches and lines of words are 13, as its tables are. Controls stay 44 high.
-- Avatar: a detail that wraps under its name is the next line, with no gap added.
+- Avatar: a detail that wraps under its name is the next line, with no gap added. In a table on a phone it always stands there, so rows are one shape.
 - The same in `@interspan/solid`.
 
 ## 0.113.1 (2026-12-22)
