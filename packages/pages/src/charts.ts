@@ -3,6 +3,8 @@ export { LineChart, AreaChart } from "./line-chart";
 export { BarChart } from "./bar-chart";
 export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";
+export { Change } from "./change";
+export type { GoodWhen } from "./change-of";
 export { Meter } from "./meter";
 export { Progress, type ProgressPart } from "./progress";
 export { compact, exact, type ChartFormat, type ChartTone } from "./chart-format";

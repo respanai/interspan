@@ -33,7 +33,7 @@ export default function Page() {
           columns={[{ name: "Part", nowrap: true }, { name: "Use" }]}
           rows={[
             [<Code key="a" copy>InspectorSection</Code>, "A name, then its content in body text. Sections part by a hairline and equal space"],
-            [<Code key="b" copy>Properties</Code>, "Named facts, one per row, values from one edge. Never a sentence. A row's tone colors its value by meaning; strong marks the one row the others add up to, a total or the chosen one"],
+            [<Code key="b" copy>Properties</Code>, "Named facts, one per row, values from one edge. Never a sentence. A row's tone colors its value by meaning; before shows what a value was, with an arrow; strong marks the one row the others add up to, a total or the chosen one"],
             [<Code key="c" copy>Dock</Code>, "The work and the panel side by side. On a phone the panel lies over the screen"],
           ]}
         />

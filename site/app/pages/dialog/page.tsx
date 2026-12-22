@@ -24,6 +24,13 @@ export default function Page() {
           error in place when it throws.
         </Text>
       </Section>
+      <Section name="What changes">
+        <Example name="dialog/changes" />
+        <Text size="body">
+          Under the consequence, <Code>Properties</Code> with a <Code>before</Code> shows what changes, and a field takes what the step
+          needs. <Code>onConfirm</Code> gets what the fields hold. Enter never takes the step.
+        </Text>
+      </Section>
       <Section name="Form">
         <Example name="dialog/form" />
         <Text size="body">
@@ -94,7 +101,7 @@ export default function Page() {
             [prop("consequence"), "confirm", "What happens if they go ahead, in one line.", "Required"],
             [prop("confirmLabel"), "confirm", "What the step is called.", "Required"],
             [prop("tone"), "confirm", "danger for a step that deletes or cannot be undone, primary for one that can.", "Required"],
-            [prop("onConfirm"), "confirm", "Takes the step. Throw to show what went wrong.", "Required"],
+            [prop("onConfirm"), "confirm", "Takes the step, with the fields' data. Throw to show what went wrong.", "Required"],
             [prop("secret"), "secret", "The value, with Copy.", "Required"],
             [prop("note"), "secret", "Why to copy it now, in one line.", "Required"],
           ]}

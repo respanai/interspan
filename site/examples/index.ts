@@ -56,6 +56,7 @@ import contents_rail from "./contents/rail";
 import contextmenu_basic from "./contextmenu/basic";
 import dialog_basic from "./dialog/basic";
 import dialog_brief from "./dialog/brief";
+import dialog_changes from "./dialog/changes";
 import dialog_form from "./dialog/form";
 import dialog_held from "./dialog/held";
 import dialog_secret from "./dialog/secret";
@@ -122,7 +123,11 @@ import page_navigation from "./page/navigation";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
+import picker_crumb from "./picker/crumb";
+import picker_field from "./picker/field";
+import picker_hours from "./picker/hours";
 import picker_icons from "./picker/icons";
+import picker_load from "./picker/load";
 import picker_range from "./picker/range";
 import picker_search from "./picker/search";
 import popover_basic from "./popover/basic";
@@ -149,20 +154,28 @@ import sidenote_basic from "./sidenote/basic";
 import slider_basic from "./slider/basic";
 import sparkline_table from "./sparkline/table";
 import splitbutton_basic from "./splitbutton/basic";
+import stat_change from "./stat/change";
 import stat_row from "./stat/row";
+import stat_words from "./stat/words";
 import stepper_calculator from "./stepper/calculator";
 import steps_basic from "./steps/basic";
 import switch_basic from "./switch/basic";
 import switch_settings from "./switch/settings";
 import table_basic from "./table/basic";
+import table_columns from "./table/columns";
 import table_empty from "./table/empty";
+import table_fill from "./table/fill";
 import table_fold from "./table/fold";
+import table_groups from "./table/groups";
 import table_no_header from "./table/no-header";
+import table_open from "./table/open";
 import table_paged from "./table/paged";
 import table_people from "./table/people";
 import table_pinned from "./table/pinned";
 import table_retry from "./table/retry";
+import table_select from "./table/select";
 import table_sortable from "./table/sortable";
+import table_unfold from "./table/unfold";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
 import terminalframe_basic from "./terminalframe/basic";
@@ -239,6 +252,7 @@ export const examples = {
   "contextmenu/basic": contextmenu_basic,
   "dialog/basic": dialog_basic,
   "dialog/brief": dialog_brief,
+  "dialog/changes": dialog_changes,
   "dialog/form": dialog_form,
   "dialog/held": dialog_held,
   "dialog/secret": dialog_secret,
@@ -305,7 +319,11 @@ export const examples = {
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "picker/basic": picker_basic,
+  "picker/crumb": picker_crumb,
+  "picker/field": picker_field,
+  "picker/hours": picker_hours,
   "picker/icons": picker_icons,
+  "picker/load": picker_load,
   "picker/range": picker_range,
   "picker/search": picker_search,
   "popover/basic": popover_basic,
@@ -332,20 +350,28 @@ export const examples = {
   "slider/basic": slider_basic,
   "sparkline/table": sparkline_table,
   "splitbutton/basic": splitbutton_basic,
+  "stat/change": stat_change,
   "stat/row": stat_row,
+  "stat/words": stat_words,
   "stepper/calculator": stepper_calculator,
   "steps/basic": steps_basic,
   "switch/basic": switch_basic,
   "switch/settings": switch_settings,
   "table/basic": table_basic,
+  "table/columns": table_columns,
   "table/empty": table_empty,
+  "table/fill": table_fill,
   "table/fold": table_fold,
+  "table/groups": table_groups,
   "table/no-header": table_no_header,
+  "table/open": table_open,
   "table/paged": table_paged,
   "table/people": table_people,
   "table/pinned": table_pinned,
   "table/retry": table_retry,
+  "table/select": table_select,
   "table/sortable": table_sortable,
+  "table/unfold": table_unfold,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
   "terminalframe/basic": terminalframe_basic,

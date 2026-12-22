@@ -100,6 +100,10 @@
   flex-direction: column;
   gap: var(--interspan-space-24);
 }
+/* A confirm with nothing but its consequence still sends an empty form, which takes no room. */
+.interspan-dialog-form:empty {
+  display: none;
+}
 /* A line under the title, as under a page's title: label size, 12 below it. */
 .interspan-dialog-head:has(+ .interspan-dialog-description) {
   margin-bottom: var(--interspan-space-12);

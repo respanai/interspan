@@ -1,11 +1,32 @@
-import { createSignal, For, onMount, onCleanup, Show, type JSX } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { Button } from "./button";
+import { Checkbox } from "./checkbox";
 import { flag } from "./flag";
+import { Anchor } from "./link";
+import { createRightClick, type MenuItem } from "./menu";
+import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
+import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { pressRow, stepRow } from "./table-press";
+import { dragColumn, keyColumn } from "./table-resize";
 import { Tooltip } from "./tooltip";
 
-/** Which rows are shown, "1–50 of 1,204", and the steps to the pages either side. */
-export type TablePaging = { range: string; onNewer?: () => void; onOlder?: () => void };
+/** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
+export type TablePaging = {
+  range: string;
+  /** How many rows a page holds, picked beside the range from `options`. */
+  size?: { value: number; options: number[]; onChange: (size: number) => void };
+} & (
+  | { /** Rows in order of time. */ onNewer?: () => void; onOlder?: () => void; onPrevious?: never; onNext?: never }
+  | { /** Rows in any other order. */ onPrevious?: () => void; onNext?: () => void; onNewer?: never; onOlder?: never }
+);
+
+/** A row that opens a page or a panel, unfolds, or answers a right click. A row of words and numbers is its cells alone. */
+export type TableRow = TableRowOf<JSX.Element, MenuItem>;
+export type { TableGroup };
+
+/** Boxes at the start of the rows, and one over them for all. Each row then needs an `id`. */
+export type TableSelection = { selected: string[]; onChange: (ids: string[]) => void };
 
 /** The column the rows are sorted by, counted from 0, and which way. */
 export type TableSort = { column: number; direction: "ascending" | "descending" };
@@ -32,6 +53,10 @@ export type TableColumn = {
   fold?: boolean;
   /** Its name is a button that sorts the rows by it, through the table's onSort. */
   sortable?: boolean;
+  /** Left out of the table. The rows still give its cell, so the page can turn columns on and off with a Menu. */
+  hidden?: boolean;
+  /** How wide the reader made it, in pixels, as onResize gave it. */
+  width?: number;
 } & (
   | {
       /** A mark or a few words: the column is 104 wide, and longer words wrap inside it. */
@@ -55,13 +80,19 @@ export type TableColumn = {
  * the figure the rows add up to (Amount).
  * sort and onSort: the page sorts the rows. A sortable column's name calls onSort with the sort it asks for: the other way
  * on the sorted column, else ascending. A mark beside the sorted column's name shows which way.
+ * onResize: every column's edge can be dragged, but the wide one's (else the first's), which takes what is left. It is told
+ * the column and its new width, or no width when Enter or a double press gives the column its own back.
+ * selection: boxes at the start of the rows. The page keeps the ids and shows what can be done with them.
+ * footer: the totals, one cell per column, under the rows.
+ * fill: as tall as the room it is given and no taller. The rows scroll under the column names and over the totals.
  * state: in place of the rows, one line that says why there are none, and Retry after a failure.
  * loading: rows are on their way. With rows, they go faint and keep their place; without, the body is blank at the
  * state line's height, so nothing jumps when the rows or the state arrive.
  */
 export function Table(props: {
   columns: TableColumn[];
-  rows: JSX.Element[][];
+  /** Cells in the columns' order. A row that does more is a TableRow, and `{ heading }` names the rows after it. */
+  rows: (JSX.Element[] | TableRow | TableGroup)[];
   caption?: string;
   label?: string;
   header?: boolean;
@@ -69,9 +100,16 @@ export function Table(props: {
   pin?: "first" | "last";
   sort?: TableSort;
   onSort?: (sort: TableSort) => void;
+  onResize?: (column: number, width: number | undefined) => void;
+  selection?: TableSelection;
+  footer?: JSX.Element[];
+  fill?: boolean;
   state?: TableState;
   loading?: boolean;
 }) {
+  const id = createUniqueId();
+  const [opened, setOpened] = createSignal<Record<string, boolean>>({});
+  let body: HTMLTableSectionElement | undefined;
   // An element stands in one place at a time, so a folded cell's words move to the first column on a phone and back.
   const [isPhone, setIsPhone] = createSignal(false);
   onMount(() => {
@@ -82,8 +120,38 @@ export function Table(props: {
     phone.addEventListener("change", read);
     onCleanup(() => phone.removeEventListener("change", read));
   });
-  const folded = () => (isPhone() ? props.columns.flatMap((c, j) => (c.fold && j > 0 ? [j] : [])) : []);
-  const isBlank = () => props.loading === true && (props.state !== undefined || props.rows.length === 0);
+  // A column keeps the number it was given, so a hidden one never moves the sort or the cells of the others.
+  // Kept by number, so a column that changes changes only itself and its edge keeps focus.
+  const columns = createMemo(() => props.columns);
+  const shown = createMemo(() => columns().flatMap((c, j) => (c.hidden ? [] : [j])));
+  const at = (j: number) => columns()[j] as TableColumn;
+  const lead = () => shown()[0] ?? 0;
+  // Rows given in place are made anew each time they are read, so they are read once.
+  const rows = createMemo(() => props.rows);
+  const folded = () => (isPhone() ? shown().filter((j) => at(j).fold && j !== lead()) : []);
+  const takesRest = () => shown().find((j) => at(j).wide) ?? lead();
+  const isOpen = (row: TableRow) => row.open ?? opened()[row.id] ?? false;
+  const kept = keeping();
+  const lines = createMemo(() => kept(linesOf(rows(), isOpen)));
+  const turn = (row: TableRow, open: boolean) => {
+    if (row.open === undefined) setOpened((now) => ({ ...now, [row.id]: open }));
+    row.onOpenChange?.(open);
+  };
+
+  const chosen = createMemo(() => new Set(props.selection?.selected));
+  const ids = () => (props.selection ? chosenFrom(rows()) : []);
+  const count = () => ids().filter((one) => chosen().has(one)).length;
+  // The marks stand before the first cell's words: a box when rows are chosen, an arrow when any row unfolds.
+  const hasArrows = createMemo(() => lines().some((line) => line.kind === "row" && isFolding(line.row)));
+  const marks = () => (props.selection ? 1 : 0) + (hasArrows() ? 1 : 0);
+
+  const right = createRightClick((target) => {
+    const over = target.closest<HTMLElement>("tr");
+    const line = over?.parentElement === body ? lines().find((one) => one.kind === "row" && one.key === over?.dataset.key) : undefined;
+    return over && line?.kind === "row" && line.row?.menu ? { over, label: line.label, items: line.row.menu } : null;
+  });
+
+  const isBlank = () => props.loading === true && (props.state !== undefined || rows().length === 0);
   const state = () => (isBlank() ? undefined : props.state);
   const directionOf = (j: number) => (props.sort?.column === j ? props.sort.direction : undefined);
   const isSortable = (c: TableColumn) => c.sortable === true && props.onSort !== undefined;
@@ -91,67 +159,191 @@ export function Table(props: {
     const s = state();
     return s?.kind === "error" ? s.retry : undefined;
   };
-  const nameOf = (c: TableColumn, j: () => number) => {
+  const nameOf = (j: number) => {
     const name = () =>
-      isSortable(c) ? (
+      isSortable(at(j)) ? (
         <button
           type="button"
           class="interspan-table-sort"
-          data-hint={flag(c.hint !== undefined)}
-          data-direction={directionOf(j())}
-          onClick={() => props.onSort?.({ column: j(), direction: directionOf(j()) === "ascending" ? "descending" : "ascending" })}
+          data-hint={flag(at(j).hint !== undefined)}
+          data-direction={directionOf(j)}
+          onClick={() => props.onSort?.({ column: j, direction: directionOf(j) === "ascending" ? "descending" : "ascending" })}
         >
-          {c.name}
+          {at(j).name}
         </button>
-      ) : c.hint !== undefined ? (
+      ) : at(j).hint !== undefined ? (
         // Focusable, so the hint opens from the keyboard too.
         <span data-hint="" tabIndex={0}>
-          {c.name}
+          {at(j).name}
         </span>
       ) : (
-        c.name
+        at(j).name
       );
     return (
-      <Show when={c.name && !c.hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{c.name || "Actions"}</span>}>
-        <Show when={c.hint} fallback={name()}>
+      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || "Actions"}</span>}>
+        <Show when={at(j).hint} fallback={name()}>
           {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
         </Show>
       </Show>
     );
   };
+
+  const RowLine = (own: { line: Extract<TableLine<JSX.Element, MenuItem>, { kind: "row" }> }) => {
+    const { row, cells, label, depth } = own.line;
+    const opens = row !== undefined && (row.href !== undefined || row.onOpen !== undefined);
+    const isChosen = () => row !== undefined && chosen().has(row.id);
+    const current = () => (row?.current ? "true" : undefined);
+    return (
+      <tr
+        data-key={own.line.key}
+        data-press={flag(opens || isFolding(row))}
+        data-selected={flag(isChosen())}
+        data-current={flag(row?.current || right.over()?.dataset.key === own.line.key)}
+        data-open={flag(row !== undefined && isFolding(row) && isOpen(row))}
+        style={depth ? { "--interspan-table-depth": depth } : undefined}
+      >
+        <For each={shown()}>
+          {(j) => (
+            <td
+              data-align={at(j).align ?? "start"}
+              data-tone={at(j).tone ?? "primary"}
+              data-nowrap={flag(at(j).nowrap)}
+              data-narrow={flag(at(j).narrow)}
+              data-under={flag(at(j).under)}
+              data-fold={flag(at(j).fold && j !== lead())}
+            >
+              <Show when={j === lead() && marks() > 0 && row}>
+                <span class="interspan-table-lead">
+                  <Show when={depth === 0 && props.selection}>
+                    {(selection) => (
+                      <Checkbox
+                        name={`${id}-row`}
+                        size="small"
+                        label={`Select ${label}`}
+                        hideLabel
+                        checked={isChosen()}
+                        onChange={(on) => row && selection().onChange(on ? [...selection().selected, row.id] : selection().selected.filter((one) => one !== row.id))}
+                      />
+                    )}
+                  </Show>
+                  <Show when={hasArrows()}>
+                    <Show when={row && isFolding(row)} fallback={<span class="interspan-table-arrow" aria-hidden="true" />}>
+                      <button type="button" class="interspan-table-arrow" aria-label={label} aria-expanded={row && isOpen(row)} onClick={() => row && turn(row, !isOpen(row))} />
+                    </Show>
+                  </Show>
+                </span>
+              </Show>
+              <Show when={!folded().includes(j)}>
+                <Show when={j === lead() && opens} fallback={cells[j]}>
+                  {row?.href !== undefined ? (
+                    <Anchor class="interspan-table-open" href={row.href} aria-current={current()}>
+                      {cells[j]}
+                    </Anchor>
+                  ) : (
+                    <button type="button" class="interspan-table-open" aria-current={current()} onClick={() => row?.onOpen?.()}>
+                      {cells[j]}
+                    </button>
+                  )}
+                </Show>
+              </Show>
+              <Show when={j === lead() && folded().some((k) => cells[k])}>
+                <span class="interspan-table-folded">
+                  <For each={folded().filter((k) => cells[k])}>{(k) => <span>{cells[k]}</span>}</For>
+                </span>
+              </Show>
+            </td>
+          )}
+        </For>
+      </tr>
+    );
+  };
+
+  const isByTime = () => {
+    const paging = props.paging;
+    return !paging || "onNewer" in paging || "onOlder" in paging || !("onPrevious" in paging || "onNext" in paging);
+  };
+  const back = () => (isByTime() ? props.paging?.onNewer : props.paging?.onPrevious);
+  const on = () => (isByTime() ? props.paging?.onOlder : props.paging?.onNext);
+  // Columns the reader made wide push the table past its room, so it swipes, before they squeeze the others to nothing.
+  const sized = () => shown().filter((j) => at(j).width !== undefined);
+  const isSizing = () => props.onResize !== undefined || sized().length > 0;
+  const room = () => (sized().length ? `calc(${sized().reduce((sum, j) => sum + (at(j).width ?? 0), 0)}px + ${shown().length - sized().length} * var(--interspan-space-104))` : undefined);
   return (
-    <div class="interspan-table-frame" data-pin={props.pin}>
-      <div class="interspan-table-wrap interspan-scroll" data-axis="x">
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined}>
+    <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
+      <div class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} style={{ "min-width": room() }}>
           <Show when={props.caption}>
             <caption>{props.caption}</caption>
           </Show>
           <thead data-hidden={flag(props.header === false)}>
             <tr>
-              <For each={props.columns}>
-                {(c, j) => (
+              <For each={shown()}>
+                {(j) => (
                   <th
                     scope="col"
-                    data-align={c.align ?? "start"}
-                    data-narrow={flag(c.narrow)}
-                    data-wide={flag(c.wide)}
-                    data-under={flag(c.under)}
-                    data-nowrap={flag(c.nowrap)}
-                    data-fold={flag(c.fold && j() > 0)}
-                    aria-sort={isSortable(c) && props.header !== false ? directionOf(j()) : undefined}
+                    data-align={at(j).align ?? "start"}
+                    data-narrow={flag(at(j).narrow)}
+                    data-wide={flag(at(j).wide)}
+                    data-under={flag(at(j).under)}
+                    data-nowrap={flag(at(j).nowrap)}
+                    data-fold={flag(at(j).fold && j !== lead())}
+                    data-rest={flag(isSizing() && j === takesRest())}
+                    aria-sort={isSortable(at(j)) && props.header !== false ? directionOf(j) : undefined}
+                    style={{ width: at(j).width === undefined ? undefined : `${at(j).width}px` }}
                   >
-                    {nameOf(c, j)}
+                    <Show when={j === lead() && props.selection}>
+                      {(selection) => (
+                        <span class="interspan-table-lead">
+                          <Checkbox
+                            name={`${id}-all`}
+                            size="small"
+                            label="Select all"
+                            hideLabel
+                            disabled={ids().length === 0}
+                            checked={count() === 0 ? false : count() === ids().length ? true : "mixed"}
+                            // Rows on other pages stay as they are.
+                            onChange={(isOn) => selection().onChange([...selection().selected.filter((one) => !ids().includes(one)), ...(isOn ? ids() : [])])}
+                          />
+                          <Show when={hasArrows()}>
+                            <span class="interspan-table-arrow" aria-hidden="true" />
+                          </Show>
+                        </span>
+                      )}
+                    </Show>
+                    {nameOf(j)}
+                    <Show when={props.onResize && props.header !== false && j !== takesRest()}>
+                      <span
+                        class="interspan-table-edge"
+                        role="separator"
+                        aria-orientation="vertical"
+                        aria-label={`Width of ${at(j).name || "Actions"}`}
+                        aria-valuenow={at(j).width}
+                        tabIndex={0}
+                        onPointerDown={(e) => dragColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
+                        onKeyDown={(e) => keyColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
+                        onDblClick={() => props.onResize?.(j, undefined)}
+                      />
+                    </Show>
                   </th>
                 )}
               </For>
             </tr>
           </thead>
-          <tbody>
+          <tbody
+            ref={(el) => (body = el)}
+            {...right.listeners}
+            onClick={(e) => pressRow(e, e.currentTarget)}
+            on:auxclick={(e) => pressRow(e, e.currentTarget)}
+            onKeyDown={(e) => {
+              right.listeners.onKeyDown(e);
+              stepRow(e, e.currentTarget);
+            }}
+          >
             <Show
               when={!isBlank() && !state()}
               fallback={
                 <tr>
-                  <td colSpan={props.columns.length} data-state={state()?.kind ?? "loading"}>
+                  <td colSpan={shown().length} data-state={state()?.kind ?? "loading"}>
                     <div class="interspan-table-state">
                       <Show when={state()}>{(s) => <span>{s().message}</span>}</Show>
                       <Show when={retry()}>
@@ -166,39 +358,79 @@ export function Table(props: {
                 </tr>
               }
             >
-              <For each={props.rows}>
-                {(row) => (
-                  <tr>
-                    <For each={props.columns}>
-                      {(c, j) => (
-                        <td data-align={c.align ?? "start"} data-tone={c.tone ?? "primary"} data-nowrap={flag(c.nowrap)} data-narrow={flag(c.narrow)} data-under={flag(c.under)} data-fold={flag(c.fold && j() > 0)}>
-                          <Show when={!folded().includes(j())}>{row[j()]}</Show>
-                          <Show when={j() === 0 && folded().some((k) => row[k])}>
-                            <span class="interspan-table-folded">
-                              <For each={folded().filter((k) => row[k])}>{(k) => <span>{row[k]}</span>}</For>
-                            </span>
+              <For each={lines()}>
+                {(line) =>
+                  line.kind === "row" ? (
+                    <RowLine line={line} />
+                  ) : line.kind === "group" ? (
+                    <tr data-group="">
+                      <th scope="colgroup" colSpan={shown().length}>
+                        <span class="interspan-table-group">
+                          <span>{line.group.heading}</span>
+                          <Show when={line.group.trail}>
+                            <span>{line.group.trail}</span>
                           </Show>
-                        </td>
-                      )}
-                    </For>
-                  </tr>
-                )}
+                        </span>
+                      </th>
+                    </tr>
+                  ) : (
+                    <tr data-detail="" style={line.depth ? { "--interspan-table-depth": line.depth } : undefined}>
+                      <td colSpan={shown().length}>
+                        <div class="interspan-table-detail interspan-sized" data-size="small">{line.detail}</div>
+                      </td>
+                    </tr>
+                  )
+                }
               </For>
             </Show>
           </tbody>
+          <Show when={!state() && !isBlank() && props.footer}>
+            {(footer) => (
+              <tfoot>
+                <tr>
+                  <For each={shown()}>
+                    {(j) => (
+                      <td data-align={at(j).align ?? "start"} data-nowrap={flag(at(j).nowrap)} data-narrow={flag(at(j).narrow)} data-under={flag(at(j).under)} data-fold={flag(at(j).fold && j !== lead())}>
+                        {footer()[j]}
+                      </td>
+                    )}
+                  </For>
+                </tr>
+              </tfoot>
+            )}
+          </Show>
         </table>
       </div>
       <ScrollThumb axis="x" />
+      <Show when={props.fill}>
+        <ScrollThumb axis="y" />
+      </Show>
+      <right.List />
       <Show when={props.paging}>
         {(paging) => (
           <div class="interspan-table-paging">
-            <span>{paging().range}</span>
+            <span class="interspan-table-paging-range">
+              {paging().range}
+              <Show when={paging().size}>
+                {(size) => (
+                  <Picker
+                    kind="one"
+                    label="Rows on a page"
+                    hideLabel
+                    variant="plain"
+                    options={size().options.map((one) => ({ value: String(one), label: `${one} rows` }))}
+                    value={String(size().value)}
+                    onChange={(one) => size().onChange(Number(one))}
+                  />
+                )}
+              </Show>
+            </span>
             <span class="interspan-table-paging-steps">
-              <Button size="small" variant="plain" disabled={!paging().onNewer} onClick={() => paging().onNewer?.()}>
-                Newer
+              <Button size="small" variant="plain" disabled={!back()} onClick={() => back()?.()}>
+                {isByTime() ? "Newer" : "Previous"}
               </Button>
-              <Button size="small" variant="plain" disabled={!paging().onOlder} onClick={() => paging().onOlder?.()}>
-                Older
+              <Button size="small" variant="plain" disabled={!on()} onClick={() => on()?.()}>
+                {isByTime() ? "Older" : "Next"}
               </Button>
             </span>
           </div>
@@ -206,4 +438,21 @@ export function Table(props: {
       </Show>
     </div>
   );
+}
+
+type Line = TableLine<JSX.Element, MenuItem>;
+
+/** A line keeps its elements while the row it stands for is the same, so opening one row never draws the others again, and
+ * the arrow that was pressed keeps focus. */
+function keeping(): (lines: Line[]) => Line[] {
+  let before = new Map<string, Line>();
+  const source = (line: Line) => (line.kind === "row" ? line.cells : line.kind === "group" ? line.group : line.detail);
+  return (lines) => {
+    const next = lines.map((line) => {
+      const old = before.get(line.key);
+      return old && old.kind === line.kind && source(old) === source(line) && (old.kind !== "row" || line.kind !== "row" || old.row === line.row) ? old : line;
+    });
+    before = new Map(next.map((line) => [line.key, line]));
+    return next;
+  };
 }

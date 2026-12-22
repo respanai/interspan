@@ -1,5 +1,5 @@
 {
-  "version": "0.117.0",
+  "version": "0.118.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -73,11 +73,18 @@
     "table": {
       "files": [
         "table.tsx",
+        "table-lines.ts",
+        "table-press.ts",
+        "table-resize.ts",
         "styles/table.css"
       ],
       "needs": [
         "button",
-        "tooltip"
+        "tooltip",
+        "checkbox",
+        "menu",
+        "picker",
+        "link"
       ]
     },
     "tooltip": {
@@ -229,12 +236,17 @@
     "picker": {
       "files": [
         "picker.tsx",
+        "picker-rows.ts",
+        "picker-span.ts",
+        "option-loader.ts",
         "float.ts",
+        "field-error.ts",
         "styles/picker.css"
       ],
       "needs": [
         "button",
-        "calendar"
+        "calendar",
+        "field"
       ]
     },
     "checkbox": {
@@ -613,12 +625,23 @@
         "chart"
       ]
     },
+    "change": {
+      "files": [
+        "change.tsx",
+        "change-of.ts"
+      ],
+      "needs": [
+        "chart"
+      ]
+    },
     "stat": {
       "files": [
         "stat.tsx"
       ],
       "needs": [
+        "change",
         "chart",
+        "link",
         "sparkline"
       ]
     },

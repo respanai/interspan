@@ -110,7 +110,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           coarse: matchMedia("(pointer: coarse)").matches,
           compactAction: el.matches('.interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-size="small"][data-icon-only]') && matchMedia("(hover: hover) and (pointer: fine)").matches,
           size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
-          inRow: !!el.closest(".interspan-table tbody"), font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
+          inRow: !!el.closest(".interspan-table tbody"), font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, choice: el.matches('.interspan-picker[data-variant="plain"]:not([data-icon-only])'), radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
         inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => {
@@ -164,7 +164,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       }
       // A button in a table's row reads at the row's size on a phone.
       eq(`${at} button ${i} label size`, bn.font, bn.inRow && width < t.breakpoint.phone ? t.font.body.phone : c.font, 0.05);
-      eq(`${at} button ${i} weight`, bn.weight, 500, 0);
+      // A plain picker is a value in a row or a line of words, so it takes their weight.
+      eq(`${at} button ${i} weight`, bn.weight, bn.choice ? 400 : 500, 0);
       // Square unless the page chose round (data-shape="round"), where a control takes the round control corner.
       eq(`${at} button ${i} corner`, bn.radius, bn.round ? t.shape.control.value : 0, 0);
       eq(`${at} button ${i} pointer target`, bn.tap, bn.coarse ? Math.max(t.size.target.value, height) : height, 0.05);
