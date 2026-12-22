@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.137.0 (2026-12-22)
+
+- Award: five more pictures: `target`, `star`, `swords`, `heart` and `shield`.
+- The same in `@interspan/solid`.
+
 ## 0.136.2 (2026-12-22)
 
 - BarChart: bars of an hour or less are labelled on round hours, and midnight names its day. Over many days, only days are named.

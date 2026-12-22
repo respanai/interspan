@@ -13,7 +13,7 @@ export default function Page() {
     <Section name="After a name"><Example name="award/inline" /></Section>
     <Section name="Props"><Table columns={[{ name: "Prop" }, { name: "Use" }]} rows={[
       [<Code key="name">name</Code>, "What it is called, or who holds it. Read out where it is not shown."],
-      [<Code key="art">art</Code>, "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame or broom."],
+      [<Code key="art">art</Code>, "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom, target, star, swords, heart or shield."],
       [<Code key="count">count</Code>, "How many times it was earned, which sets its level: 1, 5 or 15 times. 0 is not yet: a gray shape."],
       [<Code key="size">size</Code>, "small in a line of words, large with its name."],
       [<Code key="showName">showName</Code>, "Sets the name under the picture."],
