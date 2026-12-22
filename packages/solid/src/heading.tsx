@@ -29,7 +29,8 @@ export function Heading(props: {
   facts?: HeadingFact[];
   /** Buttons for what the page or part is for. One primary at most. */
   actions?: JSX.Element;
-  /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app the
+  /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app,
+   * pickers alone stand on the title's line from a tablet up, before the actions. There the
    * title and its tools hold at the window's top while the work scrolls. */
   tools?: JSX.Element;
   id?: string;

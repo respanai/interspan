@@ -116,10 +116,11 @@
   background-color: var(--interspan-color-bg-subtle);
   color: var(--interspan-color-text);
 }
-/* Current: the place someone is in, where the button to it stands elsewhere. A step off any ground, soft words, no pointer. */
+/* Current: the place someone is in, where the button to it stands elsewhere. Words in ink with no fill, as the
+   current link in a row of soft ones, and no pointer. Soft words on a fill would read as disabled. */
 .interspan-button[data-variant="current"] {
-  background-color: var(--interspan-color-bg-subtle-hover);
-  color: var(--interspan-color-text-secondary);
+  background-color: transparent;
+  color: var(--interspan-color-text);
   cursor: default;
 }
 /* Plain: words with no fill. Soft until pointed at or held. */
