@@ -1,7 +1,7 @@
 import { createMemo, createSignal, Index, onMount, Show } from "solid-js";
 import {
   ChartFrame,
-  clearEdges,
+  clearLabels,
   ChartTable,
   ChartTip,
   createActive,
@@ -237,7 +237,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
       label={props.chart.label}
       size={view().size}
       values={view().scale.ticks.map((t) => ({ at: view().yAt(t), label: view().fmt(t) }))}
-      xLabels={clearEdges(view().xLabels, view().W)}
+      xLabels={clearLabels(view().xLabels, view().W)}
       names={view().names}
       onName={props.chart.onHiddenChange && ((key) => props.chart.onHiddenChange?.(hiddenAfter(view().all, props.chart.hidden ?? [], key)))}
       plotRef={plot.ref}

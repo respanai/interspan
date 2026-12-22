@@ -4,6 +4,16 @@
   list-style: none;
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+/* In an app or on a screen a row is a table's row in fewer columns, so it speaks in the table's size, on a phone too. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-rows {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+@media (pointer: coarse) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-rows a {
+    padding-block: calc((var(--interspan-size-target) - 1cap) / 2);
+  }
+}
 .interspan-rows li {
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }

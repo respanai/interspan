@@ -245,16 +245,15 @@ const span = (tick: Tick, width: number): [number, number] => {
   return [from, from + w];
 };
 
-/** Labels that would come within 12 of the last or the first give way to it, so the last date always shows and nothing runs
- * together. */
-export function clearEdges(ticks: Tick[], width: number): Tick[] {
+/** Labels with 12 of air between them. When they don't all fit, every other one stays, or every third: a steady rhythm counted
+ * from the last, so the last date always shows and no single one is skipped. */
+export function clearLabels(ticks: Tick[], width: number): Tick[] {
   if (ticks.length < 2 || !width) return ticks;
-  const [last] = span(ticks[ticks.length - 1]!, width);
-  const [, first] = span(ticks[0]!, width);
-  return ticks.filter((t, i, all) => {
-    const [from, to] = span(t, width);
-    return i === all.length - 1 || (to + 12 <= last && (i === 0 || from - 12 >= first));
-  });
+  for (let every = 1; ; every++) {
+    const shown = ticks.filter((_, i) => (ticks.length - 1 - i) % every === 0);
+    const spans = shown.map((t) => span(t, width));
+    if (spans.every(([from], i) => i === 0 || from - 12 >= spans[i - 1]![1])) return shown;
+  }
 }
 
 /** A name at the end of its line: a mark's, or a series' (`key`), which can be hidden. */
