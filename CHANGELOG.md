@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.136.0 (2026-12-22)
+
+- Table: `sortable: "descending"` on a column asks for the highest first, for a cost or a length. `true` still starts with the lowest.
+- Dialog: a field that opens filled in has its words chosen, so typing replaces them. The cursor stood after them, and an amount of 50 became 50100.
+- The same in `@interspan/solid`.
+
 ## 0.135.0 (2026-12-22)
 
 - Award: a pixel picture in place of an icon in a black square. `art` picks one of eight: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom. **Breaking**: `icon` is gone.

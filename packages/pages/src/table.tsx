@@ -54,8 +54,9 @@ export type TableColumn = {
    * or more, until the table is 720 wide. named: with the column's name before it, for a value that doesn't say what it is
    * alone ("Created Oct 23, 2026"). */
   fold?: boolean | "named";
-  /** Its name is a button that sorts the rows by it, through the table's onSort. */
-  sortable?: boolean;
+  /** Its name is a button that sorts the rows by it, through the table's onSort. "descending" asks for the highest first, for
+   * a column read to find the most (Cost, Length). */
+  sortable?: boolean | "descending";
   /** Left out of the table. The rows still give its cell, so the page can turn columns on and off with a Menu. */
   hidden?: boolean;
   /** How wide the reader made it, in pixels, as onResize gave it. */
@@ -73,6 +74,12 @@ export type TableColumn = {
     }
 );
 
+/** The sort a column's name asks for when pressed: the other way on the sorted column, else the way the column starts. */
+const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"] | undefined): TableSort => ({
+  column: j,
+  direction: sorted ? (sorted === "ascending" ? "descending" : "ascending") : column.sortable === "descending" ? "descending" : "ascending",
+});
+
 /**
  * Rows on hairlines. The columns decide the shape: each row gives one cell per column, in order.
  * caption: what the table holds, shown above it. Without one, give `label`, so a screen reader can name the table.
@@ -82,7 +89,7 @@ export type TableColumn = {
  * pin: the column that stays in view while a table too wide for the window swipes sideways: first for the names, last for
  * the figure the rows add up to (Amount).
  * sort and onSort: the page sorts the rows. A sortable column's name calls onSort with the sort it asks for: the other way
- * on the sorted column, else ascending. A mark beside the sorted column's name shows which way.
+ * on the sorted column, else ascending, or descending where the column says so. A mark beside the sorted column's name shows which way.
  * onResize: every column's edge can be dragged, but the wide one's (else the first's), which takes what is left. It is told
  * the column and its new width, or no width when Enter or a double press gives the column its own back.
  * selection: boxes at the start of the rows. The page keeps the ids and shows what can be done with them.
@@ -153,7 +160,7 @@ export function Table(props: {
         className="interspan-table-sort"
         data-hint={flag(c.hint !== undefined)}
         data-direction={direction}
-        onClick={() => onSort({ column: j, direction: direction === "ascending" ? "descending" : "ascending" })}
+        onClick={() => onSort(nextSort(c, j, direction))}
       >
         {c.name}
       </button>
