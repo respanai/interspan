@@ -13,6 +13,13 @@ export default function Page() {
       <Section name="Many, with search">
         <Example name="picker/search" />
       </Section>
+      <Section name="As a filter">
+        <Example name="picker/filter" />
+        <Text size="body">
+          With <Code>all</Code> it says what it lets through, then names itself once something is picked, with a cross to clear it. For a
+          row of them, use Filters.
+        </Text>
+      </Section>
       <Section name="With marks">
         <Example name="picker/icons" />
       </Section>
@@ -50,14 +57,15 @@ export default function Page() {
             [<Code key="k" copy>kind</Code>, "one, many, range", "Required"],
             [<Code key="l" copy>label</Code>, "What is picked. Shown soft before the choice.", "Required"],
             [<Code key="v" copy>value, onChange</Code>, "one: a value. many: values, none means all. range: a preset or from and to.", "Required"],
-            [<Code key="o" copy>options</Code>, "value, label, icon, note, group. one and many. A search line shows from nine.", "Required"],
+            [<Code key="o" copy>options</Code>, "value, label, icon, note, group, count. one and many. A search line shows from nine.", "Required"],
             [<Code key="lo" copy>load</Code>, "one and many: finds options for the words typed. A promise of options", "None"],
             [<Code key="sf" copy>searchFor</Code>, "What to type, in the empty search line", "Search"],
             [<Code key="at" copy>allowTyped</Code>, "one: what was typed can be picked as it is", "false"],
             [<Code key="ac" copy>action</Code>, "name, icon, onSelect. A step at the foot of the list", "None"],
             [<Code key="ic" copy>icon</Code>, "A mark alone in place of the words", "None"],
             [<Code key="i" copy>options.icon</Code>, "A mark before its label, as a provider's logo. Every row keeps its room when one has it. kind one shows it before the choice once picked.", "None"],
-            [<Code key="n" copy>noun</Code>, "many: the plural it counts in, as in All models and 3 models. It stands for the label.", "Required"],
+            [<Code key="n" copy>noun</Code>, "many: the plural it counts in, as in All models and 3 models. It stands for the label.", "Required, or all"],
+            [<Code key="al" copy>all</Code>, "one, many: makes it a filter. What it says while nothing is picked, as in All projects.", "None"],
             [<Code key="p" copy>presets</Code>, "range: value, label. Custom is added after them.", "Required"],
             [<Code key="l" copy>latest</Code>, "range: the last day that can be picked, such as today (YYYY-MM-DD)", "None"],
             [<Code key="by" copy>by</Code>, "range: day, or hour for a time at each end (YYYY-MM-DDThh:mm)", "day"],

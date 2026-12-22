@@ -2,12 +2,13 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Calendar } from "./calendar";
+import { Clearable } from "./clearable";
 import { ScrollThumb } from "./scroll-thumb";
 import { flag } from "./flag";
 import { useFieldError } from "./field-error";
 import { floatingHost, usePlacement } from "./float";
 import { optionLoader, type Loaded } from "./option-loader";
-import { pickerParts, pickerRows, type PickerRow } from "./picker-rows";
+import { countWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
 
 /** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
@@ -19,12 +20,14 @@ export type PickerOption = {
   note?: string;
   /** The name over this option and those after it with the same one: Recent, Starred. */
   group?: string;
+  /** How many there are of it, quiet at the end of its row: 1.3K. The closed picker leaves it out. */
+  count?: number;
 };
 /** A preset by its value, or a custom span, both ends included: days as yyyy-mm-dd, or with `by="hour"` moments as yyyy-mm-ddThh:mm. */
 export type PickerRange = { preset: string } | { from: string; to: string };
 
 type Common = {
-  /** What is picked: shown soft before the choice, and read out. kind many only reads it out: its noun says it. */
+  /** What is picked: shown soft before the choice, and read out. kind many with a `noun` only reads it out: its noun says it. */
   label: string;
   disabled?: boolean;
   /** A step that leads on from the list, held at its foot: New project. */
@@ -67,11 +70,20 @@ type Find = {
 /** The label is read out but not shown, where the choice says it alone ("Last 30 days"). */
 type HideLabel = { hideLabel?: boolean };
 /** An option whose value is "" means no filter ("Anyone"): while it is picked, the closed picker shows only its label ("Assignee"). */
-type One = (InToolbar | InForm) &
+type One = (
+  | (InToolbar & {
+      /**
+       * Makes it a filter: the words for no filter, "All projects", first in the list and shown while `value` is "". Once
+       * something is picked the picker names itself ("Project Acme") and a joined cross clears it.
+       */
+      all?: string;
+    })
+  | (InForm & { all?: never })
+) &
   HideLabel &
   Find & {
     kind: "one";
-    options: PickerOption[];
+    options: readonly PickerOption[];
     value: string;
     onChange: (value: string) => void;
     /** What was typed can be picked as it is, for a name the list may not know. */
@@ -80,18 +92,19 @@ type One = (InToolbar | InForm) &
 type Many = InToolbar &
   Find & {
   kind: "many";
-  options: PickerOption[];
+  options: readonly PickerOption[];
   /** Nothing picked means all of them. */
-  value: string[];
+  value: readonly string[];
   onChange: (value: string[]) => void;
-  /** The plural the closed picker counts in: models gives All models, 3 models. */
-  noun: string;
   hideLabel?: never;
-};
+} & (
+    | { /** The plural the closed picker counts in: models gives All models, 3 models. */ noun: string; all?: never }
+    | { /** In place of `noun`, makes it a filter, as for kind one: All providers, then Provider 3 and a joined cross. */ all: string; noun?: never }
+  );
 type Range = InToolbar &
   HideLabel & {
   kind: "range";
-  presets: PickerOption[];
+  presets: readonly PickerOption[];
   value: PickerRange;
   onChange: (value: PickerRange) => void;
   /** The last day that can be picked (YYYY-MM-DD), such as today: days after it are shown and can't be picked. */
@@ -111,6 +124,7 @@ const SEARCH_FROM = 9;
  * The control a toolbar picks with: one look closed for every kind, a small filled block with the label, the choice and one arrow,
  * at a small button's height, so a row of them lines up with its buttons.
  * kind one picks one option. kind many picks any number, and none means all. kind range picks a preset span or two days.
+ * `all` makes one or many a filter, with a cross that clears it; a row of those is Filters.
  * It opens its own list under it, kept in the window, and works from the keyboard: arrows move, Enter picks, Escape closes.
  * In a form use Select for a short list, and `variant="field"` here for one to search.
  */
@@ -141,12 +155,15 @@ export function Picker(props: Common & (One | Many | Range)) {
   const options = [...own, ...found.filter((f) => picked.includes(f.value) && !own.some((o) => o.value === f.value))];
   const isCustomValue = props.kind === "range" && "from" in props.value;
   const isSearchable = props.kind !== "range" && (load !== undefined || allowsTyped || own.length >= SEARCH_FROM);
+  // What it says while nothing is picked, and its first row.
+  const all = props.kind === "many" ? (props.all ?? `All ${props.noun}`) : props.kind === "one" ? props.all : undefined;
+  const isNone = (props.kind === "one" && props.value === "") || (props.kind === "many" && props.value.length === 0);
   const rows = pickerRows({
     options,
     found: loaded.options,
     words: query,
     picked,
-    all: props.kind === "many" ? `All ${props.noun}` : undefined,
+    all,
     allowTyped: allowsTyped,
     custom: props.kind === "range" ? { isSelected: isCustomValue } : undefined,
     action: props.action,
@@ -160,13 +177,17 @@ export function Picker(props: Common & (One | Many | Range)) {
   let shown: string;
   let shownIcon: ReactNode = null;
   const isField = props.variant === "field";
-  const isUnfiltered = props.kind === "one" && props.value === "" && (isField || own.some((o) => o.value === ""));
-  if (isUnfiltered) shown = isField ? (props.placeholder ?? "Choose") : props.label;
+  const isUnfiltered = props.kind === "one" && props.value === "" && all === undefined;
+  if (isNone && all !== undefined) shown = all;
+  else if (isUnfiltered) shown = isField ? (props.placeholder ?? "Choose") : props.label;
   else if (props.kind === "one") {
     shown = nameOf(props.value);
     shownIcon = options.find((o) => o.value === props.value)?.icon ?? null;
-  } else if (props.kind === "many") shown = props.value.length === 0 ? `All ${props.noun}` : props.value.length === 1 ? nameOf(props.value[0] ?? "") : `${props.value.length} ${props.noun}`;
+  } else if (props.kind === "many") shown = props.value.length === 1 ? nameOf(props.value[0] ?? "") : props.noun === undefined ? countWords(props.value.length) : `${props.value.length} ${props.noun}`;
   else shown = "from" in props.value ? spanWords(props.value.from, props.value.to) : nameOf(props.value.preset);
+
+  // A filter that is not set says all of it in its own words.
+  const hasLabel = !props.hideLabel && !isUnfiltered && !(isNone && all !== undefined) && (props.kind !== "many" || props.all !== undefined);
 
   const type = (words: string, rest?: number) => {
     setQuery(words);
@@ -176,7 +197,7 @@ export function Picker(props: Common & (One | Many | Range)) {
   };
   const open = () => {
     type("");
-    setActive(Math.max(0, pickerRows({ options, found: null, words: "", picked, all: props.kind === "many" ? "All" : undefined, custom: props.kind === "range" ? { isSelected: isCustomValue } : undefined }).findIndex((r) => r.isSelected)));
+    setActive(Math.max(0, pickerRows({ options, found: null, words: "", picked, all, custom: props.kind === "range" ? { isSelected: isCustomValue } : undefined }).findIndex((r) => r.isSelected)));
     setIsCustom(isCustomValue);
     if (props.kind === "range" && "from" in props.value) setSpan(spanParts(props.value.from, props.value.to));
     setIsOpen(true);
@@ -349,11 +370,40 @@ export function Picker(props: Common & (One | Many | Range)) {
           row.label
         )}
       </span>
+      {row.count === undefined ? null : <span className="interspan-picker-count">{countWords(row.count)}</span>}
       <span className="interspan-picker-tick" aria-hidden="true" />
     </div>
   );
   const step = rows[last]?.kind === "action" ? rows[last] : undefined;
   const matches = rows.length - (step ? 1 : 0);
+
+  const clear = () => {
+    if (props.kind === "one") props.onChange("");
+    else if (props.kind === "many") props.onChange([]);
+    close(true);
+  };
+  const button = (
+    <button {...opener} className="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen)} aria-label={props.label}>
+      {props.icon ? (
+        <span className="interspan-button-icon" data-side="only" aria-hidden="true">
+          {props.icon}
+        </span>
+      ) : (
+        <>
+          {shownIcon ? (
+            <span className="interspan-button-icon" data-side="left" aria-hidden="true">
+              {shownIcon}
+            </span>
+          ) : null}
+          <span className="interspan-button-label">
+            {hasLabel ? <span className="interspan-picker-label">{props.label} </span> : null}
+            {shown}
+          </span>
+          <span className="interspan-picker-arrow" aria-hidden="true" />
+        </>
+      )}
+    </button>
+  );
 
   return (
     <>
@@ -379,27 +429,12 @@ export function Picker(props: Common & (One | Many | Range)) {
             </p>
           ) : null}
         </div>
+      ) : props.kind !== "range" && props.all !== undefined && !props.icon ? (
+        <Clearable label={props.label} size="small" variant={props.variant === "plain" ? "plain" : "secondary"} disabled={props.disabled} onClear={isNone ? undefined : clear}>
+          {button}
+        </Clearable>
       ) : (
-        <button {...opener} className="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen)} aria-label={props.label}>
-          {props.icon ? (
-            <span className="interspan-button-icon" data-side="only" aria-hidden="true">
-              {props.icon}
-            </span>
-          ) : (
-            <>
-              {shownIcon ? (
-                <span className="interspan-button-icon" data-side="left" aria-hidden="true">
-                  {shownIcon}
-                </span>
-              ) : null}
-              <span className="interspan-button-label">
-                {props.hideLabel || props.kind === "many" || isUnfiltered ? null : <span className="interspan-picker-label">{props.label} </span>}
-                {shown}
-              </span>
-              <span className="interspan-picker-arrow" aria-hidden="true" />
-            </>
-          )}
-        </button>
+        button
       )}
       {container
         ? createPortal(

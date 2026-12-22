@@ -1,6 +1,6 @@
 // What an open Picker lists, worked out from its options, what was typed and what a search found.
 
-type Option<Icon> = { value: string; label: string; icon?: Icon; note?: string; group?: string };
+type Option<Icon> = { value: string; label: string; icon?: Icon; note?: string; group?: string; count?: number };
 export type PickerRow<Icon> = Omit<Option<Icon>, "value"> & {
   key: string;
   isSelected: boolean;
@@ -14,7 +14,7 @@ export function pickerRows<Icon>(list: {
   found: readonly Option<Icon>[] | null;
   words: string;
   picked: readonly string[];
-  /** kind many: its first row, which picks none. */
+  /** Its first row, which picks none: All models. */
   all?: string;
   allowTyped?: boolean;
   custom?: { isSelected: boolean };
@@ -23,10 +23,10 @@ export function pickerRows<Icon>(list: {
   const typed = list.words.trim();
   const words = typed.toLowerCase();
   const rows: PickerRow<Icon>[] = [];
-  if (list.all && !words) rows.push({ kind: "all", key: "", label: list.all, isSelected: list.picked.length === 0 });
+  if (list.all && !words) rows.push({ kind: "all", key: "", label: list.all, isSelected: list.picked.every((value) => value === "") });
   const has = (text: string | undefined) => text?.toLowerCase().includes(words);
   for (const { value, ...option } of list.found ?? list.options) {
-    if (!list.found && words && !has(option.label) && !has(option.note)) continue;
+    if (!list.found && words && !has(option.label) && !has(option.note) && !has(option.group)) continue;
     rows.push({ ...option, key: value, isSelected: list.picked.includes(value) });
   }
   if (list.allowTyped && typed && !rows.some((row) => row.key === typed)) rows.push({ kind: "typed", key: typed, label: `Use “${typed}”`, isSelected: false });
@@ -45,3 +45,7 @@ export function pickerParts<Icon>(rows: readonly PickerRow<Icon>[]) {
   });
   return parts;
 }
+
+const short = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+/** How many there are of an option, in the room a list has: 940, 1.3K. */
+export const countWords = (count: number) => short.format(count);

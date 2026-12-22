@@ -1,5 +1,5 @@
 {
-  "version": "0.136.1",
+  "version": "0.137.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -242,6 +242,7 @@
     "picker": {
       "files": [
         "picker.tsx",
+        "clearable.tsx",
         "picker-rows.ts",
         "picker-span.ts",
         "option-loader.ts",
@@ -294,6 +295,23 @@
       "needs": [
         "picker",
         "button"
+      ]
+    },
+    "filters": {
+      "files": [
+        "filters.tsx",
+        "filter-fields.ts",
+        "tab-stops.ts",
+        "styles/filters.css"
+      ],
+      "needs": [
+        "picker",
+        "popover",
+        "form",
+        "field",
+        "select",
+        "button",
+        "layout"
       ]
     },
     "toast": {

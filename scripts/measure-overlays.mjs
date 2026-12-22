@@ -87,6 +87,47 @@ export async function measureOverlays(browser, base, eq) {
     await has("The next Escape closes the popover", panel0, 0);
     await has("and leaves the dialog", p.locator("dialog[open]"), 1);
 
+    // Filters: a set field has a cross, a typed one opens on its value, the rest wait in a list, and focus never leaves the row.
+    await visit("/pages/filters/");
+    const filters = p.getByRole("group", { name: "Filters" }), few = filters.nth(0), many = filters.nth(1);
+    const says = async (name, locator, words) => eq(name, Number((await locator.textContent()).trim() === words), 1);
+    const providers = few.getByRole("combobox", { name: "Provider" });
+    await says("A filter not set says what it lets through", providers, "All providers");
+    await providers.click();
+    await p.getByRole("option", { name: "OpenAI" }).click();
+    await p.getByRole("option", { name: "Google" }).click();
+    await p.keyboard.press("Escape");
+    await says("A set filter names itself", providers, "Provider 2");
+    await few.getByRole("button", { name: "Clear Provider" }).press("Enter");
+    await focused("Clearing a filter leaves focus on it", providers);
+    await few.getByRole("button", { name: "Cost" }).press("Enter");
+    await focused("A typed filter opens on its value", panel0.locator('[name="cost"]'));
+    await p.keyboard.type("0.05");
+    await p.keyboard.press("Enter");
+    await says("A comparison reads as words", few.getByRole("button", { name: "Cost", exact: false }).first(), "Cost over $0.05");
+    await few.getByRole("button", { name: "Clear all" }).press("Enter");
+    await has("Clear all clears them together", few.getByRole("button", { name: /^Clear/ }), 0);
+    await focused("and focus stays in the row", few);
+    const rest = many.getByRole("combobox", { name: "More filters" });
+    await rest.click();
+    await inside(p.locator(".interspan-picker-panel:popover-open"), "More filters");
+    await p.keyboard.type("source");
+    await has("More filters finds a field by its name", p.getByRole("option"), 4);
+    await p.keyboard.press("Enter");
+    await says("and picks its value", many.getByRole("combobox", { name: "Source" }), "Source Referral");
+    await many.getByRole("button", { name: "Clear Source" }).press("Enter");
+    await has("Cleared, it waits again", many.getByRole("combobox", { name: "Source" }), 0);
+    await focused("and focus goes to More filters", rest);
+    await rest.click();
+    await p.keyboard.type("ip");
+    await p.keyboard.press("Enter");
+    await focused("A field to type in opens from the list", panel0.locator('[name="ip"]'));
+    await p.keyboard.type("10");
+    await p.keyboard.press("Enter");
+    await has("What is wrong holds Apply", panel0.getByRole("alert"), 1);
+    await p.keyboard.press("Escape");
+    await has("Left without a value, it waits again", many.getByRole("button", { name: "IP address" }), 0);
+
     // Toasts: three at most, pressable over a modal dialog, reached with F6.
     await visit("/pages/toast/");
     const toasts = p.locator(".interspan-toast:not([data-leaving])");
