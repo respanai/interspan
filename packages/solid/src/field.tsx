@@ -25,6 +25,7 @@ type Common = {
   hideLabel?: boolean;
   /** The most characters it takes. */
   maxLength?: number;
+  /** Takes focus as it appears, or as the Popover around it opens. */
   autoFocus?: boolean;
   /** Runs when focus leaves the field, as when a value is checked once it is written. */
   onBlur?: () => void;
@@ -103,6 +104,7 @@ export function Field(props: Common & (Line | Lines)) {
     onKeyDown: (e: KeyboardEvent) => props.onKeyDown?.(e),
     get maxLength() { return props.maxLength; },
     get autofocus() { return props.autoFocus; },
+    get "data-autofocus"() { return flag(props.autoFocus); },
   };
   return (
     <div

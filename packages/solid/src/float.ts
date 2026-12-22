@@ -76,6 +76,8 @@ export function createPlacement(
     // Its content can change size after it opens (an image loads, the words change, a search narrows a list), so it is placed again.
     const observer = new ResizeObserver(place);
     observer.observe(f);
+    // So can what it belongs to: a picked filter grows, and may move to the next line.
+    observer.observe(t);
     addEventListener("scroll", place, true);
     addEventListener("resize", place);
     window.visualViewport?.addEventListener("scroll", place);

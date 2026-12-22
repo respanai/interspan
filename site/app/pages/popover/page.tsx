@@ -21,7 +21,7 @@ export default function Page() {
         <Example name="popover/basic" />
         <Text size="body">
           Give <Code>value</Code> once something is set, so the filter reads without opening it. Children can be a function that
-          takes <Code>close</Code>.
+          takes <Code>close</Code>. A Field with <Code>autoFocus</Code> takes focus as it opens.
         </Text>
       </Section>
       <Section name="Inline">
@@ -52,6 +52,7 @@ export default function Page() {
           rows={[
             [prop("label"), "The button’s words.", "Required"],
             [prop("value"), "What is set now, after the label.", "None"],
+            [prop("onClear"), "Joins a cross to the button while there is a value.", "None"],
             [prop("title"), "A name over the content, read out with the button.", "None"],
             [prop("children"), "What it holds, or a function that takes close.", "Required"],
             [prop("variant"), "secondary, plain, inline", "secondary"],

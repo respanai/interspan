@@ -1,6 +1,7 @@
 import { createComputed, createEffect, createSignal, createUniqueId, onCleanup, Show, type JSX } from "solid-js";
 import { Portal } from "solid-js/web";
 import type { ButtonSize } from "./button";
+import { Clearable } from "./clearable";
 import { flag } from "./flag";
 import { createPlacement, floatingHost } from "./float";
 import { ScrollThumb } from "./scroll-thumb";
@@ -28,7 +29,7 @@ type Look =
 /**
  * A button that opens a small panel over the page: a few fields, a short list, or what a "+3" stands for. The panel is the
  * surface Picker and Menu open, under the button and kept inside the window.
- * Focus moves into it and comes back to the button. Escape, a press elsewhere and Tab past its end close it. It works
+ * Focus moves into it, to the Field with `autoFocus` or else the first stop, and comes back to the button. Escape, a press elsewhere and Tab past its end close it. It works
  * inside a Dialog, and a Picker or a Menu works inside it.
  * For a list of actions use Menu, for a choice Picker, for a task that needs an answer Dialog.
  */
@@ -38,6 +39,8 @@ export function Popover(
     label: string;
     /** What is set now, after the label ("5 to 50"), so a filter reads without opening it. */
     value?: string;
+    /** Joins a cross to the button while there is a `value`, which clears it. Not for an icon or inline. */
+    onClear?: () => void;
     /** A name over the content. Also read out with the button, so give one where the label can't stand alone ("+3"). */
     title?: string;
     size?: ButtonSize;
@@ -65,47 +68,67 @@ export function Popover(
     if (!isOpen() && document.getElementById(id)?.contains(document.activeElement)) trigger()?.focus({ preventScroll: true });
   });
   const isInline = () => props.variant === "inline";
+  const Button = () => (
+    <button
+      ref={setTrigger}
+      type="button"
+      class={isInline() ? "interspan-popover-inline" : "interspan-button interspan-picker"}
+      data-size={isInline() ? undefined : (props.size ?? "small")}
+      data-variant={isInline() ? undefined : props.icon ? "plain" : (props.variant ?? "secondary")}
+      data-icon-only={flag(props.icon !== undefined)}
+      data-open={flag(isOpen())}
+      aria-label={props.icon || props.title ? [props.label, props.value, props.title].filter(Boolean).join(", ") : undefined}
+      aria-haspopup="dialog"
+      aria-expanded={isOpen()}
+      aria-controls={isOpen() ? id : undefined}
+      disabled={props.disabled}
+      onClick={() => change(!isOpen())}
+    >
+      <Show
+        when={!props.icon}
+        fallback={
+          <span class="interspan-button-icon" data-side="only" aria-hidden="true">
+            {props.icon}
+          </span>
+        }
+      >
+        <Show when={!isInline()} fallback={props.label}>
+          <Show when={props.leftIcon}>
+            <span class="interspan-button-icon" data-side="left" aria-hidden="true">
+              {props.leftIcon}
+            </span>
+          </Show>
+          <span class="interspan-button-label">
+            <Show when={props.value} fallback={props.label}>
+              <span class="interspan-picker-label">{props.label} </span>
+              {props.value}
+            </Show>
+          </span>
+          <span class="interspan-picker-arrow" aria-hidden="true" />
+        </Show>
+      </Show>
+    </button>
+  );
   return (
     <>
-      <button
-        ref={setTrigger}
-        type="button"
-        class={isInline() ? "interspan-popover-inline" : "interspan-button interspan-picker"}
-        data-size={isInline() ? undefined : (props.size ?? "small")}
-        data-variant={isInline() ? undefined : props.icon ? "plain" : (props.variant ?? "secondary")}
-        data-icon-only={flag(props.icon !== undefined)}
-        data-open={flag(isOpen())}
-        aria-label={props.icon || props.title ? [props.label, props.value, props.title].filter(Boolean).join(", ") : undefined}
-        aria-haspopup="dialog"
-        aria-expanded={isOpen()}
-        aria-controls={isOpen() ? id : undefined}
-        disabled={props.disabled}
-        onClick={() => change(!isOpen())}
-      >
-        <Show
-          when={!props.icon}
-          fallback={
-            <span class="interspan-button-icon" data-side="only" aria-hidden="true">
-              {props.icon}
-            </span>
+      <Show when={props.onClear && !props.icon && !isInline()} fallback={<Button />}>
+        <Clearable
+          label={props.label}
+          size={props.size ?? "small"}
+          variant={props.variant === "plain" ? "plain" : "secondary"}
+          disabled={props.disabled}
+          onClear={
+            props.value
+              ? () => {
+                  props.onClear?.();
+                  trigger()?.focus({ preventScroll: true });
+                }
+              : undefined
           }
         >
-          <Show when={!isInline()} fallback={props.label}>
-            <Show when={props.leftIcon}>
-              <span class="interspan-button-icon" data-side="left" aria-hidden="true">
-                {props.leftIcon}
-              </span>
-            </Show>
-            <span class="interspan-button-label">
-              <Show when={props.value} fallback={props.label}>
-                <span class="interspan-picker-label">{props.label} </span>
-                {props.value}
-              </Show>
-            </span>
-            <span class="interspan-picker-arrow" aria-hidden="true" />
-          </Show>
-        </Show>
-      </button>
+          <Button />
+        </Clearable>
+      </Show>
       <Show when={isOpen() && trigger()} keyed>
         {(button) => (
           <PopoverPanel id={id} trigger={button} name={props.title ?? props.label} title={props.title} width={props.width ?? "panel"} alignEnd={props.align === "end"} onClose={() => change(false)}>
@@ -134,7 +157,11 @@ function PopoverPanel(props: {
   // Focus goes in when it opens.
   createEffect(() => {
     const el = panel();
-    if (el && !el.contains(document.activeElement)) firstStop(el).focus({ preventScroll: true });
+    if (!el || el.contains(document.activeElement)) return;
+    const start = firstStop(el);
+    start.focus({ preventScroll: true });
+    // What is already filled in is chosen whole, so typing replaces it.
+    if (start instanceof HTMLInputElement) start.select();
   });
 
   // What the panel opens itself (a Picker's list, a Menu) sits inside it, so a press or focus there is not outside. Nor is

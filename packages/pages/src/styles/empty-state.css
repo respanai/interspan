@@ -156,13 +156,15 @@
 @media (max-width: 639px) {
   .interspan-empty[data-place="row"] {
     display: grid;
-    grid-template-columns: var(--interspan-space-64) minmax(0, 1fr);
     align-items: start;
+  }
+  .interspan-empty[data-place="row"]:has(> .interspan-empty-art) {
+    grid-template-columns: var(--interspan-space-64) minmax(0, 1fr);
   }
   .interspan-empty[data-place="row"] .interspan-empty-art {
     inline-size: 100%;
   }
-  .interspan-empty[data-place="row"] .interspan-empty-action {
+  .interspan-empty[data-place="row"]:has(> .interspan-empty-art) .interspan-empty-action {
     grid-column: 2;
   }
 }

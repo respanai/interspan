@@ -2,6 +2,39 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.139.0 (2026-12-22)
+
+- Filters: one row that narrows a page or a table. A field picks one, picks many, takes words, compares, or runs from one number to another. Not set, it says what it lets through ("All projects"). Set, it names itself ("Project Acme") and a cross clears it.
+- Filters: from two set, Clear all clears them in one change. Past five fields the rest wait in More filters, found by typing. `value` holds only what is set, typed by its field.
+- Picker: `all` makes it a filter, "All providers", then "Provider 3" with a joined cross that clears it.
+- Picker: an option's `count` stands quiet at the end of its row and is left out of the closed picker.
+- Picker: typing the name of a group finds what is in it.
+- Popover: `onClear` joins a cross to its button while there is a value.
+- Popover: a Field with `autoFocus` takes focus as it opens, and what is filled in is chosen, so typing replaces it.
+- Popover: fields and quiet buttons in it show in dark.
+- Picker, Menu and Popover: an open list follows its button when that moves to the next line.
+- The same in `@interspan/solid`.
+
+## 0.138.0 (2026-12-22)
+
+- AppFrame: `fit` lets work that draws itself for any width take the canvas's, so a list on a phone no longer scrolls sideways.
+- AppFrame and Dock: the panel beside the work grows with the reader's text, up to half the window.
+- EmptyState: a row with no drawing takes the whole width on a phone. Its words were in the drawing's column, 64 wide.
+- Field: with `hideLabel` and a unit or an icon, the error and the hint sit under the box. They sat above it.
+- The same in `@interspan/solid`.
+
+## 0.137.0 (2026-12-22)
+
+- Award: five more pictures: `target`, `star`, `swords`, `heart` and `shield`.
+- The same in `@interspan/solid`.
+
+## 0.136.2 (2026-12-22)
+
+- BarChart: bars of an hour or less are labelled on round hours, and midnight names its day. Over many days, only days are named.
+- BarChart: every series drawn has its name at the end, also one with nothing in the last bar.
+- BarChart: with more bars than there is room to part, they close up into one shape. They used to fade away.
+- The same in `@interspan/solid`.
+
 ## 0.136.1 (2026-12-22)
 
 - Table: with `fill` and `pin`, the pinned column's name and total stay in view. The rows scrolled over them.
