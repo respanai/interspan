@@ -1198,8 +1198,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const density = await p.locator(".interspan-inspector-section").first().evaluate((el) => {
     const s = getComputedStyle(el); return { padding: parseFloat(s.paddingTop), gap: parseFloat(s.rowGap) };
   });
-  eq(`${at} inspector compact padding`, density.padding, spaceAt(16, width));
-  eq(`${at} inspector name/content step`, density.gap, spaceAt(12, width));
+  eq(`${at} inspector section padding`, density.padding, spaceAt(24, width));
+  eq(`${at} inspector name/content step`, density.gap, spaceAt(16, width));
   const compact = await p.locator('.interspan-inspector').evaluate((el) => {
     const list = el.querySelector('.interspan-list[data-variant="plain"]'), item = list.firstElementChild;
     const form = el.querySelector('.interspan-form[data-density="compact"]');

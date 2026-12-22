@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.112.1 (2026-12-22)
+
+- Inspector: section names read as headings, in strong ink over the rows they name, so a name is no longer mistaken for a row. Sections stand 24 inside their rules and 16 under their names. A value that wraps keeps its lines closer than the next row.
+- The same in `@interspan/solid`.
+
 ## 0.112.0 (2026-12-22)
 
 - Page: `header="both"` sets the site's header across the window, with the brand, links and actions, and the app's sidebar under it. From 1100 wide the bar has a fluid page's margin and logo, so it stands still between a site and its app.
