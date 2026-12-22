@@ -149,6 +149,11 @@
   height: var(--interspan-size-icon);
   color: var(--interspan-color-text-secondary);
 }
+/* A person's mark is wider than an icon and keeps the whole of its square. */
+.interspan-picker-icon:has(> .interspan-avatar) {
+  width: auto;
+  height: auto;
+}
 .interspan-picker-icon > svg {
   width: 100%;
   height: 100%;

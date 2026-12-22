@@ -73,6 +73,7 @@
 @import "./styles/artifact-frame.css";
 @import "./styles/comment.css";
 @import "./styles/avatar.css";
+@import "./styles/award.css";
 @import "./styles/empty-state.css";
 @import "./styles/prompt-box.css";
 @import "./styles/diff-block.css";

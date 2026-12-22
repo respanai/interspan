@@ -2115,6 +2115,29 @@
       ]
     },
     {
+      "name": "interspan-award",
+      "type": "registry:component",
+      "title": "Interspan award",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/award.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/award.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/award.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/award.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/award.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-empty-state",
       "type": "registry:component",
       "title": "Interspan empty-state",
@@ -2299,7 +2322,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
-        "https://interspan.respan.ai/r/code.json"
+        "https://interspan.respan.ai/r/code.json",
+        "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/diff-block.css.",
       "files": [

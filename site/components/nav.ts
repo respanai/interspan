@@ -70,6 +70,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
       { name: "ScrollArea", also: "scroll overflow fade" },
       { name: "ArtifactFrame", also: "iframe preview sandbox agent" },
       { name: "Avatar", also: "person agent initials picture" },
+      { name: "Award", also: "badge achievement medal trophy earned profile" },
       { name: "Comment", also: "review reply thread" },
       { name: "DiffBlock", also: "patch code change pull request" },
       { name: "EmptyState", also: "blank first run zero" },

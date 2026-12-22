@@ -1,0 +1,25 @@
+{
+  "name": "interspan-award",
+  "type": "registry:component",
+  "title": "Interspan award",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.131.0/base.json",
+    "https://interspan.respan.ai/r/0.131.0/link.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/award.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/award.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/award.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { flag } from \"./flag\";\nimport { Anchor } from \"./link\";\n\n/**\n * Something earned: a filled square with its icon. Beside its name with what it is for, on a profile or a board, or the\n * mark alone in a line of words, after someone's name. Not earned yet, the square is a line and waits to be filled.\n */\nexport function Award(props: {\n  /** What it is called, or who holds it. Read out where it is not shown. */\n  name: string;\n  /** An svg on a 16 grid, drawn in currentColor. */\n  icon: ReactNode;\n  /** small in a line of words, large beside its name. */\n  size?: \"small\" | \"large\";\n  showName?: boolean;\n  /** What it is for, under the name. */\n  description?: string;\n  /** How many times it was earned. 0 is not yet. Shown after the name. */\n  count?: number;\n  /** Where the name leads: the person who holds it. */\n  href?: string;\n}) {\n  const name = <span className=\"interspan-award-name\">{props.name}</span>;\n  return (\n    <span\n      className=\"interspan-award\"\n      data-size={props.size ?? \"small\"}\n      data-unearned={flag(props.count === 0)}\n      role={props.showName ? undefined : \"img\"}\n      aria-label={props.showName ? undefined : props.name}\n    >\n      <span className=\"interspan-award-mark\" aria-hidden=\"true\">\n        {props.icon}\n      </span>\n      {props.showName ? (\n        <span className=\"interspan-award-text\">\n          <span className=\"interspan-award-title\">\n            {props.href ? <Anchor href={props.href}>{name}</Anchor> : name}\n            {props.count ? <span className=\"interspan-award-count\">×{props.count}</span> : null}\n          </span>\n          {props.description ? <span className=\"interspan-award-description\">{props.description}</span> : null}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/award.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/award.css",
+      "content": "/* Award: a filled square with its icon, as an agent's mark is filled. Not earned yet, it is a line. Beside its name the\n   words start level with the square. */\n@layer interspan.components {\n.interspan-award {\n  display: inline-flex;\n  gap: var(--interspan-space-12);\n  min-width: 0;\n  vertical-align: middle;\n}\n.interspan-award-mark {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--interspan-size-icon);\n  height: var(--interspan-size-icon);\n  border: var(--interspan-size-line) solid var(--interspan-color-bg-inverse);\n  background: var(--interspan-color-bg-inverse);\n  color: var(--interspan-color-text-inverse);\n}\n.interspan-award-mark > svg {\n  width: var(--interspan-size-mark);\n  height: var(--interspan-size-mark);\n}\n.interspan-award[data-size=\"large\"] .interspan-award-mark {\n  width: var(--interspan-space-40);\n  height: var(--interspan-space-40);\n}\n.interspan-award[data-size=\"large\"] .interspan-award-mark > svg {\n  width: var(--interspan-size-icon-large);\n  height: var(--interspan-size-icon-large);\n}\n.interspan-award[data-unearned] .interspan-award-mark {\n  border-color: var(--interspan-color-border-raised);\n  background: none;\n  color: var(--interspan-color-text-tertiary);\n}\n.interspan-award-text {\n  display: grid;\n  align-content: center;\n  min-width: 0;\n}\n.interspan-award-title {\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  color: var(--interspan-color-text);\n  overflow-wrap: anywhere;\n}\n.interspan-award-title > a {\n  color: inherit;\n  text-decoration: underline transparent var(--interspan-size-line);\n  text-underline-offset: 0.2em;\n  transition: text-decoration-color var(--interspan-duration-fast);\n}\n@media (hover: hover) {\n  .interspan-award-title > a:hover {\n    text-decoration-color: currentColor;\n  }\n}\n.interspan-award-count {\n  margin-inline-start: var(--interspan-space-4);\n  color: var(--interspan-color-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n.interspan-award-description {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-tertiary);\n}\n}\n"
+    }
+  ]
+}

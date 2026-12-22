@@ -9,6 +9,7 @@ export const metadata = docMetadata("DiffBlock", LEAD, "/pages/diff-block/");
 export default function Page() {
   return <Doc path="/pages/diff-block/" name="DiffBlock" lead={LEAD}>
     <Section name="File change"><Example name="diffblock/basic" /></Section>
+    <Section name="Lines in a table"><Example name="diffblock/stat" /></Section>
     <Section name="Props"><Table columns={[{ name: "Prop" }, { name: "Use" }]} rows={[
       [<Code key="diff">diff</Code>, "Unified diff text."],
       [<Code key="title">title</Code>, "The file’s path."],

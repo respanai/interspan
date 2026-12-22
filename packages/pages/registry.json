@@ -1,5 +1,5 @@
 {
-  "version": "0.130.0",
+  "version": "0.131.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -723,6 +723,15 @@
         "styles/avatar.css"
       ]
     },
+    "award": {
+      "files": [
+        "award.tsx",
+        "styles/award.css"
+      ],
+      "needs": [
+        "link"
+      ]
+    },
     "empty-state": {
       "files": [
         "empty-state.tsx",
@@ -783,7 +792,8 @@
         "styles/diff-block.css"
       ],
       "needs": [
-        "code"
+        "code",
+        "chart"
       ]
     }
   },

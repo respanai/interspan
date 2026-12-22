@@ -55,6 +55,31 @@
 .interspan-diff-stat-del {
   color: var(--interspan-color-error);
 }
+/* A change in a table's cell: the two counts end on their own lines down the column, then the squares. */
+.interspan-diff-stat {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(6ch, auto)) auto;
+  align-items: center;
+  column-gap: var(--interspan-space-8);
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.interspan-diff-stat-squares {
+  display: inline-flex;
+  gap: var(--interspan-size-outline);
+}
+.interspan-diff-stat-squares > i {
+  inline-size: var(--interspan-space-8);
+  block-size: var(--interspan-space-8);
+  background: var(--interspan-color-border-raised);
+}
+.interspan-diff-stat-squares > [data-kind="add"] {
+  background: var(--interspan-color-success);
+}
+.interspan-diff-stat-squares > [data-kind="del"] {
+  background: var(--interspan-color-error);
+}
 .interspan-diff-scroll {
   position: relative;
   min-width: 0;
