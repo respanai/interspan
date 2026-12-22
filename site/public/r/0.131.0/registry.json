@@ -1276,7 +1276,8 @@
         "https://interspan.respan.ai/r/0.131.0/link.json",
         "https://interspan.respan.ai/r/0.131.0/badge.json",
         "https://interspan.respan.ai/r/0.131.0/brand-mark.json",
-        "https://interspan.respan.ai/r/0.131.0/avatar.json"
+        "https://interspan.respan.ai/r/0.131.0/avatar.json",
+        "https://interspan.respan.ai/r/0.131.0/button.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
       "files": [
