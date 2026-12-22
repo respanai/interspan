@@ -92,6 +92,14 @@
   display: inline-block;
   text-box: trim-both cap alphabetic;
 }
+/* A person in a cell (an Avatar) is not trimmed to capitals: the row holds the whole mark and its words, wrapped or not,
+   so they never run into the rules. One line keeps the height of a row of words, the mark as far from the rules as a
+   capital's half-leading would be. */
+.interspan-table tbody :is(th, td):has(> .interspan-avatar) {
+  text-box: none;
+  line-height: 0;
+  padding-block: calc(var(--interspan-space-16) - (var(--interspan-space-24) - 1cap) / 2);
+}
 .interspan-table tbody tr:last-child :is(th, td) {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }

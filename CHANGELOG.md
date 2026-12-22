@@ -21,6 +21,12 @@ Every issue from a full audit of the system, fixed.
 - One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).
 - Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
 - The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
+
+## 0.112.1 (2026-12-22)
+
+- modeScript: a light, dark or system choice made in another tab, or in another app on the same domain, reaches this page at once (the storage event), and so does one made while the page sat in the back/forward cache (pageshow).
+- Table: a cell holding an Avatar is not trimmed to capitals, so a name whose detail wraps on a phone keeps its room and never runs into the rules. One line keeps a row of words' height.
+- Avatar: a detail that wraps under its name sits 4 below it, closer than the 8 between name and detail on one line.
 - The same in `@interspan/solid`.
 
 ## 0.112.0 (2026-12-22)

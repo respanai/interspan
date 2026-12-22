@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-61 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+66 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -62,6 +62,9 @@ States, touch and the keyboard.
 - A finger gets 44 pixels, whatever the size of the control. Kept in: `--interspan-size-target`.
 - Focus on a field is one hairline of ink, however it was reached. On anything pressed it shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint. Kept in: `:focus-visible`, `--interspan-color-focus-ring`, `--interspan-size-focus`.
 - An error sits under its field and says what to do. Kept in: `Field error`.
+- A form that cannot go on says why under the first field in its way, in a word or two, and puts the reader there. Kept in: `Field required`, `Select required`, `Checkbox required`.
+- Nothing takes the focus on load. It moves when someone acts, to what they opened, and goes back when that closes. Kept in: `Inspector`, `Dialog`, `AgentWorkspace`.
+- What scrolls can be scrolled from the keyboard, and what a picture or a column of buttons says is written for a screen reader too. Kept in: `ScrollArea`, `Table hideName`, `Kbd`.
 - Hover effects only where there is a pointer that hovers. Kept in: `@media (hover: hover)`.
 - A copy answers in place. No toast. Kept in: `Code copy`, `CodeBlock`.
 
@@ -116,3 +119,5 @@ How parts stand together on a page people work in.
 - Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own. Kept in: `Heading`, `Section`, `Inspector`.
 - A screen you work in has a toolbar on one baseline, the work under it, and a status line at its foot. What holds still (a scale, a name column) stays put while the work scrolls under it. Kept in: `AppFrame`.
 - Opening a panel over the work never narrows the work, so nothing under it moves or redraws. Kept in: `AppFrame inspector`.
+- A screen is done when it holds at 320 wide, with its menu open, its longest words wrapped, its text at twice the size and nothing in its lists. The first screen of a desktop shows none of these. Kept in: `npm run measure`.
+- On a phone long words take their own line. A reference table's third column stands under its row, two fields in a row stack, and a wide drawing scrolls rather than shrinks. Kept in: `Table under`, `Row`, `Diagram`.

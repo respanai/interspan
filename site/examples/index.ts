@@ -150,6 +150,7 @@ import table_basic from "./table/basic";
 import table_empty from "./table/empty";
 import table_no_header from "./table/no-header";
 import table_paged from "./table/paged";
+import table_people from "./table/people";
 import table_pinned from "./table/pinned";
 import table_retry from "./table/retry";
 import table_sortable from "./table/sortable";
@@ -320,6 +321,7 @@ export const examples = {
   "table/empty": table_empty,
   "table/no-header": table_no_header,
   "table/paged": table_paged,
+  "table/people": table_people,
   "table/pinned": table_pinned,
   "table/retry": table_retry,
   "table/sortable": table_sortable,
