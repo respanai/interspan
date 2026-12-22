@@ -201,6 +201,7 @@ function Lines<R extends object>(props: ChartProps<R> & { stacked: boolean }) {
       selectable={Boolean(props.onSelect)}
       empty={props.data !== undefined && n === 0}
       loading={props.data === undefined}
+      held={props.loading}
       tip={tip}
       table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={all} format={format} />}
       onKeyDown={onKeyDown}

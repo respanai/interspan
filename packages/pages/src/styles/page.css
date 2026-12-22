@@ -879,7 +879,7 @@
   .interspan-menu-phone {
     display: block;
   }
-  /* Actions in the menu are rows a finger high and as wide as the menu. Plain ones start on the menu's edge like the links above,
+  /* Actions in the menu are rows a finger high and as wide as the menu. Plain ones start where the links' words do,
      and the rows reach half a target past the words above and below, so the words keep the links' rhythm. */
   .interspan-menu-actions {
     display: flex;
@@ -892,11 +892,13 @@
     height: var(--interspan-size-target);
     justify-content: flex-start;
     font: var(--interspan-font-body);
-    font-weight: var(--interspan-font-weight-strong);
     letter-spacing: var(--interspan-tracking-body);
   }
   .interspan-menu-actions > .interspan-button[data-variant="plain"] {
     padding-inline: 0;
+  }
+  .interspan-menu:has(.interspan-nav-icon) .interspan-menu-actions > .interspan-button[data-variant="plain"]:not(:has(.interspan-button-icon)) {
+    padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-8));
   }
   /* The main action stays in the header, so the menu leaves it out, with a primary that is for a desk. */
   .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]),
@@ -911,7 +913,7 @@
 .interspan-menu[data-crowded] .interspan-menu-phone {
   display: block;
 }
-/* Actions in the menu are rows a finger high and as wide as the menu. Plain ones start on the menu's edge like the links above,
+/* Actions in the menu are rows a finger high and as wide as the menu. Plain ones start where the links' words do,
    and the rows reach half a target past the words above and below, so the words keep the links' rhythm. */
 .interspan-menu[data-crowded] .interspan-menu-actions {
   display: flex;
@@ -924,11 +926,13 @@
   height: var(--interspan-size-target);
   justify-content: flex-start;
   font: var(--interspan-font-body);
-  font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
 }
 .interspan-menu[data-crowded] .interspan-menu-actions > .interspan-button[data-variant="plain"] {
   padding-inline: 0;
+}
+.interspan-menu[data-crowded]:has(.interspan-nav-icon) .interspan-menu-actions > .interspan-button[data-variant="plain"]:not(:has(.interspan-button-icon)) {
+  padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-8));
 }
 /* The main action stays in the header, so the menu leaves it out, with a primary that is for a desk. */
 .interspan-menu[data-crowded] .interspan-menu-actions > :is([data-variant="primary"], [data-variant="bracket"]),
@@ -1406,18 +1410,20 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-/* Named sections under the title are the page's parts, not the title's line: the first stands as far under the title as
-   the parts stand from each other, so the title heads them all and never reads as the first part's own. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"])
-  .interspan-page-main
-  > .interspan-heading[data-size="display"]
-  + .interspan-section[data-named] {
-  margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
+/* Whatever follows the title (its tools, a table, a chart, the first named section) starts at one height, 40 under it, so
+   nothing jumps from page to page. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-heading[data-size="display"] > .interspan-heading-tools {
+  margin-block-start: calc(var(--interspan-space-40) - var(--interspan-heading-gap));
 }
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-section-name {
   font: var(--interspan-font-body);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
+}
+/* A table's caption there names a part of the page, as a section's name does, so the two are set alike. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-table-frame caption {
+  font-weight: var(--interspan-font-weight-strong);
+  color: var(--interspan-color-text);
 }
 /* In an app, named sections are settings: each part's controls, tables and words stand in one column that ends where a
    field does (four modules, 672), so a field with its Save button, a table and a row of buttons all end on one edge, as

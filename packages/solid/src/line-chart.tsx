@@ -244,6 +244,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
       selectable={Boolean(props.chart.onSelect)}
       empty={props.chart.data !== undefined && view().n === 0}
       loading={props.chart.data === undefined}
+      held={props.chart.loading}
       tip={<Show when={tip()}>{(t) => <ChartTip title={t().title} at={t().at} rows={t().rows} />}</Show>}
       table={<ChartTable label={props.chart.label} rows={rows()} xLabel={view().xLabelOf} series={view().all} format={view().format} />}
       onKeyDown={onKeyDown}

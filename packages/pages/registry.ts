@@ -12,7 +12,7 @@ export type RegistryItem = {
 
 export const registry = {
   base: {
-    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/scroll.css", "scroll-thumb.tsx", "scroll-state.ts", "focus-stop.ts", "zoom.ts"],
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/contrast.css", "styles/scroll.css", "scroll-thumb.tsx", "scroll-state.ts", "focus-stop.ts", "zoom.ts"],
     packages: ["@fontsource-variable/inter"],
   },
   "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },

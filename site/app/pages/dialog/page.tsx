@@ -104,6 +104,7 @@ export default function Page() {
             [prop("onConfirm"), "confirm", "Takes the step, with the fields' data. Throw to show what went wrong.", "Required"],
             [prop("secret"), "secret", "The value, with Copy.", "Required"],
             [prop("note"), "secret", "Why to copy it now, in one line.", "Required"],
+            [prop("children"), "secret", "What to do with it next: a line of code that uses it, a link.", "None"],
           ]}
         />
       </Section>

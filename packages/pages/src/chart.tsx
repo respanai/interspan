@@ -33,6 +33,8 @@ export type ChartMark = { value: number; label: string; tone?: ChartTone };
 export type ChartProps<R extends Row> = {
   /** The rows, in order along the x axis. Left out while loading: the chart keeps its box and shows nothing. */
   data: readonly R[] | undefined;
+  /** Other rows are on their way. The ones shown go faint and keep their place. */
+  loading?: boolean;
   x: AxisKey<R>;
   /** One key, or the series to draw. */
   y: NumberKey<R> | readonly ChartSeries<R>[];
@@ -282,6 +284,8 @@ export function ChartFrame({ plotRef, ...props }: {
   table: ReactNode;
   empty: boolean;
   loading: boolean;
+  /** Drawn, and waiting for other rows. */
+  held?: boolean;
   onKeyDown: (e: KeyboardEvent) => void;
   onPointerMove: (e: PointerEvent<HTMLDivElement>) => void;
   onPointerLeave: () => void;
@@ -291,7 +295,7 @@ export function ChartFrame({ plotRef, ...props }: {
 }) {
   const names = props.names ?? [];
   return (
-    <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} data-second={flag(Boolean(props.endValues))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || undefined}>
+    <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} data-second={flag(Boolean(props.endValues))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || props.held || undefined} data-held={flag(Boolean(props.held))}>
       <div className="interspan-chart-values" aria-hidden={props.values.some((t) => t.href) ? undefined : "true"}>
         {/* Every label again, unseen and with no height, sizes the column; the seen ones stand on their lines. */}
         <span className="interspan-chart-sizer" aria-hidden="true">

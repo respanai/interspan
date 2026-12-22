@@ -49,8 +49,10 @@ export type TableColumn = {
   under?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;
-  /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window. */
-  fold?: boolean;
+  /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window; with six columns
+   * or more, until the table is 720 wide. named: with the column's name before it, for a value that doesn't say what it is
+   * alone ("Created Oct 23, 2026"). */
+  fold?: boolean | "named";
   /** Its name is a button that sorts the rows by it, through the table's onSort. */
   sortable?: boolean;
   /** Left out of the table. The rows still give its cell, so the page can turn columns on and off with a Menu. */
@@ -110,15 +112,26 @@ export function Table(props: {
   const id = createUniqueId();
   const [opened, setOpened] = createSignal<Record<string, boolean>>({});
   let body: HTMLTableSectionElement | undefined;
-  // An element stands in one place at a time, so a folded cell's words move to the first column on a phone and back.
-  const [isPhone, setIsPhone] = createSignal(false);
+  let wrap: HTMLDivElement | undefined;
+  // An element stands in one place at a time, so a folded cell's words move to the first column and back, as table.css folds
+  // the column: on a phone, and with six columns or more until the table is 720 (45rem) wide.
+  const [isFolded, setIsFolded] = createSignal(false);
   onMount(() => {
-    if (!props.columns.some((c) => c.fold)) return;
+    if (!wrap || !props.columns.some((c) => c.fold)) return;
     const phone = window.matchMedia("(max-width: 639px)");
-    const read = () => setIsPhone(phone.matches);
+    let width = Infinity;
+    const read = () => setIsFolded(phone.matches || (shown().length >= 6 && width <= 45 * parseFloat(getComputedStyle(document.documentElement).fontSize)));
+    const room = new ResizeObserver(([entry]) => {
+      width = entry?.contentRect.width ?? width;
+      read();
+    });
     read();
+    room.observe(wrap);
     phone.addEventListener("change", read);
-    onCleanup(() => phone.removeEventListener("change", read));
+    onCleanup(() => {
+      room.disconnect();
+      phone.removeEventListener("change", read);
+    });
   });
   // A column keeps the number it was given, so a hidden one never moves the sort or the cells of the others.
   // Kept by number, so a column that changes changes only itself and its edge keeps focus.
@@ -128,7 +141,7 @@ export function Table(props: {
   const lead = () => shown()[0] ?? 0;
   // Rows given in place are made anew each time they are read, so they are read once.
   const rows = createMemo(() => props.rows);
-  const folded = () => (isPhone() ? shown().filter((j) => at(j).fold && j !== lead()) : []);
+  const folded = () => (isFolded() ? shown().filter((j) => at(j).fold && j !== lead()) : []);
   const takesRest = () => shown().find((j) => at(j).wide) ?? lead();
   const isOpen = (row: TableRow) => row.open ?? opened()[row.id] ?? false;
   const kept = keeping();
@@ -248,7 +261,12 @@ export function Table(props: {
               </Show>
               <Show when={j === lead() && folded().some((k) => cells[k])}>
                 <span class="interspan-table-folded">
-                  <For each={folded().filter((k) => cells[k])}>{(k) => <span>{cells[k]}</span>}</For>
+                  <For each={folded().filter((k) => cells[k])}>{(k) => (
+                      <span>
+                        {at(k).fold === "named" ? `${at(k).name} ` : null}
+                        {cells[k]}
+                      </span>
+                    )}</For>
                 </span>
               </Show>
             </td>
@@ -268,10 +286,19 @@ export function Table(props: {
   const sized = () => shown().filter((j) => at(j).width !== undefined);
   const isSizing = () => props.onResize !== undefined || sized().length > 0;
   const room = () => (sized().length ? `calc(${sized().reduce((sum, j) => sum + (at(j).width ?? 0), 0)}px + ${shown().length - sized().length} * var(--interspan-space-104))` : undefined);
+  // Columns set by rule keep at least this between them, counted with the folded ones and without.
+  const least = (columns: number[]) => {
+    const set = columns.filter((j) => at(j).narrow || at(j).align === "end").length;
+    return `calc(${columns.length - set} * var(--interspan-space-104) + ${set} * (var(--interspan-space-24) + 8em))`;
+  };
   return (
     <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
-      <div class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} style={{ "min-width": room() }}>
+      <div ref={wrap} class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} style={{
+            "--interspan-table-all": least(shown()),
+            "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
+            "min-width": room(),
+          }}>
           <Show when={props.caption}>
             <caption>{props.caption}</caption>
           </Show>

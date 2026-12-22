@@ -75,6 +75,8 @@ type SecretDialog = Base & {
   secret: string;
   /** Why to copy it now, in one line: it reads as a warning. */
   note: string;
+  /** What to do with it next, under it: a line of code that uses it, a link to the guide. */
+  children?: ReactNode;
 };
 
 /** A card the page holds open until something changes, such as an account without access over the app it can't use
@@ -226,6 +228,7 @@ export function Dialog(props: DialogProps) {
           {props.note}
         </Text>
         <CodeBlock code={props.secret} wrap />
+        {props.children}
       </>
     );
     actions = (

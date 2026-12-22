@@ -1,0 +1,55 @@
+/* High contrast (forced colors): the reader's own palette replaces every fill, and fills are how this system draws a
+   button, a choice and the page you are on. Here each gets a line instead. Only system colors are used, and only under the
+   query, so nothing changes for anyone else. */
+@layer interspan.forced-colors {
+@media (forced-colors: active) {
+  /* A button and a group of options have an edge. A plain button is words, as it is everywhere. */
+  .interspan-button:not([data-variant="plain"]),
+  .interspan-segmented,
+  .interspan-badge,
+  .interspan-kbd {
+    outline: var(--interspan-size-line) solid ButtonBorder;
+    outline-offset: calc(var(--interspan-size-line) * -1);
+  }
+  .interspan-button:disabled {
+    outline-color: GrayText;
+  }
+  .interspan-sidebar .interspan-kbd {
+    outline: none;
+  }
+  /* The main action, what is chosen, and where you are: a thicker line, as the active row of a Picker has. */
+  .interspan-button[data-variant="primary"]:not(:disabled) {
+    outline: var(--interspan-size-focus) solid ButtonText;
+    outline-offset: calc(var(--interspan-size-focus) * -1);
+  }
+  .interspan-segmented button[aria-checked="true"],
+  .interspan-sidebar .interspan-nav a[aria-current="page"],
+  .interspan-button[aria-current] {
+    outline: var(--interspan-size-focus) solid Highlight;
+    outline-offset: calc(var(--interspan-size-focus) * -1);
+  }
+  .interspan-choice-option input:is([type="radio"], [role="switch"])::after,
+  .interspan-choice-option input:is([type="radio"], [role="switch"]):checked::after,
+  .interspan-choice-option input[type="checkbox"]:indeterminate::after {
+    background: ButtonText;
+  }
+  .interspan-table > tbody > tr:is([data-selected], [data-current]) > td:first-child {
+    box-shadow: none;
+    outline: var(--interspan-size-line) solid Highlight;
+  }
+  /* What floats over the page has an edge. */
+  .interspan-dialog,
+  .interspan-tooltip {
+    border: var(--interspan-size-line) solid CanvasText;
+  }
+  :where(.interspan) :focus-visible {
+    outline: var(--interspan-size-focus) solid Highlight;
+  }
+  /* A mark drawn as a fill carries its meaning: a meter's amount, a status, a chart's key. */
+  .interspan-status::before,
+  .interspan-meter-fill,
+  .interspan-chart-swatch {
+    background: CanvasText;
+  }
+}
+}

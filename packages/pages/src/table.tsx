@@ -50,8 +50,10 @@ export type TableColumn = {
   under?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;
-  /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window. */
-  fold?: boolean;
+  /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window; with six columns
+   * or more, until the table is 720 wide. named: with the column's name before it, for a value that doesn't say what it is
+   * alone ("Created Oct 23, 2026"). */
+  fold?: boolean | "named";
   /** Its name is a button that sorts the rows by it, through the table's onSort. */
   sortable?: boolean;
   /** Left out of the table. The rows still give its cell, so the page can turn columns on and off with a Menu. */
@@ -226,7 +228,14 @@ export function Table(props: {
             )}
             {j === lead && folded.some((k) => cells[k]) ? (
               <span className="interspan-table-folded">
-                {folded.map((k) => (cells[k] ? <span key={k}>{cells[k]}</span> : null))}
+                {folded.map((k) =>
+                  cells[k] ? (
+                    <span key={k}>
+                      {props.columns[k]?.fold === "named" ? `${props.columns[k].name} ` : null}
+                      {cells[k]}
+                    </span>
+                  ) : null,
+                )}
               </span>
             ) : null}
           </td>
@@ -243,6 +252,16 @@ export function Table(props: {
   const isSizing = props.onResize !== undefined || sized.length > 0;
   // Columns the reader made wide push the table past its room, so it swipes, before they squeeze the others to nothing.
   const room = sized.length ? `calc(${sized.reduce((sum, { c }) => sum + (c.width ?? 0), 0)}px + ${shown.length - sized.length} * var(--interspan-space-104))` : undefined;
+  // Columns set by rule keep at least this between them, counted with the folded ones and without.
+  const least = (columns: TableColumn[]) => {
+    const set = columns.filter((c) => c.narrow || c.align === "end").length;
+    return `calc(${columns.length - set} * var(--interspan-space-104) + ${set} * (var(--interspan-space-24) + 8em))`;
+  };
+  const style = {
+    "--interspan-table-all": least(shown.map(({ c }) => c)),
+    "--interspan-table-unfolded": least(shown.flatMap(({ c, j }) => (folded.includes(j) ? [] : [c]))),
+    minWidth: room,
+  } as CSSProperties;
   return (
     <div className="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks || undefined}>
       <div className="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
@@ -251,7 +270,7 @@ export function Table(props: {
           aria-label={props.caption ? undefined : props.label}
           aria-busy={props.loading || undefined}
           data-sized={flag(sized.length > 0)}
-          style={room ? { minWidth: room } : undefined}
+          style={style}
         >
           {props.caption ? <caption>{props.caption}</caption> : null}
           <thead data-hidden={flag(props.header === false)}>

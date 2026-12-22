@@ -215,11 +215,12 @@
 /* A plain button in a cell hangs, so its words line up with the words in the rows around it: at the end of a column set
    to the end (Revoke ends on the table's edge, as the action above the table does), else at the start. */
 .interspan-table td:is(:last-child, [data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):last-child {
-  margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
+  margin-inline-end: calc(var(--interspan-control-padding) * -1);
 }
 /* A button in a cell keeps its whole word: the column is at least as wide as the button, and a table too wide for its
    room scrolls sideways, so "Remove" never reads "Re…" on a phone. */
 .interspan-table td .interspan-button {
+  min-inline-size: max-content;
   max-inline-size: none;
 }
 /* A mark alone (a row's menu) is a step smaller than a button with words and never hangs: open it is filled, and the fill
@@ -234,12 +235,14 @@
   flex: none;
 }
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):first-child {
-  margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
+  margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
 /* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
 @container (min-width: 35rem) {
   .interspan-table {
     table-layout: fixed;
+    /* Set by rule, columns of words share what the numbers leave, which can be nothing. Under this much they swipe. */
+    min-width: var(--interspan-table-all);
   }
   .interspan-table thead th:not([data-narrow], [data-align="end"]) {
     white-space: normal;
@@ -283,25 +286,47 @@
 /* A folded column: on a phone its words stand under the first column's, a step quieter, and the column itself steps out.
    Several share the line, apart by a word's gap. */
 .interspan-table-folded {
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8) var(--interspan-space-12);
+  margin-block-start: var(--interspan-space-12);
+  color: var(--interspan-color-text-secondary);
+  white-space: normal;
+}
+.interspan-table-folded {
   display: none;
+}
+.interspan-table-folded > span {
+  text-box: trim-both cap alphabetic;
+}
+/* A control keeps its whole height: there are no words of the line's own to trim. */
+.interspan-table-folded > span:has(button, input) {
+  display: flex;
+  gap: 1ch;
+}
+/* Six columns or more need more room than a phone leaves behind: they fold until the table has 720. The first column
+   then takes what the others leave. */
+@container (max-width: 45rem) {
+  .interspan-table:has(th:nth-child(6)) [data-fold] {
+    display: none;
+  }
+  .interspan-table:has(th:nth-child(6)) .interspan-table-folded {
+    display: flex;
+  }
+  .interspan-table:has(th:nth-child(6)):has(th[data-fold]) th:first-child {
+    width: auto;
+  }
+}
+/* Folded, the columns left need less between them. Under 560 they size to their words, so nothing is set. */
+@container (min-width: 35rem) and (max-width: 45rem) {
+  .interspan-table:has(th:nth-child(6)) {
+    min-width: var(--interspan-table-unfolded);
+  }
 }
 @media (max-width: 639px) {
   .interspan-table [data-fold] {
     display: none;
   }
-  .interspan-table-folded {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--interspan-space-8) var(--interspan-space-12);
-    margin-block-start: var(--interspan-space-12);
-    color: var(--interspan-color-text-secondary);
-    white-space: normal;
-  }
-  .interspan-table-folded > span {
-    text-box: trim-both cap alphabetic;
-  }
-  /* A control keeps its whole height: there are no words of the line's own to trim. */
-  .interspan-table-folded > span:has(button, input) {
+  .interspan-table .interspan-table-folded {
     display: flex;
   }
   /* A person's detail always stands under the name here, short or long, so every row is one shape. */
@@ -403,8 +428,8 @@
 }
 /* A row holding a drawing (a sparkline, a meter, a picture) centers every cell on the row's middle: a drawing has no
    baseline of its own, so lining up by baseline would drag the row's words down to the drawing's bottom edge. Single lines
-   of words centered in one row still share a baseline. */
-.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, img, svg) > td {
+   of words centered in one row still share a baseline. A button's own mark is not a drawing: its row reads from the top. */
+.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, :is(img, svg):not(.interspan-button *)) > td {
   vertical-align: middle;
 }
 /* A sparkline in a cell keeps a sparkline's width, at the start of its column, so twelve points read as a shape, not a

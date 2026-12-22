@@ -2,6 +2,21 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.123.0 (2026-12-22)
+
+- Table: six columns or more fold until the table has 720, not only on a phone, so a tablet no longer squeezes words to nothing. Under the least its columns need, a table swipes.
+- Table: `fold: "named"` writes the column's name before its value, for a value that doesn't say what it is alone ("Created Oct 23, 2026").
+- Table: a row with a menu lines its words up from the top, and a plain button in a cell ends on the table's edge at every size.
+- Figures, BarChart, LineChart and AreaChart: `loading` holds the old values faint while new ones come, so a new range never stands over old totals.
+- Figures: columns keep a width that follows the reader's text size, so numbers don't run together at 200%.
+- Dialog `kind="secret"`: takes children, for what to do with the secret next.
+- Forced colors: fields, buttons, the current page and the chosen tab keep an edge in Windows high contrast.
+- Page: in an app, what follows the title starts at one height on every page. A table's caption there is set as a section's name. In the phone menu, plain actions start where the links' words do.
+- Controls and Row: a field's error or hint no longer pushes the button beside it off the field's line.
+- Checkboxes, radios, icons and the sidebar grow with the reader's text size.
+- Bold words inside any component use the strong weight, not the browser's.
+- The same in `@interspan/solid`.
+
 ## 0.122.0 (2026-12-22)
 
 - Table: a row's menu is a smaller mark, and open its fill ends where the row's line does. What opens from the end of a row lines up with that edge too, so neither hangs past the table.

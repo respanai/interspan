@@ -252,6 +252,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       selectable={Boolean(props.onSelect ?? props.href)}
       empty={props.data !== undefined && view().n === 0}
       loading={props.data === undefined}
+      held={props.loading}
       tip={<Show when={tip()}>{(t) => <ChartTip title={t().title} rows={t().rows} at={t().at} down={t().down} />}</Show>}
       table={<ChartTable label={props.label} rows={rows()} xLabel={view().xLabelOf} series={view().all} format={view().format} />}
       onKeyDown={onKeyDown}

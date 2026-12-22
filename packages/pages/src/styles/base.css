@@ -57,6 +57,10 @@
   color: var(--interspan-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
+/* Two weights: a word set strong in a page takes the system's strong, never the browser's bold. */
+:where(.interspan) :where(b, strong) {
+  font-weight: var(--interspan-font-weight-strong);
+}
 :where(.interspan) :is(img, a) {
   -webkit-user-drag: none;
 }

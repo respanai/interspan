@@ -1834,7 +1834,7 @@
         "value": 16,
         "unit": "px"
       },
-      "$description": "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels"
+      "$description": "A checkbox or radio, and the grid every mark is drawn on. It grows with the reader's text"
     },
     "icon": {
       "$value": {
