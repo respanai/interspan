@@ -156,6 +156,10 @@
 .interspan-field:is([data-unit], [data-icon]) > :is(label, .interspan-field-error, .interspan-field-hint) {
   grid-column: 1;
 }
+/* Under the box by name: a hidden label takes no row, so left to itself the line would fill the one above. */
+.interspan-field:is([data-unit], [data-icon]) > :is(.interspan-field-error, .interspan-field-hint) {
+  grid-row: 3;
+}
 .interspan-field:is([data-unit], [data-icon]) > :is(input, .interspan-field-date, .interspan-field-unit, .interspan-field-icon) {
   grid-row: 2;
   grid-column: 1;

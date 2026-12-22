@@ -739,11 +739,6 @@
           "target": "components/interspan/picker.tsx"
         },
         {
-          "path": "packages/pages/src/clearable.tsx",
-          "type": "registry:file",
-          "target": "components/interspan/clearable.tsx"
-        },
-        {
           "path": "packages/pages/src/picker-rows.ts",
           "type": "registry:file",
           "target": "components/interspan/picker-rows.ts"
@@ -883,45 +878,6 @@
           "path": "packages/pages/src/styles/popover.css",
           "type": "registry:file",
           "target": "components/interspan/styles/popover.css"
-        }
-      ]
-    },
-    {
-      "name": "interspan-filters",
-      "type": "registry:component",
-      "title": "Interspan filters",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://interspan.respan.ai/r/0.138.0/base.json",
-        "https://interspan.respan.ai/r/0.138.0/picker.json",
-        "https://interspan.respan.ai/r/0.138.0/popover.json",
-        "https://interspan.respan.ai/r/0.138.0/form.json",
-        "https://interspan.respan.ai/r/0.138.0/field.json",
-        "https://interspan.respan.ai/r/0.138.0/select.json",
-        "https://interspan.respan.ai/r/0.138.0/button.json",
-        "https://interspan.respan.ai/r/0.138.0/layout.json"
-      ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/filters.css.",
-      "files": [
-        {
-          "path": "packages/pages/src/filters.tsx",
-          "type": "registry:file",
-          "target": "components/interspan/filters.tsx"
-        },
-        {
-          "path": "packages/pages/src/filter-fields.ts",
-          "type": "registry:file",
-          "target": "components/interspan/filter-fields.ts"
-        },
-        {
-          "path": "packages/pages/src/tab-stops.ts",
-          "type": "registry:file",
-          "target": "components/interspan/tab-stops.ts"
-        },
-        {
-          "path": "packages/pages/src/styles/filters.css",
-          "type": "registry:file",
-          "target": "components/interspan/styles/filters.css"
         }
       ]
     },

@@ -30,6 +30,8 @@ export function AppFrame(props: {
   inspector?: JSX.Element;
   /** The canvas itself, to scroll it from code (back to now). */
   canvasRef?: (el: HTMLDivElement) => void;
+  /** The work draws itself for any width, as a list or a timeline with a phone's form. Without it the canvas keeps a working width under 1100 and scrolls sideways. */
+  fit?: boolean;
   children: JSX.Element;
 }) {
   let canvas!: HTMLDivElement;
@@ -51,7 +53,7 @@ export function AppFrame(props: {
     onCleanup(() => canvas.removeEventListener("scroll", mark));
   });
   return (
-    <div class="interspan-app-frame" data-inspector={flag(!!inspector())}>
+    <div class="interspan-app-frame" data-inspector={flag(!!inspector())} data-fit={flag(props.fit)}>
       <div class="interspan-app-frame-bar">{props.toolbar}</div>
       <div class="interspan-app-frame-body">
         <div class="interspan-scroll-frame interspan-app-frame-canvas">
