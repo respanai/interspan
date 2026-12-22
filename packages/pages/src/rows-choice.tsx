@@ -12,6 +12,8 @@ type RowLine = {
   avatar?: { name: string; src?: string };
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
+  description?: string;
+  /** @deprecated Use `description`. */
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
@@ -32,8 +34,10 @@ export type ChoiceRowsProps = {
   items: RowChoice[];
   /** The chosen row's value. */
   value: string;
-  onValueChange: (value: string) => void;
-};
+} & (
+  | { onChange: (value: string) => void; onValueChange?: never }
+  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (value: string) => void }
+);
 
 export type OpenRowsProps = {
   /** Read out for the list. */
@@ -104,6 +108,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   useEffect(() => {
     list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
   }, [props.value]);
+  const choose = (value: string) => (props.onChange ?? props.onValueChange)?.(value);
   const onKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
     const move = MOVE[e.key];
     if (!move || !props.items.length) return;
@@ -111,7 +116,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     const next = move(chosen === -1 ? 0 : chosen, props.items.length);
     const item = props.items[next];
     if (!item) return;
-    if (item.value !== props.value) props.onValueChange(item.value);
+    if (item.value !== props.value) choose(item.value);
     list.current?.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
@@ -125,7 +130,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             aria-selected={isChosen}
             // One stop for the whole list: the chosen row, or the first when none is.
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
-            onClick={() => item.value !== props.value && props.onValueChange(item.value)}
+            onClick={() => item.value !== props.value && choose(item.value)}
           >
             <Line item={item} hasBrands={hasBrands} />
           </li>
@@ -137,13 +142,14 @@ export function ChoiceRows(props: ChoiceRowsProps) {
 
 function Line(props: { item: RowLine; hasBrands: boolean }) {
   const { item } = props;
+  const description = item.description ?? item.detail;
   return (
     <>
       {props.hasBrands ? <span className="interspan-rows-brand">{item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : null}</span> : null}
       <span className="interspan-rows-body">
         <span className="interspan-rows-text">
           <span className="interspan-rows-title">{item.title}</span>
-          {item.detail ? <span className="interspan-rows-detail">{item.detail}</span> : null}
+          {description ? <span className="interspan-rows-detail">{description}</span> : null}
         </span>
         {item.trail === undefined && !item.badge ? null : (
           <span className="interspan-rows-end">

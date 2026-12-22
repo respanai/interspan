@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>children</Code>, "The main action's words.", "Required"],
             [<Code key="1" copy>onClick, href, copy</Code>, "What the main action does, where it goes, or the text it copies. With copy it says Copied for a moment, in its own width.", "Required"],

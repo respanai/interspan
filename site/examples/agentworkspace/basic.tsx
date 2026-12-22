@@ -2,7 +2,8 @@
 import { useRef, useState } from "react";
 import { AgentWorkspace, Button, Heading, Inspector, InspectorSection, Message, PromptBox, Properties, Stack, Text } from "interspan/pages";
 
-export default function AgentWorkspaceBasic() {
+/** `as`: h1 where the screen is the page. */
+export default function AgentWorkspaceBasic(props: { as?: "h1" | "h2" }) {
   const [text, setText] = useState("");
   const [details, setDetails] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
@@ -17,7 +18,7 @@ export default function AgentWorkspaceBasic() {
     <AgentWorkspace
       label="Agent conversation"
       canvasRef={canvas}
-      toolbar={<Heading size="title" title="Review the search flow" description="Alex → Agent"
+      toolbar={<Heading as={props.as} size="title" title="Review the search flow" description="Alex → Agent"
         actions={<Button size="small" aria-expanded={details} onClick={() => setDetails(!details)}>Details</Button>} />}
       inspector={details ? <Inspector title="Session" onClose={() => setDetails(false)}>
         <InspectorSection name="Access"><Properties items={[{ name: "Owner", value: "Alex" }, { name: "Visibility", value: "Private" }]} /></InspectorSection>

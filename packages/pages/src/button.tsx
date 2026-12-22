@@ -12,7 +12,7 @@ export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "brac
 type Common = {
   /** small (the default) for actions in a row, large for the one a section is built around. There is no third size. */
   size?: ButtonSize;
-  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. bracket: a primary whose brand marks open around its words under a pointer, widening it; one per page, for the action the page exists for. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. */
+  /** secondary (the default): a quiet action. primary: the one filled action in view, chosen on purpose. bracket: a primary whose brand marks open around its words under a pointer, within its own padding; one per page, for the action the page exists for. plain: words with no fill, for a row of actions such as a header. danger: an action that deletes or cannot be undone, filled in the error color. */
   variant?: ButtonVariant;
   /** As wide as its container. */
   fullWidth?: boolean;

@@ -4,6 +4,8 @@ import accordion_compact from "./accordion/compact";
 import agentworkspace_basic from "./agentworkspace/basic";
 import appframe_board from "./appframe/board";
 import areachart_stacked from "./areachart/stacked";
+import artifactframe_basic from "./artifactframe/basic";
+import avatar_basic from "./avatar/basic";
 import badge_basic from "./badge/basic";
 import barchart_basic from "./barchart/basic";
 import barchart_horizontal from "./barchart/horizontal";
@@ -46,6 +48,7 @@ import code_title from "./code/title";
 import codegroup_basic from "./codegroup/basic";
 import codegroup_synced from "./codegroup/synced";
 import command_basic from "./command/basic";
+import comment_basic from "./comment/basic";
 import compare_basic from "./compare/basic";
 import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
@@ -57,7 +60,9 @@ import dialog_form from "./dialog/form";
 import dialog_held from "./dialog/held";
 import dialog_secret from "./dialog/secret";
 import dialog_wide from "./dialog/wide";
+import diffblock_basic from "./diffblock/basic";
 import dropzone_upload from "./dropzone/upload";
+import emptystate_basic from "./emptystate/basic";
 import field_basic from "./field/basic";
 import field_error from "./field/error";
 import field_form from "./field/form";
@@ -103,6 +108,7 @@ import messagerun_basic from "./messagerun/basic";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
 import mode_setting from "./mode/setting";
+import modeswitch_basic from "./modeswitch/basic";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
 import onetimecode_basic from "./onetimecode/basic";
@@ -123,6 +129,7 @@ import popover_basic from "./popover/basic";
 import popover_dialog from "./popover/dialog";
 import popover_inline from "./popover/inline";
 import progress_basic from "./progress/basic";
+import promptbar_basic from "./promptbar/basic";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import radiogroup_basic from "./radiogroup/basic";
@@ -157,6 +164,7 @@ import table_retry from "./table/retry";
 import table_sortable from "./table/sortable";
 import tabs_basic from "./tabs/basic";
 import tabs_switch from "./tabs/switch";
+import terminalframe_basic from "./terminalframe/basic";
 import tiles_basic from "./tiles/basic";
 import tiles_posts from "./tiles/posts";
 import tiles_provider from "./tiles/provider";
@@ -169,6 +177,7 @@ import video_clip from "./video/clip";
 import video_live from "./video/live";
 import video_tile from "./video/tile";
 import workboard_basic from "./workboard/basic";
+import worktag_basic from "./worktag/basic";
 import writing_post from "./writing/post";
 
 export const examples = {
@@ -177,6 +186,8 @@ export const examples = {
   "agentworkspace/basic": agentworkspace_basic,
   "appframe/board": appframe_board,
   "areachart/stacked": areachart_stacked,
+  "artifactframe/basic": artifactframe_basic,
+  "avatar/basic": avatar_basic,
   "badge/basic": badge_basic,
   "barchart/basic": barchart_basic,
   "barchart/horizontal": barchart_horizontal,
@@ -219,6 +230,7 @@ export const examples = {
   "codegroup/basic": codegroup_basic,
   "codegroup/synced": codegroup_synced,
   "command/basic": command_basic,
+  "comment/basic": comment_basic,
   "compare/basic": compare_basic,
   "contents/basic": contents_basic,
   "contents/columns": contents_columns,
@@ -230,7 +242,9 @@ export const examples = {
   "dialog/held": dialog_held,
   "dialog/secret": dialog_secret,
   "dialog/wide": dialog_wide,
+  "diffblock/basic": diffblock_basic,
   "dropzone/upload": dropzone_upload,
+  "emptystate/basic": emptystate_basic,
   "field/basic": field_basic,
   "field/error": field_error,
   "field/form": field_form,
@@ -276,6 +290,7 @@ export const examples = {
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
   "mode/setting": mode_setting,
+  "modeswitch/basic": modeswitch_basic,
   "motion/press": motion_press,
   "motion/row": motion_row,
   "onetimecode/basic": onetimecode_basic,
@@ -296,6 +311,7 @@ export const examples = {
   "popover/dialog": popover_dialog,
   "popover/inline": popover_inline,
   "progress/basic": progress_basic,
+  "promptbar/basic": promptbar_basic,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "radiogroup/basic": radiogroup_basic,
@@ -330,6 +346,7 @@ export const examples = {
   "table/sortable": table_sortable,
   "tabs/basic": tabs_basic,
   "tabs/switch": tabs_switch,
+  "terminalframe/basic": terminalframe_basic,
   "tiles/basic": tiles_basic,
   "tiles/posts": tiles_posts,
   "tiles/provider": tiles_provider,
@@ -342,6 +359,7 @@ export const examples = {
   "video/live": video_live,
   "video/tile": video_tile,
   "workboard/basic": workboard_basic,
+  "worktag/basic": worktag_basic,
   "writing/post": writing_post,
 };
 

@@ -90,7 +90,7 @@ export default function Settings() {
       </Section>
       <Section name="Members">
         <Table
-          columns={[{ name: "Member" }, { name: "Role" }, { name: "", align: "end" }]}
+          columns={[{ name: "Member" }, { name: "Role" }, { name: "Actions", hideName: true, align: "end" }]}
           rows={MEMBERS.map((m) => [
             <>
               {m.name}{" "}
@@ -124,7 +124,7 @@ export default function Settings() {
       <Section name="Email">
         <Segmented
           label="Summary"
-          showLabel
+          hideLabel={false}
           value={digest}
           onChange={setDigest}
           options={[

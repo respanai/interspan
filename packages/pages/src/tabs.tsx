@@ -14,10 +14,14 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
   End: (_, count) => count - 1,
 };
 
-/** Which tab is open, by its name. Leave both out and the first tab opens; give `value` and `onValueChange` to hold it yourself. */
+/** Which tab is open, by its name. Leave both out and the first tab opens; give `value` and `onChange` to hold it yourself. */
 type TabsState =
-  | { value?: undefined; defaultValue?: string; onValueChange?: (name: string) => void }
-  | { value: string; defaultValue?: undefined; onValueChange: (name: string) => void };
+  | ({ value?: undefined; defaultValue?: string } & Partial<TabsChange>)
+  | ({ value: string; defaultValue?: undefined } & TabsChange);
+/** Runs with the name of the tab that opens. */
+type TabsChange =
+  | { onChange: (name: string) => void; onValueChange?: never }
+  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (name: string) => void };
 
 /**
  * Views of one thing, one open at a time. Arrow keys, Home and End move between the names.
@@ -68,7 +72,7 @@ export function Tabs(props: TabsProps) {
     const name = props.tabs[i]?.name;
     if (name === undefined) return;
     if (props.value === undefined) setOwnValue(name);
-    if (name !== value) props.onValueChange?.(name);
+    if (name !== value) (props.onChange ?? props.onValueChange)?.(name);
     setHasSwitched(true);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

@@ -40,7 +40,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Section", "Heading", "measure"],
       },
       {
-        rule: "On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. A section's name steps up to the heading's size over them.",
+        rule: "On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section's name and what is typed, 13 for everything else, its tables and buttons too.",
         kept: ["--interspan-font-body", "--interspan-size-input-phone"],
       },
       {
@@ -220,6 +220,18 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         no: <Text size="body">Error: invalid input.</Text>,
       },
       {
+        rule: "A form that cannot go on says why under the first field in its way, in a word or two, and puts the reader there.",
+        kept: ["Field required", "Select required", "Checkbox required"],
+      },
+      {
+        rule: "Nothing takes the focus on load. It moves when someone acts, to what they opened, and goes back when that closes.",
+        kept: ["Inspector", "Dialog", "AgentWorkspace"],
+      },
+      {
+        rule: "What scrolls can be scrolled from the keyboard, and what a picture or a column of buttons says is written for a screen reader too.",
+        kept: ["ScrollArea", "Table hideName", "Kbd"],
+      },
+      {
         rule: "Hover effects only where there is a pointer that hovers.",
         kept: ["@media (hover: hover)"],
       },
@@ -325,7 +337,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       },
       {
         rule: "A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room.",
-        kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented showLabel", "Stat"],
+        kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented hideLabel={false}", "Stat"],
       },
       {
         rule: "A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off.",
@@ -392,6 +404,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "Opening a panel over the work never narrows the work, so nothing under it moves or redraws.",
         kept: ["AppFrame inspector"],
+      },
+      {
+        rule: "A screen is done when it holds at 320 wide, with its menu open, its longest words wrapped, its text at twice the size and nothing in its lists. The first screen of a desktop shows none of these.",
+        kept: ["npm run measure"],
+      },
+      {
+        rule: "On a phone long words take their own line. A reference table's third column stands under its row, two fields in a row stack, and a wide drawing scrolls rather than shrinks.",
+        kept: ["Table under", "Row", "Diagram"],
       },
     ],
   },

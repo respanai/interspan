@@ -39,13 +39,13 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
                 columns
               </Code>,
-              "name, align (end), tone (soft), narrow, wide (takes what is left), nowrap, fold (under 640 it stands under the first column in small soft words, so the row fits), hint (a few words in a tooltip on the name), sortable",
+              "name, align (end), tone (soft), narrow, wide (takes what is left), under (its own line on a phone, as wide as the table), nowrap, fold (under 640 it stands under the first column in small soft words, so the row fits), hint (a few words in a tooltip on the name), sortable",
               "Required",
             ],
             [

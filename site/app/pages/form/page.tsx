@@ -23,7 +23,7 @@ export default function Page() {
         <Table
           columns={[
             { name: "Prop", nowrap: true },
-            { name: "Values" },
+            { name: "Values", under: true },
             { name: "Default", tone: "secondary", narrow: true },
           ]}
           rows={[

@@ -5,7 +5,7 @@ import { Source } from "@/components/source";
 
 export const metadata = { title: "Page" };
 
-const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary" as const, narrow: true }];
+const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary" as const, narrow: true }];
 const prop = (name: string, values: string, fallback: string): ReactNode[] => [
   <Code key={name} copy>
     {name}
@@ -35,7 +35,7 @@ export default function Page() {
       </Section>
       <Section name="Menu">
         <Table
-          columns={[{ name: "", nowrap: true }, { name: "Phone" }, { name: "Tablet" }]}
+          columns={[{ name: "Part", hideName: true, nowrap: true }, { name: "Phone" }, { name: "Tablet" }]}
           rows={[
             ["Links", "Menu", "Header"],
             ["Search", "Menu", "Header"],

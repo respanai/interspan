@@ -15,6 +15,8 @@ const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
 export function Heading(props: {
   /** display when left out. */
   size?: HeadingSize;
+  /** The level it is read out at, where the size alone would say the wrong one: h1 for the title-size name of an app's screen. */
+  as?: "h1" | "h2" | "h3";
   title: string;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
@@ -28,7 +30,7 @@ export function Heading(props: {
   id?: string;
 }) {
   const size = props.size ?? "display";
-  const Tag = TAG[size];
+  const Tag = props.as ?? TAG[size];
   const heading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState("");
   const rename = props.rename;

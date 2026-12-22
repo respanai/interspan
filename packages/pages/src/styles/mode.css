@@ -63,7 +63,7 @@
   background: none;
   font: inherit;
   letter-spacing: inherit;
-  color: var(--interspan-color-text-quaternary);
+  color: var(--interspan-color-text-tertiary);
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }

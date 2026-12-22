@@ -3,6 +3,9 @@ import { Dynamic } from "solid-js/web";
 
 export type EmptySuggestion = {
   label: string;
+  /** A second line under the label. */
+  description?: string;
+  /** @deprecated Use `description`. */
   detail?: string;
   onSelect: () => void;
 };
@@ -45,8 +48,8 @@ export function EmptyState(props: {
             {(s) => (
               <button type="button" class="interspan-empty-suggestion" onClick={() => s.onSelect()}>
                 <span class="interspan-empty-suggestion-label">{s.label}</span>
-                <Show when={s.detail}>
-                  <span class="interspan-empty-suggestion-detail">{s.detail}</span>
+                <Show when={s.description ?? s.detail}>
+                  <span class="interspan-empty-suggestion-detail">{s.description ?? s.detail}</span>
                 </Show>
               </button>
             )}

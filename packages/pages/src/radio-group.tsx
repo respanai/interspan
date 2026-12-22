@@ -1,5 +1,7 @@
+"use client";
 import { useId } from "react";
 import { flag } from "./flag";
+import { useValidity } from "./validity";
 
 export type RadioOption = { value: string; label: string };
 
@@ -25,6 +27,7 @@ export function RadioGroup(
   ),
 ) {
   const id = useId();
+  const { error, onInvalid, clear } = useValidity(props.name, props.error);
   const errorId = `${id}-error`;
   return (
     <fieldset
@@ -32,9 +35,9 @@ export function RadioGroup(
       role="radiogroup"
       data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       disabled={props.disabled}
-      data-invalid={flag(!!props.error)}
-      aria-invalid={props.error ? true : undefined}
-      aria-describedby={props.error ? errorId : undefined}
+      data-invalid={flag(!!error)}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errorId : undefined}
     >
       <legend>{props.label}</legend>
       {props.options.map((option) => (
@@ -46,14 +49,16 @@ export function RadioGroup(
             required={props.required}
             checked={props.value === undefined ? undefined : props.value === option.value}
             defaultChecked={props.value === undefined ? props.defaultValue === option.value : undefined}
+            onInput={clear}
+            onInvalid={(e) => onInvalid(e)}
             onChange={props.onChange && ((e) => e.currentTarget.checked && props.onChange?.(option.value))}
           />
           <span>{option.label}</span>
         </label>
       ))}
-      {props.error ? (
+      {error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
-          {props.error}
+          {error}
         </p>
       ) : null}
     </fieldset>

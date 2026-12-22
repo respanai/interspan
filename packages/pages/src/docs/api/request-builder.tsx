@@ -497,7 +497,7 @@ export function RequestBuilder({ model: first, responses }: { model: RequestMode
           label="Request"
           variant="line"
           value={view}
-          onValueChange={setView}
+          onChange={setView}
           tabs={[
             { name: "Request", content: requestView },
             { name: "Code", content: codeView },

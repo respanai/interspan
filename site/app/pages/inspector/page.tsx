@@ -18,11 +18,11 @@ export default function Page() {
       </Section>
       <Section name="Inspector">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="a" copy>title</Code>, "The selected thing's name", "Required"],
             [<Code key="b" copy>status</Code>, "Its state, once: label and tone", "None"],
-            [<Code key="c" copy>meta</Code>, "One line under the title: when, where, who", "None"],
+            [<Code key="c" copy>description</Code>, "One line under the title: when, where, who", "None"],
             [<Code key="d" copy>onClose</Code>, "The cross, and Escape while focus is inside. Left out, it stands open in a column", "None"],
             [<Code key="e" copy>children</Code>, "InspectorSection, one per kind of detail", "Required"],
           ]}

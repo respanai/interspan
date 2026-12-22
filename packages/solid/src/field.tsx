@@ -1,7 +1,7 @@
 import { children, createUniqueId, Match, Show, Switch, untrack, type JSX } from "solid-js";
 import { DateInput } from "./date-input";
 import { flag, passThrough, type FieldPassThroughProps } from "./flag";
-import { fieldError } from "./field-error";
+import { validity } from "./validity";
 
 type Common = {
   /** Left out, the page decides: small in an app or screen Page, large elsewhere. large in a form; small beside small buttons, as in a filter row. Same heights as Button. */
@@ -76,7 +76,7 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: 
 export function Field(props: Common & (Line | Lines)) {
   const id = createUniqueId();
   const icon = children(() => props.icon);
-  const error = fieldError(() => props.name, () => props.error);
+  const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   const initial = untrack(() => props.defaultValue);
@@ -92,7 +92,11 @@ export function Field(props: Common & (Line | Lines)) {
     get required() { return props.required; },
     get disabled() { return props.disabled; },
     get value() { return props.value ?? initial; },
-    onInput: (e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value),
+    onInput: (e: { currentTarget: { value: string } }) => {
+      clear();
+      props.onChange?.(e.currentTarget.value);
+    },
+    onInvalid: (e: Event & { currentTarget: HTMLInputElement | HTMLTextAreaElement }) => onInvalid(e),
     get "aria-invalid"() { return error() ? true : undefined; },
     get "aria-describedby"() { return describedBy(); },
     onBlur,
@@ -134,7 +138,11 @@ export function Field(props: Common & (Line | Lines)) {
             name={props.name}
             value={props.value}
             defaultValue={props.defaultValue}
-            onChange={props.onChange}
+            onChange={(day) => {
+              clear();
+              props.onChange?.(day);
+            }}
+            onInvalid={onInvalid}
             placeholder={props.placeholder}
             required={props.required}
             disabled={props.disabled}

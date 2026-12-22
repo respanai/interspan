@@ -22,7 +22,7 @@
   block-size: var(--interspan-size-dot);
   background: color-mix(in oklch, var(--interspan-work-color) 85%, var(--interspan-color-text));
 }
-.interspan-work-tag[data-tone="violet"] { --interspan-work-color: var(--interspan-color-purple); }
+.interspan-work-tag:is([data-tone="purple"], [data-tone="violet"]) { --interspan-work-color: var(--interspan-color-purple); }
 .interspan-work-tag[data-tone="blue"] { --interspan-work-color: var(--interspan-color-blue); }
 .interspan-work-tag[data-tone="green"] { --interspan-work-color: var(--interspan-color-green); }
 .interspan-work-tag[data-tone="orange"] { --interspan-work-color: var(--interspan-color-orange); }
@@ -64,7 +64,7 @@
   color: var(--interspan-color-text-secondary);
 }
 .interspan-work-status { color: color-mix(in oklch, var(--interspan-work-color, var(--interspan-color-text-tertiary)) 80%, var(--interspan-color-text)); }
-.interspan-work-status[data-state="started"] { color: var(--interspan-work-color, var(--interspan-color-warning)); }
+.interspan-work-status[data-state="started"] { color: var(--interspan-work-color, var(--interspan-color-text)); }
 .interspan-work-status[data-state="completed"] { color: var(--interspan-work-color, var(--interspan-color-success)); }
 .interspan-work-status[data-state="triage"] { color: var(--interspan-work-color, var(--interspan-color-blue)); }
 .interspan-work-priority[data-priority="1"] { color: var(--interspan-color-warning); }
@@ -167,6 +167,8 @@
     row-gap: 0;
     padding-block: var(--interspan-space-8);
   }
+  /* Two-line items stand 16 apart, so the next group's name stands further off than that. */
+  .interspan-work[data-view="list"] .interspan-work-group + .interspan-work-group { margin-block-start: var(--interspan-space-24); }
   .interspan-work[data-view="list"] .interspan-work-open .interspan-work-status { display: none; }
   .interspan-work[data-view="list"] .interspan-work-id { grid-area: id; }
   .interspan-work[data-view="list"] .interspan-work-person { grid-area: person; }

@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
@@ -52,12 +52,12 @@ export default function Page() {
               <Code key="5" copy>
                 value
               </Code>,
-              "The open tab's name, when the page holds it. Give onValueChange with it.",
+              "The open tab's name, when the page holds it. Give onChange with it.",
               "None",
             ],
             [
               <Code key="6" copy>
-                onValueChange
+                onChange
               </Code>,
               "Runs with the name of the tab chosen.",
               "None",

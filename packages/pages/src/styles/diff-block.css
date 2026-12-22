@@ -50,7 +50,7 @@
   font-variant-numeric: tabular-nums;
 }
 .interspan-diff-stat-add {
-  color: var(--interspan-color-success);
+  color: color-mix(in oklab, var(--interspan-color-success) 78%, var(--interspan-color-text));
 }
 .interspan-diff-stat-del {
   color: var(--interspan-color-error);
@@ -89,7 +89,7 @@
   border-inline-start-color: var(--interspan-color-error);
 }
 .interspan-diff-line[data-kind="add"] > .interspan-diff-mark {
-  color: var(--interspan-color-success);
+  color: color-mix(in oklab, var(--interspan-color-success) 78%, var(--interspan-color-text));
 }
 .interspan-diff-line[data-kind="del"] > .interspan-diff-mark {
   color: var(--interspan-color-error);

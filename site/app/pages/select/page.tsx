@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="s" copy>size</Code>, "small in a dense form row, large in a form: the heights and text of Button", "small in an app, else large"],
             [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],

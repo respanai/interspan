@@ -1,5 +1,7 @@
+"use client";
 import { useId } from "react";
 import { flag } from "./flag";
+import { useValidity } from "./validity";
 
 /**
  * A box to tick beside what it means, and a place for one error. The whole line is pressed.
@@ -24,9 +26,10 @@ export function Checkbox(
   ),
 ) {
   const id = useId();
+  const { error, onInvalid, clear } = useValidity(props.name, props.error);
   const errorId = `${id}-error`;
   return (
-    <div className="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!props.error)}>
+    <div className="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!error)}>
       <label className="interspan-choice-option">
         <input
           type="checkbox"
@@ -36,14 +39,16 @@ export function Checkbox(
           checked={props.checked}
           defaultChecked={props.defaultChecked}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.checked))}
-          aria-invalid={props.error ? true : undefined}
-          aria-describedby={props.error ? errorId : undefined}
+          onInput={clear}
+          onInvalid={(e) => onInvalid(e)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
         />
         <span className={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
       </label>
-      {props.error ? (
+      {error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
-          {props.error}
+          {error}
         </p>
       ) : null}
     </div>

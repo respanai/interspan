@@ -25,7 +25,8 @@ export function Kbd(props: { children: string }) {
   return (
     <Show when={GLYPHS[props.children]} fallback={<kbd class="interspan-kbd">{WORDS[props.children] ?? props.children}</kbd>}>
       {(glyph) => (
-        <kbd class="interspan-kbd" aria-label={props.children}>
+        <kbd class="interspan-kbd">
+          <span class="interspan-visually-hidden">{props.children}</span>
           <span class="interspan-kbd-glyph" data-key={glyph()} aria-hidden="true">
             {" "}
           </span>

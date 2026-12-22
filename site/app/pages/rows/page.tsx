@@ -16,7 +16,7 @@ export default function Page() {
       <Section name="Choose">
         <Example name="rows/choose" />
         <Text size="body">
-          Give <Code>value</Code> and <Code>onValueChange</Code> instead of links, and the rows are chosen in place, as a list
+          Give <Code>value</Code> and <Code>onChange</Code> instead of links, and the rows are chosen in place, as a list
           beside the chosen one&apos;s detail. Up, Down, Home and End move the choice, and the chosen row stays in view.
         </Text>
       </Section>
@@ -29,7 +29,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [
               <Code key="1" copy>
@@ -63,8 +63,8 @@ export default function Page() {
               [
                 ["label", "Choose and open: what the list is, read out.", "Required"],
                 ["value", "Choose: the chosen row's value. Each item has its own value instead of href.", "Required"],
-                ["onValueChange", "Choose: runs with a row's value when it is chosen.", "Required"],
-                ["detail", "Choose and open: a second line under the title.", "None"],
+                ["onChange", "Choose: runs with a row's value when it is chosen.", "Required"],
+                ["description", "Choose and open: a second line under the title.", "None"],
                 ["compact", "Choose and open: shorten the second line with an ellipsis to keep the status beside the title. If a title still needs more room, every status moves below its row.", "Off"],
                 ["badge", "Choose and open: a state at the end, as { tone, label }.", "None"],
                 ["brand", "Choose and open: a BrandMark name, leading the row, such as the channel it came from. Rows without one keep its room.", "None"],

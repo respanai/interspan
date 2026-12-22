@@ -16,7 +16,9 @@ export function Segmented(props: {
   onChange: (value: string) => void;
   /** Shown, not pressable: while the choice cannot change, such as during a request. */
   disabled?: boolean;
-  /** Show the label over the options, 8 above them as a field's label stands, where it is a setting in a form and not a tool in a toolbar. */
+  /** The label is read out but not shown, as a tool in a toolbar: so unless this is false. False shows it over the options, as a field's label stands, where it is a setting in a form. */
+  hideLabel?: boolean;
+  /** @deprecated Use `hideLabel={false}`. */
   showLabel?: boolean;
 }) {
   let row!: HTMLDivElement;
@@ -31,13 +33,14 @@ export function Segmented(props: {
     props.onChange(next.value);
     row.querySelectorAll<HTMLButtonElement>("button")[(i + step + n) % n]?.focus();
   };
+  const hasLabel = () => props.hideLabel === false || props.showLabel;
   const group = () => (
     <div
       ref={row}
       class="interspan-segmented"
       role="radiogroup"
-      aria-label={props.showLabel ? undefined : props.label}
-      aria-labelledby={props.showLabel ? labelId : undefined}
+      aria-label={hasLabel() ? undefined : props.label}
+      aria-labelledby={hasLabel() ? labelId : undefined}
     >
       <For each={props.options}>
         {(o, i) => (
@@ -58,7 +61,7 @@ export function Segmented(props: {
     </div>
   );
   return (
-    <Show when={props.showLabel} fallback={group()}>
+    <Show when={hasLabel()} fallback={group()}>
       <div class="interspan-segmented-field">
         <span class="interspan-segmented-label" id={labelId}>
           {props.label}

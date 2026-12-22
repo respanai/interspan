@@ -11,7 +11,7 @@ const initial: WorkGroup[] = [
   ] },
   { id: "doing", label: "In progress", state: "started", color: "#da962c", items: [
     { id: "116", identifier: "ENG-116", title: "Fix attachment previews", project: "Inbox", priority: 1,
-      tags: [{ label: "Bug", color: "#de6759" }, { label: "Mobile", tone: "violet" }],
+      tags: [{ label: "Bug", color: "#de6759" }, { label: "Mobile", tone: "purple" }],
       assignee: { name: "Jules Park" }, meta: "Dec 11" },
   ] },
   { id: "done", label: "Done", state: "completed", color: "#6580e6", items: [

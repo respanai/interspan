@@ -35,7 +35,7 @@ export const palette = {
   "gray-4": gray(0.88, "A fill held down or chosen, a menu's edge"),
   "gray-5": gray(0.767, "Faint marks: placeholders"),
   "gray-6": gray(0.65, "A field's line, the focus ring"),
-  "gray-7": gray(0.555, "Meta text"),
+  "gray-7": gray(0.535, "Meta text"),
   "gray-8": gray(0.46, "Secondary text"),
   "gray-9": gray(0.226, "Ink"),
   black: oklch(0, 0, HUE, "Video, the veil, shadows: the same in both modes"),
@@ -127,6 +127,7 @@ const roles = {
   "error-hover": role("Danger button under a pointer", { mix: "error", amount: HOVER, into: "bg" }),
   "error-pressed": role("Danger button held down", { mix: "error", amount: PRESSED, into: "bg" }),
   warning: role("Warning", "orange"),
+  "warning-text": role("Words that warn: the warning hue mixed toward the ink until it reads", { mix: "warning", amount: 72, into: "text" }),
   success: role("Good outcome", "green"),
   // Series: the colors of things that are different from each other (models, routes, teams), never good or bad.
   // The first is the reader's own: yours, or Respan's against the rest. The sixth on are Other, in gray.
@@ -180,11 +181,15 @@ export const readable = [
   ["text-secondary", "bg"],
   ["text-secondary", "bg-subtle"],
   ["text-tertiary", "bg"],
+  ["text-tertiary", "bg-subtle"],
+  ["text-tertiary", "bg-raised"],
   ["text-inverse", "bg-inverse"],
   ["text-inverse", "error"],
   ["white", "black"],
   ["error", "bg"],
   ["success", "bg"],
+  ["warning-text", "bg"],
+  ["warning-text", "bg-raised"],
 ] as const satisfies readonly (readonly [keyof typeof color, keyof typeof color])[];
 
 // Marks that must be seen but are not body text: at least 3 to 1.
@@ -225,6 +230,7 @@ export const toHex = (color: { l: number; c: number; h: number }) =>
     .map((x) => Math.round(Math.min(1, Math.max(0, x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)) * 255).toString(16).padStart(2, "0"))
     .join("");
 
+// Text and the unit are written in rem, never under these pixels, so a reader who sets larger text in the browser gets it.
 // One unit sets every space, size and type step. It is 8 on every screen, so a part is the same size everywhere and a
 // wider window shows more. A marketing page can choose to grow with the window instead (Page fluid): there the unit runs
 // from min to max with the window on a desktop, as the lab does. Values in this file are written at 8.
@@ -304,7 +310,7 @@ export const size = {
   box: { value: 16, use: "A checkbox or radio, and the grid every mark is drawn on. Fixed, so strokes land on whole pixels" },
   icon: { value: 16, use: "A mark in a small button, a menu row or beside a label" },
   "icon-large": { value: 20, use: "A mark in a large button" },
-  "input-phone": { value: 16, use: "Input text on a phone, so the page does not zoom" },
+  "input-phone": { value: 16, text: true, use: "Input text on a phone, so the page does not zoom" },
   "chart-small": { value: 160, use: "Height of a small chart, axes included" },
   "chart-large": { value: 280, use: "Height of a large chart, axes included" },
   spark: { value: 24, use: "Height of a sparkline" },

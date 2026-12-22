@@ -23,7 +23,8 @@ export function Kbd(props: { children: string }) {
   const glyph = GLYPHS[props.children];
   if (glyph)
     return (
-      <kbd className="interspan-kbd" aria-label={props.children}>
+      <kbd className="interspan-kbd">
+        <span className="interspan-visually-hidden">{props.children}</span>
         <span className="interspan-kbd-glyph" data-key={glyph} aria-hidden="true">{"\u00a0"}</span>
       </kbd>
     );

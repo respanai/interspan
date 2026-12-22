@@ -148,7 +148,7 @@ export default function Runs() {
         }
         inspector={
           run ? (
-            <Inspector title={run.name} meta={`${run.id} · ${run.machine}`} onClose={close}>
+            <Inspector title={run.name} description={`${run.id} · ${run.machine}`} onClose={close}>
               <InspectorSection name="Run">
                 <Properties items={facts} />
               </InspectorSection>

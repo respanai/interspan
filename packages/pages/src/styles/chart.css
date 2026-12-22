@@ -3,7 +3,9 @@
    so each stands centered on its line. One series is ink. A series that is an outcome takes its meaning (good, at risk, failed); a provider's series
    takes the provider's own color; two or more different things take the series colors, the first being yours. */
 @layer interspan.components {
+/* Values and dates run from the left in every language, so a page that reads from the right never parts the names from the line. */
 .interspan-chart {
+  direction: ltr;
   --interspan-chart-0: var(--interspan-color-text);
   --interspan-chart-1: color-mix(in oklch, var(--interspan-color-text) 62%, var(--interspan-color-bg));
   --interspan-chart-2: color-mix(in oklch, var(--interspan-color-text) 42%, var(--interspan-color-bg));
@@ -260,13 +262,14 @@
   background: color-mix(in oklch, var(--interspan-chart-color) 72%, var(--interspan-color-bg));
 }
 .interspan-chart-name:where([data-shade]:not([data-shade="0"], [data-shade="1"], [data-shade="2"], [data-shade="3"], [data-shade="4"])) {
-  color: var(--interspan-chart-color);
+  /* A name is read, not only seen: its hue is mixed toward the ink until it is 4.5 to 1 on the page. */
+  color: color-mix(in oklch, var(--interspan-chart-color) 65%, var(--interspan-color-text));
 }
 .interspan-chart-mark[data-tone] {
   stroke: var(--interspan-chart-color);
 }
 .interspan-chart-name[data-tone] {
-  color: var(--interspan-chart-color);
+  color: color-mix(in oklch, var(--interspan-chart-color) 65%, var(--interspan-color-text));
 }
 
 .interspan-chart-line {
@@ -313,7 +316,6 @@
   background: var(--interspan-color-bg-raised);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius-surface);
-  box-shadow: 0 var(--interspan-space-4) var(--interspan-space-16) var(--interspan-color-shadow);
   color: var(--interspan-color-text);
   white-space: nowrap;
   pointer-events: none;
@@ -455,7 +457,10 @@
   color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
+/* A signed number reads from the left in every language, so its sign leads. */
 .interspan-stat-change {
+  direction: ltr;
+  inline-size: fit-content;
   font: var(--interspan-font-label);
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);

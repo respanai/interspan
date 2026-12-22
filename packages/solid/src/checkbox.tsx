@@ -1,5 +1,6 @@
 import { createUniqueId, Show, untrack } from "solid-js";
 import { flag } from "./flag";
+import { validity } from "./validity";
 
 /**
  * A box to tick beside what it means, and a place for one error. The whole line is pressed.
@@ -24,10 +25,11 @@ export function Checkbox(
   ),
 ) {
   const id = createUniqueId();
+  const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
   const errorId = `${id}-error`;
   const initial = untrack(() => props.defaultChecked);
   return (
-    <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!props.error)}>
+    <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!error())}>
       <label class="interspan-choice-option">
         <input
           type="checkbox"
@@ -36,14 +38,16 @@ export function Checkbox(
           disabled={props.disabled}
           checked={props.checked ?? initial}
           onChange={(e) => props.onChange?.(e.currentTarget.checked)}
-          aria-invalid={props.error ? true : undefined}
-          aria-describedby={props.error ? errorId : undefined}
+          onInput={clear}
+          onInvalid={(e) => onInvalid(e)}
+          aria-invalid={error() ? true : undefined}
+          aria-describedby={error() ? errorId : undefined}
         />
         <span class={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
       </label>
-      <Show when={props.error}>
+      <Show when={error()}>
         <p class="interspan-field-error" id={errorId} role="alert">
-          {props.error}
+          {error()}
         </p>
       </Show>
     </div>

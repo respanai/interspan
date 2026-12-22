@@ -12,13 +12,13 @@ export type RowItem = {
 
 /**
  * A list of things, one per line. Give `href`s and each line is a link to open: posts, roles, documents, on ruled lines.
- * Give `value` and `onValueChange` instead and the rows are chosen in place, as a list beside its detail: the chosen
+ * Give `value` and `onChange` instead and the rows are chosen in place, as a list beside its detail: the chosen
  * row is filled, a second line can sit under each title, and a count or a badge ends it. Up, Down, Home and End move.
  * Give each item an `onOpen` instead, with a `label` for the list, and each row is a button that opens something in
  * place (a dialog, a panel) with the same second line, count and badge, and optional `current` marks the open item.
  */
 export function Rows(props: { items: RowItem[]; label?: never } | ChoiceRowsProps | OpenRowsProps) {
-  if ("onValueChange" in props) return <ChoiceRows {...props} />;
+  if ("value" in props) return <ChoiceRows {...props} />;
   if (props.label !== undefined) return <OpenRows {...props} />;
   return (
     <ul className="interspan-rows">
