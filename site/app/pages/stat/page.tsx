@@ -20,6 +20,9 @@ export default function Page() {
           is loading: its place is kept.
         </Text>
       </Section>
+      <Section name="A definition, and a note that links">
+        <Example name="stat/help" />
+      </Section>
       <Section name="Change">
         <Example name="stat/change" />
         <Text size="body">
@@ -33,11 +36,13 @@ export default function Page() {
           rows={[
             [<Code key="a" copy>label</Code>, "What the number is", "Required"],
             [<Code key="b" copy>value</Code>, "The number, or a word. Left out while loading", "Required"],
-            [<Code key="c" copy>format</Code>, "count, money, percent, duration", "count"],
+            [<Code key="b1" copy>help</Code>, "What the label means, under the pointer or in focus", "None"],
+            [<Code key="b2" copy>muted</Code>, "Nothing to count: the value in gray", "false"],
+            [<Code key="c" copy>format</Code>, 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
             [<Code key="d" copy>previous</Code>, "The same measure, the period before. null keeps its line while loading", "None"],
             [<Code key="e" copy>goodWhen</Code>, "up, down, neither", "up"],
             [<Code key="f" copy>trend</Code>, "The values that led here", "None"],
-            [<Code key="g" copy>note</Code>, "A few words under the number", "None"],
+            [<Code key="g" copy>note</Code>, "A few words under the number. Without href it can hold a Link or a <time>", "None"],
             [<Code key="h" copy>href</Code>, "The page with its rows", "None"],
           ]}
         />

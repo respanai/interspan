@@ -402,7 +402,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
-            if (!shown(e) || e.closest("[popover], dialog, .interspan-scroll, .interspan-tabs-list")) return false;
+            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list")) return false;
             const r = e.getBoundingClientRect();
             return r.width > 0 && (r.left < box.left - 0.5 || r.right > box.right + 0.5);
           });
