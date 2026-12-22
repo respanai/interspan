@@ -830,7 +830,7 @@ for (const width of [320, 1440]) {
   const p = await b.newPage({ viewport: { width: 390, height: 900 } });
   await p.goto(base + "/pages/rows/");
   await p.evaluate(() => document.fonts.ready);
-  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]");
+  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]:not([data-across])");
   await p.locator(".interspan-rows[data-choose][data-stacked]").waitFor();
   const aligned = () => rows.evaluateAll((lists) => lists.every((list) => {
     const stacked = list.hasAttribute("data-stacked");
@@ -874,6 +874,31 @@ for (const width of [320, 1440]) {
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.locator(".interspan-rows[data-stacked]").first().waitFor({ state: "hidden" });
   eq("Rows wide end alignment after resize", Number(await aligned()), 1);
+  // Across: one line each in columns when there is room, two when there isn't, the unread mark hanging before the title.
+  const across = p.locator(".interspan-rows[data-across]");
+  const columns = () => across.evaluate((list) => {
+    const starts = (part) => [...list.querySelectorAll(`.interspan-rows-${part}`)].map((el) => Math.round(el.getBoundingClientRect().left));
+    const ends = [...list.querySelectorAll(".interspan-rows-trail")].map((el) => Math.round(el.getBoundingClientRect().right));
+    const first = list.querySelector(".interspan-rows-line");
+    const top = (part) => first.querySelector(`.interspan-rows-${part}`).getBoundingClientRect().top;
+    return {
+      aligned: Number([starts("title"), starts("topic"), ends].every((edge) => new Set(edge).size === 1)),
+      folded: Number(top("detail") - top("title") > 12),
+      hangs: Number(first.querySelector(".interspan-badge").getBoundingClientRect().right < first.querySelector(".interspan-rows-title").getBoundingClientRect().left),
+      note: Number(first.querySelector(".interspan-rows-note").offsetWidth > 0),
+    };
+  });
+  const wide = await columns();
+  eq("Rows across line up in columns", wide.aligned, 1);
+  eq("Rows across take one line", wide.folded, 0);
+  eq("Rows across hang the unread mark", wide.hangs, 1);
+  eq("Rows across show the note", wide.note, 1);
+  await p.setViewportSize({ width: 390, height: 900 });
+  const narrow = await columns();
+  eq("Rows across line up when folded", narrow.aligned, 1);
+  eq("Rows across fold when narrow", narrow.folded, 1);
+  eq("Rows across drop the note when folded", narrow.note, 0);
+  await p.setViewportSize({ width: 1440, height: 900 });
   await p.getByRole("option", { name: /Li Wen/ }).press("Home");
   eq("Rows Home chooses the first row", await p.locator('.interspan-rows [aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
   await p.locator(".interspan-rows[data-open] button").first().click();
