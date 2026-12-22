@@ -1,7 +1,7 @@
 import { createMemo, Index, Show } from "solid-js";
 import {
   ChartFrame,
-  clearEdges,
+  clearLabels,
   ChartTable,
   ChartTip,
   createActive,
@@ -149,7 +149,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
         // The last label moves in from the plot's end, so a rhythm must leave it that room too.
         const isTight = (every: number) => {
           const ticks = ticksAt(every);
-          return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 12 || clearEdges(ticks, W).length < ticks.length;
+          return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 12 || clearLabels(ticks, W).length < ticks.length;
         };
         while (every < n && isTight(every)) every++;
         return ticksAt(every);
@@ -240,7 +240,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       size={view().size}
       horizontal={view().horizontal ? { rows: Math.max(1, view().n) } : undefined}
       values={view().horizontal ? view().rowTicks : view().valueTicks}
-      xLabels={view().horizontal ? view().valueTicks : clearEdges(view().rowTicks, view().W)}
+      xLabels={view().horizontal ? view().valueTicks : clearLabels(view().rowTicks, view().W)}
       names={view().names}
       onName={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(view().all, props.hidden ?? NO_HIDDEN, key)))}
       endValues={view().endValues}

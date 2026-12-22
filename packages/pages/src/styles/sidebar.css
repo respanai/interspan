@@ -62,21 +62,39 @@
   .interspan-page[data-bar] > .interspan-header .interspan-header-actions:has(> .interspan-button[data-variant="plain"]:last-child) {
     margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
   }
-  /* The search stands in the sidebar. */
+  /* The search is a small field on the bar, one step before the first action, so the actions hold their place without it. */
   .interspan-page[data-bar] > .interspan-header .interspan-command-trigger {
-    display: none;
+    inline-size: var(--interspan-space-168);
+    padding-inline: var(--interspan-space-8);
+    border: var(--interspan-size-line) solid var(--interspan-color-border);
+    border-radius: var(--interspan-radius);
+    background: var(--interspan-color-bg);
+  }
+  .interspan-page[data-bar] > .interspan-header .interspan-command-trigger-icon {
+    display: flex;
+    flex: none;
+    inline-size: var(--interspan-size-icon);
+    block-size: var(--interspan-size-icon);
+  }
+  .interspan-page[data-bar] > .interspan-header .interspan-command-trigger-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .interspan-page[data-bar] > .interspan-header .interspan-command-trigger-keys {
+    margin-inline-start: auto;
   }
   .interspan-page[data-bar] > .interspan-sidebar {
     inset-block-start: var(--interspan-size-header);
     padding-block-start: var(--interspan-space-8);
   }
-  .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:first-child {
+  .interspan-page[data-bar] > .interspan-sidebar > .interspan-nav:first-child {
     margin-block-start: 0;
   }
-  /* The search alone is the first of the rows, a step from none of them. */
-  .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:not(:has(> .interspan-sidebar-actions)) + .interspan-nav {
-    margin-block-start: 0;
-  }
+}
+/* The bar's search is set as the actions beside it are. */
+.interspan-page[data-bar] > .interspan-header .interspan-command-trigger {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
 }
 .interspan-sidebar {
   --interspan-sidebar-row: var(--interspan-control-small-height);
@@ -279,17 +297,17 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar > .interspan-scope + .interspan-sidebar-tools {
   margin-block-start: var(--interspan-space-8);
 }
-/* The search is a row like the places, so its keys are a quiet pair of letters at the row's end, not two caps. */
-.interspan-sidebar .interspan-command-trigger-keys {
+/* The search is a row like the places, or a field on the bar, so its keys are a quiet pair of letters at its end, not two caps. */
+:is(.interspan-sidebar, .interspan-page[data-bar] > .interspan-header) .interspan-command-trigger-keys {
   gap: calc(var(--interspan-space-4) / 2);
 }
-.interspan-sidebar .interspan-command-trigger-keys .interspan-kbd {
+:is(.interspan-sidebar, .interspan-page[data-bar] > .interspan-header) .interspan-command-trigger-keys .interspan-kbd {
   min-inline-size: 0;
   margin: 0;
   padding-inline: 0;
   background: none;
 }
-.interspan-sidebar .interspan-command-trigger-keys kbd:first-child:not(:has(.interspan-kbd-glyph)) {
+:is(.interspan-sidebar, .interspan-page[data-bar] > .interspan-header) .interspan-command-trigger-keys kbd:first-child:not(:has(.interspan-kbd-glyph)) {
   margin-inline-end: calc(var(--interspan-space-4) / 2);
 }
 .interspan-sidebar-actions {
