@@ -118,7 +118,7 @@
 /* A click, or a script returning focus after one (a menu handing focus back to its opener), draws no ring: Safari and
    Escape would otherwise mark it as keyboard focus. Tab or an arrow key brings the ring back. Fields keep theirs.
    modeScript sets data-input. */
-:root[data-input="pointer"] :where(.interspan) :focus-visible:not(input, textarea, select, [contenteditable]) {
+:root[data-input="pointer"] :focus-visible:where(.interspan *):not(input, textarea, select, [contenteditable]) {
   outline: none !important;
 }
 
