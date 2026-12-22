@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.126.0 (2026-12-22)
+
+- Page `header="both"`: the search stands on the bar, a small field one step before the actions, and no longer in the sidebar. The actions hold their place without it. On a phone it stays in the menu.
+- The same in `@interspan/solid`.
+
 ## 0.125.0 (2026-12-22)
 
 - Steps: an item takes `done`. A green tick stands where its number was, and nothing moves.

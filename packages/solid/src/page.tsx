@@ -947,7 +947,7 @@ type PageShape =
       account?: Account;
     }
   | {
-      /** both: the header across the window, with the brand, the links, the icon links and the actions, and the app's sidebar
+      /** both: the header across the window, with the brand, the links, the search, the icon links and the actions, and the app's sidebar
        * under it, on one ground, so the two frame the work. The bar keeps the logo and actions of a fluid page, as the site
        * has them, so they hold still between the two, and one column of an app ends under the last action. The logo starts where
        * the sidebar's rows do. */
@@ -1095,7 +1095,6 @@ export function Page(props: PageShape & {
       <Show when={isUnderBar()}>
         <PageSidebar
           home={props.home}
-          {...("search" in props ? { get search() { return props.search; } } : {})}
           nav={props.nav}
           secondary={props.secondary}
           card={props.card}
