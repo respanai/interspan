@@ -11,6 +11,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Menu: `variant="primary"` for a filled opener, such as a header's "Get started". `align="end"` lines the list up with the opener's end.
 - Button: a link off the site with `newTab={false}` opens in place, so it no longer ends in ↗.
 - Page: in an app, what a page holds fades in under its title when it opens.
+- Page: an app's titles stand at one place, with actions beside them or none.
 - The same in `@interspan/solid`.
 
 ## 0.111.6 (2026-12-22)
