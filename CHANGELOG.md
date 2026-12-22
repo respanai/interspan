@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.135.1 (2026-12-22)
+
+- Table: with `fill` and `pin`, the pinned column's name and total stay in view. The rows scrolled over them.
+- Table: with `fill`, columns past the end edge fade out there, as every scroll edge does.
+- The same in `@interspan/solid`.
+
 ## 0.135.0 (2026-12-22)
 
 - Award: a pixel picture in place of an icon in a black square. `art` picks one of eight: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom. **Breaking**: `icon` is gone.
