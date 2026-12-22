@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.134.1 (2026-12-22)
+
+- AgentWorkspace: a notice above it keeps the tops of its letters.
+- The same in `@interspan/solid`.
+
 ## 0.134.0 (2026-12-22)
 
 - LineChart, AreaChart and BarChart: `timeZone` counts days, months and hours in a zone such as "UTC", not where the reader is. Without it nothing changes.
