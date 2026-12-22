@@ -2,10 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.135.1 (2026-12-22)
+## 0.136.1 (2026-12-22)
 
 - Table: with `fill` and `pin`, the pinned column's name and total stay in view. The rows scrolled over them.
 - Table: with `fill`, columns past the end edge fade out there, as every scroll edge does.
+- The same in `@interspan/solid`.
+
+## 0.136.0 (2026-12-22)
+
+- Table: `sortable: "descending"` on a column asks for the highest first, for a cost or a length. `true` still starts with the lowest.
+- Dialog: a field that opens filled in has its words chosen, so typing replaces them. The cursor stood after them, and an amount of 50 became 50100.
 - The same in `@interspan/solid`.
 
 ## 0.135.0 (2026-12-22)
