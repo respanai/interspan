@@ -32,6 +32,7 @@ export default function Page() {
             [<Code key="d" copy>status</Code>, "One quiet line under the canvas, over a hairline", "None"],
             [<Code key="e" copy>inspector</Code>, "An Inspector over the canvas's right while something is chosen. The canvas keeps its width, so nothing under it moves", "None"],
             [<Code key="f" copy>canvasRef</Code>, "The canvas, to scroll it from code", "None"],
+            [<Code key="h" copy>fit</Code>, "The work draws itself for any width, as a list does. Without it the canvas keeps a working width under 1100 and scrolls sideways", "false"],
             [<Code key="g" copy>children</Code>, "The work. It is as wide as the canvas, or its own least width when wider. Sticky at left 0 pins a name column", "Required"],
           ]}
         />

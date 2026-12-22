@@ -304,7 +304,7 @@ export const size = {
   logo: { value: 15, use: "Height of the logo in the header" },
   "logo-large": { value: 24, fluid: true, use: "Height of a wordmark logo in the header, with logoSize large: 3 units, as the lab" },
   mark: { value: 12, text: true, use: "A mark drawn in lines: the menu's two lines" },
-  inspector: { value: 384, use: "Width of a panel docked beside the work: an Inspector" },
+  inspector: { value: 384, css: "max(384px, min(24rem, 50vw))", use: "Width of a panel docked beside the work: an Inspector. It grows with the reader's text, up to half the window" },
   sidebar: { value: 240, text: true, use: "Width of an app's sidebar, where a Page with header=\"side\" keeps its places" },
   "rail-narrow": { value: 208, use: "Width of a page's narrow rail: its own contents beside the text" },
   box: { value: 16, text: true, use: "A checkbox or radio, and the grid every mark is drawn on. It grows with the reader's text" },

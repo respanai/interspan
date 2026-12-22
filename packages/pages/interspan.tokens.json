@@ -1813,7 +1813,7 @@
         "value": 384,
         "unit": "px"
       },
-      "$description": "Width of a panel docked beside the work: an Inspector"
+      "$description": "Width of a panel docked beside the work: an Inspector. It grows with the reader's text, up to half the window"
     },
     "sidebar": {
       "$value": {
