@@ -87,7 +87,9 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
   const top = Math.max(Math.abs(scale.lo), Math.abs(scale.hi));
   const unit = UNITS.find((u) => top >= u.at);
   const div = unit?.at ?? 1;
-  const d = decimalsFor(scale.step / div);
+  // Money under 1K has cents or none: $0.50, never $0.5.
+  const least = decimalsFor(scale.step / div);
+  const d = format === "money" && !unit && least === 1 ? 2 : least;
   const sign = format === "money" ? "$" : "";
   return (v) => {
     if (v === 0) return `${sign}0`;

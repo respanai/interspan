@@ -78,6 +78,7 @@ import field_icon from "./field/icon";
 import figure_basic from "./figure/basic";
 import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
+import figures_choose from "./figures/choose";
 import filebutton_basic from "./filebutton/basic";
 import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
@@ -286,6 +287,7 @@ export const examples = {
   "figure/basic": figure_basic,
   "figure/video": figure_video,
   "figures/basic": figures_basic,
+  "figures/choose": figures_choose,
   "filebutton/basic": filebutton_basic,
   "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,

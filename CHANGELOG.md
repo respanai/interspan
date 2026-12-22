@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.128.0 (2026-12-22)
+
+- Figures: `value`, `onChange` and `label` make them choose what the chart under them draws. Names stand over their numbers on one hairline, and the chosen one's is ink. `still` keeps one that has nothing to draw as words.
+- Heading: in an app from a tablet up, `tools` that are pickers alone stand on the title's line, before the actions. A search or a field keeps a line of its own, and on a phone nothing changes.
+- LineChart, AreaChart and BarChart: a plot with no names at its end runs to the column's edge, where a table under it ends, not 8 short of it.
+- Charts: a money axis under $1K writes cents in full: $0.50, not $0.5.
+- The same in `@interspan/solid`.
+
 ## 0.127.0 (2026-12-22)
 
 - Page `header="both"`: the search stands on the bar, a small field one step before the actions, and no longer in the sidebar. The actions hold their place without it. On a phone it stays in the menu.
