@@ -147,7 +147,16 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
  * A button that opens a list of actions, for a row that would otherwise hold too many buttons. Its words name the group
  * ("Export") and one arrow says it opens. Closed it is a small secondary button, so it lines up with buttons and pickers.
  */
-export function Menu(props: { label: string; icon?: ReactNode; items: MenuItem[]; size?: ButtonSize }) {
+export function Menu(props: {
+  label: string;
+  icon?: ReactNode;
+  items: MenuItem[];
+  size?: ButtonSize;
+  /** primary when opening it is the one filled action in view, such as a site header's "Get started". Not with an icon. */
+  variant?: "primary" | "secondary";
+  /** The edge of the opener the list lines up with: end for a menu at the end of a row, such as a header's. */
+  align?: "start" | "end";
+}) {
   const menu = useMenuState(props.items);
   return (
     <>
@@ -160,7 +169,7 @@ export function Menu(props: { label: string; icon?: ReactNode; items: MenuItem[]
         type="button"
         className="interspan-button interspan-menu-opener"
         data-size={props.size ?? "small"}
-        data-variant={props.icon ? "plain" : "secondary"}
+        data-variant={props.icon ? "plain" : props.variant ?? "secondary"}
         data-icon-only={props.icon ? "" : undefined}
         aria-label={props.icon ? props.label : undefined}
       >
@@ -169,7 +178,7 @@ export function Menu(props: { label: string; icon?: ReactNode; items: MenuItem[]
           <span className="interspan-picker-arrow" aria-hidden="true" />
         </>}
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd={props.align === "end"} /> : null}
     </>
   );
 }
