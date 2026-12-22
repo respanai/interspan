@@ -18,6 +18,12 @@ export const metadata = docMetadata(
 
 /** What a release added, shown live: the component's own example, with its page one click away. */
 const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
+  "0.114.0": [
+    { name: "Popover", example: "popover/basic" },
+    { name: "Toast", example: "toast/basic" },
+    { name: "Menu", example: "menu/settings" },
+    { name: "ContextMenu", example: "contextmenu/basic" },
+  ],
   "0.46.2": [{ name: "ProviderLogo", example: "linkcard/basic" }],
   "0.46.1": [{ name: "Button", example: "button/copy" }],
   "0.45.0": [{ name: "VideoFrame", example: "video/clip" }],

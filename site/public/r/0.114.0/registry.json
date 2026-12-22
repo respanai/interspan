@@ -63,11 +63,6 @@
           "target": "components/interspan/scroll-state.ts"
         },
         {
-          "path": "packages/pages/src/focus-stop.ts",
-          "type": "registry:file",
-          "target": "components/interspan/focus-stop.ts"
-        },
-        {
           "path": "packages/pages/src/zoom.ts",
           "type": "registry:file",
           "target": "components/interspan/zoom.ts"
@@ -612,11 +607,6 @@
           "target": "components/interspan/field-error.ts"
         },
         {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
-        },
-        {
           "path": "packages/pages/src/date-input.tsx",
           "type": "registry:file",
           "target": "components/interspan/date-input.tsx"
@@ -648,11 +638,6 @@
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
-        },
-        {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
         },
         {
           "path": "packages/pages/src/styles/select.css",
@@ -731,16 +716,6 @@
           "target": "components/interspan/checkbox.tsx"
         },
         {
-          "path": "packages/pages/src/field-error.ts",
-          "type": "registry:file",
-          "target": "components/interspan/field-error.ts"
-        },
-        {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
-        },
-        {
           "path": "packages/pages/src/styles/choice.css",
           "type": "registry:file",
           "target": "components/interspan/styles/choice.css"
@@ -779,7 +754,8 @@
         "https://interspan.respan.ai/r/0.114.0/picker.json",
         "https://interspan.respan.ai/r/0.114.0/button.json",
         "https://interspan.respan.ai/r/0.114.0/link.json",
-        "https://interspan.respan.ai/r/0.114.0/text.json"
+        "https://interspan.respan.ai/r/0.114.0/text.json",
+        "https://interspan.respan.ai/r/0.114.0/kbd.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/menu.css.",
       "files": [
@@ -792,6 +768,67 @@
           "path": "packages/pages/src/styles/menu.css",
           "type": "registry:file",
           "target": "components/interspan/styles/menu.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-popover",
+      "type": "registry:component",
+      "title": "Interspan popover",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.114.0/base.json",
+        "https://interspan.respan.ai/r/0.114.0/picker.json",
+        "https://interspan.respan.ai/r/0.114.0/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/popover.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/popover.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/popover.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/popover.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-toast",
+      "type": "registry:component",
+      "title": "Interspan toast",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.114.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/toast.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/toast.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/toast.tsx"
+        },
+        {
+          "path": "packages/pages/src/toast-store.ts",
+          "type": "registry:file",
+          "target": "components/interspan/toast-store.ts"
+        },
+        {
+          "path": "packages/pages/src/toast-host.ts",
+          "type": "registry:file",
+          "target": "components/interspan/toast-host.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/toast.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/toast.css"
         }
       ]
     },
@@ -856,16 +893,6 @@
           "path": "packages/pages/src/radio-group.tsx",
           "type": "registry:file",
           "target": "components/interspan/radio-group.tsx"
-        },
-        {
-          "path": "packages/pages/src/field-error.ts",
-          "type": "registry:file",
-          "target": "components/interspan/field-error.ts"
-        },
-        {
-          "path": "packages/pages/src/validity.ts",
-          "type": "registry:file",
-          "target": "components/interspan/validity.ts"
         },
         {
           "path": "packages/pages/src/styles/choice.css",
@@ -1081,11 +1108,6 @@
           "path": "packages/pages/src/mode-switch.tsx",
           "type": "registry:file",
           "target": "components/interspan/mode-switch.tsx"
-        },
-        {
-          "path": "packages/pages/src/mode-script.ts",
-          "type": "registry:file",
-          "target": "components/interspan/mode-script.ts"
         },
         {
           "path": "packages/pages/src/styles/mode.css",

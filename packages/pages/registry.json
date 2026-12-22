@@ -1,5 +1,5 @@
 {
-  "version": "0.114.1",
+  "version": "0.115.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -263,7 +263,27 @@
         "picker",
         "button",
         "link",
-        "text"
+        "text",
+        "kbd"
+      ]
+    },
+    "popover": {
+      "files": [
+        "popover.tsx",
+        "tab-stops.ts",
+        "styles/popover.css"
+      ],
+      "needs": [
+        "picker",
+        "button"
+      ]
+    },
+    "toast": {
+      "files": [
+        "toast.tsx",
+        "toast-store.ts",
+        "toast-host.ts",
+        "styles/toast.css"
       ]
     },
     "segmented": {

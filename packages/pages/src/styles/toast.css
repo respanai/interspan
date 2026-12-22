@@ -1,0 +1,167 @@
+/* Toast: a small raised card in the bottom end corner of the window. Its element is a popover, so it shows over a dialog;
+   the rules here undo the popover's own box. Every toast has one width, so one that changes in place never moves. */
+@layer interspan.components {
+.interspan-toaster {
+  position: fixed;
+  inset: auto 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: none;
+  pointer-events: none;
+}
+.interspan-toaster-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  width: calc(var(--interspan-space-64) * 5 + var(--interspan-space-40));
+  max-width: 100vw;
+  padding: var(--interspan-space-24);
+  padding-block-end: max(var(--interspan-space-24), env(safe-area-inset-bottom));
+}
+.interspan-toaster-list:focus-visible {
+  outline: none;
+}
+/* Reached with F6, the newest one carries the ring, since the list itself has no edge. */
+.interspan-toaster-list:focus-visible > .interspan-toast:last-child {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+}
+.interspan-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-16);
+  pointer-events: auto;
+  background: var(--interspan-color-bg-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  overflow-wrap: anywhere;
+  --interspan-from: 0 var(--interspan-travel);
+}
+.interspan-toast[data-arriving] {
+  animation: interspan-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) both;
+}
+.interspan-toast[data-leaving] {
+  opacity: 0;
+  transition: opacity var(--interspan-duration-leave) var(--interspan-ease-leave);
+  pointer-events: none;
+}
+/* The mark, the action and the cross each center on the title's first line, whose capitals are 1cap high. */
+.interspan-toast-mark {
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  margin-block: calc((1cap - var(--interspan-size-box)) / 2);
+}
+.interspan-toast[data-tone="success"] > .interspan-toast-mark {
+  background: var(--interspan-color-success);
+  mask: var(--interspan-glyph-tick) center / 100% no-repeat;
+}
+.interspan-toast[data-tone="warning"] > .interspan-toast-mark {
+  background: var(--interspan-color-warning);
+  mask: var(--interspan-glyph-alert) center / 100% no-repeat;
+}
+.interspan-toast[data-tone="error"] > .interspan-toast-mark {
+  background: var(--interspan-color-error);
+  mask: var(--interspan-glyph-alert) center / 100% no-repeat;
+}
+/* A pending button's ring, in the mark's place. It turns with less motion asked for too: it is the only sign of work. */
+.interspan-toast[data-tone="loading"] > .interspan-toast-mark {
+  border: var(--interspan-size-stroke) solid var(--interspan-color-text-secondary);
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: interspan-toast-spin var(--interspan-duration-spin) var(--interspan-ease-follow) infinite;
+}
+@keyframes interspan-toast-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.interspan-toast-words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-gap-item);
+}
+.interspan-toast-title {
+  font-weight: var(--interspan-font-weight-strong);
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-toast-description {
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+/* The action is words in ink, as a plain button's. Its press area is a finger high and takes no room. */
+.interspan-toast-action {
+  position: relative;
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-text);
+  font-weight: var(--interspan-font-weight-strong);
+  text-box: trim-both cap alphabetic;
+  text-decoration: underline;
+  text-decoration-color: var(--interspan-color-text-quaternary);
+  text-underline-offset: var(--interspan-space-4);
+  cursor: pointer;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+.interspan-toast-action::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-4) * -1);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+}
+.interspan-toast-action:focus-visible,
+.interspan-toast-close:focus-visible {
+  outline-offset: var(--interspan-space-4);
+}
+.interspan-toast-close {
+  position: relative;
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  margin-block: calc((1cap - var(--interspan-size-box)) / 2);
+  margin-inline-start: var(--interspan-space-4);
+  border: 0;
+  background: none;
+  color: var(--interspan-color-text-secondary);
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-toast-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
+}
+.interspan-toast-close::after {
+  content: "";
+  position: absolute;
+  inset: calc((100% - var(--interspan-size-target)) / 2);
+  inset-inline-start: calc(var(--interspan-space-4) * -1);
+}
+@media (hover: hover) {
+  .interspan-toast-close:hover {
+    color: var(--interspan-color-text);
+  }
+  .interspan-toast-action:hover {
+    text-decoration-color: currentColor;
+  }
+}
+@media (max-width: 639px) {
+  .interspan-toaster-list {
+    width: 100vw;
+    padding-inline: var(--interspan-space-16);
+    padding-block-end: max(var(--interspan-space-16), env(safe-area-inset-bottom));
+  }
+}
+}

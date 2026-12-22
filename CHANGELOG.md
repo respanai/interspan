@@ -2,15 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.114.1 (2026-12-22)
-
-- Picker and Menu: on a phone an option is 16, the size of the value it becomes in the closed picker.
-- Table: with a larger browser text size a table keeps its words whole and scrolls sideways, in place of breaking names letter by letter.
-- Charts: values and dates run from the left on a page that reads from the right too, so each date stays under its point. A Stat's change keeps its sign in front.
-- AgentWorkspace: messages and the work between them stand 24 apart, more than anything inside one.
-- Sign in block: both fields are required.
-
-## 0.114.0 (2026-12-22)
+## 0.115.0 (2026-12-22)
 
 Every issue from a full audit of the system, fixed.
 
@@ -27,8 +19,22 @@ Every issue from a full audit of the system, fixed.
 - Tooltip and chart tips: a line, no shadow.
 - modeScript is a plain string to a server layout. Read through a client file it could reach the head late and make React draw the page twice.
 - One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).
+- Picker and Menu: on a phone an option is 16, the size of the value it becomes in the closed picker.
+- Table: with a larger browser text size a table keeps its words whole and scrolls sideways, in place of breaking names letter by letter.
+- Charts: values and dates run from the left on a page that reads from the right too, so each date stays under its point. A Stat's change keeps its sign in front.
+- AgentWorkspace: messages and the work between them stand 24 apart, more than anything inside one.
+- Sign in block: both fields are required.
 - Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
 - The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
+
+## 0.114.0 (2026-12-22)
+
+- Popover: a button that opens a small panel of fields, a short list or details. `value` shows what is set, `variant="inline"` is for a "+3" in a line of text. It works in a Dialog, and a Picker or Menu works in it: Escape closes one at a time.
+- Toast: `toast({ tone, title })` says how something turned out, from in or out of a component, and `<Toaster />` at the root shows it. Give back the id it returns and the same toast changes, as from loading to done. One action, such as Undo. Three show at once, over an open Dialog too, and F6 reaches them.
+- Menu: `checked` for a setting that is on or off, `options` for one choice of several, `disabled`, and `keys` at the row's end. A letter goes to the next row that starts with it.
+- ContextMenu: the same menu, opened by a right click, a long press or Shift F10.
+- Account items are typed as `MenuAction`: a place, a step or a form, as they already were.
+- The same in `@interspan/solid`.
 
 ## 0.113.1 (2026-12-22)
 

@@ -779,7 +779,8 @@
         "https://interspan.respan.ai/r/picker.json",
         "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/link.json",
-        "https://interspan.respan.ai/r/text.json"
+        "https://interspan.respan.ai/r/text.json",
+        "https://interspan.respan.ai/r/kbd.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/menu.css.",
       "files": [
@@ -792,6 +793,67 @@
           "path": "packages/pages/src/styles/menu.css",
           "type": "registry:file",
           "target": "components/interspan/styles/menu.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-popover",
+      "type": "registry:component",
+      "title": "Interspan popover",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/picker.json",
+        "https://interspan.respan.ai/r/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/popover.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/popover.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/popover.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/popover.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-toast",
+      "type": "registry:component",
+      "title": "Interspan toast",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/toast.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/toast.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/toast.tsx"
+        },
+        {
+          "path": "packages/pages/src/toast-store.ts",
+          "type": "registry:file",
+          "target": "components/interspan/toast-store.ts"
+        },
+        {
+          "path": "packages/pages/src/toast-host.ts",
+          "type": "registry:file",
+          "target": "components/interspan/toast-host.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/toast.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/toast.css"
         }
       ]
     },

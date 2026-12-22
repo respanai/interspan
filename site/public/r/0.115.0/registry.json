@@ -1,0 +1,2226 @@
+{
+  "name": "interspan-pages",
+  "homepage": "https://interspan.respan.ai",
+  "items": [
+    {
+      "name": "interspan-base",
+      "type": "registry:component",
+      "title": "Interspan base",
+      "dependencies": [
+        "@fontsource-variable/inter"
+      ],
+      "registryDependencies": [],
+      "docs": "Import once, in the root layout: @/components/interspan/tokens.css, @/components/interspan/fonts.css, @/components/interspan/styles/base.css, @/components/interspan/styles/marks.css, @/components/interspan/styles/scroll.css. fonts.css loads Respan Mono from /fonts/respan-mono/: unzip https://interspan.respan.ai/fonts/RespanMono.zip into public/fonts/respan-mono.",
+      "files": [
+        {
+          "path": "packages/pages/src/tokens.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tokens.ts"
+        },
+        {
+          "path": "packages/pages/src/tokens.css",
+          "type": "registry:file",
+          "target": "components/interspan/tokens.css"
+        },
+        {
+          "path": "packages/pages/src/fonts.css",
+          "type": "registry:file",
+          "target": "components/interspan/fonts.css"
+        },
+        {
+          "path": "packages/pages/src/flag.ts",
+          "type": "registry:file",
+          "target": "components/interspan/flag.ts"
+        },
+        {
+          "path": "packages/pages/src/hold.ts",
+          "type": "registry:file",
+          "target": "components/interspan/hold.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/base.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/base.css"
+        },
+        {
+          "path": "packages/pages/src/styles/marks.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/marks.css"
+        },
+        {
+          "path": "packages/pages/src/styles/scroll.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/scroll.css"
+        },
+        {
+          "path": "packages/pages/src/scroll-thumb.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/scroll-thumb.tsx"
+        },
+        {
+          "path": "packages/pages/src/scroll-state.ts",
+          "type": "registry:file",
+          "target": "components/interspan/scroll-state.ts"
+        },
+        {
+          "path": "packages/pages/src/focus-stop.ts",
+          "type": "registry:file",
+          "target": "components/interspan/focus-stop.ts"
+        },
+        {
+          "path": "packages/pages/src/zoom.ts",
+          "type": "registry:file",
+          "target": "components/interspan/zoom.ts"
+        }
+      ]
+    },
+    {
+      "name": "interspan-roboto-mono",
+      "type": "registry:component",
+      "title": "Interspan roboto-mono",
+      "dependencies": [
+        "@fontsource-variable/roboto-mono"
+      ],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/fonts-roboto-mono.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/fonts-roboto-mono.css",
+          "type": "registry:file",
+          "target": "components/interspan/fonts-roboto-mono.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-text",
+      "type": "registry:component",
+      "title": "Interspan text",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/text.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/text.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/text.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/text.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/text.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-scroll-area",
+      "type": "registry:component",
+      "title": "Interspan scroll-area",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/scroll-area.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/scroll-area.tsx"
+        },
+        {
+          "path": "packages/pages/src/focus-stop.ts",
+          "type": "registry:file",
+          "target": "components/interspan/focus-stop.ts"
+        }
+      ]
+    },
+    {
+      "name": "interspan-layout",
+      "type": "registry:component",
+      "title": "Interspan layout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/segmented.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/layout.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/layout.tsx"
+        },
+        {
+          "path": "packages/pages/src/grid-views.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/grid-views.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/layout.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/layout.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-button",
+      "type": "registry:component",
+      "title": "Interspan button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json",
+        "https://interspan.respan.ai/r/0.115.0/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/button.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/button.tsx"
+        },
+        {
+          "path": "packages/pages/src/copy-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/copy-button.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/button.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/button.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-link",
+      "type": "registry:component",
+      "title": "Interspan link",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/link.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/link.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/link.tsx"
+        },
+        {
+          "path": "packages/pages/src/link-opening.ts",
+          "type": "registry:file",
+          "target": "components/interspan/link-opening.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/link.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/link.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-table",
+      "type": "registry:component",
+      "title": "Interspan table",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json",
+        "https://interspan.respan.ai/r/0.115.0/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/table.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/table.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/table.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/table.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/table.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-tooltip",
+      "type": "registry:component",
+      "title": "Interspan tooltip",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tooltip.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/tooltip.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tooltip.tsx"
+        },
+        {
+          "path": "packages/pages/src/float.ts",
+          "type": "registry:file",
+          "target": "components/interspan/float.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/tooltip.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tooltip.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-code",
+      "type": "registry:component",
+      "title": "Interspan code",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/code.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/code.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/code.tsx"
+        },
+        {
+          "path": "packages/pages/src/code-types.ts",
+          "type": "registry:file",
+          "target": "components/interspan/code-types.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/code.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/code.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-highlight",
+      "type": "registry:component",
+      "title": "Interspan highlight",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/code.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/highlight.ts",
+          "type": "registry:file",
+          "target": "components/interspan/highlight.ts"
+        },
+        {
+          "path": "packages/pages/src/code-types.ts",
+          "type": "registry:file",
+          "target": "components/interspan/code-types.ts"
+        }
+      ]
+    },
+    {
+      "name": "interspan-diagram",
+      "type": "registry:component",
+      "title": "Interspan diagram",
+      "dependencies": [
+        "mermaid"
+      ],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/diagram.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/diagram-figure.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/diagram-figure.tsx"
+        },
+        {
+          "path": "packages/pages/src/diagram.ts",
+          "type": "registry:file",
+          "target": "components/interspan/diagram.ts"
+        },
+        {
+          "path": "packages/pages/src/code-types.ts",
+          "type": "registry:file",
+          "target": "components/interspan/code-types.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/diagram.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/diagram.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-code-group",
+      "type": "registry:component",
+      "title": "Interspan code-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/code.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/code-group.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/code-group.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/code-group.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/code-group.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/code-group.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-kbd",
+      "type": "registry:component",
+      "title": "Interspan kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/kbd.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/kbd.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/kbd.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/kbd.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/kbd.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-command",
+      "type": "registry:component",
+      "title": "Interspan command",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/kbd.json",
+        "https://interspan.respan.ai/r/0.115.0/code.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/command.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/command.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/command.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/command.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/command.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-list",
+      "type": "registry:component",
+      "title": "Interspan list",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/list.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/list.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/list.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/list.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/list.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-quote",
+      "type": "registry:component",
+      "title": "Interspan quote",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/quote.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/quote.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/quote.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/quote.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/quote.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-callout",
+      "type": "registry:component",
+      "title": "Interspan callout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/callout.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/callout.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/callout.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/callout.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/callout.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-compare",
+      "type": "registry:component",
+      "title": "Interspan compare",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/compare.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/compare.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/compare.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/compare.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/compare.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-figure",
+      "type": "registry:component",
+      "title": "Interspan figure",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/figure.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/figure.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/figure.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/figure.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/figure.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-tiles",
+      "type": "registry:component",
+      "title": "Interspan tiles",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/figure.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tiles.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/tiles.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tiles.tsx"
+        },
+        {
+          "path": "packages/pages/src/image.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/image.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/tiles.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tiles.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-calendar",
+      "type": "registry:component",
+      "title": "Interspan calendar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/calendar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/calendar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/calendar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/calendar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/calendar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-field",
+      "type": "registry:component",
+      "title": "Interspan field",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/calendar.json",
+        "https://interspan.respan.ai/r/0.115.0/picker.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/field.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/field.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/field.tsx"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
+        },
+        {
+          "path": "packages/pages/src/validity.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/date-input.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/date-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/field.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/field.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-select",
+      "type": "registry:component",
+      "title": "Interspan select",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/field.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/select.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/select.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/select.tsx"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
+        },
+        {
+          "path": "packages/pages/src/validity.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/select.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/select.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-emoji-picker",
+      "type": "registry:component",
+      "title": "Interspan emoji-picker",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json",
+        "https://interspan.respan.ai/r/0.115.0/picker.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/emoji-picker.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/emoji-picker.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/emoji-picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/emoji-picker.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/emoji-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-picker",
+      "type": "registry:component",
+      "title": "Interspan picker",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json",
+        "https://interspan.respan.ai/r/0.115.0/calendar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/picker.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/picker.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/float.ts",
+          "type": "registry:file",
+          "target": "components/interspan/float.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/picker.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/picker.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-checkbox",
+      "type": "registry:component",
+      "title": "Interspan checkbox",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/field.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/checkbox.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/checkbox.tsx"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
+        },
+        {
+          "path": "packages/pages/src/validity.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/choice.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/choice.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-badge",
+      "type": "registry:component",
+      "title": "Interspan badge",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/badge.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/badge.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/badge.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/badge.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-menu",
+      "type": "registry:component",
+      "title": "Interspan menu",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/picker.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json",
+        "https://interspan.respan.ai/r/0.115.0/text.json",
+        "https://interspan.respan.ai/r/0.115.0/kbd.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/menu.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/menu.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/menu.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/menu.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/menu.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-popover",
+      "type": "registry:component",
+      "title": "Interspan popover",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/picker.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/popover.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/popover.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/popover.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/popover.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-toast",
+      "type": "registry:component",
+      "title": "Interspan toast",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/toast.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/toast.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/toast.tsx"
+        },
+        {
+          "path": "packages/pages/src/toast-store.ts",
+          "type": "registry:file",
+          "target": "components/interspan/toast-store.ts"
+        },
+        {
+          "path": "packages/pages/src/toast-host.ts",
+          "type": "registry:file",
+          "target": "components/interspan/toast-host.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/toast.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-segmented",
+      "type": "registry:component",
+      "title": "Interspan segmented",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/kbd.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/segmented.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/segmented.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/segmented.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/segmented.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/segmented.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-slider",
+      "type": "registry:component",
+      "title": "Interspan slider",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/slider.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/slider.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/slider.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/slider.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/slider.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-radio-group",
+      "type": "registry:component",
+      "title": "Interspan radio-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/field.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/radio-group.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/radio-group.tsx"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
+        },
+        {
+          "path": "packages/pages/src/validity.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/choice.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/choice.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-switch",
+      "type": "registry:component",
+      "title": "Interspan switch",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/choice.css, @/components/interspan/styles/switch.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/switch.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/switch.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/choice.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/choice.css"
+        },
+        {
+          "path": "packages/pages/src/styles/switch.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/switch.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-one-time-code",
+      "type": "registry:component",
+      "title": "Interspan one-time-code",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/one-time-code.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/one-time-code.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/one-time-code.tsx"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/one-time-code.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/one-time-code.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-tabs",
+      "type": "registry:component",
+      "title": "Interspan tabs",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/scroll-area.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tabs.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/tabs.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tabs.tsx"
+        },
+        {
+          "path": "packages/pages/src/focus-stop.ts",
+          "type": "registry:file",
+          "target": "components/interspan/focus-stop.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/tabs.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-accordion",
+      "type": "registry:component",
+      "title": "Interspan accordion",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/accordion.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/accordion.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/accordion.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/accordion.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-dialog",
+      "type": "registry:component",
+      "title": "Interspan dialog",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/text.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json",
+        "https://interspan.respan.ai/r/0.115.0/code.json",
+        "https://interspan.respan.ai/r/0.115.0/scroll-area.json",
+        "https://interspan.respan.ai/r/0.115.0/tabs.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/dialog.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/dialog.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/dialog.tsx"
+        },
+        {
+          "path": "packages/pages/src/dialog-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/dialog-place.ts"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/dialog.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-form",
+      "type": "registry:component",
+      "title": "Interspan form",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/form.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/form.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/form.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/form.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/form.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-stepper",
+      "type": "registry:component",
+      "title": "Interspan stepper",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/stepper.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/stepper.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/stepper.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/stepper.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/stepper.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-mode",
+      "type": "registry:component",
+      "title": "Interspan mode",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json",
+        "https://interspan.respan.ai/r/0.115.0/tooltip.json",
+        "https://interspan.respan.ai/r/0.115.0/segmented.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/mode.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/mode.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/mode.tsx"
+        },
+        {
+          "path": "packages/pages/src/mode-switch.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/mode-switch.tsx"
+        },
+        {
+          "path": "packages/pages/src/mode-script.ts",
+          "type": "registry:file",
+          "target": "components/interspan/mode-script.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/mode.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/mode.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-prose",
+      "type": "registry:component",
+      "title": "Interspan prose",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/prose.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/prose.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/prose.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/prose.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/prose.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-work-board",
+      "type": "registry:component",
+      "title": "Interspan work-board",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/avatar.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json",
+        "https://interspan.respan.ai/r/0.115.0/menu.json",
+        "https://interspan.respan.ai/r/0.115.0/scroll-area.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/work-board.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/work-board.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/work-board.tsx"
+        },
+        {
+          "path": "packages/pages/src/work.ts",
+          "type": "registry:file",
+          "target": "components/interspan/work.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/work-board.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/work-board.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-rows",
+      "type": "registry:component",
+      "title": "Interspan rows",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json",
+        "https://interspan.respan.ai/r/0.115.0/badge.json",
+        "https://interspan.respan.ai/r/0.115.0/brand-mark.json",
+        "https://interspan.respan.ai/r/0.115.0/avatar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/rows.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rows.tsx"
+        },
+        {
+          "path": "packages/pages/src/rows-choice.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rows-choice.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/rows.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/rows.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-figures",
+      "type": "registry:component",
+      "title": "Interspan figures",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/figures.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/figures.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/figures.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/figures.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/figures.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-sidenote",
+      "type": "registry:component",
+      "title": "Interspan sidenote",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/sidenote.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/sidenote.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sidenote.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/sidenote.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sidenote.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-contents",
+      "type": "registry:component",
+      "title": "Interspan contents",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/contents.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/contents.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/contents.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/contents.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/contents.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-steps",
+      "type": "registry:component",
+      "title": "Interspan steps",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/steps.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/steps.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/steps.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/steps.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/steps.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-chat-workspace",
+      "type": "registry:component",
+      "title": "Interspan chat-workspace",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/agent-workspace.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chat-workspace.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chat-workspace.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/chat.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-message-run",
+      "type": "registry:component",
+      "title": "Interspan message-run",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/avatar.json",
+        "https://interspan.respan.ai/r/0.115.0/message.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/message-run.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message-run.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/chat.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-chat-reference",
+      "type": "registry:component",
+      "title": "Interspan chat-reference",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chat-reference.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chat-reference.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/chat.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-agent-workspace",
+      "type": "registry:component",
+      "title": "Interspan agent-workspace",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/app-frame.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/agent-workspace.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/agent-workspace.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/agent-workspace.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/agent-workspace.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/agent-workspace.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-app-frame",
+      "type": "registry:component",
+      "title": "Interspan app-frame",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/scroll-area.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/app-frame.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/app-frame.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/app-frame.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/app-frame.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/app-frame.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-inspector",
+      "type": "registry:component",
+      "title": "Interspan inspector",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/badge.json",
+        "https://interspan.respan.ai/r/0.115.0/scroll-area.json",
+        "https://interspan.respan.ai/r/0.115.0/text.json",
+        "https://interspan.respan.ai/r/0.115.0/layout.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/inspector.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/inspector.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/inspector.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/inspector.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/inspector.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-clauses",
+      "type": "registry:component",
+      "title": "Interspan clauses",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/clauses.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/clauses.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/clauses.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/clauses.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/clauses.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-pager",
+      "type": "registry:component",
+      "title": "Interspan pager",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/pager.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/pager.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/pager.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/pager.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/pager.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-breadcrumb",
+      "type": "registry:component",
+      "title": "Interspan breadcrumb",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/breadcrumb.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/breadcrumb.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/breadcrumb.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/breadcrumb.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-link-row",
+      "type": "registry:component",
+      "title": "Interspan link-row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/link-row.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/link-row.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/link-row.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/link-row.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/link-row.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-call-to-action",
+      "type": "registry:component",
+      "title": "Interspan call-to-action",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/call-to-action.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/call-to-action.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/call-to-action.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/call-to-action.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/call-to-action.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-link-card",
+      "type": "registry:component",
+      "title": "Interspan link-card",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/link-card.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/link-card.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/link-card.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/link-card.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/link-card.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-provider-logo",
+      "type": "registry:component",
+      "title": "Interspan provider-logo",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/provider-logo.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/provider-logo.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/provider-logo.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/provider-logo.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/provider-logo.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-brand-mark",
+      "type": "registry:component",
+      "title": "Interspan brand-mark",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/brand-mark.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/brand-mark.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/brand-mark.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/brand-mark.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/brand-mark.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-page",
+      "type": "registry:component",
+      "title": "Interspan page",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/text.json",
+        "https://interspan.respan.ai/r/0.115.0/link.json",
+        "https://interspan.respan.ai/r/0.115.0/mode.json",
+        "https://interspan.respan.ai/r/0.115.0/badge.json",
+        "https://interspan.respan.ai/r/0.115.0/menu.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/rename.css, @/components/interspan/styles/page.css, @/components/interspan/styles/sidebar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/page.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/page.tsx"
+        },
+        {
+          "path": "packages/pages/src/page-scroll.ts",
+          "type": "registry:file",
+          "target": "components/interspan/page-scroll.ts"
+        },
+        {
+          "path": "packages/pages/src/rename.ts",
+          "type": "registry:file",
+          "target": "components/interspan/rename.ts"
+        },
+        {
+          "path": "packages/pages/src/rename-input.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rename-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/rename.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/rename.css"
+        },
+        {
+          "path": "packages/pages/src/styles/page.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/page.css"
+        },
+        {
+          "path": "packages/pages/src/styles/sidebar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sidebar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-chart",
+      "type": "registry:component",
+      "title": "Interspan chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/provider-logo.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chart.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chart.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-format.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-format.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/chart.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chart.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-line-chart",
+      "type": "registry:component",
+      "title": "Interspan line-chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/line-chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-bar-chart",
+      "type": "registry:component",
+      "title": "Interspan bar-chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json",
+        "https://interspan.respan.ai/r/0.115.0/line-chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/bar-chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-sparkline",
+      "type": "registry:component",
+      "title": "Interspan sparkline",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/sparkline.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sparkline.tsx"
+        },
+        {
+          "path": "packages/pages/src/float.ts",
+          "type": "registry:file",
+          "target": "components/interspan/float.ts"
+        }
+      ]
+    },
+    {
+      "name": "interspan-stat",
+      "type": "registry:component",
+      "title": "Interspan stat",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json",
+        "https://interspan.respan.ai/r/0.115.0/sparkline.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/stat.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-meter",
+      "type": "registry:component",
+      "title": "Interspan meter",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/meter.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-progress",
+      "type": "registry:component",
+      "title": "Interspan progress",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/progress.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-heading",
+      "type": "registry:component",
+      "title": "Interspan heading",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/rename.css, @/components/interspan/styles/heading.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/heading.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/heading.tsx"
+        },
+        {
+          "path": "packages/pages/src/rename.ts",
+          "type": "registry:file",
+          "target": "components/interspan/rename.ts"
+        },
+        {
+          "path": "packages/pages/src/rename-input.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/rename-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/rename.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/rename.css"
+        },
+        {
+          "path": "packages/pages/src/styles/heading.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/heading.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-video",
+      "type": "registry:component",
+      "title": "Interspan video",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/kbd.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/video.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/video.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/video.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/video.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/video.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-writing",
+      "type": "registry:component",
+      "title": "Interspan writing",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/writing.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/writing.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/writing.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/writing.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/writing.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-file-grid",
+      "type": "registry:component",
+      "title": "Interspan file-grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/file-grid.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/file-grid.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/file-grid.tsx"
+        },
+        {
+          "path": "packages/pages/src/image.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/image.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/file-grid.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/file-grid.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-dropzone",
+      "type": "registry:component",
+      "title": "Interspan dropzone",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/dropzone.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/dropzone.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/dropzone.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/dropzone.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/dropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-file-button",
+      "type": "registry:component",
+      "title": "Interspan file-button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/button.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/file-button.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/file-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/file-button.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/file-button.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/file-button.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-avatar",
+      "type": "registry:component",
+      "title": "Interspan avatar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/avatar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/avatar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/avatar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/avatar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/avatar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-empty-state",
+      "type": "registry:component",
+      "title": "Interspan empty-state",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/empty-state.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/empty-state.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/empty-state.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/empty-state.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/empty-state.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-message",
+      "type": "registry:component",
+      "title": "Interspan message",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/avatar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/message.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/message.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/message.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/message.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-tool-chain",
+      "type": "registry:component",
+      "title": "Interspan tool-chain",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/tool-chain.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/tool-chain.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/tool-chain.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/tool-chain.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/tool-chain.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-prompt-bar",
+      "type": "registry:component",
+      "title": "Interspan prompt-bar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/prompt-bar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/prompt-bar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/prompt-bar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/prompt-bar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/prompt-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-terminal-frame",
+      "type": "registry:component",
+      "title": "Interspan terminal-frame",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/terminal-frame.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/terminal-frame.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/terminal-frame.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/terminal-frame.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/terminal-frame.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-artifact-frame",
+      "type": "registry:component",
+      "title": "Interspan artifact-frame",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/artifact-frame.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/artifact-frame.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/artifact-frame.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/artifact-frame.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/artifact-frame.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-comment",
+      "type": "registry:component",
+      "title": "Interspan comment",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/badge.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/comment.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/comment.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/comment.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/comment.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/comment.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-prompt-box",
+      "type": "registry:component",
+      "title": "Interspan prompt-box",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/prompt-box.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/prompt-box.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/prompt-box.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/prompt-box.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/prompt-box.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-diff-block",
+      "type": "registry:component",
+      "title": "Interspan diff-block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/0.115.0/base.json",
+        "https://interspan.respan.ai/r/0.115.0/code.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/diff-block.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/diff-block.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/diff-block.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/diff-block.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/diff-block.css"
+        }
+      ]
+    }
+  ]
+}
