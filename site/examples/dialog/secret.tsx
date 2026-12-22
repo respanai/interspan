@@ -13,9 +13,10 @@ export default function DialogSecret() {
         kind="secret"
         open={open}
         onClose={() => setOpen(false)}
-        title="Your new key"
+        title="Save your key"
+        label="Production"
         secret="sk_live_4f9c2a7e81b6d03f5a9e"
-        note="Copy it now. It is not shown again."
+        note="It is not shown again."
       />
     </>
   );

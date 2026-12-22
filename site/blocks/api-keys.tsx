@@ -89,9 +89,10 @@ export default function ApiKeys() {
         kind="secret"
         open={newKey !== null}
         onClose={() => setNewKey(null)}
-        title="Your new key"
+        title="Save your key"
+        label="Production"
         secret={newKey ?? ""}
-        note="Copy it now. It is not shown again."
+        note="It is not shown again."
       />
     </Page>
   );

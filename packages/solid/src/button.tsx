@@ -58,7 +58,7 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never; pending?: never; saved?: never } & NoButtonProps;
+type AsCopy = NotALink & { copy: string; /** Runs once the text is on the clipboard, for what waits on the copy. */ onCopied?: () => void; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never; pending?: never; saved?: never } & NoButtonProps;
 
 /** The place someone is already in, standing where the button that leads there stands on other pages: the same size, quiet,
  * read out as the current page, and nothing to press. */
@@ -163,7 +163,7 @@ function ActionButton(props: ActionProps) {
       }
     >
       <Match when={props.copy !== undefined}>
-        <CopyingButton text={props.copy ?? ""} shared={shared()} ref={props.ref as HTMLButtonElement} disabled={props.disabled} before={() => <><Mark /><Left /></>} after={() => <><Right /><Mark /></>}>
+        <CopyingButton text={props.copy ?? ""} onCopied={(props as AsCopy).onCopied} shared={shared()} ref={props.ref as HTMLButtonElement} disabled={props.disabled} before={() => <><Mark /><Left /></>} after={() => <><Right /><Mark /></>}>
           {props.children}
         </CopyingButton>
       </Match>
@@ -197,8 +197,9 @@ function CopyingButton(props: {
   shared: Record<string, unknown>;
   ref?: HTMLButtonElement;
   disabled?: boolean;
+  onCopied?: () => void;
 }) {
-  const [copied, copy] = createCopy(() => props.text);
+  const [copied, copy] = createCopy(() => props.text, () => props.onCopied?.());
   return (
     <button {...props.shared} ref={props.ref} type="button" disabled={props.disabled} onClick={copy}>
       {props.before()}

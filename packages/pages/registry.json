@@ -1,5 +1,5 @@
 {
-  "version": "0.123.0",
+  "version": "0.124.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -373,7 +373,8 @@
       "needs": [
         "text",
         "button",
-        "code",
+        "layout",
+        "field",
         "scroll-area",
         "tabs"
       ]

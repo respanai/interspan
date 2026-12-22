@@ -30,7 +30,7 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 /** Copies text, then holds a "copied" state for a moment. */
-export function useCopy(text: string) {
+export function useCopy(text: string, onCopied?: () => void) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = () =>
@@ -38,6 +38,7 @@ export function useCopy(text: string) {
       if (!isCopied) return;
       clearTimeout(timer.current);
       setCopied(true);
+      onCopied?.();
       timer.current = setTimeout(() => setCopied(false), 1200);
     });
   return [copied, copy] as const;
@@ -57,8 +58,8 @@ export function CopyLabel(props: { isCopied: boolean; done?: string; children: R
 }
 
 /** A Button with `copy`: a plain button that copies the text and says so in its own width. */
-export function CopyingButton({ ref, ...props }: { text: string; children: ReactNode; before: ReactNode; after: ReactNode; shared: Record<string, unknown>; ref?: Ref<HTMLButtonElement>; disabled?: boolean }) {
-  const [copied, copy] = useCopy(props.text);
+export function CopyingButton({ ref, ...props }: { text: string; children: ReactNode; before: ReactNode; after: ReactNode; shared: Record<string, unknown>; ref?: Ref<HTMLButtonElement>; disabled?: boolean; onCopied?: () => void }) {
+  const [copied, copy] = useCopy(props.text, props.onCopied);
   return (
     <button {...props.shared} ref={ref} type="button" disabled={props.disabled} onClick={copy}>
       {props.before}

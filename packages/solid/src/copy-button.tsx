@@ -29,7 +29,7 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 /** Copies text, then holds a "copied" state for a moment. Give the text as a function to copy whatever it is at the press. */
-export function createCopy(text: string | (() => string)) {
+export function createCopy(text: string | (() => string), onCopied?: () => void) {
   const [copied, setCopied] = createSignal(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));
@@ -38,6 +38,7 @@ export function createCopy(text: string | (() => string)) {
       if (!isCopied) return;
       clearTimeout(timer);
       setCopied(true);
+      onCopied?.();
       timer = setTimeout(() => setCopied(false), 1200);
     });
   return [copied, copy] as const;
