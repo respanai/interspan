@@ -12,7 +12,7 @@ import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
-import { Picker } from "./picker";
+import { ScopePicker, type ProjectScope } from "./picker";
 import { zoomAt } from "./zoom";
 import { observeAppScroll } from "./page-scroll";
 
@@ -67,16 +67,6 @@ export type SidebarCard = {
   /** The other app. It opens in place. */
   app?: { name: string; href: string };
 };
-
-/** The project an app shows and the workspace it is in: two layers, each a list that switches in place. A workspace or project
- * that is the only one shows by name alone. */
-export type ProjectScope = {
-  workspace: ScopeLayer;
-  project: ScopeLayer;
-  /** The switch is under way: neither list opens until it lands. */
-  pending?: boolean;
-};
-export type ScopeLayer = { items: { name: string; id: string }[]; current: string; onChange: (id: string) => void };
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
@@ -279,7 +269,7 @@ function NavFolder(props: { item: { name: string; items: NavItem[]; icon?: React
  * with `nav`, the menu also holds the contents wherever they are not beside the page.
  */
 /** The brand, the site's name and who makes it: the header's start, and the sidebar's top. */
-function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker; apps?: AppSwitch }) {
+function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker; apps?: AppSwitch; scope?: ProjectScope }) {
   return (
     <div className="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
       <Anchor href={props.brand.href} aria-label={props.brand.label}>
@@ -294,6 +284,7 @@ function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Ma
           </Text>
         </Anchor>
       ) : null}
+      {props.scope ? <ScopePicker scope={props.scope} /> : null}
       {props.maker ? (
         <>
           <span className="interspan-header-rule" aria-hidden="true" />
@@ -376,23 +367,6 @@ function CardRows(props: { card: SidebarCard }) {
   );
 }
 
-/** The two layers (ProjectScope): the workspace over the project, the project in ink. */
-function ScopeRows(props: { scope: ProjectScope }) {
-  const { workspace, project, pending } = props.scope;
-  const layer = (label: string, { items, current, onChange }: ScopeLayer) =>
-    items.length > 1 ? (
-      <Picker kind="one" variant="plain" label={label} hideLabel options={items.map((i) => ({ value: i.id, label: i.name }))} value={current} onChange={onChange} disabled={pending} />
-    ) : (
-      <span className="interspan-scope-name">{items[0]?.name}</span>
-    );
-  return (
-    <div className="interspan-scope">
-      {layer("Workspace", workspace)}
-      {layer("Project", project)}
-    </div>
-  );
-}
-
 /** An app's sidebar (Page header="side"), as the best app sidebars hold it: the logo and the app switch on one line, the
  * search and actions, the places as rows and the contents' groups, then at its foot the secondary rows (Docs) and the
  * account. No mode switch: an app keeps the mode in its Settings (ModeSetting). It keeps the window's height and scrolls
@@ -423,7 +397,7 @@ function PageSidebar(props: {
   return (
     <aside className="interspan-sidebar">
       {atBrand ? <div className="interspan-sidebar-brand">{brand}{props.search}</div> : brand}
-      {props.scope ? <ScopeRows scope={props.scope} /> : null}
+      {props.scope ? <ScopePicker scope={props.scope} /> : null}
       {(!atBrand && props.search) || props.actions ? (
         <div className="interspan-sidebar-tools">
           {!atBrand && props.search}
@@ -473,7 +447,7 @@ export function Header(props: {
   apps?: AppSwitch;
   /** Rows that leave the work for a moment (Docs), in the menu before the account. */
   secondary?: SecondaryLink[];
-  /** The workspace and project shown, at the top of the menu. */
+  /** The workspace and project shown, beside the logo. */
   scope?: ProjectScope;
   /** The workspace in brief, in the menu before the account. */
   card?: SidebarCard;
@@ -486,7 +460,7 @@ export function Header(props: {
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   useHoldPage(open);
-  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.secondary?.length || props.card || props.scope || props.account);
+  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.secondary?.length || props.card || props.account);
   const menuLinks = [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
   const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
 
@@ -568,7 +542,7 @@ export function Header(props: {
   return (
     <>
       <header ref={bar} onClick={closeForLink} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
-        <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} />
+        <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div className="interspan-header-end">
           {props.links?.length ? (
             <nav className="interspan-header-links" aria-label="Site">
@@ -610,7 +584,6 @@ export function Header(props: {
           data-for={props.nav ? "nav" : "phone"}
           onClick={closeForLink}
         >
-          {props.scope ? <ScopeRows scope={props.scope} /> : null}
           {props.apps ? <AppRows apps={props.apps} /> : null}
           {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}
           <nav className="interspan-nav" aria-label="Menu">
@@ -846,7 +819,8 @@ type PageShape =
       sidebarSearch?: "row" | "brand";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
       secondary?: SecondaryLink[];
-      /** The workspace and project shown, over the search: each a list that switches in place, searched once it is long. Not with `apps` or a `name`. */
+      /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
+       * width. It opens one list of both, searched once it is long. Not with `apps` or a `name`. */
       scope?: ProjectScope;
       /** The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width. */
       card?: SidebarCard;
@@ -855,8 +829,8 @@ type PageShape =
     }
   | {
       /** both: the header across the window, with the brand, the links, the icon links and the actions, and the app's sidebar
-       * under it. For an app whose site keeps one bar everywhere: from the desktop width the bar takes the margin and logo of
-       * a fluid page, so nothing in it moves between the site and the app. */
+       * under it, on one ground, so the two frame the work. The bar keeps the logo and actions of a fluid page, as the site
+       * has them, and the logo starts where the sidebar's rows do. */
       header: "both";
       layout?: PageLayout;
       modeSwitch?: never;
@@ -864,6 +838,7 @@ type PageShape =
       sidebarSearch?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
+      /** The workspace and project shown, beside the logo: one control, opening one list of both. With it, `brand` is the mark alone. */
       scope?: ProjectScope;
       account?: Account;
     };
@@ -980,7 +955,7 @@ export function Page(props: PageShape & {
         scope={props.scope}
         account={props.account}
       />
-      {isUnderBar ? <PageSidebar home={props.home} search={props.search} nav={props.nav} secondary={props.secondary} card={props.card} scope={props.scope} account={props.account} /> : null}
+      {isUnderBar ? <PageSidebar home={props.home} search={props.search} nav={props.nav} secondary={props.secondary} card={props.card} account={props.account} /> : null}
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
       <div className="interspan-page-body">
         {props.nav && !isSide ? (

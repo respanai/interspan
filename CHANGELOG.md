@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.118.0 (2026-12-22)
+
+- Page `scope` with `header="both"`: the workspace and the project stand in the bar beside the logo, as one control, and leave the sidebar. It opens one list, projects then workspaces, with a search from nine up. A layer with one item is its name.
+- Page `scope` with `header="side"`: the same control, boxed, over the search. The two pickers are gone, and so are their rows in the phone menu: the control is in the header there.
+- Page `header="both"`: the bar and the sidebar share one ground. The logo starts where the rows do, and the actions end where the page does, in one column too. The search stands close under the bar.
+- The phone menu shows the search's icon when its places have icons.
+- Stepper: in a table its number stands on the row's line.
+- Table: a folded control keeps its height, and a table with no column names no longer meets its section's name on a phone.
+- The same in `@interspan/solid`.
+
 ## 0.117.0 (2026-12-22)
 
 - Table: a row can open a page or a panel (`href`, `onOpen`), unfold to more rows or details (`rows`, `detail`) and answer a right click (`menu`). `{ heading }` names the rows after it.

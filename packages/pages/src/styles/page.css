@@ -945,6 +945,16 @@
   height: var(--interspan-size-target);
   margin-block: calc((1lh - var(--interspan-size-target)) / 2);
 }
+/* Over places with icons, the search shows its own in the same column. */
+.interspan-menu:has(.interspan-nav-icon) .interspan-command-trigger-icon {
+  display: flex;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+.interspan-menu .interspan-command-trigger-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
 
 /* Nav: contents in groups. The page you are on is in ink. A group's name stands one step above its first link,
    the same step as between links: one value, so the name can never sit closer to its links than they sit to each other. */
@@ -1425,6 +1435,10 @@
 @media (max-width: 1099px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] {
     row-gap: var(--interspan-space-16);
+  }
+  /* A table with no column names is under the name here, not beside it, so it has no cap line to rise to. */
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content > .interspan-table-frame:first-child:has(thead[data-hidden]) > .interspan-table-wrap {
+    margin-block-start: 0;
   }
 }
 /* One size per level: in a settings group, everything a person reads as an item (a field's words, a button's, an

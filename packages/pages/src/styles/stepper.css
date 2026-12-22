@@ -91,6 +91,8 @@
   .interspan-stepper-track input {
     inline-size: calc(var(--interspan-stepper-digits) * 1ch + var(--interspan-space-8));
     height: 100%;
+    /* The number is what stands on a row's line, as a word would. */
+    align-self: baseline;
     padding: 0;
     border: 0;
     border-radius: max(0%, calc(var(--interspan-radius) - var(--interspan-stepper-inset)));
