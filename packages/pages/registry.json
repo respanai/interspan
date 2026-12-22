@@ -1,5 +1,5 @@
 {
-  "version": "0.119.1",
+  "version": "0.120.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -574,6 +574,8 @@
     "page": {
       "files": [
         "page.tsx",
+        "scope-picker.tsx",
+        "scope-rows.ts",
         "page-scroll.ts",
         "rename.ts",
         "rename-input.tsx",
@@ -586,7 +588,8 @@
         "link",
         "mode",
         "badge",
-        "menu"
+        "menu",
+        "picker"
       ]
     },
     "chart": {
