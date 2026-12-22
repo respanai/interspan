@@ -32,6 +32,16 @@
   font-weight: var(--interspan-font-weight-regular);
   font-variant-numeric: tabular-nums;
 }
+/* Done: a tick as tall as the title's capitals, so the line it stands on stays. */
+.interspan-steps > li[data-done] > h3 > .interspan-steps-number {
+  color: var(--interspan-color-success);
+}
+.interspan-steps-number > svg {
+  display: block;
+  width: 1cap;
+  height: 1cap;
+  overflow: visible;
+}
 .interspan-steps > li > h3 a {
   color: inherit;
   text-decoration: underline transparent var(--interspan-size-line);

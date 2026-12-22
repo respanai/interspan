@@ -6,6 +6,8 @@ export type StepItem = {
   title: string;
   /** The words, code and pictures of the step. */
   content: JSX.Element;
+  /** The reader has done it: a tick stands where the number was, and nothing moves. */
+  done?: boolean;
 };
 
 /**
@@ -18,11 +20,12 @@ export function Steps(props: { items: StepItem[]; hang?: boolean }) {
     <ol class="interspan-steps" data-hang={flag(props.hang)}>
       <For each={props.items}>
         {(item, i) => (
-          <li>
+          <li data-done={flag(item.done)}>
             <h3 id={slug(item.title)}>
               <span class="interspan-steps-number" aria-hidden="true">
-                {i() + 1}
+                {item.done ? <Tick /> : i() + 1}
               </span>
+              {item.done ? <span class="interspan-visually-hidden">Done: </span> : null}
               <a href={`#${slug(item.title)}`}>{item.title}</a>
             </h3>
             <div class="interspan-steps-content">{item.content}</div>
@@ -32,6 +35,12 @@ export function Steps(props: { items: StepItem[]; hang?: boolean }) {
     </ol>
   );
 }
+
+const Tick = () => (
+  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="m2 6.5 2.5 2.5 5.5-6" />
+  </svg>
+);
 
 /** "Add the styles" becomes "add-the-styles". */
 const slug = (text: string) =>
