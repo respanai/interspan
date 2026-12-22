@@ -62,13 +62,13 @@
   .interspan-page[data-bar] > .interspan-header .interspan-header-actions:has(> .interspan-button[data-variant="plain"]:last-child) {
     margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
   }
-  /* The search is a small field on the bar, one step before the first action, so the actions hold their place without it. */
+  /* The search is a small field on the bar, one step before the first action, so the actions hold their place without it.
+     The bar shows through it: a fill of the page's own color would be a hole in a dark bar. */
   .interspan-page[data-bar] > .interspan-header .interspan-command-trigger {
     inline-size: var(--interspan-space-168);
     padding-inline: var(--interspan-space-8);
     border: var(--interspan-size-line) solid var(--interspan-color-border);
     border-radius: var(--interspan-radius);
-    background: var(--interspan-color-bg);
   }
   .interspan-page[data-bar] > .interspan-header .interspan-command-trigger-icon {
     display: flex;
@@ -554,7 +554,6 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar-card {
   flex: none;
   border: var(--interspan-size-line) solid var(--interspan-color-border);
-  background: var(--interspan-color-bg);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }

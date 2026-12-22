@@ -257,7 +257,7 @@ export default function Page() {
               <Code key="current" copy>
                 current
               </Code>,
-              "Names the place someone is in: a button's size, quiet, not pressed. Takes size and fullWidth.",
+              "Names the place someone is in: a button's size, words with no fill, not pressed. Takes size and fullWidth.",
               "None",
             ],
             [

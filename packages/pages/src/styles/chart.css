@@ -14,7 +14,6 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
-  column-gap: var(--interspan-space-8);
   row-gap: var(--interspan-space-12);
   block-size: var(--interspan-size-chart-large);
   font: var(--interspan-font-label);
@@ -40,6 +39,14 @@
 .interspan-chart-names {
   position: relative;
   grid-row: 1;
+}
+/* What stands beside the plot brings its own gap, so a plot with nothing at its end runs to the column's edge. */
+.interspan-chart-values:not([data-end]) {
+  margin-inline-end: var(--interspan-space-8);
+}
+.interspan-chart-values[data-end],
+.interspan-chart-names {
+  margin-inline-start: var(--interspan-space-8);
 }
 .interspan-chart-names {
   grid-column: 3;
