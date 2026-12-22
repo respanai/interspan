@@ -2,9 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.126.0 (2026-12-22)
+## 0.128.0 (2026-12-22)
 
 - Heading: at the top of a ScrollArea its actions keep their whole height, so the area's edge never cuts a button.
+- The same in `@interspan/solid`.
+
+## 0.127.0 (2026-12-22)
+
+- Page `header="both"`: the search stands on the bar, a small field one step before the actions, and no longer in the sidebar. The actions hold their place without it. On a phone it stays in the menu.
+- The same in `@interspan/solid`.
+
+## 0.126.0 (2026-12-22)
+
+- Rows: in an app or on a screen a row is a table row's size (13), on a phone too, where it stays a finger high.
+- Dialog: in an app on a phone, its buttons keep the size of the words on the page's buttons and stay a finger high.
+- Heading: on a phone a button beside an app's or a screen's title is a finger high, also when it was given `size="small"`.
+- LineChart, AreaChart and BarChart: when the dates don't all fit, every other one shows, counted from the last. No single date is skipped.
 - The same in `@interspan/solid`.
 
 ## 0.125.0 (2026-12-22)
