@@ -49,6 +49,7 @@ import compare_basic from "./compare/basic";
 import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
+import contextmenu_basic from "./contextmenu/basic";
 import dialog_basic from "./dialog/basic";
 import dialog_brief from "./dialog/brief";
 import dialog_form from "./dialog/form";
@@ -95,6 +96,8 @@ import list_number from "./list/number";
 import list_plain from "./list/plain";
 import list_ruled from "./list/ruled";
 import menu_basic from "./menu/basic";
+import menu_settings from "./menu/settings";
+import menu_states from "./menu/states";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
@@ -115,6 +118,9 @@ import picker_basic from "./picker/basic";
 import picker_icons from "./picker/icons";
 import picker_range from "./picker/range";
 import picker_search from "./picker/search";
+import popover_basic from "./popover/basic";
+import popover_dialog from "./popover/dialog";
+import popover_inline from "./popover/inline";
 import progress_basic from "./progress/basic";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
@@ -151,6 +157,9 @@ import tabs_switch from "./tabs/switch";
 import tiles_basic from "./tiles/basic";
 import tiles_posts from "./tiles/posts";
 import tiles_provider from "./tiles/provider";
+import toast_basic from "./toast/basic";
+import toast_dialog from "./toast/dialog";
+import toast_progress from "./toast/progress";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 import video_clip from "./video/clip";
@@ -210,6 +219,7 @@ export const examples = {
   "contents/basic": contents_basic,
   "contents/columns": contents_columns,
   "contents/rail": contents_rail,
+  "contextmenu/basic": contextmenu_basic,
   "dialog/basic": dialog_basic,
   "dialog/brief": dialog_brief,
   "dialog/form": dialog_form,
@@ -256,6 +266,8 @@ export const examples = {
   "list/plain": list_plain,
   "list/ruled": list_ruled,
   "menu/basic": menu_basic,
+  "menu/settings": menu_settings,
+  "menu/states": menu_states,
   "messagerun/basic": messagerun_basic,
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
@@ -276,6 +288,9 @@ export const examples = {
   "picker/icons": picker_icons,
   "picker/range": picker_range,
   "picker/search": picker_search,
+  "popover/basic": popover_basic,
+  "popover/dialog": popover_dialog,
+  "popover/inline": popover_inline,
   "progress/basic": progress_basic,
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
@@ -312,6 +327,9 @@ export const examples = {
   "tiles/basic": tiles_basic,
   "tiles/posts": tiles_posts,
   "tiles/provider": tiles_provider,
+  "toast/basic": toast_basic,
+  "toast/dialog": toast_dialog,
+  "toast/progress": toast_progress,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
   "video/clip": video_clip,

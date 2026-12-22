@@ -7,7 +7,7 @@ import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
-import { AccountMenu, AppMenu, Menu, type MenuItem } from "./menu";
+import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { Picker } from "./picker";
 import { zoomAt } from "./zoom";
@@ -79,7 +79,7 @@ export type ScopeLayer = { items: { name: string; id: string }[]; current: strin
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; items: MenuItem[] };
+export type Account = { name: string; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = { logo: JSX.Element; href: string; label: string; logoSize?: LogoSize };
@@ -227,7 +227,7 @@ function AppRows(props: { apps: AppSwitch }) {
 }
 
 /** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. */
-function AccountRows(props: { items: MenuItem[] }) {
+function AccountRows(props: { items: MenuAction[] }) {
   return (
     <nav class="interspan-nav" aria-label="Account">
       <ul>
@@ -237,11 +237,11 @@ function AccountRows(props: { items: MenuItem[] }) {
               {i.href ? (
                 <Anchor href={i.href}>{i.name}</Anchor>
               ) : i.form ? (
-                <button type="submit" form={i.form}>
+                <button type="submit" form={i.form} disabled={i.disabled}>
                   {i.name}
                 </button>
               ) : (
-                <button type="button" onClick={() => i.onSelect?.()}>
+                <button type="button" onClick={() => i.onSelect?.()} disabled={i.disabled}>
                   {i.name}
                 </button>
               )}
