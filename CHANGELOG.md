@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.126.0 (2026-12-22)
+
+- Heading: at the top of a ScrollArea its actions keep their whole height, so the area's edge never cuts a button.
+- The same in `@interspan/solid`.
+
 ## 0.125.0 (2026-12-22)
 
 - Steps: an item takes `done`. A green tick stands where its number was, and nothing moves.
