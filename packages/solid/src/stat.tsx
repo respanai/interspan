@@ -1,47 +1,73 @@
 import { Show } from "solid-js";
+import { Change } from "./change";
+import type { GoodWhen } from "./change-of";
 import { compact, exact, type ChartFormat } from "./chart-format";
+import { Anchor } from "./link";
 import { Sparkline } from "./sparkline";
 
 /**
- * One number with its label, and how it moved against the period before. The change is green when it is good and red when it is bad,
- * which for costs, errors and latency means down: say so with `goodWhen="down"`.
+ * One number, or a word ("Async"), with its label, and how it moved against the period before. The change is green when it
+ * is good and red when it is bad, which for costs, errors and latency means down: say so with `goodWhen="down"`. A rate
+ * moves in points. With `href` the whole stat is one link.
  */
 export function Stat(props: {
   label: string;
   /** Left out while loading: the label stays and the number's place is kept. */
-  value: number | undefined;
+  value: number | string | undefined;
   format?: ChartFormat;
-  /** The same measure, the period before. */
-  previous?: number;
-  goodWhen?: "up" | "down";
+  /** The same measure, the period before. null keeps its line while it is not known yet. */
+  previous?: number | null;
+  goodWhen?: GoodWhen;
+  /** A few words under the number: "15 customers", "in 249B". */
+  note?: string;
   /** The values that led here, drawn under the number. */
   trend?: readonly (number | null)[];
+  /** Where the number comes from: the page with its rows. */
+  href?: string;
 }) {
   const format = () => props.format ?? "count";
-  const rounded = () => {
-    const change = props.value !== undefined && props.previous ? (props.value - props.previous) / Math.abs(props.previous) : null;
-    return change === null ? null : Math.round(change * 1000) / 10;
+  const isRate = () => format() === "percent";
+  const change = () => {
+    const { value, previous } = props;
+    if (typeof value !== "number" || typeof previous !== "number") return null;
+    return isRate() ? value - previous : previous ? (value - previous) / Math.abs(previous) : null;
   };
-  const tone = () => {
-    const r = rounded();
-    return r === null || r === 0 ? undefined : (r > 0) === ((props.goodWhen ?? "up") === "up") ? "success" : "error";
+  const shown = () => {
+    const value = props.value;
+    return value === undefined ? "\u00a0" : typeof value === "number" ? compact(value, format()) : value;
   };
-  return (
-    <div class="interspan-stat">
+  const Body = () => (
+    <>
       <p class="interspan-stat-label">{props.label}</p>
-      <p class="interspan-stat-value" title={props.value === undefined ? undefined : exact(props.value, format())}>
-        {props.value === undefined ? " " : compact(props.value, format())}
+      <p class="interspan-stat-value" data-words={typeof props.value === "string" ? "" : undefined} title={typeof props.value === "number" ? exact(props.value, format()) : undefined}>
+        {shown()}
       </p>
-      <Show when={props.previous !== undefined}>
-        <p class="interspan-stat-change" data-tone={tone()}>
-          {(() => {
-            const r = rounded();
-            return r === null ? " " : `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r)}%`;
-          })()}
-          <span class="interspan-visually-hidden"> against the period before</span>
+      <Show when={props.previous !== undefined || props.note}>
+        <p class="interspan-stat-foot">
+          <Change value={change()} unit={isRate() ? "points" : "percent"} goodWhen={props.goodWhen} />
+          <Show when={props.note || change() === null}>
+            <span>{props.note ?? "\u00a0"}</span>
+          </Show>
         </p>
       </Show>
       <Show when={props.trend}>{(trend) => <Sparkline values={trend()} format={format()} />}</Show>
-    </div>
+    </>
+  );
+  const isLoading = () => props.value === undefined || undefined;
+  return (
+    <Show
+      when={props.href}
+      fallback={
+        <div class="interspan-stat" aria-busy={isLoading()}>
+          <Body />
+        </div>
+      }
+    >
+      {(href) => (
+        <Anchor class="interspan-stat" href={href()} aria-busy={isLoading()}>
+          <Body />
+        </Anchor>
+      )}
+    </Show>
   );
 }

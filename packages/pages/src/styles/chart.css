@@ -234,17 +234,17 @@
 /* Meaning wins over shade. */
 .interspan-chart [data-tone="success"],
 .interspan-chart [data-field][data-tone="success"],
-:is(.interspan-sparkline, .interspan-meter, .interspan-stat-change)[data-tone="success"] {
+:is(.interspan-sparkline, .interspan-meter)[data-tone="success"] {
   --interspan-chart-color: var(--interspan-color-success);
 }
 .interspan-chart [data-tone="warning"],
 .interspan-chart [data-field][data-tone="warning"],
-:is(.interspan-sparkline, .interspan-meter, .interspan-stat-change)[data-tone="warning"] {
+:is(.interspan-sparkline, .interspan-meter)[data-tone="warning"] {
   --interspan-chart-color: var(--interspan-color-warning);
 }
 .interspan-chart [data-tone="error"],
 .interspan-chart [data-field][data-tone="error"],
-:is(.interspan-sparkline, .interspan-meter, .interspan-stat-change)[data-tone="error"] {
+:is(.interspan-sparkline, .interspan-meter)[data-tone="error"] {
   --interspan-chart-color: var(--interspan-color-error);
 }
 /* A field in a meaning color is softened a step, so red bars inform without shouting. */
@@ -438,6 +438,21 @@
   letter-spacing: var(--interspan-tracking-code);
 }
 
+/* Change: how a number moved, in the figures' face, colored only when the way it went is good or bad. */
+.interspan-change {
+  font: var(--interspan-font-label);
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-text-tertiary);
+  white-space: nowrap;
+}
+.interspan-change[data-tone="success"] {
+  color: var(--interspan-color-success);
+}
+.interspan-change[data-tone="error"] {
+  color: var(--interspan-color-error);
+}
+
 /* Stat: the label, the number in mono at title size, the change, then the trend. */
 .interspan-stat {
   display: grid;
@@ -457,22 +472,43 @@
   color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
 }
-/* A signed number reads from the left in every language, so its sign leads. */
-.interspan-stat-change {
-  direction: ltr;
-  inline-size: fit-content;
+/* A word where a number would stand is set as words are, on the number's line. */
+.interspan-stat-value[data-words] {
+  font-family: var(--interspan-font-family-sans);
+  letter-spacing: var(--interspan-tracking-title);
+  overflow-wrap: anywhere;
+}
+/* The change and the note share a line. */
+.interspan-stat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-gap-item);
   font: var(--interspan-font-label);
-  font-family: var(--interspan-font-family-mono);
-  letter-spacing: var(--interspan-tracking-code);
-  color: var(--interspan-color-text-tertiary);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-stat-foot > span {
   text-box: trim-both cap alphabetic;
 }
 /* Under a number at title size, the change keeps a larger step, so the number's descent never crowds it. */
-.interspan-stat-value + .interspan-stat-change {
+.interspan-stat-value + .interspan-stat-foot {
   margin-block-start: var(--interspan-space-4);
 }
-.interspan-stat-change[data-tone] {
-  color: var(--interspan-chart-color);
+/* One link: under the pointer its label takes ink and a line. */
+a.interspan-stat {
+  color: inherit;
+  text-decoration: none;
+}
+a.interspan-stat:focus-visible {
+  outline-offset: var(--interspan-space-8);
+}
+@media (hover: hover) {
+  a.interspan-stat:hover .interspan-stat-label {
+    color: var(--interspan-color-text);
+    text-decoration: underline;
+    text-decoration-thickness: var(--interspan-size-line);
+    text-underline-offset: var(--interspan-space-4);
+  }
 }
 .interspan-stat .interspan-sparkline {
   margin-block-start: var(--interspan-space-4);

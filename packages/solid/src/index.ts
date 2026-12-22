@@ -4,7 +4,7 @@ export { Button, type ButtonSize, type ButtonVariant } from "./button";
 export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { LinkOpening } from "./link-opening";
 export type { DataProps, FieldPassThroughProps, PassThroughProps } from "./flag";
-export { Table, type TableColumn, type TablePaging, type TableSort, type TableState } from "./table";
+export { Table, type TableColumn, type TableGroup, type TablePaging, type TableRow, type TableSelection, type TableSort, type TableState } from "./table";
 export { Code, CodeBlock } from "./code";
 export { Diagram } from "./diagram-figure";
 export type { HighlightedCode, CodeToken, DrawnDiagram } from "./code-types";

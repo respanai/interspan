@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { flag } from "./flag";
 import { floatingHost, usePlacement } from "./float";
@@ -261,70 +261,95 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
 /** How long a finger rests before it counts as a right click. */
 const LONG_PRESS = 500;
 
+/** What a right click found: what the menu opens over, and what it holds. */
+type RightClicked = { over: HTMLElement; label: string; items: MenuItem[] };
+
+/**
+ * A right click's menu for whatever `find` answers for under the pointer or the focus: the listeners for what wraps it all,
+ * and the open menu to render beside it. ContextMenu wraps one thing; a Table asks per row.
+ */
+export function useRightClick(find: (target: Element) => RightClicked | null) {
+  const menu = useMenuState();
+  const [opened, setOpened] = useState<{ at: RightClicked; point: { x: number; y: number } } | null>(null);
+  const press = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const wasLong = useRef(false);
+  useEffect(() => () => clearTimeout(press.current), []);
+
+  const openAt = (wrap: HTMLElement, found: RightClicked, at: { x: number; y: number } | "focus") => {
+    const box = found.over.getBoundingClientRect();
+    const focused = wrap.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+    const from = (focused ?? found.over).getBoundingClientRect();
+    setOpened({ at: found, point: at === "focus" ? { x: from.left - box.left, y: from.bottom - box.top } : { x: at.x - box.left, y: at.y - box.top } });
+    menu.setAnchor(found.over);
+    menu.setOpener(focused);
+    menu.open("first");
+  };
+  const listeners = {
+    onContextMenu: (e: MouseEvent<HTMLElement>) => {
+      const found = find(e.target as Element);
+      if (!found) return;
+      e.preventDefault();
+      clearTimeout(press.current);
+      // The keyboard's own event follows the key handled below, and a long press's follows the timer.
+      if (menu.isOpen) return;
+      const isTouch = e.nativeEvent instanceof globalThis.PointerEvent && e.nativeEvent.pointerType === "touch";
+      if (e.nativeEvent.button === 2 || isTouch) openAt(e.currentTarget, found, { x: e.clientX, y: e.clientY });
+    },
+    onKeyDown: (e: KeyboardEvent<HTMLElement>) => {
+      if (e.key !== "ContextMenu" && !(e.key === "F10" && e.shiftKey)) return;
+      const found = find(e.target as Element);
+      if (!found) return;
+      e.preventDefault();
+      openAt(e.currentTarget, found, "focus");
+    },
+    onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
+      wasLong.current = false;
+      if (e.pointerType !== "touch") return;
+      const found = find(e.target as Element);
+      if (!found) return;
+      const wrap = e.currentTarget;
+      const at = { x: e.clientX, y: e.clientY };
+      clearTimeout(press.current);
+      press.current = setTimeout(() => {
+        wasLong.current = true;
+        openAt(wrap, found, at);
+      }, LONG_PRESS);
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
+      if (Math.abs(e.movementX) > 2 || Math.abs(e.movementY) > 2) clearTimeout(press.current);
+    },
+    onPointerUp: () => clearTimeout(press.current),
+    onPointerCancel: () => clearTimeout(press.current),
+    // Letting go after a long press is not a press on what is under the finger.
+    onClickCapture: (e: MouseEvent<HTMLElement>) => {
+      if (!wasLong.current) return;
+      wasLong.current = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+  };
+  const list =
+    menu.isOpen && opened ? <MenuList key={`${opened.point.x} ${opened.point.y}`} state={menu} items={opened.at.items} label={opened.at.label} point={opened.point} /> : null;
+  return { listeners, list, over: menu.isOpen ? opened?.at.over : undefined };
+}
+
 /**
  * The menu a right click opens over what it wraps: a file, a card, a chart. A long press opens it on a touch screen, and
  * Shift F10 or the Menu key from whatever in it has focus. Every action in it must also be reachable without it, such as
  * from a Menu in the row's end, since nothing on the page says it is there. For a table's rows use Table's own `menu`.
  */
 export function ContextMenu(props: { label: string; items: MenuItem[]; children: ReactNode }) {
-  const menu = useMenuState();
-  const [point, setPoint] = useState({ x: 0, y: 0 });
-  const press = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const wasLong = useRef(false);
-  useEffect(() => () => clearTimeout(press.current), []);
-
-  const openAt = (wrap: HTMLElement, at: { x: number; y: number } | "focus") => {
-    const over = wrap.firstElementChild as HTMLElement | null;
-    if (!over) return;
-    const box = over.getBoundingClientRect();
-    const focused = wrap.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
-    const from = (focused ?? over).getBoundingClientRect();
-    setPoint(at === "focus" ? { x: from.left - box.left, y: from.bottom - box.top } : { x: at.x - box.left, y: at.y - box.top });
-    menu.setAnchor(over);
-    menu.setOpener(focused);
-    menu.open("first");
-  };
+  const wrap = useRef<HTMLSpanElement>(null);
+  const { listeners, list } = useRightClick(() => {
+    const over = wrap.current?.firstElementChild;
+    return over ? { over: over as HTMLElement, label: props.label, items: props.items } : null;
+  });
   return (
     <>
-      <span
-        className="interspan-floating-anchor"
-        onContextMenu={(e) => {
-          e.preventDefault();
-          clearTimeout(press.current);
-          // The keyboard's own event follows the key handled below, and a long press's follows the timer.
-          if (!menu.isOpen && e.nativeEvent.button === 2) openAt(e.currentTarget, { x: e.clientX, y: e.clientY });
-          else if (!menu.isOpen && e.nativeEvent instanceof globalThis.PointerEvent && e.nativeEvent.pointerType === "touch") openAt(e.currentTarget, { x: e.clientX, y: e.clientY });
-        }}
-        onKeyDown={(e) => {
-          if (e.key !== "ContextMenu" && !(e.key === "F10" && e.shiftKey)) return;
-          e.preventDefault();
-          openAt(e.currentTarget, "focus");
-        }}
-        onPointerDown={(e) => {
-          wasLong.current = false;
-          if (e.pointerType !== "touch") return;
-          const wrap = e.currentTarget;
-          const at = { x: e.clientX, y: e.clientY };
-          clearTimeout(press.current);
-          press.current = setTimeout(() => {
-            wasLong.current = true;
-            openAt(wrap, at);
-          }, LONG_PRESS);
-        }}
-        onPointerMove={(e) => (Math.abs(e.movementX) > 2 || Math.abs(e.movementY) > 2) && clearTimeout(press.current)}
-        onPointerUp={() => clearTimeout(press.current)}
-        onPointerCancel={() => clearTimeout(press.current)}
-        // Letting go after a long press is not a press on what is under the finger.
-        onClickCapture={(e) => {
-          if (!wasLong.current) return;
-          wasLong.current = false;
-          e.preventDefault();
-          e.stopPropagation();
-        }}
-      >
+      <span ref={wrap} className="interspan-floating-anchor" {...listeners}>
         {props.children}
       </span>
-      {menu.isOpen ? <MenuList key={`${point.x} ${point.y}`} state={menu} items={props.items} label={props.label} point={point} /> : null}
+      {list}
     </>
   );
 }

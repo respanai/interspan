@@ -21,7 +21,12 @@ export function Checkbox(
     /** The label is read out but not shown, where a column name or the row already says what the box turns on: a cell of a table, a row of keys. */
     hideLabel?: boolean;
   } & (
-    | { checked: boolean; onChange: (checked: boolean) => void; defaultChecked?: never }
+    | {
+        /** mixed: some of what the box stands for is on, as over a list of others. A press turns it all on. */
+        checked: boolean | "mixed";
+        onChange: (checked: boolean) => void;
+        defaultChecked?: never;
+      }
     | { checked?: never; onChange?: never; defaultChecked?: boolean }
   ),
 ) {
@@ -36,7 +41,10 @@ export function Checkbox(
           name={props.name}
           required={props.required}
           disabled={props.disabled}
-          checked={props.checked}
+          ref={(el) => {
+            if (el) el.indeterminate = props.checked === "mixed";
+          }}
+          checked={props.checked === undefined ? undefined : props.checked === true}
           defaultChecked={props.defaultChecked}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.checked))}
           onInput={clear}

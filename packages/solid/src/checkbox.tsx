@@ -1,4 +1,4 @@
-import { createUniqueId, Show, untrack } from "solid-js";
+import { createEffect, createUniqueId, Show, untrack } from "solid-js";
 import { flag } from "./flag";
 import { validity } from "./validity";
 
@@ -20,7 +20,12 @@ export function Checkbox(
     /** The label is read out but not shown, where a column name or the row already says what the box turns on: a cell of a table, a row of keys. */
     hideLabel?: boolean;
   } & (
-    | { checked: boolean; onChange: (checked: boolean) => void; defaultChecked?: never }
+    | {
+        /** mixed: some of what the box stands for is on, as over a list of others. A press turns it all on. */
+        checked: boolean | "mixed";
+        onChange: (checked: boolean) => void;
+        defaultChecked?: never;
+      }
     | { checked?: never; onChange?: never; defaultChecked?: boolean }
   ),
 ) {
@@ -32,11 +37,12 @@ export function Checkbox(
     <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!error())}>
       <label class="interspan-choice-option">
         <input
+          ref={(el) => createEffect(() => (el.indeterminate = props.checked === "mixed"))}
           type="checkbox"
           name={props.name}
           required={props.required}
           disabled={props.disabled}
-          checked={props.checked ?? initial}
+          checked={props.checked === undefined ? initial : props.checked === true}
           onChange={(e) => props.onChange?.(e.currentTarget.checked)}
           onInput={clear}
           onInvalid={(e) => onInvalid(e)}
