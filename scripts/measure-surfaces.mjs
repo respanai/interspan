@@ -97,5 +97,27 @@ export async function measureSurfaces(b, base, eq) {
   await p.waitForTimeout(300);
   eq("an inspector open at load leaves the focus", Number(await p.evaluate(() => document.activeElement === document.body)), 1);
   eq("an inspector in a frame leaves the page live", await p.evaluate(() => document.querySelectorAll("header[inert], main[inert]").length), 0);
+
+  // A table that fills its room with a column pinned: scrolled both ways, its name and total still cover the rows and names under them.
+  await p.goto(base + "/pages/table/");
+  await p.setViewportSize({ width: 1280, height: 900 });
+  const fill = p.locator(".example-stage .interspan-table-frame[data-fill]").first();
+  await fill.scrollIntoViewIfNeeded();
+  for (const pin of ["first", "last"]) {
+    const covered = await fill.evaluate(async (frame, pin) => {
+      frame.dataset.pin = pin;
+      const wrap = frame.querySelector(".interspan-table-wrap");
+      wrap.querySelector("table").style.minWidth = "1600px";
+      wrap.scrollTo({ left: 200, top: 90, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      return ["thead", "tfoot"].filter((part) => {
+        const cell = wrap.querySelector(`${part} tr > :${pin}-child`);
+        const r = cell.getBoundingClientRect();
+        const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !cell.contains(at);
+      });
+    }, pin);
+    eq(`a filled table's ${pin} column pinned: names or totals under the rows (${covered.join(", ")})`, covered.length, 0);
+  }
   await p.close();
 }
