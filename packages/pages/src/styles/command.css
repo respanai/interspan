@@ -117,12 +117,11 @@
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
-/* The field fills the dialog edge to edge. Use its existing divider for focus.
+/* The field has the focus as long as the card is open, so nothing marks it but the caret: the divider keeps one color.
    A host header's unlayered focus ring would draw across the first result. */
 @media (forced-colors: none) {
   .interspan-command-input:focus {
     outline: none !important;
-    border-bottom-color: var(--interspan-color-border-strong);
   }
 }
 .interspan-command-input::placeholder {
