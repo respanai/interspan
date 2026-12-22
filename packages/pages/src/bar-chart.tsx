@@ -119,7 +119,10 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const band = n ? run / n : 0;
   // Two fifths of each band is gap, never under a pixel and a half, and no bar is over 40: a week of days is seven bars, not
   // seven blocks.
-  const thickness = Math.max(1, Math.min(40, band - Math.max(1.5, band * 0.4)));
+  const parted = Math.min(40, band - Math.max(1.5, band * 0.4));
+  // The hairline around a bar takes a pixel of it. Where that would leave less than one, the bars close up instead.
+  const isDense = n > 0 && parted < 2;
+  const thickness = isDense ? Math.max(1, band) : parted;
   const bandStart = (i: number) => i * band + (band - thickness) / 2;
   const toPx = (v: number) => valueAtAxis(v) * reach;
   const second = line?.format ? matchScale(lineValues, scale, line.format) : undefined;
@@ -145,6 +148,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     if (!run || !n) return [];
     // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
     if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
+    const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
+    if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
     if (kind === "time" && n > 1) {
       // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
       const spansYears = clock.yearOf(xs[0] ?? 0) !== clock.yearOf(xs.at(-1) ?? 0);
@@ -170,10 +175,11 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const names = (() => {
     const list: ChartName[] = [];
     if (!horizontal && all.length > 1 && n) {
+      // Every series drawn is named, at its place in the last bar, though its part there may be nothing.
       const last = segments[n - 1]?.parts ?? [];
       series.forEach((s, k) => {
         const p = last[k];
-        if (p && p.from !== p.to && s.name) list.push({ key: s.key, label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
+        if (p && s.name && segments.some((bar) => bar.parts[k]?.from !== bar.parts[k]?.to)) list.push({ key: s.key, label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
       });
     }
     const end = linePoints.findLast((p) => p !== null);
@@ -262,7 +268,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       zooms={Boolean(props.onZoom)}
     >
       {W && H ? (
-        <svg className="interspan-chart-svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <svg className="interspan-chart-svg" data-dense={isDense ? "" : undefined} width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           {(props.values ? [] : scale.ticks).map((t) => {
             const at = Math.round(horizontal ? toPx(t) : H - toPx(t)) + 0.5;
             return horizontal ? (
@@ -275,7 +281,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
           {active !== null ? (
             <rect
               className="interspan-chart-band"
-              {...(horizontal ? { x: 0, y: active * band, width: W, height: band } : { x: (span?.[0] ?? active) * band, y: 0, width: (span ? span[1] - span[0] + 1 : 1) * band, height: H })}
+              {...(horizontal ? { x: 0, y: active * band, width: W, height: band } : { x: (span?.[0] ?? active) * band, y: 0, width: Math.max(1, (span ? span[1] - span[0] + 1 : 1) * band), height: H })}
             />
           ) : null}
           {rows.map((_, i) => (
