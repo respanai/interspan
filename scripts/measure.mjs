@@ -572,14 +572,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         checks++;
         if (Math.abs(g - 8) > 1) fails.push(`/pages/radio-group/ “${what}”: options stand ${g} apart (want 8)`);
       }
-      // With descriptions: 8 from a label to its words, 16 from the words to the next mark.
+      // With descriptions: 12 from a label to its words, 24 from the words to the next mark.
       const described = await p.evaluate(() => {
         const { gap } = window.__proximity;
         return [...document.querySelectorAll("fieldset.interspan-choice[data-described] .interspan-choice-option")].flatMap((option) => {
           const [label, words] = option.querySelectorAll("span");
           const next = option.nextElementSibling?.querySelector("input");
-          const inside = [[label.innerText, "its words", Math.round(gap(label, words) * 10) / 10, 8]];
-          return next ? [...inside, [label.innerText, "the next mark", Math.round(gap(words, next) * 10) / 10, 16]] : inside;
+          const inside = [[label.innerText, "its words", Math.round(gap(label, words) * 10) / 10, 12]];
+          return next ? [...inside, [label.innerText, "the next mark", Math.round(gap(words, next) * 10) / 10, 24]] : inside;
         });
       });
       for (const [what, to, g, want] of described) {
