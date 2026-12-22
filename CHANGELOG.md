@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.131.0 (2026-12-22)
+
+- Award: something earned, a filled square with its icon, beside its name and count or alone after someone's name. Not earned yet, it is a line.
+- DiffStat: how many lines a change added and removed, then five squares split by their share, for a cell of a Table.
+- Share `goal`: the whole is a goal and not a total. The percent goes past 100, and the bar is green once it is reached and orange before.
+- The same in `@interspan/solid`.
+
 ## 0.129.0 (2026-12-22)
 
 - BarChart: thinner bars, two fifths of each step is air, and none is over 40 wide. Dates stand further apart.

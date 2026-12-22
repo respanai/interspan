@@ -1,3 +1,4 @@
+import { compact } from "./chart-format";
 import { CopyButton } from "./copy-button";
 import { flag } from "./flag";
 import { ScrollThumb } from "./scroll-thumb";
@@ -71,7 +72,31 @@ function statWords(added: number, removed: number): string {
   const lines = (n: number) => `${n} ${n === 1 ? "line" : "lines"}`;
   if (added > 0 && removed > 0) return `${lines(added)} added, ${removed} removed`;
   if (added > 0) return `${lines(added)} added`;
+  if (removed === 0) return "No lines changed";
   return `${lines(removed)} removed`;
+}
+
+const SQUARES = 5;
+/**
+ * How many lines a change added and removed, for a row of commits, files or repos: green with a plus, red with a minus,
+ * then five squares split by their share. A change under five lines gets a square a line; what is left stays gray.
+ */
+export function DiffStat(props: { added: number; removed: number }) {
+  const share = (n: number) => Math.floor((n * SQUARES) / Math.max(props.added + props.removed, SQUARES));
+  const green = share(props.added);
+  const red = share(props.removed);
+  return (
+    <span className="interspan-diff-stat">
+      <span className="interspan-visually-hidden">{statWords(props.added, props.removed)}</span>
+      <span className="interspan-diff-stat-add" aria-hidden="true">{`+${compact(props.added, "count")}`}</span>
+      <span className="interspan-diff-stat-del" aria-hidden="true">{`\u2212${compact(props.removed, "count")}`}</span>
+      <span className="interspan-diff-stat-squares" aria-hidden="true">
+        {Array.from({ length: SQUARES }, (_, i) => (
+          <i key={i} data-kind={i < green ? "add" : i < green + red ? "del" : undefined} />
+        ))}
+      </span>
+    </span>
+  );
 }
 
 /**
