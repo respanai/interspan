@@ -46,7 +46,7 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     const place = () => {
       const scrolls = measureOverflow(box, isX ? "x" : "y") > 1;
       // A box that scrolls and holds nothing to focus or choose (code, a diff, a drawing) is itself a stop, so the keyboard can scroll it.
-      const isStop = (measureOverflow(box, "x") > 1 || measureOverflow(box, "y") > 1) && !box.querySelector(`${FOCUSABLE}, [role="option"]`);
+      const isStop = scrolls && !box.querySelector(`${FOCUSABLE}, [role="option"]`);
       if (isStop && !box.hasAttribute("tabindex")) {
         box.tabIndex = 0;
         isOurStop = true;

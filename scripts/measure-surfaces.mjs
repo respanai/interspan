@@ -2,7 +2,7 @@
 // the narrowest phone, with the phone's menu open too, and the states only long words or a submit bring out.
 const BLOCKS = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
 const SCREENS = [...BLOCKS.map((name) => `/blocks/${name}/view/`), "/demos/chat/", "/demos/agent-workspace/", "/demos/lab/", "/demos/release/", "/demos/docs/"];
-const REFERENCE = ["/pages/changelog/", "/pages/components/", "/pages/page/", "/pages/table/"];
+const REFERENCE = ["/pages/changelog/", "/pages/components/", "/pages/page/", "/pages/table/", "/pages/layout/", "/pages/field/", "/pages/select/", "/pages/stepper/", "/pages/one-time-code/"];
 
 export async function measureSurfaces(b, base, eq) {
   for (const width of [1440, 390, 320]) {
@@ -20,12 +20,15 @@ export async function measureSurfaces(b, base, eq) {
         nameless: [...document.querySelectorAll("th")].filter((e) => !e.textContent.trim()).length,
         // On a phone a button in a row reads at the row's size.
         small: [...document.querySelectorAll(".interspan-table tbody .interspan-button")].filter((e) => getComputedStyle(e).fontSize !== getComputedStyle(e.closest("tr")).fontSize).length,
+        // iOS zooms the page into a field whose words are under 16.
+        zooms: [...document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden]), select, textarea")].filter((e) => e.getClientRects().length && !e.closest("[inert]") && parseFloat(getComputedStyle(e).fontSize) < 16).length,
       }));
       eq(`${at} scrolls sideways by`, page.sideways, 0);
       eq(`${at} page titles (h1)`, page.titles, 1);
       eq(`${at} columns with no name`, page.nameless, 0);
       eq(`${at} page errors ${errors.join(" ")}`, errors.length, 0);
       if (width < 640) eq(`${at} table buttons off their row's size`, page.small, 0);
+      if (width < 640) eq(`${at} fields a phone zooms into`, page.zooms, 0);
     }
     if (width < 640) {
       // An open menu: a group's name stands closer to its own links than to the group before it.
