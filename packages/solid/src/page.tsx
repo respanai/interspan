@@ -9,7 +9,7 @@ import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
-import { ScopePicker, type ProjectScope } from "./picker";
+import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
 import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
@@ -936,7 +936,7 @@ type PageShape =
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
       secondary?: SecondaryLink[];
       /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
-       * width. It opens one list of both, searched once it is long. Not with `apps` or a `name`. */
+       * width. It opens the workspaces and the projects of each, with a search once there are many. Not with `apps` or a `name`. */
       scope?: ProjectScope;
       /** The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width. */
       card?: SidebarCard;
@@ -954,7 +954,7 @@ type PageShape =
       sidebarSearch?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
-      /** The workspace and project shown, beside the logo: one control, opening one list of both. With it, `brand` is the mark alone. */
+      /** The workspace and project shown, beside the logo: one control, opening the workspaces and the projects of each. With it, `brand` is the mark alone. */
       scope?: ProjectScope;
       account?: Account;
     };

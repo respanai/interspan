@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.120.0 (2026-12-22)
+
+- Page `scope` opens two levels: the workspaces, and beside them the projects of the one pointed at. A phone shows one level at a time, with the workspace over its projects as the way back. From nine projects up, a search finds one in any workspace.
+- Page `scope` takes `workspaces`, each with its `projects`, then `current` and `onChange`, both a project. It took a `workspace` and a `project` layer. `ScopeLayer` is gone.
+- Button: `current` names the place someone is already in, where the button that leads there stands on other pages: the same size, quiet, and nothing to press.
+- The same in `@interspan/solid`.
+
 ## 0.119.0 (2026-12-22)
 
 - RadioGroup: an option takes a `description`, what the choice means, under its label, and `disabled` for one choice that can't be picked.
