@@ -26,9 +26,11 @@
   text-size-adjust: 100%;
 }
 /* An open dialog, search or menu holds the page still (hold.ts). Where the window drew a scrollbar beside the page, its
-   room is kept, so nothing moves sideways; where it drew none, no room is added. */
+   room is kept, so nothing moves sideways; where it drew none, no room is added. In a frame, a wheel over the veil stops
+   here, so the page around the frame stands still too. */
 :root[data-interspan-hold] {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 :root[data-interspan-hold="gutter"] {
   scrollbar-gutter: stable;
