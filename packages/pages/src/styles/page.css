@@ -82,8 +82,8 @@
 }
 /* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
    under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
-   above it. Its hairline shows once the work has passed under it, unless its tabs already end it in one. On a phone the title scrolls away and leaves the window
-   to the work. */
+   above it. What passes under it fades out as it does at every scroll edge (ScrollArea), and only once it has moved. On a
+   phone the title scrolls away and leaves the window to the work, which fades under the header instead. */
 @media (min-width: 640px) {
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
     position: sticky;
@@ -117,20 +117,17 @@
   .interspan-page-main[data-scroll-heading] > .interspan-heading[data-size="display"]::after {
     display: none;
   }
-  /* Tabs under the title draw their own rule: that is the one line, never a second. */
-  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(.interspan-tabs-list)::after {
-    display: none;
-  }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
-    bottom: 0;
-    border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+    top: 100%;
+    height: var(--interspan-space-24);
+    background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
     opacity: 0;
   }
   @supports (animation-timeline: scroll()) {
     .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
       animation: interspan-page-fade both;
       animation-timeline: scroll(root block);
-      animation-range: 0 var(--interspan-space-12);
+      animation-range: 0 var(--interspan-space-24);
     }
   }
 }
@@ -230,16 +227,37 @@
 }
 /* The browser scrolls focused items clear of the app header and title. */
 :root[data-interspan-page] {
-  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-space-4));
+  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-space-24));
+}
+/* An app's bars hold still: a pull past the top or the end moves nothing. A finger keeps the pull, which reloads the page. */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-interspan-page="app"] {
+    overscroll-behavior-y: none;
+  }
+}
+/* What scrolls under the header fades into the paper over one small step, an edge and not a veil: deeper, it dims a chart
+   or a table row a reader is looking at. */
+@supports (animation-timeline: scroll()) {
+  .interspan-header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: var(--interspan-space-12);
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+    animation: interspan-page-fade both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 var(--interspan-space-12);
+  }
 }
 /* A page with a fixed footer is a frame on anything wider than a phone: the header holds the top, the footer holds the
    foot, and between them the side and the document scroll, each on its own. On a phone the footer stands at the end. The window still scrolls the document, so keys, links to a part,
-   Back and printing work as on any page. Content passing under the header or the footer fades into the paper over one small step, an edge and not a veil:
-   deeper, it dims a chart or a table row a reader is looking at. */
+   Back and printing work as on any page. Content passing under the footer fades as it does under the header. */
 @media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
   :root[data-interspan-footer="fixed"] {
-    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-space-4)));
+    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-space-24)));
     scroll-padding-block-end: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
   .interspan-page[data-footer="fixed"] > .interspan-page-foot {
@@ -256,7 +274,6 @@
     overflow: clip;
   }
   @supports (animation-timeline: scroll()) {
-    .interspan-page[data-footer="fixed"] > .interspan-header::after,
     .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       content: "";
       position: absolute;
@@ -265,11 +282,6 @@
       pointer-events: none;
       animation: interspan-page-fade both;
       animation-timeline: scroll(root block);
-    }
-    .interspan-page[data-footer="fixed"] > .interspan-header::after {
-      animation-range: 0 var(--interspan-space-12);
-      top: 100%;
-      background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
     }
     .interspan-page[data-footer="fixed"] > .interspan-page-foot::before {
       bottom: 100%;
@@ -828,6 +840,23 @@
 .interspan-menu[data-open] {
   opacity: 1;
   translate: 0;
+}
+/* The menu is the paper itself, so its fade is laid over its top and takes no room. */
+@supports (animation-timeline: scroll()) {
+  .interspan-menu::before {
+    content: "";
+    position: sticky;
+    z-index: 1;
+    inset-block-start: calc(var(--interspan-space-24) * -1);
+    flex: none;
+    block-size: var(--interspan-space-24);
+    margin-block: calc(var(--interspan-space-24) * -1) calc(var(--interspan-space-40) * -1);
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+    animation: interspan-page-fade both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 var(--interspan-space-24);
+  }
 }
 @starting-style {
   .interspan-menu[data-open] {

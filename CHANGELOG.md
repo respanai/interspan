@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.122.0 (2026-12-22)
+
+- Table: a row's menu is a smaller mark, and open its fill ends where the row's line does. What opens from the end of a row lines up with that edge too, so neither hangs past the table.
+- Row: a mark that opens a menu stays inside the row's ends.
+- Page: what scrolls under an app's title fades out, as it does in every ScrollArea, in place of a hard cut at a hairline. It fades under every header too, not only over a fixed footer, and in the phone menu.
+- Page: an app's bar and title hold still when the page is pulled past its top or end with a mouse or trackpad.
+- Command, the emoji grid and a Table with `fill` fade at their scroll edges.
+- The same in `@interspan/solid`.
+
 ## 0.121.1 (2026-12-22)
 
 - Page `header="both"`: the logo and the sidebar's rows start 16 from the window again. The actions stay on the site's margin.

@@ -61,7 +61,9 @@ export function usePlacement(
       const roomier = viewHeight - r.bottom > r.top ? below : above;
       const preferred = side === "bottom" ? (fitsBelow ? below : fitsAbove ? above : roomier) : fitsAbove ? above : fitsBelow ? below : roomier;
       const top = Math.max(gap, Math.min(preferred, viewHeight - height - gap));
-      const fromRight = alignEnd !== (getComputedStyle(target).direction === "rtl");
+      // What opens from the end of a table's row ends where the row does, so it never hangs past the table.
+      const isAtEnd = alignEnd || (!point && target.matches(".interspan-table td:last-child:not(:first-child) > :last-child"));
+      const fromRight = isAtEnd !== (getComputedStyle(target).direction === "rtl");
       const left =
         side === "bottom"
           ? clamp(fromRight ? r.right - f.offsetWidth : r.left, f.offsetWidth, viewWidth)

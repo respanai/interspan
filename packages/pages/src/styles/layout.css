@@ -78,11 +78,12 @@
   }
 }
 /* Plain has no fill, so its side padding is empty room: at either end of a row (a Row, a Form's buttons or note, a
-   Dialog's buttons) it hangs, and its words meet the edge, at whatever size the button or its group gives it. */
-:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:first-child {
+   Dialog's buttons) it hangs, and its words meet the edge, at whatever size the button or its group gives it.
+   A mark that opens a menu stays inside: open, it is filled, and the fill must not pass the edge. */
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):first-child {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
-:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:last-child {
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):last-child {
   margin-inline-end: calc(var(--interspan-control-padding) * -1);
 }
 /* Clipped workspaces cannot lend a button the margin outside a row. */
