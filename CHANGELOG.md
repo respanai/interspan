@@ -27,6 +27,8 @@ Every issue from a full audit of the system, fixed.
 - Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
 - The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
 
+## 0.115.0 (2026-12-22)
+
 - `createModeScript({ start })`: the head script for a site that opens in a mode of its own (light, say) until the reader picks one. `modeScript` is `createModeScript({ start: "system" })`, unchanged for every site.
 - chooseMode stores every pick, System included, so a site that starts light remembers a reader who chose System.
 - The same in `@interspan/solid`.
