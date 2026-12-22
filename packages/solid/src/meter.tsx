@@ -29,3 +29,16 @@ export function Meter(props: { label: string; value: number; max: number; format
     </div>
   );
 }
+
+/** A row's part of the whole, for a cell of a Table: the percent, then a bar. A part too small to round to one reads "<1%". */
+export function Share(props: { value: number; of: number }) {
+  const part = () => (props.of > 0 ? Math.min(1, Math.max(0, props.value / props.of)) : 0);
+  return (
+    <span class="interspan-share">
+      <span class="interspan-share-value">{part() > 0 && part() < 0.005 ? "<1%" : `${Math.round(part() * 100)}%`}</span>
+      <span class="interspan-share-bar" aria-hidden="true">
+        <span class="interspan-share-fill" style={{ "inline-size": `${part() * 100}%` }} />
+      </span>
+    </span>
+  );
+}
