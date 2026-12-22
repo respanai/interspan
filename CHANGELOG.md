@@ -2,6 +2,64 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.136.0 (2026-12-22)
+
+- Table: `sortable: "descending"` on a column asks for the highest first, for a cost or a length. `true` still starts with the lowest.
+- Dialog: a field that opens filled in has its words chosen, so typing replaces them. The cursor stood after them, and an amount of 50 became 50100.
+- The same in `@interspan/solid`.
+
+## 0.135.0 (2026-12-22)
+
+- Award: a pixel picture in place of an icon in a black square. `art` picks one of eight: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom. **Breaking**: `icon` is gone.
+- Award: `count` is required and sets the level, and the level the color: once, 5 times, 15 times. `progress` shows the level and a square for each time the next one takes. Under a pointer a large one hops once.
+- The same in `@interspan/solid`.
+
+## 0.134.1 (2026-12-22)
+
+- AgentWorkspace: a notice above it keeps the tops of its letters.
+- The same in `@interspan/solid`.
+
+## 0.134.0 (2026-12-22)
+
+- LineChart, AreaChart and BarChart: `timeZone` counts days, months and hours in a zone such as "UTC", not where the reader is. Without it nothing changes.
+- Charts: `format` takes any currency by its code, `{ money: "EUR" }`, in every chart and in Stat, Meter, Slider and Sparkline. "money" is still dollars.
+- LineChart: a series can name a `forecast`, a dashed line that goes on from its last value, and a `range` such as p10 and p90, a pale band.
+- LineChart, AreaChart and BarChart: `onSelect` also gives the key of the line or part pressed, and the tip sets it in ink.
+- LineChart, AreaChart and standing BarChart: `onZoom` gives the first and last rows of a range dragged across the plot, or chosen with Shift and the arrow keys.
+- BarChart: lying down, `values` writes each bar's value at its end of the chart, in place of the axis.
+- Charts: a day the clocks change on is still a day, so its rows no longer read as hours. Hours under the axis fall on 0, 3, 6 of the clock in every range.
+- Stat: `help` says what the label means, under the pointer or in focus. `note` can hold a Link or a <time> when the stat is no link itself. `muted` sets "None" or "—" in gray.
+- Checkbox: a small one with `hideLabel` stands in the middle of its row. It sat 5 low.
+- Picker, Menu, Popover and Tooltip: they stay off the window's scrollbar, and off the room kept for it while a page is short or held still.
+- The same in `@interspan/solid`.
+
+## 0.133.0 (2026-12-22)
+
+- Header: a place's name never breaks onto two lines. A row with no room for its names folds into the menu.
+- AppFrame: a title that ends after two lines shows nothing of its third.
+- ChatWorkspace: a bar taller than its share of the screen scrolls from its top, so large text never cuts the buttons.
+- The same in `@interspan/solid`.
+
+## 0.132.0 (2026-12-22)
+
+- ChatWorkspace: the title and its actions hold the page's edges, so nothing in the bar moves when a panel or a terminal opens. Only the messages and the composer keep the reading column.
+- Page: `attention` says what waits in the contents. On a phone or tablet the menu's button wears an orange mark for it.
+- Page `secondary`: the row whose address is `nav.current` is marked as the page you are on.
+- MessageRunItem `floatingActions`: on touch the marks stand on the footer's line with no box, in place of a boxed bar under every message.
+- MessageRun `authorHref`: a linked name looks like any other name, and is underlined under a pointer.
+- PromptBox: `error` takes the hint's place, so a message that did not go moves nothing.
+- AgentWorkspace `onLatest`: a mark over the end of the work brings back a reader who scrolled away. Nothing moves for it.
+- Heading: on a phone a few marks alone keep the title's line. Actions with words still stand under it.
+- AppFrame: a title in its bar ends after two lines.
+- Row: a Field with `fill` gives the Row its whole width, for a toolbar's search or path.
+- Page `app`: a page title stands at one place on every page, in a ChatWorkspace's bar too.
+- On touch, a mark that ends a title's line, or stands alone under a message, stands on the edge with its glyph.
+- Code `copy` in a Stack is as wide as its code.
+- ChatReference: its details are readable on a bubble.
+- EmptyState: `suggestions` are a list, one to a line on the title's edge, in place of boxes in a box.
+- Row: a plain button's words meet the edge inside a screen, an Inspector or a ScrollArea too. So do a Callout's.
+- The same in `@interspan/solid`.
+
 ## 0.131.0 (2026-12-22)
 
 - Award: something earned, a filled square with its icon, beside its name and count or alone after someone's name. Not earned yet, it is a line.

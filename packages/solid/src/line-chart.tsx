@@ -2,6 +2,7 @@ import { createMemo, createSignal, Index, onMount, Show } from "solid-js";
 import {
   ChartFrame,
   clearLabels,
+  clockOf,
   ChartTable,
   ChartTip,
   createActive,
@@ -9,30 +10,33 @@ import {
   exact,
   fit,
   hiddenAfter,
-  longTime,
   NAME_TARGET,
   niceStep,
   seriesOf,
-  shortTime,
   spreadNames,
   stepOf,
+  tableSeries,
   tickFormatter,
-  timeTicks,
   valueAt,
   valueScale,
   xKindOf,
   xNumber,
   type ChartName,
   type ChartProps,
+  type LineSeries,
+  type NumberKey,
+  type Series,
   type Tick,
   type TipRow,
 } from "./chart";
+import { forecastLine, forecastRange, forecastTip, lastKnown, type RangePoint } from "./chart-forecast";
 
 /**
  * Values over time, or along any ordered axis: one line per series. Two or more series are named at the end of their lines,
- * so there is no legend. A series' `previous` draws the same measure a period earlier, dashed.
+ * so there is no legend. A series' `previous` draws the same measure a period earlier, dashed; its `forecast`
+ * what is expected next, dashed in its own color, and its `range` a band from the least to the most.
  */
-export function LineChart<R extends object>(props: ChartProps<R>) {
+export function LineChart<R extends object>(props: ChartProps<R, LineSeries<R>>) {
   return <Lines chart={props} stacked={false} />;
 }
 
@@ -70,14 +74,9 @@ const pathOf = (points: (readonly [number, number] | null)[]) => {
   return d;
 };
 
-function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean }) {
+function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; stacked: boolean }) {
   const plot = createPlot();
   const rows = () => props.chart.data ?? [];
-  const pick = (i: number) => {
-    const row = rows()[i];
-    if (row && props.chart.onSelect) props.chart.onSelect(row);
-  };
-  const { active, setActive, onKeyDown } = createActive(() => rows().length, pick);
 
   // Everything drawn follows from the rows, the options and the plot's size: worked out once per change.
   const view = createMemo(() => {
@@ -89,8 +88,9 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
     const all = seriesOf(chart.y);
     const hidden = chart.hidden ?? [];
     const series = all.filter((s) => !hidden.includes(s.key));
+    const clock = clockOf(chart.timeZone);
     const kind = xKindOf(data, chart.x);
-    const xs = data.map((r, i) => xNumber(r, chart.x, kind, i));
+    const xs = data.map((r, i) => xNumber(r, chart.x, kind, i, clock));
     const step = kind === "time" ? stepOf(xs) : 1;
     const { width: W, height: H } = plot.box();
 
@@ -101,7 +101,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
     });
     const values = stacked
       ? tops.flat()
-      : data.flatMap((r) => series.flatMap((s) => [valueAt(r, s.key), s.previous ? valueAt(r, s.previous) : null])).filter((v): v is number => v !== null);
+      : data.flatMap((r) => series.flatMap((s) => [s.key, s.previous, s.forecast, ...(s.range ?? [])].map((key) => (key ? valueAt(r, key) : null)))).filter((v): v is number => v !== null);
     for (const m of chart.marks ?? []) values.push(m.value);
     const scale = valueScale(values, size === "small" ? 3 : 4, format);
     const fmt = tickFormatter(scale, format);
@@ -114,16 +114,16 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
 
     const xLabelOf = (row: R, i: number) => {
       const v = (row as Record<string, unknown>)[chart.x];
-      if (kind === "time") return longTime(xs[i] ?? 0, step);
+      if (kind === "time") return clock.longTime(xs[i] ?? 0, step);
       return String(v);
     };
     const xLabels: Tick[] = (() => {
       if (!W || data.length === 0) return [];
       if (kind === "time") {
         // Never finer than the rows: a day counted once is named once.
-        const { ticks, interval } = timeTicks(lo, hi, Math.min(fit(W, 6), Math.max(1, Math.round((hi - lo) / step))));
-        const spansYears = new Date(lo).getFullYear() !== new Date(hi).getFullYear();
-        return ticks.map((t) => ({ at: xAt(t), label: shortTime(t, Math.max(interval, step), spansYears) }));
+        const { ticks, interval } = clock.timeTicks(lo, hi, Math.min(fit(W, 6), Math.max(1, Math.round((hi - lo) / step))));
+        const spansYears = clock.yearOf(lo) !== clock.yearOf(hi);
+        return ticks.map((t) => ({ at: xAt(t), label: clock.shortTime(t, Math.max(interval, step), spansYears) }));
       }
       if (kind === "number") {
         const s = niceStep(hi - lo, fit(W, 5));
@@ -137,7 +137,19 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
     })();
 
     const n = data.length;
-    const settled = chart.partial && n > 1 ? n - 1 : n;
+    // What is expected of each series: its dashed line, and the band it may fall in.
+    const columnOf = (key: string | undefined) => data.map((r) => (key ? valueAt(r, key) : null));
+    const outlooks = stacked
+      ? []
+      : series.flatMap((s) => {
+          if (!s.forecast && !s.range) return [];
+          const actual = columnOf(s.key);
+          return [{ s, line: forecastLine(actual, columnOf(s.forecast)), bands: s.range ? forecastRange(actual, columnOf(s.range[0]), columnOf(s.range[1])) : [] }];
+        });
+    // The period still running is the last one, or the last before what is only expected.
+    const last = outlooks.some(({ s }) => s.forecast) ? Math.max(...series.map((s) => lastKnown(columnOf(s.key)))) : n - 1;
+    const running = chart.partial ? last : -1;
+    const settled = running > 0 ? running : n;
     const pointsOf = (key: string, from: number, to: number) =>
       data.slice(from, to).map((r, j) => {
         const v = valueAt(r, key);
@@ -153,14 +165,17 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
             const below = k ? (last[k - 1] ?? 0) : 0;
             list.push({ key: s.key, label: s.name, at: yAt((below + (last[k] ?? 0)) / 2), tone: s.tone, shade: s.shade });
           } else {
-            const lastRow = [...data].reverse().find((r) => valueAt(r, s.key) !== null);
-            if (lastRow) list.push({ key: s.key, label: s.name, at: yAt(valueAt(lastRow, s.key) ?? 0), tone: s.tone, shade: s.shade });
+            // A line that goes on as its forecast is named where that ends.
+            const end = outlooks.find((o) => o.s === s)?.line.findLast((p) => p !== null)?.value ?? columnOf(s.key).findLast((v) => v !== null);
+            if (end !== undefined && end !== null) list.push({ key: s.key, label: s.name, at: yAt(end), tone: s.tone, shade: s.shade });
           }
         });
       }
       // A dashed line is named where it ends, as every line is, so its meaning never needs a legend.
       if (!stacked && n)
         for (const s of series) {
+          const expected = all.length === 1 ? outlooks[0]?.line.findLast((p) => p !== null) : undefined;
+          if (expected) list.push({ label: "Forecast", at: yAt(expected.value), shade: s.shade });
           const previous = s.previous;
           if (!previous) continue;
           const lastRow = [...data].reverse().find((r) => valueAt(r, previous) !== null);
@@ -184,38 +199,89 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
       ? []
       : series.map((s) => ({ s, d: pathOf(pointsOf(s.key, 0, settled)), partial: settled < n ? pathOf(pointsOf(s.key, settled - 1, n)) : null }));
 
-    return { format, size, data, all, series, xs, tops, scale, fmt, yAt, xAt, px, py, xLabelOf, xLabels, names, areas, previous, lines, W, H, lo, hi, n };
+    const bandOf = (run: RangePoint[]) => {
+      const edge = (end: "low" | "high") => run.map((p) => [px(xs[p.row] ?? 0), py(p[end])] as const);
+      return `${pathOf(edge("high"))}${edge("low").reverse().map((p) => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("")}Z`;
+    };
+    const ranges = outlooks.flatMap(({ s, bands }) => bands.map((run) => ({ s, d: bandOf(run) })));
+    const forecasts = outlooks.map(({ s, line }) => ({ s, d: pathOf(line.map((p) => p && ([px(xs[p.row] ?? 0), py(p.value)] as const))) }));
+    // Where each series is drawn at a row: its value, or what is expected of it.
+    const drawnAt = (row: R, i: number) =>
+      series.flatMap((s, k) => {
+        const v = stacked ? (tops[i]?.[k] ?? null) : (valueAt(row, s.key) ?? (s.forecast ? valueAt(row, s.forecast) : null));
+        return v === null ? [] : [{ s, y: py(v) }];
+      });
+
+    return { ranges, forecasts, drawnAt, running, format, size, data, all, series, xs, scale, fmt, yAt, xAt, px, py, xLabelOf, xLabels, names, areas, previous, lines, W, H, lo, hi, n };
   });
 
-  const onPointerMove = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+  // The row nearest along, and there the line nearest, or the part the pointer is in.
+  const aim = (x: number, y: number) => {
     const v = view();
-    if (!v.n || !v.W) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const at = v.lo + ((e.clientX - rect.left) / v.W) * (v.hi - v.lo);
+    if (!v.W) return null;
+    const at = v.lo + (x / v.W) * (v.hi - v.lo);
     let best = 0;
     for (let i = 1; i < v.n; i++) if (Math.abs((v.xs[i] ?? 0) - at) < Math.abs((v.xs[best] ?? 0) - at)) best = i;
-    setActive(best);
+    const row = v.data[best];
+    const drawn = row ? v.drawnAt(row, best) : [];
+    const aimed = props.stacked ? drawn.find((d) => y >= d.y) : [...drawn].sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0];
+    return { row: best, series: aimed?.s.key };
   };
+  const { active, series: aimed, span, on } = createActive(() => rows().length, {
+    aim,
+    onPick: (i, key) => {
+      const row = rows()[i];
+      const all = view().all;
+      if (row) props.chart.onSelect?.(row, (all.length === 1 ? all[0]?.key : key) as NumberKey<R> | undefined);
+    },
+    onZoom: () =>
+      props.chart.onZoom &&
+      ((a, b) => {
+        const from = rows()[a];
+        const to = rows()[b];
+        if (from && to) props.chart.onZoom?.(from, to);
+      }),
+  });
 
   const tip = createMemo(() => {
     const v = view();
     const at = active();
     const row = at === null ? undefined : v.data[at];
     if (at === null || !row) return null;
-    const isPartial = props.chart.partial && at === v.n - 1;
+    const chosen = span();
+    if (chosen) return { title: chosen.map((i) => v.xLabelOf(v.data[i] as R, i)).join(" – "), at: v.xAt(v.xs[at] ?? 0), rows: [] };
+    const isPartial = at === v.running;
+    // Which one a press would choose is said where there is a choice.
+    const isAimed = (key: string) => Boolean(props.chart.onSelect) && v.series.length > 1 && key === aimed();
     const title = `${v.xLabelOf(row, at)}${isPartial ? ", so far" : ""}`;
     const x = v.xAt(v.xs[at] ?? 0);
     if (props.stacked) {
-      const parts: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true }));
+      const parts: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
       const total = v.series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
       return { title, at: x, rows: v.series.length > 1 ? [...parts, { name: "Total", value: exact(total, v.format), total: true }] : parts };
     }
-    const ordered = v.series.length > 1 ? [...v.series].sort((a, b) => (valueAt(row, b.key) ?? -Infinity) - (valueAt(row, a.key) ?? -Infinity)) : v.series;
+    const valueOf = (s: Series) => valueAt(row, s.key) ?? (s.forecast ? valueAt(row, s.forecast) : null);
+    const ordered = v.series.length > 1 ? [...v.series].sort((a, b) => (valueOf(b) ?? -Infinity) - (valueOf(a) ?? -Infinity)) : v.series;
     const tipRows: TipRow[] = ordered.flatMap((s) => [
-      { name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade },
+      // A row that is only expected has no value to say.
+      ...(valueAt(row, s.key) === null && valueOf(s) !== null ? [] : [{ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, isAimed: isAimed(s.key) }]),
+      ...forecastTip(s.name, { forecast: s.forecast ? valueAt(row, s.forecast) : null, low: s.range ? valueAt(row, s.range[0]) : null, high: s.range ? valueAt(row, s.range[1]) : null }, v.format).map((r) => ({
+        ...r,
+        tone: s.tone,
+        shade: s.shade,
+        isAimed: r.dashed && valueAt(row, s.key) === null && isAimed(s.key),
+      })),
       ...(s.previous ? [{ name: s.name ? `${s.name}, previous` : "Previous", value: exact(valueAt(row, s.previous), v.format), shade: s.shade, dashed: true }] : []),
     ]);
     return { title, at: x, rows: tipRows };
+  });
+
+  const band = createMemo(() => {
+    const v = view();
+    const chosen = span();
+    if (!chosen) return null;
+    const x = v.px(v.xs[chosen[0]] ?? 0);
+    return { x, width: v.px(v.xs[chosen[1]] ?? 0) - x };
   });
 
   const cursor = createMemo(() => {
@@ -224,11 +290,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
     const row = at === null ? undefined : v.data[at];
     if (at === null || !row) return null;
     const x = v.px(v.xs[at] ?? 0);
-    const dots = v.series.flatMap((s, k) => {
-      const value = props.stacked ? (v.tops[at]?.[k] ?? null) : valueAt(row, s.key);
-      return value === null ? [] : [{ s, cy: v.py(value) }];
-    });
-    return { x, dots };
+    return { x, dots: v.drawnAt(row, at) };
   });
 
   return (
@@ -246,18 +308,13 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
       loading={props.chart.data === undefined}
       held={props.chart.loading}
       tip={<Show when={tip()}>{(t) => <ChartTip title={t().title} at={t().at} rows={t().rows} />}</Show>}
-      table={<ChartTable label={props.chart.label} rows={rows()} xLabel={view().xLabelOf} series={view().all} format={view().format} />}
-      onKeyDown={onKeyDown}
-      onPointerMove={onPointerMove}
-      onPointerLeave={() => setActive(null)}
-      onBlur={() => setActive(null)}
-      onClick={() => {
-        const at = active();
-        if (at !== null) pick(at);
-      }}
+      table={<ChartTable label={props.chart.label} rows={rows()} xLabel={view().xLabelOf} series={tableSeries(view().all, props.chart.label)} format={view().format} />}
+      on={on}
+      zooms={Boolean(props.chart.onZoom)}
     >
       <Show when={view().W && view().H}>
         <svg class="interspan-chart-svg" width={view().W} height={view().H} viewBox={`0 0 ${view().W} ${view().H}`} aria-hidden="true">
+          <Show when={band()}>{(b) => <rect class="interspan-chart-band" x={b().x} y={0} width={b().width} height={view().H} />}</Show>
           <Index each={view().scale.ticks}>
             {(t) => (
               <line
@@ -271,6 +328,8 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
             )}
           </Index>
           <Index each={view().areas}>{(a) => <path class="interspan-chart-area" data-tone={a().s.tone} data-shade={a().s.shade} data-field="" d={a().d} />}</Index>
+          <Index each={view().ranges}>{(r) => <path class="interspan-chart-range" data-tone={r().s.tone} data-shade={r().s.shade} d={r().d} />}</Index>
+          <Index each={view().forecasts}>{(f) => <path class="interspan-chart-line" data-tone={f().s.tone} data-shade={f().s.shade} data-forecast="" d={f().d} />}</Index>
           <Index each={view().previous}>{(p) => <path class="interspan-chart-line" data-previous="" data-shade={p().s.shade} d={p().d} />}</Index>
           <Index each={view().lines}>
             {(l) => (
@@ -296,7 +355,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
             {(c) => (
               <g>
                 <line class="interspan-chart-cursor" x1={Math.round(c().x) + 0.5} x2={Math.round(c().x) + 0.5} y1={0} y2={view().H} />
-                <Index each={c().dots}>{(dot) => <circle class="interspan-chart-dot" data-tone={dot().s.tone} data-shade={dot().s.shade} cx={c().x} cy={dot().cy} r={3} />}</Index>
+                <Index each={c().dots}>{(dot) => <circle class="interspan-chart-dot" data-tone={dot().s.tone} data-shade={dot().s.shade} cx={c().x} cy={dot().y} r={3} />}</Index>
               </g>
             )}
           </Show>

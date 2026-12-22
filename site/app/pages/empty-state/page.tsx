@@ -13,7 +13,7 @@ export default function Page() {
       [<Code key="title">title</Code>, "What is missing."],
       [<Code key="description">description</Code>, "What will be here, in a line."],
       [<Code key="action">action</Code>, "The one next step."],
-      [<Code key="suggestions">suggestions</Code>, "Ways to start: a label, an optional description and onSelect."],
+      [<Code key="suggestions">suggestions</Code>, "Ways to start, one to a line: a label, an optional description and onSelect. Only what works right now."],
     ]} /></Section>
     <Source name="empty-state" />
   </Doc>;

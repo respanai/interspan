@@ -171,6 +171,8 @@ export function Dialog(props: DialogProps) {
           : (el.querySelector<HTMLElement>('.interspan-dialog-body [role="tab"][aria-selected="true"]') ??
             el.querySelector<HTMLElement>(".interspan-dialog-content :is(input:not([type=hidden]), textarea, select, button, a[href], [tabindex='0']):not(:disabled, [tabindex='-1']), .interspan-dialog-actions :is(button, a[href]):not(:disabled)"));
       (start ?? el).focus();
+      // A name or an amount already filled in is chosen whole, so typing replaces it.
+      if (start instanceof HTMLInputElement) start.select();
     }
     if (!props.open && el.open) el.close();
   }, [props.open, kind]);

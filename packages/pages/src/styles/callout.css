@@ -65,4 +65,8 @@
   gap: var(--interspan-space-8);
   padding-top: var(--interspan-space-4);
 }
+/* A plain button's words stand under the note's, not a padding in. */
+.interspan-callout-action > .interspan-button[data-variant="plain"]:first-child {
+  margin-inline-start: calc(var(--interspan-control-padding) * -1);
+}
 }

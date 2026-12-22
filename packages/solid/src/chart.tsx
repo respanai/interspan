@@ -7,7 +7,8 @@ import type { ProviderName } from "./provider-logo";
 
 import { exact, type ChartFormat, type ChartTone } from "./chart-format";
 import { zoomAt } from "./zoom";
-export { compact, exact, matchScale, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
+export { compact, compactColumn, exact, matchScale, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
+export { clockOf, stepOf, xKindOf, xNumber } from "./chart-time";
 export type ChartSize = "small" | "large";
 
 type Row = object;
@@ -24,39 +25,51 @@ export type AxisKey<R extends Row> = { [K in keyof R]-?: R[K] extends string | n
  */
 export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; previous?: NumberKey<R> };
 
+/**
+ * A series of a LineChart. `forecast` names the key of what it is expected to be: a dashed line in its color, going on from
+ * the last value known. `range` names the keys of the least and the most that is likely, such as p10 and p90: a pale band.
+ */
+export type LineSeries<R extends Row> = ChartSeries<R> & { forecast?: NumberKey<R>; range?: readonly [low: NumberKey<R>, high: NumberKey<R>] };
+
 /** How a series is drawn: a shade of ink (0 strongest), a series color (s1 to s5, s6 is the gray of the rest), or a provider's color. */
 export type SeriesPaint = 0 | 1 | 2 | 3 | 4 | "s1" | "s2" | "s3" | "s4" | "s5" | "s6" | ProviderName;
 /** A line across the chart at a value: a limit, a goal, an average. */
 export type ChartMark = { value: number; label: string; tone?: ChartTone };
 
-export type ChartProps<R extends Row> = {
+export type ChartProps<R extends Row, S = ChartSeries<R>> = {
   /** The rows, in order along the x axis. Left out while loading: the chart keeps its box and shows nothing. */
   data: readonly R[] | undefined;
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
   x: AxisKey<R>;
   /** One key, or the series to draw. */
-  y: NumberKey<R> | readonly ChartSeries<R>[];
+  y: NumberKey<R> | readonly S[];
   /** What the chart is, for screen readers and the data table behind it. */
   label: string;
   format?: ChartFormat;
   size?: ChartSize;
+  /** The time zone its days, months and hours are counted in: "UTC" for rows counted there. Left out, it is where the reader is. */
+  timeZone?: string;
   marks?: readonly ChartMark[];
   /** The last row is a period still running: drawn lighter, and called so far. */
   partial?: boolean;
-  /** A point or bar pressed, or Enter on the one in focus. */
-  onSelect?: (row: R) => void;
+  /** A point or bar pressed, or Enter on the one in focus. `series` is the key of the part or line pressed: the only one, or
+   * the one under the pointer. With several, a press beside them and Enter choose the whole row, and it is undefined. */
+  onSelect?: (row: R, series: NumberKey<R> | undefined) => void;
+  /** Given, dragging across the plot chooses the rows from one to another, as Shift and the arrow keys do, then Enter. The
+   * chart keeps no range: give it the rows between. A finger reads the plot and never zooms it. */
+  onZoom?: (from: R, to: R) => void;
   /** The keys of the series that are not drawn. The axis follows what is left. */
   hidden?: readonly string[];
   /** Given, a series' name is a button that hides it, or shows it again. The last one shown stays. */
   onHiddenChange?: (hidden: string[]) => void;
 };
 
-export type Series = { key: string; name: string; tone: ChartTone | undefined; previous: string | undefined; shade: SeriesPaint };
+export type Series = { key: string; name: string; tone: ChartTone | undefined; previous: string | undefined; forecast?: string; range?: readonly [low: string, high: string]; shade: SeriesPaint };
 
-export function seriesOf<R extends Row>(y: ChartProps<R>["y"]): Series[] {
+export function seriesOf<R extends Row>(y: ChartProps<R, LineSeries<R>>["y"]): Series[] {
   // A lone key has no name to show: its tooltip gives the value alone.
-  const list: readonly ChartSeries<R>[] = typeof y === "string" ? [{ key: y, name: "" }] : (y as readonly ChartSeries<R>[]);
+  const list: readonly LineSeries<R>[] = typeof y === "string" ? [{ key: y, name: "" }] : (y as readonly LineSeries<R>[]);
   // Series that are neither outcomes nor providers take the series colors when there are two of them or more, or when one
   // stands beside providers (yours against theirs). A lone series is ink.
   const plain = list.filter((s) => !s.tone && !s.brand).length;
@@ -64,7 +77,7 @@ export function seriesOf<R extends Row>(y: ChartProps<R>["y"]): Series[] {
   let slot = 0;
   return list.map((s, i) => {
     const shade: SeriesPaint = s.brand ?? (isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
-    return { key: s.key, name: s.name, tone: s.tone, previous: s.previous, shade };
+    return { key: s.key, name: s.name, tone: s.tone, previous: s.previous, forecast: s.forecast, range: s.range, shade };
   });
 }
 
@@ -75,114 +88,18 @@ export function hiddenAfter(series: readonly Series[], hidden: readonly string[]
   return now.length + 1 < series.length ? [...now, key] : now;
 }
 
+/** What a screen reader's table lists: each series, then the lines drawn beside it. */
+export function tableSeries(series: readonly Series[], label: string): Series[] {
+  return series.flatMap((s) => {
+    const beside = (key: string | undefined, what: string) => (key ? [{ ...s, key, name: `${s.name || label}, ${what}` }] : []);
+    return [s, ...beside(s.previous, "previous"), ...beside(s.forecast, "forecast"), ...beside(s.range?.[0], "low"), ...beside(s.range?.[1], "high")];
+  });
+}
+
 export const valueAt = (row: Row, key: string): number | null => {
   const v = (row as Record<string, unknown>)[key];
   return typeof v === "number" && Number.isFinite(v) ? v : null;
 };
-
-// ——— The x axis ———
-
-export type XKind = "time" | "number" | "name";
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
-
-export function xKindOf(rows: readonly Row[], key: string): XKind {
-  const values = rows.map((r) => (r as Record<string, unknown>)[key]);
-  if (values.length && values.every((v) => v instanceof Date || (typeof v === "string" && ISO_DATE.test(v)))) return "time";
-  if (values.length && values.every((v) => typeof v === "number")) return "number";
-  return "name";
-}
-
-/** A date with no time ("2026-12-09") is that day where the reader is, as the ticks and labels count days: the browser
-   would read it as midnight in London, which is the evening before in America, and every point would sit a day early. */
-const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
-function timeOf(v: string) {
-  const m = DATE_ONLY.exec(v);
-  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime() : Date.parse(v);
-}
-
-/** The x value as a number on its axis: a time in ms, the number itself, or the row's place. */
-export function xNumber(row: Row, key: string, kind: XKind, index: number): number {
-  const v = (row as Record<string, unknown>)[key];
-  if (kind === "time") return v instanceof Date ? v.getTime() : timeOf(String(v));
-  if (kind === "number") return Number(v);
-  return index;
-}
-
-const MINUTE = 60_000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-
-/** The step between rows, so a time reads at the grain it was counted in. */
-export const stepOf = (times: readonly number[]) => {
-  let step = Infinity;
-  for (let i = 1; i < times.length; i++) step = Math.min(step, (times[i] ?? 0) - (times[i - 1] ?? 0));
-  return Number.isFinite(step) && step > 0 ? step : DAY;
-};
-
-const dateFormat = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", options);
-const MONTH_DAY = dateFormat({ month: "short", day: "numeric" });
-const MONTH_YEAR = dateFormat({ month: "short", year: "numeric" });
-const MONTH_LONG = dateFormat({ month: "long", year: "numeric" });
-const MONTH = dateFormat({ month: "short" });
-const FULL_DATE = dateFormat({ month: "short", day: "numeric", year: "numeric" });
-const TIME = dateFormat({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-
-/** A time in a tooltip, at the grain of the data: Dec 12, 14:00 / Dec 12, 2026 / December 2026. */
-export function longTime(t: number, step: number) {
-  const d = new Date(t);
-  if (step < DAY) return `${MONTH_DAY.format(d)}, ${TIME.format(d)}`;
-  if (step >= 28 * DAY) return MONTH_LONG.format(d);
-  return FULL_DATE.format(d);
-}
-
-/** A time under the axis. Midnight in an hourly axis shows the day, January in a monthly one the year. */
-export function shortTime(t: number, interval: number, spansYears: boolean) {
-  const d = new Date(t);
-  if (interval < DAY) return d.getHours() === 0 && d.getMinutes() === 0 ? MONTH_DAY.format(d) : TIME.format(d);
-  if (interval >= 28 * DAY) return spansYears || d.getMonth() === 0 ? MONTH_YEAR.format(d) : MONTH.format(d);
-  return MONTH_DAY.format(d);
-}
-
-const FIXED = [MINUTE, 5 * MINUTE, 15 * MINUTE, 30 * MINUTE, HOUR, 3 * HOUR, 6 * HOUR, 12 * HOUR, DAY, 2 * DAY, 7 * DAY, 14 * DAY];
-const MONTHS = [1, 3, 6, 12];
-
-/** Round local times from lo to hi, at most `most` of them: whole hours, midnights, Mondays, firsts of the month.
-    Where fewer than two round times fall in the range, the first and last times stand instead. */
-export function timeTicks(lo: number, hi: number, most: number): { ticks: number[]; interval: number } {
-  const round = roundTimes(lo, hi, most);
-  return round.ticks.length >= 2 ? round : { ticks: hi > lo ? [lo, hi] : [lo], interval: round.interval };
-}
-
-function roundTimes(lo: number, hi: number, most: number): { ticks: number[]; interval: number } {
-  const span = hi - lo;
-  const fixed = FIXED.find((i) => span / i <= most);
-  if (fixed) {
-    const start = new Date(lo);
-    if (fixed < DAY) {
-      start.setMinutes(0, 0, 0);
-    } else {
-      start.setHours(0, 0, 0, 0);
-      if (fixed === 7 * DAY || fixed === 14 * DAY) start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
-    }
-    const ticks: number[] = [];
-    for (const d = start; d.getTime() <= hi; ) {
-      if (d.getTime() >= lo) ticks.push(d.getTime());
-      if (fixed < DAY) d.setTime(d.getTime() + fixed);
-      else d.setDate(d.getDate() + fixed / DAY);
-    }
-    // Hours step from the first whole hour, so 3-hourly ticks fall on 0, 3, 6 rather than wherever the data starts.
-    const aligned = fixed < DAY && fixed >= HOUR ? ticks.filter((t) => new Date(t).getHours() % (fixed / HOUR) === 0) : ticks;
-    return { ticks: aligned.length ? aligned : ticks, interval: fixed };
-  }
-  const months = MONTHS.find((m) => span / (m * 30 * DAY) <= most) ?? 12 * Math.ceil(span / (365 * DAY) / most);
-  const d = new Date(lo);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(1);
-  d.setMonth(Math.ceil(d.getMonth() / months) * months);
-  const ticks: number[] = [];
-  for (; d.getTime() <= hi; d.setMonth(d.getMonth() + months)) if (d.getTime() >= lo) ticks.push(d.getTime());
-  return { ticks, interval: months * 30 * DAY };
-}
 
 // ——— The frame ———
 
@@ -202,37 +119,103 @@ export function createPlotSize() {
   return [(el: HTMLDivElement) => (plot = el), box] as const;
 }
 
-/** Which row is in focus: under the pointer, or moved to with the arrow keys. */
-export function createActive(count: Accessor<number>, onPick: (index: number) => void) {
-  const [chosen, setActive] = createSignal<number | null>(null);
+/** What is under the pointer: a row, and the key of the series pointed at, if one is. */
+export type Aim = { row: number; series?: string };
+type Aiming = {
+  aim: (x: number, y: number) => Aim | null;
+  onPick: (row: number, series: string | undefined) => void;
+  /** Given, two rows can be chosen by dragging, or with Shift and the arrow keys. */
+  onZoom?: (from: number, to: number) => void;
+};
+
+/** The row a key moves to, from the one in focus. */
+const moved = (key: string, n: number, now: number | null): number | undefined =>
+  ({
+    ArrowRight: Math.min(n - 1, (now ?? -1) + 1),
+    ArrowDown: Math.min(n - 1, (now ?? -1) + 1),
+    ArrowLeft: Math.max(0, (now ?? n) - 1),
+    ArrowUp: Math.max(0, (now ?? n) - 1),
+    Home: 0,
+    End: n - 1,
+  })[key];
+
+/**
+ * Which row is in focus, under the pointer or moved to with the arrow keys, and the span of rows being chosen to zoom into.
+ * `on` is what the plot listens to.
+ */
+export function createActive(count: Accessor<number>, { aim, onPick, onZoom }: Omit<Aiming, "onZoom"> & { onZoom: Accessor<Aiming["onZoom"]> }) {
+  const [chosen, setChosen] = createSignal<Aim | null>(null);
+  const [anchor, setAnchor] = createSignal<number | null>(null);
+  // A drag ends in a click, which picks nothing.
+  let isDragged = false;
   // Fewer rows than before: a row that is gone is not in focus.
-  const active = () => {
-    const at = chosen();
-    return at !== null && at < count() ? at : null;
+  const at = () => {
+    const aimed = chosen();
+    return aimed !== null && aimed.row < count() ? aimed : null;
   };
-  const onKeyDown = (e: KeyboardEvent) => {
-    const n = count();
-    if (!n) return;
-    const now = active();
-    const to: Record<string, () => number> = {
-      ArrowRight: () => Math.min(n - 1, (now ?? -1) + 1),
-      ArrowDown: () => Math.min(n - 1, (now ?? -1) + 1),
-      ArrowLeft: () => Math.max(0, (now ?? n) - 1),
-      ArrowUp: () => Math.max(0, (now ?? n) - 1),
-      Home: () => 0,
-      End: () => n - 1,
-    };
-    const move = to[e.key];
-    if (move) {
-      e.preventDefault();
-      setActive(move());
-    } else if (e.key === "Escape") {
-      setActive(null);
-    } else if (e.key === "Enter" && now !== null) {
-      onPick(now);
-    }
+  const active = () => at()?.row ?? null;
+  const spanTo = (to: number | null) => {
+    const from = anchor();
+    return from !== null && to !== null && from !== to && from < count() ? ([Math.min(from, to), Math.max(from, to)] as const) : null;
   };
-  return { active, setActive, onKeyDown };
+  const span = () => spanTo(active());
+  const zoom = (rows: ReturnType<typeof spanTo>) => {
+    setAnchor(null);
+    if (!rows) return;
+    onZoom()?.(rows[0], rows[1]);
+    setChosen(null);
+  };
+  type OnPlot = PointerEvent & { currentTarget: HTMLDivElement };
+  const read = (e: OnPlot) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    return count() ? aim(e.clientX - box.left, e.clientY - box.top) : null;
+  };
+  const on = {
+    onPointerDown: (e: OnPlot) => {
+      const to = read(e);
+      setChosen(to);
+      isDragged = false;
+      if (!onZoom() || !to || e.button !== 0 || e.pointerType === "touch") return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setAnchor(to.row);
+    },
+    onPointerMove: (e: OnPlot) => {
+      const to = read(e);
+      setChosen(to);
+      if (anchor() !== null && e.buttons && to?.row !== anchor()) isDragged = true;
+    },
+    onPointerUp: (e: OnPlot) => {
+      const rows = spanTo(read(e)?.row ?? null);
+      if (rows) isDragged = true;
+      zoom(rows);
+    },
+    onPointerCancel: () => setAnchor(null),
+    onPointerLeave: () => setChosen(null),
+    onClick: () => {
+      const aimed = at();
+      if (aimed && !isDragged) onPick(aimed.row, aimed.series);
+    },
+    onBlur: () => {
+      setChosen(null);
+      setAnchor(null);
+    },
+    onKeyDown: (e: KeyboardEvent) => {
+      const now = active();
+      const to = count() ? moved(e.key, count(), now) : undefined;
+      if (to !== undefined) {
+        e.preventDefault();
+        setAnchor(onZoom() && e.shiftKey ? (anchor() ?? now) : null);
+        setChosen({ row: to });
+      } else if (e.key === "Escape") {
+        if (span()) setAnchor(null);
+        else setChosen(null);
+      } else if (e.key === "Enter" && now !== null) {
+        if (span()) zoom(span());
+        else onPick(now, undefined);
+      }
+    },
+  };
+  return { active, series: () => at()?.series, span, on };
 }
 
 export type Tick = { at: number; label: string; href?: string; isCurrent?: boolean };
@@ -289,11 +272,10 @@ export function ChartFrame(props: {
   loading: boolean;
   /** Drawn, and waiting for other rows. */
   held?: boolean;
-  onKeyDown: (e: KeyboardEvent) => void;
-  onPointerMove: (e: PointerEvent & { currentTarget: HTMLDivElement }) => void;
-  onPointerLeave: () => void;
-  onClick: () => void;
-  onBlur: () => void;
+  /** What the plot listens to: `on` of createActive. */
+  on: ReturnType<typeof createActive>["on"];
+  /** Dragging across the plot chooses rows. */
+  zooms: boolean;
   children: JSX.Element;
 }) {
   const names = () => props.names ?? [];
@@ -339,14 +321,10 @@ export function ChartFrame(props: {
         tabIndex={props.empty || props.loading ? undefined : 0}
         role={props.empty || props.loading ? undefined : "application"}
         aria-roledescription="chart"
-        aria-label={props.empty || props.loading ? undefined : `${props.label}. Arrow keys move along it.`}
+        aria-label={props.empty || props.loading ? undefined : `${props.label}. Arrow keys move along it${props.zooms ? ", with Shift choose a range, and Enter zooms" : ""}.`}
         data-selectable={flag(props.selectable)}
-        onKeyDown={(e) => props.onKeyDown(e)}
-        onPointerMove={(e) => props.onPointerMove(e)}
-        onPointerDown={(e) => props.onPointerMove(e)}
-        onPointerLeave={() => props.onPointerLeave()}
-        onClick={() => props.onClick()}
-        onBlur={() => props.onBlur()}
+        data-zooms={flag(props.zooms)}
+        {...props.on}
       >
         <Show when={!props.loading}>{props.children}</Show>
         <Show when={props.empty && !props.loading}>
@@ -437,7 +415,7 @@ export function spreadNames<T extends { at: number }>(names: T[], height: number
   return sorted;
 }
 
-export type TipRow = { name: string; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean };
+export type TipRow = { name: string; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean };
 
 /** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
 export function ChartTip(props: {
@@ -470,11 +448,12 @@ export function ChartTip(props: {
       data-down={flag(props.down !== undefined)}
     >
       <p class="interspan-chart-tip-title">{props.title}</p>
+      <Show when={props.rows.length}>
       <table>
         <tbody>
           <For each={props.rows}>
             {(r) => (
-              <tr data-total={flag(r.total)}>
+              <tr data-total={flag(r.total)} data-aimed={flag(r.isAimed)}>
                 <Show when={r.name}>
                   <th scope="row">
                     <Show when={!r.total}>
@@ -489,6 +468,7 @@ export function ChartTip(props: {
           </For>
         </tbody>
       </table>
+      </Show>
     </div>
   );
 }

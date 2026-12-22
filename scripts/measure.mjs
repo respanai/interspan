@@ -402,7 +402,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
-            if (!shown(e) || e.closest("[popover], dialog, .interspan-scroll, .interspan-tabs-list")) return false;
+            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list")) return false;
             const r = e.getBoundingClientRect();
             return r.width > 0 && (r.left < box.left - 0.5 || r.right > box.right + 0.5);
           });
@@ -652,6 +652,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 }
 // AgentWorkspace is a viewport screen at every width. Exercise it in both modes and verify that its prompt stays
 // visible while work scrolls, and that opening details keeps the work's width instead of redrawing the transcript.
+// Moves the canvas and waits until the page has heard of it.
+const scrollCanvas = (p, top) => p.locator("[data-interspan-canvas]").evaluate((el, top) => new Promise((done) => {
+  el.addEventListener("scroll", () => requestAnimationFrame(done), { once: true });
+  el.scrollTop = top;
+}), top);
 for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
   const p = await ctx.newPage();
@@ -680,12 +685,25 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} window y`, before.overflowY, 0);
   checks++;
   if (before.canvasHeight <= 0 || before.promptTop < 0 || before.promptBottom > 900) fails.push(`${at}: work or prompt outside viewport`);
-  await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = 300; });
+  await scrollCanvas(p, 300);
   const scrolled = await sizes();
   eq(`${at} fixed prompt`, scrolled.promptTop, before.promptTop);
   eq(`${at} window stayed`, scrolled.windowTop, 0);
   checks++;
   if (scrolled.scrollTop <= 0) fails.push(`${at}: work did not scroll independently`);
+  // A reader who goes back up gets a mark over the end of the work, and nothing moves for it.
+  await scrollCanvas(p, 100);
+  const latest = p.getByRole("button", { name: "Jump to latest", exact: true });
+  await latest.waitFor();
+  const away = await latest.evaluate((el) => {
+    const mark = el.getBoundingClientRect(), canvas = el.closest("[data-interspan-canvas]"), view = canvas.getBoundingClientRect();
+    return { below: view.bottom - mark.bottom, room: canvas.clientHeight };
+  });
+  eq(`${at} jump to latest stands at the work's end`, away.below, 8);
+  eq(`${at} jump to latest takes no room`, away.room, before.canvasHeight);
+  await latest.press("Enter");
+  await latest.waitFor({ state: "detached" });
+  eq(`${at} the keyboard goes on to the prompt`, await p.evaluate(() => document.activeElement?.tagName), "TEXTAREA");
   await p.getByRole("button", { name: "Details", exact: true }).click();
   await p.getByRole("heading", { name: "Session", exact: true }).waitFor();
   const opened = await sizes();
@@ -787,6 +805,54 @@ for (const width of [320, 1440]) {
     return el.getBoundingClientRect().height - parseFloat(style.top) - parseFloat(style.bottom);
   });
   eq("floating toolbar touch target", target, t.size.target.value);
+  const lines = await bar.evaluate(el => new Set([...el.children].filter(c => c.offsetParent).map(c => Math.round(c.getBoundingClientRect().top))).size);
+  eq("touch actions stand on one line", lines, 1);
+  eq("touch actions reach no further than the canvas", await bar.evaluate(el => {
+    const canvas = el.closest(".interspan-scroll");
+    return canvas ? canvas.scrollWidth - canvas.clientWidth : 0;
+  }), 0);
+  eq("touch actions have no box", await bar.evaluate(el => parseFloat(getComputedStyle(el).borderTopWidth)), 0);
+  await p.goto(base + "/demos/agent-workspace/");
+  await scrollCanvas(p, 300);
+  await scrollCanvas(p, 100);
+  await p.getByRole("button", { name: "Jump to latest", exact: true }).waitFor();
+  eq("jump to latest reaches no further than the work", await p.locator("[data-interspan-canvas]").evaluate((el) => el.scrollWidth - el.clientWidth), 0);
+  // What waits in the menu is said on its button.
+  await p.goto(base + "/demos/chat/");
+  eq("menu button says what waits", await p.getByRole("button", { name: "Menu, 1 needs you", exact: true }).count(), 1);
+  await p.close();
+}
+// Opening a panel never moves the title or the control that opened it.
+for (const width of [1100, 1440, 1920]) {
+  const p = await b.newPage({ viewport: { width, height: 900 } });
+  await p.goto(base + "/demos/chat/");
+  await p.evaluate(() => document.fonts.ready);
+  const details = p.getByRole("button", { name: "Details", exact: true });
+  const places = async () => [(await p.locator(".interspan-app-frame-bar .interspan-heading-title").boundingBox()).x, (await details.boundingBox()).x];
+  const before = await places();
+  await details.click();
+  await p.locator(".interspan-inspector").waitFor();
+  const after = await places();
+  eq(`${width} ChatWorkspace title holds its place`, after[0], before[0]);
+  eq(`${width} ChatWorkspace opener holds its place`, after[1], before[1]);
+  await p.close();
+}
+// A clipped workspace has no room beside a row, so a plain button's words meet the edge and the button stays inside it.
+{
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(base + "/demos/chat/");
+  const [words, box] = await p.evaluate(() => {
+    const row = document.createElement("div");
+    row.className = "interspan-row";
+    row.innerHTML = '<button class="interspan-button" data-variant="plain" data-size="small">Open</button>';
+    document.querySelector(".interspan-page-main").append(row);
+    const range = document.createRange();
+    range.selectNodeContents(row.firstChild);
+    const left = row.getBoundingClientRect().left;
+    return [range.getBoundingClientRect().left - left, row.firstChild.getBoundingClientRect().left - left];
+  });
+  eq("a plain button's words meet a clipped row's edge", words, 0);
+  eq("a plain button stays inside a clipped row", box, 0);
   await p.close();
 }
 // A reaction picker is a single keyboard stop into the grid and never toggles a choice off.
@@ -1082,16 +1148,18 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const at = `${width} ${colorScheme} ChatWorkspace`;
   const errors = [];
   p.on("pageerror", (error) => errors.push(error.message));
-  // An award's mark is 40 beside its name and an icon's size after one, and one not earned yet is a line, not a fill.
+  // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
   const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].map((el) => {
-    const mark = el.querySelector(".interspan-award-mark");
-    return { size: el.dataset.size, unearned: el.hasAttribute("data-unearned"), width: mark.getBoundingClientRect().width, clear: getComputedStyle(mark).backgroundColor === "rgba(0, 0, 0, 0)" };
+    const steps = el.querySelectorAll(".interspan-award-steps > span");
+    return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 4);
-  for (const award of awards) {
-    eq(`${at} ${award.size} award mark`, award.width, award.size === "large" ? 40 : 16);
-    eq(`${at} award filled when earned`, Number(award.clear), Number(award.unearned));
+  eq(at + " awards shown", awards.length, 13);
+  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
+  for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
+    eq(`${at} award ${i} level`, Number(awards[i].level), level);
+    eq(`${at} award ${i} steps`, awards[i].steps, steps);
+    eq(`${at} award ${i} filled`, awards[i].filled, filled);
   }
   // A workspace can answer a missing profile photo with 204. Exercise both states in the same demo.
   const missingPhoto = colorScheme === "dark";
@@ -1341,7 +1409,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await p.keyboard.press("Enter");
   eq(`${at} reuses message`, Number(await p.getByRole("textbox", { name: "Message", exact: true }).inputValue() === "Keep this in the conversation."), 1);
   checks++;
-  if (width < 1100) await p.getByRole("button", { name: "Menu", exact: true }).click();
+  if (width < 1100) await p.getByRole("button", { name: /^Menu/ }).click();
   const unreadLink = p.getByRole("link", { name: /#engineering.*Unread/ });
   const mark = await unreadLink.evaluate((link) => {
     const badge = link.querySelector('.interspan-badge[data-tone="unread"]');

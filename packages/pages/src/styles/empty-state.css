@@ -33,36 +33,41 @@
   flex-wrap: wrap;
   gap: var(--interspan-space-8);
 }
+/* Starters are a list: one to a line, its words on the title's edge. Any number of them reads evenly, and nothing is a box
+   in a box, so an empty state that has them needs no frame of its own. */
+.interspan-empty[data-place="card"]:has(> .interspan-empty-suggestions) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
 .interspan-empty-suggestions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--interspan-space-168), 1fr));
-  gap: var(--interspan-space-8);
+  display: flex;
+  flex-direction: column;
+  border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-empty-suggestion {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--interspan-space-4);
-  padding: var(--interspan-space-12);
-  border: var(--interspan-size-line) solid var(--interspan-color-border);
-  border-radius: var(--interspan-radius);
-  background: var(--interspan-color-bg-subtle);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--interspan-space-4) var(--interspan-space-16);
+  min-block-size: var(--interspan-size-target);
+  padding: var(--interspan-space-12) 0;
+  border: 0;
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: transparent;
   color: var(--interspan-color-text);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
-  transition:
-    background-color var(--interspan-duration-fast),
-    border-color var(--interspan-duration-fast);
+  transition: background-color var(--interspan-duration-fast);
 }
 @media (hover: hover) {
   .interspan-empty-suggestion:hover {
-    background: var(--interspan-color-bg-subtle-hover);
-    border-color: var(--interspan-color-border-strong);
+    background: var(--interspan-color-bg-subtle);
   }
 }
 .interspan-empty-suggestion:focus-visible {
   outline: var(--interspan-size-outline) solid var(--interspan-color-focus-ring);
-  outline-offset: var(--interspan-size-line);
+  outline-offset: calc(var(--interspan-size-outline) * -1);
 }
 .interspan-empty-suggestion-label {
   font: var(--interspan-font-label);

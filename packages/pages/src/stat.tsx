@@ -1,8 +1,25 @@
+import type { ReactNode } from "react";
 import { Change } from "./change";
 import type { GoodWhen } from "./change-of";
 import { compact, exact, type ChartFormat } from "./chart-format";
+import { flag } from "./flag";
 import { Anchor } from "./link";
 import { Sparkline } from "./sparkline";
+import { Tooltip } from "./tooltip";
+
+/** The whole stat is a link, or its note can hold one: a link never stands in another. */
+type StatNote =
+  | {
+      /** Where the number comes from: the page with its rows. */
+      href?: string;
+      /** A few words under the number: "15 customers", "in 249B". */
+      note?: string;
+    }
+  | {
+      href?: never;
+      /** A few words under the number, which can hold a Link or a <time>. */
+      note?: ReactNode;
+    };
 
 /**
  * One number, or a word ("Async"), with its label, and how it moved against the period before. The change is green when it
@@ -11,19 +28,19 @@ import { Sparkline } from "./sparkline";
  */
 export function Stat(props: {
   label: string;
+  /** What the label means, in a sentence. Its label is underlined, and says it under the pointer or in focus. */
+  help?: string;
   /** Left out while loading: the label stays and the number's place is kept. */
   value: number | string | undefined;
   format?: ChartFormat;
+  /** There is nothing to count: "None" or "—" in gray, not ink. */
+  muted?: boolean;
   /** The same measure, the period before. null keeps its line while it is not known yet. */
   previous?: number | null;
   goodWhen?: GoodWhen;
-  /** A few words under the number: "15 customers", "in 249B". */
-  note?: string;
   /** The values that led here, drawn under the number. */
   trend?: readonly (number | null)[];
-  /** Where the number comes from: the page with its rows. */
-  href?: string;
-}) {
+} & StatNote) {
   const { value, previous } = props;
   const format = props.format ?? "count";
   const isNumber = typeof value === "number";
@@ -31,8 +48,18 @@ export function Stat(props: {
   const change = !isNumber || typeof previous !== "number" ? null : isRate ? value - previous : previous ? (value - previous) / Math.abs(previous) : null;
   const body = (
     <>
-      <p className="interspan-stat-label">{props.label}</p>
-      <p className="interspan-stat-value" data-words={typeof value === "string" ? "" : undefined} title={isNumber ? exact(value, format) : undefined}>
+      <p className="interspan-stat-label">
+        {props.help ? (
+          <Tooltip content={props.help}>
+            <span className="interspan-stat-help" tabIndex={props.href ? undefined : 0}>
+              {props.label}
+            </span>
+          </Tooltip>
+        ) : (
+          props.label
+        )}
+      </p>
+      <p className="interspan-stat-value" data-words={flag(typeof value === "string")} data-muted={flag(props.muted)} title={isNumber ? exact(value, format) : undefined}>
         {value === undefined ? "\u00a0" : isNumber ? compact(value, format) : value}
       </p>
       {previous !== undefined || props.note ? (
@@ -46,7 +73,7 @@ export function Stat(props: {
   );
   const isLoading = value === undefined || undefined;
   return props.href ? (
-    <Anchor className="interspan-stat" href={props.href} aria-busy={isLoading}>
+    <Anchor className="interspan-stat" href={props.href} aria-busy={isLoading} aria-description={props.help}>
       {body}
     </Anchor>
   ) : (

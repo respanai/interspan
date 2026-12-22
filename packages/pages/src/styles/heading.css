@@ -119,13 +119,14 @@
 ) {
   margin-block: 0;
 }
-/* On a phone a document's title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
-   is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
+/* On a phone a document's title keeps the whole line, but for a few marks, which stand at its end. Actions with words stand
+   under it and its line, at the start, 24 below what is above them. Standing on their own they are as tall as their
+   controls, so nothing overhangs the rows around them. */
 @media (max-width: 639px) {
-  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *):has(> .interspan-heading-actions) {
+  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *):has(> .interspan-heading-actions :is(.interspan-button-label, .interspan-segmented, .interspan-file-button, .interspan-field, .interspan-select):not([popover] *)) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *) > .interspan-heading-actions {
+  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *):has(> .interspan-heading-actions :is(.interspan-button-label, .interspan-segmented, .interspan-file-button, .interspan-field, .interspan-select):not([popover] *)) > .interspan-heading-actions {
     grid-column: 1;
     grid-row: auto;
     order: 1;

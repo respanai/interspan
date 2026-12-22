@@ -54,7 +54,7 @@ export type LogoSize = "regular" | "large";
  * The others open in place, as one product. */
 export type AppSwitch = { items: { name: string; href: string }[]; current: string };
 
-/** A row at the foot of an app's sidebar, above the account: Docs, Support. */
+/** A row at the foot of an app's sidebar, above the account: Docs, Support. The one `nav.current` names is the page you are on. */
 export type SecondaryLink = { name: string; href: string; icon?: JSX.Element };
 
 /** The workspace in brief, at the foot of an app's sidebar: up to two figures (what is left, what is spent) that lead to
@@ -249,7 +249,7 @@ function AccountRows(props: { items: MenuAction[] }) {
 
 /** Rows that leave the work for a moment, at the foot of an app's sidebar above the account: Docs, Support, What's new.
  * One off the site ends in ↗ and opens in a new tab. */
-function SecondaryRows(props: { items: SecondaryLink[] }) {
+function SecondaryRows(props: { items: SecondaryLink[]; current?: string }) {
   return (
     <nav class="interspan-nav interspan-sidebar-links" aria-label="More">
       <ul>
@@ -258,7 +258,7 @@ function SecondaryRows(props: { items: SecondaryLink[] }) {
             const isOut = () => /^https?:\/\//.test(l.href);
             return (
               <li>
-                <Anchor href={l.href} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
+                <Anchor href={l.href} aria-current={l.href === props.current ? "page" : undefined} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
                   {l.icon ? <span class="interspan-nav-icon" aria-hidden="true">{l.icon}</span> : null}
                   <span class="interspan-apps-name">{l.name}</span>
                   <Show when={isOut()}>
@@ -359,7 +359,7 @@ function PageSidebar(props: {
         </For>
       </nav>
       <Show when={props.secondary?.length}>
-        <SecondaryRows items={props.secondary ?? []} />
+        <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} />
       </Show>
       <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
       <Show when={props.account || props.social?.length}>
@@ -549,6 +549,9 @@ export function Header(props: {
   card?: SidebarCard;
   /** Who is signed in, at the foot of the menu, with what the account does. */
   account?: Account;
+  /** What in the contents waits for this person, in words: "2 need attention". While the contents are in the menu, its
+   * button wears an orange mark and reads the words out. */
+  attention?: string;
   children?: JSX.Element;
 }) {
   const id = createUniqueId();
@@ -677,7 +680,8 @@ export function Header(props: {
               ref={button}
               class="interspan-header-menu"
               type="button"
-              aria-label="Menu"
+              aria-label={props.attention ? `Menu, ${props.attention}` : "Menu"}
+              data-attention={props.attention ? "" : undefined}
               aria-expanded={open()}
               aria-controls={id}
               onClick={() => (open() ? close(true) : setOpen(true))}
@@ -717,7 +721,7 @@ export function Header(props: {
             <div class="interspan-menu-phone interspan-menu-actions">{props.actions}</div>
           </Show>
           <Show when={props.secondary?.length}>
-            <SecondaryRows items={props.secondary ?? []} />
+            <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} />
           </Show>
           <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
           <Show when={props.account}>
@@ -997,6 +1001,9 @@ export function Page(props: PageShape & {
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
+  /** What in the contents waits for this person, in words: "2 need attention". Where the contents are in the menu (a phone,
+   * a tablet), the menu's button wears an orange mark and reads the words out. */
+  attention?: string;
   children: JSX.Element;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -1091,6 +1098,7 @@ export function Page(props: PageShape & {
         card={props.card}
         scope={props.scope}
         account={props.account}
+        attention={props.attention}
       />
       <Show when={isUnderBar()}>
         <PageSidebar

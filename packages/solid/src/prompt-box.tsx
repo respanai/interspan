@@ -59,6 +59,8 @@ export type PromptBoxProps = {
   leading?: JSX.Element;
   /** Bottom-right actions (steer, stop, primary send). */
   trailing?: JSX.Element;
+  /** Why the message did not go and what to do, in place of the hint, so the composer never moves for it. */
+  error?: string;
   /** Quiet keyboard hint below the frame; hidden automatically on coarse pointers. */
   hint?: JSX.Element;
 };
@@ -198,8 +200,17 @@ export function PromptBox(props: PromptBoxProps) {
           </div>
         </Show>
       </div>
-      <Show when={props.hint}>
-        <div class="interspan-promptbox-hint">{props.hint}</div>
+      <Show
+        when={props.error}
+        fallback={
+          <Show when={props.hint}>
+            <div class="interspan-promptbox-hint">{props.hint}</div>
+          </Show>
+        }
+      >
+        <div class="interspan-promptbox-error" role="alert">
+          {props.error}
+        </div>
       </Show>
     </div>
   );

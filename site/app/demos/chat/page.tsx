@@ -17,6 +17,7 @@ export default function ChatDemo() {
       { name: "Threads", items: [{ name: "Search on a phone", href: "#search" }, { name: "Results layout", href: "#results" }] },
       { name: "Channels", items: [{ name: "#design", href: "/demos/chat/" }, { name: "#engineering", href: "#engineering", badge: { label: "Unread", tone: "unread" } }] },
     ] }}
+    attention="1 needs you"
     secondary={[{ name: "Docs", href: "/pages/chat-workspace/", icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 3h5l2 1 2-1h5v10h-5l-2 1-2-1H1zM8 4v10" /></svg> }]}
   ><ChatWorkspaceBasic as="h1" /></Page>;
 }

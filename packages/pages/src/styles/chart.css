@@ -84,6 +84,11 @@
 .interspan-chart-plot[data-selectable] {
   cursor: pointer;
 }
+/* Dragging across chooses a range, so it never selects words. */
+.interspan-chart-plot[data-zooms] {
+  cursor: crosshair;
+  user-select: none;
+}
 .interspan-chart-plot:focus-visible {
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
   outline-offset: var(--interspan-space-4);
@@ -146,6 +151,17 @@
 }
 .interspan-chart[data-horizontal] .interspan-chart-value {
   color: var(--interspan-color-text-secondary);
+}
+/* Each bar's value at its end: figures, one under the other, in place of an axis. */
+.interspan-chart[data-horizontal] .interspan-chart-values[data-end] :is(.interspan-chart-value, .interspan-chart-sizer) {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+}
+.interspan-chart[data-horizontal][data-second] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.interspan-chart[data-horizontal][data-second] .interspan-chart-axis {
+  display: none;
 }
 /* A row that leads somewhere: its name is the link, a line of the chart high. The one chosen is set in ink. */
 .interspan-chart[data-horizontal] :is(a.interspan-chart-value, .interspan-chart-value:is([data-current], [data-pressed])) {
@@ -359,6 +375,13 @@ button.interspan-chart-name[aria-pressed="false"] {
   stroke-width: var(--interspan-size-line);
   stroke-dasharray: 3 3;
 }
+/* What is expected goes on in the line's own color, dashed, inside a pale band of what is likely. */
+.interspan-chart-line[data-forecast] {
+  stroke-dasharray: 5 4;
+}
+.interspan-chart-range {
+  fill: color-mix(in oklch, var(--interspan-chart-color) 12%, transparent);
+}
 /* Stacked parts are parted by a hairline of paper. */
 .interspan-chart-area,
 .interspan-chart-bar {
@@ -402,6 +425,7 @@ button.interspan-chart-name[aria-pressed="false"] {
   translate: calc(-100% - var(--interspan-space-12)) -50%;
 }
 .interspan-chart-tip-title {
+  white-space: nowrap;
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
@@ -430,7 +454,7 @@ button.interspan-chart-name[aria-pressed="false"] {
   padding-inline-start: 0;
   text-align: start;
 }
-.interspan-chart-tip tr[data-total] > * {
+.interspan-chart-tip tr:is([data-total], [data-aimed]) > * {
   color: var(--interspan-color-text);
 }
 /* A swatch is a square the height of the capitals, standing on the baseline beside its name. */
@@ -542,6 +566,20 @@ button.interspan-chart-name[aria-pressed="false"] {
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
+}
+.interspan-stat-value[data-muted] {
+  color: var(--interspan-color-text-tertiary);
+}
+/* A label that explains itself: dots under it, as a word with a definition has. */
+.interspan-stat-help {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--interspan-color-text-quaternary);
+  text-decoration-thickness: var(--interspan-size-line);
+  text-underline-offset: var(--interspan-space-4);
+  cursor: help;
+}
+a.interspan-stat .interspan-stat-help {
+  cursor: inherit;
 }
 /* A word where a number would stand is set as words are, on the number's line. */
 .interspan-stat-value[data-words] {

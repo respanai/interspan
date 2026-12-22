@@ -72,6 +72,8 @@ export type PromptBoxProps = {
   leading?: ReactNode;
   /** Bottom-right actions (steer, stop, primary send). */
   trailing?: ReactNode;
+  /** Why the message did not go and what to do, in place of the hint, so the composer never moves for it. */
+  error?: string;
   /** Quiet keyboard hint below the frame; hidden automatically on coarse pointers. */
   hint?: ReactNode;
 };
@@ -203,7 +205,13 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
           </div>
         ) : null}
       </div>
-      {props.hint ? <div className="interspan-promptbox-hint">{props.hint}</div> : null}
+      {props.error ? (
+        <div className="interspan-promptbox-error" role="alert">
+          {props.error}
+        </div>
+      ) : props.hint ? (
+        <div className="interspan-promptbox-hint">{props.hint}</div>
+      ) : null}
     </div>
   );
 }

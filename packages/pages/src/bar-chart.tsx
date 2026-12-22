@@ -1,20 +1,20 @@
 "use client";
-import type { PointerEvent } from "react";
 import {
   ChartFrame,
   clearLabels,
+  clockOf,
+  compactColumn,
   ChartTable,
   ChartTip,
   exact,
   fit,
   hiddenAfter,
-  longTime,
   matchScale,
   NAME_TARGET,
   seriesOf,
-  shortTime,
   spreadNames,
   stepOf,
+  tableSeries,
   tickFormatter,
   useActive,
   usePlotSize,
@@ -24,6 +24,7 @@ import {
   xNumber,
   type ChartFormat,
   type ChartProps,
+  type NumberKey,
   type ChartSeries,
   type Tick,
   type ChartName,
@@ -37,7 +38,7 @@ export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & 
 /** The keys of a row whose values are addresses, or missing. */
 type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
 
-type Standing<R extends object> = { horizontal?: false; line?: BarChartLine<R>; href?: never; current?: never };
+type Standing<R extends object> = { horizontal?: false; line?: BarChartLine<R>; href?: never; current?: never; values?: never };
 type Lying<R extends object> = {
   /** Names down the side, one bar to a line: a ranking. */
   horizontal: true;
@@ -46,6 +47,9 @@ type Lying<R extends object> = {
   href?: LinkKey<R>;
   /** The `x` of the row chosen, which stays marked. */
   current?: string | number | null;
+  /** Each bar's value at its end of the chart, in place of the axis. */
+  values?: boolean;
+  onZoom?: never;
 };
 export type BarChartProps<R extends object> = ChartProps<R> & (Standing<R> | Lying<R>);
 
@@ -66,21 +70,21 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const hidden = props.hidden ?? NO_HIDDEN;
   const series = parts.filter((s) => !hidden.includes(s.key));
   const line = over && !hidden.includes(over.key) ? over : undefined;
+  const clock = clockOf(props.timeZone);
   const kind = xKindOf(rows, props.x);
-  const xs = rows.map((r, i) => xNumber(r, props.x, kind, i));
+  const xs = rows.map((r, i) => xNumber(r, props.x, kind, i, clock));
   const step = kind === "time" ? stepOf(xs) : 1;
   const [plotRef, box] = usePlotSize();
   const labelLine = useLabelLine(plotRef);
   const n = rows.length;
   const hrefOf = (row: R) => (props.href && ((row as Record<string, unknown>)[props.href] as string | null | undefined)) || undefined;
-  const pick = (i: number) => {
+  const pick = (i: number, key?: string) => {
     const row = rows[i];
     if (!row) return;
-    props.onSelect?.(row);
+    props.onSelect?.(row, (all.length === 1 ? all[0]?.key : key) as NumberKey<R> | undefined);
     // The name is the link, so the app's own routing sees the press.
     if (hrefOf(row)) plotRef.current?.closest(".interspan-chart")?.querySelectorAll<HTMLElement>(".interspan-chart-values:not([data-end]) > .interspan-chart-value")[i]?.click();
   };
-  const { active, setActive, onKeyDown } = useActive(n, pick);
 
   // Each segment's start and end. Positive values stack up from zero, negative ones down from it.
   const segments = rows.map((r) =>
@@ -121,7 +125,12 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const second = line?.format ? matchScale(lineValues, scale, line.format) : undefined;
   const lineAt = (v: number) => (second ? (v - second.lo) / (second.hi - second.lo) : valueAtAxis(v));
   const secondFmt = second && line?.format ? tickFormatter(second, line.format) : undefined;
-  const endValues: Tick[] | undefined = second && secondFmt ? second.ticks.map((t) => ({ at: lineAt(t), label: secondFmt(t) })) : undefined;
+  // At the plot's end: a second axis, or the value of each bar lying down.
+  const endValues: Tick[] | undefined = props.values
+    ? compactColumn(segments.map((s) => s.up + s.down), format).map((label, i) => ({ at: 1 - (i + 0.5) / n, label }))
+    : second && secondFmt
+      ? second.ticks.map((t) => ({ at: lineAt(t), label: secondFmt(t) }))
+      : undefined;
   const linePoints = line ? rows.map((r, i) => {
     const v = valueAt(r, line.key);
     return v === null ? null : { x: (i + 0.5) * band, y: (1 - lineAt(v)) * H, at: lineAt(v) };
@@ -129,7 +138,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const linePath = (from: number, to: number) =>
     linePoints.slice(from, to).reduce((d, p, i, some) => (p ? `${d}${some[i - 1] ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}` : d), "");
 
-  const xLabelOf = (row: R, i: number) => (kind === "time" ? longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
+  const xLabelOf = (row: R, i: number) => (kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
   const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
   const valueTicks: Tick[] = scale.ticks.map((t) => ({ at: valueAtAxis(t), label: fmt(t) }));
   const rowTicks: Tick[] = (() => {
@@ -138,8 +147,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
     if (kind === "time" && n > 1) {
       // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
-      const spansYears = new Date(xs[0] ?? 0).getFullYear() !== new Date(xs.at(-1) ?? 0).getFullYear();
-      const labelOf = (i: number, every: number) => shortTime(xs[i] ?? 0, step * every, spansYears);
+      const spansYears = clock.yearOf(xs[0] ?? 0) !== clock.yearOf(xs.at(-1) ?? 0);
+      const labelOf = (i: number, every: number) => clock.shortTime(xs[i] ?? 0, step * every, spansYears);
       // A label needs its characters (mono, 8 each at the axis size) and 40 of air before the next. A sparser rhythm can
       // name the month too ("Dec 13" for "13"), so each rhythm is measured with its own labels.
       const shown = (every: number) => rows.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [i] : []));
@@ -175,20 +184,42 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     return spreadNames(list, H, props.onHiddenChange ? Math.max(NAME_TARGET, labelLine) : labelLine * 0.8);
   })();
 
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!n || !band) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const along = horizontal ? e.clientY - rect.top : e.clientX - rect.left;
-    setActive(Math.min(n - 1, Math.max(0, Math.floor(along / band))));
+  // Where a part of a bar or the line is under the pointer, along the values.
+  const seriesAt = (i: number, x: number, y: number) => {
+    const point = linePoints[i];
+    if (line && point && Math.hypot(point.x - x, point.y - y) <= 12) return line.key;
+    const at = horizontal ? x : H - y;
+    return series.find((_, k) => {
+      const p = segments[i]?.parts[k];
+      return p && at >= toPx(Math.min(p.from, p.to)) && at < toPx(Math.max(p.from, p.to));
+    })?.key;
   };
+  const { active, series: aimed, span, on } = useActive(n, {
+    aim: (x, y) => {
+      if (!band) return null;
+      const row = Math.min(n - 1, Math.max(0, Math.floor((horizontal ? y : x) / band)));
+      return { row, series: seriesAt(row, x, y) };
+    },
+    onPick: pick,
+    onZoom:
+      props.onZoom &&
+      ((a, b) => {
+        const from = rows[a];
+        const to = rows[b];
+        if (from && to) props.onZoom?.(from, to);
+      }),
+  });
 
   const tip = (() => {
     if (active === null || !rows[active]) return null;
     const row = rows[active];
+    if (span) return <ChartTip title={span.map((i) => xLabelOf(rows[i] as R, i)).join(" – ")} rows={[]} at={(active + 0.5) / n} />;
     const isPartial = props.partial && active === n - 1;
-    const bars = [...series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), format), tone: s.tone, shade: s.shade, field: true }));
+    // Which one a press would choose is said where there is a choice.
+    const isAimed = (key: string) => Boolean(props.onSelect) && all.length > 1 && key === aimed;
+    const bars = [...series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
     const total = series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
-    const lineRow = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? format), tone: line.tone, shade: line.shade }] : [];
+    const lineRow = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
     const tipRows = [...bars, ...(series.length > 1 ? [{ name: "Total", value: exact(total, format), total: true }] : []), ...lineRow];
     const title = `${xLabelOf(row, active)}${isPartial ? ", so far" : ""}`;
     const middle = (active + 0.5) / n;
@@ -215,27 +246,24 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       size={size}
       horizontal={horizontal ? { rows: Math.max(1, n) } : undefined}
       values={horizontal ? rowTicks : valueTicks}
-      xLabels={horizontal ? valueTicks : clearLabels(rowTicks, W)}
+      xLabels={props.values ? [] : horizontal ? valueTicks : clearLabels(rowTicks, W)}
       names={names}
       onName={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(all, hidden, key)))}
       endValues={endValues}
-      onValue={horizontal && props.onSelect ? pick : undefined}
+      onValue={horizontal && props.onSelect ? (i) => pick(i) : undefined}
       plotRef={plotRef}
       selectable={Boolean(props.onSelect ?? props.href)}
       empty={props.data !== undefined && n === 0}
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={all} format={format} />}
-      onKeyDown={onKeyDown}
-      onPointerMove={onPointerMove}
-      onPointerLeave={() => setActive(null)}
-      onBlur={() => setActive(null)}
-      onClick={() => active !== null && pick(active)}
+      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={tableSeries(all, props.label)} format={format} />}
+      on={on}
+      zooms={Boolean(props.onZoom)}
     >
       {W && H ? (
         <svg className="interspan-chart-svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-          {scale.ticks.map((t) => {
+          {(props.values ? [] : scale.ticks).map((t) => {
             const at = Math.round(horizontal ? toPx(t) : H - toPx(t)) + 0.5;
             return horizontal ? (
               <line key={t} className="interspan-chart-grid" data-zero={t === 0 ? "" : undefined} x1={at} x2={at} y1={0} y2={H} />
@@ -247,7 +275,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
           {active !== null ? (
             <rect
               className="interspan-chart-band"
-              {...(horizontal ? { x: 0, y: active * band, width: W, height: band } : { x: active * band, y: 0, width: band, height: H })}
+              {...(horizontal ? { x: 0, y: active * band, width: W, height: band } : { x: (span?.[0] ?? active) * band, y: 0, width: (span ? span[1] - span[0] + 1 : 1) * band, height: H })}
             />
           ) : null}
           {rows.map((_, i) => (

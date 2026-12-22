@@ -85,12 +85,15 @@
    above it. What passes under it fades out as it does at every scroll edge (ScrollArea), and only once it has moved. On a
    phone the title scrolls away and leaves the window to the work, which fades under the header instead. */
 @media (min-width: 640px) {
+  /* A page's title is as tall as its actions with or without them, in a screen's own bar too, so it stands at one place on
+     every page of the app. */
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] {
+    grid-template-rows: minmax(var(--interspan-control-small-height), auto);
+  }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
     position: sticky;
     top: calc(var(--interspan-size-header) + var(--interspan-page-top));
     z-index: 1;
-    /* As tall as its actions with or without them, so the title stands at one place on every page of the app. */
-    grid-template-rows: minmax(var(--interspan-control-small-height), auto);
     padding-block-end: var(--interspan-space-16);
     margin-block-end: calc(var(--interspan-space-16) * -1);
     background: var(--interspan-color-bg);
@@ -524,6 +527,7 @@
   display: block;
   height: var(--interspan-header-logo);
   width: auto;
+  max-width: none; /* The names beside it never squeeze it. */
   overflow: visible;
 }
 /* With no name, the logo stands alone: no hairline. */
@@ -651,6 +655,7 @@
   display: flex;
   align-items: center;
   gap: var(--interspan-space-24);
+  white-space: nowrap; /* A name never breaks: a row that has no room for it is crowded, and folds into the menu. */
 }
 .interspan-header-links a {
   position: relative;
@@ -761,6 +766,11 @@
 .interspan-header-menu[aria-expanded="true"]::after {
   translate: -50% -50%;
   rotate: -45deg;
+}
+/* Something in the menu waits for you: a square on the lines' far corner. Open, the menu says it itself. */
+.interspan-header-menu[data-attention][aria-expanded="false"] {
+  background: linear-gradient(var(--interspan-color-warning), var(--interspan-color-warning)) no-repeat
+    calc(50% + var(--interspan-size-mark) / 2) calc(50% - var(--interspan-space-12)) / var(--interspan-space-8) var(--interspan-space-8);
 }
 @media (max-width: 1099px) {
   .interspan-header[data-menu="nav"] .interspan-header-menu {

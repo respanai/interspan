@@ -1,0 +1,24 @@
+{
+  "name": "interspan-writing",
+  "type": "registry:component",
+  "title": "Interspan writing",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.136.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/writing.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/writing.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/writing.tsx",
+      "content": "\"use client\";\nimport type { Ref } from \"react\";\nimport { flag } from \"./flag\";\n\n/**\n * A place to write without a box: the page itself takes the words. It grows with the text, so the page scrolls, not the\n * field. title: one line for a title, newlines become spaces. lead: the line under a title. reading: a letter or a\n * comment. source: Markdown or code, in mono, at reading size.\n * `label` names it for a screen reader; the placeholder shows what goes there.\n */\nexport function Writing({ ref, ...props }: {\n  size: \"title\" | \"lead\" | \"reading\" | \"source\";\n  label: string;\n  value: string;\n  onChange: (value: string) => void;\n  placeholder?: string;\n  required?: boolean;\n  disabled?: boolean;\n  ref?: Ref<HTMLTextAreaElement>;\n}) {\n  const isTitle = props.size === \"title\";\n  return (\n    <textarea\n      ref={ref}\n      className=\"interspan-writing\"\n      data-size={props.size}\n      data-disabled={flag(props.disabled)}\n      rows={1}\n      aria-label={props.label}\n      placeholder={props.placeholder}\n      required={props.required}\n      disabled={props.disabled}\n      spellCheck={props.size !== \"source\"}\n      value={props.value}\n      onChange={(e) => props.onChange(isTitle ? e.currentTarget.value.replace(/\\n/g, \" \") : e.currentTarget.value)}\n    />\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/writing.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/writing.css",
+      "content": "/* Writing: a textarea that is only text. No line, no box, no ring on a click; the caret shows where you are.\n   It grows with the text (field-sizing), so nothing inside it scrolls. */\n@layer interspan.components {\n.interspan-writing {\n  display: block;\n  width: 100%;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: var(--interspan-color-text);\n  outline: 0;\n  resize: none;\n  overflow: hidden;\n  field-sizing: content;\n}\n.interspan-writing::placeholder {\n  color: var(--interspan-color-text-tertiary);\n  opacity: 1;\n}\n.interspan-writing[data-size=\"title\"] {\n  font: var(--interspan-font-display);\n  letter-spacing: var(--interspan-tracking-display);\n}\n.interspan-writing[data-size=\"lead\"] {\n  font: var(--interspan-font-lead);\n  letter-spacing: var(--interspan-tracking-lead);\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-writing[data-size=\"reading\"] {\n  min-height: var(--interspan-space-104);\n  font: var(--interspan-font-reading);\n  letter-spacing: var(--interspan-tracking-reading);\n}\n.interspan-writing[data-size=\"source\"] {\n  min-height: calc(var(--interspan-space-168) * 3);\n  font: var(--interspan-font-code);\n  letter-spacing: var(--interspan-tracking-code);\n}\n.interspan-writing:focus-visible {\n  outline: none;\n}\n.interspan-writing[data-disabled] {\n  color: var(--interspan-color-text-secondary);\n  cursor: not-allowed;\n}\n@media (max-width: 639px) {\n  .interspan-writing[data-size=\"source\"] {\n    font-size: var(--interspan-size-input-phone);\n  }\n}\n}\n"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export default function Page() {
             [<Code key="b" copy>tone</Code>, "neutral, success, warning, error", "neutral"],
             [<Code key="c" copy>label</Code>, "Names the trend; without it the line is decoration", "None"],
             [<Code key="d" copy>points</Code>, "What each value is (a day, an hour), shown in the tip", "None"],
-            [<Code key="e" copy>format</Code>, "count, money, percent, duration", "count"],
+            [<Code key="e" copy>format</Code>, 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
           ]}
         />
       </Section>

@@ -41,7 +41,10 @@
   width: fit-content;
   cursor: pointer;
 }
+/* With no words to hold the line open, the box alone keeps the height it is centered in. */
 .interspan-choice-option:has(> .interspan-visually-hidden) {
+  box-sizing: border-box;
+  min-block-size: var(--interspan-choice-height);
   padding-inline-start: var(--interspan-choice-mark);
 }
 /* Words that run to a second line stand closer to each other than to the next option, so the list still reads as options

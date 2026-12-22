@@ -21,6 +21,16 @@
   flex: 1;
   min-inline-size: 0;
 }
+/* The bar's height is the work's loss, so a long title there ends after two lines. The padding keeps its
+   descenders inside the clip and the third line out of it, and the margin takes it back. */
+.interspan-app-frame-bar .interspan-heading-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+}
 .interspan-app-frame-body {
   position: relative;
   display: grid;
