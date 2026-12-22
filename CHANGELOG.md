@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.112.2 (2026-12-22)
+
+- Page: an app's titles stand at one place, with actions beside them or none.
+
 ## 0.112.1 (2026-12-22)
 
 - modeScript: a light, dark or system choice made in another tab, or in another app on the same domain, reaches this page at once (the storage event), and so does one made while the page sat in the back/forward cache (pageshow).
