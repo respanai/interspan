@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.2 (2026-12-22)
+
+- Checkbox: in a Row, checkboxes share one line. The first stood 4 lower than the rest at a gap of 16, because the rule that joins a column of checkboxes into one list also reached a Row.
+
 ## 0.111.1 (2026-12-21)
 
 - Side menu: the logo, hairline and app switch stand 12 apart, not 16, so an app's name such as "Span-03" reads whole beside a wordmark in the 240 menu.
