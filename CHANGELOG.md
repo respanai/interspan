@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.113.1 (2026-12-22)
+
+- Page: on a phone an app sets its words in three sizes: a 22 title, 16 for a section's name and what is typed, 13 for the rest. Buttons, pickers, switches and lines of words are 13, as its tables are. Controls stay 44 high.
+- The same in `@interspan/solid`.
+
 ## 0.113.0 (2026-12-22)
 
 - Page: `width="column"` for an app of forms and reports. Everything stops at 1008 in the middle of the window, so a form, a table and a chart share their edges on a wide screen. A page title stands at one height with or without a button beside it, and keeps the button on its line on a phone.

@@ -26,10 +26,9 @@
 .interspan-button[data-size] {
   font-weight: var(--interspan-font-weight-strong);
 }
-/* In a row of controls on a phone, words the size of the fields' words beside it. */
+/* In a row of controls on a phone, words the size of the fields' words beside it. An app's keep the label size. */
 @media (max-width: 639px) {
-  .interspan-sized[data-size] .interspan-button,
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-button:not(.interspan-table *) {
+  .interspan-sized[data-size]:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) .interspan-button {
     font-size: var(--interspan-size-input-phone);
   }
 }
