@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.119.1 (2026-12-22)
+
+- Heading: on a phone an app title with a FileButton beside another button puts them under the title, as it does two buttons.
+- The same in `@interspan/solid`.
+
 ## 0.119.0 (2026-12-22)
 
 - RadioGroup: an option takes a `description`, what the choice means, under its label, and `disabled` for one choice that can't be picked.
