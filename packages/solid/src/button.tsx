@@ -60,10 +60,26 @@ type AsButton = NotALink & {
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
 type AsCopy = NotALink & { copy: string; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never; pending?: never; saved?: never } & NoButtonProps;
 
-export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
+/** The place someone is already in, standing where the button that leads there stands on other pages: the same size, quiet,
+ * read out as the current page, and nothing to press. */
+type AsCurrent = Omit<Common, "variant" | "disabled"> & { current: true; children: JSX.Element };
+
+type ActionProps = Common & { current?: never } & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
+
+export type ButtonProps = ActionProps | AsCurrent;
 
 /** A button owns its size. It takes no class and no style, so a page cannot give it another one. */
 export function Button(props: ButtonProps) {
+  return (
+    <Show when={props.current} fallback={<ActionButton {...(props as ActionProps)} />}>
+      <span {...passThrough(props)} class="interspan-button" data-size={props.size ?? "small"} data-size-default={flag(props.size === undefined)} data-variant="current" data-full-width={flag(props.fullWidth)} aria-current="page">
+        <span class="interspan-button-label">{props.children}</span>
+      </span>
+    </Show>
+  );
+}
+
+function ActionButton(props: ActionProps) {
   const isIconOnly = () => props.label !== undefined;
   // Words that leave the site end in the arrow Link draws, so a reader knows before the press. The page never types it.
   const isOut = () => props.href !== undefined && props.newTab !== false && /^https?:\/\//.test(props.href);

@@ -6,9 +6,13 @@ import appframe_board from "./appframe/board";
 import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
+import avatar_round from "./avatar/round";
 import badge_basic from "./badge/basic";
+import badge_status from "./badge/status";
 import barchart_basic from "./barchart/basic";
 import barchart_horizontal from "./barchart/horizontal";
+import barchart_line from "./barchart/line";
+import barchart_links from "./barchart/links";
 import barchart_negative from "./barchart/negative";
 import barchart_stacked from "./barchart/stacked";
 import brandmark_basic from "./brandmark/basic";
@@ -38,6 +42,7 @@ import checkbox_error from "./checkbox/error";
 import clauses_basic from "./clauses/basic";
 import clauses_numbered from "./clauses/numbered";
 import code_block from "./code/block";
+import code_copy_text from "./code/copy-text";
 import code_diagram from "./code/diagram";
 import code_highlight from "./code/highlight";
 import code_inline from "./code/inline";
@@ -48,6 +53,7 @@ import code_title from "./code/title";
 import codegroup_basic from "./codegroup/basic";
 import codegroup_synced from "./codegroup/synced";
 import command_basic from "./command/basic";
+import command_live from "./command/live";
 import comment_basic from "./comment/basic";
 import compare_basic from "./compare/basic";
 import contents_basic from "./contents/basic";
@@ -78,10 +84,12 @@ import filegrid_library from "./filegrid/library";
 import form_compact from "./form/compact";
 import form_settings from "./form/settings";
 import form_sign_in from "./form/sign-in";
+import heading_facts from "./heading/facts";
 import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import inspector_column from "./inspector/column";
 import inspector_docked from "./inspector/docked";
+import inspector_sheet from "./inspector/sheet";
 import layout_beside from "./layout/beside";
 import layout_controls from "./layout/controls";
 import layout_grid from "./layout/grid";
@@ -96,6 +104,7 @@ import link_data from "./link/data";
 import link_provider from "./link/provider";
 import link_variants from "./link/variants";
 import linkcard_basic from "./linkcard/basic";
+import linkcard_logos from "./linkcard/logos";
 import linkcard_names from "./linkcard/names";
 import linkrow_basic from "./linkrow/basic";
 import list_bullet from "./list/bullet";
@@ -177,6 +186,7 @@ import table_select from "./table/select";
 import table_sortable from "./table/sortable";
 import table_unfold from "./table/unfold";
 import tabs_basic from "./tabs/basic";
+import tabs_links from "./tabs/links";
 import tabs_switch from "./tabs/switch";
 import terminalframe_basic from "./terminalframe/basic";
 import tiles_basic from "./tiles/basic";
@@ -187,6 +197,7 @@ import toast_dialog from "./toast/dialog";
 import toast_progress from "./toast/progress";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
+import tooltip_keys from "./tooltip/keys";
 import video_clip from "./video/clip";
 import video_live from "./video/live";
 import video_tile from "./video/tile";
@@ -202,9 +213,13 @@ export const examples = {
   "areachart/stacked": areachart_stacked,
   "artifactframe/basic": artifactframe_basic,
   "avatar/basic": avatar_basic,
+  "avatar/round": avatar_round,
   "badge/basic": badge_basic,
+  "badge/status": badge_status,
   "barchart/basic": barchart_basic,
   "barchart/horizontal": barchart_horizontal,
+  "barchart/line": barchart_line,
+  "barchart/links": barchart_links,
   "barchart/negative": barchart_negative,
   "barchart/stacked": barchart_stacked,
   "brandmark/basic": brandmark_basic,
@@ -234,6 +249,7 @@ export const examples = {
   "clauses/basic": clauses_basic,
   "clauses/numbered": clauses_numbered,
   "code/block": code_block,
+  "code/copy-text": code_copy_text,
   "code/diagram": code_diagram,
   "code/highlight": code_highlight,
   "code/inline": code_inline,
@@ -244,6 +260,7 @@ export const examples = {
   "codegroup/basic": codegroup_basic,
   "codegroup/synced": codegroup_synced,
   "command/basic": command_basic,
+  "command/live": command_live,
   "comment/basic": comment_basic,
   "compare/basic": compare_basic,
   "contents/basic": contents_basic,
@@ -274,10 +291,12 @@ export const examples = {
   "form/compact": form_compact,
   "form/settings": form_settings,
   "form/sign-in": form_sign_in,
+  "heading/facts": heading_facts,
   "heading/page": heading_page,
   "heading/section": heading_section,
   "inspector/column": inspector_column,
   "inspector/docked": inspector_docked,
+  "inspector/sheet": inspector_sheet,
   "layout/beside": layout_beside,
   "layout/controls": layout_controls,
   "layout/grid": layout_grid,
@@ -292,6 +311,7 @@ export const examples = {
   "link/provider": link_provider,
   "link/variants": link_variants,
   "linkcard/basic": linkcard_basic,
+  "linkcard/logos": linkcard_logos,
   "linkcard/names": linkcard_names,
   "linkrow/basic": linkrow_basic,
   "list/bullet": list_bullet,
@@ -373,6 +393,7 @@ export const examples = {
   "table/sortable": table_sortable,
   "table/unfold": table_unfold,
   "tabs/basic": tabs_basic,
+  "tabs/links": tabs_links,
   "tabs/switch": tabs_switch,
   "terminalframe/basic": terminalframe_basic,
   "tiles/basic": tiles_basic,
@@ -383,6 +404,7 @@ export const examples = {
   "toast/progress": toast_progress,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
+  "tooltip/keys": tooltip_keys,
   "video/clip": video_clip,
   "video/live": video_live,
   "video/tile": video_tile,

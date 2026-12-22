@@ -2,13 +2,41 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.119.2 (2026-12-22)
+## 0.122.0 (2026-12-22)
 
 - Table: a row's menu is a smaller mark, and open its fill ends where the row's line does. What opens from the end of a row lines up with that edge too, so neither hangs past the table.
 - Row: a mark that opens a menu stays inside the row's ends.
 - Page: what scrolls under an app's title fades out, as it does in every ScrollArea, in place of a hard cut at a hairline. It fades under every header too, not only over a fixed footer, and in the phone menu.
 - Page: an app's bar and title hold still when the page is pulled past its top or end with a mouse or trackpad.
 - Command, the emoji grid and a Table with `fill` fade at their scroll edges.
+- The same in `@interspan/solid`.
+
+## 0.121.0 (2026-12-22)
+
+- Command: `sources` are looked up while someone types. Each shows as it answers and can fail on its own, with Try again. The line someone moved to stays chosen while answers arrive.
+- Command: a line takes an `icon`, a `detail` after its title and `keys` at its end. `start` names the groups listed before anything is typed. `open` and `onOpenChange` let the page draw its own opener.
+- Inspector: `open` makes it a sheet over the page. `onPrevious` and `onNext` step through a list, `loading` holds what is shown while the next one comes, and `actions` stay in view at the foot.
+- BarChart: `line` draws a line over the bars, on an axis of its own when it has its own `format`. In a horizontal chart `href` makes each name a link, and `current` marks one row.
+- BarChart, LineChart and AreaChart: `hidden` and `onHiddenChange` let a reader hide a series by its name.
+- Charts: a tick is written with all the decimals its step needs, so 250 reads 0.25K, not 0.3K. A day counted once is named once.
+- Tooltip: `keys` shows the keys that do the same, and `detail` adds a second line. A sentence wraps at a card's width.
+- TabLinks: tabs whose views are pages, as real links. A tab's `count` can be words, such as "98+".
+- Heading: `badges` beside the title, and `facts` on one line under it.
+- Status: a square in the color of what it means, then the words, for a column or running text.
+- CopyText: a value in a line or a cell that copies on a click and answers in place.
+- ProviderLogo: `colored` draws it in the provider's own color, and `src` with `label` shows any other provider's picture.
+- Avatar: `round`.
+- Table: a column's edge shows only while it is dragged or has the focus. Nothing in a header answers the pointer.
+- The same in `@interspan/solid`.
+
+## 0.120.0 (2026-12-22)
+
+- Page `scope` opens two levels: the workspaces, and beside them the projects of the one pointed at. A phone shows one level at a time, with the workspace over its projects as the way back. From nine projects up, a search finds one in any workspace.
+- Page `scope` takes `workspaces`, each with its `projects`, then `current` and `onChange`, both a project. It took a `workspace` and a `project` layer. `ScopeLayer` is gone.
+- Button: `current` names the place someone is already in, where the button that leads there stands on other pages: the same size, quiet, and nothing to press.
+- Page `header="both"`: the bar stands on the site's margins at both ends, so its logo and actions are where the site's bar has them. The sidebar's rows start under the logo, and one column runs to the bar's end.
+- Page `header="both"`: the search is the first of the rows. In a sidebar its keys are two quiet letters, with no caps.
+- A group of places with no name leaves no empty line.
 - The same in `@interspan/solid`.
 
 ## 0.119.1 (2026-12-22)

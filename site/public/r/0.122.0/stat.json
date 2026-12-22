@@ -1,0 +1,22 @@
+{
+  "name": "interspan-stat",
+  "type": "registry:component",
+  "title": "Interspan stat",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.122.0/base.json",
+    "https://interspan.respan.ai/r/0.122.0/change.json",
+    "https://interspan.respan.ai/r/0.122.0/chart.json",
+    "https://interspan.respan.ai/r/0.122.0/link.json",
+    "https://interspan.respan.ai/r/0.122.0/sparkline.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/stat.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/stat.tsx",
+      "content": "import { Change } from \"./change\";\nimport type { GoodWhen } from \"./change-of\";\nimport { compact, exact, type ChartFormat } from \"./chart-format\";\nimport { Anchor } from \"./link\";\nimport { Sparkline } from \"./sparkline\";\n\n/**\n * One number, or a word (\"Async\"), with its label, and how it moved against the period before. The change is green when it\n * is good and red when it is bad, which for costs, errors and latency means down: say so with `goodWhen=\"down\"`. A rate\n * moves in points. With `href` the whole stat is one link.\n */\nexport function Stat(props: {\n  label: string;\n  /** Left out while loading: the label stays and the number's place is kept. */\n  value: number | string | undefined;\n  format?: ChartFormat;\n  /** The same measure, the period before. null keeps its line while it is not known yet. */\n  previous?: number | null;\n  goodWhen?: GoodWhen;\n  /** A few words under the number: \"15 customers\", \"in 249B\". */\n  note?: string;\n  /** The values that led here, drawn under the number. */\n  trend?: readonly (number | null)[];\n  /** Where the number comes from: the page with its rows. */\n  href?: string;\n}) {\n  const { value, previous } = props;\n  const format = props.format ?? \"count\";\n  const isNumber = typeof value === \"number\";\n  const isRate = format === \"percent\";\n  const change = !isNumber || typeof previous !== \"number\" ? null : isRate ? value - previous : previous ? (value - previous) / Math.abs(previous) : null;\n  const body = (\n    <>\n      <p className=\"interspan-stat-label\">{props.label}</p>\n      <p className=\"interspan-stat-value\" data-words={typeof value === \"string\" ? \"\" : undefined} title={isNumber ? exact(value, format) : undefined}>\n        {value === undefined ? \"\\u00a0\" : isNumber ? compact(value, format) : value}\n      </p>\n      {previous !== undefined || props.note ? (\n        <p className=\"interspan-stat-foot\">\n          <Change value={change} unit={isRate ? \"points\" : \"percent\"} goodWhen={props.goodWhen} />\n          {props.note || change === null ? <span>{props.note ?? \"\\u00a0\"}</span> : null}\n        </p>\n      ) : null}\n      {props.trend ? <Sparkline values={props.trend} format={format} /> : null}\n    </>\n  );\n  const isLoading = value === undefined || undefined;\n  return props.href ? (\n    <Anchor className=\"interspan-stat\" href={props.href} aria-busy={isLoading}>\n      {body}\n    </Anchor>\n  ) : (\n    <div className=\"interspan-stat\" aria-busy={isLoading}>\n      {body}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

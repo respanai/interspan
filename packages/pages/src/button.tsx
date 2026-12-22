@@ -57,10 +57,25 @@ type AsButton = NotALink & {
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
 type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 
-export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
+/** The place someone is already in, standing where the button that leads there stands on other pages: the same size, quiet,
+ * read out as the current page, and nothing to press. */
+type AsCurrent = Omit<Common, "variant" | "disabled"> & { current: true; children: ReactNode };
+
+type ActionProps = Common & { current?: never } & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
+
+export type ButtonProps = ActionProps | AsCurrent;
 
 /** A button owns its size. It takes no class name and no style, so a page cannot give it another one. */
-export function Button({ ref, ...props }: ButtonProps) {
+export function Button(props: ButtonProps) {
+  if (!props.current) return <ActionButton {...props} />;
+  return (
+    <span {...passThrough(props)} className="interspan-button" data-size={props.size ?? "small"} data-size-default={flag(props.size === undefined)} data-variant="current" data-full-width={flag(props.fullWidth)} aria-current="page">
+      <span className="interspan-button-label">{props.children}</span>
+    </span>
+  );
+}
+
+function ActionButton({ ref, ...props }: ActionProps) {
   const isIconOnly = props.label !== undefined;
   // Words that leave the site end in the arrow Link draws, so a reader knows before the press. The page never types it.
   // One that opens in place (newTab false) stays with the reader's own product, so it has none.

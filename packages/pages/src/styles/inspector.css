@@ -1,4 +1,4 @@
-/* Inspector: one selected thing in detail, docked beside the work. Three levels of text and no more: the title
+/* Inspector: one selected thing in detail, docked beside the work or on a sheet over it. Three levels of text and no more: the title
    (heading), a section's name (body, strong), the content (body). A name never reads smaller or quieter than its rows. The head stays put and the sections scroll under
    it in their own box. Every section has the same padding and parts from the next by a hairline, so nothing in a panel
    sets its own gaps. All text is trimmed to its letters, so every gap is the space you see. */
@@ -7,7 +7,7 @@
   display: grid;
   min-inline-size: 0;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   block-size: 100%;
   min-block-size: 0;
   background: var(--interspan-color-bg);
@@ -16,7 +16,7 @@
 /* A filename or issue title can wrap well beyond the panel. In a dock the header
    can scroll once it would otherwise crowd the content out of the panel. */
 .interspan-inspector:not([data-standing]) {
-  grid-template-rows: fit-content(50%) minmax(0, 1fr);
+  grid-template-rows: fit-content(50%) minmax(0, 1fr) auto;
 }
 .interspan-inspector:not([data-standing]) > .interspan-inspector-head {
   overflow: auto;
@@ -43,22 +43,39 @@
 .interspan-inspector-head h2 {
   overflow-wrap: anywhere;
 }
-/* The system's cross, centered on the title's first line of capitals. The button is a full touch target that takes no room. */
-.interspan-inspector-close {
-  position: relative;
+/* The steps and the cross, centered on the title's first line of capitals. Each is a full touch target that takes no
+   room, and the last one's mark ends on the head's edge. */
+.interspan-inspector-controls {
+  --interspan-inspector-control: var(--interspan-size-target);
+  display: flex;
   align-self: start;
-  inline-size: var(--interspan-size-target);
-  block-size: var(--interspan-size-target);
   margin-block: calc(0.5cap - var(--interspan-size-target) / 2) calc(var(--interspan-size-target) / -2);
-  margin-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2);
+  margin-inline: calc((var(--interspan-size-box) - var(--interspan-inspector-control)) / 2);
+  font: var(--interspan-font-heading);
+}
+.interspan-inspector-control {
+  position: relative;
+  inline-size: var(--interspan-inspector-control);
+  block-size: var(--interspan-size-target);
+  padding: 0;
   border: 0;
   background: none;
   color: var(--interspan-color-text-secondary);
-  font: var(--interspan-font-heading);
+  font: inherit;
   cursor: pointer;
   transition: color var(--interspan-duration-fast);
 }
-.interspan-inspector-close::after {
+/* A pointer needs less room than a finger, so three marks stand as a group. */
+@media (hover: hover) and (pointer: fine) {
+  .interspan-inspector-controls:has([data-mark="next"]) {
+    --interspan-inspector-control: var(--interspan-control-small-height);
+  }
+}
+.interspan-inspector-control:disabled {
+  color: var(--interspan-color-text-quaternary);
+  cursor: default;
+}
+.interspan-inspector-control::after {
   content: "";
   position: absolute;
   inset-inline-start: 50%;
@@ -67,22 +84,31 @@
   block-size: var(--interspan-size-box);
   translate: -50% -50%;
   background: currentColor;
-  mask: var(--interspan-glyph-close) center / 100% no-repeat;
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+}
+.interspan-inspector-control[data-mark="previous"]::after {
+  rotate: 180deg;
+}
+.interspan-inspector-control[data-mark="close"]::after {
+  mask-image: var(--interspan-glyph-close);
 }
 /* A forced canvas background erases a masked glyph. Keep only the mark in system ink. */
 @media (forced-colors: active) {
-  .interspan-inspector-close::after {
+  .interspan-inspector-control::after {
     forced-color-adjust: none;
     background-color: ButtonText;
   }
+  .interspan-inspector-control:disabled::after {
+    background-color: GrayText;
+  }
 }
 @media (hover: hover) {
-  .interspan-inspector-close:hover {
+  .interspan-inspector-control:not(:disabled):hover {
     color: var(--interspan-color-text);
   }
 }
-/* The mask clips a ring on the glyph. Inset the button's own ring around the cross. */
-.interspan-inspector-close:focus-visible {
+/* The mask clips a ring on the glyph. Inset the button's own ring around the mark. */
+.interspan-inspector-control:focus-visible {
   outline-offset: calc(var(--interspan-space-8) * -1);
 }
 /* The state, once, then the line under the title: when, where, who. */
@@ -100,6 +126,19 @@
 .interspan-inspector-meta > .interspan-badge {
   margin-inline-end: var(--interspan-space-8);
 }
+/* What it holds goes faint while the next is on its way, and keeps its place. */
+.interspan-inspector-body[aria-busy="true"] {
+  opacity: var(--interspan-opacity-held);
+}
+/* What can be done with it, the main one first, in view under the sections. */
+.interspan-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  padding: var(--interspan-space-16);
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+}
 .interspan-inspector-body {
   display: flex;
   flex-direction: column;
@@ -113,7 +152,7 @@
 .interspan-inspector[data-standing] .interspan-inspector-head {
   padding: 0 0 var(--interspan-space-16);
 }
-.interspan-inspector[data-standing] .interspan-inspector-section {
+.interspan-inspector[data-standing] :is(.interspan-inspector-section, .interspan-inspector-actions) {
   padding-inline: 0;
 }
 .interspan-inspector-section {
@@ -134,6 +173,87 @@
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
   text-box: trim-both cap alphabetic;
+}
+/* Over the page: a sheet as tall as the window, on its end side, as wide as a wide dialog. The veil is a dialog's. It
+   comes a short way from its side and fades in, and leaves faster than it came. On a phone it takes the whole window. */
+.interspan-inspector-sheet {
+  box-sizing: border-box;
+  margin: 0 0 0 auto;
+  width: 100%;
+  max-width: calc(var(--interspan-space-168) * 4);
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  opacity: 0;
+  translate: var(--interspan-travel) 0;
+}
+.interspan-inspector-sheet:focus-visible {
+  outline: none;
+}
+.interspan-inspector-sheet::backdrop {
+  background: var(--interspan-color-bg-overlay);
+  opacity: 0;
+}
+.interspan-inspector-sheet,
+.interspan-inspector-sheet::backdrop {
+  transition:
+    opacity var(--interspan-duration-leave) var(--interspan-ease-leave),
+    translate var(--interspan-duration-leave) var(--interspan-ease-leave),
+    overlay var(--interspan-duration-leave) allow-discrete,
+    display var(--interspan-duration-leave) allow-discrete;
+}
+.interspan-inspector-sheet[open] {
+  opacity: 1;
+  translate: 0;
+}
+.interspan-inspector-sheet[open]::backdrop {
+  opacity: var(--interspan-opacity-veil);
+}
+.interspan-inspector-sheet[open],
+.interspan-inspector-sheet[open]::backdrop {
+  transition-duration: var(--interspan-duration-arrive);
+  transition-timing-function: var(--interspan-ease-arrive);
+}
+@starting-style {
+  .interspan-inspector-sheet[open] {
+    opacity: 0;
+    translate: var(--interspan-travel) 0;
+  }
+  .interspan-inspector-sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-inspector-sheet,
+  .interspan-inspector-sheet::backdrop {
+    transition: none;
+  }
+}
+@media (min-width: 640px) {
+  .interspan-inspector-sheet :is(.interspan-inspector-head, .interspan-inspector-section, .interspan-inspector-actions) {
+    padding-inline: var(--interspan-space-24);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-inspector-sheet {
+    border: 0;
+  }
+  .interspan-inspector-sheet .interspan-inspector-actions {
+    padding-block-end: calc(var(--interspan-space-16) + env(safe-area-inset-bottom));
+  }
+  .interspan-inspector-actions .interspan-button {
+    --interspan-control-height: var(--interspan-control-large-height);
+    --interspan-control-padding: var(--interspan-control-large-padding);
+    --interspan-control-font: var(--interspan-font-body);
+    --interspan-control-tracking: var(--interspan-tracking-body);
+    --interspan-button-icon-size: var(--interspan-size-icon-large);
+  }
 }
 /* Properties: names in one column as wide as a short name, values from one edge. */
 .interspan-properties {

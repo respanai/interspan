@@ -9,7 +9,7 @@ import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
 import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
-import { ScopePicker, type ProjectScope } from "./picker";
+import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
 import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
@@ -131,7 +131,9 @@ function NavList(props: { items: HeaderLink[] }) {
 /** The contents as a tree: pages, and folders that open and close. A folder holding this page starts open. */
 /** A group's name over its items: quiet, and a link to the group's own page when it has one. */
 function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
+  // A group with no name and nothing to add is its rows alone, with no empty line over them.
   return (
+    <Show when={props.group.name || props.group.onAction}>
     <div class="interspan-nav-name">
       <Text as="div" size="label" tone="secondary">
         <Show when={props.group.href} fallback={props.group.name}>
@@ -153,6 +155,7 @@ function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
         />
       ) : null}
     </div>
+    </Show>
   );
 }
 
@@ -936,7 +939,7 @@ type PageShape =
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
       secondary?: SecondaryLink[];
       /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
-       * width. It opens one list of both, searched once it is long. Not with `apps` or a `name`. */
+       * width. It opens the workspaces and the projects of each, with a search once there are many. Not with `apps` or a `name`. */
       scope?: ProjectScope;
       /** The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width. */
       card?: SidebarCard;
@@ -946,7 +949,8 @@ type PageShape =
   | {
       /** both: the header across the window, with the brand, the links, the icon links and the actions, and the app's sidebar
        * under it, on one ground, so the two frame the work. The bar keeps the logo and actions of a fluid page, as the site
-       * has them, and the logo starts where the sidebar's rows do. */
+       * has them and on its margins, so nothing in it moves between the two. The sidebar's rows start under the logo, and one
+       * column of an app ends under the last action. */
       header: "both";
       layout?: PageLayout;
       modeSwitch?: never;
@@ -954,7 +958,7 @@ type PageShape =
       sidebarSearch?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
-      /** The workspace and project shown, beside the logo: one control, opening one list of both. With it, `brand` is the mark alone. */
+      /** The workspace and project shown, beside the logo: one control, opening the workspaces and the projects of each. With it, `brand` is the mark alone. */
       scope?: ProjectScope;
       account?: Account;
     };

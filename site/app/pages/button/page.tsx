@@ -62,6 +62,9 @@ export default function Page() {
       <Section name="States">
         <Example name="button/states" />
         <Example name="button/full-width" />
+        <Text size="body">
+          <Code copy>current</Code> for the place someone is already in, where the button that leads there stands on other pages: the same size, quiet, and nothing to press.
+        </Text>
       </Section>
       <Section name="Pending">
         <Example name="button/pending" />
@@ -249,6 +252,13 @@ export default function Page() {
               </Code>,
               "Cannot be pressed.",
               "false",
+            ],
+            [
+              <Code key="current" copy>
+                current
+              </Code>,
+              "Names the place someone is in: a button's size, quiet, not pressed. Takes size and fullWidth.",
+              "None",
             ],
             [
               <Code key="pending" copy>

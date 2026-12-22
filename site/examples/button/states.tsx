@@ -12,6 +12,9 @@ export default function ButtonStates() {
       <Button size="small" variant="primary" href="/start/">
         As a link
       </Button>
+      <Button size="small" current>
+        Current
+      </Button>
     </>
   );
 }

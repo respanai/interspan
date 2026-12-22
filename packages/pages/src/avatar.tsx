@@ -13,7 +13,7 @@ function syncPhoto(image: HTMLImageElement | null) {
   if (image) image.toggleAttribute("data-loaded", image.complete && image.naturalWidth > 0);
 }
 
-/** A square identity mark for a person, an AI agent, or the system. Agents wear inverse ink so human and agent turns read apart at a glance. */
+/** An identity mark for a person, an AI agent, or the system. Agents wear inverse ink so human and agent turns read apart at a glance. */
 export function Avatar(props: {
   name: string;
   /** Optional profile image. Initials remain visible if the image cannot be loaded. */
@@ -21,6 +21,8 @@ export function Avatar(props: {
   kind?: AvatarKind;
   /** "medium" is the old name of large, kept for now. */
   size?: "small" | "large" | "medium";
+  /** A circle, for a face among round ones. Square otherwise. */
+  round?: boolean;
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
   description?: string;
@@ -31,7 +33,7 @@ export function Avatar(props: {
   const size = props.size === "medium" ? "large" : (props.size ?? "small");
   const description = props.description ?? props.detail;
   return (
-    <span className="interspan-avatar" data-kind={kind} data-size={size}>
+    <span className="interspan-avatar" data-kind={kind} data-size={size} data-round={props.round ? "" : undefined}>
       <span className="interspan-avatar-mark" aria-hidden="true">
         {initialsOf(props.name)}
         {props.src && (

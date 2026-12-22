@@ -116,6 +116,12 @@
   background-color: var(--interspan-color-bg-subtle);
   color: var(--interspan-color-text);
 }
+/* Current: the place someone is in, where the button to it stands elsewhere. A step off any ground, soft words, no pointer. */
+.interspan-button[data-variant="current"] {
+  background-color: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text-secondary);
+  cursor: default;
+}
 /* Plain: words with no fill. Soft until pointed at or held. */
 .interspan-button[data-variant="plain"] {
   background-color: transparent;
@@ -260,5 +266,33 @@
   to {
     rotate: 1turn;
   }
+}
+/* CopyText: a value in the type around it. A dotted line under it says it does something; it never changes the line's height. */
+.interspan-copy-text {
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: underline dotted transparent;
+  text-decoration-thickness: var(--interspan-size-line);
+  text-underline-offset: var(--interspan-space-4);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .interspan-copy-text:hover {
+    text-decoration-color: var(--interspan-color-text-quaternary);
+  }
+}
+.interspan-copy-text:focus-visible {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 }

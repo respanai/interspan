@@ -1,3 +1,4 @@
+"use client";
 /**
  * Provider logos, one color: each takes the color of the text around it, so it works on any background, light or dark.
  * The set an AI product needs on an integrations or models page. A name outside the set is a type error.
@@ -75,14 +76,40 @@ const LOGOS = {
 
 export type ProviderName = keyof typeof LOGOS;
 
-/** A provider's logo, square, as tall as the box it sits in. Read out by name unless `decorative`, as beside its written name. */
-export function ProviderLogo(props: { name: ProviderName; decorative?: boolean; size?: "icon" }) {
+/**
+ * A provider's logo, square, as tall as the box it sits in. Read out by name unless `decorative`, as beside its written name.
+ * A `name` from the set draws in the color of the text, or `colored` in the provider's own. For any other provider give its
+ * picture as `src` and its name as `label`: it stands on a white ground in both modes, as brand art is drawn for, and until
+ * it is there, or when there is none, the first letter stands in.
+ */
+export function ProviderLogo(
+  props: { decorative?: boolean; size?: "icon" } & (
+    | { name: ProviderName; colored?: boolean; src?: never; label?: never }
+    | { src: string | null; label: string; name?: never; colored?: never }
+  ),
+) {
+  if (props.name === undefined) return <ProviderPicture {...props} />;
   const logo = LOGOS[props.name];
   return (
-    <svg className="interspan-provider-logo" data-size={props.size} viewBox={logo.viewBox} fill="currentColor" role={props.decorative ? undefined : "img"} aria-label={props.decorative ? undefined : logo.title} aria-hidden={props.decorative ? true : undefined}>
+    <svg className="interspan-provider-logo" data-size={props.size} data-provider={props.colored ? props.name : undefined} viewBox={logo.viewBox} fill="currentColor" role={props.decorative ? undefined : "img"} aria-label={props.decorative ? undefined : logo.title} aria-hidden={props.decorative ? true : undefined}>
       {logo.paths.map((d) => (
         <path key={d} d={d} />
       ))}
     </svg>
   );
+}
+
+function ProviderPicture(props: { src: string | null; label: string; decorative?: boolean; size?: "icon" }) {
+  const { src, label } = props;
+  return (
+    <span className="interspan-provider-logo" data-size={props.size} data-picture="" role={props.decorative ? undefined : "img"} aria-label={props.decorative ? undefined : label} aria-hidden={props.decorative ? true : undefined}>
+      {label.trim().slice(0, 1).toUpperCase()}
+      {src ? <img key={src} ref={syncPicture} src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => syncPicture(e.currentTarget)} onError={(e) => syncPicture(e.currentTarget)} /> : null}
+    </span>
+  );
+}
+
+// The load or error event can precede hydration. Check the mounted image too.
+function syncPicture(image: HTMLImageElement | null) {
+  if (image) image.toggleAttribute("data-loaded", image.complete && image.naturalWidth > 0);
 }

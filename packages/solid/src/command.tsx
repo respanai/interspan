@@ -1,6 +1,8 @@
-import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { batch, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { commandGroups, commandKey, type Hit } from "./command-match";
 import { holdPage } from "./hold";
 import { Kbd } from "./kbd";
+import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 
@@ -8,8 +10,14 @@ import { ScrollThumb } from "./scroll-thumb";
 export type CommandItem = {
   group: string;
   title: string;
+  /** A mark before the title, as a provider's logo. */
+  icon?: JSX.Element;
+  /** What tells it from another of the same name, soft after the title: an owner, an email. */
+  detail?: string;
   /** What ends the line: a value, a kind. */
   trail?: string;
+  /** Or the keys that do the same, each by its name: ["G", "H"]. It shows them; the page listens for them. */
+  keys?: string[];
   /** More words that should find it, never shown. */
   keywords?: string;
 } & (
@@ -18,40 +26,11 @@ export type CommandItem = {
   | { run: () => void; href?: never; copy?: never }
 );
 
-type Hit = { item: CommandItem; score: number; at: number; length: number };
-
-/**
- * How well one item answers the query, or null. Every word of the query must appear.
- * The title's start beats a word's start, which beats the middle of a word, which beats only the hidden keywords.
- */
-function match(item: CommandItem, query: string): Hit | null {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const title = item.title.toLowerCase();
-  const all = `${title} ${item.trail ?? ""} ${item.keywords ?? ""}`.toLowerCase();
-  if (!words.every((w) => all.includes(w))) {
-    // A short slip still finds a name: "btn" finds Button. The letters come in order,
-    // from the name's first letter, within twice their own length. Sentences never match this way.
-    const letters = words.join("");
-    if (letters.length < 2 || title[0] !== letters[0]) return null;
-    let i = 0;
-    let end = 0;
-    for (let at = 0; at < title.length && i < letters.length; at += 1) {
-      if (title[at] === letters[i]) {
-        i += 1;
-        end = at;
-      }
-    }
-    return i === letters.length && end < letters.length * 2 ? { item, score: 0, at: -1, length: 0 } : null;
-  }
-  const first = words[0] ?? "";
-  const at = title.indexOf(first);
-  const startsWord = at > 0 && /[\s\-/(]/.test(title[at - 1] ?? "");
-  const score = at === 0 ? 4 : startsWord ? 3 : at > 0 ? 2 : 1;
-  return { item, score, at, length: at >= 0 ? first.length : 0 };
-}
+/** Lines looked up while someone types, as projects on a server. `name` says what is missing when a search fails. */
+export type CommandSource = { name: string; load: (words: string, signal: AbortSignal) => Promise<readonly CommandItem[]> };
 
 /** The title with what was typed set in ink, the rest soft. */
-function Title(props: { hit: Hit }) {
+function Title(props: { hit: Hit<CommandItem> }) {
   return (
     <Show when={props.hit.at >= 0 && props.hit.length} fallback={props.hit.item.title}>
       {props.hit.item.title.slice(0, props.hit.at)}
@@ -62,27 +41,45 @@ function Title(props: { hit: Hit }) {
 }
 
 /** A page can mount search in its sidebar, header and menu. Only one owns a shortcut at a time. */
-const owners: { trigger: HTMLButtonElement; dialog: HTMLDialogElement; show: () => void; hide: () => void }[] = [];
+const owners: { trigger: () => HTMLButtonElement | undefined; dialog: HTMLDialogElement; show: () => void; hide: () => void }[] = [];
 
 /** Whether the keyboard has a Command key. */
 const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
+const NONE: Loaded<CommandItem> = { status: "idle", options: null };
+
+type CommandProps = {
+  /** What it knows at once: pages, values, actions. */
+  items: CommandItem[];
+  /** What it looks up while someone types. Each shows as it answers, ranked as it came, and can fail on its own. */
+  sources?: CommandSource[];
+  placeholder: string;
+  /** The groups listed before anything is typed. Without it, the first one. */
+  start?: string[];
+} & (
+  | { icon?: JSX.Element; open?: never; onOpenChange?: never }
+  /** Held by the page, which draws its own opener. ⌘K, Ctrl K and / still open it. */
+  | { open: boolean; onOpenChange: (open: boolean) => void; icon?: never }
+);
+
 /**
- * Search over a fixed list: a trigger in the header, then a card over the page. ⌘K, Ctrl K or / opens it.
+ * Search over everything: a trigger in the header, then a card over the page. ⌘K, Ctrl K or / opens it.
  * Arrow keys move, Enter opens or copies, Escape closes. With nothing typed it lists the first group.
  * A line that opens a page is a real link: a middle click or ⌘-click opens it in a new tab.
  * Groups whose best answer matches by name come before groups that match only by value or hidden words.
  */
-export function Command(props: { items: CommandItem[]; placeholder: string; icon?: JSX.Element }) {
-  let trigger!: HTMLButtonElement;
+export function Command(props: CommandProps) {
+  let trigger: HTMLButtonElement | undefined;
   let dialog!: HTMLDialogElement;
   let input!: HTMLInputElement;
   let list!: HTMLDivElement;
   const id = createUniqueId();
-  const [open, setOpen] = createSignal(false);
+  const [isOwnOpen, setIsOwnOpen] = createSignal(false);
+  const open = createMemo(() => props.open ?? isOwnOpen());
   holdPage(open);
   const [query, setQuery] = createSignal("");
-  const [active, setActive] = createSignal(0);
+  // The line someone moved to, by its own name. Until they move it is the first one, whatever answers come in.
+  const [picked, setPicked] = createSignal<string | null>(null);
   const [copied, setCopied] = createSignal<string | null>(null);
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(copiedTimer));
@@ -91,34 +88,47 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
   const [hasCommandKey, setHasCommandKey] = createSignal<boolean>();
   onMount(() => setHasCommandKey(isApplePlatform()));
 
-  const groups = createMemo(() => {
-    const typed = query().trim();
-    const hits = typed
-      ? props.items.map((item) => match(item, typed)).filter((h): h is Hit => h !== null)
-      : props.items.filter((item) => item.group === props.items[0]?.group).map((item) => ({ item, score: 0, at: -1, length: 0 }));
-    const order = [...new Set(props.items.map((i) => i.group))];
-    // Inside a group the best answer comes first. Groups keep their order, except that a group whose best answer
-    // matches by name comes before one that matches only by a value or a hidden word.
-    let index = 0;
-    return order
-      .map((name) => ({ name, hits: hits.filter((h) => h.item.group === name).sort((a, b) => b.score - a.score).slice(0, 8) }))
-      .filter((g) => g.hits.length)
-      .map((g, at) => ({ ...g, at, best: Math.min(g.hits[0]?.score ?? 0, 2) }))
-      .sort((a, b) => b.best - a.best || a.at - b.at)
-      .map((g) => ({ ...g, hits: g.hits.map((hit) => ({ hit, index: index++ })) }));
-  });
-  const flat = () => groups().flatMap((g) => g.hits.map((h) => h.hit));
-
-  // The browser can still paint a closed dialog during its fade. Reset before the next
-  // opening so the default group never replaces the filtered results on the way out.
-  const show = () => {
-    setQuery("");
-    setActive(0);
-    setOpen(true);
+  const sources = () => props.sources ?? [];
+  const [loaded, setLoaded] = createSignal<Loaded<CommandItem>[]>([]);
+  const loaders: ReturnType<typeof optionLoader<CommandItem>>[] = [];
+  const stop = () => loaders.forEach((loader) => loader.stop());
+  onCleanup(stop);
+  const look = (words: string, rest?: number) =>
+    sources().forEach((source, i) => {
+      if (rest === 0 && loaded()[i]?.status !== "failed") return;
+      const loader = (loaders[i] ??= optionLoader((now) => setLoaded((all) => sources().map((_, at) => (at === i ? now : (all[at] ?? NONE))))));
+      loader.find(words.trim(), source.load, rest);
+    });
+  const type = (words: string) => {
+    batch(() => {
+      setQuery(words);
+      setPicked(null);
+      look(words);
+    });
+    list.scrollTop = 0;
+  };
+  const setOpen = (next: boolean) => {
+    if (!next) stop();
+    setIsOwnOpen(next);
+    props.onOpenChange?.(next);
   };
 
+  const groups = createMemo(() => {
+    let index = 0;
+    return commandGroups(props.items, loaded().flatMap((one) => one.options ?? []), query(), props.start).map((g) => ({
+      name: g.name,
+      hasIcons: g.hits.some((hit) => hit.item.icon),
+      hits: g.hits.map((hit) => ({ hit, index: index++ })),
+    }));
+  });
+  const flat = () => groups().flatMap((g) => g.hits.map((h) => h.hit));
+  const active = createMemo(() => Math.max(0, flat().findIndex((hit) => commandKey(hit.item) === picked())));
+  const isLoading = () => loaded().some((one) => one.status === "loading");
+  const failed = () => sources().filter((_, i) => loaded()[i]?.status === "failed").map((source) => source.name);
+  const retry = () => look(query(), 0);
+
   onMount(() => {
-    const me = { trigger, dialog, show, hide: () => setOpen(false) };
+    const me = { trigger: () => trigger, dialog, show: () => setOpen(true), hide: () => setOpen(false) };
     owners.push(me);
     const onKey = (e: KeyboardEvent) => {
       if (owners[0] !== me || e.defaultPrevented || e.isComposing) return;
@@ -129,7 +139,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
         e.preventDefault();
         const current = owners.find((owner) => owner.dialog.open);
         if (current) current.hide();
-        else (owners.find((owner) => owner.trigger.getClientRects().length) ?? me).show();
+        else (owners.find((owner) => owner.trigger()?.getClientRects().length) ?? me).show();
       }
     };
     addEventListener("keydown", onKey);
@@ -141,6 +151,12 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
 
   createEffect(() => {
     if (open() && !dialog.open) {
+      // Every opening starts clean. The browser still paints a closed card during its fade, so it is cleared on the way in.
+      batch(() => {
+        setQuery("");
+        setPicked(null);
+        setLoaded([]);
+      });
       dialog.showModal();
       input.focus();
     }
@@ -152,7 +168,7 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
     list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
   });
 
-  const choose = (hit: Hit | undefined, isNewTab = false) => {
+  const choose = (hit: Hit<CommandItem> | undefined, isNewTab = false) => {
     if (!hit) return;
     const { item } = hit;
     if (item.href !== undefined) {
@@ -191,19 +207,21 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
       setOpen(false);
       return;
     }
-    const count = flat().length;
+    const lines = flat();
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const step = e.key === "ArrowDown" ? 1 : -1;
-      setActive((a) => (count ? (a + step + count) % count : 0));
+      const next = lines[(active() + step + lines.length) % lines.length];
+      if (next) setPicked(commandKey(next.item));
     }
     if (e.key === "Enter") {
       e.preventDefault();
-      choose(flat()[active()], e.metaKey || e.ctrlKey);
+      if (lines.length) choose(lines[active()], e.metaKey || e.ctrlKey);
+      else if (failed().length) retry();
     }
   };
 
-  const Row = (row: { hit: Hit; index: number }) => {
+  const Row = (row: { hit: Hit<CommandItem>; index: number; hasIcons: boolean }) => {
     const value = row.hit.item.copy;
     const does = row.hit.item.copy !== undefined ? "Copy" : row.hit.item.run ? "Run" : "Open";
     const isCopied = () => value !== undefined && copied() === value;
@@ -212,15 +230,32 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
       class: "interspan-command-item",
       role: "option" as const,
       get "aria-selected"() { return row.index === active(); },
-      onPointerMove: () => row.index !== active() && setActive(row.index),
+      onPointerMove: () => row.index !== active() && setPicked(commandKey(row.hit.item)),
     };
     const Content = () => (
       <>
-        <span class="interspan-command-title">
-          <Title hit={row.hit} />
+        <span class="interspan-command-words">
+          <Show when={row.hasIcons}>
+            <span class="interspan-command-icon" aria-hidden="true">
+              {row.hit.item.icon}
+            </span>
+          </Show>
+          <span class="interspan-command-title">
+            <Title hit={row.hit} />
+          </span>
+          <Show when={row.hit.item.detail}>
+            <span class="interspan-command-detail">{row.hit.item.detail}</span>
+          </Show>
         </span>
-        <Show when={row.hit.item.trail}>
+        <Show when={!row.hit.item.keys && row.hit.item.trail}>
           <span class="interspan-command-trail">{row.hit.item.trail}</span>
+        </Show>
+        <Show when={row.hit.item.keys}>
+          {(keys) => (
+            <span class="interspan-command-trail">
+              <For each={keys()}>{(name) => <Kbd>{name}</Kbd>}</For>
+            </span>
+          )}
         </Show>
         <span class="interspan-command-does" data-copied={isCopied() ? "" : undefined}>
           {isCopied() ? "Copied" : does}
@@ -257,16 +292,18 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
 
   return (
     <>
-      <button ref={trigger} class="interspan-command-trigger" type="button" onClick={show}>
-        {props.icon ? <span class="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
-        <span class="interspan-command-trigger-label">Search</span>
-        <span class="interspan-command-trigger-keys" data-ready={hasCommandKey() === undefined ? undefined : ""}>
-          <Show when={hasCommandKey() === false} fallback={<Kbd>Command</Kbd>}>
-            <kbd class="interspan-kbd">Ctrl</kbd>
-          </Show>
-          <Kbd>K</Kbd>
-        </span>
-      </button>
+      <Show when={props.open === undefined}>
+        <button ref={trigger} class="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
+          {props.icon ? <span class="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
+          <span class="interspan-command-trigger-label">Search</span>
+          <span class="interspan-command-trigger-keys" data-ready={hasCommandKey() === undefined ? undefined : ""}>
+            <Show when={hasCommandKey() === false} fallback={<Kbd>Command</Kbd>}>
+              <kbd class="interspan-kbd">Ctrl</kbd>
+            </Show>
+            <Kbd>K</Kbd>
+          </span>
+        </button>
+      </Show>
       <dialog
         ref={dialog}
         class="interspan-command"
@@ -293,24 +330,38 @@ export function Command(props: { items: CommandItem[]; placeholder: string; icon
           spellcheck={false}
           placeholder={props.placeholder}
           value={query()}
-          onInput={(e) => {
-            setQuery(e.currentTarget.value);
-            setActive(0);
-          }}
+          onInput={(e) => type(e.currentTarget.value)}
           onKeyDown={onKeyDown}
         />
-        <div ref={list} class="interspan-command-list" id={`${id}-list`} role="listbox">
-          <Show when={groups().length} fallback={<div class="interspan-command-empty">Nothing matches “{query().trim()}”</div>}>
-            <For each={groups()}>
-              {(g) => (
-                <div class="interspan-command-group" role="group" aria-label={g.name}>
-                  <div class="interspan-command-group-name" aria-hidden="true">
-                    {g.name}
-                  </div>
-                  <For each={g.hits}>{(row) => <Row hit={row.hit} index={row.index} />}</For>
+        <div class="interspan-command-finding" data-on={isLoading() ? "" : undefined} />
+        <div ref={list} class="interspan-command-list" id={`${id}-list`} role="listbox" aria-label={props.placeholder} aria-busy={isLoading() || undefined}>
+          <For each={groups()}>
+            {(g) => (
+              <div class="interspan-command-group" role="group" aria-label={g.name}>
+                <div class="interspan-command-group-name" aria-hidden="true">
+                  {g.name}
                 </div>
-              )}
-            </For>
+                <For each={g.hits}>{(row) => <Row hit={row.hit} index={row.index} hasIcons={g.hasIcons} />}</For>
+              </div>
+            )}
+          </For>
+          <Show
+            when={failed().length}
+            fallback={
+              // While it looks, the line keeps its room and says nothing.
+              <Show when={!groups().length}>
+                <p class="interspan-command-empty" role="status">
+                  {isLoading() ? "\u00a0" : `Nothing matches “${query().trim()}”`}
+                </p>
+              </Show>
+            }
+          >
+            <p class="interspan-command-empty" role="status">
+              Couldn’t search {failed().join(", ")}.{" "}
+              <button type="button" class="interspan-command-retry" onClick={retry}>
+                Try again
+              </button>
+            </p>
           </Show>
         </div>
         <ScrollThumb axis="y" />

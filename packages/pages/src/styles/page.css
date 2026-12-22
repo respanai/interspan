@@ -1435,6 +1435,11 @@
   max-inline-size: calc(var(--interspan-space-168) * 6);
 }
 @media (min-width: 1100px) {
+  /* Under the site's bar the column ends where the bar does, up to a 1920 window. */
+  .interspan-page[data-layout="app"][data-bar][data-width="column"] .interspan-page-main,
+  .interspan-page[data-layout="app"][data-bar] .interspan-page-main:has(> .interspan-section[data-named]) {
+    max-inline-size: calc(var(--interspan-space-104) * 14);
+  }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-section[data-named] {
     grid-template-columns: minmax(var(--interspan-space-104), 1fr) minmax(0, calc(var(--interspan-space-168) * 4));
   }

@@ -7,7 +7,10 @@ import {
   ChartTip,
   exact,
   fit,
+  hiddenAfter,
   longTime,
+  matchScale,
+  NAME_TARGET,
   seriesOf,
   shortTime,
   spreadNames,
@@ -19,31 +22,63 @@ import {
   valueScale,
   xKindOf,
   xNumber,
+  type ChartFormat,
   type ChartProps,
+  type ChartSeries,
   type Tick,
-  type SeriesPaint,
+  type ChartName,
+  type Series,
 } from "./chart";
 import { useLabelLine } from "./line-chart";
 
+/** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
+export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & { format?: ChartFormat };
+
+/** The keys of a row whose values are addresses, or missing. */
+type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
+
+type Standing<R extends object> = { horizontal?: false; line?: BarChartLine<R>; href?: never; current?: never };
+type Lying<R extends object> = {
+  /** Names down the side, one bar to a line: a ranking. */
+  horizontal: true;
+  line?: never;
+  /** The key of where a row leads. Its name is a link, and a press on its bar follows it. */
+  href?: LinkKey<R>;
+  /** The `x` of the row chosen, which stays marked. */
+  current?: string | number | null;
+};
+export type BarChartProps<R extends object> = ChartProps<R> & (Standing<R> | Lying<R>);
+
+const NO_HIDDEN: readonly string[] = [];
+
 /**
  * A bar for each row: comparison across names, or counts per period. Two or more series stack, as parts of one whole;
- * values under zero hang below the line. `horizontal` lays long names down the side, one bar to a line.
+ * values under zero hang below the line. A `line` runs over them. `horizontal` lays long names down the side, one bar to a line.
  */
-export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?: boolean }) {
+export function BarChart<R extends object>(props: BarChartProps<R>) {
   const format = props.format ?? "count";
   const size = props.size ?? "large";
   const horizontal = Boolean(props.horizontal);
   const rows = props.data ?? [];
-  const series = seriesOf(props.y);
+  const parts = seriesOf(props.y);
+  const over: (Series & { format?: ChartFormat }) | undefined = props.line && { ...props.line, tone: props.line.tone, previous: undefined, shade: props.line.brand ?? 0 };
+  const all = over ? [...parts, over] : parts;
+  const hidden = props.hidden ?? NO_HIDDEN;
+  const series = parts.filter((s) => !hidden.includes(s.key));
+  const line = over && !hidden.includes(over.key) ? over : undefined;
   const kind = xKindOf(rows, props.x);
   const xs = rows.map((r, i) => xNumber(r, props.x, kind, i));
   const step = kind === "time" ? stepOf(xs) : 1;
   const [plotRef, box] = usePlotSize();
-  const line = useLabelLine(plotRef);
+  const labelLine = useLabelLine(plotRef);
   const n = rows.length;
+  const hrefOf = (row: R) => (props.href && ((row as Record<string, unknown>)[props.href] as string | null | undefined)) || undefined;
   const pick = (i: number) => {
     const row = rows[i];
-    if (row && props.onSelect) props.onSelect(row);
+    if (!row) return;
+    props.onSelect?.(row);
+    // The name is the link, so the app's own routing sees the press.
+    if (hrefOf(row)) plotRef.current?.closest(".interspan-chart")?.querySelectorAll<HTMLElement>(".interspan-chart-values:not([data-end]) > .interspan-chart-value")[i]?.click();
   };
   const { active, setActive, onKeyDown } = useActive(n, pick);
 
@@ -63,6 +98,9 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
     ),
   );
   const values = segments.flatMap((s) => [s.up, s.down]);
+  const lineValues = line ? rows.map((r) => valueAt(r, line.key)).filter((v): v is number => v !== null) : [];
+  // A line of the bars' own kind of number shares their axis.
+  if (line && !line.format) values.push(...lineValues);
   for (const m of props.marks ?? []) values.push(m.value);
   // Lying down, the values run across: as many ticks as the width holds, up to the usual four.
   const count = horizontal ? Math.max(2, Math.min(size === "small" ? 3 : 4, Math.floor(box.width / 80))) : size === "small" ? 3 : 4;
@@ -79,13 +117,24 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
   const thickness = Math.max(1, band - Math.max(1.5, band / 4));
   const bandStart = (i: number) => i * band + (band - thickness) / 2;
   const toPx = (v: number) => valueAtAxis(v) * reach;
+  const second = line?.format ? matchScale(lineValues, scale, line.format) : undefined;
+  const lineAt = (v: number) => (second ? (v - second.lo) / (second.hi - second.lo) : valueAtAxis(v));
+  const secondFmt = second && line?.format ? tickFormatter(second, line.format) : undefined;
+  const endValues: Tick[] | undefined = second && secondFmt ? second.ticks.map((t) => ({ at: lineAt(t), label: secondFmt(t) })) : undefined;
+  const linePoints = line ? rows.map((r, i) => {
+    const v = valueAt(r, line.key);
+    return v === null ? null : { x: (i + 0.5) * band, y: (1 - lineAt(v)) * H, at: lineAt(v) };
+  }) : [];
+  const linePath = (from: number, to: number) =>
+    linePoints.slice(from, to).reduce((d, p, i, some) => (p ? `${d}${some[i - 1] ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}` : d), "");
 
   const xLabelOf = (row: R, i: number) => (kind === "time" ? longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
+  const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
   const valueTicks: Tick[] = scale.ticks.map((t) => ({ at: valueAtAxis(t), label: fmt(t) }));
   const rowTicks: Tick[] = (() => {
     if (!run || !n) return [];
     // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
-    if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i) }));
+    if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
     if (kind === "time" && n > 1) {
       // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
       const spansYears = new Date(xs[0] ?? 0).getFullYear() !== new Date(xs.at(-1) ?? 0).getFullYear();
@@ -109,16 +158,20 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
   })();
 
   const names = (() => {
-    const list: { label: string; at: number; tone?: (typeof series)[number]["tone"]; shade?: SeriesPaint; mark?: boolean }[] = [];
-    if (!horizontal && series.length > 1 && n) {
+    const list: ChartName[] = [];
+    if (!horizontal && all.length > 1 && n) {
       const last = segments[n - 1]?.parts ?? [];
       series.forEach((s, k) => {
         const p = last[k];
-        if (p && p.from !== p.to) list.push({ label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
+        if (p && p.from !== p.to && s.name) list.push({ key: s.key, label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
       });
     }
+    const end = linePoints.findLast((p) => p !== null);
+    if (line && end) list.push({ key: line.key, label: line.name, at: end.at, tone: line.tone, shade: line.shade });
+    // A hidden series waits at the foot of the names, to be shown again.
+    if (!horizontal && props.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
     if (!horizontal) for (const m of props.marks ?? []) list.push({ label: m.label, at: valueAtAxis(m.value), tone: m.tone, mark: true });
-    return spreadNames(list, H, line * 0.8);
+    return spreadNames(list, H, props.onHiddenChange ? Math.max(NAME_TARGET, labelLine) : labelLine * 0.8);
   })();
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -132,9 +185,10 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
     if (active === null || !rows[active]) return null;
     const row = rows[active];
     const isPartial = props.partial && active === n - 1;
-    const parts = [...series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), format), tone: s.tone, shade: s.shade, field: true }));
+    const bars = [...series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), format), tone: s.tone, shade: s.shade, field: true }));
     const total = series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
-    const tipRows = series.length > 1 ? [...parts, { name: "Total", value: exact(total, format), total: true }] : parts;
+    const lineRow = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? format), tone: line.tone, shade: line.shade }] : [];
+    const tipRows = [...bars, ...(series.length > 1 ? [{ name: "Total", value: exact(total, format), total: true }] : []), ...lineRow];
     const title = `${xLabelOf(row, active)}${isPartial ? ", so far" : ""}`;
     const middle = (active + 0.5) / n;
     return horizontal ? (
@@ -162,12 +216,15 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
       values={horizontal ? rowTicks : valueTicks}
       xLabels={horizontal ? valueTicks : clearEdges(rowTicks, W)}
       names={names}
+      onName={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(all, hidden, key)))}
+      endValues={endValues}
+      onValue={horizontal && props.onSelect ? pick : undefined}
       plotRef={plotRef}
-      selectable={Boolean(props.onSelect)}
+      selectable={Boolean(props.onSelect ?? props.href)}
       empty={props.data !== undefined && n === 0}
       loading={props.data === undefined}
       tip={tip}
-      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={series} format={format} />}
+      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={all} format={format} />}
       onKeyDown={onKeyDown}
       onPointerMove={onPointerMove}
       onPointerLeave={() => setActive(null)}
@@ -184,6 +241,7 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
               <line key={t} className="interspan-chart-grid" data-zero={t === 0 ? "" : undefined} x1={0} x2={W} y1={at} y2={at} />
             );
           })}
+          {horizontal ? rows.map((r, i) => (isCurrent(r) && i !== active ? <rect key={i} className="interspan-chart-band" x={0} y={i * band} width={W} height={band} /> : null)) : null}
           {active !== null ? (
             <rect
               className="interspan-chart-band"
@@ -204,6 +262,13 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
             ) : (
               <line className="interspan-chart-zero" x1={0} x2={W} y1={Math.round(H - zero) + 0.5} y2={Math.round(H - zero) + 0.5} />
             )
+          ) : null}
+          {line ? (
+            <>
+              <path className="interspan-chart-line" data-tone={line.tone} data-shade={line.shade} d={linePath(0, props.partial && n > 1 ? n - 1 : n)} />
+              {props.partial && n > 1 ? <path className="interspan-chart-line" data-tone={line.tone} data-shade={line.shade} data-partial="" d={linePath(n - 2, n)} /> : null}
+              {active !== null && linePoints[active] ? <circle className="interspan-chart-dot" data-tone={line.tone} data-shade={line.shade} cx={linePoints[active].x} cy={linePoints[active].y} r={3} /> : null}
+            </>
           ) : null}
           {(props.marks ?? []).map((m) => {
             const at = Math.round(horizontal ? toPx(m.value) : H - toPx(m.value)) + 0.5;

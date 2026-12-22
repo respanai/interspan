@@ -34,6 +34,10 @@
   letter-spacing: var(--interspan-tracking-code);
   text-transform: uppercase;
 }
+.interspan-avatar[data-round] .interspan-avatar-mark {
+  overflow: hidden;
+  border-radius: 50%;
+}
 .interspan-avatar[data-size="large"] .interspan-avatar-mark {
   width: var(--interspan-control-small-height);
   height: var(--interspan-control-small-height);

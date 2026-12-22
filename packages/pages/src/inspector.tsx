@@ -1,6 +1,7 @@
 "use client";
-import { useLayoutEffect, useRef, useId, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Badge, type BadgeTone } from "./badge";
+import { useHoldPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
 import { Text } from "./text";
 
@@ -61,26 +62,94 @@ function watchInspector(panel: HTMLElement) {
 /** The selected thing's state, once, beside the line under the title. A word or two. */
 export type InspectorStatus = { label: string; tone: BadgeTone };
 
-/**
- * One selected thing, in detail, in a panel docked beside the work (`Dock`), or standing open in a column of the page. Three levels and no more: the title, a
- * section's name, the content. The title and its line stay put; the sections scroll under them in their own box.
- * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
- */
-export function Inspector(props: {
+type Shared = {
+  /** The selected thing's name. Left empty only while it loads. */
   title: string;
-  /** One line under the title: when, where, who. Never a sentence. */
-  description?: string;
+  /** One line under the title: when, where, who, an id to copy. Never a sentence. */
+  description?: ReactNode;
   /** @deprecated Use `description`. */
   meta?: string;
-  status?: InspectorStatus;
+  /** Its state, or the few that hold at once. */
+  status?: InspectorStatus | InspectorStatus[];
+  /** The thing before and after it in the list it came from. With one of them given, both steps show, and the one at an end is held. */
+  onPrevious?: () => void;
+  onNext?: () => void;
+  /** Its details are on their way. What it holds goes faint and keeps its place; with nothing yet, the body is blank. */
+  loading?: boolean;
+  /** What can be done with it, the main one first. They stay in view under the sections. */
+  actions?: ReactNode;
+  /** InspectorSection, one per kind of detail. */
+  children?: ReactNode;
+};
+
+/** Beside the work: in a `Dock`, or standing open in a column of the page. */
+type Beside = Shared & {
+  open?: never;
   /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
   onClose?: () => void;
-  /** InspectorSection, one per kind of detail. */
-  children: ReactNode;
-}) {
+};
+
+/** A sheet from the side, over the page. */
+type Over = Shared & {
+  /** Given, the inspector is a sheet over the page, and this says whether it is open. */
+  open: boolean;
+  /** Runs once it has closed: on the cross, Escape, or a press on the page behind. */
+  onClose: () => void;
+};
+
+export type InspectorProps = Beside | Over;
+
+/** The head, the sections in their own scroll, and the actions under them. */
+function Parts(props: Shared & { id: string; onClose?: () => void }) {
+  const description = props.description ?? props.meta;
+  const states = props.status ? [props.status].flat() : [];
+  const hasSteps = props.onPrevious !== undefined || props.onNext !== undefined;
+  // The next thing starts from its top.
+  const step = (go?: () => void) => (e: MouseEvent<HTMLElement>) => {
+    e.currentTarget.closest(".interspan-inspector")?.querySelector(":scope > .interspan-scroll-frame > .interspan-scroll")?.scrollTo({ top: 0, behavior: "instant" });
+    go?.();
+  };
+  return (
+    <>
+      <header className="interspan-inspector-head">
+        <Text as="h2" size="heading" id={props.id}>
+          {props.title}
+        </Text>
+        {hasSteps || props.onClose ? (
+          <div className="interspan-inspector-controls">
+            {hasSteps ? (
+              <>
+                <button className="interspan-inspector-control" data-mark="previous" type="button" aria-label="Previous" disabled={!props.onPrevious} onClick={step(props.onPrevious)} />
+                <button className="interspan-inspector-control" data-mark="next" type="button" aria-label="Next" disabled={!props.onNext} onClick={step(props.onNext)} />
+              </>
+            ) : null}
+            {props.onClose ? <button className="interspan-inspector-control interspan-inspector-close" data-mark="close" type="button" aria-label="Close" onClick={props.onClose} /> : null}
+          </div>
+        ) : null}
+        {states.length || description ? (
+          <div className="interspan-inspector-meta">
+            {states.map((state) => (
+              <Badge key={state.label} tone={state.tone}>
+                {state.label}
+              </Badge>
+            ))}
+            {description ? <span>{description}</span> : null}
+          </div>
+        ) : null}
+      </header>
+      <ScrollArea axis="y" label={props.title ? `${props.title}, details` : "Details"}>
+        <div className="interspan-inspector-body" aria-busy={props.loading || undefined} inert={props.loading || undefined}>
+          {props.children}
+        </div>
+      </ScrollArea>
+      {props.actions ? <div className="interspan-inspector-actions">{props.actions}</div> : null}
+    </>
+  );
+}
+
+function BesideInspector(props: Beside) {
   const id = useId();
   const panel = useRef<HTMLElement>(null);
-  const description = props.description ?? props.meta;
   const closable = Boolean(props.onClose);
   useLayoutEffect(() => {
     if (closable && panel.current) return watchInspector(panel.current);
@@ -97,23 +166,61 @@ export function Inspector(props: {
         if (e.target.closest("dialog[open], .interspan-inspector") === e.currentTarget) props.onClose?.();
       }}
     >
-      <header className="interspan-inspector-head">
-        <Text as="h2" size="heading" id={id}>
-          {props.title}
-        </Text>
-        {props.onClose ? <button className="interspan-inspector-close" type="button" aria-label="Close" onClick={props.onClose} /> : null}
-        {props.status || description ? (
-          <p className="interspan-inspector-meta">
-            {props.status ? <Badge tone={props.status.tone}>{props.status.label}</Badge> : null}
-            {description ? <span>{description}</span> : null}
-          </p>
-        ) : null}
-      </header>
-      <ScrollArea axis="y" label={`${props.title}, details`}>
-        <div className="interspan-inspector-body">{props.children}</div>
-      </ScrollArea>
+      <Parts {...props} id={id} />
     </aside>
   );
+}
+
+function OverInspector(props: Over) {
+  const id = useId();
+  const sheet = useRef<HTMLDialogElement>(null);
+  const isPressOnPage = useRef(false);
+  // The page lets go of the thing as it closes. The sheet keeps what it held until it has left.
+  const [held, setHeld] = useState(props);
+  if (props.open && held !== props) setHeld(props);
+  const shown = props.open ? props : held;
+  useHoldPage(props.open);
+  useEffect(() => {
+    const el = sheet.current;
+    if (!el) return;
+    if (props.open && !el.open) {
+      el.showModal();
+      // The sheet itself takes focus, so no button rings and Tab starts at its first one.
+      el.focus();
+    }
+    if (!props.open && el.open) el.close();
+  }, [props.open]);
+  const close = () => sheet.current?.close();
+  return (
+    <dialog
+      ref={sheet}
+      className="interspan-inspector-sheet"
+      tabIndex={-1}
+      aria-labelledby={id}
+      onClose={(e) => {
+        if (e.target === e.currentTarget && props.open) props.onClose();
+      }}
+      onPointerDown={(e) => (isPressOnPage.current = e.target === e.currentTarget)}
+      onClick={(e) => {
+        if (isPressOnPage.current && e.target === e.currentTarget) close();
+        isPressOnPage.current = false;
+      }}
+    >
+      <div className="interspan-inspector">
+        <Parts {...shown} id={id} onClose={close} />
+      </div>
+    </dialog>
+  );
+}
+
+/**
+ * One selected thing, in detail: in a panel docked beside the work (`Dock`), standing open in a column of the page, or,
+ * with `open`, on a sheet from the side over the page. Three levels and no more: the title, a section's name, the content.
+ * The title, its line and the actions stay put; the sections scroll between them in their own box.
+ * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
+ */
+export function Inspector(props: InspectorProps) {
+  return props.open === undefined ? <BesideInspector {...props} /> : <OverInspector {...props} />;
 }
 
 /** One kind of detail in an Inspector: its name, quiet, then the content in body text. */

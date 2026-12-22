@@ -103,30 +103,8 @@ type Range = InToolbar &
   validate?: (span: { from: string; to: string }) => string | null | undefined;
 };
 
-/** The project an app shows and the workspace it is in: two layers in one control, each a list that switches in place. A
- * workspace or project that is the only one is left out of the list. */
-export type ProjectScope = {
-  workspace: ScopeLayer;
-  project: ScopeLayer;
-  /** The switch is under way: the list stays closed until it lands. */
-  pending?: boolean;
-};
-export type ScopeLayer = { items: { name: string; id: string }[]; current: string; onChange: (id: string) => void };
-
-/** Page's scope: kind many with one pick in each of its two groups. It closes on a pick, and hands over that pick alone. */
-type InScope = { scope?: ProjectScope };
-
 // A list longer than this gets a search line above it.
 const SEARCH_FROM = 9;
-
-const nameIn = ({ items, current }: ScopeLayer) => (items.find((i) => i.id === current) ?? items[0])?.name;
-/** The rows a scope opens, projects first. A layer with one item has nothing to pick, and one layer alone needs no name. */
-const scopeRows = ({ project, workspace }: ProjectScope) => {
-  const layers = [{ group: "Projects", layer: project }, { group: "Workspaces", layer: workspace }].filter((l) => l.layer.items.length > 1);
-  return layers.flatMap(({ group, layer }) =>
-    layer.items.map((i) => ({ value: `${group}:${i.id}`, label: i.name, group: layers.length > 1 ? group : undefined, isCurrent: i.id === layer.current, pick: () => layer.onChange(i.id) })),
-  );
-};
 
 /**
  * The control a toolbar picks with: one look closed for every kind, a small filled block with the label, the choice and one arrow,
@@ -136,52 +114,6 @@ const scopeRows = ({ project, workspace }: ProjectScope) => {
  * In a form use Select for a short list, and `variant="field"` here for one to search.
  */
 export function Picker(props: Common & (One | Many | Range)) {
-  return <PickerControl {...props} />;
-}
-
-/**
- * The project an app shows and the workspace it is in (Page `scope`), as one control: the workspace, then the project in
- * ink, and one arrow. Beside the logo in a header, or in the sidebar with the workspace over the project. It opens one
- * list: the projects, then the workspaces, each with its tick, and one search over both when they are many. With nothing
- * to switch to it is the two names.
- */
-export function ScopePicker(props: { scope: ProjectScope }) {
-  const rows = () => scopeRows(props.scope);
-  return (
-    <Show
-      when={rows().length > 0}
-      fallback={
-        <div class="interspan-scope">
-          <ScopeNames scope={props.scope} />
-        </div>
-      }
-    >
-      <PickerControl
-        kind="many"
-        label="Project"
-        noun="projects"
-        scope={props.scope}
-        disabled={props.scope.pending}
-        options={rows()}
-        value={rows()
-          .filter((r) => r.isCurrent)
-          .map((r) => r.value)}
-        onChange={([value]) => rows().find((r) => r.value === value)?.pick()}
-      />
-    </Show>
-  );
-}
-
-function ScopeNames(props: { scope: ProjectScope }) {
-  return (
-    <span class="interspan-scope-names">
-      <span class="interspan-scope-workspace">{nameIn(props.scope.workspace)}</span>
-      <span class="interspan-scope-project">{nameIn(props.scope.project)}</span>
-    </span>
-  );
-}
-
-function PickerControl(props: Common & (One | Many | Range) & InScope) {
   const id = createUniqueId();
   const listId = `${id}-list`;
   const [trigger, setTrigger] = createSignal<HTMLButtonElement>();
@@ -214,7 +146,7 @@ function PickerControl(props: Common & (One | Many | Range) & InScope) {
       found: loaded().options,
       words: query(),
       picked: picked(),
-      all: props.kind === "many" && !props.scope ? `All ${props.noun}` : undefined,
+      all: props.kind === "many" ? `All ${props.noun}` : undefined,
       allowTyped: allowsTyped(),
       custom: props.kind === "range" ? { isSelected: isCustomValue() } : undefined,
       action: props.action,
@@ -275,9 +207,6 @@ function PickerControl(props: Common & (One | Many | Range) & InScope) {
     if (props.kind === "one") {
       props.onChange(row.key);
       close(true);
-    } else if (props.kind === "many" && props.scope) {
-      close(true);
-      if (!row.isSelected) props.onChange([row.key]);
     } else if (props.kind === "many") {
       if (row.kind === "all") props.onChange([]);
       else props.onChange(row.isSelected ? props.value.filter((v) => v !== row.key) : [...props.value, row.key]);
@@ -452,43 +381,31 @@ function PickerControl(props: Common & (One | Many | Range) & InScope) {
       <Show
         when={isField()}
         fallback={
-          <Show
-            when={props.scope}
-            fallback={
-              <button {...opener} ref={setTrigger} class="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen())} aria-label={props.label}>
-                <Show
-                  when={props.icon}
-                  fallback={
-                    <>
-                      <Show when={shownIcon()}>
-                        <span class="interspan-button-icon" data-side="left" aria-hidden="true">
-                          {shownIcon()}
-                        </span>
-                      </Show>
-                      <span class="interspan-button-label">
-                        <Show when={!(props.hideLabel || props.kind === "many" || isUnfiltered())}>
-                          <span class="interspan-picker-label">{props.label} </span>
-                        </Show>
-                        {shown()}
-                      </span>
-                      <span class="interspan-picker-arrow" aria-hidden="true" />
-                    </>
-                  }
-                >
-                  <span class="interspan-button-icon" data-side="only" aria-hidden="true">
-                    {props.icon}
+          <button {...opener} ref={setTrigger} class="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen())} aria-label={props.label}>
+            <Show
+              when={props.icon}
+              fallback={
+                <>
+                  <Show when={shownIcon()}>
+                    <span class="interspan-button-icon" data-side="left" aria-hidden="true">
+                      {shownIcon()}
+                    </span>
+                  </Show>
+                  <span class="interspan-button-label">
+                    <Show when={!(props.hideLabel || props.kind === "many" || isUnfiltered())}>
+                      <span class="interspan-picker-label">{props.label} </span>
+                    </Show>
+                    {shown()}
                   </span>
-                </Show>
-              </button>
-            }
-          >
-            {(scope) => (
-              <button {...opener} ref={setTrigger} class="interspan-scope" aria-label={props.label}>
-                <ScopeNames scope={scope()} />
-                <span class="interspan-picker-arrow" aria-hidden="true" />
-              </button>
-            )}
-          </Show>
+                  <span class="interspan-picker-arrow" aria-hidden="true" />
+                </>
+              }
+            >
+              <span class="interspan-button-icon" data-side="only" aria-hidden="true">
+                {props.icon}
+              </span>
+            </Show>
+          </button>
         }
       >
         <div class="interspan-field" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!error())} data-fill={flag(props.fill)}>
