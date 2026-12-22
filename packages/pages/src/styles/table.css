@@ -335,6 +335,10 @@
     align-items: flex-start;
   }
 }
+/* A person's name breaks between its words, never inside one, however little the column has. */
+.interspan-table .interspan-avatar-name {
+  overflow-wrap: break-word;
+}
 /* A link in a cell is a line of words. A finger gets the target's height around it, reaching into the row's own room. */
 @media (pointer: coarse) {
   .interspan-table td .interspan-link[data-variant="inline"] {
