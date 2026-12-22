@@ -12,6 +12,17 @@ Semantic versions. Before 1.0, a minor can break.
 - Button: a link off the site with `newTab={false}` opens in place, so it no longer ends in ↗.
 - The same in `@interspan/solid`.
 
+## 0.111.6 (2026-12-22)
+
+- Field: one focus look. The box takes a hairline of ink however it is reached, by a click, Tab or a dialog that opens on it. The thick gray ring is gone. A Select and a Stepper take the same line, a Select from the keyboard only. A name edited in place does too.
+- A field with an error doubles its red edge while focused.
+- The same in `@interspan/solid`.
+
+## 0.111.5 (2026-12-22)
+
+- Command: the line under the search field keeps the card's own hairline color while the field is focused. The caret is enough. High contrast mode keeps the system focus indicator.
+- The same in `@interspan/solid`.
+
 ## 0.111.4 (2026-12-22)
 
 - Focus: a click leaves no ring in an app that keeps the `interspan` class on `html`, as it already left none where the class sits lower on the page.

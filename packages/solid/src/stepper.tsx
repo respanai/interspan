@@ -19,12 +19,9 @@ export function Stepper(props: {
   disabled?: boolean;
 }) {
   const id = createUniqueId();
-  // A text box matches :focus-visible on a click too, so the stepper tells keyboard focus apart itself, as a Field does:
-  // the track takes the one ring only when the number was reached from the keyboard.
   let isPressing = false;
   // Reaching the number selects all of it, so typing replaces it. The press that focused it must not then drop a caret.
   let isFreshFocus = false;
-  const [isKeyboardFocus, setIsKeyboardFocus] = createSignal(false);
   const step = () => props.step ?? 1;
   const min = () => props.min ?? -Infinity;
   const max = () => props.max ?? Infinity;
@@ -43,7 +40,7 @@ export function Stepper(props: {
       <label for={id} class={props.hideLabel ? "interspan-visually-hidden" : undefined}>
         {props.label}
       </label>
-      <div class="interspan-stepper-track" data-keyboard-focus={isKeyboardFocus() ? "" : undefined}>
+      <div class="interspan-stepper-track">
         <button
           type="button"
           aria-label={`Fewer ${props.unit ?? ""}`.trim()}
@@ -65,7 +62,6 @@ export function Stepper(props: {
           onInput={(e) => setDraft(e.currentTarget.value)}
           onPointerDown={() => (isPressing = true)}
           onFocus={(e) => {
-            setIsKeyboardFocus(!isPressing);
             isFreshFocus = isPressing;
             isPressing = false;
             e.currentTarget.select();
@@ -75,7 +71,6 @@ export function Stepper(props: {
             isFreshFocus = false;
           }}
           onBlur={(e) => {
-            setIsKeyboardFocus(false);
             commit(e.currentTarget.value);
           }}
           onKeyDown={(e) => {

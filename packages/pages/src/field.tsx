@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useId, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { DateInput } from "./date-input";
 import { flag, passThrough, type FieldPassThroughProps } from "./flag";
 import { useFieldError } from "./field-error";
@@ -73,14 +73,10 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: 
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
  * `icon` sets a mark before the words, as a search's magnifier. A search that suggests as it is written passes role,
  * aria-* and enterKeyHint on to its input, typed (FieldPassThroughProps), and so does any data-* attribute.
- * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
- * not start with a press on the field draws the heavier rule.
  */
 export function Field({ ref, ...props }: Common & (Line | Lines)) {
   const id = useId();
   const error = useFieldError(props.name, props.error);
-  const isPressing = useRef(false);
-  const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   // What was passed on comes first, so the field's own attributes win.
@@ -98,14 +94,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
     onChange: props.onChange && ((e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value)),
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : props.hint ? hintId : undefined,
-    onFocus: () => {
-      setIsKeyboardFocus(!isPressing.current);
-      isPressing.current = false;
-    },
-    onBlur: () => {
-      setIsKeyboardFocus(false);
-      props.onBlur?.();
-    },
+    onBlur: () => props.onBlur?.(),
     onKeyDown: props.onKeyDown,
     maxLength: props.maxLength,
     autoFocus: props.autoFocus,
@@ -115,12 +104,10 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
       className="interspan-field"
       data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       data-invalid={flag(!!error)}
-      data-keyboard-focus={flag(isKeyboardFocus)}
       data-mono={flag(props.mono)}
       data-fill={flag(props.fill)}
       data-unit={props.unit?.side}
       data-icon={flag(!!props.icon)}
-      onPointerDown={() => (isPressing.current = true)}
     >
       <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
         {props.label}
@@ -137,7 +124,6 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
           disabled={props.disabled}
           describedBy={shared["aria-describedby"]}
           isInvalid={!!error}
-          onFocus={shared.onFocus}
           onBlur={shared.onBlur}
         />
       ) : props.multiline ? (
