@@ -75,4 +75,90 @@
   letter-spacing: var(--interspan-tracking-small);
   color: var(--interspan-color-text-tertiary);
 }
+/* Where it stands. A page's, a row's and a frame's words need no box: the page, the section or the frame is theirs. */
+.interspan-empty:not([data-place="card"]) {
+  padding: 0;
+  border: 0;
+  background: none;
+  container-type: inline-size;
+}
+.interspan-empty-art {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 10 / 7;
+  object-fit: contain;
+  pointer-events: none;
+}
+:root[data-mode="dark"] .interspan-empty-art:not([data-mode="light"] *),
+[data-mode="dark"] .interspan-empty-art {
+  filter: invert(1);
+}
+/* A page: in the middle of the room under the title. */
+.interspan-empty:is([data-place="page"], [data-place="frame"]) {
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.interspan-empty:is([data-place="page"], [data-place="frame"]) .interspan-empty-art {
+  inline-size: min(100%, calc(var(--interspan-space-104) * 3), 38dvh);
+}
+.interspan-empty:is([data-place="page"], [data-place="frame"]) .interspan-empty-head {
+  gap: var(--interspan-space-12);
+  max-inline-size: calc(var(--interspan-space-40) * 9);
+  text-wrap: balance;
+}
+.interspan-empty:is([data-place="page"], [data-place="frame"]) .interspan-empty-action {
+  justify-content: center;
+}
+/* A frame has less room: a smaller drawing, closer words, and its buttons stacked when the frame is narrow. */
+.interspan-empty[data-place="frame"] {
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-24) var(--interspan-space-12);
+}
+.interspan-empty[data-place="frame"] .interspan-empty-art {
+  inline-size: clamp(var(--interspan-space-104), 27cqi, calc(var(--interspan-space-104) * 2 + var(--interspan-space-64)));
+}
+@container (max-width: 559px) {
+  .interspan-empty[data-place="frame"] .interspan-empty-action {
+    display: grid;
+  }
+}
+/* A row: the drawing, the words and the action on one line, at the size of the data around it. */
+.interspan-empty[data-place="row"] {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--interspan-space-16);
+}
+.interspan-empty[data-place="row"] .interspan-empty-art {
+  flex: none;
+  inline-size: var(--interspan-space-104);
+}
+.interspan-empty[data-place="row"] .interspan-empty-head {
+  flex: 1;
+  gap: var(--interspan-space-12);
+}
+.interspan-empty[data-place="row"] .interspan-empty-title {
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-empty[data-place="row"] .interspan-empty-description {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  text-box: trim-both cap alphabetic;
+}
+@media (max-width: 639px) {
+  .interspan-empty[data-place="row"] {
+    display: grid;
+    grid-template-columns: var(--interspan-space-64) minmax(0, 1fr);
+    align-items: start;
+  }
+  .interspan-empty[data-place="row"] .interspan-empty-art {
+    inline-size: 100%;
+  }
+  .interspan-empty[data-place="row"] .interspan-empty-action {
+    grid-column: 2;
+  }
+}
 }

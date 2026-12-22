@@ -207,6 +207,11 @@
 .interspan-table td .interspan-button {
   max-inline-size: none;
 }
+/* A mark alone (a row's menu) has no letters to share the row's baseline, so without this it would stand
+   on it. Its middle goes to the middle of the capitals beside it. */
+.interspan-table td .interspan-button[data-icon-only] {
+  inset-block-start: calc(var(--interspan-button-icon-size) / 2 - 0.5cap);
+}
 .interspan-table td .interspan-button-label {
   flex: none;
 }
@@ -250,6 +255,39 @@
   }
   .interspan-table th[data-wide] {
     width: auto;
+  }
+}
+/* A folded column: on a phone its words stand under the first column's, a step quieter, and the column itself steps out.
+   Several share the line, apart by a word's gap. */
+.interspan-table-folded {
+  display: none;
+}
+@media (max-width: 639px) {
+  .interspan-table [data-fold] {
+    display: none;
+  }
+  .interspan-table-folded {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--interspan-space-8) var(--interspan-space-12);
+    margin-block-start: var(--interspan-space-12);
+    color: var(--interspan-color-text-secondary);
+    white-space: normal;
+  }
+  .interspan-table-folded > span {
+    text-box: trim-both cap alphabetic;
+  }
+}
+/* A link in a cell is a line of words. A finger gets the target's height around it, reaching into the row's own room. */
+@media (pointer: coarse) {
+  .interspan-table td .interspan-link[data-variant="inline"] {
+    position: relative;
+  }
+  .interspan-table td .interspan-link[data-variant="inline"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+    inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
   }
 }
 @media (max-width: 639px) {

@@ -14,6 +14,7 @@ export type TableSort = { column: number; direction: "ascending" | "descending" 
 export type TableState = { kind: "empty"; message: string } | { kind: "error"; message: string; retry?: () => void };
 
 export type TableColumn = {
+  /** Empty for a column of actions: it is read out as Actions. */
   name: string;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
@@ -22,6 +23,8 @@ export type TableColumn = {
   nowrap?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;
+  /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window. */
+  fold?: boolean;
   /** Its name is a button that sorts the rows by it, through the table's onSort. */
   sortable?: boolean;
 } & (
@@ -66,7 +69,9 @@ export function Table(props: {
 }) {
   const isBlank = props.loading === true && (props.state !== undefined || props.rows.length === 0);
   const state = isBlank ? undefined : props.state;
+  const folded = props.columns.flatMap((c, j) => (c.fold && j > 0 ? [j] : []));
   const nameOf = (c: TableColumn, j: number) => {
+    if (!c.name) return <span className="interspan-visually-hidden">Actions</span>;
     if (props.header === false) return <span className="interspan-visually-hidden">{c.name}</span>;
     const onSort = c.sortable ? props.onSort : undefined;
     const direction = props.sort?.column === j ? props.sort.direction : undefined;
@@ -105,6 +110,7 @@ export function Table(props: {
                   data-narrow={flag(c.narrow)}
                   data-wide={flag(c.wide)}
                   data-nowrap={flag(c.nowrap)}
+                  data-fold={flag(c.fold && j > 0)}
                   aria-sort={c.sortable && props.onSort && props.header !== false && props.sort?.column === j ? props.sort.direction : undefined}
                 >
                   {nameOf(c, j)}
@@ -136,8 +142,14 @@ export function Table(props: {
                       data-tone={c.tone ?? "primary"}
                       data-nowrap={flag(c.nowrap)}
                       data-narrow={flag(c.narrow)}
+                      data-fold={flag(c.fold && j > 0)}
                     >
                       {row[j]}
+                      {j === 0 && folded.some((k) => row[k]) ? (
+                        <span className="interspan-table-folded">
+                          {folded.map((k) => (row[k] ? <span key={k}>{row[k]}</span> : null))}
+                        </span>
+                      ) : null}
                     </td>
                   ))}
                 </tr>
