@@ -84,6 +84,29 @@ fieldset.interspan-choice:not([data-invalid]) {
   line-height: 1.25;
   text-box: trim-both cap alphabetic;
 }
+/* What a choice means, under its label: a label's step under it, and a part's step over the next mark, so each choice
+   reads as one with its words. The whole block is pressed. */
+.interspan-choice[data-described] .interspan-choice-option {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  row-gap: var(--interspan-gap-label);
+  width: 100%;
+}
+.interspan-choice[data-described] .interspan-choice-option:has(+ .interspan-choice-option) {
+  padding-block-end: calc(var(--interspan-space-24) - var(--interspan-choice-slack));
+}
+.interspan-choice[data-described] .interspan-choice-option::after {
+  content: none;
+}
+.interspan-choice-option .interspan-choice-description {
+  font: var(--interspan-font-label);
+  line-height: 1.25;
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-choice-option:has(input:disabled) .interspan-choice-description {
+  color: inherit;
+}
 .interspan-choice-option input {
   position: absolute;
   inset-inline-start: 0;

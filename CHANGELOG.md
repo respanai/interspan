@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.119.0 (2026-12-22)
+
+- RadioGroup: an option takes a `description`, what the choice means, under its label, and `disabled` for one choice that can't be picked.
+
 ## 0.118.0 (2026-12-22)
 
 - Page `scope` with `header="both"`: the workspace and the project stand in the bar beside the logo, as one control, and leave the sidebar. It opens one list, projects then workspaces, with a search from nine up. A layer with one item is its name.

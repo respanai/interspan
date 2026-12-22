@@ -10,6 +10,9 @@ export default function Page() {
       <Section name="RadioGroup">
         <Example name="radiogroup/basic" />
       </Section>
+      <Section name="With descriptions">
+        <Example name="radiogroup/described" />
+      </Section>
       <Section name="Small">
         <Example name="radiogroup/small" />
       </Section>
@@ -22,7 +25,7 @@ export default function Page() {
           rows={[
             [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],
             [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
-            [<Code key="2" copy>options</Code>, "value, label", "Required"],
+            [<Code key="2" copy>options</Code>, "value, label, description, disabled", "Required"],
             [<Code key="3" copy>value, onChange</Code>, "The choice, owned by the page.", "None"],
             [<Code key="4" copy>defaultValue</Code>, "The first choice, kept by the group.", "None"],
             [<Code key="s" copy>size</Code>, "small, large", "small in an app, else large"],
