@@ -122,7 +122,10 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const band = n ? run / n : 0;
     // Two fifths of each band is gap, never under a pixel and a half, and no bar is over 40: a week of days is seven bars, not
     // seven blocks.
-    const thickness = Math.max(1, Math.min(40, band - Math.max(1.5, band * 0.4)));
+    const parted = Math.min(40, band - Math.max(1.5, band * 0.4));
+    // The hairline around a bar takes a pixel of it. Where that would leave less than one, the bars close up instead.
+    const isDense = n > 0 && parted < 2;
+    const thickness = isDense ? Math.max(1, band) : parted;
     const bandStart = (i: number) => i * band + (band - thickness) / 2;
     const toPx = (v: number) => valueAtAxis(v) * reach;
     const second = line?.format ? matchScale(lineValues, scale, line.format) : undefined;
@@ -148,6 +151,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       if (!run || !n) return [];
       // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
       if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
+      const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
+      if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
       if (kind === "time" && n > 1) {
         // Every bar gets its date while they fit, then every other, every third: a steady rhythm counted from the last bar, never a skip.
         const spansYears = clock.yearOf(xs[0] ?? 0) !== clock.yearOf(xs.at(-1) ?? 0);
@@ -173,10 +178,11 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const names = (() => {
       const list: ChartName[] = [];
       if (!horizontal && all.length > 1 && n) {
+        // Every series drawn is named, at its place in the last bar, though its part there may be nothing.
         const last = segments[n - 1]?.parts ?? [];
         series.forEach((s, k) => {
           const p = last[k];
-          if (p && p.from !== p.to && s.name) list.push({ key: s.key, label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
+          if (p && s.name && segments.some((bar) => bar.parts[k]?.from !== bar.parts[k]?.to)) list.push({ key: s.key, label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
         });
       }
       const end = linePoints.findLast((p) => p !== null);
@@ -219,7 +225,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const settled = props.partial && n > 1 ? n - 1 : n;
     const linePaths = line ? { settled: linePath(0, settled), partial: settled < n ? linePath(n - 2, n) : null } : undefined;
 
-    return { seriesAt, all, line, linePoints, linePaths, endValues, currentAt, format, size, horizontal, data, series, segments, scale, valueAtAxis, band, xLabelOf, valueTicks, rowTicks, names, bars, grid, marks, zero: axisAt(0), W, H, n };
+    return { isDense, seriesAt, all, line, linePoints, linePaths, endValues, currentAt, format, size, horizontal, data, series, segments, scale, valueAtAxis, band, xLabelOf, valueTicks, rowTicks, names, bars, grid, marks, zero: axisAt(0), W, H, n };
   });
 
   const { active, series: aimed, span, on } = createActive(() => rows().length, {
@@ -265,7 +271,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const at = active();
     if (at === null) return null;
     const [from, to] = span() ?? [at, at];
-    return v.horizontal ? { x: 0, y: at * v.band, width: v.W, height: v.band } : { x: from * v.band, y: 0, width: (to - from + 1) * v.band, height: v.H };
+    return v.horizontal ? { x: 0, y: at * v.band, width: v.W, height: v.band } : { x: from * v.band, y: 0, width: Math.max(1, (to - from + 1) * v.band), height: v.H };
   });
 
   return (
@@ -294,7 +300,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       zooms={Boolean(props.onZoom)}
     >
       <Show when={view().W && view().H}>
-        <svg class="interspan-chart-svg" width={view().W} height={view().H} viewBox={`0 0 ${view().W} ${view().H}`} aria-hidden="true">
+        <svg class="interspan-chart-svg" data-dense={view().isDense ? "" : undefined} width={view().W} height={view().H} viewBox={`0 0 ${view().W} ${view().H}`} aria-hidden="true">
           <Index each={view().grid}>
             {(g) => (
               <line

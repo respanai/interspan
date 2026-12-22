@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.136.2 (2026-12-22)
+
+- BarChart: bars of an hour or less are labelled on round hours, and midnight names its day. Over many days, only days are named.
+- BarChart: every series drawn has its name at the end, also one with nothing in the last bar.
+- BarChart: with more bars than there is room to part, they close up into one shape. They used to fade away.
+- The same in `@interspan/solid`.
+
 ## 0.136.1 (2026-12-22)
 
 - Table: with `fill` and `pin`, the pinned column's name and total stay in view. The rows scrolled over them.
