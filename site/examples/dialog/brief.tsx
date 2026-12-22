@@ -56,7 +56,7 @@ export default function DialogBrief() {
         views={{
           label: "Channel",
           value: channel,
-          onValueChange: setChannel,
+          onChange: setChannel,
           tabs: [
             {
               name: "Overview",

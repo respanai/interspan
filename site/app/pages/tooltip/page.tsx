@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="1" copy>content</Code>, "Tooltip: a few words.", "Required"],
             [<Code key="3" copy>title, description</Code>, "HoverCard: a title over its line, set by the card.", "Required"],

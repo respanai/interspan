@@ -16,11 +16,16 @@ export type TableState = { kind: "empty"; message: string } | { kind: "error"; m
 export type TableColumn = {
   /** Empty for a column of actions: it is read out as Actions. */
   name: string;
+  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
+  hideName?: boolean;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
   tone?: "primary" | "secondary";
   /** With narrow: never wraps, at any width (tokens, values). The table then sizes its columns by what they hold. */
   nowrap?: boolean;
+  /** On a phone the column stands under the rest of its row, as wide as the table: the long words of a reference (a prop's
+   * use), which a column of their own would break every few letters. */
+  under?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;
   /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window. */
@@ -72,7 +77,7 @@ export function Table(props: {
   const folded = props.columns.flatMap((c, j) => (c.fold && j > 0 ? [j] : []));
   const nameOf = (c: TableColumn, j: number) => {
     if (!c.name) return <span className="interspan-visually-hidden">Actions</span>;
-    if (props.header === false) return <span className="interspan-visually-hidden">{c.name}</span>;
+    if (props.header === false || c.hideName) return <span className="interspan-visually-hidden">{c.name}</span>;
     const onSort = c.sortable ? props.onSort : undefined;
     const direction = props.sort?.column === j ? props.sort.direction : undefined;
     const name = onSort ? (
@@ -109,6 +114,7 @@ export function Table(props: {
                   data-align={c.align ?? "start"}
                   data-narrow={flag(c.narrow)}
                   data-wide={flag(c.wide)}
+                  data-under={flag(c.under)}
                   data-nowrap={flag(c.nowrap)}
                   data-fold={flag(c.fold && j > 0)}
                   aria-sort={c.sortable && props.onSort && props.header !== false && props.sort?.column === j ? props.sort.direction : undefined}
@@ -142,6 +148,7 @@ export function Table(props: {
                       data-tone={c.tone ?? "primary"}
                       data-nowrap={flag(c.nowrap)}
                       data-narrow={flag(c.narrow)}
+                      data-under={flag(c.under)}
                       data-fold={flag(c.fold && j > 0)}
                     >
                       {row[j]}

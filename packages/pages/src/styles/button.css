@@ -137,28 +137,35 @@
 .interspan-button:is([data-variant="secondary"], [data-variant="plain"]):is(:disabled, [aria-disabled="true"]) {
   color: var(--interspan-color-text-quaternary);
 }
-/* Bracket: a primary whose brand marks are text. Closed, each mark has no width. Under a pointer they open around the
-   words and the button widens with them; the press closes them again. As the lab's Get API key. One per page.
+/* Bracket: a primary whose brand marks are text. The marks stand in the button's own padding, unseen at rest. Under a
+   pointer they open out from the words, and the press closes them again: the button never changes size, so nothing beside
+   it moves. As the lab's Get API key. One per page.
    Inter draws "[" from -279 to 1581 of 2048 against capitals from 0 to 1490, so it is raised 94/2048 of an em to
    center on them. A brand with no mark sets mark-open and mark-close to none. */
 .interspan-button[data-variant="bracket"] {
-  gap: 0;
   background-color: var(--interspan-color-bg-inverse);
   color: var(--interspan-color-text-inverse);
-  transition: gap var(--interspan-duration-arrive);
 }
 .interspan-button[data-variant="bracket"]:is(:disabled, [aria-disabled="true"]) {
   background-color: var(--interspan-color-text-secondary);
 }
-/* Clipped sideways only, so it can open from no width; a bracket reaches above the capitals and below the baseline,
-   and nothing may cut it there. */
 .interspan-button-mark {
-  max-width: 0;
-  overflow-x: clip;
-  overflow-y: visible;
+  --interspan-button-mark-from: 0.28em;
+  position: absolute;
+  inset-block-start: 50%;
   text-box: trim-both cap alphabetic;
-  translate: 0 -0.046em;
-  transition: max-width var(--interspan-duration-arrive);
+  opacity: 0;
+  translate: var(--interspan-button-mark-from) calc(-50% - 0.046em);
+  transition:
+    opacity var(--interspan-duration-arrive),
+    translate var(--interspan-duration-arrive);
+}
+.interspan-button-mark:first-child {
+  inset-inline-end: calc(100% - var(--interspan-control-padding) + 0.28em);
+}
+.interspan-button-mark:last-child {
+  --interspan-button-mark-from: -0.28em;
+  inset-inline-start: calc(100% - var(--interspan-control-padding) + 0.28em);
 }
 .interspan-button-mark:first-child::before {
   content: var(--interspan-mark-open);
@@ -166,11 +173,9 @@
 .interspan-button-mark:last-child::before {
   content: var(--interspan-mark-close);
 }
-.interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):focus-visible {
-  gap: 0.28em;
-}
 .interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):focus-visible .interspan-button-mark {
-  max-width: 1em;
+  --interspan-button-mark-from: 0em;
+  opacity: 1;
 }
 @media (hover: hover) {
   .interspan-button[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover {
@@ -185,17 +190,12 @@
   .interspan-button[data-variant="plain"]:not(:disabled, [aria-disabled="true"]):hover {
     color: var(--interspan-color-text);
   }
-  .interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):hover {
-    gap: 0.28em;
-  }
   .interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):hover .interspan-button-mark {
-    max-width: 1em;
-  }
-  .interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):hover:active {
-    gap: 0;
+    --interspan-button-mark-from: 0em;
+    opacity: 1;
   }
   .interspan-button[data-variant="bracket"]:not(:disabled, [aria-disabled="true"]):hover:active .interspan-button-mark {
-    max-width: 0;
+    opacity: 0;
   }
 }
 /* A press never changes the size: the fill takes one more step, the moment it is held. */

@@ -24,7 +24,7 @@ export default function Changelog() {
           </Stack>
         </Cell>
         <Cell span={3}>
-          <Stack gap={40}>
+          <Stack gap={24}>
             <Callout tone="warning">Version 3 drops the old stream names. Rename them before you update.</Callout>
             <Rows
               items={[

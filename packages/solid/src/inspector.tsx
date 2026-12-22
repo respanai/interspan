@@ -31,7 +31,11 @@ function watchInspector(panel: HTMLElement) {
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
     panel.addEventListener("keydown", cycle);
-    for (let node = panel; node.parentElement && node !== document.body && !node.matches(".interspan-page"); node = node.parentElement) {
+    // Over the whole window it holds back the page; inside a frame of its own (a preview, a card) only that frame.
+    const box = panel.getBoundingClientRect();
+    const isWholeWindow = box.width >= window.innerWidth - 1 && box.bottom >= window.innerHeight - 1;
+    const edge = isWholeWindow ? ".interspan-page" : ".interspan-page, .interspan-app-frame, .interspan-dock";
+    for (let node = panel; node.parentElement && node !== document.body && !node.matches(edge); node = node.parentElement) {
       for (const sibling of Array.from(node.parentElement.children)) {
         if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert && !sibling.matches("dialog, script, style")) {
           sibling.inert = true;
@@ -39,7 +43,8 @@ function watchInspector(panel: HTMLElement) {
         }
       }
     }
-    if (!panel.contains(document.activeElement)) panel.querySelector<HTMLButtonElement>(".interspan-inspector-close")?.focus({ preventScroll: true });
+    // Opened by a press or a key, it takes focus. Already open when the page loads, it does not.
+    if (navigator.userActivation?.hasBeenActive !== false && !panel.contains(document.activeElement)) panel.querySelector<HTMLButtonElement>(".interspan-inspector-close")?.focus({ preventScroll: true });
   };
   // Let the workspace remember the opener before it becomes inert.
   let mounted = true;
@@ -63,6 +68,8 @@ export type InspectorStatus = { label: string; tone: BadgeTone };
 export function Inspector(props: {
   title: string;
   /** One line under the title: when, where, who. Never a sentence. */
+  description?: string;
+  /** @deprecated Use `description`. */
   meta?: string;
   status?: InspectorStatus;
   /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
@@ -72,6 +79,7 @@ export function Inspector(props: {
 }) {
   const id = createUniqueId();
   let panel!: HTMLElement;
+  const description = () => props.description ?? props.meta;
   createEffect(() => {
     if (props.onClose) onCleanup(watchInspector(panel));
   });
@@ -94,11 +102,11 @@ export function Inspector(props: {
         <Show when={props.onClose}>
           <button class="interspan-inspector-close" type="button" aria-label="Close" onClick={() => props.onClose?.()} />
         </Show>
-        <Show when={props.status || props.meta}>
+        <Show when={props.status || description()}>
           <p class="interspan-inspector-meta">
             <Show when={props.status}>{(status) => <Badge tone={status().tone}>{status().label}</Badge>}</Show>
-            <Show when={props.meta}>
-              <span>{props.meta}</span>
+            <Show when={description()}>
+              <span>{description()}</span>
             </Show>
           </p>
         </Show>

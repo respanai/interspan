@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>href</Code>, "Where it goes.", "Required"],
             [<Code key="1" copy>logo</Code>, "A small mark in a square: a ProviderLogo, or your own mark. Leave it out rather than draw a stand-in.", "None"],
@@ -26,7 +26,7 @@ export default function Page() {
       </Section>
       <Section name="ProviderLogo">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>name</Code>, "openai, anthropic, google, mistral, meta, deepseek, xai, vercel, claude-code, codex, antigravity", "Required"],
             [<Code key="size" copy>size</Code>, "icon for an independent mark", "Capital height"],
@@ -37,7 +37,7 @@ export default function Page() {
       <Section name="BrandMark">
         <Example name="brandmark/basic" />
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>name</Code>, "google (its own four colors, for Continue with Google), github, x, linkedin, youtube, reddit, instagram (the text's color)", "Required"],
             [<Code key="1" copy>decorative</Code>, "Not read out, for a mark beside its written name.", "false"],

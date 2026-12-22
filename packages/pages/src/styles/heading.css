@@ -37,8 +37,11 @@
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
-/* The controls determine the row's minimum height, including in a clipped workspace toolbar. */
+/* The controls stand on the title's line and never part it from the words under it: they take only the room the title's
+   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. In a frame's
+   bar, whose edge clips, they keep their whole height. */
 .interspan-heading-actions {
+  margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
   grid-column: 2;
   grid-row: 1;
   align-self: center;
@@ -49,15 +52,14 @@
   justify-content: end;
   gap: var(--interspan-space-8);
 }
-/* In an app the page's title and its line stand at one height on every page, with a button or without: the button hangs
-   past the title's letters, above and below, and adds nothing to the row. */
-.interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] > .interspan-heading-actions {
-  margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
-}
+/* In an app on a phone every control is a finger high, so it overhangs the title by that much more. */
 @media (max-width: 639px) {
-  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] > .interspan-heading-actions {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading-actions {
     margin-block: calc((1cap - var(--interspan-control-large-height)) / 2);
   }
+}
+.interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
+  margin-block: 0;
 }
 /* On a phone a document's title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
    is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
@@ -70,8 +72,37 @@
     grid-row: auto;
     order: 1;
     justify-content: start;
-    block-size: auto;
-    margin-block-start: calc(var(--interspan-space-24) - var(--interspan-heading-gap));
+    margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
+  }
+  /* In an app one button shares the title's line. Two never fit beside it, and nor does one once the reader's text is
+     larger: they stand under the title and its line, as a document's do. */
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading:has(> .interspan-heading-actions .interspan-button ~ .interspan-button) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(.interspan-button ~ .interspan-button) {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+    justify-content: start;
+    margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
+  }
+  /* A smaller title shares its line with its actions; its words still take the whole width under both. In an app the
+     controls are a finger high and hang over that line, so there the words stay beside them. */
+  .interspan-heading:not(.interspan-page[data-layout="app"] *) > .interspan-heading-description {
+    grid-column: 1 / -1;
+  }
+}
+/* Under 18 of the reader's own ems (a phone with text half again as large) any title keeps its line to itself. */
+@media (max-width: 18em) {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading:has(> .interspan-heading-actions .interspan-button) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(.interspan-button) {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+    justify-content: start;
+    margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
   }
 }
 /* A page title's tools (filters, a search) span the line under the title and its words, a part's step below: they shape

@@ -47,7 +47,9 @@
   }
 }
 @media (max-width: 639px) {
-  .interspan-rows:not([data-choose], [data-open]) a {
+  /* With a lead, the lead and the trail share the first line and the title takes its own under them. With no lead there is
+     nothing to put over the title, so the row stays on one line. */
+  .interspan-rows:not([data-choose], [data-open]) a:has(> .interspan-rows-lead) {
     flex-wrap: wrap;
     gap: var(--interspan-space-16);
   }
@@ -55,7 +57,7 @@
     width: auto;
     flex: 1;
   }
-  .interspan-rows:not([data-choose], [data-open]) .interspan-rows-title {
+  .interspan-rows:not([data-choose], [data-open]) .interspan-rows-lead ~ .interspan-rows-title {
     order: 1;
     flex-basis: 100%;
   }
@@ -217,5 +219,9 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);
   font-variant-numeric: tabular-nums;
+}
+/* On the chosen row's fill the end takes a step up, so it stays as readable as on the page. */
+.interspan-rows:is([data-choose], [data-open]) :is([aria-selected="true"], [aria-current="true"]) .interspan-rows-trail {
+  color: var(--interspan-color-text-secondary);
 }
 }

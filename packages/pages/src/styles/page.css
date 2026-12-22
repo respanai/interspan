@@ -908,9 +908,6 @@
 }
 
 /* In the menu every line is a full touch target, as wide as the menu. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-menu .interspan-nav {
-  gap: var(--interspan-space-16);
-}
 .interspan-menu .interspan-nav {
   --interspan-nav-step: calc(var(--interspan-size-target) - 1cap);
 }
@@ -1303,8 +1300,12 @@
   grid-column: 1 / -1;
   justify-content: space-between;
 }
+/* Marks wider than that column grow back toward the legal line and still end on the page's edge. */
 .interspan-footer-bottom > .interspan-footer-social {
   grid-column: -2 / -1;
+  justify-self: end;
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
 @media (max-width: 1099px) {
   .interspan-footer-bottom {
@@ -1321,7 +1322,11 @@
   /* A phone: the legal line on the left margin, the marks on the right one. */
   .interspan-footer-bottom {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+  }
+  .interspan-footer-bottom > .interspan-footer-social {
+    min-inline-size: 0;
   }
   /* Rows a finger apart: 24 between links, 28 under a group's name. */
   .interspan-footer-group {

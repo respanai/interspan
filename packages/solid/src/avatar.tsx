@@ -20,12 +20,16 @@ export function Avatar(props: {
   /** Optional profile image. Initials remain visible if the image cannot be loaded. */
   src?: string;
   kind?: AvatarKind;
-  size?: "small" | "medium";
+  /** "medium" is the old name of large, kept for now. */
+  size?: "small" | "large" | "medium";
   showName?: boolean;
+  /** More on it, beside the name: a role, a handle. */
+  description?: string;
+  /** @deprecated Use `description`. */
   detail?: string;
 }) {
   return (
-    <span class="interspan-avatar" data-kind={props.kind ?? "person"} data-size={props.size ?? "small"}>
+    <span class="interspan-avatar" data-kind={props.kind ?? "person"} data-size={props.size === "medium" ? "large" : (props.size ?? "small")}>
       <span class="interspan-avatar-mark" aria-hidden="true">
         {initialsOf(props.name)}
         <Show when={props.src} keyed>
@@ -36,8 +40,8 @@ export function Avatar(props: {
       <Show when={props.showName}>
         <span class="interspan-avatar-text">
           <span class="interspan-avatar-name">{props.name}</span>
-          <Show when={props.detail}>
-            <span class="interspan-avatar-detail">{props.detail}</span>
+          <Show when={props.description ?? props.detail}>
+            <span class="interspan-avatar-detail">{props.description ?? props.detail}</span>
           </Show>
         </span>
       </Show>

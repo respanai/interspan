@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { passThrough, type DataProps } from "./flag";
 
 export type CalloutTone = "note" | "tip" | "warning" | "error" | "success";
@@ -29,6 +29,8 @@ export function Callout(
 ) {
   const kind = props.kind ?? CALLOUT_KIND[props.tone];
   const word = kind === false ? null : <div className="interspan-callout-kind">{kind}</div>;
+  // Words written straight in (a sentence, or a sentence with a link in it) are one line of text, not loose parts.
+  const isWords = Children.toArray(props.children).some((child) => typeof child === "string" || typeof child === "number");
   return (
     <div {...passThrough(props)} className="interspan-callout" role="note" data-tone={props.tone}>
       {word && props.icon ? (
@@ -41,7 +43,7 @@ export function Callout(
       ) : (
         word
       )}
-      {props.children}
+      {isWords ? <div className="interspan-callout-text">{props.children}</div> : props.children}
       {props.action ? <div className="interspan-callout-action">{props.action}</div> : null}
     </div>
   );

@@ -55,6 +55,10 @@
 .interspan-callout[data-tone="success"] .interspan-callout-icon {
   color: var(--interspan-color-success);
 }
+/* Words given as they are, trimmed as a Text is, so the note stands one step under its kind either way. */
+.interspan-callout-text {
+  text-box: trim-both cap alphabetic;
+}
 .interspan-callout-action {
   display: flex;
   flex-wrap: wrap;

@@ -42,7 +42,7 @@ export default function Requests({ beat }: PieceProps) {
         label="Range"
         variant="switch"
         value={range}
-        onValueChange={(v) => setRange(v as Range)}
+        onChange={(v) => setRange(v as Range)}
         tabs={(["24h", "7d", "30d"] as const).map((r) => ({
           name: r,
           content: (

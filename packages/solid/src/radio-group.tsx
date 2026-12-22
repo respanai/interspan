@@ -1,5 +1,6 @@
 import { createUniqueId, For, Show, untrack } from "solid-js";
 import { flag } from "./flag";
+import { validity } from "./validity";
 
 export type RadioOption = { value: string; label: string };
 
@@ -25,6 +26,7 @@ export function RadioGroup(
   ),
 ) {
   const id = createUniqueId();
+  const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
   const errorId = `${id}-error`;
   const initial = untrack(() => props.defaultValue);
   return (
@@ -33,9 +35,9 @@ export function RadioGroup(
       role="radiogroup"
       data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       disabled={props.disabled}
-      data-invalid={flag(!!props.error)}
-      aria-invalid={props.error ? true : undefined}
-      aria-describedby={props.error ? errorId : undefined}
+      data-invalid={flag(!!error())}
+      aria-invalid={error() ? true : undefined}
+      aria-describedby={error() ? errorId : undefined}
     >
       <legend>{props.label}</legend>
       <For each={props.options}>
@@ -47,15 +49,17 @@ export function RadioGroup(
               value={option.value}
               required={props.required}
               checked={(props.value ?? initial) === option.value}
+              onInput={clear}
+              onInvalid={(e) => onInvalid(e)}
               onChange={(e) => e.currentTarget.checked && props.onChange?.(option.value)}
             />
             <span>{option.label}</span>
           </label>
         )}
       </For>
-      <Show when={props.error}>
+      <Show when={error()}>
         <p class="interspan-field-error" id={errorId} role="alert">
-          {props.error}
+          {error()}
         </p>
       </Show>
     </fieldset>

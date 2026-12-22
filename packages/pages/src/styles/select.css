@@ -94,7 +94,7 @@
   cursor: not-allowed;
 }
 @media (max-width: 639px) {
-  .interspan-select:not([data-size="small"]) select,
+  .interspan-select select,
   .interspan-sized[data-size] .interspan-select select,
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-select select {
     font-size: var(--interspan-size-input-phone);

@@ -9,6 +9,8 @@
   position: relative;
 }
 .interspan-table-wrap {
+  /* Holds a hidden column name inside the box that scrolls, so it never widens the page. */
+  position: relative;
   overflow-x: auto;
   container-type: inline-size;
   padding: var(--interspan-space-4);
@@ -26,6 +28,18 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   text-wrap: pretty;
+}
+/* On a phone a row is body text, as every item on the page is; the column names stay a step under it. An app's items are
+   label text, and its tables with them. */
+@media (max-width: 639px) {
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody,
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody .interspan-button {
+    font: var(--interspan-font-body);
+    letter-spacing: var(--interspan-tracking-body);
+  }
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody .interspan-button {
+    font-weight: var(--interspan-font-weight-strong);
+  }
 }
 /* A caption sits above, in the column names' voice, one step from them. */
 .interspan-table caption {
@@ -218,7 +232,8 @@
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
   margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
 }
-@container (min-width:560px) {
+/* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
+@container (min-width: 35rem) {
   .interspan-table {
     table-layout: fixed;
   }
@@ -301,7 +316,42 @@
   }
   /* A table wider than the window swipes sideways and fades at the edge it continues past (ScrollArea's rules). */
   .interspan-table :is(th, td):not(:first-child) {
-    padding-inline-start: var(--interspan-layout-gutter);
+    padding-inline-start: var(--interspan-space-12);
+  }
+  /* A row with a column that stands under the rest: the short cells share the first line, its words take the next. */
+  .interspan-table:has(th[data-under]),
+  .interspan-table:has(th[data-under]) :is(thead, tbody) {
+    display: block;
+  }
+  .interspan-table:has(th[data-under]) tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--interspan-gap-label);
+    padding-block: var(--interspan-space-16);
+    border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  .interspan-table:has(th[data-under]) tbody tr:last-child {
+    border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  .interspan-table:has(th[data-under]) thead tr {
+    padding-top: 0;
+    border-top: 0;
+    row-gap: 0;
+  }
+  .interspan-table:has(th[data-under]) :is(thead, tbody) :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .interspan-table :is(th, td)[data-under] {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .interspan-table thead th[data-under] {
+    block-size: 0;
+    overflow: hidden;
   }
 }
 /* A pinned column stays at the window's edge while the rest swipes under it, on the ground it sits on, which also covers

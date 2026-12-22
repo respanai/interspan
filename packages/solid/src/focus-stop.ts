@@ -1,6 +1,7 @@
 import { onCleanup, onMount } from "solid-js";
 
-const FOCUSABLE = "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1']), [contenteditable='true']";
+/** What a Tab can land on. */
+export const FOCUSABLE = "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1']), [contenteditable='true']";
 
 /**
  * Makes a region a Tab stop only when the keyboard needs it to be one: when nothing inside it can take focus (so its

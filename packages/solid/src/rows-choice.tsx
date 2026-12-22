@@ -11,6 +11,8 @@ type RowLine = {
   avatar?: { name: string; src?: string };
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
+  description?: string;
+  /** @deprecated Use `description`. */
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
@@ -31,8 +33,10 @@ export type ChoiceRowsProps = {
   items: RowChoice[];
   /** The chosen row's value. */
   value: string;
-  onValueChange: (value: string) => void;
-};
+} & (
+  | { onChange: (value: string) => void; onValueChange?: never }
+  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (value: string) => void }
+);
 
 export type OpenRowsProps = {
   /** Read out for the list. */
@@ -105,6 +109,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
       () => list.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }),
     ),
   );
+  const choose = (value: string) => (props.onChange ?? props.onValueChange)?.(value);
   const onKeyDown = (e: KeyboardEvent) => {
     const move = MOVE[e.key];
     if (!move || !props.items.length) return;
@@ -112,7 +117,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     const next = move(chosen() === -1 ? 0 : chosen(), props.items.length);
     const item = props.items[next];
     if (!item) return;
-    if (item.value !== props.value) props.onValueChange(item.value);
+    if (item.value !== props.value) choose(item.value);
     list.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
@@ -124,7 +129,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             aria-selected={i() === chosen()}
             // One stop for the whole list: the chosen row, or the first when none is.
             tabIndex={i() === chosen() || (chosen() === -1 && i() === 0) ? 0 : -1}
-            onClick={() => item.value !== props.value && props.onValueChange(item.value)}
+            onClick={() => item.value !== props.value && choose(item.value)}
           >
             <Line item={item} hasBrands={hasBrands()} />
           </li>
@@ -147,8 +152,8 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
       <span class="interspan-rows-body">
         <span class="interspan-rows-text">
           <span class="interspan-rows-title">{props.item.title}</span>
-          <Show when={props.item.detail}>
-            <span class="interspan-rows-detail">{props.item.detail}</span>
+          <Show when={props.item.description ?? props.item.detail}>
+            <span class="interspan-rows-detail">{props.item.description ?? props.item.detail}</span>
           </Show>
         </span>
         <Show when={props.item.trail !== undefined || props.item.badge}>

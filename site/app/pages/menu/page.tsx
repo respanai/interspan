@@ -24,7 +24,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="icon" copy>icon</Code>, "Show only the icon. The label remains the accessible name.", "None"],
             [<Code key="0" copy>label</Code>, "Names the group of actions, on the button.", "Required"],

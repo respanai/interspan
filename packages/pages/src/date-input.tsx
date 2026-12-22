@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { Calendar, formatDay } from "./calendar";
 import { floatingHost, usePlacement } from "./float";
@@ -13,7 +13,9 @@ export function DateInput(props: {
   name: string;
   value: string | undefined;
   defaultValue: string | undefined;
-  onChange: ((value: string) => void) | undefined;
+  onChange: (value: string) => void;
+  /** The form's check found the day missing: the box takes the focus the hidden input cannot. */
+  onInvalid: (e: FormEvent<HTMLInputElement>, focusOn: HTMLElement | null) => void;
   placeholder: string | undefined;
   required: boolean | undefined;
   disabled: boolean | undefined;
@@ -67,7 +69,8 @@ export function DateInput(props: {
         <span>{value ? formatDay(value) : (props.placeholder ?? "Pick a day")}</span>
       </button>
       <span hidden>
-        <input type="hidden" name={props.name} value={value} required={props.required} />
+        {/* Text, not hidden: a browser checks no hidden input, so a required day would never be asked for. */}
+        <input name={props.name} value={value} required={props.required && !props.disabled} onChange={() => {}} onInvalid={(e) => props.onInvalid(e, trigger)} />
       </span>
       {container
         ? createPortal(
@@ -91,7 +94,7 @@ export function DateInput(props: {
                 autoFocus
                 onPick={(day) => {
                   if (props.value === undefined) setOwn(day);
-                  props.onChange?.(day);
+                  props.onChange(day);
                   close(true);
                 }}
               />

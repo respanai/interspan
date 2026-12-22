@@ -15,7 +15,7 @@ export default function Page() {
     <Doc path="/pages/space/" name="Space" lead={LEAD}>
       <Section name="Scale">
         <Table
-          columns={[{ name: "" }, { name: "Token", nowrap: true }]}
+          columns={[{ name: "Length", hideName: true }, { name: "Token", nowrap: true }]}
           rows={space.map((n) => [
             <Ruler key={n} px={n} />,
             <Code key="c" copy={`var(--interspan-space-${n})`}>{`space-${n}`}</Code>,

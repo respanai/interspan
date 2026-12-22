@@ -19,7 +19,7 @@ export default function Page() {
         ]} />
       </Section>
       <Section name="Props">
-        <Table columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]} rows={[
+        <Table columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]} rows={[
           [<Code key="toolbar">toolbar</Code>, "Title, view switch and actions above the work", "Required"],
           [<Code key="label">label</Code>, "Accessible name of the scrolling work region", "Required"],
           [<Code key="children">children</Code>, "Transcript or other work. Wide code and media scroll inside the work viewport", "Required"],

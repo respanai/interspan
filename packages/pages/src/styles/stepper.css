@@ -28,6 +28,12 @@
     font-weight: var(--interspan-font-weight-strong);
     letter-spacing: var(--interspan-tracking-label);
   }
+  /* The number is typed too, so on a phone it takes the input's size and the browser never zooms into it. */
+  @media (max-width: 639px) {
+    .interspan-stepper-track {
+      font-size: var(--interspan-size-input-phone);
+    }
+  }
   .interspan-stepper-track button {
     position: relative;
     flex: none;

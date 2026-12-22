@@ -26,7 +26,7 @@ export default function RequestTabs({ beat }: PieceProps) {
         label="Call"
         variant="line"
         value={tab}
-        onValueChange={setTab}
+        onChange={setTab}
         tabs={[
           { name: "Request", content: <CodeBlock code={REQUEST} /> },
           { name: "Response", content: <CodeBlock code={RESPONSE} /> },

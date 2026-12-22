@@ -78,7 +78,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [prop("open"), "All", "Whether it is open.", "Required"],
             [prop("onClose"), "All but held", "Runs once it has closed, however it closed.", "Required"],
@@ -88,7 +88,7 @@ export default function Page() {
             [prop("actions"), "task, held", "Its buttons, the main one first, in a row 40 under the body. Required on held: the only way on.", "None"],
             [prop("width"), "task, form, held", "measure, wide or page.", "measure"],
             [prop("description"), "All", "One line under the title.", "None"],
-            [prop("views"), "task", "Tabs held in the head: label, tabs, and value with onValueChange to hold the open one. In place of children.", "None"],
+            [prop("views"), "task", "Tabs held in the head: label, tabs, and value with onChange to hold the open one. In place of children.", "None"],
             [prop("submitLabel"), "form", "What Submit says.", "Required"],
             [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong; throw a FieldError to show it under a field.", "Required"],
             [prop("consequence"), "confirm", "What happens if they go ahead, in one line.", "Required"],
