@@ -44,9 +44,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          numbers=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" --jq '.[].number')
+          # A commit's own list of pull requests is empty once its branch is squashed and deleted, so look by branch name.
+          numbers=$(gh api -X GET "repos/$GH_REPO/pulls" -f state=all -f head="$HEAD" --jq ".[] | select(.head.sha == \"$HEAD_SHA\") | .number")
           for number in $numbers; do
             for attempt in $(seq 1 12); do
               pr=$(gh api "repos/$GH_REPO/pulls/$number")
