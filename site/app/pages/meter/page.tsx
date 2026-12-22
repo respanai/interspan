@@ -26,7 +26,7 @@ export default function Page() {
             [<Code key="a" copy>label</Code>, "What is measured", "Required"],
             [<Code key="b" copy>value</Code>, "How much is used", "Required"],
             [<Code key="c" copy>max</Code>, "The limit", "Required"],
-            [<Code key="d" copy>format</Code>, "count, money, percent, duration", "count"],
+            [<Code key="d" copy>format</Code>, 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
           ]}
         />
       </Section>

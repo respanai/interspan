@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
-import { zoomAt } from "./zoom";
+import { sidesAt, zoomAt } from "./zoom";
 
 /**
  * Places a fixed popover beside what it belongs to while it is open, and again on scroll, resize and when it changes size.
@@ -29,9 +29,10 @@ export function usePlacement(
       // divided by its zoom. A page pinched in shows only part of the window, so it is kept inside the part that shows.
       const zoom = zoomAt(f);
       const view = window.visualViewport;
-      const x0 = (view?.offsetLeft ?? 0) / zoom;
+      const sides = sidesAt(target);
+      const x0 = sides.left / zoom;
       const y0 = (view?.offsetTop ?? 0) / zoom;
-      const viewWidth = (view?.width ?? window.innerWidth) / zoom;
+      const viewWidth = (sides.right - sides.left) / zoom;
       const viewHeight = (view?.height ?? window.innerHeight) / zoom;
       // The gap comes from the stylesheet, resolved to pixels: a token is a formula, never a number to parse.
       const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;

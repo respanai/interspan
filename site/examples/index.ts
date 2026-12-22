@@ -17,6 +17,7 @@ import barchart_line from "./barchart/line";
 import barchart_links from "./barchart/links";
 import barchart_negative from "./barchart/negative";
 import barchart_stacked from "./barchart/stacked";
+import barchart_values from "./barchart/values";
 import brandmark_basic from "./brandmark/basic";
 import breadcrumb_basic from "./breadcrumb/basic";
 import button_copy from "./button/copy";
@@ -102,8 +103,11 @@ import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
 import linechart_basic from "./linechart/basic";
 import linechart_compare from "./linechart/compare";
+import linechart_forecast from "./linechart/forecast";
 import linechart_providers from "./linechart/providers";
 import linechart_series from "./linechart/series";
+import linechart_zone from "./linechart/zone";
+import linechart_zoom from "./linechart/zoom";
 import link_data from "./link/data";
 import link_provider from "./link/provider";
 import link_variants from "./link/variants";
@@ -170,6 +174,7 @@ import slider_basic from "./slider/basic";
 import sparkline_table from "./sparkline/table";
 import splitbutton_basic from "./splitbutton/basic";
 import stat_change from "./stat/change";
+import stat_help from "./stat/help";
 import stat_row from "./stat/row";
 import stat_words from "./stat/words";
 import stepper_calculator from "./stepper/calculator";
@@ -231,6 +236,7 @@ export const examples = {
   "barchart/links": barchart_links,
   "barchart/negative": barchart_negative,
   "barchart/stacked": barchart_stacked,
+  "barchart/values": barchart_values,
   "brandmark/basic": brandmark_basic,
   "breadcrumb/basic": breadcrumb_basic,
   "button/copy": button_copy,
@@ -316,8 +322,11 @@ export const examples = {
   "layout/stack": layout_stack,
   "linechart/basic": linechart_basic,
   "linechart/compare": linechart_compare,
+  "linechart/forecast": linechart_forecast,
   "linechart/providers": linechart_providers,
   "linechart/series": linechart_series,
+  "linechart/zone": linechart_zone,
+  "linechart/zoom": linechart_zoom,
   "link/data": link_data,
   "link/provider": link_provider,
   "link/variants": link_variants,
@@ -384,6 +393,7 @@ export const examples = {
   "sparkline/table": sparkline_table,
   "splitbutton/basic": splitbutton_basic,
   "stat/change": stat_change,
+  "stat/help": stat_help,
   "stat/row": stat_row,
   "stat/words": stat_words,
   "stepper/calculator": stepper_calculator,
