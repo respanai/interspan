@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.2 (2026-12-22)
+
+- Command: only the answers scroll. In a short window the card used to scroll around its list and run past the bottom edge. It now fits the window at any height and the list takes what is left.
+- An open dialog or search inside a frame holds the page around the frame still too.
+- The same in `@interspan/solid`.
+
 ## 0.111.1 (2026-12-21)
 
 - Side menu: the logo, hairline and app switch stand 12 apart, not 16, so an app's name such as "Span-03" reads whole beside a wordmark in the 240 menu.
