@@ -1,0 +1,24 @@
+{
+  "name": "interspan-text",
+  "type": "registry:component",
+  "title": "Interspan text",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.112.1/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/text.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/text.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/text.tsx",
+      "content": "import type { ReactNode, Ref } from \"react\";\nimport type { FontName } from \"./tokens\";\n\n/** Every font token but code, which Code and CodeBlock set. */\nexport type TextSize = Exclude<FontName, \"code\">;\n/** primary is the default. secondary is descriptions and labels. tertiary is counts, times and meta. quaternary is for marks and placeholders, never for words that must be read. */\n/** primary to quaternary step the ink down; error, warning and success color words by what they report. */\nexport type TextTone = \"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"warning\" | \"success\";\n\n/** Every piece of text on a page. The size carries its own weight, line height and letter spacing. `ref` reaches the element (React 19). */\nexport function Text({ ref, ...props }: {\n  /** body when left out. */\n  size?: TextSize;\n  as?: \"p\" | \"h1\" | \"h2\" | \"h3\" | \"span\" | \"div\";\n  tone?: TextTone;\n  id?: string;\n  ref?: Ref<HTMLElement>;\n  children: ReactNode;\n}) {\n  const Tag = props.as ?? \"p\";\n  return (\n    // Every tag Text can be is an HTMLElement, so one ref type serves them all.\n    <Tag ref={ref as Ref<never>} className=\"interspan-text\" data-size={props.size ?? \"body\"} data-tone={props.tone ?? \"primary\"} id={props.id}>\n      {props.children}\n    </Tag>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/text.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/text.css",
+      "content": "/* Text: boxes are trimmed to cap height and baseline, so every gap is measured from the letters. */\n@layer interspan.components {\n.interspan-text {\n  color: var(--interspan-color-text);\n  text-box: trim-both cap alphabetic;\n  text-wrap: pretty;\n}\n.interspan-text[data-size=\"display\"] {\n  font: var(--interspan-font-display);\n  letter-spacing: var(--interspan-tracking-display);\n}\n.interspan-text[data-size=\"title\"] {\n  font: var(--interspan-font-title);\n  letter-spacing: var(--interspan-tracking-title);\n}\n.interspan-text[data-size=\"heading\"] {\n  font: var(--interspan-font-heading);\n  letter-spacing: var(--interspan-tracking-heading);\n}\n.interspan-text[data-size=\"lead\"] {\n  font: var(--interspan-font-lead);\n  letter-spacing: var(--interspan-tracking-lead);\n}\n.interspan-text:is(h1, h2, h3, h4)[data-size=\"lead\"] {\n  font-weight: var(--interspan-font-weight-strong);\n}\n.interspan-text[data-size=\"reading\"] {\n  font: var(--interspan-font-reading);\n  letter-spacing: var(--interspan-tracking-reading);\n  max-inline-size: var(--interspan-size-measure-reading);\n}\n.interspan-text[data-size=\"body\"] {\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n}\n.interspan-text[data-size=\"small\"] {\n  font: var(--interspan-font-small);\n  letter-spacing: var(--interspan-tracking-small);\n}\n.interspan-text[data-size=\"label\"] {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n}\n.interspan-text[data-size=\"overline\"] {\n  font: var(--interspan-font-overline);\n  letter-spacing: var(--interspan-tracking-overline);\n  text-transform: uppercase;\n}\n.interspan-text:is([data-size=\"body\"], [data-size=\"label\"]) {\n  max-inline-size: var(--interspan-size-measure);\n}\n.interspan-text[data-tone=\"secondary\"] {\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-text[data-tone=\"tertiary\"] {\n  color: var(--interspan-color-text-tertiary);\n}\n.interspan-text[data-tone=\"quaternary\"] {\n  color: var(--interspan-color-text-quaternary);\n}\n.interspan-text[data-tone=\"error\"] {\n  color: var(--interspan-color-error);\n}\n.interspan-text[data-tone=\"warning\"] {\n  color: var(--interspan-color-warning);\n}\n.interspan-text[data-tone=\"success\"] {\n  color: var(--interspan-color-success);\n}\n}\n"
+    }
+  ]
+}
