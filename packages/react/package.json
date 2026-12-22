@@ -1,6 +1,6 @@
 {
   "name": "@interspan/react",
-  "version": "0.113.2",
+  "version": "0.114.1",
   "description": "Interspan for React: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "react",

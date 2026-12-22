@@ -12,11 +12,11 @@
   text-decoration: none;
   outline: none;
 }
-.interspan-menu-item[data-divider] {
+:is(.interspan-menu-item, .interspan-menu-heading)[data-divider] {
   position: relative;
   margin-block-start: var(--interspan-space-8);
 }
-.interspan-menu-item[data-divider]::before {
+:is(.interspan-menu-item, .interspan-menu-heading)[data-divider]::before {
   content: "";
   position: absolute;
   inset-inline: var(--interspan-space-8);
@@ -30,6 +30,38 @@
 /* Focus is the active row: the keys move both, so the row's fill is its focus and no ring is drawn on top. */
 .interspan-menu-item:focus-visible {
   background: var(--interspan-color-bg-raised-hover);
+}
+.interspan-menu-item[aria-disabled] {
+  color: var(--interspan-color-text-quaternary);
+  cursor: default;
+}
+.interspan-menu-item[aria-disabled] :is(.interspan-picker-icon, .interspan-kbd) {
+  color: inherit;
+}
+.interspan-picker-tick[data-on] {
+  visibility: visible;
+}
+/* A choice's name over its options: a row's height, in the quiet ink, and no row to press. */
+.interspan-menu-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--interspan-control-small-height);
+  padding-inline: calc(var(--interspan-control-small-padding) - var(--interspan-size-line));
+  color: var(--interspan-color-text-secondary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+/* The keys that do the same, at the row's end, where the ticks are. */
+.interspan-menu-keys {
+  flex: none;
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+@media (hover: none) and (pointer: coarse) {
+  .interspan-menu-keys {
+    display: none;
+  }
 }
 /* On a primary opener the arrow is the words' color, open or closed. */
 .interspan-menu-opener[data-variant="primary"] > .interspan-picker-arrow {

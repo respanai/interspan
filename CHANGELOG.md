@@ -2,10 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.113.2 (2026-12-22)
+## 0.114.1 (2026-12-22)
 
 - Page: on a phone an app sets its words in three sizes: a 22 title, 16 for a section's name and what is typed, 13 for the rest. Buttons, pickers, switches and lines of words are 13, as its tables are. Controls stay 44 high.
 - Avatar: a detail that wraps under its name is the next line, with no gap added. In a table on a phone it always stands there, so rows are one shape.
+- The same in `@interspan/solid`.
+
+## 0.114.0 (2026-12-22)
+
+- Popover: a button that opens a small panel of fields, a short list or details. `value` shows what is set, `variant="inline"` is for a "+3" in a line of text. It works in a Dialog, and a Picker or Menu works in it: Escape closes one at a time.
+- Toast: `toast({ tone, title })` says how something turned out, from in or out of a component, and `<Toaster />` at the root shows it. Give back the id it returns and the same toast changes, as from loading to done. One action, such as Undo. Three show at once, over an open Dialog too, and F6 reaches them.
+- Menu: `checked` for a setting that is on or off, `options` for one choice of several, `disabled`, and `keys` at the row's end. A letter goes to the next row that starts with it.
+- ContextMenu: the same menu, opened by a right click, a long press or Shift F10.
+- Account items are typed as `MenuAction`: a place, a step or a form, as they already were.
 - The same in `@interspan/solid`.
 
 ## 0.113.1 (2026-12-22)
