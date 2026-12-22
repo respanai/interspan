@@ -142,11 +142,17 @@ export type TabLink = { name: string; href: string; count?: number | string };
  * under them draws the view itself. `current` is the name of the open one, or of the one being opened, so a press answers
  * at once. A row wider than its place scrolls, with the open name in view.
  */
-export function TabLinks(props: { label: string; tabs: TabLink[]; current: string }) {
+export function TabLinks(props: {
+  label: string;
+  /** line when left out. switch: names alone, the open one in ink, for an app's bar where a rule would cut the page. */
+  variant?: "line" | "switch";
+  tabs: TabLink[];
+  current: string;
+}) {
   let list!: HTMLDivElement;
   createEffect(on(() => props.current, () => keepInView(list)));
   return (
-    <nav class="interspan-tabs" data-variant="line" aria-label={props.label}>
+    <nav class="interspan-tabs" data-variant={props.variant ?? "line"} aria-label={props.label}>
       <div ref={list} class="interspan-tabs-list">
         <For each={props.tabs}>
           {(tab) => (

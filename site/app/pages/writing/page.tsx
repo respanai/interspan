@@ -21,7 +21,7 @@ export default function Page() {
               <Code key="0" copy>
                 size
               </Code>,
-              "title, lead, source",
+              "title, lead, reading, source",
               "Required",
             ],
             [

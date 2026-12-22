@@ -38,7 +38,7 @@ export default function Page() {
             [<Code key="align" copy>align</Code>, "start, or end for a menu at the end of a row, such as a header's.", "start"],
             [<Code key="risk" copy>items[].danger</Code>, "Use for destructive actions that open a confirmation.", "false"],
             [<Code key="2" copy>size</Code>, "small, large", "small"],
-            [<Code key="variant" copy>variant</Code>, "secondary, or primary when opening it is the one filled action in view. Not with icon.", "secondary"],
+            [<Code key="variant" copy>variant</Code>, "secondary, primary when opening it is the one filled action in view, or plain for words with no fill, in an app's bar. Not with icon.", "secondary"],
           ]}
         />
       </Section>
