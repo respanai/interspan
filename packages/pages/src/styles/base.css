@@ -193,18 +193,28 @@
   --interspan-field-padding-block: var(--interspan-space-12);
 }
 }
-/* On a phone a group of controls takes a finger's height, and the field's phone text size, so the row stays one height. */
+/* On a phone a group of controls takes a finger's height, and the field's phone text size, so the row stays one height.
+   An app's controls take the height alone: its words keep the desktop's sizes, so a page reads as one scale beside its
+   tables, and only what is typed is larger (the input's phone size, or the browser zooms in). */
 @layer interspan.base {
 @media (max-width: 639px) {
-  .interspan-sized[data-size],
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-sized[data-size-default],
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) :is(.interspan-field, .interspan-select)[data-size-default]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
+  .interspan-sized[data-size] {
     --interspan-control-height: var(--interspan-control-large-height);
     --interspan-control-padding: var(--interspan-control-large-padding);
     --interspan-control-font: var(--interspan-font-body);
     --interspan-control-tracking: var(--interspan-tracking-body);
     --interspan-button-icon-size: var(--interspan-size-icon-large);
+    --interspan-field-padding: var(--interspan-space-16);
+    --interspan-field-padding-block: var(--interspan-space-12);
+  }
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-sized:is([data-size-default], [data-size="small"]),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) :is(.interspan-field, .interspan-select)[data-size-default]:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *),
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content {
+    --interspan-control-height: var(--interspan-control-large-height);
+    --interspan-control-padding: var(--interspan-space-16);
+    --interspan-control-font: var(--interspan-font-label);
+    --interspan-control-tracking: var(--interspan-tracking-label);
+    --interspan-button-icon-size: var(--interspan-size-icon);
     --interspan-field-padding: var(--interspan-space-16);
     --interspan-field-padding-block: var(--interspan-space-12);
   }
@@ -233,10 +243,10 @@
 @media (max-width: 639px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-row:has(> :is(.interspan-field, .interspan-select)[data-size-default]) > .interspan-button:not(.interspan-sized *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content *) {
     --interspan-control-height: var(--interspan-control-large-height);
-    --interspan-control-padding: var(--interspan-control-large-padding);
-    --interspan-control-font: var(--interspan-font-body);
-    --interspan-control-tracking: var(--interspan-tracking-body);
-    --interspan-button-icon-size: var(--interspan-size-icon-large);
+    --interspan-control-padding: var(--interspan-space-16);
+    --interspan-control-font: var(--interspan-font-label);
+    --interspan-control-tracking: var(--interspan-tracking-label);
+    --interspan-button-icon-size: var(--interspan-size-icon);
   }
 }
 /* On a phone an app's own buttons and pickers (beside the title, in a row, under an empty page's words, at a
@@ -245,10 +255,10 @@
 @media (max-width: 639px) {
   .interspan-page[data-layout="app"] .interspan-page-main :is(.interspan-heading-actions, .interspan-row, .interspan-empty-action, .interspan-dialog-actions, .interspan-file-button) > .interspan-button:is([data-size-default], .interspan-picker):not(.interspan-sized *, .interspan-table *) {
     --interspan-control-height: var(--interspan-control-large-height);
-    --interspan-control-padding: var(--interspan-control-large-padding);
-    --interspan-control-font: var(--interspan-font-body);
-    --interspan-control-tracking: var(--interspan-tracking-body);
-    --interspan-button-icon-size: var(--interspan-size-icon-large);
+    --interspan-control-padding: var(--interspan-space-16);
+    --interspan-control-font: var(--interspan-font-label);
+    --interspan-control-tracking: var(--interspan-tracking-label);
+    --interspan-button-icon-size: var(--interspan-size-icon);
   }
 }
 /* A table in a settings group keeps a table's own small actions (Remove) at a small height, on a phone too, in the

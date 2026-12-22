@@ -91,10 +91,6 @@
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-segmented button {
     height: calc(var(--interspan-control-large-height) - var(--interspan-segmented-inset) * 2);
     padding-inline: var(--interspan-space-16);
-    font: var(--interspan-font-body);
-    font-size: var(--interspan-size-input-phone);
-    font-weight: var(--interspan-font-weight-strong);
-    letter-spacing: var(--interspan-tracking-body);
   }
 }
 }

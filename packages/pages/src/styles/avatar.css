@@ -49,12 +49,12 @@
   border-color: var(--interspan-color-border-strong);
   color: var(--interspan-color-text-secondary);
 }
-/* Name and detail share a line, 8 apart; when the detail wraps under the name it sits 4 below it, closer than anything else. */
+/* Name and detail share a line, 8 apart; when the detail wraps it is the name's next line, with no gap of its own. */
 .interspan-avatar-text {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--interspan-space-4) var(--interspan-space-8);
+  gap: 0 var(--interspan-space-8);
   min-width: 0;
 }
 .interspan-avatar-name {

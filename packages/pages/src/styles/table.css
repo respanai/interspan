@@ -277,6 +277,11 @@
   .interspan-table-folded > span {
     text-box: trim-both cap alphabetic;
   }
+  /* A person's detail always stands under the name here, short or long, so every row is one shape. */
+  .interspan-table .interspan-avatar-text {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 /* A link in a cell is a line of words. A finger gets the target's height around it, reaching into the row's own room. */
 @media (pointer: coarse) {
