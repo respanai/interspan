@@ -949,8 +949,8 @@ type PageShape =
   | {
       /** both: the header across the window, with the brand, the links, the icon links and the actions, and the app's sidebar
        * under it, on one ground, so the two frame the work. The bar keeps the logo and actions of a fluid page, as the site
-       * has them and on its margins, so nothing in it moves between the two. The sidebar's rows start under the logo, and one
-       * column of an app ends under the last action. */
+       * has them, so they hold still between the two, and one column of an app ends under the last action. The logo starts where
+       * the sidebar's rows do. */
       header: "both";
       layout?: PageLayout;
       modeSwitch?: never;

@@ -7,9 +7,10 @@ Semantic versions. Before 1.0, a minor can break.
 - Page `scope` opens two levels: the workspaces, and beside them the projects of the one pointed at. A phone shows one level at a time, with the workspace over its projects as the way back. From nine projects up, a search finds one in any workspace.
 - Page `scope` takes `workspaces`, each with its `projects`, then `current` and `onChange`, both a project. It took a `workspace` and a `project` layer. `ScopeLayer` is gone.
 - Button: `current` names the place someone is already in, where the button that leads there stands on other pages: the same size, quiet, and nothing to press.
-- Page `header="both"`: the bar stands on the site's margins at both ends, so its logo and actions are where the site's bar has them. The sidebar's rows start under the logo, and one column runs to the bar's end.
+- Page `header="both"`: the actions end on the site's margin, where the site's bar has them, and one column runs to the same edge.
 - Page `header="both"`: the search is the first of the rows. In a sidebar its keys are two quiet letters, with no caps.
 - A group of places with no name leaves no empty line.
+- EmptyState `place="frame"`: its buttons stand in a row from 400 wide, and are stacked only under that. It was 560.
 - The same in `@interspan/solid`.
 
 ## 0.119.1 (2026-12-22)
