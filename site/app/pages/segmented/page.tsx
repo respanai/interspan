@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>label</Code>, "What the modes are, read out.", "Required"],
             [<Code key="1" copy>options</Code>, "value, label, keys (the tool's shortcut, shown as a cap); two to five", "Required"],

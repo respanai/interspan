@@ -34,7 +34,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values" }]}
+          columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values", under: true }]}
           rows={[
             [
               <Code key="1" copy>

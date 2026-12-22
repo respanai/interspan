@@ -4,6 +4,7 @@ import { measureTargets } from "./measure-targets.mjs";
 import { measureOverlays } from "./measure-overlays.mjs";
 import { measureGlyphs } from "./measure-glyphs.mjs";
 import { measureRows } from "./measure-rows.mjs";
+import { measureSurfaces } from "./measure-surfaces.mjs";
 import { createServer } from "node:http";
 import { execSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
@@ -220,21 +221,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     }
   }
   await p.setViewportSize({ width: 1440, height: 900 });
-  // A bracket button opens its brand marks under a pointer: the button widens for them and keeps its height, as the lab's key.
+  // A bracket button opens its brand marks under a pointer, inside its own padding: it never changes size, so nothing beside it moves.
   await p.goto(base + "/pages/button/");
   const bracket = p.locator('.example-stage .interspan-button[data-variant="bracket"]').first();
   const box = async () => bracket.evaluate((el) => {
     const r = el.getBoundingClientRect();
     const marks = [...el.querySelectorAll(".interspan-button-mark")].map((m) => getComputedStyle(m, "::before").content);
-    return { width: r.width, height: r.height, marks: marks.join(" "), open: [...el.querySelectorAll(".interspan-button-mark")].map((m) => m.getBoundingClientRect().width) };
+    return { width: r.width, height: r.height, marks: marks.join(" "), open: [...el.querySelectorAll(".interspan-button-mark")].map((m) => Number(getComputedStyle(m).opacity)) };
   });
   const rest = await box();
   await bracket.hover();
   await p.waitForTimeout(400);
   const hover = await box();
   checks += 3;
-  if (rest.open.some((w) => w > 0.5)) fails.push(`bracket button shows its marks at rest: ${rest.open.join(", ")}`);
-  if (!(hover.width > rest.width + 4) || Math.abs(hover.height - rest.height) > 0.5) fails.push(`bracket button does not widen under a pointer: ${rest.width}x${rest.height} to ${hover.width}x${hover.height}`);
+  if (rest.open.some((o) => o > 0)) fails.push(`bracket button shows its marks at rest: ${rest.open.join(", ")}`);
+  if (hover.open.some((o) => o < 1)) fails.push(`bracket button does not show its marks under a pointer: ${hover.open.join(", ")}`);
+  if (Math.abs(hover.width - rest.width) > 0.5 || Math.abs(hover.height - rest.height) > 0.5) fails.push(`bracket button changes size under a pointer: ${rest.width}x${rest.height} to ${hover.width}x${hover.height}`);
   if (hover.marks !== '"[" "]"') fails.push(`bracket button marks are not the brackets: ${hover.marks}`);
   // Pickers in one toolbar share a height (a small button's) and a text size, and every picker draws the same arrow.
   await p.goto(base + "/pages/picker/");
@@ -532,7 +534,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   // What is not a part of a page: a table's head and body, a chart's marks, code. A Form's buttons stand 40 under its
   // fields by rule, further than a door's title stands from them.
   const skip = "pre, svg, table, .interspan-code, .interspan-code-block, .interspan-chart, .interspan-visually-hidden, .interspan-form";
-  const blocks = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "plans", "api-keys", "runs"];
+  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const ctx = await b.newContext({ viewport: { width, height: 900 } });
     await ctx.addInitScript(ink);
@@ -586,7 +588,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 // name and over its labels; in a Form or a group of controls the fields and buttons share one size; and a page's title
 // is never under a section's name. Measured on every block at a desktop and a phone width.
 {
-  const blocks = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "plans", "api-keys", "runs"];
+  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
     for (const name of blocks) {
@@ -1414,6 +1416,7 @@ for (const colorScheme of ["light", "dark"]) {
 }
 await measureOverlays(b, base, eq);
 await measureRows(b, base, eq);
+await measureSurfaces(b, base, eq);
 await measureGlyphs(b, base, eq);
 await measureTargets(b, base, eq);
 await b.close();

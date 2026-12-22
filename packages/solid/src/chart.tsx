@@ -444,7 +444,7 @@ export function ChartTable<R extends Row>(props: { label: string; rows: readonly
         <caption>{props.label}</caption>
         <thead>
           <tr>
-            <th scope="col" />
+            <td />
             <For each={props.series}>{(s) => <th scope="col">{s.name || props.label}</th>}</For>
           </tr>
         </thead>

@@ -1,5 +1,5 @@
 {
-  "version": "0.112.0",
+  "version": "0.113.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -15,6 +15,7 @@
         "styles/scroll.css",
         "scroll-thumb.tsx",
         "scroll-state.ts",
+        "focus-stop.ts",
         "zoom.ts"
       ],
       "packages": [
@@ -195,6 +196,7 @@
       "files": [
         "field.tsx",
         "field-error.ts",
+        "validity.ts",
         "date-input.tsx",
         "styles/field.css"
       ],
@@ -207,6 +209,7 @@
       "files": [
         "select.tsx",
         "field-error.ts",
+        "validity.ts",
         "styles/select.css"
       ],
       "needs": [
@@ -237,6 +240,8 @@
     "checkbox": {
       "files": [
         "checkbox.tsx",
+        "field-error.ts",
+        "validity.ts",
         "styles/choice.css"
       ],
       "needs": [
@@ -282,6 +287,8 @@
     "radio-group": {
       "files": [
         "radio-group.tsx",
+        "field-error.ts",
+        "validity.ts",
         "styles/choice.css"
       ],
       "needs": [
@@ -348,6 +355,7 @@
       "files": [
         "mode.tsx",
         "mode-switch.tsx",
+        "mode-script.ts",
         "styles/mode.css"
       ],
       "needs": [

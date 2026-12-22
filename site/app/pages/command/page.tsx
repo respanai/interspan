@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="1" copy>items</Code>, "group, title, trail, keywords, and one of href, copy or run.", "Required"],
             [<Code key="2" copy>placeholder</Code>, "What the field asks for.", "Required"],

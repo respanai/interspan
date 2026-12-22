@@ -418,7 +418,7 @@ export function ChartTable<R extends Row>(props: { label: string; rows: readonly
       <caption>{props.label}</caption>
       <thead>
         <tr>
-          <th scope="col" />
+          <td />
           {props.series.map((s) => (
             <th key={s.key} scope="col">
               {s.name || props.label}

@@ -18,7 +18,7 @@ export default function Page() {
       </Section>
       <Section name="Inspector">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="a" copy>title</Code>, "The selected thing's name", "Required"],
             [<Code key="b" copy>status</Code>, "Its state, once: label and tone", "None"],

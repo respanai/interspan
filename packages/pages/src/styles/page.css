@@ -1272,6 +1272,7 @@
   /* A phone: the legal line on the left margin, the marks on the right one. */
   .interspan-footer-bottom {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
   }
   .interspan-footer-bottom > .interspan-footer-social {

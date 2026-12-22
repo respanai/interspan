@@ -2,6 +2,27 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.113.0 (2026-12-22)
+
+Every issue from a full audit of the system, fixed.
+
+- Forms: a required Field, Select, date, Checkbox or RadioGroup left empty says "Required" under itself in our own error line and takes the focus, in place of the browser's bubble. A wrong email or web address says so too.
+- Phone: table rows and their buttons are 16 like the words around them. Two fields in a Row stack when they have no room. Dialog buttons are a finger high. A group in the open menu stands apart from the one before it. Wrapped options stand apart. A form's Controls that wrap keep a part's gap.
+- Table: `hideName` on a column gives a screen reader a name the page does not show ("Actions"). `under` sets a column on its own line on a phone, for a reference's long words.
+- Heading: `as` picks the level it is read out at. Actions no longer make the title's line taller, and on a phone the description runs the full width.
+- Button: the bracket variant opens its marks inside its padding, so it never changes size.
+- Diagram: words keep their size on a phone and the drawing scrolls sideways.
+- Color: placeholder, tertiary, warning, code and chart name colors all read at 4.5 to 1 or more, in light and dark. New role `warning-text`.
+- Type: text, spacing and controls follow the reader's browser font size.
+- Keyboard: a box that scrolls and holds nothing to focus (code, a diff, a diagram) is a Tab stop.
+- Inspector and AgentWorkspace: open at load, they no longer take the focus or hold the rest of the page.
+- Tooltip and chart tips: a line, no shadow.
+- modeScript is a plain string to a server layout. Read through a client file it could reach the head late and make React draw the page twice.
+- One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).
+- Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
+- The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
+- The same in `@interspan/solid`.
+
 ## 0.112.0 (2026-12-22)
 
 - Page: `header="both"` sets the site's header across the window, with the brand, links and actions, and the app's sidebar under it. From 1100 wide the bar has a fluid page's margin and logo, so it stands still between a site and its app.

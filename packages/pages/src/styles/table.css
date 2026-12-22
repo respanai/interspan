@@ -31,9 +31,13 @@
 }
 /* On a phone a row is body text, as every item on the page is; the column names stay a step under it. */
 @media (max-width: 639px) {
-  .interspan-table tbody {
+  .interspan-table tbody,
+  .interspan-table tbody .interspan-button {
     font: var(--interspan-font-body);
     letter-spacing: var(--interspan-tracking-body);
+  }
+  .interspan-table tbody .interspan-button {
+    font-weight: var(--interspan-font-weight-strong);
   }
 }
 /* A caption sits above, in the column names' voice, one step from them. */
@@ -259,7 +263,42 @@
   }
   /* A table wider than the window swipes sideways and fades at the edge it continues past (ScrollArea's rules). */
   .interspan-table :is(th, td):not(:first-child) {
-    padding-inline-start: var(--interspan-layout-gutter);
+    padding-inline-start: var(--interspan-space-12);
+  }
+  /* A row with a column that stands under the rest: the short cells share the first line, its words take the next. */
+  .interspan-table:has(th[data-under]),
+  .interspan-table:has(th[data-under]) :is(thead, tbody) {
+    display: block;
+  }
+  .interspan-table:has(th[data-under]) tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--interspan-gap-label);
+    padding-block: var(--interspan-space-16);
+    border-top: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  .interspan-table:has(th[data-under]) tbody tr:last-child {
+    border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+  .interspan-table:has(th[data-under]) thead tr {
+    padding-top: 0;
+    border-top: 0;
+    row-gap: 0;
+  }
+  .interspan-table:has(th[data-under]) :is(thead, tbody) :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .interspan-table :is(th, td)[data-under] {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .interspan-table thead th[data-under] {
+    block-size: 0;
+    overflow: hidden;
   }
 }
 /* A pinned column stays at the window's edge while the rest swipes under it, on the ground it sits on, which also covers

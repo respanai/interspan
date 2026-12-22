@@ -15,7 +15,7 @@ export default function Page() {
       </Section>
       <Section name="Props">
         <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary", narrow: true }]}
+          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="a" copy>data</Code>, "Rows, in order along x. Left out while loading", "Required"],
             [<Code key="b" copy>x</Code>, "A key: dates, ISO date strings, numbers or names", "Required"],

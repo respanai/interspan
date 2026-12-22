@@ -22,6 +22,9 @@ export type TableColumn = {
   tone?: "primary" | "secondary";
   /** With narrow: never wraps, at any width (tokens, values). The table then sizes its columns by what they hold. */
   nowrap?: boolean;
+  /** On a phone the column stands under the rest of its row, as wide as the table: the long words of a reference (a prop's
+   * use), which a column of their own would break every few letters. */
+  under?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;
   /** Its name is a button that sorts the rows by it, through the table's onSort. */
@@ -118,6 +121,7 @@ export function Table(props: {
                     data-align={c.align ?? "start"}
                     data-narrow={flag(c.narrow)}
                     data-wide={flag(c.wide)}
+                    data-under={flag(c.under)}
                     data-nowrap={flag(c.nowrap)}
                     aria-sort={isSortable(c) && props.header !== false ? directionOf(j()) : undefined}
                   >
@@ -152,7 +156,7 @@ export function Table(props: {
                   <tr>
                     <For each={props.columns}>
                       {(c, j) => (
-                        <td data-align={c.align ?? "start"} data-tone={c.tone ?? "primary"} data-nowrap={flag(c.nowrap)} data-narrow={flag(c.narrow)}>
+                        <td data-align={c.align ?? "start"} data-tone={c.tone ?? "primary"} data-nowrap={flag(c.nowrap)} data-narrow={flag(c.narrow)} data-under={flag(c.under)}>
                           {row[j()]}
                         </td>
                       )}

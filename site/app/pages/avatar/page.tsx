@@ -13,9 +13,9 @@ export default function Page() {
       [<Code key="name">name</Code>, "Gives the initials, and the name read out."],
       [<Code key="src">src</Code>, "A picture. The initials stay if it can’t load."],
       [<Code key="kind">kind</Code>, "person, agent or system. Agents wear inverse ink."],
-      [<Code key="size">size</Code>, "small in a line of text, large beside two lines."],
+      [<Code key="size">size</Code>, "small in a line of text, large beside a name and its description."],
       [<Code key="showName">showName</Code>, "Sets the name beside the mark."],
-      [<Code key="description">description</Code>, "A second line: a role, a handle."],
+      [<Code key="description">description</Code>, "More on it, beside the name: a role, a handle."],
     ]} /></Section>
     <Source name="avatar" />
   </Doc>;

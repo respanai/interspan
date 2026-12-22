@@ -23,7 +23,7 @@ export function Avatar(props: {
   /** "medium" is the old name of large, kept for now. */
   size?: "small" | "large" | "medium";
   showName?: boolean;
-  /** A second line under the name: a role, a handle. */
+  /** More on it, beside the name: a role, a handle. */
   description?: string;
   /** @deprecated Use `description`. */
   detail?: string;
