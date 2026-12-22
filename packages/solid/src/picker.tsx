@@ -14,6 +14,8 @@ type Common = {
   /** What is picked: shown soft before the choice, and read out. kind many only reads it out: its noun says it. */
   label: string;
   disabled?: boolean;
+  /** plain: the choice and its arrow with no fill, for a choice made in a table's row or a sidebar. */
+  variant?: "secondary" | "plain";
 };
 /** The label is read out but not shown, where the choice says it alone ("Last 30 days"). */
 type HideLabel = { hideLabel?: boolean };
@@ -195,7 +197,7 @@ export function Picker(props: Common & (One | Many | Range)) {
         type="button"
         class="interspan-button interspan-picker"
         data-size="small"
-        data-variant="secondary"
+        data-variant={props.variant ?? "secondary"}
         data-open={flag(isOpen())}
         role="combobox"
         aria-label={props.label}

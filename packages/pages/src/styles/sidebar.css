@@ -30,6 +30,86 @@
     font: var(--interspan-font-label);
     letter-spacing: var(--interspan-tracking-label);
   }
+  /* Under the site's bar (header="both"): the bar crosses the window over the sidebar, on a fluid page's margin and with
+     its logo, so it stands still between the site and the app. The sidebar starts where the bar ends. */
+  .interspan-page[data-bar] {
+    --interspan-size-header: calc(var(--interspan-unit) * 8);
+    --interspan-bar-start: calc(-1 * (var(--interspan-size-sidebar) + var(--interspan-layout-margin)));
+    --interspan-bar-end: calc(-1 * var(--interspan-layout-margin));
+  }
+  .interspan-page[data-bar] > .interspan-header {
+    --interspan-bar-unit: var(--interspan-unit-fluid);
+    z-index: 2;
+    display: flex;
+    margin-inline: var(--interspan-bar-start) var(--interspan-bar-end);
+    padding-inline: calc(var(--interspan-bar-unit) * 8);
+  }
+  .interspan-page[data-bar] > .interspan-header .interspan-header-home {
+    --interspan-header-logo: calc(var(--interspan-bar-unit) * 1.87);
+  }
+  .interspan-page[data-bar] > .interspan-header .interspan-header-actions {
+    gap: var(--interspan-bar-unit);
+  }
+  /* A site's menu says "Get started" or, signed in, "Dashboard": one width for both, so its neighbours stand still. */
+  .interspan-page[data-bar] > .interspan-header .interspan-menu-opener[data-variant="primary"] {
+    min-inline-size: calc(var(--interspan-unit) * 14.5);
+  }
+  /* The search stands in the sidebar. */
+  .interspan-page[data-bar] > .interspan-header .interspan-command-trigger {
+    display: none;
+  }
+  .interspan-page[data-bar] > .interspan-sidebar {
+    inset-block-start: var(--interspan-size-header);
+    /* The first row's words stand on the page title's line. */
+    padding-block-start: calc(var(--interspan-page-top) - var(--interspan-space-8));
+  }
+  .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:first-child {
+  margin-block-start: var(--interspan-space-8);
+}
+/* The workspace over the project: two rows as the places are, the project in ink as where you are. */
+.interspan-scope {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+.interspan-sidebar > .interspan-scope {
+  padding-inline: var(--interspan-sidebar-inset);
+}
+.interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--interspan-sidebar-row);
+  padding-inline: var(--interspan-space-8);
+  color: var(--interspan-color-text-secondary);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.interspan-scope > .interspan-scope-name {
+  display: block;
+  line-height: var(--interspan-sidebar-row);
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interspan-scope > .interspan-picker > .interspan-button-label {
+  min-inline-size: 0;
+}
+.interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name):last-child {
+  color: var(--interspan-color-text);
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-menu > .interspan-scope {
+  --interspan-sidebar-row: var(--interspan-size-target);
+}
+.interspan-menu > .interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name) {
+  padding-inline: 0;
+}
+.interspan-sidebar > .interspan-scope + .interspan-sidebar-tools {
+    margin-block-start: 0;
+  }
 }
 .interspan-sidebar {
   --interspan-sidebar-row: var(--interspan-control-small-height);
@@ -298,6 +378,60 @@
     color: var(--interspan-color-text);
   }
 }
+/* The workspace's card: what it has and has spent, a link to where that is read in full, then under a hairline the way to
+   the other app. Its words stand on the rows' edge, so the card itself takes the rows' own box. */
+.interspan-sidebar-card {
+  flex: none;
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-sidebar > .interspan-sidebar-card {
+  margin-block-start: var(--interspan-space-16);
+  margin-inline: var(--interspan-sidebar-inset);
+}
+.interspan-menu > .interspan-sidebar-card {
+  --interspan-sidebar-row: var(--interspan-size-target);
+  margin-block-start: calc(var(--interspan-space-64) - var(--interspan-space-40));
+}
+.interspan-sidebar-card a {
+  display: block;
+  padding: var(--interspan-space-8);
+  color: var(--interspan-color-text-secondary);
+  text-decoration: none;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-sidebar-card a:focus-visible {
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+.interspan-sidebar-card-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  white-space: nowrap;
+}
+.interspan-sidebar-card-line + .interspan-sidebar-card-line {
+  margin-block-start: var(--interspan-space-4);
+}
+.interspan-sidebar-card-value {
+  color: var(--interspan-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-sidebar-card-value[data-tone="warning"] {
+  color: var(--interspan-color-warning);
+}
+.interspan-sidebar-card-value[data-tone="error"] {
+  color: var(--interspan-color-error);
+}
+.interspan-sidebar-card-switch {
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+@media (hover: hover) {
+  .interspan-sidebar-card a:hover {
+    color: var(--interspan-color-text);
+  }
+}
 .interspan-sidebar-foot {
   display: flex;
   align-items: center;
@@ -305,6 +439,10 @@
   gap: var(--interspan-space-16);
   margin-block-start: var(--interspan-space-8);
   padding-inline: calc(var(--interspan-sidebar-inset) * 2);
+}
+/* Alone on its line, it ends where the rows do, its arrow under theirs. */
+.interspan-account:last-child {
+  margin-inline-end: calc(var(--interspan-sidebar-inset) * -1);
 }
 /* Who is signed in: the last row, its words on the rows' edge, the arrow at its end turned up toward the menu it opens
    above it. It takes the line. */

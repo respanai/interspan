@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.112.0 (2026-12-22)
+
+- Page: `header="both"` sets the site's header across the window, with the brand, links and actions, and the app's sidebar under it. From 1100 wide the bar has a fluid page's margin and logo, so it stands still between a site and its app.
+- Page: `card` puts the workspace in brief at the foot of an app's sidebar and in its menu: up to two figures that lead to where they are read, and the way to the other app.
+- Page: `scope` shows the workspace and project an app is in, two lists over the sidebar's search that switch in place.
+- Picker: `variant="plain"` for a choice made in a table's row or a sidebar.
+- Menu: `variant="primary"` for a filled opener, such as a header's "Get started". `align="end"` lines the list up with the opener's end.
+- Button: a link off the site with `newTab={false}` opens in place, so it no longer ends in ↗.
+- The same in `@interspan/solid`.
+
 ## 0.111.4 (2026-12-22)
 
 - Focus: a click leaves no ring in an app that keeps the `interspan` class on `html`, as it already left none where the class sits lower on the page.

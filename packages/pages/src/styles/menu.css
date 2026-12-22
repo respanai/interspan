@@ -31,6 +31,10 @@
 .interspan-menu-item:focus-visible {
   background: var(--interspan-color-bg-raised-hover);
 }
+/* On a primary opener the arrow is the words' color, open or closed. */
+.interspan-menu-opener[data-variant="primary"] > .interspan-picker-arrow {
+  background: currentColor;
+}
 /* SplitButton: two buttons with a hairline of paper between them, so they read as one control and stay two stops. */
 .interspan-split {
   display: inline-flex;
