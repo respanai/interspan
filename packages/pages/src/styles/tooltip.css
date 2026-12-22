@@ -35,6 +35,33 @@
   white-space: normal;
   pointer-events: none;
 }
+/* The keys that do the same stand after the words, in the caps of an ink button. */
+.interspan-tooltip-words {
+  display: flex;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+}
+.interspan-tooltip-keys {
+  flex: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .interspan-tooltip-keys {
+    display: none;
+  }
+}
+/* A sentence wraps at a card's width, so it stays a short block. */
+:is(.interspan-tooltip-words, .interspan-tooltip-detail) {
+  max-inline-size: calc(var(--interspan-space-168) + var(--interspan-space-104));
+}
+.interspan-tooltip .interspan-kbd {
+  background: color-mix(in oklch, var(--interspan-color-text-inverse) 16%, transparent);
+  color: inherit;
+}
+/* The second line is the same size, one step softer. */
+.interspan-tooltip-detail {
+  display: block;
+  color: color-mix(in oklch, var(--interspan-color-text-inverse) 72%, transparent);
+}
 /* HoverCard: a small sheet of paper on a hairline, padded like a cell. */
 .interspan-hover-card {
   max-width: min(calc(100vw - var(--interspan-layout-margin) * 2), var(--interspan-float-width, 100vw));

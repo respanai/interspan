@@ -25,10 +25,13 @@ export default function Page() {
         />
       </Section>
       <Section name="ProviderLogo">
+        <Example name="linkcard/logos" />
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>name</Code>, "openai, anthropic, google, mistral, meta, deepseek, xai, vercel, claude-code, codex, antigravity", "Required"],
+            [<Code key="colored" copy>colored</Code>, "In the provider’s own color. One whose color is black or white takes the text’s.", "The text’s color"],
+            [<Code key="src" copy>src, label</Code>, "In place of a name, for any other provider: its picture and what it is called.", "None"],
             [<Code key="size" copy>size</Code>, "icon for an independent mark", "Capital height"],
             [<Code key="1" copy>decorative</Code>, "Not read out, for a logo beside its written name.", "false"],
           ]}

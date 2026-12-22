@@ -16,8 +16,14 @@ export default function Page() {
       <Section name="Stacked">
         <Example name="barchart/stacked" />
       </Section>
+      <Section name="With a line">
+        <Example name="barchart/line" />
+      </Section>
       <Section name="Lying down">
         <Example name="barchart/horizontal" />
+      </Section>
+      <Section name="Rows that lead somewhere">
+        <Example name="barchart/links" />
       </Section>
       <Section name="Under zero">
         <Example name="barchart/negative" />
@@ -35,7 +41,11 @@ export default function Page() {
             [<Code key="g" copy>marks</Code>, "Lines at values: value, label, tone", "None"],
             [<Code key="h" copy>partial</Code>, "The last row is a period still running", "false"],
             [<Code key="i" copy>onSelect</Code>, "A point or bar pressed, or Enter on the one in focus", "None"],
+            [<Code key="h1" copy>onHiddenChange</Code>, "Makes each series' name a button that hides it. hidden holds the keys", "None"],
+            [<Code key="k" copy>line</Code>, "A series drawn as a line over the bars. With a format of its own, it is read off a second axis", "None"],
             [<Code key="j" copy>horizontal</Code>, "Names down the side, a line for each bar", "false"],
+            [<Code key="l" copy>href</Code>, "Lying down: the key of where a row leads. Its name is the link", "None"],
+            [<Code key="m" copy>current</Code>, "Lying down: the x of the row chosen, which stays marked", "None"],
           ]}
         />
       </Section>

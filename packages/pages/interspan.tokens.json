@@ -2012,6 +2012,10 @@
     "veil": {
       "$value": 0.24,
       "$description": "The veil behind a dialog"
+    },
+    "held": {
+      "$value": 0.4,
+      "$description": "What stays in view while its next contents load"
     }
   },
   "breakpoint": {

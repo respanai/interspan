@@ -1,6 +1,7 @@
-import { createEffect, createSignal, createUniqueId, onCleanup, Show, type JSX } from "solid-js";
+import { createEffect, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
 import { Portal } from "solid-js/web";
 import { createPlacement, floatingHost } from "./float";
+import { Kbd } from "./kbd";
 
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
@@ -54,8 +55,12 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
   return { anchor, anchorProps, floating, setFloating, show, hide, host, isOpen, instant: () => (isInstant() ? "" : undefined) };
 }
 
-/** A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also describe it to a screen reader. */
-export function Tooltip(props: { content: string; open?: boolean; children: JSX.Element }) {
+/**
+ * A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also
+ * describe it to a screen reader. `keys` are the ones that do the same, each by its name: ["Command", "K"].
+ * `detail` is a second line, for what the words leave open.
+ */
+export function Tooltip(props: { content: string; keys?: string[]; detail?: string; open?: boolean; children: JSX.Element }) {
   const id = createUniqueId();
   const f = createFloating({ open: 400, close: 0 }, () => props.open, "top");
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
@@ -77,7 +82,19 @@ export function Tooltip(props: { content: string; open?: boolean; children: JSX.
         {(container) => (
           <Portal mount={container()}>
             <div ref={f.setFloating} id={id} role="tooltip" popover="manual" class="interspan interspan-tooltip" data-mode={f.host().mode} data-instant={f.instant()}>
-              {props.content}
+              <span class="interspan-tooltip-words">
+                {props.content}
+                <Show when={props.keys}>
+                  {(keys) => (
+                    <span class="interspan-tooltip-keys">
+                      <For each={keys()}>{(name) => <Kbd>{name}</Kbd>}</For>
+                    </span>
+                  )}
+                </Show>
+              </span>
+              <Show when={props.detail}>
+                <span class="interspan-tooltip-detail">{props.detail}</span>
+              </Show>
             </div>
           </Portal>
         )}

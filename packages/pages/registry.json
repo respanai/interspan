@@ -1,5 +1,5 @@
 {
-  "version": "0.120.1",
+  "version": "0.121.1",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -92,6 +92,9 @@
         "tooltip.tsx",
         "float.ts",
         "styles/tooltip.css"
+      ],
+      "needs": [
+        "kbd"
       ]
     },
     "code": {
@@ -145,6 +148,8 @@
     "command": {
       "files": [
         "command.tsx",
+        "command-match.ts",
+        "option-loader.ts",
         "styles/command.css"
       ],
       "needs": [

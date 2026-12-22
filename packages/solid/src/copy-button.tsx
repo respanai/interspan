@@ -77,3 +77,20 @@ export function CopyCode(props: { text: string; children: JSX.Element }) {
     </Tooltip>
   );
 }
+
+/**
+ * A value in a line or a cell that copies itself on a click: an email, an id. A tooltip says so, with the whole of a value
+ * that is shown short, and answers "Copied" in place. `text` is what it copies when that is not what it shows. For a name
+ * from code use Code with `copy`.
+ */
+export function CopyText(props: { children: string; text?: string }) {
+  const text = () => props.text ?? props.children;
+  const [copied, copy] = createCopy(text);
+  return (
+    <Tooltip content={copied() ? "Copied" : "Copy"} detail={text() === props.children ? undefined : text()} open={copied() || undefined}>
+      <button class="interspan-copy-text" type="button" data-copied={flag(copied())} onClick={copy}>
+        {props.children}
+      </button>
+    </Tooltip>
+  );
+}

@@ -8,7 +8,9 @@ import {
   createPlotSize,
   exact,
   fit,
+  hiddenAfter,
   longTime,
+  NAME_TARGET,
   niceStep,
   seriesOf,
   shortTime,
@@ -84,7 +86,9 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
     const format = chart.format ?? "count";
     const size = chart.size ?? "large";
     const data = rows();
-    const series = seriesOf(chart.y);
+    const all = seriesOf(chart.y);
+    const hidden = chart.hidden ?? [];
+    const series = all.filter((s) => !hidden.includes(s.key));
     const kind = xKindOf(data, chart.x);
     const xs = data.map((r, i) => xNumber(r, chart.x, kind, i));
     const step = kind === "time" ? stepOf(xs) : 1;
@@ -116,7 +120,8 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
     const xLabels: Tick[] = (() => {
       if (!W || data.length === 0) return [];
       if (kind === "time") {
-        const { ticks, interval } = timeTicks(lo, hi, fit(W, 6));
+        // Never finer than the rows: a day counted once is named once.
+        const { ticks, interval } = timeTicks(lo, hi, Math.min(fit(W, 6), Math.max(1, Math.round((hi - lo) / step))));
         const spansYears = new Date(lo).getFullYear() !== new Date(hi).getFullYear();
         return ticks.map((t) => ({ at: xAt(t), label: shortTime(t, Math.max(interval, step), spansYears) }));
       }
@@ -141,15 +146,15 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
 
     const names = (() => {
       const list: ChartName[] = [];
-      if (series.length > 1 && n) {
+      if (all.length > 1 && n) {
         series.forEach((s, k) => {
           if (stacked) {
             const last = tops[n - 1] ?? [];
             const below = k ? (last[k - 1] ?? 0) : 0;
-            list.push({ label: s.name, at: yAt((below + (last[k] ?? 0)) / 2), tone: s.tone, shade: s.shade });
+            list.push({ key: s.key, label: s.name, at: yAt((below + (last[k] ?? 0)) / 2), tone: s.tone, shade: s.shade });
           } else {
             const lastRow = [...data].reverse().find((r) => valueAt(r, s.key) !== null);
-            if (lastRow) list.push({ label: s.name, at: yAt(valueAt(lastRow, s.key) ?? 0), tone: s.tone, shade: s.shade });
+            if (lastRow) list.push({ key: s.key, label: s.name, at: yAt(valueAt(lastRow, s.key) ?? 0), tone: s.tone, shade: s.shade });
           }
         });
       }
@@ -161,8 +166,10 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
           const lastRow = [...data].reverse().find((r) => valueAt(r, previous) !== null);
           if (lastRow) list.push({ label: s.name ? `${s.name}, previous` : "Previous", at: yAt(valueAt(lastRow, previous) ?? 0), shade: s.shade });
         }
+      // A hidden series waits at the foot of the names, to be shown again.
+      if (chart.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
       for (const m of chart.marks ?? []) list.push({ label: m.label, at: yAt(m.value), tone: m.tone, mark: true });
-      return spreadNames(list, H, plot.line() * 0.8);
+      return spreadNames(list, H, chart.onHiddenChange ? Math.max(NAME_TARGET, plot.line()) : plot.line() * 0.8);
     })();
 
     const areas = stacked
@@ -177,7 +184,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
       ? []
       : series.map((s) => ({ s, d: pathOf(pointsOf(s.key, 0, settled)), partial: settled < n ? pathOf(pointsOf(s.key, settled - 1, n)) : null }));
 
-    return { format, size, data, series, xs, tops, scale, fmt, yAt, xAt, px, py, xLabelOf, xLabels, names, areas, previous, lines, W, H, lo, hi, n };
+    return { format, size, data, all, series, xs, tops, scale, fmt, yAt, xAt, px, py, xLabelOf, xLabels, names, areas, previous, lines, W, H, lo, hi, n };
   });
 
   const onPointerMove = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
@@ -232,12 +239,13 @@ function Lines<R extends object>(props: { chart: ChartProps<R>; stacked: boolean
       values={view().scale.ticks.map((t) => ({ at: view().yAt(t), label: view().fmt(t) }))}
       xLabels={clearEdges(view().xLabels, view().W)}
       names={view().names}
+      onName={props.chart.onHiddenChange && ((key) => props.chart.onHiddenChange?.(hiddenAfter(view().all, props.chart.hidden ?? [], key)))}
       plotRef={plot.ref}
       selectable={Boolean(props.chart.onSelect)}
       empty={props.chart.data !== undefined && view().n === 0}
       loading={props.chart.data === undefined}
       tip={<Show when={tip()}>{(t) => <ChartTip title={t().title} at={t().at} rows={t().rows} />}</Show>}
-      table={<ChartTable label={props.chart.label} rows={rows()} xLabel={view().xLabelOf} series={view().series} format={view().format} />}
+      table={<ChartTable label={props.chart.label} rows={rows()} xLabel={view().xLabelOf} series={view().all} format={view().format} />}
       onKeyDown={onKeyDown}
       onPointerMove={onPointerMove}
       onPointerLeave={() => setActive(null)}

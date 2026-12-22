@@ -590,8 +590,8 @@ button.interspan-table-arrow::before {
   text-box: trim-both cap alphabetic;
   font-weight: var(--interspan-font-weight-strong);
 }
-/* A column's edge, in the middle of the gutter after it. It shows as a line only with the pointer on it, in ink while it is
-   held. */
+/* A column's edge, in the middle of the gutter after it. The pointer turns into the resize one over it; its
+   line shows, in ink, only while it is held or has the focus. */
 .interspan-table > thead > tr > th:has(> .interspan-table-edge) {
   position: relative;
 }
@@ -614,11 +614,6 @@ button.interspan-table-arrow::before {
   inset-inline-start: calc(50% - var(--interspan-size-line) / 2);
   inline-size: var(--interspan-size-line);
   background: transparent;
-}
-@media (hover: hover) {
-  .interspan-table > thead .interspan-table-edge:hover::after {
-    background: var(--interspan-color-border-strong);
-  }
 }
 .interspan-table > thead .interspan-table-edge:is([data-dragging], :focus-visible)::after {
   background: var(--interspan-color-text);
