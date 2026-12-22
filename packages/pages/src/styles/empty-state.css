@@ -119,7 +119,7 @@
 .interspan-empty[data-place="frame"] .interspan-empty-art {
   inline-size: clamp(var(--interspan-space-104), 27cqi, calc(var(--interspan-space-104) * 2 + var(--interspan-space-64)));
 }
-@container (max-width: 559px) {
+@container (max-width: 399px) {
   .interspan-empty[data-place="frame"] .interspan-empty-action {
     display: grid;
   }
