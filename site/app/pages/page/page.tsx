@@ -85,6 +85,7 @@ export default function Page() {
             prop("modeSwitch", "A sun or moon switch at the end of a site's header. Not with mode, header side, or an app, screen or door layout: an app keeps the mode in Settings with ModeSetting.", "false"),
             prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
             prop("fluid", "Sizes grow with the window, for marketing.", "false"),
+            prop("width", "With layout app. window: the work fills the window, as canvases and wide tables want. column: the work stops at 1008 and stands in the middle, so forms, tables and charts share one width on a wide screen.", "window"),
             prop("header", "top: a header across the page. side: an app's sidebar from 1100 wide (the logo and the app switch, search and actions, the places as rows, the groups, and the secondary rows and the account at its foot); the header and its menu under 1100.", "top"),
             prop("apps", "With header side. The apps one sign-in reaches: items (name, href) and current, the href of this one. Beside the logo, this app's name opens a menu of them: this one ticked, the others ending in ↗ and opening in place. At the top of the menu under 1100.", "None"),
             prop("secondary", "With header side. Rows above the account for places like Docs and Support. Provide a name, href and optional icon. External links open in a new tab.", "None"),

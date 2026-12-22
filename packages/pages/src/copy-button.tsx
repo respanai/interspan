@@ -47,11 +47,11 @@ export function useCopy(text: string) {
  * A button's words while it copies: its own words, then "Copied" for a moment. Both sit in one cell, so the button keeps
  * the width of the longer and nothing beside it moves. A second press restarts the moment and changes nothing on screen.
  */
-export function CopyLabel(props: { isCopied: boolean; children: ReactNode }) {
+export function CopyLabel(props: { isCopied: boolean; done?: string; children: ReactNode }) {
   return (
     <span className="interspan-button-label" data-swap="" data-copied={flag(props.isCopied)} aria-live="polite">
       <span>{props.children}</span>
-      <span>Copied</span>
+      <span>{props.done ?? "Copied"}</span>
     </span>
   );
 }

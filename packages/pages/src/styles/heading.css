@@ -49,13 +49,23 @@
   justify-content: end;
   gap: var(--interspan-space-8);
 }
-/* On a phone a page title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
+/* In an app the page's title and its line stand at one height on every page, with a button or without: the button hangs
+   past the title's letters, above and below, and adds nothing to the row. */
+.interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] > .interspan-heading-actions {
+  margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
+}
+@media (max-width: 639px) {
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] > .interspan-heading-actions {
+    margin-block: calc((1cap - var(--interspan-control-large-height)) / 2);
+  }
+}
+/* On a phone a document's title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
    is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
 @media (max-width: 639px) {
-  .interspan-heading[data-size="display"]:has(> .interspan-heading-actions) {
+  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *):has(> .interspan-heading-actions) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .interspan-heading[data-size="display"] > .interspan-heading-actions {
+  .interspan-heading[data-size="display"]:not(.interspan-page[data-layout="app"] *) > .interspan-heading-actions {
     grid-column: 1;
     grid-row: auto;
     order: 1;

@@ -1,7 +1,10 @@
-import { Show, type JSX } from "solid-js";
+import { For, Show, type JSX } from "solid-js";
 import { CopyButton, CopyCode } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 import { codeColors, codeHtml, codeText, type HighlightedCode } from "./code-types";
+
+/** The words in a chip, with the "…" of a shortened value in the text face. */
+const Cut = (props: { text: string }) => <For each={props.text.split(/(…)/)}>{(part) => (part === "…" ? <span class="interspan-code-cut">…</span> : part)}</For>;
 
 /**
  * A name from code inside a sentence.
@@ -9,8 +12,8 @@ import { codeColors, codeHtml, codeText, type HighlightedCode } from "./code-typ
  */
 export function Code(props: { children: string; copy?: true | string }) {
   return (
-    <Show when={props.copy} fallback={<code class="interspan-code">{props.children}</code>}>
-      <CopyCode text={props.copy === true ? props.children : (props.copy as string)}>{props.children}</CopyCode>
+    <Show when={props.copy} fallback={<code class="interspan-code"><Cut text={props.children} /></code>}>
+      <CopyCode text={props.copy === true ? props.children : (props.copy as string)}><Cut text={props.children} /></CopyCode>
     </Show>
   );
 }
@@ -29,11 +32,11 @@ export const codeStyle = (code: string | HighlightedCode) => codeColors(code) as
 
 /**
  * Lines of code on a wash, with a button that copies them. A `title` names the file they belong in. `code` is the lines as
- * one string, or colored by `highlight` from @interspan/solid/highlight.
+ * one string, or colored by `highlight` from @interspan/solid/highlight. `wrap` is for one long value, such as a key: all of it shows.
  */
-export function CodeBlock(props: { code: string | HighlightedCode; title?: string }) {
+export function CodeBlock(props: { code: string | HighlightedCode; title?: string; wrap?: boolean }) {
   return (
-    <div class="interspan-code-block" data-titled={props.title ? "" : undefined} style={codeStyle(props.code)}>
+    <div class="interspan-code-block" data-titled={props.title ? "" : undefined} data-wrap={props.wrap ? "" : undefined} style={codeStyle(props.code)}>
       <Show when={props.title}>
         <div class="interspan-code-title">{props.title}</div>
       </Show>

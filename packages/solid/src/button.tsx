@@ -28,7 +28,7 @@ type Labelled = { children: JSX.Element; leftIcon?: JSX.Element; rightIcon?: JSX
 type IconOnly = { icon: JSX.Element; label: string; children?: never; leftIcon?: never; rightIcon?: never };
 
 type NoButtonProps = { onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
-type AsLink = LinkOpening & { href: string; ref?: HTMLAnchorElement | ((el: HTMLAnchorElement) => void); copy?: never; pending?: never } & NoButtonProps;
+type AsLink = LinkOpening & { href: string; ref?: HTMLAnchorElement | ((el: HTMLAnchorElement) => void); copy?: never; pending?: never; saved?: never } & NoButtonProps;
 type NotALink = { download?: never; prefetch?: never; newTab?: never };
 type AsButton = NotALink & {
   href?: never;
@@ -38,6 +38,9 @@ type AsButton = NotALink & {
   /** Its action is running: a ring turns where the words were and presses do nothing. The button keeps its size, place
    * and fill, so nothing beside it moves. Announce the outcome on the page; never swap the words for "Saving…". */
   pending?: boolean;
+  /** For a Save: true for a moment after it worked. The button says "Saved" in its own width, so nothing beside it moves.
+   * Give it from the start (false), so the width already holds both words. */
+  saved?: boolean;
   onClick?: Handler<MouseEvent>;
   type?: "button" | "submit";
   /** The id of the form it submits, when it sits outside that form, such as in a dialog's footer. */
@@ -55,7 +58,7 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never; pending?: never } & NoButtonProps;
+type AsCopy = NotALink & { copy: string; ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void); href?: never; pending?: never; saved?: never } & NoButtonProps;
 
 export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 
@@ -87,10 +90,19 @@ export function Button(props: ButtonProps) {
     <Show when={!isIconOnly()} fallback={<IconOf node={icon()} side="only" />}>
       <Mark />
       <Left />
-      <span class="interspan-button-label">
-        {props.children}
-        {isOut() && !rightIcon() ? <span aria-hidden="true"> ↗</span> : null}
-      </span>
+      <Show
+        when={props.saved === undefined}
+        fallback={
+          <CopyLabel isCopied={props.saved === true} done="Saved">
+            {props.children}
+          </CopyLabel>
+        }
+      >
+        <span class="interspan-button-label">
+          {props.children}
+          {isOut() && !rightIcon() ? <span aria-hidden="true"> ↗</span> : null}
+        </span>
+      </Show>
       <Right />
       <Mark />
     </Show>
@@ -100,6 +112,7 @@ export function Button(props: ButtonProps) {
     "aria-label": isIconOnly() ? props.label : props["aria-label"],
     class: "interspan-button",
     "data-size": props.size ?? "small",
+    "data-size-default": flag(props.size === undefined),
     "data-variant": variant(),
     "data-full-width": flag(props.fullWidth),
     "data-icon-only": flag(isIconOnly()),

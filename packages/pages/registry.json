@@ -1,5 +1,5 @@
 {
-  "version": "0.111.4",
+  "version": "0.112.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -321,6 +321,7 @@
     "dialog": {
       "files": [
         "dialog.tsx",
+        "dialog-place.ts",
         "field-error.ts",
         "styles/dialog.css"
       ],
