@@ -907,9 +907,9 @@ export function Page(props: PageShape & {
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   useEffect(() => {
     const html = document.documentElement;
-    html.setAttribute("data-interspan-page", "");
+    html.setAttribute("data-interspan-page", props.layout ?? "document");
     return () => html.removeAttribute("data-interspan-page");
-  }, []);
+  }, [props.layout]);
   const isUnderBar = props.header === "both";
   const isSide = props.header === "side" || isUnderBar;
   return (

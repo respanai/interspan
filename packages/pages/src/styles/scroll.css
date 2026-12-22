@@ -1,6 +1,6 @@
 /* ScrollArea: anything that scrolls. The content fades out at an edge with more past it, and only there: no fade
    at the start before it has moved, none at the end once reached, none when it fits. The fade is as deep as what is
-   left past the edge, up to 24, so content that overflows by a hair loses a hair and not its last letters. The fade is a mask on the content,
+   left past the edge, up to 24, so content that overflows by a hair loses a hair and not its last letters. The search's answers and the emoji grid fade the same. The fade is a mask on the content,
    so it works on any ground in both modes. The fade follows the scroll with no script; where the browser cannot tie an
    animation to a scroll, the content is cut plainly. The scrollbar is drawn over the content, takes no room and shows while
    scrolling or under the pointer; reaching the end never scrolls the page behind. */
@@ -135,7 +135,7 @@
   }
 }
 @supports (animation-timeline: scroll()) {
-  .interspan-scroll {
+  :is(.interspan-scroll, .interspan-command-list, .interspan-emoji-grid) {
     mask-image: linear-gradient(
       var(--interspan-scroll-direction),
       transparent,
@@ -146,7 +146,7 @@
     animation: interspan-scroll-before both, interspan-scroll-after both;
     animation-range: 0 var(--interspan-space-24), calc(100% - var(--interspan-space-24)) 100%;
   }
-  .interspan-scroll[data-axis="y"] {
+  :is(.interspan-scroll[data-axis="y"], .interspan-command-list, .interspan-emoji-grid) {
     --interspan-scroll-direction: to bottom;
     animation-timeline: scroll(self block), scroll(self block);
   }

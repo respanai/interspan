@@ -1023,7 +1023,7 @@ export function Page(props: PageShape & {
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   onMount(() => {
     const html = document.documentElement;
-    html.setAttribute("data-interspan-page", "");
+    html.setAttribute("data-interspan-page", props.layout ?? "document");
     onCleanup(() => html.removeAttribute("data-interspan-page"));
   });
   const isUnderBar = () => props.header === "both";

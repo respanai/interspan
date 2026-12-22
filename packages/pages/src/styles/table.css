@@ -214,7 +214,7 @@
 }
 /* A plain button in a cell hangs, so its words line up with the words in the rows around it: at the end of a column set
    to the end (Revoke ends on the table's edge, as the action above the table does), else at the start. */
-.interspan-table td:is(:last-child, [data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:last-child {
+.interspan-table td:is(:last-child, [data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):last-child {
   margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
 }
 /* A button in a cell keeps its whole word: the column is at least as wide as the button, and a table too wide for its
@@ -222,15 +222,18 @@
 .interspan-table td .interspan-button {
   max-inline-size: none;
 }
-/* A mark alone (a row's menu) has no letters to share the row's baseline, so without this it would stand
+/* A mark alone (a row's menu) is a step smaller than a button with words and never hangs: open it is filled, and the fill
+   ends where the row's line does. It has no letters to share the row's baseline, so without the shift it would stand
    on it. Its middle goes to the middle of the capitals beside it. */
 .interspan-table td .interspan-button[data-icon-only] {
+  width: var(--interspan-space-24);
+  height: var(--interspan-space-24);
   inset-block-start: calc(var(--interspan-button-icon-size) / 2 - 0.5cap);
 }
 .interspan-table td .interspan-button-label {
   flex: none;
 }
-.interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:first-child {
+.interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):first-child {
   margin-inline-start: calc(var(--interspan-control-small-padding) * -1);
 }
 /* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
@@ -667,6 +670,35 @@ button.interspan-table-arrow::before {
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tfoot > tr > * {
   inset-block-end: 0;
   background-position: 0 0;
+}
+/* Rows fade as they pass under the names and over the totals, as at every scroll edge; with no totals they fade at the foot. */
+@supports (animation-timeline: scroll()) {
+  .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > *::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    block-size: var(--interspan-space-24);
+    pointer-events: none;
+    animation: interspan-page-fade both;
+    animation-timeline: scroll(nearest block);
+  }
+  .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead > tr > *::before {
+    inset-block-start: 100%;
+    background: linear-gradient(to bottom, var(--interspan-ground, var(--interspan-color-bg)), transparent);
+    animation-range: 0 var(--interspan-space-24);
+  }
+  .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tfoot > tr > *::before {
+    inset-block-end: 100%;
+    background: linear-gradient(to top, var(--interspan-ground, var(--interspan-color-bg)), transparent);
+    animation-direction: reverse;
+    animation-range: calc(100% - var(--interspan-space-24)) 100%;
+  }
+  .interspan-table-frame[data-fill] > .interspan-table-wrap:not([data-fits], :has(> .interspan-table > tfoot)) {
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--interspan-scroll-after)), transparent);
+    animation: interspan-scroll-after both;
+    animation-timeline: scroll(self block);
+    animation-range: calc(100% - var(--interspan-space-24)) 100%;
+  }
 }
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead + tbody > tr:first-child > * {
   border-top: 0;

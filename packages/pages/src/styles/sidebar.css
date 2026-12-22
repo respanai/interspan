@@ -45,6 +45,10 @@
     padding-inline: var(--interspan-space-16) var(--interspan-layout-margin);
     background: var(--interspan-color-bg-subtle);
   }
+  /* The work fades under the bar, never the sidebar's first row. */
+  .interspan-page[data-bar] > .interspan-header::after {
+    inset-inline-start: var(--interspan-size-sidebar);
+  }
   .interspan-page[data-bar] > .interspan-header .interspan-header-home {
     --interspan-header-logo: calc(var(--interspan-bar-unit) * 1.87);
   }

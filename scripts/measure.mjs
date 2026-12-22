@@ -154,7 +154,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       const phoneRow = bn.inControls && width < t.breakpoint.phone;
       const c = phoneRow ? { ...controlAt("large", width), font: t.size["input-phone"].value } : controlAt(bn.size, width);
       // Only fine pointers use the compact icon row. Touch controls keep the full target.
-      const height = bn.compactAction ? spaceAt(24, width) : c.height;
+      const height = bn.compactAction || (bn.inRow && bn.square) ? spaceAt(24, width) : c.height;
       eq(`${at} button ${i} ${bn.size} height`, bn.h, height, 0.05);
       // An arrow-only opener or a mark alone is square; every button with words has the size's padding.
       if (bn.square) eq(`${at} button ${i} square`, bn.w, bn.h, 0.05);
