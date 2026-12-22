@@ -31,12 +31,11 @@
     letter-spacing: var(--interspan-tracking-label);
   }
   /* Under the site's bar (header="both"): the bar crosses the window over the sidebar, with
-     its logo. The two share one ground, so together they frame the work. The bar is the site's own bar: its
-     logo and its last action stand on the site's margins, which grow with the window, so nothing in it moves between the
-     two. The app follows it: the rows' words start where the logo does and the page ends where the last action does. */
+     its logo. The two share one ground, so together they frame the work. Its actions
+     stand where the site's bar has them, on the site's margin, which grows with the window, so they hold still between the
+     two, and the page ends where the last one does. Its start is the app's own: the logo is over the rows' words. */
   .interspan-page[data-bar] {
     --interspan-layout-margin: calc(var(--interspan-unit-fluid) * 8);
-    --interspan-size-sidebar: calc(var(--interspan-space-16) * 14 + var(--interspan-layout-margin));
     --interspan-size-header: calc(var(--interspan-unit) * 8);
     --interspan-bar-start: calc(-1 * (var(--interspan-size-sidebar) + var(--interspan-layout-margin)));
     --interspan-bar-end: calc(-1 * var(--interspan-layout-margin));
@@ -46,7 +45,7 @@
     z-index: 2;
     display: flex;
     margin-inline: var(--interspan-bar-start) var(--interspan-bar-end);
-    padding-inline: var(--interspan-layout-margin);
+    padding-inline: var(--interspan-space-16) var(--interspan-layout-margin);
     background: var(--interspan-color-bg-subtle);
   }
   .interspan-page[data-bar] > .interspan-header .interspan-header-home {
@@ -66,7 +65,6 @@
   .interspan-page[data-bar] > .interspan-sidebar {
     inset-block-start: var(--interspan-size-header);
     padding-block-start: var(--interspan-space-8);
-    padding-inline-start: calc(var(--interspan-layout-margin) - var(--interspan-space-16));
   }
   .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:first-child {
     margin-block-start: 0;

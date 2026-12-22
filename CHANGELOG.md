@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.120.1 (2026-12-22)
+
+- Page `header="both"`: the logo and the sidebar's rows start 16 from the window again. The actions stay on the site's margin.
+- EmptyState `place="frame"`: its buttons stand in a row from 400 wide, and are stacked only under that. It was 560.
+- The same in `@interspan/solid`.
+
 ## 0.120.0 (2026-12-22)
 
 - Page `scope` opens two levels: the workspaces, and beside them the projects of the one pointed at. A phone shows one level at a time, with the workspace over its projects as the way back. From nine projects up, a search finds one in any workspace.
