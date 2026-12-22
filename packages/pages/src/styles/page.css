@@ -527,6 +527,7 @@
   display: block;
   height: var(--interspan-header-logo);
   width: auto;
+  max-width: none; /* The names beside it never squeeze it. */
   overflow: visible;
 }
 /* With no name, the logo stands alone: no hairline. */
@@ -654,6 +655,7 @@
   display: flex;
   align-items: center;
   gap: var(--interspan-space-24);
+  white-space: nowrap; /* A name never breaks: a row that has no room for it is crowded, and folds into the menu. */
 }
 .interspan-header-links a {
   position: relative;

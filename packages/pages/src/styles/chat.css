@@ -492,6 +492,7 @@ a.interspan-message-run-author {
    The footer has a single child. Anchor it at the bottom so a queue or
    attachment list can scroll up without covering the textarea or Send. */
 .interspan-chat-workspace .interspan-app-frame-bar {
+  align-items: start; /* A bar taller than its share scrolls from its top. A baseline would push that out of reach. */
   max-block-size: 40%;
   overflow: auto;
 }
