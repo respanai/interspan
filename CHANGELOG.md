@@ -7,6 +7,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Figures: `value`, `onChange` and `label` make them choose what the chart under them draws. Names stand over their numbers on one hairline, and the chosen one's is ink. `still` keeps one that has nothing to draw as words.
 - Heading: in an app from a tablet up, `tools` that are pickers alone stand on the title's line, before the actions. A search or a field keeps a line of its own, and on a phone nothing changes.
 - Page `header="both"`: the bar's search and the sidebar's card are a line with no fill, so the bar shows through them in light and dark.
+- Button `current`: words in ink with no fill. Soft words on a fill read as disabled.
 - LineChart, AreaChart and BarChart: a plot with no names at its end runs to the column's edge, where a table under it ends, not 8 short of it.
 - Charts: a money axis under $1K writes cents in full: $0.50, not $0.5.
 - The same in `@interspan/solid`.

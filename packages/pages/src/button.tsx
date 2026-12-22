@@ -57,7 +57,7 @@ type AsButton = NotALink & {
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
 type AsCopy = NotALink & { copy: string; /** Runs once the text is on the clipboard, for what waits on the copy. */ onCopied?: () => void; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 
-/** The place someone is already in, standing where the button that leads there stands on other pages: the same size, quiet,
+/** The place someone is already in, standing where the button that leads there stands on other pages: the same size, words in ink with no fill,
  * read out as the current page, and nothing to press. */
 type AsCurrent = Omit<Common, "variant" | "disabled"> & { current: true; children: ReactNode };
 
