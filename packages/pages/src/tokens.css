@@ -101,7 +101,7 @@
   --interspan-size-logo: 15px;
   --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
   --interspan-size-mark: max(12px, 0.75rem);
-  --interspan-size-inspector: 384px;
+  --interspan-size-inspector: max(384px, min(24rem, 50vw));
   --interspan-size-sidebar: max(240px, 15rem);
   --interspan-size-rail-narrow: 208px;
   --interspan-size-box: max(16px, 1rem);

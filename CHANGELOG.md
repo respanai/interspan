@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.137.0 (2026-12-22)
+
+- AppFrame: `fit` lets work that draws itself for any width take the canvas's, so a list on a phone no longer scrolls sideways.
+- AppFrame and Dock: the panel beside the work grows with the reader's text, up to half the window.
+- EmptyState: a row with no drawing takes the whole width on a phone. Its words were in the drawing's column, 64 wide.
+- Field: with `hideLabel` and a unit or an icon, the error and the hint sit under the box. They sat above it.
+- The same in `@interspan/solid`.
+
 ## 0.136.0 (2026-12-22)
 
 - Table: `sortable: "descending"` on a column asks for the highest first, for a cost or a length. `true` still starts with the lowest.
