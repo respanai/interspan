@@ -2,7 +2,7 @@
 import { useLayoutEffect, useState, type PointerEvent } from "react";
 import {
   ChartFrame,
-  clearEdges,
+  clearLabels,
   ChartTable,
   ChartTip,
   exact,
@@ -194,7 +194,7 @@ function Lines<R extends object>(props: ChartProps<R> & { stacked: boolean }) {
       label={props.label}
       size={size}
       values={scale.ticks.map((t) => ({ at: yAt(t), label: fmt(t) }))}
-      xLabels={clearEdges(xLabels, W)}
+      xLabels={clearLabels(xLabels, W)}
       names={names}
       onName={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(all, hidden, key)))}
       plotRef={plotRef}

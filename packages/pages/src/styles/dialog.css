@@ -153,6 +153,13 @@
     --interspan-control-tracking: var(--interspan-tracking-body);
     --interspan-button-icon-size: var(--interspan-size-icon-large);
   }
+  /* In an app they take the height alone, in the words of the button that opened them. */
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-dialog-actions .interspan-button {
+    --interspan-control-padding: var(--interspan-space-16);
+    --interspan-control-font: var(--interspan-font-label);
+    --interspan-control-tracking: var(--interspan-tracking-label);
+    --interspan-button-icon-size: var(--interspan-size-icon);
+  }
 }
 /* What went wrong, in place over the buttons, so they can try again without losing what they filled in. */
 .interspan-dialog-error {

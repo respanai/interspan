@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.126.0 (2026-12-22)
+
+- Rows: in an app or on a screen a row is a table row's size (13), on a phone too, where it stays a finger high.
+- Dialog: in an app on a phone, its buttons keep the size of the words on the page's buttons and stay a finger high.
+- Heading: on a phone a button beside an app's or a screen's title is a finger high, also when it was given `size="small"`.
+- LineChart, AreaChart and BarChart: when the dates don't all fit, every other one shows, counted from the last. No single date is skipped.
+- The same in `@interspan/solid`.
+
 ## 0.125.0 (2026-12-22)
 
 - Steps: an item takes `done`. A green tick stands where its number was, and nothing moves.
