@@ -21,6 +21,57 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+/* Badges stand after the title's last word where they fit, on the middle of its capitals, and on a line of their own where
+   they don't. */
+.interspan-heading-name {
+  grid-column: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-12);
+}
+.interspan-heading-name > .interspan-heading-title {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+/* They take only the room the capitals beside them do, so a title keeps one place with a badge or without. */
+.interspan-heading-badges {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  block-size: 0;
+}
+/* The facts: a name in the soft ink, its value in full ink after it, as many on a line as fit. */
+.interspan-heading-facts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-12) var(--interspan-space-24);
+  margin: 0;
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-heading-facts > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+}
+.interspan-heading-facts :is(dt, dd) {
+  margin: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-heading-facts dt {
+  flex: none;
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-heading-facts dd {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
 /* A page title is larger, so its line stands a step further off: 24. */
 .interspan-heading[data-size="display"] {
   --interspan-heading-gap: var(--interspan-space-24);

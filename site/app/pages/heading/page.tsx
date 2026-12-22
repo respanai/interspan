@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="A part and a group">
         <Example name="heading/section" />
       </Section>
+      <Section name="Badges and facts">
+        <Example name="heading/facts" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[
@@ -48,6 +51,20 @@ export default function Page() {
                 description
               </Code>,
               "One or two sentences, 24 under a page title, 16 under the others",
+              "None",
+            ],
+            [
+              <Code key="badges" copy>
+                badges
+              </Code>,
+              "Beside the title: a Badge, a star",
+              "None",
+            ],
+            [
+              <Code key="facts" copy>
+                facts
+              </Code>,
+              "name and value for each, on one line under the title",
               "None",
             ],
             [

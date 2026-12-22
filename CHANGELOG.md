@@ -2,6 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.121.0 (2026-12-22)
+
+- Command: `sources` are looked up while someone types. Each shows as it answers and can fail on its own, with Try again. The line someone moved to stays chosen while answers arrive.
+- Command: a line takes an `icon`, a `detail` after its title and `keys` at its end. `start` names the groups listed before anything is typed. `open` and `onOpenChange` let the page draw its own opener.
+- Inspector: `open` makes it a sheet over the page. `onPrevious` and `onNext` step through a list, `loading` holds what is shown while the next one comes, and `actions` stay in view at the foot.
+- BarChart: `line` draws a line over the bars, on an axis of its own when it has its own `format`. In a horizontal chart `href` makes each name a link, and `current` marks one row.
+- BarChart, LineChart and AreaChart: `hidden` and `onHiddenChange` let a reader hide a series by its name.
+- Charts: a tick is written with all the decimals its step needs, so 250 reads 0.25K, not 0.3K. A day counted once is named once.
+- Tooltip: `keys` shows the keys that do the same, and `detail` adds a second line. A sentence wraps at a card's width.
+- TabLinks: tabs whose views are pages, as real links. A tab's `count` can be words, such as "98+".
+- Heading: `badges` beside the title, and `facts` on one line under it.
+- Status: a square in the color of what it means, then the words, for a column or running text.
+- CopyText: a value in a line or a cell that copies on a click and answers in place.
+- ProviderLogo: `colored` draws it in the provider's own color, and `src` with `label` shows any other provider's picture.
+- Avatar: `round`.
+- Table: a column's edge shows only while it is dragged or has the focus. Nothing in a header answers the pointer.
+- The same in `@interspan/solid`.
+
 ## 0.120.0 (2026-12-22)
 
 - Page `scope` opens two levels: the workspaces, and beside them the projects of the one pointed at. A phone shows one level at a time, with the workspace over its projects as the way back. From nine projects up, a search finds one in any workspace.

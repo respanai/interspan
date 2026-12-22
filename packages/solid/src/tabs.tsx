@@ -111,9 +111,7 @@ export function Tabs(props: TabsProps) {
               onClick={() => choose(i())}
             >
               {tab.name}
-              <Show when={tab.count !== undefined}>
-                <span class="interspan-tab-count">{tab.count?.toLocaleString("en-US")}</span>
-              </Show>
+              <TabCount count={tab.count} />
             </button>
           )}
         </For>
@@ -135,6 +133,48 @@ export function Tabs(props: TabsProps) {
     </div>
   );
 }
+
+/** One view with an address of its own. `count` as in Tabs, or words where only part is known: "98+". */
+export type TabLink = { name: string; href: string; count?: number | string };
+
+/**
+ * Tabs whose views are pages: real links, so each has an address, opens in a new tab and comes back with Back. The page
+ * under them draws the view itself. `current` is the name of the open one, or of the one being opened, so a press answers
+ * at once. A row wider than its place scrolls, with the open name in view.
+ */
+export function TabLinks(props: { label: string; tabs: TabLink[]; current: string }) {
+  let list!: HTMLDivElement;
+  createEffect(on(() => props.current, () => keepInView(list)));
+  return (
+    <nav class="interspan-tabs" data-variant="line" aria-label={props.label}>
+      <div ref={list} class="interspan-tabs-list">
+        <For each={props.tabs}>
+          {(tab) => (
+            <a class="interspan-tab" href={tab.href} aria-current={tab.name === props.current ? "page" : undefined}>
+              {tab.name}
+              <TabCount count={tab.count} />
+            </a>
+          )}
+        </For>
+      </div>
+    </nav>
+  );
+}
+
+/** Scrolls the row, never the page, until the open name shows whole. */
+function keepInView(list: HTMLElement) {
+  const open = list.querySelector('[aria-current="page"]');
+  if (!open) return;
+  const row = list.getBoundingClientRect();
+  const box = open.getBoundingClientRect();
+  if (box.left < row.left || box.right > row.right) list.scrollLeft += (box.left - row.left - (row.width - box.width) / 2) / zoomAt(list);
+}
+
+const TabCount = (props: { count?: number | string }) => (
+  <Show when={props.count !== undefined}>
+    <span class="interspan-tab-count">{props.count?.toLocaleString("en-US")}</span>
+  </Show>
+);
 
 function TabPanel(props: { id: string; labelledBy: string; isOpen: boolean; children: JSX.Element }) {
   let panel!: HTMLDivElement;

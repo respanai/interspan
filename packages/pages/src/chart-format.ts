@@ -34,6 +34,27 @@ export function valueScale(values: readonly number[], count: number, format: Cha
   return { lo, hi, ticks, step };
 }
 
+/** A second value axis on the ticks of the first, so its labels stand on the lines already drawn. Zero stands on zero. */
+export function matchScale(values: readonly number[], first: Scale, format: ChartFormat): Scale {
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values);
+  const steps = first.ticks.length - 1;
+  const under = Math.round(-first.lo / first.step);
+  // Values under zero need lines under zero: where the first axis has none, this one starts at its own low.
+  const isOwnZero = min < 0 && under === 0;
+  const nice = (span: number) => (format === "duration" ? durationStep(niceStep(span, 1)) : niceStep(span, 1));
+  let step = isOwnZero
+    ? nice((max - min) / steps)
+    : nice(Math.max(max / Math.max(1, steps - under), under ? -min / under : 0) || 1 / steps);
+  let lo = isOwnZero ? Math.floor(min / step) * step : -under * step;
+  while (lo + steps * step < max) {
+    step = nice(step * 1.01);
+    lo = isOwnZero ? Math.floor(min / step) * step : -under * step;
+  }
+  const ticks = first.ticks.map((_, i) => Math.round(lo / step + i) * step);
+  return { lo, hi: lo + steps * step, ticks, step };
+}
+
 // Durations step on the clock: 1, 2, 5, 10, 15, 30 seconds or minutes, not 2.5 seconds.
 const CLOCK = [1, 2, 5, 10, 20, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10_000, 15_000, 30_000, MINUTE, 2 * MINUTE, 5 * MINUTE, 10 * MINUTE, 15 * MINUTE, 30 * MINUTE, HOUR];
 const durationStep = (step: number) => CLOCK.find((c) => c >= step) ?? Math.ceil(step / HOUR) * HOUR;
@@ -44,7 +65,12 @@ const UNITS = [
   { at: 1e3, suffix: "K" },
 ];
 
-const decimalsFor = (step: number) => (step >= 1 ? 0 : Math.min(4, Math.ceil(-Math.log10(step) - 1e-9)));
+/** The fewest decimals that write every step as it is: 0.25 needs two, or its ticks would read 0.3, 0.5, 0.8. */
+const decimalsFor = (step: number) => {
+  let d = 0;
+  while (d < 4 && Math.abs(step * 10 ** d - Math.round(step * 10 ** d)) > 1e-6) d++;
+  return d;
+};
 
 /** Tick labels: one unit and one precision for the whole axis. 0, 500K, 1M, 1.5M → 0, 0.5M, 1.0M, 1.5M. */
 export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) => string {

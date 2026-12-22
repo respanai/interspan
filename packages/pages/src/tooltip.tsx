@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { floatingHost, usePlacement } from "./float";
+import { Kbd } from "./kbd";
 
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
@@ -57,8 +58,12 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   return { anchor, anchorProps, floating, show, hide, mode, container, isOpen: open, instant: isInstant ? "" : undefined };
 }
 
-/** A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also describe it to a screen reader. */
-export function Tooltip(props: { content: string; open?: boolean; children: ReactNode }) {
+/**
+ * A few words about the thing under the pointer or in focus: what a click does, or what a mark means. The words also
+ * describe it to a screen reader. `keys` are the ones that do the same, each by its name: ["Command", "K"].
+ * `detail` is a second line, for what the words leave open.
+ */
+export function Tooltip(props: { content: string; keys?: string[]; detail?: string; open?: boolean; children: ReactNode }) {
   const id = useId();
   const { anchor, anchorProps, floating, mode, container, isOpen, instant } = useFloating({ open: 400, close: 0 }, props.open, "top");
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
@@ -79,7 +84,17 @@ export function Tooltip(props: { content: string; open?: boolean; children: Reac
       {container
         ? createPortal(
             <div ref={floating} id={id} role="tooltip" popover="manual" className="interspan interspan-tooltip" data-mode={mode} data-instant={instant}>
-              {props.content}
+              <span className="interspan-tooltip-words">
+                {props.content}
+                {props.keys ? (
+                  <span className="interspan-tooltip-keys">
+                    {props.keys.map((name) => (
+                      <Kbd key={name}>{name}</Kbd>
+                    ))}
+                  </span>
+                ) : null}
+              </span>
+              {props.detail ? <span className="interspan-tooltip-detail">{props.detail}</span> : null}
             </div>,
             container,
           )
