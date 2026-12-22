@@ -433,7 +433,8 @@
         "link",
         "badge",
         "brand-mark",
-        "avatar"
+        "avatar",
+        "button"
       ]
     },
     "figures": {

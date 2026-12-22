@@ -27,6 +27,15 @@ export default function Page() {
           something in place, such as a dialog. It has the same second line, count and badge, and nothing stays chosen.
         </Text>
       </Section>
+      <Section name="Actions">
+        <Example name="rows/actions" />
+        <Text size="body">
+          Give a row <Code>actions</Code> and they act on it without opening it, as Archive on a message. With a pointer
+          they show over the row&apos;s end while it is pointed at or holds focus, so nothing moves. On touch a swipe toward
+          the start shows them, and a swipe across most of the row does the first. An unread badge sits right after the
+          title, and <Code>icon</Code> gives a row a mark of the page&apos;s own.
+        </Text>
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
