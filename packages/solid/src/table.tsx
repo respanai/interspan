@@ -73,6 +73,9 @@ export type TableColumn = {
     }
 );
 
+/** A cell worth a line of its own under the first: a dash holds an empty column open, and says nothing without one. */
+const isSaid = (cell: JSX.Element) => Boolean(cell) && cell !== "–";
+
 /** The sort a column's name asks for when pressed: the other way on the sorted column, else the way the column starts. */
 const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"] | undefined): TableSort => ({
   column: j,
@@ -276,9 +279,9 @@ export function Table(props: {
                   )}
                 </Show>
               </Show>
-              <Show when={j === lead() && folded().some((k) => cells[k])}>
+              <Show when={j === lead() && folded().some((k) => isSaid(cells[k]))}>
                 <span class="interspan-table-folded">
-                  <For each={folded().filter((k) => cells[k])}>{(k) => (
+                  <For each={folded().filter((k) => isSaid(cells[k]))}>{(k) => (
                       <span>
                         {at(k).fold === "named" ? `${at(k).name} ` : null}
                         {cells[k]}
