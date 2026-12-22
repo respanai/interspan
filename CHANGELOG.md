@@ -11,6 +11,11 @@ Semantic versions. Before 1.0, a minor can break.
 - Account items are typed as `MenuAction`: a place, a step or a form, as they already were.
 - The same in `@interspan/solid`.
 
+## 0.113.1 (2026-12-22)
+
+- Inspector: section names read as headings, in strong ink over the rows they name, so a name is no longer mistaken for a row. Sections stand 24 inside their rules and 16 under their names. A value that wraps keeps its lines closer than the next row.
+- The same in `@interspan/solid`.
+
 ## 0.113.0 (2026-12-22)
 
 - Page: `width="column"` for an app of forms and reports. Everything stops at 1008 in the middle of the window, so a form, a table and a chart share their edges on a wide screen. A page title stands at one height with or without a button beside it, and keeps the button on its line on a phone.
