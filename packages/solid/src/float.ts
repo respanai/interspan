@@ -14,6 +14,8 @@ export function createPlacement(
   side: "top" | "bottom",
   matchWidth = false,
   alignEnd = false,
+  /** Open at a point on the target, from its top left corner, rather than along its edge: where a right click landed. */
+  point?: { x: number; y: number },
 ) {
   const [floating, setFloating] = createSignal<HTMLDivElement>();
   createEffect(() => {
@@ -33,7 +35,8 @@ export function createPlacement(
       const viewHeight = (view?.height ?? window.innerHeight) / zoom;
       // The gap comes from the stylesheet, resolved to pixels: a token is a formula, never a number to parse.
       const gap = parseFloat(getComputedStyle(f).scrollMarginTop) || 0;
-      const box = t.getBoundingClientRect();
+      const edge = t.getBoundingClientRect();
+      const box = point ? new DOMRect(edge.left + point.x, edge.top + point.y) : edge;
       const r = {
         left: box.left / zoom - x0,
         right: box.right / zoom - x0,
@@ -86,9 +89,10 @@ export function createPlacement(
 }
 
 /** Where a floating thing goes and which mode it takes: it leaves the page's flow, so it takes the mode of where it was anchored,
- * and inside an open modal dialog everything outside is inert, so it goes into the dialog. */
+ * and inside an open modal dialog everything outside is inert, so it goes into the dialog.
+ * Opened from inside a Popover it goes into that, so a press on it is not a press outside the Popover. */
 export function floatingHost(anchor: Element | null | undefined, isOpen: boolean) {
   const mode = anchor?.closest<HTMLElement>("[data-mode]")?.dataset.mode;
-  const container = isOpen && typeof document !== "undefined" ? (anchor?.closest<HTMLElement>("dialog[open]") ?? document.body) : null;
+  const container = isOpen && typeof document !== "undefined" ? (anchor?.closest<HTMLElement>("dialog[open], .interspan-popover") ?? document.body) : null;
   return { mode, container };
 }

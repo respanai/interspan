@@ -1,0 +1,205 @@
+"use client";
+import { useEffect, useId, useLayoutEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import type { ButtonSize } from "./button";
+import { flag } from "./flag";
+import { floatingHost, usePlacement } from "./float";
+import { ScrollThumb } from "./scroll-thumb";
+import { firstStop, tabStops } from "./tab-stops";
+
+/** panel: one width, 320, for fields and lists, so it never changes as they do. fit: as wide as its words, up to that. */
+export type PopoverWidth = "panel" | "fit";
+
+type Look =
+  | {
+      /** secondary (the default): a small filled button, level with Picker and Menu. plain: the same with no fill. inline:
+       * quiet words in a line of text or a table's cell, such as "+3". */
+      variant?: "secondary" | "plain" | "inline";
+      /** A mark before the words. */
+      leftIcon?: ReactNode;
+      icon?: never;
+    }
+  | {
+      /** A mark alone, on a plain square button. The label is read out and not shown. */
+      icon: ReactNode;
+      variant?: never;
+      leftIcon?: never;
+    };
+
+/**
+ * A button that opens a small panel over the page: a few fields, a short list, or what a "+3" stands for. The panel is the
+ * surface Picker and Menu open, under the button and kept inside the window.
+ * Focus moves into it and comes back to the button. Escape, a press elsewhere and Tab past its end close it. It works
+ * inside a Dialog, and a Picker or a Menu works inside it.
+ * For a list of actions use Menu, for a choice Picker, for a task that needs an answer Dialog.
+ */
+export function Popover(
+  props: Look & {
+    /** The button's words. */
+    label: string;
+    /** What is set now, after the label ("5 to 50"), so a filter reads without opening it. */
+    value?: string;
+    /** A name over the content. Also read out with the button, so give one where the label can't stand alone ("+3"). */
+    title?: string;
+    size?: ButtonSize;
+    /** The edge of the button the panel lines up with: end for a button at the end of a row. */
+    align?: "start" | "end";
+    width?: PopoverWidth;
+    disabled?: boolean;
+    /** Give both to hold the open state yourself; leave both out and the Popover holds it. */
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    /** What it holds, its parts 16 apart. As a function it is handed `close`, for a button that applies and is done. */
+    children: ReactNode | ((close: () => void) => ReactNode);
+  },
+) {
+  const id = useId();
+  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+  const [isOpenHere, setIsOpenHere] = useState(false);
+  const isOpen = props.open ?? isOpenHere;
+  const change = (next: boolean) => {
+    if (props.open === undefined) setIsOpenHere(next);
+    props.onOpenChange?.(next);
+  };
+  const isInline = props.variant === "inline";
+  return (
+    <>
+      <button
+        ref={setTrigger}
+        type="button"
+        className={isInline ? "interspan-popover-inline" : "interspan-button interspan-picker"}
+        data-size={isInline ? undefined : (props.size ?? "small")}
+        data-variant={isInline ? undefined : props.icon ? "plain" : (props.variant ?? "secondary")}
+        data-icon-only={flag(props.icon !== undefined)}
+        data-open={flag(isOpen)}
+        aria-label={props.icon || props.title ? [props.label, props.value, props.title].filter(Boolean).join(", ") : undefined}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? id : undefined}
+        disabled={props.disabled}
+        onClick={() => change(!isOpen)}
+      >
+        {props.icon ? (
+          <span className="interspan-button-icon" data-side="only" aria-hidden="true">
+            {props.icon}
+          </span>
+        ) : isInline ? (
+          props.label
+        ) : (
+          <>
+            {props.leftIcon ? (
+              <span className="interspan-button-icon" data-side="left" aria-hidden="true">
+                {props.leftIcon}
+              </span>
+            ) : null}
+            <span className="interspan-button-label">
+              {props.value ? <span className="interspan-picker-label">{props.label} </span> : props.label}
+              {props.value}
+            </span>
+            <span className="interspan-picker-arrow" aria-hidden="true" />
+          </>
+        )}
+      </button>
+      {isOpen && trigger ? (
+        <PopoverPanel id={id} trigger={trigger} name={props.title ?? props.label} title={props.title} width={props.width ?? "panel"} alignEnd={props.align === "end"} onClose={() => change(false)}>
+          {props.children}
+        </PopoverPanel>
+      ) : null}
+    </>
+  );
+}
+
+/** The open panel. It is made when the popover opens and gone when it closes, so its fields start fresh each time. */
+function PopoverPanel(props: {
+  id: string;
+  trigger: HTMLButtonElement;
+  name: string;
+  title?: string;
+  width: PopoverWidth;
+  alignEnd: boolean;
+  onClose: () => void;
+  children: ReactNode | ((close: () => void) => ReactNode);
+}) {
+  const { trigger, onClose } = props;
+  const panel = usePlacement(true, trigger, "bottom", false, props.alignEnd);
+
+  // Focus goes in when it opens. When it closes, however it does, focus still inside goes back to the button.
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    if (!el.contains(document.activeElement)) firstStop(el).focus({ preventScroll: true });
+    return () => {
+      if (el.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+    };
+  }, [panel, trigger]);
+
+  // What the panel opens itself (a Picker's list, a Menu) sits inside it, so a press or focus there is not outside. Nor is
+  // a toast, which may answer what the panel just did.
+  useEffect(() => {
+    const isInside = (target: EventTarget | null) =>
+      !(target instanceof Node) || trigger.contains(target) || panel.current?.contains(target) || (target instanceof Element && target.closest(".interspan-toaster") !== null);
+    const onPress = (e: PointerEvent) => {
+      if (!isInside(e.target)) onClose();
+    };
+    const onFocus = (e: FocusEvent) => {
+      if (!isInside(e.target)) onClose();
+    };
+    // Whatever is open inside takes Escape first and marks it as used.
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      onClose();
+      trigger.focus({ preventScroll: true });
+    };
+    document.addEventListener("pointerdown", onPress, true);
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPress, true);
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [onClose, panel, trigger]);
+
+  // The panel is drawn at the end of the page but belongs after its button: Tab past its last stop goes on from the
+  // button, and Shift Tab before its first goes back to it.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const el = panel.current;
+    if (e.key !== "Tab" || e.defaultPrevented || !el) return;
+    const stops = tabStops(el);
+    const at = document.activeElement;
+    const isLeaving = stops.length === 0 || (e.shiftKey ? at === stops[0] || at === el : at === stops[stops.length - 1]);
+    if (!isLeaving) return;
+    if (e.shiftKey) e.preventDefault();
+    trigger.focus({ preventScroll: true });
+    onClose();
+  };
+
+  const { mode, container } = floatingHost(trigger, true);
+  if (!container) return null;
+  return createPortal(
+    <div
+      ref={panel}
+      id={props.id}
+      popover="manual"
+      className="interspan interspan-picker-panel interspan-popover"
+      data-mode={mode}
+      data-width={props.width}
+      role="dialog"
+      aria-label={props.name}
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+      // React hands a portal's events to what holds the button. A form in the panel is not that page's form, and a press in
+      // the panel is not a press on the row the button sits in.
+      onSubmit={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="interspan-popover-body interspan-sized interspan-scroll" data-axis="y" data-size="small">
+        {props.title ? <p className="interspan-popover-title">{props.title}</p> : null}
+        {typeof props.children === "function" ? props.children(onClose) : props.children}
+      </div>
+      <ScrollThumb axis="y" />
+    </div>,
+    container,
+  );
+}
