@@ -32,6 +32,7 @@ export default function Page() {
             [<Code key="p" copy>presets</Code>, "range: value, label. Custom is added after them.", "Required"],
             [<Code key="l" copy>latest</Code>, "range: the last day that can be picked, such as today (YYYY-MM-DD)", "None"],
             [<Code key="h" copy>hideLabel</Code>, "Read out but not shown, where the choice says it alone", "false"],
+            [<Code key="v" copy>variant</Code>, "secondary, or plain: no fill, for a choice made in a table’s row or a sidebar", "secondary"],
             [<Code key="d" copy>disabled</Code>, "true, false", "false"],
           ]}
         />

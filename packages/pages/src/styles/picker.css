@@ -16,6 +16,11 @@
   background: var(--interspan-color-text-secondary);
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
 }
+/* Plain, the choice reads as the words around it do: a cell's value, a row's name. */
+.interspan-picker[data-variant="plain"] {
+  color: var(--interspan-color-text);
+  font-weight: var(--interspan-font-weight-regular);
+}
 .interspan-picker:disabled .interspan-picker-label {
   color: inherit;
 }

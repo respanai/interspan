@@ -36,7 +36,7 @@ export { Tabs, type TabItem, type TabsProps } from "./tabs";
 export { Accordion, type AccordionItem, type AccordionVariant } from "./accordion";
 export { Dialog, type DialogProps, type DialogWidth } from "./dialog";
 export { FieldError } from "./field-error";
-export { Page, Header, Nav, Footer, type AppSwitch, type Account, type SecondaryLink, type PageLayout, type Brand, type Maker, type LogoSize, type NavGroup, type NavItem, type LinkGroup, type HeaderLink, type SocialLink, type FooterSocial, type FooterProps, type PageFooter } from "./page";
+export { Page, Header, Nav, Footer, type AppSwitch, type Account, type SecondaryLink, type SidebarCard, type ProjectScope, type ScopeLayer, type PageLayout, type Brand, type Maker, type LogoSize, type NavGroup, type NavItem, type LinkGroup, type HeaderLink, type SocialLink, type FooterSocial, type FooterProps, type PageFooter } from "./page";
 export { Tooltip, HoverCard } from "./tooltip";
 export { Mode, InMode } from "./mode";
 export { Prose } from "./prose";
