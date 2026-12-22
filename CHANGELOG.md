@@ -2,9 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.111.2 (2026-12-22)
+## 0.111.3 (2026-12-22)
 
 - Checkbox: in a Row, checkboxes share one line. The first stood 4 lower than the rest at a gap of 16, because the rule that joins a column of checkboxes into one list also reached a Row.
+
+## 0.111.2 (2026-12-22)
+
+- Command: only the answers scroll. In a short window the card used to scroll around its list and run past the bottom edge. It now fits the window at any height and the list takes what is left.
+- An open dialog or search inside a frame holds the page around the frame still too.
+- The same in `@interspan/solid`.
 
 ## 0.111.1 (2026-12-21)
 

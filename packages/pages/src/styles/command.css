@@ -51,9 +51,15 @@
   }
 }
 
-/* The card sits a fifth of the way down, so the answers have room to grow under the field without it moving. */
+/* The card sits a fifth of the way down, so the answers have room to grow under the field without it moving.
+   Only the answers scroll. The card is never taller than the room under it, and its overflow is clipped, because a
+   browser makes every dialog a scroller of its own. */
 .interspan-command {
-  margin: 20dvh auto auto;
+  --interspan-command-top: 20dvh;
+  flex-direction: column;
+  margin: var(--interspan-command-top) auto auto;
+  max-height: calc(100dvh - var(--interspan-command-top) - var(--interspan-space-16));
+  overflow: clip;
   width: calc(100% - var(--interspan-layout-margin) * 2);
   max-width: calc(var(--interspan-size-measure) + var(--interspan-space-168));
   padding: 0;
@@ -75,6 +81,7 @@
   transition: inherit;
 }
 .interspan-command[open] {
+  display: flex;
   opacity: 1;
   translate: 0;
   transition-duration: var(--interspan-duration-arrive);
@@ -94,12 +101,13 @@
 }
 @media (max-width: 639px) {
   .interspan-command {
-    margin-top: var(--interspan-space-16);
+    --interspan-command-top: var(--interspan-space-16);
   }
 }
 
 .interspan-command-input {
   display: block;
+  flex: none;
   width: 100%;
   height: var(--interspan-control-large-height);
   padding-inline: var(--interspan-space-16);
@@ -129,6 +137,7 @@
 /* Answers scroll inside the card; the page behind stays put. Lines run flush, as in every menu: the chosen line touches the
    search line's rule and the card's edges, never a strip short of them. */
 .interspan-command-list {
+  min-height: 0;
   max-height: 50dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -229,6 +238,7 @@
 }
 .interspan-command-keys {
   display: flex;
+  flex: none;
   gap: var(--interspan-space-16);
   padding: var(--interspan-space-8) var(--interspan-space-16);
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);

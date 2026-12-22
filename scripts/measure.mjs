@@ -961,6 +961,28 @@ for (const width of [1440, 940, 390]) {
   await p.locator("html[data-interspan-hold]").waitFor({ state: "detached", timeout: 3000 });
   await p.close();
 }
+// Only the answers scroll: the card fits its window at any height and is never a scroller around the list.
+{
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  await p.goto(base + "/pages/command/");
+  await p.locator(".interspan-command-trigger-keys[data-ready]").first().waitFor({ state: "attached" });
+  await p.keyboard.press("Control+k");
+  const search = p.locator(".interspan-command[open]");
+  await search.locator("input").fill("e");
+  for (const [width, height] of [[1440, 900], [1440, 400], [1440, 200], [1440, 140], [390, 844], [390, 200]]) {
+    await p.setViewportSize({ width, height });
+    const at = `${width}x${height} Command`;
+    const m = await search.evaluate((el) => {
+      const list = el.querySelector(".interspan-command-list");
+      el.scrollTop = 50;
+      return { card: el.scrollTop, fits: Number(el.getBoundingClientRect().bottom <= innerHeight), list: Number(list.scrollHeight > list.clientHeight && list.clientHeight > 0) };
+    });
+    eq(at + " card does not scroll", m.card, 0);
+    eq(at + " card fits the window", m.fits, 1);
+    eq(at + " answers scroll", m.list, 1);
+  }
+  await p.close();
+}
 // A chat keeps one readable transcript aligned with its prompt. Speaker groups and attachments have no card rules.
 for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
