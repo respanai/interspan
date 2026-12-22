@@ -1,5 +1,5 @@
 /* Inspector: one selected thing in detail, docked beside the work. Three levels of text and no more: the title
-   (heading), a section's name (label, secondary), the content (body). The head stays put and the sections scroll under
+   (heading), a section's name (body, strong), the content (body). A name never reads smaller or quieter than its rows. The head stays put and the sections scroll under
    it in their own box. Every section has the same padding and parts from the next by a hairline, so nothing in a panel
    sets its own gaps. All text is trimmed to its letters, so every gap is the space you see. */
 @layer interspan.components {
@@ -119,8 +119,9 @@
 .interspan-inspector-section {
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-12);
-  padding: var(--interspan-space-16);
+  /* Lines 12 apart, their name 16 over them, sections 24 from the hairline: each step out is a larger one. */
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-24) var(--interspan-space-16);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
@@ -128,9 +129,10 @@
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-inspector-section-name {
-  color: var(--interspan-color-text-secondary);
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
+  overflow-wrap: anywhere;
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
   text-box: trim-both cap alphabetic;
 }
 /* Properties: names in one column as wide as a short name, values from one edge. */
@@ -140,6 +142,8 @@
   column-gap: var(--interspan-space-16);
   row-gap: var(--interspan-space-12);
   font: var(--interspan-font-body);
+  /* A name or value that wraps keeps its lines closer than the next row, so one fact never reads as two. */
+  line-height: 1.3;
   letter-spacing: var(--interspan-tracking-body);
 }
 .interspan-properties > div {
