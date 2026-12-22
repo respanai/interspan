@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.135.0 (2026-12-22)
+
+- Award: a pixel picture in place of an icon in a black square. `art` picks one of eight: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom. **Breaking**: `icon` is gone.
+- Award: `count` is required and sets the level, and the level the color: once, 5 times, 15 times. `progress` shows the level and a square for each time the next one takes. Under a pointer a large one hops once.
+- The same in `@interspan/solid`.
+
 ## 0.134.1 (2026-12-22)
 
 - AgentWorkspace: a notice above it keeps the tops of its letters.

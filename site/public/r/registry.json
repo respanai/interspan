@@ -2143,6 +2143,11 @@
           "target": "components/interspan/award.tsx"
         },
         {
+          "path": "packages/pages/src/award-art.ts",
+          "type": "registry:file",
+          "target": "components/interspan/award-art.ts"
+        },
+        {
           "path": "packages/pages/src/styles/award.css",
           "type": "registry:file",
           "target": "components/interspan/styles/award.css"

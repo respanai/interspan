@@ -1,0 +1,24 @@
+{
+  "name": "interspan-prompt-bar",
+  "type": "registry:component",
+  "title": "Interspan prompt-bar",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.135.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/prompt-bar.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/prompt-bar.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/prompt-bar.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/** A prompt composer container: sticks to the foot of the work over a hairline, and hides keyboard hints on touch. */\nexport function PromptBar(props: {\n  sticky?: boolean;\n  attachments?: ReactNode;\n  actions?: ReactNode;\n  hint?: ReactNode;\n  children: ReactNode;\n}) {\n  return (\n    <div className=\"interspan-promptbar\" data-sticky={props.sticky ? \"true\" : undefined}>\n      <div className=\"interspan-promptbar-body\">\n        {props.children}\n        {props.attachments}\n        {props.actions && <div className=\"interspan-promptbar-actions\">{props.actions}</div>}\n        {props.hint && <div className=\"interspan-promptbar-hint\">{props.hint}</div>}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/prompt-bar.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/prompt-bar.css",
+      "content": "/* PromptBar: sticky composer bar at the foot of a thread. */\n@layer interspan.components {\n.interspan-promptbar {\n  background: var(--interspan-color-bg);\n  border-top: var(--interspan-size-line) solid var(--interspan-color-border);\n  padding-block: var(--interspan-space-12);\n}\n.interspan-promptbar[data-sticky=\"true\"] {\n  position: sticky;\n  bottom: 0;\n  z-index: 1;\n}\n.interspan-promptbar-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-12);\n  min-width: 0;\n}\n.interspan-promptbar-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--interspan-space-8);\n}\n.interspan-promptbar-hint {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-tertiary);\n}\n@media (pointer: coarse) {\n  .interspan-promptbar-hint {\n    display: none;\n  }\n}\n}\n"
+    }
+  ]
+}

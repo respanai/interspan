@@ -1,38 +1,43 @@
-import type { ReactNode } from "react";
+import { awardArt, awardLevel, type AwardArt } from "./award-art";
 import { flag } from "./flag";
 import { Anchor } from "./link";
 
 /**
- * Something earned: a filled square with its icon. Beside its name with what it is for, on a profile or a board, or the
- * mark alone in a line of words, after someone's name. Not earned yet, the square is a line and waits to be filled.
+ * Something earned, as a pixel picture. Its color is its level, which comes from how often it was earned: once, 5 times,
+ * 15 times. Not earned yet, it is a gray shape. Large with its name on a profile or a board, or the picture alone in a
+ * line of words, after someone's name.
  */
 export function Award(props: {
   /** What it is called, or who holds it. Read out where it is not shown. */
   name: string;
-  /** An svg on a 16 grid, drawn in currentColor. */
-  icon: ReactNode;
-  /** small in a line of words, large beside its name. */
+  art: AwardArt;
+  /** How many times it was earned. 0 is not yet. */
+  count: number;
+  /** small in a line of words, large with its name. */
   size?: "small" | "large";
   showName?: boolean;
   /** What it is for, under the name. */
   description?: string;
-  /** How many times it was earned. 0 is not yet. Shown after the name. */
-  count?: number;
+  /** The level, and a square for each time the next one takes. */
+  progress?: boolean;
   /** Where the name leads: the person who holds it. */
   href?: string;
 }) {
+  const { level, goal, filled, top } = awardLevel(props.count);
   const name = <span className="interspan-award-name">{props.name}</span>;
   return (
     <span
       className="interspan-award"
       data-size={props.size ?? "small"}
-      data-unearned={flag(props.count === 0)}
+      data-level={level}
       role={props.showName ? undefined : "img"}
-      aria-label={props.showName ? undefined : props.name}
+      aria-label={props.showName ? undefined : `${props.name} ×${props.count}`}
     >
-      <span className="interspan-award-mark" aria-hidden="true">
-        {props.icon}
-      </span>
+      <svg className="interspan-award-art" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
+        {awardArt[props.art].map(({ shade, d }) => (
+          <path key={shade} data-shade={shade} d={d} />
+        ))}
+      </svg>
       {props.showName ? (
         <span className="interspan-award-text">
           <span className="interspan-award-title">
@@ -40,6 +45,16 @@ export function Award(props: {
             {props.count ? <span className="interspan-award-count">×{props.count}</span> : null}
           </span>
           {props.description ? <span className="interspan-award-description">{props.description}</span> : null}
+          {props.progress ? (
+            <span className="interspan-award-progress">
+              {level ? `Level ${level}` : "Not yet"}
+              <span className="interspan-award-steps" role="img" aria-label={top ? "Top level" : `${filled} of ${goal}`}>
+                {Array.from({ length: goal }, (_, i) => (
+                  <span key={i} data-filled={flag(i < filled)} />
+                ))}
+              </span>
+            </span>
+          ) : null}
         </span>
       ) : null}
     </span>
