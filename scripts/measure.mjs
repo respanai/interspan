@@ -652,6 +652,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 }
 // AgentWorkspace is a viewport screen at every width. Exercise it in both modes and verify that its prompt stays
 // visible while work scrolls, and that opening details keeps the work's width instead of redrawing the transcript.
+// Moves the canvas and waits until the page has heard of it.
+const scrollCanvas = (p, top) => p.locator("[data-interspan-canvas]").evaluate((el, top) => new Promise((done) => {
+  el.addEventListener("scroll", () => requestAnimationFrame(done), { once: true });
+  el.scrollTop = top;
+}), top);
 for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of ["light", "dark"]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme });
   const p = await ctx.newPage();
@@ -680,14 +685,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} window y`, before.overflowY, 0);
   checks++;
   if (before.canvasHeight <= 0 || before.promptTop < 0 || before.promptBottom > 900) fails.push(`${at}: work or prompt outside viewport`);
-  await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = 300; });
+  await scrollCanvas(p, 300);
   const scrolled = await sizes();
   eq(`${at} fixed prompt`, scrolled.promptTop, before.promptTop);
   eq(`${at} window stayed`, scrolled.windowTop, 0);
   checks++;
   if (scrolled.scrollTop <= 0) fails.push(`${at}: work did not scroll independently`);
   // A reader who goes back up gets a mark over the end of the work, and nothing moves for it.
-  await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = 100; });
+  await scrollCanvas(p, 100);
   const latest = p.getByRole("button", { name: "Jump to latest", exact: true });
   await latest.waitFor();
   const away = await latest.evaluate((el) => {
@@ -808,9 +813,8 @@ for (const width of [320, 1440]) {
   }), 0);
   eq("touch actions have no box", await bar.evaluate(el => parseFloat(getComputedStyle(el).borderTopWidth)), 0);
   await p.goto(base + "/demos/agent-workspace/");
-  for (const top of [300, 100]) {
-    await p.locator("[data-interspan-canvas]").evaluate((el, top) => new Promise((done) => { el.addEventListener("scroll", done, { once: true }); el.scrollTop = top; }), top);
-  }
+  await scrollCanvas(p, 300);
+  await scrollCanvas(p, 100);
   await p.getByRole("button", { name: "Jump to latest", exact: true }).waitFor();
   eq("jump to latest reaches no further than the work", await p.locator("[data-interspan-canvas]").evaluate((el) => el.scrollWidth - el.clientWidth), 0);
   // What waits in the menu is said on its button.

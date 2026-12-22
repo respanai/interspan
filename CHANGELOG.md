@@ -14,6 +14,9 @@ Semantic versions. Before 1.0, a minor can break.
 - Heading: on a phone a few marks alone keep the title's line. Actions with words still stand under it.
 - AppFrame: a title in its bar ends after two lines.
 - Row: a Field with `fill` gives the Row its whole width, for a toolbar's search or path.
+- Page `app`: a page title stands at one place on every page, in a ChatWorkspace's bar too.
+- On touch, a mark that ends a title's line, or stands alone under a message, stands on the edge with its glyph.
+- ChatReference: its details are readable on a bubble.
 - EmptyState: `suggestions` are a list, one to a line on the title's edge, in place of boxes in a box.
 - Row: a plain button's words meet the edge inside a screen, an Inspector or a ScrollArea too. So do a Callout's.
 - The same in `@interspan/solid`.

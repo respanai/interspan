@@ -46,12 +46,6 @@
   justify-content: flex-end;
   block-size: 0;
 }
-/* It ends on the work's edge, so a finger's area grows inward and the work never scrolls sideways for it. */
-@media (pointer: coarse) {
-  .interspan-agent-workspace-latest .interspan-button::after {
-    inset-inline: calc(var(--interspan-control-small-height) - var(--interspan-size-target)) 0;
-  }
-}
 .interspan-agent-workspace[data-fit="screen"] .interspan-app-frame-work {
   block-size: 100%;
 }

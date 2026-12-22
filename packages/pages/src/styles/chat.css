@@ -401,17 +401,11 @@ a.interspan-message-run-author {
 }
 @media (hover: none), (pointer: coarse) {
   .interspan-message-run-actions { opacity: 1; pointer-events: auto; }
+  /* Alone under a message, a mark starts on the words' edge (see Button). */
+  .interspan-message-run-foot > .interspan-message-run-actions:only-child { padding-inline: 0; }
   /* On touch the strip is always in view, so it is quiet: its marks stand on the footer's line with no box, a finger apart. */
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
     padding-inline: 0;
-  }
-  /* The last mark ends on the message's edge, and the finger's area grows inward, so nothing reaches past a clipped canvas. */
-  .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child {
-    justify-content: end;
-    padding-inline: 0;
-  }
-  .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child::after {
-    inset-inline: calc(var(--interspan-control-small-height) - var(--interspan-size-target)) 0;
   }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-icon-only] {
     color: var(--interspan-color-text-tertiary);
@@ -422,7 +416,7 @@ a.interspan-message-run-author {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--interspan-space-8);
+  column-gap: var(--interspan-space-8);
   inline-size: fit-content;
   max-inline-size: 100%;
   color: var(--interspan-color-text-secondary);
@@ -443,6 +437,8 @@ a.interspan-message-run-author {
   block-size: var(--interspan-size-icon);
 }
 .interspan-chat-reference-detail { color: var(--interspan-color-text-tertiary); }
+/* On a bubble's ground the quiet ink is too faint to read. */
+.interspan-message-run[data-variant="bubble"] .interspan-chat-reference-detail { color: var(--interspan-color-text-secondary); }
 @media (hover: hover) {
   .interspan-chat-reference:hover { color: var(--interspan-color-text); }
   .interspan-chat-reference:hover .interspan-chat-reference-title { text-decoration: underline; text-underline-offset: var(--interspan-space-4); }
@@ -460,7 +456,7 @@ a.interspan-message-run-author {
   text-underline-offset: var(--interspan-size-outline);
 }
 @media (pointer: coarse) {
-  .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-items: center; }
+  .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-content: center; }
 }
 /* Reflow reading content alongside details. Wide editing canvases retain AppFrame's behavior. */
 @media (min-width: 1100px) {
