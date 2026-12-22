@@ -90,7 +90,8 @@ export default function Page() {
             prop("apps", "With header side. The apps one sign-in reaches: items (name, href) and current, the href of this one. Beside the logo, this app's name opens a menu of them: this one ticked, the others ending in ↗ and opening in place. At the top of the menu under 1100.", "None"),
             prop("scope", "With header side or both. The workspace and the project shown, as one control: workspaces (id, name and their projects), current (the project's id) and onChange, which gets the project to go to. It opens the workspaces beside the projects of the one pointed at, or one level at a time on a phone, with a search from nine projects up. Beside the logo with both, over the search with side, and in the header under 1100. One workspace opens its projects alone; one project is its name. pending holds it while a switch lands.", "None"),
             prop("card", "With header side or both. The workspace in brief above the account: an href, up to two figures (name, value, and a warning or error tone) and the other app (name, href). In the menu under 1100.", "None"),
-            prop("secondary", "With header side or both. Rows above the account for places like Docs and Support. Provide a name, href and optional icon. External links open in a new tab.", "None"),
+            prop("secondary", "With header side or both. Rows above the account for places like Docs and Support. Provide a name, href and optional icon. The one nav.current names is marked as the page you are on. External links open in a new tab.", "None"),
+            prop("attention", "What in the contents waits for this person, in words: \"2 need attention\". While the contents are in the menu, its button wears an orange mark and reads the words out.", "None"),
             prop("account", "With header side or both. Who is signed in: name (often the email) and items, as Menu takes them. form: the id of a form to submit, for Sign out. A row at the sidebar's foot opening a menu above it; at the menu's foot under 1100.", "None"),
             prop("layout", "document: a read, docs or marketing, on the full rhythm. app: screens people work in. The work starts 40 under the header, sections stand 64 apart, the page title is set at title size, and the page's parts stand 40 apart on their own, so no page picks a gap. screen: an app that is one screen, which never scrolls. door: one task alone (sign in, sign up, verify), its Narrow in the middle of the window, always fluid so it keeps the site's scale.", "document"),
           ]}
@@ -99,7 +100,7 @@ export default function Page() {
           columns={[{ name: "Header", nowrap: true }, PROPS[1], PROPS[2]]}
           rows={[
             prop("brand, home, name", "As on Page.", "Required"),
-            prop("links, search, actions, nav, apps, secondary, scope, card, account", "As on Page.", "None"),
+            prop("links, search, actions, nav, apps, secondary, scope, card, account, attention", "As on Page.", "None"),
             prop("modeSwitch", "A light and dark switch.", "false"),
           ]}
         />

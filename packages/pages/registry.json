@@ -1,5 +1,5 @@
 {
-  "version": "0.130.0",
+  "version": "0.132.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -494,7 +494,8 @@
         "styles/agent-workspace.css"
       ],
       "needs": [
-        "app-frame"
+        "app-frame",
+        "button"
       ]
     },
     "app-frame": {

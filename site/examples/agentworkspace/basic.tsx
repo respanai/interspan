@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AgentWorkspace, Button, Heading, Inspector, InspectorSection, Message, PromptBox, Properties, Stack, Text } from "interspan/pages";
 
 /** `as`: h1 where the screen is the page. */
@@ -8,16 +8,32 @@ export default function AgentWorkspaceBasic(props: { as?: "h1" | "h2" }) {
   const [details, setDetails] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
   const canvas = useRef<HTMLDivElement>(null);
+  const [away, setAway] = useState(false);
+  const toLatest = () => { if (canvas.current) canvas.current.scrollTop = canvas.current.scrollHeight; };
+  // Away once the reader has gone back up from where they were, until they reach the end.
+  useEffect(() => {
+    const work = canvas.current;
+    if (!work) return;
+    let last = work.scrollTop;
+    const follow = () => {
+      if (work.scrollHeight - work.scrollTop - work.clientHeight < 24) setAway(false);
+      else if (work.scrollTop < last) setAway(true);
+      last = work.scrollTop;
+    };
+    work.addEventListener("scroll", follow, { passive: true });
+    return () => work.removeEventListener("scroll", follow);
+  }, []);
   const send = () => {
     if (!text.trim()) return;
     setSent((messages) => [...messages, text]);
     setText("");
-    requestAnimationFrame(() => { if (canvas.current) canvas.current.scrollTop = canvas.current.scrollHeight; });
+    requestAnimationFrame(toLatest);
   };
   return (
     <AgentWorkspace
       label="Agent conversation"
       canvasRef={canvas}
+      onLatest={away ? toLatest : undefined}
       toolbar={<Heading as={props.as} size="title" title="Review the search flow" description="Alex → Agent"
         actions={<Button size="small" aria-expanded={details} onClick={() => setDetails(!details)}>Details</Button>} />}
       inspector={details ? <Inspector title="Session" onClose={() => setDetails(false)}>

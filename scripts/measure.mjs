@@ -686,6 +686,19 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} window stayed`, scrolled.windowTop, 0);
   checks++;
   if (scrolled.scrollTop <= 0) fails.push(`${at}: work did not scroll independently`);
+  // A reader who goes back up gets a mark over the end of the work, and nothing moves for it.
+  await p.locator("[data-interspan-canvas]").evaluate((el) => { el.scrollTop = 100; });
+  const latest = p.getByRole("button", { name: "Jump to latest", exact: true });
+  await latest.waitFor();
+  const away = await latest.evaluate((el) => {
+    const mark = el.getBoundingClientRect(), canvas = el.closest("[data-interspan-canvas]"), view = canvas.getBoundingClientRect();
+    return { below: view.bottom - mark.bottom, room: canvas.clientHeight };
+  });
+  eq(`${at} jump to latest stands at the work's end`, away.below, 8);
+  eq(`${at} jump to latest takes no room`, away.room, before.canvasHeight);
+  await latest.press("Enter");
+  await latest.waitFor({ state: "detached" });
+  eq(`${at} the keyboard goes on to the prompt`, await p.evaluate(() => document.activeElement?.tagName), "TEXTAREA");
   await p.getByRole("button", { name: "Details", exact: true }).click();
   await p.getByRole("heading", { name: "Session", exact: true }).waitFor();
   const opened = await sizes();
@@ -787,6 +800,55 @@ for (const width of [320, 1440]) {
     return el.getBoundingClientRect().height - parseFloat(style.top) - parseFloat(style.bottom);
   });
   eq("floating toolbar touch target", target, t.size.target.value);
+  const lines = await bar.evaluate(el => new Set([...el.children].filter(c => c.offsetParent).map(c => Math.round(c.getBoundingClientRect().top))).size);
+  eq("touch actions stand on one line", lines, 1);
+  eq("touch actions reach no further than the canvas", await bar.evaluate(el => {
+    const canvas = el.closest(".interspan-scroll");
+    return canvas ? canvas.scrollWidth - canvas.clientWidth : 0;
+  }), 0);
+  eq("touch actions have no box", await bar.evaluate(el => parseFloat(getComputedStyle(el).borderTopWidth)), 0);
+  await p.goto(base + "/demos/agent-workspace/");
+  for (const top of [300, 100]) {
+    await p.locator("[data-interspan-canvas]").evaluate((el, top) => new Promise((done) => { el.addEventListener("scroll", done, { once: true }); el.scrollTop = top; }), top);
+  }
+  await p.getByRole("button", { name: "Jump to latest", exact: true }).waitFor();
+  eq("jump to latest reaches no further than the work", await p.locator("[data-interspan-canvas]").evaluate((el) => el.scrollWidth - el.clientWidth), 0);
+  // What waits in the menu is said on its button.
+  await p.goto(base + "/demos/chat/");
+  eq("menu button says what waits", await p.getByRole("button", { name: "Menu, 1 needs you", exact: true }).count(), 1);
+  await p.close();
+}
+// Opening a panel never moves the title or the control that opened it.
+for (const width of [1100, 1440, 1920]) {
+  const p = await b.newPage({ viewport: { width, height: 900 } });
+  await p.goto(base + "/demos/chat/");
+  await p.evaluate(() => document.fonts.ready);
+  const details = p.getByRole("button", { name: "Details", exact: true });
+  const places = async () => [(await p.locator(".interspan-app-frame-bar .interspan-heading-title").boundingBox()).x, (await details.boundingBox()).x];
+  const before = await places();
+  await details.click();
+  await p.locator(".interspan-inspector").waitFor();
+  const after = await places();
+  eq(`${width} ChatWorkspace title holds its place`, after[0], before[0]);
+  eq(`${width} ChatWorkspace opener holds its place`, after[1], before[1]);
+  await p.close();
+}
+// A clipped workspace has no room beside a row, so a plain button's words meet the edge and the button stays inside it.
+{
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(base + "/demos/chat/");
+  const [words, box] = await p.evaluate(() => {
+    const row = document.createElement("div");
+    row.className = "interspan-row";
+    row.innerHTML = '<button class="interspan-button" data-variant="plain" data-size="small">Open</button>';
+    document.querySelector(".interspan-page-main").append(row);
+    const range = document.createRange();
+    range.selectNodeContents(row.firstChild);
+    const left = row.getBoundingClientRect().left;
+    return [range.getBoundingClientRect().left - left, row.firstChild.getBoundingClientRect().left - left];
+  });
+  eq("a plain button's words meet a clipped row's edge", words, 0);
+  eq("a plain button stays inside a clipped row", box, 0);
   await p.close();
 }
 // A reaction picker is a single keyboard stop into the grid and never toggles a choice off.
@@ -1287,7 +1349,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await p.keyboard.press("Enter");
   eq(`${at} reuses message`, Number(await p.getByRole("textbox", { name: "Message", exact: true }).inputValue() === "Keep this in the conversation."), 1);
   checks++;
-  if (width < 1100) await p.getByRole("button", { name: "Menu", exact: true }).click();
+  if (width < 1100) await p.getByRole("button", { name: /^Menu/ }).click();
   const unreadLink = p.getByRole("link", { name: /#engineering.*Unread/ });
   const mark = await unreadLink.evaluate((link) => {
     const badge = link.querySelector('.interspan-badge[data-tone="unread"]');

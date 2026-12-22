@@ -36,6 +36,22 @@
   gap: var(--interspan-gap-part);
   padding-block: var(--interspan-space-16) var(--interspan-space-24);
 }
+/* Over the end of the work while the reader is away from it. It takes no height, so coming and going moves nothing. */
+.interspan-agent-workspace-latest {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: var(--interspan-space-8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  block-size: 0;
+}
+/* It ends on the work's edge, so a finger's area grows inward and the work never scrolls sideways for it. */
+@media (pointer: coarse) {
+  .interspan-agent-workspace-latest .interspan-button::after {
+    inset-inline: calc(var(--interspan-control-small-height) - var(--interspan-size-target)) 0;
+  }
+}
 .interspan-agent-workspace[data-fit="screen"] .interspan-app-frame-work {
   block-size: 100%;
 }

@@ -762,6 +762,11 @@
   translate: -50% -50%;
   rotate: -45deg;
 }
+/* Something in the menu waits for you: a square on the lines' far corner. Open, the menu says it itself. */
+.interspan-header-menu[data-attention][aria-expanded="false"] {
+  background: linear-gradient(var(--interspan-color-warning), var(--interspan-color-warning)) no-repeat
+    calc(50% + var(--interspan-size-mark) / 2) calc(50% - var(--interspan-space-12)) / var(--interspan-space-8) var(--interspan-space-8);
+}
 @media (max-width: 1099px) {
   .interspan-header[data-menu="nav"] .interspan-header-menu {
     display: block;

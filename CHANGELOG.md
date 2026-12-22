@@ -2,6 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.132.0 (2026-12-22)
+
+- ChatWorkspace: the title and its actions hold the page's edges, so nothing in the bar moves when a panel or a terminal opens. Only the messages and the composer keep the reading column.
+- Page: `attention` says what waits in the contents. On a phone or tablet the menu's button wears an orange mark for it.
+- Page `secondary`: the row whose address is `nav.current` is marked as the page you are on.
+- MessageRunItem `floatingActions`: on touch the marks stand on the footer's line with no box, in place of a boxed bar under every message.
+- MessageRun `authorHref`: a linked name looks like any other name, and is underlined under a pointer.
+- PromptBox: `error` takes the hint's place, so a message that did not go moves nothing.
+- AgentWorkspace `onLatest`: a mark over the end of the work brings back a reader who scrolled away. Nothing moves for it.
+- Heading: on a phone a few marks alone keep the title's line. Actions with words still stand under it.
+- AppFrame: a title in its bar ends after two lines.
+- Row: a Field with `fill` gives the Row its whole width, for a toolbar's search or path.
+- EmptyState: `suggestions` are a list, one to a line on the title's edge, in place of boxes in a box.
+- Row: a plain button's words meet the edge inside a screen, an Inspector or a ScrollArea too. So do a Callout's.
+- The same in `@interspan/solid`.
+
 ## 0.130.0 (2026-12-22)
 
 - Heading: at the top of a ScrollArea its actions keep their whole height, so the area's edge never cuts a button.
