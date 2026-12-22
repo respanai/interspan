@@ -603,9 +603,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const section of document.querySelectorAll(".interspan-page:is([data-layout=app], [data-layout=screen]) .interspan-section[data-named]")) {
           const name = section.querySelector(".interspan-section-name");
           const its = [...section.querySelectorAll(items)].filter((el) => seen(el) && (el.matches("input, select") || own(el)))
-            // A table and the buttons in it are label sized in every group. On a phone the fields and buttons around it are
-            // finger sized, so only there it stands apart.
-            .filter((el) => innerWidth >= 640 || !el.closest("td"));
+            // On a phone what is typed takes the input's size, so the browser never zooms in: the one size apart.
+            .filter((el) => innerWidth >= 640 || !el.matches("input, select"));
           const sizes = [...new Set(its.map(size))];
           const what = name?.innerText.trim() || "section";
           if (sizes.length > 1) out.push(`“${what}” sets its items at ${sizes.join(", ")} (want one size)`);
@@ -615,7 +614,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           for (const l of [...section.querySelectorAll(labels)].filter(seen)) if (size(l) > top) out.push(`“${what}” label “${l.innerText.trim()}” is ${size(l)}, over its items at ${top}`);
         }
         for (const group of document.querySelectorAll(".interspan-form, .interspan-sized")) {
-          const its = [...group.querySelectorAll("input:not([type=range], [type=radio], [type=checkbox]):not(.interspan-one-time-code input), select, .interspan-button:not([data-variant=plain]) .interspan-button-label")].filter(seen);
+          const isApp = !!group.closest(".interspan-page:is([data-layout=app], [data-layout=screen])");
+          const its = [...group.querySelectorAll("input:not([type=range], [type=radio], [type=checkbox]):not(.interspan-one-time-code input), select, .interspan-button:not([data-variant=plain]) .interspan-button-label")].filter(seen)
+            .filter((el) => innerWidth >= 640 || !isApp || !el.matches("input, select"));
           const sizes = [...new Set(its.map(size))];
           if (sizes.length > 1) out.push(`a group of controls mixes ${sizes.join(", ")} (want one size)`);
         }
