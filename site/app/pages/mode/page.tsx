@@ -40,7 +40,7 @@ export default function Page() {
         <CodeBlock code={OVER} />
       </Section>
       <Section name="In an app's settings">
-        <Text size="body">An app keeps the mode in its Settings and nowhere else: no switch in its sidebar or on its sign in. ModeSetting is that setting. Everyone starts on System, which follows the device as it turns light or dark through the day; Light or Dark holds until the reader picks again. modeScript in the head applies the choice before the first paint.</Text>
+        <Text size="body">An app keeps the mode in its Settings and nowhere else: no switch in its sidebar or on its sign in. ModeSetting is that setting. Everyone starts on System, which follows the device as it turns light or dark through the day; Light or Dark holds until the reader picks again. modeScript in the head applies the choice before the first paint. An app that should open light until someone picks uses createModeScript with start "light" instead; System, once picked, is remembered like the others.</Text>
         <Example name="mode/setting" />
       </Section>
       <Section name="One mode only">
