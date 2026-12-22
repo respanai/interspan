@@ -9,7 +9,7 @@ Every issue from a full audit of the system, fixed.
 - Forms: a required Field, Select, date, Checkbox or RadioGroup left empty says "Required" under itself in our own error line and takes the focus, in place of the browser's bubble. A wrong email or web address says so too.
 - Phone: table rows and their buttons are 16 like the words around them. Two fields in a Row stack when they have no room. Dialog buttons are a finger high. A group in the open menu stands apart from the one before it. Wrapped options stand apart. A form's Controls that wrap keep a part's gap. A Stepper's number is 16, so the browser never zooms into it.
 - Table: `hideName` on a column gives a screen reader a name the page does not show ("Actions"). `under` sets a column on its own line on a phone, for a reference's long words.
-- Heading: `as` picks the level it is read out at. Actions no longer make the title's line taller, and on a phone the description runs the full width.
+- Heading: `as` picks the level it is read out at. Actions no longer make the title's line taller, and on a phone the words under it run the full width outside an app.
 - Button: the bracket variant opens its marks inside its padding, so it never changes size.
 - Diagram: words keep their size on a phone and the drawing scrolls sideways.
 - Color: placeholder, tertiary, warning, code and chart name colors all read at 4.5 to 1 or more, in light and dark. New role `warning-text`.

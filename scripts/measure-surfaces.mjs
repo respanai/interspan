@@ -2,7 +2,7 @@
 // the narrowest phone, with the phone's menu open too, and the states only long words or a submit bring out.
 const BLOCKS = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
 const SCREENS = [...BLOCKS.map((name) => `/blocks/${name}/view/`), "/demos/chat/", "/demos/agent-workspace/", "/demos/lab/", "/demos/release/", "/demos/docs/"];
-const REFERENCE = ["/pages/changelog/", "/pages/components/", "/pages/page/", "/pages/table/", "/pages/layout/", "/pages/field/", "/pages/select/", "/pages/stepper/", "/pages/one-time-code/"];
+const REFERENCE = ["/pages/changelog/", "/pages/components/", "/pages/page/", "/pages/table/", "/pages/layout/", "/pages/field/", "/pages/heading/", "/pages/select/", "/pages/stepper/", "/pages/one-time-code/"];
 
 export async function measureSurfaces(b, base, eq) {
   for (const width of [1440, 390, 320]) {
@@ -22,7 +22,20 @@ export async function measureSurfaces(b, base, eq) {
         small: [...document.querySelectorAll(".interspan-table tbody .interspan-button")].filter((e) => getComputedStyle(e).fontSize !== getComputedStyle(e.closest("tr")).fontSize).length,
         // iOS zooms the page into a field whose words are under 16.
         zooms: [...document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden]), select, textarea")].filter((e) => e.getClientRects().length && !e.closest("[inert]") && parseFloat(getComputedStyle(e).fontSize) < 16).length,
+        // A title's button hangs past its letters, never over the words under them.
+        covered: [...document.querySelectorAll(".interspan-heading")].filter((h) => {
+          const words = h.querySelector(":scope > .interspan-heading-description");
+          if (!words) return false;
+          const range = document.createRange();
+          range.selectNodeContents(words);
+          const lines = [...range.getClientRects()];
+          return [...h.querySelectorAll(":scope > .interspan-heading-actions .interspan-button")].some((e) => {
+            const b = e.getBoundingClientRect();
+            return lines.some((l) => l.left < b.right && l.right > b.left && l.top < b.bottom - 1 && l.bottom > b.top + 1);
+          });
+        }).length,
       }));
+      eq(`${at} titles whose button covers the words under them`, page.covered, 0);
       eq(`${at} scrolls sideways by`, page.sideways, 0);
       eq(`${at} page titles (h1)`, page.titles, 1);
       eq(`${at} columns with no name`, page.nameless, 0);

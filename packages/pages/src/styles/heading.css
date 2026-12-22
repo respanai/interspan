@@ -74,8 +74,9 @@
     justify-content: start;
     margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
   }
-  /* A smaller title shares its line with its actions; its words still take the whole width under both. */
-  .interspan-heading > .interspan-heading-description {
+  /* A smaller title shares its line with its actions; its words still take the whole width under both. In an app the
+     controls are a finger high and hang over that line, so there the words stay beside them. */
+  .interspan-heading:not(.interspan-page[data-layout="app"] *) > .interspan-heading-description {
     grid-column: 1 / -1;
   }
 }
