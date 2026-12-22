@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.111.5 (2026-12-22)
+
+- Command: the line under the search field keeps the card's own hairline color while the field is focused. The caret is enough. High contrast mode keeps the system focus indicator.
+- The same in `@interspan/solid`.
+
 ## 0.111.4 (2026-12-22)
 
 - Focus: a click leaves no ring in an app that keeps the `interspan` class on `html`, as it already left none where the class sits lower on the page.
