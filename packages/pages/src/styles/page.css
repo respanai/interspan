@@ -73,6 +73,13 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-side .interspan-nav-name > * {
   color: var(--interspan-color-text-tertiary);
 }
+/* Opening another place in an app, its work fades in under the title, which is there from the click. Only an opacity, so
+   nothing moves and a sheet or dialog kept in the page has its own way in. */
+@media (prefers-reduced-motion: no-preference) {
+  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]) {
+    animation: interspan-page-fade var(--interspan-duration-arrive) var(--interspan-ease-arrive) backwards;
+  }
+}
 /* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
    under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
    above it. Its hairline shows once the work has passed under it, unless its tabs already end it in one. On a phone the title scrolls away and leaves the window

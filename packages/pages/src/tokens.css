@@ -59,6 +59,7 @@
   --interspan-color-series-5: var(--interspan-color-brown);
 
   --interspan-unit: max(8px, 0.5rem);
+  --interspan-unit-fluid: max(clamp(6.4px, 0.5556vw, 10px), 0.4rem);
   --interspan-space-4: calc(var(--interspan-unit) * 0.5);
   --interspan-space-8: calc(var(--interspan-unit) * 1);
   --interspan-space-12: calc(var(--interspan-unit) * 1.5);
@@ -173,7 +174,7 @@
    An app or docs page never takes it: a wider window shows more, not the same thing bigger. */
 @media (min-width: 1100px) {
   [data-interspan-fluid] {
-    --interspan-unit: max(clamp(6.4px, 0.5556vw, 10px), 0.4rem);
+    --interspan-unit: var(--interspan-unit-fluid);
     --interspan-space-4: calc(var(--interspan-unit) * 0.5);
     --interspan-space-8: calc(var(--interspan-unit) * 1);
     --interspan-space-12: calc(var(--interspan-unit) * 1.5);

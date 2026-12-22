@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.112.0 (2026-12-22)
+
+- Page: `header="both"` sets the site's header across the window, with the brand, links and actions, and the app's sidebar under it. From 1100 wide the bar has a fluid page's margin and logo, so it stands still between a site and its app.
+- Page: `card` puts the workspace in brief at the foot of an app's sidebar and in its menu: up to two figures that lead to where they are read, and the way to the other app.
+- Page: `scope` shows the workspace and project an app is in, two lists over the sidebar's search that switch in place.
+- Picker: `variant="plain"` for a choice made in a table's row or a sidebar.
+- Menu: `variant="primary"` for a filled opener, such as a header's "Get started". `align="end"` lines the list up with the opener's end.
+- Button: a link off the site with `newTab={false}` opens in place, so it no longer ends in ↗.
+- Page: in an app, what a page holds fades in under its title when it opens.
+- The same in `@interspan/solid`.
+
 ## 0.111.6 (2026-12-22)
 
 - Field: one focus look. The box takes a hairline of ink however it is reached, by a click, Tab or a dialog that opens on it. The thick gray ring is gone. A Select and a Stepper take the same line, a Select from the keyboard only. A name edited in place does too.
