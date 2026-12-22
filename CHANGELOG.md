@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.124.0 (2026-12-22)
+
+- Dialog `kind="secret"`: nothing closes it until the secret is copied. No cross, Done waits, and Escape and the veil do nothing; once copied it closes like any other. Copying the whole value by hand counts.
+- Dialog `kind="secret"`: `label` (required) names the secret over its value, which is one line with Copy beside it. `note` is the line under the title. It takes no children, so its one Copy is the one that lets go.
+- Button `copy`: `onCopied` runs once the text is on the clipboard.
+- Field: a value that can only be read ends in an ellipsis when it is longer than its line.
+- The same in `@interspan/solid`.
+
 ## 0.123.0 (2026-12-22)
 
 - Table: six columns or more fold until the table has 720, not only on a phone, so a tablet no longer squeezes words to nothing. Under the least its columns need, a table swipes.

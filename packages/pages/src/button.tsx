@@ -55,7 +55,7 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsCopy = NotALink & { copy: string; /** Runs once the text is on the clipboard, for what waits on the copy. */ onCopied?: () => void; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 
 /** The place someone is already in, standing where the button that leads there stands on other pages: the same size, quiet,
  * read out as the current page, and nothing to press. */
@@ -126,7 +126,7 @@ function ActionButton({ ref, ...props }: ActionProps) {
   let element: ReactNode;
   if (props.copy !== undefined) {
     element = (
-      <CopyingButton text={props.copy} shared={shared} ref={ref as Ref<HTMLButtonElement>} disabled={props.disabled} before={<>{mark}{left}</>} after={<>{right}{mark}</>}>
+      <CopyingButton text={props.copy} onCopied={props.onCopied} shared={shared} ref={ref as Ref<HTMLButtonElement>} disabled={props.disabled} before={<>{mark}{left}</>} after={<>{right}{mark}</>}>
         {props.children}
       </CopyingButton>
     );

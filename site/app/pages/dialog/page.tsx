@@ -50,8 +50,8 @@ export default function Page() {
       <Section name="Secret">
         <Example name="dialog/secret" />
         <Text size="body">
-          A value shown once, such as a new key. A press on the veil or Escape does not close it, so the value is never lost
-          to a stray press.
+          A value shown once, such as a new key. Nothing closes it until the value is copied: there is no cross, Done waits,
+          and Escape and the veil do nothing. Once copied it closes like any other.
         </Text>
       </Section>
       <Section name="Held">
@@ -94,7 +94,7 @@ export default function Page() {
             [prop("children"), "task, form, held", "The body. For a form, its fields.", "Required"],
             [prop("actions"), "task, held", "Its buttons, the main one first, in a row 40 under the body. Required on held: the only way on.", "None"],
             [prop("width"), "task, form, held", "measure, wide or page.", "measure"],
-            [prop("description"), "All", "One line under the title.", "None"],
+            [prop("description"), "All but secret", "One line under the title.", "None"],
             [prop("views"), "task", "Tabs held in the head: label, tabs, and value with onChange to hold the open one. In place of children.", "None"],
             [prop("submitLabel"), "form", "What Submit says.", "Required"],
             [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong; throw a FieldError to show it under a field.", "Required"],
@@ -103,8 +103,8 @@ export default function Page() {
             [prop("tone"), "confirm", "danger for a step that deletes or cannot be undone, primary for one that can.", "Required"],
             [prop("onConfirm"), "confirm", "Takes the step, with the fields' data. Throw to show what went wrong.", "Required"],
             [prop("secret"), "secret", "The value, with Copy.", "Required"],
-            [prop("note"), "secret", "Why to copy it now, in one line.", "Required"],
-            [prop("children"), "secret", "What to do with it next: a line of code that uses it, a link.", "None"],
+            [prop("label"), "secret", "Its own name, over the value.", "Required"],
+            [prop("note"), "secret", "Why to copy it now, in one line under the title.", "Required"],
           ]}
         />
       </Section>

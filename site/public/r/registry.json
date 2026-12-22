@@ -1105,7 +1105,8 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/text.json",
         "https://interspan.respan.ai/r/button.json",
-        "https://interspan.respan.ai/r/code.json",
+        "https://interspan.respan.ai/r/layout.json",
+        "https://interspan.respan.ai/r/field.json",
         "https://interspan.respan.ai/r/scroll-area.json",
         "https://interspan.respan.ai/r/tabs.json"
       ],

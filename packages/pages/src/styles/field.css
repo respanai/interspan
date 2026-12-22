@@ -101,6 +101,10 @@
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
 }
+/* A value to copy, too long for its line, ends in an ellipsis, not mid letter. */
+.interspan-field > input:read-only {
+  text-overflow: ellipsis;
+}
 /* A value that cannot change here: soft, in a dashed frame with no fill, and no pointer to write with. */
 .interspan-field > :is(input, textarea, .interspan-field-date):disabled {
   color: var(--interspan-color-text-secondary);

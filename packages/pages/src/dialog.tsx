@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useHoldPage } from "./hold";
 import { Text } from "./text";
 import { Button } from "./button";
-import { CodeBlock } from "./code";
+import { Controls } from "./layout";
 import { ScrollArea } from "./scroll-area";
 import { FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
@@ -68,15 +68,17 @@ type ConfirmDialog = Base & {
   onConfirm: (data: FormData) => Promise<void> | void;
 };
 
-/** A secret shown once, such as a new key: a warning, the value with Copy, and Done. A press on the veil or Escape
- * does not close it, so the value is never lost to a stray press. */
-type SecretDialog = Base & {
+/** A secret shown once, such as a new key: its name over the value, with Copy, and Done. Nothing closes it until the
+ * value is copied, by Copy or by hand, so it is never lost. No cross: Done is the way out. */
+type SecretDialog = Omit<Base, "description" | "closeLabel"> & {
   kind: "secret";
   secret: string;
-  /** Why to copy it now, in one line: it reads as a warning. */
+  /** The secret's own name, over its value. */
+  label: string;
+  /** Why to copy it now, in one line under the title. */
   note: string;
-  /** What to do with it next, under it: a line of code that uses it, a link to the guide. */
-  children?: ReactNode;
+  description?: never;
+  closeLabel?: never;
 };
 
 /** A card the page holds open until something changes, such as an account without access over the app it can't use
@@ -98,6 +100,34 @@ export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog
 const FIRST_FIELD = ".interspan-dialog-form :is(input:not([type=hidden]), textarea, select, [role=combobox]):not(:disabled)";
 const FALLBACK_ERROR = "That didn't work. Try again.";
 
+/** The secret under its name, in one line, with Copy at its end. Copying the whole of it by hand counts too. */
+function SecretField(props: { label: string; secret: string; isCopied: boolean; onCopied: () => void }) {
+  const id = useId();
+  return (
+    <Controls size="small">
+      <div className="interspan-field" data-mono="">
+        <label htmlFor={id}>{props.label}</label>
+        <input
+          id={id}
+          type="text"
+          readOnly
+          spellCheck={false}
+          autoComplete="off"
+          value={props.secret}
+          onFocus={(e) => e.currentTarget.select()}
+          onCopy={(e) => {
+            const { selectionStart, selectionEnd, value } = e.currentTarget;
+            if (selectionStart === 0 && selectionEnd === value.length) props.onCopied();
+          }}
+        />
+      </div>
+      <Button variant={props.isCopied ? "secondary" : "primary"} copy={props.secret} onCopied={props.onCopied} data-dialog-copy="">
+        Copy
+      </Button>
+    </Controls>
+  );
+}
+
 /**
  * A card of paper over the page for one short task. Never full screen. The page owns whether it is open.
  * Its head holds still while a long body scrolls. When it closes, focus goes back to what opened it.
@@ -115,8 +145,10 @@ export function Dialog(props: DialogProps) {
   const isPressOnVeil = useRef(false);
   // What a form held when it opened: once something is written, a press on the veil no longer throws it away.
   const opened = useRef("");
-  const isVeilClosing = kind !== "secret" && kind !== "held";
+  const [isCopied, setIsCopied] = useState(false);
   const isHeld = kind === "held";
+  // A secret holds the card until it has been copied; then it closes like any other.
+  const isLocked = isHeld || (kind === "secret" && !isCopied);
   useHoldPage(props.open);
   useEffect(() => {
     const el = ref.current;
@@ -125,13 +157,16 @@ export function Dialog(props: DialogProps) {
       setError(null);
       setFieldErrors({});
       setIsPending(false);
+      setIsCopied(false);
       el.showModal();
       opened.current = writtenIn(el);
-      // Focus never starts on the cross. A confirm starts on its first field, or on Cancel; views start on the open view's tab; anything else on
+      // Focus never starts on the cross. A secret starts on Copy. A confirm starts on its first field, or on Cancel; views start on the open view's tab; anything else on
       // the first thing to fill in or press (a hidden or disabled field takes no focus, so it is passed over). A dialog with
       // nothing to press holds focus itself, so no ring shows.
       const start =
-        kind === "confirm"
+        kind === "secret"
+          ? el.querySelector<HTMLElement>("[data-dialog-copy]")
+          : kind === "confirm"
           ? (el.querySelector<HTMLElement>(FIRST_FIELD) ?? el.querySelector<HTMLElement>("[data-dialog-cancel]"))
           : (el.querySelector<HTMLElement>('.interspan-dialog-body [role="tab"][aria-selected="true"]') ??
             el.querySelector<HTMLElement>(".interspan-dialog-content :is(input:not([type=hidden]), textarea, select, button, a[href], [tabindex='0']):not(:disabled, [tabindex='-1']), .interspan-dialog-actions :is(button, a[href]):not(:disabled)"));
@@ -222,17 +257,9 @@ export function Dialog(props: DialogProps) {
       </>
     );
   } else if (props.kind === "secret") {
-    body = (
-      <>
-        <Text size="body" tone="warning">
-          {props.note}
-        </Text>
-        <CodeBlock code={props.secret} wrap />
-        {props.children}
-      </>
-    );
+    body = <SecretField label={props.label} secret={props.secret} isCopied={isCopied} onCopied={() => setIsCopied(true)} />;
     actions = (
-      <Button variant="primary" onClick={close}>
+      <Button variant="primary" disabled={!isCopied} onClick={close}>
         Done
       </Button>
     );
@@ -256,6 +283,7 @@ export function Dialog(props: DialogProps) {
     actions = props.actions ?? null;
   }
   const views = props.kind === undefined || props.kind === "task" ? props.views : undefined;
+  const description = props.kind === "secret" ? props.note : props.description;
   const width: DialogWidth = ("width" in props && props.width) || "measure";
 
   return (
@@ -265,27 +293,30 @@ export function Dialog(props: DialogProps) {
       tabIndex={-1}
       data-width={width}
       aria-labelledby={id}
+      aria-describedby={props.kind === "secret" ? `${id}-note` : undefined}
       aria-busy={isPending || undefined}
       onClose={(e) => {
-        // A held card closes only when the page says so. Browsers let a second Escape close a modal whatever the page
-        // asks, so a held card that closes while the page still holds it open opens again.
-        if (isHeld) {
-          if (props.open) e.currentTarget.showModal();
+        // A held card closes only when the page says so, a secret only once copied. Browsers let a second Escape close a
+        // modal whatever the page asks, so a locked card that closes while the page still holds it open opens again.
+        if (isLocked && props.open) {
+          e.currentTarget.showModal();
+          e.currentTarget.querySelector<HTMLElement>("[data-dialog-copy]")?.focus();
           return;
         }
+        if (isHeld) return;
         props.onClose?.();
       }}
-      // Escape: not while a step runs, and never on a secret or a held card.
+      // Escape: not while a step runs, and never on a held card or a secret not copied yet.
       onCancel={(e) => {
-        if (isPending || !isVeilClosing) e.preventDefault();
+        if (isPending || isLocked) e.preventDefault();
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && (isPending || !isVeilClosing)) e.preventDefault();
+        if (e.key === "Escape" && (isPending || isLocked)) e.preventDefault();
       }}
       onPointerDown={(e) => (isPressOnVeil.current = e.target === e.currentTarget)}
       // The veil, the cross and Escape all close the element, and its close event tells the page once.
       onClick={(e) => {
-        if (isPressOnVeil.current && e.target === e.currentTarget && isVeilClosing && !isPending && writtenIn(ref.current) === opened.current) e.currentTarget.close();
+        if (isPressOnVeil.current && e.target === e.currentTarget && !isLocked && !isPending && writtenIn(ref.current) === opened.current) e.currentTarget.close();
         isPressOnVeil.current = false;
       }}
     >
@@ -294,7 +325,7 @@ export function Dialog(props: DialogProps) {
           <Text as="h2" size="heading" id={id}>
             {props.title}
           </Text>
-          {isHeld ? null : (
+          {isHeld || kind === "secret" ? null : (
             <button
               className="interspan-dialog-close"
               type="button"
@@ -304,8 +335,8 @@ export function Dialog(props: DialogProps) {
             />
           )}
         </div>
-        {props.description ? (
-          <p className="interspan-dialog-description">{props.description}</p>
+        {description ? (
+          <p className="interspan-dialog-description" id={props.kind === "secret" ? `${id}-note` : undefined}>{description}</p>
         ) : null}
         {views ? (
           <Tabs {...views} variant="line" scroll />
