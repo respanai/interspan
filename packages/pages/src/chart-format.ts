@@ -1,12 +1,33 @@
 // The numbers of a chart: round steps, one unit and precision for an axis, exact values for a tooltip, short ones for a headline.
 // Plain functions, no React, so a server component can use them too.
 
-/** What the numbers are. count: 48.2K. money: $4.2K. percent: a fraction, 0.12 is 12%. duration: milliseconds, 640ms, 4.6s, 1m 4s, 2h 5m. Money under 1K keeps its cents: $182.40. */
-export type ChartFormat = "count" | "money" | "percent" | "duration";
+/** What the numbers are. count: 48.2K. money: $4.2K. percent: a fraction, 0.12 is 12%. duration: milliseconds, 640ms, 4.6s, 1m 4s, 2h 5m. Money under 1K keeps its cents: $182.40.
+ * money is in dollars; name another currency by its code, { money: "EUR" }: €4.2K. */
+export type ChartFormat = "count" | "money" | "percent" | "duration" | { money: string };
 /** Color carries meaning only. neutral is the default; success, warning and error say good, at risk and failed. */
 export type ChartTone = "neutral" | "success" | "warning" | "error";
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
+
+// ——— Money ———
+
+type Currency = { sign: string; cents: number };
+const currencies = new Map<string, Currency>([["USD", { sign: "$", cents: 2 }]]);
+
+/** A currency's sign, as English writes it before a number, and how many decimals its smallest coin has: € and 2, ¥ and 0. */
+function currencyOf(format: ChartFormat): Currency | undefined {
+  const code = format === "money" ? "USD" : typeof format === "object" ? format.money.toUpperCase() : undefined;
+  if (code === undefined) return undefined;
+  let currency = currencies.get(code);
+  if (!currency) {
+    const style = new Intl.NumberFormat("en-US", { style: "currency", currency: code });
+    // A sign made of letters keeps the space after it: CHF 1.2K.
+    const sign = style.formatToParts(1).reduce((s, part) => (part.type === "currency" || part.type === "literal" ? s + part.value : s), "");
+    currency = { sign, cents: style.resolvedOptions().maximumFractionDigits ?? 2 };
+    currencies.set(code, currency);
+  }
+  return currency;
+}
 
 // ——— Numbers ———
 
@@ -89,8 +110,9 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
   const div = unit?.at ?? 1;
   // Money under 1K has cents or none: $0.50, never $0.5.
   const least = decimalsFor(scale.step / div);
-  const d = format === "money" && !unit && least === 1 ? 2 : least;
-  const sign = format === "money" ? "$" : "";
+  const currency = currencyOf(format);
+  const d = currency && !unit && least > 0 ? Math.max(least, currency.cents) : least;
+  const sign = currency?.sign ?? "";
   return (v) => {
     if (v === 0) return `${sign}0`;
     const n = `${sign}${(Math.abs(v) / div).toFixed(d)}${unit?.suffix ?? ""}`;
@@ -99,14 +121,18 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
 }
 
 const GROUPED = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-const CENTS = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** An amount to its smallest coin, or with none when it is whole: 1,204.50, 1,204. */
+const inCoins = (a: number, cents: number) =>
+  a.toLocaleString("en-US", Number.isInteger(a) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: cents, maximumFractionDigits: cents });
 
 /** A value exactly, as a tooltip or a table shows it: 48,213 · $1,204.50 · 12.4% · 1m 4s. */
 export function exact(v: number | null, format: ChartFormat): string {
   if (v === null) return "–";
   const sign = v < 0 ? "−" : "";
   const a = Math.abs(v);
-  if (format === "money") return `${sign}$${Number.isInteger(a) ? GROUPED.format(a) : CENTS.format(a)}`;
+  const currency = currencyOf(format);
+  if (currency) return `${sign}${currency.sign}${inCoins(a, currency.cents)}`;
   if (format === "percent") return `${sign}${GROUPED.format(Math.round(a * 1000) / 10)}%`;
   if (format === "duration") return `${sign}${duration(a)}`;
   return `${sign}${GROUPED.format(a)}`;
@@ -132,11 +158,19 @@ export function compact(v: number, format: ChartFormat): string {
   if (format === "duration") return exact(v, format);
   const a = Math.abs(v);
   const unit = UNITS.find((u) => a >= u.at);
-  const sign = (v < 0 ? "−" : "") + (format === "money" ? "$" : "");
+  const currency = currencyOf(format);
+  const sign = (v < 0 ? "−" : "") + (currency?.sign ?? "");
   // Money under a thousand keeps its cents, so a balance reads to the cent: $182.40.
-  if (!unit && format === "money") return `${sign}${Number.isInteger(a) ? GROUPED.format(a) : a.toFixed(2)}`;
+  if (!unit && currency) return `${sign}${inCoins(a, currency.cents)}`;
   if (!unit) return `${sign}${a >= 100 || Number.isInteger(a) ? GROUPED.format(Math.round(a)) : a.toFixed(1)}`;
   const n = a / unit.at;
   return `${sign}${n >= 100 ? Math.round(n) : n.toFixed(1).replace(/\.0$/, "")}${unit.suffix}`;
 }
 
+
+/** Short values that stand one under the other, with one precision: $18.4K, $13.0K, $840. */
+export function compactColumn(values: readonly number[], format: ChartFormat): string[] {
+  const labels = values.map((v) => compact(v, format));
+  const hasTenths = labels.some((l) => /\.\d[KMB]$/.test(l));
+  return hasTenths ? labels.map((l) => l.replace(/(^|\D)(\d{1,2})([KMB])$/, (label, before: string, n: string, unit: string) => (before === "." ? label : `${before}${n}.0${unit}`))) : labels;
+}

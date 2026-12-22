@@ -2,9 +2,23 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.133.1 (2026-12-22)
+## 0.134.1 (2026-12-22)
 
 - AgentWorkspace: a notice above it keeps the tops of its letters.
+- The same in `@interspan/solid`.
+
+## 0.134.0 (2026-12-22)
+
+- LineChart, AreaChart and BarChart: `timeZone` counts days, months and hours in a zone such as "UTC", not where the reader is. Without it nothing changes.
+- Charts: `format` takes any currency by its code, `{ money: "EUR" }`, in every chart and in Stat, Meter, Slider and Sparkline. "money" is still dollars.
+- LineChart: a series can name a `forecast`, a dashed line that goes on from its last value, and a `range` such as p10 and p90, a pale band.
+- LineChart, AreaChart and BarChart: `onSelect` also gives the key of the line or part pressed, and the tip sets it in ink.
+- LineChart, AreaChart and standing BarChart: `onZoom` gives the first and last rows of a range dragged across the plot, or chosen with Shift and the arrow keys.
+- BarChart: lying down, `values` writes each bar's value at its end of the chart, in place of the axis.
+- Charts: a day the clocks change on is still a day, so its rows no longer read as hours. Hours under the axis fall on 0, 3, 6 of the clock in every range.
+- Stat: `help` says what the label means, under the pointer or in focus. `note` can hold a Link or a <time> when the stat is no link itself. `muted` sets "None" or "—" in gray.
+- Checkbox: a small one with `hideLabel` stands in the middle of its row. It sat 5 low.
+- Picker, Menu, Popover and Tooltip: they stay off the window's scrollbar, and off the room kept for it while a page is short or held still.
 - The same in `@interspan/solid`.
 
 ## 0.133.0 (2026-12-22)

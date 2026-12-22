@@ -1793,6 +1793,16 @@
           "target": "components/interspan/chart-format.ts"
         },
         {
+          "path": "packages/pages/src/chart-time.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-time.ts"
+        },
+        {
+          "path": "packages/pages/src/chart-forecast.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-forecast.ts"
+        },
+        {
           "path": "packages/pages/src/styles/chart.css",
           "type": "registry:file",
           "target": "components/interspan/styles/chart.css"
@@ -1892,7 +1902,8 @@
         "https://interspan.respan.ai/r/change.json",
         "https://interspan.respan.ai/r/chart.json",
         "https://interspan.respan.ai/r/link.json",
-        "https://interspan.respan.ai/r/sparkline.json"
+        "https://interspan.respan.ai/r/sparkline.json",
+        "https://interspan.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: .",
       "files": [

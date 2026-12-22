@@ -1,9 +1,25 @@
-import { Show } from "solid-js";
+import { Show, type JSX } from "solid-js";
 import { Change } from "./change";
 import type { GoodWhen } from "./change-of";
 import { compact, exact, type ChartFormat } from "./chart-format";
+import { flag } from "./flag";
 import { Anchor } from "./link";
 import { Sparkline } from "./sparkline";
+import { Tooltip } from "./tooltip";
+
+/** The whole stat is a link, or its note can hold one: a link never stands in another. */
+type StatNote =
+  | {
+      /** Where the number comes from: the page with its rows. */
+      href?: string;
+      /** A few words under the number: "15 customers", "in 249B". */
+      note?: string;
+    }
+  | {
+      href?: never;
+      /** A few words under the number, which can hold a Link or a <time>. */
+      note?: JSX.Element;
+    };
 
 /**
  * One number, or a word ("Async"), with its label, and how it moved against the period before. The change is green when it
@@ -12,19 +28,19 @@ import { Sparkline } from "./sparkline";
  */
 export function Stat(props: {
   label: string;
+  /** What the label means, in a sentence. Its label is underlined, and says it under the pointer or in focus. */
+  help?: string;
   /** Left out while loading: the label stays and the number's place is kept. */
   value: number | string | undefined;
   format?: ChartFormat;
+  /** There is nothing to count: "None" or "—" in gray, not ink. */
+  muted?: boolean;
   /** The same measure, the period before. null keeps its line while it is not known yet. */
   previous?: number | null;
   goodWhen?: GoodWhen;
-  /** A few words under the number: "15 customers", "in 249B". */
-  note?: string;
   /** The values that led here, drawn under the number. */
   trend?: readonly (number | null)[];
-  /** Where the number comes from: the page with its rows. */
-  href?: string;
-}) {
+} & StatNote) {
   const format = () => props.format ?? "count";
   const isRate = () => format() === "percent";
   const change = () => {
@@ -38,8 +54,18 @@ export function Stat(props: {
   };
   const Body = () => (
     <>
-      <p class="interspan-stat-label">{props.label}</p>
-      <p class="interspan-stat-value" data-words={typeof props.value === "string" ? "" : undefined} title={typeof props.value === "number" ? exact(props.value, format()) : undefined}>
+      <p class="interspan-stat-label">
+        <Show when={props.help} fallback={props.label}>
+          {(help) => (
+            <Tooltip content={help()}>
+              <span class="interspan-stat-help" tabIndex={props.href ? undefined : 0}>
+                {props.label}
+              </span>
+            </Tooltip>
+          )}
+        </Show>
+      </p>
+      <p class="interspan-stat-value" data-words={flag(typeof props.value === "string")} data-muted={flag(props.muted)} title={typeof props.value === "number" ? exact(props.value, format()) : undefined}>
         {shown()}
       </p>
       <Show when={props.previous !== undefined || props.note}>
@@ -64,7 +90,7 @@ export function Stat(props: {
       }
     >
       {(href) => (
-        <Anchor class="interspan-stat" href={href()} aria-busy={isLoading()}>
+        <Anchor class="interspan-stat" href={href()} aria-busy={isLoading()} aria-description={props.help}>
           <Body />
         </Anchor>
       )}
