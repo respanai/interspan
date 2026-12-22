@@ -30,8 +30,8 @@
     font: var(--interspan-font-label);
     letter-spacing: var(--interspan-tracking-label);
   }
-  /* Under the site's bar (header="both"): the bar crosses the window over the sidebar, on a fluid page's margin and with
-     its logo, so it stands still between the site and the app. The sidebar starts where the bar ends. */
+  /* Under the site's bar (header="both"): the bar crosses the window over the sidebar, with
+     its logo. The two share one ground, so together they frame the work, and the logo starts where the rows' words do. */
   .interspan-page[data-bar] {
     --interspan-size-header: calc(var(--interspan-unit) * 8);
     --interspan-bar-start: calc(-1 * (var(--interspan-size-sidebar) + var(--interspan-layout-margin)));
@@ -42,13 +42,22 @@
     z-index: 2;
     display: flex;
     margin-inline: var(--interspan-bar-start) var(--interspan-bar-end);
-    padding-inline: calc(var(--interspan-bar-unit) * 8);
+    padding-inline: var(--interspan-space-16) var(--interspan-layout-margin);
+    background: var(--interspan-color-bg-subtle);
   }
   .interspan-page[data-bar] > .interspan-header .interspan-header-home {
     --interspan-header-logo: calc(var(--interspan-bar-unit) * 1.87);
   }
   .interspan-page[data-bar] > .interspan-header .interspan-header-actions {
     gap: var(--interspan-bar-unit);
+  }
+  /* A plain button has no edge to line up, so its words end where the page does. */
+  .interspan-page[data-bar] > .interspan-header .interspan-header-actions:has(> .interspan-button[data-variant="plain"]:last-child) {
+    margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
+  }
+  /* In one column the bar ends where the column does. */
+  .interspan-page[data-bar][data-width="column"] > .interspan-header {
+    padding-inline-end: calc(var(--interspan-layout-margin) + max(0%, 100% - var(--interspan-space-168) * 6));
   }
   /* A site's menu says "Get started" or, signed in, "Dashboard": one width for both, so its neighbours stand still. */
   .interspan-page[data-bar] > .interspan-header .interspan-menu-opener[data-variant="primary"] {
@@ -60,8 +69,7 @@
   }
   .interspan-page[data-bar] > .interspan-sidebar {
     inset-block-start: var(--interspan-size-header);
-    /* The first row's words stand on the page title's line. */
-    padding-block-start: calc(var(--interspan-page-top) - var(--interspan-space-8));
+    padding-block-start: var(--interspan-space-8);
   }
   .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:first-child {
     margin-block-start: 0;
@@ -95,48 +103,103 @@
   margin-block-start: var(--interspan-space-16);
   padding-inline: var(--interspan-sidebar-inset);
 }
-/* The workspace over the project: two rows as the places are, the project in ink as where you are. */
+/* Where you are, in one control: the workspace, quiet, and the project in ink. In a sidebar the one stands over the other
+   in the frame the foot's card has, its words where the rows' words are. */
 .interspan-scope {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-}
-.interspan-sidebar > .interspan-scope {
-  padding-inline: var(--interspan-sidebar-inset);
-}
-.interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name) {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   box-sizing: border-box;
-  inline-size: 100%;
-  block-size: var(--interspan-sidebar-row);
-  padding-inline: var(--interspan-space-8);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
-  font: inherit;
-  letter-spacing: inherit;
+  text-align: start;
 }
-.interspan-scope > .interspan-scope-name {
-  display: block;
-  line-height: var(--interspan-sidebar-row);
+button.interspan-scope {
+  cursor: pointer;
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-scope-names {
+  display: flex;
+  min-inline-size: 0;
+}
+.interspan-scope-names > span {
+  min-inline-size: 0;
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.interspan-scope > .interspan-picker > .interspan-button-label {
-  min-inline-size: 0;
-}
-.interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name):last-child {
+.interspan-scope-project {
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-strong);
 }
-.interspan-menu > .interspan-scope {
-  --interspan-sidebar-row: var(--interspan-size-target);
-  margin-block: calc((1cap - var(--interspan-size-target)) / 2);
-  font: var(--interspan-font-body);
+/* A switch under way: the name steps back until it lands. */
+.interspan-scope:disabled {
+  cursor: default;
 }
-.interspan-menu > .interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name) {
-  padding-inline: 0;
+.interspan-scope:disabled .interspan-scope-project {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-sidebar > .interspan-scope {
+  flex: none;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+  margin-inline: var(--interspan-sidebar-inset);
+  padding: var(--interspan-space-8);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg);
+}
+.interspan-sidebar > .interspan-scope > .interspan-scope-names {
+  flex-direction: column;
+  gap: var(--interspan-space-4);
+}
+.interspan-sidebar > .interspan-header-home + .interspan-scope {
+  margin-block-start: var(--interspan-space-16);
+}
+/* In a header it is the logo's neighbour, on one line with a slash between the two. Its block is a small control's height,
+   shown under the pointer and while the list is open, and takes no room at rest. */
+.interspan-header .interspan-scope {
+  block-size: var(--interspan-control-small-height);
+  margin-inline-start: calc(var(--interspan-space-8) * -1);
+  padding-inline: var(--interspan-control-small-padding);
+}
+.interspan-header .interspan-scope-workspace::after {
+  content: "/";
+  margin-inline: var(--interspan-space-8);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-header .interspan-scope-names > span {
+  /* Trimmed to its capitals, as a button's words are, so the names and the actions stand on one line. */
+  text-box: trim-both cap alphabetic;
+  max-inline-size: calc(var(--interspan-unit) * 28);
+}
+/* On a phone the project says it; the workspace is in the list. */
+@media (max-width: 639px) {
+  .interspan-header .interspan-scope-workspace {
+    display: none;
+  }
+  .interspan-header .interspan-scope {
+    margin-inline-start: 0;
+  }
+}
+@media (pointer: coarse) {
+  .interspan-header .interspan-scope {
+    block-size: var(--interspan-size-target);
+  }
+}
+button.interspan-scope[aria-expanded="true"] {
+  background: var(--interspan-color-bg-subtle-hover);
+}
+@media (hover: hover) {
+  button.interspan-scope:enabled:hover {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
 }
 .interspan-sidebar > .interspan-scope + .interspan-sidebar-tools {
   margin-block-start: var(--interspan-space-8);

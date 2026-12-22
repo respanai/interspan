@@ -297,6 +297,10 @@
   .interspan-table-folded > span {
     text-box: trim-both cap alphabetic;
   }
+  /* A control keeps its whole height: there are no words of the line's own to trim. */
+  .interspan-table-folded > span:has(button, input) {
+    display: flex;
+  }
   /* A person's detail always stands under the name here, short or long, so every row is one shape. */
   .interspan-table .interspan-avatar-text {
     flex-direction: column;
