@@ -612,6 +612,12 @@ a.interspan-stat:focus-visible {
   block-size: 100%;
   background: var(--interspan-color-text-tertiary);
 }
+.interspan-share[data-tone="success"] .interspan-share-fill {
+  background: var(--interspan-color-success);
+}
+.interspan-share[data-tone="warning"] .interspan-share-fill {
+  background: var(--interspan-color-warning);
+}
 .interspan-meter {
   display: grid;
   row-gap: var(--interspan-gap-label);

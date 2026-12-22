@@ -7,6 +7,8 @@ import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
 import avatar_round from "./avatar/round";
+import award_basic from "./award/basic";
+import award_inline from "./award/inline";
 import badge_basic from "./badge/basic";
 import badge_status from "./badge/status";
 import barchart_basic from "./barchart/basic";
@@ -68,6 +70,7 @@ import dialog_held from "./dialog/held";
 import dialog_secret from "./dialog/secret";
 import dialog_wide from "./dialog/wide";
 import diffblock_basic from "./diffblock/basic";
+import diffblock_stat from "./diffblock/stat";
 import dropzone_upload from "./dropzone/upload";
 import emptystate_basic from "./emptystate/basic";
 import field_basic from "./field/basic";
@@ -118,6 +121,7 @@ import menu_states from "./menu/states";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
+import meter_goal from "./meter/goal";
 import meter_share from "./meter/share";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
@@ -219,6 +223,8 @@ export const examples = {
   "artifactframe/basic": artifactframe_basic,
   "avatar/basic": avatar_basic,
   "avatar/round": avatar_round,
+  "award/basic": award_basic,
+  "award/inline": award_inline,
   "badge/basic": badge_basic,
   "badge/status": badge_status,
   "barchart/basic": barchart_basic,
@@ -280,6 +286,7 @@ export const examples = {
   "dialog/secret": dialog_secret,
   "dialog/wide": dialog_wide,
   "diffblock/basic": diffblock_basic,
+  "diffblock/stat": diffblock_stat,
   "dropzone/upload": dropzone_upload,
   "emptystate/basic": emptystate_basic,
   "field/basic": field_basic,
@@ -330,6 +337,7 @@ export const examples = {
   "messagerun/basic": messagerun_basic,
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
+  "meter/goal": meter_goal,
   "meter/share": meter_share,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,

@@ -1,0 +1,70 @@
+/* Award: a filled square with its icon, as an agent's mark is filled. Not earned yet, it is a line. Beside its name the
+   words start level with the square. */
+@layer interspan.components {
+.interspan-award {
+  display: inline-flex;
+  gap: var(--interspan-space-12);
+  min-width: 0;
+  vertical-align: middle;
+}
+.interspan-award-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--interspan-size-icon);
+  height: var(--interspan-size-icon);
+  border: var(--interspan-size-line) solid var(--interspan-color-bg-inverse);
+  background: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
+}
+.interspan-award-mark > svg {
+  width: var(--interspan-size-mark);
+  height: var(--interspan-size-mark);
+}
+.interspan-award[data-size="large"] .interspan-award-mark {
+  width: var(--interspan-space-40);
+  height: var(--interspan-space-40);
+}
+.interspan-award[data-size="large"] .interspan-award-mark > svg {
+  width: var(--interspan-size-icon-large);
+  height: var(--interspan-size-icon-large);
+}
+.interspan-award[data-unearned] .interspan-award-mark {
+  border-color: var(--interspan-color-border-raised);
+  background: none;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-award-text {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+.interspan-award-title {
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-text);
+  overflow-wrap: anywhere;
+}
+.interspan-award-title > a {
+  color: inherit;
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-award-title > a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.interspan-award-count {
+  margin-inline-start: var(--interspan-space-4);
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-award-description {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+}
