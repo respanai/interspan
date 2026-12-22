@@ -125,6 +125,8 @@ function NavList(props: { items: HeaderLink[] }) {
 
 /** A group's name over its items: quiet, and a link to the group's own page when it has one. */
 function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
+  // A group with no name and nothing to add is its rows alone, with no empty line over them.
+  if (!props.group.name && !props.group.onAction) return null;
   return (
     <div className="interspan-nav-name">
       <Text as="div" size="label" tone="secondary">
@@ -830,7 +832,8 @@ type PageShape =
   | {
       /** both: the header across the window, with the brand, the links, the icon links and the actions, and the app's sidebar
        * under it, on one ground, so the two frame the work. The bar keeps the logo and actions of a fluid page, as the site
-       * has them, and the logo starts where the sidebar's rows do. */
+       * has them and on its margins, so nothing in it moves between the two. The sidebar's rows start under the logo, and one
+       * column of an app ends under the last action. */
       header: "both";
       layout?: PageLayout;
       modeSwitch?: never;

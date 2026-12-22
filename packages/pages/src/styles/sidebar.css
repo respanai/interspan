@@ -31,8 +31,12 @@
     letter-spacing: var(--interspan-tracking-label);
   }
   /* Under the site's bar (header="both"): the bar crosses the window over the sidebar, with
-     its logo. The two share one ground, so together they frame the work, and the logo starts where the rows' words do. */
+     its logo. The two share one ground, so together they frame the work. The bar is the site's own bar: its
+     logo and its last action stand on the site's margins, which grow with the window, so nothing in it moves between the
+     two. The app follows it: the rows' words start where the logo does and the page ends where the last action does. */
   .interspan-page[data-bar] {
+    --interspan-layout-margin: calc(var(--interspan-unit-fluid) * 8);
+    --interspan-size-sidebar: calc(var(--interspan-space-16) * 14 + var(--interspan-layout-margin));
     --interspan-size-header: calc(var(--interspan-unit) * 8);
     --interspan-bar-start: calc(-1 * (var(--interspan-size-sidebar) + var(--interspan-layout-margin)));
     --interspan-bar-end: calc(-1 * var(--interspan-layout-margin));
@@ -42,7 +46,7 @@
     z-index: 2;
     display: flex;
     margin-inline: var(--interspan-bar-start) var(--interspan-bar-end);
-    padding-inline: var(--interspan-space-16) var(--interspan-layout-margin);
+    padding-inline: var(--interspan-layout-margin);
     background: var(--interspan-color-bg-subtle);
   }
   .interspan-page[data-bar] > .interspan-header .interspan-header-home {
@@ -55,14 +59,6 @@
   .interspan-page[data-bar] > .interspan-header .interspan-header-actions:has(> .interspan-button[data-variant="plain"]:last-child) {
     margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
   }
-  /* In one column the bar ends where the column does. */
-  .interspan-page[data-bar][data-width="column"] > .interspan-header {
-    padding-inline-end: calc(var(--interspan-layout-margin) + max(0%, 100% - var(--interspan-space-168) * 6));
-  }
-  /* A site's menu says "Get started" or, signed in, "Dashboard": one width for both, so its neighbours stand still. */
-  .interspan-page[data-bar] > .interspan-header .interspan-menu-opener[data-variant="primary"] {
-    min-inline-size: calc(var(--interspan-unit) * 14.5);
-  }
   /* The search stands in the sidebar. */
   .interspan-page[data-bar] > .interspan-header .interspan-command-trigger {
     display: none;
@@ -70,8 +66,13 @@
   .interspan-page[data-bar] > .interspan-sidebar {
     inset-block-start: var(--interspan-size-header);
     padding-block-start: var(--interspan-space-8);
+    padding-inline-start: calc(var(--interspan-layout-margin) - var(--interspan-space-16));
   }
   .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:first-child {
+    margin-block-start: 0;
+  }
+  /* The search alone is the first of the rows, a step from none of them. */
+  .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:not(:has(> .interspan-sidebar-actions)) + .interspan-nav {
     margin-block-start: 0;
   }
 }
@@ -275,6 +276,19 @@ button.interspan-scope[aria-expanded="true"] {
 }
 .interspan-sidebar > .interspan-scope + .interspan-sidebar-tools {
   margin-block-start: var(--interspan-space-8);
+}
+/* The search is a row like the places, so its keys are a quiet pair of letters at the row's end, not two caps. */
+.interspan-sidebar .interspan-command-trigger-keys {
+  gap: calc(var(--interspan-space-4) / 2);
+}
+.interspan-sidebar .interspan-command-trigger-keys .interspan-kbd {
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline: 0;
+  background: none;
+}
+.interspan-sidebar .interspan-command-trigger-keys kbd:first-child:not(:has(.interspan-kbd-glyph)) {
+  margin-inline-end: calc(var(--interspan-space-4) / 2);
 }
 .interspan-sidebar-actions {
   display: flex;
