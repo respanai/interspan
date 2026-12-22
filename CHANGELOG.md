@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.116.1 (2026-12-22)
+
+- Page: an app's titles stand at one place, with actions beside them or none.
+
 ## 0.116.0 (2026-12-22)
 
 Every issue from a full audit of the system, fixed.

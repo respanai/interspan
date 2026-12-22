@@ -89,6 +89,8 @@
     position: sticky;
     top: calc(var(--interspan-size-header) + var(--interspan-page-top));
     z-index: 1;
+    /* As tall as its actions with or without them, so the title stands at one place on every page of the app. */
+    grid-template-rows: minmax(var(--interspan-control-small-height), auto);
     padding-block-end: var(--interspan-space-16);
     margin-block-end: calc(var(--interspan-space-16) * -1);
     background: var(--interspan-color-bg);
