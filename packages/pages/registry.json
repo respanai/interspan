@@ -724,6 +724,15 @@
         "styles/avatar.css"
       ]
     },
+    "award": {
+      "files": [
+        "award.tsx",
+        "styles/award.css"
+      ],
+      "needs": [
+        "link"
+      ]
+    },
     "empty-state": {
       "files": [
         "empty-state.tsx",
@@ -784,7 +793,8 @@
         "styles/diff-block.css"
       ],
       "needs": [
-        "code"
+        "code",
+        "chart"
       ]
     }
   },
