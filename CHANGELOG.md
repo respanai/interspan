@@ -7,7 +7,7 @@ Semantic versions. Before 1.0, a minor can break.
 Every issue from a full audit of the system, fixed.
 
 - Forms: a required Field, Select, date, Checkbox or RadioGroup left empty says "Required" under itself in our own error line and takes the focus, in place of the browser's bubble. A wrong email or web address says so too.
-- Phone: table rows and their buttons are 16 like the words around them. Two fields in a Row stack when they have no room. Dialog buttons are a finger high. A group in the open menu stands apart from the one before it. Wrapped options stand apart. A form's Controls that wrap keep a part's gap. A Stepper's number is 16, so the browser never zooms into it.
+- Phone: outside an app, table rows and their buttons are 16 like the words around them. Two fields in a Row stack when they have no room. Dialog buttons are a finger high. A group in the open menu stands apart from the one before it. Wrapped options stand apart. A form's Controls that wrap keep a part's gap. A Stepper's number is 16, so the browser never zooms into it.
 - Table: `hideName` on a column gives a screen reader a name the page does not show ("Actions"). `under` sets a column on its own line on a phone, for a reference's long words.
 - Heading: `as` picks the level it is read out at. Actions no longer make the title's line taller, and on a phone the words under it run the full width outside an app. In an app, two buttons or more, or one with larger browser text, stand under the title and its line.
 - Button: the bracket variant opens its marks inside its padding, so it never changes size.
@@ -20,13 +20,18 @@ Every issue from a full audit of the system, fixed.
 - Tooltip and chart tips: a line, no shadow.
 - modeScript is a plain string to a server layout. Read through a client file it could reach the head late and make React draw the page twice.
 - One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).
-- Picker and Menu: on a phone an option is 16, the size of the value it becomes in the closed picker.
 - Table: with a larger browser text size a table keeps its words whole and scrolls sideways, in place of breaking names letter by letter.
 - Charts: values and dates run from the left on a page that reads from the right too, so each date stays under its point. A Stat's change keeps its sign in front.
 - AgentWorkspace: messages and the work between them stand 24 apart, more than anything inside one.
 - Sign in block: both fields are required.
 - Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
 - The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
+
+## 0.114.1 (2026-12-22)
+
+- Page: on a phone an app sets its words in three sizes: a 22 title, 16 for a section's name and what is typed, 13 for the rest. Buttons, pickers, switches and lines of words are 13, as its tables are. Controls stay 44 high.
+- Avatar: a detail that wraps under its name is the next line, with no gap added. In a table on a phone it always stands there, so rows are one shape.
+- The same in `@interspan/solid`.
 
 ## 0.114.0 (2026-12-22)
 

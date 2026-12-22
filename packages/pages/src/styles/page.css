@@ -1427,7 +1427,7 @@
 }
 /* One size per level: in a settings group, everything a person reads as an item (a field's words, a button's, an
    option, a line of words) is set at the group's control size, so nothing in the group outsizes
-   another item: the label size on a desktop, the input's size on a phone. Labels and column names stay a step under. */
+   another item: the label size. Labels and column names stay a step under. */
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-text[data-size="body"],
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-choice .interspan-choice-option {
   font: var(--interspan-control-font);
@@ -1438,10 +1438,9 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
 }
-/* A parent never reads smaller than what it holds: on a phone, where the items take the input's size, a section's name
-   takes the heading's. */
 @media (max-width: 639px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-section-name {
+  /* A door's form takes the input's size, so its sections' names take the heading's. */
+  .interspan-page[data-layout="door"] .interspan-section-name {
     font: var(--interspan-font-heading);
     letter-spacing: var(--interspan-tracking-heading);
   }

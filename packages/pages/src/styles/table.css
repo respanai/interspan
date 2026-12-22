@@ -29,14 +29,15 @@
   letter-spacing: var(--interspan-tracking-label);
   text-wrap: pretty;
 }
-/* On a phone a row is body text, as every item on the page is; the column names stay a step under it. */
+/* On a phone a row is body text, as every item on the page is; the column names stay a step under it. An app's items are
+   label text, and its tables with them. */
 @media (max-width: 639px) {
-  .interspan-table tbody,
-  .interspan-table tbody .interspan-button {
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody,
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody .interspan-button {
     font: var(--interspan-font-body);
     letter-spacing: var(--interspan-tracking-body);
   }
-  .interspan-table tbody .interspan-button {
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody .interspan-button {
     font-weight: var(--interspan-font-weight-strong);
   }
 }
@@ -290,6 +291,11 @@
   }
   .interspan-table-folded > span {
     text-box: trim-both cap alphabetic;
+  }
+  /* A person's detail always stands under the name here, short or long, so every row is one shape. */
+  .interspan-table .interspan-avatar-text {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 /* A link in a cell is a line of words. A finger gets the target's height around it, reaching into the row's own room. */

@@ -40,7 +40,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Section", "Heading", "measure"],
       },
       {
-        rule: "On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. A section's name steps up to the heading's size over them.",
+        rule: "On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section's name and what is typed, 13 for everything else, its tables and buttons too.",
         kept: ["--interspan-font-body", "--interspan-size-input-phone"],
       },
       {

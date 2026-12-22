@@ -23,7 +23,7 @@ Type, measure and alignment.
 - One type scale. A size that is not on it does not exist. Kept in: `--interspan-font-*`, `lint-values`.
 - One size per level. Things a person reads as peers (a field's words, a button's, an option, a row of a table, a line in the same group) are one size, whatever component draws them. Labels and column names sit a step under them. Kept in: `--interspan-control-font`, `Section`, `Form`, `measure`.
 - A parent never reads smaller than what it holds: a section's name is at least its items' size, a page title at least a section's. Only a number made to be the hero (a stat, a price) stands over its name, on purpose. Kept in: `Section`, `Heading`, `measure`.
-- On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. A section's name steps up to the heading's size over them. Kept in: `--interspan-font-body`, `--interspan-size-input-phone`.
+- On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section's name and what is typed, 13 for everything else, its tables and buttons too. Kept in: `--interspan-font-body`, `--interspan-size-input-phone`.
 - Two weights. Hierarchy comes from size and space before weight. Kept in: `--interspan-font-weight-regular`, `--interspan-font-weight-strong`.
 - A line of reading text stops at about seventy characters. Kept in: `--interspan-size-measure`.
 - Edges align by the letters, not by the boxes around them. Kept in: `text-box: trim-both cap alphabetic`, `measure`.
