@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.133.0 (2026-12-22)
+
+- Header: a place's name never breaks onto two lines. A row with no room for its names folds into the menu.
+- AppFrame: a title that ends after two lines shows nothing of its third.
+- ChatWorkspace: a bar taller than its share of the screen scrolls from its top, so large text never cuts the buttons.
+- The same in `@interspan/solid`.
+
 ## 0.132.0 (2026-12-22)
 
 - ChatWorkspace: the title and its actions hold the page's edges, so nothing in the bar moves when a panel or a terminal opens. Only the messages and the composer keep the reading column.
