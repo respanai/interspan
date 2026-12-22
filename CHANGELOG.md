@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.130.0 (2026-12-22)
+
+- Heading: at the top of a ScrollArea its actions keep their whole height, so the area's edge never cuts a button.
+- The same in `@interspan/solid`.
+
 ## 0.129.0 (2026-12-22)
 
 - BarChart: thinner bars, two fifths of each step is air, and none is over 40 wide. Dates stand further apart.
