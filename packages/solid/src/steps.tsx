@@ -1,4 +1,5 @@
 import { For, type JSX } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import { flag } from "./flag";
 
 export type StepItem = {
@@ -14,20 +15,21 @@ export type StepItem = {
  * Steps to follow in order. Each number stands in a column inside the steps' own box, beside its heading.
  * `hang` moves the numbers out into the page's margin, so the headings line up with the page's other text: for a full
  * page, where that margin is empty. A phone has no margin to spare, so there they always stand inside.
+ * `as` is the level the titles are read out at: h2 where the steps stand right under the page's title. They look the same.
  */
-export function Steps(props: { items: StepItem[]; hang?: boolean }) {
+export function Steps(props: { items: StepItem[]; hang?: boolean; as?: "h2" | "h3" }) {
   return (
     <ol class="interspan-steps" data-hang={flag(props.hang)}>
       <For each={props.items}>
         {(item, i) => (
           <li data-done={flag(item.done)}>
-            <h3 id={slug(item.title)}>
+            <Dynamic component={props.as ?? "h3"} id={slug(item.title)}>
               <span class="interspan-steps-number" aria-hidden="true">
                 {item.done ? <Tick /> : i() + 1}
               </span>
               {item.done ? <span class="interspan-visually-hidden">Done: </span> : null}
               <a href={`#${slug(item.title)}`}>{item.title}</a>
-            </h3>
+            </Dynamic>
             <div class="interspan-steps-content">{item.content}</div>
           </li>
         )}

@@ -18,6 +18,7 @@ export default function Page() {
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="0" copy>items</Code>, "title, content, and done once the reader has done it", "Required"],
+            [<Code key="1" copy>as</Code>, "The level the titles are read out at: h2, h3", "h3"],
           ]}
         />
       </Section>

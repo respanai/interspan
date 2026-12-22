@@ -14,7 +14,7 @@
   gap: var(--interspan-space-16);
   padding-inline-start: var(--interspan-space-24);
 }
-.interspan-steps > li > h3 {
+.interspan-steps > li > :is(h2, h3) {
   font: var(--interspan-font-body);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
@@ -33,7 +33,7 @@
   font-variant-numeric: tabular-nums;
 }
 /* Done: a tick as tall as the title's capitals, so the line it stands on stays. */
-.interspan-steps > li[data-done] > h3 > .interspan-steps-number {
+.interspan-steps > li[data-done] > :is(h2, h3) > .interspan-steps-number {
   color: var(--interspan-color-success);
 }
 .interspan-steps-number > svg {
@@ -42,14 +42,14 @@
   height: 1cap;
   overflow: visible;
 }
-.interspan-steps > li > h3 a {
+.interspan-steps > li > :is(h2, h3) a {
   color: inherit;
   text-decoration: underline transparent var(--interspan-size-line);
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
 @media (hover: hover) {
-  .interspan-steps > li > h3 a:hover {
+  .interspan-steps > li > :is(h2, h3) a:hover {
     text-decoration-color: var(--interspan-color-text-quaternary);
   }
 }

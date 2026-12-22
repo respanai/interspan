@@ -5,6 +5,7 @@ Semantic versions. Before 1.0, a minor can break.
 ## 0.125.0 (2026-12-22)
 
 - Steps: an item takes `done`. A green tick stands where its number was, and nothing moves.
+- Steps: `as="h2"` reads the titles out one level up, for steps right under a page's title. They look the same.
 - The same in `@interspan/solid`.
 
 ## 0.124.0 (2026-12-22)
