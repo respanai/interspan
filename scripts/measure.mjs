@@ -962,6 +962,30 @@ for (const width of [1440, 940, 390]) {
   await p.locator("html[data-interspan-hold]").waitFor({ state: "detached", timeout: 3000 });
   await p.close();
 }
+// A field has one focus look, however it is reached.
+{
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  await p.goto(base + "/pages/field/");
+  await p.addStyleTag({ content: "* { transition: none !important }" });
+  const field = p.locator(".interspan-field:not([data-invalid]) > input:not(:disabled)").first();
+  const look = () => field.evaluate((el) => {
+    const css = getComputedStyle(el);
+    const probe = document.createElement("span");
+    probe.style.color = "var(--interspan-color-text)";
+    el.parentElement.append(probe);
+    const ink = getComputedStyle(probe).color;
+    probe.remove();
+    return Number(el === document.activeElement && css.outlineStyle === "solid" && css.outlineWidth === "1px" && css.outlineColor === ink && css.boxShadow === "none");
+  });
+  await field.click();
+  eq("Field focus by pointer is one ink hairline", await look(), 1);
+  await p.keyboard.press("Shift+Tab");
+  await p.keyboard.press("Tab");
+  eq("Field focus by keyboard is one ink hairline", await look(), 1);
+  await field.evaluate((el) => { el.blur(); el.focus(); });
+  eq("Field focus by script is one ink hairline", await look(), 1);
+  await p.close();
+}
 // Only the answers scroll: the card fits its window at any height and is never a scroller around the list.
 {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });

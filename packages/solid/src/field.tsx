@@ -1,4 +1,4 @@
-import { children, createSignal, createUniqueId, Match, Show, Switch, untrack, type JSX } from "solid-js";
+import { children, createUniqueId, Match, Show, Switch, untrack, type JSX } from "solid-js";
 import { DateInput } from "./date-input";
 import { flag, passThrough, type FieldPassThroughProps } from "./flag";
 import { fieldError } from "./field-error";
@@ -72,27 +72,16 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: 
  * Give `value` and `onChange` to own what is written, or `defaultValue` to let the field keep it. `multiline` grows with the text.
  * `icon` sets a mark before the words, as a search's magnifier. A search that suggests as it is written passes role,
  * aria-* and enterKeyHint on to its input, typed (FieldPassThroughProps), and so does any data-* attribute.
- * A text field matches :focus-visible on a click too, so the field tells keyboard focus apart itself: only focus that did
- * not start with a press on the field draws the heavier rule.
  */
 export function Field(props: Common & (Line | Lines)) {
   const id = createUniqueId();
   const icon = children(() => props.icon);
-  let isPressing = false;
-  const [isKeyboardFocus, setIsKeyboardFocus] = createSignal(false);
   const error = fieldError(() => props.name, () => props.error);
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   const initial = untrack(() => props.defaultValue);
   const describedBy = () => (error() ? errorId : props.hint ? hintId : undefined);
-  const onFocus = () => {
-    setIsKeyboardFocus(!isPressing);
-    isPressing = false;
-  };
-  const onBlur = () => {
-    setIsKeyboardFocus(false);
-    props.onBlur?.();
-  };
+  const onBlur = () => props.onBlur?.();
   // What was passed on, spread before the field's own attributes so they win. Read in the spread, it stays live.
   const passed = () => ({ ...passThrough(props), role: props.role, enterkeyhint: props.enterKeyHint });
   // What a text box and a box of lines share. A getter per value, so each stays live.
@@ -106,7 +95,6 @@ export function Field(props: Common & (Line | Lines)) {
     onInput: (e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value),
     get "aria-invalid"() { return error() ? true : undefined; },
     get "aria-describedby"() { return describedBy(); },
-    onFocus,
     onBlur,
     onKeyDown: (e: KeyboardEvent) => props.onKeyDown?.(e),
     get maxLength() { return props.maxLength; },
@@ -117,12 +105,10 @@ export function Field(props: Common & (Line | Lines)) {
       class="interspan-field"
       data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
       data-invalid={flag(!!error())}
-      data-keyboard-focus={flag(isKeyboardFocus())}
       data-mono={flag(props.mono)}
       data-fill={flag(props.fill)}
       data-unit={props.unit?.side}
       data-icon={flag(!!icon())}
-      onPointerDown={() => (isPressing = true)}
     >
       <label for={id} class={props.hideLabel ? "interspan-visually-hidden" : undefined}>
         {props.label}
@@ -154,7 +140,6 @@ export function Field(props: Common & (Line | Lines)) {
             disabled={props.disabled}
             describedBy={describedBy()}
             isInvalid={!!error()}
-            onFocus={onFocus}
             onBlur={onBlur}
           />
         </Match>

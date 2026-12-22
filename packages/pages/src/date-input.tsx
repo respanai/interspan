@@ -19,7 +19,6 @@ export function DateInput(props: {
   disabled: boolean | undefined;
   describedBy: string | undefined;
   isInvalid: boolean;
-  onFocus: () => void;
   onBlur: () => void;
 }) {
   const [own, setOwn] = useState(props.defaultValue ?? "");
@@ -63,7 +62,6 @@ export function DateInput(props: {
             setIsOpen(true);
           }
         }}
-        onFocus={props.onFocus}
         onBlur={props.onBlur}
       >
         <span>{value ? formatDay(value) : (props.placeholder ?? "Pick a day")}</span>
