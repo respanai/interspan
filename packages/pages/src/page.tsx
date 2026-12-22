@@ -896,6 +896,9 @@ export function Page(props: PageShape & {
    * wide: half the page, for what a reader keeps beside the text, such as an endpoint's request and response. Under the
    * desktop width a wide rail follows the text and a narrow one steps out. */
   rail?: { width: "narrow" | "wide"; content: ReactNode };
+  /** For an app. window (the default): its work runs to the window's margin. column: every page is one column, 1008 wide, so
+   * charts, tables, settings and the title's button end on one edge. A page of named sections is a column either way. */
+  width?: "window" | "column";
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
@@ -935,7 +938,12 @@ export function Page(props: PageShape & {
   const isUnderBar = props.header === "both";
   const isSide = props.header === "side" || isUnderBar;
   return (
-    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
+    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
+      {isSide ? (
+        <a className="interspan-page-skip" href="#main" onClick={skipToMain}>
+          Skip to content
+        </a>
+      ) : null}
       {isSide && !isUnderBar ? (
         <PageSidebar
           sidebarSearch={props.sidebarSearch}
@@ -992,6 +1000,22 @@ export function Page(props: PageShape & {
       ) : null}
     </div>
   );
+}
+
+/** An app's first stop for the keyboard: past the menu, to the page's own work. */
+function skipToMain(event: { preventDefault: () => void }) {
+  const main = document.getElementById("main");
+  if (!main) return;
+  event.preventDefault();
+  main.tabIndex = -1;
+  main.focus({ preventScroll: true });
+  main.scrollIntoView();
+}
+
+/** While the next page loads: a hairline across the window's top, so a press answers at once. Render it while a navigation is
+ * pending, from anywhere on the page: it lies over everything and moves nothing. */
+export function PageProgress() {
+  return <span className="interspan-page-progress" role="status" aria-label="Loading page" />;
 }
 
 /** A footer with every place the header already offers taken out: its links, social links, groups' links, and the maker

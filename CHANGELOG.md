@@ -2,6 +2,36 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.114.0 (2026-12-22)
+
+- Popover: a button that opens a small panel of fields, a short list or details. `value` shows what is set, `variant="inline"` is for a "+3" in a line of text. It works in a Dialog, and a Picker or Menu works in it: Escape closes one at a time.
+- Toast: `toast({ tone, title })` says how something turned out, from in or out of a component, and `<Toaster />` at the root shows it. Give back the id it returns and the same toast changes, as from loading to done. One action, such as Undo. Three show at once, over an open Dialog too, and F6 reaches them.
+- Menu: `checked` for a setting that is on or off, `options` for one choice of several, `disabled`, and `keys` at the row's end. A letter goes to the next row that starts with it.
+- ContextMenu: the same menu, opened by a right click, a long press or Shift F10.
+- Account items are typed as `MenuAction`: a place, a step or a form, as they already were.
+- The same in `@interspan/solid`.
+
+## 0.113.0 (2026-12-22)
+
+- Page: `width="column"` for an app of forms and reports. Everything stops at 1008 in the middle of the window, so a form, a table and a chart share their edges on a wide screen. A page title stands at one height with or without a button beside it, and keeps the button on its line on a phone.
+- Page: with `header="side"`, the first Tab offers Skip to content. `PageProgress` is a hairline at the top while the next page or filter loads, for links and transitions.
+- Table: a column with `fold` stands under the first on a phone, so a row fits instead of swiping. Tables in an app use one text size. A column with no name is read as Actions, and a row's menu mark centers on the row's words. A link in a cell takes a 44 target under a finger.
+- Button: `saved` says Saved in the button's own width for a moment after a Save.
+- Buttons and pickers in an app are 44 high on a phone wherever they stand, not only in a form. FileButton too.
+- Dialog: the top stays put while the words inside change. A press outside no longer closes a form that was written in; Escape and Cancel still do. A secret wraps, so the whole key shows. In dark, fields and quiet buttons in a dialog stand a step off the card.
+- CodeBlock: `wrap` breaks long lines.
+- EmptyState: `place` (`card`, `page`, `row` or `frame`) says where it stands, and `art` takes a drawing that follows the mode.
+- Charts: the first and last date labels stay inside the plot and keep an even rhythm.
+- Warning words are darker on light grounds: 5.6 to 1 on white.
+- The same in `@interspan/solid`.
+
+## 0.112.1 (2026-12-22)
+
+- modeScript: a light, dark or system choice made in another tab, or in another app on the same domain, reaches this page at once (the storage event), and so does one made while the page sat in the back/forward cache (pageshow).
+- Table: a cell holding an Avatar is not trimmed to capitals, so a name whose detail wraps on a phone keeps its room and never runs into the rules. One line keeps a row of words' height.
+- Avatar: a detail that wraps under its name sits 4 below it, closer than the 8 between name and detail on one line.
+- The same in `@interspan/solid`.
+
 ## 0.112.0 (2026-12-22)
 
 - Page: `header="both"` sets the site's header across the window, with the brand, links and actions, and the app's sidebar under it. From 1100 wide the bar has a fluid page's margin and logo, so it stands still between a site and its app.

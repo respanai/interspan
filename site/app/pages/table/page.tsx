@@ -16,11 +16,17 @@ export default function Page() {
       <Section name="No header">
         <Example name="table/no-header" />
       </Section>
+      <Section name="People">
+        <Example name="table/people" />
+      </Section>
       <Section name="A page at a time">
         <Example name="table/paged" />
       </Section>
       <Section name="A column that stays">
         <Example name="table/pinned" />
+      </Section>
+      <Section name="Folded on a phone">
+        <Example name="table/fold" />
       </Section>
       <Section name="Sorting">
         <Example name="table/sortable" />
@@ -39,7 +45,7 @@ export default function Page() {
               <Code key="1" copy>
                 columns
               </Code>,
-              "name, align (end), tone (soft), narrow, wide (takes what is left), nowrap, hint (a few words in a tooltip on the name), sortable",
+              "name, align (end), tone (soft), narrow, wide (takes what is left), nowrap, fold (under 640 it stands under the first column in small soft words, so the row fits), hint (a few words in a tooltip on the name), sortable",
               "Required",
             ],
             [

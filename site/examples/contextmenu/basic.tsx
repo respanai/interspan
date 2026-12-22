@@ -13,7 +13,7 @@ export default function ContextMenuBasic() {
         { name: "Delete", group: "danger", danger: true, onSelect: noop },
       ]}
     >
-      <LinkCard href="#" name="Weekly digest" description="Sent every Monday at 9:00" />
+      <LinkCard href="/pages/context-menu/" name="Weekly digest" description="Sent every Monday at 9:00" />
     </ContextMenu>
   );
 }
