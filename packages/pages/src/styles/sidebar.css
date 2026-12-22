@@ -64,7 +64,36 @@
     padding-block-start: calc(var(--interspan-page-top) - var(--interspan-space-8));
   }
   .interspan-page[data-bar] > .interspan-sidebar > .interspan-sidebar-tools:first-child {
-  margin-block-start: var(--interspan-space-8);
+    margin-block-start: 0;
+  }
+}
+.interspan-sidebar {
+  --interspan-sidebar-row: var(--interspan-control-small-height);
+  --interspan-sidebar-inset: var(--interspan-space-8);
+}
+@media (pointer: coarse) {
+  .interspan-sidebar {
+    --interspan-sidebar-row: var(--interspan-size-target);
+  }
+}
+/* The brand and the tools belong together, 16 apart; the places start a step further off. Every line's words start
+   16 in, where a row's words do. */
+.interspan-sidebar > :is(.interspan-header-home, .interspan-sidebar-brand) {
+  flex: none;
+}
+.interspan-sidebar > .interspan-header-home {
+  padding-inline: calc(var(--interspan-sidebar-inset) * 2);
+}
+/* The side menu is narrower than a header: the logo, hairline and app name close up a step so an app's name reads whole. */
+.interspan-sidebar .interspan-header-home {
+  gap: var(--interspan-space-12);
+}
+.interspan-sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  margin-block-start: var(--interspan-space-16);
+  padding-inline: var(--interspan-sidebar-inset);
 }
 /* The workspace over the project: two rows as the places are, the project in ink as where you are. */
 .interspan-scope {
@@ -103,41 +132,14 @@
 }
 .interspan-menu > .interspan-scope {
   --interspan-sidebar-row: var(--interspan-size-target);
+  margin-block: calc((1cap - var(--interspan-size-target)) / 2);
+  font: var(--interspan-font-body);
 }
 .interspan-menu > .interspan-scope > :is(.interspan-picker[data-variant], .interspan-scope-name) {
   padding-inline: 0;
 }
 .interspan-sidebar > .interspan-scope + .interspan-sidebar-tools {
-    margin-block-start: 0;
-  }
-}
-.interspan-sidebar {
-  --interspan-sidebar-row: var(--interspan-control-small-height);
-  --interspan-sidebar-inset: var(--interspan-space-8);
-}
-@media (pointer: coarse) {
-  .interspan-sidebar {
-    --interspan-sidebar-row: var(--interspan-size-target);
-  }
-}
-/* The brand and the tools belong together, 16 apart; the places start a step further off. Every line's words start
-   16 in, where a row's words do. */
-.interspan-sidebar > :is(.interspan-header-home, .interspan-sidebar-brand) {
-  flex: none;
-}
-.interspan-sidebar > .interspan-header-home {
-  padding-inline: calc(var(--interspan-sidebar-inset) * 2);
-}
-/* The side menu is narrower than a header: the logo, hairline and app name close up a step so an app's name reads whole. */
-.interspan-sidebar .interspan-header-home {
-  gap: var(--interspan-space-12);
-}
-.interspan-sidebar-tools {
-  display: flex;
-  flex-direction: column;
-  gap: var(--interspan-space-8);
-  margin-block-start: var(--interspan-space-16);
-  padding-inline: var(--interspan-sidebar-inset);
+  margin-block-start: var(--interspan-space-8);
 }
 .interspan-sidebar-actions {
   display: flex;
