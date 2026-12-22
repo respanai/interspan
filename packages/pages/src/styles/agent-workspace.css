@@ -88,7 +88,6 @@
   display: flex;
   flex-direction: column;
   min-block-size: 0;
-  overflow: hidden;
   padding-block-end: var(--interspan-space-8);
 }
 .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > :not(dialog) {

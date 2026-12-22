@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.133.1 (2026-12-22)
+
+- AgentWorkspace: a notice above it keeps the tops of its letters.
+- The same in `@interspan/solid`.
+
 ## 0.133.0 (2026-12-22)
 
 - Header: a place's name never breaks onto two lines. A row with no room for its names folds into the menu.
