@@ -5,7 +5,7 @@ export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";
 export { Change } from "./change";
 export type { GoodWhen } from "./change-of";
-export { Meter } from "./meter";
+export { Meter, Share } from "./meter";
 export { Progress, type ProgressPart } from "./progress";
 export { compact, exact, type ChartFormat, type ChartTone } from "./chart-format";
 export type { ChartSize, ChartSeries, ChartMark, ChartProps, SeriesPaint } from "./chart";

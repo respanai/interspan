@@ -118,6 +118,7 @@ import menu_states from "./menu/states";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
+import meter_share from "./meter/share";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
 import motion_press from "./motion/press";
@@ -327,6 +328,7 @@ export const examples = {
   "messagerun/basic": messagerun_basic,
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
+  "meter/share": meter_share,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
   "motion/press": motion_press,

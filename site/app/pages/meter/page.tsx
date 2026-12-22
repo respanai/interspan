@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Three levels">
         <Example name="meter/basic" />
       </Section>
+      <Section name="Part of a whole">
+        <Example name="meter/share" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}

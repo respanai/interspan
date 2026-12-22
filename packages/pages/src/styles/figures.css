@@ -69,8 +69,16 @@
 .interspan-figures[data-choice] > [aria-pressed="true"] {
   border-block-end-color: var(--interspan-color-bg-inverse);
 }
-.interspan-figures[data-choice] > [aria-pressed="true"] .interspan-figure-name {
+/* The chosen one is in ink, the rest a step softer, so the eye starts where the chart does. */
+.interspan-figures[data-choice] .interspan-figure-value {
+  color: var(--interspan-color-text-secondary);
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-figures[data-choice] > [aria-pressed="true"] :is(.interspan-figure-name, .interspan-figure-value) {
   color: var(--interspan-color-text);
+}
+.interspan-figures[data-choice][aria-busy="true"] .interspan-figure-value {
+  color: var(--interspan-color-text-quaternary);
 }
 /* The ring reaches 8 past the words at the start, as a tab's does, and stops short of the next figure and of the hairline. */
 .interspan-figures[data-choice] > button:focus-visible {
@@ -85,7 +93,7 @@
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 @media (hover: hover) {
-  .interspan-figures[data-choice] > button:hover .interspan-figure-name {
+  .interspan-figures[data-choice]:not([aria-busy="true"]) > button:hover :is(.interspan-figure-name, .interspan-figure-value) {
     color: var(--interspan-color-text);
   }
 }
