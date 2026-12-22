@@ -1,0 +1,25 @@
+{
+  "name": "interspan-comment",
+  "type": "registry:component",
+  "title": "Interspan comment",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.140.0/base.json",
+    "https://interspan.respan.ai/r/0.140.0/badge.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/comment.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/comment.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/comment.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Badge, type BadgeTone } from \"./badge\";\n\nexport type CommentReply = {\n  id: string;\n  author: string;\n  meta?: ReactNode;\n  body: ReactNode;\n};\n\n/** A review comment anchored to an artifact or diff, with optional quote, status badge, replies and actions. */\nexport function Comment(props: {\n  author: string;\n  meta?: ReactNode;\n  badge?: { tone: BadgeTone; label: string };\n  quote?: string;\n  replies?: CommentReply[];\n  actions?: ReactNode;\n  children: ReactNode;\n}) {\n  return (\n    <article className=\"interspan-comment\" aria-label={`Comment by ${props.author}`}>\n      <header className=\"interspan-comment-head\">\n        <span className=\"interspan-comment-author\">{props.author}</span>\n        {props.meta && <span className=\"interspan-comment-meta\">{props.meta}</span>}\n        {props.badge && <Badge tone={props.badge.tone}>{props.badge.label}</Badge>}\n      </header>\n      {props.quote && <p className=\"interspan-comment-quote\">“{props.quote}”</p>}\n      <div className=\"interspan-comment-body\">{props.children}</div>\n      {props.replies && props.replies.length > 0 && (\n        <div className=\"interspan-comment-replies\">\n          {props.replies.map((r) => (\n            <div key={r.id} className=\"interspan-comment-reply\">\n              <div className=\"interspan-comment-head\">\n                <span className=\"interspan-comment-author\">{r.author}</span>\n                {r.meta && <span className=\"interspan-comment-meta\">{r.meta}</span>}\n              </div>\n              <div className=\"interspan-comment-body\">{r.body}</div>\n            </div>\n          ))}\n        </div>\n      )}\n      {props.actions && <div className=\"interspan-comment-actions\">{props.actions}</div>}\n    </article>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/comment.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/comment.css",
+      "content": "/* Comment: review comment with optional spot quote and hairline-indented replies. */\n@layer interspan.components {\n.interspan-comment {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-12);\n  border-top: var(--interspan-size-line) solid var(--interspan-color-border);\n  padding-top: var(--interspan-space-16);\n  min-width: 0;\n}\n.interspan-comment-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--interspan-space-8);\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-comment-author {\n  color: var(--interspan-color-text);\n}\n.interspan-comment-meta {\n  color: var(--interspan-color-text-tertiary);\n}\n.interspan-comment-quote {\n  margin: 0;\n  padding-inline-start: var(--interspan-space-12);\n  border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-border-strong);\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-tertiary);\n}\n.interspan-comment-body {\n  font: var(--interspan-font-body);\n  letter-spacing: var(--interspan-tracking-body);\n  color: var(--interspan-color-text);\n  overflow-wrap: anywhere;\n}\n.interspan-comment-replies {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-12);\n  padding-inline-start: var(--interspan-space-16);\n  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);\n}\n.interspan-comment-reply {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-4);\n}\n.interspan-comment-actions {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-8);\n  padding-top: var(--interspan-space-8);\n}\n}\n"
+    }
+  ]
+}

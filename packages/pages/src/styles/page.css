@@ -957,6 +957,16 @@
 .interspan-menu .interspan-nav a {
   width: auto;
 }
+/* An app's groups stand further apart than their rows, which are a finger high. */
+.interspan-page[data-layout="app"] .interspan-menu .interspan-nav {
+  gap: var(--interspan-space-40);
+}
+/* Search is one tap on a phone: its keys are for a keyboard. */
+@media (max-width: 639px) {
+  .interspan-header-actions .interspan-kbd {
+    display: none;
+  }
+}
 .interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button, li > button)::after {
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
   inset-inline: 0;

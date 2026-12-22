@@ -57,6 +57,9 @@ export default function Page() {
       <Section name="In a fixed height">
         <Example name="table/fill" />
       </Section>
+      <Section name="Roomy rows">
+        <Example name="table/roomy" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
@@ -150,6 +153,13 @@ export default function Page() {
                 fill
               </Code>,
               "As tall as the room it is given and no taller. The rows scroll under the column names and over the totals.",
+              "false",
+            ],
+            [
+              <Code key="roomy" copy>
+                roomy
+              </Code>,
+              "Rows of 52, and of 72 where the first cell holds a second line under its name.",
               "false",
             ],
           ]}

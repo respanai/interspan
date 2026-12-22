@@ -94,6 +94,7 @@ const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"]
  * selection: boxes at the start of the rows. The page keeps the ids and shows what can be done with them.
  * footer: the totals, one cell per column, under the rows.
  * fill: as tall as the room it is given and no taller. The rows scroll under the column names and over the totals.
+ * roomy: rows of 52, and of 72 where the first cell holds a second line under its name (an owner under a project).
  * state: in place of the rows, one line that says why there are none, and Retry after a failure.
  * loading: rows are on their way. With rows, they go faint and keep their place; without, the body is blank at the
  * state line's height, so nothing jumps when the rows or the state arrive.
@@ -113,6 +114,7 @@ export function Table(props: {
   selection?: TableSelection;
   footer?: JSX.Element[];
   fill?: boolean;
+  roomy?: boolean;
   state?: TableState;
   loading?: boolean;
 }) {
@@ -211,6 +213,14 @@ export function Table(props: {
   const RowLine = (own: { line: Extract<TableLine<JSX.Element, MenuItem>, { kind: "row" }> }) => {
     const { row, cells, label, depth } = own.line;
     const opens = row !== undefined && (row.href !== undefined || row.onOpen !== undefined);
+    const first = (j: number) =>
+      j === lead() && props.roomy ? (
+        <span class="interspan-table-name">
+          <span>{cells[j]}</span>
+        </span>
+      ) : (
+        cells[j]
+      );
     const isChosen = () => row !== undefined && chosen().has(row.id);
     const current = () => (row?.current ? "true" : undefined);
     return (
@@ -254,14 +264,14 @@ export function Table(props: {
                 </span>
               </Show>
               <Show when={!folded().includes(j)}>
-                <Show when={j === lead() && opens} fallback={cells[j]}>
+                <Show when={j === lead() && opens} fallback={first(j)}>
                   {row?.href !== undefined ? (
                     <Anchor class="interspan-table-open" href={row.href} aria-current={current()}>
-                      {cells[j]}
+                      {first(j)}
                     </Anchor>
                   ) : (
                     <button type="button" class="interspan-table-open" aria-current={current()} onClick={() => row?.onOpen?.()}>
-                      {cells[j]}
+                      {first(j)}
                     </button>
                   )}
                 </Show>
@@ -301,7 +311,7 @@ export function Table(props: {
   return (
     <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
       <div ref={wrap} class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} style={{
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} style={{
             "--interspan-table-all": least(shown()),
             "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
             "min-width": room(),

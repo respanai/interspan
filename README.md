@@ -26,7 +26,7 @@ In SolidJS the hooks are Solid primitives that return accessors: `createMode()`,
 
 To change a component itself, copy its React source into your project with `npx interspan add button`. `npx interspan list` shows every item.
 
-Strict styling is optional: `npx interspan lint` fails where a stylesheet restyles a component (an Interspan class, an element a component draws, an Interspan variable, a raw value). Respan's own apps run it in their build.
+Strict styling is optional: `npx interspan lint` fails where a stylesheet restyles a component (an Interspan class, an element a component draws, an Interspan variable, a raw value) or a class reaches into one; `--overrides` leaves raw values alone. Respan's own apps run it in their build.
 
 ## Components
 
