@@ -11,6 +11,8 @@
   width: calc(var(--interspan-space-64) * 5);
 }
 .interspan-popover-body {
+  /* As in a Dialog: a field or a quiet button takes one step more on the raised surface, so it shows in dark too. */
+  --interspan-color-bg-subtle: var(--interspan-color-bg-raised-hover);
   --interspan-gap: var(--interspan-space-16);
   flex: 1 1 auto;
   display: flex;
@@ -21,6 +23,11 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   overflow-wrap: anywhere;
+}
+.interspan-popover[data-mode="dark"] > .interspan-popover-body,
+:root[data-mode="dark"] .interspan-popover:not([data-mode]) > .interspan-popover-body {
+  --interspan-color-bg-subtle-hover: var(--interspan-color-gray-4);
+  --interspan-color-bg-subtle-pressed: color-mix(in oklch, var(--interspan-color-gray-4) 60%, var(--interspan-color-gray-5));
 }
 .interspan-popover-body > * {
   flex: none;

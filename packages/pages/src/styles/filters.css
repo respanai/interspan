@@ -1,0 +1,16 @@
+/* Filters: a row of pickers that wraps one control at a time. */
+@layer interspan.components {
+.interspan-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
+/* As in a Row, a finger gets its own room around each button. */
+@media (pointer: coarse) {
+  .interspan-filters {
+    gap: calc(var(--interspan-size-target) - var(--interspan-control-small-height));
+  }
+}
+}

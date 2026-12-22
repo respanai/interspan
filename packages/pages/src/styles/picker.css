@@ -36,6 +36,44 @@
   background: var(--interspan-color-bg-inverse);
 }
 
+/* Clearable: a picker and its cross, joined by a hairline of paper. In a narrow place the picker's words give way, never the cross. */
+.interspan-clearable {
+  display: inline-flex;
+  flex: none;
+  gap: var(--interspan-size-line);
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+.interspan-clearable > .interspan-picker {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+/* The focused one is drawn over its neighbour, so its whole ring shows. */
+.interspan-clearable > :focus-visible {
+  z-index: 1;
+}
+.interspan-clearable-cross {
+  flex: none;
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: var(--interspan-color-text-secondary);
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
+}
+@media (hover: hover) {
+  .interspan-clearable-clear:not(:disabled):hover > .interspan-clearable-cross {
+    background: var(--interspan-color-bg-inverse);
+  }
+}
+.interspan-clearable-clear:disabled > .interspan-clearable-cross {
+  background: var(--interspan-color-text-quaternary);
+}
+/* A finger's room grows away from the picker, so it never takes a press meant for it. */
+@media (pointer: coarse) {
+  .interspan-clearable-clear::after {
+    inset-inline: 0 min(0%, calc(100% - var(--interspan-size-target)));
+  }
+}
+
 /* The menu: fixed to the window, placed by script 4 under the picker from its start edge and at least as wide. It is the
    one surface everything that drops down opens (Picker, Menu, SplitButton, the date panel): raised above the page, with a
    real border. Rows run edge to edge inside the border, so the row under the pointer fills the menu's width and no band of
@@ -114,6 +152,13 @@
 }
 .interspan-picker-note {
   color: var(--interspan-color-text-secondary);
+}
+/* How many there are of it, in a column of its own beside the tick's. */
+.interspan-picker-count {
+  flex: none;
+  margin-inline: auto calc(var(--interspan-space-16) * -1);
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 /* A part's name over its rows: a row's height, in the quiet ink, and nothing to press. */
 .interspan-picker-group {
@@ -349,7 +394,8 @@
   }
   .interspan-picker-arrow,
   [aria-expanded="true"] > .interspan-picker-arrow,
-  .interspan-picker-tick {
+  .interspan-picker-tick,
+  .interspan-clearable-cross {
     forced-color-adjust: none;
     background-color: ButtonText;
   }

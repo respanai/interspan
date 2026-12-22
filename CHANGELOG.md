@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.139.0 (2026-12-22)
+
+- Filters: one row that narrows a page or a table. A field picks one, picks many, takes words, compares, or runs from one number to another. Not set, it says what it lets through ("All projects"). Set, it names itself ("Project Acme") and a cross clears it.
+- Filters: from two set, Clear all clears them in one change. Past five fields the rest wait in More filters, found by typing. `value` holds only what is set, typed by its field.
+- Picker: `all` makes it a filter, "All providers", then "Provider 3" with a joined cross that clears it.
+- Picker: an option's `count` stands quiet at the end of its row and is left out of the closed picker.
+- Picker: typing the name of a group finds what is in it.
+- Popover: `onClear` joins a cross to its button while there is a value.
+- Popover: a Field with `autoFocus` takes focus as it opens, and what is filled in is chosen, so typing replaces it.
+- Popover: fields and quiet buttons in it show in dark.
+- Picker, Menu and Popover: an open list follows its button when that moves to the next line.
+- The same in `@interspan/solid`.
+
 ## 0.138.0 (2026-12-22)
 
 - AppFrame: `fit` lets work that draws itself for any width take the canvas's, so a list on a phone no longer scrolls sideways.

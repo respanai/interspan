@@ -87,6 +87,8 @@ import figures_choose from "./figures/choose";
 import filebutton_basic from "./filebutton/basic";
 import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
+import filters_basic from "./filters/basic";
+import filters_more from "./filters/more";
 import form_compact from "./form/compact";
 import form_settings from "./form/settings";
 import form_sign_in from "./form/sign-in";
@@ -145,6 +147,7 @@ import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
 import picker_crumb from "./picker/crumb";
 import picker_field from "./picker/field";
+import picker_filter from "./picker/filter";
 import picker_hours from "./picker/hours";
 import picker_icons from "./picker/icons";
 import picker_load from "./picker/load";
@@ -307,6 +310,8 @@ export const examples = {
   "filebutton/basic": filebutton_basic,
   "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,
+  "filters/basic": filters_basic,
+  "filters/more": filters_more,
   "form/compact": form_compact,
   "form/settings": form_settings,
   "form/sign-in": form_sign_in,
@@ -365,6 +370,7 @@ export const examples = {
   "picker/basic": picker_basic,
   "picker/crumb": picker_crumb,
   "picker/field": picker_field,
+  "picker/filter": picker_filter,
   "picker/hours": picker_hours,
   "picker/icons": picker_icons,
   "picker/load": picker_load,

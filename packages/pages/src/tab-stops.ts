@@ -13,9 +13,10 @@ export function tabStops(root: HTMLElement): HTMLElement[] {
 /** Whether focusing this brings up a phone's keyboard. */
 const opensKeyboard = (el: HTMLElement) => el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && !/^(checkbox|radio|range|button|submit|color|file)$/.test(el.type));
 
-/** Where focus starts in a panel that just opened: its first stop, or the panel itself when it has none, or when the stop
+/** Where focus starts in a panel that just opened: the field marked autoFocus, else its first stop, or the panel itself when it has none, or when the stop
  * would bring up a phone's keyboard over what the panel says. */
 export function firstStop(panel: HTMLElement): HTMLElement {
-  const first = tabStops(panel)[0];
+  const stops = tabStops(panel);
+  const first = stops.find((el) => el.hasAttribute("data-autofocus")) ?? stops[0];
   return !first || (opensKeyboard(first) && matchMedia("(pointer: coarse)").matches) ? panel : first;
 }
