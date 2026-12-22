@@ -61,6 +61,9 @@
     padding-inline: 0;
     background: transparent;
   }
+  .interspan-message-run-foot > .interspan-message-run-actions:only-child .interspan-button[data-icon-only]:first-child::after {
+    inset-inline: 0 min(0%, calc(100% - var(--interspan-size-target)));
+  }
   /* Reserve room between targets without changing the height of just one
      peer. Include buttons wrapped by native forms and floating anchors. */
   .interspan-row:has(> .interspan-button, > :is(form, .interspan-floating-anchor) > .interspan-button) {

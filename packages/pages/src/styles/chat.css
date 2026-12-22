@@ -402,7 +402,7 @@ a.interspan-message-run-author {
 @media (hover: none), (pointer: coarse) {
   .interspan-message-run-actions { opacity: 1; pointer-events: auto; }
   /* Alone under a message, a mark starts on the words' edge (see Button). */
-  .interspan-message-run-foot > .interspan-message-run-actions:only-child { padding-inline: 0; }
+  .interspan-message-run-foot > .interspan-message-run-actions:only-child { padding-inline-start: 0; }
   /* On touch the strip is always in view, so it is quiet: its marks stand on the footer's line with no box, a finger apart. */
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
     padding-inline: 0;

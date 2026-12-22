@@ -16,6 +16,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Row: a Field with `fill` gives the Row its whole width, for a toolbar's search or path.
 - Page `app`: a page title stands at one place on every page, in a ChatWorkspace's bar too.
 - On touch, a mark that ends a title's line, or stands alone under a message, stands on the edge with its glyph.
+- Code `copy` in a Stack is as wide as its code.
 - ChatReference: its details are readable on a bubble.
 - EmptyState: `suggestions` are a list, one to a line on the title's edge, in place of boxes in a box.
 - Row: a plain button's words meet the edge inside a screen, an Inspector or a ScrollArea too. So do a Callout's.
