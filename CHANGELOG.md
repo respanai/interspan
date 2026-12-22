@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.115.0 (2026-12-22)
+## 0.116.0 (2026-12-22)
 
 Every issue from a full audit of the system, fixed.
 
@@ -18,7 +18,7 @@ Every issue from a full audit of the system, fixed.
 - Inspector and AgentWorkspace: open at load, they no longer take the focus or hold the rest of the page.
 - Page: the account's arrow stands on the sidebar's own edge.
 - Tooltip and chart tips: a line, no shadow.
-- modeScript is a plain string to a server layout. Read through a client file it could reach the head late and make React draw the page twice.
+- modeScript is a plain string to a server layout, and createModeScript can be called from one. Read through a client file it could reach the head late and make React draw the page twice.
 - One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).
 - Table: with a larger browser text size a table keeps its words whole and scrolls sideways, in place of breaking names letter by letter.
 - Charts: values and dates run from the left on a page that reads from the right too, so each date stays under its point. A Stat's change keeps its sign in front.
@@ -26,6 +26,10 @@ Every issue from a full audit of the system, fixed.
 - Sign in block: both fields are required.
 - Docs: pages for ArtifactFrame, Avatar, Comment, DiffBlock, EmptyState, ModeSwitch, PromptBar, TerminalFrame and WorkTag.
 - The build now measures every block and demo at 1440, 390 and 320, with the phone's menu open.
+
+- `createModeScript({ start })`: the head script for a site that opens in a mode of its own (light, say) until the reader picks one. `modeScript` is `createModeScript({ start: "system" })`, unchanged for every site.
+- chooseMode stores every pick, System included, so a site that starts light remembers a reader who chose System.
+- The same in `@interspan/solid`.
 
 ## 0.114.1 (2026-12-22)
 

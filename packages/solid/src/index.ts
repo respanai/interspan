@@ -51,7 +51,7 @@ export { Figures, type FigureItem } from "./figures";
 export { Sidenote } from "./sidenote";
 export type { ColorName, ControlSize, FontName, MonoName, Space, ModeName } from "./tokens";
 export { createCopy } from "./copy-button";
-export { ModeSwitch, ModeSetting, MonoSwitch, chooseMono, chooseMode, createMono, createMode, createModeChoice, modeScript, type ModeChoice } from "./mode-switch";
+export { ModeSwitch, ModeSetting, MonoSwitch, chooseMono, chooseMode, createMono, createMode, createModeChoice, modeScript, createModeScript, type ModeChoice } from "./mode-switch";
 export { Command, type CommandItem } from "./command";
 export { Steps, type StepItem } from "./steps";
 export { Clauses, type ClauseItem } from "./clauses";

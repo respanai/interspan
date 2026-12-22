@@ -52,7 +52,7 @@ export { Sidenote } from "./sidenote";
 export type { ColorName, ControlSize, FontName, MonoName, Space, ModeName } from "./tokens";
 export { useCopy } from "./copy-button";
 export { ModeSwitch, ModeSetting, MonoSwitch, chooseMono, chooseMode, useMono, useMode, useModeChoice, type ModeChoice } from "./mode-switch";
-export { modeScript } from "./mode-script";
+export { modeScript, createModeScript } from "./mode-script";
 export { Command, type CommandItem } from "./command";
 export { Steps, type StepItem } from "./steps";
 export { Clauses, type ClauseItem } from "./clauses";

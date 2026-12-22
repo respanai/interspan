@@ -42,8 +42,7 @@ export function chooseMode(choice: ModeChoice) {
   root.dataset.modeChoice = choice;
   // Storage can be refused (private windows, blocked cookies): the mode still changes, it is only not remembered.
   try {
-    if (choice === "system") localStorage.removeItem(MODE_KEY);
-    else localStorage.setItem(MODE_KEY, choice);
+    localStorage.setItem(MODE_KEY, choice);
   } catch {}
 }
 
