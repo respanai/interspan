@@ -1,15 +1,18 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { Avatar } from "./avatar";
 import { BrandMark, type BrandName } from "./brand-mark";
+import { Button } from "./button";
 
 type RowLine = {
   /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
   brand?: BrandName;
   /** A person instead of a brand, with a fallback when no photo is available. */
   avatar?: { name: string; src?: string };
+  /** A mark of the page's own instead of a brand or a person: what kind of thing the row is. Drawn at the icon size. */
+  icon?: ReactNode;
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
@@ -17,14 +20,20 @@ type RowLine = {
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
-  /** A state beside the trail, in its meaning's color. */
+  /** A state beside the trail, in its meaning's color. Unread sits right after the title instead, by the words it marks. */
   badge?: { tone: BadgeTone; label: string };
 };
 
 export type RowChoice = RowLine & { value: string };
 
-/** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others. */
-export type RowOpen = RowLine & { id: string; onOpen: () => void };
+/** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others.
+ * `topic` leads the description in ink: a message's subject before its first words.
+ * `expanded` says whether the row's own list is open under it, for a row that opens in place; open, its title is strong.
+ * `note` is a word in a column of its own before the trail, when `across`: which account, which list.
+ * `actions` act on the row without opening it, as Archive on a message: with a pointer they show over the row's end while
+ * it is pointed at or holds focus, in the end's own room, so nothing moves; on touch a swipe toward the start shows them,
+ * and a swipe across most of the row does the first. The first is the one done most. */
+export type RowOpen = RowLine & { id: string; topic?: string; note?: string; expanded?: boolean; onOpen: () => void; actions?: { label: string; icon: ReactNode; onSelect: () => void }[] };
 
 export type ChoiceRowsProps = {
   /** Read out for the list. */
@@ -44,6 +53,10 @@ export type OpenRowsProps = {
   label: string;
   /** Keep the status beside the title when only the second line is too long. */
   compact?: boolean;
+  /** Many rows to scan, as an inbox: each on one line in columns, the title, then its topic and description, then its
+   * note and trail, so names line up under names and times under times. An unread mark stands before the title. A list
+   * under 560 wide folds each row in two: the title and its trail, then the rest. */
+  across?: boolean;
   /** Id of the item currently shown in the adjacent panel or dialog. */
   current?: string;
   items: RowOpen[];
@@ -103,7 +116,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   useStacked(list);
   const chosen = props.items.findIndex((item) => item.value === props.value);
-  const hasBrands = props.items.some((item) => item.brand || item.avatar);
+  const hasBrands = props.items.some((item) => item.brand || item.avatar || item.icon);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   useEffect(() => {
     list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
@@ -143,20 +156,33 @@ export function ChoiceRows(props: ChoiceRowsProps) {
 function Line(props: { item: RowLine; hasBrands: boolean }) {
   const { item } = props;
   const description = item.description ?? item.detail;
+  const unread = item.badge?.tone === "unread" ? item.badge : undefined;
+  const badge = unread ? undefined : item.badge;
   return (
     <>
-      {props.hasBrands ? <span className="interspan-rows-brand">{item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : null}</span> : null}
+      {props.hasBrands ? (
+        <span className="interspan-rows-brand" data-icon={flag(!item.avatar && !item.brand && item.icon !== undefined)}>
+          {item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : item.icon}
+        </span>
+      ) : null}
       <span className="interspan-rows-body">
         <span className="interspan-rows-text">
-          <span className="interspan-rows-title">{item.title}</span>
+          {unread ? (
+            <span className="interspan-rows-head">
+              <span className="interspan-rows-title">{item.title}</span>
+              <Badge tone="unread">{unread.label}</Badge>
+            </span>
+          ) : (
+            <span className="interspan-rows-title">{item.title}</span>
+          )}
           {description ? <span className="interspan-rows-detail">{description}</span> : null}
         </span>
-        {item.trail === undefined && !item.badge ? null : (
+        {item.trail === undefined && !badge ? null : (
           <span className="interspan-rows-end">
             {item.trail === undefined ? null : (
               <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
             )}
-            {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+            {badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : null}
           </span>
         )}
       </span>
@@ -164,20 +190,151 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
   );
 }
 
+/** A row's words in columns. The mark's column holds what tells the row apart: its own mark, or unread. */
+function AcrossLine(props: { item: RowOpen }) {
+  const { item } = props;
+  const unread = item.badge?.tone === "unread" ? item.badge : undefined;
+  return (
+    <span className="interspan-rows-line" data-unread={flag(unread !== undefined)}>
+      <span className="interspan-rows-mark">
+        {item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : item.icon}
+        {unread ? <Badge tone="unread">{unread.label}</Badge> : null}
+      </span>
+      <span className="interspan-rows-title">{item.title}</span>
+      <span className="interspan-rows-detail">
+        {item.topic ? <span className="interspan-rows-topic">{item.topic}</span> : null}
+        {item.description ?? item.detail}
+      </span>
+      <span className="interspan-rows-note">{item.note}</span>
+      <span className="interspan-rows-trail">
+        {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+        {typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}
+      </span>
+    </span>
+  );
+}
+
 /** Rows that each open something on a press, a dialog or a panel, and choose nothing: one button per row. */
 export function OpenRows(props: OpenRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   useStacked(list);
-  const hasBrands = props.items.some((item) => item.brand || item.avatar);
+  const hasBrands = props.items.some((item) => item.brand || item.avatar || item.icon);
   return (
-    <ul ref={list} className="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
-      {props.items.map((item) => (
-        <li key={item.id}>
-          <button type="button" aria-current={props.current === item.id ? "true" : undefined} onClick={item.onOpen}>
-            <Line item={item} hasBrands={hasBrands} />
-          </button>
-        </li>
-      ))}
+    <ul ref={list} className="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} aria-label={props.label}>
+      {props.items.map((item) =>
+        item.actions?.length ? (
+          <ActingRow key={item.id} item={item} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands} />
+        ) : (
+          <li key={item.id}>
+            <button type="button" aria-expanded={item.expanded} aria-current={props.current === item.id ? "true" : undefined} onClick={item.onOpen}>
+              {props.across ? <AcrossLine item={item} /> : <Line item={item} hasBrands={hasBrands} />}
+            </button>
+          </li>
+        ),
+      )}
     </ul>
+  );
+}
+
+/** How far a finger travels before the row follows it sideways, and the share of the row past which a swipe does the first action. */
+const SLOP = 8;
+const THROUGH = 0.55;
+
+/** A row with actions of its own. The row and each action are separate buttons, side by side, never one inside another. */
+function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean; hasBrands: boolean }) {
+  const { item } = props;
+  const row = useRef<HTMLLIElement>(null);
+  const drag = useRef<{ x: number; y: number; at: number; open: number; moved: boolean; sideways?: boolean } | null>(null);
+  const swiped = useRef(false);
+  const actionsWidth = () => row.current?.querySelector<HTMLElement>(".interspan-rows-actions")?.offsetWidth ?? 0;
+  const slide = (x: number, follow: boolean) => {
+    const li = row.current;
+    if (!li) return;
+    li.style.setProperty("--interspan-rows-swipe", `${x}px`);
+    li.toggleAttribute("data-swiping", follow);
+    li.toggleAttribute("data-swiped", x < 0 && !follow);
+  };
+  // A swiped row closes when anything else is touched.
+  useEffect(() => {
+    const close = (e: globalThis.PointerEvent) => {
+      if (row.current?.hasAttribute("data-swiped") && !row.current.contains(e.target as Node)) slide(0, false);
+    };
+    document.addEventListener("pointerdown", close, true);
+    return () => document.removeEventListener("pointerdown", close, true);
+  }, []);
+  const onPointerDown = (e: PointerEvent<HTMLLIElement>) => {
+    swiped.current = false;
+    if (e.pointerType !== "touch") return;
+    const open = row.current?.hasAttribute("data-swiped") ? -actionsWidth() : 0;
+    drag.current = { x: e.clientX, y: e.clientY, at: open, open, moved: false };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLLIElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (d.sideways === undefined) {
+      if (Math.abs(dx) < SLOP && Math.abs(dy) < SLOP) return;
+      d.sideways = Math.abs(dx) > Math.abs(dy);
+      if (!d.sideways) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    if (!d.sideways) return;
+    d.moved = true;
+    d.at = Math.min(0, Math.max(-(row.current?.offsetWidth ?? 0), d.open + dx));
+    slide(d.at, true);
+  };
+  const onPointerUp = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.moved) return;
+    swiped.current = true;
+    const width = row.current?.offsetWidth ?? 0;
+    const room = actionsWidth();
+    if (-d.at > width * THROUGH) {
+      slide(0, false);
+      item.actions?.[0]?.onSelect();
+    } else slide(-d.at > room / 2 ? -room : 0, false);
+  };
+  return (
+    <li
+      ref={row}
+      data-actions=""
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => {
+        drag.current = null;
+        slide(0, false);
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={item.expanded}
+        aria-current={props.isCurrent ? "true" : undefined}
+        onClick={() => {
+          // The press that ends a swipe is not a press on the row.
+          if (swiped.current) swiped.current = false;
+          else if (row.current?.hasAttribute("data-swiped")) slide(0, false);
+          else item.onOpen();
+        }}
+      >
+        {props.isAcross ? <AcrossLine item={item} /> : <Line item={item} hasBrands={props.hasBrands} />}
+      </button>
+      <span className="interspan-rows-actions">
+        {item.actions?.map((action) => (
+          <Button
+            key={action.label}
+            variant="plain"
+            icon={action.icon}
+            label={action.label}
+            onClick={() => {
+              slide(0, false);
+              action.onSelect();
+            }}
+          />
+        ))}
+      </span>
+    </li>
   );
 }

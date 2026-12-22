@@ -382,8 +382,9 @@ export function Menu(props: {
   icon?: JSX.Element;
   items: MenuItem[];
   size?: ButtonSize;
-  /** primary when opening it is the one filled action in view, such as a site header's "Get started". Not with an icon. */
-  variant?: "primary" | "secondary";
+  /** primary when opening it is the one filled action in view, such as a site header's "Get started". plain: words with no fill, for an app's
+   * bar. Not with an icon. */
+  variant?: "primary" | "secondary" | "plain";
   /** The edge of the opener the list lines up with: end for a menu at the end of a row, such as a header's. */
   align?: "start" | "end";
 }) {

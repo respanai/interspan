@@ -2,12 +2,12 @@ import { flag } from "./flag";
 
 /**
  * A place to write without a box: the page itself takes the words. It grows with the text, so the page scrolls, not the
- * field. title: one line for a title, newlines become spaces. lead: the line under a title. source: Markdown or code, in
- * mono, at reading size.
+ * field. title: one line for a title, newlines become spaces. lead: the line under a title. reading: a letter or a
+ * comment. source: Markdown or code, in mono, at reading size.
  * `label` names it for a screen reader; the placeholder shows what goes there.
  */
 export function Writing(props: {
-  size: "title" | "lead" | "source";
+  size: "title" | "lead" | "reading" | "source";
   label: string;
   value: string;
   onChange: (value: string) => void;

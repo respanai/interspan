@@ -69,7 +69,7 @@ export default function Page() {
               <Code key="links" copy>
                 TabLinks
               </Code>,
-              "Views that are pages. label, tabs with name, href and count, and current, the open one's name.",
+              "Views that are pages. label, tabs with name, href and count, and current, the open one's name. variant is line, or switch for an app's bar.",
               "",
             ],
             [

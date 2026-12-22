@@ -896,7 +896,7 @@ for (const width of [1100, 1440, 1920]) {
   const p = await b.newPage({ viewport: { width: 390, height: 900 } });
   await p.goto(base + "/pages/rows/");
   await p.evaluate(() => document.fonts.ready);
-  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]");
+  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]:not([data-across])");
   await p.locator(".interspan-rows[data-choose][data-stacked]").waitFor();
   const aligned = () => rows.evaluateAll((lists) => lists.every((list) => {
     const stacked = list.hasAttribute("data-stacked");
@@ -907,7 +907,7 @@ for (const width of [1100, 1440, 1920]) {
         : end.left > text.right && Math.abs(end.right - body.getBoundingClientRect().right) < 0.5;
     });
   }));
-  eq("Rows examples", await rows.count(), 2);
+  eq("Rows examples", await rows.count(), 3);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
@@ -915,13 +915,56 @@ for (const width of [1100, 1440, 1920]) {
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
-  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 1);
+  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 2);
+  eq("Unread sits right after the title", Number((await p.locator('.interspan-rows-head > .interspan-rows-title + .interspan-badge[data-tone="unread"]').count()) > 0), 1);
+  const acting = p.locator(".interspan-rows li[data-actions]").first();
+  // Measured inside the row, so a scroll on hover doesn't count as a shift.
+  const parts = () => acting.evaluate((li) => {
+    const at = li.getBoundingClientRect();
+    return JSON.stringify([li, ...li.querySelectorAll(".interspan-rows-title, .interspan-rows-detail, .interspan-rows-end")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return [r.left - at.left, r.top - at.top, r.width, r.height];
+    }));
+  });
+  await acting.scrollIntoViewIfNeeded();
+  const restingBox = await parts();
+  const actions = acting.locator(".interspan-rows-actions");
+  eq("Row actions wait out of sight", await actions.evaluate((el) => Number(getComputedStyle(el).visibility === "hidden")), 1);
+  await acting.hover();
+  eq("Row actions show under a pointer", await actions.evaluate((el) => Number(getComputedStyle(el).visibility === "visible")), 1);
+  eq("Row actions move nothing", Number(restingBox === (await parts())), 1);
+  await p.mouse.move(0, 0);
   await p.setViewportSize({ width: 320, height: 900 });
   await p.locator(".interspan-rows[data-open][data-stacked]").waitFor();
   eq("Rows stacked end alignment", Number(await aligned()), 1);
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.locator(".interspan-rows[data-stacked]").first().waitFor({ state: "hidden" });
   eq("Rows wide end alignment after resize", Number(await aligned()), 1);
+  // Across: one line each in columns when there is room, two when there isn't, the unread mark hanging before the title.
+  const across = p.locator(".interspan-rows[data-across]");
+  const columns = () => across.evaluate((list) => {
+    const starts = (part) => [...list.querySelectorAll(`.interspan-rows-${part}`)].map((el) => Math.round(el.getBoundingClientRect().left));
+    const ends = [...list.querySelectorAll(".interspan-rows-trail")].map((el) => Math.round(el.getBoundingClientRect().right));
+    const first = list.querySelector(".interspan-rows-line");
+    const top = (part) => first.querySelector(`.interspan-rows-${part}`).getBoundingClientRect().top;
+    return {
+      aligned: Number([starts("title"), starts("topic"), ends].every((edge) => new Set(edge).size === 1)),
+      folded: Number(top("detail") - top("title") > 12),
+      hangs: Number(first.querySelector(".interspan-badge").getBoundingClientRect().right < first.querySelector(".interspan-rows-title").getBoundingClientRect().left),
+      note: Number(first.querySelector(".interspan-rows-note").offsetWidth > 0),
+    };
+  });
+  const wide = await columns();
+  eq("Rows across line up in columns", wide.aligned, 1);
+  eq("Rows across take one line", wide.folded, 0);
+  eq("Rows across hang the unread mark", wide.hangs, 1);
+  eq("Rows across show the note", wide.note, 1);
+  await p.setViewportSize({ width: 390, height: 900 });
+  const narrow = await columns();
+  eq("Rows across line up when folded", narrow.aligned, 1);
+  eq("Rows across fold when narrow", narrow.folded, 1);
+  eq("Rows across drop the note when folded", narrow.note, 0);
+  await p.setViewportSize({ width: 1440, height: 900 });
   await p.getByRole("option", { name: /Li Wen/ }).press("Home");
   eq("Rows Home chooses the first row", await p.locator('.interspan-rows [aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
   await p.locator(".interspan-rows[data-open] button").first().click();

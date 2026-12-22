@@ -59,7 +59,7 @@ export const registry = {
   mode: { files: ["mode.tsx", "mode-switch.tsx", "mode-script.ts", "styles/mode.css"], needs: ["link", "tooltip", "segmented"] },
   prose: { files: ["prose.tsx", "styles/prose.css"] },
   "work-board": { files: ["work-board.tsx", "work.ts", "styles/work-board.css"], needs: ["avatar", "button", "menu", "scroll-area"] },
-  rows: { files: ["rows.tsx", "rows-choice.tsx", "styles/rows.css"], needs: ["link", "badge", "brand-mark", "avatar"] },
+  rows: { files: ["rows.tsx", "rows-choice.tsx", "styles/rows.css"], needs: ["link", "badge", "brand-mark", "avatar", "button"] },
   figures: { files: ["figures.tsx", "styles/figures.css"] },
   sidenote: { files: ["sidenote.tsx", "styles/sidenote.css"] },
   contents: { files: ["contents.tsx", "styles/contents.css"] },

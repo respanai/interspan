@@ -91,7 +91,7 @@
   border-top: 0;
 }
 .interspan-rows[data-choose] li,
-.interspan-rows[data-open] button {
+.interspan-rows[data-open] li > button {
   display: flex;
   align-items: center;
   gap: var(--interspan-space-12);
@@ -110,16 +110,16 @@
   transition-duration: var(--interspan-duration-fast);
 }
 .interspan-rows[data-choose] li:focus-visible,
-.interspan-rows[data-open] button:focus-visible {
+.interspan-rows[data-open] li > button:focus-visible {
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-rows[data-choose] li[aria-selected="true"],
-.interspan-rows[data-open] button:is(:active, [aria-current="true"]) {
+.interspan-rows[data-open] li > button:is(:active, [aria-current="true"]) {
   background: var(--interspan-color-bg-subtle-hover);
 }
 @media (hover: hover) {
   .interspan-rows[data-choose] li:not([aria-selected="true"]):hover,
-  .interspan-rows[data-open] button:hover:not(:active, [aria-current="true"]) {
+  .interspan-rows[data-open] li > button:hover:not(:active, [aria-current="true"]) {
     background: var(--interspan-color-bg-subtle);
   }
 }
@@ -129,12 +129,12 @@
 :where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:is([data-choose], [data-open]):not(.interspan-scroll > *) {
   margin-inline: 0;
 }
-:where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:not(.interspan-scroll > *) :is(li[role="option"], button) {
+:where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:not(.interspan-scroll > *) :is(li[role="option"], li > button) {
   padding-inline: 0;
 }
 /* Mark the free bottom padding. An inset rectangle would paint over the first
    and last letters of a flush row. The rule also survives forced colors. */
-:where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:not(.interspan-scroll > *) :is(li[role="option"], button):focus-visible {
+:where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:not(.interspan-scroll > *) :is(li[role="option"], li > button):focus-visible {
   outline: none;
   background-color: var(--interspan-color-bg-subtle-hover);
   border-block-end: var(--interspan-size-focus) solid var(--interspan-color-focus);
@@ -191,13 +191,14 @@
 }
 /* A stacked row stands from its top, and its mark centers on the title and detail it names, as it does on one line. */
 .interspan-rows[data-stacked][data-choose] li,
-.interspan-rows[data-stacked][data-open] button {
+.interspan-rows[data-stacked][data-open] li > button {
   align-items: flex-start;
 }
 .interspan-rows[data-stacked] .interspan-rows-brand {
   margin-block-start: calc((var(--interspan-rows-words, var(--interspan-space-16)) - var(--interspan-space-16)) / 2);
 }
-.interspan-rows-body:has(> .interspan-rows-end > .interspan-badge[data-tone="unread"]) .interspan-rows-title {
+.interspan-rows-body:has(> .interspan-rows-end > .interspan-badge[data-tone="unread"]) .interspan-rows-title,
+.interspan-rows-head:has(> .interspan-badge[data-tone="unread"]) .interspan-rows-title {
   font-weight: var(--interspan-font-weight-strong);
 }
 .interspan-rows-end > .interspan-badge {
@@ -233,5 +234,202 @@
 /* On the chosen row's fill the end takes a step up, so it stays as readable as on the page. */
 .interspan-rows:is([data-choose], [data-open]) :is([aria-selected="true"], [aria-current="true"]) .interspan-rows-trail {
   color: var(--interspan-color-text-secondary);
+}
+/* Unread sits right after the title it marks, so the eye finds both at once; the title takes the rest and ends in an ellipsis. */
+.interspan-rows-head {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+}
+.interspan-rows-head > .interspan-rows-title {
+  flex: 0 1 auto;
+}
+.interspan-rows-head > .interspan-badge {
+  flex: none;
+}
+/* A mark of the page's own draws at the icon size, centered in the brand's room. */
+.interspan-rows-brand[data-icon] {
+  align-items: center;
+  justify-content: center;
+}
+.interspan-rows-brand[data-icon] > svg {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  flex: none;
+}
+
+/* Across: many rows to scan, so each is one line in columns: names under names, subjects under subjects, times under
+   times. The list is measured, not the window, so one in a narrow panel folds as it does on a phone. The marks stand in
+   a column of their own before the titles, and hang 24 outside the list, so the titles keep the page's edge. */
+.interspan-rows[data-across] {
+  container-type: inline-size;
+  --interspan-rows-hang: var(--interspan-space-16);
+  margin-inline: calc((var(--interspan-space-8) + var(--interspan-rows-hang)) * -1) calc(var(--interspan-space-8) * -1);
+}
+.interspan-rows-line {
+  flex: 1;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: var(--interspan-rows-hang) minmax(0, 1fr) auto;
+  align-items: baseline;
+  row-gap: var(--interspan-space-4);
+}
+.interspan-rows-mark {
+  display: flex;
+  align-self: center;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-rows-mark > :is(svg, .interspan-brand-mark) {
+  inline-size: var(--interspan-size-mark);
+  block-size: var(--interspan-size-mark);
+  /* A mark is wider than the unread square, so it starts sooner: both leave the same room before the title. */
+  margin-inline-start: calc(var(--interspan-space-4) * -1);
+}
+.interspan-rows-line > .interspan-rows-detail {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-rows-topic {
+  margin-inline-end: var(--interspan-space-8);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-rows-line[data-unread] > .interspan-rows-title,
+.interspan-rows [aria-expanded="true"] .interspan-rows-title {
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-rows-line[data-unread] .interspan-rows-topic {
+  color: var(--interspan-color-text);
+}
+.interspan-rows-line > .interspan-rows-trail {
+  grid-column: 3;
+  margin-inline-start: var(--interspan-space-16);
+  text-align: end;
+}
+.interspan-rows-note {
+  display: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-rows[data-across][data-open] li > button {
+  padding-block: var(--interspan-space-8);
+}
+.interspan-rows[data-across][data-open] [aria-current="true"] :is(.interspan-rows-detail, .interspan-rows-note) {
+  color: var(--interspan-color-text-secondary);
+}
+@container (min-width: 560px) {
+  .interspan-rows[data-across][data-open] li > button {
+    min-block-size: var(--interspan-space-40);
+    padding-block: var(--interspan-space-4);
+  }
+  .interspan-rows-line {
+    grid-template-columns: var(--interspan-rows-hang) var(--interspan-space-168) minmax(0, 1fr) calc(var(--interspan-space-64) + var(--interspan-space-24)) var(--interspan-space-64);
+  }
+  .interspan-rows-line > .interspan-rows-title {
+    margin-inline-end: var(--interspan-space-16);
+  }
+  .interspan-rows-line > .interspan-rows-detail {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .interspan-rows-line > .interspan-rows-trail {
+    grid-column: 5;
+    margin-inline-start: 0;
+  }
+  .interspan-rows-note {
+    display: block;
+    margin-inline-start: var(--interspan-space-24);
+  }
+}
+
+/* A row with actions: the row and its actions are buttons side by side. With a pointer the actions lie over the row's end
+   while it is pointed at or holds focus, on the row's own fill, so the end hides under them and nothing moves. */
+.interspan-rows[data-open] li[data-actions] {
+  position: relative;
+  touch-action: pan-y;
+}
+/* The focus ring rounds the row and its actions as one thing. */
+.interspan-rows[data-open] li[data-actions] > button:focus-visible {
+  outline: none;
+}
+.interspan-rows[data-open] li[data-actions]:has(> button:focus-visible) {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+.interspan-rows-actions {
+  position: absolute;
+  z-index: 1;
+  /* Inside the focus ring, so the ring stays whole around the row. */
+  inset-block: var(--interspan-size-focus);
+  inset-inline-end: var(--interspan-size-focus);
+  display: flex;
+  align-items: center;
+  padding-inline-end: var(--interspan-space-4);
+  visibility: hidden;
+}
+:where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:not(.interspan-scroll > *) .interspan-rows-actions {
+  padding-inline-end: 0;
+}
+/* Across, the row the keys stand on is filled and starts with a bar of ink: a ring round a line this long is a box on the page. */
+.interspan-rows[data-across][data-open] li:has(> button:focus-visible) {
+  outline: none;
+}
+.interspan-rows[data-across][data-open] li > button:focus-visible {
+  outline: none;
+  background: var(--interspan-color-bg-subtle-hover);
+  box-shadow: inset var(--interspan-size-focus) 0 var(--interspan-color-text);
+}
+.interspan-rows[data-across][data-open] li:has(> button:focus-visible) .interspan-rows-actions {
+  background: var(--interspan-color-bg-subtle-hover);
+}
+@media (hover: hover) {
+  .interspan-rows[data-open] li[data-actions]:is(:hover, :focus-within) .interspan-rows-actions {
+    visibility: visible;
+    background: var(--interspan-color-bg-subtle);
+  }
+  .interspan-rows[data-open] li[data-actions]:is(:hover, :focus-within) :is(.interspan-rows-end, .interspan-rows-note, .interspan-rows-trail) {
+    visibility: hidden;
+  }
+  .interspan-rows[data-open] li[data-actions]:has(> button[aria-current="true"]) .interspan-rows-actions {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
+  .interspan-rows[data-open] li[data-actions]:is(:hover, :focus-within) > button:not(:active, [aria-current="true"]) {
+    background: var(--interspan-color-bg-subtle);
+  }
+}
+/* On touch the actions wait under the row's end, and the row slides toward the start to show them: as far as the finger
+   takes it, then to open or closed when it lets go. Each action is a full target. */
+@media (hover: none) {
+  .interspan-rows[data-open] li[data-actions] {
+    overflow: hidden;
+  }
+  .interspan-rows[data-open] li[data-actions] > button {
+    position: relative;
+    z-index: 1;
+    background: var(--interspan-color-bg);
+    transform: translateX(var(--interspan-rows-swipe, 0%));
+    transition: transform var(--interspan-duration-leave) var(--interspan-ease-leave), background-color var(--interspan-duration-fast);
+  }
+  .interspan-rows[data-open] li[data-actions] > button[aria-current="true"] {
+    background: var(--interspan-color-bg-subtle-hover);
+  }
+  .interspan-rows[data-open] li[data-actions][data-swiping] > button {
+    transition: none;
+  }
+  .interspan-rows[data-open] li[data-actions]:is([data-swiping], [data-swiped]) .interspan-rows-actions {
+    visibility: visible;
+    background: var(--interspan-color-bg-subtle);
+  }
+  .interspan-rows-actions .interspan-button {
+    min-inline-size: var(--interspan-size-target);
+    min-block-size: var(--interspan-size-target);
+  }
 }
 }

@@ -135,8 +135,11 @@ a.interspan-tab {
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
-.interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-selected="true"] {
+.interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab:is([aria-selected="true"], [aria-current="page"]) {
   color: var(--interspan-color-text);
+}
+.interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-current="page"]::after {
+  content: none;
 }
 .interspan-tabs[data-variant="switch"] > .interspan-tabs-list > .interspan-tab[aria-selected="true"]::after {
   content: none;
