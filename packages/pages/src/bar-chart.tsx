@@ -2,7 +2,7 @@
 import type { PointerEvent } from "react";
 import {
   ChartFrame,
-  clearEdges,
+  clearLabels,
   ChartTable,
   ChartTip,
   exact,
@@ -147,7 +147,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       // The last label moves in from the plot's end, so a rhythm must leave it that room too.
       const isTight = (every: number) => {
         const ticks = ticksAt(every);
-        return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 12 || clearEdges(ticks, W).length < ticks.length;
+        return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 12 || clearLabels(ticks, W).length < ticks.length;
       };
       while (every < n && isTight(every)) every++;
       return ticksAt(every);
@@ -214,7 +214,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       size={size}
       horizontal={horizontal ? { rows: Math.max(1, n) } : undefined}
       values={horizontal ? rowTicks : valueTicks}
-      xLabels={horizontal ? valueTicks : clearEdges(rowTicks, W)}
+      xLabels={horizontal ? valueTicks : clearLabels(rowTicks, W)}
       names={names}
       onName={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(all, hidden, key)))}
       endValues={endValues}
