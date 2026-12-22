@@ -839,7 +839,7 @@ for (const width of [320, 1440]) {
         : end.left > text.right && Math.abs(end.right - body.getBoundingClientRect().right) < 0.5;
     });
   }));
-  eq("Rows examples", await rows.count(), 2);
+  eq("Rows examples", await rows.count(), 3);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
@@ -847,7 +847,25 @@ for (const width of [320, 1440]) {
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
-  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 1);
+  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 2);
+  eq("Unread sits right after the title", Number((await p.locator('.interspan-rows-head > .interspan-rows-title + .interspan-badge[data-tone="unread"]').count()) > 0), 1);
+  const acting = p.locator(".interspan-rows li[data-actions]").first();
+  // Measured inside the row, so a scroll on hover doesn't count as a shift.
+  const parts = () => acting.evaluate((li) => {
+    const at = li.getBoundingClientRect();
+    return JSON.stringify([li, ...li.querySelectorAll(".interspan-rows-title, .interspan-rows-detail, .interspan-rows-end")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return [r.left - at.left, r.top - at.top, r.width, r.height];
+    }));
+  });
+  await acting.scrollIntoViewIfNeeded();
+  const restingBox = await parts();
+  const actions = acting.locator(".interspan-rows-actions");
+  eq("Row actions wait out of sight", await actions.evaluate((el) => Number(getComputedStyle(el).visibility === "hidden")), 1);
+  await acting.hover();
+  eq("Row actions show under a pointer", await actions.evaluate((el) => Number(getComputedStyle(el).visibility === "visible")), 1);
+  eq("Row actions move nothing", Number(restingBox === (await parts())), 1);
+  await p.mouse.move(0, 0);
   await p.setViewportSize({ width: 320, height: 900 });
   await p.locator(".interspan-rows[data-open][data-stacked]").waitFor();
   eq("Rows stacked end alignment", Number(await aligned()), 1);
