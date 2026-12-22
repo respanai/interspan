@@ -229,7 +229,11 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/button.json",
-        "https://interspan.respan.ai/r/tooltip.json"
+        "https://interspan.respan.ai/r/tooltip.json",
+        "https://interspan.respan.ai/r/checkbox.json",
+        "https://interspan.respan.ai/r/menu.json",
+        "https://interspan.respan.ai/r/picker.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/table.css.",
       "files": [
@@ -237,6 +241,21 @@
           "path": "packages/pages/src/table.tsx",
           "type": "registry:file",
           "target": "components/interspan/table.tsx"
+        },
+        {
+          "path": "packages/pages/src/table-lines.ts",
+          "type": "registry:file",
+          "target": "components/interspan/table-lines.ts"
+        },
+        {
+          "path": "packages/pages/src/table-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/table-press.ts"
+        },
+        {
+          "path": "packages/pages/src/table-resize.ts",
+          "type": "registry:file",
+          "target": "components/interspan/table-resize.ts"
         },
         {
           "path": "packages/pages/src/styles/table.css",
@@ -693,7 +712,8 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/button.json",
-        "https://interspan.respan.ai/r/calendar.json"
+        "https://interspan.respan.ai/r/calendar.json",
+        "https://interspan.respan.ai/r/field.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/picker.css.",
       "files": [
@@ -703,9 +723,29 @@
           "target": "components/interspan/picker.tsx"
         },
         {
+          "path": "packages/pages/src/picker-rows.ts",
+          "type": "registry:file",
+          "target": "components/interspan/picker-rows.ts"
+        },
+        {
+          "path": "packages/pages/src/picker-span.ts",
+          "type": "registry:file",
+          "target": "components/interspan/picker-span.ts"
+        },
+        {
+          "path": "packages/pages/src/option-loader.ts",
+          "type": "registry:file",
+          "target": "components/interspan/option-loader.ts"
+        },
+        {
           "path": "packages/pages/src/float.ts",
           "type": "registry:file",
           "target": "components/interspan/float.ts"
+        },
+        {
+          "path": "packages/pages/src/field-error.ts",
+          "type": "registry:file",
+          "target": "components/interspan/field-error.ts"
         },
         {
           "path": "packages/pages/src/styles/picker.css",
@@ -1791,13 +1831,38 @@
       ]
     },
     {
+      "name": "interspan-change",
+      "type": "registry:component",
+      "title": "Interspan change",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/change.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/change.tsx"
+        },
+        {
+          "path": "packages/pages/src/change-of.ts",
+          "type": "registry:file",
+          "target": "components/interspan/change-of.ts"
+        }
+      ]
+    },
+    {
       "name": "interspan-stat",
       "type": "registry:component",
       "title": "Interspan stat",
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/change.json",
         "https://interspan.respan.ai/r/chart.json",
+        "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/sparkline.json"
       ],
       "docs": "Import once, in the root layout: .",

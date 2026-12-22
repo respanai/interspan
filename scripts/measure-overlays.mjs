@@ -120,6 +120,23 @@ export async function measureOverlays(browser, base, eq) {
     await p.keyboard.press("Escape");
     await focused("and focus goes back", card);
 
+    // A Picker searched elsewhere: groups before typing, a line while it looks, a failure that can be tried again.
+    await visit("/pages/picker/");
+    const project = p.locator(".example-stage").getByRole("combobox", { name: "Project", exact: true });
+    await project.click();
+    const projects = p.getByRole("listbox", { name: "Project" });
+    eq("Picker groups its options", await projects.getByRole("group", { name: "Starred" }).count(), 1);
+    await inside(p.locator(".interspan-picker-panel:popover-open"), "Searched Picker");
+    await p.keyboard.type("down");
+    await projects.getByText("Try again").waitFor();
+    eq("Picker holds its step at the foot", await projects.getByRole("option").count(), 1);
+    await p.keyboard.press("Enter");
+    eq("Enter tries a failed search again", Number(await projects.getAttribute("aria-busy") === "true"), 1);
+    await p.locator(".interspan-picker-search").fill("wayne");
+    await projects.locator('[aria-selected="false"]', { hasText: "ops@wayne.com" }).waitFor();
+    await p.keyboard.press("Enter");
+    eq("Picker keeps a found choice's name", Number((await project.textContent()).includes("Wayne")), 1);
+
     await visit("/pages/picker/");
     const trigger = p.locator(".example-stage .interspan-picker").filter({ hasText: "providers" }).first();
     await trigger.click();

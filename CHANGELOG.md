@@ -2,6 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.117.0 (2026-12-22)
+
+- Table: a row can open a page or a panel (`href`, `onOpen`), unfold to more rows or details (`rows`, `detail`) and answer a right click (`menu`). `{ heading }` names the rows after it.
+- Table: `selection` puts boxes at the start of the rows and one over them for all. `footer` holds the totals. `fill` keeps the column names and the totals in view while the rows scroll.
+- Table: a column can be `hidden`, and `onResize` lets a reader drag its edge. `paging` takes a page `size`, and `onPrevious` and `onNext` for rows in another order than time.
+- Table: nothing in the header changes under a pointer, a sortable name included.
+- Checkbox: `checked="mixed"` when only some of what the box stands for is on.
+- Picker: `load` finds options as someone types, for a list too long to send, with its own looking, failed and empty states. Options take a `note` (a second line) and a `group`, `action` holds the foot of the list, and `icon` shows a mark alone, as beside a name in a breadcrumb.
+- Picker: `variant="field"` stands in a form as a Field does, for a list to search. `allowTyped` takes a name the list does not know.
+- Picker: a span `by="hour"` takes a time at each end, `zone` names their zone, and `validate` says what is wrong with a span.
+- Dialog: a confirm takes content under its consequence, such as what changes or a field the step needs. `onConfirm` gets what the fields hold, a `FieldError` shows under its field, and Enter never takes the step.
+- Properties: `before` shows what a value was, for a change about to be made.
+- Stat: a word as its value, a `note` under it, and `href` for the page with its rows. `goodWhen="neither"` keeps a change gray. `previous={null}` keeps the line while loading. A rate now moves in points (−0.8 pts), not in percent of a percent.
+- Menu, ContextMenu and Picker: the line between parts runs from edge to edge, and the rows touch it.
+- Field: a date's arrow stands at the end of its box again.
+- Change: the change on its own, for a table or a chart's head.
+- The same in `@interspan/solid`.
+
 ## 0.116.1 (2026-12-22)
 
 - Page: an app's titles stand at one place, with actions beside them or none.

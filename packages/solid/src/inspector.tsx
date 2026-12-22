@@ -132,6 +132,8 @@ export type Property = {
   name: string;
   /** Words, a number with its unit, a link or a badge. Never a sentence. */
   value: JSX.Element;
+  /** What the value was, for a change about to be made: it stands soft before the value, with an arrow. */
+  before?: JSX.Element;
   /** What the value means, in color: warning (late, at risk), success, error. secondary for a value that matters less. */
   tone?: "secondary" | "success" | "warning" | "error";
   /** The row that the others add up to or lead to: a total, or the one chosen. Its name and value are set strong. At most one. */
@@ -146,7 +148,15 @@ export function Properties(props: { items: Property[] }) {
         {(item) => (
           <div data-strong={item.strong ? "" : undefined}>
             <dt>{item.name}</dt>
-            <dd data-tone={item.tone}>{item.value}</dd>
+            <dd data-tone={item.tone}>
+              <Show when={item.before !== undefined}>
+                <span class="interspan-property-before">{item.before}</span>
+                <span class="interspan-property-arrow" role="img" aria-label="to">
+                  {" → "}
+                </span>
+              </Show>
+              {item.value}
+            </dd>
           </div>
         )}
       </For>

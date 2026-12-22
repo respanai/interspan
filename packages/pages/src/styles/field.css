@@ -109,7 +109,7 @@
   cursor: not-allowed;
 }
 /* A date: the day as people write it, and the arrow Select draws. It opens the system's month, not the browser's. */
-.interspan-field-date {
+.interspan-field > .interspan-field-date {
   display: flex;
   align-items: center;
   justify-content: space-between;

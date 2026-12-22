@@ -32,7 +32,7 @@
 /* On a phone a row is body text, as every item on the page is; the column names stay a step under it. An app's items are
    label text, and its tables with them. */
 @media (max-width: 639px) {
-  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody,
+  .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) :is(tbody, tfoot),
   .interspan-table:not(.interspan-page:is([data-layout="app"], [data-layout="screen"]) *) tbody .interspan-button {
     font: var(--interspan-font-body);
     letter-spacing: var(--interspan-tracking-body);
@@ -114,8 +114,8 @@
 .interspan-table [data-nowrap] {
   white-space: nowrap;
 }
-/* A sortable column's name is a button in the column names' own voice: soft, ink under a pointer and while it sorts the
-   rows, as a compact accordion's line. It is trimmed to its capitals, so the header row keeps its height. */
+/* A sortable column's name is a button in the column names' own voice: soft, and ink while it sorts the rows.
+   Nothing in the header changes under a pointer: the rows do, and the names stand still over them. It is trimmed to its capitals, so the header row keeps its height. */
 .interspan-table-sort {
   position: relative;
   display: inline-block;
@@ -128,15 +128,9 @@
   color: inherit;
   text-box: trim-both cap alphabetic;
   cursor: pointer;
-  transition: color var(--interspan-duration-fast);
 }
 .interspan-table-sort[data-direction] {
   color: var(--interspan-color-text);
-}
-@media (hover: hover) {
-  .interspan-table-sort:hover {
-    color: var(--interspan-color-text);
-  }
 }
 /* A name shorter than a finger still gives it the full target, as a small button does. */
 .interspan-table-sort::before {
@@ -196,16 +190,23 @@
    end on the table's edge. A step that cannot apply keeps its room, so the other never moves. */
 .interspan-table-paging {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--interspan-space-24);
+  gap: var(--interspan-space-8) var(--interspan-space-12);
   margin-top: var(--interspan-space-16);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
+.interspan-table-paging-range {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+}
 .interspan-table-paging-steps {
   display: flex;
+  margin-inline-start: auto;
   margin-inline-end: calc(var(--interspan-control-small-padding) * -1);
 }
 .interspan-table-paging .interspan-button:disabled {
@@ -246,6 +247,10 @@
   /* Measured in the text's own size, so a short status ("In progress" after a mark) fits on one line at every size. */
   .interspan-table th:is([data-narrow], [data-align="end"]) {
     width: calc(var(--interspan-space-24) + 8em);
+  }
+  /* The marks take their own room, so the words keep the column's width. */
+  .interspan-table-frame[data-marks] > .interspan-table-wrap > .interspan-table > thead > tr > th:first-child {
+    width: calc(var(--interspan-space-168) + var(--interspan-table-marks));
   }
   .interspan-table th[data-narrow]:first-child {
     width: var(--interspan-space-40);
@@ -403,5 +408,289 @@
 /* Numbers in a column take equal widths, so their digits line up. */
 .interspan-table :is(th, td)[data-align="end"] {
   font-variant-numeric: tabular-nums;
+}
+/* Marks before a row's words: a box where rows are chosen, an arrow where a row unfolds. They stand in room kept before the
+   first column's words, on the middle of their capitals, so the column names, the words and the totals share one edge. */
+.interspan-table-frame {
+  --interspan-table-mark: calc(var(--interspan-size-box) + var(--interspan-space-12));
+  --interspan-table-marks: calc(var(--interspan-table-mark) * 0);
+}
+.interspan-table-frame[data-marks="1"] > .interspan-table-wrap > .interspan-table {
+  --interspan-table-marks: var(--interspan-table-mark);
+}
+.interspan-table-frame[data-marks="2"] > .interspan-table-wrap > .interspan-table {
+  --interspan-table-marks: calc(var(--interspan-table-mark) * 2);
+}
+.interspan-table-frame[data-marks] > .interspan-table-wrap > .interspan-table > * > tr:not([data-group], [data-detail]) > :first-child:not([data-state]) {
+  padding-inline-start: calc(var(--interspan-table-marks) + var(--interspan-table-depth, 0) * var(--interspan-table-mark));
+}
+.interspan-table-lead {
+  position: relative;
+  display: inline-block;
+  inline-size: 0;
+  block-size: 1cap;
+}
+.interspan-table-lead > :is(div.interspan-choice:not([data-invalid]), .interspan-table-arrow) {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--interspan-space-12);
+  margin: 0;
+  translate: 0 -50%;
+}
+.interspan-table-lead > div.interspan-choice:not([data-invalid], :last-child) {
+  inset-inline-end: calc(var(--interspan-space-12) + var(--interspan-table-mark));
+}
+/* With no words to hold it open, the line keeps the height it has with them, so the box stands in its middle. */
+.interspan-table-lead > .interspan-choice .interspan-choice-option {
+  gap: 0;
+  min-block-size: var(--interspan-choice-height);
+}
+.interspan-table-arrow {
+  inline-size: var(--interspan-size-box);
+  block-size: var(--interspan-size-box);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--interspan-color-text-secondary);
+}
+button.interspan-table-arrow {
+  cursor: pointer;
+}
+button.interspan-table-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
+  rotate: -90deg;
+}
+button.interspan-table-arrow[aria-expanded="true"] {
+  color: var(--interspan-color-text);
+}
+button.interspan-table-arrow[aria-expanded="true"]::after {
+  rotate: none;
+}
+/* A finger's room around a box or an arrow, no wider than the marks beside it leave. */
+.interspan-table-lead > .interspan-choice .interspan-choice-option::before,
+button.interspan-table-arrow::before {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-12) / -2);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+}
+/* What a row opens: its first cell's words, as a link or a button, in the row's own ink. The rest of the row is pressed
+   through it. The keyboard's ring stands on the words. */
+.interspan-table-open {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* A row that opens or unfolds takes the quiet fill under a pointer, one that is chosen keeps it, and the one that is open
+   or held down takes the next. The fill hangs past the first and last words, into the room the wrap keeps. */
+.interspan-table > tbody > tr[data-press] {
+  cursor: pointer;
+}
+.interspan-table > tbody > tr[data-selected] {
+  --interspan-table-fill: var(--interspan-color-bg-subtle);
+}
+@media (hover: hover) {
+  .interspan-table > tbody > tr[data-press]:hover {
+    --interspan-table-fill: var(--interspan-color-bg-subtle);
+  }
+  .interspan-table > tbody > tr[data-press][data-selected]:hover {
+    --interspan-table-fill: var(--interspan-color-bg-subtle-hover);
+  }
+  button.interspan-table-arrow:hover,
+  .interspan-table > tbody > tr[data-press]:hover > td > .interspan-table-lead > button.interspan-table-arrow {
+    color: var(--interspan-color-text);
+  }
+}
+.interspan-table > tbody > tr:is([data-current], [data-press]:active:not(:has(button:active, a:active, label:active))) {
+  --interspan-table-fill: var(--interspan-color-bg-subtle-hover);
+}
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td {
+  position: relative;
+  background: var(--interspan-table-fill, none);
+}
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before,
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
+  content: "";
+  position: absolute;
+  /* Over the line above it too, so two filled rows meet out there. */
+  inset-block: calc(var(--interspan-size-line) * -1) 0;
+  inline-size: var(--interspan-table-edge);
+  background: var(--interspan-table-fill, none);
+}
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before {
+  inset-inline-end: 100%;
+}
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
+  inset-inline-start: 100%;
+}
+/* What a row unfolds to hold, across the table and under its words. No line parts it from its row, and it stays in view
+   while a table too wide for the window swipes. */
+.interspan-table > tbody > tr[data-detail] > td {
+  padding-block: var(--interspan-space-8) var(--interspan-space-24);
+  padding-inline: 0;
+  border-top: 0;
+  text-box: none;
+  white-space: normal;
+}
+.interspan-table-detail {
+  --interspan-table-inset: calc(var(--interspan-table-marks) + var(--interspan-table-depth, 0) * var(--interspan-table-mark));
+  position: sticky;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100cqi;
+  padding-inline-start: var(--interspan-table-inset);
+}
+@media (min-width: 640px) {
+  /* Facts there are the rows' own size. */
+  .interspan-table-detail > .interspan-properties {
+    font: var(--interspan-font-label);
+    letter-spacing: var(--interspan-tracking-label);
+  }
+}
+/* A name over the rows that follow it, apart from the rows before it as a part of a page is. */
+.interspan-table > tbody > tr[data-group] > th {
+  padding-inline: 0;
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-table > tbody > tr[data-group]:not(:first-child) > th {
+  padding-block-start: var(--interspan-space-40);
+}
+.interspan-table-group {
+  position: sticky;
+  inset-inline-start: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--interspan-space-24);
+  max-inline-size: 100cqi;
+}
+.interspan-table-group > span {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-table-group > span + span {
+  font-variant-numeric: tabular-nums;
+}
+/* The totals: the rows' own line and room, a step stronger. */
+.interspan-table > tfoot > tr > td {
+  text-box: trim-both cap alphabetic;
+  font-weight: var(--interspan-font-weight-strong);
+}
+/* A column's edge, in the middle of the gutter after it. It shows as a line only with the pointer on it, in ink while it is
+   held. */
+.interspan-table > thead > tr > th:has(> .interspan-table-edge) {
+  position: relative;
+}
+.interspan-table-edge {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-end: calc((var(--interspan-space-24) + var(--interspan-space-16)) / -2);
+  inline-size: var(--interspan-space-16);
+  cursor: col-resize;
+  touch-action: none;
+}
+.interspan-table > thead > tr > th:last-child > .interspan-table-edge {
+  inset-inline-end: calc(var(--interspan-space-16) * -0.75);
+}
+.interspan-table-edge::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - var(--interspan-size-line) / 2);
+  inline-size: var(--interspan-size-line);
+  background: transparent;
+}
+@media (hover: hover) {
+  .interspan-table > thead .interspan-table-edge:hover::after {
+    background: var(--interspan-color-border-strong);
+  }
+}
+.interspan-table > thead .interspan-table-edge:is([data-dragging], :focus-visible)::after {
+  background: var(--interspan-color-text);
+}
+.interspan-table-edge:focus-visible {
+  outline: none;
+}
+@media (pointer: coarse) {
+  .interspan-table-edge {
+    display: none;
+  }
+}
+.interspan-table[data-sized] {
+  table-layout: fixed;
+}
+/* One column has no width of its own, so it takes what the others leave and each of them is as wide as it was made. */
+.interspan-table-frame > .interspan-table-wrap > .interspan-table > thead > tr > th[data-rest]:nth-child(n) {
+  width: auto;
+}
+/* fill: the frame takes the room it is given and the rows scroll inside it, under the column names and over the totals.
+   A line drawn on the names' own ground stays with them, in place of the first row's, which scrolls away. */
+.interspan-table-frame[data-fill] {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  padding-block: 0;
+  margin-block: 0;
+}
+.interspan-table-frame[data-fill] > .interspan-table-paging {
+  flex: none;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > * {
+  position: sticky;
+  z-index: 2;
+  background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 100% / 100% var(--interspan-size-line) var(--interspan-ground, var(--interspan-color-bg));
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead > tr > * {
+  inset-block-start: 0;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tfoot > tr > * {
+  inset-block-end: 0;
+  background-position: 0 0;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead + tbody > tr:first-child > * {
+  border-top: 0;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table:has(> tfoot) > tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :is(:first-child, :last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--interspan-table-edge);
+  background: var(--interspan-ground, var(--interspan-color-bg));
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :first-child::after {
+  inset-inline-end: 100%;
+}
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :last-child::after {
+  inset-inline-start: 100%;
+}
+/* A pinned column keeps its ground under a row's fill. */
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child,
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child {
+  position: sticky;
+  background: var(--interspan-table-fill, var(--interspan-ground, var(--interspan-color-bg)));
+}
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::after,
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
+  background: var(--interspan-table-fill, var(--interspan-ground, var(--interspan-color-bg)));
 }
 }
