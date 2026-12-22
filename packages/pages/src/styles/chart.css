@@ -389,6 +389,11 @@ button.interspan-chart-name[aria-pressed="false"] {
   stroke: var(--interspan-color-bg);
   stroke-width: var(--interspan-size-line);
 }
+/* More bars than there is room to part: they stand shoulder to shoulder as one shape, none thinner than a pixel. */
+.interspan-chart-svg[data-dense] .interspan-chart-bar {
+  stroke: none;
+  shape-rendering: crispEdges;
+}
 .interspan-chart [data-partial] > .interspan-chart-bar[data-field] {
   fill: color-mix(in oklch, var(--interspan-chart-color) 45%, var(--interspan-color-bg));
 }
