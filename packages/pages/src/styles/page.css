@@ -1393,6 +1393,12 @@
     grid-template-columns: minmax(var(--interspan-space-104), 1fr) minmax(0, calc(var(--interspan-space-168) * 4));
   }
 }
+/* Under the desktop width the name stands over its part, so in one column the part runs to the same edge as a table or a chart on the next page. */
+@media (max-width: 1099px) {
+  .interspan-page[data-layout="app"][data-width="column"] .interspan-section[data-named] > .interspan-section-content {
+    max-inline-size: none;
+  }
+}
 /* A named section lays out its own parts, as a Form does its fields: each 24 under the last, so a field, a table, its
    button and a note stand one step apart whoever writes the page, and no section picks a gap of its own. A label and
    its control, or a list's lines, are one part, and keep their own closer step inside it. */
