@@ -94,8 +94,14 @@ export function BarChart<R extends object>(props: ChartProps<R> & { horizontal?:
       // name the month too ("Dec 13" for "13"), so each rhythm is measured with its own labels.
       const shown = (every: number) => rows.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [i] : []));
       let every = 1;
-      while (every < n && (W / n) * every < Math.max(...shown(every).map((i) => labelOf(i, every).length)) * 8 + 12) every++;
-      return rows.flatMap((_, i) => ((n - 1 - i) % every === 0 ? [{ at: (i + 0.5) / n, label: labelOf(i, every) }] : []));
+      const ticksAt = (every: number): Tick[] => shown(every).map((i) => ({ at: (i + 0.5) / n, label: labelOf(i, every) }));
+      // The last label moves in from the plot's end, so a rhythm must leave it that room too.
+      const isTight = (every: number) => {
+        const ticks = ticksAt(every);
+        return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 12 || clearEdges(ticks, W).length < ticks.length;
+      };
+      while (every < n && isTight(every)) every++;
+      return ticksAt(every);
     }
     const longest = Math.max(...rows.map((r, i) => xLabelOf(r, i).length));
     const every = Math.ceil(n / fit(W, longest));

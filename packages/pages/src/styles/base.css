@@ -239,12 +239,27 @@
     --interspan-button-icon-size: var(--interspan-size-icon-large);
   }
 }
+/* On a phone an app's own buttons and pickers (beside the title, in a row, under an empty page's words, at a
+   dialog's foot) are one height: a finger's, as
+   the fields and the settings groups are. One given a size keeps it. */
+@media (max-width: 639px) {
+  .interspan-page[data-layout="app"] .interspan-page-main :is(.interspan-heading-actions, .interspan-row, .interspan-empty-action, .interspan-dialog-actions, .interspan-file-button) > .interspan-button:is([data-size-default], .interspan-picker):not(.interspan-sized *, .interspan-table *) {
+    --interspan-control-height: var(--interspan-control-large-height);
+    --interspan-control-padding: var(--interspan-control-large-padding);
+    --interspan-control-font: var(--interspan-font-body);
+    --interspan-control-tracking: var(--interspan-tracking-body);
+    --interspan-button-icon-size: var(--interspan-size-icon-large);
+  }
+}
 /* A table in a settings group keeps a table's own small actions (Remove) at a small height, on a phone too, in the
    words of the row they sit in. */
 @media (max-width: 639px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-table-frame {
     --interspan-control-height: var(--interspan-control-small-height);
     --interspan-control-padding: var(--interspan-control-small-padding);
+    --interspan-control-font: var(--interspan-font-label);
+    --interspan-control-tracking: var(--interspan-tracking-label);
+    --interspan-button-icon-size: var(--interspan-size-icon);
   }
 }
 }

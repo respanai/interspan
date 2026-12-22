@@ -8,6 +8,7 @@ import { ScrollArea } from "./scroll-area";
 import { FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
 import { flag } from "./flag";
+import { holdTop, writtenIn } from "./dialog-place";
 
 type Shared = {
   open: boolean;
@@ -42,7 +43,8 @@ type TaskDialog = Base & {
 
 /** A form: its fields in the body; Submit and Cancel are drawn for you. The card stays open, Submit held, while
  * `onSubmit` runs, closes when it resolves, and shows what went wrong over the buttons when it throws. A refusal about
- * one field is thrown as `new FieldError({ name: message })`: it shows under that field instead, and focus goes there. */
+ * one field is thrown as `new FieldError({ name: message })`: it shows under that field instead, and focus goes there.
+ * A press on the veil closes it only while nothing has been written in it. */
 type FormDialog = Base & {
   kind: "form";
   width?: DialogWidth;
@@ -105,6 +107,8 @@ export function Dialog(props: DialogProps) {
   // The card's padding is on an inner wrapper, so the dialog element itself is only the veil.
   // A press closes it only when it both starts and ends there: selecting text and letting go outside keeps it open.
   const isPressOnVeil = useRef(false);
+  // What a form held when it opened: once something is written, a press on the veil no longer throws it away.
+  const opened = useRef("");
   const isVeilClosing = kind !== "secret" && kind !== "held";
   const isHeld = kind === "held";
   useHoldPage(props.open);
@@ -116,6 +120,7 @@ export function Dialog(props: DialogProps) {
       setFieldErrors({});
       setIsPending(false);
       el.showModal();
+      opened.current = writtenIn(el);
       // Focus never starts on the cross. A confirm starts on Cancel; views start on the open view's tab; anything else on
       // the first thing to fill in or press (a hidden or disabled field takes no focus, so it is passed over). A dialog with
       // nothing to press holds focus itself, so no ring shows.
@@ -128,6 +133,9 @@ export function Dialog(props: DialogProps) {
     }
     if (!props.open && el.open) el.close();
   }, [props.open, kind]);
+  useEffect(() => {
+    if (props.open && ref.current?.open) return holdTop(ref.current);
+  }, [props.open]);
 
   const close = () => ref.current?.close();
   const run = async (step: () => Promise<void> | void) => {
@@ -185,7 +193,7 @@ export function Dialog(props: DialogProps) {
         <Text size="body" tone="warning">
           {props.note}
         </Text>
-        <CodeBlock code={props.secret} />
+        <CodeBlock code={props.secret} wrap />
       </>
     );
     actions = (
@@ -262,7 +270,7 @@ export function Dialog(props: DialogProps) {
       onPointerDown={(e) => (isPressOnVeil.current = e.target === e.currentTarget)}
       // The veil, the cross and Escape all close the element, and its close event tells the page once.
       onClick={(e) => {
-        if (isPressOnVeil.current && e.target === e.currentTarget && isVeilClosing && !isPending) e.currentTarget.close();
+        if (isPressOnVeil.current && e.target === e.currentTarget && isVeilClosing && !isPending && writtenIn(ref.current) === opened.current) e.currentTarget.close();
         isPressOnVeil.current = false;
       }}
     >

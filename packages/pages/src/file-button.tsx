@@ -1,6 +1,7 @@
 "use client";
 import { useId, useRef, useState, type ReactNode } from "react";
 import type { ButtonSize, ButtonVariant } from "./button";
+import { flag } from "./flag";
 
 /** What was chosen, in a few words: the file's name, or how many. */
 const chosenName = (files: File[]) => (files.length > 1 ? `${files.length} files` : files[0]?.name);
@@ -55,6 +56,7 @@ export function FileButton(props: {
         type="button"
         className="interspan-button"
         data-size={props.size ?? "small"}
+        data-size-default={flag(props.size === undefined)}
         data-variant={props.variant}
         data-icon-only={props.icon ? "" : undefined}
         aria-label={props.icon ? props.children : undefined}
