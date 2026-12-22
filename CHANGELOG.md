@@ -2,9 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.137.0 (2026-12-22)
+
+- Award: five more pictures: `target`, `star`, `swords`, `heart` and `shield`.
+- The same in `@interspan/solid`.
+
 ## 0.136.0 (2026-12-22)
 
-- Award: three more pictures, `target`, `star` and `swords`.
+- Table: `sortable: "descending"` on a column asks for the highest first, for a cost or a length. `true` still starts with the lowest.
+- Dialog: a field that opens filled in has its words chosen, so typing replaces them. The cursor stood after them, and an amount of 50 became 50100.
 - The same in `@interspan/solid`.
 
 ## 0.135.0 (2026-12-22)
