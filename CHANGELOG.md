@@ -9,13 +9,14 @@ Every issue from a full audit of the system, fixed.
 - Forms: a required Field, Select, date, Checkbox or RadioGroup left empty says "Required" under itself in our own error line and takes the focus, in place of the browser's bubble. A wrong email or web address says so too.
 - Phone: table rows and their buttons are 16 like the words around them. Two fields in a Row stack when they have no room. Dialog buttons are a finger high. A group in the open menu stands apart from the one before it. Wrapped options stand apart. A form's Controls that wrap keep a part's gap. A Stepper's number is 16, so the browser never zooms into it.
 - Table: `hideName` on a column gives a screen reader a name the page does not show ("Actions"). `under` sets a column on its own line on a phone, for a reference's long words.
-- Heading: `as` picks the level it is read out at. Actions no longer make the title's line taller, and on a phone the words under it run the full width outside an app.
+- Heading: `as` picks the level it is read out at. Actions no longer make the title's line taller, and on a phone the words under it run the full width outside an app. In an app, two buttons or more, or one with larger browser text, stand under the title and its line.
 - Button: the bracket variant opens its marks inside its padding, so it never changes size.
 - Diagram: words keep their size on a phone and the drawing scrolls sideways.
 - Color: placeholder, tertiary, warning, code and chart name colors all read at 4.5 to 1 or more, in light and dark. New role `warning-text`.
 - Type: text, spacing and controls follow the reader's browser font size.
 - Keyboard: a box that scrolls and holds nothing to focus (code, a diff, a diagram) is a Tab stop.
 - Inspector and AgentWorkspace: open at load, they no longer take the focus or hold the rest of the page.
+- Page: the account's arrow stands on the sidebar's own edge.
 - Tooltip and chart tips: a line, no shadow.
 - modeScript is a plain string to a server layout. Read through a client file it could reach the head late and make React draw the page twice.
 - One name for one thing, the old names still work: `onChange` on Tabs and Rows (was `onValueChange`), `hideLabel` on Segmented (was `showLabel`), `description` on Avatar, Rows, Inspector and EmptyState (was `detail` or `meta`), `size="large"` on Avatar (was `medium`), `purple` on WorkTag (was `violet`).

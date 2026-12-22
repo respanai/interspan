@@ -486,7 +486,9 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* On the rows' own edge, under the search mark and the counts. */
 .interspan-account > .interspan-picker-arrow {
+  margin-inline-end: 0;
   rotate: 180deg;
 }
 .interspan-account[aria-expanded="true"] > .interspan-picker-arrow {
