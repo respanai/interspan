@@ -259,11 +259,12 @@
   color: var(--interspan-color-text-secondary);
   visibility: hidden;
 }
-.interspan-command-item[aria-selected="true"] .interspan-command-does {
+/* A line with keys keeps them when chosen: they teach the shortcut, and the footer already says what Enter does. */
+.interspan-command-item[aria-selected="true"]:not(:has(> .interspan-command-trail > .interspan-kbd)) .interspan-command-does {
   visibility: visible;
 }
 @media (pointer: fine) {
-  .interspan-command-item[aria-selected="true"] .interspan-command-trail {
+  .interspan-command-item[aria-selected="true"]:not(:has(> .interspan-command-trail > .interspan-kbd)) .interspan-command-trail {
     visibility: hidden;
   }
 }
