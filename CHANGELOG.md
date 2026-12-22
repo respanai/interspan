@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.127.0 (2026-12-22)
+
+- Page `header="both"`: the search stands on the bar, a small field one step before the actions, and no longer in the sidebar. The actions hold their place without it. On a phone it stays in the menu.
+- The same in `@interspan/solid`.
+
 ## 0.126.0 (2026-12-22)
 
 - Rows: in an app or on a screen a row is a table row's size (13), on a phone too, where it stays a finger high.
