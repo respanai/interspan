@@ -1,5 +1,6 @@
 // Measures the built site in a browser and fails when a rendered value is not its token.
 // It serves site/out itself. Run `npm run measure` after a build.
+import { cutControls, measureCuts } from "./measure-cuts.mjs";
 import { measureTargets } from "./measure-targets.mjs";
 import { measureOverlays } from "./measure-overlays.mjs";
 import { measureGlyphs } from "./measure-glyphs.mjs";
@@ -336,7 +337,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 }
 // Detection: on every docs page, at a desktop and a phone width, nothing a person would call sloppy.
 // The page never scrolls sideways or past its own end; no part of an example leaves its frame; nothing uses a browser's
-// own control; one-line parts stay on one line; text is never cut; tables of the same columns line up on a desktop;
+// own control; one-line parts stay on one line; text and controls are never cut; tables of the same columns line up on a desktop;
 // and below a line of text there is clear room before the next line, measured from its descenders to the next capitals.
 {
   const ctx = await b.newContext();
@@ -468,6 +469,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         }
         return [...new Set(out)];
       }, width >= 1100);
+      found.push(...(await p.evaluate(cutControls)));
       checks++;
       if (found.length) fails.push(`${width} ${path}: ${found.join("; ")}`);
     }
@@ -1457,6 +1459,7 @@ await measureRows(b, base, eq);
 await measureSurfaces(b, base, eq);
 await measureGlyphs(b, base, eq);
 await measureTargets(b, base, eq);
+await measureCuts(b, base, eq);
 await b.close();
 server.close();
 if (fails.length) {

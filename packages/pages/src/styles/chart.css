@@ -14,7 +14,6 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
-  column-gap: var(--interspan-space-8);
   row-gap: var(--interspan-space-12);
   block-size: var(--interspan-size-chart-large);
   font: var(--interspan-font-label);
@@ -40,6 +39,14 @@
 .interspan-chart-names {
   position: relative;
   grid-row: 1;
+}
+/* What stands beside the plot brings its own gap, so a plot with nothing at its end runs to the column's edge. */
+.interspan-chart-values:not([data-end]) {
+  margin-inline-end: var(--interspan-space-8);
+}
+.interspan-chart-values[data-end],
+.interspan-chart-names {
+  margin-inline-start: var(--interspan-space-8);
 }
 .interspan-chart-names {
   grid-column: 3;
@@ -181,9 +188,13 @@ button.interspan-chart-name[aria-pressed="false"] {
   display: block;
   overflow: visible;
 }
+/* The line the values stand on is a hairline. Those above it only help the eye across, so they are a step fainter. */
 .interspan-chart-grid {
-  stroke: var(--interspan-color-border);
+  stroke: var(--interspan-color-bg-subtle);
   stroke-width: var(--interspan-size-line);
+}
+.interspan-chart-grid[data-zero] {
+  stroke: var(--interspan-color-border);
 }
 .interspan-chart-zero {
   stroke: var(--interspan-color-text-tertiary);
@@ -576,6 +587,31 @@ a.interspan-stat:focus-visible {
 
 /* Meter: the label and the amount on one baseline, then the bar a label's step under them, as a field's box stands under
    its label. */
+/* A row's part of the whole, in a table's cell: the percent, then a bar as long as the cell. Every bar of a column has one
+   start and one full length, so their ends compare. */
+.interspan-share {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-12);
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-share-value {
+  flex: none;
+  min-inline-size: 4ch;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-share-bar {
+  flex: 1;
+  min-inline-size: var(--interspan-space-40);
+  block-size: var(--interspan-space-4);
+  background: var(--interspan-color-bg-subtle);
+}
+.interspan-share-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--interspan-color-text-tertiary);
+}
 .interspan-meter {
   display: grid;
   row-gap: var(--interspan-gap-label);

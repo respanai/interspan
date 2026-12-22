@@ -78,6 +78,7 @@ import field_icon from "./field/icon";
 import figure_basic from "./figure/basic";
 import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
+import figures_choose from "./figures/choose";
 import filebutton_basic from "./filebutton/basic";
 import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
@@ -117,6 +118,7 @@ import menu_states from "./menu/states";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
+import meter_share from "./meter/share";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
 import motion_press from "./motion/press";
@@ -287,6 +289,7 @@ export const examples = {
   "figure/basic": figure_basic,
   "figure/video": figure_video,
   "figures/basic": figures_basic,
+  "figures/choose": figures_choose,
   "filebutton/basic": filebutton_basic,
   "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,
@@ -326,6 +329,7 @@ export const examples = {
   "messagerun/basic": messagerun_basic,
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
+  "meter/share": meter_share,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
   "motion/press": motion_press,

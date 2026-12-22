@@ -7,12 +7,12 @@
   gap: var(--interspan-space-24) var(--interspan-layout-gutter);
   margin: 0;
 }
-.interspan-figures div {
+.interspan-figures:not([data-choice]) div {
   display: flex;
   flex-direction: column-reverse;
   gap: var(--interspan-space-8);
 }
-.interspan-figures[aria-busy="true"] dd {
+.interspan-figures[aria-busy="true"] :is(dd, .interspan-figure-value) {
   color: var(--interspan-color-text-quaternary);
 }
 .interspan-figures dt {
@@ -28,7 +28,79 @@
   white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
+/* Choosing: each figure is a tab for the chart under it. Names stand over their numbers, at a part's size, and one hairline
+   runs under them all; the chosen one's is ink. Nothing but color changes, so the row never moves. */
+.interspan-figures[data-choice] {
+  gap: 0;
+}
+.interspan-figures[data-choice] > * {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--interspan-space-4) var(--interspan-space-16) var(--interspan-space-16) 0;
+  border: 0;
+  border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+  border-radius: 0;
+  background: none;
+  text-align: start;
+}
+.interspan-figures[data-choice] > button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.interspan-figure-name {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-figure-value {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  color: var(--interspan-color-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-figures[data-choice] > [aria-pressed="true"] {
+  border-block-end-color: var(--interspan-color-bg-inverse);
+}
+/* The chosen one is in ink, the rest a step softer, so the eye starts where the chart does. */
+.interspan-figures[data-choice] .interspan-figure-value {
+  color: var(--interspan-color-text-secondary);
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-figures[data-choice] > [aria-pressed="true"] :is(.interspan-figure-name, .interspan-figure-value) {
+  color: var(--interspan-color-text);
+}
+.interspan-figures[data-choice][aria-busy="true"] .interspan-figure-value {
+  color: var(--interspan-color-text-quaternary);
+}
+/* The ring reaches 8 past the words at the start, as a tab's does, and stops short of the next figure and of the hairline. */
+.interspan-figures[data-choice] > button:focus-visible {
+  outline: none;
+}
+.interspan-figures[data-choice] > button:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--interspan-space-8) * -1) var(--interspan-space-12);
+  inset-block: calc(var(--interspan-space-8) * -1) var(--interspan-space-4);
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+@media (hover: hover) {
+  .interspan-figures[data-choice]:not([aria-busy="true"]) > button:hover :is(.interspan-figure-name, .interspan-figure-value) {
+    color: var(--interspan-color-text);
+  }
+}
 @media (max-width: 639px) {
+  .interspan-figures[data-choice] > :nth-child(n + 3) {
+    padding-block-start: var(--interspan-space-16);
+  }
   .interspan-figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
