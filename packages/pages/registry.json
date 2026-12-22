@@ -1,5 +1,5 @@
 {
-  "version": "0.122.0",
+  "version": "0.123.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -12,6 +12,7 @@
         "hold.ts",
         "styles/base.css",
         "styles/marks.css",
+        "styles/contrast.css",
         "styles/scroll.css",
         "scroll-thumb.tsx",
         "scroll-state.ts",

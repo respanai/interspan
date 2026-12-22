@@ -223,6 +223,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       selectable={Boolean(props.onSelect ?? props.href)}
       empty={props.data !== undefined && n === 0}
       loading={props.data === undefined}
+      held={props.loading}
       tip={tip}
       table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={all} format={format} />}
       onKeyDown={onKeyDown}

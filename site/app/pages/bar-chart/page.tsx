@@ -33,6 +33,7 @@ export default function Page() {
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
           rows={[
             [<Code key="a" copy>data</Code>, "Rows, in order along x. Left out while loading", "Required"],
+            [<Code key="a2" copy>loading</Code>, "Other rows are on their way: the ones drawn go faint and keep their place", "false"],
             [<Code key="b" copy>x</Code>, "A key: dates, ISO date strings, numbers or names", "Required"],
             [<Code key="c" copy>y</Code>, "A key, or series: key, name, tone, brand, previous", "Required"],
             [<Code key="d" copy>label</Code>, "What the chart is, for screen readers", "Required"],

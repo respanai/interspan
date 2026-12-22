@@ -100,13 +100,13 @@
   --interspan-size-measure-reading: 68ch;
   --interspan-size-logo: 15px;
   --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
-  --interspan-size-mark: 12px;
+  --interspan-size-mark: max(12px, 0.75rem);
   --interspan-size-inspector: 384px;
-  --interspan-size-sidebar: 240px;
+  --interspan-size-sidebar: max(240px, 15rem);
   --interspan-size-rail-narrow: 208px;
-  --interspan-size-box: 16px;
-  --interspan-size-icon: 16px;
-  --interspan-size-icon-large: 20px;
+  --interspan-size-box: max(16px, 1rem);
+  --interspan-size-icon: max(16px, 1rem);
+  --interspan-size-icon-large: max(20px, 1.25rem);
   --interspan-size-input-phone: max(16px, 1rem);
   --interspan-size-chart-small: 160px;
   --interspan-size-chart-large: 280px;

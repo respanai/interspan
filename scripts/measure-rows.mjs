@@ -75,7 +75,7 @@ export async function measureRows(browser, base, eq) {
       list.replaceChildren(...Array.from({ length: 12 }, () => item.cloneNode(true)));
     }, listMarkup);
     const first = p.locator(".interspan-heading + .interspan-rows button").first();
-    for (const [width, height, sticky] of [[800, 480, true], [800, 320, false], [800, 600, true], [390, 568, false]]) {
+    for (const [width, height, sticky] of [[800, 512, true], [800, 320, false], [800, 600, true], [390, 568, false]]) {
       await p.setViewportSize({ width, height });
       await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
       const at = width + "x" + height;

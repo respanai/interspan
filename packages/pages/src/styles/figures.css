@@ -1,8 +1,9 @@
-/* Figures: numbers at title size over their names at label size. The name is read after the number. */
+/* Figures: numbers at title size over their names at label size. The name is read after the number. Four to a row, and
+   fewer where larger text would run one number into the next. */
 @layer interspan.components {
 .interspan-figures {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--interspan-unit) * 14, (100% - 3 * var(--interspan-layout-gutter)) / 4)), 1fr));
   gap: var(--interspan-space-24) var(--interspan-layout-gutter);
   margin: 0;
 }
@@ -10,6 +11,9 @@
   display: flex;
   flex-direction: column-reverse;
   gap: var(--interspan-space-8);
+}
+.interspan-figures[aria-busy="true"] dd {
+  color: var(--interspan-color-text-quaternary);
 }
 .interspan-figures dt {
   font: var(--interspan-font-label);

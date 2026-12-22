@@ -65,7 +65,7 @@ export default function Page() {
               <Code key="1" copy>
                 columns
               </Code>,
-              "name, align (end), tone (soft), narrow, wide (takes what is left), under (its own line on a phone, as wide as the table), nowrap, fold (under 640 it stands under the first column in small soft words, so the row fits), hint (a few words in a tooltip on the name), sortable, hidden (left out, its cells still given), width (what onResize gave)",
+              "name, align (end), tone (soft), narrow, wide (takes what is left), under (its own line on a phone, as wide as the table), nowrap, fold (on a phone, and in a table of six columns or more under 720, it stands under the first column in small soft words, so the row fits; named puts the column’s name before it, as Created Oct 23), hint (a few words in a tooltip on the name), sortable, hidden (left out, its cells still given), width (what onResize gave)",
               "Required",
             ],
             [

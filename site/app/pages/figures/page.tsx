@@ -16,7 +16,10 @@ export default function Page() {
       <Section name="Props">
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[[<Code key="1" copy>items</Code>, "Each a value, with its unit, and a name.", "Required"]]}
+          rows={[
+            [<Code key="1" copy>items</Code>, "Each a value, with its unit, and a name.", "Required"],
+            [<Code key="2" copy>loading</Code>, "New figures are on their way: the ones shown go faint and keep their place.", "false"],
+          ]}
         />
       </Section>
       <Source name="figures" />

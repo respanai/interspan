@@ -24,6 +24,10 @@
 .interspan-chart[data-size="small"] {
   block-size: var(--interspan-size-chart-small);
 }
+/* While other rows load, the ones drawn go faint and keep their place. */
+.interspan-chart[data-held] {
+  opacity: var(--interspan-opacity-held);
+}
 /* Lying down, the chart is as tall as its rows: a line for each bar. */
 .interspan-chart[data-horizontal] {
   block-size: auto;
