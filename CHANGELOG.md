@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.136.0 (2026-12-22)
+
+- Award: three more pictures, `target`, `star` and `swords`.
+- The same in `@interspan/solid`.
+
 ## 0.135.0 (2026-12-22)
 
 - Award: a pixel picture in place of an icon in a black square. `art` picks one of eight: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom. **Breaking**: `icon` is gone.
