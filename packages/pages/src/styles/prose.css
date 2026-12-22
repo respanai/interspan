@@ -81,6 +81,10 @@
     position: relative;
     padding-inline-start: var(--interspan-space-24);
   }
+  /* A bullet is a small mark, so it sits closer than a number, as in a List. */
+  :scope ul > li:where(:not([class*="interspan-"])) {
+    padding-inline-start: var(--interspan-space-16);
+  }
   :scope ul > li:where(:not([class*="interspan-"]))::before {
     content: "";
     position: absolute;

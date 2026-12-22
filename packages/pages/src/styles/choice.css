@@ -31,12 +31,31 @@
 /* The words are trimmed to their capitals and padded to the line's height, so one line sits in the middle and a second
    line grows the row downward. The mark centers on the first line, never between two. */
 .interspan-choice-option {
+  --interspan-choice-mark: var(--interspan-size-box);
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--interspan-space-8);
   padding-block: calc((var(--interspan-choice-height) - 1cap) / 2);
+  padding-inline-start: calc(var(--interspan-choice-mark) + var(--interspan-space-8));
   width: fit-content;
   cursor: pointer;
+}
+.interspan-choice-option:has(> .interspan-visually-hidden) {
+  padding-inline-start: var(--interspan-choice-mark);
+}
+/* Words that run to a second line stand closer to each other than to the next option, so the list still reads as options
+   and never as one paragraph. The hairline after the words shares their line while they fit, and drops under them, with
+   an item's step over it, only once they fill the row. The last option has nothing to part from. */
+.interspan-choice-option:has(+ .interspan-choice-option)::after,
+:not(.interspan-row) > div.interspan-choice:has(+ div.interspan-choice) > .interspan-choice-option::after {
+  content: "";
+  inline-size: var(--interspan-size-line);
+  block-size: 0;
+}
+.interspan-choice-option:has(+ .interspan-choice-option),
+:not(.interspan-row) > div.interspan-choice:has(+ div.interspan-choice) > .interspan-choice-option {
+  row-gap: var(--interspan-gap-item);
 }
 div.interspan-choice:not([data-invalid]) {
   margin-block: calc(var(--interspan-choice-slack) * -1);
@@ -61,12 +80,14 @@ fieldset.interspan-choice:not([data-invalid]) {
   }
 }
 .interspan-choice-option span {
+  max-inline-size: 100%;
+  line-height: 1.25;
   text-box: trim-both cap alphabetic;
 }
 .interspan-choice-option input {
-  position: relative;
-  flex: none;
-  margin-block: calc((1cap - var(--interspan-size-box)) / 2);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc((var(--interspan-choice-height) - var(--interspan-size-box)) / 2);
   display: grid;
   place-content: center;
   width: var(--interspan-size-box);

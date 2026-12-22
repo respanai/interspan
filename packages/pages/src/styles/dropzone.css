@@ -6,6 +6,10 @@
   flex-direction: column;
   min-height: 100%;
 }
+/* The button that chooses files is as wide as its words, whatever column the zone lays its hint in. */
+.interspan-dropzone .interspan-file-button {
+  align-self: start;
+}
 .interspan-dropzone-frame {
   position: absolute;
   inset: 0;

@@ -41,6 +41,14 @@
   cursor: pointer;
   transition: background-color var(--interspan-duration-fast);
 }
+/* A finger gets its full target a day, down to where seven of them would be wider than the window. */
+@media (pointer: coarse) {
+  .interspan-calendar-step,
+  .interspan-calendar-days button {
+    width: min(var(--interspan-size-target), calc((100vw - var(--interspan-space-40)) / 7));
+    height: var(--interspan-size-target);
+  }
+}
 .interspan-calendar-step::before {
   content: "";
   width: var(--interspan-size-box);

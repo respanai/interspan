@@ -37,8 +37,11 @@
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
-/* The controls determine the row's minimum height, including in a clipped workspace toolbar. */
+/* The controls stand on the title's line and never part it from the words under it: they take only the room the title's
+   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. In a frame's
+   bar, whose edge clips, they keep their whole height. */
 .interspan-heading-actions {
+  margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
   grid-column: 2;
   grid-row: 1;
   align-self: center;
@@ -48,6 +51,9 @@
   align-items: center;
   justify-content: end;
   gap: var(--interspan-space-8);
+}
+.interspan-app-frame-bar .interspan-heading-actions {
+  margin-block: 0;
 }
 /* On a phone a page title keeps the whole line: its actions stand under it and its line, at the start, 24 below what
    is above them. Standing on their own they are as tall as their controls, so nothing overhangs the rows around them. */
@@ -60,8 +66,11 @@
     grid-row: auto;
     order: 1;
     justify-content: start;
-    block-size: auto;
-    margin-block-start: calc(var(--interspan-space-24) - var(--interspan-heading-gap));
+    margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
+  }
+  /* A smaller title shares its line with its actions; its words still take the whole width under both. */
+  .interspan-heading > .interspan-heading-description {
+    grid-column: 1 / -1;
   }
 }
 /* A page title's tools (filters, a search) span the line under the title and its words, a part's step below: they shape

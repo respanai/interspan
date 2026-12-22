@@ -77,11 +77,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.555,
+          0.535,
           0.004,
           90
         ],
-        "hex": "#747370"
+        "hex": "#6e6d6b"
       },
       "$description": "Meta text"
     },
@@ -449,11 +449,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.555,
+          0.535,
           0.004,
           90
         ],
-        "hex": "#747370"
+        "hex": "#6e6d6b"
       },
       "$description": "Counts, times and meta"
     },
@@ -602,6 +602,18 @@
         "hex": "#cb7229"
       },
       "$description": "Warning"
+    },
+    "warning-text": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.524,
+          0.102,
+          55
+        ],
+        "hex": "#96582a"
+      },
+      "$description": "Words that warn: the warning hue mixed toward the ink until it reads"
     },
     "success": {
       "$value": {
@@ -1228,6 +1240,17 @@
           55
         ],
         "hex": "#eb883b"
+      }
+    },
+    "warning-text": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.793,
+          0.109,
+          55
+        ],
+        "hex": "#f2a976"
       }
     },
     "success": {

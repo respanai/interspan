@@ -52,12 +52,12 @@ export default function Page() {
               <Code key="5" copy>
                 value
               </Code>,
-              "The open tab's name, when the page holds it. Give onValueChange with it.",
+              "The open tab's name, when the page holds it. Give onChange with it.",
               "None",
             ],
             [
               <Code key="6" copy>
-                onValueChange
+                onChange
               </Code>,
               "Runs with the name of the tab chosen.",
               "None",

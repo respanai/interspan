@@ -30,8 +30,9 @@ export type AgentWorkspaceProps = {
 export function AgentWorkspace(props: AgentWorkspaceProps) {
   const workspace = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const wasOpen = useRef(false);
   const isOpen = !!props.inspector;
+  // Focus follows the inspector only when it opens in front of the reader. A page that loads with it open leaves focus alone.
+  const wasOpen = useRef(isOpen);
   useLayoutEffect(() => {
     if (isOpen === wasOpen.current) return;
     wasOpen.current = isOpen;

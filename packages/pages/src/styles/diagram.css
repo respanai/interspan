@@ -8,7 +8,7 @@
   margin: 0;
   padding: var(--interspan-space-24) var(--interspan-space-16);
   background: var(--interspan-color-bg-subtle);
-  overflow-x: auto;
+  position: relative;
   --mermaid-fontFamily: var(--interspan-font-family-sans);
   --mermaid-background: var(--interspan-color-bg-subtle);
   --mermaid-textColor: var(--interspan-color-text);
@@ -62,14 +62,18 @@
   --mermaid-pieSectionTextColor: var(--interspan-color-text-inverse);
   --mermaid-pieLegendTextColor: var(--interspan-color-text-secondary);
 }
-/* The drawing keeps its own width up to the column's, centered; past that it scales down to fit. */
-.interspan-diagram-drawing {
-  display: flex;
-  justify-content: center;
-}
+/* The drawing keeps its own width up to the column's, centered. Past that it scales down only while its 14 words stay 12;
+   narrower still, it scrolls sideways, so a wide drawing on a phone is read and not guessed at. */
 .interspan-diagram-drawing svg {
   display: block;
-  flex: 0 1 auto;
+  margin-inline: auto;
+  min-inline-size: calc(var(--interspan-diagram-width, 0%) * 12 / 14);
   height: auto;
+}
+/* Corners are the system's: a step's box, an actor and a label are square like every surface around them. A shape that
+   means something by its roundness (a stadium, a circle) is a path or an ellipse and keeps it. */
+.interspan-diagram-drawing rect:is([rx="3"], [rx="5"], [rx="6"]) {
+  rx: var(--interspan-radius);
+  ry: var(--interspan-radius);
 }
 }

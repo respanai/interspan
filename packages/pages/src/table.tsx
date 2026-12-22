@@ -15,6 +15,8 @@ export type TableState = { kind: "empty"; message: string } | { kind: "error"; m
 
 export type TableColumn = {
   name: string;
+  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
+  hideName?: boolean;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
   tone?: "primary" | "secondary";
@@ -67,7 +69,7 @@ export function Table(props: {
   const isBlank = props.loading === true && (props.state !== undefined || props.rows.length === 0);
   const state = isBlank ? undefined : props.state;
   const nameOf = (c: TableColumn, j: number) => {
-    if (props.header === false) return <span className="interspan-visually-hidden">{c.name}</span>;
+    if (props.header === false || c.hideName) return <span className="interspan-visually-hidden">{c.name}</span>;
     const onSort = c.sortable ? props.onSort : undefined;
     const direction = props.sort?.column === j ? props.sort.direction : undefined;
     const name = onSort ? (

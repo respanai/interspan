@@ -169,7 +169,7 @@
   color: var(--interspan-color-success);
 }
 .interspan-properties dd[data-tone="warning"] {
-  color: var(--interspan-color-warning);
+  color: var(--interspan-color-warning-text);
 }
 .interspan-properties dd[data-tone="error"] {
   color: var(--interspan-color-error);

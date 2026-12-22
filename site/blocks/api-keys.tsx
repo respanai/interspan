@@ -54,7 +54,7 @@ export default function ApiKeys() {
           { name: "Name" },
           { name: "Key", narrow: true },
           { name: "Last used", narrow: true },
-          { name: "", narrow: true, align: "end" },
+          { name: "Actions", hideName: true, narrow: true, align: "end" },
         ]}
         rows={KEYS.map((key) => [
           key.name,

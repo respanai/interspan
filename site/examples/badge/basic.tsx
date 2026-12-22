@@ -1,8 +1,10 @@
-import { Badge, Method, Row, Stack, Text } from "interspan/pages";
+import { Badge, Method, Row, Stack, Table } from "interspan/pages";
+
+const METHODS = ["GET", "POST", "PATCH", "DELETE"] as const;
 
 export default function BadgeBasic() {
   return (
-    <Stack gap={24}>
+    <Stack gap={40}>
       <Row gap={8}>
         <Badge tone="neutral">Beta</Badge>
         <Badge tone="success">Live</Badge>
@@ -10,16 +12,12 @@ export default function BadgeBasic() {
         <Badge tone="error">Removed</Badge>
         <Badge tone="unread">Unread</Badge>
       </Row>
-      <Stack gap={12}>
-        {(["GET", "POST", "PATCH", "DELETE"] as const).map((m) => (
-          <Row key={m} gap={8} align="baseline">
-            <Method method={m} />
-            <Text as="span" size="body">
-              /v1/keys
-            </Text>
-          </Row>
-        ))}
-      </Stack>
+      <Table
+        label="Endpoints"
+        header={false}
+        columns={[{ name: "Method", narrow: true }, { name: "Path" }]}
+        rows={METHODS.map((m) => [<Method key={m} method={m} />, "/v1/keys"])}
+      />
     </Stack>
   );
 }

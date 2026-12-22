@@ -1,8 +1,8 @@
 "use client";
-import { useId, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useId, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { DateInput } from "./date-input";
 import { flag, passThrough, type FieldPassThroughProps } from "./flag";
-import { useFieldError } from "./field-error";
+import { useValidity } from "./validity";
 
 type Common = {
   /** Left out, the page decides: small in an app or screen Page, large elsewhere. large in a form; small beside small buttons, as in a filter row. Same heights as Button. */
@@ -76,7 +76,7 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: 
  */
 export function Field({ ref, ...props }: Common & (Line | Lines)) {
   const id = useId();
-  const error = useFieldError(props.name, props.error);
+  const { error, onInvalid, clear } = useValidity(props.name, props.error);
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   // What was passed on comes first, so the field's own attributes win.
@@ -92,6 +92,8 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
     value: props.value,
     defaultValue: props.defaultValue,
     onChange: props.onChange && ((e: { currentTarget: { value: string } }) => props.onChange?.(e.currentTarget.value)),
+    onInput: clear,
+    onInvalid: (e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => onInvalid(e),
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : props.hint ? hintId : undefined,
     onBlur: () => props.onBlur?.(),
@@ -118,7 +120,11 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
           name={props.name}
           value={props.value}
           defaultValue={props.defaultValue}
-          onChange={props.onChange}
+          onChange={(day) => {
+            clear();
+            props.onChange?.(day);
+          }}
+          onInvalid={onInvalid}
           placeholder={props.placeholder}
           required={props.required}
           disabled={props.disabled}

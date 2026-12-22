@@ -12,7 +12,9 @@ export function DateInput(props: {
   name: string;
   value: string | undefined;
   defaultValue: string | undefined;
-  onChange: ((value: string) => void) | undefined;
+  onChange: (value: string) => void;
+  /** The form's check found the day missing: the box takes the focus the hidden input cannot. */
+  onInvalid: (e: Event & { currentTarget: HTMLInputElement }, focusOn: HTMLElement | undefined) => void;
   placeholder: string | undefined;
   required: boolean | undefined;
   disabled: boolean | undefined;
@@ -66,7 +68,8 @@ export function DateInput(props: {
         <span>{value() ? formatDay(value()) : (props.placeholder ?? "Pick a day")}</span>
       </button>
       <span hidden>
-        <input type="hidden" name={props.name} value={value()} required={props.required} />
+        {/* Text, not hidden: a browser checks no hidden input, so a required day would never be asked for. */}
+        <input name={props.name} value={value()} required={props.required && !props.disabled} onInvalid={(e) => props.onInvalid(e, trigger())} />
       </span>
       <Show when={host().container}>
         {(container) => (
@@ -91,7 +94,7 @@ export function DateInput(props: {
                 autoFocus
                 onPick={(day) => {
                   if (props.value === undefined) setOwn(day);
-                  props.onChange?.(day);
+                  props.onChange(day);
                   close(true);
                 }}
               />

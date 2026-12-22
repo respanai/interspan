@@ -1,5 +1,6 @@
 "use client";
 import { useId, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { FOCUSABLE } from "./focus-stop";
 import { measureOverflow } from "./scroll-state";
 import { zoomAt } from "./zoom";
 
@@ -30,6 +31,7 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     if (!bar || !box || !parent) return;
     let linger = 0;
     let travel = 0;
+    let isOurStop = false;
     // The bar follows the scroll on the compositor: the box names its scroll as a timeline, the parent lets its sibling see it.
     const scope = parent.style.getPropertyValue("timeline-scope");
     parent.style.setProperty("timeline-scope", scope ? `${scope}, ${timeline}` : timeline);
@@ -45,6 +47,15 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     };
     const place = () => {
       const scrolls = measureOverflow(box, isX ? "x" : "y") > 1;
+      // A box that scrolls and holds nothing to focus or choose (code, a diff, a drawing) is itself a stop, so the keyboard can scroll it.
+      const isStop = (measureOverflow(box, "x") > 1 || measureOverflow(box, "y") > 1) && !box.querySelector(`${FOCUSABLE}, [role="option"]`);
+      if (isStop && !box.hasAttribute("tabindex")) {
+        box.tabIndex = 0;
+        isOurStop = true;
+      } else if (!isStop && isOurStop) {
+        box.removeAttribute("tabindex");
+        isOurStop = false;
+      }
       bar.toggleAttribute("data-scrolls", scrolls);
       if (!scrolls) return;
       const css = getComputedStyle(bar);

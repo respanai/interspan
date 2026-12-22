@@ -62,7 +62,7 @@
   color: var(--interspan-color-error);
 }
 .interspan-text[data-tone="warning"] {
-  color: var(--interspan-color-warning);
+  color: var(--interspan-color-warning-text);
 }
 .interspan-text[data-tone="success"] {
   color: var(--interspan-color-success);

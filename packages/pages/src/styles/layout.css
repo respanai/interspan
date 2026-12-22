@@ -21,7 +21,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: var(--interspan-space-8);
+  /* Beside each other they are one row, 8 apart. Wrapped, each line is a part of its own, so a label always stands closer
+     to its box than to the box above it. */
+  gap: var(--interspan-gap-part) var(--interspan-space-8);
   min-width: 0;
   max-inline-size: var(--interspan-size-measure-reading);
 }
@@ -63,6 +65,17 @@
 .interspan-row > :is(.interspan-field, .interspan-select) {
   flex: 1 1 0;
   min-inline-size: 0;
+}
+/* On a phone two fields keep a field's least width and wrap when they cannot, a part's step apart, so no label, value or
+   hint is squeezed to a few words a line. */
+@media (max-width: 639px) {
+  .interspan-row:has(> :is(.interspan-field, .interspan-select) ~ :is(.interspan-field, .interspan-select)) {
+    flex-wrap: wrap;
+    row-gap: var(--interspan-gap-part);
+  }
+  .interspan-row:has(> :is(.interspan-field, .interspan-select) ~ :is(.interspan-field, .interspan-select)) > :is(.interspan-field, .interspan-select) {
+    min-inline-size: var(--interspan-space-168);
+  }
 }
 /* Plain has no fill, so its side padding is empty room: at either end of a row (a Row, a Form's buttons or note, a
    Dialog's buttons) it hangs, and its words meet the edge, at whatever size the button or its group gives it. */

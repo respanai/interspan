@@ -1,7 +1,7 @@
 "use client";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { flag } from "./flag";
-import { useFieldError } from "./field-error";
+import { useValidity } from "./validity";
 
 export type SelectOption = { value: string; label: string };
 
@@ -36,7 +36,7 @@ export function Select(
   ),
 ) {
   const id = useId();
-  const error = useFieldError(props.name, props.error);
+  const { error, onInvalid, clear } = useValidity(props.name, props.error);
   const isPressing = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
@@ -63,6 +63,8 @@ export function Select(
           value={props.value}
           defaultValue={props.value === undefined ? (props.defaultValue ?? (props.placeholder ? "" : undefined)) : undefined}
           onChange={props.onChange && ((e) => props.onChange?.(e.currentTarget.value))}
+          onInput={clear}
+          onInvalid={(e) => onInvalid(e)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           onFocus={() => {

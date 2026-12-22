@@ -3,7 +3,8 @@ export type WorkTagProps = {
   label: string;
   /** A category color from the data source. Only three or six hex digits with a leading # are accepted. */
   color?: string;
-  tone?: "neutral" | "blue" | "violet" | "green" | "orange" | "red" | "teal" | "pink" | "brown";
+  /** "violet" is the old name of purple, kept for now. */
+  tone?: "neutral" | "blue" | "purple" | "violet" | "green" | "orange" | "red" | "teal" | "pink" | "brown";
 };
 
 export type WorkItem = {

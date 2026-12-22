@@ -1,13 +1,15 @@
 import type { DrawnDiagram } from "./code-types";
+import { ScrollThumb } from "./scroll-thumb";
 
 /**
  * A diagram drawn by `drawDiagram` from @interspan/solid/diagram, on the code wash. `label` says what it shows, for a screen
- * reader. It is finished SVG, so it renders on the server and in a static page as it is.
+ * reader. It is finished SVG, so it renders on the server and in a static page as it is. Too wide for its room, it scrolls sideways.
  */
 export function Diagram(props: { diagram: DrawnDiagram; label: string }) {
   return (
-    <figure class="interspan-diagram" role="img" aria-label={props.label}>
-      <div class="interspan-diagram-drawing" innerHTML={props.diagram.svg} />
+    <figure class="interspan-diagram" style={{ "--interspan-diagram-width": `${props.diagram.width}px` }}>
+      <div class="interspan-diagram-drawing interspan-scroll" data-axis="x" role="img" aria-label={props.label} innerHTML={props.diagram.svg} />
+      <ScrollThumb axis="x" />
     </figure>
   );
 }

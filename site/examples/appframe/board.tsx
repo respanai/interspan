@@ -81,7 +81,7 @@ export default function AppFrameBoard() {
       }
       inspector={
         run ? (
-          <Inspector title={run.name} meta={run.id} onClose={() => setChosen(null)}>
+          <Inspector title={run.name} description={run.id} onClose={() => setChosen(null)}>
             <InspectorSection name="Run">
               <Properties
                 items={[

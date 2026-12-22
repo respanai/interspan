@@ -2,6 +2,9 @@
    choice.css's; this file draws only the track and its thumb. Off is a quiet gray track with the thumb at the start; on
    is the ink fill a primary button has, with the thumb at the end. */
 @layer interspan.components {
+.interspan-choice-option:has(> input[role="switch"]) {
+  --interspan-choice-mark: calc(var(--interspan-size-box) * 2);
+}
 .interspan-choice-option input[role="switch"] {
   --interspan-switch-inset: calc((var(--interspan-size-box) - var(--interspan-size-mark)) / 2);
   width: calc(var(--interspan-size-box) * 2);

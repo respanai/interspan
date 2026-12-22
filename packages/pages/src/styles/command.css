@@ -65,7 +65,7 @@
   padding: 0;
   border: var(--interspan-size-line) solid var(--interspan-color-border);
   border-radius: var(--interspan-radius-surface);
-  background: var(--interspan-color-bg);
+  background: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
   opacity: 0;
   translate: 0 var(--interspan-travel);
@@ -175,7 +175,7 @@
   }
 }
 .interspan-command-item[aria-selected="true"] {
-  background: var(--interspan-color-bg-subtle);
+  background: var(--interspan-color-bg-raised-hover);
 }
 .interspan-command-title {
   flex: 1;

@@ -30,6 +30,9 @@ export function Callout(
   const action = children(() => props.action);
   const icon = children(() => props.icon);
   const kind = () => props.kind ?? CALLOUT_KIND[props.tone];
+  const body = children(() => props.children);
+  // Words written straight in (a sentence, or a sentence with a link in it) are one line of text, not loose parts.
+  const isWords = () => body.toArray().some((child) => typeof child === "string" || typeof child === "number");
   return (
     <div {...passThrough(props)} class="interspan-callout" role="note" data-tone={props.tone}>
       <Show when={kind() !== false}>
@@ -42,7 +45,9 @@ export function Callout(
           </div>
         </Show>
       </Show>
-      {props.children}
+      <Show when={isWords()} fallback={body()}>
+        <div class="interspan-callout-text">{body()}</div>
+      </Show>
       <Show when={action()}>
         <div class="interspan-callout-action">{action()}</div>
       </Show>

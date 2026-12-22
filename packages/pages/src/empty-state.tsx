@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 
 export type EmptySuggestion = {
   label: string;
+  /** A second line under the label. */
+  description?: string;
+  /** @deprecated Use `description`. */
   detail?: string;
   onSelect: () => void;
 };
@@ -25,7 +28,7 @@ export function EmptyState(props: {
           {props.suggestions.map((s) => (
             <button key={s.label} type="button" className="interspan-empty-suggestion" onClick={s.onSelect}>
               <span className="interspan-empty-suggestion-label">{s.label}</span>
-              {s.detail && <span className="interspan-empty-suggestion-detail">{s.detail}</span>}
+              {(s.description ?? s.detail) && <span className="interspan-empty-suggestion-detail">{s.description ?? s.detail}</span>}
             </button>
           ))}
         </div>

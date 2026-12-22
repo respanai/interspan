@@ -1,4 +1,4 @@
-import { children, createEffect, Show, type JSX } from "solid-js";
+import { children, createEffect, Show, untrack, type JSX } from "solid-js";
 import { AppFrame } from "./app-frame";
 
 export type AgentWorkspaceFit = "content" | "screen";
@@ -24,8 +24,9 @@ export type AgentWorkspaceProps = {
 export function AgentWorkspace(props: AgentWorkspaceProps) {
   let workspace!: HTMLDivElement;
   let opener: HTMLElement | null = null;
-  let wasOpen = false;
   const inspector = children(() => props.inspector);
+  // Focus follows the inspector only when it opens in front of the reader. A page that loads with it open leaves focus alone.
+  let wasOpen = untrack(() => !!inspector());
   createEffect(() => {
     const isOpen = !!inspector();
     if (isOpen === wasOpen) return;

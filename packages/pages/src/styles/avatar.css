@@ -34,7 +34,7 @@
   letter-spacing: var(--interspan-tracking-code);
   text-transform: uppercase;
 }
-.interspan-avatar[data-size="medium"] .interspan-avatar-mark {
+.interspan-avatar[data-size="large"] .interspan-avatar-mark {
   width: var(--interspan-control-small-height);
   height: var(--interspan-control-small-height);
 }

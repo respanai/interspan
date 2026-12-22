@@ -15,6 +15,8 @@ export type TableState = { kind: "empty"; message: string } | { kind: "error"; m
 
 export type TableColumn = {
   name: string;
+  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
+  hideName?: boolean;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
   tone?: "primary" | "secondary";
@@ -93,7 +95,7 @@ export function Table(props: {
         c.name
       );
     return (
-      <Show when={props.header !== false} fallback={<span class="interspan-visually-hidden">{c.name}</span>}>
+      <Show when={props.header !== false && !c.hideName} fallback={<span class="interspan-visually-hidden">{c.name}</span>}>
         <Show when={c.hint} fallback={name()}>
           {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
         </Show>

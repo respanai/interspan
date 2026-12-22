@@ -38,7 +38,7 @@ const RESPONSE = `{
   "opened_at": "2026-12-13T05:40:12Z"
 }`;
 
-const FIELDS = [{ name: "Field", nowrap: true }, { name: "What it is" }, { name: "", tone: "secondary" as const, narrow: true }];
+const FIELDS = [{ name: "Field", nowrap: true }, { name: "What it is" }, { name: "Required", hideName: true, tone: "secondary" as const, narrow: true }];
 
 export default function Reference() {
   return (

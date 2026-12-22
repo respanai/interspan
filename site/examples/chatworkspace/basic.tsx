@@ -2,7 +2,8 @@
 import { useRef, useState } from "react";
 import { Button, ChatReference, ChatWorkspace, Field, Form, Heading, Inspector, InspectorSection, List, Menu, MessageRun, MessageRunItem, PromptBox, Properties, Text, ToolChain } from "interspan/pages";
 
-export default function ChatWorkspaceBasic() {
+/** `as`: h1 where the screen is the page. */
+export default function ChatWorkspaceBasic(props: { as?: "h1" | "h2" }) {
   const [text, setText] = useState("");
   const [details, setDetails] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
@@ -16,8 +17,8 @@ export default function ChatWorkspaceBasic() {
   return <ChatWorkspace
     label="Design conversation"
     canvasRef={canvas}
-    toolbar={<Heading size="title" title="#design" actions={<Button size="small" aria-expanded={details} onClick={() => setDetails(!details)}>Details</Button>} />}
-    inspector={details ? <Inspector title="Conversation" meta="Shared with the team" onClose={() => setDetails(false)}>
+    toolbar={<Heading as={props.as} size="title" title="#design" actions={<Button size="small" aria-expanded={details} onClick={() => setDetails(!details)}>Details</Button>} />}
+    inspector={details ? <Inspector title="Conversation" description="Shared with the team" onClose={() => setDetails(false)}>
       <InspectorSection name="People"><List variant="plain" items={["Alex Li", "Pat Kim", "Sam Chen", "Claude Code"]} /></InspectorSection>
       <InspectorSection name="Work"><Properties items={[{ name: "Folder", value: "/projects/search" }, { name: "Model", value: "Default" }]} /></InspectorSection>
       <InspectorSection name="Comment"><Form size="small" density="compact" onSubmit={(e) => e.preventDefault()} actions={<Button variant="primary" type="submit">Comment</Button>}><Field label="Your comment" name="comment" multiline placeholder="Add a note for the team" /></Form></InspectorSection>

@@ -35,7 +35,7 @@ export default function Page() {
       </Section>
       <Section name="Menu">
         <Table
-          columns={[{ name: "", nowrap: true }, { name: "Phone" }, { name: "Tablet" }]}
+          columns={[{ name: "Part", hideName: true, nowrap: true }, { name: "Phone" }, { name: "Tablet" }]}
           rows={[
             ["Links", "Menu", "Header"],
             ["Search", "Menu", "Header"],

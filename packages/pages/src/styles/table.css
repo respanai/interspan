@@ -9,6 +9,8 @@
   position: relative;
 }
 .interspan-table-wrap {
+  /* Holds a hidden column name inside the box that scrolls, so it never widens the page. */
+  position: relative;
   overflow-x: auto;
   container-type: inline-size;
   padding: var(--interspan-space-4);
@@ -26,6 +28,13 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   text-wrap: pretty;
+}
+/* On a phone a row is body text, as every item on the page is; the column names stay a step under it. */
+@media (max-width: 639px) {
+  .interspan-table tbody {
+    font: var(--interspan-font-body);
+    letter-spacing: var(--interspan-tracking-body);
+  }
 }
 /* A caption sits above, in the column names' voice, one step from them. */
 .interspan-table caption {

@@ -48,14 +48,14 @@ const roleRows = (names: RoleName[]) =>
   ]);
 
 const paletteColumns = [
-  { name: "", narrow: true },
+  { name: "Swatch", hideName: true, narrow: true },
   { name: "Token", narrow: true, nowrap: true },
   { name: "OKLCH", nowrap: true },
   { name: "Hex", narrow: true, nowrap: true },
   { name: "Use" },
 ];
 const roleColumns = [
-  { name: "", narrow: true },
+  { name: "Swatch", hideName: true, narrow: true },
   { name: "Token", narrow: true, nowrap: true },
   { name: "From", narrow: true, nowrap: true },
   { name: "Use" },

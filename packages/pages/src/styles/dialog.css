@@ -130,6 +130,17 @@
   align-items: center;
   gap: var(--interspan-space-8);
 }
+/* On a phone every dialog's buttons are a finger high with the phone's words, whatever the dialog holds: a confirm, a
+   secret and a form answer with the same button. */
+@media (max-width: 639px) {
+  .interspan-dialog-actions .interspan-button {
+    --interspan-control-height: var(--interspan-control-large-height);
+    --interspan-control-padding: var(--interspan-control-large-padding);
+    --interspan-control-font: var(--interspan-font-body);
+    --interspan-control-tracking: var(--interspan-tracking-body);
+    --interspan-button-icon-size: var(--interspan-size-icon-large);
+  }
+}
 /* What went wrong, in place over the buttons, so they can try again without losing what they filled in. */
 .interspan-dialog-error {
   margin: 0;

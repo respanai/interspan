@@ -26,7 +26,7 @@ export default function Page() {
           columns={[{ name: "Variant", nowrap: true }, { name: "Use" }]}
           rows={[
             ["primary", "The one filled action in view."],
-            ["bracket", "A primary whose brackets open under a pointer, widening it. One per page, for the action the page is for."],
+            ["bracket", "A primary whose brackets open under a pointer, in its own padding, so it never changes size. One per page, for the action the page is for."],
             ["secondary", "The quiet action beside it."],
             ["plain", "Words with no fill, in a row of actions such as a header."],
             ["danger", "An action that deletes or cannot be undone. Filled in the error color."],
@@ -83,7 +83,7 @@ export default function Page() {
       </Section>
       <Section name="Tokens">
         <Table
-          columns={[{ name: "" }, { name: "Small", align: "end" }, { name: "Large", align: "end" }]}
+          columns={[{ name: "Measure", hideName: true }, { name: "Small", align: "end" }, { name: "Large", align: "end" }]}
           rows={[
             [
               "Height",

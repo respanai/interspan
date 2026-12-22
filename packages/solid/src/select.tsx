@@ -1,6 +1,6 @@
 import { type JSX, createEffect, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { flag } from "./flag";
-import { fieldError } from "./field-error";
+import { validity } from "./validity";
 
 export type SelectOption = { value: string; label: string };
 
@@ -38,7 +38,7 @@ export function Select(
   let select!: HTMLSelectElement;
   let isPressing = false;
   const [isKeyboardFocus, setIsKeyboardFocus] = createSignal(false);
-  const error = fieldError(() => props.name, () => props.error);
+  const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
   const errorId = `${id}-error`;
   const initial = untrack(() => props.defaultValue ?? (props.placeholder ? "" : undefined));
   // Set once the options are in, so the choice is one of them.
@@ -69,6 +69,8 @@ export function Select(
           required={props.required}
           disabled={props.disabled}
           onChange={(e) => props.onChange?.(e.currentTarget.value)}
+          onInput={clear}
+          onInvalid={(e) => onInvalid(e)}
           aria-invalid={error() ? true : undefined}
           aria-describedby={error() ? errorId : undefined}
           onFocus={() => {

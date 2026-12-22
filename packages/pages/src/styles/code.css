@@ -15,17 +15,18 @@
     align-items: flex-start;
     background: var(--interspan-code-wash, var(--interspan-color-bg-subtle));
     color: var(--interspan-code-ink, var(--interspan-color-text));
-    /* The Interspan theme for highlight(): ink, with one hue for each kind of word. Comments step back; punctuation recedes. */
+    /* The Interspan theme for highlight(): ink, with one hue for each kind of word, mixed toward the ink so every
+       word reads at 4.5 to 1 on the wash. Comments step back; punctuation recedes. */
     --interspan-code-foreground: var(--interspan-color-text);
     --interspan-code-token-comment: var(--interspan-color-text-tertiary);
     --interspan-code-token-punctuation: var(--interspan-color-text-secondary);
-    --interspan-code-token-keyword: var(--interspan-color-purple);
-    --interspan-code-token-function: var(--interspan-color-blue);
-    --interspan-code-token-string: var(--interspan-color-teal);
-    --interspan-code-token-string-expression: var(--interspan-color-teal);
-    --interspan-code-token-constant: var(--interspan-color-blue);
+    --interspan-code-token-keyword: color-mix(in oklch, var(--interspan-color-purple) 78%, var(--interspan-color-text));
+    --interspan-code-token-function: color-mix(in oklch, var(--interspan-color-blue) 78%, var(--interspan-color-text));
+    --interspan-code-token-string: color-mix(in oklch, var(--interspan-color-teal) 78%, var(--interspan-color-text));
+    --interspan-code-token-string-expression: color-mix(in oklch, var(--interspan-color-teal) 78%, var(--interspan-color-text));
+    --interspan-code-token-constant: color-mix(in oklch, var(--interspan-color-blue) 78%, var(--interspan-color-text));
     --interspan-code-token-parameter: var(--interspan-color-text);
-    --interspan-code-token-link: var(--interspan-color-blue);
+    --interspan-code-token-link: color-mix(in oklch, var(--interspan-color-blue) 78%, var(--interspan-color-text));
   }
   .interspan-code-block [data-token="comment"] {
     color: var(--interspan-code-token-comment);

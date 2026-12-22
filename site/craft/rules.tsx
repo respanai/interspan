@@ -325,7 +325,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       },
       {
         rule: "A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room.",
-        kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented showLabel", "Stat"],
+        kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented hideLabel={false}", "Stat"],
       },
       {
         rule: "A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off.",

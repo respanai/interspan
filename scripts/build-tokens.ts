@@ -3,6 +3,9 @@ import { writeFileSync } from "node:fs";
 import * as t from "../packages/pages/src/tokens.ts";
 
 const px = (n: number) => (n === 0 ? "0" : `${n}px`);
+/** A text size, or the unit every space and size is made of: n pixels, and more when the reader has set larger text in
+ *  their browser. Never less, so a site that shrinks its root (html at 62.5%) keeps the sizes written here. */
+const rem = (n: number) => `max(${px(n)}, ${num(n / 16)}rem)`;
 const num = (n: number) => String(Math.round(n * 10000) / 10000);
 /** A length that follows the unit: n is its value at 1440, where the unit is 8. */
 const u = (n: number) => `calc(var(--interspan-unit) * ${num(n / t.unit.value)})`;
@@ -16,7 +19,7 @@ const family = (f: object) => `var(--interspan-font-family-${"family" in f ? f.f
 const texts = (key: "product" | "fluid" | "touch") =>
   Object.entries(t.font).map(([name, f]) => {
     const fluid = `max(${px(f.floor)}, ${u(f.desktop[0])})`;
-    const size = key === "touch" ? px(f.touch) : key === "product" ? px(Math.max(f.touch, f.desktop[0])) : "cap" in f ? `min(${fluid}, ${px(f.cap)})` : fluid;
+    const size = key === "touch" ? rem(f.touch) : key === "product" ? rem(Math.max(f.touch, f.desktop[0])) : "cap" in f ? `min(${fluid}, ${px(f.cap)})` : fluid;
     return `--interspan-text-${name}: ${size};`;
   });
 const fonts = () => Object.entries(t.font).map(([name, f]) => `--interspan-font-${name}: ${f.weight} var(--interspan-text-${name})/${ratio(f)} ${family(f)};`);
@@ -32,13 +35,14 @@ const control = ([k, c]: [string, (typeof t.control)[keyof typeof t.control]]) =
   `--interspan-control-${k}-height: ${c.tap ? `calc(var(--interspan-size-target) - 2 * round(down, (var(--interspan-size-target) - ${u(c.height)}) / 2, 1px))` : `max(${px(c.height)}, ${u(40)})`};`,
   `--interspan-control-${k}-padding: ${u(c.padding)};`,
 ];
-const size = ([k, v]: [string, { value: number; fluid?: boolean; css?: string }]) => `--interspan-size-${k}: ${v.css ?? (v.fluid ? u(v.value) : px(v.value))};`;
+const size = ([k, v]: [string, { value: number; fluid?: boolean; text?: boolean; css?: string }]) =>
+  `--interspan-size-${k}: ${v.css ?? (v.fluid ? u(v.value) : v.text ? rem(v.value) : px(v.value))};`;
 
 const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
 
-  --interspan-unit: ${px(t.unit.value)};
+  --interspan-unit: ${rem(t.unit.value)};
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`))}
 
 ${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
@@ -78,7 +82,7 @@ ${lines(fonts())}
    An app or docs page never takes it: a wider window shows more, not the same thing bigger. */
 @media (min-width: ${t.breakpoint.desktop}px) {
   [data-interspan-fluid] {
-    --interspan-unit: clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)});
+    --interspan-unit: max(clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)}), ${num(t.unit.min / 16)}rem);
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`), "    ")}
 ${lines(Object.entries(t.control).flatMap(control), "    ")}
 ${lines(Object.entries(t.size).filter(([, v]) => "fluid" in v && v.fluid).map(size), "    ")}
@@ -124,7 +128,7 @@ ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css
 /* Under the desktop width the unit is fixed and so is the type. */
 @media (max-width: ${t.breakpoint.desktop - 1}px) {
   :root {
-    --interspan-unit: ${px(t.unit.touch)};
+    --interspan-unit: ${rem(t.unit.touch)};
 ${lines(layout(t.layout.tablet), "    ")}
 ${lines(texts("touch"), "    ")}
   }
@@ -132,7 +136,7 @@ ${lines(texts("touch"), "    ")}
 @media (max-width: ${t.breakpoint.phone - 1}px) {
   :root {
 ${lines(layout(t.layout.phone), "    ")}
-${lines(Object.entries(t.font).flatMap(([name, f]) => ("phone" in f ? [`--interspan-text-${name}: ${px(f.phone)};`] : [])), "    ")}
+${lines(Object.entries(t.font).flatMap(([name, f]) => ("phone" in f ? [`--interspan-text-${name}: ${rem(f.phone)};`] : [])), "    ")}
   }
 }
 `;
