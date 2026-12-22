@@ -22,8 +22,10 @@ export default function Page() {
             [<Code key="1" copy>items</Code>, "name, and href for a place, onSelect for an action, or form, the id of a form to submit (Sign out).", "Required"],
             [<Code key="group" copy>items[].group</Code>, "A change of group separates adjacent sets of actions.", "None"],
             [<Code key="mark" copy>items[].icon</Code>, "A mark in the leading column. Text stays aligned across rows.", "None"],
+            [<Code key="align" copy>align</Code>, "start, or end for a menu at the end of a row, such as a header's.", "start"],
             [<Code key="risk" copy>items[].danger</Code>, "Use for destructive actions that open a confirmation.", "false"],
             [<Code key="2" copy>size</Code>, "small, large", "small"],
+            [<Code key="variant" copy>variant</Code>, "secondary, or primary when opening it is the one filled action in view. Not with icon.", "secondary"],
           ]}
         />
       </Section>

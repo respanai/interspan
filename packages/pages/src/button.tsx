@@ -63,7 +63,8 @@ export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | 
 export function Button({ ref, ...props }: ButtonProps) {
   const isIconOnly = props.label !== undefined;
   // Words that leave the site end in the arrow Link draws, so a reader knows before the press. The page never types it.
-  const isOut = props.href !== undefined && /^https?:\/\//.test(props.href);
+  // One that opens in place (newTab false) stays with the reader's own product, so it has none.
+  const isOut = props.href !== undefined && props.newTab !== false && /^https?:\/\//.test(props.href);
   const variant = props.variant ?? "secondary";
   // The brand's mark (tokens: mark-open, mark-close), drawn by the stylesheet, so a brand with no mark gets a plain primary.
   const mark = variant === "bracket" ? <span className="interspan-button-mark" aria-hidden="true" /> : null;

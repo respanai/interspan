@@ -39,6 +39,7 @@ const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
 
   --interspan-unit: ${px(t.unit.value)};
+  --interspan-unit-fluid: clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)});
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`))}
 
 ${lines(Object.entries(t.fontFamily).map(([k, v]) => `--interspan-font-family-${k}: ${v};`))}
@@ -78,7 +79,7 @@ ${lines(fonts())}
    An app or docs page never takes it: a wider window shows more, not the same thing bigger. */
 @media (min-width: ${t.breakpoint.desktop}px) {
   [data-interspan-fluid] {
-    --interspan-unit: clamp(${px(t.unit.min)}, ${t.unit.vw}vw, ${px(t.unit.max)});
+    --interspan-unit: var(--interspan-unit-fluid);
 ${lines(t.space.map((n) => `--interspan-space-${n}: ${u(n)};`), "    ")}
 ${lines(Object.entries(t.control).flatMap(control), "    ")}
 ${lines(Object.entries(t.size).filter(([, v]) => "fluid" in v && v.fluid).map(size), "    ")}

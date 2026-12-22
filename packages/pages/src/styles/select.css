@@ -75,7 +75,7 @@
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
   pointer-events: none;
 }
-/* Focus: the system's ring, from the keyboard only, inside the box, like a Field. */
+/* Focus: a Field's hairline of ink, from the keyboard only (field.css). */
 .interspan-select select:focus-visible {
   outline: none;
 }

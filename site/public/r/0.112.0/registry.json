@@ -964,11 +964,6 @@
           "target": "components/interspan/dialog.tsx"
         },
         {
-          "path": "packages/pages/src/dialog-place.ts",
-          "type": "registry:file",
-          "target": "components/interspan/dialog-place.ts"
-        },
-        {
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"

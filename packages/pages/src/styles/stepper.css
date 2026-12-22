@@ -101,14 +101,13 @@
     font-weight: var(--interspan-font-weight-regular);
     white-space: nowrap;
   }
-  /* One ring: around the whole track when the number is reached from the keyboard, never on the number itself, and
-     none after a click, where the caret says where the typing goes. */
+  /* Focused, the whole track takes a Field's hairline of ink, never the number itself. */
   .interspan-stepper-track input:focus {
     outline: none;
   }
-  .interspan-stepper-track[data-keyboard-focus] {
-    outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
-    outline-offset: calc(var(--interspan-space-4) * 0);
+  .interspan-stepper-track:has(input:focus) {
+    outline: var(--interspan-size-line) solid var(--interspan-color-text);
+    outline-offset: calc(var(--interspan-size-line) * -1);
   }
   .interspan-stepper-track button:focus-visible {
     outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);

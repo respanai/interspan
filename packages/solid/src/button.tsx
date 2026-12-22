@@ -66,7 +66,7 @@ export type ButtonProps = Common & ((Labelled & (AsLink | AsButton | AsCopy)) | 
 export function Button(props: ButtonProps) {
   const isIconOnly = () => props.label !== undefined;
   // Words that leave the site end in the arrow Link draws, so a reader knows before the press. The page never types it.
-  const isOut = () => props.href !== undefined && /^https?:\/\//.test(props.href);
+  const isOut = () => props.href !== undefined && props.newTab !== false && /^https?:\/\//.test(props.href);
   const icon = children(() => props.icon);
   const leftIcon = children(() => props.leftIcon);
   const rightIcon = children(() => props.rightIcon);

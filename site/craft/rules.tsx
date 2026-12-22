@@ -210,7 +210,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-size-target"],
       },
       {
-        rule: "Focus shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint.",
+        rule: "Focus on a field is one hairline of ink, however it was reached. On anything pressed it shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint.",
         kept: [":focus-visible", "--interspan-color-focus-ring", "--interspan-size-focus"],
       },
       {
