@@ -168,6 +168,7 @@ import stat_row from "./stat/row";
 import stat_words from "./stat/words";
 import stepper_calculator from "./stepper/calculator";
 import steps_basic from "./steps/basic";
+import steps_done from "./steps/done";
 import switch_basic from "./switch/basic";
 import switch_settings from "./switch/settings";
 import table_basic from "./table/basic";
@@ -375,6 +376,7 @@ export const examples = {
   "stat/words": stat_words,
   "stepper/calculator": stepper_calculator,
   "steps/basic": steps_basic,
+  "steps/done": steps_done,
   "switch/basic": switch_basic,
   "switch/settings": switch_settings,
   "table/basic": table_basic,
