@@ -16,10 +16,10 @@ export default function Page() {
       [<Link key="demo" href="/demos/chat/" variant="inline">Full-screen chat demo</Link>, "A shared conversation, compact sidebar and docked details."],
     ]} /></Section>
     <Section name="Props"><Table columns={[{ name: "Prop" }, { name: "Use" }]} rows={[
-      [<Code key="toolbar">toolbar</Code>, "Title, view controls and details action."],
+      [<Code key="toolbar">toolbar</Code>, "Title, view controls and details action. It holds the page's edges in every state, so nothing in it moves when a panel or a terminal opens."],
       [<Code key="label">label</Code>, "Accessible name for the scrolling conversation."],
       [<Code key="children">children</Code>, "MessageRun groups and other conversation content."],
-      [<Code key="prompt">prompt</Code>, "A PromptBox held below history, aligned to its reading column."],
+      [<Code key="prompt">prompt</Code>, "A PromptBox held below history, aligned to its reading column. Its error takes the hint's place, so a failed send moves nothing."],
       [<Code key="status">status</Code>, "Optional quiet context below the prompt."],
       [<Code key="inspector">inspector</Code>, "Optional Inspector. Opening moves focus inside; closing returns it to the opener."],
       [<Code key="fit">fit</Code>, "AgentWorkspace content or screen sizing. Leave at content for chat."],

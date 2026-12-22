@@ -78,6 +78,10 @@
   align-items: flex-end;
   max-inline-size: calc(var(--interspan-space-168) * 4);
 }
+/* A Field that fills takes the Row's whole width with it: a toolbar's search or path. */
+.interspan-row:has(> .interspan-field[data-fill]) {
+  max-inline-size: none;
+}
 .interspan-row > :is(.interspan-field, .interspan-select) {
   flex: 1 1 0;
   min-inline-size: 0;
@@ -102,9 +106,18 @@
 :is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):last-child {
   margin-inline-end: calc(var(--interspan-control-padding) * -1);
 }
-/* Clipped workspaces cannot lend a button the margin outside a row. */
-:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:is(:first-child, :last-child) {
+/* A clipped workspace cannot lend a button the margin outside a row, so there the button gives up that side's padding, and
+   the wash it takes while its panel is open: its words still meet the edge. A mark has no words, and keeps its square. */
+:is(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:is(:first-child, :last-child) {
   margin-inline: 0;
+}
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup]):first-child {
+  padding-inline-start: 0;
+  background-color: transparent;
+}
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup]):last-child {
+  padding-inline-end: 0;
+  background-color: transparent;
 }
 .interspan-row[data-spread] {
   justify-content: space-between;

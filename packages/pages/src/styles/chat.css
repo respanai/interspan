@@ -17,8 +17,9 @@
   min-inline-size: 0;
   justify-content: center;
 }
-.interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"]) .interspan-app-frame:not([data-inspector]) > .interspan-app-frame-bar,
-.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-foot) {
+/* The title and its actions hold the page's edges, where every other page has them, so nothing in the bar moves when a
+   panel or a terminal opens. Only what is read keeps the reading column. */
+.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
   inline-size: 100%;
   max-inline-size: var(--interspan-size-measure-reading);
   margin-inline: auto;
@@ -28,10 +29,10 @@
   gap: var(--interspan-space-24);
 }
 /* Leave the scrollbar a lane outside the reading column, including when
-   the dock is open. Keep the composer and the toolbar on that same edge. */
+   the dock is open. Keep the composer on that same edge. */
 @media (hover: hover) and (pointer: fine) {
   .interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"])
-    :is(.interspan-agent-workspace-content, .interspan-agent-workspace-foot, .interspan-app-frame:not([data-inspector]) > .interspan-app-frame-bar) {
+    :is(.interspan-agent-workspace-content, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
     max-inline-size: min(var(--interspan-size-measure-reading), 100% - var(--interspan-space-16));
   }
   .interspan-chat-workspace .interspan-app-frame-canvas > .interspan-scroll-thumb[data-axis="y"] {
@@ -105,6 +106,15 @@
   font: var(--interspan-font-label);
   font-weight: var(--interspan-font-weight-strong);
   color: var(--interspan-color-text);
+}
+/* A name that opens a profile reads as every other name. The line comes under a pointer. */
+a.interspan-message-run-author {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  a.interspan-message-run-author:hover {
+    text-decoration: underline;
+  }
 }
 .interspan-message-run-author:has(> .interspan-message-run-mark) {
   display: inline-flex;
@@ -331,54 +341,51 @@
 /* Team chat keeps the toolbar independent of the timestamp and the thread link.
    The item's width controls quick reactions even in a narrow desktop inspector. */
 .interspan-message-run-item[data-floating-actions] { container-type: inline-size; }
+/* Each raised strip gets a cell next to its own footer. The previous
+   message can have a reply target or a link immediately above this one. */
+.interspan-message-run-item[data-floating-actions] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--interspan-space-8);
+}
+/* Extra actions wrap before they squeeze a reply count out of the footer. */
+.interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
+  grid-template-columns: minmax(0, 1fr) fit-content(max(50%, 100% - var(--interspan-space-104)));
+}
+.interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
+  grid-area: 1 / 1 / auto / -1;
+}
+.interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
+  grid-area: 2 / 1;
+  justify-content: start;
+  gap: var(--interspan-space-4);
+}
 .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
-  align-self: flex-end;
-  gap: 0;
-  padding: 0;
-  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
-  border-radius: var(--interspan-radius-surface);
-  background: var(--interspan-color-bg-raised);
+  grid-area: 2 / 2;
+  place-self: center end;
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
+  justify-self: end;
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
+  grid-column: 2;
+  container-type: normal;
+  justify-content: end;
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+  grid-column: 1;
 }
 @media (hover: hover) and (pointer: fine) {
-  /* Each raised strip gets a cell next to its own footer. The previous
-     message can have a reply target or a link immediately above this one. */
-  .interspan-message-run-item[data-floating-actions] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: var(--interspan-space-8);
-  }
-  /* Extra actions wrap before they squeeze a reply count out of the footer. */
-  .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
-    grid-template-columns: minmax(0, 1fr) fit-content(max(50%, 100% - var(--interspan-space-104)));
-  }
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
-    grid-area: 1 / 1 / auto / -1;
-  }
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
-    grid-area: 2 / 1;
-    justify-content: start;
-    gap: var(--interspan-space-4);
-  }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
-    grid-area: 2 / 2;
-    place-self: center end;
     padding: var(--interspan-size-outline) var(--interspan-space-4);
     gap: var(--interspan-size-outline);
-  }
-  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
-    grid-template-columns: minmax(0, 1fr) fit-content(50%);
-  }
-  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
-    justify-self: end;
-  }
-  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
-    grid-column: 2;
-    container-type: normal;
-    justify-content: end;
-  }
-  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
-    grid-column: 1;
+    border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+    border-radius: var(--interspan-radius-surface);
+    background: var(--interspan-color-bg-raised);
   }
   @container (max-width: 359px) {
     .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
@@ -394,8 +401,14 @@
 }
 @media (hover: none), (pointer: coarse) {
   .interspan-message-run-actions { opacity: 1; pointer-events: auto; }
+  /* Alone under a message, a mark starts on the words' edge (see Button). */
+  .interspan-message-run-foot > .interspan-message-run-actions:only-child { padding-inline-start: 0; }
+  /* On touch the strip is always in view, so it is quiet: its marks stand on the footer's line with no box, a finger apart. */
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    padding-inline: 0;
+  }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-icon-only] {
-    --interspan-control-height: var(--interspan-size-target);
+    color: var(--interspan-color-text-tertiary);
   }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
 }
@@ -403,7 +416,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--interspan-space-8);
+  column-gap: var(--interspan-space-8);
   inline-size: fit-content;
   max-inline-size: 100%;
   color: var(--interspan-color-text-secondary);
@@ -424,6 +437,8 @@
   block-size: var(--interspan-size-icon);
 }
 .interspan-chat-reference-detail { color: var(--interspan-color-text-tertiary); }
+/* On a bubble's ground the quiet ink is too faint to read. */
+.interspan-message-run[data-variant="bubble"] .interspan-chat-reference-detail { color: var(--interspan-color-text-secondary); }
 @media (hover: hover) {
   .interspan-chat-reference:hover { color: var(--interspan-color-text); }
   .interspan-chat-reference:hover .interspan-chat-reference-title { text-decoration: underline; text-underline-offset: var(--interspan-space-4); }
@@ -441,7 +456,7 @@
   text-underline-offset: var(--interspan-size-outline);
 }
 @media (pointer: coarse) {
-  .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-items: center; }
+  .interspan-chat-reference { min-block-size: var(--interspan-size-target); align-content: center; }
 }
 /* Reflow reading content alongside details. Wide editing canvases retain AppFrame's behavior. */
 @media (min-width: 1100px) {

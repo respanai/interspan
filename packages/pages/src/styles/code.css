@@ -89,6 +89,7 @@
   /* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
   button.interspan-code {
     position: relative;
+    align-self: start; /* As wide as its code, in a Stack too. */
     border: 0;
     border-radius: var(--interspan-radius-mark);
     color: inherit;

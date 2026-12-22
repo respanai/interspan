@@ -188,6 +188,11 @@
   background-color: var(--interspan-color-bg-subtle-hover);
   color: var(--interspan-color-text);
 }
+.interspan-promptbox-error {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-error);
+}
 .interspan-promptbox-hint {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);

@@ -44,6 +44,26 @@
     inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
     inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
   }
+  /* A mark that ends a line, or starts one, stands on its edge with its glyph, as words do. The finger's area grows inward,
+     so nothing reaches past an edge that clips. */
+  .interspan-heading-actions > .interspan-button[data-icon-only][data-variant="plain"]:last-child,
+  .interspan-message-run:not([data-variant="bubble"]) [data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child {
+    justify-content: end;
+    padding-inline: 0;
+    background: transparent;
+  }
+  :is(.interspan-heading-actions, .interspan-agent-workspace-latest) .interspan-button[data-icon-only]:last-child::after,
+  .interspan-message-run:not([data-variant="bubble"]) [data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child::after {
+    inset-inline: min(0%, calc(100% - var(--interspan-size-target))) 0;
+  }
+  .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-foot > .interspan-message-run-actions:only-child .interspan-menu-opener[data-icon-only] {
+    justify-content: start;
+    padding-inline: 0;
+    background: transparent;
+  }
+  .interspan-message-run-foot > .interspan-message-run-actions:only-child .interspan-button[data-icon-only]:first-child::after {
+    inset-inline: 0 min(0%, calc(100% - var(--interspan-size-target)));
+  }
   /* Reserve room between targets without changing the height of just one
      peer. Include buttons wrapped by native forms and floating anchors. */
   .interspan-row:has(> .interspan-button, > :is(form, .interspan-floating-anchor) > .interspan-button) {

@@ -1,5 +1,6 @@
-import { children, createEffect, Show, untrack, type JSX } from "solid-js";
+import { children, createEffect, createSignal, Show, untrack, type JSX } from "solid-js";
 import { AppFrame } from "./app-frame";
+import { Button } from "./button";
 
 export type AgentWorkspaceFit = "content" | "screen";
 export type AgentWorkspaceProps = {
@@ -15,6 +16,9 @@ export type AgentWorkspaceProps = {
   inspector?: JSX.Element;
   /** The work viewport, for follow-output or restoring a reader's position. */
   canvasRef?: (el: HTMLDivElement) => void;
+  /** Brings the reader back to the newest work. Give it only while they have scrolled away: a mark stands over the end of
+   * the work until they return, and nothing moves for it. */
+  onLatest?: () => void;
   /** content scrolls naturally; screen lets a terminal or preview fill the available work height. */
   fit?: AgentWorkspaceFit;
   children: JSX.Element;
@@ -42,6 +46,8 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
       opener = null;
     }
   });
+  // The work can reach its end just after Tab lands on the mark: it stays until the keyboard moves on.
+  const [isOnLatest, setOnLatest] = createSignal(false);
   return (
     <div ref={workspace} class="interspan-agent-workspace" data-fit={props.fit ?? "content"}>
       <AppFrame
@@ -57,6 +63,25 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
         ) : undefined}
       >
         <div class="interspan-agent-workspace-content">{props.children}</div>
+        <Show when={props.onLatest || isOnLatest()}>
+          <div class="interspan-agent-workspace-latest">
+            <Button
+              variant="secondary"
+              label="Jump to latest"
+              icon={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" /></svg>}
+              onFocus={() => setOnLatest(true)}
+              onBlur={() => setOnLatest(false)}
+              onClick={(event) => {
+                props.onLatest?.();
+                setOnLatest(false);
+                // The keyboard goes on to the prompt. After a touch that would open the phone's own.
+                if (event.detail > 0) return;
+                const find = (selector: string) => workspace.querySelector<HTMLElement>(selector);
+                (find(".interspan-agent-workspace-prompt textarea:enabled") ?? find("[data-interspan-canvas]"))?.focus({ preventScroll: true });
+              }}
+            />
+          </div>
+        </Show>
       </AppFrame>
     </div>
   );
