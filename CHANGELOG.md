@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.117.0 (2026-12-22)
+
+- RadioGroup: an option takes a `description`, what the choice means, under its label, and `disabled` for one choice that can't be picked.
+
 ## 0.116.1 (2026-12-22)
 
 - Page: an app's titles stand at one place, with actions beside them or none.

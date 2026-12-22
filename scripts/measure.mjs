@@ -563,7 +563,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       await p.evaluate(() => document.fonts.ready);
       const pitches = await p.evaluate(() => {
         const { gap } = window.__proximity;
-        return [...document.querySelectorAll("fieldset.interspan-choice")].flatMap((f) => {
+        return [...document.querySelectorAll("fieldset.interspan-choice:not([data-described])")].flatMap((f) => {
           const marks = [...f.querySelectorAll(".interspan-choice-option input")];
           return marks.slice(1).map((m, i) => [f.querySelector("legend")?.innerText || "", Math.round(gap(marks[i], m) * 10) / 10]);
         });
@@ -571,6 +571,20 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       for (const [what, g] of pitches) {
         checks++;
         if (Math.abs(g - 8) > 1) fails.push(`/pages/radio-group/ “${what}”: options stand ${g} apart (want 8)`);
+      }
+      // With descriptions: 8 from a label to its words, 16 from the words to the next mark.
+      const described = await p.evaluate(() => {
+        const { gap } = window.__proximity;
+        return [...document.querySelectorAll("fieldset.interspan-choice[data-described] .interspan-choice-option")].flatMap((option) => {
+          const [label, words] = option.querySelectorAll("span");
+          const next = option.nextElementSibling?.querySelector("input");
+          const inside = [[label.innerText, "its words", Math.round(gap(label, words) * 10) / 10, 8]];
+          return next ? [...inside, [label.innerText, "the next mark", Math.round(gap(words, next) * 10) / 10, 16]] : inside;
+        });
+      });
+      for (const [what, to, g, want] of described) {
+        checks++;
+        if (Math.abs(g - want) > 1) fails.push(`/pages/radio-group/ “${what}”: stands ${g} from ${to} (want ${want})`);
       }
     }
     for (const name of blocks) {

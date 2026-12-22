@@ -133,6 +133,7 @@ import promptbar_basic from "./promptbar/basic";
 import prose_basic from "./prose/basic";
 import quote_basic from "./quote/basic";
 import radiogroup_basic from "./radiogroup/basic";
+import radiogroup_described from "./radiogroup/described";
 import radiogroup_error from "./radiogroup/error";
 import radiogroup_small from "./radiogroup/small";
 import rows_basic from "./rows/basic";
@@ -315,6 +316,7 @@ export const examples = {
   "prose/basic": prose_basic,
   "quote/basic": quote_basic,
   "radiogroup/basic": radiogroup_basic,
+  "radiogroup/described": radiogroup_described,
   "radiogroup/error": radiogroup_error,
   "radiogroup/small": radiogroup_small,
   "rows/basic": rows_basic,
