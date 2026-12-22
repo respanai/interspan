@@ -107,6 +107,17 @@ function makeClock(timeZone: string | undefined) {
     return { ticks: collect((i) => midnight(from.year, start + i * months, 1)), interval: months * 30 * DAY };
   };
 
+  const isMidnight = (t: number) => {
+    const w = wall(t);
+    return w.hour === 0 && w.minute === 0;
+  };
+  /** A time under the axis. Midnight in an hourly axis shows the day, January in a monthly one the year. */
+  const shortTime = (t: number, interval: number, spansYears: boolean) => {
+    if (interval < DAY) return (isMidnight(t) ? MONTH_DAY : TIME).format(t);
+    if (interval >= 28 * DAY) return (spansYears || wall(t).month === 0 ? MONTH_YEAR : MONTH).format(t);
+    return MONTH_DAY.format(t);
+  };
+
   return {
     /** A row's time. A date with no time is that day's midnight here. */
     timeOf(v: string) {
@@ -119,14 +130,23 @@ function makeClock(timeZone: string | undefined) {
       if (step < DAY) return `${MONTH_DAY.format(t)}, ${TIME.format(t)}`;
       return (step >= 28 * DAY ? MONTH_LONG : FULL_DATE).format(t);
     },
-    /** A time under the axis. Midnight in an hourly axis shows the day, January in a monthly one the year. */
-    shortTime(t: number, interval: number, spansYears: boolean) {
-      if (interval < DAY) {
-        const w = wall(t);
-        return (w.hour === 0 && w.minute === 0 ? MONTH_DAY : TIME).format(t);
-      }
-      if (interval >= 28 * DAY) return (spansYears || wall(t).month === 0 ? MONTH_YEAR : MONTH).format(t);
-      return MONTH_DAY.format(t);
+    shortTime,
+    /** The bars to name where rows are closer than a day: those on round hours, and each day at its first bar. Where days are
+     * all that fit, every one, every other or every third, counted from the last. None where fewer than two are. */
+    hourLabels(times: readonly number[], step: number, most: number): { row: number; label: string }[] {
+      const lo = times[0] ?? 0;
+      const hi = times.at(-1) ?? 0;
+      if (step >= DAY || times.length < 2) return [];
+      const { ticks, interval } = roundTimes(lo, hi, most);
+      const isDays = interval >= DAY;
+      const labels = (isDays ? roundTimes(lo, hi, Math.ceil((hi - lo) / DAY)).ticks : ticks).flatMap((t) => {
+        // An hour with no row has no bar to stand under. A day has its first one, whenever that is.
+        const until = t + (isMidnight(t) ? DAY - HOUR : step);
+        const row = times.findIndex((at) => at >= t && at < until);
+        return row < 0 ? [] : [{ row, label: shortTime(t, interval, false) }];
+      });
+      const every = isDays ? Math.ceil(labels.length / most) : 1;
+      return labels.length < 2 ? [] : labels.filter((_, i) => (labels.length - 1 - i) % every === 0);
     },
     /** Round times to name. Where fewer than two fall in the range, the first and last times stand instead. */
     timeTicks(lo: number, hi: number, most: number): { ticks: number[]; interval: number } {

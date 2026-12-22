@@ -4,14 +4,14 @@
   "title": "Interspan filters",
   "dependencies": [],
   "registryDependencies": [
-    "https://interspan.respan.ai/r/0.137.0/base.json",
-    "https://interspan.respan.ai/r/0.137.0/picker.json",
-    "https://interspan.respan.ai/r/0.137.0/popover.json",
-    "https://interspan.respan.ai/r/0.137.0/form.json",
-    "https://interspan.respan.ai/r/0.137.0/field.json",
-    "https://interspan.respan.ai/r/0.137.0/select.json",
-    "https://interspan.respan.ai/r/0.137.0/button.json",
-    "https://interspan.respan.ai/r/0.137.0/layout.json"
+    "https://interspan.respan.ai/r/0.138.0/base.json",
+    "https://interspan.respan.ai/r/0.138.0/picker.json",
+    "https://interspan.respan.ai/r/0.138.0/popover.json",
+    "https://interspan.respan.ai/r/0.138.0/form.json",
+    "https://interspan.respan.ai/r/0.138.0/field.json",
+    "https://interspan.respan.ai/r/0.138.0/select.json",
+    "https://interspan.respan.ai/r/0.138.0/button.json",
+    "https://interspan.respan.ai/r/0.138.0/layout.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/filters.css.",
   "files": [
