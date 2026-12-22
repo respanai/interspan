@@ -2,9 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.112.1 (2026-12-22)
+## 0.112.2 (2026-12-22)
 
 - Inspector: section names read as headings, in strong ink over the rows they name, so a name is no longer mistaken for a row. Sections stand 24 inside their rules and 16 under their names. A value that wraps keeps its lines closer than the next row.
+- The same in `@interspan/solid`.
+
+## 0.112.1 (2026-12-22)
+
+- modeScript: a light, dark or system choice made in another tab, or in another app on the same domain, reaches this page at once (the storage event), and so does one made while the page sat in the back/forward cache (pageshow).
+- Table: a cell holding an Avatar is not trimmed to capitals, so a name whose detail wraps on a phone keeps its room and never runs into the rules. One line keeps a row of words' height.
+- Avatar: a detail that wraps under its name sits 4 below it, closer than the 8 between name and detail on one line.
 - The same in `@interspan/solid`.
 
 ## 0.112.0 (2026-12-22)
