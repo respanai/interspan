@@ -138,6 +138,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         no: <Text size="body">Your Draft Was Successfully Saved!</Text>,
       },
       {
+        rule: "No words joined by a dot or a bar, no small label line over a heading, no 01, 02 numbering and no colored left border. A comma or a line of its own does it.",
+        kept: ["interspan lint --words"],
+      },
+      {
+        rule: "A badge marks an exception a person must notice, never the default state or a plain detail.",
+        kept: ["Badge"],
+      },
+      {
         rule: "A button names what it does.",
         yes: (
           <Button size="small" variant="primary">
@@ -149,6 +157,10 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
             Submit
           </Button>
         ),
+      },
+      {
+        rule: "A chart always shows a point that stands alone, such as a value between two gaps.",
+        kept: ["LineChart", "Sparkline"],
       },
       {
         rule: "Numbers carry their unit and one precision: 1.2K, $40, 12 ms.",
@@ -249,6 +261,9 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "Nothing on the page shifts when something loads, changes state or is pointed at.",
         kept: ["CodeBlock", "measure"],
+      },
+      {
+        rule: "What is on its way keeps its room: one skeleton in the shape of what is coming. Never several in a row, and never a flash of the empty state first.",
       },
       {
         rule: "Square corners and hairlines. Depth is a line, never a shadow. A site that wants round corners sets data-shape=\"round\" on html once; never round one part by hand.",
@@ -404,6 +419,9 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
       {
         rule: "Opening a panel over the work never narrows the work, so nothing under it moves or redraws.",
         kept: ["AppFrame inspector"],
+      },
+      {
+        rule: "Before showing work, delete what a person can do without, then look again and delete more, with the code it leaves behind.",
       },
       {
         rule: "A screen is done when it holds at 320 wide, with its menu open, its longest words wrapped, its text at twice the size and nothing in its lists. The first screen of a desktop shows none of these.",
