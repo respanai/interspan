@@ -45,6 +45,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Breadcrumb", also: "path trail" },
       { name: "Contents", also: "table of contents toc" },
       { name: "Tabs", also: "switch panels wizard" },
+      { name: "StickyRow", also: "sticky pinned fixed tabs filters toolbar scroll subheader" },
       { name: "LinkRow", also: "categories filter" },
       { name: "Pager", also: "previous next pagination" },
       { name: "Command", also: "search command palette cmdk shortcut keyboard" },

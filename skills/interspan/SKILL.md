@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.150.1/interspan-solid-0.150.1.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.151.0/interspan-solid-0.151.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -80,6 +80,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [ModeSwitch](https://interspan.respan.ai/pages/mode-switch.md): Turns the whole site light or dark, and remembers the choice.
 - [Page](https://interspan.respan.ai/pages/page.md): The header, contents and footer every page sits in.
 - [Pager](https://interspan.respan.ai/pages/pager.md): The page before and the page after, at the end of a page in a series.
+- [StickyRow](https://interspan.respan.ai/pages/sticky-row.md): Tabs and filters that stay in view.
 - [Tabs](https://interspan.respan.ai/pages/tabs.md): Views of one thing, one open at a time.
 
 ### Text

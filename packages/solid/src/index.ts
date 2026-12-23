@@ -27,6 +27,7 @@ export type { ProjectScope } from "./scope-picker";
 export { Menu, ContextMenu, SplitButton, type MenuAction, type MenuItem, type MenuOption } from "./menu";
 export { Popover, type PopoverWidth } from "./popover";
 export { Toolbar, ControlColumn } from "./toolbar";
+export { StickyRow } from "./sticky-row";
 export { Filters, type FilterComparison, type FilterField, type FilterRange, type FilterValue, type FilterValues } from "./filters";
 export { Toaster, toast, type ToastOptions, type ToastTone } from "./toast";
 export { Badge, Method, Status, type BadgeTone, type HttpMethod, type StatusTone } from "./badge";
