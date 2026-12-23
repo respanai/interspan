@@ -28,6 +28,9 @@ export default function Page() {
           A <Code>ControlColumn</Code> last in a Heading’s <Code>actions</Code> stands over the Toolbar’s <Code>end</Code>.
         </Text>
       </Section>
+      <Section name="In an Inspector">
+        <Example name="toolbar/inspector" />
+      </Section>
       <Section name="Props">
         <Table
           columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values", under: true }]}
