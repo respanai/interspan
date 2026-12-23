@@ -17,6 +17,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Tooltip: a press closes it, so it never covers what the press opened.
 - Award: the count shows from 2 up. "×1" says nothing.
 - Grid: under the desktop width a shelf of large awards stands three to a row, not one tall column.
+- Heading: with the reader’s text at 200% a title beside its pickers keeps whole words.
 - Picker and Accordion: asked for less motion, the arrow turns at once.
 - Picker: a field whose list has an option for nothing shows that option, not "Choose".
 - The same in `@interspan/solid`.
@@ -720,6 +721,7 @@ A label stands further off than what it names
 - Heading: a page title stands 40 over the first part it heads (was 24, the same step as the parts under it), in apps and doors: sign in, API keys, plans.
 - Section: in an app, words over a Row of buttons are the buttons' label, 12 over them, not a part 24 off.
 - Grid: under the desktop width, rows of stats stand 24 apart (was 16), twice what a stat holds inside.
+- Heading: with the reader’s text at 200% a title beside its pickers keeps whole words.
 - Blocks: Settings' Delete workspace is a danger button, as its confirm is. Dashboard drops the one sparkline that repeated the chart under it.
 - Skill: the Proximity rules name the three tokens, and a label is never closer than the lines it names; new rules for a page title over its parts, words over buttons, rows of small groups, and danger for what cannot be undone. `measure` checks labels at 12, notes at 8 and a list's lines at 8.
 - The same in `@interspan/solid`.
