@@ -4,6 +4,7 @@ export { BarChart } from "./bar-chart";
 export { ChartPanel, type ChartPanelProps, type ChartPanelState, type PanelChart } from "./chart-panel";
 export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";
+export { TopLists, type TopItem, type TopListsProps } from "./top-lists";
 export { Summary, type SummaryFigure, type SummaryItem, type SummaryProps } from "./summary";
 export { Change } from "./change";
 export type { GoodWhen } from "./change-of";

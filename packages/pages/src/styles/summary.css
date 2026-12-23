@@ -26,7 +26,7 @@
   gap: var(--interspan-space-12);
 }
 /* A name is a grid, so its words are what is trimmed to their capitals. */
-.interspan-summary .interspan-name-words {
+.interspan-summary-head .interspan-name-words {
   text-box: trim-both cap alphabetic;
 }
 .interspan-summary-head > .interspan-name {
@@ -65,33 +65,6 @@
   grid-template-columns: var(--interspan-space-104) minmax(0, 1fr);
   font: inherit;
   letter-spacing: inherit;
-}
-.interspan-summary-list {
-  display: grid;
-  gap: var(--interspan-space-12);
-}
-.interspan-summary-list > p {
-  color: var(--interspan-color-text-secondary);
-  text-box: trim-both cap alphabetic;
-}
-.interspan-summary-list > ol {
-  display: grid;
-  gap: var(--interspan-space-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.interspan-summary-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  justify-items: start;
-  align-items: baseline;
-  column-gap: var(--interspan-space-16);
-}
-.interspan-summary-value {
-  text-box: trim-both cap alphabetic;
-  color: var(--interspan-color-text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 /* The links stand under a line from edge to edge. Two rows of them share the space between, so neither takes the other's press. */
 .interspan-summary-links {

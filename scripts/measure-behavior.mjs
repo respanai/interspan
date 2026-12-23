@@ -563,6 +563,17 @@ const uses = {
     await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
     await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
   },
+  async topLists(p, is) {
+    const places = () => [...document.querySelectorAll(".interspan-top-list")].map((e) => Math.round(e.getBoundingClientRect().left - document.querySelector("#lists").getBoundingClientRect().left)).join();
+    await is("Two lists stand side by side in 320, a third under the shorter, an empty one nowhere", places, "0,172,172");
+    await p.locator("#lists").evaluate((el) => (el.style.width = "160px"));
+    await is("In 160 they stand under one another", places, "0,0,0");
+    await is("And nothing is wider", () => Math.max(...[...document.querySelectorAll("#lists *")].map((e) => e.getBoundingClientRect().width)) <= 160, true);
+    await p.getByText("41%").click({ force: true });
+    await is("A press on a value follows its line", () => location.hash, "#limited");
+    await p.keyboard.press("Tab");
+    await is("A name with a meaning takes focus and says it", () => `${document.activeElement.textContent}: ${[...document.querySelectorAll("[role=tooltip]")].map((e) => e.textContent).join()}`, "Overloaded: OverloadedNo room.");
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },

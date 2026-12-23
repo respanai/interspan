@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.159.0 (2026-12-23)
+
+- TopLists: the first few of something, as the list in a Summary has them: a label, then a short line for each with its name and its value. A few lists stand side by side where there is room, down to 144 px each. With `href` the whole line is the link.
+- Name, and an item of a list: `help` says what the name means, in its tooltip.
+- The same in `@interspan/solid`.
+
 ## 0.158.0 (2026-12-23)
 
 - ChartPanel: press a series' name beside the chart to hide it, and again to show it. The dialog opens with the same ones hidden.

@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.158.0/interspan-solid-0.158.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.159.0/interspan-solid-0.159.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -159,6 +159,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Sparkline](https://interspan.respan.ai/pages/sparkline.md): A trend in the space of a word.
 - [Stat](https://interspan.respan.ai/pages/stat.md): One number, and how it moved.
 - [Summary](https://interspan.respan.ai/pages/summary.md): What is known about one thing, in a card.
+- [TopLists](https://interspan.respan.ai/pages/top-lists.md): The first few of something, most first.
 
 ## Typography
 

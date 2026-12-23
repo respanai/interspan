@@ -4,6 +4,7 @@ import { flag } from "./flag";
 import { Anchor } from "./link";
 import { isFew, markedName, type NameMatch, type NamePart } from "./name-marks";
 import { NameWithoutTip, Tooltip } from "./tooltip";
+import { WordButton } from "./word-button";
 
 export type NameProps = {
   /** What it is called. */
@@ -16,6 +17,8 @@ export type NameProps = {
   code?: string;
   /** Beside the name too, quietly. */
   showCode?: boolean;
+  /** What the name means, in a sentence. Its words are underlined, and say it under the pointer or in focus. */
+  help?: string;
   /** What is wrong with it, as a square after the name. The words are in the tooltip and read out. */
   state?: { tone: "warning" | "error"; label: string };
   /** What was searched for, marked in the name, or in the code where only that has it. Or the place of each letter found, from 0. */
@@ -36,8 +39,9 @@ export function Name(props: NameProps) {
   const place = useContext(NameWithoutTip);
   const isTold = place === "head";
   const parts = markedName(props.name, code, props.showCode, props.match);
-  const hidden = [parts.code.length ? undefined : code, state?.label].filter(Boolean).join(", ");
-  const shared = { className: "interspan-name", "data-wrap": flag(props.wrap), "data-few": flag(isFew(parts)), "data-told": flag(isTold && Boolean(state)) };
+  const help = place ? undefined : props.help;
+  const hidden = [parts.code.length ? undefined : code, state?.label, help].filter(Boolean).join(", ");
+  const shared = { className: "interspan-name", "data-wrap": flag(props.wrap), "data-few": flag(isFew(parts)), "data-told": flag(isTold && Boolean(state)), "data-help": flag(Boolean(help)) };
   const body = (
     <>
       {props.mark ? (
@@ -73,6 +77,8 @@ export function Name(props: NameProps) {
     <Anchor {...shared} href={props.href}>
       {body}
     </Anchor>
+  ) : help ? (
+    <WordButton {...shared}>{body}</WordButton>
   ) : (
     <span {...shared}>{body}</span>
   );

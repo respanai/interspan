@@ -106,8 +106,16 @@ a.interspan-name .interspan-name-text {
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
+/* A name that explains itself: dots under it, as a word with a definition has, also where it is a link. */
+.interspan-name[data-help] .interspan-name-text {
+  text-decoration: underline dotted var(--interspan-color-text-quaternary) var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+}
+.interspan-name[data-help]:not(a) {
+  cursor: help;
+}
 @media (hover: hover) {
-  :is(.interspan-table, .interspan-inspector, .interspan-properties, .interspan-summary) a.interspan-name:not(:hover) .interspan-name-text {
+  :is(.interspan-table, .interspan-inspector, .interspan-properties, .interspan-summary, .interspan-top-list) a.interspan-name:not(:hover, [data-help]) .interspan-name-text {
     text-decoration-color: transparent;
   }
   a.interspan-name:hover .interspan-name-text {

@@ -141,6 +141,7 @@ export const CHART_ITEMS = [
   { name: "ChartPanel", also: "chart card actions export csv expand download view data grafana panel" },
   { name: "Sparkline", also: "trend mini chart" },
   { name: "Stat", also: "kpi metric number change delta" },
+  { name: "TopLists", also: "ranked list top referrers breakdown leaderboard bar list key legend" },
   { name: "Summary", also: "entity card hover card preview profile details" },
   { name: "Meter", also: "usage limit quota share percent" },
   { name: "Progress", also: "progress bar loading stacked done labeled completion" },
