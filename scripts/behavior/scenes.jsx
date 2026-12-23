@@ -27,6 +27,15 @@ const scenes = {
       <I.TabLinks label="Metrics" current="Promotions" tabs={["Overview", "Usage", "Providers", "Website", "Promotions", "Product"].map((name) => ({ name, href: `#${name}` }))} />
     </div>
   ),
+  // The same names, opened by a link and by a press: words alone, then a person.
+  wrappedNames: () => (
+    <div style={{ width: "360px" }}>
+      {[(name) => name, (name) => <I.Avatar kind="user" name={name} showName />].map((draw, i) => {
+        const cells = () => [draw("anthropic/claude-sonnet-5-6 with extended thinking for the Europe gateway, production traffic only"), "$640"];
+        return <I.Table label={String(i)} columns={[{ name: "Model" }, { name: "Spend", align: "end" }]} rows={[{ id: "link", cells: cells(), href: "#a" }, { id: "press", cells: cells(), onOpen: tell("opened") }]} />;
+      })}
+    </div>
+  ),
   nestedTable: () => (
     <I.Table label="Keys" columns={[{ name: "Name" }]} rows={[false, true].map((header) => ({ id: String(header), cells: ["Production"], open: true, detail: <I.Table label="Models" header={header} columns={[{ name: "Model" }]} rows={[["gpt-5.5"]]} /> }))} />
   ),

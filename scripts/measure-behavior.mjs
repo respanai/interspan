@@ -186,6 +186,28 @@ const uses = {
     await p.evaluate(() => window.poll());
     await is("New data keeps what was typed in a tab", () => document.querySelector("[name=note]").value + document.activeElement.name, "typednote");
   },
+  async wrappedNames(p, is) {
+    // Each row's height, how far its words stand past it, and how far its figure is from their first line.
+    const measure = () => [...document.querySelectorAll("tbody tr")].map((row) => {
+      const linesOf = (node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return [...range.getClientRects()];
+      };
+      const box = row.getBoundingClientRect(), words = linesOf(row.querySelector(".interspan-avatar-name") ?? row.querySelector(".interspan-table-open"));
+      return { height: Math.round(box.height), over: Math.round(Math.max(0, box.top - words[0].top, words.at(-1).bottom - box.bottom)), drop: Math.round(linesOf(row.cells[1])[0].top - words[0].top), lines: words.length };
+    });
+    await p.evaluate((text) => (window.measure = new Function(`return (${text})()`)), String(measure));
+    await is("A wrapped name stays in its row, opened by a link or a press", () => window.measure().map((row) => row.lines > 1 && row.over === 0).join(), "true,true,true,true");
+    await is("A row opened by a press is as high as one opened by a link", () => [0, 2].map((i) => window.measure()[i].height - window.measure()[i + 1].height).join(), "0,0");
+    await is("A figure stands on the first line of a wrapped name", () => window.measure().slice(0, 2).map((row) => row.drop).join(), "0,0");
+    const name = p.locator("[role=button]").first();
+    await name.focus();
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("Space");
+    await name.click();
+    await is("Enter, Space and a click each open the row once", () => window.told.join(), "opened,opened,opened");
+  },
   async nestedTable(p, is) {
     await is("A table in a row's detail draws no line over its names, shown or hidden", () => [...document.querySelectorAll("tbody thead th")].map((name) => getComputedStyle(name).borderTopWidth).join(), "0px,0px");
   },

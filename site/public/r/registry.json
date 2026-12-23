@@ -228,6 +228,11 @@
           "target": "components/interspan/copy-button.tsx"
         },
         {
+          "path": "packages/pages/src/word-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/word-button.tsx"
+        },
+        {
           "path": "packages/pages/src/styles/button.css",
           "type": "registry:file",
           "target": "components/interspan/styles/button.css"

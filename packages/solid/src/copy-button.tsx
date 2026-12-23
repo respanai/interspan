@@ -2,6 +2,7 @@ import { createSignal, onCleanup, type JSX } from "solid-js";
 import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
 import { say } from "./words";
+import { WordButton } from "./word-button";
 
 /**
  * Copies text. Where the clipboard API is refused (an insecure page, a frame without permission), the older
@@ -73,9 +74,9 @@ export function CopyCode(props: { text: string; children: JSX.Element }) {
   const [copied, copy] = createCopy(() => props.text);
   return (
     <Tooltip content={copied() ? say("Copied") : say("Copy")} open={copied() || undefined}>
-      <button class="interspan-code" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
+      <WordButton class="interspan-code" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
         {props.children}
-      </button>
+      </WordButton>
     </Tooltip>
   );
 }

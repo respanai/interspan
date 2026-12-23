@@ -14,6 +14,7 @@ import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
 import { say } from "./words";
+import { WordButton } from "./word-button";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
 export type TablePaging = {
@@ -178,9 +179,9 @@ const Row = memo(function Row(own: RowProps) {
               {first}
             </Anchor>
           ) : row?.onOpen ? (
-            <button type="button" className="interspan-table-open" aria-current={current} onClick={() => own.act.current?.open(row.id)}>
+            <WordButton className="interspan-table-open" aria-current={current} onClick={() => own.act.current?.open(row.id)}>
               {first}
-            </button>
+            </WordButton>
           ) : (
             first
           )}
