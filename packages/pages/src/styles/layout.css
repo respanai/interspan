@@ -226,10 +226,10 @@
 /* A shelf of large awards is many small things: under the desktop width it keeps three to a row down to a phone, where
    each lies along its own row. */
 @media (min-width: 640px) and (max-width: 1099px) {
-  .interspan-grid:has(> .interspan-cell > .interspan-award[data-size="large"]:only-child) {
+  .interspan-grid:has(> .interspan-cell .interspan-award[data-size="large"]) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .interspan-grid:has(> .interspan-cell > .interspan-award[data-size="large"]:only-child) > .interspan-cell[data-span="1"] {
+  .interspan-grid:has(> .interspan-cell .interspan-award[data-size="large"]) > .interspan-cell[data-span="1"] {
     grid-column: auto;
   }
 }

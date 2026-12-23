@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.147.1 (2026-12-23)
+
+- Grid: a shelf of awards with more in each place, such as a goal, stands three to a row under the desktop width too.
+
 ## 0.147.0 (2026-12-23)
 
 What a full behavior audit found, in React and Solid
