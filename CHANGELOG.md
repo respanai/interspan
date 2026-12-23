@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.145.2 (2026-12-23)
+
+- Heading: with the reader’s text at 200% a title beside its pickers keeps whole words.
+- Header and Breadcrumb: in larger text on a phone the menu button and a long trail stay inside the window.
+
 ## 0.145.1 (2026-12-23)
 
 - Callout: a note of one line keeps a rule tall enough to read as one.

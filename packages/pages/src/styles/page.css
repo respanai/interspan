@@ -656,6 +656,11 @@
   .interspan-header-home {
     gap: var(--interspan-space-8);
   }
+  /* In larger text the button's words give way, never the menu after it. */
+  .interspan-header-end,
+  .interspan-header-actions {
+    min-inline-size: 0;
+  }
   .interspan-header-end {
     gap: var(--interspan-space-16);
   }
@@ -1448,7 +1453,7 @@
    and take only the room its capitals do, as the actions do. */
 @media (min-width: 640px) {
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))) {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) minmax(0, auto) auto;
     column-gap: var(--interspan-space-8);
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))) > .interspan-heading-tools {
