@@ -7,6 +7,8 @@ export async function measureRows(browser, base, eq) {
     await p.evaluate(() => document.fonts.ready);
     const rows = p.locator(".interspan-rows[data-open], .interspan-rows[data-choose]");
     await rows.first().waitFor();
+    eq("a short trail is never cut", await rows.locator(".interspan-rows-trail").evaluateAll(all =>
+      all.length ? all.filter(el => el.scrollWidth > el.clientWidth + 1).length : -1), 0);
     const listMarkup = await p.locator(".interspan-rows[data-open]").first().evaluate(el => el.outerHTML);
     await rows.evaluateAll(lists => {
       for (const list of lists) {

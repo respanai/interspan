@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.147.2 (2026-12-23)
+
+- Rows that open or choose: a short trail, such as an age, shows whole again. 0.147.0 cut it to half.
+
 ## 0.147.1 (2026-12-23)
 
 - Grid: a shelf of awards with more in each place, such as a goal, stands three to a row under the desktop width too.

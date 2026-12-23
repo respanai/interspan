@@ -232,6 +232,8 @@
 .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail {
   flex: 0 1 auto;
   min-inline-size: 0;
+  /* The end it stands in is only as wide as what it holds, so half of that would cut every one. */
+  max-inline-size: none;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);
