@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.152.4/interspan-solid-0.152.4.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.152.5/interspan-solid-0.152.5.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```

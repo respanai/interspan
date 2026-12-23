@@ -208,6 +208,17 @@ const uses = {
     await name.click();
     await is("Enter, Space and a click each open the row once", () => window.told.join(), "opened,opened,opened");
   },
+  async sizedTable(p, is) {
+    const count = async (role, names) => {
+      const found = await Promise.all(names.map((name) => p.getByRole(role, { name, exact: true }).count()));
+      await p.evaluate((all) => { window.found = all; }, found.join());
+    };
+    await count("columnheader", ["Name", "Team", "Actions"]);
+    await is("A column is named by its name alone, with a box or an edge to drag", () => window.found, "1,1,1");
+    await count("separator", ["Width of Team", "Width of Actions"]);
+    await is("An edge to drag says which column it sizes", () => window.found, "1,1");
+    await is("An edge says its width in words", () => [...document.querySelectorAll("[role=separator]")].every((edge) => /^\d+ pixels$/.test(edge.getAttribute("aria-valuetext"))), true);
+  },
   async nestedTable(p, is) {
     await is("A table in a row's detail draws no line over its names, shown or hidden", () => [...document.querySelectorAll("tbody thead th")].map((name) => getComputedStyle(name).borderTopWidth).join(), "0px,0px");
   },

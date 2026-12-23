@@ -1,3 +1,4 @@
+import { say } from "./words";
 import { zoomAt } from "./zoom";
 
 /** How narrow and how wide a column can be set. */
@@ -18,6 +19,7 @@ export function tellWidth(handle: HTMLElement) {
     handle.setAttribute("aria-valuemin", String(Math.min(LEAST, width)));
     handle.setAttribute("aria-valuemax", String(Math.max(MOST, width)));
     handle.setAttribute("aria-valuenow", String(width));
+    handle.setAttribute("aria-valuetext", say("{count} pixels", { count: width }));
   });
   observer.observe(head);
   return () => observer.disconnect();
