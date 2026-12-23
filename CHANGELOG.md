@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.145.0 (2026-12-23)
+
+Getting started works from the first command
+
+- Docs: every install command and import is for `interspan`, the package on npm.
+- Install: steps for Next.js, Vite and SolidStart, each with whole files to paste.
+- `@interspan/solid` is a file on each GitHub release, so SolidJS projects can install it before it is on npm.
+
 ## 0.144.2 (2026-12-23)
 
 - Toolbar: in an Inspector or a dialog its controls fill their column, as they do on the page.
