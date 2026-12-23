@@ -11,7 +11,7 @@
     "lint:react": "eslint --max-warnings 0 packages/pages/src",
     "typecheck": "tsc -p packages/pages && tsc -p packages/solid && node scripts/check-solid.ts && tsc -p site",
     "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",
-    "build": "npm run tokens && npm run lint && npm run registry && npm run examples && npm run package && npm run build -w site && npm run skill",
+    "build": "npm run tokens && npm run lint && npm run registry && node scripts/check-add-cli.mjs && npm run examples && npm run package && npm run build -w site && npm run skill",
     "measure": "node scripts/measure.mjs",
     "check": "npm run lint:react && npm run build && npm run typecheck && npm run measure",
     "registry": "node scripts/build-registry.ts",
@@ -36,5 +36,8 @@
     "mermaid": "^13.0.0",
     "shiki": "^4.6.1",
     "solid-js": "^1.9.21"
+  },
+  "overrides": {
+    "parse5": "^8.1.1"
   }
 }

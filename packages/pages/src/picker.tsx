@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Calendar } from "./calendar";
 import { Clearable } from "./clearable";
@@ -10,6 +10,7 @@ import { floatingHost, usePlacement } from "./float";
 import { optionLoader, type Loaded } from "./option-loader";
 import { countWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
+import { drawnAround, drawnOnScroll, NONE_DRAWN, placeKeeper, widest } from "./picker-window";
 
 /** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
 export type PickerOption = {
@@ -133,6 +134,7 @@ export function Picker(props: Common & (One | Many | Range)) {
   const listId = `${id}-list`;
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
   const search = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const panel = usePlacement(isOpen, trigger, "bottom", !props.icon);
   const [active, setActive] = useState(0);
@@ -146,6 +148,8 @@ export function Picker(props: Common & (One | Many | Range)) {
   // What was picked from a search, which the page's own options may never hold.
   const [found, setFound] = useState<readonly PickerOption[]>([]);
   useEffect(() => loader.stop, [loader]);
+  const [drawnBefore, setDrawn] = useState(NONE_DRAWN);
+  const [keepPlace] = useState(placeKeeper);
   const error = useFieldError(props.name ?? "", props.error);
 
   const own = props.kind === "range" ? props.presets : props.options;
@@ -172,6 +176,13 @@ export function Picker(props: Common & (One | Many | Range)) {
   const hasIcons = rows.some((row) => row.icon);
   const last = rows.length - 1;
   const at = rows[Math.min(active, last)]?.kind === "action" && !hasMoved ? -1 : Math.min(active, last);
+  const step = rows[last]?.kind === "action" ? rows[last] : undefined;
+  const matches = rows.length - (step ? 1 : 0);
+  // Of a long list only the rows around the one in focus are drawn (picker-window.ts).
+  const drawn = isOpen ? drawnAround(drawnBefore, at, matches) : NONE_DRAWN;
+  if (drawn !== drawnBefore) setDrawn(drawn);
+  const isPart = drawn.to - drawn.from < matches;
+  const sizer = isPart && !load ? widest(rows) : undefined;
 
   const nameOf = (value: string) => options.find((o) => o.value === value)?.label ?? value;
   let shown: string;
@@ -193,6 +204,7 @@ export function Picker(props: Common & (One | Many | Range)) {
   const type = (words: string, rest?: number) => {
     setQuery(words);
     setActive(0);
+    setDrawn(NONE_DRAWN);
     setHasMoved(false);
     if (load) loader.find(words.trim(), load, rest);
   };
@@ -246,10 +258,14 @@ export function Picker(props: Common & (One | Many | Range)) {
   useEffect(() => {
     if (isOpen && isSearchable) search.current?.focus({ preventScroll: true });
   }, [isOpen, isSearchable]);
-  // The active row stays in view as the arrows move it.
+  // Before the paint, so rows added above never move the ones in view.
+  useLayoutEffect(() => {
+    if (isOpen && list.current) keepPlace(list.current, drawn.from);
+  }, [isOpen, drawn, keepPlace]);
+  // The active row stays in view as the arrows move it, and as typing changes the rows around it.
   useEffect(() => {
     if (isOpen) panel.current?.querySelector(`[data-index="${at}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [isOpen, at, panel]);
+  }, [isOpen, at, query, panel]);
 
   const { mode, container } = floatingHost(trigger, isOpen);
 
@@ -347,6 +363,8 @@ export function Picker(props: Common & (One | Many | Range)) {
       className="interspan-picker-option"
       role="option"
       aria-selected={row.isSelected}
+      aria-setsize={isPart ? rows.length : undefined}
+      aria-posinset={isPart ? index + 1 : undefined}
       data-active={flag(index === at)}
       data-kind={row.kind}
       onPointerMove={() => {
@@ -375,8 +393,6 @@ export function Picker(props: Common & (One | Many | Range)) {
       <span className="interspan-picker-tick" aria-hidden="true" />
     </div>
   );
-  const step = rows[last]?.kind === "action" ? rows[last] : undefined;
-  const matches = rows.length - (step ? 1 : 0);
 
   const clear = () => {
     if (props.kind === "one") props.onChange("");
@@ -461,6 +477,7 @@ export function Picker(props: Common & (One | Many | Range)) {
                 </div>
               ) : null}
               <div
+                ref={list}
                 className="interspan-picker-list interspan-scroll"
                 data-axis="y"
                 id={listId}
@@ -470,8 +487,19 @@ export function Picker(props: Common & (One | Many | Range)) {
                 aria-busy={loaded.status === "loading" || undefined}
                 // A press on a row keeps focus where the keys go.
                 onMouseDown={(e) => e.preventDefault()}
+                onScroll={(e) => isPart && setDrawn(drawnOnScroll(drawn, e.currentTarget, matches))}
               >
-                {pickerParts(step ? rows.slice(0, -1) : rows).map((part, n) =>
+                {sizer ? (
+                  <div className="interspan-picker-option" data-sizer="" aria-hidden="true">
+                    <span className="interspan-picker-option-label">
+                      {hasIcons ? <span className="interspan-picker-icon" /> : null}
+                      {(sizer.note?.length ?? 0) > sizer.label.length ? sizer.note : sizer.label}
+                    </span>
+                    {sizer.count === undefined ? null : <span className="interspan-picker-count">{countWords(sizer.count)}</span>}
+                    <span className="interspan-picker-tick" />
+                  </div>
+                ) : null}
+                {pickerParts(rows.slice(drawn.from, drawn.to), drawn.from).map((part, n) =>
                   part.name ? (
                     <div key={part.name} role="group" aria-label={part.name}>
                       <p className="interspan-picker-group" data-divider={flag(n > 0)} aria-hidden="true">

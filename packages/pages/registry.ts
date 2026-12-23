@@ -12,7 +12,7 @@ export type RegistryItem = {
 
 export const registry = {
   base: {
-    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/contrast.css", "styles/scroll.css", "scroll-thumb.tsx", "scroll-state.ts", "focus-stop.ts", "zoom.ts"],
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/contrast.css", "styles/scroll.css", "scroll-thumb.tsx", "scroll-state.ts", "layout-queue.ts", "focus-stop.ts", "zoom.ts"],
     packages: ["@fontsource-variable/inter"],
   },
   "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
@@ -28,7 +28,7 @@ export const registry = {
   diagram: { files: ["diagram-figure.tsx", "diagram.ts", "code-types.ts", "styles/diagram.css"], packages: ["mermaid"] },
   "code-group": { files: ["code-group.tsx", "styles/code-group.css"], needs: ["code"] },
   kbd: { files: ["kbd.tsx", "styles/kbd.css"] },
-  command: { files: ["command.tsx", "command-match.ts", "option-loader.ts", "styles/command.css"], needs: ["kbd", "code"] },
+  command: { files: ["command.tsx", "command-match.ts", "link-opening.ts", "option-loader.ts", "styles/command.css"], needs: ["kbd", "code"] },
   list: { files: ["list.tsx", "styles/list.css"] },
   quote: { files: ["quote.tsx", "styles/quote.css"] },
   callout: { files: ["callout.tsx", "styles/callout.css"] },
@@ -37,9 +37,9 @@ export const registry = {
   tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["figure", "link"] },
   calendar: { files: ["calendar.tsx", "styles/calendar.css"] },
   field: { files: ["field.tsx", "textarea.tsx", "field-error.ts", "validity.ts", "date-input.tsx", "styles/field.css"], needs: ["calendar", "picker"] },
-  select: { files: ["select.tsx", "field-error.ts", "validity.ts", "styles/select.css"], needs: ["field"] },
+  select: { files: ["select.tsx", "select-empty.ts", "field-error.ts", "validity.ts", "styles/select.css"], needs: ["field"] },
   "emoji-picker": { files: ["emoji-picker.tsx", "styles/emoji-picker.css"], needs: ["button", "picker"] },
-  picker: { files: ["picker.tsx", "clearable.tsx", "picker-rows.ts", "picker-span.ts", "option-loader.ts", "float.ts", "field-error.ts", "styles/picker.css"], needs: ["button", "calendar", "field"] },
+  picker: { files: ["picker.tsx", "clearable.tsx", "picker-rows.ts", "picker-window.ts", "picker-span.ts", "option-loader.ts", "float.ts", "field-error.ts", "styles/picker.css"], needs: ["button", "calendar", "field"] },
   checkbox: { files: ["checkbox.tsx", "field-error.ts", "validity.ts", "styles/choice.css"], needs: ["field"] },
   badge: { files: ["badge.tsx", "styles/badge.css"] },
   menu: { files: ["menu.tsx", "styles/menu.css"], needs: ["picker", "button", "link", "text", "kbd"] },
@@ -77,7 +77,7 @@ export const registry = {
   "link-row": { files: ["link-row.tsx", "styles/link-row.css"], needs: ["link"] },
   "call-to-action": { files: ["call-to-action.tsx", "styles/call-to-action.css"], needs: ["button"] },
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"], needs: ["link"] },
-  "provider-logo": { files: ["provider-logo.tsx", "styles/provider-logo.css"] },
+  "provider-logo": { files: ["provider-logo.tsx", "provider-picture.tsx", "styles/provider-logo.css"] },
   "brand-mark": { files: ["brand-mark.tsx", "styles/brand-mark.css"] },
   page: { files: ["page.tsx", "scope-picker.tsx", "scope-rows.ts", "page-scroll.ts", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/page.css", "styles/sidebar.css"], needs: ["text", "link", "mode", "badge", "menu", "picker"] },
   chart: { files: ["chart.tsx", "chart-format.ts", "chart-time.ts", "chart-forecast.ts", "styles/chart.css"], needs: ["provider-logo"] },

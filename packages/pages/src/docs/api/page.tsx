@@ -6,6 +6,11 @@ import { ApiView } from "./view";
 
 /** One endpoint of a spec: its method and its path as the spec writes it. */
 export type Endpoint = { method: string; path: string };
+/**
+ * A path on this site that passes a request on, for an API whose own headers a browser may not send from another site.
+ * `path` is asked in the API's place, with the address it is for in `header`. Left out, every request goes to the API itself.
+ */
+export type Relay = { path: string; header: string };
 
 /**
  * An endpoint's page: what it takes and returns, and a place to try it. Only this endpoint and the schemas it names
@@ -16,6 +21,7 @@ export function ApiPage(props: {
   endpoint: Endpoint;
   header: ReactNode;
   footer: ReactNode;
+  relay?: Relay;
   children: ReactNode;
 }) {
   const { spec, endpoint } = props;
@@ -42,6 +48,7 @@ export function ApiPage(props: {
       responses={responses}
       header={props.header}
       footer={props.footer}
+      relay={props.relay}
     >
       {props.children}
     </ApiView>

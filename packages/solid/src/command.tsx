@@ -5,6 +5,7 @@ import { Kbd } from "./kbd";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
+import { safeHref } from "./link-opening";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
 export type CommandItem = {
@@ -174,8 +175,10 @@ export function Command(props: CommandProps) {
     if (!hit) return;
     const { item } = hit;
     if (item.href !== undefined) {
+      const href = safeHref(item.href);
+      if (href === undefined) return;
       if (isNewTab) {
-        window.open(item.href, "_blank", "noopener");
+        window.open(href, "_blank", "noopener");
         return;
       }
       // Through the link itself, so whatever answers a click on it (a router, a preview) answers this too.
@@ -185,7 +188,7 @@ export function Command(props: CommandProps) {
         return;
       }
       setOpen(false);
-      location.assign(item.href);
+      location.assign(href);
       return;
     }
     if (item.run) {
@@ -278,7 +281,7 @@ export function Command(props: CommandProps) {
         {(href) => (
           <a
             {...shared}
-            href={href()}
+            href={safeHref(href())}
             tabIndex={-1}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

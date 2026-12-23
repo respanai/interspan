@@ -1,7 +1,8 @@
 // Writes packages/pages/registry.json, which `npx interspan add` reads to copy a component and what it needs from the package,
 // and site/public/r/<name>.json for each item with its files inlined, so the source can also be read straight from the site.
-// The same files go to site/public/r/<version>/ too. Those are committed and never rewritten, so a pinned install
-// (`<site>/r/0.15.0/button.json`) always gets the same code, and so does everything it needs.
+// The site carries the newest version only. `npx interspan@<version> add` is the pinned install: npm keeps every version.
+// Up to 0.142.0 each version also went to site/public/r/<version>/, about 91 files a release. Those stay as they are, so
+// their addresses keep working; no more are written, so the site stays clear of its host's limit on files.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { registry, site as home, target, type RegistryItem } from "../packages/pages/registry.ts";
 
@@ -11,53 +12,50 @@ const site = process.env.INTERSPAN_SITE ?? home;
 const root = new URL("..", import.meta.url).pathname;
 const { version } = JSON.parse(readFileSync(`${root}packages/pages/package.json`, "utf8")) as { version: string };
 
-function write(folder: string) {
-  const out = `${root}site/public/${folder}`;
-  mkdirSync(out, { recursive: true });
+const out = `${root}site/public/r`;
+mkdirSync(out, { recursive: true });
 
-  const items = (Object.entries(registry) as [string, RegistryItem][]).map(([name, item]) => ({
-    name: `interspan-${name}`,
-    type: "registry:component",
-    title: `Interspan ${name}`,
-    dependencies: item.packages ?? [],
-    registryDependencies: (name === "base" ? [] : ["base", ...(item.needs ?? [])]).map(
-      (n) => `${site}/${folder}/${n}.json`,
-    ),
-    // Shown by the CLI once the files are in: the stylesheets to import, and for the base where the fonts go.
-    docs: [
-      `Import once, in the root layout: ${item.files
-        .filter((f) => f.endsWith(".css"))
-        .map((f) => `@/${target}/${f}`)
-        .join(", ")}.`,
-      ...(name === "base"
-        ? [`fonts.css loads Respan Mono from /fonts/respan-mono/: unzip ${site}/fonts/RespanMono.zip into public/fonts/respan-mono.`]
-        : []),
-    ].join(" "),
-    files: item.files.map((file) => ({
-      path: `packages/pages/src/${file}`,
-      type: "registry:file",
-      target: `${target}/${file}`,
-      content: readFileSync(`${root}packages/pages/src/${file}`, "utf8"),
-    })),
-  }));
+const items = (Object.entries(registry) as [string, RegistryItem][]).map(([name, item]) => ({
+  name: `interspan-${name}`,
+  type: "registry:component",
+  title: `Interspan ${name}`,
+  dependencies: item.packages ?? [],
+  registryDependencies: (name === "base" ? [] : ["base", ...(item.needs ?? [])]).map(
+    (n) => `${site}/r/${n}.json`,
+  ),
+  // Shown by the CLI once the files are in: the stylesheets to import, and for the base where the fonts go.
+  docs: [
+    `Import once, in the root layout: ${item.files
+      .filter((f) => f.endsWith(".css"))
+      .map((f) => `@/${target}/${f}`)
+      .join(", ")}.`,
+    ...(name === "base"
+      ? [`fonts.css loads Respan Mono from /fonts/respan-mono/: unzip ${site}/fonts/RespanMono.zip into public/fonts/respan-mono.`]
+      : []),
+  ].join(" "),
+  files: item.files.map((file) => ({
+    path: `packages/pages/src/${file}`,
+    type: "registry:file",
+    target: `${target}/${file}`,
+    content: readFileSync(`${root}packages/pages/src/${file}`, "utf8"),
+  })),
+}));
 
-  for (const item of items)
-    writeFileSync(`${out}/${item.name.replace("interspan-", "")}.json`, JSON.stringify(item, null, 2) + "\n");
-  writeFileSync(
-    `${out}/registry.json`,
-    JSON.stringify(
-      {
-        name: "interspan-pages",
-        homepage: site,
-        items: items.map(({ files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })),
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-  console.log(`registry: ${items.length} items written to site/public/${folder}`);
-}
-
+for (const item of items)
+  writeFileSync(`${out}/${item.name.replace("interspan-", "")}.json`, JSON.stringify(item, null, 2) + "\n");
+writeFileSync(
+  `${out}/registry.json`,
+  JSON.stringify(
+    {
+      name: "interspan-pages",
+      homepage: site,
+      items: items.map(({ files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })),
+    },
+    null,
+    2,
+  ) + "\n",
+);
+console.log(`registry: ${items.length} items written to site/public/r`);
 // Every file an item copies brings what it imports: each "./x" import must be one of the item's files or of the items it
 // needs, so an install never copies a file that points at one it left behind.
 const filesOf = (name: string, seen = new Set<string>()): Set<string> => {
@@ -88,6 +86,3 @@ writeFileSync(
   JSON.stringify({ version, site: home, target, items: registry, blocks, blockTarget: "components/blocks" }, null, 2) + "\n",
 );
 console.log("registry: packages/pages/registry.json written");
-
-write("r");
-write(`r/${version}`);

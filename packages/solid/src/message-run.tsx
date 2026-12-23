@@ -1,4 +1,5 @@
 import { Show, type JSX } from "solid-js";
+import { safeHref } from "./link-opening";
 import { Avatar } from "./avatar";
 import type { MessageRole } from "./message";
 
@@ -58,7 +59,7 @@ export function MessageRun(props: MessageRunProps) {
               {!props.hideSender ? <>
                 <span class="interspan-message-run-identity">
                   {props.authorHref ? (
-                    <a class="interspan-message-run-author" href={props.authorHref}>{speaker()}</a>
+                    <a class="interspan-message-run-author" href={safeHref(props.authorHref)}>{speaker()}</a>
                   ) : <span class="interspan-message-run-author">{speaker()}</span>}
                   {props.tagIcon || props.tag ? (
                     <span class="interspan-message-run-label" title={props.tagTitle ?? props.tag}>

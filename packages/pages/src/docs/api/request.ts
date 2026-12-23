@@ -464,7 +464,7 @@ export function buildRequest(model: RequestModel, draft: RequestDraft): BuiltReq
       setHeader(
         headers,
         "Authorization",
-        `Bearer ${credential.replace(/^Bearer\s+/i, "") || (name === "DashboardJwt" ? "YOUR_DASHBOARD_JWT" : "YOUR_RESPAN_API_KEY")}`,
+        `Bearer ${credential.replace(/^Bearer\s+/i, "") || (/jwt|token/i.test(name) ? `YOUR_${name.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase()}` : "YOUR_API_KEY")}`,
       );
     } else if (definition.type === "apiKey" && typeof definition.name === "string") {
       const value = credential || "YOUR_API_KEY";

@@ -35,6 +35,7 @@ import {
   type RequestModel,
   type RequestValue,
 } from "./request";
+import type { Relay } from "./page";
 
 type Reply = {
   status: number;
@@ -76,7 +77,7 @@ export type ApiExample = { name: string; code: string };
  * Code (the request as you filled it) and Response (the answer, or an example until one is sent), with Send request
  * held at the panel's foot. The request rules are the legacy docs' own (request-model.ts); every control is Interspan's.
  */
-export function RequestBuilder({ model: first, responses }: { model: RequestModel; responses: ApiExample[] }) {
+export function RequestBuilder({ model: first, responses, relay }: { model: RequestModel; responses: ApiExample[]; relay?: Relay }) {
   const [view, setView] = useState("Request");
   const [example, setExample] = useState(first.examples[0] ?? "");
   const model = useMemo(() => createRequestModel(first.document, first.path, first.method, example), [first, example]);
@@ -144,16 +145,17 @@ export function RequestBuilder({ model: first, responses }: { model: RequestMode
     setView("Response");
     setReply({ status: 0, statusText: "", headers: "", body: "", running: true });
     try {
-      // Standard headers reach the API directly. Provider-specific headers go through the docs' same-origin relay.
-      const relay = Object.keys(request.headers).some(
+      // Standard headers reach the API directly. An API's own headers go through the site's relay, where it has one.
+      const isOwn = Object.keys(request.headers).some(
         (name) => !["accept", "accept-language", "authorization", "content-type"].includes(name.toLowerCase()),
       );
-      const result = await fetch(relay ? "/docs/_api-request" : request.url, {
+      const by = isOwn ? relay : undefined;
+      const result = await fetch(by ? by.path : request.url, {
         method: request.method,
-        headers: relay ? { ...request.headers, "X-Respan-Request-Url": request.url } : request.headers,
+        headers: by ? { ...request.headers, [by.header]: request.url } : request.headers,
         body: request.body,
         signal: abort.signal,
-        credentials: relay ? "same-origin" : "omit",
+        credentials: by ? "same-origin" : "omit",
         referrerPolicy: "no-referrer",
         redirect: "error",
       });
