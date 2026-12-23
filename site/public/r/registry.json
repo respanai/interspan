@@ -184,9 +184,10 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/heading.json",
         "https://interspan.respan.ai/r/segmented.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css, @/components/interspan/styles/wide-section.css.",
       "files": [
         {
           "path": "packages/pages/src/layout.tsx",
@@ -199,9 +200,19 @@
           "target": "components/interspan/grid-views.tsx"
         },
         {
+          "path": "packages/pages/src/wide-section.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/wide-section.tsx"
+        },
+        {
           "path": "packages/pages/src/styles/layout.css",
           "type": "registry:file",
           "target": "components/interspan/styles/layout.css"
+        },
+        {
+          "path": "packages/pages/src/styles/wide-section.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/wide-section.css"
         }
       ]
     },
@@ -2368,6 +2379,11 @@
           "path": "packages/pages/src/heading.tsx",
           "type": "registry:file",
           "target": "components/interspan/heading.tsx"
+        },
+        {
+          "path": "packages/pages/src/heading-level.ts",
+          "type": "registry:file",
+          "target": "components/interspan/heading-level.ts"
         },
         {
           "path": "packages/pages/src/rename.ts",

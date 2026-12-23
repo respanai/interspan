@@ -1,24 +1,26 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useContext, useRef, useState, type ReactNode } from "react";
 import type { RenameOptions } from "./rename";
+import { HeadingLevel, HEADINGS, levelUnder, type HeadingTag } from "./heading-level";
 import { RenameInput } from "./rename-input";
 import { keysOf } from "./keys";
 
 export type HeadingFact = { name: string; value: ReactNode };
 export type HeadingSize = "display" | "title" | "heading";
-const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
+const LEVEL = { display: 1, title: 2, heading: 3 } as const;
 
 /**
  * A title, the line that says what it is about and the actions that belong to it, set as one unit: the line stands
  * 24 under a page title and 16 under the others, and the actions sit on the title's line at the end.
  * Use it for every page and section title that has words or actions with it, so no page picks its own gap.
- * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3).
+ * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3). In a wide Section
+ * it is read out at least one level under the section's name.
  */
 export function Heading(props: {
-  /** display when left out. */
+  /** display when left out, and heading in a wide Section. */
   size?: HeadingSize;
   /** The level it is read out at, where the size alone would say the wrong one: h1 for the title-size name of an app's screen. */
-  as?: "h1" | "h2" | "h3";
+  as?: HeadingTag;
   title: string;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
@@ -37,8 +39,9 @@ export function Heading(props: {
   id?: string;
 }) {
   const keys = keysOf((props.facts ?? []).map((fact) => fact.name));
-  const size = props.size ?? "display";
-  const Tag = props.as ?? TAG[size];
+  const level = useContext(HeadingLevel);
+  const size = props.size ?? (level ? "heading" : "display");
+  const Tag = props.as ?? HEADINGS[levelUnder(level, LEVEL[size])];
   const heading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState("");
   const rename = props.rename;

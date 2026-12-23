@@ -109,6 +109,7 @@ import layout_grid from "./layout/grid";
 import layout_section from "./layout/section";
 import layout_separator from "./layout/separator";
 import layout_stack from "./layout/stack";
+import layout_wide from "./layout/wide";
 import linechart_basic from "./linechart/basic";
 import linechart_compare from "./linechart/compare";
 import linechart_forecast from "./linechart/forecast";
@@ -365,6 +366,7 @@ export const examples = {
   "layout/section": layout_section,
   "layout/separator": layout_separator,
   "layout/stack": layout_stack,
+  "layout/wide": layout_wide,
   "linechart/basic": linechart_basic,
   "linechart/compare": linechart_compare,
   "linechart/forecast": linechart_forecast,

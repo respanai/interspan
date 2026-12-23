@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.155.0 (2026-12-23)
+
+A titled part of a data page
+
+- Section: with `wide`, the name stands over the content and the content takes the whole width, for a table or a chart. It has a count, a badge and one action on the name's line, and its controls keep their size.
+- Section: a Toolbar that opens a wide part with no action shares the name's line, also inside a table component of your own.
+- Heading: inside a wide Section it is read out one level under the section's name, and its size is `heading` when left out.
+- The same in `@interspan/solid`.
+
 ## 0.154.1 (2026-12-23)
 
 - Links that take two rows no longer take each other's presses. A pointer's press area ends 8 around the words, and for a finger the rows stand a full target apart: Link, LinkRow, Breadcrumb, Summary and the footer. In a Segmented on two rows each option keeps its own press, and so does each of several copyable codes in one paragraph.
