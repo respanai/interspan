@@ -294,6 +294,11 @@
   .interspan-table :is(th, td):is([data-narrow], [data-nowrap]):not([data-narrow][data-nowrap]) {
     white-space: normal;
   }
+  /* A row is one line high here, so its options stay on that line and never lie over the row under it. */
+  .interspan-table td .interspan-segmented {
+    flex-wrap: nowrap;
+    max-inline-size: none;
+  }
   /* A narrow column that never wraps (a token, a value) is as wide as its longest line, so a table with one sizes its
      columns by what they hold and the rest share what is left. */
   .interspan-table:has(th[data-narrow][data-nowrap]) {
@@ -430,6 +435,9 @@
     border-top: 0;
     row-gap: 0;
   }
+  table.interspan-table[data-under] thead[data-hidden] tr {
+    padding-block: 0;
+  }
   table.interspan-table[data-under] :is(thead, tbody) :is(th, td) {
     width: auto;
     padding: 0;
@@ -438,6 +446,15 @@
   .interspan-table :is(th, td)[data-under] {
     order: 1;
     flex-basis: 100%;
+  }
+  /* A control, a drawing or a badge keeps its whole height here too, and a row with nothing to say keeps no line for it. */
+  .interspan-table tbody td[data-under]:has(button, input, .interspan-share, .interspan-badge) {
+    display: flex;
+    gap: 1ch;
+    text-box: none;
+  }
+  .interspan-table tbody td[data-under]:empty {
+    display: none;
   }
   .interspan-table thead th[data-under] {
     block-size: 0;

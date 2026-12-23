@@ -49,7 +49,7 @@ export type TableColumn = {
   /** With narrow: never wraps, at any width (tokens, values). The table then sizes its columns by what they hold. */
   nowrap?: boolean;
   /** On a phone the column stands under the rest of its row, as wide as the table: the long words of a reference (a prop's
-   * use), which a column of their own would break every few letters. */
+   * use), which a column of their own would break every few letters, or a control that needs the width. */
   under?: boolean;
   /** A few words on what the column holds ("Price per million input tokens"), in a tooltip on its name. */
   hint?: string;

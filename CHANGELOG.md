@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.152.2 (2026-12-23)
+
+- Table: options in a row stay on one line on a desktop, so they never lie over the row under them.
+- Table: a column that stands `under` its row on a phone can hold a control, at its whole height.
+- The same in `@interspan/solid`.
+
 ## 0.152.1 (2026-12-23)
 
 - TabLinks: the open tab comes into view even when its row is drawn before it has its size, as on a page that loads in parts. A row the reader has scrolled stays where they left it.
