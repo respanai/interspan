@@ -31,7 +31,7 @@ Seen
 - Rows: a row’s number is whole again. 0.147.0 cut it in half.
 
 On touch
-- Checkbox, RadioGroup and Switch lines are 32 high. Video's scrubber is 44.
+- Checkbox, RadioGroup and Switch lines are 32 high. Video's scrubber is 42.
 - FileGrid: a tap on the selected file opens it, and so does a screen reader's press.
 - A dialog's long action wraps, a long Segmented takes a second line, and a long Badge stays inside its box.
 
