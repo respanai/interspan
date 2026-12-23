@@ -2,7 +2,7 @@
 // Days, months and hours are counted where the reader is, or in the time zone the chart is given.
 // Plain functions, no framework, so every build shares them.
 
-import { localeOf } from "./words";
+import { isTimeZone, localeOf } from "./words";
 
 type Row = object;
 export type XKind = "time" | "number" | "name";
@@ -40,22 +40,14 @@ type Wall = { year: number; month: number; day: number; hour: number; minute: nu
 export type Clock = ReturnType<typeof makeClock>;
 
 const clocks = new Map<string, Clock>();
-/** Whether the browser knows the zone. One it doesn't know is counted where the reader is: the chart is still drawn. */
-const isZone = (timeZone: string | undefined) => {
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone });
-    return true;
-  } catch {
-    return false;
-  }
-};
-/** The clock of a time zone by its name ("UTC", "America/Los_Angeles"), or of where the reader is. Each is made once. */
+/** The clock of a time zone by its name ("UTC", "America/Los_Angeles"), or of where the reader is. Each is made once. One the
+    browser doesn't know is counted where the reader is: the chart is still drawn. */
 export function clockOf(timeZone: string | undefined): Clock {
   const locale = localeOf();
   const key = `${locale} ${timeZone ?? ""}`;
   const known = clocks.get(key);
   if (known) return known;
-  const clock = makeClock(isZone(timeZone) ? timeZone : undefined, locale);
+  const clock = makeClock(timeZone !== undefined && isTimeZone(timeZone) ? timeZone : undefined, locale);
   clocks.set(key, clock);
   return clock;
 }

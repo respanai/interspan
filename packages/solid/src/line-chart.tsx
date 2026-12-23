@@ -32,6 +32,7 @@ import {
 import { highest, lonePoints, pathOf } from "./chart-format";
 import { forecastLine, forecastRange, forecastTip, lastKnown, type RangePoint } from "./chart-forecast";
 import { say } from "./words";
+import { useTimeZone } from "./time-zone";
 
 /**
  * Values over time, or along any ordered axis: one line per series. Two or more series are named at the end of their lines,
@@ -65,6 +66,7 @@ export function createPlot() {
 
 function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; stacked: boolean }) {
   const plot = createPlot();
+  const around = useTimeZone();
   const rows = () => props.chart.data ?? [];
 
   // Everything drawn follows from the rows, the options and the plot's size: worked out once per change.
@@ -77,7 +79,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const all = seriesOf(chart.y);
     const hidden = chart.hidden ?? [];
     const series = all.filter((s) => !hidden.includes(s.key));
-    const clock = clockOf(chart.timeZone);
+    const clock = clockOf(chart.timeZone ?? around());
     const kind = xKindOf(data, chart.x);
     const xs = data.map((r, i) => xNumber(r, chart.x, kind, i, clock));
     const step = kind === "time" ? stepOf(xs) : 1;

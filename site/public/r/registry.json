@@ -338,6 +338,83 @@
       ]
     },
     {
+      "name": "interspan-time-zone",
+      "type": "registry:component",
+      "title": "Interspan time-zone",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/time-zone.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/time-zone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-time",
+      "type": "registry:component",
+      "title": "Interspan time",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/time-zone.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/time.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/time.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/time.tsx"
+        },
+        {
+          "path": "packages/pages/src/time-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/time-words.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/time.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/time.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-refresh",
+      "type": "registry:component",
+      "title": "Interspan refresh",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/time.json",
+        "https://interspan.respan.ai/r/time-zone.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/refresh.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/refresh.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/refresh.tsx"
+        },
+        {
+          "path": "packages/pages/src/refresh-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/refresh-words.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/refresh.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/refresh.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-code",
       "type": "registry:component",
       "title": "Interspan code",
@@ -2017,7 +2094,8 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/provider-logo.json",
-        "https://interspan.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/time-zone.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/chart.css.",
       "files": [

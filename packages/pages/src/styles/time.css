@@ -1,0 +1,10 @@
+/* Time: words on one line. Its figures are of one width, so times under each other line up and a new minute moves nothing. */
+@layer interspan.components {
+.interspan-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.interspan-time[data-empty] {
+  color: var(--interspan-color-text-tertiary);
+}
+}

@@ -11,6 +11,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Menu", also: "dropdown actions overflow more export" },
       { name: "ContextMenu", also: "right click long press actions" },
       { name: "SplitButton", also: "split button dropdown copy page menu" },
+      { name: "Refresh", also: "reload sync update stale freshness retry" },
       { name: "Link", also: "anchor href" },
       { name: "LinkCard", also: "card integration partner" },
       { name: "CallToAction", also: "cta banner" },
@@ -62,6 +63,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Steps", also: "instructions how to wizard timeline" },
       { name: "Quote", also: "blockquote testimonial" },
       { name: "Callout", also: "alert note banner admonition warning" },
+      { name: "Time", also: "relative time ago date timestamp timezone time zone utc local" },
       { name: "Badge", also: "tag label chip pill status method http" },
       { name: "Compare", also: "do dont good bad right wrong example" },
       { name: "Sidenote", also: "margin note footnote" },
@@ -146,7 +148,7 @@ export const hrefOf = (name: string) => `/pages/${name.replace(/([a-z])([A-Z])/g
 /** Things with a name of their own that live on another component's page. */
 const LIVES_ON: Record<string, string> = {
   Calendar: "Picker", Change: "Stat", Chart: "LineChart", CodeBlock: "Code", Grid: "Layout", Highlight: "Code", HoverCard: "Tooltip", Kbd: "Code",
-  Method: "Badge", Properties: "Inspector", Row: "Layout", Separator: "Layout", Stack: "Layout", Status: "Badge", TabLinks: "Tabs", VideoFrame: "Video",
+  Method: "Badge", Properties: "Inspector", Row: "Layout", Separator: "Layout", Stack: "Layout", Status: "Badge", TabLinks: "Tabs", TimeZone: "Time", VideoFrame: "Video",
 };
 const PAGES = () => new Set([...COMPONENTS, ...CHARTS, ...FOUNDATIONS].map(hrefOf));
 /** The page something is shown on, by its component name or its name in the registry (code-group). Undefined when it has none. */

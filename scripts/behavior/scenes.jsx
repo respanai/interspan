@@ -89,6 +89,24 @@ const scenes = {
   resetForm: () => <form><Field label="Expires" name="day" type="date" /><OneTimeCode label="Code" name="code" /><Button type="reset" variant="secondary">Reset</Button></form>,
   popoverInPopover: () => <Popover label="Outer"><Stack><Text>Outside</Text><Popover label="Inner"><Field label="In" name="in" /></Popover></Stack></Popover>,
   pickerInDialog: () => <Dialog title="Filter" open onClose={() => tell("dialog")()} actions={<Button variant="primary">Done</Button>}><Picker kind="one" label="Team" options={three} value="one" onChange={nothing} /></Dialog>,
+  times() {
+    const [zone, set] = useValue("UTC");
+    window.setZone = set;
+    return (
+      <I.TimeZone name={zone()}>
+        <p><I.Time value="2020-11-03T18:56:00Z" until="2020-11-03T19:12:00Z" format="moment" /></p>
+        <p><I.Time value="2020-11-03" format="day" /></p>
+        <p><I.Time value={Date.now() - 117_000} /></p>
+        <p><I.Time value={null} empty="Never" /></p>
+      </I.TimeZone>
+    );
+  },
+  refresh() {
+    const [state, set] = useValue("fresh");
+    window.setState = set;
+    const run = () => ({ state: state(), since: state() === "running" ? Date.now() - 5000 : undefined });
+    return <Stack>{[undefined, "Sync from OpenRouter"].map((label) => <div><I.Refresh source="Stripe" label={label} updated={Date.now() - 3.5 * 3_600_000} onRefresh={tell("read")} {...run()} /></div>)}</Stack>;
+  },
   pendingButton() {
     const [isPending, set] = useValue(false);
     return <Button variant="primary" pending={isPending()} onClick={() => { tell("saved")(); set(true); }}>Save</Button>;

@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.152.5/interspan-solid-0.152.5.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.153.0/interspan-solid-0.153.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -49,6 +49,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Link](https://interspan.respan.ai/pages/link.md): A link in a sentence or on a line of its own.
 - [LinkCard](https://interspan.respan.ai/pages/link-card.md): A link to one thing elsewhere: its name, with a logo and a line if it has them.
 - [Menu](https://interspan.respan.ai/pages/menu.md): A button that opens a list of actions.
+- [Refresh](https://interspan.respan.ai/pages/refresh.md): Reads data again, and says how old it is.
 - [SplitButton](https://interspan.respan.ai/pages/split-button.md): One action, joined to a button that opens its close relatives.
 
 ### Forms
@@ -99,6 +100,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Sidenote](https://interspan.respan.ai/pages/sidenote.md): A note in the margin, level with the paragraph it belongs to.
 - [Steps](https://interspan.respan.ai/pages/steps.md): Steps to follow in order.
 - [Text](https://interspan.respan.ai/pages/text.md): Every word on a page. The size sets its weight, line height and letter spacing.
+- [Time](https://interspan.respan.ai/pages/time.md): When something was, or will be. The exact time is under the pointer.
 
 ### Data and media
 

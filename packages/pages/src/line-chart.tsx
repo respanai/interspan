@@ -33,6 +33,7 @@ import {
 import { highest, lonePoints, pathOf } from "./chart-format";
 import { forecastLine, forecastRange, forecastTip, lastKnown, type RangePoint } from "./chart-forecast";
 import { say } from "./words";
+import { useTimeZone } from "./time-zone";
 
 /**
  * Values over time, or along any ordered axis: one line per series. Two or more series are named at the end of their lines,
@@ -65,11 +66,13 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
   const all = seriesOf(props.y);
   const hidden = props.hidden ?? [];
   const series = all.filter((s) => !hidden.includes(s.key));
-  const clock = clockOf(props.timeZone);
+  const around = useTimeZone();
+  const timeZone = props.timeZone ?? around;
+  const clock = clockOf(timeZone);
   const kind = xKindOf(rows, props.x);
   // A server counts its days in its own zone, so times left to the reader are written once the page is here.
   const isHydrated = useHydrated();
-  const isTimed = kind !== "time" || props.timeZone !== undefined || isHydrated;
+  const isTimed = kind !== "time" || timeZone !== undefined || isHydrated;
   const xs = rows.map((r, i) => xNumber(r, props.x, kind, i, clock));
   const step = kind === "time" ? stepOf(xs) : 1;
   const [plotRef, box] = usePlotSize();
@@ -250,7 +253,7 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${props.timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >

@@ -33,6 +33,7 @@ import {
 import { createPlot } from "./line-chart";
 import { say } from "./words";
 import { highest, lonePoints, pathOf } from "./chart-format";
+import { useTimeZone } from "./time-zone";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
 export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & { format?: ChartFormat };
@@ -70,6 +71,7 @@ const NO_HIDDEN: readonly string[] = [];
  */
 export function BarChart<R extends object>(props: BarChartProps<R>) {
   const plot = createPlot();
+  const around = useTimeZone();
   let element: HTMLDivElement | undefined;
   const rows = () => props.data ?? [];
   const hrefOf = (row: R) => (props.href && ((row as Record<string, unknown>)[props.href] as string | null | undefined)) || undefined;
@@ -93,7 +95,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const hidden = props.hidden ?? NO_HIDDEN;
     const series = parts.filter((s) => !hidden.includes(s.key));
     const line = over && !hidden.includes(over.key) ? over : undefined;
-    const clock = clockOf(props.timeZone);
+    const clock = clockOf(props.timeZone ?? around());
     const kind = xKindOf(data, props.x);
     const xs = data.map((r, i) => xNumber(r, props.x, kind, i, clock));
     const step = kind === "time" ? stepOf(xs) : 1;

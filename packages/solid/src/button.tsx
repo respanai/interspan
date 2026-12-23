@@ -32,6 +32,7 @@ type Labelled = {
   rightIcon?: JSX.Element;
   icon?: never;
   label?: never;
+  detail?: never;
 };
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
 type IconOnly = {
@@ -39,6 +40,8 @@ type IconOnly = {
   icon: JSX.Element;
   /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A second line in its tooltip, for what the name leaves open. */
+  detail?: string;
   children?: never;
   leftIcon?: never;
   rightIcon?: never;
@@ -224,7 +227,7 @@ function ActionButton(props: ActionProps) {
   const opensSurface = () => props["aria-expanded"] !== undefined || props["aria-haspopup"] !== undefined;
   return (
     <Show when={isIconOnly() && props.label && !opensSurface()} fallback={element()}>
-      <Tooltip content={props.label ?? ""}>{element()}</Tooltip>
+      <Tooltip content={props.label ?? ""} detail={props.detail}>{element()}</Tooltip>
     </Show>
   );
 }
