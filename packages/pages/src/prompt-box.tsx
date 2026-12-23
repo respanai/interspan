@@ -13,6 +13,7 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 import { flag } from "./flag";
+import { Textarea } from "./textarea";
 
 export type PromptBoxVariant = "default" | "hero";
 
@@ -148,7 +149,7 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
         }}
       >
         {props.attachments ? <div className="interspan-promptbox-attachments">{props.attachments}</div> : null}
-        <textarea
+        <Textarea
           {...props.textareaProps}
           ref={internalRef}
           className="interspan-promptbox-input"

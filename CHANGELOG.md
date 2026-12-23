@@ -11,6 +11,10 @@ Semantic versions. Before 1.0, a minor can break.
 - Heading: a checkbox among actions stands 16 off the buttons. In an app on a phone, actions go two to a row.
 - The same in `@interspan/solid`.
 
+## 0.141.1 (2026-12-22)
+
+- PromptBox, Field and Writing: typing stays quick on a long page. Each key restyled the whole page before.
+
 ## 0.141.0 (2026-12-22)
 
 - Table: on a desk an app's own table keeps its column names in view under the page's title.

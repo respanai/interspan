@@ -208,6 +208,7 @@
     "field": {
       "files": [
         "field.tsx",
+        "textarea.tsx",
         "field-error.ts",
         "validity.ts",
         "date-input.tsx",
@@ -723,6 +724,7 @@
     "writing": {
       "files": [
         "writing.tsx",
+        "textarea.tsx",
         "styles/writing.css"
       ]
     },
@@ -815,6 +817,7 @@
     "prompt-box": {
       "files": [
         "prompt-box.tsx",
+        "textarea.tsx",
         "styles/prompt-box.css"
       ]
     },

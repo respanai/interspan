@@ -642,6 +642,11 @@
           "target": "components/interspan/field.tsx"
         },
         {
+          "path": "packages/pages/src/textarea.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/textarea.tsx"
+        },
+        {
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
@@ -2093,6 +2098,11 @@
           "target": "components/interspan/writing.tsx"
         },
         {
+          "path": "packages/pages/src/textarea.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/textarea.tsx"
+        },
+        {
           "path": "packages/pages/src/styles/writing.css",
           "type": "registry:file",
           "target": "components/interspan/styles/writing.css"
@@ -2391,6 +2401,11 @@
           "path": "packages/pages/src/prompt-box.tsx",
           "type": "registry:file",
           "target": "components/interspan/prompt-box.tsx"
+        },
+        {
+          "path": "packages/pages/src/textarea.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/textarea.tsx"
         },
         {
           "path": "packages/pages/src/styles/prompt-box.css",
