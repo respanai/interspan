@@ -16,6 +16,7 @@ Semantic versions. Before 1.0, a minor can break.
 - PromptBox: on touch its controls keep to one line, so typing never adds a second. A model's name gives way first.
 - Tooltip: a press closes it, so it never covers what the press opened.
 - Award: the count shows from 2 up. "×1" says nothing.
+- Grid: under the desktop width a shelf of large awards stands three to a row, not one tall column.
 - Picker and Accordion: asked for less motion, the arrow turns at once.
 - Picker: a field whose list has an option for nothing shows that option, not "Choose".
 - The same in `@interspan/solid`.
