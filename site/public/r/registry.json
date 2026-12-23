@@ -1259,6 +1259,11 @@
           "target": "components/interspan/tabs.tsx"
         },
         {
+          "path": "packages/pages/src/keep-in-view.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keep-in-view.ts"
+        },
+        {
           "path": "packages/pages/src/tab-stops.ts",
           "type": "registry:file",
           "target": "components/interspan/tab-stops.ts"

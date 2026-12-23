@@ -21,6 +21,12 @@ const usePolled = () => {
 const Open = (props) => <Button variant="secondary" onClick={props.onClick}>Open</Button>;
 
 const scenes = {
+  // As a page that is still on its way: the row is there before it is shown.
+  tabLinks: () => (
+    <div id="late" style={{ display: "none", width: "320px" }}>
+      <I.TabLinks label="Metrics" current="Promotions" tabs={["Overview", "Usage", "Providers", "Website", "Promotions", "Product"].map((name) => ({ name, href: `#${name}` }))} />
+    </div>
+  ),
   accordion() {
     const [count, setCount] = useValue(3);
     const [isOpen, set] = useValue(true);

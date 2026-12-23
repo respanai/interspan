@@ -53,7 +53,7 @@ export const registry = {
   "radio-group": { files: ["radio-group.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "styles/choice.css"], needs: ["field"] },
   switch: { files: ["switch.tsx", "styles/choice.css", "styles/switch.css"] },
   "one-time-code": { files: ["one-time-code.tsx", "field-error.ts", "styles/one-time-code.css"] },
-  tabs: { files: ["tabs.tsx", "tab-stops.ts", "focus-stop.ts", "styles/tabs.css"], needs: ["scroll-area", "link"] },
+  tabs: { files: ["tabs.tsx", "keep-in-view.ts", "tab-stops.ts", "focus-stop.ts", "styles/tabs.css"], needs: ["scroll-area", "link"] },
   accordion: { files: ["accordion.tsx", "styles/accordion.css"] },
   dialog: { files: ["dialog.tsx", "dialog-place.ts", "field-error.ts", "styles/dialog.css"], needs: ["text", "button", "layout", "field", "scroll-area", "tabs"] },
   form: { files: ["form.tsx", "styles/form.css"] },

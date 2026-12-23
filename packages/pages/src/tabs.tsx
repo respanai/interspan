@@ -5,6 +5,7 @@ import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type Keyb
 import { readingKey } from "./tab-stops";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
+import { keepInView } from "./keep-in-view";
 import { keysOf } from "./keys";
 
 /** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
@@ -164,7 +165,7 @@ export function TabLinks(props: {
   const keys = keysOf(props.tabs.map((tab) => tab.name));
   const list = useRef<HTMLDivElement>(null);
   const { current } = props;
-  useLayoutEffect(() => keepInView(list.current), [current]);
+  useLayoutEffect(() => (list.current ? keepInView(list.current) : undefined), [current]);
   return (
     <nav className="interspan-tabs" data-variant="line" aria-label={props.label}>
       <div ref={list} className="interspan-tabs-list">
@@ -177,15 +178,6 @@ export function TabLinks(props: {
       </div>
     </nav>
   );
-}
-
-/** Scrolls the row, never the page, until the open name shows whole. */
-function keepInView(list: HTMLElement | null) {
-  const open = list?.querySelector('[aria-current="page"]');
-  if (!list || !open) return;
-  const row = list.getBoundingClientRect();
-  const box = open.getBoundingClientRect();
-  if (box.left < row.left || box.right > row.right) list.scrollLeft += (box.left - row.left - (row.width - box.width) / 2) / zoomAt(list);
 }
 
 const TabCount = (props: { count?: number | string }) =>
