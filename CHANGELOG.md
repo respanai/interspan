@@ -2,13 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.144.0 (2026-12-23)
+## 0.145.0 (2026-12-23)
 
 Getting started works from the first command
 
 - Docs: every install command and import is for `interspan`, the package on npm.
 - Install: steps for Next.js, Vite and SolidStart, each with whole files to paste.
 - `@interspan/solid` is a file on each GitHub release, so SolidJS projects can install it before it is on npm.
+
+## 0.144.0 (2026-12-23)
+
+- Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).
+- Command: `chordOnly` leaves / alone, for a reader who turned single-key shortcuts off. ⌘K and Ctrl K still open it.
+- The same in `@interspan/solid`.
 
 ## 0.143.0 (2026-12-23)
 
