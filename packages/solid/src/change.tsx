@@ -1,5 +1,6 @@
 import { Show } from "solid-js";
 import { changeOf, type GoodWhen } from "./change-of";
+import { say } from "./words";
 
 /**
  * How a number moved against another: +17.5%, or −0.8 pts for a rate. Green when it is good and red when it is bad,
@@ -22,7 +23,7 @@ export function Change(props: {
       {(c) => (
         <span class="interspan-change" data-tone={c().tone}>
           {c().text}
-          <span class="interspan-visually-hidden"> against {props.against ?? "the period before"}</span>
+          <span class="interspan-visually-hidden"> {say("against {what}", { what: props.against ?? say("the period before") })}</span>
         </span>
       )}
     </Show>

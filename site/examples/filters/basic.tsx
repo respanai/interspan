@@ -40,26 +40,26 @@ const FIELDS = [
   },
 ] as const satisfies readonly FilterField[];
 
+/** Whether a request passes every filter that is set. */
+const passes = (r: (typeof REQUESTS)[number], { project, provider, model, latency, cost }: FilterValues<typeof FIELDS>) =>
+  (!project || r.project === project) &&
+  (!provider || provider.includes(r.provider)) &&
+  (!model || r.model.includes(model)) &&
+  r.ms >= (latency?.min ?? 0) &&
+  r.ms <= (latency?.max ?? Infinity) &&
+  (!cost || (cost.operator === "gt" ? r.cost > Number(cost.value) : r.cost < Number(cost.value)));
+
 export default function FiltersBasic() {
   const [value, setValue] = useState<FilterValues<typeof FIELDS>>({ project: "acme", latency: { min: 500, max: 2000 } });
-  const { project, provider, model, latency, cost } = value;
-  const rows = REQUESTS.filter(
-    (r) =>
-      (!project || r.project === project) &&
-      (!provider || provider.includes(r.provider)) &&
-      (!model || r.model.includes(model)) &&
-      r.ms >= (latency?.min ?? 0) &&
-      r.ms <= (latency?.max ?? Infinity) &&
-      (!cost || (cost.operator === "gt" ? r.cost > Number(cost.value) : r.cost < Number(cost.value))),
-  );
+  const rows = REQUESTS.filter((r) => passes(r, value));
   return (
     <Stack gap={24}>
       <Filters fields={FIELDS} value={value} onChange={setValue} />
       <Table
         label="Requests"
         columns={[{ name: "Project" }, { name: "Model" }, { name: "Latency", align: "end" }, { name: "Cost", align: "end" }]}
-        rows={rows.map((r) => ({ id: r.id, cells: [NAMES[r.project], r.model, `${r.ms} ms`, `$${r.cost.toFixed(3)}`] }))}        state={rows.length === 0 ? { kind: "empty", message: "No requests match" } : undefined}
-
+        rows={rows.map((r) => ({ id: r.id, cells: [NAMES[r.project], r.model, `${r.ms.toLocaleString("en-US")} ms`, `$${r.cost.toFixed(3)}`] }))}
+        state={rows.length === 0 ? { kind: "empty", message: "No requests match" } : undefined}
       />
     </Stack>
   );

@@ -121,6 +121,7 @@ const CLOCK = [1, 2, 5, 10, 20, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10_000
 const durationStep = (step: number) => CLOCK.find((c) => c >= step) ?? Math.ceil(step / HOUR) * HOUR;
 
 const UNITS = [
+  { at: 1e12, suffix: "T" },
   { at: 1e9, suffix: "B" },
   { at: 1e6, suffix: "M" },
   { at: 1e3, suffix: "K" },
@@ -141,7 +142,7 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
   }
   if (format === "duration") {
     const top = Math.max(Math.abs(scale.lo), Math.abs(scale.hi));
-    const [div, suffix] = top >= 2 * MINUTE ? [MINUTE, "m"] : top >= 2000 ? [1000, "s"] : [1, "ms"];
+    const [div, suffix] = top >= 2 * MINUTE ? [MINUTE, "m"] : top >= 2000 ? [1000, " s"] : [1, " ms"];
     const d = decimalsFor(scale.step / div);
     return (v) => (v === 0 ? "0" : `${(v / div).toFixed(d)}${suffix}`);
   }
@@ -168,7 +169,7 @@ const GROUPED = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const inCoins = (a: number, cents: number) =>
   a.toLocaleString("en-US", Number.isInteger(a) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: cents, maximumFractionDigits: cents });
 
-/** A value exactly, as a tooltip or a table shows it: 48,213 · $1,204.50 · 12.4% · 1m 4s. */
+/** A value exactly, as a tooltip or a table shows it: 48,213, $1,204.50, 12.4%, 640 ms, 1m 4s. */
 export function exact(v: number | null, format: ChartFormat): string {
   if (v === null || Number.isNaN(v)) return "–";
   const sign = v < 0 ? "−" : "";
@@ -181,10 +182,10 @@ export function exact(v: number | null, format: ChartFormat): string {
 }
 
 function duration(ms: number) {
-  // Each unit takes over where the one under it would round up to it: 60s is 1m, and 1m 60s is 2m.
-  if (ms < 999.5) return `${Math.round(ms)}ms`;
-  if (ms < 9950) return `${(ms / 1000).toFixed(1)}s`;
-  if (ms < MINUTE - 500) return `${Math.round(ms / 1000)}s`;
+  // Each unit takes over where the one under it would round up to it: 60 s is 1m, and 1m 60s is 2m.
+  if (ms < 999.5) return `${Math.round(ms)} ms`;
+  if (ms < 9950) return `${(ms / 1000).toFixed(1)} s`;
+  if (ms < MINUTE - 500) return `${Math.round(ms / 1000)} s`;
   // From an hour, hours and minutes: 312h, 2h 5m. Seconds stop mattering.
   if (ms >= HOUR - 500) {
     ms = Math.max(ms, HOUR);
@@ -198,14 +199,14 @@ function duration(ms: number) {
   return s ? `${m}m ${s}s` : `${m}m`;
 }
 
-/** A headline number, short: 48.2K, $4.2K, 31.7M, 12.4%, 4.6s. One decimal under 100 of its unit. */
+/** A headline number, short: 48.2K, $4.2K, 31.7M, 12.4%, 4.6 s. One decimal under 100 of its unit. */
 export function compact(v: number, format: ChartFormat): string {
   if (format === "percent") return exact(v, format);
   if (format === "duration") return exact(v, format);
   if (Number.isNaN(v)) return exact(v, format);
   const a = Math.abs(v);
-  // 999,950 rounds to 1M, never to 1000K. A count over 999 is a K once it would be written with one.
-  const unit = UNITS.find((u) => a >= u.at || (u.at > 1e3 && a >= u.at * 0.9995));
+  // What rounds up to a thousand of its unit is one of the next: 999.7B is 1T, never 1000B.
+  const unit = UNITS.find((u) => a >= (u.at > 1e3 ? u.at * 0.9995 : u.at));
   const currency = currencyOf(format);
   const sign = (v < 0 ? "−" : "") + (currency?.sign ?? "");
   // Money under a thousand keeps its cents, so a balance reads to the cent: $182.40.
@@ -219,6 +220,6 @@ export function compact(v: number, format: ChartFormat): string {
 /** Short values that stand one under the other, with one precision: $18.4K, $13.0K, $840. */
 export function compactColumn(values: readonly number[], format: ChartFormat): string[] {
   const labels = values.map((v) => compact(v, format));
-  const hasTenths = labels.some((l) => /\.\d[KMB]$/.test(l));
-  return hasTenths ? labels.map((l) => l.replace(/(^|\D)(\d{1,2})([KMB])$/, (label, before: string, n: string, unit: string) => (before === "." ? label : `${before}${n}.0${unit}`))) : labels;
+  const hasTenths = labels.some((l) => /\.\d[KMBT]$/.test(l));
+  return hasTenths ? labels.map((l) => l.replace(/(^|\D)(\d{1,2})([KMBT])$/, (label, before: string, n: string, unit: string) => (before === "." ? label : `${before}${n}.0${unit}`))) : labels;
 }

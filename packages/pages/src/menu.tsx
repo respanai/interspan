@@ -10,6 +10,7 @@ import { CopyLabel, useCopy } from "./copy-button";
 import { spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 import { Text } from "./text";
+import { say } from "./words";
 
 type Shared = {
   name: string;
@@ -440,7 +441,7 @@ export function AccountMenu(props: { name: string; items: MenuAction[] }) {
         <span className="interspan-account-name">{props.name}</span>
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label="Account" side="top" /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={say("Account")} side="top" /> : null}
     </>
   );
 }
@@ -469,7 +470,7 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
         </Text>
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label="Apps" current={props.current} /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={say("Apps")} current={props.current} /> : null}
     </>
   );
 }

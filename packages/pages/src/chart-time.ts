@@ -2,6 +2,8 @@
 // Days, months and hours are counted where the reader is, or in the time zone the chart is given.
 // Plain functions, no framework, so every build shares them.
 
+import { localeOf } from "./words";
+
 type Row = object;
 export type XKind = "time" | "number" | "name";
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
@@ -49,23 +51,25 @@ const isZone = (timeZone: string | undefined) => {
 };
 /** The clock of a time zone by its name ("UTC", "America/Los_Angeles"), or of where the reader is. Each is made once. */
 export function clockOf(timeZone: string | undefined): Clock {
-  const key = timeZone ?? "";
+  const locale = localeOf();
+  const key = `${locale} ${timeZone ?? ""}`;
   const known = clocks.get(key);
   if (known) return known;
-  const clock = makeClock(isZone(timeZone) ? timeZone : undefined);
+  const clock = makeClock(isZone(timeZone) ? timeZone : undefined, locale);
   clocks.set(key, clock);
   return clock;
 }
 
-function makeClock(timeZone: string | undefined) {
-  const dateFormat = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { ...options, timeZone });
+function makeClock(timeZone: string | undefined, locale: string) {
+  const dateFormat = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone });
   const MONTH_DAY = dateFormat({ month: "short", day: "numeric" });
   const MONTH_YEAR = dateFormat({ month: "short", year: "numeric" });
   const MONTH_LONG = dateFormat({ month: "long", year: "numeric" });
   const MONTH = dateFormat({ month: "short" });
   const FULL_DATE = dateFormat({ month: "short", day: "numeric", year: "numeric" });
   const TIME = dateFormat({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  const WALL = dateFormat({ year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
+  // Read as numbers and never shown, so it stays in digits every language can count with.
+  const WALL = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23", timeZone });
 
   const wall = (t: number): Wall => {
     const n: Record<string, number> = {};

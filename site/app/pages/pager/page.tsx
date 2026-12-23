@@ -1,12 +1,15 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
+import { Props } from "@/components/props";
 
-export const metadata = { title: "Pager" };
+const LEAD = "The page before and the page after, at the end of a page in a series.";
+
+export const metadata = docMetadata("Pager", LEAD, "/pages/pager/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/pager/" name="Pager" lead="The page before and the page after, at the end of a page in a series.">
+    <Doc path="/pages/pager/" name="Pager" lead={LEAD}>
       <Section name="Pager">
         <Example name="pager/basic" />
       </Section>
@@ -14,13 +17,13 @@ export default function Page() {
         <Example name="pager/next" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>previous</Code>, "href, title. One of the two is needed.", "None"],
-            [<Code key="1" copy>next</Code>, "href, title", "None"],
-          ]}
-        />
+        <Props
+        of="Pager"
+        rows={[
+          ["previous", "href, title. One of the two is needed."],
+          ["next", "href, title"],
+        ]}
+      />
       </Section>
       <Source name="pager" />
     </Doc>

@@ -1,6 +1,7 @@
-import { Code, Table, Text } from "interspan/pages";
+import { Code, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props, Shape } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A list of things, one per line: links to open, or rows to choose from beside their detail.";
@@ -17,7 +18,7 @@ export default function Page() {
         <Example name="rows/choose" />
         <Text size="body">
           Give <Code>value</Code> and <Code>onChange</Code> instead of links, and the rows are chosen in place, as a list
-          beside the chosen one&apos;s detail. Up, Down, Home and End move the choice, and the chosen row stays in view.
+          beside the chosen one’s detail. Up, Down, Home and End move the choice, and the chosen row stays in view.
         </Text>
       </Section>
       <Section name="Open">
@@ -28,55 +29,28 @@ export default function Page() {
         </Text>
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
+        <Props
+          of="Rows"
           rows={[
-            [
-              <Code key="1" copy>
-                href
-              </Code>,
-              "Where the line goes.",
-              "Required",
-            ],
-            [
-              <Code key="2" copy>
-                title
-              </Code>,
-              "What it is.",
-              "Required",
-            ],
-            [
-              <Code key="3" copy>
-                lead
-              </Code>,
-              "A date or a number, before the title.",
-              "None",
-            ],
-            [
-              <Code key="4" copy>
-                trail
-              </Code>,
-              "A category or a place at the end; a count when choosing.",
-              "None",
-            ],
-            ...(
-              [
-                ["label", "Choose and open: what the list is, read out.", "Required"],
-                ["value", "Choose: the chosen row's value. Each item has its own value instead of href.", "Required"],
-                ["onChange", "Choose: runs with a row's value when it is chosen.", "Required"],
-                ["description", "Choose and open: a second line under the title.", "None"],
-                ["compact", "Choose and open: shorten the second line with an ellipsis to keep the status beside the title. If a title still needs more room, every status moves below its row.", "Off"],
-                ["badge", "Choose and open: a state at the end, as { tone, label }.", "None"],
-                ["brand", "Choose and open: a BrandMark name, leading the row, such as the channel it came from. Rows without one keep its room.", "None"],
-                ["onOpen", "Open: runs when the row is pressed. Each item has an id instead of href.", "Required"],
-              ] as const
-            ).map(([name, values, fallback]) => [
-              <Code key={name} copy>
-                {name}
-              </Code>,
-              values,
-              fallback,
-            ]),
+            ["items", "The rows, in order"],
+            ["label", "What the list is, read out. Needed when rows are chosen or open something"],
+            ["value, onChange", "The href of the chosen row, and what runs when another is chosen. The rows are then a list to pick from"],
+            ["onValueChange", "The older name of onChange"],
+            ["current", "The id of the row whose panel or dialog is open"],
+          ]}
+        />
+        <Text size="body">Each item takes:</Text>
+        <Shape
+          name="Item"
+          rows={[
+            ["href", "Where the line goes", "Required"],
+            ["id, onOpen", "In place of href, a row that opens something in place"],
+            ["title", "What it is", "Required"],
+            ["lead", "A date or a number, before the title"],
+            ["trail", "A category or a place at the end; a count when choosing"],
+            ["description", "Choose and open: a second line under the title"],
+            ["badge", "Choose and open: a state at the end, with tone and label"],
+            ["brand", "Choose and open: a BrandMark’s name, leading the row, such as the channel it came from"],
           ]}
         />
       </Section>

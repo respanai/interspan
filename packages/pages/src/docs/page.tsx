@@ -6,6 +6,7 @@ import { Beside } from "./beside";
 import { blocks, Flow, outline } from "./mdx";
 import { Rail } from "./rail";
 import { Socials, type Social } from "./socials";
+import { say } from "../words";
 
 type Link = { href: string; title: string };
 
@@ -63,7 +64,7 @@ export function DocsPage(props: {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Built with <b>Interspan</b>
+          {say("Built with")} <b>Interspan</b>
         </a>
       </div>
     </Stack>

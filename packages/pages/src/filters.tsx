@@ -10,6 +10,7 @@ import { Select } from "./select";
 import { tabStops } from "./tab-stops";
 import { isSet, rangeOf, readWaiting, splitFields, waitingOptions, withPicked, withValues, wordsOf } from "./filter-fields";
 import type { FilterComparison, FilterFieldOf, FilterRange, FilterValue, FilterValues } from "./filter-fields";
+import { say } from "./words";
 
 export type { FilterComparison, FilterRange, FilterValue, FilterValues };
 /**
@@ -58,7 +59,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
     change({ [key]: undefined });
   };
   return (
-    <div ref={row} className="interspan-filters" role="group" aria-label="Filters" onFocus={(e) => (focused.current = e.target)} onBlur={() => (focused.current = null)}>
+    <div ref={row} className="interspan-filters" role="group" aria-label={say("Filters")} onFocus={(e) => (focused.current = e.target)} onBlur={() => (focused.current = null)}>
       {shown.map((field) => {
         const value = values[field.key];
         if (field.kind === "one") {
@@ -99,7 +100,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
       {waiting.length > 0 ? (
         <Picker
           kind="one"
-          label="More filters"
+          label={say("More filters")}
           value=""
           options={waitingOptions(waiting)}
           onChange={(picked) => {
@@ -117,7 +118,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
             change(Object.fromEntries(set.map((field) => [field.key, undefined])));
           }}
         >
-          Clear all
+          {say("Clear all")}
         </Button>
       ) : null}
     </div>
@@ -151,7 +152,7 @@ function TypedFilter(props: { field: Typed; value: FilterValue | undefined; isAd
 
 const applyButton = (
   <Button variant="primary" type="submit">
-    Apply
+    {say("Apply")}
   </Button>
 );
 
@@ -176,9 +177,9 @@ function ValueForm({ field, value: now, onApply }: { field: Exclude<Typed, { kin
         else onApply(field.kind === "compare" ? { operator, value: words } : words);
       }}
     >
-      {field.kind === "compare" && field.operators.length > 1 ? <Select label="Comparison" hideLabel name={`${field.key}-operator`} value={operator} onChange={setOperator} options={[...field.operators]} /> : null}
+      {field.kind === "compare" && field.operators.length > 1 ? <Select label={say("Comparison")} hideLabel name={`${field.key}-operator`} value={operator} onChange={setOperator} options={[...field.operators]} /> : null}
       {field.kind === "compare" && field.options ? (
-        <Select {...box} placeholder="Choose" options={[...field.options]} />
+        <Select {...box} placeholder={say("Choose")} options={[...field.options]} />
       ) : field.kind === "compare" && field.input === "number" ? (
         <Field {...box} type="number" step="any" unit={field.unit} placeholder={field.placeholder} autoFocus />
       ) : (
@@ -210,8 +211,8 @@ function RangeForm({ field, value, onApply }: { field: Extract<Typed, { kind: "r
         </Row>
       ) : null}
       <Row gap={8}>
-        <Field label="At least" name={`${field.key}-min`} type="number" step="any" unit={field.unit} value={min} onChange={setMin} autoFocus />
-        <Field label="At most" name={`${field.key}-max`} type="number" step="any" unit={field.unit} value={max} onChange={setMax} />
+        <Field label={say("At least")} name={`${field.key}-min`} type="number" step="any" unit={field.unit} value={min} onChange={setMin} autoFocus />
+        <Field label={say("At most")} name={`${field.key}-max`} type="number" step="any" unit={field.unit} value={max} onChange={setMax} />
       </Row>
     </Form>
   );

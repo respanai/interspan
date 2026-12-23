@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Anchor } from "./link";
 import { Avatar } from "./avatar";
 import type { MessageRole } from "./message";
+import { say } from "./words";
 
 export type MessageRunProps = {
   /** Who speaks: a person, the agent or the system. */
@@ -113,7 +114,7 @@ export function MessageRunItem(props: MessageRunItemProps) {
         {props.meta ? <span className="interspan-message-run-meta">{props.meta}</span> : null}
         {inlineActions ? <span className="interspan-message-run-actions">{inlineActions}</span> : null}
       </div> : null}
-      {props.floatingActions && props.actions ? <span className="interspan-message-run-actions" role="group" aria-label="Message actions">{props.actions}</span> : null}
+      {props.floatingActions && props.actions ? <span className="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span> : null}
     </div>
   );
 }
@@ -137,7 +138,7 @@ export function MessageQuote(props: MessageQuoteProps) {
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M6 3 2 7l4 4M2 7h7a5 5 0 0 1 5 5v1" />
         </svg>
-        <span className="interspan-message-quote-author">{props.cancel ? "Replying to " : ""}<strong>{props.author}</strong></span>
+        <span className="interspan-message-quote-author">{props.cancel ? `${say("Replying to")} ` : ""}<strong>{props.author}</strong></span>
         <span className="interspan-message-quote-excerpt">{props.excerpt}</span>
       </button>
       {props.cancel}
@@ -168,9 +169,9 @@ export function MessageReaction(props: MessageReactionProps) {
     <button
       type="button"
       className="interspan-message-reaction"
-      aria-label={`${props.name} · ${props.users.length} · ${who}`}
+      aria-label={`${props.name}, ${props.users.length}, ${who}`}
       aria-pressed={props.pressed}
-      title={props.disabled ? who : `${who} · ${props.pressed ? "Remove your reaction" : "Add your reaction"}`}
+      title={props.disabled ? who : `${who}. ${props.pressed ? say("Remove your reaction") : say("Add your reaction")}`}
       disabled={props.disabled}
       onClick={() => props.onChange(!props.pressed)}
     >

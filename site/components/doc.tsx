@@ -1,18 +1,21 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import type { ReactNode } from "react";
-import { CodeBlock, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { PageActions } from "interspan/docs";
+import { Contents, Heading, Link, Page, Stack, Tabs, Text, type NavGroup, type Space } from "interspan/pages";
 
-import { highlight } from "interspan/highlight";
 import { examples, type ExampleName } from "@/examples";
 import { CHARTS, COMPONENTS, GROUPS, hrefOf } from "./nav";
+import { Section, slug } from "./section";
+import { Source, SOURCE_SECTIONS } from "./source";
+import { SourceCode } from "./source-code";
+import { colorsOf, type Framework } from "./code-path";
+import { sourceOf } from "./sources";
 import { SiteSearch } from "./search";
 import { Stage } from "./stage";
 import { darkColorItems, searchItems } from "./search-index";
 import { current } from "@/changelog";
 import { GitHubMark } from "./github-mark";
 import { Wordmark } from "./wordmark";
-import { ldJson, NAME, REPO, SITE } from "./meta";
+import { ldJson, markdownOf, NAME, REPO, SITE } from "./meta";
 
 /** The site's own name in the header. Respan, who makes it, signs the footer. */
 const HOME = {
@@ -26,11 +29,12 @@ const HOME = {
 };
 
 export { COMPONENTS } from "./nav";
+export { Part, Section } from "./section";
 
 const COMPONENT_PAGES = new Set(["/pages/components/", ...COMPONENTS.map(hrefOf), ...CHARTS.map(hrefOf)]);
 
 /** The docs site's shell: header, nav and footer around a page. */
-export function Site(props: { path: string; nav: boolean; children: ReactNode }) {
+export function Site(props: { path: string; nav: boolean; parts?: string[]; children: ReactNode }) {
   return (
     <Page
       brand={HOME}
@@ -38,6 +42,11 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
       modeSwitch
       maker={{ logo: <Wordmark />, href: "https://respan.ai", label: "Respan" }}
       nav={props.nav ? { groups: GROUPS, current: props.path } : undefined}
+      rail={
+        props.parts && props.parts.length > 1
+          ? { width: "narrow", content: <Contents rail items={props.parts.map((name) => ({ name, href: `#${slug(name)}` }))} /> }
+          : undefined
+      }
       links={[
         { name: "Docs", href: "/pages/", current: props.path.startsWith("/pages/") && !COMPONENT_PAGES.has(props.path) },
         { name: "Components", href: "/pages/components/", current: COMPONENT_PAGES.has(props.path) },
@@ -54,8 +63,8 @@ export function Site(props: { path: string; nav: boolean; children: ReactNode })
           <>
             <Link href="/pages/changelog/" variant="inline">
               {current}
-            </Link>{" "}
-            · MIT license · Made by Respan, the team behind{" "}
+            </Link>
+            , MIT license, by the team behind{" "}
             <Link href="https://respan.ai/span-03" variant="inline">
               Span-03
             </Link>
@@ -86,7 +95,15 @@ function crumbs(path: string, name: string) {
 }
 
 /** One docs page: the page shell, its name and its one opening line, then its sections. */
-export function Doc(props: { path: string; name: string; lead: string; children: ReactNode }) {
+export function Doc(props: {
+  path: string;
+  name: string;
+  lead: string;
+  parts?: string[];
+  /** The examples need the page's whole width (a toolbar, a board), so no list of sections stands beside them. */
+  wide?: boolean;
+  children: ReactNode;
+}) {
   const data = {
     "@graph": [
       {
@@ -103,16 +120,11 @@ export function Doc(props: { path: string; name: string; lead: string; children:
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(data) }} />
-      <Site path={props.path} nav>
+      <Site path={props.path} nav parts={props.wide ? undefined : (props.parts ?? sectionsOf(props.children))}>
         <Stack gap={64}>
-          <Stack gap={24} as="header">
-            <Text as="h1" size="display">
-              {props.name}
-            </Text>
-            <Text size="lead" tone="secondary">
-              {props.lead}
-            </Text>
-          </Stack>
+          <header>
+            <Heading title={props.name} description={props.lead} actions={<PageActions markdown={markdownOf(props.path)} url={`${SITE}${props.path}`} />} />
+          </header>
           {props.children}
         </Stack>
       </Site>
@@ -120,22 +132,20 @@ export function Doc(props: { path: string; name: string; lead: string; children:
   );
 }
 
-/** A part of a docs page under its own heading. */
-export function Section(props: { name: string; id?: string; children: ReactNode }) {
-  return (
-    <Stack gap={24} as="section">
-      <Text as="h2" size="heading" id={props.id}>
-        {props.name}
-      </Text>
-      {props.children}
-    </Stack>
-  );
+/** The page's sections, for the list beside the text. A page that draws its sections in a component of its own names them itself. */
+function sectionsOf(children: ReactNode): string[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<{ name?: string; children?: ReactNode }>(child)) return [];
+    if (child.type === Section) return [child.props.name ?? ""];
+    if (child.type === Source) return SOURCE_SECTIONS;
+    return child.type === Fragment ? sectionsOf(child.props.children) : [];
+  });
 }
 
-/** A specimen on a stage, and the file that makes it. Both come from site/examples/<name>.tsx, so they cannot drift. */
-export async function Example(props: { name: ExampleName }) {
+/** A specimen on a stage, and the file that makes it, for React and for SolidJS. All come from site/examples/<name>.tsx, so they cannot drift. */
+export function Example(props: { name: ExampleName }) {
   const Specimen = examples[props.name];
-  const source = readFileSync(join(process.cwd(), "examples", `${props.name}.tsx`), "utf8").trimEnd();
+  const code = (framework: Framework) => <SourceCode source={sourceOf("examples", props.name, framework)} colors={colorsOf("examples", props.name, framework)} />;
   return (
     <div className="example">
       <Tabs
@@ -150,7 +160,8 @@ export async function Example(props: { name: ExampleName }) {
               </Stage>
             ),
           },
-          { name: "Code", content: <CodeBlock code={await highlight(source, "tsx")} /> },
+          { name: "React", content: code("react") },
+          { name: "SolidJS", content: code("solid") },
         ]}
       />
     </div>

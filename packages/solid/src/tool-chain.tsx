@@ -1,3 +1,4 @@
+import { say, type Word } from "./words";
 import { Show, type JSX } from "solid-js";
 import { Keyed, lasting } from "./keyed";
 
@@ -13,7 +14,7 @@ export type ToolStep = {
 };
 
 /** What the mark says, for a reader who does not see it. */
-const STATUS_WORD: Partial<Record<ToolStepStatus, string>> = { running: "Running", done: "Done", error: "Failed", pending: "Waiting" };
+const STATUS_WORD: Partial<Record<ToolStepStatus, Word>> = { running: "Running", done: "Done", error: "Failed", pending: "Waiting" };
 
 /** A chain of tool calls, thoughts or intermediate agent steps. Built on details so it opens without scripts. */
 export function ToolChain(props: {
@@ -31,7 +32,7 @@ export function ToolChain(props: {
 }
 
 function StatusWord(props: { status?: ToolStepStatus }) {
-  return <Show when={props.status && STATUS_WORD[props.status]}>{(word) => <span class="interspan-visually-hidden">{word()}: </span>}</Show>;
+  return <Show when={props.status && STATUS_WORD[props.status]}>{(word) => <span class="interspan-visually-hidden">{say(word())}: </span>}</Show>;
 }
 
 function Steps(props: { items: ToolStep[] }) {

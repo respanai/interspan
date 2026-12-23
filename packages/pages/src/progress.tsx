@@ -1,4 +1,5 @@
 import { compact } from "./chart-format";
+import { say } from "./words";
 import { keysOf } from "./keys";
 
 export type ProgressPart = { name: string; value: number };
@@ -42,7 +43,7 @@ export function Progress(props: {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={Math.min(counted, total)}
-        aria-valuetext={`${summary}, of ${compact(total, "count")}`}
+        aria-valuetext={say("{summary}, of {total}", { summary, total: compact(total, "count") })}
       >
         {props.parts.map((p, i) => (
           <span key={keys[i]} className="interspan-progress-part" data-step={Math.min(i, 2)} style={{ inlineSize: `${shareOf(Math.max(p.value, 0)) * 100}%` }} />
@@ -54,16 +55,16 @@ export function Progress(props: {
             <span className="interspan-progress-swatch" data-step={Math.min(i, 2)} aria-hidden="true" />
             <span>{p.name}</span>
             <span className="interspan-progress-count">
-              {compact(p.value, "count")} · {percent(p.value)}
+              {compact(p.value, "count")} ({percent(p.value)})
             </span>
           </li>
         ))}
         {rest > 0 ? (
           <li>
             <span className="interspan-progress-swatch" data-step="rest" aria-hidden="true" />
-            <span>{props.rest ?? "Not counted"}</span>
+            <span>{props.rest ?? say("Not counted")}</span>
             <span className="interspan-progress-count">
-              {compact(rest, "count")} · {percent(rest)}
+              {compact(rest, "count")} ({percent(rest)})
             </span>
           </li>
         ) : null}

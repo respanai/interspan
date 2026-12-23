@@ -2,7 +2,7 @@
 
 Interspan for React: an open source design system by [Respan](https://respan.ai). One package, one stylesheet. Built from scratch, with no dependencies beyond React.
 
-[Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
+[Docs](https://interspan.respan.ai), [Components](https://interspan.respan.ai/pages/components/), [Blocks](https://interspan.respan.ai/blocks/), [Changelog](https://interspan.respan.ai/pages/changelog/), [GitHub](https://github.com/respanai/interspan)
 
 ## Install
 
@@ -45,14 +45,16 @@ Defaults cover the common case: a Button is small and secondary, Text is body si
 
 | Group | Parts |
 | --- | --- |
-| Actions | Button, Menu, SplitButton, Link, LinkCard, CallToAction |
-| Forms | Field, Select, Picker, Checkbox, RadioGroup, Segmented, Slider, OneTimeCode, Writing, FileButton, Dropzone |
-| Navigation | Page, Breadcrumb, Contents, Tabs, LinkRow, Pager, Command |
-| Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup, Diagram |
-| Data and media | ScrollArea, Table, Figures, Rows, Figure, Tiles, FileGrid |
-| Overlays | Dialog, Tooltip |
-| Charts | LineChart, AreaChart, BarChart, Sparkline, Stat, Meter, Progress, from `@interspan/react/charts` |
-| Code colors and diagrams | `highlight` from `@interspan/react/highlight` (with `shiki`), `drawDiagram` from `@interspan/react/diagram` (with `mermaid`), for CodeBlock, CodeGroup and Diagram. Both optional |
+| Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, SplitButton |
+| Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
+| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, Tabs |
+| Text | Accordion, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Prose, Quote, Sidenote, Steps, Text |
+| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, Table, Tiles, Video, WorkBoard, WorkTag |
+| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
+| Overlays | Dialog, Popover, Toast, Tooltip |
+| Charts | AreaChart, BarChart, LineChart, Meter, Progress, Sparkline, Stat, from `@interspan/react/charts` |
+| Code colors | `highlight` from `@interspan/react/highlight`, with `shiki` |
+| Diagrams | `drawDiagram` from `@interspan/react/diagram`, with `mermaid` |
 
 Light and dark modes, a fixed size scale for product screens and a fluid one for marketing pages (`<Page fluid>`).
 

@@ -184,7 +184,7 @@ const uses = {
   },
   async numbers(p, is) {
     await p.waitForTimeout(100);
-    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value")].map((e) => e.textContent).join(), "1M,2m,1.0s");
+    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value")].map((e) => e.textContent).join(), "1M,2m,1.0 s");
     await is("A count's axis has whole steps", () => [...document.querySelectorAll(".interspan-chart-values > span:not([aria-hidden])")].map((e) => e.textContent).filter((t) => t.includes(".")).length, 0);
   },
   async gaps(_, is) {

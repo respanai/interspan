@@ -6,6 +6,7 @@ import { onFormReset } from "./own-value";
 import { spendPress } from "./press";
 import { isTabOut } from "./tab-stops";
 import { createPlacement, floatingHost } from "./float";
+import { say } from "./words";
 
 /**
  * The box of a date Field: it shows the day as people write it and opens a month to pick from, the system's own and the
@@ -101,7 +102,7 @@ export function DateInput(props: {
         }}
         onBlur={() => props.onBlur()}
       >
-        <span>{value() ? formatDay(value()) : (props.placeholder ?? "Pick a day")}</span>
+        <span>{value() ? formatDay(value()) : (props.placeholder ?? say("Pick a day"))}</span>
       </button>
       <span hidden>
         {/* Text, not hidden: a browser checks no hidden input, so a required day would never be asked for. */}
@@ -115,7 +116,7 @@ export function DateInput(props: {
               id={`${props.id}-days`}
               popover="manual"
               role="dialog"
-              aria-label="Pick a day"
+              aria-label={say("Pick a day")}
               class="interspan interspan-picker-panel interspan-date-panel"
               data-mode={host().mode}
               onKeyDown={(e) => {

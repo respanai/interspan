@@ -1,4 +1,5 @@
 // What an open Picker lists, worked out from its options, what was typed and what a search found.
+import { say } from "./words";
 
 type Option<Icon> = { value: string; label: string; icon?: Icon; note?: string; group?: string; count?: number };
 export type PickerRow<Icon> = Omit<Option<Icon>, "value"> & {
@@ -29,8 +30,8 @@ export function pickerRows<Icon>(list: {
     if (!list.found && words && !has(option.label) && !has(option.note) && !has(option.group)) continue;
     rows.push({ ...option, key: value, isSelected: list.picked.includes(value) });
   }
-  if (list.allowTyped && typed && !rows.some((row) => row.key === typed)) rows.push({ kind: "typed", key: typed, label: `Use “${typed}”`, isSelected: false });
-  if (list.custom) rows.push({ kind: "custom", key: "custom", label: "Custom", isSelected: list.custom.isSelected });
+  if (list.allowTyped && typed && !rows.some((row) => row.key === typed)) rows.push({ kind: "typed", key: typed, label: say("Use “{typed}”", { typed }), isSelected: false });
+  if (list.custom) rows.push({ kind: "custom", key: "custom", label: say("Custom"), isSelected: list.custom.isSelected });
   if (list.action) rows.push({ kind: "action", key: "action", label: list.action.name, icon: list.action.icon, isSelected: false });
   return rows;
 }

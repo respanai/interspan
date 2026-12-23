@@ -3,6 +3,7 @@ import { Keyed } from "./keyed";
 import { Portal } from "solid-js/web";
 import { Button } from "./button";
 import { createPlacement, floatingHost } from "./float";
+import { say } from "./words";
 import { readingKey } from "./tab-stops";
 import { spendPress } from "./press";
 
@@ -133,9 +134,9 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
         <Show when={!query()}>
           <For each={props.quick}>{(item) => button(item, () => 0)}</For>
         </Show>
-        <input aria-label="Search emoji" type="search" placeholder="Search" value={search()} onInput={e => setSearch(e.currentTarget.value)} />
+        <input aria-label={say("Search emoji")} type="search" placeholder={say("Search")} value={search()} onInput={e => setSearch(e.currentTarget.value)} />
       </div>
-      <div class="interspan-emoji-tabs" role="group" aria-label="Categories">
+      <div class="interspan-emoji-tabs" role="group" aria-label={say("Categories")}>
         <For each={props.groups}>
           {(group, i) => (
             <button type="button" aria-label={group.label} aria-pressed={!query() && i() === category()}
@@ -144,7 +145,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
         </For>
       </div>
       <div ref={grid} class="interspan-emoji-grid">
-        <For each={options()} fallback={<span role="status">{props.groups.length ? "No matches" : "Loading…"}</span>}>{button}</For>
+        <For each={options()} fallback={<span role="status">{props.groups.length ? say("No matches") : "\u00a0"}</span>}>{button}</For>
       </div>
     </div>
   );

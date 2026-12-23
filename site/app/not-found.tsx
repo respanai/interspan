@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button, Row, Stack, Text } from "interspan/pages";
 import { Site } from "@/components/doc";
 
-export const metadata: Metadata = { title: { absolute: "Not found · Interspan" } };
+export const metadata: Metadata = { title: { absolute: "Not found - Interspan" } };
 
 export default function NotFound() {
   return (

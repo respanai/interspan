@@ -4,6 +4,7 @@ import { CopyButton } from "./copy-button";
 import { parseDiff } from "./diff-lines";
 import { flag } from "./flag";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
 
 export type DiffMaxHeight = "compact" | "full";
 
@@ -23,10 +24,10 @@ export type DiffBlockProps = {
 /** The counts in words, for a screen reader: "12 lines added, 4 removed". */
 function statWords(added: number, removed: number): string {
   const lines = (n: number) => `${n} ${n === 1 ? "line" : "lines"}`;
-  if (added > 0 && removed > 0) return `${lines(added)} added, ${removed} removed`;
-  if (added > 0) return `${lines(added)} added`;
-  if (removed === 0) return "No lines changed";
-  return `${lines(removed)} removed`;
+  if (added > 0 && removed > 0) return say("{added} added, {removed} removed", { added: lines(added), removed });
+  if (added > 0) return say("{added} added", { added: lines(added) });
+  if (removed === 0) return say("No lines changed");
+  return say("{removed} removed", { removed: lines(removed) });
 }
 
 const SQUARES = 5;

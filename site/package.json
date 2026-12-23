@@ -1,7 +1,7 @@
 {
   "name": "site",
   "private": true,
-  "scripts": { "dev": "next dev -p 3220", "build": "next build", "start": "npx serve out -l 3220" },
+  "scripts": { "dev": "next dev -p 3220", "build": "node ../scripts/build-examples.ts && next build && node ../scripts/build-markdown.ts && node ../scripts/build-og.ts", "start": "npx serve out -l 3220" },
   "dependencies": {
     "interspan": "*",
     "next": "^16",

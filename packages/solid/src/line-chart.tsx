@@ -31,6 +31,7 @@ import {
 } from "./chart";
 import { highest, lonePoints, pathOf } from "./chart-format";
 import { forecastLine, forecastRange, forecastTip, lastKnown, type RangePoint } from "./chart-forecast";
+import { say } from "./words";
 
 /**
  * Values over time, or along any ordered axis: one line per series. Two or more series are named at the end of their lines,
@@ -163,11 +164,11 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
       if (!stacked && n)
         for (const s of series) {
           const expected = all.length === 1 ? outlooks[0]?.line.findLast((p) => p !== null) : undefined;
-          if (expected) list.push({ label: "Forecast", at: yAt(expected.value), shade: s.shade });
+          if (expected) list.push({ label: say("Forecast"), at: yAt(expected.value), shade: s.shade });
           const previous = s.previous;
           if (!previous) continue;
           const lastRow = [...data].reverse().find((r) => valueAt(r, previous) !== null);
-          if (lastRow) list.push({ label: s.name ? `${s.name}, previous` : "Previous", at: yAt(valueAt(lastRow, previous) ?? 0), shade: s.shade });
+          if (lastRow) list.push({ label: s.name ? say("{name}, previous", { name: s.name }) : say("Previous"), at: yAt(valueAt(lastRow, previous) ?? 0), shade: s.shade });
         }
       // A hidden series waits at the foot of the names, to be shown again.
       if (chart.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
@@ -241,12 +242,12 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const isPartial = at === v.running;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.chart.onSelect) && v.series.length > 1 && key === aimed();
-    const title = `${v.xLabelOf(row, at)}${isPartial ? ", so far" : ""}`;
+    const title = isPartial ? say("{date}, so far", { date: v.xLabelOf(row, at) }) : v.xLabelOf(row, at);
     const x = v.xAt(v.xs[at] ?? 0);
     if (props.stacked) {
       const parts: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
       const total = v.series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
-      return { title, at: x, rows: v.series.length > 1 ? [...parts, { name: "Total", value: exact(total, v.format), total: true }] : parts };
+      return { title, at: x, rows: v.series.length > 1 ? [...parts, { name: say("Total"), value: exact(total, v.format), total: true }] : parts };
     }
     const valueOf = (s: Series) => valueAt(row, s.key) ?? (s.forecast ? valueAt(row, s.forecast) : null);
     const ordered = v.series.length > 1 ? [...v.series].sort((a, b) => (valueOf(b) ?? -Infinity) - (valueOf(a) ?? -Infinity)) : v.series;
@@ -259,7 +260,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
         shade: s.shade,
         isAimed: r.dashed && valueAt(row, s.key) === null && isAimed(s.key),
       })),
-      ...(s.previous ? [{ name: s.name ? `${s.name}, previous` : "Previous", value: exact(valueAt(row, s.previous), v.format), shade: s.shade, dashed: true }] : []),
+      ...(s.previous ? [{ name: s.name ? say("{name}, previous", { name: s.name }) : say("Previous"), value: exact(valueAt(row, s.previous), v.format), shade: s.shade, dashed: true }] : []),
     ]);
     return { title, at: x, rows: tipRows };
   });

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Badge, type BadgeTone } from "./badge";
+import { say } from "./words";
 
 export type CommentReply = {
   id: string;
@@ -25,7 +26,7 @@ export function Comment(props: {
   children: ReactNode;
 }) {
   return (
-    <article className="interspan-comment" aria-label={`Comment by ${props.author}`}>
+    <article className="interspan-comment" aria-label={say("Comment by {author}", { author: props.author })}>
       <header className="interspan-comment-head">
         <span className="interspan-comment-author">{props.author}</span>
         {props.meta && <span className="interspan-comment-meta">{props.meta}</span>}

@@ -6,6 +6,7 @@ import { floatingHost, usePlacement } from "./float";
 import { scopeFound, scopeHere } from "./scope-rows";
 import { isComposing, spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
 
 /** Where someone is in an app that keeps its work in projects, and its projects in workspaces. */
 export type ProjectScope = {
@@ -198,7 +199,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
         type="button"
         className="interspan-scope"
         role="combobox"
-        aria-label="Project"
+        aria-label={say("Project")}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? lists : undefined}
@@ -219,8 +220,8 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                     ref={search}
                     className="interspan-picker-search"
                     type="search"
-                    placeholder="Find a project"
-                    aria-label="Find a project"
+                    placeholder={say("Find a project")}
+                    aria-label={say("Find a project")}
                     role="combobox"
                     aria-expanded
                     aria-controls={lists}
@@ -240,7 +241,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
               ) : null}
               {found ? (
                 <div className="interspan-scope-level">
-                  <div {...list} id={`${id}-projects`} aria-label="Projects">
+                  <div {...list} id={`${id}-projects`} aria-label={say("Projects")}>
                     {found.map((part, n) => (
                       <div key={part.space.id} role="group" aria-label={part.space.name}>
                         {hasLevels ? (
@@ -253,7 +254,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                     ))}
                     {found.length ? null : (
                       <p className="interspan-picker-none" role="status">
-                        No matches
+                        {say("No matches")}
                       </p>
                     )}
                   </div>
@@ -264,9 +265,9 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                   {hasLevels ? (
                     <div className="interspan-scope-level" data-level="workspaces">
                       <p className="interspan-picker-group" aria-hidden="true">
-                        Workspaces
+                        {say("Workspaces")}
                       </p>
-                      <div {...list} id={`${id}-workspaces`} aria-label="Workspaces">
+                      <div {...list} id={`${id}-workspaces`} aria-label={say("Workspaces")}>
                         {workspaces.map((space, index) => (
                           <div
                             key={space.id}
@@ -290,15 +291,15 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                     {hasLevels ? (
                       <>
                         <p className="interspan-picker-group" aria-hidden="true">
-                          Projects
+                          {say("Projects")}
                         </p>
-                        <button type="button" className="interspan-scope-back" tabIndex={-1} aria-label={`${shown?.name}, all workspaces`} onMouseDown={(e) => e.preventDefault()} onClick={toWorkspaces}>
+                        <button type="button" className="interspan-scope-back" tabIndex={-1} aria-label={say("{name}, all workspaces", { name: shown?.name ?? "" })} onMouseDown={(e) => e.preventDefault()} onClick={toWorkspaces}>
                           <span className="interspan-scope-back-arrow" aria-hidden="true" />
                           {shown?.name}
                         </button>
                       </>
                     ) : null}
-                    <div {...list} id={`${id}-projects`} aria-label="Projects">
+                    <div {...list} id={`${id}-projects`} aria-label={say("Projects")}>
                       {projects.map(projectRow)}
                     </div>
                     <ScrollThumb axis="y" />

@@ -1,4 +1,6 @@
 import { Show } from "solid-js";
+import { say } from "./words";
+import { safeHref } from "./link-opening";
 import { Anchor } from "./link";
 
 export type PagerLink = { href: string; title: string };
@@ -16,11 +18,11 @@ export function Pager(props: {
   next: PagerLink;
 }) {
   return (
-    <nav class="interspan-pager" aria-label="Pages">
+    <nav class="interspan-pager" aria-label={say("Pages")}>
       <Show when={props.previous}>
         {(link) => (
           <Anchor href={link().href} rel="prev" data-direction="previous">
-            <span class="interspan-pager-label">Previous</span>
+            <span class="interspan-pager-label">{say("Previous")}</span>
             <span class="interspan-pager-title">{link().title}</span>
           </Anchor>
         )}
@@ -28,7 +30,7 @@ export function Pager(props: {
       <Show when={props.next}>
         {(link) => (
           <Anchor href={link().href} rel="next" data-direction="next">
-            <span class="interspan-pager-label">Next</span>
+            <span class="interspan-pager-label">{say("Next")}</span>
             <span class="interspan-pager-title">{link().title}</span>
           </Anchor>
         )}

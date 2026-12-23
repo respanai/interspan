@@ -4,7 +4,7 @@ An open source React design system by [Respan](https://respan.ai). One package, 
 
 This is the React package. SolidJS has [its own](https://interspan.respan.ai/pages/install/), installed from each GitHub release.
 
-[Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
+[Docs](https://interspan.respan.ai), [Components](https://interspan.respan.ai/pages/components/), [Blocks](https://interspan.respan.ai/blocks/), [Changelog](https://interspan.respan.ai/pages/changelog/), [GitHub](https://github.com/respanai/interspan)
 
 ## Install
 
@@ -47,14 +47,16 @@ Defaults cover the common case: a Button is small and secondary, Text is body si
 
 | Group | Parts |
 | --- | --- |
-| Actions | Button, Menu, SplitButton, Link, LinkCard, CallToAction |
-| Forms | Field, Select, Picker, Filters, Toolbar, ControlColumn, Checkbox, RadioGroup, Segmented, Slider, Switch, OneTimeCode, Writing, FileButton, Dropzone |
-| Navigation | Page, Breadcrumb, Contents, Tabs, LinkRow, Pager, Command |
-| Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup, Diagram |
-| Data and media | ScrollArea, Table, Figures, Rows, Figure, Tiles, FileGrid |
-| Overlays | Dialog, Tooltip |
-| Charts | LineChart, AreaChart, BarChart, Sparkline, Stat, Meter, Progress, from `interspan/charts` |
-| Code colors and diagrams | `highlight` from `interspan/highlight` (with `shiki`), `drawDiagram` from `interspan/diagram` (with `mermaid`), for CodeBlock, CodeGroup and Diagram. Both optional |
+| Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, SplitButton |
+| Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
+| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, Tabs |
+| Text | Accordion, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Prose, Quote, Sidenote, Steps, Text |
+| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, Table, Tiles, Video, WorkBoard, WorkTag |
+| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
+| Overlays | Dialog, Popover, Toast, Tooltip |
+| Charts | AreaChart, BarChart, LineChart, Meter, Progress, Sparkline, Stat, from `interspan/charts` |
+| Code colors | `highlight` from `interspan/highlight`, with `shiki` |
+| Diagrams | `drawDiagram` from `interspan/diagram`, with `mermaid` |
 
 Light and dark modes, a fixed size scale for product screens and a fluid one for marketing pages (`<Page fluid>`).
 
@@ -72,7 +74,7 @@ Blocks are whole screens (dashboard, settings, sign in, pricing, API reference) 
 
 ## Strict styling
 
-Optional. Run it in your build to fail where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration. It also reads your components for a class that reaches into one. `--overrides` leaves your own raw values alone.
+Optional. Run it in your build to fail where a stylesheet restyles a component: an Interspan class, an element a component draws, an Interspan variable, or a raw px, rem, color or duration. It also reads your components for a class that reaches into one. `--overrides` leaves your own raw values alone. `--words` also flags words joined by a dot or a bar in what people read, such as “Paid · 3 days ago”: use a comma or a line of its own.
 
 ```
 npx interspan lint

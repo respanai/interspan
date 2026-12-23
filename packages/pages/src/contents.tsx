@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { readFrom } from "./tab-stops";
 import { headingOf } from "./anchor";
 import { zoomAt } from "./zoom";
+import { say } from "./words";
 
 export type ContentsItem = { name: string; href: string };
 
@@ -90,7 +91,7 @@ export function Contents(props: {
   return (
     <nav
       className="interspan-contents"
-      aria-label="On this page"
+      aria-label={say("On this page")}
       data-rail={props.rail ? "" : undefined}
       style={props.rail ? ({ "--interspan-contents-count": props.items.length } as CSSProperties) : undefined}
     >

@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
-import { Doc, Example, Section } from "@/components/doc";
+import { Doc, Example, Part, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A file’s change, from unified diff text.";
@@ -10,13 +10,18 @@ export default function Page() {
   return <Doc path="/pages/diff-block/" name="DiffBlock" lead={LEAD}>
     <Section name="File change"><Example name="diffblock/basic" /></Section>
     <Section name="Lines in a table"><Example name="diffblock/stat" /></Section>
-    <Section name="Props"><Table columns={[{ name: "Prop" }, { name: "Use" }]} rows={[
-      [<Code key="diff">diff</Code>, "Unified diff text."],
-      [<Code key="title">title</Code>, "The file’s path."],
-      [<Code key="copy">copy</Code>, "A Copy button in the head. Shown when left out."],
-      [<Code key="showStats">showStats</Code>, "How many lines were added and removed. Shown when left out."],
-      [<Code key="maxHeight">maxHeight</Code>, "compact scrolls a long diff, full shows all of it."],
-    ]} /></Section>
+    <Section name="Props"><Part name="DiffBlock"><Props
+        of="DiffBlock"
+        rows={[
+          ["diff", "Unified diff text."],
+          ["title", "The file’s path."],
+          ["copy", "A Copy button in the head. Shown when left out."],
+          ["showStats", "How many lines were added and removed. Shown when left out."],
+          ["maxHeight", "compact scrolls a long diff, full shows all of it."],
+        ]}
+      /></Part>
+      <Part name="DiffStat"><Props of="DiffStat" rows={[["added", "Lines added"], ["removed", "Lines removed"]]} /></Part>
+    </Section>
     <Source name="diff-block" />
   </Doc>;
 }

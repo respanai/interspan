@@ -1,6 +1,7 @@
-import { Code, Table } from "interspan/pages";
+import { Code, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A short tag beside a name, and the method before an endpoint.";
@@ -29,13 +30,30 @@ export default function Page() {
         />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
+        <Props
+          of="Badge"
           rows={[
-            [<Code key="0" copy>tone</Code>, "neutral, success, warning, error, unread", "Required"],
-            [<Code key="1" copy>mono</Code>, "For codes and versions.", "false"],
-            [<Code key="status" copy>Status</Code>, "tone: neutral, success, warning, error. For a column or running text.", "Required"],
-            [<Code key="2" copy>method</Code>, "Method only: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS", "Required"],
+            ["tone", "neutral, success, warning, error, unread"],
+            ["mono", "For codes and versions"],
+          ]}
+        />
+        <Text size="body">
+          <Code copy>Status</Code> is a state in a column or in running text.
+        </Text>
+        <Props
+          of="Status"
+          rows={[
+            ["tone", "neutral, success, warning, error"],
+            ["children", "The state, in a word or two"],
+          ]}
+        />
+        <Text size="body">
+          <Code copy>Method</Code> is an HTTP method in its own color.
+        </Text>
+        <Props
+          of="Method"
+          rows={[
+            ["method", "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS"],
           ]}
         />
       </Section>

@@ -1,6 +1,7 @@
 import { Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
 import { Badge, type BadgeTone } from "./badge";
+import { say } from "./words";
 
 export type CommentReply = {
   id: string;
@@ -26,7 +27,7 @@ export function Comment(props: {
   children: JSX.Element;
 }) {
   return (
-    <article class="interspan-comment" aria-label={`Comment by ${props.author}`}>
+    <article class="interspan-comment" aria-label={say("Comment by {author}", { author: props.author })}>
       <header class="interspan-comment-head">
         <span class="interspan-comment-author">{props.author}</span>
         <Show when={props.meta}>

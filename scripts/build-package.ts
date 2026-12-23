@@ -5,7 +5,7 @@
 //   dist/style.css     fonts, tokens and every component in one file, with no @import left to resolve
 //   dist/fonts/        Inter and Respan Mono, the only files style.css points at
 //   dist/docs/          interspan/docs: a docs site's shell, pages, MDX parts and API reference, and its style.css
-//   dist/blocks/       the docs' blocks, one file each, copied by `npx interspan add <block>`
+//   dist/blocks/       the docs' blocks, one file each, copied by `npx interspan add <block>`, and in solid/ the same as SolidJS
 // packages/react/dist: the same components, stylesheet and fonts, without the blocks.
 // packages/solid/dist: the SolidJS components (scripts/build-solid.ts), with the same stylesheet and fonts.
 // All three carry packages/pages' version: they are released together.
@@ -73,6 +73,7 @@ copyFileSync(join(root, "node_modules/@fontsource-variable/roboto-mono/LICENSE")
 mkdirSync(join(dist, "blocks"));
 const blocks = readdirSync(join(root, "site/blocks")).filter((f) => f.endsWith(".tsx"));
 for (const file of blocks) copyFileSync(join(root, "site/blocks", file), join(dist, "blocks", file));
+cpSync(join(root, "site/.solid/blocks"), join(dist, "blocks/solid"), { recursive: true });
 
 const size = (f: string) => readFileSync(join(dist, f)).length;
 console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);

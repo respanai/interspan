@@ -4,6 +4,7 @@ import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { examples, type ExampleName } from "@/examples";
 import { PACKAGES } from "@/components/packages";
+import { pageOf } from "@/components/nav";
 import { current } from "@/changelog";
 
 const LEAD = "One package and one stylesheet. Every component works as it comes.";
@@ -18,15 +19,11 @@ export const metadata = docMetadata(
 const names = Object.keys(registry).filter((n) => n !== "base");
 const add = (n: string) => `npx interspan add ${n}`;
 
-// The docs page an item is shown on, where it is not the item's own name. Items without a page have no link.
-const PAGES: Record<string, string | null> = { text: "type", kbd: "code", page: null, "roboto-mono": null };
-const pageOf = (n: string) => (n in PAGES ? PAGES[n] : n);
-
 // The specimen a hover shows: the item's own, else its page's overview (basic, variants, tones), else the first on its page.
 const specimenOf = (n: string) => {
   const names = Object.keys(examples) as ExampleName[];
   const page = pageOf(n);
-  const folder = page?.replaceAll("-", "");
+  const folder = page?.replace("/pages/", "").replace(/[-/]/g, "");
   const pick = [n, "basic", "variants", "tones"].map((s) => `${folder}/${s}`).find((s) => names.includes(s as ExampleName));
   return (pick as ExampleName | undefined) ?? names.find((e) => e.startsWith(`${folder}/`));
 };
@@ -36,7 +33,7 @@ function Item(props: { name: string }) {
   const page = pageOf(props.name);
   if (!page) return <>{props.name}</>;
   const link = (
-    <Link href={`/pages/${page}/`} variant="inline">
+    <Link href={page} variant="inline">
       {props.name}
     </Link>
   );
@@ -243,7 +240,7 @@ export default function Page() {
                   <Text size="body">Once, at the root. It carries the tokens, every component and both typefaces.</Text>
                   <Text size="body">
                     Take out the stylesheet your starter came with. Vite’s <Code>index.css</Code> centers the page and changes its headings. To keep your own styles, see{" "}
-                    <Link href="#resets" variant="inline">
+                    <Link href="#your-resets" variant="inline">
                       Your resets
                     </Link>
                     .
@@ -278,7 +275,7 @@ export default function Page() {
           Import <Code copy>interspan/pages/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
         </Text>
       </Section>
-      <Section name="Your resets" id="resets">
+      <Section name="Your resets">
         <Text size="body">Styles outside a layer beat Interspan’s, so an unlayered reset undoes its spacing. Put yours in a layer named before Interspan.</Text>
         <CodeBlock title="app/globals.css" code={RESETS} />
       </Section>
@@ -302,6 +299,9 @@ export default function Page() {
         <CodeBlock title="package.json" code={STRICT} />
         <Text size="body">
           <Code copy>--overrides</Code> leaves your own raw values alone. A theme may still set <Code copy>--interspan-color-*</Code> for the whole app, under <Code copy>[data-theme]</Code>.
+        </Text>
+        <Text size="body">
+          <Code copy>--words</Code> also flags words joined by a dot or a bar in what people read, such as “Paid · 3 days ago”. {/* interspan-lint-ok */} Use a comma, or a line of its own.
         </Text>
         <Text size="body">Name the layers in this order and the browser holds the same line: Interspan’s components win over every style in yours.</Text>
         <CodeBlock title="app/globals.css" code={STRICT_LAYERS} />

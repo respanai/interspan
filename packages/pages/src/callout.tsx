@@ -1,8 +1,9 @@
 import { Children, type ReactNode } from "react";
 import { passThrough, type DataProps } from "./flag";
+import { say } from "./words";
 
 export type CalloutTone = "note" | "tip" | "warning" | "error" | "success";
-const CALLOUT_KIND: Record<CalloutTone, string> = { note: "Note", tip: "Tip", warning: "Warning", error: "Error", success: "Good to know" };
+const CALLOUT_KIND: Record<CalloutTone, "Note" | "Tip" | "Warning" | "Error" | "Good to know"> = { note: "Note", tip: "Tip", warning: "Warning", error: "Error", success: "Good to know" };
 
 /** A note beside the text. One word says what kind it is, in the color of its meaning. It is a note, not a landmark: role="note". */
 /** `action`: one Button that answers the note, such as Reload or Restore, after the words. Any data-* attribute is passed on
@@ -29,7 +30,7 @@ export function Callout(
   ) &
     DataProps,
 ) {
-  const kind = props.kind ?? CALLOUT_KIND[props.tone];
+  const kind = props.kind ?? say(CALLOUT_KIND[props.tone]);
   const word = kind === false ? null : <div className="interspan-callout-kind">{kind}</div>;
   // Words written straight in (a sentence, or a sentence with a link in it) are one line of text, not loose parts.
   const isWords = Children.toArray(props.children).some((child) => typeof child === "string" || typeof child === "number");

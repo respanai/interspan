@@ -1,6 +1,7 @@
-import { Code, Table, Text } from "interspan/pages";
-import { Doc, Example, Section } from "@/components/doc";
+import { Code, Text } from "interspan/pages";
+import { Doc, Example, Part, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A card over the page for one short task.";
@@ -34,7 +35,7 @@ export default function Page() {
       <Section name="Form">
         <Example name="dialog/form" />
         <Text size="body">
-          The fields go in the body; Submit and Cancel are drawn for you. <Code>onSubmit</Code> gets the form&apos;s data. Submit
+          The fields go in the body; Submit and Cancel are drawn for you. <Code>onSubmit</Code> gets the form’s data. Submit
           with the name empty to see the error.
         </Text>
         <Text size="body">
@@ -57,7 +58,7 @@ export default function Page() {
       <Section name="Held">
         <Example name="dialog/held" />
         <Text size="body">
-          A card the page holds open until something changes, such as an account without access over the app it can't use
+          A card the page holds open until something changes, such as an account without access over the app it can’t use
           yet. It has no cross, and Escape and the veil do nothing: its own buttons are the only way on. The page closes it
           by setting <Code>open</Code> to false, so it takes no <Code>onClose</Code>.
         </Text>
@@ -84,29 +85,38 @@ export default function Page() {
         </Text>
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Kind", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
+        <Text size="body">
+          A prop named for one kind is taken by that kind only.
+        </Text>
+        <Props
+          of="Dialog"
           rows={[
-            [prop("open"), "All", "Whether it is open.", "Required"],
-            [prop("onClose"), "All but held", "Runs once it has closed, however it closed.", "Required"],
-            [prop("title"), "All", "What the task is. For a confirm, the question.", "Required"],
-            [prop("kind"), "All", "task, form, confirm, secret or held.", "task"],
-            [prop("children"), "task, form, held", "The body. For a form, its fields.", "Required"],
-            [prop("actions"), "task, held", "Its buttons, the main one first, in a row 40 under the body. Required on held: the only way on.", "None"],
-            [prop("width"), "task, form, held", "measure, wide or page.", "measure"],
-            [prop("description"), "All but secret", "One line under the title.", "None"],
-            [prop("views"), "task", "Tabs held in the head: label, tabs, and value with onChange to hold the open one. In place of children.", "None"],
-            [prop("submitLabel"), "form", "What Submit says.", "Required"],
-            [prop("onSubmit"), "form", "Gets the form's data. Throw to show what went wrong; throw a FieldError to show it under a field.", "Required"],
-            [prop("consequence"), "confirm", "What happens if they go ahead, in one line.", "Required"],
-            [prop("confirmLabel"), "confirm", "What the step is called.", "Required"],
-            [prop("tone"), "confirm", "danger for a step that deletes or cannot be undone, primary for one that can.", "Required"],
-            [prop("onConfirm"), "confirm", "Takes the step, with the fields' data. Throw to show what went wrong.", "Required"],
-            [prop("secret"), "secret", "The value, with Copy.", "Required"],
-            [prop("label"), "secret", "Its own name, over the value.", "Required"],
-            [prop("note"), "secret", "Why to copy it now, in one line under the title.", "Required"],
+            ["kind", "task, form, confirm, secret, held", "task"],
+            ["open", "Whether it is open"],
+            ["onClose", "Runs once it has closed, however it closed. Not on held.", "Required"],
+            ["title", "What the task is. For a confirm, the question."],
+            ["description", "One line under the title. Not on secret."],
+            ["children", "task, form, held: the body. For a form, its fields. For a confirm, what changes.", "Required"],
+            ["actions", "task, held: its buttons, the main one first. held needs them."],
+            ["width", "task, form, held: measure, wide, page", "measure"],
+            ["views", "task: tabs held in the head, in place of children"],
+            ["submitLabel", "form: what the submit button says", "Required"],
+            ["onSubmit", "form: gets the form’s data. Throw to show what went wrong; throw a FieldError to show it under a field.", "Required"],
+            ["consequence", "confirm: what happens if they go ahead, in one line", "Required"],
+            ["confirmLabel", "confirm: what the step is called", "Required"],
+            ["tone", "confirm: danger for a step that deletes or cannot be undone, primary for one that can", "Required"],
+            ["onConfirm", "confirm: takes the step, with the fields’ data. Throw to show what went wrong.", "Required"],
+            ["secret", "secret: the value, with Copy", "Required"],
+            ["label", "secret: its own name, over the value", "Required"],
+            ["note", "secret: why to copy it now, in one line under the title", "Required"],
+            ["closeLabel", "Read out for the cross", "Close"],
           ]}
         />
+        <Part name="FieldError">
+          <Text size="body">
+            Thrown in <Code>onSubmit</Code> or <Code>onConfirm</Code> when one field is refused: <Code copy>{'throw new FieldError({ email: "Enter an email address" })'}</Code>. Each key is a field’s name. Its words show under that field, and focus goes there.
+          </Text>
+        </Part>
       </Section>
       <Source name="dialog" />
     </Doc>

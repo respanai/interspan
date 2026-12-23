@@ -1,17 +1,14 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { Breadcrumb, Cell, CodeBlock, Grid, LinkCard, LinkRow, Stack, Text } from "interspan/pages";
+import { Breadcrumb, Cell, CodeBlock, Grid, Link, LinkCard, LinkRow, Stack, Text } from "interspan/pages";
 import { BLOCKS, CATEGORIES, type Block, type CategorySlug } from "@/blocks";
 import { BlockFrame } from "./block-frame";
+import { sourceOf } from "./sources";
 import { Wall } from "./wall";
-
-const sourceOf = (slug: string) => readFileSync(join(process.cwd(), "blocks", `${slug}.tsx`), "utf8").trimEnd();
 
 /** `open`: what the Open button leads to, the block's own page from a list, or the block alone, full screen, from its page. */
 function Frame(props: { block: Block; open: "page" | "full screen" }) {
   const b = props.block;
   const open = props.open === "page" ? { name: "Open", href: `/blocks/${b.slug}/` } : { name: "Full screen", href: `/blocks/${b.slug}/view/` };
-  return <BlockFrame slug={b.slug} name={b.name} source={sourceOf(b.slug)} madeOf={b.madeOf} open={open} />;
+  return <BlockFrame slug={b.slug} name={b.name} react={sourceOf("blocks", b.slug, "react")} solid={sourceOf("blocks", b.slug, "solid")} madeOf={b.madeOf} open={open} />;
 }
 
 /** A page of the Blocks index: Featured, or one category. */
@@ -52,6 +49,11 @@ export function BlockIndex(props: { shelf: BlockShelf }) {
       </Stack>
       {isFeatured ? <Wall /> : null}
       {pages}
+      {isFeatured ? (
+        <Text size="body">
+          For whole sites built this way, see the <Link href="/demos/" variant="inline">demos</Link>.
+        </Text>
+      ) : null}
     </Stack>
   );
 }
@@ -84,7 +86,7 @@ export function BlockPage(props: { block: Block }) {
             Add it
           </Text>
           <Text size="body" tone="secondary">
-            Copies the file into components/blocks and installs the package it imports from.
+            Copies the file into components/blocks and installs the package it imports from. In a SolidJS app it comes as SolidJS.
           </Text>
         </Stack>
         <CodeBlock code={`npx interspan add ${b.slug}`} />

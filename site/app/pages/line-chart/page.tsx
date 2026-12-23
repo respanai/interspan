@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "Values over time, one line per series.";
@@ -32,24 +32,24 @@ export default function Page() {
         <Example name="linechart/zone" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="a" copy>data</Code>, "Rows, in order along x. Left out while loading", "Required"],
-            [<Code key="a2" copy>loading</Code>, "Other rows are on their way: the ones drawn go faint and keep their place", "false"],
-            [<Code key="b" copy>x</Code>, "A key: dates, ISO date strings, numbers or names", "Required"],
-            [<Code key="c" copy>y</Code>, "A key, or series: key, name, tone, brand, previous, forecast, range", "Required"],
-            [<Code key="d" copy>label</Code>, "What the chart is, for screen readers", "Required"],
-            [<Code key="e" copy>format</Code>, 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
-            [<Code key="f" copy>size</Code>, "small, large", "large"],
-            [<Code key="tz" copy>timeZone</Code>, 'Where its days and hours are counted, such as "UTC"', "The reader's"],
-            [<Code key="g" copy>marks</Code>, "Lines at values: value, label, tone", "None"],
-            [<Code key="h" copy>partial</Code>, "The last row is a period still running", "false"],
-            [<Code key="i" copy>onSelect</Code>, "A point or bar pressed, or Enter on the one in focus. Given the row, and the key of the series pressed", "None"],
-            [<Code key="z" copy>onZoom</Code>, "A range chosen by dragging, or with Shift and the arrow keys. Given its first and last rows", "None"],
-            [<Code key="h1" copy>onHiddenChange</Code>, "Makes each series' name a button that hides it. hidden holds the keys", "None"],
-          ]}
-        />
+        <Props
+        of="LineChart"
+        rows={[
+          ["data", "Rows, in order along x. Left out while loading"],
+          ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
+          ["x", "A key: dates, ISO date strings, numbers or names"],
+          ["y", "A key, or series: key, name, tone, brand, previous, forecast, range"],
+          ["label", "What the chart is, for screen readers"],
+          ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
+          ["size", "small, large", "large"],
+          ["timeZone", "Where its days and hours are counted, such as \"UTC\"", "The reader’s"],
+          ["marks", "Lines at values: value, label, tone"],
+          ["partial", "The last row is a period still running"],
+          ["onSelect", "A point or bar pressed, or Enter on the one in focus. Given the row, and the key of the series pressed"],
+          ["onZoom", "A range chosen by dragging, or with Shift and the arrow keys. Given its first and last rows"],
+          ["onHiddenChange", "Makes each series’ name a button that hides it. hidden holds the keys"],
+        ]}
+      />
       </Section>
       <Source name="line-chart" />
     </Doc>

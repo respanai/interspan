@@ -32,11 +32,11 @@ main:focus {
   outline: none;
 }
 /* The stage: a specimen alone in a quiet field, on the page's left edge, the way it would sit on a page. */
-/* An example: one frame, the Preview and Code switch on its top edge, the specimen or its code under it. */
+/* An example: one frame, the Preview, React and SolidJS switch on its top edge, the specimen or its code under it. */
 .example {
   border: var(--interspan-size-line) solid var(--interspan-color-border);
 }
-/* The Preview and Code names start on the same edge as the specimen under them: both are inset by the stage's padding. */
+/* The names start on the same edge as the specimen under them: both are inset by the stage's padding. */
 .example > .interspan-tabs > .interspan-tabs-list {
   margin-inline: 0;
   padding-inline: var(--interspan-space-24);
@@ -45,7 +45,7 @@ main:focus {
   outline: 0;
 }
 /* The code takes at least the stage's height, so switching to it never pulls the page up. */
-.example > .interspan-tabs > .interspan-tab-panel > .interspan-code-block {
+.example .source-code > .interspan-code-block {
   min-height: calc(var(--interspan-space-104) + var(--interspan-space-40));
 }
 .example-stage {
@@ -230,7 +230,7 @@ main:focus {
 .block-frame[data-view="code"] > .block-frame-stage {
   display: none;
 }
-.block-frame > .interspan-code-block {
+.block-frame > .source-code > .interspan-code-block {
   border: 0;
 }
 .block-frame-stage {
@@ -427,8 +427,21 @@ main:focus {
   margin-top: var(--interspan-space-16);
 }
 /* A heading reached by its anchor stops clear of the sticky header. */
-h2[id] {
+h2[id],
+h3[id] {
   scroll-margin-top: calc(var(--interspan-size-header) + var(--interspan-space-24));
+}
+/* A heading is a link to itself, for its address. It reads as a heading, underlined under a pointer. */
+.section-link {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .section-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--interspan-size-line);
+    text-underline-offset: var(--interspan-space-4);
+  }
 }
 /* A value that differs by mode: only the one for the mode the page is in shows. */
 :root:not([data-mode="dark"]) .by-mode[data-for="dark"],

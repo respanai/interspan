@@ -6,10 +6,10 @@ const MINUTES = Array.from({ length: 10 }, (_, i) => `14:${String(i * 6).padStar
 
 /** Time to first token by provider, the last hour. */
 const PROVIDERS = [
-  { name: "Anthropic", logo: "anthropic", p50: "412ms", trend: [430, 420, 418, 425, 410, 405, 412, 409, 415, 412] },
-  { name: "OpenAI", logo: "openai", p50: "388ms", trend: [360, 372, 380, 395, 401, 392, 385, 390, 386, 388] },
-  { name: "Google", logo: "google", p50: "521ms", trend: [480, 495, 510, 530, 545, 540, 528, 520, 518, 521] },
-  { name: "Mistral", logo: "mistral", p50: "644ms", trend: [700, 690, 672, 660, 655, 650, 648, 640, 646, 644] },
+  { name: "Anthropic", logo: "anthropic", p50: "412 ms", trend: [430, 420, 418, 425, 410, 405, 412, 409, 415, 412] },
+  { name: "OpenAI", logo: "openai", p50: "388 ms", trend: [360, 372, 380, 395, 401, 392, 385, 390, 386, 388] },
+  { name: "Google", logo: "google", p50: "521 ms", trend: [480, 495, 510, 530, 545, 540, 528, 520, 518, 521] },
+  { name: "Mistral", logo: "mistral", p50: "644 ms", trend: [700, 690, 672, 660, 655, 650, 648, 640, 646, 644] },
 ] as const;
 
 export default function Providers() {

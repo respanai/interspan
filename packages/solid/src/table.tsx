@@ -12,6 +12,7 @@ import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type T
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
+import { say } from "./words";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
 export type TablePaging = {
@@ -224,7 +225,7 @@ export function Table(props: {
         at(j).name
       );
     return (
-      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || "Actions"}</span>}>
+      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || say("Actions")}</span>}>
         <Show when={at(j).hint} fallback={name()}>
           {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
         </Show>
@@ -278,7 +279,7 @@ export function Table(props: {
                       <Checkbox
                         name={`${id}-row`}
                         size="small"
-                        label={`Select ${label()}`}
+                        label={say("Select {label}", { label: label() })}
                         hideLabel
                         checked={isChosen()}
                         onChange={(on) => {
@@ -376,7 +377,7 @@ export function Table(props: {
                           <Checkbox
                             name={`${id}-all`}
                             size="small"
-                            label="Select all"
+                            label={say("Select all")}
                             hideLabel
                             disabled={ids().length === 0}
                             checked={count() === 0 ? false : count() === ids().length ? true : "mixed"}
@@ -395,7 +396,7 @@ export function Table(props: {
                         class="interspan-table-edge"
                         role="separator"
                         aria-orientation="vertical"
-                        aria-label={`Width of ${at(j).name || "Actions"}`}
+                        aria-label={say("Width of {name}", { name: at(j).name || say("Actions") })}
                         ref={(edge) => onMount(() => onCleanup(tellWidth(edge)))}
                         tabIndex={0}
                         onPointerDown={(e) => dragColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
@@ -428,7 +429,7 @@ export function Table(props: {
                       <Show when={retry()}>
                         {(onRetry) => (
                           <Button size="small" variant="plain" onClick={() => onRetry()()}>
-                            Retry
+                            {say("Retry")}
                           </Button>
                         )}
                       </Show>
@@ -489,10 +490,10 @@ export function Table(props: {
                 {(size) => (
                   <Picker
                     kind="one"
-                    label="Rows on a page"
+                    label={say("Rows on a page")}
                     hideLabel
                     variant="plain"
-                    options={size().options.map((one) => ({ value: String(one), label: `${one} rows` }))}
+                    options={size().options.map((one) => ({ value: String(one), label: say("{size} rows", { size: one }) }))}
                     value={String(size().value)}
                     onChange={(one) => size().onChange(Number(one))}
                   />
@@ -501,10 +502,10 @@ export function Table(props: {
             </span>
             <span class="interspan-table-paging-steps">
               <Button size="small" variant="plain" disabled={!back()} onClick={() => back()?.()}>
-                {isByTime() ? "Newer" : "Previous"}
+                {isByTime() ? say("Newer") : say("Previous")}
               </Button>
               <Button size="small" variant="plain" disabled={!on()} onClick={() => on()?.()}>
-                {isByTime() ? "Older" : "Next"}
+                {isByTime() ? say("Older") : say("Next")}
               </Button>
             </span>
           </div>

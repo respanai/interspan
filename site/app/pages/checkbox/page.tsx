@@ -1,12 +1,16 @@
-import { Code, Table } from "interspan/pages";
+import { Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
+import { Props } from "@/components/props";
 
-export const metadata = { title: "Checkbox" };
+const LEAD = "A box to tick beside what it means.";
+
+export const metadata = docMetadata("Checkbox", LEAD, "/pages/checkbox/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/checkbox/" name="Checkbox" lead="A box to tick beside what it means.">
+    <Doc path="/pages/checkbox/" name="Checkbox" lead={LEAD}>
       <Section name="Checkbox">
         <Example name="checkbox/basic" />
       </Section>
@@ -17,21 +21,22 @@ export default function Page() {
         <Example name="checkbox/error" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>label</Code>, "What ticking it means.", "Required"],
-            [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
-            [<Code key="s" copy>size</Code>, "small, large", "small in an app, else large"],
-            [<Code key="2" copy>checked, onChange</Code>, "Ticked or not, owned by the page.", "None"],
-            [<Code key="3" copy>defaultChecked</Code>, "true, false", "false"],
-            [<Code key="4" copy>required</Code>, "true, false", "false"],
-            [<Code key="d" copy>disabled</Code>, "true, false", "false"],
-            [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
-            [<Code key="hint" copy>hint</Code>, "One line under it that says what to know before choosing", "None"],
-            [<Code key="blur" copy>onBlur</Code>, "Runs when it is left, to check it then", "None"],
-          ]}
-        />
+        <Props
+        of="Checkbox"
+        rows={[
+          ["label", "What ticking it means."],
+          ["name", "The form field’s name."],
+          ["size", "small, large", "small in an app, else large"],
+          ["checked, onChange", "Ticked or not, owned by the page."],
+          ["defaultChecked", "true, false"],
+          ["required", "true, false"],
+          ["disabled", "true, false"],
+          ["error", "What is wrong."],
+          ["hint", "One line under it that says what to know before choosing"],
+          ["ref", "The box itself, to focus it"],
+          ["onBlur", "Runs when it is left, to check it then"],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

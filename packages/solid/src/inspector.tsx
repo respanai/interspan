@@ -5,6 +5,7 @@ import { Badge, type BadgeTone } from "./badge";
 import { holdPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
 import { Text } from "./text";
+import { say } from "./words";
 import { reopen } from "./dialog-place";
 import { isSpent } from "./press";
 
@@ -123,11 +124,11 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
         <Show when={hasSteps() || props.onClose}>
           <div class="interspan-inspector-controls">
             <Show when={hasSteps()}>
-              <button class="interspan-inspector-control" data-mark="previous" type="button" aria-label="Previous" disabled={!props.onPrevious} onClick={(e) => step(e, props.onPrevious)} />
-              <button class="interspan-inspector-control" data-mark="next" type="button" aria-label="Next" disabled={!props.onNext} onClick={(e) => step(e, props.onNext)} />
+              <button class="interspan-inspector-control" data-mark="previous" type="button" aria-label={say("Previous")} disabled={!props.onPrevious} onClick={(e) => step(e, props.onPrevious)} />
+              <button class="interspan-inspector-control" data-mark="next" type="button" aria-label={say("Next")} disabled={!props.onNext} onClick={(e) => step(e, props.onNext)} />
             </Show>
             <Show when={props.onClose}>
-              <button class="interspan-inspector-control interspan-inspector-close" data-mark="close" type="button" aria-label="Close" onClick={() => props.onClose?.()} />
+              <button class="interspan-inspector-control interspan-inspector-close" data-mark="close" type="button" aria-label={say("Close")} onClick={() => props.onClose?.()} />
             </Show>
           </div>
         </Show>
@@ -140,7 +141,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
           </div>
         </Show>
       </header>
-      <ScrollArea axis="y" label={props.title ? `${props.title}, details` : "Details"}>
+      <ScrollArea axis="y" label={props.title ? say("{title}, details", { title: props.title }) : say("Details")}>
         <div class="interspan-inspector-body" aria-busy={props.loading || undefined} inert={props.loading || undefined}>
           {props.children}
         </div>

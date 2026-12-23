@@ -2,7 +2,7 @@
 
 A design system for pages that last. React and SolidJS components, tokens and an agent skill, by Respan.
 
-[Docs](https://interspan.respan.ai) · [Install](https://interspan.respan.ai/pages/install/) · [Components](https://interspan.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
+[Docs](https://interspan.respan.ai), [Install](https://interspan.respan.ai/pages/install/), [Components](https://interspan.respan.ai/pages/components/), [Changelog](CHANGELOG.md), MIT license
 
 ## Install
 
@@ -29,7 +29,18 @@ Strict styling is optional: `npx interspan lint` fails where a stylesheet restyl
 
 ## Components
 
-Accordion, Button, Callout, Code, Command, Contents, Dialog, Field, Figure, Figures, Link, List, One-time code, Prose, Quote, Rows, Sidenote, Table, Tabs, Tooltip. Text, Layout, Kbd, Mode and Page install the same way.
+| Group | Parts |
+| --- | --- |
+| Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, SplitButton |
+| Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
+| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, Tabs |
+| Text | Accordion, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Prose, Quote, Sidenote, Steps, Text |
+| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, Table, Tiles, Video, WorkBoard, WorkTag |
+| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
+| Overlays | Dialog, Popover, Toast, Tooltip |
+| Charts | AreaChart, BarChart, LineChart, Meter, Progress, Sparkline, Stat, from `interspan/charts` |
+| Code colors | `highlight` from `interspan/highlight`, with `shiki` |
+| Diagrams | `drawDiagram` from `interspan/diagram`, with `mermaid` |
 
 Each has a page with examples, props and source at [interspan.respan.ai/pages/components](https://interspan.respan.ai/pages/components/).
 

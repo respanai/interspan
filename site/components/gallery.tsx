@@ -1,24 +1,8 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
-import { examples, type ExampleName } from "@/examples";
-
-/** Each component shown by its first example. */
-const PICK: Record<string, ExampleName> = {
-  Button: "button/variants", Link: "link/variants", Callout: "callout/tones", List: "list/bullet", Code: "code/block",
-  Page: "page/header", LineChart: "linechart/basic", AreaChart: "areachart/stacked", BarChart: "barchart/basic",
-  Sparkline: "sparkline/table", Stat: "stat/row", Meter: "meter/basic",
-  Writing: "writing/post", Dropzone: "dropzone/upload", FileGrid: "filegrid/library", Heading: "heading/page", Video: "video/clip", Inspector: "inspector/docked", AppFrame: "appframe/board", AgentWorkspace: "agentworkspace/basic", Form: "form/sign-in", Stepper: "stepper/calculator",
-};
-/** Controls keep their own width; everything else takes the frame's width. */
-const NATURAL = new Set(["FileButton", "Button", "Link", "Checkbox", "Switch", "RadioGroup", "Segmented", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager", "Avatar", "ModeSwitch", "WorkTag"]);
-
-/** These are laid out for a line of text, so they are set on one and scaled down, as a picture of the real thing. */
-const WIDE = new Set(["FileGrid", "Dropzone", "Writing", "Page", "Steps", "Sidenote", "Clauses", "Figures", "Rows", "Tiles"]);
-
-const exampleOf = (name: string) => PICK[name] ?? (`${name.toLowerCase()}/basic` as ExampleName);
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** The specimen at its own size when it fits, scaled down to fit when it does not. Hidden until measured, so it never jumps. */
-export function GalleryFrame(props: { name: string }) {
+export function GalleryFrame(props: { width?: "natural" | "line"; children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState<number | null>(null);
@@ -37,16 +21,15 @@ export function GalleryFrame(props: { name: string }) {
     watch.observe(b);
     return () => watch.disconnect();
   }, []);
-  const Specimen = examples[exampleOf(props.name)];
   return (
     <div ref={frame} className="gallery-frame" inert>
       <div
         ref={box}
         className="gallery-specimen"
-        data-width={NATURAL.has(props.name) ? "natural" : WIDE.has(props.name) ? "line" : undefined}
+        data-width={props.width}
         style={{ scale: scale ?? 1, visibility: scale === null ? "hidden" : undefined }}
       >
-        <Specimen />
+        {props.children}
       </div>
     </div>
   );

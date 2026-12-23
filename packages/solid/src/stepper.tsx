@@ -1,3 +1,4 @@
+import { say } from "./words";
 import { createSignal, createUniqueId, onMount, Show, untrack } from "solid-js";
 import { adviseRange } from "./advice";
 import { passThrough, type ControlPassThroughProps } from "./flag";
@@ -56,7 +57,7 @@ export function Stepper(props: {
       <div class="interspan-stepper-track">
         <button
           type="button"
-          aria-label={props.unit ? `Fewer ${props.unit}` : `Decrease ${props.label}`}
+          aria-label={props.unit ? say("Fewer {unit}", { unit: props.unit }) : say("Decrease {label}", { label: props.label })}
           data-step="down"
           disabled={props.disabled}
           // At an end it keeps focus, so the other button is one Tab away.
@@ -102,7 +103,7 @@ export function Stepper(props: {
         </Show>
         <button
           type="button"
-          aria-label={props.unit ? `More ${props.unit}` : `Increase ${props.label}`}
+          aria-label={props.unit ? say("More {unit}", { unit: props.unit }) : say("Increase {label}", { label: props.label })}
           data-step="up"
           disabled={props.disabled}
           aria-disabled={value() >= range().max || undefined}

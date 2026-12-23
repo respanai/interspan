@@ -1,7 +1,8 @@
 import { Code, CodeBlock, Table, Text, type ColorName } from "interspan/pages";
 import { color, colorDark } from "interspan/pages/tokens";
-import { Doc, Example, Section } from "@/components/doc";
+import { Doc, Example, Part, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "Light and dark. A mode changes the colors and nothing else.";
@@ -36,10 +37,10 @@ export default function Page() {
         <CodeBlock code={SECTION} />
       </Section>
       <Section name="Over a dark surface">
-        <Text size="body">Controls laid on something always dark, such as footage or a dark band, take the dark colors without the dark background: give Mode background &quot;none&quot;, and what is under it keeps showing.</Text>
+        <Text size="body">Controls laid on something always dark, such as footage or a dark band, take the dark colors without the dark background: give Mode background “none”, and what is under it keeps showing.</Text>
         <CodeBlock code={OVER} />
       </Section>
-      <Section name="In an app's settings">
+      <Section name="In an app’s settings">
         <Text size="body">An app keeps the mode in its Settings and nowhere else: no switch in its sidebar or on its sign in. ModeSetting is that setting. Everyone starts on System, which follows the device as it turns light or dark through the day; Light or Dark holds until the reader picks again. modeScript in the head applies the choice before the first paint. An app that should open light until someone picks uses createModeScript with start "light" instead; System, once picked, is remembered like the others.</Text>
         <Example name="mode/setting" />
       </Section>
@@ -48,8 +49,22 @@ export default function Page() {
         <CodeBlock code={IN_MODE} />
       </Section>
       <Section name="Page root">
-        <Text size="body">Mode adds no padding, so it can be the page root. modeScript sets the mode on html, and the tokens follow it there too, so a page's own CSS outside any Interspan element reads the same light or dark values.</Text>
+        <Text size="body">Mode adds no padding, so it can be the page root. modeScript sets the mode on html, and the tokens follow it there too, so a page’s own CSS outside any Interspan element reads the same light or dark values.</Text>
         <CodeBlock code={ROOT} />
+      </Section>
+      <Section name="Props">
+        <Part name="Mode">
+          <Props
+            of="Mode"
+            rows={[
+              ["name", "light, dark"],
+              ["background", "mode paints the mode’s background. none leaves what is under it showing.", "mode"],
+            ]}
+          />
+        </Part>
+        <Part name="InMode">
+          <Props of="InMode" rows={[["name", "light, dark"], ["children", "What shows in that mode only"]]} />
+        </Part>
       </Section>
       <Section name="Tokens">
         <Table

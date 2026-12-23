@@ -1,4 +1,5 @@
 import { Show, type JSX } from "solid-js";
+import { say } from "./words";
 
 /** A square hairline frame for an embedded terminal canvas, with an optional drag grip, key bar and status line. */
 export function TerminalFrame(props: {
@@ -17,14 +18,14 @@ export function TerminalFrame(props: {
   children: JSX.Element;
 }) {
   return (
-    <section class="interspan-terminal" aria-label={props.label ?? "Terminal"}>
+    <section class="interspan-terminal" aria-label={props.label ?? say("Terminal")}>
       <div class="interspan-terminal-canvas">{props.children}</div>
       <Show when={props.resizable}>
         <div
           class="interspan-terminal-grip"
           role="separator"
           aria-orientation="horizontal"
-          aria-label={props.resizeLabel ?? "Terminal height. Drag to change."}
+          aria-label={props.resizeLabel ?? say("Terminal height. Drag to change.")}
           onPointerDown={props.onResizeStart}
         />
       </Show>

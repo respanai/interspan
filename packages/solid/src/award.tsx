@@ -2,6 +2,7 @@ import { For, Show } from "solid-js";
 import { awardArt, awardLevel, type AwardArt } from "./award-art";
 import { flag } from "./flag";
 import { Anchor } from "./link";
+import { say } from "./words";
 
 /**
  * Something earned, as a pixel picture. Its color is its level, which comes from how often it was earned: once, 5 times,
@@ -54,8 +55,8 @@ export function Award(props: {
           </Show>
           <Show when={props.progress}>
             <span class="interspan-award-progress">
-              {at().level ? `Level ${at().level}` : "Not yet"}
-              <span class="interspan-award-steps" role="img" aria-label={at().top ? "Top level" : `${at().filled} of ${at().goal}`}>
+              {at().level ? say("Level {level}", { level: at().level }) : say("Not yet")}
+              <span class="interspan-award-steps" role="img" aria-label={at().top ? say("Top level") : say("{filled} of {goal}", { filled: at().filled, goal: at().goal })}>
                 <For each={Array.from({ length: at().goal }, (_, i) => i)}>{(i) => <span data-filled={flag(i < at().filled)} />}</For>
               </span>
             </span>
