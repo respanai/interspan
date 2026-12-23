@@ -192,7 +192,8 @@ a.interspan-message-run-author {
 .interspan-message-run-identity:has(> .interspan-message-run-author:only-child > .interspan-message-run-mark) + .interspan-message-run-source::before {
   display: none;
 }
-.interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: 0 1 auto; }
+/* The name stays whole while there is room. Where it ran gives way first. */
+.interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: none; max-inline-size: 50%; }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head .interspan-message-run-meta {
   flex: none;
   margin-inline-start: var(--interspan-space-4);
@@ -206,7 +207,7 @@ a.interspan-message-run-author {
     grid-template-columns: minmax(0, auto) auto;
     row-gap: 0;
   }
-  .interspan-message-run-who:has(> .interspan-message-run-source) .interspan-message-run-identity { grid-column: 1 / -1; }
+  .interspan-message-run-who:has(> .interspan-message-run-source) .interspan-message-run-identity { grid-column: 1 / -1; max-inline-size: 100%; }
   .interspan-message-run-source { grid-column: 1; grid-row: 2; }
   .interspan-message-run-source + .interspan-message-run-meta { grid-column: 2; grid-row: 2; }
   .interspan-message-run-source::before { display: none; }

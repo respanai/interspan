@@ -303,6 +303,9 @@
   .interspan-picker-find[data-loading]::after {
     animation: none;
   }
+  .interspan-picker-arrow {
+    transition: none;
+  }
 }
 /* Search: a line at the top that stays while the list scrolls under it. */
 .interspan-picker-search {
