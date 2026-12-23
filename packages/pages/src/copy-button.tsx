@@ -31,12 +31,12 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Copies text, then holds a "copied" state for a moment. */
-export function useCopy(text: string, onCopied?: () => void) {
+/** Copies text, then holds a "copied" state for a moment. A function says the text when it is copied, for what changes with no drawing. */
+export function useCopy(text: string | (() => string), onCopied?: () => void) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = () =>
-    copyText(text).then((isCopied) => {
+    copyText(typeof text === "string" ? text : text()).then((isCopied) => {
       if (!isCopied) return;
       clearTimeout(timer.current);
       setCopied(true);

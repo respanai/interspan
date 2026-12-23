@@ -54,7 +54,7 @@ Defaults cover the common case: a Button is small and secondary, Text is body si
 | Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, Table, Tiles, Video, WorkBoard, WorkTag |
 | Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
 | Overlays | Dialog, Popover, Toast, Tooltip |
-| Charts | AreaChart, BarChart, LineChart, Meter, Progress, Sparkline, Stat, Summary, from `interspan/charts` |
+| Charts | AreaChart, BarChart, ChartPanel, LineChart, Meter, Progress, Sparkline, Stat, Summary, from `interspan/charts` |
 | Code colors | `highlight` from `interspan/highlight`, with `shiki` |
 | Diagrams | `drawDiagram` from `interspan/diagram`, with `mermaid` |
 

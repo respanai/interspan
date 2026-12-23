@@ -440,6 +440,51 @@ const uses = {
     await p.evaluate(() => window.show("anchors"));
     await is("Nothing stays behind", () => document.documentElement.style.length, 0);
   },
+  async chartPanel(p, is) {
+    const more = p.getByRole("button", { name: "Actions for Cost by route" });
+    const seen = () => getComputedStyle(document.querySelector(".interspan-chart-panel-menu")).opacity;
+    const pick = async (name) => (await more.click(), await p.getByRole("menuitem", { name }).click());
+    const first = () => [...document.querySelectorAll("dialog[open] .interspan-table-wrap tbody tr:first-child td, dialog[open] .interspan-table-wrap tbody tr:first-child th")].map((e) => e.textContent).join();
+    await p.mouse.move(990, 790);
+    await is("Its name is a heading under the section's", () => document.querySelector(".interspan-chart-panel-name").tagName, "H3");
+    await is("The menu waits unseen", seen, "0");
+    await p.hover("#cost .interspan-chart");
+    await is("Under the pointer it shows", seen, "1");
+    await p.mouse.move(990, 790);
+    await more.focus();
+    await is("In focus it shows", seen, "1");
+    await p.keyboard.press("ArrowDown");
+    await is("It lists what can be done, and stays while open", () => `${getComputedStyle(document.querySelector(".interspan-chart-panel-menu")).opacity} ${[...document.querySelectorAll("[role=menuitem]")].map((e) => e.textContent).join()}`, "1 Expand,Download CSV,Copy link,Open in PostHog");
+    await p.keyboard.press("Enter");
+    await is("Expand opens the chart and the first of its rows", () => `${document.querySelectorAll("dialog[open] .interspan-chart").length} ${document.querySelectorAll("dialog[open] .interspan-table-wrap tbody tr").length} ${document.querySelector("dialog[open] .interspan-table-paging").textContent.includes("1–50 of 120")}`, "1 50 true");
+    await is("Rows start as given", first, "=SUM(A1),$0,$0.25");
+    await p.locator("dialog[open] thead").getByRole("button", { name: "Cost" }).click();
+    await is("A number sorts from the most", first, "route-108,$119,$107.25");
+    await p.locator("dialog[open] input[type=search]").fill("route-119");
+    await is("A search finds a row", () => document.querySelectorAll("dialog[open] .interspan-table-wrap tbody tr").length, 1);
+    await p.locator("dialog[open] input[type=search]").fill("nothing");
+    await is("Or says there is none", () => document.querySelector("dialog[open] .interspan-table-state").textContent, "No matches");
+    await p.locator("dialog[open] .interspan-chart-name", { hasText: "Calls" }).click();
+    await is("A series hidden on the chart leaves the table too", () => document.querySelectorAll("dialog[open] .interspan-table-wrap thead th").length, 2);
+    await p.keyboard.press("Escape");
+    await is("Closed, focus is back on the menu", () => document.activeElement.getAttribute("aria-label"), "Actions for Cost by route");
+    const [file] = await Promise.all([p.waitForEvent("download"), pick("Download CSV")]);
+    const text = await readFile(await file.path(), "utf8");
+    await is("The file has a name, every row, and runs no formula", (x) => x, "cost-by-route.csv|121|Route,Cost,Calls|'=SUM(A1),0,0.25|route-4,111,", `${file.suggestedFilename()}|${text.split("\r\n").length}|${text.split("\r\n").slice(0, 2).join("|").slice(1)}|${text.split("\r\n")[4]}`);
+    await p.evaluate(() => (navigator.clipboard.writeText = async (words) => void window.told.push(words)));
+    await pick("Copy link");
+    await is("Copy link gives the page and the place, and says so", () => `${window.told.at(-1).endsWith("-page#cost")} ${document.querySelector("#cost [role=status]").textContent}`, "true Copied");
+    await p.getByRole("button", { name: "Reset zoom" }).click();
+    await is("Reset zoom tells the page", () => window.told.at(-1), "reset");
+    const tall = () => Math.round(document.querySelector("#cost").getBoundingClientRect().height);
+    const before = await p.evaluate(tall);
+    await p.evaluate(() => window.fail());
+    await is("Failed, it keeps its height", tall, before);
+    await p.getByRole("button", { name: "Retry" }).click();
+    await is("And can be tried again", () => window.told.at(-1), "retry");
+    await more.click();
+    await is("With no rows there is nothing to expand", () => [...document.querySelectorAll("[role=menuitem]")].map((e) => e.textContent).join(), "Copy link,Open in PostHog");
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },

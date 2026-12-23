@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { LineChart, Sparkline, Stat, Summary } from "interspan-under-test/charts";
+import { ChartPanel, LineChart, Sparkline, Stat, Summary } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -26,7 +26,21 @@ const asSafari = () => {
   Object.defineProperty(Intl.DateTimeFormat.prototype, "format", { configurable: true, get() { return (at) => own.call(this)(at).replace(/, (?=\d+:\d\d)/, " at "); } });
 };
 
+const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1}`, cost: (i * 37) % 120, calls: i === 3 ? null : i + 0.25 }));
+panelRows[0].route = "=SUM(A1)";
+
 const scenes = {
+  // A chart with its actions: a menu that waits, a dialog with its rows, a file, a place to link to.
+  chartPanel: () => {
+    const [state, setState] = useValue(undefined);
+    window.fail = () => setState(() => ({ kind: "error", message: "It did not answer", retry: tell("retry") }));
+    window.settle = () => setState(() => undefined);
+    return (
+      <I.Section wide name="Usage">
+        <ChartPanel id="cost" name="Cost by route" help="Before credits." value={7140} previous={7000} format="money" data={panelRows} state={state()} chart={{ kind: "bar", x: "route", y: [{ key: "cost", name: "Cost" }, { key: "calls", name: "Calls" }] }} elsewhere={{ label: "Open in PostHog", href: "#there" }} onResetZoom={tell("reset")} />
+      </I.Section>
+    );
+  },
   // As a page that is still on its way: the row is there before it is shown.
   tabLinks: () => (
     <div id="late" style={{ display: "none", width: "320px" }}>

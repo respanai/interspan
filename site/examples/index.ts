@@ -41,6 +41,9 @@ import callout_icon from "./callout/icon";
 import callout_kind from "./callout/kind";
 import callout_tones from "./callout/tones";
 import calltoaction_basic from "./calltoaction/basic";
+import chartpanel_basic from "./chartpanel/basic";
+import chartpanel_states from "./chartpanel/states";
+import chartpanel_zoom from "./chartpanel/zoom";
 import chatreference_basic from "./chatreference/basic";
 import chatworkspace_basic from "./chatworkspace/basic";
 import checkbox_basic from "./checkbox/basic";
@@ -298,6 +301,9 @@ export const examples = {
   "callout/kind": callout_kind,
   "callout/tones": callout_tones,
   "calltoaction/basic": calltoaction_basic,
+  "chartpanel/basic": chartpanel_basic,
+  "chartpanel/states": chartpanel_states,
+  "chartpanel/zoom": chartpanel_zoom,
   "chatreference/basic": chatreference_basic,
   "chatworkspace/basic": chatworkspace_basic,
   "checkbox/basic": checkbox_basic,

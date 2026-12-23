@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.156.0 (2026-12-23)
+
+A chart with its actions
+
+- ChartPanel, from `interspan/charts`: a name with help, one figure and its change, and controls around a line, area or bar chart. Its menu expands it to a dialog with the rows behind it, which sort and search, and which series show; downloads them as CSV; copies its link; and opens it elsewhere. It shows under the pointer or in focus, and always on a touch screen. The rows are given once.
+- ChartPanel: loading, empty and failed stand at the chart's own height. `onResetZoom` shows Reset zoom while zoomed in.
+- The same in `@interspan/solid`.
+
 ## 0.155.0 (2026-12-23)
 
 A titled part of a data page

@@ -23,6 +23,37 @@ type StatNote =
       note?: ReactNode;
     };
 
+type StatNumberProps = {
+  value: number | string | undefined;
+  format: ChartFormat;
+  muted?: boolean;
+  tone?: "warning" | "error";
+  previous?: number | null;
+  goodWhen?: GoodWhen;
+  note?: ReactNode;
+};
+
+/** The number, and under it how it moved: a Stat without its label. A ChartPanel says its own. */
+export function StatNumber(props: StatNumberProps) {
+  const { value, previous, format } = props;
+  const isNumber = typeof value === "number";
+  const isRate = format === "percent";
+  const change = !isNumber || typeof previous !== "number" ? null : isRate ? value - previous : previous ? (value - previous) / Math.abs(previous) : null;
+  return (
+    <>
+      <p className="interspan-stat-value" data-words={flag(typeof value === "string")} data-muted={flag(props.muted)} data-tone={props.tone}>
+        {value === undefined ? "\u00a0" : isNumber ? <Amount value={value} format={format} /> : value}
+      </p>
+      {previous !== undefined || props.note ? (
+        <p className="interspan-stat-foot">
+          <Change value={change} unit={isRate ? "points" : "percent"} goodWhen={props.goodWhen} />
+          {props.note || change === null ? <span>{props.note ?? "\u00a0"}</span> : null}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 /**
  * One number, or a word ("Async"), with its label, and how it moved against the period before. The change is green when it
  * is good and red when it is bad, which for costs, errors and latency means down: say so with `goodWhen="down"`. A rate
@@ -48,11 +79,8 @@ export function Stat(props: {
   /** The values that led here, drawn under the number. */
   trend?: readonly (number | null)[];
 } & StatNote) {
-  const { value, previous } = props;
+  const { value } = props;
   const format = props.format ?? "count";
-  const isNumber = typeof value === "number";
-  const isRate = format === "percent";
-  const change = !isNumber || typeof previous !== "number" ? null : isRate ? value - previous : previous ? (value - previous) / Math.abs(previous) : null;
   const body = (
     <>
       <p className="interspan-stat-label">
@@ -68,15 +96,7 @@ export function Stat(props: {
           props.label
         )}
       </p>
-      <p className="interspan-stat-value" data-words={flag(typeof value === "string")} data-muted={flag(props.muted)} data-tone={props.tone}>
-        {value === undefined ? "\u00a0" : isNumber ? <Amount value={value} format={format} /> : value}
-      </p>
-      {previous !== undefined || props.note ? (
-        <p className="interspan-stat-foot">
-          <Change value={change} unit={isRate ? "points" : "percent"} goodWhen={props.goodWhen} />
-          {props.note || change === null ? <span>{props.note ?? "\u00a0"}</span> : null}
-        </p>
-      ) : null}
+      <StatNumber value={value} format={format} muted={props.muted} tone={props.tone} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
       {props.trend ? <Sparkline values={props.trend} format={format} /> : null}
     </>
   );

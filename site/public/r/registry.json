@@ -2232,6 +2232,49 @@
       ]
     },
     {
+      "name": "interspan-chart-panel",
+      "type": "registry:component",
+      "title": "Interspan chart-panel",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/bar-chart.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/dialog.json",
+        "https://interspan.respan.ai/r/field.json",
+        "https://interspan.respan.ai/r/line-chart.json",
+        "https://interspan.respan.ai/r/menu.json",
+        "https://interspan.respan.ai/r/picker.json",
+        "https://interspan.respan.ai/r/stat.json",
+        "https://interspan.respan.ai/r/table.json",
+        "https://interspan.respan.ai/r/toolbar.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chart-panel.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chart-panel.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chart-panel.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-rows.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-rows.ts"
+        },
+        {
+          "path": "packages/pages/src/heading-level.ts",
+          "type": "registry:file",
+          "target": "components/interspan/heading-level.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/chart-panel.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chart-panel.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-sparkline",
       "type": "registry:component",
       "title": "Interspan sparkline",

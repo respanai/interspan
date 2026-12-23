@@ -89,6 +89,7 @@ export const registry = {
   chart: { files: ["chart.tsx", "chart-format.ts", "chart-time.ts", "chart-forecast.ts", "styles/chart.css"], needs: ["provider-logo", "link", "time-zone"] },
   "line-chart": { files: ["line-chart.tsx"], needs: ["chart"] },
   "bar-chart": { files: ["bar-chart.tsx"], needs: ["chart", "line-chart"] },
+  "chart-panel": { files: ["chart-panel.tsx", "chart-rows.ts", "heading-level.ts", "styles/chart-panel.css"], needs: ["bar-chart", "button", "dialog", "field", "line-chart", "menu", "picker", "stat", "table", "toolbar", "tooltip"] },
   sparkline: { files: ["sparkline.tsx", "float.ts"], needs: ["chart"] },
   change: { files: ["change.tsx", "change-of.ts"], needs: ["chart"] },
   stat: { files: ["stat.tsx"], needs: ["amount", "button", "change", "chart", "link", "sparkline", "tooltip"] },

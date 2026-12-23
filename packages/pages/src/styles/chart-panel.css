@@ -1,0 +1,94 @@
+/* A chart and what goes around it. The name's line is a small control high whatever stands in it, so charts side by side
+   start on one line. */
+@layer interspan.components {
+.interspan-chart-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--interspan-space-12);
+  align-content: start;
+}
+.interspan-chart-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8) var(--interspan-space-12);
+  min-block-size: var(--interspan-control-small-height);
+}
+/* For a finger, controls that take a line of their own stand clear of the name's press. */
+@media (pointer: coarse) {
+  .interspan-chart-panel-head {
+    row-gap: var(--interspan-space-24);
+  }
+}
+.interspan-chart-panel-name {
+  min-inline-size: 0;
+  margin: 0;
+}
+.interspan-chart-panel-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+/* The number stands close under its name, and the chart a step away from both. */
+.interspan-chart-panel > .interspan-stat {
+  margin-block-end: var(--interspan-space-12);
+}
+/* Last on the line, the menu hangs by the room beside its dots, so they end on the chart's edge. */
+.interspan-chart-panel-menu:last-child {
+  margin-inline-end: calc((var(--interspan-control-small-height) - var(--interspan-size-box)) / -2);
+}
+.interspan-chart-panel-more {
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: currentColor;
+  mask: var(--interspan-glyph-more) center / 100% no-repeat;
+}
+.interspan-chart-panel-menu[data-copied] .interspan-chart-panel-more {
+  mask-image: var(--interspan-glyph-tick);
+}
+/* With a pointer the menu waits unseen, in its place, until the panel is pointed at or holds focus. */
+@media (hover: hover) {
+  .interspan-chart-panel-menu {
+    opacity: 0;
+  }
+  .interspan-chart-panel:is(:hover, :focus-within) .interspan-chart-panel-menu,
+  .interspan-chart-panel-menu[data-copied],
+  .interspan-chart-panel-menu:has(> [data-open]) {
+    opacity: 1;
+  }
+}
+/* In the chart's place, at its height. */
+.interspan-chart-panel-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--interspan-space-12);
+  block-size: var(--interspan-size-chart-large);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-align: center;
+}
+.interspan-chart-panel-state[data-size="small"] {
+  block-size: var(--interspan-size-chart-small);
+}
+.interspan-chart-panel-state > p {
+  text-box: trim-both cap alphabetic;
+  text-wrap: balance;
+}
+/* In the dialog the card's head cuts what scrolls under it, so the chart starts half a label lower: its top value stands on the plot's edge. */
+.interspan-chart-panel-expanded {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--interspan-space-24);
+  padding-block-start: var(--interspan-space-8);
+}
+.interspan-chart-panel-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--interspan-gap-part);
+}
+}
