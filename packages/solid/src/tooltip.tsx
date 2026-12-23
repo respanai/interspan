@@ -48,7 +48,9 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
     ref: setAnchor,
     onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
     onPointerLeave: hide,
-    onFocusIn: () => show(true),
+    // A press has answered what the words would say. They would only cover what it opened.
+    onPointerDown: () => later(false, 0),
+    onFocusIn: (e: FocusEvent) => (e.target as Element).matches(":focus-visible") && show(true),
     onFocusOut: hide,
   };
   const host = () => floatingHost(anchor(), isOpen());

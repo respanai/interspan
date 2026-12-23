@@ -4,6 +4,9 @@
 .interspan-callout {
   display: flex;
   flex-direction: column;
+  /* A note of one line still has a rule as tall as its line, never a tick. */
+  justify-content: center;
+  min-block-size: var(--interspan-space-24);
   /* The kind is the note's label: a label's step over it. */
   gap: var(--interspan-gap-label);
   padding-inline-start: var(--interspan-space-16);

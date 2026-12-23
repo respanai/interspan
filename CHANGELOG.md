@@ -18,6 +18,25 @@ Faster lists, charts and pages, and safer links
 - Types for the stylesheet imports, and `interspan/pages/registry` is compiled JavaScript.
 - The same in `@interspan/solid`.
 
+## 0.145.1 (2026-12-23)
+
+- Callout: a note of one line keeps a rule tall enough to read as one.
+- Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
+- Heading: on a phone a title stands at one height on every page, in a screen's own bar too.
+- Heading: words alone beside a title stand on its line.
+- Heading: on a phone three icons keep to the title's line, at 320 too.
+- Table: folded under a row's name on a phone, a badge stands clear of the words above it.
+- Inspector: a button in a section keeps its own width.
+- MessageRun: who wrote it stays whole and where it ran is cut first.
+- Rows: one title too long for any line no longer moves the end of every row under its words.
+- PromptBox: on touch its controls keep to one line, so typing never adds a second. A model's name gives way first.
+- Tooltip: a press closes it, so it never covers what the press opened.
+- Award: the count shows from 2 up. "×1" says nothing.
+- Grid: under the desktop width a shelf of large awards stands three to a row, not one tall column.
+- Picker and Accordion: asked for less motion, the arrow turns at once.
+- Picker: a field whose list has an option for nothing shows that option, not "Choose".
+- The same in `@interspan/solid`.
+
 ## 0.145.0 (2026-12-23)
 
 Getting started works from the first command

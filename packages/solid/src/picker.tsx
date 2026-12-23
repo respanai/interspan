@@ -192,7 +192,8 @@ export function Picker(props: Common & (One | Many | Range)) {
 
   const nameOf = (value: string) => options().find((o) => o.value === value)?.label ?? value;
   const isField = () => props.variant === "field";
-  const isUnfiltered = () => props.kind === "one" && props.value === "" && all() === undefined;
+  // A field whose list has an option for nothing, "No project", shows that option.
+  const isUnfiltered = () => props.kind === "one" && props.value === "" && all() === undefined && !(isField() && options().some((o) => o.value === ""));
   // A mark is a node, and a node stands in one place: the closed picker shows a copy, so the open list keeps its own.
   const shownIcon = () => {
     const mark = props.kind === "one" && !isNone() ? options().find((o) => o.value === props.value)?.icon : undefined;

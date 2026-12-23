@@ -8,6 +8,18 @@
   min-block-size: 0;
   overflow: hidden;
 }
+/* On a phone its bar's controls overhang the title, as they do on a page, so both edges that clip start that much higher. */
+@media (max-width: 639px) {
+  .interspan-agent-workspace,
+  .interspan-chat-workspace .interspan-app-frame-bar {
+    padding-block-start: var(--interspan-space-16);
+    margin-block-start: calc(var(--interspan-space-16) * -1);
+  }
+  /* That room is not the toolbar's, so its share of the height is counted without it. */
+  .interspan-chat-workspace .interspan-app-frame-bar {
+    box-sizing: content-box;
+  }
+}
 .interspan-agent-workspace > .interspan-app-frame {
   flex: 1;
   min-block-size: 0;
