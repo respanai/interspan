@@ -13,6 +13,7 @@ import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
 import { say } from "./words";
+import { WordButton } from "./word-button";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
 export type TablePaging = {
@@ -307,9 +308,9 @@ export function Table(props: {
                       {first(j)}
                     </Anchor>
                   ) : (
-                    <button type="button" class="interspan-table-open" aria-current={current()} onClick={() => row()?.onOpen?.()}>
+                    <WordButton class="interspan-table-open" aria-current={current()} onClick={() => row()?.onOpen?.()}>
                       {first(j)}
-                    </button>
+                    </WordButton>
                   )}
                 </Show>
               </Show>

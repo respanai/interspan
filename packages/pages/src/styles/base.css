@@ -86,7 +86,7 @@
   -webkit-appearance: none;
   appearance: none;
 }
-:where(.interspan) :is(button, summary, label, [role="tab"]) {
+:where(.interspan) :is(button, summary, label, [role="tab"], [role="button"]) {
   -webkit-user-select: none;
   user-select: none;
   touch-action: manipulation;

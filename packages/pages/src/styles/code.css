@@ -85,14 +85,14 @@
   }
   /* A line longer than the block scrolls sideways and fades at the edge it continues past (ScrollArea's rules). */
   /* A chip that copies is pressed at a comfortable height: an unseen area 24 high, centered on the chip. */
-  button.interspan-code::after {
+  .interspan-code[data-copy]::after {
     content: "";
     position: absolute;
     inset-inline: 0;
     inset-block: calc((100% - var(--interspan-space-24)) / 2);
   }
   /* Code with copy: the same chip, pressable. Under a pointer its wash deepens; once copied it turns to ink for a moment. */
-  button.interspan-code {
+  .interspan-code[data-copy] {
     position: relative;
     align-self: start; /* As wide as its code, in a Stack too. */
     border: 0;
@@ -107,19 +107,19 @@
   }
   /* On a touch screen a chip's press area reaches the touch target above, below and, for a short one, beside it. */
   @media (pointer: coarse) {
-    button.interspan-code::after {
+    .interspan-code[data-copy]::after {
       content: "";
       position: absolute;
       inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
       inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
     }
   }
-  button.interspan-code[data-copied] {
+  .interspan-code[data-copy][data-copied] {
     background: var(--interspan-color-bg-inverse);
     color: var(--interspan-color-text-inverse);
   }
   @media (hover: hover) {
-    button.interspan-code:not([data-copied]):hover {
+    .interspan-code[data-copy]:not([data-copied]):hover {
       background: var(--interspan-color-bg-subtle-hover);
     }
   }

@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.152.4 (2026-12-23)
+
+- Table: a long name in a row with `onOpen` wraps inside its row, with the figures on its first line, as in a row with `href`. It ran over the rows above.
+- Table: a person's long name wraps inside a row that opens something.
+- Code: a long value with `copy` wraps with the sentence around it, line by line.
+- The same in `@interspan/solid`.
+
 ## 0.152.3 (2026-12-23)
 
 - Table: options in a row stay on one line on a desktop, so they never lie over the row under them.

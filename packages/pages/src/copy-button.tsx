@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode, type Ref } from "react";
 import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
 import { say } from "./words";
+import { WordButton } from "./word-button";
 
 /**
  * Copies text. Where the clipboard API is refused (an insecure page, a frame without permission), the older
@@ -85,9 +86,9 @@ export function CopyCode(props: { text: string; children: ReactNode }) {
   const [copied, copy] = useCopy(props.text);
   return (
     <Tooltip content={copied ? say("Copied") : say("Copy")} open={copied || undefined}>
-      <button className="interspan-code" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
+      <WordButton className="interspan-code" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
         {props.children}
-      </button>
+      </WordButton>
     </Tooltip>
   );
 }

@@ -101,7 +101,7 @@
 /* A person in a cell (an Avatar) is not trimmed to capitals: the row holds the whole mark and its words, wrapped or not,
    so they never run into the rules. One line keeps the height of a row of words, the mark as far from the rules as a
    capital's half-leading would be. */
-.interspan-table tbody :is(th, td):has(> .interspan-avatar) {
+.interspan-table tbody :is(th, td):has(> .interspan-avatar, > .interspan-table-open > .interspan-avatar) {
   text-box: none;
   line-height: 0;
   padding-block: calc(var(--interspan-space-16) - (var(--interspan-space-24) - 1cap) / 2);
@@ -625,7 +625,7 @@ button.interspan-table-arrow::before {
     color: var(--interspan-color-text);
   }
 }
-.interspan-table > tbody > tr:is([data-current], [data-press]:active:not(:has(button:active, a:active, label:active))) {
+.interspan-table > tbody > tr:is([data-current], [data-press]:active:not(:has(button:active, a:active, label:active, [role="button"]:active))) {
   --interspan-table-fill: var(--interspan-color-bg-subtle-hover);
 }
 .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td {
