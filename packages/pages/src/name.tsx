@@ -3,7 +3,7 @@ import { useContext, type ReactNode } from "react";
 import { flag } from "./flag";
 import { Anchor } from "./link";
 import { isFew, markedName, type NameMatch, type NamePart } from "./name-marks";
-import { InHoverCard, Tooltip } from "./tooltip";
+import { NameWithoutTip, Tooltip } from "./tooltip";
 
 export type NameProps = {
   /** What it is called. */
@@ -29,14 +29,15 @@ const Marked = (props: { parts: NamePart[] }) => props.parts.map((part, i) => (p
 /**
  * The name of a thing, in a sentence or a table's cell: a project, a person, a model. It stands on the line of the words
  * around it, in their type. One line, ended by an ellipsis where there is no room, with the whole name in a tooltip.
- * Inside a HoverCard it has no tooltip, since the card says more.
+ * Where it opens a HoverCard it has no tooltip, since the card says more: give the card the same `state`.
  */
 export function Name(props: NameProps) {
   const { state, code } = props;
-  const isInCard = useContext(InHoverCard);
+  const place = useContext(NameWithoutTip);
+  const isTold = place === "head";
   const parts = markedName(props.name, code, props.showCode, props.match);
   const hidden = [parts.code.length ? undefined : code, state?.label].filter(Boolean).join(", ");
-  const shared = { className: "interspan-name", "data-wrap": flag(props.wrap), "data-few": flag(isFew(parts)) };
+  const shared = { className: "interspan-name", "data-wrap": flag(props.wrap), "data-few": flag(isFew(parts)), "data-told": flag(isTold && Boolean(state)) };
   const body = (
     <>
       {props.mark ? (
@@ -55,9 +56,15 @@ export function Name(props: NameProps) {
           </span>
         ) : null}
       </span>
-      {state ? (
+      {state && !isTold ? (
         <span className="interspan-name-state" data-tone={state.tone}>
           <span className="interspan-visually-hidden">, {state.label}</span>
+        </span>
+      ) : null}
+      {state && isTold ? (
+        <span className="interspan-name-told" data-tone={state.tone}>
+          <span className="interspan-visually-hidden">, </span>
+          {state.label}
         </span>
       ) : null}
     </>
@@ -69,7 +76,7 @@ export function Name(props: NameProps) {
   ) : (
     <span {...shared}>{body}</span>
   );
-  if (isInCard) return name;
+  if (place) return name;
   return (
     <Tooltip content={parts.code.length ? `${props.name} ${code}` : props.name} detail={hidden || undefined} whenCut={!hidden}>
       {name}

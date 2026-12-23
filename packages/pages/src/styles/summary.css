@@ -39,14 +39,19 @@
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
-/* Three equal places, however many there are, so a number stands in one place from card to card. */
+/* Three equal places, however many there are, so a number stands in one place from card to card. The labels, the numbers and
+   the notes each share a line, also beside a label that takes two. */
 .interspan-summary-figures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--interspan-space-16);
+  gap: var(--interspan-space-12) var(--interspan-space-16);
 }
 .interspan-summary .interspan-stat {
-  row-gap: var(--interspan-space-12);
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.interspan-summary-figures:has(.interspan-stat-foot) > .interspan-stat {
+  grid-row: span 3;
 }
 .interspan-summary .interspan-stat-value {
   font-size: var(--interspan-text-body);
@@ -88,11 +93,11 @@
   color: var(--interspan-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
-/* The links stand under a line from edge to edge. */
+/* The links stand under a line from edge to edge. Two rows of them share the space between, so neither takes the other's press. */
 .interspan-summary-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--interspan-space-12) var(--interspan-space-16);
+  gap: var(--interspan-space-16);
   margin-inline: calc(var(--interspan-space-16) * -1);
   padding: var(--interspan-space-16) var(--interspan-space-16) 0;
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
@@ -100,5 +105,10 @@
 .interspan-summary-links > .interspan-link {
   font: inherit;
   letter-spacing: inherit;
+}
+@media (pointer: coarse) {
+  .interspan-summary-links {
+    row-gap: calc(var(--interspan-size-target) - 1cap);
+  }
 }
 }

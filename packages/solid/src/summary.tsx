@@ -7,6 +7,7 @@ import { Name, type NameProps } from "./name";
 import { Properties, type Property } from "./inspector";
 import { Sparkline } from "./sparkline";
 import { Stat } from "./stat";
+import { SummaryHead } from "./tooltip";
 
 export type SummaryFigure = Omit<Parameters<typeof Stat>[0], "value" | "href" | "trend" | "note"> & {
   /** The number, or a word. */
@@ -61,7 +62,10 @@ export function Summary(props: SummaryProps) {
   return (
     <div class="interspan-summary" aria-busy={props.loading || undefined}>
       <div class="interspan-summary-head">
-        <Name name={props.name} mark={props.mark} href={props.href} code={props.code} state={props.state} />
+        {/* Nothing of the name waits in a tooltip here: it wraps, and its code and state are in words. */}
+        <SummaryHead>
+          <Name name={props.name} mark={props.mark} href={props.href} code={props.code} showCode state={props.state} wrap />
+        </SummaryHead>
         <Show when={line() || props.loading}>
           <p class="interspan-summary-line">{props.loading ? BLANK : line()}</p>
         </Show>

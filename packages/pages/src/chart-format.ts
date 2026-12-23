@@ -188,17 +188,26 @@ export function exact(v: number | null, format: ChartFormat): string {
 
 const FINE = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 3 });
 
+/** Its decimals, also where they are none, so numbers that stand one under the other agree: $4.00 by $932.71, 4.0K by 4.2K, 12.0% by 12.4%. */
+function even(said: string, format: ChartFormat): string {
+  if (said.includes(".")) return said;
+  if (format === "percent") return said.replace("%", ".0%");
+  const cents = /\d$/.test(said) ? (currencyOf(format)?.cents ?? 0) : 0;
+  if (cents) return `${said}.${"0".repeat(cents)}`;
+  return said.replace(/(^|\D)(\d{1,2})([KMBT])$/, "$1$2.0$3");
+}
+
 /** Exact, and what rounds to nearly nothing keeps three digits: $0.0031 and 0.042%, never $0.00 and 0%. */
 export function precise(v: number, format: ChartFormat): string {
   const [times, from, unit] = format === "percent" ? [100, 1, "%"] : format === "duration" ? [1, 0.5, " ms"] : [1, 0.1, ""];
   const a = Math.abs(v * times);
-  if (a === 0 || Number.isNaN(a) || a >= from) return exact(v, format);
+  if (a === 0 || Number.isNaN(a) || a >= from) return even(exact(v, format), format);
   return `${v < 0 ? "−" : ""}${currencyOf(format)?.sign ?? ""}${FINE.format(a)}${unit}`;
 }
 
 /** Short, and never none for a number that is some: 0.042% is <0.1%, not 0%. */
 export function short(v: number, format: ChartFormat): string {
-  const said = compact(v, format);
+  const said = even(compact(v, format), format);
   if (v === 0 || /[1-9]/.test(said)) return said;
   const least = format === "percent" ? 0.001 : format === "duration" ? 1 : 10 ** -(currencyOf(format)?.cents ?? 1);
   return `${v < 0 ? ">−" : "<"}${compact(least, format)}`;
@@ -240,9 +249,10 @@ export function compact(v: number, format: ChartFormat): string {
 }
 
 
-/** Short values that stand one under the other, with one precision: $18.4K, $13.0K, $840. */
+/** Short values that stand one under the other, with one precision: $18.4K, $13.0K, $840. With cents in one, $4.00 has them too. */
 export function compactColumn(values: readonly number[], format: ChartFormat): string[] {
   const labels = values.map((v) => compact(v, format));
+  if (currencyOf(format) && labels.some((l) => /\.\d+$/.test(l))) return labels.map((l) => even(l, format));
   const hasTenths = labels.some((l) => /\.\d[KMBT]$/.test(l));
   return hasTenths ? labels.map((l) => l.replace(/(^|\D)(\d{1,2})([KMBT])$/, (label, before: string, n: string, unit: string) => (before === "." ? label : `${before}${n}.0${unit}`))) : labels;
 }

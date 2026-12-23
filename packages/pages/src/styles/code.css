@@ -113,6 +113,17 @@
       inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
       inset-inline: min(0%, calc((100% - var(--interspan-size-target)) / 2));
     }
+    /* Several in one paragraph or cell stand a line apart, so there each keeps to its own line. */
+    :is(p, li, td, dd) > .interspan-floating-anchor:not(:only-child) > .interspan-code[data-copy]::after {
+      inset-inline: 0;
+      inset-block: calc((100% - var(--interspan-space-24)) / 2);
+    }
+  }
+  /* On a phone a row's cells stand one under the other. */
+  @media (pointer: coarse) and (max-width: 639px) {
+    td > .interspan-floating-anchor > .interspan-code[data-copy]::after {
+      inset-block: calc((100% - var(--interspan-space-24)) / 2);
+    }
   }
   .interspan-code[data-copy][data-copied] {
     background: var(--interspan-color-bg-inverse);

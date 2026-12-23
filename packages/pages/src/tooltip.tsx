@@ -10,8 +10,11 @@ const WARM = 300;
 // One shows at a time. A tip stays a moment after the pointer leaves, so the pointer can cross onto it; the next one ends that moment.
 let leaving: { from: object; close: () => void } | undefined;
 
-/** Inside a HoverCard the card says what a tip would, so a Name in it opens none of its own. */
-export const InHoverCard = createContext(false);
+/** Where a Name opens no tip of its own: the thing that opens a HoverCard, which says more, and the head of a Summary, which says all of it in words. */
+export const NameWithoutTip = createContext<"opener" | "head" | undefined>(undefined);
+/** The head of a Summary, which a server can draw too. */
+export const SummaryHead = (props: { children: ReactNode }) => <NameWithoutTip.Provider value="head">{props.children}</NameWithoutTip.Provider>;
+
 
 /** Whether an ellipsis ends any of its words. */
 const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
@@ -176,7 +179,7 @@ export function HoverCard(
   return (
     <>
       <span className="interspan-floating-anchor" {...anchorProps}>
-        <InHoverCard.Provider value={true}>{props.children}</InHoverCard.Provider>
+        <NameWithoutTip.Provider value="opener">{props.children}</NameWithoutTip.Provider>
       </span>
       {container
         ? createPortal(

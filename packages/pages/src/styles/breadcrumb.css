@@ -4,7 +4,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--interspan-space-8);
+  gap: var(--interspan-space-16) var(--interspan-space-8);
   list-style: none;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
@@ -32,12 +32,20 @@
   text-decoration: none;
   transition: color var(--interspan-duration-fast);
 }
-/* A press area a finger high, centered on the words. */
+/* A press area centered on the words: 8 above and below them, and for a finger its height, with the rows that far apart. */
 .interspan-breadcrumb :is(a, button)::after {
   content: "";
   position: absolute;
   inset-inline: calc(var(--interspan-space-4) * -1);
-  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+  inset-block: calc((100% - 1cap) / 2 - var(--interspan-space-8));
+}
+@media (pointer: coarse) {
+  .interspan-breadcrumb ol {
+    row-gap: calc(var(--interspan-size-target) - 1cap);
+  }
+  .interspan-breadcrumb :is(a, button)::after {
+    inset-block: calc((100% - var(--interspan-size-target)) / 2);
+  }
 }
 .interspan-breadcrumb :is(a, button)[aria-current="page"] {
   color: var(--interspan-color-text);

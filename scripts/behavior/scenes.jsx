@@ -108,7 +108,7 @@ const scenes = {
       </I.TimeZone>
     );
   },
-  amounts: () => <p>{[[4204.5, "money"], [48_213, "count", "requests"], [840, "count"], [3.2e12, "count"], [0.00042, "percent"], [-0.0031, "money"], [18_330, { money: "EUR" }], [null, "count"]].map(([value, format, unit]) => <span><I.Amount value={value} format={format} unit={unit} />; </span>)}</p>,
+  amounts: () => <p>{[[4204.5, "money"], [4, "money"], [932.71, "money"], [4000, "count"], [0.12, "percent"], [48_213, "count", "requests"], [840, "count"], [3.2e12, "count"], [0.00042, "percent"], [-0.0031, "money"], [18_330, { money: "EUR" }], [null, "count"]].map(([value, format, unit]) => <span><I.Amount value={value} format={format} unit={unit} />; </span>)}</p>,
   names: () => {
     const long = "Customer support assistant for the European region";
     const mark = () => <I.ProviderLogo name="openai" decorative />;
@@ -119,11 +119,29 @@ const scenes = {
         <p><I.Name name={long} mark={mark()} href="#long" /></p>
         <p><I.Name name="Claude Opus 5.5" code="claude-opus-5-5" state={{ tone: "error", label: "Blocked" }} /></p>
         <p><I.Name name="Claude Opus 5.5" code="claude-opus-5-5" match="opus-5" /></p>
-        <p><I.HoverCard onArrive={tell("arrived")} preview={<Summary name={long} href="#card" />}><I.Name name={long} href="#in-card" /></I.HoverCard></p>
+        <p><I.HoverCard onArrive={tell("arrived")} preview={<Summary name={long} href="#card" state={{ tone: "error", label: "Blocked" }} />}><I.Name name={long} href="#in-card" state={{ tone: "error", label: "Blocked" }} /></I.HoverCard></p>
         <I.Table label="Names" columns={[{ name: "Name" }, { name: "Cost" }]} rows={[[<I.Name name={long} mark={mark()} />, "$640"]]} />
       </div>
     );
   },
+  // Everything takes more than one row, and each thing on it keeps its own press.
+  wrapped: () => (
+    <div style={{ width: "150px", display: "grid", gap: "40px", padding: "40px" }}>
+      <I.LinkRow label="Pages" current="#one" items={["One", "Two", "Three", "Four", "Five", "Six"].map((name) => ({ name, href: `#${name}` }))} />
+      <I.Breadcrumb items={["Projects", "Atlas", "Settings", "Members", "Roles"].map((name) => ({ name, href: `#${name}` }))} />
+      <Segmented label="Range" value="one" onChange={nothing} options={three} />
+      <Text>Give <I.Code copy="one">one</I.Code>, <I.Code copy="two">two</I.Code>, <I.Code copy="three">three</I.Code>, <I.Code copy="four">four</I.Code> or <I.Code copy="five">five</I.Code>.</Text>
+      <Summary name="Atlas" links={["Overview", "Usage", "Models", "Routes", "Limits", "Finance", "Risk"].map((label) => ({ label, href: `#${label}` }))} />
+    </div>
+  ),
+  figures: () => (
+    <div style={{ width: "304px" }}>
+      <Summary
+        name="Customer support assistant for the European region" code="customer-support-eu" line="Team plan" state={{ tone: "error", label: "Payment failed" }}
+        figures={[{ label: "Balance", value: 4, format: "money" }, { label: "Ledger est. margin", help: "Before fees.", value: 0.12, format: "percent" }, { label: "Spend over 30 days", value: 932.71, format: "money", note: "in 2.1K" }]}
+      />
+    </div>
+  ),
   summaries() {
     const [state, set] = useValue("loading");
     window.setState = set;

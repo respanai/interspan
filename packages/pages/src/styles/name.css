@@ -68,6 +68,32 @@
 .interspan-name-state[data-tone="warning"] {
   background: var(--interspan-color-warning);
 }
+/* At the head of a Summary what is wrong is said: a line under the name, from the mark's edge. */
+.interspan-name[data-told] {
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: var(--interspan-space-12);
+  inline-size: fit-content;
+}
+.interspan-name-told {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-name-told::before {
+  content: "";
+  display: inline-block;
+  inline-size: var(--interspan-space-8);
+  block-size: var(--interspan-space-8);
+  margin-inline-end: var(--interspan-space-8);
+  vertical-align: calc((1cap - var(--interspan-space-8)) / 2);
+  background: var(--interspan-color-error);
+}
+.interspan-name-told[data-tone="warning"]::before {
+  background: var(--interspan-color-warning);
+}
 /* What a search found is in ink on a quiet fill, and the code comes forward with it. */
 .interspan-name mark {
   background: color-mix(in oklch, var(--interspan-color-text) 14%, transparent);
