@@ -2,7 +2,9 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.145.0 (2026-12-23)
+## 0.146.0 (2026-12-23)
+
+Faster lists, charts and pages, and safer links
 
 - Table: ticking a row no longer slows down with the page. In a table of 500 rows the browser restyled for 223 ms, now 5.
 - Picker: a long list opens at once. Only the rows near the reader are drawn, so 5,000 options open in 0.13 s, not 3.9.
@@ -15,6 +17,14 @@ Semantic versions. Before 1.0, a minor can break.
 - `interspan add`: `--dir=path` works, and a flag it does not know stops it.
 - Types for the stylesheet imports, and `interspan/pages/registry` is compiled JavaScript.
 - The same in `@interspan/solid`.
+
+## 0.145.0 (2026-12-23)
+
+Getting started works from the first command
+
+- Docs: every install command and import is for `interspan`, the package on npm.
+- Install: steps for Next.js, Vite and SolidStart, each with whole files to paste.
+- `@interspan/solid` is a file on each GitHub release, so SolidJS projects can install it before it is on npm.
 
 ## 0.144.2 (2026-12-23)
 

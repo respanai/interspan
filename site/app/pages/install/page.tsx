@@ -3,9 +3,10 @@ import { registry, target, type RegistryItem } from "interspan/pages/registry";
 import { Doc, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
 import { examples, type ExampleName } from "@/examples";
+import { PACKAGES } from "@/components/packages";
 import { current } from "@/changelog";
 
-const LEAD = "One install, one stylesheet. The defaults are the opinions, so there is nothing to set up.";
+const LEAD = "One package and one stylesheet. Every component works as it comes.";
 
 export const metadata = docMetadata(
   "Install",
@@ -45,21 +46,24 @@ function Item(props: { name: string }) {
   return <HoverCard preview={<Specimen />}>{link}</HoverCard>;
 }
 
-// One package per framework, the same components, props and stylesheet. The tabs remember the reader's framework.
-const FRAMEWORKS = [
-  { name: "React", pkg: "@interspan/react" },
-  { name: "SolidJS", pkg: "@interspan/solid" },
-] as const;
+// The same components, props and stylesheet for each framework. The tabs remember the reader's choice.
+const { react, solid } = PACKAGES;
 const SYNC = "interspan-framework";
 
-const INSTALL = FRAMEWORKS.map((f) => ({ name: f.name, code: `npm i ${f.pkg}` }));
+const INSTALL = [
+  { name: "Next.js", code: react.install },
+  { name: "Vite", code: react.install },
+  { name: "SolidStart", code: solid.install },
+];
 
 const LAYOUT = [
   {
-    name: "React",
-    code: `import "@interspan/react/style.css";
+    name: "Next.js",
+    code: `// app/layout.tsx
+import "${react.style}";
+import type { ReactNode } from "react";
 
-export default function Layout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>{children}</body>
@@ -68,8 +72,23 @@ export default function Layout({ children }) {
 }`,
   },
   {
-    name: "SolidJS",
-    code: `import "@interspan/solid/style.css";
+    name: "Vite",
+    code: `// src/main.tsx
+import "${react.style}"; // in place of "./index.css"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);`,
+  },
+  {
+    name: "SolidStart",
+    code: `// src/app.tsx
+import "${solid.style}"; // in place of "./app.css"
 import { Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
 import { Suspense } from "solid-js";
@@ -84,32 +103,68 @@ export default function App() {
   },
 ];
 
-const USE = FRAMEWORKS.map((f) => ({
-  name: f.name,
-  code: `import { Page, Section, Text, Button } from "${f.pkg}";
+const use = (file: string, entry: string) => `// ${file}
+import { Button, Page, Row, Section, Stack, Text } from "${entry}";
 
-<Page brand={{ logo: "Acme", href: "/", label: "Acme" }} home="/">
-  <Section>
-    <Text size="display" as="h1">Hello</Text>
-    <Button variant="primary">Start</Button>
-  </Section>
-</Page>`,
-}));
+export default function Home() {
+  return (
+    <Page brand={{ logo: "Acme", href: "/", label: "Acme" }} home="/">
+      <Section>
+        <Stack gap={24}>
+          <Text size="display" as="h1">Hello</Text>
+          <Row>
+            <Button variant="primary">Start</Button>
+          </Row>
+        </Stack>
+      </Section>
+    </Page>
+  );
+}`;
+
+const USE = [
+  { name: "Next.js", code: use("app/page.tsx", react.entry) },
+  { name: "Vite", code: use("src/App.tsx", react.entry) },
+  { name: "SolidStart", code: use("src/routes/index.tsx", solid.entry) },
+];
 
 const ROUTER = [
   {
-    name: "React",
-    code: `import NextLink from "next/link";
-import { LinkProvider } from "@interspan/react";
+    name: "Next.js",
+    code: `// app/router-links.tsx
+"use client";
+import NextLink from "next/link";
+import type { ReactNode } from "react";
+import { LinkProvider } from "${react.entry}";
 
-<LinkProvider component={NextLink}>{children}</LinkProvider>`,
+// Then wrap the layout's children: <body><RouterLinks>{children}</RouterLinks></body>
+export function RouterLinks({ children }: { children: ReactNode }) {
+  return <LinkProvider component={NextLink}>{children}</LinkProvider>;
+}`,
   },
   {
-    name: "SolidJS",
-    code: `import { A } from "@solidjs/router";
-import { LinkProvider } from "@interspan/solid";
+    name: "Vite",
+    code: `// src/router-links.tsx
+import type { ComponentProps, ReactNode } from "react";
+import { Link } from "react-router";
+import { LinkProvider } from "${react.entry}";
 
-<LinkProvider component={A}>{props.children}</LinkProvider>`,
+const RouterLink = ({ href = "", ...rest }: ComponentProps<"a">) => <Link to={href} {...rest} />;
+
+export function RouterLinks({ children }: { children: ReactNode }) {
+  return <LinkProvider component={RouterLink}>{children}</LinkProvider>;
+}`,
+  },
+  {
+    name: "SolidStart",
+    code: `// src/app.tsx
+import { A } from "@solidjs/router";
+import { LinkProvider } from "${solid.entry}";
+
+<Router root={(props) => (
+  <LinkProvider component={A}>
+    <Suspense>{props.children}</Suspense>
+  </LinkProvider>
+)}>`,
   },
 ];
 
@@ -153,7 +208,7 @@ const STRICT_LAYERS = `/* Your styles between Interspan's base and its component
 @import "tailwindcss/utilities.css" layer(interspan.app);
 @import "./app.css" layer(interspan.app);`;
 
-const HTML = `<link rel="stylesheet" href="node_modules/@interspan/react/dist/style.css" />
+const HTML = `<link rel="stylesheet" href="node_modules/interspan/dist/style.css" />
 
 <body class="interspan">
   <a class="interspan-button" data-variant="primary" data-size="large" href="/start">
@@ -165,17 +220,34 @@ export default function Page() {
   return (
     <Doc path="/pages/install/" name="Install" lead={LEAD}>
       <Section name="Requirements">
-        <List variant="bullet" items={["React 19 or newer, or SolidJS 1.9", "A bundler that loads CSS: Next.js, Vite and SolidStart need no config"]} />
+        <List variant="bullet" items={["React 19 or newer, or SolidJS 1.9", "Next.js, Vite or SolidStart, or another bundler that loads CSS"]} />
       </Section>
       <Section name="Set up">
         <Steps hang
           items={[
-            { title: "Install", content: <CodeGroup label="Install" items={INSTALL} syncKey={SYNC} /> },
+            {
+              title: "Install",
+              content: (
+                <>
+                  <CodeGroup label="Install" items={INSTALL} syncKey={SYNC} />
+                  <Text size="body">
+                    The SolidJS package is not on npm yet, so it installs from its GitHub release. It takes SolidJS 1.9, which SolidStart uses. A new Vite project comes with SolidJS 2, which it does not support.
+                  </Text>
+                </>
+              ),
+            },
             {
               title: "Import the stylesheet",
               content: (
                 <>
-                  <Text size="body">Once, in the root layout. It carries the tokens, every component and both typefaces.</Text>
+                  <Text size="body">Once, at the root. It carries the tokens, every component and both typefaces.</Text>
+                  <Text size="body">
+                    Take out the stylesheet your starter came with. Vite’s <Code>index.css</Code> centers the page and changes its headings. To keep your own styles, see{" "}
+                    <Link href="#resets" variant="inline">
+                      Your resets
+                    </Link>
+                    .
+                  </Text>
                   <CodeGroup label="Root layout" items={LAYOUT} syncKey={SYNC} />
                 </>
               ),
@@ -184,7 +256,7 @@ export default function Page() {
           ]}
         />
         <Text size="body">
-          Every prop that has an obvious answer has it already: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
+          Defaults cover the common case: a Button is small and secondary, Text is body size, and a Stack leaves 24px between its children.
         </Text>
       </Section>
       <Section name="Without Page">
@@ -198,10 +270,10 @@ export default function Page() {
       </Section>
       <Section name="Roboto Mono">
         <Text size="body">
-          Import <Code copy>@interspan/react/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
+          Import <Code copy>interspan/pages/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.
         </Text>
       </Section>
-      <Section name="Your resets">
+      <Section name="Your resets" id="resets">
         <Text size="body">Styles outside a layer beat Interspan’s, so an unlayered reset undoes its spacing. Put yours in a layer named before Interspan.</Text>
         <CodeBlock title="app/globals.css" code={RESETS} />
       </Section>

@@ -1,5 +1,6 @@
-# Releases every version on main that npm does not have yet, oldest first: a GitHub release with the packed package, then
-# npm. The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md.
+# Releases every version on main that npm does not have yet, oldest first: a GitHub release with the packed packages, then
+# npm. The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md. The docs send
+# SolidJS readers to the release's interspan-solid tarball while that package is not on npm.
 # Two jobs, so no build tool ever runs beside a credential: "build" runs the repository's code with a read-only token,
 # and "publish" only uploads the finished tarballs.
 name: release
@@ -61,7 +62,7 @@ jobs:
           for version in $VERSIONS; do
             if gh release view "v$version" >/dev/null 2>&1; then echo "v$version has a GitHub release"; continue; fi
             gh release create "v$version" --target "$(cat "release/$version/sha")" --title "Interspan $version" \
-              --notes-file "release/$version/notes.md" "release/$version/interspan-$version.tgz" && continue
+              --notes-file "release/$version/notes.md" "release/$version/interspan-$version.tgz" "release/$version/interspan-solid-$version.tgz" && continue
             # GitHub refuses a tag on an older commit whose workflows have since changed. npm still gets that version.
             if [ "$version" = "${VERSIONS##* }" ]; then exit 1; fi
             echo "::warning::v$version has no GitHub release"

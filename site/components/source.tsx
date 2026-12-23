@@ -4,6 +4,7 @@ import { Section } from "./doc";
 import { REPO } from "./meta";
 import { readSource, sourceHref } from "./source-files";
 import { SourceTabs } from "./source-tabs";
+import { PACKAGES } from "./packages";
 
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 
@@ -24,11 +25,11 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
           variant="switch"
           tabs={[
             ...(["react", "solid"] as const).map((framework) => {
-              const pkg = `@interspan/${framework}`;
-              const charts = CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "${pkg}/charts";` : "";
+              const pkg = PACKAGES[framework];
+              const charts = CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "${pkg.charts}";` : "";
               return {
-                name: framework === "react" ? "React" : "SolidJS",
-                content: <CodeBlock code={`npm i ${pkg}\n\nimport "${pkg}/style.css";${charts}`} />,
+                name: pkg.name,
+                content: <CodeBlock code={`${pkg.install}\n\nimport "${pkg.style}";${charts}`} />,
               };
             }),
             {

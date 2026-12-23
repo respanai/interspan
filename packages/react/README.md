@@ -1,6 +1,6 @@
 # Interspan
 
-Interspan for React: an open source design system by [Respan](https://respan.ai). One install, one stylesheet, opinionated defaults. Built from scratch, with no dependencies beyond React.
+Interspan for React: an open source design system by [Respan](https://respan.ai). One package, one stylesheet. Built from scratch, with no dependencies beyond React.
 
 [Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
 
@@ -10,7 +10,7 @@ Interspan for React: an open source design system by [Respan](https://respan.ai)
 npm i @interspan/react
 ```
 
-Import the stylesheet once, in your root layout. It carries the tokens, the fonts and every component.
+Import the stylesheet once, in your root layout. It carries the tokens, the fonts and every component. Take out the stylesheet your starter came with: Vite's `index.css` centers the page and changes its headings.
 
 ```tsx
 import "@interspan/react/style.css";
@@ -19,23 +19,27 @@ import "@interspan/react/style.css";
 ## Use
 
 ```tsx
-import { Page, Section, Text, Button } from "@interspan/react";
+import { Button, Page, Row, Section, Stack, Text } from "@interspan/react";
 
 export default function Home() {
   return (
     <Page brand={{ logo: "Acme", href: "/", label: "Acme" }} home="/">
       <Section>
-        <Text as="h1" size="display">Hello</Text>
-        <Button variant="primary">Start</Button>
+        <Stack gap={24}>
+          <Text as="h1" size="display">Hello</Text>
+          <Row>
+            <Button variant="primary">Start</Button>
+          </Row>
+        </Stack>
       </Section>
     </Page>
   );
 }
 ```
 
-Next.js and Vite need no config. React 19 or newer. For SolidJS, install [@interspan/solid](https://www.npmjs.com/package/@interspan/solid).
+React 19 or newer. For SolidJS, see [Install](https://interspan.respan.ai/pages/install/).
 
-The defaults are the opinions. A Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
+Defaults cover the common case: a Button is small and secondary, Text is body size, and a Stack leaves 24px between its children.
 
 ## What is in it
 
