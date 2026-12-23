@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.146.1 (2026-12-23)
+
+- Grid: a shelf of awards with more in each place, such as a goal, stands three to a row under the desktop width too.
+
 ## 0.146.0 (2026-12-23)
 
 Faster lists, charts and pages, and safer links
