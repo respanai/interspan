@@ -37,6 +37,7 @@ Focus, links and languages
 
 Layout
 - Tabs and TabLinks fade where more waits past the edge. Breadcrumb is cut inside its box on a phone.
+- AgentWorkspace and ChatWorkspace: what scrolls under the title fades out.
 - Long IDs wrap in their box. An empty list leaves nothing behind.
 - Meter: a limit of 0 reads as full.
 
