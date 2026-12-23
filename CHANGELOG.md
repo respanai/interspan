@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.150.1 (2026-12-23)
+
+- ProviderLogo: the set is a fifth smaller. Every mark looks the same.
+- The same in `@interspan/solid`.
+
 ## 0.150.0 (2026-12-23)
 
 - Speed: changing words on a large page is quick again, about 5 ms on a page of 4,800 elements where 0.147 to 0.149 took 70. Styles no longer look through a page from above for what a table, a list of pages or a button holds.
