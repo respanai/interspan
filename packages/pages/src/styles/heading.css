@@ -101,9 +101,11 @@
   letter-spacing: var(--interspan-tracking-heading);
 }
 /* The controls stand on the title's line and never part it from the words under it: they take only the room the title's
-   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. In a frame's
-   bar, whose edge clips, they keep their whole height. */
+   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. Words alone
+   stand in a control's height too, or they would hang above the line. In a frame's bar, whose edge clips, they keep
+   their whole height. */
 .interspan-heading-actions {
+  min-block-size: var(--interspan-control-small-height);
   margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
   grid-column: 2;
   grid-row: 1;
@@ -128,13 +130,23 @@
 }
 /* In an app on a phone every control is a finger high, so it overhangs the title by that much more. */
 @media (max-width: 639px) {
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading-actions {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-actions {
+    min-block-size: var(--interspan-control-large-height);
     margin-block: calc((1cap - var(--interspan-control-large-height)) / 2);
   }
 }
-.interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
-  align-self: center;
-  margin-block: 0;
+/* With a mouse a screen's own bar is as tall as its controls. On a phone its title stands where a page's does. */
+@media (min-width: 640px) {
+  .interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
+    align-self: center;
+    margin-block: 0;
+  }
+}
+/* On a phone an icon's own 44 is room enough, so three of them keep to the title's line. */
+@media (max-width: 639px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-actions:not(:has(.interspan-button:not([data-icon-only]))) {
+    gap: 0;
+  }
 }
 /* The same at the top of a ScrollArea, straight in it or first in what it holds: its edge would cut them. */
 .interspan-heading-actions:is(

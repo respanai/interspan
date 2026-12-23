@@ -1175,7 +1175,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const assistant = p.locator('.interspan-message-run[data-role="assistant"][data-hide-avatar]');
   eq(`${at} hidden avatar keeps author link`, await assistant.locator("a.interspan-message-run-author").count(), 1);
   eq(`${at} no avatar gutter`, (await assistant.locator(".interspan-message-run-body").first().boundingBox()).x, before.contentX);
-  // Even a toolbar without top padding must contain its controls at every heading size.
+  // A toolbar must contain its controls at every heading size.
   const contained = await p.locator(".interspan-heading").first().evaluate((original) => {
     const heading = original.cloneNode(true);
     const actions = heading.querySelector(".interspan-heading-actions");
@@ -1189,7 +1189,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     original.after(heading);
     const results = ["display", "title", "heading"].map((size) => {
       heading.dataset.size = size;
-      const bounds = heading.getBoundingClientRect();
+      // The bar clips, so it holds them whole. On a phone they overhang the heading itself.
+      const bounds = heading.closest(".interspan-app-frame-bar").getBoundingClientRect();
       return [...actions.children].every((button) => {
         const r = button.getBoundingClientRect();
         return r.top >= bounds.top && r.bottom <= bounds.bottom && r.left >= bounds.left && r.right <= bounds.right;
@@ -1198,7 +1199,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     heading.remove();
     return results;
   });
-  for (const [index, fits] of contained.entries()) eq(`${at} heading ${index} contains actions`, Number(fits), 1);
+  for (const [index, fits] of contained.entries()) eq(`${at} bar contains actions of heading ${index}`, Number(fits), 1);
   if (width >= 1100) {
     const starts = await p.locator(".interspan-sidebar").evaluate((sidebar) => {
       const left = (selector) => sidebar.querySelector(selector).getBoundingClientRect().left;

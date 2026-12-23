@@ -2,6 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.144.1 (2026-12-23)
+
+- Callout: a note of one line keeps a rule tall enough to read as one.
+- Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
+- Heading: on a phone a title stands at one height on every page, in a screen's own bar too.
+- Heading: words alone beside a title stand on its line.
+- Heading: on a phone three icons keep to the title's line, at 320 too.
+- Table: folded under a row's name on a phone, a badge stands clear of the words above it.
+- Inspector: a button in a section keeps its own width.
+- MessageRun: who wrote it stays whole and where it ran is cut first.
+- Rows: one title too long for any line no longer moves the end of every row under its words.
+- PromptBox: on touch its controls keep to one line, so typing never adds a second. A model's name gives way first.
+- Tooltip: a press closes it, so it never covers what the press opened.
+- Award: the count shows from 2 up. "×1" says nothing.
+- Picker and Accordion: asked for less motion, the arrow turns at once.
+- Picker: a field whose list has an option for nothing shows that option, not "Choose".
+- The same in `@interspan/solid`.
+
 ## 0.144.0 (2026-12-23)
 
 - Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).
