@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.158.0 (2026-12-23)
+
+- ChartPanel: press a series' name beside the chart to hide it, and again to show it. The dialog opens with the same ones hidden.
+- ChartPanel and Stat: `mark` puts a ProviderLogo or an icon before the figure, for one that is a name.
+- ChartPanel: on a phone the date of each row keeps to one line and stays in view while the other columns swipe.
+- Table: in a Dialog it no longer breaks a word or a time in the middle on a phone. It swipes, as it does on a page. For a date you write yourself, give its column `nowrap`, or use Time.
+- The same in `@interspan/solid`.
+
 ## 0.157.0 (2026-12-23)
 
 A side panel that stays from page to page

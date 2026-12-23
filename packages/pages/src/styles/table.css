@@ -28,6 +28,8 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   text-wrap: pretty;
+  /* Words break between them, also in a Dialog, which would rather break one: a table too wide for its room swipes. */
+  overflow-wrap: break-word;
 }
 /* On a phone a row is body text, as every item on the page is; the column names stay a step under it. An app's items are
    label text, and its tables with them. */
@@ -264,6 +266,12 @@
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
 /* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
+/* A time is one word to its reader: without room the table swipes before "1:00 PM" breaks. */
+@container (max-width: 34.999rem) {
+  .interspan-table .interspan-time {
+    white-space: nowrap;
+  }
+}
 @container (min-width: 35rem) {
   .interspan-table {
     table-layout: fixed;

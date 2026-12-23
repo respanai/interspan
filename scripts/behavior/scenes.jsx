@@ -30,6 +30,11 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  datesInDialog: () => (
+    <Dialog open onClose={nothing} title="Runs">
+      <Table label="Runs" columns={[{ name: "Run" }, { name: "Started" }, ...["Spend", "Requests", "Errors", "Latency"].map((name) => ({ name, align: "end" }))]} rows={[["Transcription", <I.Time value="2025-10-22T13:00:00Z" format="moment" />, "$1,204.50", "48,210", "12", "412 ms"]]} />
+    </Dialog>
+  ),
   // A chat beside the page: it goes on while closed, follows what is new, and stands over a dialog that opened it.
   sidePanel: () => {
     const [open, setOpen] = useValue(false);

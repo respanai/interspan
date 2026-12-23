@@ -25,6 +25,7 @@ type StatNote =
 
 /** The number, and under it how it moved: a Stat without its label. A ChartPanel says its own. */
 export function StatNumber(props: {
+  mark?: JSX.Element;
   value: number | string | undefined;
   format: ChartFormat;
   muted?: boolean;
@@ -46,6 +47,13 @@ export function StatNumber(props: {
   return (
     <>
       <p class="interspan-stat-value" data-words={flag(typeof props.value === "string")} data-muted={flag(props.muted)} data-tone={props.tone}>
+        <Show when={props.value !== undefined && props.mark}>
+          {(mark) => (
+            <span class="interspan-stat-mark" aria-hidden="true">
+              {mark()}
+            </span>
+          )}
+        </Show>
         {shown()}
       </p>
       <Show when={props.previous !== undefined || props.note}>
@@ -72,6 +80,8 @@ export function Stat(props: {
   help?: string;
   /** Left out while loading: the label stays and the number's place is kept. */
   value: number | string | undefined;
+  /** A ProviderLogo or an icon before it, where the figure is a name: the model that costs the most. */
+  mark?: JSX.Element;
   /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
   /** There is nothing to count: "None" or "—" in gray, not ink. */
@@ -101,7 +111,7 @@ export function Stat(props: {
           )}
         </Show>
       </p>
-      <StatNumber value={props.value} format={format()} muted={props.muted} tone={props.tone} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
+      <StatNumber mark={props.mark} value={props.value} format={format()} muted={props.muted} tone={props.tone} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
       <Show when={props.trend}>{(trend) => <Sparkline values={trend()} format={format()} />}</Show>
     </>
   );

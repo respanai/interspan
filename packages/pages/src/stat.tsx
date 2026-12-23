@@ -24,6 +24,7 @@ type StatNote =
     };
 
 type StatNumberProps = {
+  mark?: ReactNode;
   value: number | string | undefined;
   format: ChartFormat;
   muted?: boolean;
@@ -42,6 +43,11 @@ export function StatNumber(props: StatNumberProps) {
   return (
     <>
       <p className="interspan-stat-value" data-words={flag(typeof value === "string")} data-muted={flag(props.muted)} data-tone={props.tone}>
+        {props.mark && value !== undefined ? (
+          <span className="interspan-stat-mark" aria-hidden="true">
+            {props.mark}
+          </span>
+        ) : null}
         {value === undefined ? "\u00a0" : isNumber ? <Amount value={value} format={format} /> : value}
       </p>
       {previous !== undefined || props.note ? (
@@ -66,6 +72,8 @@ export function Stat(props: {
   help?: string;
   /** Left out while loading: the label stays and the number's place is kept. */
   value: number | string | undefined;
+  /** A ProviderLogo or an icon before it, where the figure is a name: the model that costs the most. */
+  mark?: ReactNode;
   /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
   /** There is nothing to count: "None" or "—" in gray, not ink. */
@@ -96,7 +104,7 @@ export function Stat(props: {
           props.label
         )}
       </p>
-      <StatNumber value={value} format={format} muted={props.muted} tone={props.tone} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
+      <StatNumber mark={props.mark} value={value} format={format} muted={props.muted} tone={props.tone} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
       {props.trend ? <Sparkline values={props.trend} format={format} /> : null}
     </>
   );
