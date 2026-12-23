@@ -32,20 +32,21 @@
 .interspan-control-column:not(.interspan-toolbar-row > *) {
   inline-size: max(var(--interspan-space-168), calc((100cqi - var(--interspan-layout-gutter) * 3) / 4));
 }
-/* What opens fills its column: words at the start, arrow at the end, so both make a line down the column. */
-:is(.interspan-toolbar-row, .interspan-control-column) :is(.interspan-clearable, .interspan-segmented, .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only])):not(dialog *) {
+/* What opens fills its column: words at the start, arrow at the end, so both make a line down the column. A dialog opened
+   from here keeps its own controls. A toolbar inside a dialog or an Inspector is a toolbar like any other. */
+:is(.interspan-toolbar-row, .interspan-control-column) :is(.interspan-clearable, .interspan-segmented, .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only])):not(:is(.interspan-toolbar-row, .interspan-control-column) dialog *) {
   display: flex;
   flex: 1 1 0;
   min-inline-size: 0;
   max-inline-size: none;
 }
-:is(.interspan-toolbar-row, .interspan-control-column) .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only], dialog *) {
+:is(.interspan-toolbar-row, .interspan-control-column) .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only], :is(.interspan-toolbar-row, .interspan-control-column) dialog *) {
   justify-content: start;
 }
-:is(.interspan-toolbar-row, .interspan-control-column) .interspan-button > .interspan-picker-arrow:not(dialog *) {
+:is(.interspan-toolbar-row, .interspan-control-column) .interspan-button > .interspan-picker-arrow:not(:is(.interspan-toolbar-row, .interspan-control-column) dialog *) {
   margin-inline-start: auto;
 }
-:is(.interspan-toolbar-row, .interspan-control-column) .interspan-segmented > button:not(dialog *) {
+:is(.interspan-toolbar-row, .interspan-control-column) .interspan-segmented > button:not(:is(.interspan-toolbar-row, .interspan-control-column) dialog *) {
   flex: 1 1 0;
   padding-inline: var(--interspan-space-4);
 }
@@ -61,7 +62,7 @@
 }
 /* On a phone the search, and what acts on the whole, take the line. */
 @container (max-width: 32rem) {
-  .interspan-toolbar-row :is(.interspan-field, :has(> .interspan-field)):not(.interspan-field *, dialog *),
+  .interspan-toolbar-row :is(.interspan-field, :has(> .interspan-field)):not(.interspan-field *, :is(.interspan-toolbar-row, .interspan-control-column) dialog *),
   .interspan-toolbar-row > .interspan-control-column {
     grid-row: auto;
     grid-column: 1 / -1;
@@ -72,7 +73,7 @@
 }
 /* On a phone a group's controls are a finger high, a switch in it too. */
 @media (max-width: 639px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-toolbar-row .interspan-segmented > button {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main :is(.interspan-toolbar-row, .interspan-control-column) .interspan-segmented > button {
     padding-inline: var(--interspan-space-4);
   }
   .interspan-toolbar-row .interspan-segmented > button {
