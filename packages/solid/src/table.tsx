@@ -217,9 +217,9 @@ export function Table(props: {
         </button>
       ) : at(j).hint !== undefined ? (
         // Focusable, so the hint opens from the keyboard too.
-        <span data-hint="" tabIndex={0}>
+        <button type="button" data-hint="">
           {at(j).name}
-        </span>
+        </button>
       ) : (
         at(j).name
       );

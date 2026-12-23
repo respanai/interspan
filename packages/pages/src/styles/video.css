@@ -90,6 +90,15 @@
   pointer-events: none;
 }
 
+/* A finger gets its full target, over the picture and down to the controls. */
+@media (pointer: coarse) {
+  .interspan-video-scrubber::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc(100% - var(--interspan-size-target)) 0;
+  }
+}
 /* The scrubber: a 12 high strip to press, its line 2 thick and 4 under a pointer, played in white. */
 .interspan-video-scrubber {
   position: relative;
@@ -217,6 +226,8 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   white-space: nowrap;
+  /* A time reads left to right in any language. */
+  direction: ltr;
 }
 .interspan-video-time-total {
   color: color-mix(in oklch, var(--interspan-color-white) 64%, transparent);

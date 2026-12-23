@@ -28,6 +28,16 @@
   /* A label's step over the first mark, as a field's label over its box. */
   margin-block-end: calc(var(--interspan-gap-label) - var(--interspan-choice-slack));
 }
+/* A finger gets a taller line, still closer to its own list than to the next group. */
+@media (pointer: coarse) {
+  .interspan-choice {
+    --interspan-choice-height: calc(var(--interspan-size-box) + var(--interspan-space-16));
+  }
+  /* The taller line's extra room is the finger's, so an error stands as near its choice as ever. */
+  .interspan-choice .interspan-field-error {
+    margin-block-start: calc((var(--interspan-gap-item) - var(--interspan-space-16)) / 2);
+  }
+}
 /* The words are trimmed to their capitals and padded to the line's height, so one line sits in the middle and a second
    line grows the row downward. The mark centers on the first line, never between two. */
 .interspan-choice-option {

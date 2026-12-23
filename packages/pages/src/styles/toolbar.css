@@ -37,6 +37,7 @@
 :is(.interspan-toolbar-row, .interspan-control-column) :is(.interspan-clearable, .interspan-segmented, .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only])):not(:is(.interspan-toolbar-row, .interspan-control-column) dialog *) {
   display: flex;
   flex: 1 1 0;
+  inline-size: auto;
   min-inline-size: 0;
   max-inline-size: none;
 }

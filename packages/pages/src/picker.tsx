@@ -6,6 +6,7 @@ import { Clearable } from "./clearable";
 import { ScrollThumb } from "./scroll-thumb";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { floatingHost, usePlacement } from "./float";
+import { isTabOut } from "./tab-stops";
 import { optionLoader, type Loaded } from "./option-loader";
 import { countWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
 import { useFormReset, useOwnValue, type OwnValue } from "./own-value";
@@ -255,6 +256,16 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
     if (isReturningFocus) trigger?.focus({ preventScroll: true });
   };
 
+  // The month is drawn at the end of the page but belongs after the list: Tab goes on into it, and out of it to what follows
+  // the picker. Shift Tab goes back to the list.
+  const enterCustom = () => document.getElementById(listId)?.parentElement?.querySelector<HTMLElement>(`.interspan-calendar-days [tabindex="0"]`)?.focus({ preventScroll: true });
+  const leaveCustom = (e: KeyboardEvent<HTMLElement>) => {
+    if (!isTabOut(e, e.currentTarget)) return;
+    if (e.shiftKey) e.preventDefault();
+    trigger?.focus({ preventScroll: true });
+    if (!e.shiftKey) close(false);
+  };
+
   const choose = (row: PickerRow<ReactNode> | undefined) => {
     if (!row) return;
     if (row.kind === "action") {
@@ -273,6 +284,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
       else props.onChange(row.isSelected ? props.value.filter((v) => v !== row.key) : [...props.value, row.key]);
     } else if (row.kind === "custom") {
       setIsCustom(true);
+      requestAnimationFrame(enterCustom);
     } else {
       props.onChange({ preset: row.key });
       close(true);
@@ -331,6 +343,9 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
     } else if (e.key === "Escape") {
       e.preventDefault();
       close(true);
+    } else if (e.key === "Tab" && isCustom && !e.shiftKey) {
+      e.preventDefault();
+      enterCustom();
     } else if (e.key === "Tab") close(false);
   };
 
@@ -353,6 +368,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
     custom = (
       <form
         className="interspan-picker-custom"
+        onKeyDown={leaveCustom}
         onSubmit={(e) => {
           e.preventDefault();
           e.stopPropagation();

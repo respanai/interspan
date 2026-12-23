@@ -6,6 +6,8 @@ import { Kbd } from "./kbd";
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
 const WARM = 300;
+// One shows at a time. A tip stays a moment after the pointer leaves, so the pointer can cross onto it; the next one ends that moment.
+let leaving: { from: object; close: () => void } | undefined;
 
 /**
  * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
@@ -13,26 +15,34 @@ const WARM = 300;
  * so the line it came from stays readable.
  */
 function createFloating(delays: { open: number; close: number }, forced: () => boolean | undefined, side: "top" | "bottom") {
+  const id = createUniqueId();
   const [anchor, setAnchor] = createSignal<HTMLSpanElement>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const [hovered, setHovered] = createSignal(false);
   const isOpen = () => forced() ?? hovered();
 
+  const settle = (next: boolean) => {
+    clearTimeout(timer);
+    setHovered(next);
+    if (!next) lastClosed = Date.now();
+  };
   const later = (next: boolean, wait: number) => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      setHovered(next);
-      if (!next) lastClosed = Date.now();
-    }, wait);
+    timer = setTimeout(() => settle(next), wait);
   };
   // Opened while another had just closed: it skips the wait and arrives without moving.
   const [isInstant, setIsInstant] = createSignal(false);
   const show = (now = false) => {
+    if (leaving?.from !== settle) leaving?.close();
+    leaving = undefined;
     const isWarm = Date.now() - lastClosed < WARM;
     setIsInstant(isWarm);
     later(true, now || isWarm ? 0 : delays.open);
   };
-  const hide = () => later(false, delays.close);
+  const hide = () => {
+    leaving = { from: settle, close: () => settle(false) };
+    later(false, delays.close);
+  };
 
   const [floating, setFloating] = createPlacement(isOpen, () => anchor()?.firstElementChild ?? anchor(), side);
 
@@ -44,6 +54,21 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
   });
   onCleanup(() => clearTimeout(timer));
 
+  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
+  // thing inside changes, and when the tooltip goes, so it never points at nothing.
+  createEffect(() => {
+    const target = anchor()?.firstElementChild;
+    if (!target || !isOpen()) return;
+    // What already describes the thing, as a field's error, is read out first and stays.
+    const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
+    target.setAttribute("aria-describedby", [...words(), id].join(" "));
+    onCleanup(() => {
+      const left = words().join(" ");
+      if (left) target.setAttribute("aria-describedby", left);
+      else target.removeAttribute("aria-describedby");
+    });
+  });
+
   const anchorProps = {
     ref: setAnchor,
     onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
@@ -54,7 +79,7 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
     onFocusOut: hide,
   };
   const host = () => floatingHost(anchor(), isOpen());
-  return { anchor, anchorProps, floating, setFloating, show, hide, host, isOpen, instant: () => (isInstant() ? "" : undefined) };
+  return { id, anchorProps, floating, setFloating, show, hide, host, instant: () => (isInstant() ? "" : undefined) };
 }
 
 /**
@@ -73,22 +98,7 @@ export function Tooltip(props: {
   open?: boolean;
   children: JSX.Element;
 }) {
-  const id = createUniqueId();
-  const f = createFloating({ open: 400, close: 0 }, () => props.open, "top");
-  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
-  // thing inside changes, and when the tooltip goes, so it never points at nothing.
-  createEffect(() => {
-    const target = f.anchor()?.firstElementChild;
-    if (!target || !f.isOpen()) return;
-    // What already describes the thing, as a field's error, is read out first and stays.
-    const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
-    target.setAttribute("aria-describedby", [...words(), id].join(" "));
-    onCleanup(() => {
-      const left = words().join(" ");
-      if (left) target.setAttribute("aria-describedby", left);
-      else target.removeAttribute("aria-describedby");
-    });
-  });
+  const f = createFloating({ open: 400, close: 100 }, () => props.open, "top");
   return (
     <>
       <span class="interspan-floating-anchor" {...f.anchorProps}>
@@ -97,7 +107,7 @@ export function Tooltip(props: {
       <Show when={f.host().container}>
         {(container) => (
           <Portal mount={container()}>
-            <div ref={f.setFloating} id={id} role="tooltip" popover="manual" class="interspan interspan-tooltip" data-mode={f.host().mode} data-instant={f.instant()}>
+            <div ref={f.setFloating} id={f.id} role="tooltip" popover="manual" class="interspan interspan-tooltip" data-mode={f.host().mode} data-instant={f.instant()} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
               <span class="interspan-tooltip-words">
                 {props.content}
                 <Show when={props.keys}>
@@ -151,6 +161,7 @@ export function HoverCard(
           <Portal mount={container()}>
             <div
               ref={f.setFloating}
+              id={f.id}
               popover="manual"
               class="interspan interspan-hover-card"
               data-mode={f.host().mode}

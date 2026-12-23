@@ -3,6 +3,11 @@
 @layer interspan.components {
 .interspan-badge {
   display: inline-block;
+  box-sizing: border-box;
+  /* A tag too long for its place ends in an ellipsis and never widens the page. Clip keeps it on the words' line. */
+  max-inline-size: 100%;
+  overflow-x: clip;
+  text-overflow: ellipsis;
   padding: 0 var(--interspan-space-4);
   border-radius: var(--interspan-radius-mark);
   background: var(--interspan-color-bg-subtle);

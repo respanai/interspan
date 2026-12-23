@@ -102,9 +102,9 @@
   box-shadow: inset 0 0 0 100vmax var(--interspan-color-bg);
 }
 
-/* Focus, from the keyboard only, and one mark for everything: a soft gray ring, 3px wide, round the control's own edge.
-   Half see-through, so it reads on paper, on wash and around an ink button alike without shouting. A click shows
-   nothing extra. */
+/* Focus, from the keyboard only, and one mark for everything: a thin gray ring, 2px wide, round the control's own edge.
+   Its gray stands 3 to 1 against paper and wash, so it needs no more width than that. A click
+   shows nothing extra. */
 :where(.interspan) :focus {
   outline: none;
 }
@@ -116,6 +116,26 @@
 /* Padded controls can sit flush against a clipped panel. Keep the keyboard
    mark inside their edge. Inline text keeps the space around its letters. */
 :where(.interspan) :where(button, .interspan-button, [role="button"], [role="combobox"]):focus-visible {
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+
+/* A part of the page that reading goes on from (Contents) is no control, so it takes no ring. */
+:where(.interspan) [data-read-from]:focus-visible {
+  outline: none;
+}
+/* In a list that keeps focus elsewhere, the row the keys are on takes the ring and what opened it gives it up, so there is
+   one at a time. Under a pointer the row's fill is enough. */
+.interspan-picker-option[data-active] {
+  --interspan-row-ring: var(--interspan-color-focus-ring);
+}
+.interspan-picker-list:has(~ .interspan-picker-custom:focus-within) .interspan-picker-option[data-active] {
+  --interspan-row-ring: transparent;
+}
+.interspan [role="combobox"][aria-haspopup="listbox"][aria-expanded="true"]:focus-visible {
+  outline: none;
+}
+:root[data-input="keyboard"] :is(.interspan-picker-option[data-active], .interspan-command-item[aria-selected="true"]) {
+  outline: var(--interspan-size-focus) solid var(--interspan-row-ring, var(--interspan-color-focus-ring));
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 

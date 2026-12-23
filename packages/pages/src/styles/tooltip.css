@@ -25,7 +25,7 @@
 :is(.interspan-tooltip, .interspan-hover-card)[data-instant] {
   animation: none;
 }
-/* Tooltip: a label in ink. It never takes the pointer. */
+/* Tooltip: a label in ink. The pointer can cross onto it to read it. */
 .interspan-tooltip {
   padding: var(--interspan-space-4) var(--interspan-space-8);
   background: var(--interspan-color-bg-inverse);
@@ -33,7 +33,6 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   white-space: normal;
-  pointer-events: none;
 }
 /* A list or panel open from a control covers what its tooltip said, and on a phone the tip would cover the controls above it. */
 .interspan-picker-panel:popover-open ~ .interspan-tooltip,

@@ -180,7 +180,11 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
     else if (e.key === "Escape") {
       e.preventDefault();
       state.close(true);
-    } else if (e.key === "Tab") state.close(false);
+    } else if (e.key === "Tab") {
+      // The list is drawn at the end of the page but belongs after its button: Tab goes on from there, Shift Tab back to it.
+      if (e.shiftKey) e.preventDefault();
+      state.close(true);
+    }
     else if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const letter = e.key.toLowerCase();
       const next = all.findIndex((_, i) => all[(active() + 1 + i) % all.length]?.name.toLowerCase().startsWith(letter));

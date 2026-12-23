@@ -144,6 +144,17 @@
   align-items: center;
   gap: var(--interspan-space-8);
 }
+/* An action too long for its line wraps in full: what it will do is never cut to dots. */
+.interspan-dialog-actions .interspan-button {
+  height: auto;
+  min-height: var(--interspan-control-height);
+  /* What one line has over and under it, so more lines keep the same edge. */
+  padding-block: calc((var(--interspan-control-height) - 1cap) / 2 - var(--interspan-space-4));
+}
+.interspan-dialog-actions .interspan-button-label:not([data-swap]) {
+  white-space: normal;
+  text-align: start;
+}
 /* On a phone every dialog's buttons are a finger high with the phone's words, whatever the dialog holds: a confirm, a
    secret and a form answer with the same button. */
 @media (max-width: 639px) {

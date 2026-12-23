@@ -53,6 +53,35 @@ const uses = {
     await p.keyboard.press("Escape");
     await is("A refused close leaves the dialog open", () => [window.told.join(), document.querySelectorAll("dialog[open]").length].join(), "asked,1");
   },
+  async pendingButton(p, is) {
+    await p.keyboard.press("Tab");
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("Enter");
+    await is("A pending button keeps focus and acts once", () => [document.activeElement.textContent.trim(), window.told.join()].join(), "Save,saved");
+  },
+  async openedByKeys(p, is) {
+    const open = () => document.querySelectorAll(".interspan-picker-panel:popover-open").length;
+    const day = p.getByRole("combobox", { name: "Starts" });
+    await day.focus();
+    await p.keyboard.press("Enter");
+    await is("The day field opens its month", open, 1);
+    await p.keyboard.press("Tab");
+    await is("Tab leaves the month, closes it and goes on", () => [document.querySelectorAll(".interspan-picker-panel:popover-open").length, document.activeElement.textContent].join(), "0,Export");
+    await p.keyboard.press("Enter");
+    await p.waitForTimeout(100);
+    await p.keyboard.press("Tab");
+    await is("Tab leaves a menu, closes it and goes on", () => [document.querySelectorAll(".interspan-picker-panel:popover-open").length, document.activeElement.textContent.includes("Period")].join(), "0,true");
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("End");
+    await p.keyboard.press("Enter");
+    await is("Custom takes the keys into its month", () => document.activeElement.hasAttribute("data-day"), true);
+  },
+  async rowNumbers(p, is) {
+    await is("A row's number is never cut", () => [...document.querySelectorAll(".interspan-rows-trail")].filter((el) => el.scrollWidth > el.clientWidth).length, 0);
+  },
+  async describedConfirm(p, is) {
+    await is("A confirm says what it does", () => document.getElementById(document.querySelector("dialog").getAttribute("aria-describedby"))?.textContent, "Requests with it stop.");
+  },
   async dialogInForm(p, is) {
     await p.getByRole("button", { name: "Open" }).click();
     await p.getByRole("button", { name: "Add", exact: true }).click();
@@ -167,6 +196,20 @@ const uses = {
   },
   async nothing(_, is) {
     await is("Empty lists leave nothing on the page", () => document.querySelector("#root > div").offsetHeight, 0);
+  },
+  async told(p, is) {
+    await p.setViewportSize({ width: 1100, height: 800 });
+    await is("Pickers beside a title with no actions end at the page's edge", () => {
+      const main = document.querySelector(".interspan-page-main");
+      return Math.round(main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight) - document.querySelector(".interspan-heading-tools").getBoundingClientRect().right);
+    }, 0);
+    await is("Seven columns fold where they have no room", () => [...document.querySelectorAll("th")].filter((e) => getComputedStyle(e).display !== "none").length, 4);
+    await is("What a folder with an icon holds starts on its name's edge", () => {
+      const folder = document.querySelector(".interspan-nav-folder");
+      const wordsOf = (e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.round(range.getBoundingClientRect().left); };
+      return wordsOf(folder.querySelector("a")) - wordsOf(folder.querySelector("button > span:not(.interspan-nav-icon)"));
+    }, 0);
+    await is("A folder holding this page is in ink", () => getComputedStyle(document.querySelector(".interspan-nav-folder > button")).color === getComputedStyle(document.querySelector(".interspan-heading-title")).color, true);
   },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);

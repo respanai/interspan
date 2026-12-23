@@ -12,9 +12,13 @@ export type FileItem = { key: string; name: string; meta?: string } & (
   | { kind: "file"; src?: never }
 );
 
+/** Whether a press opens a file or only picks it. The keys and a screen reader press with no count of clicks (detail 0). */
+const opensFile = (e: MouseEvent, isSelected: boolean) => e.detail === 2 || (isSelected && e.detail < 2 && (e.detail === 0 || (e as PointerEvent).pointerType === "touch"));
+
 /**
  * Folders and files to browse, such as a media library. Folders come first, on one line each, and open with a press.
- * Files are tiles: a press picks one (`selected`, `onSelect`), a double press or Enter on the picked one opens it (`onOpen`).
+ * Files are tiles: a press picks one (`selected`, `onSelect`). A double press opens it (`onOpen`), and so does a tap, Enter or
+ * a screen reader's press on the picked one.
  * The picture sits on a checkerboard, so a transparent image shows its edges.
  */
 export function FileGrid(props: {
@@ -58,14 +62,7 @@ export function FileGrid(props: {
                     type="button"
                     class="interspan-file-grid-file"
                     aria-pressed={isSelected()}
-                    onClick={() => (isSelected() ? undefined : props.onSelect(item().key))}
-                    onDblClick={() => props.onOpen(item().key)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && isSelected()) {
-                        e.preventDefault();
-                        props.onOpen(item().key);
-                      }
-                    }}
+                    onClick={(e) => (opensFile(e, isSelected()) ? props.onOpen(item().key) : isSelected() ? undefined : props.onSelect(item().key))}
                   >
                     <span class="interspan-file-grid-picture">
                       <Show when={item().kind === "image" && item().src} fallback={<span class="interspan-file-grid-extension">{item().name.split(".").pop()}</span>}>

@@ -587,6 +587,11 @@ button.interspan-chart-name[aria-pressed="false"] {
 }
 /* A label that explains itself: dots under it, as a word with a definition has. */
 .interspan-stat-help {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
   text-decoration: underline dotted;
   text-decoration-color: var(--interspan-color-text-quaternary);
   text-decoration-thickness: var(--interspan-size-line);

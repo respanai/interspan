@@ -1,5 +1,5 @@
 {
-  "version": "0.147.1",
+  "version": "0.149.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -140,6 +140,7 @@
     "code-group": {
       "files": [
         "code-group.tsx",
+        "tab-stops.ts",
         "styles/code-group.css"
       ],
       "needs": [
@@ -209,6 +210,7 @@
     "calendar": {
       "files": [
         "calendar.tsx",
+        "tab-stops.ts",
         "styles/calendar.css"
       ]
     },
@@ -219,6 +221,7 @@
         "field-error.ts",
         "validity.ts",
         "date-input.tsx",
+        "tab-stops.ts",
         "styles/field.css"
       ],
       "needs": [
@@ -240,6 +243,7 @@
     "emoji-picker": {
       "files": [
         "emoji-picker.tsx",
+        "tab-stops.ts",
         "styles/emoji-picker.css"
       ],
       "needs": [
@@ -250,6 +254,7 @@
     "picker": {
       "files": [
         "picker.tsx",
+        "tab-stops.ts",
         "clearable.tsx",
         "picker-rows.ts",
         "picker-window.ts",
@@ -285,6 +290,7 @@
     "menu": {
       "files": [
         "menu.tsx",
+        "tab-stops.ts",
         "styles/menu.css"
       ],
       "needs": [
@@ -343,6 +349,7 @@
     "segmented": {
       "files": [
         "segmented.tsx",
+        "tab-stops.ts",
         "styles/segmented.css"
       ],
       "needs": [
@@ -386,6 +393,7 @@
     "tabs": {
       "files": [
         "tabs.tsx",
+        "tab-stops.ts",
         "focus-stop.ts",
         "styles/tabs.css"
       ],
@@ -489,6 +497,7 @@
     "contents": {
       "files": [
         "contents.tsx",
+        "tab-stops.ts",
         "styles/contents.css"
       ]
     },

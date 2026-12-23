@@ -163,6 +163,15 @@
   rotate: 180deg;
 }
 /* A name with a hint stands on a dotted line, so a reader knows there is more under it. */
+.interspan-table thead [data-hint]:not(.interspan-table-sort) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: inherit;
+  user-select: auto;
+}
 .interspan-table thead [data-hint] {
   text-decoration: underline dotted var(--interspan-color-text-quaternary) var(--interspan-size-line);
   text-underline-offset: 0.2em;

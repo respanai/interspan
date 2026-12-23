@@ -283,13 +283,19 @@
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
   background-color: var(--interspan-color-bg-inverse-pressed);
 }
+/* On a full fill, in ink, in a brand's color or in red, the ring is a hairline of the words' color just inside the edge, so
+   it stands off any of them. */
+.interspan-button:is([data-variant="primary"], [data-variant="bracket"], [data-variant="danger"]):focus-visible {
+  outline: var(--interspan-size-line) solid var(--interspan-color-text-inverse);
+  outline-offset: calc((var(--interspan-size-focus) + var(--interspan-size-line)) * -1);
+}
 /* Pending: its action runs. The button keeps its size, its place and its resting fill (it is busy, not unavailable);
    a ring turns where its words were, centred on the button, so the words never change and nothing beside it moves. */
 .interspan-button[data-pending] {
   cursor: progress;
 }
 .interspan-button[data-pending] > :not(.interspan-button-spinner) {
-  visibility: hidden;
+  opacity: 0;
 }
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"])[data-pending] {
   background-color: var(--interspan-color-bg-inverse);

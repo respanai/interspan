@@ -2,6 +2,7 @@
 import { useId, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { CopyButton } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
+import { readingKey } from "./tab-stops";
 import { CodeLines, codeStyle } from "./code";
 import { codeText, type HighlightedCode } from "./code-types";
 import { keysOf } from "./keys";
@@ -76,7 +77,7 @@ export function CodeGroup(props: {
     if (name) store(name);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const move = MOVE[e.key];
+    const move = MOVE[readingKey(e)];
     if (!move) return;
     e.preventDefault();
     const next = move(open, props.items.length);

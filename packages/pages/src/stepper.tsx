@@ -57,10 +57,12 @@ export function Stepper(props: {
       <div className="interspan-stepper-track">
         <button
           type="button"
-          aria-label={`Fewer ${props.unit ?? ""}`.trim()}
+          aria-label={props.unit ? `Fewer ${props.unit}` : `Decrease ${props.label}`}
           data-step="down"
-          disabled={props.disabled || value <= range.min}
-          onClick={() => go(-1)}
+          disabled={props.disabled}
+          // At an end it keeps focus, so the other button is one Tab away.
+          aria-disabled={value <= range.min || undefined}
+          onClick={() => value > range.min && go(-1)}
         />
         <input
           {...passThrough(props)}
@@ -101,10 +103,11 @@ export function Stepper(props: {
         ) : null}
         <button
           type="button"
-          aria-label={`More ${props.unit ?? ""}`.trim()}
+          aria-label={props.unit ? `More ${props.unit}` : `Increase ${props.label}`}
           data-step="up"
-          disabled={props.disabled || value >= range.max}
-          onClick={() => go(1)}
+          disabled={props.disabled}
+          aria-disabled={value >= range.max || undefined}
+          onClick={() => value < range.max && go(1)}
         />
       </div>
     </div>

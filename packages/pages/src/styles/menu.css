@@ -20,9 +20,13 @@
 .interspan-menu-item[data-danger], .interspan-menu-item[data-danger] .interspan-picker-icon {
   color: var(--interspan-color-error);
 }
-/* Focus is the active row: the keys move both, so the row's fill is its focus and no ring is drawn on top. */
+/* Focus is the active row: the keys move both. The fill marks it, and from the keyboard the ring of every list's active row (base.css). */
 .interspan-menu-item:focus-visible {
   background: var(--interspan-color-bg-raised-hover);
+}
+:root[data-input="keyboard"] .interspan-menu-item:focus-visible {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-menu-item[aria-disabled] {
   color: var(--interspan-color-text-quaternary);

@@ -5,7 +5,7 @@ import * as I from "interspan-under-test";
 import { LineChart, Sparkline, Stat } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
-const { Button, Checkbox, Command, Dialog, Field, FieldError, Menu, Nav, OneTimeCode, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
 
 /** What the page was told, in order. */
 window.told = [];
@@ -54,6 +54,12 @@ const scenes = {
   resetForm: () => <form><Field label="Expires" name="day" type="date" /><OneTimeCode label="Code" name="code" /><Button type="reset" variant="secondary">Reset</Button></form>,
   popoverInPopover: () => <Popover label="Outer"><Stack><Text>Outside</Text><Popover label="Inner"><Field label="In" name="in" /></Popover></Stack></Popover>,
   pickerInDialog: () => <Dialog title="Filter" open onClose={() => tell("dialog")()} actions={<Button variant="primary">Done</Button>}><Picker kind="one" label="Team" options={three} value="one" onChange={nothing} /></Dialog>,
+  pendingButton() {
+    const [isPending, set] = useValue(false);
+    return <Button variant="primary" pending={isPending()} onClick={() => { tell("saved")(); set(true); }}>Save</Button>;
+  },
+  openedByKeys: () => <Stack><Field label="Starts" name="day" type="date" required /><Menu label="Export" items={[{ name: "As CSV", onSelect: nothing }]} /><Picker kind="range" label="Period" presets={three} latest="2026-12-22" value={{ preset: "one" }} onChange={nothing} /></Stack>,
+  describedConfirm: () => <Dialog kind="confirm" title="Delete key" consequence="Requests with it stop." confirmLabel="Delete" open onClose={nothing} onConfirm={nothing} />,
   emptyMenu: () => <Menu label="Actions" items={[]} />,
   composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
   polledTabs() {
@@ -72,6 +78,7 @@ const scenes = {
     const count = usePolled();
     return <Rows label="Threads" items={[0, 1, 2].map((i) => ({ id: `r${i}`, title: `Row ${i}`, trail: count(), onOpen: nothing }))} />;
   },
+  rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");
     window.go = set;
@@ -87,6 +94,24 @@ const scenes = {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
   },
+  // Its styles read what the page is off attributes the components set, so each must be there in both.
+  told: () => (
+    <Page
+      brand={{ logo: "A", label: "Acme", href: "#" }}
+      name="Acme"
+      home="#"
+      layout="app"
+      header="both"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Projects", icon: <svg />, items: [{ name: "One", href: "/one" }] }, { name: "Usage", href: "/usage" }] }], current: "/one" }}
+    >
+      <Heading size="display" title="Usage" tools={<Picker kind="one" label="Days" hideLabel options={three} value="one" onChange={nothing} />} />
+      <Table
+        label="Keys"
+        columns={["Name", "Team", "Region", "Model", "Owner", "State", "Notes"].map((name, j) => ({ name, fold: j > 3 }))}
+        rows={[["a", "b", "c", "d", "e", "f", "g"]]}
+      />
+    </Page>
+  ),
 };
 
 let leave;

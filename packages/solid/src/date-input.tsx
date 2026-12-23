@@ -4,6 +4,7 @@ import { Calendar, formatDay } from "./calendar";
 import { flag } from "./flag";
 import { onFormReset } from "./own-value";
 import { spendPress } from "./press";
+import { isTabOut } from "./tab-stops";
 import { createPlacement, floatingHost } from "./float";
 
 /**
@@ -74,6 +75,10 @@ export function DateInput(props: {
         type="button"
         class="interspan-field-date"
         data-empty={value() ? undefined : ""}
+        // A combobox is read with the day it holds and can be said to be required; a plain button can be neither.
+        role="combobox"
+        aria-required={props.required || undefined}
+        aria-controls={isOpen() ? `${props.id}-days` : undefined}
         aria-haspopup="dialog"
         aria-expanded={isOpen()}
         aria-invalid={props.isInvalid || undefined}
@@ -107,6 +112,7 @@ export function DateInput(props: {
           <Portal mount={container()}>
             <div
               ref={setPanel}
+              id={`${props.id}-days`}
               popover="manual"
               role="dialog"
               aria-label="Pick a day"
@@ -116,7 +122,13 @@ export function DateInput(props: {
                 if (e.key === "Escape") {
                   e.preventDefault();
                   close(true);
+                  return;
                 }
+                // The month is drawn at the end of the page but belongs after its box: Tab past its last stop goes on from
+                // the box, and Shift Tab before its first goes back to it.
+                if (!isTabOut(e, e.currentTarget)) return;
+                if (e.shiftKey) e.preventDefault();
+                close(true);
               }}
             >
               <Calendar
