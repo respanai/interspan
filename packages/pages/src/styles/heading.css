@@ -101,9 +101,11 @@
   letter-spacing: var(--interspan-tracking-heading);
 }
 /* The controls stand on the title's line and never part it from the words under it: they take only the room the title's
-   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. In a frame's
-   bar, whose edge clips, they keep their whole height. */
+   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. Words alone
+   stand in a control's height too, or they would hang above the line. In a frame's bar, whose edge clips, they keep
+   their whole height. */
 .interspan-heading-actions {
+  min-block-size: var(--interspan-control-small-height);
   margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
   grid-column: 2;
   grid-row: 1;
@@ -129,6 +131,7 @@
 /* In an app on a phone every control is a finger high, so it overhangs the title by that much more. */
 @media (max-width: 639px) {
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-actions {
+    min-block-size: var(--interspan-control-large-height);
     margin-block: calc((1cap - var(--interspan-control-large-height)) / 2);
   }
 }

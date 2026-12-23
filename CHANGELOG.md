@@ -7,6 +7,7 @@ Semantic versions. Before 1.0, a minor can break.
 - Callout: a note of one line keeps a rule tall enough to read as one.
 - Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
 - Heading: on a phone a title stands at one height on every page, in a screen's own bar too.
+- Heading: words alone beside a title stand on its line.
 - Heading: on a phone three icons keep to the title's line, at 320 too.
 - Table: folded under a row's name on a phone, a badge stands clear of the words above it.
 - Inspector: a button in a section keeps its own width.

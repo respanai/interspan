@@ -193,7 +193,7 @@ a.interspan-message-run-author {
   display: none;
 }
 /* The name stays whole while there is room. Where it ran gives way first. */
-.interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: none; max-inline-size: 50%; }
+.interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: none; max-inline-size: 60cqi; }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head .interspan-message-run-meta {
   flex: none;
   margin-inline-start: var(--interspan-space-4);
