@@ -44,7 +44,7 @@
   --interspan-color-border-strong: var(--interspan-color-gray-6);
   --interspan-color-border-raised: var(--interspan-color-gray-4);
   --interspan-color-focus: var(--interspan-color-gray-6);
-  --interspan-color-focus-ring: color-mix(in oklch, var(--interspan-color-focus) 50%, transparent);
+  --interspan-color-focus-ring: color-mix(in oklch, var(--interspan-color-gray-7) 80%, transparent);
   --interspan-color-shadow: color-mix(in oklch, var(--interspan-color-black) 8%, transparent);
   --interspan-color-error: var(--interspan-color-red);
   --interspan-color-error-hover: color-mix(in oklch, var(--interspan-color-error) 92%, var(--interspan-color-bg));
@@ -255,7 +255,7 @@
   --interspan-color-border-strong: var(--interspan-color-gray-6);
   --interspan-color-border-raised: var(--interspan-color-gray-4);
   --interspan-color-focus: var(--interspan-color-gray-6);
-  --interspan-color-focus-ring: color-mix(in oklch, var(--interspan-color-focus) 50%, transparent);
+  --interspan-color-focus-ring: color-mix(in oklch, var(--interspan-color-gray-7) 80%, transparent);
   --interspan-color-shadow: color-mix(in oklch, var(--interspan-color-black) 40%, transparent);
   --interspan-color-error: var(--interspan-color-red);
   --interspan-color-error-hover: color-mix(in oklch, var(--interspan-color-error) 92%, var(--interspan-color-bg));
@@ -339,7 +339,7 @@
   --interspan-color-border-strong: var(--interspan-color-gray-6);
   --interspan-color-border-raised: var(--interspan-color-gray-4);
   --interspan-color-focus: var(--interspan-color-gray-6);
-  --interspan-color-focus-ring: color-mix(in oklch, var(--interspan-color-focus) 50%, transparent);
+  --interspan-color-focus-ring: color-mix(in oklch, var(--interspan-color-gray-7) 80%, transparent);
   --interspan-color-shadow: color-mix(in oklch, var(--interspan-color-black) 8%, transparent);
   --interspan-color-error: var(--interspan-color-red);
   --interspan-color-error-hover: color-mix(in oklch, var(--interspan-color-error) 92%, var(--interspan-color-bg));

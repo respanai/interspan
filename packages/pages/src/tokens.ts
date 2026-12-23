@@ -120,7 +120,7 @@ const roles = {
   "border-strong": role("The line a field or select stands on", "gray-6"),
   "border-raised": role("The hairline round a menu, firmer than a rule", "gray-4"),
   focus: role("The edge of a field reached from the keyboard", "gray-6"),
-  "focus-ring": role("Keyboard focus: the soft ring round a control", { mix: "focus", amount: 50, into: "transparent" }),
+  "focus-ring": role("Keyboard focus: the soft ring round a control", { mix: "gray-7", amount: 80, into: "transparent" }),
   shadow: role("The soft shadow under a menu", { mix: "black", amount: 8, into: "transparent" }, { mix: "black", amount: 40, into: "transparent" }),
   // Meaning
   error: role("Failed", "red"),

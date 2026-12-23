@@ -2,9 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.143.1 (2026-12-23)
+## 0.144.1 (2026-12-23)
 
 - Button: a plain full-width button at the end of a Form keeps its words centered under the button above. In a dialog over an app they sat half a padding to one side.
+- The same in `@interspan/solid`.
+
+## 0.144.0 (2026-12-23)
+
+- Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).
+- Command: `chordOnly` leaves / alone, for a reader who turned single-key shortcuts off. ⌘K and Ctrl K still open it.
 - The same in `@interspan/solid`.
 
 ## 0.143.0 (2026-12-23)
