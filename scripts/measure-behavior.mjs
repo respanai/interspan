@@ -186,6 +186,9 @@ const uses = {
     await p.evaluate(() => window.poll());
     await is("New data keeps what was typed in a tab", () => document.querySelector("[name=note]").value + document.activeElement.name, "typednote");
   },
+  async nestedTable(p, is) {
+    await is("A table in a row's detail draws no line over its names, shown or hidden", () => [...document.querySelectorAll("tbody thead th")].map((name) => getComputedStyle(name).borderTopWidth).join(), "0px,0px");
+  },
   async polledTable(p, is) {
     await p.getByRole("button", { name: "Row 0" }).click();
     await p.locator("[name=n0]").fill("typed");

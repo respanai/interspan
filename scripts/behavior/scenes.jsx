@@ -27,6 +27,9 @@ const scenes = {
       <I.TabLinks label="Metrics" current="Promotions" tabs={["Overview", "Usage", "Providers", "Website", "Promotions", "Product"].map((name) => ({ name, href: `#${name}` }))} />
     </div>
   ),
+  nestedTable: () => (
+    <I.Table label="Keys" columns={[{ name: "Name" }]} rows={[false, true].map((header) => ({ id: String(header), cells: ["Production"], open: true, detail: <I.Table label="Models" header={header} columns={[{ name: "Model" }]} rows={[["gpt-5.5"]]} /> }))} />
+  ),
   accordion() {
     const [count, setCount] = useValue(3);
     const [isOpen, set] = useValue(true);
