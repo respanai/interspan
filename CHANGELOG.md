@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.144.1 (2026-12-23)
+## 0.144.2 (2026-12-23)
 
 - Callout: a note of one line keeps a rule tall enough to read as one.
 - Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
@@ -18,6 +18,11 @@ Semantic versions. Before 1.0, a minor can break.
 - Award: the count shows from 2 up. "×1" says nothing.
 - Picker and Accordion: asked for less motion, the arrow turns at once.
 - Picker: a field whose list has an option for nothing shows that option, not "Choose".
+- The same in `@interspan/solid`.
+
+## 0.144.1 (2026-12-23)
+
+- Button: a plain full-width button at the end of a Form keeps its words centered under the button above. In a dialog over an app they sat half a padding to one side.
 - The same in `@interspan/solid`.
 
 ## 0.144.0 (2026-12-23)
