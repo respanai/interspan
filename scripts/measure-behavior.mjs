@@ -39,6 +39,19 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async tabLinks(p, is) {
+    const isWhole = () => {
+      const row = document.querySelector(".interspan-tabs-list").getBoundingClientRect();
+      const open = document.querySelector('[aria-current="page"]').getBoundingClientRect();
+      return open.left >= row.left && open.right <= row.right;
+    };
+    await p.evaluate(() => { document.querySelector("#late").style.display = "block"; });
+    await is("The open tab shows whole once its row does", isWhole, true);
+    await p.evaluate(() => { document.querySelector("#late").style.width = "240px"; });
+    await is("The open tab stays whole when its row narrows", isWhole, true);
+    await p.evaluate(() => { document.querySelector(".interspan-tabs-list").scrollLeft = 0; document.querySelector("#late").style.width = "230px"; });
+    await is("A row the reader scrolled stays where they left it", () => document.querySelector(".interspan-tabs-list").scrollLeft, 0);
+  },
   async accordion(p, is) {
     const line = (name) => p.locator("summary", { hasText: name });
     const opened = () => [...document.querySelectorAll("details[open] > summary")].map((e) => e.textContent.split(" ")[0]).join();

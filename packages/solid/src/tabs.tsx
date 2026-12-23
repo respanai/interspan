@@ -1,5 +1,6 @@
 import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, Show, untrack, type JSX } from "solid-js";
 import { Anchor } from "./link";
+import { keepInView } from "./keep-in-view";
 import { Keyed, lasting } from "./keyed";
 import { focusStop } from "./focus-stop";
 import { readingKey } from "./tab-stops";
@@ -180,7 +181,7 @@ export function TabLinks(props: {
   current: string;
 }) {
   let list!: HTMLDivElement;
-  createEffect(on(() => props.current, () => keepInView(list)));
+  createEffect(on(() => props.current, () => onCleanup(keepInView(list))));
   return (
     <nav class="interspan-tabs" data-variant="line" aria-label={props.label}>
       <div ref={list} class="interspan-tabs-list">
@@ -195,15 +196,6 @@ export function TabLinks(props: {
       </div>
     </nav>
   );
-}
-
-/** Scrolls the row, never the page, until the open name shows whole. */
-function keepInView(list: HTMLElement) {
-  const open = list.querySelector('[aria-current="page"]');
-  if (!open) return;
-  const row = list.getBoundingClientRect();
-  const box = open.getBoundingClientRect();
-  if (box.left < row.left || box.right > row.right) list.scrollLeft += (box.left - row.left - (row.width - box.width) / 2) / zoomAt(list);
 }
 
 const TabCount = (props: { count?: number | string }) => (

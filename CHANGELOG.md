@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.152.1 (2026-12-23)
+
+- TabLinks: the open tab comes into view even when its row is drawn before it has its size, as on a page that loads in parts. A row the reader has scrolled stays where they left it.
+- The same in `@interspan/solid`.
+
 ## 0.152.0 (2026-12-23)
 
 - Accordion: the page can open an item with `open` and `onOpenChange`, or start it open with `defaultOpen`. `onOpenChange` alone tells the page what the reader opened.
