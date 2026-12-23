@@ -73,6 +73,11 @@
   rotate: -90deg;
   transition: rotate var(--interspan-duration-fast);
 }
+@media (prefers-reduced-motion: reduce) {
+  .interspan-accordion[data-variant="compact"] summary::after {
+    transition: none;
+  }
+}
 .interspan-accordion[data-variant="compact"] details[open] summary {
   color: var(--interspan-color-text);
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { floatingHost, usePlacement } from "./float";
 import { Kbd } from "./kbd";
@@ -51,7 +51,9 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     ref: setAnchor,
     onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
     onPointerLeave: hide,
-    onFocus: () => show(true),
+    // A press has answered what the words would say. They would only cover what it opened.
+    onPointerDown: () => later(false, 0),
+    onFocus: (e: FocusEvent) => e.target.matches(":focus-visible") && show(true),
     onBlur: hide,
   };
   const { mode, container } = floatingHost(anchor, open);

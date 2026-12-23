@@ -223,6 +223,16 @@
     grid-column: auto;
   }
 }
+/* A shelf of large awards is many small things: under the desktop width it keeps three to a row down to a phone, where
+   each lies along its own row. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .interspan-grid:has(> .interspan-cell > .interspan-award[data-size="large"]:only-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .interspan-grid:has(> .interspan-cell > .interspan-award[data-size="large"]:only-child) > .interspan-cell[data-span="1"] {
+    grid-column: auto;
+  }
+}
 /* A Grid with views: under the desktop width one Cell at a time, the one the switch over it names. From the desktop
    width every Cell stands side by side and the switch is gone. */
 .interspan-grid-views {

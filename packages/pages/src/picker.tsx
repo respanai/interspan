@@ -211,7 +211,8 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   let shown: string;
   let shownIcon: ReactNode = null;
   const isField = props.variant === "field";
-  const isUnfiltered = props.kind === "one" && one === "" && all === undefined;
+  // A field whose list has an option for nothing, "No project", shows that option.
+  const isUnfiltered = props.kind === "one" && one === "" && all === undefined && !(isField && options.some((o) => o.value === ""));
   if (isNone && all !== undefined) shown = all;
   else if (isUnfiltered) shown = isField ? (props.placeholder ?? "Choose") : props.label;
   else if (props.kind === "one") {

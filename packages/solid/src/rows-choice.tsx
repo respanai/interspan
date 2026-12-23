@@ -59,6 +59,9 @@ export type OpenRowsProps = {
   items: RowOpen[];
 };
 
+/** As much of a cut title as still tells one row from the next. */
+const READABLE = 320;
+
 /** One list reads as one rhythm: when any row can't hold its words and its end on one line, every row puts its end
  * under its words. Measured from the words' full widths, so the answer never depends on the layout it sets. */
 function stacked(list: () => HTMLUListElement) {
@@ -78,7 +81,10 @@ function stacked(list: () => HTMLUListElement) {
         if (!end) return false;
         const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), width));
         const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
-        return words + gap + end.getBoundingClientRect().width > body.getBoundingClientRect().width + 0.5;
+        const line = body.getBoundingClientRect().width + 0.5;
+        const room = line - gap - end.getBoundingClientRect().width;
+        // Words longer than the whole line are cut either way, so with room to read they never move every row's end.
+        return words > room && !(words > line && room >= READABLE);
       });
       ul.toggleAttribute("data-stacked", needs);
       // A stacked row's mark stays centered on its words, not on the words and the end under them.
