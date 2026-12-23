@@ -190,6 +190,7 @@
   }
   .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions .interspan-segmented > button {
     flex: 1 1 0;
+    padding-inline: var(--interspan-space-4);
     height: calc(var(--interspan-control-large-height) - var(--interspan-segmented-inset) * 2);
   }
   /* A smaller title shares its line with its actions; its words still take the whole width under both. In an app the

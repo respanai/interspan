@@ -27,6 +27,10 @@
 .interspan-chart[data-held] {
   opacity: var(--interspan-opacity-held);
 }
+/* Its plot is drawn once it is measured. Until then the labels keep their room unseen, so the chart arrives as one. */
+.interspan-chart:not([aria-busy]):has(> .interspan-chart-plot:empty) > :not(.interspan-chart-plot) {
+  visibility: hidden;
+}
 /* Lying down, the chart is as tall as its rows: a line for each bar. */
 .interspan-chart[data-horizontal] {
   block-size: auto;
@@ -664,6 +668,10 @@ a.interspan-stat:focus-visible {
   display: block;
   block-size: 100%;
   background: var(--interspan-color-text-tertiary);
+}
+/* Folded under a row's name there is no room for a line worth reading: the number says it. */
+.interspan-table-folded .interspan-share-bar {
+  display: none;
 }
 .interspan-share[data-tone="success"] .interspan-share-fill {
   background: var(--interspan-color-success);

@@ -1466,8 +1466,12 @@
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
 }
+/* A line or two under an app's title is not reading text: it runs as wide as a settings group before it wraps. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-heading > .interspan-heading-description {
+  max-inline-size: calc(var(--interspan-space-168) * 4);
+}
 /* A table's caption there names a part of the page, as a section's name does, so the two are set alike. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-table-frame caption {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-table-frame caption {
   font-weight: var(--interspan-font-weight-strong);
   color: var(--interspan-color-text);
 }
@@ -1490,10 +1494,14 @@
   /* Under the site's bar the column ends where the bar does, up to a 1920 window. */
   .interspan-page[data-layout="app"][data-bar][data-width="column"] .interspan-page-main,
   .interspan-page[data-layout="app"][data-bar] .interspan-page-main:has(> .interspan-section[data-named]) {
-    max-inline-size: calc(var(--interspan-space-104) * 14);
+    max-inline-size: calc(var(--interspan-space-104) * 14 + var(--interspan-space-64));
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-section[data-named] {
-    grid-template-columns: minmax(var(--interspan-space-104), 1fr) minmax(0, calc(var(--interspan-space-168) * 4));
+    grid-template-columns: clamp(var(--interspan-space-104), 100% - var(--interspan-space-168) * 4 - var(--interspan-layout-gutter), var(--interspan-space-168) * 3) minmax(0, 1fr);
+  }
+  /* A name never stands further than three modules from its part: past that, the part grows to the column's edge. */
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-section[data-named] > .interspan-section-content {
+    max-inline-size: none;
   }
 }
 /* Under the desktop width the name stands over its part, so in one column the part runs to the same edge as a table or a chart on the next page. */
@@ -1548,7 +1556,7 @@
   }
 }
 @container (min-width:560px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table th:first-child:not([data-narrow]) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table:not(:has(th[data-wide])) th:first-child:not([data-narrow]) {
     width: auto;
   }
 }

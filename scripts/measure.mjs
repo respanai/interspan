@@ -409,7 +409,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           if (off) out.push(`outside its example frame: ${name(off)}`);
         }
         for (const e of document.querySelectorAll("input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], input[type=color], input[type=range], select"))
-          if (shown(e) && getComputedStyle(e).opacity !== "0" && (!(e.tagName === "SELECT" || e.type === "range") || getComputedStyle(e).appearance !== "none")) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
+          if (shown(e) && getComputedStyle(e).opacity !== "0" && (!(e.tagName === "SELECT" || e.type === "range") || !["none", "base-select"].includes(getComputedStyle(e).appearance))) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
         const lines = (e) => {
           const ys = [];
           const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);

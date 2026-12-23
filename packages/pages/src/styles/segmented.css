@@ -85,10 +85,10 @@
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 }
-/* On a phone a settings group in an app is a finger's height throughout, so its switch is as tall as its fields and buttons. */
+/* On a phone an app's controls are a finger's height, so its switches are as tall as its fields and buttons. */
 @layer interspan.components {
 @media (max-width: 639px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-segmented button {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-segmented button {
     height: calc(var(--interspan-control-large-height) - var(--interspan-segmented-inset) * 2);
     padding-inline: var(--interspan-space-16);
   }

@@ -2,13 +2,29 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.141.0 (2026-12-22)
+## 0.142.0 (2026-12-23)
 
 - Toolbar: controls on the page's four columns. Each takes one, words at the start and arrow at the end, and a second row stands on the lines of the first. `end` keeps the last column of the first row, for View and Export.
 - ControlColumn: the same column in a Heading's `actions` or an app's top bar, for a control and the icon button beside it.
 - Filters: `hideClear` leaves out Clear all, where the page has its own.
 - Heading: actions stand on the title's first line, however many lines the title or its badges take. Badges that wrap clear the title.
 - Heading: a checkbox among actions stands 16 off the buttons. In an app on a phone, actions go two to a row.
+- The same in `@interspan/solid`.
+
+## 0.141.0 (2026-12-22)
+
+- Table: on a desk an app's own table keeps its column names in view under the page's title.
+- Table: a last column of menus alone is as wide as a menu. Seven columns fold their extra ones on a tablet instead of crushing words. On a phone each folded value takes a line of its own, and an empty one is left out.
+- Table: softer words after a cell's first ones stand on its baseline. While rows load, colored words and drawings go faint with the rest.
+- Select: with a mouse it opens the same list as Picker, where the browser can draw one.
+- Picker: plain, its label and arrow come up to ink under a pointer.
+- Popover and Picker: a list that would pass the column's edge ends where its button ends.
+- Callout: in an app its words are label size and its kind is in ink. Its button is 44 high on a phone.
+- Page: in a wide window an app's column ends where its bar does, and the room goes to a section's content, not its name.
+- Page: the project keeps its slash, and a long name no longer pushes the menu button on a phone.
+- Inspector: narrower, with its facts in label size. A section's `name` is optional.
+- RadioGroup, Checkbox and Segmented: in an app on a phone, small words in a row 44 high.
+- Chart: the labels arrive with the drawing.
 - The same in `@interspan/solid`.
 
 ## 0.140.0 (2026-12-22)

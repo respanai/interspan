@@ -72,6 +72,9 @@
 }
 /* On a phone a group's controls are a finger high, a switch in it too. */
 @media (max-width: 639px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-toolbar-row .interspan-segmented > button {
+    padding-inline: var(--interspan-space-4);
+  }
   .interspan-toolbar-row .interspan-segmented > button {
     height: calc(var(--interspan-control-height) - var(--interspan-segmented-inset) * 2);
   }
