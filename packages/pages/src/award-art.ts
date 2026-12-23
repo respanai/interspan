@@ -234,6 +234,24 @@ const pictures = {
     "....ddbddbdd....",
     "......dddd......",
   ],
+  chest: [
+    "................",
+    "................",
+    "..dddddddddddd..",
+    ".dllllllllllbbd.",
+    "dllbbbbbbbbbbbbd",
+    "dlbbbbbbbbbbbbbd",
+    "dlbbbddddddbbbbd",
+    "ddddddlllldddddd",
+    "dlllldlddldllbbd",
+    "dlbbbdlddldbbbbd",
+    "dlbbbdlllldbbbbd",
+    "dlbbbbddddbbbbbd",
+    "dlbbbbbbbbbbbbbd",
+    "dlbbbbbbbbbbbbbd",
+    "dddddddddddddddd",
+    "................",
+  ],
 };
 export type AwardArt = keyof typeof pictures;
 

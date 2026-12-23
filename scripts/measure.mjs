@@ -1111,11 +1111,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   p.on("pageerror", (error) => errors.push(error.message));
   // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
-  const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].map((el) => {
+  const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].filter((el) => el.checkVisibility()).map((el) => {
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 18);
+  eq(at + " awards shown", awards.length, 20);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);

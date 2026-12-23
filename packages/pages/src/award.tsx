@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { awardArt, awardLevel, type AwardArt } from "./award-art";
 import { flag } from "./flag";
 import { Anchor } from "./link";
@@ -61,5 +62,36 @@ export function Award(props: {
         </span>
       ) : null}
     </span>
+  );
+}
+
+export type NewAward = {
+  /** What it is called. */
+  name: string;
+  art: AwardArt;
+  /** How many times it was earned by now. */
+  count: number;
+  /** What it is for, or what is new about it. */
+  description?: string;
+};
+
+/**
+ * What was just earned, shown once in a Dialog that someone opened for it. Each arrives after the one before it and hops.
+ * Asked for less motion, they fade in one by one.
+ */
+export function NewAwards(props: {
+  /** Read out for the list. */
+  label: string;
+  /** What was earned, in the order it arrives. */
+  items: NewAward[];
+}) {
+  return (
+    <ul className="interspan-new-awards" aria-label={props.label}>
+      {props.items.map((item, i) => (
+        <li key={item.name} style={{ "--interspan-award-turn": i } as CSSProperties}>
+          <Award {...item} size="large" showName progress />
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -11,17 +11,25 @@ export default function Page() {
     <Section name="Levels"><Example name="award/basic" /></Section>
     <Section name="Pictures"><Example name="award/pictures" /></Section>
     <Section name="After a name"><Example name="award/inline" /></Section>
+    <Section name="Just earned"><Example name="award/new" /></Section>
     <Section name="Props"><Props
         of="Award"
         rows={[
           ["name", "What it is called, or who holds it. Read out where it is not shown."],
-          ["art", "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom, target, star, swords, heart or shield."],
+          ["art", "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom, target, star, swords, heart, shield or chest."],
           ["count", "How many times it was earned, which sets its level: 1, 5 or 15 times. 0 is not yet: a gray shape."],
           ["size", "small in a line of words, large with its name."],
           ["showName", "Sets the name under the picture."],
           ["description", "What it is for, under the name."],
           ["progress", "The level, and a square for each time the next one takes."],
           ["href", "Where the name leads: the person who holds it."],
+        ]}
+      /></Section>
+    <Section name="NewAwards props"><Props
+        of="NewAwards"
+        rows={[
+          ["label", "Read out for the list."],
+          ["items", "What was earned, in the order it arrives: art, name, count and description."],
         ]}
       /></Section>
     <Source name="award" />

@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.160.0 (2026-12-23)
+
+Badges to open
+
+- NewAwards: what was just earned, in a Dialog someone opened for it. Each arrives after the one before it and hops once; asked for less motion, they fade in one by one.
+- Award: a chest, for what waits to be opened.
+- The same in `@interspan/solid`.
+
 ## 0.159.0 (2026-12-23)
 
 - TopLists: the first few of something, as the list in a Summary has them: a label, then a short line for each with its name and its value. A few lists stand side by side where there is room, down to 144 px each. With `href` the whole line is the link.

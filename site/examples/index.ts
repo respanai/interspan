@@ -12,6 +12,7 @@ import avatar_basic from "./avatar/basic";
 import avatar_round from "./avatar/round";
 import award_basic from "./award/basic";
 import award_inline from "./award/inline";
+import award_new from "./award/new";
 import award_pictures from "./award/pictures";
 import badge_basic from "./badge/basic";
 import badge_status from "./badge/status";
@@ -275,6 +276,7 @@ export const examples = {
   "avatar/round": avatar_round,
   "award/basic": award_basic,
   "award/inline": award_inline,
+  "award/new": award_new,
   "award/pictures": award_pictures,
   "badge/basic": badge_basic,
   "badge/status": badge_status,
