@@ -27,7 +27,7 @@ export function Heading(props: {
   description?: ReactNode;
   /** What there is to know of it at a glance, on one line under the title, the most important first. */
   facts?: HeadingFact[];
-  /** Buttons for what the page or part is for. One primary at most. */
+  /** Buttons for what the page or part is for. One primary at most. A ControlColumn last keeps a time range over a Toolbar's end. */
   actions?: ReactNode;
   /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app,
    * pickers alone stand on the title's line from a tablet up, before the actions. There the

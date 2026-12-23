@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.142.0 (2026-12-23)
+
+- Toolbar: controls on the page's four columns. Each takes one, words at the start and arrow at the end, and a second row stands on the lines of the first. `end` keeps the last column of the first row, for View and Export.
+- ControlColumn: the same column in a Heading's `actions` or an app's top bar, for a control and the icon button beside it.
+- Filters: `hideClear` leaves out Clear all, where the page has its own.
+- Heading: actions stand on the title's first line, however many lines the title or its badges take. Badges that wrap clear the title.
+- Heading: a checkbox among actions stands 16 off the buttons. In an app on a phone, actions go two to a row.
+- The same in `@interspan/solid`.
+
 ## 0.141.1 (2026-12-22)
 
 - PromptBox, Field and Writing: typing stays quick on a long page. Each key restyled the whole page before.

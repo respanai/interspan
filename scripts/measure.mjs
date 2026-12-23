@@ -41,7 +41,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -110,13 +110,13 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
           coarse: matchMedia("(pointer: coarse)").matches,
           compactAction: el.matches('.interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-size="small"][data-icon-only]') && matchMedia("(hover: hover) and (pointer: fine)").matches,
-          size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
+          size: el.closest(".interspan-controls, .interspan-toolbar-row")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls, .interspan-toolbar-row"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           inRow: !!el.closest(".interspan-table tbody"), font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, choice: el.matches('.interspan-picker[data-variant="plain"]:not([data-icon-only])'), radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
         inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => {
           // In an app or screen page a field or group given no size is small, and a finger's height on a phone.
-          const holder = el.closest(".interspan-controls") ?? el.closest(".interspan-sized") ?? el.closest(".interspan-field");
+          const holder = el.closest(".interspan-controls, .interspan-toolbar-row") ?? el.closest(".interspan-sized") ?? el.closest(".interspan-field");
           const appDefault = holder.hasAttribute("data-size-default") && !!el.closest('.interspan-page:is([data-layout="app"], [data-layout="screen"])');
           return { size: appDefault ? "small" : holder.dataset.size ?? "large", phoneRow: !!el.closest(".interspan-sized") || appDefault, height: r(el).height };
         }),

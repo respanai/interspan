@@ -44,7 +44,7 @@ The defaults are the opinions. A Button is small and secondary, Text is body, a 
 | Group | Parts |
 | --- | --- |
 | Actions | Button, Menu, SplitButton, Link, LinkCard, CallToAction |
-| Forms | Field, Select, Picker, Filters, Checkbox, RadioGroup, Segmented, Slider, Switch, OneTimeCode, Writing, FileButton, Dropzone |
+| Forms | Field, Select, Picker, Filters, Toolbar, ControlColumn, Checkbox, RadioGroup, Segmented, Slider, Switch, OneTimeCode, Writing, FileButton, Dropzone |
 | Navigation | Page, Breadcrumb, Contents, Tabs, LinkRow, Pager, Command |
 | Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup, Diagram |
 | Data and media | ScrollArea, Table, Figures, Rows, Figure, Tiles, FileGrid |

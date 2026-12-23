@@ -31,6 +31,8 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
   fields: Fields;
   value: FilterValues<Fields>;
   onChange: (value: FilterValues<Fields>) => void;
+  /** Leaves out Clear all, where the page has one that clears its search too. */
+  hideClear?: boolean;
 }) {
   const row = useRef<HTMLDivElement>(null);
   // The control in focus, while the row or a panel of its has it.
@@ -104,7 +106,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
           }}
         />
       ) : null}
-      {set.length > 1 ? (
+      {set.length > 1 && !props.hideClear ? (
         <Button
           variant="plain"
           onClick={() => {

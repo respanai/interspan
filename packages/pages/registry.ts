@@ -45,6 +45,7 @@ export const registry = {
   menu: { files: ["menu.tsx", "styles/menu.css"], needs: ["picker", "button", "link", "text", "kbd"] },
   popover: { files: ["popover.tsx", "tab-stops.ts", "styles/popover.css"], needs: ["picker", "button"] },
   filters: { files: ["filters.tsx", "filter-fields.ts", "tab-stops.ts", "styles/filters.css"], needs: ["picker", "popover", "form", "field", "select", "button", "layout"] },
+  toolbar: { files: ["toolbar.tsx", "styles/toolbar.css"], needs: ["layout"] },
   toast: { files: ["toast.tsx", "toast-store.ts", "toast-host.ts", "styles/toast.css"] },
   segmented: { files: ["segmented.tsx", "styles/segmented.css"], needs: ["kbd"] },
   slider: { files: ["slider.tsx", "styles/slider.css"], needs: ["chart"] },

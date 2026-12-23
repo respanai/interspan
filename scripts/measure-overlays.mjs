@@ -128,6 +128,30 @@ export async function measureOverlays(browser, base, eq) {
     await p.keyboard.press("Escape");
     await has("Left without a value, it waits again", many.getByRole("button", { name: "IP address" }), 0);
 
+    // Toolbar: every control stands on the columns the figures over it do, and the title's ControlColumn on its end.
+    const window0 = p.viewportSize();
+    for (const width of [1440, 900, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await visit("/pages/toolbar/");
+      const off = await p.evaluate(() => {
+        const edges = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.right]; };
+        const row = document.querySelector(".interspan-toolbar-row"), [start] = edges(row), style = getComputedStyle(row);
+        const tracks = style.gridTemplateColumns.split(" ").map(parseFloat), gap = parseFloat(style.columnGap);
+        const lefts = tracks.map((_, i) => start + tracks.slice(0, i).reduce((sum, w) => sum + w + gap, 0));
+        const rights = lefts.map((left, i) => left + tracks[i]);
+        const near = (lines, at) => lines.some((line) => Math.abs(line - at) < 0.6);
+        const wrong = [...row.querySelectorAll(":scope > .interspan-field, .interspan-clearable, .interspan-filters > .interspan-picker, :scope > .interspan-control-column")]
+          .filter((el) => { const [l, r] = edges(el); return !near(lefts, l) || !near(rights, r); }).length;
+        const figures = [...document.querySelectorAll(".example-stage .interspan-cell")].filter((el) => !near(lefts, edges(el)[0])).length;
+        const ends = [row.querySelector(".interspan-control-column"), document.querySelector(".interspan-heading .interspan-control-column")].map(edges);
+        return { wrong, figures, title: Math.abs(ends[0][1] - ends[1][1]) + Math.abs(ends[0][0] - ends[1][0]) };
+      });
+      eq(`Toolbar at ${width}: controls off its columns`, off.wrong, 0);
+      eq(`Toolbar at ${width}: figures off its columns`, off.figures, 0);
+      if (width === 1440) eq("The title's ControlColumn stands over the toolbar's end", off.title, 0, 1);
+    }
+    await p.setViewportSize(window0);
+
     // Toasts: three at most, pressable over a modal dialog, reached with F6.
     await visit("/pages/toast/");
     const toasts = p.locator(".interspan-toast:not([data-leaving])");
