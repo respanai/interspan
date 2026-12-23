@@ -1,7 +1,8 @@
 import { Show, type JSX } from "solid-js";
+import { Amount } from "./amount";
 import { Change } from "./change";
 import type { GoodWhen } from "./change-of";
-import { compact, exact, type ChartFormat } from "./chart-format";
+import type { ChartFormat } from "./chart-format";
 import { flag } from "./flag";
 import { Anchor } from "./link";
 import { Sparkline } from "./sparkline";
@@ -37,6 +38,8 @@ export function Stat(props: {
   format?: ChartFormat;
   /** There is nothing to count: "None" or "—" in gray, not ink. */
   muted?: boolean;
+  /** The number itself is bad or at risk, as a balance under zero is. */
+  tone?: "warning" | "error";
   /** The same measure, the period before. null keeps its line while it is not known yet. */
   previous?: number | null;
   /** Which way is good, which picks the color of a change. */
@@ -53,7 +56,7 @@ export function Stat(props: {
   };
   const shown = () => {
     const value = props.value;
-    return value === undefined ? "\u00a0" : typeof value === "number" ? compact(value, format()) : value;
+    return value === undefined ? "\u00a0" : typeof value === "number" ? <Amount value={value} format={format()} /> : value;
   };
   const Body = () => (
     <>
@@ -72,7 +75,7 @@ export function Stat(props: {
           )}
         </Show>
       </p>
-      <p class="interspan-stat-value" data-words={flag(typeof props.value === "string")} data-muted={flag(props.muted)} title={typeof props.value === "number" ? exact(props.value, format()) : undefined}>
+      <p class="interspan-stat-value" data-words={flag(typeof props.value === "string")} data-muted={flag(props.muted)} data-tone={props.tone}>
         {shown()}
       </p>
       <Show when={props.previous !== undefined || props.note}>

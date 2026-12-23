@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { LineChart, Sparkline, Stat } from "interspan-under-test/charts";
+import { LineChart, Sparkline, Stat, Summary } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -106,6 +106,37 @@ const scenes = {
         <p><I.Time value={Date.now() - 117_000} /></p>
         <p><I.Time value={null} empty="Never" /></p>
       </I.TimeZone>
+    );
+  },
+  amounts: () => <p>{[[4204.5, "money"], [48_213, "count", "requests"], [840, "count"], [3.2e12, "count"], [0.00042, "percent"], [-0.0031, "money"], [18_330, { money: "EUR" }], [null, "count"]].map(([value, format, unit]) => <span><I.Amount value={value} format={format} unit={unit} />; </span>)}</p>,
+  names: () => {
+    const long = "Customer support assistant for the European region";
+    const mark = () => <I.ProviderLogo name="openai" decorative />;
+    return (
+      <div style={{ width: "200px" }}>
+        <p>Plain words</p>
+        <p>On <I.Name name="Atlas" mark={mark()} href="#atlas" /></p>
+        <p><I.Name name={long} mark={mark()} href="#long" /></p>
+        <p><I.Name name="Claude Opus 5.5" code="claude-opus-5-5" state={{ tone: "error", label: "Blocked" }} /></p>
+        <p><I.Name name="Claude Opus 5.5" code="claude-opus-5-5" match="opus-5" /></p>
+        <p><I.HoverCard onArrive={tell("arrived")} preview={<Summary name={long} href="#card" />}><I.Name name={long} href="#in-card" /></I.HoverCard></p>
+        <I.Table label="Names" columns={[{ name: "Name" }, { name: "Cost" }]} rows={[[<I.Name name={long} mark={mark()} />, "$640"]]} />
+      </div>
+    );
+  },
+  summaries() {
+    const [state, set] = useValue("loading");
+    window.setState = set;
+    const read = (value) => (state() === "loading" ? undefined : value);
+    return (
+      <Summary
+        name="Atlas" href="#atlas" line={read("Team plan")} loading={state() === "loading"} error={state() === "failed" ? "Timed out." : undefined}
+        figures={[{ label: "Balance", value: read(-182.4), format: "money", tone: "error", note: "3 days" }, { label: "Spend", value: read(3820), format: "money", previous: 3210 }]}
+        trend={{ label: "Spend", values: read([1, 3, 2]) }}
+        facts={[{ name: "Owner", value: read("Maya Patel") }]}
+        list={{ label: "Top models", format: "money", items: read([{ name: "One", value: 2410 }, { name: "Two", value: 980 }, { name: "Three", value: 430 }]) }}
+        links={[{ label: "Usage", href: "#usage" }]}
+      />
     );
   },
   refresh() {

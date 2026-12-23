@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { Amount } from "./amount";
 import { Change } from "./change";
 import type { GoodWhen } from "./change-of";
-import { compact, exact, type ChartFormat } from "./chart-format";
+import type { ChartFormat } from "./chart-format";
 import { flag } from "./flag";
 import { Anchor } from "./link";
 import { Sparkline } from "./sparkline";
@@ -37,6 +38,8 @@ export function Stat(props: {
   format?: ChartFormat;
   /** There is nothing to count: "None" or "—" in gray, not ink. */
   muted?: boolean;
+  /** The number itself is bad or at risk, as a balance under zero is. */
+  tone?: "warning" | "error";
   /** The same measure, the period before. null keeps its line while it is not known yet. */
   previous?: number | null;
   /** Which way is good, which picks the color of a change. */
@@ -66,8 +69,8 @@ export function Stat(props: {
           props.label
         )}
       </p>
-      <p className="interspan-stat-value" data-words={flag(typeof value === "string")} data-muted={flag(props.muted)} title={isNumber ? exact(value, format) : undefined}>
-        {value === undefined ? "\u00a0" : isNumber ? compact(value, format) : value}
+      <p className="interspan-stat-value" data-words={flag(typeof value === "string")} data-muted={flag(props.muted)} data-tone={props.tone}>
+        {value === undefined ? "\u00a0" : isNumber ? <Amount value={value} format={format} /> : value}
       </p>
       {previous !== undefined || props.note ? (
         <p className="interspan-stat-foot">

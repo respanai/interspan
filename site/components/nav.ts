@@ -63,6 +63,8 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Steps", also: "instructions how to wizard timeline" },
       { name: "Quote", also: "blockquote testimonial" },
       { name: "Callout", also: "alert note banner admonition warning" },
+      { name: "Amount", also: "number format compact currency money percent duration exact" },
+      { name: "Name", also: "entity project person model truncate ellipsis link logo mark" },
       { name: "Time", also: "relative time ago date timestamp timezone time zone utc local" },
       { name: "Badge", also: "tag label chip pill status method http" },
       { name: "Compare", also: "do dont good bad right wrong example" },
@@ -137,6 +139,7 @@ export const CHART_ITEMS = [
   { name: "BarChart", also: "column histogram graph" },
   { name: "Sparkline", also: "trend mini chart" },
   { name: "Stat", also: "kpi metric number change delta" },
+  { name: "Summary", also: "entity card hover card preview profile details" },
   { name: "Meter", also: "usage limit quota share percent" },
   { name: "Progress", also: "progress bar loading stacked done labeled completion" },
 ].sort((a, b) => a.name.localeCompare(b.name));

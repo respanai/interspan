@@ -34,11 +34,11 @@ Strict styling is optional: `npx interspan lint` fails where a stylesheet restyl
 | Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, Refresh, SplitButton |
 | Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
 | Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
-| Text | Accordion, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Prose, Quote, Sidenote, Steps, Text, Time |
+| Text | Accordion, Amount, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Name, Prose, Quote, Sidenote, Steps, Text, Time |
 | Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, Table, Tiles, Video, WorkBoard, WorkTag |
 | Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
 | Overlays | Dialog, Popover, Toast, Tooltip |
-| Charts | AreaChart, BarChart, LineChart, Meter, Progress, Sparkline, Stat, from `interspan/charts` |
+| Charts | AreaChart, BarChart, LineChart, Meter, Progress, Sparkline, Stat, Summary, from `interspan/charts` |
 | Code colors | `highlight` from `interspan/highlight`, with `shiki` |
 | Diagrams | `drawDiagram` from `interspan/diagram`, with `mermaid` |
 

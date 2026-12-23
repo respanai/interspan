@@ -14,6 +14,11 @@ const HOUR = 60 * MINUTE;
 type Currency = { sign: string; cents: number };
 const currencies = new Map<string, Currency>([["USD", { sign: "$", cents: 2 }]]);
 
+// The coins of ISO 4217: these have none, these have thousandths, the others hundredths. Browsers don't agree on them, and
+// a page made on a server would read otherwise in Safari.
+const NO_COINS = new Set("BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX UYI VND VUV XAF XOF XPF".split(" "));
+const THOUSANDTHS = new Set("BHD IQD JOD KWD LYD OMR TND".split(" "));
+
 /** A currency's sign, as English writes it before a number, and how many decimals its smallest coin has: € and 2, ¥ and 0. */
 function currencyOf(format: ChartFormat): Currency | undefined {
   const code = format === "money" ? "USD" : typeof format === "object" ? format.money.toUpperCase() : undefined;
@@ -25,7 +30,7 @@ function currencyOf(format: ChartFormat): Currency | undefined {
     const style = new Intl.NumberFormat("en-US", { style: "currency", currency: code });
     // A sign made of letters keeps the space after it: CHF 1.2K.
     const sign = style.formatToParts(1).reduce((s, part) => (part.type === "currency" || part.type === "literal" ? s + part.value : s), "");
-    currency = { sign, cents: style.resolvedOptions().maximumFractionDigits ?? 2 };
+    currency = { sign, cents: NO_COINS.has(code) ? 0 : THOUSANDTHS.has(code) ? 3 : 2 };
     currencies.set(code, currency);
   }
   return currency;
@@ -179,6 +184,24 @@ export function exact(v: number | null, format: ChartFormat): string {
   if (format === "percent") return `${sign}${GROUPED.format(Math.round(a * 1000) / 10)}%`;
   if (format === "duration") return `${sign}${duration(a)}`;
   return `${sign}${GROUPED.format(a)}`;
+}
+
+const FINE = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 3 });
+
+/** Exact, and what rounds to nearly nothing keeps three digits: $0.0031 and 0.042%, never $0.00 and 0%. */
+export function precise(v: number, format: ChartFormat): string {
+  const [times, from, unit] = format === "percent" ? [100, 1, "%"] : format === "duration" ? [1, 0.5, " ms"] : [1, 0.1, ""];
+  const a = Math.abs(v * times);
+  if (a === 0 || Number.isNaN(a) || a >= from) return exact(v, format);
+  return `${v < 0 ? "−" : ""}${currencyOf(format)?.sign ?? ""}${FINE.format(a)}${unit}`;
+}
+
+/** Short, and never none for a number that is some: 0.042% is <0.1%, not 0%. */
+export function short(v: number, format: ChartFormat): string {
+  const said = compact(v, format);
+  if (v === 0 || /[1-9]/.test(said)) return said;
+  const least = format === "percent" ? 0.001 : format === "duration" ? 1 : 10 ** -(currencyOf(format)?.cents ?? 1);
+  return `${v < 0 ? ">−" : "<"}${compact(least, format)}`;
 }
 
 function duration(ms: number) {

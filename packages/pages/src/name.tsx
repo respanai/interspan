@@ -1,0 +1,78 @@
+"use client";
+import { useContext, type ReactNode } from "react";
+import { flag } from "./flag";
+import { Anchor } from "./link";
+import { isFew, markedName, type NameMatch, type NamePart } from "./name-marks";
+import { InHoverCard, Tooltip } from "./tooltip";
+
+export type NameProps = {
+  /** What it is called. */
+  name: string;
+  /** An icon, a ProviderLogo or an Avatar before the name, at an icon's size. */
+  mark?: ReactNode;
+  /** Its own page. Without one it is words, as in a row that is a link itself. */
+  href?: string;
+  /** The name machines use: "claude-opus-5-5". In the tooltip. */
+  code?: string;
+  /** Beside the name too, quietly. */
+  showCode?: boolean;
+  /** What is wrong with it, as a square after the name. The words are in the tooltip and read out. */
+  state?: { tone: "warning" | "error"; label: string };
+  /** What was searched for, marked in the name, or in the code where only that has it. Or the place of each letter found, from 0. */
+  match?: NameMatch;
+  /** Onto more lines, in place of an ellipsis: where the name is the thing to read. */
+  wrap?: boolean;
+};
+
+const Marked = (props: { parts: NamePart[] }) => props.parts.map((part, i) => (part.isFound ? <mark key={i}>{part.text}</mark> : part.text));
+
+/**
+ * The name of a thing, in a sentence or a table's cell: a project, a person, a model. It stands on the line of the words
+ * around it, in their type. One line, ended by an ellipsis where there is no room, with the whole name in a tooltip.
+ * Inside a HoverCard it has no tooltip, since the card says more.
+ */
+export function Name(props: NameProps) {
+  const { state, code } = props;
+  const isInCard = useContext(InHoverCard);
+  const parts = markedName(props.name, code, props.showCode, props.match);
+  const hidden = [parts.code.length ? undefined : code, state?.label].filter(Boolean).join(", ");
+  const shared = { className: "interspan-name", "data-wrap": flag(props.wrap), "data-few": flag(isFew(parts)) };
+  const body = (
+    <>
+      {props.mark ? (
+        <span className="interspan-name-mark" aria-hidden="true">
+          {props.mark}
+        </span>
+      ) : null}
+      <span className="interspan-name-words">
+        <span className="interspan-name-text">
+          <Marked parts={parts.name} />
+        </span>
+        {parts.code.length ? (
+          <span className="interspan-name-code">
+            {" "}
+            <Marked parts={parts.code} />
+          </span>
+        ) : null}
+      </span>
+      {state ? (
+        <span className="interspan-name-state" data-tone={state.tone}>
+          <span className="interspan-visually-hidden">, {state.label}</span>
+        </span>
+      ) : null}
+    </>
+  );
+  const name = props.href ? (
+    <Anchor {...shared} href={props.href}>
+      {body}
+    </Anchor>
+  ) : (
+    <span {...shared}>{body}</span>
+  );
+  if (isInCard) return name;
+  return (
+    <Tooltip content={parts.code.length ? `${props.name} ${code}` : props.name} detail={hidden || undefined} whenCut={!hidden}>
+      {name}
+    </Tooltip>
+  );
+}

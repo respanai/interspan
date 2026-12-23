@@ -585,6 +585,12 @@ button.interspan-chart-name[aria-pressed="false"] {
 .interspan-stat-value[data-muted] {
   color: var(--interspan-color-text-tertiary);
 }
+.interspan-stat-value[data-tone="warning"] {
+  color: var(--interspan-color-warning-text);
+}
+.interspan-stat-value[data-tone="error"] {
+  color: var(--interspan-color-error);
+}
 /* A label that explains itself: dots under it, as a word with a definition has. */
 .interspan-stat-help {
   margin: 0;

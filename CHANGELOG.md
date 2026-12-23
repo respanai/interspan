@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.154.0 (2026-12-23)
+
+Amounts, names, and a card filled by parts
+
+- Amount: a short number, "$4.2K", with the exact one in its tooltip and read out, "$4,204.50". It takes the charts' formats and a unit.
+- Name: the name of a project, a person or a model, with a mark, a link, its code name and what is wrong with it. It stands in a sentence or a cell, ends in an ellipsis or wraps, and marks what a search found.
+- Summary: what is known about one thing, by parts: figures, a trend, facts, a short list and links. It fills a HoverCard or stands on a page, and keeps its places while it loads.
+- HoverCard: `onArrive` starts loading as the pointer arrives.
+- Tooltip: `whenCut` opens only over words that end in an ellipsis.
+- Stat: `tone` colors a number that is bad itself. Its exact number is in a tooltip and read out.
+- Charts and amounts: 17 currencies, such as HUF and COP, had cents in Safari and none on a server. Every browser now writes the same.
+- The same in `@interspan/solid`.
+
 ## 0.153.1 (2026-12-23)
 
 - Time: a date with its hour reads the same in Safari as on the server, "Oct 27, 6:56 PM". Safari wrote "Oct 27 at 6:56 PM" once the page woke, and the line got wider.

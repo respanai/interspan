@@ -1,4 +1,4 @@
-import { createEffect, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { createContext, createEffect, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
 import { Portal } from "solid-js/web";
 import { createPlacement, floatingHost } from "./float";
 import { Kbd } from "./kbd";
@@ -9,12 +9,18 @@ const WARM = 300;
 // One shows at a time. A tip stays a moment after the pointer leaves, so the pointer can cross onto it; the next one ends that moment.
 let leaving: { from: object; close: () => void } | undefined;
 
+/** Inside a HoverCard the card says what a tip would, so a Name in it opens none of its own. */
+export const InHoverCard = createContext(false);
+
+/** Whether an ellipsis ends any of its words. */
+const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
+
 /**
  * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
  * top: above its anchor, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
  * so the line it came from stays readable.
  */
-function createFloating(delays: { open: number; close: number }, forced: () => boolean | undefined, side: "top" | "bottom") {
+function createFloating(delays: { open: number; close: number }, forced: () => boolean | undefined, side: "top" | "bottom", whenCut: () => boolean | undefined = () => false, onArrive?: () => void) {
   const id = createUniqueId();
   const [anchor, setAnchor] = createSignal<HTMLSpanElement>();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -69,13 +75,19 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
     });
   });
 
+  const arrive = (now: boolean) => {
+    const el = anchor();
+    if (whenCut() && !(el && isCut(el))) return;
+    onArrive?.();
+    show(now);
+  };
   const anchorProps = {
     ref: setAnchor,
-    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
+    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && arrive(false),
     onPointerLeave: hide,
     // A press has answered what the words would say. They would only cover what it opened.
     onPointerDown: () => later(false, 0),
-    onFocusIn: (e: FocusEvent) => (e.target as Element).matches(":focus-visible") && show(true),
+    onFocusIn: (e: FocusEvent) => (e.target as Element).matches(":focus-visible") && arrive(true),
     onFocusOut: hide,
   };
   const host = () => floatingHost(anchor(), isOpen());
@@ -94,11 +106,13 @@ export function Tooltip(props: {
   keys?: string[];
   /** A second line, for what the words leave open. */
   detail?: string;
+  /** Only where an ellipsis ends the words under it, to say them whole. */
+  whenCut?: boolean;
   /** Whether it is open. */
   open?: boolean;
   children: JSX.Element;
 }) {
-  const f = createFloating({ open: 400, close: 100 }, () => props.open, "top");
+  const f = createFloating({ open: 400, close: 100 }, () => props.open, "top", () => props.whenCut);
   return (
     <>
       <span class="interspan-floating-anchor" {...f.anchorProps}>
@@ -132,10 +146,14 @@ export function Tooltip(props: {
 /**
  * A look at what a link leads to, above it so the lines under it stay readable, before you follow it. The card stays open while the pointer is on it.
  * Give a `title` and a `description`, and the card sets them: the title in ink at body size over a soft line at label size,
- * at one width. Or give a `preview` of the thing itself, a specimen or a picture.
+ * at one width. Or give a `preview` of the thing itself: a specimen, a picture, or a Summary of what is known about it.
  */
 export function HoverCard(
-  props: { children: JSX.Element } & (
+  props: {
+    children: JSX.Element;
+    /** Called as the pointer or the focus arrives, a moment before it opens: where to start loading. */
+    onArrive?: () => void;
+  } & (
     | {
       title: string;
       /** A line about it. */
@@ -150,11 +168,11 @@ export function HoverCard(
     }
   ),
 ) {
-  const f = createFloating({ open: 300, close: 150 }, () => undefined, "top");
+  const f = createFloating({ open: 300, close: 150 }, () => undefined, "top", undefined, () => props.onArrive?.());
   return (
     <>
       <span class="interspan-floating-anchor" {...f.anchorProps}>
-        {props.children}
+        <InHoverCard.Provider value={true}>{props.children}</InHoverCard.Provider>
       </span>
       <Show when={f.host().container}>
         {(container) => (

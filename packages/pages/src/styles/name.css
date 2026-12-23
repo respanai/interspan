@@ -1,0 +1,96 @@
+/* Name: a mark, a name and a code name on the line of the words around them. The mark centers on the capitals and takes no
+   height of its own, so a line with a name in it is as tall as one without. */
+@layer interspan.components {
+.interspan-name {
+  /* A grid lets a cell be narrower than the name: a flex row would hold the whole of it. It keeps five or so letters. */
+  display: inline-grid;
+  grid-template-columns: auto minmax(5em, max-content) auto;
+  align-items: baseline;
+  max-inline-size: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+/* On a phone a table shares what room there is by how little each cell can do with. A few letters are all needed. */
+.interspan-name[data-few] {
+  grid-template-columns: auto max-content auto;
+}
+.interspan-name-mark {
+  grid-column: 1;
+  display: inline-flex;
+  align-items: center;
+  block-size: 1cap;
+  margin-inline-end: var(--interspan-space-8);
+}
+/* An unseen letter gives the mark the words' line. */
+.interspan-name-mark::before {
+  content: "\200b";
+  inline-size: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-name-mark > :is(svg, img, .interspan-provider-logo) {
+  flex: none;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+/* A face is small here: two letters and no more. */
+.interspan-name-mark .interspan-avatar-mark {
+  inline-size: var(--interspan-size-icon-large);
+  block-size: var(--interspan-size-icon-large);
+}
+.interspan-name-words {
+  grid-column: 2;
+  min-inline-size: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interspan-name[data-wrap] .interspan-name-words {
+  overflow-x: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.interspan-name-code {
+  margin-inline-start: var(--interspan-space-4);
+  font-family: var(--interspan-font-family-mono);
+  font-size: var(--interspan-text-small);
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-name-state {
+  position: relative;
+  grid-column: 3;
+  inline-size: var(--interspan-space-8);
+  block-size: var(--interspan-space-8);
+  margin-inline-start: var(--interspan-space-8);
+  translate: 0 calc((var(--interspan-space-8) - 1cap) / 2);
+  background: var(--interspan-color-error);
+}
+.interspan-name-state[data-tone="warning"] {
+  background: var(--interspan-color-warning);
+}
+/* What a search found is in ink on a quiet fill, and the code comes forward with it. */
+.interspan-name mark {
+  background: color-mix(in oklch, var(--interspan-color-text) 14%, transparent);
+  color: var(--interspan-color-text);
+}
+/* In a sentence a link has a line under it, as every link there does. In a cell, a panel or a card it is known by its place,
+   and its line shows under the pointer. */
+a.interspan-name .interspan-name-text {
+  text-decoration: underline var(--interspan-color-text-quaternary) var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  :is(.interspan-table, .interspan-inspector, .interspan-properties, .interspan-summary) a.interspan-name:not(:hover) .interspan-name-text {
+    text-decoration-color: transparent;
+  }
+  a.interspan-name:hover .interspan-name-text {
+    text-decoration-color: currentColor;
+  }
+}
+@media (hover: none) {
+  a.interspan-name:active {
+    opacity: var(--interspan-opacity-pressed);
+  }
+}
+}
