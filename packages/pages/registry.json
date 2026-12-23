@@ -229,7 +229,6 @@
     "select": {
       "files": [
         "select.tsx",
-        "select-empty.ts",
         "field-error.ts",
         "validity.ts",
         "styles/select.css"

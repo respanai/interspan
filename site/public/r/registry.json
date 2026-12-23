@@ -720,11 +720,6 @@
           "target": "components/interspan/select.tsx"
         },
         {
-          "path": "packages/pages/src/select-empty.ts",
-          "type": "registry:file",
-          "target": "components/interspan/select-empty.ts"
-        },
-        {
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
