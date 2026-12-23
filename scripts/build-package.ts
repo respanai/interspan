@@ -15,6 +15,7 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, readdirSync, rmSync, wri
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import { buildSolid } from "./build-solid.ts";
+import { writeSolid } from "./solid-example.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const pkg = join(root, "packages/pages");
@@ -73,6 +74,8 @@ copyFileSync(join(root, "node_modules/@fontsource-variable/roboto-mono/LICENSE")
 mkdirSync(join(dist, "blocks"));
 const blocks = readdirSync(join(root, "site/blocks")).filter((f) => f.endsWith(".tsx"));
 for (const file of blocks) copyFileSync(join(root, "site/blocks", file), join(dist, "blocks", file));
+// Made here, as a release packs a fresh checkout, where nothing has written them yet.
+writeSolid();
 cpSync(join(root, "site/.solid/blocks"), join(dist, "blocks/solid"), { recursive: true });
 
 const size = (f: string) => readFileSync(join(dist, f)).length;
