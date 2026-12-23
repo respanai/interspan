@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.143.1 (2026-12-23)
+
+- Button: a plain full-width button at the end of a Form keeps its words centered under the button above. In a dialog over an app they sat half a padding to one side.
+- The same in `@interspan/solid`.
+
 ## 0.143.0 (2026-12-23)
 
 - Table: a row with a logo or a person beside its name reads from the name's first line. The figures and the menu used to center on the whole row, between the name's two lines.
