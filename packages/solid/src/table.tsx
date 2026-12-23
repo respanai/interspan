@@ -339,6 +339,7 @@ export function Table(props: {
   const on = () => (isByTime() ? props.paging?.onOlder : props.paging?.onNext);
   // Columns the reader made wide push the table past its room, so it swipes, before they squeeze the others to nothing.
   const sized = () => shown().filter((j) => at(j).width !== undefined);
+  const hasEdge = (j: number) => props.onResize !== undefined && props.header !== false && j !== takesRest();
   const isSizing = () => props.onResize !== undefined || sized().length > 0;
   const room = () => (sized().length ? `calc(${sized().reduce((sum, j) => sum + (at(j).width ?? 0), 0)}px + ${shown().length - sized().length} * var(--interspan-space-104))` : undefined);
   // Columns set by rule keep at least this between them, counted with the folded ones and without.
@@ -363,6 +364,8 @@ export function Table(props: {
                 {(j) => (
                   <th
                     scope="col"
+                    // The column's name alone: a screen reader reads it over every cell, without the box or the edge beside it.
+                    aria-label={hasEdge(j) || (j === lead() && props.selection) ? at(j).name || say("Actions") : undefined}
                     data-align={at(j).align ?? "start"}
                     data-narrow={flag(at(j).narrow)}
                     data-wide={flag(at(j).wide)}
@@ -393,7 +396,7 @@ export function Table(props: {
                       )}
                     </Show>
                     {nameOf(j)}
-                    <Show when={props.onResize && props.header !== false && j !== takesRest()}>
+                    <Show when={hasEdge(j)}>
                       <span
                         class="interspan-table-edge"
                         role="separator"

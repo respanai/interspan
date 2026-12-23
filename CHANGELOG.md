@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.152.5 (2026-12-23)
+
+- Table: a screen reader names a column by its name alone. With `onResize` it added the column's width, and with `selection` the box's label, over every cell.
+- Table: the edge a reader drags says its width in pixels, not a bare number.
+- The same in `@interspan/solid`.
+
 ## 0.152.4 (2026-12-23)
 
 - Table: a long name in a row with `onOpen` wraps inside its row, with the figures on its first line, as in a row with `href`. It ran over the rows above.

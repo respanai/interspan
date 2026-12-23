@@ -36,6 +36,7 @@ const scenes = {
       })}
     </div>
   ),
+  sizedTable: () => <I.Table label="Keys" columns={[{ name: "Name" }, { name: "Team", sortable: true }, { name: "", narrow: true }]} rows={[{ id: "a", cells: ["Production", "Growth", ""] }]} selection={{ selected: [], onChange: nothing }} onSort={nothing} onResize={nothing} />,
   nestedTable: () => (
     <I.Table label="Keys" columns={[{ name: "Name" }]} rows={[false, true].map((header) => ({ id: String(header), cells: ["Production"], open: true, detail: <I.Table label="Models" header={header} columns={[{ name: "Model" }]} rows={[["gpt-5.5"]]} /> }))} />
   ),

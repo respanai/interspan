@@ -341,6 +341,7 @@ export function Table(props: {
     const set = columns.filter((c) => c.narrow || c.align === "end").length;
     return `calc(${columns.length - set} * var(--interspan-space-104) + ${set} * (var(--interspan-space-24) + 8em))`;
   };
+  const hasEdge = (j: number) => props.onResize !== undefined && props.header !== false && j !== takesRest;
   const style = {
     "--interspan-table-all": least(shown.map(({ c }) => c)),
     "--interspan-table-unfolded": least(shown.flatMap(({ c, j }) => (folded.includes(j) ? [] : [c]))),
@@ -365,6 +366,8 @@ export function Table(props: {
                 <th
                   key={j}
                   scope="col"
+                  // The column's name alone: a screen reader reads it over every cell, without the box or the edge beside it.
+                  aria-label={hasEdge(j) || (j === lead && selection) ? c.name || say("Actions") : undefined}
                   data-align={c.align ?? "start"}
                   data-narrow={flag(c.narrow)}
                   data-wide={flag(c.wide)}
@@ -391,7 +394,7 @@ export function Table(props: {
                     </span>
                   ) : null}
                   {nameOf(c, j)}
-                  {props.onResize && props.header !== false && j !== takesRest ? (
+                  {hasEdge(j) ? (
                     <span
                       className="interspan-table-edge"
                       role="separator"

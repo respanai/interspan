@@ -3,6 +3,7 @@
 
 /** Every word Interspan writes itself. {braces} hold what the component fills in. */
 export const WORDS = [
+  "{count} pixels",
   "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms.",
   "{label}. Arrow keys move along it.",
   "Account",
