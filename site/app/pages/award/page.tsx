@@ -29,7 +29,7 @@ export default function Page() {
         of="NewAwards"
         rows={[
           ["label", "Read out for the list."],
-          ["items", "What was earned, in the order it arrives: art, name, count and description."],
+          ["items", "What was earned, in the order it arrives: art, name, count, was (the count before) and description. A level reached since is said in place of the description."],
         ]}
       /></Section>
     <Source name="award" />

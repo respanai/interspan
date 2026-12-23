@@ -71,8 +71,15 @@ export type NewAward = {
   art: AwardArt;
   /** How many times it was earned by now. */
   count: number;
-  /** What it is for, or what is new about it. */
+  /** How many times it was earned before. A level reached since then is said in place of the description. */
+  was: number;
+  /** What it is for. */
   description?: string;
+};
+
+const newsOf = ({ count, was, description }: NewAward) => {
+  const { level } = awardLevel(count);
+  return was > 0 && level > awardLevel(was).level ? say("Reached level {level}", { level }) : description;
 };
 
 /**
@@ -89,7 +96,7 @@ export function NewAwards(props: {
     <ul className="interspan-new-awards" aria-label={props.label}>
       {props.items.map((item, i) => (
         <li key={item.name} style={{ "--interspan-award-turn": i } as CSSProperties}>
-          <Award {...item} size="large" showName progress />
+          <Award name={item.name} art={item.art} count={item.count} description={newsOf(item)} size="large" showName progress />
         </li>
       ))}
     </ul>

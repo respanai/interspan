@@ -15,9 +15,9 @@ export default function AwardNew() {
         <NewAwards
           label="New badges"
           items={[
-            { art: "flag", name: "Goal met", count: 1, description: "A week at 100% or more" },
-            { art: "flame", name: "Every day", count: 5, description: "Reached level 2" },
-            { art: "crown", name: "First place", count: 3, description: "Best week on the team" },
+            { art: "flag", name: "Goal met", count: 1, was: 0, description: "A week at 100% or more" },
+            { art: "flame", name: "Every day", count: 5, was: 4, description: "Shipped all seven days" },
+            { art: "crown", name: "First place", count: 3, was: 2, description: "Best week on the team" },
           ]}
         />
       </Dialog>
