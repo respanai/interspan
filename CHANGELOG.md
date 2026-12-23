@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.144.2 (2026-12-23)
+
+- Toolbar: in an Inspector or a dialog its controls fill their column, as they do on the page.
+- ControlColumn: on a phone three segments fit it anywhere, not only beside a title.
+- Heading: on a phone a button inside an element of your own, to hide it at a width, is as tall and as wide as the buttons beside it.
+- The same in `@interspan/solid`.
+
 ## 0.144.1 (2026-12-23)
 
 - Button: a plain full-width button at the end of a Form keeps its words centered under the button above. In a dialog over an app they sat half a padding to one side.

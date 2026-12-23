@@ -177,10 +177,16 @@
     column-gap: var(--interspan-layout-gutter);
   }
   .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(.interspan-button:not([data-icon-only]), .interspan-file-button, .interspan-split, .interspan-clearable, .interspan-segmented, .interspan-choice, .interspan-control-column),
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > .interspan-floating-anchor > :is(.interspan-button:not([data-icon-only]), .interspan-file-button, .interspan-split, .interspan-clearable, .interspan-segmented, .interspan-choice, .interspan-control-column) {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > .interspan-floating-anchor > :is(.interspan-button:not([data-icon-only]), .interspan-file-button, .interspan-split, .interspan-clearable, .interspan-segmented, .interspan-choice, .interspan-control-column),
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(span, div):not([class*="interspan-"]):has(> .interspan-button:not([data-icon-only])),
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(span, div):not([class*="interspan-"]) > .interspan-button:not([data-icon-only]) {
     flex: 1 1 35%;
     max-inline-size: none;
     margin-inline: 0;
+  }
+  /* A button in an element of the page's own (to hide it at a width) fills that element's half. */
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(span, div):not([class*="interspan-"]) > .interspan-button:not([data-icon-only]) {
+    inline-size: 100%;
   }
   .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(> :nth-child(2)) > .interspan-control-column:has(.interspan-button[data-icon-only]) {
     flex-basis: 100%;

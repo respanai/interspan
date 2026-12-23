@@ -186,6 +186,35 @@ export async function measureOverlays(browser, base, eq) {
     }
     await p.setViewportSize(window0);
 
+    // On a phone: a toolbar in an Inspector fills its column, and a header button in an element of the page's own is a
+    // peer of the one beside it.
+    await p.setViewportSize({ width: 390, height: 900 });
+    await visit("/pages/toolbar/");
+    await p.locator(".example-stage").getByRole("button", { name: "Filters", exact: true }).click();
+    const drawer = await p.evaluate(() => {
+      const row = document.querySelector("dialog[open] .interspan-toolbar-row"), line = row.getBoundingClientRect();
+      const controls = [...row.querySelectorAll(".interspan-clearable, .interspan-segmented, .interspan-filters > .interspan-picker")];
+      return { controls: controls.length, off: Math.max(...controls.map((el) => Math.abs(el.getBoundingClientRect().left - line.left) + Math.abs(el.getBoundingClientRect().right - line.right))) };
+    });
+    eq("Controls in the Inspector's toolbar", drawer.controls, 3);
+    eq("The Inspector's toolbar controls fill its column", drawer.off, 0, 0.6);
+    await visit("/blocks/admin/view/");
+    const peers = await p.evaluate(() => {
+      const heading = document.querySelector('.interspan-page[data-layout="app"] .interspan-page-main .interspan-heading');
+      const actions = document.createElement("div"), span = document.createElement("span"), button = document.createElement("button");
+      actions.className = "interspan-heading-actions";
+      Object.assign(button.dataset, { size: "small", sizeDefault: "", variant: "secondary" });
+      button.className = "interspan-button"; button.innerHTML = '<span class="interspan-button-label">Export</span>';
+      span.append(button.cloneNode(true)); actions.append(button, span);
+      heading.querySelector(":scope > .interspan-heading-actions")?.remove();
+      heading.append(actions);
+      const [a, b] = [button, span.firstChild].map((el) => el.getBoundingClientRect());
+      return { height: b.height, tall: a.height - b.height, wide: a.width - b.width, top: a.top - b.top };
+    });
+    eq("A wrapped header button is a finger high", peers.height, 44);
+    eq("A wrapped header button matches the one beside it", Math.abs(peers.tall) + Math.abs(peers.wide) + Math.abs(peers.top), 0, 0.6);
+    await p.setViewportSize(window0);
+
     // Toasts: three at most, pressable over a modal dialog, reached with F6.
     await visit("/pages/toast/");
     const toasts = p.locator(".interspan-toast:not([data-leaving])");
