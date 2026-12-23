@@ -1,4 +1,4 @@
-import { createMemo, createEffect, createSignal, For, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js";
+import { createMemo, createEffect, createSignal, For, Index, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js";
 import { Anchor } from "./link";
 import { flag } from "./flag";
 import type { ProviderName } from "./provider-logo";
@@ -456,21 +456,22 @@ export function ChartTip(props: {
       <Show when={props.rows.length}>
       <table>
         <tbody>
-          <For each={props.rows}>
+          {/* By place, not name: the rows change order with their values, and moving one restyles the whole chart. */}
+          <Index each={props.rows}>
             {(r) => (
-              <tr data-total={flag(r.total)} data-aimed={flag(r.isAimed)}>
-                <Show when={r.name}>
+              <tr data-total={flag(r().total)} data-aimed={flag(r().isAimed)}>
+                <Show when={r().name}>
                   <th scope="row">
-                    <Show when={!r.total}>
-                      <i class="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />
+                    <Show when={!r().total}>
+                      <i class="interspan-chart-swatch" data-tone={r().tone} data-shade={r().shade} data-field={flag(r().field)} data-dashed={flag(r().dashed)} />
                     </Show>
-                    {r.name}
+                    {r().name}
                   </th>
                 </Show>
-                <td data-alone={flag(!r.name)}>{r.value}</td>
+                <td data-alone={flag(!r().name)}>{r().value}</td>
               </tr>
             )}
-          </For>
+          </Index>
         </tbody>
       </table>
       </Show>

@@ -68,7 +68,7 @@ export default function Admin() {
       brand={{ logo: <Text as="span" size="heading">Respan</Text>, href: "#home", label: "Respan" }}
       home="#home"
       nav={{ groups: NAV, current: "#honeypot" }}
-      account={{ name: "andy@respan.ai", items: [{ name: "Sign out", form: "sign-out" }] }}
+      account={{ name: "maya@acme.com", items: [{ name: "Sign out", form: "sign-out" }] }}
     >
       <form id="sign-out" action="#signed-out" hidden />
       <Heading title="Honeypot" description="Requests to paths no customer calls" />

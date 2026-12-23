@@ -368,6 +368,10 @@ main:focus {
   .wall-cut {
     max-height: calc(var(--interspan-space-104) * 16);
   }
+  /* In one column the wall is cut before its eighth place, so those are never laid out. */
+  .wall-cut .wall-cell:nth-child(n + 8) {
+    display: none;
+  }
   .wall-pad {
     padding: var(--interspan-space-16);
   }

@@ -1,7 +1,7 @@
 import { createContext, splitProps, useContext, type Component, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { passThrough, type PassThroughProps } from "./flag";
-import { opening, type LinkOpening } from "./link-opening";
+import { opening, safeHref, type LinkOpening } from "./link-opening";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
 
@@ -32,9 +32,10 @@ const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || /^(mailto|t
 /** An <a>, or the provider's link for a page on this site. Every component that renders an href renders it through this. */
 export function Anchor(props: AnchorProps) {
   const Provided = useContext(LinkComponent);
-  const isPlain = () => !Provided || isExternal(props.href) || props.href.startsWith("#") || props.download !== undefined;
-  const [, plain] = splitProps(props, ["prefetch"]);
-  return <Dynamic component={isPlain() || !Provided ? "a" : Provided} {...(isPlain() ? plain : props)} />;
+  const href = () => safeHref(props.href);
+  const isPlain = () => !Provided || href() === undefined || isExternal(props.href) || props.href.startsWith("#") || props.download !== undefined;
+  const [, plain] = splitProps(props, ["prefetch", "href"]);
+  return <Dynamic component={isPlain() || !Provided ? "a" : Provided} {...plain} prefetch={isPlain() ? undefined : props.prefetch} href={href()} />;
 }
 
 /**

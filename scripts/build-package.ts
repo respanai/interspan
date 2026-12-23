@@ -60,6 +60,10 @@ writeFileSync(join(dist, "style.css"), header + inline(join(src, "style.css")));
 // The docs layout has its own stylesheet: it sets the header and the frame for a docs site, so it is not in style.css.
 writeFileSync(join(dist, "docs/style.css"), inline(join(src, "styles/docs.css")));
 writeFileSync(join(dist, "roboto-mono.css"), inline(join(src, "fonts-roboto-mono.css")));
+// What TypeScript reads for every stylesheet: 7 checks that an import has types, and a stylesheet exports nothing.
+writeFileSync(join(dist, "style.css.d.ts"), "export {};\n");
+// The registry stands outside src. Compiled, since Node won't strip types from a file in node_modules.
+execFileSync(join(root, "node_modules/.bin/tsc"), [join(pkg, "registry.ts"), "--declaration", "--outDir", dist, "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--ignoreConfig"], { stdio: "inherit" });
 // Every typeface travels with its license: the fonts are under the SIL Open Font License, not MIT.
 copyFileSync(join(root, "site/public/fonts/respan-mono/OFL.txt"), join(dist, "fonts", "OFL-respan-mono.txt"));
 copyFileSync(join(root, "node_modules/@fontsource-variable/inter/LICENSE"), join(dist, "fonts", "OFL-inter.txt"));
@@ -74,7 +78,7 @@ const size = (f: string) => readFileSync(join(dist, f)).length;
 console.log(`package: ${readdirSync(dist).filter((f) => f.endsWith(".js")).length} modules, style.css ${(size("style.css") / 1024).toFixed(0)} KB, ${fonts.size} font files`);
 
 // 5. One package per framework, on the same stylesheet and fonts, at the same version.
-const shared = ["style.css", "roboto-mono.css", "fonts"];
+const shared = ["style.css", "style.css.d.ts", "roboto-mono.css", "fonts"];
 const version = JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version as string;
 const stamp = (dir: string) => {
   const file = join(dir, "package.json");

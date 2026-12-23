@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useSyncExternalStore } from "react";
+import { memo, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useSyncExternalStore } from "react";
 import { Anchor } from "./link";
 import { flag } from "./flag";
 import type { ProviderName } from "./provider-logo";
@@ -424,8 +424,9 @@ export function ChartTip(props: {
       {props.rows.length ? (
       <table>
         <tbody>
-          {props.rows.map((r) => (
-            <tr key={r.name} data-total={flag(r.total)} data-aimed={flag(r.isAimed)}>
+          {/* By place, not name: the rows change order with their values, and moving one restyles the whole chart. */}
+          {props.rows.map((r, i) => (
+            <tr key={i} data-total={flag(r.total)} data-aimed={flag(r.isAimed)}>
               {r.name ? (
                 <th scope="row">
                   {r.total ? null : <i className="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />}
@@ -446,8 +447,23 @@ const never = () => () => {};
 /** False on the server and in the first drawing after it, then true. */
 export const useHydrated = () => useSyncExternalStore(never, () => true, () => false);
 
-/** The numbers behind a chart, as a table a screen reader can walk. */
-export function ChartTable<R extends Row>(props: { label: string; rows: readonly R[]; xLabel: (row: R, i: number) => string; series: (Series & { format?: ChartFormat })[]; format: ChartFormat }) {
+type ChartTableProps<R extends Row> = {
+  label: string;
+  rows: readonly R[];
+  xLabel: (row: R, i: number) => string;
+  /** What `xLabel` reads besides the rows. */
+  x: string;
+  series: (Series & { format?: ChartFormat })[];
+  format: ChartFormat;
+};
+const told = <R extends Row>({ label, x, series, format }: ChartTableProps<R>) => JSON.stringify([label, x, series.map((s) => [s.key, s.name, s.format]), format]);
+
+/**
+ * The numbers behind a chart, as a table a screen reader can walk. It holds every value, so it is drawn again only when
+ * they change, never as the pointer moves over the plot.
+ */
+export const ChartTable = memo(ChartNumbers, (a, b) => a.rows === b.rows && told(a) === told(b)) as typeof ChartNumbers;
+function ChartNumbers<R extends Row>(props: ChartTableProps<R>) {
   const walked = walkedRows(props.label, props.rows);
   return (
     // A table keeps its content's width whatever width it is given, so the hiding box is a div around it.

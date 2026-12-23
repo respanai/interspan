@@ -11,6 +11,7 @@ import { onFormReset, ownValue, type OwnValue } from "./own-value";
 import { isComposing, spendPress } from "./press";
 import { validity } from "./validity";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
+import { drawnAround, drawnOnScroll, NONE_DRAWN, placeKeeper, widest, type Drawn } from "./picker-window";
 
 /** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
 export type PickerOption = {
@@ -162,6 +163,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const listId = `${id}-list`;
   const [trigger, setTrigger] = createSignal<HTMLButtonElement>();
   let search: HTMLInputElement | undefined;
+  let list: HTMLDivElement | undefined;
   const [isOpen, setIsOpen] = createSignal(false);
   const [panel, setPanel] = createPlacement(isOpen, trigger, "bottom", !props.icon);
   const [active, setActive] = createSignal(0);
@@ -218,6 +220,18 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const at = () => (rows()[Math.min(active(), last())]?.kind === "action" && !hasMoved() ? -1 : Math.min(active(), last()));
   const step = () => (rows()[last()]?.kind === "action" ? rows()[last()] : undefined);
   const matches = () => rows().length - (step() ? 1 : 0);
+  // Of a long list only the rows around the one in focus are drawn (picker-window.ts).
+  const [asked, setAsked] = createSignal(NONE_DRAWN);
+  let answered = NONE_DRAWN;
+  const drawn = createMemo<Drawn>((before) => {
+    // What a scroll or a new search asks for is taken once; after that the list goes on from what it drew.
+    const now = asked() === answered ? before : asked();
+    answered = asked();
+    return isOpen() ? drawnAround(now, at(), matches()) : NONE_DRAWN;
+  }, NONE_DRAWN);
+  const isPart = () => drawn().to - drawn().from < matches();
+  const sizer = createMemo(() => (isPart() && isOpen() && !load() ? widest(rows()) : undefined));
+  const keepPlace = placeKeeper();
 
   const nameOf = (value: string) => options().find((o) => o.value === value)?.label ?? value;
   const isField = () => props.variant === "field";
@@ -243,6 +257,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const type = (words: string, rest?: number) => {
     setQuery(words);
     setActive(0);
+    setAsked({ ...NONE_DRAWN });
     setHasMoved(false);
     const find = load();
     if (find) loader.find(words.trim(), find, rest);
@@ -301,9 +316,15 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
     // After the panel is in the page: opened again, it is made and mounted in one pass, and takes no focus before that.
     if (isOpen() && isSearchable() && panel()) queueMicrotask(() => search?.focus({ preventScroll: true }));
   });
-  // The active row stays in view as the arrows move it.
+  // Before the paint, so rows added above never move the ones in view.
   createEffect(
-    on([at, isOpen, panel], ([index, isOpenNow, el]) => {
+    on([drawn, isOpen, panel], ([now, isOpenNow]) => {
+      if (isOpenNow && list) keepPlace(list, now.from);
+    }),
+  );
+  // The active row stays in view as the arrows move it, and as typing changes the rows around it.
+  createEffect(
+    on([at, isOpen, panel, query], ([index, isOpenNow, el]) => {
       if (isOpenNow) el?.querySelector(`[data-index="${index}"]`)?.scrollIntoView({ block: "nearest" });
     }),
   );
@@ -398,6 +419,8 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
       class="interspan-picker-option"
       role="option"
       aria-selected={r.row.isSelected}
+      aria-setsize={isPart() ? rows().length : undefined}
+      aria-posinset={isPart() ? r.index + 1 : undefined}
       data-active={flag(r.index === at())}
       data-kind={r.row.kind}
       onPointerMove={() => {
@@ -549,6 +572,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
                 </div>
               </Show>
               <div
+                ref={list}
                 class="interspan-picker-list interspan-scroll"
                 data-axis="y"
                 id={listId}
@@ -558,8 +582,25 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
                 aria-busy={loaded().status === "loading" || undefined}
                 // A press on a row keeps focus where the keys go.
                 onMouseDown={(e) => e.preventDefault()}
+                onScroll={(e) => isPart() && setAsked(drawnOnScroll(drawn(), e.currentTarget, matches()))}
               >
-                <For each={pickerParts(step() ? rows().slice(0, -1) : rows())}>
+                <Show when={sizer()}>
+                  {(row) => (
+                    <div class="interspan-picker-option" data-sizer="" aria-hidden="true">
+                      <span class="interspan-picker-option-label">
+                        <Show when={hasIcons()}>
+                          <span class="interspan-picker-icon" />
+                        </Show>
+                        {(row().note?.length ?? 0) > row().label.length ? row().note : row().label}
+                      </span>
+                      <Show when={row().count !== undefined}>
+                        <span class="interspan-picker-count">{countWords(row().count ?? 0)}</span>
+                      </Show>
+                      <span class="interspan-picker-tick" />
+                    </div>
+                  )}
+                </Show>
+                <For each={pickerParts(rows().slice(drawn().from, drawn().to), drawn().from)}>
                   {(part, n) => (
                     <Show when={part.name} fallback={<For each={part.rows}>{(r) => <OptionRow {...r} />}</For>}>
                       <div role="group" aria-label={part.name}>

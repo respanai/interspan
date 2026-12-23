@@ -1,5 +1,5 @@
 {
-  "version": "0.146.0",
+  "version": "0.147.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -16,6 +16,7 @@
         "styles/scroll.css",
         "scroll-thumb.tsx",
         "scroll-state.ts",
+        "layout-queue.ts",
         "focus-stop.ts",
         "zoom.ts",
         "advice.ts",
@@ -155,6 +156,7 @@
       "files": [
         "command.tsx",
         "command-match.ts",
+        "link-opening.ts",
         "option-loader.ts",
         "styles/command.css"
       ],
@@ -227,6 +229,7 @@
     "select": {
       "files": [
         "select.tsx",
+        "select-empty.ts",
         "field-error.ts",
         "validity.ts",
         "styles/select.css"
@@ -250,6 +253,7 @@
         "picker.tsx",
         "clearable.tsx",
         "picker-rows.ts",
+        "picker-window.ts",
         "picker-span.ts",
         "option-loader.ts",
         "float.ts",
@@ -610,6 +614,7 @@
     "provider-logo": {
       "files": [
         "provider-logo.tsx",
+        "provider-picture.tsx",
         "styles/provider-logo.css"
       ]
     },

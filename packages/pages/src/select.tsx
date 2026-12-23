@@ -99,6 +99,7 @@ export function Select(
       <span className="interspan-select-control">
         {props.valueIcon && <span className="interspan-select-mark" aria-hidden="true">{props.valueIcon}</span>}
         <select
+          data-empty={flag(chosen === "")}
           title={props.valueIcon ? props.options.find(option => option.value === props.value)?.label : undefined}
           {...passThrough(props)}
           ref={setSelect}

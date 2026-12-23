@@ -93,6 +93,7 @@ export function Select(
         {props.valueIcon && <span class="interspan-select-mark" aria-hidden="true">{props.valueIcon}</span>}
         <select
           title={props.valueIcon ? props.options.find(option => option.value === props.value)?.label : undefined}
+          data-empty={flag(chosen() === "")}
           {...passThrough(props)}
           ref={(el) => {
             select = el;

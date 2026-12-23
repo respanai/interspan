@@ -68,6 +68,11 @@
           "target": "components/interspan/scroll-state.ts"
         },
         {
+          "path": "packages/pages/src/layout-queue.ts",
+          "type": "registry:file",
+          "target": "components/interspan/layout-queue.ts"
+        },
+        {
           "path": "packages/pages/src/focus-stop.ts",
           "type": "registry:file",
           "target": "components/interspan/focus-stop.ts"
@@ -477,6 +482,11 @@
           "target": "components/interspan/command-match.ts"
         },
         {
+          "path": "packages/pages/src/link-opening.ts",
+          "type": "registry:file",
+          "target": "components/interspan/link-opening.ts"
+        },
+        {
           "path": "packages/pages/src/option-loader.ts",
           "type": "registry:file",
           "target": "components/interspan/option-loader.ts"
@@ -710,6 +720,11 @@
           "target": "components/interspan/select.tsx"
         },
         {
+          "path": "packages/pages/src/select-empty.ts",
+          "type": "registry:file",
+          "target": "components/interspan/select-empty.ts"
+        },
+        {
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
@@ -777,6 +792,11 @@
           "path": "packages/pages/src/picker-rows.ts",
           "type": "registry:file",
           "target": "components/interspan/picker-rows.ts"
+        },
+        {
+          "path": "packages/pages/src/picker-window.ts",
+          "type": "registry:file",
+          "target": "components/interspan/picker-window.ts"
         },
         {
           "path": "packages/pages/src/picker-span.ts",
@@ -1788,6 +1808,11 @@
           "path": "packages/pages/src/provider-logo.tsx",
           "type": "registry:file",
           "target": "components/interspan/provider-logo.tsx"
+        },
+        {
+          "path": "packages/pages/src/provider-picture.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/provider-picture.tsx"
         },
         {
           "path": "packages/pages/src/styles/provider-logo.css",

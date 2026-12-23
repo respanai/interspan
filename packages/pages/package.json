@@ -1,6 +1,6 @@
 {
   "name": "interspan",
-  "version": "0.146.0",
+  "version": "0.147.0",
   "description": "Open source React design system by Respan. Install it, import one stylesheet, use the components.",
   "keywords": [
     "react",
@@ -53,7 +53,10 @@
       "types": "./dist/docs/index.d.ts",
       "default": "./dist/docs/index.js"
     },
-    "./docs/style.css": "./dist/docs/style.css",
+    "./docs/style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/docs/style.css"
+    },
     "./highlight": {
       "types": "./dist/highlight.d.ts",
       "default": "./dist/highlight.js"
@@ -62,17 +65,38 @@
       "types": "./dist/diagram.d.ts",
       "default": "./dist/diagram.js"
     },
-    "./pages/style.css": "./dist/style.css",
-    "./pages/roboto-mono.css": "./dist/roboto-mono.css",
+    "./pages/style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./pages/roboto-mono.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/roboto-mono.css"
+    },
     "./pages/tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
     },
-    "./pages/tokens.css": "./src/tokens.css",
-    "./pages/interspan.css": "./src/interspan.css",
-    "./pages/fonts.css": "./src/fonts.css",
-    "./pages/fonts-roboto-mono.css": "./src/fonts-roboto-mono.css",
-    "./pages/registry": "./registry.ts"
+    "./pages/tokens.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./src/tokens.css"
+    },
+    "./pages/interspan.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./src/interspan.css"
+    },
+    "./pages/fonts.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./src/fonts.css"
+    },
+    "./pages/fonts-roboto-mono.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./src/fonts-roboto-mono.css"
+    },
+    "./pages/registry": {
+      "types": "./dist/registry.d.ts",
+      "default": "./dist/registry.js"
+    }
   },
   "scripts": {
     "prepack": "node ../../scripts/build-package.ts"

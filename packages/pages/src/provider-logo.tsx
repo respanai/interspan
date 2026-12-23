@@ -1,4 +1,5 @@
-"use client";
+import { ProviderPicture } from "./provider-picture";
+
 /**
  * Provider logos, one color: each takes the color of the text around it, so it works on any background, light or dark.
  * The set an AI product needs on an integrations or models page. A name outside the set is a type error.
@@ -131,19 +132,4 @@ export function ProviderLogo(
       </svg>
     </span>
   );
-}
-
-function ProviderPicture(props: { src: string | null; label: string; decorative?: boolean; size?: "icon" }) {
-  const { src, label } = props;
-  return (
-    <span className="interspan-provider-logo" data-size={props.size} data-picture="" role={props.decorative ? undefined : "img"} aria-label={props.decorative ? undefined : label} aria-hidden={props.decorative ? true : undefined}>
-      <span className="interspan-provider-logo-letter">{label.trim().slice(0, 1).toUpperCase()}</span>
-      {src ? <img key={src} ref={syncPicture} src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => syncPicture(e.currentTarget)} onError={(e) => syncPicture(e.currentTarget)} /> : null}
-    </span>
-  );
-}
-
-// The load or error event can precede hydration. Check the mounted image too.
-function syncPicture(image: HTMLImageElement | null) {
-  if (image) image.toggleAttribute("data-loaded", image.complete && image.naturalWidth > 0);
 }
