@@ -1,4 +1,5 @@
 import { createEffect, createMemo, createSignal, createUniqueId, For, on, onCleanup, Show, untrack, type JSX } from "solid-js";
+import { safeHref } from "./link-opening";
 import { focusStop } from "./focus-stop";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
@@ -150,7 +151,7 @@ export function TabLinks(props: { label: string; tabs: TabLink[]; current: strin
       <div ref={list} class="interspan-tabs-list">
         <For each={props.tabs}>
           {(tab) => (
-            <a class="interspan-tab" href={tab.href} aria-current={tab.name === props.current ? "page" : undefined}>
+            <a class="interspan-tab" href={safeHref(tab.href)} aria-current={tab.name === props.current ? "page" : undefined}>
               {tab.name}
               <TabCount count={tab.count} />
             </a>

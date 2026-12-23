@@ -85,7 +85,7 @@ export default function Page() {
                 highlight
               </Code>,
               "code, lang, theme",
-              "Colors code with Shiki. From /highlight, with shiki installed. Any Shiki language; an unknown one stays plain. Theme: interspan, any Shiki theme, or a light and dark pair.",
+              "Colors code with Shiki. From /highlight, with shiki installed. Any Shiki language; an unknown one stays plain. Theme: interspan, any Shiki theme, or a light and dark pair. In Next.js with Cache Components, call it and drawDiagram in a function marked \"use cache\".",
             ],
             [
               <Code key="6" copy>

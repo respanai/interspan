@@ -1,5 +1,6 @@
-import { type JSX, createEffect, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
+import { type JSX, createEffect, createSignal, createUniqueId, For, onCleanup, onMount, Show, untrack } from "solid-js";
 import { flag } from "./flag";
+import { watchEmpty, writeEmpty } from "./select-empty";
 import { validity } from "./validity";
 
 export type SelectOption = { value: string; label: string };
@@ -46,6 +47,10 @@ export function Select(
     void props.options;
     const value = props.value ?? untrack(() => initial);
     if (value !== undefined) select.value = value;
+    if (props.value === undefined) writeEmpty(select);
+  });
+  onMount(() => {
+    if (props.value === undefined) onCleanup(watchEmpty(select));
   });
   return (
     <div
@@ -64,6 +69,7 @@ export function Select(
         <select
           title={props.valueIcon ? props.options.find(option => option.value === props.value)?.label : undefined}
           ref={select}
+          data-empty={flag((props.value ?? initial ?? untrack(() => props.options[0]?.value)) === "")}
           id={id}
           name={props.name}
           required={props.required}

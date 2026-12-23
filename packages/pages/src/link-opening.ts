@@ -22,3 +22,8 @@ export function opening(props: LinkOpening & { href: string }) {
     rel: isOut ? "noreferrer" : isNewTab ? "noopener" : undefined,
   };
 }
+
+// A script written as an address, however it is spelled: React's own rule. React takes these out of every href; Solid, and a page's own location, do not.
+const SCRIPT = /^[\u0000-\u001f ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
+/** An address as a link may hold it: none when it would run a script, as one written by someone else can. */
+export const safeHref = <Href extends string | undefined>(href: Href) => (href !== undefined && SCRIPT.test(href) ? undefined : href);

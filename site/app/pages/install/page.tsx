@@ -133,6 +133,11 @@ const RESETS = `/* Name your layers first, yours before Interspan's, so Interspa
   }
 }`;
 
+const POLICY = `Content-Security-Policy:
+  script-src 'self' 'nonce-{random}';
+  style-src 'self';
+  style-src-attr 'unsafe-inline';`;
+
 const STRICT = `{
   "scripts": {
     "build": "interspan lint && next build"
@@ -206,6 +211,12 @@ export default function Page() {
         </Text>
         <CodeBlock title="app/layout.tsx" code={FONT_LAYOUT} />
         <CodeBlock title="app/globals.css" code={FONT_CSS} />
+      </Section>
+      <Section name="Content security policy">
+        <Text size="body">
+          Components set a few sizes and places in a <Code>style</Code> attribute, so allow those with <Code copy>style-src-attr</Code>. If your page runs <Code copy>modeScript</Code>, give its script tag your nonce.
+        </Text>
+        <CodeBlock code={POLICY} />
       </Section>
       <Section name="Strict styling">
         <Text size="body">

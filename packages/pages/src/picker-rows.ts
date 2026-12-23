@@ -35,10 +35,11 @@ export function pickerRows<Icon>(list: {
   return rows;
 }
 
-/** The rows in the parts they are listed in: those next to each other under one name, each with its place among them all. */
-export function pickerParts<Icon>(rows: readonly PickerRow<Icon>[]) {
+/** The rows in the parts they are listed in: those next to each other under one name, each with its place among them all. `from`: the place of the first of these. */
+export function pickerParts<Icon>(rows: readonly PickerRow<Icon>[], from = 0) {
   const parts: { name: string | undefined; rows: { row: PickerRow<Icon>; index: number }[] }[] = [];
-  rows.forEach((row, index) => {
+  rows.forEach((row, i) => {
+    const index = from + i;
     const part = parts.at(-1);
     if (part && part.name === row.group) part.rows.push({ row, index });
     else parts.push({ name: row.group, rows: [{ row, index }] });

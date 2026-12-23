@@ -1,6 +1,7 @@
 "use client";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { flag } from "./flag";
+import { watchEmpty } from "./select-empty";
 import { useValidity } from "./validity";
 
 export type SelectOption = { value: string; label: string };
@@ -40,6 +41,10 @@ export function Select(
   const isPressing = useRef(false);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const errorId = `${id}-error`;
+  const select = useRef<HTMLSelectElement>(null);
+  const isOwned = props.value !== undefined;
+  const initial = props.defaultValue ?? (props.placeholder ? "" : props.options[0]?.value);
+  useEffect(() => (isOwned || !select.current ? undefined : watchEmpty(select.current)), [isOwned]);
   return (
     <div
       className="interspan-field interspan-select"
@@ -55,6 +60,8 @@ export function Select(
       <span className="interspan-select-control">
         {props.valueIcon && <span className="interspan-select-mark" aria-hidden="true">{props.valueIcon}</span>}
         <select
+          ref={select}
+          data-empty={flag((props.value ?? initial) === "")}
           title={props.valueIcon ? props.options.find(option => option.value === props.value)?.label : undefined}
           id={id}
           name={props.name}

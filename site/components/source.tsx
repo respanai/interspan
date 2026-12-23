@@ -1,19 +1,17 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { CodeBlock, Tabs, Text } from "interspan/pages";
-import { highlight } from "interspan/highlight";
 import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/pages/registry";
 import { Section } from "./doc";
+import { REPO } from "./meta";
+import { readSource, sourceHref } from "./source-files";
+import { SourceTabs } from "./source-tabs";
 
-const src = join(process.cwd(), "../packages/pages/src");
-const read = (file: string) => readFileSync(join(src, file), "utf8").trimEnd();
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 
 const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkline", "stat", "meter", "progress"]);
 const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
 
 /** How to add a component to a project, then every line of it: the component and its styles. */
-export async function Source(props: { name: Exclude<RegistryName, "base"> }) {
+export function Source(props: { name: Exclude<RegistryName, "base"> }) {
   const item: RegistryItem = registry[props.name];
   const needs: RegistryName[] = ["base", ...((item.needs ?? []) as RegistryName[]), props.name];
   const css = needs.flatMap(stylesOf);
@@ -47,12 +45,14 @@ export async function Source(props: { name: Exclude<RegistryName, "base"> }) {
         />
       </Section>
       <Section name="Source">
-        <Tabs label="Source" variant="switch" tabs={await Promise.all(
-            item.files.map(async (file) => ({
-              name: file.replace("styles/", ""),
-              content: <CodeBlock code={await highlight(read(file), file.split(".").pop() ?? "text")} />,
-            })),
-          )} />
+        <SourceTabs
+          files={item.files.map((file) => ({
+            name: file.replace("styles/", ""),
+            href: sourceHref(file),
+            github: `${REPO}/blob/main/packages/pages/src/${file}`,
+            lines: readSource(file).split("\n").length,
+          }))}
+        />
       </Section>
     </>
   );

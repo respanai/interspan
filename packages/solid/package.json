@@ -1,6 +1,6 @@
 {
   "name": "@interspan/solid",
-  "version": "0.144.0",
+  "version": "0.145.0",
   "description": "Interspan for SolidJS: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "solid",
@@ -53,8 +53,14 @@
       "types": "./dist/diagram.d.ts",
       "default": "./dist/diagram.js"
     },
-    "./style.css": "./dist/style.css",
-    "./roboto-mono.css": "./dist/roboto-mono.css",
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./roboto-mono.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/roboto-mono.css"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"

@@ -22,7 +22,8 @@
     background-color var(--interspan-duration-fast),
     outline-color var(--interspan-duration-fast);
 }
-.interspan-select select:has(option[value=""]:checked) {
+/* Nothing chosen. Set by the component: :has(option:checked) would cost every tick of a checkbox on the page. */
+.interspan-select select[data-empty] {
   color: var(--interspan-color-text-secondary);
 }
 .interspan-select select option {

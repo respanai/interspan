@@ -1,6 +1,6 @@
 {
   "name": "@interspan/react",
-  "version": "0.144.0",
+  "version": "0.145.0",
   "description": "Interspan for React: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "react",
@@ -46,7 +46,10 @@
       "types": "./dist/docs/index.d.ts",
       "default": "./dist/docs/index.js"
     },
-    "./docs/style.css": "./dist/docs/style.css",
+    "./docs/style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/docs/style.css"
+    },
     "./highlight": {
       "types": "./dist/highlight.d.ts",
       "default": "./dist/highlight.js"
@@ -55,8 +58,14 @@
       "types": "./dist/diagram.d.ts",
       "default": "./dist/diagram.js"
     },
-    "./style.css": "./dist/style.css",
-    "./roboto-mono.css": "./dist/roboto-mono.css",
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./roboto-mono.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/roboto-mono.css"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"

@@ -73,6 +73,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSIONS: ${{ needs.build.outputs.versions }}
         run: |
+          set -o pipefail
           names="interspan"
           if curl -s https://registry.npmjs.org/-/org/interspan/package | grep -q "Scope not found"; then
             echo "::warning::npm has no @interspan organization, so @interspan/react and @interspan/solid are not published"
@@ -83,6 +84,9 @@ jobs:
             for name in $names; do
               if npm view --prefer-online "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
               file=$(echo "$name" | tr -d @ | tr / -)
-              npm publish "./release/$version/$file-$version.tgz" --access public --provenance --ignore-scripts
+              if npm publish "./release/$version/$file-$version.tgz" --access public --provenance --ignore-scripts 2>&1 | tee publish.log; then continue; fi
+              # npm takes a minute to list what it has just been given, and refuses it a second time.
+              grep -qE "previously staged version|cannot publish over" publish.log || exit 1
+              echo "$name@$version was already sent to npm"
             done
           done

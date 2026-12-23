@@ -263,7 +263,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} x={`${props.x} ${props.timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >

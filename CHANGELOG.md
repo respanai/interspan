@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.145.0 (2026-12-23)
+
+- Table: ticking a row no longer slows down with the page. In a table of 500 rows the browser restyled for 223 ms, now 5.
+- Picker: a long list opens at once. Only the rows near the reader are drawn, so 5,000 options open in 0.13 s, not 3.9.
+- Charts: the hover follows the pointer on long data. The hidden table behind a chart is no longer rebuilt at each move.
+- Scrolling boxes are measured together before the first paint, so a page with many code blocks or tables is ready sooner.
+- Links: an address that would run a script is never set, in Link, Command, Pager, Tabs, MessageRun and charts, in React and SolidJS.
+- ProviderLogo renders on the server.
+- API docs: a request goes straight to the API. To send it through your own server, pass `relay={{ path, header }}` to ApiPage. The page no longer assumes one.
+- API docs: the sample key reads `YOUR_API_KEY`.
+- `interspan add`: `--dir=path` works, and a flag it does not know stops it.
+- Types for the stylesheet imports, and `interspan/pages/registry` is compiled JavaScript.
+- The same in `@interspan/solid`.
+
 ## 0.144.0 (2026-12-23)
 
 - Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).

@@ -6,6 +6,6 @@ export { shellData, type DocsNode, type DocsPageEntry, type DocsSet, type DocsTr
 export { Beside } from "./beside";
 export { Rail, type RailItem } from "./rail";
 export { Socials, type Social } from "./socials";
-export { ApiPage, type Endpoint } from "./api/page";
+export { ApiPage, type Endpoint, type Relay } from "./api/page";
 export type { OpenApiDocument } from "./api/operation";
 export { readSummary } from "./summary";
