@@ -68,7 +68,7 @@ main:focus {
   max-inline-size: var(--interspan-size-measure);
 }
 /* What is wide by nature fills the stage: a table, a list of rows, tiles, a chart, tabs, an accordion, code, a diagram. */
-.example-stage > :is(.interspan-grid, .interspan-beside, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart, .interspan-stack:has(> :is(.interspan-chart, .interspan-filters, .interspan-toolbar)), .interspan-filters, .interspan-toolbar, .interspan-heading:has(.interspan-control-column), .interspan-table-wrap, .interspan-rows, .interspan-tabs, .interspan-accordion, .interspan-code-block, .interspan-code-group, .interspan-diagram, .interspan-file-grid, .interspan-dropzone, .interspan-compare, .interspan-artifact, .interspan-diff, .interspan-terminal) {
+.example-stage > :is(.interspan-grid, .interspan-beside, .interspan-mode, .interspan-header, .interspan-footer, .interspan-tiles, .interspan-section[data-named], .interspan-chart, .interspan-stack:has(> :is(.interspan-sticky-row, .interspan-chart, .interspan-filters, .interspan-toolbar)), .interspan-filters, .interspan-toolbar, .interspan-heading:has(.interspan-control-column), .interspan-table-wrap, .interspan-rows, .interspan-tabs, .interspan-accordion, .interspan-code-block, .interspan-code-group, .interspan-diagram, .interspan-file-grid, .interspan-dropzone, .interspan-compare, .interspan-artifact, .interspan-diff, .interspan-terminal) {
   max-inline-size: none;
 }
 /* Rows to choose from hang their fill 8 past the column on both sides: the line grows by what their margins give back. */

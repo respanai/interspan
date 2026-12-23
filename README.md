@@ -33,7 +33,7 @@ Strict styling is optional: `npx interspan lint` fails where a stylesheet restyl
 | --- | --- |
 | Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, SplitButton |
 | Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
-| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, Tabs |
+| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
 | Text | Accordion, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Prose, Quote, Sidenote, Steps, Text |
 | Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, Table, Tiles, Video, WorkBoard, WorkTag |
 | Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |

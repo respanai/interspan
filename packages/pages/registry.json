@@ -342,6 +342,15 @@
         "layout"
       ]
     },
+    "sticky-row": {
+      "files": [
+        "sticky-row.tsx",
+        "styles/sticky-row.css"
+      ],
+      "needs": [
+        "page"
+      ]
+    },
     "toast": {
       "files": [
         "toast.tsx",
@@ -643,6 +652,7 @@
         "scope-picker.tsx",
         "scope-rows.ts",
         "page-scroll.ts",
+        "sticky-row-place.ts",
         "rename.ts",
         "rename-input.tsx",
         "styles/rename.css",
@@ -874,6 +884,7 @@
     "dashboard",
     "plans",
     "pricing",
+    "project",
     "reference",
     "review",
     "runs",

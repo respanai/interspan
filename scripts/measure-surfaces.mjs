@@ -1,6 +1,6 @@
 // The whole screens, where parts meet: what a look at one component misses. Every block and demo at a desktop, a phone and
 // the narrowest phone, with the phone's menu open too, and the states only long words or a submit bring out.
-const BLOCKS = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
+const BLOCKS = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
 const SCREENS = [...BLOCKS.map((name) => `/blocks/${name}/view/`), "/demos/chat/", "/demos/agent-workspace/", "/demos/lab/", "/demos/release/", "/demos/docs/"];
 const REFERENCE = ["/pages/changelog/", "/pages/components/", "/pages/page/", "/pages/table/", "/pages/layout/", "/pages/field/", "/pages/heading/", "/pages/select/", "/pages/stepper/", "/pages/one-time-code/"];
 

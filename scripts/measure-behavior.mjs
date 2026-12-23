@@ -212,6 +212,36 @@ const uses = {
     }, 0);
     await is("A folder holding this page is in ink", () => getComputedStyle(document.querySelector(".interspan-nav-folder > button")).color === getComputedStyle(document.querySelector(".interspan-heading-title")).color, true);
   },
+  async heldRows(p, is) {
+    // Top of each row from the app's own bar down, "line" on the one that ends in it, "plain" where a row is not held.
+    const rows = () => {
+      const under = document.querySelector("#bar").getBoundingClientRect().bottom;
+      return [...document.querySelectorAll(".interspan-sticky-row")].map((row) => {
+        const top = Math.round(row.getBoundingClientRect().top - under);
+        return !row.hasAttribute("data-held") ? "plain" : top < 0 || top > 200 ? "away" : `${top}${row.hasAttribute("data-stuck") ? " line" : ""}`;
+      }).join();
+    };
+    const to = (top) => p.evaluate((y) => window.scrollTo(0, y), top);
+    for (const width of [1200, 1000]) {
+      await p.setViewportSize({ width, height: 700 });
+      await to(500);
+      await is(`Rows stack under the app's bar at ${width}`, rows, "0,45 line,away,plain");
+      await is(`The bar holds its place at ${width}`, () => document.querySelector("#bar").getBoundingClientRect().top - document.querySelector(".interspan-page > .interspan-header").getBoundingClientRect().height, 0);
+      await to(1800);
+      await is(`The next section's row takes the place at ${width}`, rows, "0,away,45 line,plain");
+    }
+    await p.evaluate(() => window.grow(true));
+    await is("A row past a third of the window lets go", rows, "0 line,away,plain,plain");
+    await p.evaluate(() => window.grow(false));
+    await is("And holds again", rows, "0,away,45 line,plain");
+    await p.setViewportSize({ width: 390, height: 700 });
+    await to(1000);
+    await is("A phone keeps one short row", rows, "0 line,plain,plain,plain");
+    await to(0);
+    await is("At the top nothing is stuck", () => document.querySelectorAll("[data-stuck], [data-rows=stuck]").length, 0);
+    await p.evaluate(() => window.show("anchors"));
+    await is("Nothing stays behind", () => document.documentElement.style.length, 0);
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },
