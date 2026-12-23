@@ -1,6 +1,6 @@
 {
   "name": "@interspan/solid",
-  "version": "0.159.0",
+  "version": "0.160.0",
   "description": "Interspan for SolidJS: open source design system by Respan. One install, one stylesheet, opinionated defaults.",
   "keywords": [
     "solid",

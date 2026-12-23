@@ -3,7 +3,7 @@ import { children, Show, type JSX } from "solid-js";
 /**
  * A row of controls over what they shape: a search, Filters, a sort. Every control takes one of the page's four columns, its
  * words at the start and its arrow at the end, and a second row stands on the lines of the first, so the row lines up with
- * the figures and tables around it. Two columns where it is narrow, one in an Inspector or a Popover. It sets one size, small.
+ * the figures and tables around it. A Segmented is as wide as its words, from its column's start. Two columns where it is narrow, one in an Inspector or a Popover. It sets one size, small.
  */
 export function Toolbar(props: {
   children: JSX.Element;
