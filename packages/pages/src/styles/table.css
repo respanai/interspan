@@ -318,8 +318,8 @@
 .interspan-table-folded > span {
   text-box: trim-both cap alphabetic;
 }
-/* A control or a drawing keeps its whole height: there are no words of the line's own to trim. */
-.interspan-table-folded > span:has(button, input, .interspan-share) {
+/* A control, a drawing or a badge keeps its whole height: there are no words of the line's own to trim. */
+.interspan-table-folded > span:has(button, input, .interspan-share, .interspan-badge) {
   display: flex;
   gap: 1ch;
 }

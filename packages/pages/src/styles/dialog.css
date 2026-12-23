@@ -125,10 +125,11 @@
   flex: 0 1 auto;
   min-block-size: var(--interspan-size-target);
   min-block-size: calc-size(max-content, min(size, var(--interspan-space-104)));
-  margin: calc(var(--interspan-space-4) * -1);
+  margin: calc(var(--interspan-space-4) * -1) calc(var(--interspan-space-8) * -1);
 }
+/* At the sides a step more, so the fill of a row under the pointer hangs past its words and is never cut. */
 .interspan-dialog-content {
-  padding: var(--interspan-space-4);
+  padding: var(--interspan-space-4) var(--interspan-space-8);
 }
 .interspan-dialog-foot {
   flex: none;

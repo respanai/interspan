@@ -11,7 +11,7 @@ export function Award(props: {
   /** What it is called, or who holds it. Read out where it is not shown. */
   name: string;
   art: AwardArt;
-  /** How many times it was earned. 0 is not yet. */
+  /** How many times it was earned, shown from 2 up. 0 is not yet. */
   count: number;
   /** small in a line of words, large with its name. */
   size?: "small" | "large";
@@ -31,7 +31,7 @@ export function Award(props: {
       data-size={props.size ?? "small"}
       data-level={level}
       role={props.showName ? undefined : "img"}
-      aria-label={props.showName ? undefined : `${props.name} ×${props.count}`}
+      aria-label={props.showName ? undefined : props.count > 1 ? `${props.name} ×${props.count}` : props.name}
     >
       <svg className="interspan-award-art" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
         {awardArt[props.art].map(({ shade, d }) => (
@@ -42,7 +42,7 @@ export function Award(props: {
         <span className="interspan-award-text">
           <span className="interspan-award-title">
             {props.href ? <Anchor href={props.href}>{name}</Anchor> : name}
-            {props.count ? <span className="interspan-award-count">×{props.count}</span> : null}
+            {props.count > 1 ? <span className="interspan-award-count">×{props.count}</span> : null}
           </span>
           {props.description ? <span className="interspan-award-description">{props.description}</span> : null}
           {props.progress ? (
