@@ -90,6 +90,7 @@ export const WORDS = [
   "Jump to latest",
   "just now",
   "Level {level}",
+  "Reached level {level}",
   "Light",
   "Live",
   "Loading page",

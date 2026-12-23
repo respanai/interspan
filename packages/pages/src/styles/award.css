@@ -114,4 +114,26 @@
 .interspan-award-steps > [data-filled] {
   background: var(--interspan-award-body);
 }
+/* New ones: each waits its turn, arrives, and hops once it is there. */
+.interspan-new-awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--interspan-space-168)), 1fr));
+  gap: var(--interspan-space-40) var(--interspan-space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.interspan-new-awards > li {
+  --interspan-award-wait: calc(var(--interspan-award-turn) * var(--interspan-duration-arrive));
+  animation: interspan-award-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) var(--interspan-award-wait) backwards;
+}
+.interspan-new-awards > li .interspan-award-art {
+  animation: interspan-award-hop var(--interspan-duration-arrive) steps(2, jump-none) calc(var(--interspan-award-wait) + var(--interspan-duration-arrive)) 2 alternate;
+}
+@keyframes interspan-award-arrive {
+  from {
+    opacity: 0;
+    translate: 0 var(--interspan-travel);
+  }
+}
 }

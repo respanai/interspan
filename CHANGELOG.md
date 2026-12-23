@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.161.0 (2026-12-23)
+
+Badges to open
+
+- NewAwards: what was just earned, in a Dialog someone opened for it. Each arrives after the one before it and hops once; asked for less motion, they fade in one by one. A level reached since the last time is said in place of the description.
+- Award: a chest, for what waits to be opened.
+- The same in `@interspan/solid`.
+
 ## 0.160.0 (2026-12-23)
 
 - Segmented: in a Toolbar or a ControlColumn each option is as wide as its own label, as it is everywhere else, where all of them shared the column in equal parts. The group ends at the page's edge beside a title and in `end`, and starts its column in a Toolbar.
