@@ -58,7 +58,14 @@
 }
 .interspan-file-grid-file[aria-pressed="true"] {
   border-color: var(--interspan-color-text);
-  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-text);
+}
+/* Over the picture, so its checkerboard never breaks the frame. */
+.interspan-file-grid-file[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--interspan-size-line) solid var(--interspan-color-text);
+  pointer-events: none;
 }
 .interspan-file-grid-picture {
   position: relative;

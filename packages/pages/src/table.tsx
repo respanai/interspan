@@ -317,9 +317,9 @@ export function Table(props: {
       </button>
     ) : c.hint !== undefined ? (
       // Focusable, so the hint opens from the keyboard too.
-      <span data-hint="" tabIndex={0}>
+      <button type="button" data-hint="">
         {c.name}
-      </span>
+      </button>
     ) : (
       c.name
     );

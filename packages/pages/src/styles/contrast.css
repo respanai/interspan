@@ -37,6 +37,31 @@
     box-shadow: none;
     outline: var(--interspan-size-line) solid Highlight;
   }
+  .interspan-rows[data-choose] li[aria-selected="true"],
+  .interspan-rows[data-open] button[aria-current="true"],
+  .interspan-file-grid-file[aria-pressed="true"],
+  .interspan-emoji-panel button[aria-pressed="true"],
+  .interspan-command-item[aria-selected="true"],
+  .interspan-menu-item:focus-visible {
+    outline: var(--interspan-size-focus) solid Highlight;
+    outline-offset: calc(var(--interspan-size-focus) * -1);
+  }
+  .interspan-tab:is([aria-selected="true"], [aria-current="page"])::after,
+  .interspan-tabs-mark {
+    background: Highlight;
+  }
+  .interspan-slider input::-webkit-slider-runnable-track {
+    background: ButtonText;
+  }
+  .interspan-slider input::-moz-range-track {
+    background: ButtonText;
+  }
+  .interspan-slider input::-webkit-slider-thumb {
+    background: ButtonText;
+  }
+  .interspan-slider input::-moz-range-thumb {
+    background: ButtonText;
+  }
   /* What floats over the page has an edge. */
   .interspan-dialog,
   .interspan-tooltip {
@@ -48,6 +73,8 @@
   /* A mark drawn as a fill carries its meaning: a meter's amount, a status, a chart's key. */
   .interspan-status::before,
   .interspan-meter-fill,
+  .interspan-toolchain [data-status="done"] .interspan-toolchain-dot,
+  .interspan-toolchain [data-status="error"] .interspan-toolchain-dot::before,
   .interspan-chart-swatch {
     background: CanvasText;
   }

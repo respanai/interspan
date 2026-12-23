@@ -54,6 +54,12 @@ const scenes = {
   resetForm: () => <form><Field label="Expires" name="day" type="date" /><OneTimeCode label="Code" name="code" /><Button type="reset" variant="secondary">Reset</Button></form>,
   popoverInPopover: () => <Popover label="Outer"><Stack><Text>Outside</Text><Popover label="Inner"><Field label="In" name="in" /></Popover></Stack></Popover>,
   pickerInDialog: () => <Dialog title="Filter" open onClose={() => tell("dialog")()} actions={<Button variant="primary">Done</Button>}><Picker kind="one" label="Team" options={three} value="one" onChange={nothing} /></Dialog>,
+  pendingButton() {
+    const [isPending, set] = useValue(false);
+    return <Button variant="primary" pending={isPending()} onClick={() => { tell("saved")(); set(true); }}>Save</Button>;
+  },
+  openedByKeys: () => <Stack><Field label="Starts" name="day" type="date" required /><Menu label="Export" items={[{ name: "As CSV", onSelect: nothing }]} /><Picker kind="range" label="Period" presets={three} latest="2026-12-22" value={{ preset: "one" }} onChange={nothing} /></Stack>,
+  describedConfirm: () => <Dialog kind="confirm" title="Delete key" consequence="Requests with it stop." confirmLabel="Delete" open onClose={nothing} onConfirm={nothing} />,
   emptyMenu: () => <Menu label="Actions" items={[]} />,
   composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
   polledTabs() {
@@ -72,6 +78,7 @@ const scenes = {
     const count = usePolled();
     return <Rows label="Threads" items={[0, 1, 2].map((i) => ({ id: `r${i}`, title: `Row ${i}`, trail: count(), onOpen: nothing }))} />;
   },
+  rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");
     window.go = set;

@@ -2,6 +2,7 @@
 import { useId, useRef, type KeyboardEvent } from "react";
 import { passThrough, type ControlPassThroughProps } from "./flag";
 import { Kbd } from "./kbd";
+import { readingKey } from "./tab-stops";
 import { useOwnValue, type OwnValue } from "./own-value";
 
 /** keys: the tool's shortcut, shown as a cap after the words inside the segment ("A", "I"). */
@@ -31,7 +32,8 @@ export function Segmented(props: {
   const row = useRef<HTMLDivElement>(null);
   const labelId = useId();
   const move = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    const key = readingKey(e);
+    const step = key === "ArrowRight" || key === "ArrowDown" ? 1 : key === "ArrowLeft" || key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const n = props.options.length;

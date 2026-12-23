@@ -1,5 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { flag } from "./flag";
+import { readingKey } from "./tab-stops";
 
 // Days are yyyy-mm-dd strings, worked out in UTC, so a day never shifts with the time zone it is read in.
 const toDate = (day: string) => new Date(`${day}T00:00:00Z`);
@@ -43,7 +44,8 @@ const WEEKDAYS = [
 /**
  * A month of days to pick from. One day, or the two ends of a span with the days between them filled.
  * The keys work as in any calendar: arrows move a day or a week, Page Up and Page Down a month, Home and End the week's ends,
- * Enter or Space picks. Only the day the keys are on takes Tab, so the month is one stop.
+ * Enter or Space picks. The keys stop at the first and last day that can be picked. Only the day they are on takes Tab, so
+ * the month is one stop.
  */
 export function Calendar(props: { from: string; to: string; min?: string; max?: string; onPick: (day: string) => void; autoFocus?: boolean }) {
   const [focus, setFocus] = createSignal(within(props.to || props.from || today(), props.min, props.max));
@@ -79,32 +81,35 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
   // The month buttons keep focus, so a second press steps again.
   const step = (n: number) => {
     isKeying = false;
-    setFocus(addMonths(focus(), n));
+    const to = addMonths(focus(), n);
+    const near = within(to, props.min, props.max);
+    setFocus(near.slice(0, 7) === to.slice(0, 7) ? near : to);
   };
   const onKeyDown = (e: KeyboardEvent) => {
     const at = focus();
     const weekday = toDate(at).getUTCDay();
+    const key = readingKey(e);
     const to =
-      e.key === "ArrowLeft"
+      key === "ArrowLeft"
         ? addDays(at, -1)
-        : e.key === "ArrowRight"
+        : key === "ArrowRight"
           ? addDays(at, 1)
-          : e.key === "ArrowUp"
+          : key === "ArrowUp"
             ? addDays(at, -7)
-            : e.key === "ArrowDown"
+            : key === "ArrowDown"
               ? addDays(at, 7)
-              : e.key === "PageUp"
+              : key === "PageUp"
                 ? addMonths(at, -1)
-                : e.key === "PageDown"
+                : key === "PageDown"
                   ? addMonths(at, 1)
-                  : e.key === "Home"
+                  : key === "Home"
                     ? addDays(at, -weekday)
-                    : e.key === "End"
+                    : key === "End"
                       ? addDays(at, 6 - weekday)
                       : null;
     if (to === null) return;
     e.preventDefault();
-    move(to);
+    move(within(to, props.min, props.max));
   };
 
   return (

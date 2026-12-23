@@ -65,11 +65,13 @@ export function FileButton(props: {
         data-variant={props.variant}
         data-icon-only={props.icon ? "" : undefined}
         aria-label={props.icon ? props.children : undefined}
-        disabled={props.disabled || props.pending}
+        disabled={props.disabled}
+        // Busy, not gone: it keeps focus and its name, and a press does nothing.
+        aria-disabled={props.pending || undefined}
         data-pending={props.pending ? "" : undefined}
         aria-busy={props.pending || undefined}
         aria-describedby={name ? nameId : undefined}
-        onClick={() => input.current?.click()}
+        onClick={() => props.pending || input.current?.click()}
       >
         {props.icon ? <span className="interspan-button-icon" data-side="only" aria-hidden="true">{props.icon}</span> : <span className="interspan-button-label">{props.children}</span>}
         {props.pending ? <span className="interspan-button-spinner" aria-hidden="true" /> : null}

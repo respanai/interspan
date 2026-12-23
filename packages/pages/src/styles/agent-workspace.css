@@ -118,4 +118,17 @@
   flex: 1;
   min-block-size: 0;
 }
+/* A narrow window with no height left, as a desktop at 400% zoom is: the page scrolls, and the work keeps a height it can
+   be read in. */
+@media (max-width: 639px) and (max-height: 400px) {
+  .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) {
+    block-size: auto;
+    min-block-size: 100dvh;
+    overflow: visible;
+  }
+  .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > :is(.interspan-agent-workspace, .interspan-chat-workspace) {
+    flex: none;
+    block-size: calc(var(--interspan-space-168) * 3);
+  }
+}
 }

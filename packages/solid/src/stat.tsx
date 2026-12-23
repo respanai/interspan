@@ -61,9 +61,13 @@ export function Stat(props: {
         <Show when={props.help} fallback={props.label}>
           {(help) => (
             <Tooltip content={help()}>
-              <span class="interspan-stat-help" tabIndex={props.href ? undefined : 0}>
-                {props.label}
-              </span>
+              {props.href ? (
+                <span class="interspan-stat-help">{props.label}</span>
+              ) : (
+                <button type="button" class="interspan-stat-help">
+                  {props.label}
+                </button>
+              )}
             </Tooltip>
           )}
         </Show>

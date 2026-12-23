@@ -12,6 +12,9 @@ export type ToolStep = {
   content?: JSX.Element | (() => JSX.Element);
 };
 
+/** What the mark says, for a reader who does not see it. */
+const STATUS_WORD: Partial<Record<ToolStepStatus, string>> = { running: "Running", done: "Done", error: "Failed", pending: "Waiting" };
+
 /** A chain of tool calls, thoughts or intermediate agent steps. Built on details so it opens without scripts. */
 export function ToolChain(props: {
   /** What it holds, in order. */
@@ -27,6 +30,10 @@ export function ToolChain(props: {
   </Show>;
 }
 
+function StatusWord(props: { status?: ToolStepStatus }) {
+  return <Show when={props.status && STATUS_WORD[props.status]}>{(word) => <span class="interspan-visually-hidden">{word()}: </span>}</Show>;
+}
+
 function Steps(props: { items: ToolStep[] }) {
   return (
     <div class="interspan-toolchain">
@@ -37,7 +44,7 @@ function Steps(props: { items: ToolStep[] }) {
             fallback={
               <div class="interspan-toolchain-line" data-status={item().status ?? "pending"}>
                 <span class="interspan-toolchain-dot" aria-hidden="true" />
-                <span class="interspan-toolchain-title">{item().title}</span>
+                <span class="interspan-toolchain-title"><StatusWord status={item().status} />{item().title}</span>
                 <Show when={item().detail}>
                   <span class="interspan-toolchain-detail">{item().detail}</span>
                 </Show>
@@ -47,7 +54,7 @@ function Steps(props: { items: ToolStep[] }) {
             <details class="interspan-toolchain-step" data-status={item().status ?? "pending"}>
               <summary class="interspan-toolchain-head">
                 <span class="interspan-toolchain-dot" aria-hidden="true" />
-                <span class="interspan-toolchain-title">{item().title}</span>
+                <span class="interspan-toolchain-title"><StatusWord status={item().status} />{item().title}</span>
                 <Show when={item().detail}>
                   <span class="interspan-toolchain-detail">{item().detail}</span>
                 </Show>

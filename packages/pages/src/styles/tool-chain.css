@@ -84,17 +84,35 @@
   background: var(--interspan-color-text-quaternary);
 }
 .interspan-toolchain [data-status="neutral"] .interspan-toolchain-dot { background: transparent; }
-[data-status="done"] > .interspan-toolchain-head > .interspan-toolchain-dot,
-.interspan-toolchain-line[data-status="done"] > .interspan-toolchain-dot {
+/* The shape says it too, for a reader who cannot tell the colors: open while it waits, half filled while it runs, whole
+   once done, a cross where it failed. */
+.interspan-toolchain :is([data-status="pending"], [data-status="running"]) > .interspan-toolchain-dot,
+.interspan-toolchain :is([data-status="pending"], [data-status="running"]) > .interspan-toolchain-head > .interspan-toolchain-dot {
+  box-sizing: border-box;
+  border: var(--interspan-size-line) solid var(--interspan-color-text-tertiary);
+  background: transparent;
+}
+.interspan-toolchain [data-status="running"] > .interspan-toolchain-dot,
+.interspan-toolchain [data-status="running"] > .interspan-toolchain-head > .interspan-toolchain-dot {
+  border-color: var(--interspan-color-warning);
+  border-inline-start-width: calc(var(--interspan-size-dot) / 2);
+}
+.interspan-toolchain [data-status="done"] > .interspan-toolchain-dot,
+.interspan-toolchain [data-status="done"] > .interspan-toolchain-head > .interspan-toolchain-dot {
   background: var(--interspan-color-success);
 }
-[data-status="error"] > .interspan-toolchain-head > .interspan-toolchain-dot,
-.interspan-toolchain-line[data-status="error"] > .interspan-toolchain-dot {
-  background: var(--interspan-color-error);
+.interspan-toolchain [data-status="error"] > .interspan-toolchain-dot,
+.interspan-toolchain [data-status="error"] > .interspan-toolchain-head > .interspan-toolchain-dot {
+  position: relative;
+  background: transparent;
 }
-[data-status="running"] > .interspan-toolchain-head > .interspan-toolchain-dot,
-.interspan-toolchain-line[data-status="running"] > .interspan-toolchain-dot {
-  background: var(--interspan-color-warning);
+.interspan-toolchain [data-status="error"] > .interspan-toolchain-dot::before,
+.interspan-toolchain [data-status="error"] > .interspan-toolchain-head > .interspan-toolchain-dot::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-size-dot) / -2);
+  background: var(--interspan-color-error);
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
 }
 .interspan-toolchain-title {
   flex: 1 1 auto;

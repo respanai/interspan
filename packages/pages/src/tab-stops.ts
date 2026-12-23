@@ -20,3 +20,36 @@ export function firstStop(panel: HTMLElement): HTMLElement {
   const first = stops.find((el) => el.hasAttribute("data-autofocus")) ?? stops[0];
   return !first || (opensKeyboard(first) && matchMedia("(pointer: coarse)").matches) ? panel : first;
 }
+
+/** A key as the reader means it: read right to left, the left arrow goes on and the right one goes back. */
+export function readingKey(e: { key: string; currentTarget: EventTarget | null }): string {
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || !(e.currentTarget instanceof Element)) return e.key;
+  if (getComputedStyle(e.currentTarget).direction !== "rtl") return e.key;
+  return e.key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+}
+
+/** Whether this Tab leaves a panel: past its last stop, or with Shift before its first. */
+export function isTabOut(e: { key: string; shiftKey: boolean }, panel: HTMLElement): boolean {
+  if (e.key !== "Tab") return false;
+  const stops = tabStops(panel);
+  const at = document.activeElement;
+  return stops.length === 0 || at === (e.shiftKey ? stops[0] : stops[stops.length - 1]) || (e.shiftKey && at === panel);
+}
+
+/** Reading goes on from here: focus lands on a part of the page that takes none of its own, with no ring and no scroll, and
+ * the next Tab reaches what follows it. */
+export function readFrom(el: HTMLElement) {
+  if (!el.hasAttribute("tabindex")) {
+    el.setAttribute("tabindex", "-1");
+    el.setAttribute("data-read-from", "");
+    el.addEventListener(
+      "blur",
+      () => {
+        el.removeAttribute("tabindex");
+        el.removeAttribute("data-read-from");
+      },
+      { once: true },
+    );
+  }
+  el.focus({ preventScroll: true });
+}

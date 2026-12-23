@@ -3,6 +3,7 @@ import { useEffect, useId, useState, type ReactNode, type KeyboardEvent } from "
 import { createPortal } from "react-dom";
 import { Button } from "./button";
 import { floatingHost, usePlacement } from "./float";
+import { readingKey } from "./tab-stops";
 import { spendPress } from "./press";
 
 /** The value is the stable reaction key. A custom emoji can supply its own mark. */
@@ -93,7 +94,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
     if (index < 0 && event.key !== "ArrowDown") return;
     const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
     const next = ({ ArrowRight: index + 1, ArrowLeft: index - 1, ArrowDown: index < 0 ? 0 : index + columns,
-      ArrowUp: index - columns, Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key];
+      ArrowUp: index - columns, Home: 0, End: buttons.length - 1 } as Record<string, number>)[readingKey(event)];
     if (next === undefined) return;
     event.preventDefault();
     if (next < 0) event.currentTarget.querySelector("input")?.focus();

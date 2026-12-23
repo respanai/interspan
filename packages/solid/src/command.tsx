@@ -339,6 +339,9 @@ export function Command(props: CommandProps) {
           isPressOnVeil = false;
         }}
       >
+        <span class="interspan-visually-hidden" role="status">
+          {copied() === null ? "" : "Copied"}
+        </span>
         <input
           ref={input}
           class="interspan-command-input"
