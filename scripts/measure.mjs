@@ -542,7 +542,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   // What is not a part of a page: a table's head and body, a chart's marks, code. A Form's buttons stand 40 under its
   // fields by rule, further than a door's title stands from them.
   const skip = "pre, svg, table, .interspan-code, .interspan-code-block, .interspan-chart, .interspan-visually-hidden, .interspan-form";
-  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
+  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const ctx = await b.newContext({ viewport: { width, height: 900 } });
     await ctx.addInitScript(ink);
@@ -610,7 +610,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 // name and over its labels; in a Form or a group of controls the fields and buttons share one size; and a page's title
 // is never under a section's name. Measured on every block at a desktop and a phone width.
 {
-  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
+  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
     for (const name of blocks) {

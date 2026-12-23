@@ -143,6 +143,19 @@
     }
   }
 }
+/* What an app holds in its work passes under the header, never over it. */
+.interspan-page[data-layout="app"] .interspan-page-main {
+  isolation: isolate;
+}
+/* Held rows pass under the title when what holds them ends, and while one stands there the work fades under it, not under
+   the header or the title (StickyRow). */
+.interspan-page[data-rows] .interspan-page-main > .interspan-heading[data-size="display"] {
+  z-index: 8;
+}
+.interspan-page[data-rows="stuck"] > .interspan-header::after,
+.interspan-page[data-rows="stuck"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
+  visibility: hidden;
+}
 /* A door: one task alone, in the middle of the window. As much room is kept under the work as the header and the page's
    top take above it, so the door sits on the window's own middle and not low in it. Two equal spacers and not centring,
    so a door taller than the window (a phone held sideways) starts under the header and scrolls, never cut at its top, and
@@ -237,9 +250,9 @@
     animation: none;
   }
 }
-/* The browser scrolls focused items clear of the app header and title. */
+/* The browser scrolls focused items clear of the app header, its title and the rows held under them (StickyRow). */
 :root[data-interspan-page] {
-  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-space-24));
+  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-app-scroll-rows, 0%) + var(--interspan-space-24));
 }
 /* An app's bars hold still: a pull past the top or the end moves nothing. A finger keeps the pull, which reloads the page. */
 @media (hover: hover) and (pointer: fine) {
@@ -271,7 +284,7 @@
 @media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
   :root[data-interspan-footer="fixed"] {
-    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-space-24)));
+    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-app-scroll-rows, 0%) + var(--interspan-space-24)));
     scroll-padding-block-end: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
   .interspan-page[data-footer="fixed"] > .interspan-page-foot {

@@ -5,7 +5,7 @@ description: Rules for type, color, motion, states, side panels and how parts st
 
 # Interspan
 
-66 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
+71 rules in eight parts. Each names where Interspan keeps it: a token, a component or a check. When the project uses Interspan, use the token or component named instead of writing a value.
 
 ## How to use it
 
@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.151.0/interspan-solid-0.151.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.152.0/interspan-solid-0.152.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -80,6 +80,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [ModeSwitch](https://interspan.respan.ai/pages/mode-switch.md): Turns the whole site light or dark, and remembers the choice.
 - [Page](https://interspan.respan.ai/pages/page.md): The header, contents and footer every page sits in.
 - [Pager](https://interspan.respan.ai/pages/pager.md): The page before and the page after, at the end of a page in a series.
+- [StickyRow](https://interspan.respan.ai/pages/sticky-row.md): Tabs and filters that stay in view.
 - [Tabs](https://interspan.respan.ai/pages/tabs.md): Views of one thing, one open at a time.
 
 ### Text
@@ -176,7 +177,10 @@ Color, weight and words.
 - A button whose action runs stays the same size, in the same place and fill, with a ring where its words were. Its words never change to Saving, and nothing beside it moves. Kept in: `Button pending`.
 - One filled action in view, and at most one bracket button on a page. Everything beside it is quieter. Kept in: `Button primary`, `Button bracket`, `Button secondary`.
 - Sentence case and the fewest words. Never “successfully”, never “please”.
+- No words joined by a dot or a bar, no small label line over a heading, no 01, 02 numbering and no colored left border. A comma or a line of its own does it. Kept in: `interspan lint --words`.
+- A badge marks an exception a person must notice, never the default state or a plain detail. Kept in: `Badge`.
 - A button names what it does.
+- A chart always shows a point that stands alone, such as a value between two gaps. Kept in: `LineChart`, `Sparkline`.
 - Numbers carry their unit and one precision: 1.2K, $40, 12 ms.
 
 ## Motion
@@ -209,6 +213,7 @@ States, touch and the keyboard.
 Shifts, corners and tokens.
 
 - Nothing on the page shifts when something loads, changes state or is pointed at. Kept in: `CodeBlock`, `measure`.
+- What is on its way keeps its room: one skeleton in the shape of what is coming. Never several in a row, and never a flash of the empty state first.
 - Square corners and hairlines. Depth is a line, never a shadow. A site that wants round corners sets data-shape="round" on html once; never round one part by hand. Kept in: `--interspan-radius`, `--interspan-radius-surface`, `--interspan-radius-mark`, `--interspan-size-line`.
 - Two control heights. There is no third. Kept in: `--interspan-control-small-height`, `--interspan-control-large-height`.
 - Every value is a token. The build fails on one that is not. Kept in: `lint-values`.
@@ -255,5 +260,6 @@ How parts stand together on a page people work in.
 - Each level of a screen is one step down: page title, section name, content. A part never brings a size of its own. Kept in: `Heading`, `Section`, `Inspector`.
 - A screen you work in has a toolbar on one baseline, the work under it, and a status line at its foot. What holds still (a scale, a name column) stays put while the work scrolls under it. Kept in: `AppFrame`.
 - Opening a panel over the work never narrows the work, so nothing under it moves or redraws. Kept in: `AppFrame inspector`.
+- Before showing work, delete what a person can do without, then look again and delete more, with the code it leaves behind.
 - A screen is done when it holds at 320 wide, with its menu open, its longest words wrapped, its text at twice the size and nothing in its lists. The first screen of a desktop shows none of these. Kept in: `npm run measure`.
 - On a phone long words take their own line. A reference table’s third column stands under its row, two fields in a row stack, and a wide drawing scrolls rather than shrinks. Kept in: `Table under`, `Row`, `Diagram`.

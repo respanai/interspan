@@ -106,6 +106,22 @@ const scenes = {
   gaps: () => <Sparkline label="Gaps" values={[4, null, 9, null, 6, 7]} />,
   long: () => <LineChart label="Long" data={Array.from({ length: 150_000 }, (_, at) => ({ at, v: at % 100 }))} x="at" y={[{ key: "v", name: "Long" }]} />,
   nothing: () => <div><Tabs label="T" variant="line" tabs={[]} /><I.Accordion items={[]} /><Rows items={[]} /><I.CodeGroup label="C" items={[]} /><Segmented label="S" options={[]} value="" onChange={nothing} /></div>,
+  heldRows() {
+    const [isTall, set] = useValue(false);
+    window.grow = set;
+    const Controls = () => <I.StickyRow><I.Toolbar><Field label="Search" hideLabel name="q" type="search" /></I.Toolbar></I.StickyRow>;
+    return (
+      <I.Page layout="app" header="side" home="/" brand={{ logo: <Text as="span" size="heading">Acme</Text>, href: "/", label: "Acme" }} nav={{ current: "/a", groups: [{ name: "App", items: [{ name: "A", href: "/a" }] }] }}>
+        <div id="work">
+          <header id="bar" style={{ position: "sticky", top: "var(--interspan-size-header)", height: "50px", "z-index": 20, zIndex: 20 }}>Projects</header>
+          <I.StickyRow><I.TabLinks label="Project" current="Usage" tabs={[{ name: "Usage", href: "#usage" }, { name: "Logs", href: "#logs" }]} /></I.StickyRow>
+          <section><Controls /><div style={{ height: "1000px" }} /></section>
+          <section><I.StickyRow><div style={{ height: isTall() ? "260px" : "32px" }}>Scope</div></I.StickyRow><div style={{ height: "2000px" }} /></section>
+          <div style={{ overflow: "auto" }}><Controls /></div>
+        </div>
+      </I.Page>
+    );
+  },
   longId() {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;

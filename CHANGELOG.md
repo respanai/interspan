@@ -2,11 +2,21 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.151.0 (2026-12-23)
+## 0.152.0 (2026-12-23)
 
 - Accordion: the page can open an item with `open` and `onOpenChange`, or start it open with `defaultOpen`. `onOpenChange` alone tells the page what the reader opened.
 - Accordion: an `id` keeps an item open when its name changes, as one with a count does.
 - Accordion: `end` puts a figure, a badge or a button at the end of the line, beside what opens the item. `disabled` keeps an item as it is.
+- The same in `@interspan/solid`.
+
+## 0.151.0 (2026-12-23)
+
+Tabs and filters that stay in view
+
+- StickyRow: a page's TabLinks or Toolbar stays under the app header and title while the page scrolls. Rows stack, the lowest ends in one line, and a table's column names stand under them.
+- It lets go where the rows would take over a third of the window. A phone keeps one short row.
+- Project page: a new block that shows it.
+- Page: in an app, nothing in the work passes over the header or the sidebar.
 - The same in `@interspan/solid`.
 
 ## 0.150.1 (2026-12-23)

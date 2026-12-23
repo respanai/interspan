@@ -1044,6 +1044,29 @@
       ]
     },
     {
+      "name": "interspan-sticky-row",
+      "type": "registry:component",
+      "title": "Interspan sticky-row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/page.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/sticky-row.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/sticky-row.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sticky-row.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/sticky-row.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sticky-row.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-toast",
       "type": "registry:component",
       "title": "Interspan toast",
@@ -1943,6 +1966,11 @@
           "path": "packages/pages/src/page-scroll.ts",
           "type": "registry:file",
           "target": "components/interspan/page-scroll.ts"
+        },
+        {
+          "path": "packages/pages/src/sticky-row-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/sticky-row-place.ts"
         },
         {
           "path": "packages/pages/src/rename.ts",
