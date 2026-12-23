@@ -119,7 +119,7 @@ function NavList(props: { items: HeaderLink[] }) {
       <Keyed each={props.items} by={(i) => i.name}>
         {(i) => (
           <li>
-            <Anchor href={i().href} aria-current={i().current ? "page" : undefined}>
+            <Anchor href={i().href} aria-current={i().current ? "page" : undefined} data-icon={flag(!!i().icon)}>
               {i().icon ? <span class="interspan-nav-icon" aria-hidden="true">{i().icon}</span> : null}
               {i().icon ? <span>{i().name}</span> : i().name}
             </Anchor>
@@ -260,7 +260,7 @@ function SecondaryRows(props: { items: SecondaryLink[]; current?: string }) {
             const isOut = () => /^https?:\/\//.test(l().href);
             return (
               <li>
-                <Anchor href={l().href} aria-current={l().href === props.current ? "page" : undefined} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
+                <Anchor href={l().href} aria-current={l().href === props.current ? "page" : undefined} data-icon={flag(!!l().icon)} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
                   {l().icon ? <span class="interspan-nav-icon" aria-hidden="true">{l().icon}</span> : null}
                   <span class="interspan-apps-name">{l().name}</span>
                   <Show when={isOut()}>
@@ -443,6 +443,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           event.preventDefault();
           begin();
         }}
+        data-icon={flag(!!props.item.icon)}
         data-method={props.item.method ? "" : undefined}
         data-badge={props.item.badge ? "" : undefined}
         data-holds={isOpen() && props.item.href !== props.here ? "" : undefined}
@@ -482,7 +483,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
       </Show>
       <Show when={isOpen() && props.item.items}>
         {(items) => (
-          <div class="interspan-nav-sub">
+          <div class="interspan-nav-sub" data-icon={flag(!!props.item.icon)}>
             <NavTree items={items()} here={props.here} />
           </div>
         )}
@@ -498,8 +499,8 @@ function NavFolder(props: { name: string; icon?: JSX.Element; badge?: { label: s
   createEffect(on(holdsHere, (holds) => holds && setIsOpen(true), { defer: true }));
   const id = createUniqueId();
   return (
-    <li class="interspan-nav-folder" data-open={flag(isOpen())}>
-      <button type="button" data-badge={props.badge ? "" : undefined} aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
+    <li class="interspan-nav-folder" data-open={flag(isOpen())} data-holds={flag(holdsHere())} data-icon={flag(!!props.icon)}>
+      <button type="button" data-icon={flag(!!props.icon)} data-badge={props.badge ? "" : undefined} aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
         <Show when={props.icon}>
           <span class="interspan-nav-icon" aria-hidden="true">{props.icon}</span>
         </Show>

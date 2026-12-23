@@ -9,7 +9,7 @@ import { useRightClick, type MenuItem } from "./menu";
 import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
-import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
@@ -354,6 +354,7 @@ export function Table(props: {
           aria-busy={props.loading || undefined}
           data-sized={flag(sized.length > 0)}
           data-roomy={flag(props.roomy)}
+          {...columnsTold(shown.map(({ c }) => c))}
           style={style}
         >
           {props.caption ? <caption>{props.caption}</caption> : null}

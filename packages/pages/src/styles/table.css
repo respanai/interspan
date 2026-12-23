@@ -300,12 +300,12 @@
     table-layout: auto;
   }
   /* When every other column is narrow, the first takes what is left. */
-  .interspan-table:not(:has(th:not(:first-child, [data-narrow], [data-align="end"]))) th:first-child {
+  .interspan-table[data-lead] th:first-child {
     width: auto;
   }
   /* A wide column takes what is left, and the other columns of words keep the first column's width, so the names in a
      catalog get the room and the rest still line up with other tables. */
-  .interspan-table:has(th[data-wide]) th:not([data-wide], [data-narrow], [data-align="end"]) {
+  .interspan-table[data-wide] th:not([data-wide], [data-narrow], [data-align="end"]) {
     width: var(--interspan-space-168);
   }
   .interspan-table th[data-wide] {
@@ -335,36 +335,36 @@
 /* Six columns or more need more room than a phone leaves behind: they fold until the table has 768. The first column
    then takes what the others leave. */
 @container (max-width: 48rem) {
-  .interspan-table:has(th:nth-child(6)) [data-fold] {
+  .interspan-table[data-folds] [data-fold] {
     display: none;
   }
-  .interspan-table:has(th:nth-child(6)) .interspan-table-folded {
+  .interspan-table[data-folds] .interspan-table-folded {
     display: flex;
   }
-  .interspan-table:has(th:nth-child(6)):has(th[data-fold]) th:first-child {
+  .interspan-table[data-folds] th:first-child {
     width: auto;
   }
 }
 /* Seven with no narrow one at the end leave words no room at all until 960. */
 @container (max-width: 60rem) {
-  .interspan-table:has(th:nth-child(7):not([data-narrow])) [data-fold] {
+  .interspan-table[data-folds="960"] [data-fold] {
     display: none;
   }
-  .interspan-table:has(th:nth-child(7):not([data-narrow])) .interspan-table-folded {
+  .interspan-table[data-folds="960"] .interspan-table-folded {
     display: flex;
   }
-  .interspan-table:has(th:nth-child(7):not([data-narrow])):has(th[data-fold]) th:first-child {
+  .interspan-table[data-folds="960"] th:first-child {
     width: auto;
   }
 }
 /* Folded, the columns left need less between them. Under 560 they size to their words, so nothing is set. */
 @container (min-width: 35rem) and (max-width: 48rem) {
-  .interspan-table:has(th:nth-child(6)) {
+  .interspan-table[data-folds] {
     min-width: var(--interspan-table-unfolded);
   }
 }
 @container (min-width: 35rem) and (max-width: 60rem) {
-  .interspan-table:has(th:nth-child(7):not([data-narrow])) {
+  .interspan-table[data-folds="960"] {
     min-width: var(--interspan-table-unfolded);
   }
 }
@@ -409,11 +409,11 @@
     padding-inline-start: var(--interspan-space-12);
   }
   /* A row with a column that stands under the rest: the short cells share the first line, its words take the next. */
-  .interspan-table:has(th[data-under]),
-  .interspan-table:has(th[data-under]) :is(thead, tbody) {
+  table.interspan-table[data-under],
+  table.interspan-table[data-under] :is(thead, tbody) {
     display: block;
   }
-  .interspan-table:has(th[data-under]) tr {
+  table.interspan-table[data-under] tr {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -422,15 +422,15 @@
     padding-block: var(--interspan-space-16);
     border-top: var(--interspan-size-line) solid var(--interspan-color-border);
   }
-  .interspan-table:has(th[data-under]) tbody tr:last-child {
+  table.interspan-table[data-under] tbody tr:last-child {
     border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
   }
-  .interspan-table:has(th[data-under]) thead tr {
+  table.interspan-table[data-under] thead tr {
     padding-top: 0;
     border-top: 0;
     row-gap: 0;
   }
-  .interspan-table:has(th[data-under]) :is(thead, tbody) :is(th, td) {
+  table.interspan-table[data-under] :is(thead, tbody) :is(th, td) {
     width: auto;
     padding: 0;
     border: 0;
@@ -487,11 +487,11 @@
    baseline of its own, so lining up by baseline would drag the row's words down to the drawing's bottom edge. Single lines
    of words centered in one row still share a baseline. A small mark is not a drawing: a button's own, a logo or a person
    beside the name, or anything hidden from readers inside a cell's words. Its row reads from the first line. */
-.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, td > :is(img, svg):not(.interspan-provider-logo), :is(img, svg):not(.interspan-button *, .interspan-avatar *, .interspan-provider-logo, .interspan-provider-logo *, [aria-hidden="true"], [aria-hidden="true"] *)) > td {
+.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, td > :is(img, svg):not(.interspan-provider-logo), :is(img, svg):not(.interspan-button *, .interspan-avatar *, .interspan-provider-logo, .interspan-provider-logo *, [aria-hidden="true"], [aria-hidden="true"] *)) > td[data-align] {
   vertical-align: middle;
 }
 /* A checkbox in a cell of its own has no words to share a line with, so its row is centered too. */
-.interspan-table tbody tr:has(> td > .interspan-choice, > td > :not(.interspan-table-lead) > .interspan-choice) > td {
+.interspan-table tbody tr:has(> td > .interspan-choice, > td > :not(.interspan-table-lead) > .interspan-choice) > td[data-align] {
   vertical-align: middle;
 }
 /* A sparkline alone in its cell keeps a sparkline's width, at the start of its column, so twelve points read as a shape, not
@@ -858,7 +858,7 @@ button.interspan-table-arrow::before {
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead + tbody > tr:first-child > * {
   border-top: 0;
 }
-.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table:has(> tfoot) > tbody > tr:last-child > * {
+.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tbody:not(:last-child) > tr:last-child > * {
   border-bottom: 0;
 }
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :is(:first-child, :last-child)::after {

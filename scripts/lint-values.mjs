@@ -4,6 +4,8 @@
 // 3. a token with no rule in the styles (a new space, type size or control size must reach its component)
 // 4. motion outside the rules: something that grows or shrinks, a transition on everything, an easing that is not a token
 // 5. a class name or style on a docs page (pages are built from components only)
+// 6. a rule that trims its text box and hides what spills up or down
+// 7. a :has() above an element with no class or attribute, which makes every such element on the page slow to change
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import * as t from "../packages/pages/src/tokens.ts";
@@ -36,7 +38,7 @@ for (const file of css) {
     }
   });
 }
-// 6. a rule that trims its text box and also hides what spills up or down: trimmed letters (a bracket, a descender) always
+// A rule that trims its text box and also hides what spills up or down: trimmed letters (a bracket, a descender) always
 // spill, so the pair cuts them. Clip sideways only (overflow-x: clip) when something must open from no width.
 for (const file of css) {
   const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -44,6 +46,42 @@ for (const file of css) {
     const trims = /text-box(-trim)?\s*:\s*trim/.test(body);
     const cuts = /(^|[;\s])overflow\s*:\s*(hidden|clip)/.test(body) || /overflow-y\s*:\s*(hidden|clip)/.test(body);
     if (trims && cuts) problems.push(`${file.replace(root, "")} trims its text and hides overflow up and down, which cuts letters: ${selector.trim().slice(0, 80)}`);
+  }
+}
+// A rule that asks :has() of something above what it styles, where what it styles has no class or attribute of its own (`> *`,
+// `th`, `:not(dialog)`): the browser looks at every such element again each time words change anywhere, tens of
+// milliseconds a change on a long page. Say it as an attribute on the parent, or give what it styles a class.
+/** The parts of a selector between separators that stand outside its brackets. */
+const partsOf = (selector, separators) => {
+  const parts = [""];
+  let depth = 0;
+  for (const letter of selector) {
+    if ("([".includes(letter)) depth++;
+    if (")]".includes(letter)) depth--;
+    if (!depth && separators.includes(letter)) parts.push("");
+    else parts[parts.length - 1] += letter;
+  }
+  return parts.map((part) => part.trim()).filter(Boolean);
+};
+/** What a compound asks an element to be, without what :not() and :has() say. */
+const named = (compound) => {
+  let out = compound;
+  for (let was; was !== out; ) {
+    was = out;
+    out = out.replace(/:(not|has)\((?:[^()]|\([^()]*\))*\)/g, "");
+  }
+  return out;
+};
+for (const file of css) {
+  const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selectors] of text.matchAll(/([^{};]+)\{/g)) {
+    if (selectors.trim().startsWith("@")) continue;
+    for (const selector of partsOf(selectors, ",")) {
+      const compounds = partsOf(selector, " \n>+~");
+      const last = compounds.pop() ?? "";
+      if (!compounds.some((compound) => compound.includes(":has(")) || /[.#[]/.test(named(last))) continue;
+      problems.push(`${file.replace(root, "")} a :has() above an element with no class or attribute, slow on a long page: ${selector.replace(/\s+/g, " ").slice(0, 120)}`);
+    }
   }
 }
 const paper = styles.map((f) => readFileSync(f, "utf8")).join("\n");

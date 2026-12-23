@@ -110,7 +110,7 @@
   align-items: center;
   gap: var(--interspan-space-4);
 }
-.interspan-button-label:not([data-swap]):has(> :nth-child(2)) > svg {
+.interspan-button-label:not([data-swap]) > svg:not(:only-child) {
   flex: none;
   margin-inline-start: 0;
 }
@@ -179,7 +179,7 @@
   flex: 1;
   gap: var(--interspan-space-8);
 }
-.interspan-button[data-full-width] > .interspan-button-label:not([data-swap]):has(> :nth-child(2)) > svg:last-child {
+.interspan-button[data-full-width] > .interspan-button-label:not([data-swap]) > svg:last-child:not(:only-child) {
   margin-inline-start: auto;
 }
 .interspan-button[data-full-width][data-variant="plain"][aria-expanded] {

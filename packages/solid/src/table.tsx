@@ -8,7 +8,7 @@ import { createRightClick, type MenuItem } from "./menu";
 import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
-import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
@@ -146,13 +146,13 @@ export function Table(props: {
   let body: HTMLTableSectionElement | undefined;
   let wrap: HTMLDivElement | undefined;
   // An element stands in one place at a time, so a folded cell's words move to the first column and back, as table.css folds
-  // the column: on a phone, and with six columns or more until the table is 720 (45rem) wide.
+  // the column: on a phone, and with six columns or more until the table has the room columnsTold asks for.
   const [isFolded, setIsFolded] = createSignal(false);
   onMount(() => {
     if (!wrap || !props.columns.some((c) => c.fold)) return;
     const phone = window.matchMedia("(max-width: 639px)");
     let width = Infinity;
-    const read = () => setIsFolded(phone.matches || (shown().length >= 6 && width <= 45 * parseFloat(getComputedStyle(document.documentElement).fontSize)));
+    const read = () => setIsFolded(phone.matches || width <= (Number(told()["data-folds"] ?? 0) / 16) * parseFloat(getComputedStyle(document.documentElement).fontSize));
     const room = new ResizeObserver(([entry]) => {
       width = entry?.contentRect.width ?? width;
       read();
@@ -171,6 +171,7 @@ export function Table(props: {
   const shown = createMemo(() => columns().flatMap((c, j) => (c.hidden ? [] : [j])));
   const at = (j: number) => columns()[j] as TableColumn;
   const lead = () => shown()[0] ?? 0;
+  const told = createMemo(() => columnsTold(shown().map(at)));
   // Rows given in place are made anew each time they are read, so they are read once.
   const rows = createMemo(() => props.rows);
   const folded = () => (isFolded() ? shown().filter((j) => at(j).fold && j !== lead()) : []);
@@ -347,7 +348,7 @@ export function Table(props: {
   return (
     <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
       <div ref={wrap} class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} style={{
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} {...told()} style={{
             "--interspan-table-all": least(shown()),
             "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
             "min-width": room(),

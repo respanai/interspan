@@ -5,7 +5,7 @@ import * as I from "interspan-under-test";
 import { LineChart, Sparkline, Stat } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
-const { Button, Checkbox, Command, Dialog, Field, FieldError, Menu, Nav, OneTimeCode, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
 
 /** What the page was told, in order. */
 window.told = [];
@@ -94,6 +94,24 @@ const scenes = {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
   },
+  // Its styles read what the page is off attributes the components set, so each must be there in both.
+  told: () => (
+    <Page
+      brand={{ logo: "A", label: "Acme", href: "#" }}
+      name="Acme"
+      home="#"
+      layout="app"
+      header="both"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Projects", icon: <svg />, items: [{ name: "One", href: "/one" }] }, { name: "Usage", href: "/usage" }] }], current: "/one" }}
+    >
+      <Heading size="display" title="Usage" tools={<Picker kind="one" label="Days" hideLabel options={three} value="one" onChange={nothing} />} />
+      <Table
+        label="Keys"
+        columns={["Name", "Team", "Region", "Model", "Owner", "State", "Notes"].map((name, j) => ({ name, fold: j > 3 }))}
+        rows={[["a", "b", "c", "d", "e", "f", "g"]]}
+      />
+    </Page>
+  ),
 };
 
 let leave;

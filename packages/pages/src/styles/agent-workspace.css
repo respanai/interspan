@@ -111,7 +111,7 @@
   min-block-size: 0;
   padding-block-end: var(--interspan-space-8);
 }
-.interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > :not(dialog) {
+.interspan-page[data-layout="screen"] .interspan-page-main > :not(dialog) {
   flex-shrink: 0;
 }
 .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > .interspan-agent-workspace {

@@ -197,6 +197,21 @@ const uses = {
   async nothing(_, is) {
     await is("Empty lists leave nothing on the page", () => document.querySelector("#root > div").offsetHeight, 0);
   },
+  async told(p, is) {
+    await p.setViewportSize({ width: 1100, height: 800 });
+    await is("Pickers beside a title with no actions end at the page's edge", () => {
+      const main = document.querySelector(".interspan-page-main");
+      return Math.round(main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight) - document.querySelector(".interspan-heading-tools").getBoundingClientRect().right);
+    }, 0);
+    await is("Seven columns fold where they have no room", () => [...document.querySelectorAll("th")].filter((e) => getComputedStyle(e).display !== "none").length, 4);
+    await is("What folds stands under the first column's words", () => document.querySelector("tbody td").innerText.replace(/\s+/g, " "), "a e f g");
+    await is("What a folder with an icon holds starts on its name's edge", () => {
+      const folder = document.querySelector(".interspan-nav-folder");
+      const wordsOf = (e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.round(range.getBoundingClientRect().left); };
+      return wordsOf(folder.querySelector("a")) - wordsOf(folder.querySelector("button > span:not(.interspan-nav-icon)"));
+    }, 0);
+    await is("A folder holding this page is in ink", () => getComputedStyle(document.querySelector(".interspan-nav-folder > button")).color === getComputedStyle(document.querySelector(".interspan-heading-title")).color, true);
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },

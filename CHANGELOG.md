@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.150.0 (2026-12-23)
+
+- Speed: changing words on a large page is quick again, about 5 ms on a page of 4,800 elements where 0.147 to 0.149 took 70. Styles no longer look through a page from above for what a table, a list of pages or a button holds.
+- `npm run lint` fails on a style that would bring that back: a `:has()` above an element with no class or attribute.
+- Heading: in an app, pickers beside a title with no actions end at the page's edge again, not 8 before it.
+- Table in SolidJS: with seven columns, what folds under the first column no longer goes missing between 720 and 960.
+- The same in `@interspan/solid`.
+
 ## 0.149.0 (2026-12-23)
 
 Docs that work as shown, and words you can translate
