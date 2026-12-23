@@ -74,6 +74,8 @@ export default function Page() {
             [<Code key="h" copy>hideLabel</Code>, "Read out but not shown, where the choice says it alone", "false"],
             [<Code key="v" copy>variant</Code>, "secondary, or plain: no fill, for a choice made in a table’s row or a sidebar. one also takes field", "secondary"],
             [<Code key="fi" copy>name, placeholder, error, size, fill</Code>, "field: as in Select", "None"],
+            [<Code key="cho" copy>chosen</Code>, "one, many: the name of a picked value that options or load do not hold yet", "None"],
+            [<Code key="frm" copy>required, hint, onBlur</Code>, "field: as in Select", "None"],
             [<Code key="d" copy>disabled</Code>, "true, false", "false"],
           ]}
         />

@@ -379,6 +379,11 @@ button.interspan-chart-name[aria-pressed="false"] {
   stroke-width: var(--interspan-size-line);
   stroke-dasharray: 3 3;
 }
+/* A value with none on either side has no line to be on: it is a dot. */
+.interspan-chart-line[data-lone] {
+  stroke-width: var(--interspan-space-4);
+  stroke-dasharray: none;
+}
 /* What is expected goes on in the line's own color, dashed, inside a pale band of what is likely. */
 .interspan-chart-line[data-forecast] {
   stroke-dasharray: 5 4;
@@ -564,6 +569,7 @@ button.interspan-chart-name[aria-pressed="false"] {
   align-content: start;
 }
 .interspan-stat-label {
+  overflow-wrap: anywhere;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
@@ -606,6 +612,7 @@ a.interspan-stat .interspan-stat-help {
   color: var(--interspan-color-text-secondary);
 }
 .interspan-stat-foot > span {
+  overflow-wrap: anywhere;
   text-box: trim-both cap alphabetic;
 }
 /* Under a number at title size, the change keeps a larger step, so the number's descent never crowds it. */
@@ -692,14 +699,18 @@ a.interspan-stat:focus-visible {
   gap: var(--interspan-space-16);
 }
 .interspan-meter-label {
+  overflow-wrap: anywhere;
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
 .interspan-meter-value {
+  flex: none;
+  max-inline-size: 100%;
   font-family: var(--interspan-font-family-mono);
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-text);
   text-box: trim-both cap alphabetic;
+  overflow-wrap: anywhere;
 }
 /* Progress's note before the total: words, muted, one step before the number. */
 .interspan-progress-note {
@@ -774,6 +785,8 @@ a.interspan-stat:focus-visible {
   color: var(--interspan-color-text-secondary);
 }
 .interspan-progress-key li > span:not(.interspan-progress-swatch) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   text-box: trim-both cap alphabetic;
 }
 .interspan-progress-swatch {

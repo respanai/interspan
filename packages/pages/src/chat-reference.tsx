@@ -1,6 +1,13 @@
 import { Anchor } from "./link";
 
-export type ChatReferenceProps = { href: string; title: string; kind?: string; detail?: string };
+export type ChatReferenceProps = {
+  href: string;
+  title: string;
+  /** What it is, in a word: Artifact, Thread, File. */
+  kind?: string;
+  /** A second line, for what the words leave open. */
+  detail?: string;
+};
 
 /** A linked artifact, thread or file within a conversation. One quiet row, with no surrounding card or rule. */
 export function ChatReference(props: ChatReferenceProps) {

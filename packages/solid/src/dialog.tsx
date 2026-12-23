@@ -1,15 +1,18 @@
+import { createOnPage } from "./on-page";
 import { createEffect, createSignal, createUniqueId, Match, on, onCleanup, Show, Switch, type JSX } from "solid-js";
 import { holdPage } from "./hold";
 import { Text } from "./text";
 import { Button } from "./button";
 import { Controls } from "./layout";
 import { ScrollArea } from "./scroll-area";
-import { FieldError, FieldErrors } from "./field-error";
+import { ClearFieldError, FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
 import { flag } from "./flag";
-import { holdTop, writtenIn } from "./dialog-place";
+import { focusField, holdTop, reopen, writtenIn } from "./dialog-place";
+import { isSpent } from "./press";
 
 type Shared = {
+  /** Whether it is open. */
   open: boolean;
   /** What the task is. For a confirm, the question. */
   title: string;
@@ -18,7 +21,8 @@ type Shared = {
 };
 
 type Base = Shared & {
-  /** Runs once the card has closed: on Escape, the cross, a press on the veil, Cancel, Done, or a confirm or submit that worked. */
+  /** Asks to close, for the page to set `open` to false: on Escape, the cross, a press on the veil, Cancel, Done, or a
+   * confirm or submit that worked. A page that leaves `open` as it is keeps the card as it is. */
   onClose: () => void;
   /** Read out for the cross. */
   closeLabel?: string;
@@ -26,6 +30,7 @@ type Base = Shared & {
 
 /** A task: anything in the body, its buttons in `actions`, the one it is for first. */
 type TaskDialog = Base & {
+  /** What it is for. See the note over the component. */
   kind?: "task";
   /** measure (the default) for a short task, wide for one that holds more (a table), page for a brief of its own. */
   width?: DialogWidth;
@@ -45,9 +50,12 @@ type TaskDialog = Base & {
  * one field is thrown as `new FieldError({ name: message })`: it shows under that field instead, and focus goes there.
  * A press on the veil closes it only while nothing has been written in it. */
 type FormDialog = Base & {
+  /** What it is for. See the note over the component. */
   kind: "form";
   width?: DialogWidth;
+  /** The words of the button that sends it. */
   submitLabel: string;
+  /** Runs with what was written. */
   onSubmit: (data: FormData) => Promise<void> | void;
   children: JSX.Element;
 };
@@ -55,9 +63,11 @@ type FormDialog = Base & {
 /** A question before a step that is hard to take back. Focus starts on Cancel, or on its first field, and Enter
  * never takes the step: only its button does. While `onConfirm` runs the card cannot be closed; it closes when it resolves and shows the error in place when it throws. */
 type ConfirmDialog = Base & {
+  /** What it is for. See the note over the component. */
   kind: "confirm";
   /** What happens if they go ahead, in one line. */
   consequence: string;
+  /** The words of the button that goes ahead. */
   confirmLabel: string;
   /** danger for a step that deletes or cannot be undone, primary for one that can. */
   tone: "danger" | "primary";
@@ -70,7 +80,9 @@ type ConfirmDialog = Base & {
 /** A secret shown once, such as a new key: its name over the value, with Copy, and Done. Nothing closes it until the
  * value is copied, by Copy or by hand, so it is never lost. No cross: Done is the way out. */
 type SecretDialog = Omit<Base, "description" | "closeLabel"> & {
+  /** What it is for. See the note over the component. */
   kind: "secret";
+  /** The value shown once, to copy. */
   secret: string;
   /** The secret's own name, over its value. */
   label: string;
@@ -84,6 +96,7 @@ type SecretDialog = Omit<Base, "description" | "closeLabel"> & {
  * yet. No cross; Escape and the veil do nothing. Its only way out is its own `actions`, and the page closes it by
  * setting `open` to false. */
 type HeldDialog = Shared & {
+  /** What it is for. See the note over the component. */
   kind: "held";
   width?: DialogWidth;
   children: JSX.Element;
@@ -128,7 +141,8 @@ function SecretField(props: { label: string; secret: string; isCopied: boolean; 
 }
 
 /**
- * A card of paper over the page for one short task. Never full screen. The page owns whether it is open.
+ * A card of paper over the page for one short task. Never full screen. The page owns whether it is open: every way out
+ * asks through `onClose`, and the card leaves when `open` turns false. It can stand anywhere, inside a form too.
  * Its head holds still while a long body scrolls. When it closes, focus goes back to what opened it.
  * `kind` picks what it is for: a task (the default), a form, a confirm, a secret shown once, or a card held open.
  */
@@ -148,14 +162,28 @@ export function Dialog(props: DialogProps) {
   const isHeld = () => kind() === "held";
   // A secret holds the card until it has been copied; then it closes like any other.
   const isLocked = () => isHeld() || (kind() === "secret" && !isCopied());
+  // Asked since it opened: when the page answers, `onClose` has already run. Asking now: the close that follows is the same one.
+  let hasAsked = false;
+  let isAsking = false;
+  const ask = () => {
+    if (!dialog.open) return;
+    hasAsked = true;
+    isAsking = true;
+    requestAnimationFrame(() => (isAsking = false));
+    props.onClose?.();
+  };
+  // Taken off the page while open: closing first gives focus back to what opened it.
+  onCleanup(() => dialog?.open && dialog.close());
   holdPage(() => props.open);
+  const isOnPage = createOnPage(() => dialog);
   createEffect(
-    on([() => props.open, kind], ([isOpen, k]) => {
+    on([() => props.open && isOnPage(), kind], ([isOpen, k]) => {
       if (isOpen && !dialog.open) {
         setError(null);
         setFieldErrors({});
         setIsPending(false);
         setIsCopied(false);
+        hasAsked = false;
         dialog.showModal();
         opened = writtenIn(dialog);
         // Focus never starts on the cross. A secret starts on Copy. A confirm starts on its first field, or on Cancel; views start on the open view's tab; anything else on
@@ -176,10 +204,9 @@ export function Dialog(props: DialogProps) {
     }),
   );
   createEffect(() => {
-    if (props.open && dialog.open) onCleanup(holdTop(dialog));
+    if (props.open && isOnPage() && dialog.open) onCleanup(holdTop(dialog));
   });
 
-  const close = () => dialog.close();
   const run = async (step: () => Promise<void> | void) => {
     setError(null);
     setFieldErrors({});
@@ -187,16 +214,13 @@ export function Dialog(props: DialogProps) {
     try {
       await step();
       setIsPending(false);
-      close();
+      ask();
     } catch (caught) {
       setIsPending(false);
       if (caught instanceof FieldError) {
         setFieldErrors(caught.fields);
         // Focus goes to the first field that was refused, in the order they stand.
-        requestAnimationFrame(() => {
-          const named = Array.from(dialog.querySelectorAll<HTMLElement>(".interspan-dialog-form [name]"));
-          named.find((el) => (el.getAttribute("name") as string) in caught.fields)?.focus();
-        });
+        requestAnimationFrame(() => focusField(dialog, caught.fields));
         return;
       }
       setError(caught instanceof Error && caught.message ? caught.message : FALLBACK_ERROR);
@@ -205,6 +229,8 @@ export function Dialog(props: DialogProps) {
     }
   };
 
+  const clearField = (name: string) =>
+    setFieldErrors((all) => (name in all ? Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)) : all));
   const formId = `${id}-form`;
   /** The fields of a form or a confirm, which send what they hold to `onStep`. */
   const Fields = (fields: { size: "small" | "large"; onStep: (data: FormData) => Promise<void> | void; children: JSX.Element }) => (
@@ -215,6 +241,8 @@ export function Dialog(props: DialogProps) {
       data-size-default=""
       onSubmit={(e) => {
         e.preventDefault();
+        // A form this card was written in has not been sent.
+        e.stopPropagation();
         const data = new FormData(e.currentTarget);
         if (!isPending()) void run(() => fields.onStep(data));
       }}
@@ -222,12 +250,11 @@ export function Dialog(props: DialogProps) {
         if (kind() === "confirm" && e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault();
       }}
       // Writing in a refused field takes its message away.
-      onInput={(e) => {
-        const name = (e.target as HTMLInputElement).name;
-        if (name in fieldErrors()) setFieldErrors((all) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)));
-      }}
+      onInput={(e) => clearField((e.target as HTMLInputElement).name)}
     >
-      <FieldErrors.Provider value={fieldErrors}>{fields.children}</FieldErrors.Provider>
+      <ClearFieldError.Provider value={clearField}>
+        <FieldErrors.Provider value={fieldErrors}>{fields.children}</FieldErrors.Provider>
+      </ClearFieldError.Provider>
     </form>
   );
   const Body = () => (
@@ -265,14 +292,14 @@ export function Dialog(props: DialogProps) {
             <Button variant={p().tone} type="submit" form={formId} pending={isPending()} data-dialog-primary="">
               {p().confirmLabel}
             </Button>
-            <Button variant="plain" disabled={isPending()} onClick={close} data-dialog-cancel="">
+            <Button variant="plain" disabled={isPending()} onClick={ask} data-dialog-cancel="">
               Cancel
             </Button>
           </>
         )}
       </Match>
       <Match when={props.kind === "secret"}>
-        <Button variant="primary" disabled={!isCopied()} onClick={close}>
+        <Button variant="primary" disabled={!isCopied()} onClick={ask}>
           Done
         </Button>
       </Match>
@@ -282,7 +309,7 @@ export function Dialog(props: DialogProps) {
             <Button variant="primary" type="submit" form={formId} pending={isPending()} data-dialog-primary="">
               {p().submitLabel}
             </Button>
-            <Button variant="plain" disabled={isPending()} onClick={close}>
+            <Button variant="plain" disabled={isPending()} onClick={ask}>
               Cancel
             </Button>
           </>
@@ -304,27 +331,38 @@ export function Dialog(props: DialogProps) {
       aria-describedby={props.kind === "secret" ? `${id}-note` : undefined}
       aria-busy={isPending() || undefined}
       onClose={(e) => {
-        // A held card closes only when the page says so, a secret only once copied. Browsers let a second Escape close a
-        // modal whatever the page asks, so a locked card that closes while the page still holds it open opens again.
-        if (isLocked() && props.open) {
-          e.currentTarget.showModal();
-          e.currentTarget.querySelector<HTMLElement>("[data-dialog-copy]")?.focus();
+        if (e.target !== dialog || dialog.open || !dialog.isConnected) return;
+        if (!props.open) {
+          // The page closed it by itself: it hears of it once, as it would from the cross.
+          if (!isHeld() && !hasAsked) props.onClose?.();
           return;
         }
-        if (isHeld()) return;
-        props.onClose?.();
+        // Browsers let a second Escape close a modal whatever the page asks. One that may not close opens again at once;
+        // for any other the page is asked, and it opens again if the page keeps it.
+        if (isLocked() || isPending()) {
+          dialog.showModal();
+          dialog.querySelector<HTMLElement>("[data-dialog-copy]")?.focus();
+          return;
+        }
+        if (!isAsking) {
+          hasAsked = true;
+          props.onClose?.();
+        }
+        reopen(dialog, () => props.open);
       }}
       // Escape: not while a step runs, and never on a held card or a secret not copied yet.
       onCancel={(e) => {
-        if (isPending() || isLocked()) e.preventDefault();
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        if (!isPending() && !isLocked()) ask();
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape" && (isPending() || isLocked())) e.preventDefault();
       }}
-      onPointerDown={(e) => (isPressOnVeil = e.target === e.currentTarget)}
-      // The veil, the cross and Escape all close the element, and its close event tells the page once.
+      // A press that closed a list open over the card has done its work.
+      onPointerDown={(e) => (isPressOnVeil = e.target === e.currentTarget && !isSpent(e))}
       onClick={(e) => {
-        if (isPressOnVeil && e.target === e.currentTarget && !isLocked() && !isPending() && writtenIn(dialog) === opened) e.currentTarget.close();
+        if (isPressOnVeil && e.target === e.currentTarget && !isLocked() && !isPending() && writtenIn(dialog) === opened) ask();
         isPressOnVeil = false;
       }}
     >
@@ -334,7 +372,7 @@ export function Dialog(props: DialogProps) {
             {props.title}
           </Text>
           <Show when={!isHeld() && kind() !== "secret"}>
-            <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} disabled={isPending()} onClick={close} />
+            <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} disabled={isPending()} onClick={ask} />
           </Show>
         </div>
         <Show when={description()}>

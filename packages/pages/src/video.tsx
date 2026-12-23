@@ -2,18 +2,13 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { flag } from "./flag";
 import { Kbd } from "./kbd";
+import { formatVideoTime } from "./video-time";
 
 /** A fixed shape, the clip's own as width over height (2.56), or fill: as big as the box it is put in, both ways. */
 export type VideoAspect = "16/9" | "4/3" | "1/1" | "9/16" | "fill" | number;
 export type VideoRotation = 0 | 90 | 180 | 270;
 
-/** Seconds as m:ss.s, in mono so the digits never jump. */
-export function formatVideoTime(seconds: number) {
-  const s = Math.max(0, seconds);
-  const minutes = Math.floor(s / 60);
-  const rest = (s - minutes * 60).toFixed(1).padStart(4, "0");
-  return `${minutes}:${rest}`;
-}
+export { formatVideoTime };
 
 /**
  * The frame a video plays in: black in both modes, a fixed shape whatever the video's own, the picture letterboxed inside
@@ -22,11 +17,17 @@ export function formatVideoTime(seconds: number) {
  * turns the picture. `chip` is a word or two in the top corner (the camera), upright on a shade. `bar` is a VideoBar along the foot.
  */
 export function VideoFrame(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** The shape of the frame, whatever the video's own. */
   aspect?: VideoAspect;
+  /** How far the picture is turned. */
   rotation?: VideoRotation;
+  /** Drawn over the picture, and turned with it. */
   overlay?: ReactNode;
+  /** A word or two in the top corner. */
   chip?: string;
+  /** The controls along its foot: a VideoBar. */
   bar?: ReactNode;
   children: ReactNode;
 }) {
@@ -48,7 +49,9 @@ export function VideoFrame(props: {
 }
 
 type BarBase = {
+  /** Whether it plays now. */
   playing: boolean;
+  /** Runs with what a press asks for: true to play. */
   onPlay: (playing: boolean) => void;
   /** Seconds played, or for live, seconds since it started. */
   time: number;
@@ -76,7 +79,24 @@ type BarTools = {
  */
 export function VideoBar(
   props: BarBase &
-    (({ kind: "clip"; duration: number; onSeek: (time: number) => void } & BarTools) | { kind: "tile"; duration: number; onSeek: (time: number) => void } | ({ kind: "live" } & BarTools)),
+    (({
+      /** What it is for. See the note over the component. */
+      kind: "clip";
+      /** How long it is, in seconds. */
+      duration: number;
+      /** Runs with the time, in seconds, to go to. */
+      onSeek: (time: number) => void;
+    } & BarTools) | {
+      /** What it is for. See the note over the component. */
+      kind: "tile";
+      /** How long it is, in seconds. */
+      duration: number;
+      /** Runs with the time, in seconds, to go to. */
+      onSeek: (time: number) => void;
+    } | ({
+      /** What it is for. See the note over the component. */
+      kind: "live";
+    } & BarTools)),
 ) {
   const tools = props.kind === "tile" ? undefined : props;
   const keep = (e: PointerEvent) => e.preventDefault();
@@ -209,7 +229,12 @@ function Scrubber(props: { time: number; duration: number; onSeek: (time: number
 
 /** A row under a VideoFrame for the tools that belong to the video but not inside it (a tool switch, zoom, the clip's
  * name), as wide as the frame: start on the left, end on the right. */
-export function VideoToolbar(props: { start?: ReactNode; end?: ReactNode }) {
+export function VideoToolbar(props: {
+  /** The tools on the left. */
+  start?: ReactNode;
+  /** The tools on the right. */
+  end?: ReactNode;
+}) {
   return (
     <div className="interspan-video-toolbar">
       <div className="interspan-video-toolbar-start">{props.start}</div>

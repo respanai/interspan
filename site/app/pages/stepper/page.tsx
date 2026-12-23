@@ -70,6 +70,13 @@ export default function Page() {
               "Keeps the label for screen readers only",
               "false",
             ],
+            [
+              <Code key="off" copy>
+                disabled
+              </Code>,
+              "A value that cannot change here",
+              "false",
+            ],
           ]}
         />
       </Section>

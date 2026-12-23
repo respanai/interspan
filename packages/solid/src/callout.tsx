@@ -9,7 +9,9 @@ const CALLOUT_KIND: Record<CalloutTone, string> = { note: "Note", tip: "Tip", wa
  * to its root, for analytics. */
 export function Callout(
   props: {
+    /** What it means, which picks its color. */
     tone: CalloutTone;
+    /** One Button after the words. */
     action?: JSX.Element;
     children: JSX.Element;
   } & (

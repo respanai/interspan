@@ -31,6 +31,7 @@ import {
   type TipRow,
 } from "./chart";
 import { createPlot } from "./line-chart";
+import { highest, lonePoints, pathOf } from "./chart-format";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
 export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & { format?: ChartFormat };
@@ -38,7 +39,14 @@ export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & 
 /** The keys of a row whose values are addresses, or missing. */
 type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
 
-type Standing<R extends object> = { horizontal?: false; line?: BarChartLine<R>; href?: never; current?: never; values?: never };
+type Standing<R extends object> = {
+  horizontal?: false;
+  /** A series drawn as a line over the bars. */
+  line?: BarChartLine<R>;
+  href?: never;
+  current?: never;
+  values?: never;
+};
 type Lying<R extends object> = {
   /** Names down the side, one bar to a line: a ranking. */
   horizontal: true;
@@ -141,8 +149,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       const v = valueAt(r, line.key);
       return v === null ? null : { x: (i + 0.5) * band, y: (1 - lineAt(v)) * H, at: lineAt(v) };
     }) : [];
-    const linePath = (from: number, to: number) =>
-      linePoints.slice(from, to).reduce((d, p, i, some) => (p ? `${d}${some[i - 1] ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}` : d), "");
+    const linePlaces = linePoints.map((p) => p && ([p.x, p.y] as const));
+    const linePath = (from: number, to: number) => pathOf(linePlaces.slice(from, to));
 
     const xLabelOf = (row: R, i: number) => (kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
     const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
@@ -165,12 +173,12 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
         // The last label moves in from the plot's end, so a rhythm must leave it that room too.
         const isTight = (every: number) => {
           const ticks = ticksAt(every);
-          return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
+          return (W / n) * every < highest(ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
         };
         while (every < n && isTight(every)) every++;
         return ticksAt(every);
       }
-      const longest = Math.max(...data.map((r, i) => xLabelOf(r, i).length));
+      const longest = highest(data.map((r, i) => xLabelOf(r, i).length));
       const every = Math.ceil(n / fit(W, longest));
       return data.flatMap((r, i) => (i % every === 0 ? [{ at: (i + 0.5) / n, label: xLabelOf(r, i) }] : []));
     })();
@@ -223,7 +231,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
 
     const currentAt = horizontal ? data.findIndex(isCurrent) : -1;
     const settled = props.partial && n > 1 ? n - 1 : n;
-    const linePaths = line ? { settled: linePath(0, settled), partial: settled < n ? linePath(n - 2, n) : null } : undefined;
+    const linePaths = line ? { settled: linePath(0, settled), partial: settled < n ? linePath(n - 2, n) : null, lone: lonePoints(linePlaces) } : undefined;
 
     return { isDense, seriesAt, all, line, linePoints, linePaths, endValues, currentAt, format, size, horizontal, data, series, segments, scale, valueAtAxis, band, xLabelOf, valueTicks, rowTicks, names, bars, grid, marks, zero: axisAt(0), W, H, n };
   });
@@ -340,6 +348,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
               <>
                 <path class="interspan-chart-line" data-tone={view().line?.tone} data-shade={view().line?.shade} d={paths().settled} />
                 <Show when={paths().partial}>{(d) => <path class="interspan-chart-line" data-tone={view().line?.tone} data-shade={view().line?.shade} data-partial="" d={d()} />}</Show>
+                <Show when={paths().lone}>{(d) => <path class="interspan-chart-line" data-tone={view().line?.tone} data-shade={view().line?.shade} data-lone="" d={d()} />}</Show>
                 <Show when={view().linePoints[active() ?? -1]}>{(p) => <circle class="interspan-chart-dot" data-tone={view().line?.tone} data-shade={view().line?.shade} cx={p().x} cy={p().y} r={3} />}</Show>
               </>
             )}

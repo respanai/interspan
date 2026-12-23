@@ -4,6 +4,9 @@ import { Badge, type BadgeTone } from "./badge";
 import { useHoldPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
 import { Text } from "./text";
+import { reopen } from "./dialog-place";
+import { isSpent } from "./press";
+import { keysOf } from "./keys";
 
 /** When an inspector fills the window it owns focus. Leave nested dialogs and body portals usable. */
 function watchInspector(panel: HTMLElement) {
@@ -73,6 +76,7 @@ type Shared = {
   status?: InspectorStatus | InspectorStatus[];
   /** The thing before and after it in the list it came from. With one of them given, both steps show, and the one at an end is held. */
   onPrevious?: () => void;
+  /** Goes to the next one. */
   onNext?: () => void;
   /** Its details are on their way. What it holds goes faint and keeps its place; with nothing yet, the body is blank. */
   loading?: boolean;
@@ -93,7 +97,8 @@ type Beside = Shared & {
 type Over = Shared & {
   /** Given, the inspector is a sheet over the page, and this says whether it is open. */
   open: boolean;
-  /** Runs once it has closed: on the cross, Escape, or a press on the page behind. */
+  /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
+   * leaves `open` as it is keeps the sheet as it is. */
   onClose: () => void;
 };
 
@@ -179,6 +184,25 @@ function OverInspector(props: Over) {
   const [held, setHeld] = useState(props);
   if (props.open && held !== props) setHeld(props);
   const shown = props.open ? props : held;
+  // The page's latest word, for a close the browser made by itself.
+  const latest = useRef(props);
+  useLayoutEffect(() => {
+    latest.current = props;
+  });
+  const isAsking = useRef(false);
+  const ask = () => {
+    if (!sheet.current?.open) return;
+    isAsking.current = true;
+    requestAnimationFrame(() => (isAsking.current = false));
+    latest.current.onClose();
+  };
+  // Taken off the page while open: closing first gives focus back to what opened it.
+  useLayoutEffect(() => {
+    const el = sheet.current;
+    return () => {
+      if (el?.open) el.close();
+    };
+  }, []);
   useHoldPage(props.open);
   useEffect(() => {
     const el = sheet.current;
@@ -190,7 +214,6 @@ function OverInspector(props: Over) {
     }
     if (!props.open && el.open) el.close();
   }, [props.open]);
-  const close = () => sheet.current?.close();
   return (
     <dialog
       ref={sheet}
@@ -198,16 +221,25 @@ function OverInspector(props: Over) {
       tabIndex={-1}
       aria-labelledby={id}
       onClose={(e) => {
-        if (e.target === e.currentTarget && props.open) props.onClose();
+        const el = e.currentTarget;
+        if (e.target !== el || el.open || !latest.current.open) return;
+        // A browser can close a modal on Escape without asking. The page is asked, and the sheet opens again if it is kept.
+        if (!isAsking.current) latest.current.onClose();
+        reopen(el, () => latest.current.open);
       }}
-      onPointerDown={(e) => (isPressOnPage.current = e.target === e.currentTarget)}
+      onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        ask();
+      }}
+      onPointerDown={(e) => (isPressOnPage.current = e.target === e.currentTarget && !isSpent(e.nativeEvent))}
       onClick={(e) => {
-        if (isPressOnPage.current && e.target === e.currentTarget) close();
+        if (isPressOnPage.current && e.target === e.currentTarget) ask();
         isPressOnPage.current = false;
       }}
     >
       <div className="interspan-inspector">
-        <Parts {...shown} id={id} onClose={close} />
+        <Parts {...shown} id={id} onClose={ask} />
       </div>
     </dialog>
   );
@@ -224,7 +256,11 @@ export function Inspector(props: InspectorProps) {
 }
 
 /** One kind of detail in an Inspector: its name, then the content. `name` is left out when it is the only one: the title names it. */
-export function InspectorSection(props: { name?: string; children: ReactNode }) {
+export function InspectorSection(props: {
+  /** The words over it. */
+  name?: string;
+  children: ReactNode;
+}) {
   return (
     <section className="interspan-inspector-section">
       {props.name ? <h3 className="interspan-inspector-section-name">{props.name}</h3> : null}
@@ -246,11 +282,15 @@ export type Property = {
 };
 
 /** Named facts, one per row: names in one column, values in the next, so every value starts at one edge. */
-export function Properties(props: { items: Property[] }) {
+export function Properties(props: {
+  /** What it holds, in order. */
+  items: Property[];
+}) {
+  const keys = keysOf(props.items.map((item) => item.name));
   return (
     <dl className="interspan-properties">
-      {props.items.map((item) => (
-        <div key={item.name} data-strong={item.strong ? "" : undefined}>
+      {props.items.map((item, i) => (
+        <div key={keys[i]} data-strong={item.strong ? "" : undefined}>
           <dt>{item.name}</dt>
           <dd data-tone={item.tone}>
             {item.before !== undefined ? (

@@ -178,6 +178,8 @@ export async function measureOverlays(browser, base, eq) {
       const table = await lines();
       eq(`Rows with logos at ${width}`, table.rows, 3);
       eq(`A row with a logo at ${width} reads from its first line`, table.row, 0, 0.6);
+      // The page is drawn before its script runs; the script tells the width.
+      await p.locator(".interspan-table-edge[aria-valuenow]").first().waitFor();
       eq(`Column edges at ${width} tell their width`, await p.locator(".interspan-table-edge:not([aria-valuenow])").count(), 0);
       await visit("/pages/button/");
       const button = await lines();

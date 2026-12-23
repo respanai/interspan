@@ -27,16 +27,19 @@ type StatNote =
  * moves in points. With `href` the whole stat is one link.
  */
 export function Stat(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
   /** What the label means, in a sentence. Its label is underlined, and says it under the pointer or in focus. */
   help?: string;
   /** Left out while loading: the label stays and the number's place is kept. */
   value: number | string | undefined;
+  /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
   /** There is nothing to count: "None" or "—" in gray, not ink. */
   muted?: boolean;
   /** The same measure, the period before. null keeps its line while it is not known yet. */
   previous?: number | null;
+  /** Which way is good, which picks the color of a change. */
   goodWhen?: GoodWhen;
   /** The values that led here, drawn under the number. */
   trend?: readonly (number | null)[];

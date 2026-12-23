@@ -13,7 +13,7 @@
       "path": "packages/pages/src/call-to-action.tsx",
       "type": "registry:file",
       "target": "components/interspan/call-to-action.tsx",
-      "content": "import { Button } from \"./button\";\n\n/** The close of a page or a post: one line and the one action it leads to, between two hairlines. */\nexport function CallToAction(props: { text: string; action: string; href: string }) {\n  return (\n    <aside className=\"interspan-call-to-action\">\n      <p>{props.text}</p>\n      <Button size=\"large\" variant=\"primary\" href={props.href}>\n        {props.action}\n      </Button>\n    </aside>\n  );\n}\n"
+      "content": "import { Button } from \"./button\";\n\n/** The close of a page or a post: one line and the one action it leads to, between two hairlines. */\nexport function CallToAction(props: {\n  /** The line. */\n  text: string;\n  /** The words of the button. */\n  action: string;\n  href: string;\n}) {\n  return (\n    <aside className=\"interspan-call-to-action\">\n      <p>{props.text}</p>\n      <Button size=\"large\" variant=\"primary\" href={props.href}>\n        {props.action}\n      </Button>\n    </aside>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/call-to-action.css",

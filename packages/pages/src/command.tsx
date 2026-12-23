@@ -1,10 +1,12 @@
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
+import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 import { safeHref } from "./link-opening";
 
@@ -66,9 +68,20 @@ type CommandProps = {
   /** Only ⌘K and Ctrl K open it, never / alone. For a reader who turned single-key shortcuts off (WCAG 2.1.4). */
   chordOnly?: boolean;
 } & (
-  | { icon?: ReactNode; open?: never; onOpenChange?: never }
+  | {
+    /** A mark before the words. */
+    icon?: ReactNode;
+    open?: never;
+    onOpenChange?: never;
+  }
   /** Held by the page, which draws its own opener. ⌘K, Ctrl K and / still open it. */
-  | { open: boolean; onOpenChange: (open: boolean) => void; icon?: never }
+  | {
+    /** Whether it is open. */
+    open: boolean;
+    /** Runs when it asks to open or close. */
+    onOpenChange: (open: boolean) => void;
+    icon?: never;
+  }
 );
 
 /**
@@ -212,6 +225,7 @@ export function Command(props: CommandProps) {
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (isComposing(e.nativeEvent)) return;
     // A search field takes the first Escape to clear itself. Here Escape always closes, typed or not.
     if (e.key === "Escape") {
       e.preventDefault();
@@ -276,7 +290,7 @@ export function Command(props: CommandProps) {
     // A plain click follows it and closes the card; a click that opens a new tab leaves the card open.
     if (hit.item.href !== undefined)
       return (
-        <a
+        <Anchor
           key={key}
           {...shared}
           href={hit.item.href}
@@ -287,7 +301,7 @@ export function Command(props: CommandProps) {
           }}
         >
           {content}
-        </a>
+        </Anchor>
       );
     return (
       <div key={key} {...shared} onClick={() => choose(hit)}>

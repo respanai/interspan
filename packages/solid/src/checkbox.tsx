@@ -1,5 +1,6 @@
 import { createEffect, createUniqueId, Show, untrack } from "solid-js";
-import { flag } from "./flag";
+import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
+import { onFormReset } from "./own-value";
 import { validity } from "./validity";
 
 /**
@@ -8,52 +9,88 @@ import { validity } from "./validity";
  */
 export function Checkbox(
   props: {
+    /** What it is, in a few words. Read out where it is not shown. */
     label: string;
+    /** What a form sends it as. */
     name: string;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
     size?: "small" | "large";
+    /** The form can't be sent without it. */
     required?: boolean;
     /** Shown but not pressable: the words go faint and the box is dashed. */
     disabled?: boolean;
     /** What is wrong, in a few words. It turns the box red and is read out. */
     error?: string;
+    /** One line under it on what it does or how it is used. An error takes its place. */
+    hint?: string;
+    /** Runs when focus leaves it. */
+    onBlur?: () => void;
+    ref?: HTMLInputElement | ((el: HTMLInputElement) => void);
     /** The label is read out but not shown, where a column name or the row already says what the box turns on: a cell of a table, a row of keys. */
     hideLabel?: boolean;
   } & (
     | {
         /** mixed: some of what the box stands for is on, as over a list of others. A press turns it all on. */
         checked: boolean | "mixed";
+        /** Runs with the new value. */
         onChange: (checked: boolean) => void;
         defaultChecked?: never;
       }
-    | { checked?: never; onChange?: never; defaultChecked?: boolean }
-  ),
+    | {
+      checked?: never;
+      /** Runs with the new value. */
+      onChange?: (checked: boolean) => void;
+      /** Whether it starts on, when it keeps its own state. */
+      defaultChecked?: boolean;
+    }
+  ) &
+    ControlPassThroughProps,
 ) {
   const id = createUniqueId();
   const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
   const initial = untrack(() => props.defaultChecked);
+  let input!: HTMLInputElement;
   return (
-    <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!error())}>
+    <div class="interspan-choice" data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)} data-invalid={flag(!!error())} data-hint={flag(!error() && !!props.hint)}>
       <label class="interspan-choice-option">
         <input
-          ref={(el) => createEffect(() => (el.indeterminate = props.checked === "mixed"))}
+          {...passThrough(props)}
+          ref={(el) => {
+            input = el;
+            createEffect(() => (el.indeterminate = props.checked === "mixed"));
+            onFormReset(() => el, () => (el.checked = props.checked === undefined ? (initial ?? false) : props.checked === true));
+            if (typeof props.ref === "function") props.ref(el);
+          }}
           type="checkbox"
           name={props.name}
           required={props.required}
           disabled={props.disabled}
           checked={props.checked === undefined ? initial : props.checked === true}
-          onChange={(e) => props.onChange?.(e.currentTarget.checked)}
+          onChange={() => {
+            props.onChange?.(input.checked);
+            // The page may not take the change: the box shows what the page holds.
+            if (props.checked === undefined) return;
+            input.checked = props.checked === true;
+            input.indeterminate = props.checked === "mixed";
+          }}
           onInput={clear}
           onInvalid={(e) => onInvalid(e)}
           aria-invalid={error() ? true : undefined}
-          aria-describedby={error() ? errorId : undefined}
+          aria-describedby={describedBy(props, error() ? errorId : props.hint ? hintId : undefined)}
+          onBlur={() => props.onBlur?.()}
         />
         <span class={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
       </label>
       <Show when={error()}>
         <p class="interspan-field-error" id={errorId} role="alert">
           {error()}
+        </p>
+      </Show>
+      <Show when={!error() && props.hint}>
+        <p class="interspan-field-hint" id={hintId}>
+          {props.hint}
         </p>
       </Show>
     </div>

@@ -4,6 +4,7 @@ import { CopyButton } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 import { CodeLines, codeStyle } from "./code";
 import { codeText, type HighlightedCode } from "./code-types";
+import { keysOf } from "./keys";
 
 /** One way of writing the code. `code` is a string, or colored by `highlight` from interspan/highlight. */
 export type CodeGroupItem = { name: string; code: string | HighlightedCode };
@@ -55,7 +56,15 @@ const read = (key: string) => {
  * One piece of code written several ways, such as an install line for npm, pnpm and bun. The names sit on the wash
  * above the code, and Copy copies the one in view. Groups with the same `syncKey` show the same choice, and keep it.
  */
-export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKey?: string }) {
+export function CodeGroup(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  /** What it holds, in order. */
+  items: CodeGroupItem[];
+  /** Groups with the same key show the same choice, and keep it. */
+  syncKey?: string;
+}) {
+  const keys = keysOf(props.items.map((item) => item.name));
   const id = useId();
   const [stored, store] = useChoice(props.syncKey);
   const [local, setLocal] = useState(0);
@@ -80,7 +89,7 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
       <div className="interspan-code-group-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.items.map((tab, i) => (
           <button
-            key={tab.name}
+            key={keys[i]}
             type="button"
             role="tab"
             id={`${id}-tab-${i}`}

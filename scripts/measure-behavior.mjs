@@ -1,0 +1,216 @@
+// Uses components as a reader does, in React and in Solid, in the places they have gone wrong before: see
+// scripts/behavior/scenes.jsx. Every expectation holds in both.
+import { transformAsync } from "@babel/core";
+import presetSolid from "babel-preset-solid";
+import { build } from "esbuild";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+
+const at = (path) => new URL(path, import.meta.url).pathname;
+
+async function bundle(framework) {
+  const solid = {
+    name: "solid",
+    setup(b) {
+      b.onLoad({ filter: /\/scripts\/behavior\/.*\.jsx$/ }, async ({ path }) => {
+        const { code } = await transformAsync(await readFile(path, "utf8"), { presets: [presetSolid], filename: path, babelrc: false, configFile: false });
+        return { contents: code, loader: "js" };
+      });
+    },
+  };
+  const { outputFiles } = await build({
+    entryPoints: [at("behavior/scenes.jsx")],
+    bundle: true,
+    write: false,
+    format: "iife",
+    jsx: "automatic",
+    conditions: ["browser"],
+    define: { "process.env.NODE_ENV": '"production"' },
+    alias: {
+      "interspan-under-test/charts": at(`../packages/${framework}/dist/charts.js`),
+      "interspan-under-test": at(`../packages/${framework}/dist/index.js`),
+      framework: at(`behavior/${framework}.jsx`),
+    },
+    plugins: framework === "solid" ? [solid] : [],
+    logLevel: "error",
+  });
+  return outputFiles[0].text;
+}
+
+/** What is done in each scene, and what it comes to. */
+const uses = {
+  async stepper(p, is) {
+    const number = p.getByRole("spinbutton");
+    await number.focus();
+    await p.keyboard.press("Tab");
+    await is("Tab through a number changes nothing", () => window.told.join(), "");
+    await number.fill("13");
+    await p.keyboard.press("Enter");
+    await is("Typing lands on the nearest step", () => window.told.join(), "seats 11");
+  },
+  async refusedDialog(p, is) {
+    await p.getByRole("button", { name: "Open" }).click();
+    await p.keyboard.press("Escape");
+    await is("A refused close leaves the dialog open", () => [window.told.join(), document.querySelectorAll("dialog[open]").length].join(), "asked,1");
+  },
+  async dialogInForm(p, is) {
+    await p.getByRole("button", { name: "Open" }).click();
+    await p.getByRole("button", { name: "Add", exact: true }).click();
+    await is("A form dialog inside a form sends itself alone", () => window.told.join(), "dialog form");
+  },
+  async dialogError(p, is) {
+    await p.getByRole("button", { name: "Open" }).click();
+    await p.getByRole("button", { name: "Create" }).click();
+    await is("A refused choice takes focus and says why", () => [document.activeElement.getAttribute("role"), document.querySelector("[role=alert]")?.textContent].join(), "combobox,This team is full.");
+    await p.getByRole("combobox").click();
+    await p.getByRole("option", { name: "Two" }).click();
+    await is("A new choice clears the error", () => document.querySelectorAll("[role=alert]").length, 0);
+  },
+  async dialogInRow(p, is) {
+    await p.getByRole("button", { name: "Open" }).click();
+    await p.getByText("Requests with it stop.").click();
+    await is("A press in a dialog is no press on its row", () => window.told.join(), "");
+  },
+  async refusedControls(p, is) {
+    await p.getByRole("switch").click();
+    await p.getByRole("checkbox").click();
+    await p.getByRole("radio", { name: "Three" }).click();
+    await p.locator("select").selectOption("three");
+    await p.getByRole("slider").press("ArrowRight");
+    await is("Controls show what the page holds, not what it refused", () => [...document.querySelectorAll("input:not([type=radio]), select")].map((e) => (e.type === "checkbox" ? e.checked : e.value)).join() + document.querySelector("[type=radio]:checked").value, "false,false,two,2two");
+  },
+  async ownControls(p, is) {
+    await p.getByRole("switch").click();
+    await p.getByRole("slider").press("ArrowRight");
+    await p.getByRole("radio", { name: "Two" }).click();
+    await p.locator("[data-step=up]").click();
+    await is("Controls keep their own value when the page does not", () => [document.querySelector("[role=switch]").checked, document.querySelector("[type=range]").value, document.querySelector("[aria-checked=true]").textContent, document.querySelector("[role=spinbutton]").value].join(), "true,3,Two,4");
+  },
+  async unlistedSelect(_, is) {
+    await is("A value outside the list shows and is sent", () => document.querySelector("select").selectedOptions[0].textContent + new FormData(document.querySelector("form")).get("model"), "retiredretired");
+  },
+  async resetForm(p, is) {
+    await p.locator(".interspan-field-date").click();
+    await p.locator(".interspan-date-panel [role=grid] button").nth(12).click();
+    await p.locator("[name=code]").fill("123456");
+    await p.getByRole("button", { name: "Reset" }).click();
+    await is("A reset clears a date and a code", () => [...new FormData(document.querySelector("form")).values()].join("|"), "|");
+  },
+  async popoverInPopover(p, is) {
+    await p.getByRole("button", { name: "Outer" }).click();
+    await p.getByRole("button", { name: "Inner" }).click();
+    await p.keyboard.press("Escape");
+    await is("Escape closes one popover at a time", () => document.querySelectorAll(".interspan-popover").length, 1);
+  },
+  async pickerInDialog(p, is) {
+    await p.getByRole("combobox").click();
+    await p.mouse.click(5, 5);
+    await is("A press outside closes the list, not the dialog", () => [window.told.join(), document.querySelectorAll(".interspan-picker-panel").length].join(), ",0");
+  },
+  async emptyMenu(p, is) {
+    const button = p.getByRole("button", { name: "Actions" });
+    await button.press("Enter").catch(() => {});
+    await is("A menu with nothing in it does not open", () => document.querySelectorAll("[role=menu]").length, 0);
+  },
+  async composing(p, is) {
+    await p.getByRole("combobox").click();
+    await p.evaluate(() => document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true, cancelable: true })));
+    await is("Enter that ends a composed word picks nothing", () => window.told.join(), "");
+  },
+  async polledTabs(p, is) {
+    await p.locator("[name=note]").fill("typed");
+    await p.evaluate(() => window.poll());
+    await is("New data keeps what was typed in a tab", () => document.querySelector("[name=note]").value + document.activeElement.name, "typednote");
+  },
+  async polledTable(p, is) {
+    await p.getByRole("button", { name: "Row 0" }).click();
+    await p.locator("[name=n0]").fill("typed");
+    await p.evaluate(() => window.poll());
+    await is("New rows keep the open one and what was typed in it", () => document.querySelector("[name=n0]")?.value + document.querySelector("tbody td:nth-child(2)").textContent, "typed1");
+  },
+  async polledForm(p, is) {
+    await p.getByRole("radio").nth(1).click();
+    await p.locator("select").selectOption("three");
+    await p.evaluate(() => window.poll());
+    await is("New options keep the choice", () => [...new FormData(document.querySelector("form")).values()].join(), "two,three");
+  },
+  async polledRows(p, is) {
+    await p.getByRole("button").nth(1).focus();
+    await p.evaluate(() => window.poll());
+    await is("New rows keep focus", () => document.activeElement.textContent.includes("Row 1"), true);
+  },
+  async movedNav(p, is) {
+    await p.evaluate(() => window.go("/deep/one"));
+    await p.waitForTimeout(100);
+    await is("The folder of the page moved to opens", () => document.querySelector('a[aria-current="page"]')?.checkVisibility(), true);
+  },
+  async twiceNamed(p, is) {
+    await p.keyboard.type("usage");
+    await p.waitForTimeout(500);
+    await p.keyboard.press("ArrowDown");
+    await is("A page found twice is listed once, and the arrows pass it", () => [document.querySelectorAll("[role=option]").length, document.querySelector('[role=option][aria-selected="true"]').textContent.includes("by key")].join(), "2,true");
+  },
+  async anchors(_, is) {
+    await is("Every heading has an address of its own", () => [...document.querySelectorAll("h3")].map((h) => h.id).join(), "安装,install,install-2");
+  },
+  async numbers(p, is) {
+    await p.waitForTimeout(100);
+    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value")].map((e) => e.textContent).join(), "1M,2m,1.0s");
+    await is("A count's axis has whole steps", () => [...document.querySelectorAll(".interspan-chart-values > span:not([aria-hidden])")].map((e) => e.textContent).filter((t) => t.includes(".")).length, 0);
+  },
+  async gaps(_, is) {
+    await is("A point with a gap on both sides is drawn", () => [...document.querySelectorAll("path")].some((line) => line.getAttribute("d").includes("h0")), true);
+  },
+  async long(p, is) {
+    await p.waitForTimeout(100);
+    await is("A chart of 150,000 points draws", () => document.querySelector(".interspan-chart-svg path")?.getAttribute("d").length > 1000 && document.querySelectorAll("tbody tr").length < 1100, true);
+  },
+  async nothing(_, is) {
+    await is("Empty lists leave nothing on the page", () => document.querySelector("#root > div").offsetHeight, 0);
+  },
+  async longId(_, is) {
+    await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
+  },
+};
+
+export async function measureBehavior(browser, eq) {
+  const code = {};
+  for (const framework of ["react", "solid"]) code[framework] = await bundle(framework);
+  const style = await readFile(at("../packages/react/dist/style.css"), "utf8");
+  const server = createServer((request, response) => {
+    const path = request.url.slice(1);
+    const isScript = path in code;
+    if (!isScript && path !== "style.css" && !path.endsWith("-page")) return response.writeHead(404).end();
+    response.setHeader("content-type", isScript ? "text/javascript" : path === "style.css" ? "text/css" : "text/html; charset=utf-8");
+    response.end(isScript ? code[path] : path === "style.css" ? style : `<!doctype html><html lang="en"><link rel="stylesheet" href="/style.css"><body class="interspan" style="margin:0"><div id="root"></div><script src="/${path.replace("-page", "")}"></script>`);
+  });
+  await new Promise((listening) => server.listen(0, listening));
+  const base = `http://localhost:${server.address().port}`;
+  const jobs = Object.keys(code).flatMap((framework) => Object.keys(uses).map((name) => [framework, name]));
+  const work = async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      const [framework, name] = job;
+      const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      try {
+        await page.goto(`${base}/${framework}-page`);
+        await page.evaluate((scene) => window.show(scene), name);
+        await page.waitForTimeout(50);
+        await uses[name](page, async (what, read, wanted) => {
+          // What a press leads to is on the page a moment later.
+          await page.waitForTimeout(250);
+          eq(`${what} (${framework})`, await page.evaluate(read), wanted);
+        });
+        eq(`${name} raises no error (${framework})`, errors.join(), "");
+      } catch (error) {
+        eq(`${name} can be used (${framework})`, error.message.split("\n")[0], "");
+      } finally {
+        await page.close();
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, work));
+  server.close();
+}

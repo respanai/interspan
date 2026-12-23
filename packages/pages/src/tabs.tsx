@@ -1,8 +1,10 @@
 "use client";
+import { Anchor } from "./link";
 import { useFocusStop } from "./focus-stop";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
+import { keysOf } from "./keys";
 
 /** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
 export type TabItem = { name: string; count?: number; content: ReactNode };
@@ -16,12 +18,30 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
 
 /** Which tab is open, by its name. Leave both out and the first tab opens; give `value` and `onChange` to hold it yourself. */
 type TabsState =
-  | ({ value?: undefined; defaultValue?: string } & Partial<TabsChange>)
-  | ({ value: string; defaultValue?: undefined } & TabsChange);
+  | ({
+    /** The name of the open tab, when the page owns it. */
+    value?: undefined;
+    /** What it starts with, when it keeps its own. */
+    defaultValue?: string;
+  } & Partial<TabsChange>)
+  | ({
+    /** The name of the open tab, when the page owns it. */
+    value: string;
+    /** What it starts with, when it keeps its own. */
+    defaultValue?: undefined;
+  } & TabsChange);
 /** Runs with the name of the tab that opens. */
 type TabsChange =
-  | { onChange: (name: string) => void; onValueChange?: never }
-  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (name: string) => void };
+  | {
+    /** Runs with the new value. */
+    onChange: (name: string) => void;
+    onValueChange?: never;
+  }
+  | {
+    onChange?: never;
+    /** @deprecated Use `onChange`. */
+    onValueChange: (name: string) => void;
+  };
 
 /**
  * Views of one thing, one open at a time. Arrow keys, Home and End move between the names.
@@ -31,14 +51,18 @@ type TabsChange =
  * scrolled from the keyboard; a panel holding a field, a button or a link is no stop of its own.
  */
 export type TabsProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** How it looks. See the note over the component. */
   variant: "line" | "switch";
+  /** The tabs, in order, each with a name of its own. */
   tabs: TabItem[];
   /** The names hold still and the open panel scrolls under them. For tabs in a box of fixed or capped height: a dialog, a panel. */
   scroll?: boolean;
 } & TabsState;
 
 export function Tabs(props: TabsProps) {
+  const keys = keysOf(props.tabs.map((tab) => tab.name));
   const id = useId();
   const [ownValue, setOwnValue] = useState(props.defaultValue ?? props.tabs[0]?.name);
   const value = props.value ?? ownValue;
@@ -84,7 +108,7 @@ export function Tabs(props: TabsProps) {
     e.currentTarget.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]')[next]?.focus();
   };
   const panels = props.tabs.map((tab, i) => (
-    <TabPanel key={tab.name} id={`${id}-panel-${i}`} labelledBy={`${id}-tab-${i}`} isOpen={i === open}>
+    <TabPanel key={keys[i]} id={`${id}-panel-${i}`} labelledBy={`${id}-tab-${i}`} isOpen={i === open}>
       {tab.content}
     </TabPanel>
   ));
@@ -93,7 +117,7 @@ export function Tabs(props: TabsProps) {
       <div ref={listRef} className="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
         {props.tabs.map((tab, i) => (
           <button
-            key={tab.name}
+            key={keys[i]}
             className="interspan-tab"
             type="button"
             role="tab"
@@ -128,18 +152,26 @@ export type TabLink = { name: string; href: string; count?: number | string };
  * under them draws the view itself. `current` is the name of the open one, or of the one being opened, so a press answers
  * at once. A row wider than its place scrolls, with the open name in view.
  */
-export function TabLinks(props: { label: string; tabs: TabLink[]; current: string }) {
+export function TabLinks(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  /** The tabs, in order, each with a name of its own. */
+  tabs: TabLink[];
+  /** The name of the open tab. */
+  current: string;
+}) {
+  const keys = keysOf(props.tabs.map((tab) => tab.name));
   const list = useRef<HTMLDivElement>(null);
   const { current } = props;
   useLayoutEffect(() => keepInView(list.current), [current]);
   return (
     <nav className="interspan-tabs" data-variant="line" aria-label={props.label}>
       <div ref={list} className="interspan-tabs-list">
-        {props.tabs.map((tab) => (
-          <a key={tab.name} className="interspan-tab" href={tab.href} aria-current={tab.name === current ? "page" : undefined}>
+        {props.tabs.map((tab, i) => (
+          <Anchor key={keys[i]} className="interspan-tab" href={tab.href} aria-current={tab.name === current ? "page" : undefined}>
             {tab.name}
             <TabCount count={tab.count} />
-          </a>
+          </Anchor>
         ))}
       </div>
     </nav>

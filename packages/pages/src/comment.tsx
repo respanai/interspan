@@ -10,11 +10,17 @@ export type CommentReply = {
 
 /** A review comment anchored to an artifact or diff, with optional quote, status badge, replies and actions. */
 export function Comment(props: {
+  /** Who wrote it. */
   author: string;
+  /** Quiet words after the name: a time, a cost. */
   meta?: ReactNode;
+  /** A state after the name. */
   badge?: { tone: BadgeTone; label: string };
+  /** The words it is about. */
   quote?: string;
+  /** The answers under it. */
   replies?: CommentReply[];
+  /** Its buttons. */
   actions?: ReactNode;
   children: ReactNode;
 }) {

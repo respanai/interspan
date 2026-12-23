@@ -6,7 +6,18 @@ export function ArtifactFrame({ iframeRef, ...props }: {
   /** Inline documents are static. Even a caller-supplied sandbox cannot enable scripts. */
   iframeRef?: Ref<HTMLIFrameElement>;
   children?: ReactNode;
-} & ({ src?: string; srcDoc?: never; sandbox?: string } | { srcDoc: string; src?: never; sandbox?: never })) {
+} & ({
+  /** The address of what it shows. */
+  src?: string;
+  srcDoc?: never;
+  /** What the page in it may do, as the browser's sandbox names it. */
+  sandbox?: string;
+} | {
+  /** The page itself, as HTML. */
+  srcDoc: string;
+  src?: never;
+  sandbox?: never;
+})) {
   if (!props.src && props.srcDoc === undefined) {
     return <div className="interspan-artifact-empty">{props.children ?? null}</div>;
   }

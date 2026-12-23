@@ -1,5 +1,9 @@
 /* Accordion: questions on hairlines. A plus turns to a minus when one is open. */
 @layer interspan.components {
+/* Nothing to open: no line on its own. */
+.interspan-accordion:empty {
+  display: none;
+}
 .interspan-accordion {
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }

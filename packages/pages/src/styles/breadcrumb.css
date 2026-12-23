@@ -45,7 +45,8 @@
 /* In an app on a phone the trail is one line: the page and what is above it, a long name cut short. The title under it has
    the name in full, and the rest is in the menu. */
 @media (max-width: 639px) {
-  .interspan-page[data-layout="app"] .interspan-breadcrumb {
+  .interspan-page[data-layout="app"] .interspan-breadcrumb,
+  .interspan-page[data-layout="app"] .interspan-breadcrumb ol {
     min-inline-size: 0;
   }
   .interspan-page[data-layout="app"] .interspan-breadcrumb ol {

@@ -1,4 +1,5 @@
-import { For, Match, Show, Switch } from "solid-js";
+import { Match, Show, Switch } from "solid-js";
+import { Keyed } from "./keyed";
 import { Anchor } from "./link";
 import { ChoiceRows, OpenRows, type ChoiceRowsProps, type OpenRowsProps } from "./rows-choice";
 
@@ -18,7 +19,11 @@ export type RowItem = {
  * Give each item an `onOpen` instead, with a `label` for the list, and each row is a button that opens something in
  * place (a dialog, a panel) with the same second line, count and badge, and optional `current` marks the open item.
  */
-export function Rows(props: { items: RowItem[]; label?: never } | ChoiceRowsProps | OpenRowsProps) {
+export function Rows(props: {
+  /** What it holds, in order. */
+  items: RowItem[];
+  label?: never;
+} | ChoiceRowsProps | OpenRowsProps) {
   return (
     <Switch fallback={<LinkRows items={props.items as RowItem[]} />}>
       <Match when={"value" in props}>
@@ -34,21 +39,21 @@ export function Rows(props: { items: RowItem[]; label?: never } | ChoiceRowsProp
 function LinkRows(props: { items: RowItem[] }) {
   return (
     <ul class="interspan-rows">
-      <For each={props.items}>
+      <Keyed each={props.items} by={(item) => item.href}>
         {(item) => (
           <li>
-            <Anchor href={item.href}>
-              <Show when={item.lead}>
-                <span class="interspan-rows-lead">{item.lead}</span>
+            <Anchor href={item().href}>
+              <Show when={item().lead}>
+                <span class="interspan-rows-lead">{item().lead}</span>
               </Show>
-              <span class="interspan-rows-title">{item.title}</span>
-              <Show when={item.trail}>
-                <span class="interspan-rows-trail">{item.trail}</span>
+              <span class="interspan-rows-title">{item().title}</span>
+              <Show when={item().trail}>
+                <span class="interspan-rows-trail">{item().trail}</span>
               </Show>
             </Anchor>
           </li>
         )}
-      </For>
+      </Keyed>
     </ul>
   );
 }

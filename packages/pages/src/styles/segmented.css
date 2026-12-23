@@ -16,6 +16,10 @@
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
+.interspan-segmented:empty,
+.interspan-segmented-field:has(> .interspan-segmented:empty) {
+  display: none;
+}
 .interspan-segmented {
   --interspan-segmented-inset: calc(var(--interspan-space-4) / 2);
   display: inline-flex;

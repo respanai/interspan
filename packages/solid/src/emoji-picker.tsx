@@ -1,18 +1,27 @@
 import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { Portal } from "solid-js/web";
 import { Button } from "./button";
 import { createPlacement, floatingHost } from "./float";
+import { spendPress } from "./press";
 
 /** The value is the stable reaction key. A custom emoji can supply its own mark. */
 export type EmojiChoice = { emoji: string; name: string; icon?: () => JSX.Element };
 export type EmojiGroup = { label: string; icon: string; items: readonly EmojiChoice[] };
 export type EmojiPickerProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A mark before the words. */
   icon: JSX.Element;
+  /** The groups, in order. */
   groups: readonly EmojiGroup[];
+  /** The few shown first. */
   quick?: readonly EmojiChoice[];
+  /** What is chosen. */
   selected?: readonly string[];
+  /** Runs when it opens. */
   onOpen?: () => void;
+  /** Runs with what was picked. */
   onSelect: (emoji: string) => void;
 };
 
@@ -33,13 +42,13 @@ export function EmojiPicker(props: EmojiPickerProps) {
     <>
       <Show when={props.quick?.length}>
         <span class="interspan-emoji-quick">
-          <For each={props.quick}>
+          <Keyed each={props.quick} by={(item) => item.name}>
             {(item) => (
-              <button type="button" aria-label={item.name} aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => choose(item.emoji)}>
-                {item.icon?.() ?? item.emoji}
+              <button type="button" aria-label={item().name} aria-pressed={!!props.selected?.includes(item().emoji)} onClick={() => choose(item().emoji)}>
+                {item().icon?.() ?? item().emoji}
               </button>
             )}
-          </For>
+          </Keyed>
         </span>
       </Show>
       <Button
@@ -74,7 +83,9 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
   const [panel, setPanel] = createPlacement(() => true, () => props.anchor, "top");
   const outside = (event: Event) => {
     const target = event.target as Node;
-    if (!panel()?.contains(target) && !props.anchor.contains(target)) props.close(false);
+    if (panel()?.contains(target) || props.anchor.contains(target)) return;
+    spendPress(event);
+    props.close(false);
   };
   document.addEventListener("pointerdown", outside, true);
   document.addEventListener("focusin", outside, true);

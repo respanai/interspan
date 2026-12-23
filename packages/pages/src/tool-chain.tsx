@@ -11,7 +11,12 @@ export type ToolStep = {
 };
 
 /** A chain of tool calls, thoughts or intermediate agent steps. Built on details so it opens without scripts. */
-export function ToolChain(props: { items: ToolStep[]; summary?: string }) {
+export function ToolChain(props: {
+  /** What it holds, in order. */
+  items: ToolStep[];
+  /** Folds the whole chain under one line, such as "Worked for 12s". */
+  summary?: string;
+}) {
   return props.summary ? (
     <details className="interspan-toolchain-group">
       <summary className="interspan-toolchain-summary">{props.summary}</summary>

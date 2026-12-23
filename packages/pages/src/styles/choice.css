@@ -9,7 +9,7 @@
    under the group, so the list is measured from what is seen. A checkbox after a checkbox is the next line of one list:
    it takes back whatever gap the Stack or Form gives (read from --interspan-gap) and stands a line under, as a
    RadioGroup's options do. In a Row they stand side by side, so nothing is taken back and their marks share one line.
-   An error keeps its room. */
+   An error or a hint keeps its room. */
 .interspan-choice {
   --interspan-choice-height: calc(var(--interspan-size-box) + var(--interspan-gap-item));
   --interspan-choice-slack: calc((var(--interspan-choice-height) - var(--interspan-size-box)) / 2);
@@ -60,15 +60,20 @@
 :not(.interspan-row) > div.interspan-choice:has(+ div.interspan-choice) > .interspan-choice-option {
   row-gap: var(--interspan-gap-item);
 }
-div.interspan-choice:not([data-invalid]) {
+div.interspan-choice:not([data-invalid], [data-hint]) {
   margin-block: calc(var(--interspan-choice-slack) * -1);
 }
-fieldset.interspan-choice:not([data-invalid]) {
+fieldset.interspan-choice:not([data-invalid], [data-hint]) {
   margin-block-end: calc(var(--interspan-choice-slack) * -1);
 }
-:not(.interspan-row) > div.interspan-choice:not([data-invalid]) + div.interspan-choice {
+:not(.interspan-row) > div.interspan-choice:not([data-invalid], [data-hint]) + div.interspan-choice {
   --interspan-gap: inherit;
   margin-block-start: calc(var(--interspan-choice-slack) - var(--interspan-gap));
+}
+/* A line under one box belongs to its words, so it starts where they do. A group's stands under the whole list. */
+div.interspan-choice > :is(.interspan-field-hint, .interspan-field-error) {
+  margin-block-start: calc(var(--interspan-gap-item) - var(--interspan-choice-slack));
+  padding-inline-start: calc(var(--interspan-size-box) + var(--interspan-space-8));
 }
 /* Small takes a small control's words, for a column of small controls. */
 .interspan-choice[data-size="small"] .interspan-choice-option {
@@ -82,6 +87,7 @@ fieldset.interspan-choice:not([data-invalid]) {
 }
 .interspan-choice-option span {
   max-inline-size: 100%;
+  overflow-wrap: anywhere;
   line-height: 1.25;
   text-box: trim-both cap alphabetic;
 }

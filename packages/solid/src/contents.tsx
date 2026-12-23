@@ -1,4 +1,6 @@
-import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
+import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
+import { Keyed } from "./keyed";
+import { headingOf } from "./anchor";
 import { zoomAt } from "./zoom";
 
 export type ContentsItem = { name: string; href: string };
@@ -13,14 +15,25 @@ const READING_LINE = 64;
  * As a rail it stands beside the text and stays in view while the text scrolls past: put it in a column as tall as
  * the text. Its rows close up on a short window so the whole list is always in view. On a phone it is a plain list.
  */
-export function Contents(props: { items: ContentsItem[] } & ({ columns?: 1 | 2; rail?: never } | { rail: true; columns?: never })) {
+export function Contents(props: {
+  /** What it holds, in order. */
+  items: ContentsItem[];
+} & ({
+  /** Two for a long list: the first fills before the second starts. */
+  columns?: 1 | 2;
+  rail?: never;
+} | {
+  /** Stands beside the text and stays in view while it scrolls. */
+  rail: true;
+  columns?: never;
+})) {
   const [current, setCurrent] = createSignal(untrack(() => props.items[0]?.href));
   // A part chosen from the list stays current until the reader scrolls on their own.
   let chosen: string | null = null;
 
   createEffect(() => {
     const targets = props.items
-      .map((item) => ({ href: item.href, element: document.getElementById(item.href.slice(1)) }))
+      .map((item) => ({ href: item.href, element: headingOf(item.href) }))
       .filter((t): t is { href: string; element: HTMLElement } => t.element !== null);
     const first = targets[0];
     const last = targets[targets.length - 1];
@@ -53,7 +66,7 @@ export function Contents(props: { items: ContentsItem[] } & ({ columns?: 1 | 2; 
   });
 
   const go = (e: MouseEvent, href: string) => {
-    const target = document.getElementById(href.slice(1));
+    const target = headingOf(href);
     if (!target) return;
     e.preventDefault();
     const scroller = scrollParent(target);
@@ -83,15 +96,15 @@ export function Contents(props: { items: ContentsItem[] } & ({ columns?: 1 | 2; 
           data-columns={props.columns === 2 ? 2 : undefined}
           style={props.columns === 2 ? { "--interspan-contents-rows": String(Math.ceil(props.items.length / 2)) } : undefined}
         >
-          <For each={props.items}>
+          <Keyed each={props.items} by={(item) => item.href}>
             {(item) => (
               <li>
-                <a href={item.href} aria-current={item.href === current() ? "location" : undefined} onClick={(e) => go(e, item.href)}>
-                  {item.name}
+                <a href={item().href} aria-current={item().href === current() ? "location" : undefined} onClick={(e) => go(e, item().href)}>
+                  {item().name}
                 </a>
               </li>
             )}
-          </For>
+          </Keyed>
         </ol>
       </nav>
     </Show>
