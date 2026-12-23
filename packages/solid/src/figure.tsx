@@ -2,15 +2,35 @@ import { createSignal, onMount, Show } from "solid-js";
 
 export type FigureRatio = "16:9" | "3:2" | "1:1";
 
-type Picture = { src: string; video?: never; poster?: never };
+type Picture = {
+  /** The address of what it shows. */
+  src: string;
+  video?: never;
+  poster?: never;
+};
 /** A short loop with no sound and one control, Pause or Play. The poster shows until it plays, and stays when motion is reduced. */
-type Loop = { video: string; poster: string; src?: never };
+type Loop = {
+  /** A short loop with no sound, in place of a picture. */
+  video: string;
+  /** The picture that stands until the video plays. */
+  poster: string;
+  src?: never;
+};
 
 /**
  * A picture or a short silent loop at a set shape, with words for people who cannot see it and an optional caption.
  * It loads when it nears the screen. `priority` loads it at once, for the first thing a page shows.
  */
-export function Figure(props: (Picture | Loop) & { alt: string; ratio: FigureRatio; caption?: string; priority?: boolean }) {
+export function Figure(props: (Picture | Loop) & {
+  /** What it shows, for people who can't see it. */
+  alt: string;
+  /** The shape it keeps, width to height. */
+  ratio: FigureRatio;
+  /** What it shows, in words under or over it. */
+  caption?: string;
+  /** Loads at once, for what shows when the page opens. */
+  priority?: boolean;
+}) {
   return (
     <figure class="interspan-figure" data-ratio={props.ratio}>
       <Show

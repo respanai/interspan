@@ -14,11 +14,16 @@ const chosenName = (files: File[]) => (files.length > 1 ? `${files.length} files
 export function FileButton(props: {
   /** small when left out, as Button. */
   size?: ButtonSize;
+  /** How it looks. See the note over the component. */
   variant: Exclude<ButtonVariant, "bracket">;
+  /** The kinds of file it takes: "image/png,image/jpeg". */
   accept: string;
+  /** More than one file at a time. */
   multiple?: boolean;
   disabled?: boolean;
+  /** The files are on their way: it says so and takes no press. */
   pending?: boolean;
+  /** Runs with the files. */
   onFiles: (files: File[]) => void;
   /**
    * The files to name beside the button, owned by the page: give it when files also arrive another way (dropped on a

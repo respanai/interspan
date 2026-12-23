@@ -1,0 +1,97 @@
+// Small pages that put a component where it can go wrong: with a page that refuses, with new data while in use, inside
+// another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
+// pointer and keyboard, and says what must be true.
+import * as I from "interspan-under-test";
+import { LineChart, Sparkline, Stat } from "interspan-under-test/charts";
+import { mount, once, useValue } from "framework";
+
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Menu, Nav, OneTimeCode, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+
+/** What the page was told, in order. */
+window.told = [];
+const tell = (name) => (value) => window.told.push(value === undefined ? name : `${name} ${value}`);
+const nothing = () => {};
+const three = ["One", "Two", "Three"].map((label) => ({ value: label.toLowerCase(), label }));
+/** A page that asks for its data again and gets new objects with the same names. */
+const usePolled = () => {
+  const [count, set] = useValue(0);
+  window.poll = () => set((n) => n + 1);
+  return count;
+};
+const Open = (props) => <Button variant="secondary" onClick={props.onClick}>Open</Button>;
+
+const scenes = {
+  stepper() {
+    const [seats, set] = useValue(7);
+    return <Stepper label="Seats" min={1} step={5} value={seats()} onChange={(n) => { tell("seats")(n); set(n); }} />;
+  },
+  refusedDialog() {
+    const [isOpen, set] = useValue(false);
+    return <><Open onClick={() => set(true)} /><Dialog title="Edit key" open={isOpen()} onClose={() => tell("asked")()} actions={<Button variant="primary">Save</Button>}><Text>Words not saved</Text></Dialog></>;
+  },
+  dialogInForm() {
+    const [isOpen, set] = useValue(false);
+    return (
+      <form onSubmit={(e) => { e.preventDefault(); tell("page form")(); }}>
+        <Field label="Name" name="name" />
+        <Open onClick={() => set(true)} />
+        <Dialog kind="form" title="Add key" open={isOpen()} onClose={() => set(false)} submitLabel="Add" onSubmit={() => { tell("dialog form")(); }}><Field label="Key" name="key" /></Dialog>
+      </form>
+    );
+  },
+  dialogError() {
+    const [isOpen, set] = useValue(false);
+    const [team, setTeam] = useValue("one");
+    return <><Open onClick={() => set(true)} /><Dialog kind="form" title="New key" open={isOpen()} onClose={() => set(false)} submitLabel="Create" onSubmit={() => { throw new FieldError({ team: "This team is full." }); }}><Picker variant="field" kind="one" label="Team" name="team" options={three} value={team()} onChange={setTeam} /></Dialog></>;
+  },
+  dialogInRow() {
+    const [isOpen, set] = useValue(false);
+    return <Table label="Keys" columns={[{ name: "Name" }, { name: "" }]} rows={[{ id: "a", onOpen: () => tell("row")(), cells: ["Production", <span><Open onClick={() => set(true)} /><Dialog title="Delete key" open={isOpen()} onClose={() => set(false)} actions={<Button variant="primary">Delete</Button>}><Text>Requests with it stop.</Text></Dialog></span>] }]} />;
+  },
+  refusedControls: () => <Stack><Switch label="Live" checked={false} onChange={nothing} /><Checkbox label="Invoices" name="c" checked={false} onChange={nothing} /><RadioGroup label="Plan" name="r" options={three} value="two" onChange={nothing} /><Select label="Team" name="s" options={three} value="two" onChange={nothing} /><Slider label="Zoom" min={0} max={5} value={2} onChange={nothing} /></Stack>,
+  ownControls: () => <Stack><Switch label="Live" onChange={nothing} /><Slider label="Zoom" min={0} max={5} defaultValue={2} /><Segmented label="Mode" options={three} /><Stepper label="Seats" defaultValue={3} /></Stack>,
+  unlistedSelect: () => <form><Select label="Model" name="model" options={three} value="retired" onChange={nothing} /></form>,
+  resetForm: () => <form><Field label="Expires" name="day" type="date" /><OneTimeCode label="Code" name="code" /><Button type="reset" variant="secondary">Reset</Button></form>,
+  popoverInPopover: () => <Popover label="Outer"><Stack><Text>Outside</Text><Popover label="Inner"><Field label="In" name="in" /></Popover></Stack></Popover>,
+  pickerInDialog: () => <Dialog title="Filter" open onClose={() => tell("dialog")()} actions={<Button variant="primary">Done</Button>}><Picker kind="one" label="Team" options={three} value="one" onChange={nothing} /></Dialog>,
+  emptyMenu: () => <Menu label="Actions" items={[]} />,
+  composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
+  polledTabs() {
+    const count = usePolled();
+    return <Tabs label="Key" variant="line" tabs={[{ name: "Notes", content: once(() => <Field label="Note" name="note" />) }, { name: "Usage", count: count(), content: "" }]} />;
+  },
+  polledTable() {
+    const count = usePolled();
+    return <Table label="Keys" columns={[{ name: "Name" }, { name: "Requests" }]} rows={[0, 1].map((i) => ({ id: `r${i}`, detail: once(() => <Field label="Note" name={`n${i}`} />), cells: [`Row ${i}`, String(count())] }))} />;
+  },
+  polledForm() {
+    const count = usePolled();
+    return <form><RadioGroup label="Plan" name="plan" options={three.map((o) => ({ ...o, label: `${o.label} ${count()}` }))} /><Select label="Team" name="team" options={three.map((o) => ({ ...o, label: `${o.label} ${count()}` }))} /></form>;
+  },
+  polledRows() {
+    const count = usePolled();
+    return <Rows label="Threads" items={[0, 1, 2].map((i) => ({ id: `r${i}`, title: `Row ${i}`, trail: count(), onOpen: nothing }))} />;
+  },
+  movedNav() {
+    const [at, set] = useValue("/a");
+    window.go = set;
+    return <Nav current={at()} groups={[{ name: "Docs", items: [{ name: "A", href: "/a" }, { name: "Deep", items: [{ name: "One", href: "/deep/one" }] }] }]} />;
+  },
+  twiceNamed: () => <Command placeholder="Search" open onOpenChange={nothing} items={[{ group: "Pages", title: "Usage", href: "/usage" }, { group: "Pages", title: "Usage by key", href: "/usage/key" }]} sources={[{ name: "Pages", load: async () => [{ group: "Pages", title: "Usage", href: "/usage" }] }]} />,
+  anchors: () => <Steps items={["安装", "Install", "Install"].map((title) => ({ title, content: "" }))} />,
+  numbers: () => <Stack><Stat label="a" value={999_950} /><Stat label="b" value={119_700} format="duration" /><Stat label="c" value={999.6} format="duration" /><LineChart label="Few" data={[{ at: 1, v: 0 }, { at: 2, v: 1 }]} x="at" y={[{ key: "v", name: "Few" }]} /></Stack>,
+  gaps: () => <Sparkline label="Gaps" values={[4, null, 9, null, 6, 7]} />,
+  long: () => <LineChart label="Long" data={Array.from({ length: 150_000 }, (_, at) => ({ at, v: at % 100 }))} x="at" y={[{ key: "v", name: "Long" }]} />,
+  nothing: () => <div><Tabs label="T" variant="line" tabs={[]} /><I.Accordion items={[]} /><Rows items={[]} /><I.CodeGroup label="C" items={[]} /><Segmented label="S" options={[]} value="" onChange={nothing} /></div>,
+  longId() {
+    const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
+    return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
+  },
+};
+
+let leave;
+window.show = (name) => {
+  leave?.();
+  window.told.length = 0;
+  leave = mount(scenes[name], document.querySelector("#root"));
+};

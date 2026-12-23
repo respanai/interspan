@@ -38,12 +38,21 @@ type Wall = { year: number; month: number; day: number; hour: number; minute: nu
 export type Clock = ReturnType<typeof makeClock>;
 
 const clocks = new Map<string, Clock>();
+/** Whether the browser knows the zone. One it doesn't know is counted where the reader is: the chart is still drawn. */
+const isZone = (timeZone: string | undefined) => {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone });
+    return true;
+  } catch {
+    return false;
+  }
+};
 /** The clock of a time zone by its name ("UTC", "America/Los_Angeles"), or of where the reader is. Each is made once. */
 export function clockOf(timeZone: string | undefined): Clock {
   const key = timeZone ?? "";
   const known = clocks.get(key);
   if (known) return known;
-  const clock = makeClock(timeZone);
+  const clock = makeClock(isZone(timeZone) ? timeZone : undefined);
   clocks.set(key, clock);
   return clock;
 }

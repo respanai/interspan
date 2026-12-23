@@ -20,6 +20,8 @@ function currencyOf(format: ChartFormat): Currency | undefined {
   if (code === undefined) return undefined;
   let currency = currencies.get(code);
   if (!currency) {
+    // A code no currency can have is written before the number as it came, so one bad row never takes the page down.
+    if (!/^[A-Z]{3}$/.test(code)) return { sign: code ? `${code} ` : "", cents: 2 };
     const style = new Intl.NumberFormat("en-US", { style: "currency", currency: code });
     // A sign made of letters keeps the space after it: CHF 1.2K.
     const sign = style.formatToParts(1).reduce((s, part) => (part.type === "currency" || part.type === "literal" ? s + part.value : s), "");
@@ -31,6 +33,35 @@ function currencyOf(format: ChartFormat): Currency | undefined {
 
 // ——— Numbers ———
 
+/** The least and the most of any number of values. Math.min takes them as arguments, and a hundred thousand of those is an error. */
+export const lowest = (values: readonly number[], from = Infinity) => values.reduce((least, v) => (v < least ? v : least), from);
+export const highest = (values: readonly number[], from = -Infinity) => values.reduce((most, v) => (v > most ? v : most), from);
+
+/** As many rows as someone would step through one at a time. */
+const WALKED = 1000;
+
+/** The rows a chart's table says: all of them, or evenly every few of a very long chart, and in what words. */
+export function walkedRows<R>(label: string, rows: readonly R[]): { caption: string; rows: { row: R; at: number }[] } {
+  const every = Math.ceil(rows.length / WALKED);
+  const walked = rows.flatMap((row, at) => (every <= 1 || at % every === 0 || at === rows.length - 1 ? [{ row, at }] : []));
+  return { caption: every > 1 ? `${label}. One row in ${every} of ${rows.length.toLocaleString("en-US")}` : label, rows: walked };
+}
+
+/** The path of a line through its points, parted where one is missing. */
+export function pathOf(points: readonly (readonly [number, number] | null)[]) {
+  let d = "";
+  let open = false;
+  for (const p of points) {
+    if (p) d += `${open ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+    open = p !== null;
+  }
+  return d;
+}
+
+/** The points with none on either side, which a line can't be drawn through: each a stroke with no length, so its round end is a dot. */
+export const lonePoints = (points: readonly (readonly [number, number] | null)[]) =>
+  points.flatMap((p, i) => (p && !points[i - 1] && !points[i + 1] ? [`M${p[0].toFixed(1)},${p[1].toFixed(1)}h0`] : [])).join("");
+
 /** A round step near span / count: 1, 2, 2.5 or 5 times a power of ten. */
 export function niceStep(span: number, count: number) {
   const raw = span / Math.max(1, count);
@@ -39,14 +70,22 @@ export function niceStep(span: number, count: number) {
   return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 2.5 ? 2.5 : unit <= 5 ? 5 : 10) * power;
 }
 
+/** Things are counted whole, so their axis is too: no 0.5 requests. Money steps in whole units once there is more than one of them. */
+function wholeStep(step: number, values: readonly number[], span: number, format: ChartFormat) {
+  if (format === "percent" || format === "duration" || Number.isInteger(step)) return step;
+  const isWhole = format === "count" ? values.every((v) => Number.isInteger(v)) : span >= 2 || span === 0;
+  return isWhole ? (step < 1 ? 1 : 5) : step;
+}
+
 export type Scale = { lo: number; hi: number; ticks: number[]; step: number };
 
 /** The value axis: zero always on it, round ends, a few ticks. */
 export function valueScale(values: readonly number[], count: number, format: ChartFormat): Scale {
-  let lo = Math.min(0, ...values);
-  let hi = Math.max(0, ...values);
-  if (lo === hi) hi = format === "percent" ? 1 : 1;
-  let step = niceStep(hi - lo, count);
+  let lo = lowest(values, 0);
+  let hi = highest(values, 0);
+  const span = hi - lo;
+  if (span === 0) hi = 1;
+  let step = wholeStep(niceStep(hi - lo, count), values, span, format);
   if (format === "duration") step = durationStep(step);
   lo = Math.floor(lo / step) * step;
   hi = Math.ceil(hi / step) * step;
@@ -57,13 +96,14 @@ export function valueScale(values: readonly number[], count: number, format: Cha
 
 /** A second value axis on the ticks of the first, so its labels stand on the lines already drawn. Zero stands on zero. */
 export function matchScale(values: readonly number[], first: Scale, format: ChartFormat): Scale {
-  const min = Math.min(0, ...values);
-  const max = Math.max(0, ...values);
+  const min = lowest(values, 0);
+  const max = highest(values, 0);
   const steps = first.ticks.length - 1;
   const under = Math.round(-first.lo / first.step);
   // Values under zero need lines under zero: where the first axis has none, this one starts at its own low.
   const isOwnZero = min < 0 && under === 0;
-  const nice = (span: number) => (format === "duration" ? durationStep(niceStep(span, 1)) : niceStep(span, 1));
+  const nice = (span: number) =>
+    format === "duration" ? durationStep(niceStep(span, 1)) : wholeStep(niceStep(span, 1), values, max - min, format);
   let step = isOwnZero
     ? nice((max - min) / steps)
     : nice(Math.max(max / Math.max(1, steps - under), under ? -min / under : 0) || 1 / steps);
@@ -106,7 +146,9 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
     return (v) => (v === 0 ? "0" : `${(v / div).toFixed(d)}${suffix}`);
   }
   const top = Math.max(Math.abs(scale.lo), Math.abs(scale.hi));
-  const unit = UNITS.find((u) => top >= u.at);
+  const found = UNITS.find((u) => top >= u.at);
+  // An axis that ends at 1,000, or steps by 250, says its numbers in full: $250, never $0.25K.
+  const unit = found?.suffix === "K" && (top === 1000 || decimalsFor(scale.step / 1000) > 1) ? undefined : found;
   const div = unit?.at ?? 1;
   // Money under 1K has cents or none: $0.50, never $0.5.
   const least = decimalsFor(scale.step / div);
@@ -115,7 +157,7 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
   const sign = currency?.sign ?? "";
   return (v) => {
     if (v === 0) return `${sign}0`;
-    const n = `${sign}${(Math.abs(v) / div).toFixed(d)}${unit?.suffix ?? ""}`;
+    const n = `${sign}${(Math.abs(v) / div).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}${unit?.suffix ?? ""}`;
     return v < 0 ? `−${n}` : n;
   };
 }
@@ -128,7 +170,7 @@ const inCoins = (a: number, cents: number) =>
 
 /** A value exactly, as a tooltip or a table shows it: 48,213 · $1,204.50 · 12.4% · 1m 4s. */
 export function exact(v: number | null, format: ChartFormat): string {
-  if (v === null) return "–";
+  if (v === null || Number.isNaN(v)) return "–";
   const sign = v < 0 ? "−" : "";
   const a = Math.abs(v);
   const currency = currencyOf(format);
@@ -139,16 +181,20 @@ export function exact(v: number | null, format: ChartFormat): string {
 }
 
 function duration(ms: number) {
-  if (ms < 1000) return `${Math.round(ms)}ms`;
-  if (ms < MINUTE) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)}s`;
+  // Each unit takes over where the one under it would round up to it: 60s is 1m, and 1m 60s is 2m.
+  if (ms < 999.5) return `${Math.round(ms)}ms`;
+  if (ms < 9950) return `${(ms / 1000).toFixed(1)}s`;
+  if (ms < MINUTE - 500) return `${Math.round(ms / 1000)}s`;
   // From an hour, hours and minutes: 312h, 2h 5m. Seconds stop mattering.
-  if (ms >= HOUR) {
+  if (ms >= HOUR - 500) {
+    ms = Math.max(ms, HOUR);
     const h = Math.floor(ms / HOUR);
     const rest = Math.floor((ms % HOUR) / MINUTE);
     return rest ? `${GROUPED.format(h)}h ${rest}m` : `${GROUPED.format(h)}h`;
   }
-  const m = Math.floor(ms / MINUTE);
-  const s = Math.round((ms % MINUTE) / 1000);
+  const seconds = Math.round(ms / 1000);
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
   return s ? `${m}m ${s}s` : `${m}m`;
 }
 
@@ -156,8 +202,10 @@ function duration(ms: number) {
 export function compact(v: number, format: ChartFormat): string {
   if (format === "percent") return exact(v, format);
   if (format === "duration") return exact(v, format);
+  if (Number.isNaN(v)) return exact(v, format);
   const a = Math.abs(v);
-  const unit = UNITS.find((u) => a >= u.at);
+  // 999,950 rounds to 1M, never to 1000K. A count over 999 is a K once it would be written with one.
+  const unit = UNITS.find((u) => a >= u.at || (u.at > 1e3 && a >= u.at * 0.9995));
   const currency = currencyOf(format);
   const sign = (v < 0 ? "−" : "") + (currency?.sign ?? "");
   // Money under a thousand keeps its cents, so a balance reads to the cent: $182.40.

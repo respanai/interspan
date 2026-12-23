@@ -84,9 +84,28 @@ export type ProviderName = keyof typeof LOGOS;
  * it is there, or when there is none, the first letter stands in.
  */
 export function ProviderLogo(
-  props: { decorative?: boolean; size?: "icon" } & (
-    | { name: ProviderName; colored?: boolean; src?: never; label?: never }
-    | { src: string | null; label: string; name?: never; colored?: never }
+  props: {
+    /** Not read out, as beside its written name. */
+    decorative?: boolean;
+    /** icon draws it at an icon's size. */
+    size?: "icon";
+  } & (
+    | {
+      /** One of the set. */
+      name: ProviderName;
+      /** In the provider's own colors. */
+      colored?: boolean;
+      src?: never;
+      label?: never;
+    }
+    | {
+      /** The picture of a provider outside the set. null while there is none. */
+      src: string | null;
+      /** What it is, in a few words. Read out where it is not shown. */
+      label: string;
+      name?: never;
+      colored?: never;
+    }
   ),
 ) {
   return (

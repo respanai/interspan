@@ -23,6 +23,8 @@ export const today = () => {
   const d = new Date();
   return toDay(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())));
 };
+/** The day, or the nearest that can be picked: the keys start on a day that takes them. */
+const within = (day: string, min: string | undefined, max: string | undefined) => (min !== undefined && day < min ? min : max !== undefined && day > max ? max : day);
 const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
 const fullDay = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -44,7 +46,7 @@ const WEEKDAYS = [
  * Enter or Space picks. Only the day the keys are on takes Tab, so the month is one stop.
  */
 export function Calendar(props: { from: string; to: string; min?: string; max?: string; onPick: (day: string) => void; autoFocus?: boolean }) {
-  const [focus, setFocus] = createSignal(props.to || props.from || today());
+  const [focus, setFocus] = createSignal(within(props.to || props.from || today(), props.min, props.max));
   let grid!: HTMLTableElement;
   let isKeying = props.autoFocus ?? false;
   const first = () => `${focus().slice(0, 7)}-01`;

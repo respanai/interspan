@@ -28,6 +28,8 @@ export default function Page() {
             [<Code key="4" copy>required</Code>, "true, false", "false"],
             [<Code key="d" copy>disabled</Code>, "true, false", "false"],
             [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
+            [<Code key="hint" copy>hint</Code>, "One line under it that says what to know before choosing", "None"],
+            [<Code key="blur" copy>onBlur</Code>, "Runs when it is left, to check it then", "None"],
           ]}
         />
       </Section>

@@ -1,5 +1,5 @@
 {
-  "version": "0.146.1",
+  "version": "0.147.1",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -18,7 +18,12 @@
         "scroll-state.ts",
         "layout-queue.ts",
         "focus-stop.ts",
-        "zoom.ts"
+        "zoom.ts",
+        "advice.ts",
+        "anchor.ts",
+        "keys.ts",
+        "own-value.ts",
+        "press.ts"
       ],
       "packages": [
         "@fontsource-variable/inter"
@@ -224,7 +229,6 @@
     "select": {
       "files": [
         "select.tsx",
-        "select-empty.ts",
         "field-error.ts",
         "validity.ts",
         "styles/select.css"
@@ -386,7 +390,8 @@
         "styles/tabs.css"
       ],
       "needs": [
-        "scroll-area"
+        "scroll-area",
+        "link"
       ]
     },
     "accordion": {
@@ -420,6 +425,7 @@
     "stepper": {
       "files": [
         "stepper.tsx",
+        "stepper-value.ts",
         "styles/stepper.css"
       ]
     },
@@ -508,7 +514,8 @@
       ],
       "needs": [
         "avatar",
-        "message"
+        "message",
+        "link"
       ]
     },
     "chat-reference": {
@@ -542,6 +549,7 @@
     "inspector": {
       "files": [
         "inspector.tsx",
+        "dialog-place.ts",
         "styles/inspector.css"
       ],
       "needs": [
@@ -561,6 +569,9 @@
       "files": [
         "pager.tsx",
         "styles/pager.css"
+      ],
+      "needs": [
+        "link"
       ]
     },
     "breadcrumb": {
@@ -642,7 +653,8 @@
         "styles/chart.css"
       ],
       "needs": [
-        "provider-logo"
+        "provider-logo",
+        "link"
       ]
     },
     "line-chart": {
@@ -720,6 +732,7 @@
     "video": {
       "files": [
         "video.tsx",
+        "video-time.ts",
         "styles/video.css"
       ],
       "needs": [
@@ -758,6 +771,7 @@
     "avatar": {
       "files": [
         "avatar.tsx",
+        "initials.ts",
         "styles/avatar.css"
       ]
     },
@@ -829,6 +843,7 @@
     "diff-block": {
       "files": [
         "diff-block.tsx",
+        "diff-lines.ts",
         "styles/diff-block.css"
       ],
       "needs": [

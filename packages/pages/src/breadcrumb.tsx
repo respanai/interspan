@@ -4,7 +4,10 @@ import { Anchor } from "./link";
 export type BreadcrumbItem = { name: string; href: string; onSelect?: never } | { name: string; onSelect: () => void; href?: never };
 
 /** Where a page sits, from the top down to it. The last is this page: ink, and marked as current. */
-export function Breadcrumb(props: { items: BreadcrumbItem[] }) {
+export function Breadcrumb(props: {
+  /** What it holds, in order. */
+  items: BreadcrumbItem[];
+}) {
   return (
     <nav className="interspan-breadcrumb" aria-label="Breadcrumb">
       <ol>

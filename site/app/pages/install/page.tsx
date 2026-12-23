@@ -268,6 +268,11 @@ export default function Page() {
         <Text size="body">Links are plain anchors. For client-side navigation, hand them the router’s link once.</Text>
         <CodeGroup label="Router links" items={ROUTER} syncKey={SYNC} />
       </Section>
+      <Section name="Content in lists">
+        <Text size="body">
+          In SolidJS, pass a function where an item holds a form or anything with its own state: <Code copy>{"content: () => <Field … />"}</Code>. It is drawn once and kept while the list around it changes. Tabs, Accordion, Steps, ToolChain and a Table row’s detail take one.
+        </Text>
+      </Section>
       <Section name="Roboto Mono">
         <Text size="body">
           Import <Code copy>interspan/pages/roboto-mono.css</Code> too, and set <Code copy>{'data-mono="roboto"'}</Code> on <Code>html</Code>.

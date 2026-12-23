@@ -1,5 +1,7 @@
-import { createUniqueId, For, Show, untrack } from "solid-js";
-import { flag } from "./flag";
+import { createSignal, createUniqueId, Show, untrack } from "solid-js";
+import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
+import { onFormReset } from "./own-value";
+import { Keyed } from "./keyed";
 import { validity } from "./validity";
 
 /** `description` says what the choice means, under its label. `disabled` keeps one choice shown but not pressable. */
@@ -12,9 +14,13 @@ export type RadioOption = { value: string; label: string; description?: string; 
  */
 export function RadioGroup(
   props: {
+    /** What it is, in a few words. Read out where it is not shown. */
     label: string;
+    /** What a form sends it as. */
     name: string;
+    /** What can be chosen, in order. */
     options: RadioOption[];
+    /** The form can't be sent without it. */
     required?: boolean;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
     size?: "small" | "large";
@@ -22,18 +28,47 @@ export function RadioGroup(
     disabled?: boolean;
     /** What is wrong, in a few words. It turns the circles red and is read out. */
     error?: string;
+    /** One line under it on what it does or how it is used. An error takes its place. */
+    hint?: string;
+    /** Runs when focus leaves it. */
+    onBlur?: () => void;
   } & (
-    | { value: string; onChange: (value: string) => void; defaultValue?: never }
-    | { value?: never; onChange?: never; defaultValue?: string }
-  ),
+    | {
+      /** What it holds, when the page owns it. */
+      value: string;
+      /** Runs with the new value. */
+      onChange: (value: string) => void;
+      defaultValue?: never;
+    }
+    | {
+      value?: never;
+      /** Runs with the new value. */
+      onChange?: (value: string) => void;
+      /** What it starts with, when it keeps its own. */
+      defaultValue?: string;
+    }
+  ) &
+    ControlPassThroughProps,
 ) {
   const id = createUniqueId();
   const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
   const wordsId = (option: RadioOption, part: "label" | "description") => `${id}-${option.value}-${part}`;
   const initial = untrack(() => props.defaultValue);
+  const [own, setOwn] = createSignal(initial);
+  const chosen = () => props.value ?? own();
+  let group!: HTMLFieldSetElement;
+  // The page may not take a change, and a reset clears what the browser did not write: the circles show what is held.
+  const show = () => group.querySelectorAll<HTMLInputElement>("input[type=radio]").forEach((input) => (input.checked = input.value === chosen()));
+  onFormReset(() => group, () => {
+    setOwn(initial);
+    show();
+  });
   return (
     <fieldset
+      {...passThrough(props)}
+      ref={group}
       class="interspan-choice"
       role="radiogroup"
       data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
@@ -41,37 +76,49 @@ export function RadioGroup(
       data-described={flag(props.options.some((option) => option.description))}
       data-invalid={flag(!!error())}
       aria-invalid={error() ? true : undefined}
-      aria-describedby={error() ? errorId : undefined}
+      aria-describedby={describedBy(props, error() ? errorId : props.hint ? hintId : undefined)}
+      data-hint={flag(!error() && !!props.hint)}
+      onFocusOut={(e) => e.currentTarget.contains(e.relatedTarget as Node | null) || props.onBlur?.()}
     >
       <legend>{props.label}</legend>
-      <For each={props.options}>
+      <Keyed each={props.options} by={(option) => option.value}>
         {(option) => (
           <label class="interspan-choice-option">
             <input
               type="radio"
               name={props.name}
-              value={option.value}
+              value={option().value}
               required={props.required}
-              disabled={option.disabled}
-              aria-labelledby={option.description ? wordsId(option, "label") : undefined}
-              aria-describedby={option.description ? wordsId(option, "description") : undefined}
-              checked={(props.value ?? initial) === option.value}
+              disabled={option().disabled}
+              aria-labelledby={option().description ? wordsId(option(), "label") : undefined}
+              aria-describedby={option().description ? wordsId(option(), "description") : undefined}
+              checked={chosen() === option().value}
               onInput={clear}
               onInvalid={(e) => onInvalid(e)}
-              onChange={(e) => e.currentTarget.checked && props.onChange?.(option.value)}
+              onChange={(e) => {
+                if (!e.currentTarget.checked) return;
+                if (props.value === undefined) setOwn(option().value);
+                props.onChange?.(option().value);
+                show();
+              }}
             />
-            <span id={wordsId(option, "label")}>{option.label}</span>
-            <Show when={option.description}>
-              <span class="interspan-choice-description" id={wordsId(option, "description")}>
-                {option.description}
+            <span id={wordsId(option(), "label")}>{option().label}</span>
+            <Show when={option().description}>
+              <span class="interspan-choice-description" id={wordsId(option(), "description")}>
+                {option().description}
               </span>
             </Show>
           </label>
         )}
-      </For>
+      </Keyed>
       <Show when={error()}>
         <p class="interspan-field-error" id={errorId} role="alert">
           {error()}
+        </p>
+      </Show>
+      <Show when={!error() && props.hint}>
+        <p class="interspan-field-hint" id={hintId}>
+          {props.hint}
         </p>
       </Show>
     </fieldset>

@@ -1,14 +1,18 @@
 import { children, createUniqueId, Match, Show, Switch, untrack, type JSX } from "solid-js";
 import { DateInput } from "./date-input";
-import { flag, passThrough, type FieldPassThroughProps } from "./flag";
+import { flag, passThrough, type DataProps, type FieldPassThroughProps } from "./flag";
+import { hold, onFormReset } from "./own-value";
 import { validity } from "./validity";
 
 type Common = {
   /** Left out, the page decides: small in an app or screen Page, large elsewhere. large in a form; small beside small buttons, as in a filter row. Same heights as Button. */
   size?: "small" | "large";
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** What a form sends it as. */
   name: string;
   placeholder?: string;
+  /** The form can't be sent without it. */
   required?: boolean;
   /** What is wrong, in a few words. It turns the line red and is read out. */
   error?: string;
@@ -32,8 +36,19 @@ type Common = {
   /** Keys pressed in the field, as Escape to cancel an edit in place. */
   onKeyDown?: (event: KeyboardEvent) => void;
 } & (
-  | { value: string; onChange: (value: string) => void; defaultValue?: never }
-  | { value?: never; onChange?: never; defaultValue?: string }
+  | {
+    /** What it holds, when the page owns it. */
+    value: string;
+    /** Runs with the new value. */
+    onChange: (value: string) => void;
+    defaultValue?: never;
+  }
+  | {
+    value?: never;
+    onChange?: never;
+    /** What it starts with, when it keeps its own. */
+    defaultValue?: string;
+  }
 ) &
   (
     | {
@@ -51,20 +66,36 @@ type Common = {
       }
   );
 
-/** A date's box is a button that opens a month: it takes nothing passed on. */
-type NoPassThrough = { [Key in keyof FieldPassThroughProps as Key extends `data-${string}` ? never : Key]?: never };
+/** A date's box is a button that opens a month: it takes data attributes, and nothing of a search. */
+type NoSearch = { [Key in keyof FieldPassThroughProps as Key extends `data-${string}` ? never : Key]?: never };
 
-type Line = { multiline?: false; ref?: HTMLInputElement | ((el: HTMLInputElement) => void); autoComplete?: string } & (
+type Typed = {
+  /** More than one line. It grows with the text. */
+  multiline?: false;
+  ref?: HTMLInputElement | ((el: HTMLInputElement) => void);
+  /** What the browser may fill in: email, one-time-code, off. */
+  autoComplete?: string;
+} & (
   | ({ type?: "text" | "email" | "url" | "search" | "password" | "time";
       /** The keys a phone shows: numeric for whole numbers, decimal for amounts. The value stays text. */
       inputMode?: "numeric" | "decimal";
       min?: never; max?: never; step?: never } & FieldPassThroughProps)
   | ({ /** A number with steps; the value is still the text written. */
-      type: "number"; min?: number; max?: number; step?: number | "any"; inputMode?: never } & FieldPassThroughProps)
-  | ({ /** date opens a month to pick from; the value is yyyy-mm-dd. */
-      type: "date"; inputMode?: never; min?: never; max?: never; step?: never } & NoPassThrough)
+      type: "number"; min?: number; /** The most it can be. */ max?: number; /** How far apart the values stand. */ step?: number | "any"; inputMode?: never } & FieldPassThroughProps)
 );
-type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; icon?: never;
+type Day = {
+  /** date opens a month to pick from; the value is yyyy-mm-dd. A day that is not `required` can be cleared, by Clear or by
+   * Backspace on the box. */
+  type: "date";
+  /** The first and the last day that can be picked, as yyyy-mm-dd. */
+  min?: string;
+  /** The most it can be. */
+  max?: string;
+  ref?: HTMLButtonElement | ((el: HTMLButtonElement) => void);
+  /** More than one line. It grows with the text. */
+  multiline?: false; autoComplete?: never; inputMode?: never; step?: never;
+} & DataProps & NoSearch;
+type Lines = { /** More than one line. It grows with the text. */ multiline: true; type?: never; autoComplete?: never; inputMode?: never; min?: never; max?: never; step?: never; icon?: never;
   ref?: HTMLTextAreaElement | ((el: HTMLTextAreaElement) => void) } & FieldPassThroughProps;
 
 /**
@@ -74,7 +105,7 @@ type Lines = { multiline: true; type?: never; autoComplete?: never; inputMode?: 
  * `icon` sets a mark before the words, as a search's magnifier. A search that suggests as it is written passes role,
  * aria-* and enterKeyHint on to its input, typed (FieldPassThroughProps), and so does any data-* attribute.
  */
-export function Field(props: Common & (Line | Lines)) {
+export function Field(props: Common & (Typed | Day | Lines)) {
   const id = createUniqueId();
   const icon = children(() => props.icon);
   const { error, onInvalid, clear } = validity(() => props.name, () => props.error);
@@ -83,6 +114,15 @@ export function Field(props: Common & (Line | Lines)) {
   const initial = untrack(() => props.defaultValue);
   const describedBy = () => (error() ? errorId : props.hint ? hintId : undefined);
   const onBlur = () => props.onBlur?.();
+  // The browser puts back only what it wrote itself, and the first value was written here.
+  let box: HTMLInputElement | HTMLTextAreaElement | undefined;
+  const attach = (el: HTMLInputElement | HTMLTextAreaElement) => {
+    box = el;
+    if (typeof props.ref === "function") (props.ref as (el: HTMLInputElement | HTMLTextAreaElement) => void)(el);
+  };
+  onFormReset(() => box, () => {
+    if (box) box.value = props.value ?? initial ?? "";
+  });
   // What was passed on, spread before the field's own attributes so they win. Read in the spread, it stays live.
   const passed = () => ({ ...passThrough(props), role: props.role, enterkeyhint: props.enterKeyHint });
   // What a text box and a box of lines share. A getter per value, so each stays live.
@@ -93,9 +133,11 @@ export function Field(props: Common & (Line | Lines)) {
     get required() { return props.required; },
     get disabled() { return props.disabled; },
     get value() { return props.value ?? initial; },
-    onInput: (e: { currentTarget: { value: string } }) => {
+    onInput: (e: { currentTarget: HTMLInputElement | HTMLTextAreaElement }) => {
       clear();
       props.onChange?.(e.currentTarget.value);
+      // The page may not take what was written: the box shows what the page holds.
+      hold(e.currentTarget, props.value);
     },
     onInvalid: (e: Event & { currentTarget: HTMLInputElement | HTMLTextAreaElement }) => onInvalid(e),
     get "aria-invalid"() { return error() ? true : undefined; },
@@ -124,7 +166,7 @@ export function Field(props: Common & (Line | Lines)) {
           <input
             {...passed()}
             {...shared}
-            ref={props.ref as HTMLInputElement}
+            ref={attach}
             type={props.type ?? "text"}
             autocomplete={props.autoComplete}
             inputMode={props.inputMode}
@@ -151,10 +193,16 @@ export function Field(props: Common & (Line | Lines)) {
             describedBy={describedBy()}
             isInvalid={!!error()}
             onBlur={onBlur}
+            min={props.min as string | undefined}
+            max={props.max as string | undefined}
+            autoFocus={props.autoFocus}
+            onKeyDown={(e) => props.onKeyDown?.(e)}
+            ref={props.ref as ((el: HTMLButtonElement) => void) | undefined}
+            passed={passThrough(props)}
           />
         </Match>
         <Match when={props.multiline}>
-          <textarea {...passed()} {...shared} ref={props.ref as HTMLTextAreaElement} rows={1} />
+          <textarea {...passed()} {...shared} ref={attach} rows={1} />
         </Match>
       </Switch>
       <Show when={icon()}>

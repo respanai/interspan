@@ -1,6 +1,7 @@
 "use client";
-import { useId, useRef, useState, type CSSProperties } from "react";
-import { flag } from "./flag";
+import { useId, useState, type CSSProperties } from "react";
+import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
+import { useFormReset } from "./own-value";
 import { useFieldError } from "./field-error";
 
 /**
@@ -10,7 +11,9 @@ import { useFieldError } from "./field-error";
  * Leave `value` out and it keeps its own code; give `value` and `onChange` to hold it, for example to clear it after a wrong code.
  */
 export function OneTimeCode(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** What a form sends it as. */
   name: string;
   /** How many digits. Six is what most services send. */
   length?: 4 | 6 | 8;
@@ -20,18 +23,24 @@ export function OneTimeCode(props: {
   value?: string;
   /** Every change, with the code cleaned: digits only, or capitals and digits. */
   onChange?: (code: string) => void;
+  /** Runs once every box is filled. */
   onComplete?: (code: string) => void;
+  /** The form can't be sent without it. */
+  required?: boolean;
+  /** Shown, not written in: while a code is being checked. */
+  disabled?: boolean;
   /** What is wrong, in a few words. It turns the boxes red and is read out. */
   error?: string;
-}) {
+} & ControlPassThroughProps) {
   const length = props.length ?? 6;
   const hasLetters = props.characters === "letters and digits";
   const id = useId();
   const error = useFieldError(props.name, props.error);
   const errorId = `${id}-error`;
-  const input = useRef<HTMLInputElement>(null);
+  const [input, setInput] = useState<HTMLInputElement | null>(null);
   const clean = (raw: string) => (hasLetters ? raw.toUpperCase().replace(/[^A-Z0-9]/g, "") : raw.replace(/\D/g, "")).slice(0, length);
   const [ownCode, setOwnCode] = useState("");
+  useFormReset(input, () => setOwnCode(""));
   const code = props.value === undefined ? ownCode : clean(props.value);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -51,7 +60,8 @@ export function OneTimeCode(props: {
       <label htmlFor={id}>{props.label}</label>
       <div className="interspan-one-time-code-boxes" style={{ "--interspan-code-length": length } as CSSProperties}>
         <input
-          ref={input}
+          ref={setInput}
+          {...passThrough(props)}
           id={id}
           name={props.name}
           value={code}
@@ -68,8 +78,10 @@ export function OneTimeCode(props: {
           autoComplete="one-time-code"
           pattern={hasLetters ? "[A-Za-z0-9]*" : "[0-9]*"}
           spellCheck={false}
+          required={props.required}
+          disabled={props.disabled}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={describedBy(props, error ? errorId : undefined)}
         />
         {Array.from({ length }, (_, i) => (
           <span

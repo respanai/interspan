@@ -1,6 +1,7 @@
 // Measures the built site in a browser and fails when a rendered value is not its token.
 // It serves site/out itself. Run `npm run measure` after a build.
 import { cutControls, measureCuts } from "./measure-cuts.mjs";
+import { measureBehavior } from "./measure-behavior.mjs";
 import { measureTargets } from "./measure-targets.mjs";
 import { measureOverlays } from "./measure-overlays.mjs";
 import { measureGlyphs } from "./measure-glyphs.mjs";
@@ -1518,6 +1519,7 @@ for (const colorScheme of ["light", "dark"]) {
 }
 await measureOverlays(b, base, eq);
 await measureRows(b, base, eq);
+await measureBehavior(b, (what, got, want) => eq(got === want ? what : `${what}, got "${got}"`, Number(got === want), 1));
 await measureSurfaces(b, base, eq);
 await measureGlyphs(b, base, eq);
 await measureTargets(b, base, eq);

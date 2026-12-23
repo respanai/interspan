@@ -1,7 +1,10 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type KeyboardEvent, type Ref } from "react";
 import { createPortal } from "react-dom";
 import { Calendar, formatDay } from "./calendar";
+import { flag } from "./flag";
+import { giveRef, useFormReset } from "./own-value";
+import { spendPress } from "./press";
 import { floatingHost, usePlacement } from "./float";
 
 /**
@@ -22,11 +25,33 @@ export function DateInput(props: {
   describedBy: string | undefined;
   isInvalid: boolean;
   onBlur: () => void;
+  min: string | undefined;
+  max: string | undefined;
+  autoFocus: boolean | undefined;
+  onKeyDown: ((e: KeyboardEvent<HTMLButtonElement>) => void) | undefined;
+  ref: Ref<HTMLButtonElement> | undefined;
+  /** The data attributes the Field was given. */
+  passed: object;
 }) {
   const [own, setOwn] = useState(props.defaultValue ?? "");
   const value = props.value ?? own;
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+  useFormReset(trigger, () => props.value === undefined && setOwn(props.defaultValue ?? ""));
+  const pick = (day: string) => {
+    if (props.value === undefined) setOwn(day);
+    props.onChange(day);
+  };
+  // A day the form needs can be changed, not taken away.
+  const canClear = !props.required && !props.disabled && value !== "";
   const [isOpen, setIsOpen] = useState(false);
+  const { ref } = props;
+  const attach = useCallback(
+    (el: HTMLButtonElement | null) => {
+      setTrigger(el);
+      giveRef(ref, el);
+    },
+    [ref],
+  );
   const panel = usePlacement(isOpen, trigger, "bottom");
   const { mode, container } = floatingHost(trigger, isOpen);
   const close = (isReturningFocus: boolean) => {
@@ -38,7 +63,9 @@ export function DateInput(props: {
     if (!isOpen) return;
     const onPress = (e: PointerEvent) => {
       const target = e.target as Node;
-      if (!trigger?.contains(target) && !panel.current?.contains(target)) setIsOpen(false);
+      if (trigger?.contains(target) || panel.current?.contains(target)) return;
+      spendPress(e);
+      setIsOpen(false);
     };
     addEventListener("pointerdown", onPress, true);
     return () => removeEventListener("pointerdown", onPress, true);
@@ -47,7 +74,8 @@ export function DateInput(props: {
   return (
     <>
       <button
-        ref={setTrigger}
+        {...props.passed}
+        ref={attach}
         id={props.id}
         type="button"
         className="interspan-field-date"
@@ -57,8 +85,16 @@ export function DateInput(props: {
         aria-invalid={props.isInvalid || undefined}
         aria-describedby={props.describedBy}
         disabled={props.disabled}
+        autoFocus={props.autoFocus}
+        data-autofocus={flag(props.autoFocus)}
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={(e) => {
+          props.onKeyDown?.(e);
+          if (e.defaultPrevented) return;
+          if ((e.key === "Backspace" || e.key === "Delete") && canClear) {
+            e.preventDefault();
+            pick("");
+          }
           if (e.key === "ArrowDown" && !isOpen) {
             e.preventDefault();
             setIsOpen(true);
@@ -91,13 +127,28 @@ export function DateInput(props: {
               <Calendar
                 from={value}
                 to={value}
+                min={props.min}
+                max={props.max}
                 autoFocus
                 onPick={(day) => {
-                  if (props.value === undefined) setOwn(day);
-                  props.onChange(day);
+                  pick(day);
                   close(true);
                 }}
               />
+              {canClear ? (
+                <button
+                  type="button"
+                  className="interspan-button interspan-date-clear"
+                  data-size="small"
+                  data-variant="secondary"
+                  onClick={() => {
+                    pick("");
+                    close(true);
+                  }}
+                >
+                  <span className="interspan-button-label">Clear</span>
+                </button>
+              ) : null}
             </div>,
             container,
           )

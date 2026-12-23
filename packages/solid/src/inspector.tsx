@@ -1,8 +1,12 @@
+import { createOnPage } from "./on-page";
 import { children, createEffect, createMemo, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { Badge, type BadgeTone } from "./badge";
 import { holdPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
 import { Text } from "./text";
+import { reopen } from "./dialog-place";
+import { isSpent } from "./press";
 
 /** When an inspector fills the window it owns focus. Leave nested dialogs and body portals usable. */
 function watchInspector(panel: HTMLElement) {
@@ -72,6 +76,7 @@ type Shared = {
   status?: InspectorStatus | InspectorStatus[];
   /** The thing before and after it in the list it came from. With one of them given, both steps show, and the one at an end is held. */
   onPrevious?: () => void;
+  /** Goes to the next one. */
   onNext?: () => void;
   /** Its details are on their way. What it holds goes faint and keeps its place; with nothing yet, the body is blank. */
   loading?: boolean;
@@ -92,7 +97,8 @@ type Beside = Shared & {
 type Over = Shared & {
   /** Given, the inspector is a sheet over the page, and this says whether it is open. */
   open: boolean;
-  /** Runs once it has closed: on the cross, Escape, or a press on the page behind. */
+  /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
+   * leaves `open` as it is keeps the sheet as it is. */
   onClose: () => void;
 };
 
@@ -184,16 +190,25 @@ function OverInspector(props: Over) {
   const loading = hold(() => props.loading);
   const actions = nodes(() => props.actions);
   const body = nodes(() => props.children);
+  let isAsking = false;
+  const ask = () => {
+    if (!sheet.open) return;
+    isAsking = true;
+    requestAnimationFrame(() => (isAsking = false));
+    props.onClose();
+  };
+  // Taken off the page while open: closing first gives focus back to what opened it.
+  onCleanup(() => sheet?.open && sheet.close());
   holdPage(() => props.open);
+  const isOnPage = createOnPage(() => sheet);
   createEffect(() => {
-    if (props.open && !sheet.open) {
+    if (props.open && isOnPage() && !sheet.open) {
       sheet.showModal();
       // The sheet itself takes focus, so no button rings and Tab starts at its first one.
       sheet.focus();
     }
     if (!props.open && sheet.open) sheet.close();
   });
-  const close = () => sheet.close();
   return (
     <dialog
       ref={sheet}
@@ -201,11 +216,19 @@ function OverInspector(props: Over) {
       tabIndex={-1}
       aria-labelledby={id}
       onClose={(e) => {
-        if (e.target === e.currentTarget && props.open) props.onClose();
+        if (e.target !== sheet || sheet.open || !sheet.isConnected || !props.open) return;
+        // A browser can close a modal on Escape without asking. The page is asked, and the sheet opens again if it is kept.
+        if (!isAsking) props.onClose();
+        reopen(sheet, () => props.open);
       }}
-      onPointerDown={(e) => (isPressOnPage = e.target === e.currentTarget)}
+      onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        ask();
+      }}
+      onPointerDown={(e) => (isPressOnPage = e.target === e.currentTarget && !isSpent(e))}
       onClick={(e) => {
-        if (isPressOnPage && e.target === e.currentTarget) close();
+        if (isPressOnPage && e.target === e.currentTarget) ask();
         isPressOnPage = false;
       }}
     >
@@ -219,7 +242,7 @@ function OverInspector(props: Over) {
           onNext={onNext()}
           loading={loading()}
           actions={actions()}
-          onClose={close}
+          onClose={ask}
         >
           {body()}
         </Parts>
@@ -243,7 +266,11 @@ export function Inspector(props: InspectorProps) {
 }
 
 /** One kind of detail in an Inspector: its name, then the content. `name` is left out when it is the only one: the title names it. */
-export function InspectorSection(props: { name?: string; children: JSX.Element }) {
+export function InspectorSection(props: {
+  /** The words over it. */
+  name?: string;
+  children: JSX.Element;
+}) {
   return (
     <section class="interspan-inspector-section">
       {props.name ? <h3 class="interspan-inspector-section-name">{props.name}</h3> : null}
@@ -265,25 +292,28 @@ export type Property = {
 };
 
 /** Named facts, one per row: names in one column, values in the next, so every value starts at one edge. */
-export function Properties(props: { items: Property[] }) {
+export function Properties(props: {
+  /** What it holds, in order. */
+  items: Property[];
+}) {
   return (
     <dl class="interspan-properties">
-      <For each={props.items}>
+      <Keyed each={props.items} by={(item) => item.name}>
         {(item) => (
-          <div data-strong={item.strong ? "" : undefined}>
-            <dt>{item.name}</dt>
-            <dd data-tone={item.tone}>
-              <Show when={item.before !== undefined}>
-                <span class="interspan-property-before">{item.before}</span>
+          <div data-strong={item().strong ? "" : undefined}>
+            <dt>{item().name}</dt>
+            <dd data-tone={item().tone}>
+              <Show when={item().before !== undefined}>
+                <span class="interspan-property-before">{item().before}</span>
                 <span class="interspan-property-arrow" role="img" aria-label="to">
                   {" → "}
                 </span>
               </Show>
-              {item.value}
+              {item().value}
             </dd>
           </div>
         )}
-      </For>
+      </Keyed>
     </dl>
   );
 }

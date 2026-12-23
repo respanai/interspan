@@ -25,7 +25,18 @@ const SIZES = {
  * Pictures that open something, each over its title: work, projects, posts. Two to four to a row, one on a phone.
  * Images render through ImageProvider when there is one. `priority` loads the first tiles at once: those in view when the page opens.
  */
-export function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: FigureRatio; order?: TileOrder; priority?: number }) {
+export function Tiles(props: {
+  /** What it holds, in order. */
+  items: TileItem[];
+  /** How many to a row on a desktop. */
+  columns: 2 | 3 | 4;
+  /** The shape it keeps, width to height. */
+  ratio: FigureRatio;
+  /** Which line comes first: the title, or the line about it. */
+  order?: TileOrder;
+  /** How many of the first load at once. */
+  priority?: number;
+}) {
   return (
     <ul className="interspan-tiles" data-columns={props.columns} data-ratio={props.ratio} data-order={props.order ?? "title-meta"}>
       {props.items.map((item, i) => (

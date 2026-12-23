@@ -29,6 +29,7 @@ import {
   type Tick,
   type TipRow,
 } from "./chart";
+import { highest, lonePoints, pathOf } from "./chart-format";
 import { forecastLine, forecastRange, forecastTip, lastKnown, type RangePoint } from "./chart-forecast";
 
 /**
@@ -60,19 +61,6 @@ export function createPlot() {
   return { ref, box, line };
 }
 
-const pathOf = (points: (readonly [number, number] | null)[]) => {
-  let d = "";
-  let open = false;
-  for (const p of points) {
-    if (!p) {
-      open = false;
-      continue;
-    }
-    d += `${open ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-    open = true;
-  }
-  return d;
-};
 
 function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; stacked: boolean }) {
   const plot = createPlot();
@@ -131,7 +119,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
         for (let v = Math.ceil(lo / s) * s; v <= hi; v += s) out.push({ at: xAt(v), label: exact(v, "count") });
         return out;
       }
-      const longest = Math.max(...data.map((r, i) => xLabelOf(r, i).length));
+      const longest = highest(data.map((r, i) => xLabelOf(r, i).length));
       const every = Math.ceil(data.length / fit(W, longest));
       return data.flatMap((r, i) => (i % every === 0 ? [{ at: xAt(i), label: xLabelOf(r, i) }] : []));
     })();
@@ -191,13 +179,13 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
       ? series.map((s, k) => {
           const upper = data.map((_, i) => [px(xs[i] ?? 0), py(tops[i]?.[k] ?? 0)] as const);
           const lower = data.map((_, i) => [px(xs[i] ?? 0), py(k ? (tops[i]?.[k - 1] ?? 0) : 0)] as const).reverse();
-          return { s, d: `${pathOf(upper)}${lower.map((p) => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("")}Z` };
+          return { s, d: `${pathOf(upper)}${lower.map((p) => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("")}Z`, lone: n === 1 ? lonePoints(upper) : "" };
         })
       : [];
-    const previous = stacked ? [] : series.flatMap((s) => (s.previous ? [{ s, d: pathOf(pointsOf(s.previous, 0, n)) }] : []));
+    const previous = stacked ? [] : series.flatMap((s) => (s.previous ? [{ s, d: pathOf(pointsOf(s.previous, 0, n)), lone: lonePoints(pointsOf(s.previous, 0, n)) }] : []));
     const lines = stacked
       ? []
-      : series.map((s) => ({ s, d: pathOf(pointsOf(s.key, 0, settled)), partial: settled < n ? pathOf(pointsOf(s.key, settled - 1, n)) : null }));
+      : series.map((s) => ({ s, d: pathOf(pointsOf(s.key, 0, settled)), partial: settled < n ? pathOf(pointsOf(s.key, settled - 1, n)) : null, lone: lonePoints(pointsOf(s.key, 0, n)) }));
 
     const bandOf = (run: RangePoint[]) => {
       const edge = (end: "low" | "high") => run.map((p) => [px(xs[p.row] ?? 0), py(p[end])] as const);
@@ -328,14 +316,17 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
             )}
           </Index>
           <Index each={view().areas}>{(a) => <path class="interspan-chart-area" data-tone={a().s.tone} data-shade={a().s.shade} data-field="" d={a().d} />}</Index>
+          <Index each={view().areas.filter((a) => a.lone)}>{(a) => <path class="interspan-chart-line" data-tone={a().s.tone} data-shade={a().s.shade} data-lone="" d={a().lone} />}</Index>
           <Index each={view().ranges}>{(r) => <path class="interspan-chart-range" data-tone={r().s.tone} data-shade={r().s.shade} d={r().d} />}</Index>
           <Index each={view().forecasts}>{(f) => <path class="interspan-chart-line" data-tone={f().s.tone} data-shade={f().s.shade} data-forecast="" d={f().d} />}</Index>
           <Index each={view().previous}>{(p) => <path class="interspan-chart-line" data-previous="" data-shade={p().s.shade} d={p().d} />}</Index>
+          <Index each={view().previous.filter((p) => p.lone)}>{(p) => <path class="interspan-chart-line" data-previous="" data-lone="" data-shade={p().s.shade} d={p().lone} />}</Index>
           <Index each={view().lines}>
             {(l) => (
               <g>
                 <path class="interspan-chart-line" data-tone={l().s.tone} data-shade={l().s.shade} d={l().d} />
                 <Show when={l().partial}>{(d) => <path class="interspan-chart-line" data-tone={l().s.tone} data-shade={l().s.shade} data-partial="" d={d()} />}</Show>
+                <Show when={l().lone}>{(d) => <path class="interspan-chart-line" data-tone={l().s.tone} data-shade={l().s.shade} data-lone="" d={d()} />}</Show>
               </g>
             )}
           </Index>

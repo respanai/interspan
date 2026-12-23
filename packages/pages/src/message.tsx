@@ -5,12 +5,19 @@ export type MessageRole = "user" | "assistant" | "system";
 
 /** One turn in an agent conversation: a person, the agent, or the system. Actions stay quiet until hover or focus. */
 export function Message(props: {
+  /** Who speaks: a person, the agent or the system. */
   role: MessageRole;
+  /** Who wrote it. */
   author: string;
+  /** A word after the name: a model, a role. */
   tag?: string;
+  /** Quiet words after the name: a time, a cost. */
   meta?: string;
+  /** Its buttons. */
   actions?: ReactNode;
+  /** Steps back, as a message that was replaced. */
   dimmed?: boolean;
+  /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
   children: ReactNode;
 }) {

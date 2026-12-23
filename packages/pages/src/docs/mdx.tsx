@@ -20,6 +20,7 @@ import {
   type HighlightedCode,
   type HttpMethod,
 } from "../index";
+import { anchorsOf } from "../anchor";
 
 type Content = { children?: ReactNode; title?: string; id?: string };
 
@@ -163,13 +164,6 @@ function Steps({ children }: Content) {
 }
 const stepsOf = (children: ReactNode) =>
   named(childrenOf<Content>(children, Step, "Steps"), (step, index) => step.props.title || `Step ${index + 1}`);
-/** Interspan's Steps gives each step's heading this anchor. */
-const stepAnchor = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
 /**
  * The page's parts for the rail: each second-level heading, and inside it the third-level headings and the steps
  * that stand on the page itself. What sits inside tabs or an accordion is not always on the page, so it is left out.
@@ -186,9 +180,12 @@ export function outline(
         parts.push({ name: text(child.props.children), href: "#" + child.props.id, items: [] });
       else if (child.type === "h3" && child.props.id)
         parts.at(-1)?.items.push({ name: text(child.props.children), href: "#" + child.props.id });
-      else if (child.type === Steps)
-        for (const { name } of stepsOf(child.props.children))
-          parts.at(-1)?.items.push({ name, href: "#" + stepAnchor(name) });
+      else if (child.type === Steps) {
+        const steps = stepsOf(child.props.children);
+        // Interspan's Steps gives its headings these anchors.
+        for (const [i, anchor] of anchorsOf(steps.map(({ name }) => ({ title: name }))).entries())
+          parts.at(-1)?.items.push({ name: steps[i]?.name ?? "", href: "#" + anchor });
+      }
     }
   };
   walk(children);

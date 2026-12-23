@@ -17,6 +17,7 @@ import {
   tableSeries,
   tickFormatter,
   useActive,
+  useHydrated,
   usePlotSize,
   valueAt,
   valueScale,
@@ -29,6 +30,7 @@ import {
   type Tick,
   type ChartName,
 } from "./chart";
+import { highest, lonePoints, pathOf } from "./chart-format";
 import { forecastLine, forecastRange, forecastTip, lastKnown, type RangePoint } from "./chart-forecast";
 
 /**
@@ -64,6 +66,9 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
   const series = all.filter((s) => !hidden.includes(s.key));
   const clock = clockOf(props.timeZone);
   const kind = xKindOf(rows, props.x);
+  // A server counts its days in its own zone, so times left to the reader are written once the page is here.
+  const isHydrated = useHydrated();
+  const isTimed = kind !== "time" || props.timeZone !== undefined || isHydrated;
   const xs = rows.map((r, i) => xNumber(r, props.x, kind, i, clock));
   const step = kind === "time" ? stepOf(xs) : 1;
   const [plotRef, box] = usePlotSize();
@@ -108,24 +113,11 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
       for (let v = Math.ceil(lo / s) * s; v <= hi; v += s) out.push({ at: xAt(v), label: exact(v, "count") });
       return out;
     }
-    const longest = Math.max(...rows.map((r, i) => xLabelOf(r, i).length));
+    const longest = highest(rows.map((r, i) => xLabelOf(r, i).length));
     const every = Math.ceil(rows.length / fit(W, longest));
     return rows.flatMap((r, i) => (i % every === 0 ? [{ at: xAt(i), label: xLabelOf(r, i) }] : []));
   })();
 
-  const pathOf = (points: (readonly [number, number] | null)[]) => {
-    let d = "";
-    let open = false;
-    for (const p of points) {
-      if (!p) {
-        open = false;
-        continue;
-      }
-      d += `${open ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-      open = true;
-    }
-    return d;
-  };
   const n = rows.length;
   // What is expected of each series: its dashed line, and the band it may fall in.
   const columnOf = (key: string | undefined) => rows.map((r) => (key ? valueAt(r, key) : null));
@@ -257,7 +249,7 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} x={`${props.x} ${props.timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${props.timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >
@@ -275,6 +267,9 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
                 return <path key={s.key} className="interspan-chart-area" data-tone={s.tone} data-shade={s.shade} data-field="" d={d} />;
               })
             : null}
+          {props.stacked && n === 1
+            ? series.map((s, k) => <path key={s.key} className="interspan-chart-line" data-tone={s.tone} data-shade={s.shade} data-lone="" d={lonePoints([[px(xs[0] ?? 0), py(tops[0]?.[k] ?? 0)]])} />)
+            : null}
           {outlooks.map(({ s, bands }) => bands.map((run) => <path key={`${s.key}-${run[0]?.row}`} className="interspan-chart-range" data-tone={s.tone} data-shade={s.shade} d={bandOf(run)} />))}
           {outlooks.map(({ s, line }) => (
             <path key={s.key} className="interspan-chart-line" data-tone={s.tone} data-shade={s.shade} data-forecast="" d={pathOf(line.map((p) => p && ([px(xs[p.row] ?? 0), py(p.value)] as const)))} />
@@ -282,7 +277,12 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
           {props.stacked
             ? null
             : series.map((s) =>
-                s.previous ? <path key={`${s.key}-previous`} className="interspan-chart-line" data-previous="" data-shade={s.shade} d={pathOf(pointsOf(s.previous, 0, n))} /> : null,
+                s.previous ? (
+                  <g key={`${s.key}-previous`}>
+                    <path className="interspan-chart-line" data-previous="" data-shade={s.shade} d={pathOf(pointsOf(s.previous, 0, n))} />
+                    <path className="interspan-chart-line" data-previous="" data-lone="" data-shade={s.shade} d={lonePoints(pointsOf(s.previous, 0, n))} />
+                  </g>
+                ) : null,
               )}
           {props.stacked
             ? null
@@ -290,10 +290,11 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
                 <g key={s.key}>
                   <path className="interspan-chart-line" data-tone={s.tone} data-shade={s.shade} d={pathOf(pointsOf(s.key, 0, settled))} />
                   {settled < n ? <path className="interspan-chart-line" data-tone={s.tone} data-shade={s.shade} data-partial="" d={pathOf(pointsOf(s.key, settled - 1, n))} /> : null}
+                  <path className="interspan-chart-line" data-tone={s.tone} data-shade={s.shade} data-lone="" d={lonePoints(pointsOf(s.key, 0, n))} />
                 </g>
               ))}
-          {(props.marks ?? []).map((m) => (
-            <line key={m.label} className="interspan-chart-mark" data-tone={m.tone} x1={0} x2={W} y1={Math.round(py(m.value)) + 0.5} y2={Math.round(py(m.value)) + 0.5} />
+          {(props.marks ?? []).map((m, i) => (
+            <line key={i} className="interspan-chart-mark" data-tone={m.tone} x1={0} x2={W} y1={Math.round(py(m.value)) + 0.5} y2={Math.round(py(m.value)) + 0.5} />
           ))}
           {active !== null && rows[active] ? (
             <g>

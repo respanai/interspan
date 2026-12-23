@@ -24,6 +24,7 @@ export default function Page() {
             [<Code key="1" copy>options</Code>, "value, label, keys (the tool's shortcut, shown as a cap); two to five", "Required"],
             [<Code key="2" copy>value, onChange</Code>, "The chosen mode, owned by the page.", "Required"],
             [<Code key="3" copy>hideLabel</Code>, "The label is read out, not shown: a tool in a toolbar. False shows it over the options, as a field's: a setting in a form.", "true"],
+            [<Code key="off" copy>disabled</Code>, "true, false", "false"],
           ]}
         />
       </Section>

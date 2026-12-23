@@ -1,5 +1,5 @@
 import { createSignal, type Accessor } from "solid-js";
-import { fieldError } from "./field-error";
+import { clearFieldError, fieldError } from "./field-error";
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -28,6 +28,7 @@ function isAsked(control: Control): boolean {
  */
 export function validity(name: Accessor<string | undefined>, own: Accessor<string | undefined>) {
   const given = fieldError(name, own);
+  const clearHeld = clearFieldError(name);
   const [found, setFound] = createSignal<string>();
   return {
     error: () => given() ?? found(),
@@ -40,6 +41,9 @@ export function validity(name: Accessor<string | undefined>, own: Accessor<strin
       if (first === control) (focusOn ?? control).focus();
     },
     /** Call it when the field changes. */
-    clear: () => setFound(undefined),
+    clear: () => {
+      setFound(undefined);
+      clearHeld();
+    },
   };
 }

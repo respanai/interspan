@@ -1,4 +1,5 @@
-import { For, Show, type JSX } from "solid-js";
+import { Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { Dynamic } from "solid-js/web";
 
 export type EmptySuggestion = {
@@ -17,12 +18,16 @@ export type EmptyPlace = "card" | "page" | "row" | "frame";
 
 /** An empty place with a clear next step: what goes here, one line, and the way to fill it. */
 export function EmptyState(props: {
+  /** Where it stands. See the note over its type. */
   place?: EmptyPlace;
   title: string;
   /** A line drawing over the words, by its address: black on nothing, turned to white in dark mode. For page, row and frame. */
   art?: string;
+  /** A line about it. */
   description?: JSX.Element;
+  /** One Button after the words. */
   action?: JSX.Element;
+  /** Things to try, each a press. */
   suggestions?: EmptySuggestion[];
 }) {
   return (
@@ -44,16 +49,16 @@ export function EmptyState(props: {
       </Show>
       <Show when={props.suggestions && props.suggestions.length > 0}>
         <div class="interspan-empty-suggestions">
-          <For each={props.suggestions}>
+          <Keyed each={props.suggestions} by={(s) => s.label}>
             {(s) => (
-              <button type="button" class="interspan-empty-suggestion" onClick={() => s.onSelect()}>
-                <span class="interspan-empty-suggestion-label">{s.label}</span>
-                <Show when={s.description ?? s.detail}>
-                  <span class="interspan-empty-suggestion-detail">{s.description ?? s.detail}</span>
+              <button type="button" class="interspan-empty-suggestion" onClick={() => s().onSelect()}>
+                <span class="interspan-empty-suggestion-label">{s().label}</span>
+                <Show when={s().description ?? s().detail}>
+                  <span class="interspan-empty-suggestion-detail">{s().description ?? s().detail}</span>
                 </Show>
               </button>
             )}
-          </For>
+          </Keyed>
         </div>
       </Show>
     </section>

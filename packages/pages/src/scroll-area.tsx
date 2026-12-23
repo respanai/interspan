@@ -10,7 +10,13 @@ import { ScrollThumb } from "./scroll-thumb";
  * `label` names the region for a screen reader. While it scrolls and holds nothing focusable, Tab reaches it, so arrows
  * and Page Down scroll it.
  */
-export function ScrollArea(props: { axis: "x" | "y" | "both"; label: string; children: ReactNode }) {
+export function ScrollArea(props: {
+  /** Which way it scrolls. */
+  axis: "x" | "y" | "both";
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  children: ReactNode;
+}) {
   const region = useRef<HTMLDivElement>(null);
   useFocusStop(region, "scroll");
   useScrollState(region);

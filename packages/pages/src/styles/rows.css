@@ -17,6 +17,10 @@
 .interspan-rows li {
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+/* No rows, no list: nothing for a gap to be kept around. */
+.interspan-rows:empty {
+  display: none;
+}
 .interspan-rows a {
   display: flex;
   align-items: baseline;
@@ -37,6 +41,7 @@
 .interspan-rows-title {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
   text-decoration: underline transparent var(--interspan-size-line);
   text-underline-offset: 0.2em;
@@ -44,6 +49,8 @@
 }
 .interspan-rows-trail {
   flex: none;
+  max-inline-size: 50%;
+  overflow-wrap: anywhere;
   color: var(--interspan-color-text-secondary);
 }
 @media (hover: hover) {

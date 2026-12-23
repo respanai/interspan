@@ -3,6 +3,7 @@ import { Portal } from "solid-js/web";
 import { flag } from "./flag";
 import { createPlacement, floatingHost } from "./float";
 import { scopeFound, scopeHere } from "./scope-rows";
+import { isComposing, spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 
 /** Where someone is in an app that keeps its work in projects, and its projects in workspaces. */
@@ -91,7 +92,9 @@ export function ScopePicker(props: { scope: ProjectScope }) {
     if (!isOpen()) return;
     const onPress = (e: PointerEvent) => {
       const target = e.target as Node;
-      if (!trigger()?.contains(target) && !panel()?.contains(target)) close(false);
+      if (trigger()?.contains(target) || panel()?.contains(target)) return;
+      spendPress(e);
+      close(false);
     };
     addEventListener("pointerdown", onPress, true);
     onCleanup(() => removeEventListener("pointerdown", onPress, true));
@@ -110,6 +113,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
   const host = () => floatingHost(trigger(), isOpen());
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isComposing(e)) return;
     if (!isOpen()) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -217,7 +221,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
       <Show when={host().container}>
         {(container) => (
           <Portal mount={container()}>
-            <div ref={setPanel} popover="manual" class="interspan interspan-picker-panel interspan-scope-panel" data-mode={host().mode} data-level={level()} data-levels={flag(hasLevels())} onKeyDown={(e) => e.key === "Escape" && close(true)}>
+            <div ref={setPanel} popover="manual" class="interspan interspan-picker-panel interspan-scope-panel" data-mode={host().mode} data-level={level()} data-levels={flag(hasLevels())} onKeyDown={(e) => e.key === "Escape" && !isComposing(e) && close(true)}>
               <Show when={isSearchable()}>
                 <div class="interspan-picker-find">
                   <input

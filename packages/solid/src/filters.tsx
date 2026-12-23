@@ -29,7 +29,9 @@ type Typed = Kind<"text" | "compare" | "range">;
 export function Filters<const Fields extends readonly (FilterField | false | null | undefined)[]>(props: {
   /** In the order they stand, most used first. A false one is left out. */
   fields: Fields;
+  /** What it holds, when the page owns it. */
   value: FilterValues<Fields>;
+  /** Runs with the new value. */
   onChange: (value: FilterValues<Fields>) => void;
   /** Leaves out Clear all, where the page has one that clears its search too. */
   hideClear?: boolean;
@@ -84,7 +86,8 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
               load={one().load}
               allowTyped={one().allowTyped}
               action={one().action}
-              options={withPicked(one(), [picked()])}
+              options={one().options}
+              chosen={withPicked(one(), [picked()])}
               value={picked()}
               onChange={(next: string) => (next === "" ? clear(at.key) : change({ [at.key]: next }))}
             />
@@ -98,7 +101,8 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
               all={field().all}
               searchFor={field().searchFor}
               load={field().load}
-              options={withPicked(field(), many())}
+              options={field().options}
+              chosen={withPicked(field(), many())}
               value={many()}
               onChange={(next) => change({ [at.key]: next })}
             />

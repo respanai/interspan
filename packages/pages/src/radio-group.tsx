@@ -1,6 +1,6 @@
 "use client";
 import { useId } from "react";
-import { flag } from "./flag";
+import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { useValidity } from "./validity";
 
 /** `description` says what the choice means, under its label. `disabled` keeps one choice shown but not pressable. */
@@ -13,9 +13,13 @@ export type RadioOption = { value: string; label: string; description?: string; 
  */
 export function RadioGroup(
   props: {
+    /** What it is, in a few words. Read out where it is not shown. */
     label: string;
+    /** What a form sends it as. */
     name: string;
+    /** What can be chosen, in order. */
     options: RadioOption[];
+    /** The form can't be sent without it. */
     required?: boolean;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
     size?: "small" | "large";
@@ -23,17 +27,36 @@ export function RadioGroup(
     disabled?: boolean;
     /** What is wrong, in a few words. It turns the circles red and is read out. */
     error?: string;
+    /** One line under it on what it does or how it is used. An error takes its place. */
+    hint?: string;
+    /** Runs when focus leaves it. */
+    onBlur?: () => void;
   } & (
-    | { value: string; onChange: (value: string) => void; defaultValue?: never }
-    | { value?: never; onChange?: never; defaultValue?: string }
-  ),
+    | {
+      /** What it holds, when the page owns it. */
+      value: string;
+      /** Runs with the new value. */
+      onChange: (value: string) => void;
+      defaultValue?: never;
+    }
+    | {
+      value?: never;
+      /** Runs with the new value. */
+      onChange?: (value: string) => void;
+      /** What it starts with, when it keeps its own. */
+      defaultValue?: string;
+    }
+  ) &
+    ControlPassThroughProps,
 ) {
   const id = useId();
   const { error, onInvalid, clear } = useValidity(props.name, props.error);
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
   const wordsId = (option: RadioOption, part: "label" | "description") => `${id}-${option.value}-${part}`;
   return (
     <fieldset
+      {...passThrough(props)}
       className="interspan-choice"
       role="radiogroup"
       data-size={props.size ?? "large"} data-size-default={flag(props.size === undefined)}
@@ -41,7 +64,9 @@ export function RadioGroup(
       data-described={flag(props.options.some((option) => option.description))}
       data-invalid={flag(!!error)}
       aria-invalid={error ? true : undefined}
-      aria-describedby={error ? errorId : undefined}
+      aria-describedby={describedBy(props, error ? errorId : props.hint ? hintId : undefined)}
+      data-hint={flag(!error && !!props.hint)}
+      onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || props.onBlur?.()}
     >
       <legend>{props.label}</legend>
       {props.options.map((option) => (
@@ -71,6 +96,10 @@ export function RadioGroup(
       {error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
           {error}
+        </p>
+      ) : props.hint ? (
+        <p className="interspan-field-hint" id={hintId}>
+          {props.hint}
         </p>
       ) : null}
     </fieldset>

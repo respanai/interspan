@@ -29,7 +29,9 @@ type Typed = Exclude<FilterField, { kind: "one" | "many" }>;
 export function Filters<const Fields extends readonly (FilterField | false | null | undefined)[]>(props: {
   /** In the order they stand, most used first. A false one is left out. */
   fields: Fields;
+  /** What it holds, when the page owns it. */
   value: FilterValues<Fields>;
+  /** Runs with the new value. */
   onChange: (value: FilterValues<Fields>) => void;
   /** Leaves out Clear all, where the page has one that clears its search too. */
   hideClear?: boolean;
@@ -63,7 +65,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
           const common = { kind: "one", label: field.label, searchFor: field.searchFor, load: field.load, allowTyped: field.allowTyped, action: field.action } as const;
           const picked = typeof value === "string" ? value : (field.defaultValue ?? "");
           return (
-            <Picker key={field.key} {...common} all={field.all} options={withPicked(field, [picked])} value={picked} onChange={(next: string) => (next === "" ? clear(field.key) : change({ [field.key]: next }))} />
+            <Picker key={field.key} {...common} all={field.all} options={field.options} chosen={withPicked(field, [picked])} value={picked} onChange={(next: string) => (next === "" ? clear(field.key) : change({ [field.key]: next }))} />
           );
         }
         if (field.kind === "many") {
@@ -76,7 +78,8 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
               all={field.all}
               searchFor={field.searchFor}
               load={field.load}
-              options={withPicked(field, picked)}
+              options={field.options}
+              chosen={withPicked(field, picked)}
               value={picked}
               onChange={(next) => change({ [field.key]: next })}
             />

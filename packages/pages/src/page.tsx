@@ -248,6 +248,12 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
 function NavFolder(props: { item: { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone } }; here: string | undefined }) {
   const holdsHere = props.here !== undefined && pagesOf(props.item.items).includes(props.here);
   const [isOpen, setIsOpen] = useState(holdsHere);
+  // It opens when the page inside it is reached some other way, a search or a link. Closed by hand, it stays closed.
+  const [didHold, setDidHold] = useState(holdsHere);
+  if (holdsHere !== didHold) {
+    setDidHold(holdsHere);
+    if (holdsHere) setIsOpen(true);
+  }
   const id = useId();
   return (
     <li className="interspan-nav-folder" data-open={flag(isOpen)}>
@@ -428,8 +434,11 @@ function PageSidebar(props: {
 }
 
 export function Header(props: {
+  /** The logo and the name at its start. */
   brand: Brand;
+  /** Where the logo leads. */
   home: string;
+  /** The product's name, beside the logo. */
   name?: string;
   /** Who makes the site, in words after its name, soft: "by Respan". Once on a page: not also in the footer. */
   maker?: Maker;
@@ -654,7 +663,12 @@ function AccountRows(props: { items: MenuAction[] }) {
 
 /** Contents of a site, in groups, with folders that open and close. The page you are on is in ink, and the folders holding
  * it start open. A page not in the contents marks the page it sits under. */
-export function Nav(props: { groups: NavGroup[]; current: string }) {
+export function Nav(props: {
+  /** The groups, in order. */
+  groups: NavGroup[];
+  /** The address of the page that is open. */
+  current: string;
+}) {
   const here = hereIn(props.groups, props.current);
   return (
     <nav className="interspan-nav" aria-label="Contents">
@@ -670,6 +684,7 @@ export function Nav(props: { groups: NavGroup[]; current: string }) {
 
 /** What a footer holds. */
 export type FooterProps = {
+  /** The words at its start. */
   note: ReactNode;
   /** Links on the note's line, or on the closing line with groups. A link with onClick is a button that looks the same. */
   links?: FooterLink[];
@@ -679,6 +694,7 @@ export type FooterProps = {
   groups?: LinkGroup[];
   /** The copyright line. For an action beside it, such as cookie settings, give a link with onClick. */
   legal?: ReactNode;
+  /** Links to the site's other places. */
   social?: SocialLink[];
   /** Who makes the site, at the end of a one-line foot: "by" and their logo, soft, ink under a pointer. */
   maker?: Brand;
@@ -800,6 +816,7 @@ type PageShape =
   | {
       /** top (the default): a header across the page. */
       header?: "top";
+      /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
       layout?: "document";
       /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
       modeSwitch?: boolean;
@@ -810,12 +827,24 @@ type PageShape =
       scope?: never;
       account?: never;
     }
-  | { header?: "top"; layout: Exclude<PageLayout, "document">; modeSwitch?: never; apps?: never; sidebarSearch?: never; secondary?: never; card?: never; scope?: never; account?: never }
+  | {
+    header?: "top";
+    /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
+    layout: Exclude<PageLayout, "document">;
+    modeSwitch?: never;
+    apps?: never;
+    sidebarSearch?: never;
+    secondary?: never;
+    card?: never;
+    scope?: never;
+    account?: never;
+  }
   | {
       /** side: for an app, a sidebar at the window's start from the desktop width: the logo and the app switch, the search, the
        * actions, the places as rows, the contents' groups, and at its foot the secondary rows and the account. Under the
        * desktop width it is the header, with its menu. */
       header: "side";
+      /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
       layout?: PageLayout;
       modeSwitch?: never;
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
@@ -839,6 +868,7 @@ type PageShape =
        * has them, so they hold still between the two, and one column of an app ends under the last action. The logo starts where
        * the sidebar's rows do. */
       header: "both";
+      /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
       layout?: PageLayout;
       modeSwitch?: never;
       apps?: never;
@@ -857,12 +887,17 @@ type PageShape =
  * its Settings (ModeSetting) instead.
  */
 export function Page(props: PageShape & {
+  /** The logo and the name at its start. */
   brand: Brand;
+  /** Where the logo leads. */
   home: string;
+  /** The product's name, beside the logo. */
   name?: string;
+  /** The site's contents, and the page that is open. */
   nav?: { groups: NavGroup[]; current: string };
   /** Who makes the site: their logo after the site's name, past a hairline. */
   maker?: Maker;
+  /** Light or dark, whatever the reader's setting. */
   mode?: ModeName;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];

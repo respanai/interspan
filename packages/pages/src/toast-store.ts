@@ -1,6 +1,7 @@
 // The toasts on screen, kept outside any component so a toast can be raised from anywhere: a handler, a fetch wrapper, a
 // file with no component in it. One file for every framework; Toaster draws what is here.
 
+import { advise, isBuilding } from "./advice";
 import { duration } from "./tokens";
 
 /** note says something happened. success and error say how it ended. warning says it ended with something to know. loading
@@ -98,6 +99,16 @@ export function dismissToast(id: string) {
   closeToast(id);
 }
 
+let isReminded = false;
+/** A toast with nowhere to show waits, and says nothing. Where the page still has no Toaster a moment later, whoever builds it is told, once. */
+function remind() {
+  if (isReminded || !isBuilding()) return;
+  isReminded = true;
+  setTimeout(() => {
+    if (listeners.size === 0) advise("a toast was raised, and the page has no <Toaster />, so nobody sees it.");
+  }, 1000);
+}
+
 function show(options: ToastOptions): string {
   const { id = `toast-${++count}`, tone = "note", ...rest } = options;
   if (hushed.has(id)) {
@@ -109,6 +120,7 @@ function show(options: ToastOptions): string {
   if (old) clearTimeout(old.timer);
   clocks.delete(id);
   const closeAfter = options.closeAfter ?? (tone === "error" || tone === "loading" ? false : options.action ? READ_AND_ACT : READ);
+  if (listeners.size === 0) remind();
   if (closeAfter !== false) clocks.set(id, { left: closeAfter, since: 0 });
   set(entries.some((t) => t.id === id) ? entries.map((t) => (t.id === id ? entry : t)) : [...entries, entry]);
   return id;

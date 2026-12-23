@@ -16,6 +16,15 @@ export class FieldError extends Error {
 /** The messages a form dialog holds for its fields, by name. */
 export const FieldErrors = createContext<Accessor<Readonly<Record<string, string>>>>(() => ({}));
 
+/** Takes one field's message away, once what it holds has changed. */
+export const ClearFieldError = createContext<(name: string) => void>(() => {});
+
+/** Call it when a field changes by other means than typing in it, such as a day picked from a month. */
+export function clearFieldError(name: () => string | undefined) {
+  const clear = useContext(ClearFieldError);
+  return () => clear(name() ?? "");
+}
+
 /** A field's own error wins; otherwise the one its form holds for its name. */
 export function fieldError(name: () => string | undefined, own: () => string | undefined): Accessor<string | undefined> {
   const held = useContext(FieldErrors);

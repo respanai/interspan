@@ -1,4 +1,5 @@
-import { For, Show } from "solid-js";
+import { Show } from "solid-js";
+import { Keyed } from "./keyed";
 import { Avatar } from "./avatar";
 import { Button } from "./button";
 import { Menu } from "./menu";
@@ -13,14 +14,14 @@ export function WorkTag(props: WorkTagProps) {
   </span>;
 }
 
-function Status({ group }: { group: WorkGroup }) {
-  return <svg class="interspan-work-status" data-state={group.state} style={workColor(group.color)}
+function Status(props: { group: WorkGroup }) {
+  return <svg class="interspan-work-status" data-state={props.group.state} style={workColor(props.group.color)}
     viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none">
-    <circle cx="8" cy="8" r="6.25" stroke-dasharray={group.state === "backlog" ? "2 2" : undefined} />
-    {group.state === "started" && <path d="M8 3.75a4.25 4.25 0 0 1 0 8.5z" fill="currentColor" stroke="none" />}
-    {group.state === "completed" && <path d="m5 8 2 2 4-4" />}
-    {group.state === "canceled" && <path d="m5.5 5.5 5 5m0-5-5 5" />}
-    {group.state === "triage" && <path d="M8 4v5m0 1v1.5" />}
+    <circle cx="8" cy="8" r="6.25" stroke-dasharray={props.group.state === "backlog" ? "2 2" : undefined} />
+    {props.group.state === "started" && <path d="M8 3.75a4.25 4.25 0 0 1 0 8.5z" fill="currentColor" stroke="none" />}
+    {props.group.state === "completed" && <path d="m5 8 2 2 4-4" />}
+    {props.group.state === "canceled" && <path d="m5.5 5.5 5 5m0-5-5 5" />}
+    {props.group.state === "triage" && <path d="M8 4v5m0 1v1.5" />}
   </svg>;
 }
 
@@ -37,55 +38,55 @@ function Priority(props: { value?: number }) {
   </span>;
 }
 
-function Card({ item, group, board }: { item: WorkItem; group: WorkGroup; board: WorkBoardProps }) {
-  const disabled = () => !!(item.disabled || board.disabled);
-  const movable = () => !disabled() && board.view === "board" && !!board.onMove && board.groups.length > 1;
-  return <li class="interspan-work-item" data-selected={item.id === board.selected ? "" : undefined}>
-    <button class="interspan-work-open" type="button" disabled={disabled()} data-item={item.id}
-      aria-current={item.id === board.selected ? "true" : undefined} aria-label={workLabel(item)} title={item.title}
-      onClick={() => board.onOpen(item.id)} onKeyDown={e => workKey(e.currentTarget, e)}
+function Card(props: { item: WorkItem; group: WorkGroup; board: WorkBoardProps }) {
+  const disabled = () => !!(props.item.disabled || props.board.disabled);
+  const movable = () => !disabled() && props.board.view === "board" && !!props.board.onMove && props.board.groups.length > 1;
+  return <li class="interspan-work-item" data-selected={props.item.id === props.board.selected ? "" : undefined}>
+    <button class="interspan-work-open" type="button" disabled={disabled()} data-item={props.item.id}
+      aria-current={props.item.id === props.board.selected ? "true" : undefined} aria-label={workLabel(props.item)} title={props.item.title}
+      onClick={() => props.board.onOpen(props.item.id)} onKeyDown={e => workKey(e.currentTarget, e)}
       draggable={movable()} onDragStart={e => startWorkDrag(e.currentTarget, e.dataTransfer)} onDragEnd={e => endWorkDrag(e.currentTarget)}>
-      <Priority value={item.priority} />
-      <span class="interspan-work-id">{item.identifier}</span>
-      <Status group={group} />
-      <span class="interspan-work-title">{item.title}</span>
-      {!!item.tags?.length && <span class="interspan-work-tags">
-        {item.tags.slice(0, 2).map(tag => <WorkTag {...tag} />)}
-        {item.tags.length > 2 && <span title={item.tags.slice(2).map(tag => tag.label).join(", ")}>+{item.tags.length - 2}</span>}
+      <Priority value={props.item.priority} />
+      <span class="interspan-work-id">{props.item.identifier}</span>
+      <Status group={props.group} />
+      <span class="interspan-work-title">{props.item.title}</span>
+      {!!props.item.tags?.length && <span class="interspan-work-tags">
+        {props.item.tags.slice(0, 2).map(tag => <WorkTag {...tag} />)}
+        {props.item.tags.length > 2 && <span title={props.item.tags.slice(2).map(tag => tag.label).join(", ")}>+{props.item.tags.length - 2}</span>}
       </span>}
-      <span class="interspan-work-project" title={item.project}>{item.project}</span>
-      <span class="interspan-work-meta" title={item.meta}>{item.meta}</span>
-      <span class="interspan-work-person" title={item.assignee?.name ?? "Unassigned"}>
-        {item.assignee ? <Avatar name={item.assignee.name} src={item.assignee.src} /> :
+      <span class="interspan-work-project" title={props.item.project}>{props.item.project}</span>
+      <span class="interspan-work-meta" title={props.item.meta}>{props.item.meta}</span>
+      <span class="interspan-work-person" title={props.item.assignee?.name ?? "Unassigned"}>
+        {props.item.assignee ? <Avatar name={props.item.assignee.name} src={props.item.assignee.src} /> :
           <svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none">
             <circle cx="8" cy="5" r="3" /><path d="M2 15a6 5.5 0 0 1 12 0" />
           </svg>}
       </span>
     </button>
-    <Show when={movable()}><Menu label={"Move " + (item.identifier || item.title)} icon={
+    <Show when={movable()}><Menu label={"Move " + (props.item.identifier || props.item.title)} icon={
       <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" /></svg>
-    } items={board.groups.filter(g => g.id !== group.id).map(g => ({name: g.label, onSelect: () => board.onMove?.(item.id, g.id)}))} /></Show>
+    } items={props.board.groups.filter(g => g.id !== props.group.id).map(g => ({name: g.label, onSelect: () => props.board.onMove?.(props.item.id, g.id)}))} /></Show>
   </li>;
 }
 
 /** One set of groups in a compact list or horizontally scrolling board. The host owns vertical scrolling. */
 export function WorkBoard(props: WorkBoardProps) {
-  const groups = () => <For each={props.groups}>{group =>
-    <div class="interspan-work-group" data-group={group.id}
+  const groups = () => <Keyed each={props.groups} by={(group) => group.id}>{group =>
+    <div class="interspan-work-group" data-group={group().id}
       onDragOver={e => workDrop(e.currentTarget, e, props)} onDrop={e => workDrop(e.currentTarget, e, props)}
       onDragLeave={e => { if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) e.currentTarget.removeAttribute("data-target"); }}>
       <div class="interspan-work-heading">
-        <Status group={group} />
-        <span class="interspan-work-name" title={group.label}>{group.label}</span>
-        <span class="interspan-work-count">{group.items.length}</span>
-        {props.onCreate && <Button variant="plain" size="small" label={"Create in " + group.label} disabled={props.disabled}
+        <Status group={group()} />
+        <span class="interspan-work-name" title={group().label}>{group().label}</span>
+        <span class="interspan-work-count">{group().items.length}</span>
+        {props.onCreate && <Button variant="plain" size="small" label={"Create in " + group().label} disabled={props.disabled}
           icon={<svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2v12" /></svg>}
-          onClick={() => props.onCreate?.(group.id)} />}
+          onClick={() => props.onCreate?.(group().id)} />}
       </div>
-      <ul aria-label={group.label}>
-        <For each={group.items}>{item => <Card item={item} group={group} board={props} />}</For>
+      <ul aria-label={group().label}>
+        <Keyed each={group().items} by={(item) => item.id}>{item => <Card item={item()} group={group()} board={props} />}</Keyed>
       </ul>
-    </div>}</For>;
+    </div>}</Keyed>;
   return <div class="interspan-work" data-view={props.view}>
     {props.view === "board" ? <ScrollArea axis="x" label={props.label}>
       <div class="interspan-work-lanes">{groups()}</div>

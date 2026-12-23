@@ -58,6 +58,15 @@
   justify-content: flex-end;
   block-size: 0;
 }
+/* What scrolls under the title fades out as at every scroll edge. The foot stays whole: the mark to the newest work stands there. */
+@supports (animation-timeline: scroll()) {
+  .interspan-agent-workspace .interspan-app-frame-canvas > .interspan-scroll {
+    mask-image: linear-gradient(to bottom, transparent, black var(--interspan-scroll-before));
+    animation: interspan-scroll-before both;
+    animation-timeline: scroll(self block);
+    animation-range: 0 var(--interspan-space-24);
+  }
+}
 .interspan-agent-workspace[data-fit="screen"] .interspan-app-frame-work {
   block-size: 100%;
 }

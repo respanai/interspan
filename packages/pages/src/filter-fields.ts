@@ -14,6 +14,8 @@ type Listed<O> = {
   load?: (words: string, signal: AbortSignal) => Promise<readonly O[]>;
   /** What to type, in the empty search line: "Name or ID". */
   searchFor?: string;
+  /** The options of what is set, where `options` may not hold them: a page opened with the filter in its address. */
+  chosen?: readonly O[];
 };
 /** A unit set beside a number: "$" before it, "ms" or "%" after it. */
 type Unit = { text: string; side: "before" | "after" };
@@ -134,11 +136,12 @@ export function readWaiting(picked: string) {
 }
 
 /** The options with what is picked among them, so a value the list does not know can still be seen and taken back. */
-export function withPicked<O extends Option>(field: Pick<Listed<O>, "options" | "load">, picked: readonly string[]): readonly (O | Option)[] {
-  const { options } = field;
+export function withPicked<O extends Option>(field: Pick<Listed<O>, "options" | "load" | "chosen">, picked: readonly string[]): readonly (O | Option)[] {
+  const isIn = (list: readonly Option[], value: string) => list.some((o) => o.value === value);
+  const known = [...field.options, ...(field.chosen ?? []).filter((c) => !isIn(field.options, c.value))];
   // What a search found keeps its name in the Picker itself.
-  if (field.load) return options;
-  return [...options, ...picked.filter((value) => value !== "" && !options.some((o) => o.value === value)).map((value) => ({ value, label: value }))];
+  if (field.load) return known;
+  return [...known, ...picked.filter((value) => value !== "" && !isIn(known, value)).map((value) => ({ value, label: value }))];
 }
 
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 });

@@ -258,6 +258,8 @@
     height: var(--interspan-space-12);
     pointer-events: none;
     background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+    /* Nothing scrolls, nothing fades: then the animation does not run. */
+    opacity: 0;
     animation: interspan-page-fade both;
     animation-timeline: scroll(root block);
     animation-range: 0 var(--interspan-space-12);
@@ -292,6 +294,8 @@
       inset-inline: 0;
       height: var(--interspan-space-12);
       pointer-events: none;
+      /* Nothing scrolls, nothing fades: then the animation does not run. */
+      opacity: 0;
       animation: interspan-page-fade both;
       animation-timeline: scroll(root block);
     }
@@ -877,6 +881,8 @@
     margin-block: calc(var(--interspan-space-24) * -1) calc(var(--interspan-space-40) * -1);
     pointer-events: none;
     background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+    /* Nothing scrolls, nothing fades: then the animation does not run. */
+    opacity: 0;
     animation: interspan-page-fade both;
     animation-timeline: scroll(nearest block);
     animation-range: 0 var(--interspan-space-24);

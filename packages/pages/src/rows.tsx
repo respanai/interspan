@@ -17,7 +17,11 @@ export type RowItem = {
  * Give each item an `onOpen` instead, with a `label` for the list, and each row is a button that opens something in
  * place (a dialog, a panel) with the same second line, count and badge, and optional `current` marks the open item.
  */
-export function Rows(props: { items: RowItem[]; label?: never } | ChoiceRowsProps | OpenRowsProps) {
+export function Rows(props: {
+  /** What it holds, in order. */
+  items: RowItem[];
+  label?: never;
+} | ChoiceRowsProps | OpenRowsProps) {
   if ("value" in props) return <ChoiceRows {...props} />;
   if (props.label !== undefined) return <OpenRows {...props} />;
   return (

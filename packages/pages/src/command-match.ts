@@ -36,6 +36,9 @@ function match<T extends Findable>(item: T, query: string): Hit<T> | null {
 
 const plain = <T,>(item: T): Hit<T> => ({ item, score: 0, at: -1, length: 0 });
 
+/** One line of each name: two alike would be chosen together. */
+const distinct = <T extends Findable>(items: readonly T[]) => [...new Map(items.map((item) => [commandKey(item), item])).values()];
+
 const MOST = 8;
 
 /**
@@ -49,10 +52,13 @@ export function commandGroups<T extends Findable>(items: readonly T[], found: re
   if (!typed) {
     const names = start ?? items.slice(0, 1).map((item) => item.group);
     const most = start ? undefined : MOST;
-    return names.map((name) => ({ name, hits: items.filter((item) => item.group === name).slice(0, most).map(plain) })).filter((g) => g.hits.length);
+    return names.map((name) => ({ name, hits: distinct(items).filter((item) => item.group === name).slice(0, most).map(plain) })).filter((g) => g.hits.length);
   }
-  const own = items.map((item) => match(item, typed)).filter((hit): hit is Hit<T> => hit !== null);
-  const live = found.map((item) => match(item, typed) ?? plain(item));
+  const own = distinct(items).map((item) => match(item, typed)).filter((hit): hit is Hit<T> => hit !== null);
+  // A page the list already has is not said twice because a source found it too.
+  const said = new Set(own.map((hit) => commandKey(hit.item)));
+  const isNew = (item: T) => !said.has(commandKey(item)) && Boolean(said.add(commandKey(item)));
+  const live = found.filter(isNew).map((item) => match(item, typed) ?? plain(item));
   return [...new Set([...items, ...found].map((item) => item.group))]
     .map((name) => {
       const of = (hits: Hit<T>[]) => hits.filter((hit) => hit.item.group === name);
@@ -64,4 +70,6 @@ export function commandGroups<T extends Findable>(items: readonly T[], found: re
 }
 
 /** One line's own name, so the choice stays on it while answers arrive around it. */
-export const commandKey = (item: Findable) => `${item.group}-${item.title}-${item.href ?? item.copy ?? item.detail ?? item.trail ?? ""}`;
+export function commandKey(item: Findable) {
+  return `${item.group}-${item.title}-${item.href ?? item.copy ?? item.detail ?? item.trail ?? ""}`;
+}

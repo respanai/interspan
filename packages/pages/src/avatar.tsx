@@ -1,12 +1,7 @@
 "use client";
-export type AvatarKind = "person" | "agent" | "system";
+import { initialsOf } from "./initials";
 
-function initialsOf(name: string): string {
-  const clean = name.trim().replace(/@.*$/, "");
-  const parts = clean.split(/[\s._-]+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0]![0]! + parts[1]![0]!).toUpperCase();
-  return clean.slice(0, 2).toUpperCase() || "?";
-}
+export type AvatarKind = "person" | "agent" | "system";
 
 // The load or error event can precede hydration. Check the mounted image too.
 function syncPhoto(image: HTMLImageElement | null) {
@@ -15,14 +10,17 @@ function syncPhoto(image: HTMLImageElement | null) {
 
 /** An identity mark for a person, an AI agent, or the system. Agents wear inverse ink so human and agent turns read apart at a glance. */
 export function Avatar(props: {
+  /** Whose it is. Its first letters stand in for a picture. */
   name: string;
   /** Optional profile image. Initials remain visible if the image cannot be loaded. */
   src?: string;
+  /** A person, an agent or the system. */
   kind?: AvatarKind;
   /** "medium" is the old name of large, kept for now. */
   size?: "small" | "large" | "medium";
   /** A circle, for a face among round ones. Square otherwise. */
   round?: boolean;
+  /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
   description?: string;

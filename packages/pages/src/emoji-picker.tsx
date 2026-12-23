@@ -3,17 +3,25 @@ import { useEffect, useId, useState, type ReactNode, type KeyboardEvent } from "
 import { createPortal } from "react-dom";
 import { Button } from "./button";
 import { floatingHost, usePlacement } from "./float";
+import { spendPress } from "./press";
 
 /** The value is the stable reaction key. A custom emoji can supply its own mark. */
 export type EmojiChoice = { emoji: string; name: string; icon?: () => ReactNode };
 export type EmojiGroup = { label: string; icon: string; items: readonly EmojiChoice[] };
 export type EmojiPickerProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A mark before the words. */
   icon: ReactNode;
+  /** The groups, in order. */
   groups: readonly EmojiGroup[];
+  /** The few shown first. */
   quick?: readonly EmojiChoice[];
+  /** What is chosen. */
   selected?: readonly string[];
+  /** Runs when it opens. */
   onOpen?: () => void;
+  /** Runs with what was picked. */
   onSelect: (emoji: string) => void;
 };
 
@@ -53,7 +61,9 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
   useEffect(() => {
     const outside = (event: Event) => {
       const target = event.target as Node;
-      if (!panel.current?.contains(target) && !props.anchor.contains(target)) props.close(false);
+      if (panel.current?.contains(target) || props.anchor.contains(target)) return;
+      spendPress(event);
+      props.close(false);
     };
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("focusin", outside, true);

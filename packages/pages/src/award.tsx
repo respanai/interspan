@@ -10,11 +10,13 @@ import { Anchor } from "./link";
 export function Award(props: {
   /** What it is called, or who holds it. Read out where it is not shown. */
   name: string;
+  /** The picture. */
   art: AwardArt;
   /** How many times it was earned, shown from 2 up. 0 is not yet. */
   count: number;
   /** small in a line of words, large with its name. */
   size?: "small" | "large";
+  /** The name stands beside it. */
   showName?: boolean;
   /** What it is for, under the name. */
   description?: string;

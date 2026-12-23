@@ -807,6 +807,8 @@ button.interspan-table-arrow::before {
     inset-inline: 0;
     block-size: var(--interspan-space-24);
     pointer-events: none;
+    /* Nothing scrolls, nothing fades: then the animation does not run. */
+    opacity: 0;
     animation: interspan-page-fade both;
     animation-timeline: scroll(nearest block);
   }

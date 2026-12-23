@@ -2,6 +2,21 @@
    The row scrolls when the names don't fit, and a scroller clips what is outside it, so the row reaches out by the
    focus ring's width on both sides and draws its hairline back on the column. */
 @layer interspan.components {
+/* A row with more names past an edge fades out there, as a ScrollArea does. The hairline runs on whole under it. */
+@supports (animation-timeline: scroll()) {
+  .interspan-tabs-list {
+    mask:
+      linear-gradient(black, black) 0 100% / 100% var(--interspan-size-line) no-repeat,
+      linear-gradient(to right, transparent, black var(--interspan-scroll-before), black calc(100% - var(--interspan-scroll-after)), transparent);
+    animation: interspan-scroll-before both, interspan-scroll-after both;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range: 0 var(--interspan-space-24), calc(100% - var(--interspan-space-24)) 100%;
+  }
+}
+/* No names: no line under nothing. */
+.interspan-tabs:has(> .interspan-tabs-list:empty) {
+  display: none;
+}
 .interspan-tabs-list {
   --interspan-tabs-reach: var(--interspan-space-8);
   position: relative;
