@@ -5,6 +5,7 @@ import { Anchor } from "./link";
 import { opening, type LinkOpening } from "./link-opening";
 import { Tooltip } from "./tooltip";
 import { CopyLabel, createCopy } from "./copy-button";
+import { say } from "./words";
 
 export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
@@ -147,7 +148,7 @@ function ActionButton(props: ActionProps) {
       <Show
         when={props.saved === undefined}
         fallback={
-          <CopyLabel isCopied={props.saved === true} done="Saved">
+          <CopyLabel isCopied={props.saved === true} done={say("Saved")}>
             {props.children}
           </CopyLabel>
         }

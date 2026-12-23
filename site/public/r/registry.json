@@ -106,6 +106,11 @@
           "path": "packages/pages/src/press.ts",
           "type": "registry:file",
           "target": "components/interspan/press.ts"
+        },
+        {
+          "path": "packages/pages/src/words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/words.ts"
         }
       ]
     },
@@ -702,6 +707,11 @@
           "target": "components/interspan/validity.ts"
         },
         {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
+        },
+        {
           "path": "packages/pages/src/date-input.tsx",
           "type": "registry:file",
           "target": "components/interspan/date-input.tsx"
@@ -743,6 +753,11 @@
           "path": "packages/pages/src/validity.ts",
           "type": "registry:file",
           "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
         },
         {
           "path": "packages/pages/src/styles/select.css",
@@ -870,6 +885,11 @@
           "path": "packages/pages/src/validity.ts",
           "type": "registry:file",
           "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
         },
         {
           "path": "packages/pages/src/styles/choice.css",
@@ -1131,6 +1151,11 @@
           "path": "packages/pages/src/validity.ts",
           "type": "registry:file",
           "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
         },
         {
           "path": "packages/pages/src/styles/choice.css",

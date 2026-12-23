@@ -2,9 +2,10 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import type { ButtonSize, ButtonVariant } from "./button";
 import { flag } from "./flag";
+import { say } from "./words";
 
 /** What was chosen, in a few words: the file's name, or how many. */
-const chosenName = (files: File[]) => (files.length > 1 ? `${files.length} files` : files[0]?.name);
+const chosenName = (files: File[]) => (files.length > 1 ? say("{files} files", { files: files.length }) : files[0]?.name);
 
 /**
  * A Button that opens the file picker, with what was chosen beside it: the file's name, or "3 files". `accept` limits the

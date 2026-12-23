@@ -8,10 +8,11 @@ import { PACKAGES } from "@/components/packages";
 const LEAD = "React and SolidJS components and tokens. One install, one stylesheet.";
 
 export const metadata = pageMetadata({
-  title: "Overview · Interspan design system",
+  title: "Overview - Interspan design system",
   description:
     "React and SolidJS components and design tokens. One install and one stylesheet, no setup. Plain CSS, light and dark, MIT license.",
   path: "/pages/",
+  markdown: true,
 });
 
 const QUESTIONS = [

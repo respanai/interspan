@@ -667,7 +667,7 @@ a.interspan-stat:focus-visible {
 }
 .interspan-share-value {
   flex: none;
-  min-inline-size: 4ch;
+  min-inline-size: 5ch; /* 117% as well as 82%: a percent sign is wider than a digit */
   text-box: trim-both cap alphabetic;
 }
 .interspan-share-bar {

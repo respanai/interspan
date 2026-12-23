@@ -1,6 +1,7 @@
 import { createSignal, onCleanup, type JSX } from "solid-js";
 import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
+import { say } from "./words";
 
 /**
  * Copies text. Where the clipboard API is refused (an insecure page, a frame without permission), the older
@@ -52,7 +53,7 @@ export function CopyLabel(props: { isCopied: boolean; done?: string; children: J
   return (
     <span class="interspan-button-label" data-swap="" data-copied={flag(props.isCopied)} aria-live="polite">
       <span>{props.children}</span>
-      <span>{props.done ?? "Copied"}</span>
+      <span>{props.done ?? say("Copied")}</span>
     </span>
   );
 }
@@ -62,7 +63,7 @@ export function CopyButton(props: { text: string }) {
   const [copied, copy] = createCopy(() => props.text);
   return (
     <button class="interspan-code-copy" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
-      <span aria-live="polite">{copied() ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied() ? say("Copied") : say("Copy")}</span>
     </button>
   );
 }
@@ -71,7 +72,7 @@ export function CopyButton(props: { text: string }) {
 export function CopyCode(props: { text: string; children: JSX.Element }) {
   const [copied, copy] = createCopy(() => props.text);
   return (
-    <Tooltip content={copied() ? "Copied" : "Copy"} open={copied() || undefined}>
+    <Tooltip content={copied() ? say("Copied") : say("Copy")} open={copied() || undefined}>
       <button class="interspan-code" type="button" data-copy={props.text} data-copied={flag(copied())} onClick={copy}>
         {props.children}
       </button>
@@ -92,7 +93,7 @@ export function CopyText(props: {
   const text = () => props.text ?? props.children;
   const [copied, copy] = createCopy(text);
   return (
-    <Tooltip content={copied() ? "Copied" : "Copy"} detail={text() === props.children ? undefined : text()} open={copied() || undefined}>
+    <Tooltip content={copied() ? say("Copied") : say("Copy")} detail={text() === props.children ? undefined : text()} open={copied() || undefined}>
       <button class="interspan-copy-text" type="button" data-copied={flag(copied())} onClick={copy}>
         {props.children}
       </button>

@@ -9,6 +9,7 @@ import { CopyLabel, createCopy } from "./copy-button";
 import { spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 import { Text } from "./text";
+import { say } from "./words";
 
 type Shared = {
   name: string;
@@ -466,7 +467,7 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
         <span class="interspan-picker-arrow" aria-hidden="true" />
       </button>
       <Show when={menu.isOpen()}>
-        <MenuList state={menu} items={props.items} label="Apps" current={props.current} />
+        <MenuList state={menu} items={props.items} label={say("Apps")} current={props.current} />
       </Show>
     </>
   );
@@ -495,7 +496,7 @@ export function AccountMenu(props: { name: string; items: MenuAction[] }) {
         <span class="interspan-picker-arrow" aria-hidden="true" />
       </button>
       <Show when={menu.isOpen()}>
-        <MenuList state={menu} items={props.items} label="Account" side="top" />
+        <MenuList state={menu} items={props.items} label={say("Account")} side="top" />
       </Show>
     </>
   );

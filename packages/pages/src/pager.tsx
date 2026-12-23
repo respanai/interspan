@@ -1,3 +1,4 @@
+import { say } from "./words";
 import { Anchor } from "./link";
 export type PagerLink = { href: string; title: string };
 
@@ -14,16 +15,16 @@ export function Pager(props: {
   next: PagerLink;
 }) {
   return (
-    <nav className="interspan-pager" aria-label="Pages">
+    <nav className="interspan-pager" aria-label={say("Pages")}>
       {props.previous ? (
         <Anchor href={props.previous.href} rel="prev" data-direction="previous">
-          <span className="interspan-pager-label">Previous</span>
+          <span className="interspan-pager-label">{say("Previous")}</span>
           <span className="interspan-pager-title">{props.previous.title}</span>
         </Anchor>
       ) : null}
       {props.next ? (
         <Anchor href={props.next.href} rel="next" data-direction="next">
-          <span className="interspan-pager-label">Next</span>
+          <span className="interspan-pager-label">{say("Next")}</span>
           <span className="interspan-pager-title">{props.next.title}</span>
         </Anchor>
       ) : null}

@@ -12,7 +12,7 @@ export type RegistryItem = {
 
 export const registry = {
   base: {
-    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/contrast.css", "styles/scroll.css", "scroll-thumb.tsx", "scroll-state.ts", "layout-queue.ts", "focus-stop.ts", "zoom.ts", "advice.ts", "anchor.ts", "keys.ts", "own-value.ts", "press.ts"],
+    files: ["tokens.ts", "tokens.css", "fonts.css", "flag.ts", "hold.ts", "styles/base.css", "styles/marks.css", "styles/contrast.css", "styles/scroll.css", "scroll-thumb.tsx", "scroll-state.ts", "layout-queue.ts", "focus-stop.ts", "zoom.ts", "advice.ts", "anchor.ts", "keys.ts", "own-value.ts", "press.ts", "words.ts"],
     packages: ["@fontsource-variable/inter"],
   },
   "roboto-mono": { files: ["fonts-roboto-mono.css"], packages: ["@fontsource-variable/roboto-mono"] },
@@ -36,11 +36,11 @@ export const registry = {
   figure: { files: ["figure.tsx", "styles/figure.css"] },
   tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["figure", "link"] },
   calendar: { files: ["calendar.tsx", "tab-stops.ts", "styles/calendar.css"] },
-  field: { files: ["field.tsx", "textarea.tsx", "field-error.ts", "validity.ts", "date-input.tsx", "tab-stops.ts", "styles/field.css"], needs: ["calendar", "picker"] },
-  select: { files: ["select.tsx", "field-error.ts", "validity.ts", "styles/select.css"], needs: ["field"] },
+  field: { files: ["field.tsx", "textarea.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "date-input.tsx", "tab-stops.ts", "styles/field.css"], needs: ["calendar", "picker"] },
+  select: { files: ["select.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "styles/select.css"], needs: ["field"] },
   "emoji-picker": { files: ["emoji-picker.tsx", "tab-stops.ts", "styles/emoji-picker.css"], needs: ["button", "picker"] },
   picker: { files: ["picker.tsx", "tab-stops.ts", "clearable.tsx", "picker-rows.ts", "picker-window.ts", "picker-span.ts", "option-loader.ts", "float.ts", "field-error.ts", "styles/picker.css"], needs: ["button", "calendar", "field"] },
-  checkbox: { files: ["checkbox.tsx", "field-error.ts", "validity.ts", "styles/choice.css"], needs: ["field"] },
+  checkbox: { files: ["checkbox.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "styles/choice.css"], needs: ["field"] },
   badge: { files: ["badge.tsx", "styles/badge.css"] },
   menu: { files: ["menu.tsx", "tab-stops.ts", "styles/menu.css"], needs: ["picker", "button", "link", "text", "kbd"] },
   popover: { files: ["popover.tsx", "tab-stops.ts", "styles/popover.css"], needs: ["picker", "button"] },
@@ -49,7 +49,7 @@ export const registry = {
   toast: { files: ["toast.tsx", "toast-store.ts", "toast-host.ts", "styles/toast.css"] },
   segmented: { files: ["segmented.tsx", "tab-stops.ts", "styles/segmented.css"], needs: ["kbd"] },
   slider: { files: ["slider.tsx", "styles/slider.css"], needs: ["chart"] },
-  "radio-group": { files: ["radio-group.tsx", "field-error.ts", "validity.ts", "styles/choice.css"], needs: ["field"] },
+  "radio-group": { files: ["radio-group.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "styles/choice.css"], needs: ["field"] },
   switch: { files: ["switch.tsx", "styles/choice.css", "styles/switch.css"] },
   "one-time-code": { files: ["one-time-code.tsx", "field-error.ts", "styles/one-time-code.css"] },
   tabs: { files: ["tabs.tsx", "tab-stops.ts", "focus-stop.ts", "styles/tabs.css"], needs: ["scroll-area", "link"] },

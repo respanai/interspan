@@ -1,4 +1,5 @@
 // Shared by React, Solid and the copyable registry item.
+import { say, type Word } from "./words";
 export type WorkTagProps = {
   /** What it is, in a few words. Read out where it is not shown. */
   label: string;
@@ -50,11 +51,11 @@ export type WorkBoardProps = {
 export const workColor = (value?: string) =>
   value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? { "--interspan-work-color": value } : undefined;
 
-export const priorities = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];
+export const priorities: Word[] = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];
 
 export function workLabel(item: WorkItem) {
-  return [item.identifier, item.title, item.priority === undefined ? undefined : priorities[item.priority],
-    item.assignee === null ? "Unassigned" : item.assignee?.name, item.project, item.meta,
+  return [item.identifier, item.title, item.priority === undefined ? undefined : say(priorities[item.priority] ?? "No priority"),
+    item.assignee === null ? say("Unassigned") : item.assignee?.name, item.project, item.meta,
     ...item.tags?.map(tag => tag.label) ?? []].filter(Boolean).join(", ");
 }
 

@@ -1,9 +1,10 @@
-import { Code, Table } from "interspan/pages";
+import { Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
-const LEAD = "A tool's few modes side by side, one chosen.";
+const LEAD = "A tool’s few modes side by side, one chosen.";
 
 export const metadata = docMetadata("Segmented", LEAD, "/pages/segmented/");
 
@@ -17,16 +18,17 @@ export default function Page() {
         <Example name="segmented/keys" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>label</Code>, "What the modes are, read out.", "Required"],
-            [<Code key="1" copy>options</Code>, "value, label, keys (the tool's shortcut, shown as a cap); two to five", "Required"],
-            [<Code key="2" copy>value, onChange</Code>, "The chosen mode, owned by the page.", "Required"],
-            [<Code key="3" copy>hideLabel</Code>, "The label is read out, not shown: a tool in a toolbar. False shows it over the options, as a field's: a setting in a form.", "true"],
-            [<Code key="off" copy>disabled</Code>, "true, false", "false"],
-          ]}
-        />
+        <Props
+        of="Segmented"
+        rows={[
+          ["label", "What the modes are, read out."],
+          ["options", "value, label, keys (the tool’s shortcut, shown as a cap); two to five"],
+          ["value, onChange", "The chosen mode, owned by the page."],
+          ["hideLabel", "The label is read out, not shown: a tool in a toolbar. False shows it over the options, as a field’s: a setting in a form.", "true"],
+          ["showLabel", "The older way to write hideLabel false"],
+          ["disabled", "true, false"],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

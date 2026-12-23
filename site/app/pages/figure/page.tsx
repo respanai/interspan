@@ -1,6 +1,6 @@
-import { Code, Figure, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A picture or a silent loop, with its caption.";
@@ -17,60 +17,18 @@ export default function Page() {
         <Example name="figure/video" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="1" copy>
-                src
-              </Code>,
-              "The picture.",
-              "Required, or video",
-            ],
-            [
-              <Code key="2" copy>
-                alt
-              </Code>,
-              "Alt text.",
-              "Required",
-            ],
-            [
-              <Code key="3" copy>
-                ratio
-              </Code>,
-              "16:9, 3:2, 1:1",
-              "Required",
-            ],
-            [
-              <Code key="5" copy>
-                video
-              </Code>,
-              "A short loop: no sound, no controls.",
-              "None",
-            ],
-            [
-              <Code key="6" copy>
-                poster
-              </Code>,
-              "The still shown before the loop plays.",
-              "Required with video",
-            ],
-            [
-              <Code key="7" copy>
-                priority
-              </Code>,
-              "Loads at once, for the first thing a page shows.",
-              "false",
-            ],
-            [
-              <Code key="4" copy>
-                caption
-              </Code>,
-              "One line under the picture.",
-              "None",
-            ],
-          ]}
-        />
+        <Props
+        of="Figure"
+        rows={[
+          ["src", "The picture.", "Required, or video"],
+          ["alt", "Alt text."],
+          ["ratio", "16:9, 3:2, 1:1"],
+          ["video", "A short loop: no sound, no controls."],
+          ["poster", "The still shown before the loop plays.", "Required with video"],
+          ["priority", "Loads at once, for the first thing a page shows."],
+          ["caption", "One line under the picture."],
+        ]}
+      />
       </Section>
       <Source name="figure" />
     </Doc>

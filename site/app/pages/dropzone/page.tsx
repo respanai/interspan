@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "An area that takes dropped files.";
@@ -14,32 +14,14 @@ export default function Page() {
         <Example name="dropzone/upload" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="0" copy>
-                label
-              </Code>,
-              "What happens on a drop",
-              "Required",
-            ],
-            [
-              <Code key="1" copy>
-                onFiles
-              </Code>,
-              "The files dropped",
-              "Required",
-            ],
-            [
-              <Code key="2" copy>
-                children
-              </Code>,
-              "The area",
-              "Required",
-            ],
-          ]}
-        />
+        <Props
+        of="Dropzone"
+        rows={[
+          ["label", "What happens on a drop"],
+          ["onFiles", "The files dropped"],
+          ["children", "The area"],
+        ]}
+      />
       </Section>
       <Source name="dropzone" />
     </Doc>

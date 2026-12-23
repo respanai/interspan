@@ -1,12 +1,16 @@
-import { Code, Table } from "interspan/pages";
+import { Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
+import { Props } from "@/components/props";
 
-export const metadata = { title: "CodeGroup" };
+const LEAD = "One piece of code written several ways.";
+
+export const metadata = docMetadata("CodeGroup", LEAD, "/pages/code-group/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/code-group/" name="CodeGroup" lead="One piece of code written several ways.">
+    <Doc path="/pages/code-group/" name="CodeGroup" lead={LEAD}>
       <Section name="CodeGroup">
         <Example name="codegroup/basic" />
       </Section>
@@ -14,14 +18,14 @@ export default function Page() {
         <Example name="codegroup/synced" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>label</Code>, "What the names choose between.", "Required"],
-            [<Code key="1" copy>items</Code>, "name, code", "Required"],
-            [<Code key="2" copy>syncKey</Code>, "Shared by groups that change together.", "None"],
-          ]}
-        />
+        <Props
+        of="CodeGroup"
+        rows={[
+          ["label", "What the names choose between."],
+          ["items", "name, code"],
+          ["syncKey", "Shared by groups that change together."],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

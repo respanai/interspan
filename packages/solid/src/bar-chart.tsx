@@ -31,6 +31,7 @@ import {
   type TipRow,
 } from "./chart";
 import { createPlot } from "./line-chart";
+import { say } from "./words";
 import { highest, lonePoints, pathOf } from "./chart-format";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
@@ -267,9 +268,9 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const total = v.series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
     const line = v.line;
     const lineRow: TipRow[] = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? v.format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
-    const totalRow: TipRow[] = v.series.length > 1 ? [{ name: "Total", value: exact(total, v.format), total: true }] : [];
+    const totalRow: TipRow[] = v.series.length > 1 ? [{ name: say("Total"), value: exact(total, v.format), total: true }] : [];
     const tipRows = [...bars, ...totalRow, ...lineRow];
-    const title = `${v.xLabelOf(row, at)}${isPartial ? ", so far" : ""}`;
+    const title = isPartial ? say("{date}, so far", { date: v.xLabelOf(row, at) }) : v.xLabelOf(row, at);
     const middle = (at + 0.5) / v.n;
     return v.horizontal ? { title, rows: tipRows, at: v.valueAtAxis(v.segments[at]?.up ?? 0), down: middle } : { title, rows: tipRows, at: middle, down: undefined };
   });

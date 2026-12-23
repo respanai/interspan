@@ -2,6 +2,7 @@ import { children, createSignal, Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { Kbd } from "./kbd";
+import { say } from "./words";
 import { formatVideoTime } from "./video-time";
 
 /** A fixed shape, the clip's own as width over height (2.56), or fill: as big as the box it is put in, both ways. */
@@ -118,7 +119,7 @@ export function VideoBar(
         <Scrubber time={props.time} duration={duration()} onSeek={(time) => props.kind !== "live" && props.onSeek(time)} />
       </Show>
       <div class="interspan-video-tools">
-        <button type="button" class="interspan-video-control" aria-label={props.playing ? "Pause" : "Play"} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
+        <button type="button" class="interspan-video-control" aria-label={props.playing ? say("Pause") : say("Play")} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
           <span class="interspan-video-glyph" data-glyph={props.playing ? "pause" : "play"} aria-hidden="true" />
           <Show when={tools()?.playKeys}>{(keys) => <Kbd>{keys()}</Kbd>}</Show>
         </button>
@@ -134,7 +135,7 @@ export function VideoBar(
           }
         >
           <span class="interspan-video-time">
-            <span class="interspan-video-live">Live</span> {formatVideoTime(props.time)}
+            <span class="interspan-video-live">{say("Live")}</span> {formatVideoTime(props.time)}
           </span>
         </Show>
         <Show when={tools()?.rotation || tools()?.rate || tools()?.actions?.length}>
@@ -143,7 +144,7 @@ export function VideoBar(
               {(rotation) => (
                 <>
                   <Show when={rotation().value !== 0}>
-                    <button type="button" class="interspan-video-control" aria-label="Turn back upright" onPointerDown={keep} onClick={() => rotation().onChange(0)}>
+                    <button type="button" class="interspan-video-control" aria-label={say("Turn back upright")} onPointerDown={keep} onClick={() => rotation().onChange(0)}>
                       {rotation().value}°
                     </button>
                   </Show>
@@ -151,7 +152,7 @@ export function VideoBar(
                     type="button"
                     class="interspan-video-control"
                     data-square=""
-                    aria-label="Turn a quarter"
+                    aria-label={say("Turn a quarter")}
                     onPointerDown={keep}
                     onClick={() => rotation().onChange(((rotation().value + 90) % 360) as VideoRotation)}
                   >
@@ -165,7 +166,7 @@ export function VideoBar(
                 <button
                   type="button"
                   class="interspan-video-control"
-                  aria-label={`Speed ${rate().value}×, change`}
+                  aria-label={say("Speed {value}×, change", { value: rate().value })}
                   onPointerDown={keep}
                   onClick={() => {
                     const at = rate().options.indexOf(rate().value);
@@ -218,7 +219,7 @@ function Scrubber(props: { time: number; duration: number; onSeek: (time: number
       class="interspan-video-scrubber"
       role="slider"
       tabIndex={0}
-      aria-label="Seek"
+      aria-label={say("Seek")}
       aria-valuemin={0}
       aria-valuemax={Number(props.duration.toFixed(1))}
       aria-valuenow={Number(props.time.toFixed(1))}

@@ -2,6 +2,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AppFrame } from "./app-frame";
 import { Button } from "./button";
+import { say } from "./words";
 
 export type AgentWorkspaceFit = "content" | "screen";
 export type AgentWorkspaceProps = {
@@ -78,7 +79,7 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
           <div className="interspan-agent-workspace-latest">
             <Button
               variant="secondary"
-              label="Jump to latest"
+              label={say("Jump to latest")}
               icon={LATEST}
               onFocus={() => setOnLatest(true)}
               onBlur={() => setOnLatest(false)}

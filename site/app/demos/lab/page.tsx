@@ -105,7 +105,7 @@ export default function Lab() {
               <Stack gap={24}>
                 <Stack gap={16}>
                   <Text size="label" tone="secondary">
-                    Okafor, Varga, Ellison · November 28, 2026
+                    Okafor, Varga, Ellison, November 28, 2026
                   </Text>
                   <Text as="h3" size="title">
                     Keeping track without looking back

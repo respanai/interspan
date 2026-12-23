@@ -1,6 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { Segmented } from "./segmented";
+import { say } from "./words";
 
 export type GridViewsProps = {
   /** One name per Cell, in order. Under the desktop width one Cell shows at a time, picked by these names. */
@@ -22,7 +23,7 @@ export function GridViews(props: GridViewsProps & { columns: 3 | 4; children: Re
   return (
     <div className="interspan-grid-views">
       <div className="interspan-grid-switch">
-        <Segmented label="Show" options={props.views.map((name) => ({ value: name, label: name }))} value={props.views[shown - 1] ?? ""} onChange={change} />
+        <Segmented label={say("Show")} options={props.views.map((name) => ({ value: name, label: name }))} value={props.views[shown - 1] ?? ""} onChange={change} />
       </div>
       <div className="interspan-grid" data-columns={props.columns} data-shown={shown}>
         {props.children}

@@ -6,6 +6,7 @@ import { Menu } from "./menu";
 import { ScrollArea } from "./scroll-area";
 import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workLabel,
   type WorkBoardProps, type WorkGroup, type WorkItem, type WorkTagProps } from "./work";
+import { say } from "./words";
 
 /** A workspace label. The color is data, the type and contrast come from the theme. */
 export function WorkTag(props: WorkTagProps) {
@@ -26,7 +27,7 @@ function Status(props: { group: WorkGroup }) {
 }
 
 function Priority(props: { value?: number }) {
-  return <span class="interspan-work-priority" title={priorities[props.value ?? 0]} data-priority={props.value} aria-hidden="true">
+  return <span class="interspan-work-priority" title={say(priorities[props.value ?? 0] ?? "No priority")} data-priority={props.value} aria-hidden="true">
     <svg viewBox="0 0 16 16" fill="currentColor">
       {props.value === 1 ? <path fill-rule="evenodd" d="M1 1h14v14H1zM7 3h2v6H7zm0 8h2v2H7z" /> :
         props.value ? <>
@@ -56,14 +57,14 @@ function Card(props: { item: WorkItem; group: WorkGroup; board: WorkBoardProps }
       </span>}
       <span class="interspan-work-project" title={props.item.project}>{props.item.project}</span>
       <span class="interspan-work-meta" title={props.item.meta}>{props.item.meta}</span>
-      <span class="interspan-work-person" title={props.item.assignee?.name ?? "Unassigned"}>
+      <span class="interspan-work-person" title={props.item.assignee?.name ?? say("Unassigned")}>
         {props.item.assignee ? <Avatar name={props.item.assignee.name} src={props.item.assignee.src} /> :
           <svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none">
             <circle cx="8" cy="5" r="3" /><path d="M2 15a6 5.5 0 0 1 12 0" />
           </svg>}
       </span>
     </button>
-    <Show when={movable()}><Menu label={"Move " + (props.item.identifier || props.item.title)} icon={
+    <Show when={movable()}><Menu label={say("Move {name}", { name: props.item.identifier || props.item.title })} icon={
       <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" /></svg>
     } items={props.board.groups.filter(g => g.id !== props.group.id).map(g => ({name: g.label, onSelect: () => props.board.onMove?.(props.item.id, g.id)}))} /></Show>
   </li>;
@@ -79,7 +80,7 @@ export function WorkBoard(props: WorkBoardProps) {
         <Status group={group()} />
         <span class="interspan-work-name" title={group().label}>{group().label}</span>
         <span class="interspan-work-count">{group().items.length}</span>
-        {props.onCreate && <Button variant="plain" size="small" label={"Create in " + group().label} disabled={props.disabled}
+        {props.onCreate && <Button variant="plain" size="small" label={say("Create in {name}", { name: group().label })} disabled={props.disabled}
           icon={<svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2v12" /></svg>}
           onClick={() => props.onCreate?.(group().id)} />}
       </div>

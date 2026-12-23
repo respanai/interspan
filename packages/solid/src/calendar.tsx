@@ -1,5 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { flag } from "./flag";
+import { say, sayDate } from "./words";
 import { readingKey } from "./tab-stops";
 
 // Days are yyyy-mm-dd strings, worked out in UTC, so a day never shifts with the time zone it is read in.
@@ -26,20 +27,16 @@ export const today = () => {
 };
 /** The day, or the nearest that can be picked: the keys start on a day that takes them. */
 const within = (day: string, min: string | undefined, max: string | undefined) => (min !== undefined && day < min ? min : max !== undefined && day > max ? max : day);
-const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
-const fullDay = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const monthName = (day: string) => sayDate(toDate(day), { month: "long", year: "numeric", timeZone: "UTC" });
+const fullDay = (day: string) => sayDate(toDate(day), { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 /** A day as people write it: Dec 1, 2026. */
-export const formatDay = (day: string) => shortDay.format(toDate(day));
-const WEEKDAYS = [
-  ["S", "Sunday"],
-  ["M", "Monday"],
-  ["T", "Tuesday"],
-  ["W", "Wednesday"],
-  ["T", "Thursday"],
-  ["F", "Friday"],
-  ["S", "Saturday"],
-] as const;
+export const formatDay = (day: string) => sayDate(toDate(day), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+/** Sunday to Saturday: each day's letter and its name. Jan 2, 2000 was a Sunday. */
+const weekdays = () =>
+  [2, 3, 4, 5, 6, 7, 8].map((date) => {
+    const day = Date.UTC(2000, 0, date);
+    return [sayDate(day, { weekday: "narrow", timeZone: "UTC" }), sayDate(day, { weekday: "long", timeZone: "UTC" })] as const;
+  });
 
 /**
  * A month of days to pick from. One day, or the two ends of a span with the days between them filled.
@@ -116,15 +113,15 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
     <div class="interspan-calendar">
       <div class="interspan-calendar-head">
         <span class="interspan-calendar-month" aria-live="polite">
-          {monthName.format(toDate(first()))}
+          {monthName(first())}
         </span>
-        <button type="button" class="interspan-calendar-step" data-step="back" aria-label="Previous month" onClick={() => step(-1)} />
-        <button type="button" class="interspan-calendar-step" data-step="on" aria-label="Next month" onClick={() => step(1)} />
+        <button type="button" class="interspan-calendar-step" data-step="back" aria-label={say("Previous month")} onClick={() => step(-1)} />
+        <button type="button" class="interspan-calendar-step" data-step="on" aria-label={say("Next month")} onClick={() => step(1)} />
       </div>
-      <table ref={grid} class="interspan-calendar-days" role="grid" aria-label={monthName.format(toDate(first()))} onKeyDown={onKeyDown}>
+      <table ref={grid} class="interspan-calendar-days" role="grid" aria-label={monthName(first())} onKeyDown={onKeyDown}>
         <thead>
           <tr>
-            <For each={WEEKDAYS}>
+            <For each={weekdays()}>
               {([letter, name]) => (
                 <th scope="col" abbr={name}>
                   {letter}
@@ -152,7 +149,7 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
                             type="button"
                             data-day={day}
                             data-today={flag(day === now)}
-                            aria-label={fullDay.format(toDate(day))}
+                            aria-label={fullDay(day)}
                             aria-pressed={isEnd()}
                             aria-current={day === now ? "date" : undefined}
                             tabIndex={day === focus() ? 0 : -1}

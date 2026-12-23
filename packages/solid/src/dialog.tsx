@@ -8,6 +8,7 @@ import { ScrollArea } from "./scroll-area";
 import { ClearFieldError, FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
 import { flag } from "./flag";
+import { say, type Word } from "./words";
 import { focusField, holdTop, reopen, writtenIn } from "./dialog-place";
 import { isSpent } from "./press";
 
@@ -56,7 +57,7 @@ type FormDialog = Base & {
   /** The words of the button that sends it. */
   submitLabel: string;
   /** Runs with what was written. */
-  onSubmit: (data: FormData) => Promise<void> | void;
+  onSubmit: (data: FormData) => unknown;
   children: JSX.Element;
 };
 
@@ -74,7 +75,7 @@ type ConfirmDialog = Base & {
   /** Under the consequence: what changes, as `Properties` with a `before`, or a field the step needs. */
   children?: JSX.Element;
   /** Takes the step, with what its fields hold. A refusal about one field is thrown as a `FieldError`. */
-  onConfirm: (data: FormData) => Promise<void> | void;
+  onConfirm: (data: FormData) => unknown;
 };
 
 /** A secret shown once, such as a new key: its name over the value, with Copy, and Done. Nothing closes it until the
@@ -110,7 +111,7 @@ export type DialogWidth = "measure" | "wide" | "page";
 export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog | HeldDialog;
 
 const FIRST_FIELD = ".interspan-dialog-form :is(input:not([type=hidden]), textarea, select, [role=combobox]):not(:disabled)";
-const FALLBACK_ERROR = "That didn't work. Try again.";
+const FALLBACK_ERROR: Word = "Could not finish. Try again.";
 
 /** The secret under its name, in one line, with Copy at its end. Copying the whole of it by hand counts too. */
 function SecretField(props: { label: string; secret: string; isCopied: boolean; onCopied: () => void }) {
@@ -134,7 +135,7 @@ function SecretField(props: { label: string; secret: string; isCopied: boolean; 
         />
       </div>
       <Button variant={props.isCopied ? "secondary" : "primary"} copy={props.secret} onCopied={props.onCopied} data-dialog-copy="">
-        Copy
+        {say("Copy")}
       </Button>
     </Controls>
   );
@@ -207,7 +208,7 @@ export function Dialog(props: DialogProps) {
     if (props.open && isOnPage() && dialog.open) onCleanup(holdTop(dialog));
   });
 
-  const run = async (step: () => Promise<void> | void) => {
+  const run = async (step: () => unknown) => {
     setError(null);
     setFieldErrors({});
     setIsPending(true);
@@ -223,7 +224,7 @@ export function Dialog(props: DialogProps) {
         requestAnimationFrame(() => focusField(dialog, caught.fields));
         return;
       }
-      setError(caught instanceof Error && caught.message ? caught.message : FALLBACK_ERROR);
+      setError(caught instanceof Error && caught.message ? caught.message : say(FALLBACK_ERROR));
       // The pressed button was held while the step ran, so focus left it: give it back, to try again.
       requestAnimationFrame(() => dialog.querySelector<HTMLElement>("[data-dialog-primary]")?.focus());
     }
@@ -233,7 +234,7 @@ export function Dialog(props: DialogProps) {
     setFieldErrors((all) => (name in all ? Object.fromEntries(Object.entries(all).filter(([k]) => k !== name)) : all));
   const formId = `${id}-form`;
   /** The fields of a form or a confirm, which send what they hold to `onStep`. */
-  const Fields = (fields: { size: "small" | "large"; onStep: (data: FormData) => Promise<void> | void; children: JSX.Element }) => (
+  const Fields = (fields: { size: "small" | "large"; onStep: (data: FormData) => unknown; children: JSX.Element }) => (
     <form
       id={formId}
       class="interspan-dialog-form interspan-sized"
@@ -293,14 +294,14 @@ export function Dialog(props: DialogProps) {
               {p().confirmLabel}
             </Button>
             <Button variant="plain" disabled={isPending()} onClick={ask} data-dialog-cancel="">
-              Cancel
+              {say("Cancel")}
             </Button>
           </>
         )}
       </Match>
       <Match when={props.kind === "secret"}>
         <Button variant="primary" disabled={!isCopied()} onClick={ask}>
-          Done
+          {say("Done")}
         </Button>
       </Match>
       <Match when={props.kind === "form" && props}>
@@ -310,7 +311,7 @@ export function Dialog(props: DialogProps) {
               {p().submitLabel}
             </Button>
             <Button variant="plain" disabled={isPending()} onClick={ask}>
-              Cancel
+              {say("Cancel")}
             </Button>
           </>
         )}
@@ -372,7 +373,7 @@ export function Dialog(props: DialogProps) {
             {props.title}
           </Text>
           <Show when={!isHeld() && kind() !== "secret"}>
-            <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? "Close"} disabled={isPending()} onClick={ask} />
+            <button class="interspan-dialog-close" type="button" aria-label={props.closeLabel ?? say("Close")} disabled={isPending()} onClick={ask} />
           </Show>
         </div>
         <Show when={description()}>

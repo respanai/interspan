@@ -3,6 +3,7 @@ import { isServer } from "solid-js/web";
 import { mono, type MonoName, type ModeName } from "./tokens";
 import { Tooltip } from "./tooltip";
 import { Segmented } from "./segmented";
+import { say } from "./words";
 
 const MODE_KEY = "interspan-mode";
 const MONO_KEY = "interspan-mono";
@@ -71,10 +72,10 @@ export function chooseMode(choice: ModeChoice) {
   } catch {}
 }
 
-const choices: { value: ModeChoice; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
+const choices = (): { value: ModeChoice; label: string }[] => [
+  { value: "system", label: say("System") },
+  { value: "light", label: say("Light") },
+  { value: "dark", label: say("Dark") },
 ];
 
 /**
@@ -84,7 +85,7 @@ const choices: { value: ModeChoice; label: string }[] = [
  */
 export function ModeSetting() {
   const choice = createModeChoice();
-  return <Segmented label="Mode" options={choices} value={choice() ?? ""} onChange={(value) => chooseMode(value as ModeChoice)} />;
+  return <Segmented label={say("Mode")} options={choices()} value={choice() ?? ""} onChange={(value) => chooseMode(value as ModeChoice)} />;
 }
 
 /**
@@ -95,7 +96,7 @@ export function ModeSetting() {
 export function ModeSwitch() {
   const mode = createMode();
   const next = (): ModeName => (mode() === "dark" ? "light" : "dark");
-  const name = () => `Switch to ${next()} mode`;
+  const name = () => (next() === "dark" ? say("Switch to dark mode") : say("Switch to light mode"));
   return (
     <Tooltip content={name()}>
       <button type="button" class="interspan-mode-switch" data-mode={mode()} aria-label={name()} onClick={() => chooseMode(next())}>
@@ -124,7 +125,7 @@ export function chooseMono(name: MonoName) {
 export function MonoSwitch() {
   const current = createMono();
   return (
-    <span class="interspan-mono-switch" role="group" aria-label="Mono typeface" data-ready={current() ? "" : undefined}>
+    <span class="interspan-mono-switch" role="group" aria-label={say("Mono typeface")} data-ready={current() ? "" : undefined}>
       <For each={Object.keys(mono) as MonoName[]}>
         {(name) => (
           <button type="button" aria-pressed={current() === name} onClick={() => chooseMono(name)}>

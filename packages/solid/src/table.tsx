@@ -12,6 +12,7 @@ import { chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type Tabl
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
+import { say } from "./words";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
 export type TablePaging = {
@@ -145,13 +146,13 @@ export function Table(props: {
   let body: HTMLTableSectionElement | undefined;
   let wrap: HTMLDivElement | undefined;
   // An element stands in one place at a time, so a folded cell's words move to the first column and back, as table.css folds
-  // the column: on a phone, and with six columns or more until the table is 720 (45rem) wide.
+  // the column: on a phone, and with six columns or more until the table has the room columnsTold asks for.
   const [isFolded, setIsFolded] = createSignal(false);
   onMount(() => {
     if (!wrap || !props.columns.some((c) => c.fold)) return;
     const phone = window.matchMedia("(max-width: 639px)");
     let width = Infinity;
-    const read = () => setIsFolded(phone.matches || (shown().length >= 6 && width <= 45 * parseFloat(getComputedStyle(document.documentElement).fontSize)));
+    const read = () => setIsFolded(phone.matches || width <= (Number(told()["data-folds"] ?? 0) / 16) * parseFloat(getComputedStyle(document.documentElement).fontSize));
     const room = new ResizeObserver(([entry]) => {
       width = entry?.contentRect.width ?? width;
       read();
@@ -170,6 +171,7 @@ export function Table(props: {
   const shown = createMemo(() => columns().flatMap((c, j) => (c.hidden ? [] : [j])));
   const at = (j: number) => columns()[j] as TableColumn;
   const lead = () => shown()[0] ?? 0;
+  const told = createMemo(() => columnsTold(shown().map(at)));
   // Rows given in place are made anew each time they are read, so they are read once.
   const rows = createMemo(() => props.rows);
   const folded = () => (isFolded() ? shown().filter((j) => at(j).fold && j !== lead()) : []);
@@ -224,7 +226,7 @@ export function Table(props: {
         at(j).name
       );
     return (
-      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || "Actions"}</span>}>
+      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || say("Actions")}</span>}>
         <Show when={at(j).hint} fallback={name()}>
           {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
         </Show>
@@ -278,7 +280,7 @@ export function Table(props: {
                       <Checkbox
                         name={`${id}-row`}
                         size="small"
-                        label={`Select ${label()}`}
+                        label={say("Select {label}", { label: label() })}
                         hideLabel
                         checked={isChosen()}
                         onChange={(on) => {
@@ -346,7 +348,7 @@ export function Table(props: {
   return (
     <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
       <div ref={wrap} class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} {...columnsTold(shown().map(at))} style={{
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} {...told()} style={{
             "--interspan-table-all": least(shown()),
             "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
             "min-width": room(),
@@ -376,7 +378,7 @@ export function Table(props: {
                           <Checkbox
                             name={`${id}-all`}
                             size="small"
-                            label="Select all"
+                            label={say("Select all")}
                             hideLabel
                             disabled={ids().length === 0}
                             checked={count() === 0 ? false : count() === ids().length ? true : "mixed"}
@@ -395,7 +397,7 @@ export function Table(props: {
                         class="interspan-table-edge"
                         role="separator"
                         aria-orientation="vertical"
-                        aria-label={`Width of ${at(j).name || "Actions"}`}
+                        aria-label={say("Width of {name}", { name: at(j).name || say("Actions") })}
                         ref={(edge) => onMount(() => onCleanup(tellWidth(edge)))}
                         tabIndex={0}
                         onPointerDown={(e) => dragColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
@@ -428,7 +430,7 @@ export function Table(props: {
                       <Show when={retry()}>
                         {(onRetry) => (
                           <Button size="small" variant="plain" onClick={() => onRetry()()}>
-                            Retry
+                            {say("Retry")}
                           </Button>
                         )}
                       </Show>
@@ -489,10 +491,10 @@ export function Table(props: {
                 {(size) => (
                   <Picker
                     kind="one"
-                    label="Rows on a page"
+                    label={say("Rows on a page")}
                     hideLabel
                     variant="plain"
-                    options={size().options.map((one) => ({ value: String(one), label: `${one} rows` }))}
+                    options={size().options.map((one) => ({ value: String(one), label: say("{size} rows", { size: one }) }))}
                     value={String(size().value)}
                     onChange={(one) => size().onChange(Number(one))}
                   />
@@ -501,10 +503,10 @@ export function Table(props: {
             </span>
             <span class="interspan-table-paging-steps">
               <Button size="small" variant="plain" disabled={!back()} onClick={() => back()?.()}>
-                {isByTime() ? "Newer" : "Previous"}
+                {isByTime() ? say("Newer") : say("Previous")}
               </Button>
               <Button size="small" variant="plain" disabled={!on()} onClick={() => on()?.()}>
-                {isByTime() ? "Older" : "Next"}
+                {isByTime() ? say("Older") : say("Next")}
               </Button>
             </span>
           </div>

@@ -1,3 +1,4 @@
+import { say } from "./words";
 /** The save callback belongs to the name as it was when editing began. Throw to keep the draft and explain why. */
 export type RenameOptions = {
   label: string;
@@ -36,7 +37,7 @@ export function bindRename(
       input.readOnly = false;
       input.removeAttribute("aria-busy");
       failed = true;
-      error(reason instanceof Error ? reason.message : "Could not rename. Try again.");
+      error(reason instanceof Error ? reason.message : say("Could not rename. Try again."));
     }
   };
   const onKey = (event: KeyboardEvent) => {

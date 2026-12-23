@@ -8,6 +8,7 @@ import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
 import { safeHref } from "./link-opening";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
@@ -250,7 +251,7 @@ export function Command(props: CommandProps) {
     index += 1;
     const i = index;
     const value = hit.item.copy;
-    const does = hit.item.copy !== undefined ? "Copy" : hit.item.run ? "Run" : "Open";
+    const does = hit.item.copy !== undefined ? say("Copy") : hit.item.run ? say("Run") : say("Open");
     const isCopied = value !== undefined && copied === value;
     const key = commandKey(hit.item);
     const shared = {
@@ -282,7 +283,7 @@ export function Command(props: CommandProps) {
           </span>
         ) : null}
         <span className="interspan-command-does" data-copied={isCopied ? "" : undefined}>
-          {isCopied ? "Copied" : does}
+          {isCopied ? say("Copied") : does}
         </span>
       </>
     );
@@ -315,7 +316,7 @@ export function Command(props: CommandProps) {
       {props.open === undefined ? (
         <button ref={trigger} className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
           {props.icon ? <span className="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
-          <span className="interspan-command-trigger-label">Search</span>
+          <span className="interspan-command-trigger-label">{say("Search")}</span>
           <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
             {hasCommandKey === false ? <kbd className="interspan-kbd">Ctrl</kbd> : <Kbd>Command</Kbd>}
             <Kbd>K</Kbd>
@@ -337,7 +338,7 @@ export function Command(props: CommandProps) {
         }}
       >
         <span className="interspan-visually-hidden" role="status">
-          {copied === null ? "" : "Copied"}
+          {copied === null ? "" : say("Copied")}
         </span>
         <input
           ref={input}
@@ -366,27 +367,27 @@ export function Command(props: CommandProps) {
             ))}
           {failed.length ? (
             <p className="interspan-command-empty" role="status">
-              Couldn’t search {failed.join(", ")}.{" "}
+              {say("Could not search {places}.", { places: failed.join(", ") })}{" "}
               <button type="button" className="interspan-command-retry" onClick={retry}>
-                Try again
+                {say("Try again")}
               </button>
             </p>
           ) : groups.length ? null : (
             // While it looks, the line keeps its room and says nothing.
-            <p className="interspan-command-empty" role="status">{isLoading ? "\u00a0" : `Nothing matches “${query.trim()}”`}</p>
+            <p className="interspan-command-empty" role="status">{isLoading ? "\u00a0" : say("No matches for “{query}”", { query: query.trim() })}</p>
           )}
         </div>
         <ScrollThumb axis="y" />
         <div className="interspan-command-keys" aria-hidden="true">
           <span>
             <Kbd>ArrowUp</Kbd>
-            <Kbd>ArrowDown</Kbd> Move
+            <Kbd>ArrowDown</Kbd> {say("Move")}
           </span>
           <span>
-            <Kbd>Enter</Kbd> Choose
+            <Kbd>Enter</Kbd> {say("Choose")}
           </span>
           <span>
-            <Kbd>Escape</Kbd> Close
+            <Kbd>Escape</Kbd> {say("Close")}
           </span>
         </div>
       </dialog>

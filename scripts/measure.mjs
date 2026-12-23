@@ -83,7 +83,10 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       const cs = (el, pseudo) => getComputedStyle(el, pseudo);
       const main = document.querySelector(".interspan-page-main");
       const h1 = document.querySelector("h1");
-      const lead = h1.nextElementSibling;
+      // A title with actions beside it (Heading) names its line; any other title is followed by it.
+      const said = document.querySelector("main .interspan-heading:has(h1) > .interspan-heading-description");
+      const lead = said ?? h1.nextElementSibling;
+      const rail = document.querySelector(".interspan-page-rail");
       const wide = main.hasAttribute("data-wide");
       const h2 = document.querySelector("section > h2");
       const header = document.querySelector(".interspan-header");
@@ -100,9 +103,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           })
           .slice(0, 3)
           .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} right ${Math.round(r(el).right)}`),
-        mainLeft: r(main).left, mainRight: r(main).right, sideRight: (() => { const n = document.querySelector(".interspan-page-side nav"); return n ? r(n).right : 0; })(), bar: r(document.querySelector(".interspan-header")).height,
+        mainLeft: r(main).left, mainRight: Math.max(r(main).right, rail ? r(rail).right : 0), sideRight: (() => { const n = document.querySelector(".interspan-page-side nav"); return n ? r(n).right : 0; })(), bar: r(document.querySelector(".interspan-header")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
-        leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
+        leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize), leadFont: said ? "body" : "lead",
         ...(h2 ? {
           h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.interspan-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
           sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
@@ -144,7 +147,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (path !== "/create/") {
       eq(`${at} head size`, m.h1.size, fontAt("display", width));
       eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
-      eq(`${at} lead size`, m.leadSize, fontAt("lead", width));
+      eq(`${at} lead size`, m.leadSize, fontAt(m.leadFont, width));
       eq(`${at} head to lead`, m.leadTop - m.h1.bottom, spaceAt(24, width));
     }
     if (m.h2Size) eq(`${at} section heading size`, m.h2Size, fontAt("heading", width));
@@ -864,10 +867,10 @@ for (const width of [1100, 1440, 1920]) {
   const panel = p.getByRole("dialog", { name: "Add reaction" });
   const actor = p.getByRole("img", { name: "Claude Code", exact: true }).first();
   eq("agent mark has accessible name and hover title", Number(await actor.getAttribute("title") === "Claude Code"), 1);
-  const reaction = p.getByRole("button", { name: "Heart · 1 · You" });
+  const reaction = p.getByRole("button", { name: "Heart, 1, You" });
   eq("my reaction is pressed", Number(await reaction.getAttribute("aria-pressed") === "true"), 1);
   eq("my reaction has a visible check", await reaction.locator(".interspan-message-reaction-face > svg").count(), 1);
-  eq("a teammate's reaction has no check", await p.getByRole("button", { name: "Thumbs up · 1 · Pat" }).locator(".interspan-message-reaction-face > svg").count(), 0);
+  eq("a teammate's reaction has no check", await p.getByRole("button", { name: "Thumbs up, 1, Pat" }).locator(".interspan-message-reaction-face > svg").count(), 0);
   const row = p.locator(".interspan-message-run-item[data-floating-actions]").first();
   const height = (await row.boundingBox()).height;
   await row.hover();
@@ -878,14 +881,14 @@ for (const width of [1100, 1440, 1920]) {
   await panel.getByLabel("Search emoji").fill("rock");
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Enter");
-  await p.getByRole("button", { name: "Rocket · 1 · You" }).waitFor();
+  await p.getByRole("button", { name: "Rocket, 1, You" }).waitFor();
   await row.hover();
   await trigger.click();
   await panel.getByRole("button", { name: "Travel" }).click();
   const rocket = panel.getByRole("button", { name: "Rocket" });
   eq("picker reflects selected reaction", Number(await rocket.getAttribute("aria-pressed") === "true"), 1);
   await rocket.click();
-  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "Rocket · 1 · You" }).count(), 1);
+  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "Rocket, 1, You" }).count(), 1);
   await trigger.click();
   await p.keyboard.press("Escape");
   eq("picker restores keyboard focus", await trigger.evaluate(el => Number(el === document.activeElement)), 1);

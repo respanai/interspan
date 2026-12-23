@@ -1,6 +1,7 @@
 import { Show } from "solid-js";
 import { Keyed } from "./keyed";
 import { Anchor } from "./link";
+import { say } from "./words";
 
 /** A place on the way down: a page with `href`, or with `onSelect` a place inside this page, such as a folder. */
 export type BreadcrumbItem = { name: string; href: string; onSelect?: never } | { name: string; onSelect: () => void; href?: never };
@@ -11,7 +12,7 @@ export function Breadcrumb(props: {
   items: BreadcrumbItem[];
 }) {
   return (
-    <nav class="interspan-breadcrumb" aria-label="Breadcrumb">
+    <nav class="interspan-breadcrumb" aria-label={say("Breadcrumb")}>
       <ol>
         <Keyed each={props.items} by={(item) => item.href ?? item.name}>
           {(item, i) => {

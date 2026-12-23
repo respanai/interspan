@@ -1,12 +1,16 @@
-import { Code, Table } from "interspan/pages";
+import { Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
+import { Props } from "@/components/props";
 
-export const metadata = { title: "RadioGroup" };
+const LEAD = "A label over a few choices, one of which is picked.";
+
+export const metadata = docMetadata("RadioGroup", LEAD, "/pages/radio-group/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/radio-group/" name="RadioGroup" lead="A label over a few choices, one of which is picked.">
+    <Doc path="/pages/radio-group/" name="RadioGroup" lead={LEAD}>
       <Section name="RadioGroup">
         <Example name="radiogroup/basic" />
       </Section>
@@ -20,21 +24,21 @@ export default function Page() {
         <Example name="radiogroup/error" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>label</Code>, "What the choice is.", "Required"],
-            [<Code key="1" copy>name</Code>, "The form field's name.", "Required"],
-            [<Code key="2" copy>options</Code>, "value, label, description, disabled", "Required"],
-            [<Code key="3" copy>value, onChange</Code>, "The choice, owned by the page.", "None"],
-            [<Code key="4" copy>defaultValue</Code>, "The first choice, kept by the group.", "None"],
-            [<Code key="s" copy>size</Code>, "small, large", "small in an app, else large"],
-            [<Code key="d" copy>disabled</Code>, "true, false", "false"],
-            [<Code key="5" copy>required</Code>, "true, false", "false"],
-            [<Code key="6" copy>error</Code>, "What is wrong.", "None"],
-            [<Code key="blur" copy>onBlur</Code>, "Runs when it is left, to check it then", "None"],
-          ]}
-        />
+        <Props
+        of="RadioGroup"
+        rows={[
+          ["label", "What the choice is."],
+          ["name", "The form field’s name."],
+          ["options", "value, label, description, disabled"],
+          ["value, onChange", "The choice, owned by the page."],
+          ["defaultValue", "The first choice, kept by the group."],
+          ["size", "small, large", "small in an app, else large"],
+          ["disabled", "true, false"],
+          ["required", "true, false"],
+          ["error", "What is wrong."],
+          ["onBlur", "Runs when it is left, to check it then"],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

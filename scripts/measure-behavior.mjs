@@ -184,7 +184,7 @@ const uses = {
   },
   async numbers(p, is) {
     await p.waitForTimeout(100);
-    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value")].map((e) => e.textContent).join(), "1M,2m,1.0s");
+    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value")].map((e) => e.textContent).join(), "1M,2m,1.0 s");
     await is("A count's axis has whole steps", () => [...document.querySelectorAll(".interspan-chart-values > span:not([aria-hidden])")].map((e) => e.textContent).filter((t) => t.includes(".")).length, 0);
   },
   async gaps(_, is) {
@@ -204,6 +204,7 @@ const uses = {
       return Math.round(main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight) - document.querySelector(".interspan-heading-tools").getBoundingClientRect().right);
     }, 0);
     await is("Seven columns fold where they have no room", () => [...document.querySelectorAll("th")].filter((e) => getComputedStyle(e).display !== "none").length, 4);
+    await is("What folds stands under the first column's words", () => document.querySelector("tbody td").innerText.replace(/\s+/g, " "), "a e f g");
     await is("What a folder with an icon holds starts on its name's edge", () => {
       const folder = document.querySelector(".interspan-nav-folder");
       const wordsOf = (e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.round(range.getBoundingClientRect().left); };

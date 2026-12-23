@@ -2,11 +2,39 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.149.0 (2026-12-23)
+## 0.150.0 (2026-12-23)
 
-- Speed: changing words on a large page is quick again, about 5 ms on a page of 4,800 elements where 0.147 and 0.148 took 70. Styles no longer look through a page from above for what a table, a list of pages or a button holds.
+- Speed: changing words on a large page is quick again, about 5 ms on a page of 4,800 elements where 0.147 to 0.149 took 70. Styles no longer look through a page from above for what a table, a list of pages or a button holds.
 - `npm run lint` fails on a style that would bring that back: a `:has()` above an element with no class or attribute.
 - Heading: in an app, pickers beside a title with no actions end at the page's edge again, not 8 before it.
+- Table in SolidJS: with seven columns, what folds under the first column no longer goes missing between 720 and 960.
+- The same in `@interspan/solid`.
+
+## 0.149.0 (2026-12-23)
+
+Docs that work as shown, and words you can translate
+
+Your language
+- `setLanguage` translates every word Interspan writes itself, 177 of them, and its dates. Set it once, in React and SolidJS. `WORDS` is the list, and TypeScript refuses a word that is not on it.
+- A form's errors are Interspan's own and say what to do: Enter 5 or more, Choose Dec 24, 2026 or later. The browser's words are gone.
+- What failed reads one way in Dialog, Page and lists, and says to try again.
+
+Docs
+- Every example shows its SolidJS code beside React.
+- Every prop of every component is listed, with what is required, straight from the types. Table's columns and rows have lists of their own.
+- New pages: Text, Diagram, ProviderLogo, BrandMark, EmojiPicker, Message, ToolChain, PromptBox, Hooks, Language, Docs sites and Agents.
+- Each heading has a link, and long pages list their sections at the side.
+- Copy page gives any page as Markdown, and `llms.txt` lists them for an AI agent. The skill names every component and how to set it up.
+- Search shows a component once and finds the common names for it.
+- Each page has its own picture and description when shared.
+- The changelog shows recent releases. Earlier ones are a page away.
+
+Lint
+- `interspan lint --words` finds words joined with a dot or a bar. It is off unless asked for.
+
+Numbers
+- Figures: trillions read as T, 5.5T instead of 5500B, in Stat, charts and meters. What rounds up to a thousand of its unit takes the next: 999.7B is 1T.
+- Times keep a space before their unit, 640 ms and 1.5 s, in charts, Stat and tables.
 - The same in `@interspan/solid`.
 
 ## 0.148.0 (2026-12-23)

@@ -3,11 +3,12 @@ import { Portal } from "solid-js/web";
 import { flag } from "./flag";
 import { dismissToast, pauseToasts, readNoToasts, readToasts, shownToasts, startToasts, watchToasts, type ToastEntry, type ToastTone } from "./toast-store";
 import { keepToastsOnTop, toastHost, toastWords } from "./toast-host";
+import { say } from "./words";
 
 export { toast, type ToastOptions, type ToastTone } from "./toast-store";
 
 /** Read out before the title, where the mark alone would say it. */
-const TONE_WORD: Partial<Record<ToastTone, string>> = { warning: "Warning", error: "Error" };
+const toneWord = (tone: ToastTone) => (tone === "warning" ? say("Warning") : tone === "error" ? say("Error") : undefined);
 
 /**
  * Where toasts show: the bottom end corner of the window, the newest nearest the corner, three at most. Put one at the root
@@ -46,7 +47,7 @@ export function Toaster() {
   const [words, setWords] = createSignal({ polite: "", assertive: "" });
   const read = new Map<string, ToastTone>();
   createEffect(() => {
-    const said = toastWords(all(), read, TONE_WORD);
+    const said = toastWords(all(), read, toneWord);
     if (said.polite || said.assertive) setWords(said);
   });
   createEffect(() => {
@@ -68,7 +69,7 @@ export function Toaster() {
           <Show when={hasAny()}>
             <section
               class="interspan-toaster-list"
-              aria-label="Notifications"
+              aria-label={say("Notifications")}
               tabIndex={-1}
               onPointerEnter={() => pauseToasts(true)}
               onPointerLeave={(e) => !e.currentTarget.contains(document.activeElement) && pauseToasts(false)}
@@ -102,8 +103,8 @@ function Toast(props: { entry: ToastEntry }) {
       </Show>
       <div class="interspan-toast-words">
         <p class="interspan-toast-title">
-          <Show when={TONE_WORD[props.entry.tone]}>
-            <span class="interspan-visually-hidden">{TONE_WORD[props.entry.tone]}: </span>
+          <Show when={toneWord(props.entry.tone)}>
+            <span class="interspan-visually-hidden">{toneWord(props.entry.tone)}: </span>
           </Show>
           {props.entry.title}
         </p>
@@ -126,7 +127,7 @@ function Toast(props: { entry: ToastEntry }) {
           </button>
         )}
       </Show>
-      <button type="button" class="interspan-toast-close" aria-label="Close" onClick={() => dismissToast(props.entry.id)} />
+      <button type="button" class="interspan-toast-close" aria-label={say("Close")} onClick={() => dismissToast(props.entry.id)} />
     </div>
   );
 }

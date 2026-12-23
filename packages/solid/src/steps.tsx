@@ -3,6 +3,7 @@ import { Keyed, lasting } from "./keyed";
 import { Dynamic } from "solid-js/web";
 import { anchorsOf } from "./anchor";
 import { flag } from "./flag";
+import { say } from "./words";
 
 export type StepItem = {
   /** What to do, in a few words. It is the step's heading and, made into a slug, its anchor. */
@@ -37,7 +38,7 @@ export function Steps(props: {
               <span class="interspan-steps-number" aria-hidden="true">
                 {item().done ? <Tick /> : i() + 1}
               </span>
-              {item().done ? <span class="interspan-visually-hidden">Done: </span> : null}
+              {item().done ? <span class="interspan-visually-hidden">{say("Done")}: </span> : null}
               <a href={`#${anchors()[i()]}`}>{item().title}</a>
             </Dynamic>
             <div class="interspan-steps-content">{lasting(() => item().content)()}</div>

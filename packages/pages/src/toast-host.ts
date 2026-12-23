@@ -1,5 +1,6 @@
 // What the Toaster of every framework does with the page around it.
 import { pauseToasts, type ToastEntry, type ToastTone } from "./toast-store";
+import { say } from "./words";
 
 let element: HTMLElement | undefined;
 /** The one element that holds the toasts, made the first time it is asked for. */
@@ -78,12 +79,12 @@ export function keepToastsOnTop(host: HTMLElement) {
 }
 
 /** What to read out now: a new toast, or one whose tone changed. An error interrupts; the rest waits its turn. */
-export function toastWords(all: readonly ToastEntry[], read: Map<string, ToastTone>, tones: Partial<Record<ToastTone, string>>) {
+export function toastWords(all: readonly ToastEntry[], read: Map<string, ToastTone>, toneWord: (tone: ToastTone) => string | undefined) {
   const words = { polite: "", assertive: "" };
   for (const t of all) {
     if (t.isLeaving || read.get(t.id) === t.tone) continue;
     read.set(t.id, t.tone);
-    const line = [tones[t.tone] ? `${tones[t.tone]}: ${t.title}` : t.title, t.description, t.action && `Press F6 for ${t.action.name}`].filter(Boolean).join(". ");
+    const line = [toneWord(t.tone) ? `${toneWord(t.tone)}: ${t.title}` : t.title, t.description, t.action && say("Press F6 for {name}", { name: t.action.name })].filter(Boolean).join(". ");
     const urgency = t.tone === "error" ? "assertive" : "polite";
     words[urgency] = words[urgency] ? `${words[urgency]}. ${line}` : line;
   }

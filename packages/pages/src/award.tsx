@@ -1,6 +1,7 @@
 import { awardArt, awardLevel, type AwardArt } from "./award-art";
 import { flag } from "./flag";
 import { Anchor } from "./link";
+import { say } from "./words";
 
 /**
  * Something earned, as a pixel picture. Its color is its level, which comes from how often it was earned: once, 5 times,
@@ -49,8 +50,8 @@ export function Award(props: {
           {props.description ? <span className="interspan-award-description">{props.description}</span> : null}
           {props.progress ? (
             <span className="interspan-award-progress">
-              {level ? `Level ${level}` : "Not yet"}
-              <span className="interspan-award-steps" role="img" aria-label={top ? "Top level" : `${filled} of ${goal}`}>
+              {level ? say("Level {level}", { level }) : say("Not yet")}
+              <span className="interspan-award-steps" role="img" aria-label={top ? say("Top level") : say("{filled} of {goal}", { filled, goal })}>
                 {Array.from({ length: goal }, (_, i) => (
                   <span key={i} data-filled={flag(i < filled)} />
                 ))}

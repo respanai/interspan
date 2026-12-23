@@ -460,14 +460,17 @@ export function buildRequest(model: RequestModel, draft: RequestDraft): BuiltReq
     const credential = (draft.credentials[name] ?? "").trim();
     if (!credential) errors.push(`${String(definition.bearerFormat ?? name)} is required.`);
     if (/[\r\n]/.test(credential)) errors.push("Authentication credentials cannot contain line breaks.");
+    // The words the sample shows for a key nobody typed: the spec's own (x-placeholder), else plain ones.
+    const placeholder =
+      typeof definition["x-placeholder"] === "string" ? definition["x-placeholder"] : definition.bearerFormat === "JWT" ? "YOUR_TOKEN" : "YOUR_API_KEY";
     if (definition.type === "http" && String(definition.scheme).toLowerCase() === "bearer") {
       setHeader(
         headers,
         "Authorization",
-        `Bearer ${credential.replace(/^Bearer\s+/i, "") || (/jwt|token/i.test(name) ? `YOUR_${name.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase()}` : "YOUR_API_KEY")}`,
+        `Bearer ${credential.replace(/^Bearer\s+/i, "") || placeholder}`,
       );
     } else if (definition.type === "apiKey" && typeof definition.name === "string") {
-      const value = credential || "YOUR_API_KEY";
+      const value = credential || placeholder;
       if (definition.in === "header") setHeader(headers, definition.name, value);
       else if (definition.in === "query") query.push([definition.name, value]);
       else if (definition.in === "cookie") cookies.push(`${encode(definition.name)}=${encode(value)}`);

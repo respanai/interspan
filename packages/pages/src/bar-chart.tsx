@@ -32,6 +32,7 @@ import {
   type Series,
 } from "./chart";
 import { useLabelLine } from "./line-chart";
+import { say } from "./words";
 import { highest, lonePoints, pathOf } from "./chart-format";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
@@ -238,8 +239,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const bars = [...series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
     const total = series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
     const lineRow = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
-    const tipRows = [...bars, ...(series.length > 1 ? [{ name: "Total", value: exact(total, format), total: true }] : []), ...lineRow];
-    const title = `${xLabelOf(row, active)}${isPartial ? ", so far" : ""}`;
+    const tipRows = [...bars, ...(series.length > 1 ? [{ name: say("Total"), value: exact(total, format), total: true }] : []), ...lineRow];
+    const title = isPartial ? say("{date}, so far", { date: xLabelOf(row, active) }) : xLabelOf(row, active);
     const middle = (active + 0.5) / n;
     return horizontal ? (
       <ChartTip title={title} rows={tipRows} at={valueAtAxis(segments[active]?.up ?? 0)} down={middle} />

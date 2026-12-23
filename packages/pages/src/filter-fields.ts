@@ -1,5 +1,6 @@
 // What a row of filters knows without drawing it: which fields are set, what a set one says, and which of them wait in the
 // list at its end. Plain functions, shared by the React and the Solid row.
+import { say } from "./words";
 
 type Option = { value: string; label: string; group?: string };
 type Named = {
@@ -161,8 +162,8 @@ export function wordsOf(field: Field, value: FilterValue | undefined): string | 
     const preset = field.presets?.find((p) => sameRange(p, range));
     if (preset) return preset.label;
     const [min, max] = [range.min, range.max].map((n) => (n === undefined ? undefined : before(field.unit) + number.format(n)));
-    if (min === undefined) return `Up to ${max}${after(field.unit)}`;
-    return max === undefined ? `${min}${after(field.unit)} or more` : `${min} to ${max}${after(field.unit)}`;
+    if (min === undefined) return say("Up to {max}", { max: `${max}${after(field.unit)}` });
+    return max === undefined ? say("{min} or more", { min: `${min}${after(field.unit)}` }) : say("{from} to {to}", { from: min, to: `${max}${after(field.unit)}` });
   }
   return String(value);
 }

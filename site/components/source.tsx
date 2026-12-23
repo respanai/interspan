@@ -1,6 +1,6 @@
-import { CodeBlock, Tabs, Text } from "interspan/pages";
+import { Code, CodeBlock, Tabs, Text } from "interspan/pages";
 import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/pages/registry";
-import { Section } from "./doc";
+import { Section } from "./section";
 import { REPO } from "./meta";
 import { readSource, sourceHref } from "./source-files";
 import { SourceTabs } from "./source-tabs";
@@ -10,6 +10,9 @@ const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.
 
 const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "sparkline", "stat", "meter", "progress"]);
 const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
+
+/** The sections Source draws. */
+export const SOURCE_SECTIONS = ["Install", "Source"];
 
 /** How to add a component to a project, then every line of it: the component and its styles. */
 export function Source(props: { name: Exclude<RegistryName, "base"> }) {
@@ -29,7 +32,14 @@ export function Source(props: { name: Exclude<RegistryName, "base"> }) {
               const charts = CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "${pkg.charts}";` : "";
               return {
                 name: pkg.name,
-                content: <CodeBlock code={`${pkg.install}\n\nimport "${pkg.style}";${charts}`} />,
+                content: (
+                  <>
+                    <CodeBlock code={`${pkg.install}\n\nimport "${pkg.style}";${charts}`} />
+                    <Text size="body">
+                      Inside Page it looks as it does here. Without a Page, put the class <Code copy>interspan</Code> on <Code>body</Code>.
+                    </Text>
+                  </>
+                ),
               };
             }),
             {

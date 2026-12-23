@@ -4,11 +4,12 @@ import { createPortal } from "react-dom";
 import { flag } from "./flag";
 import { dismissToast, pauseToasts, readNoToasts, readToasts, shownToasts, startToasts, watchToasts, type ToastEntry, type ToastTone } from "./toast-store";
 import { keepToastsOnTop, toastHost, toastWords } from "./toast-host";
+import { say } from "./words";
 
 export { toast, type ToastOptions, type ToastTone } from "./toast-store";
 
 /** Read out before the title, where the mark alone would say it. */
-const TONE_WORD: Partial<Record<ToastTone, string>> = { warning: "Warning", error: "Error" };
+const toneWord = (tone: ToastTone) => (tone === "warning" ? say("Warning") : tone === "error" ? say("Error") : undefined);
 
 const neverChanges = () => () => {};
 
@@ -36,7 +37,7 @@ export function Toaster() {
   const [words, setWords] = useState({ polite: "", assertive: "" });
   const read = useRef(new Map<string, ToastTone>());
   useEffect(() => {
-    const said = toastWords(all, read.current, TONE_WORD);
+    const said = toastWords(all, read.current, toneWord);
     if (said.polite || said.assertive) setWords(said);
   }, [all]);
   useEffect(() => {
@@ -57,7 +58,7 @@ export function Toaster() {
       {hasAny ? (
         <section
           className="interspan-toaster-list"
-          aria-label="Notifications"
+          aria-label={say("Notifications")}
           tabIndex={-1}
           onPointerEnter={() => pauseToasts(true)}
           onPointerLeave={(e) => !e.currentTarget.contains(document.activeElement) && pauseToasts(false)}
@@ -91,7 +92,7 @@ function Toast({ entry }: { entry: ToastEntry }) {
       {entry.tone === "note" ? null : <span className="interspan-toast-mark" aria-hidden="true" />}
       <div className="interspan-toast-words">
         <p className="interspan-toast-title">
-          {TONE_WORD[entry.tone] ? <span className="interspan-visually-hidden">{TONE_WORD[entry.tone]}: </span> : null}
+          {toneWord(entry.tone) ? <span className="interspan-visually-hidden">{toneWord(entry.tone)}: </span> : null}
           {entry.title}
         </p>
         {entry.description ? <p className="interspan-toast-description">{entry.description}</p> : null}
@@ -108,7 +109,7 @@ function Toast({ entry }: { entry: ToastEntry }) {
           {action.name}
         </button>
       ) : null}
-      <button type="button" className="interspan-toast-close" aria-label="Close" onClick={() => dismissToast(entry.id)} />
+      <button type="button" className="interspan-toast-close" aria-label={say("Close")} onClick={() => dismissToast(entry.id)} />
     </div>
   );
 }

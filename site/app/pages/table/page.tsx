@@ -1,6 +1,7 @@
-import { Code, Table, Text } from "interspan/pages";
+import { Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props, Shape } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "Rows and columns of words and numbers.";
@@ -64,107 +65,60 @@ export default function Page() {
         <Example name="table/roomy" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
+        <Props
+        of="Table"
+        rows={[
+          ["columns", "A Column each, in order"],
+          ["rows", "A Row each: a list of cells, one per column, or a row that does more. { heading, trail } names the rows after it"],
+          ["header", "false hides the column names. A screen reader still reads them.", "true"],
+          ["paging", "A long table a page at a time: range (\"1–50 of 1,204\"), onNewer and onOlder, or onPrevious and onNext for rows in another order than time. Leave a step out where it can’t apply; it keeps its room. size (value, options, onChange) picks how many rows a page holds."],
+          ["pin", "first or last: the column that stays in view while a table too wide for the window swipes sideways. It is painted with the ground it sits on: the page background, a Dialog’s, or --interspan-ground where a host page has a background of its own."],
+          ["sort", "The column the rows are sorted by, from 0, and its direction (ascending, descending). A mark beside its name shows which way."],
+          ["onSort", "Called with the sort a sortable column’s name asks for: the other way on the sorted column, else ascending, or descending where the column says so. The page sorts the rows."],
+          ["state", "One line in place of the rows: kind empty or error, a message, and for an error a retry that shows Retry."],
+          ["loading", "Rows are on their way. Rows in view go faint and keep their place; with none, the body stays blank at the state line’s height."],
+          ["selection", "Boxes at the start of the rows, and one over them for all: selected (ids) and onChange. Rows inside a row have none."],
+          ["footer", "The totals under the rows, one cell per column."],
+          ["onResize", "Every column’s edge can be dragged, but the wide one’s (else the first’s), which takes what is left. Called with the column and its width, or no width when a double press or Enter gives it its own back."],
+          ["fill", "As tall as the room it is given and no taller. The rows scroll under the column names and over the totals."],
+          ["roomy", "Rows 52 px high, and 72 px where the first cell holds a second line under its name."],
+          ["caption", "What the table holds, shown over it"],
+          ["label", "What the table holds, read out. Give it when there is no caption."],
+        ]}
+      />
+      </Section>
+      <Section name="A column">
+        <Shape
+          name="Column"
           rows={[
-            [
-              <Code key="1" copy>
-                columns
-              </Code>,
-              "name, align (end), tone (soft), narrow, wide (takes what is left), under (its own line on a phone, as wide as the table), nowrap, fold (on a phone, and in a table of six columns or more under 720, it stands under the first column in small soft words, so the row fits; named puts the column’s name before it, as Created Oct 23), hint (a few words in a tooltip on the name), sortable (descending asks for the highest first), hidden (left out, its cells still given), width (what onResize gave)",
-              "Required",
-            ],
-            [
-              <Code key="2" copy>
-                rows
-              </Code>,
-              "One cell per column, in order. A row that does more is { id, cells } with href or onOpen (the page or panel it opens), menu (its right-click menu), rows or detail (what it unfolds to, with open and onOpenChange to hold that yourself), current (its panel is open) and label (read out, when the first cell is not plain words). { heading, trail } names the rows after it.",
-              "Required",
-            ],
-            [
-              <Code key="3" copy>
-                header
-              </Code>,
-              "false hides the column names. A screen reader still reads them.",
-              "true",
-            ],
-            [
-              <Code key="4" copy>
-                paging
-              </Code>,
-              "A long table a page at a time: range (\"1–50 of 1,204\"), onNewer and onOlder, or onPrevious and onNext for rows in another order than time. Leave a step out where it can't apply; it keeps its room. size (value, options, onChange) picks how many rows a page holds.",
-              "None",
-            ],
-            [
-              <Code key="5" copy>
-                pin
-              </Code>,
-              "first or last: the column that stays in view while a table too wide for the window swipes sideways. It is painted with the ground it sits on: the page background, a Dialog's, or --interspan-ground where a host page has a background of its own.",
-              "None",
-            ],
-            [
-              <Code key="6" copy>
-                sort
-              </Code>,
-              "The column the rows are sorted by, from 0, and its direction (ascending, descending). A mark beside its name shows which way.",
-              "None",
-            ],
-            [
-              <Code key="7" copy>
-                onSort
-              </Code>,
-              "Called with the sort a sortable column's name asks for: the other way on the sorted column, else ascending, or descending where the column says so. The page sorts the rows.",
-              "None",
-            ],
-            [
-              <Code key="8" copy>
-                state
-              </Code>,
-              "One line in place of the rows: kind empty or error, a message, and for an error a retry that shows Retry.",
-              "None",
-            ],
-            [
-              <Code key="9" copy>
-                loading
-              </Code>,
-              "Rows are on their way. Rows in view go faint and keep their place; with none, the body stays blank at the state line's height.",
-              "false",
-            ],
-            [
-              <Code key="10" copy>
-                selection
-              </Code>,
-              "Boxes at the start of the rows, and one over them for all: selected (ids) and onChange. Rows inside a row have none.",
-              "None",
-            ],
-            [
-              <Code key="11" copy>
-                footer
-              </Code>,
-              "The totals under the rows, one cell per column.",
-              "None",
-            ],
-            [
-              <Code key="12" copy>
-                onResize
-              </Code>,
-              "Every column’s edge can be dragged, but the wide one’s (else the first’s), which takes what is left. Called with the column and its width, or no width when a double press or Enter gives it its own back.",
-              "None",
-            ],
-            [
-              <Code key="13" copy>
-                fill
-              </Code>,
-              "As tall as the room it is given and no taller. The rows scroll under the column names and over the totals.",
-              "false",
-            ],
-            [
-              <Code key="roomy" copy>
-                roomy
-              </Code>,
-              "Rows of 52, and of 72 where the first cell holds a second line under its name.",
-              "false",
-            ],
+            ["name", "Shown over the column. Empty for a column of actions, read out as Actions", "Required"],
+            ["hideName", "Read out but not shown, over buttons or marks that say what they are", "false"],
+            ["align", "start, end. end lines up the digits of numbers", "start"],
+            ["tone", "primary, secondary", "primary"],
+            ["narrow", "As wide as what it holds", "false"],
+            ["wide", "Takes what the others leave", "false"],
+            ["nowrap", "Its words stay on one line", "false"],
+            ["under", "On a phone, a line of its own under the row, as wide as the table", "false"],
+            ["fold", "On a phone, in small soft words under the first column. With six columns or more, wherever the table is under 720 px. named puts the column’s name before it, as Created Oct 23", "false"],
+            ["hint", "A few words on what it holds, in a tooltip on its name"],
+            ["sortable", "Its name sorts the rows. descending asks for the highest first", "false"],
+            ["hidden", "Left out of the table. The rows still give its cell", "false"],
+            ["width", "How wide the reader made it, in px, as onResize gave it"],
+          ]}
+        />
+      </Section>
+      <Section name="A row">
+        <Shape
+          name="Row"
+          rows={[
+            ["id", "Keeps the row apart from the others", "Required"],
+            ["cells", "One per column, in order", "Required"],
+            ["href, onOpen", "The page or the panel it opens. One of the two"],
+            ["current", "Its panel is open", "false"],
+            ["menu", "What a right click, a long press or Shift F10 offers"],
+            ["rows, detail", "What it unfolds to: more rows, or anything else. One of the two"],
+            ["open, onOpenChange", "Unfolded or not, when the page holds it"],
+            ["label", "What the row is, read out", "The first cell’s words"],
           ]}
         />
       </Section>

@@ -1,6 +1,6 @@
-import { Callout, Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A note beside the text.";
@@ -23,46 +23,16 @@ export default function Page() {
         <Example name="callout/icon" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="1" copy>
-                tone
-              </Code>,
-              "note, tip, warning, error, success",
-              "Required",
-            ],
-            [
-              <Code key="k" copy>
-                kind
-              </Code>,
-              "The word above: the matter in a few words, or false for none when the words say it all",
-              "The tone's word",
-            ],
-            [
-              <Code key="i" copy>
-                icon
-              </Code>,
-              "A mark before the word, in the tone's color, read by no one. Not with kind false",
-              "None",
-            ],
-            [
-              <Code key="n0" copy>
-                action
-              </Code>,
-              "One Button that answers the note",
-              "None",
-            ],
-            [
-              <Code key="d" copy>
-                data-*
-              </Code>,
-              "Passed on to its root, for analytics",
-              "None",
-            ],
-          ]}
-        />
+        <Props
+        of="Callout"
+        rows={[
+          ["tone", "note, tip, warning, error, success"],
+          ["kind", "The word above: the matter in a few words, or false for none when the words say it all", "The tone’s word"],
+          ["icon", "A mark before the word, in the tone’s color, read by no one. Not with kind false"],
+          ["action", "One Button that answers the note"],
+          ["data-*", "Passed on to its root, for analytics"],
+        ]}
+      />
       </Section>
       <Source name="callout" />
     </Doc>
