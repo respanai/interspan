@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.153.1 (2026-12-23)
+
+- Time: a date with its hour reads the same in Safari as on the server, "Oct 27, 6:56 PM". Safari wrote "Oct 27 at 6:56 PM" once the page woke, and the line got wider.
+- The same in `@interspan/solid`.
+
 ## 0.153.0 (2026-12-23)
 
 Times that read the same everywhere, and a refresh button

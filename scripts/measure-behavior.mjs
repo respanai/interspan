@@ -89,6 +89,7 @@ const uses = {
     await is("A refused close leaves the dialog open", () => [window.told.join(), document.querySelectorAll("dialog[open]").length].join(), "asked,1");
   },
   async times(p, is) {
+    await is("The page writes dates as Safari does", () => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(0).replace(/\s/g, " "), "Jan 1 at 12:00 AM");
     const said = () => [...document.querySelectorAll(".interspan-time")].map((e) => e.textContent).join("; ");
     const tip = () => [...document.querySelectorAll(".interspan-tooltip:popover-open > *")].map((e) => e.textContent.replace(/\d+ years/, "N years")).join("; ");
     await is("Times say when", said, "Nov 3, 2020, 6:56 PM; Nov 3, 2020; 1 minute ago; Never");

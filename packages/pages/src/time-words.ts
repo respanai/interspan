@@ -43,9 +43,6 @@ export function momentOf(value: TimeValue | null | undefined): Moment | undefine
 }
 
 const zoneOf = (zone: string | undefined) => (zone !== undefined && isTimeZone(zone) ? zone : ZONE);
-/** Newer browsers put a narrow space before PM and older ones a plain one. */
-const written = (at: number, options: Intl.DateTimeFormatOptions) => sayDate(at, options).replace(/[\u202f\u00a0]/g, " ");
-
 const readers = new Map<string, Intl.DateTimeFormat>();
 /** The day a moment falls on in a zone, as that day's midnight in London. Read as numbers and never shown. */
 function dayIn(at: number, zone: string): number {
@@ -93,16 +90,19 @@ export function ageOf({ at, isDay }: Moment, zone: string | undefined, now: numb
   return sayAge(ahead, isShort);
 }
 
-const DATE = { month: "short", day: "numeric" } as const;
 const CLOCK = { hour: "numeric", minute: "2-digit" } as const;
+/** "Nov 3", or "Nov 3, 2026". A whole day is the same one in every zone. */
+const dateOf = ({ at, isDay }: Moment, zone: string, hasYear: boolean) => sayDate(at, { month: "short", day: "numeric", year: hasYear ? "numeric" : undefined, timeZone: isDay ? ZONE : zone });
+/** "6:56 PM", or "6:56 PM UTC". */
+const clockOf = ({ at }: Moment, zone: string, isNamed: boolean) => sayDate(at, { ...CLOCK, timeZone: zone, timeZoneName: isNamed ? "short" : undefined });
+/** "Nov 3, 6:56 PM". The two are said apart and joined here, as browsers each join them their own way. */
+const bothOf = (time: Moment, zone: string, hasYear: boolean, isNamed = false) => (time.isDay ? dateOf(time, zone, hasYear) : `${dateOf(time, zone, hasYear)}, ${clockOf(time, zone, isNamed)}`);
 
 /** The whole of it, with the zone it is counted in: "Nov 3, 2026, 6:56 PM UTC". A day has neither hour nor zone. */
-function exactly({ at, isDay }: Moment, zone: string, until: Moment | undefined): string {
-  const full = { ...DATE, year: "numeric", ...(isDay ? { timeZone: ZONE } : { ...CLOCK, timeZone: zone }) } as const;
-  const named = isDay ? full : ({ ...full, timeZoneName: "short" } as const);
-  if (!until || until.isDay !== isDay || until.at <= at) return written(at, named);
-  const isSameDay = !isDay && dayIn(at, zone) === dayIn(until.at, zone);
-  return say("{from} to {to}", { from: written(at, full), to: written(until.at, isSameDay ? { ...CLOCK, timeZone: zone, timeZoneName: "short" } : named) });
+function exactly(time: Moment, zone: string, until: Moment | undefined): string {
+  if (!until || until.isDay !== time.isDay || until.at <= time.at) return bothOf(time, zone, true, true);
+  const isSameDay = !time.isDay && dayIn(time.at, zone) === dayIn(until.at, zone);
+  return say("{from} to {to}", { from: bothOf(time, zone, true), to: isSameDay ? clockOf(until, zone, true) : bothOf(until, zone, true, true) });
 }
 
 export type SaidTime = {
@@ -119,14 +119,14 @@ export function sayTime(time: Moment, { format, short, until, zone: name, now }:
   const age = ageOf(time, zone, now, short);
   if (format === "ago") return { text: age, exact };
   if (format === "day") {
-    const text = written(time.at, { ...DATE, year: "numeric", timeZone: time.isDay ? ZONE : zone });
+    const text = dateOf(time, zone, true);
     return text === exact ? { text } : { text, exact };
   }
   const today = dayIn(now, zone);
   if (time.isDay ? time.at === today : Math.abs(time.at - now) < DAY) return { text: age, exact };
   const day = time.isDay ? time.at : dayIn(time.at, zone);
   const isThisYear = new Date(day).getUTCFullYear() === new Date(today).getUTCFullYear();
-  const text = written(time.at, { ...DATE, ...(isThisYear ? {} : { year: "numeric" }), ...(time.isDay ? { timeZone: ZONE } : { ...CLOCK, timeZone: zone }) });
+  const text = bothOf(time, zone, !isThisYear);
   return text === exact ? { text, exact: age } : { text, exact, age };
 }
 

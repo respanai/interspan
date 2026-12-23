@@ -20,6 +20,12 @@ const usePolled = () => {
 };
 const Open = (props) => <Button variant="secondary" onClick={props.onClick}>Open</Button>;
 
+/** Dates as Safari writes them, "Nov 3 at 6:56 PM" where Chromium has a comma. There is no Safari to run here. */
+const asSafari = () => {
+  const own = Object.getOwnPropertyDescriptor(Intl.DateTimeFormat.prototype, "format").get;
+  Object.defineProperty(Intl.DateTimeFormat.prototype, "format", { configurable: true, get() { return (at) => own.call(this)(at).replace(/, (?=\d+:\d\d)/, " at "); } });
+};
+
 const scenes = {
   // As a page that is still on its way: the row is there before it is shown.
   tabLinks: () => (
@@ -90,6 +96,7 @@ const scenes = {
   popoverInPopover: () => <Popover label="Outer"><Stack><Text>Outside</Text><Popover label="Inner"><Field label="In" name="in" /></Popover></Stack></Popover>,
   pickerInDialog: () => <Dialog title="Filter" open onClose={() => tell("dialog")()} actions={<Button variant="primary">Done</Button>}><Picker kind="one" label="Team" options={three} value="one" onChange={nothing} /></Dialog>,
   times() {
+    asSafari();
     const [zone, set] = useValue("UTC");
     window.setZone = set;
     return (
