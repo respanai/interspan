@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.151.0 (2026-12-23)
+
+- Accordion: the page can open an item with `open` and `onOpenChange`, or start it open with `defaultOpen`. `onOpenChange` alone tells the page what the reader opened.
+- Accordion: an `id` keeps an item open when its name changes, as one with a count does.
+- Accordion: `end` puts a figure, a badge or a button at the end of the line, beside what opens the item. `disabled` keeps an item as it is.
+- The same in `@interspan/solid`.
+
 ## 0.150.1 (2026-12-23)
 
 - ProviderLogo: the set is a fifth smaller. Every mark looks the same.

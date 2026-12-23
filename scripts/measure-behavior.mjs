@@ -39,6 +39,28 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async accordion(p, is) {
+    const line = (name) => p.locator("summary", { hasText: name });
+    const opened = () => [...document.querySelectorAll("details[open] > summary")].map((e) => e.textContent.split(" ")[0]).join();
+    await is("Items start as they were given, and tell nobody", () => [window.told.length, ...[...document.querySelectorAll("details[open] > summary")].map((e) => e.textContent)].join(), "0,Spend,Notes");
+    await line("Errors").click();
+    await is("An item keeps its own state and tells the page", () => window.told.join(), "errors true");
+    await p.getByRole("button", { name: "Clear" }).click();
+    await is("A button at the end does its own work", () => window.told.join(), "errors true,clear");
+    await is("An item with an id stays open when its name changes", () => document.querySelector("details[open] > summary").textContent, "Errors (0)");
+    await line("Kept").click();
+    await line("Alerts").click({ force: true });
+    await line("Spend").focus();
+    await p.keyboard.press("Enter");
+    await is("The page decides what it holds, and a disabled item stays", opened, "Errors,Notes");
+    await p.getByText("$1.2K").click({ force: true });
+    await is("A press on a figure opens its item", opened, "Errors,Spend,Notes");
+    await p.evaluate(() => { document.querySelectorAll("details")[1].open = false; });
+    await is("What the browser closes, the page hears", () => window.told.slice(2).join(), "kept true,spend false,spend true,spend false");
+    await p.evaluate(() => window.openSpend());
+    await is("The page opens an item", opened, "Errors,Spend,Notes");
+    await is("No button stands in an item's own button", () => document.querySelectorAll("summary :is(button, a, input)").length, 0);
+  },
   async stepper(p, is) {
     const number = p.getByRole("spinbutton");
     await number.focus();
