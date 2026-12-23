@@ -117,7 +117,7 @@ a.interspan-tab {
    Before anyone switches, each name draws its own underline, so nothing waits on the page's script. */
 .interspan-tabs-mark {
   position: absolute;
-  inset-inline-start: 0;
+  left: 0;
   bottom: var(--interspan-size-line);
   width: var(--interspan-tabs-width);
   height: var(--interspan-size-line);
@@ -131,6 +131,11 @@ a.interspan-tab {
   transition:
     translate var(--interspan-duration-fast) var(--interspan-ease-arrive),
     width var(--interspan-duration-fast) var(--interspan-ease-arrive);
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-tabs[data-switched] > .interspan-tabs-list > .interspan-tabs-mark {
+    transition: none;
+  }
 }
 .interspan-tabs[data-switched] > .interspan-tabs-list > .interspan-tab[aria-selected="true"]::after {
   content: none;

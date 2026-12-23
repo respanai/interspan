@@ -60,6 +60,12 @@
 .interspan-calendar-step[data-step="on"]::before {
   rotate: -90deg;
 }
+.interspan-calendar-step:dir(rtl)::before {
+  rotate: -90deg;
+}
+.interspan-calendar-step[data-step="on"]:dir(rtl)::before {
+  rotate: 90deg;
+}
 .interspan-calendar-days {
   border-collapse: collapse;
   border-spacing: 0;
@@ -79,12 +85,20 @@
 .interspan-calendar-days td[data-between] {
   background: var(--interspan-color-bg-subtle);
 }
+.interspan-calendar {
+  --interspan-calendar-on: right;
+  --interspan-calendar-back: left;
+}
+.interspan-calendar:dir(rtl) {
+  --interspan-calendar-on: left;
+  --interspan-calendar-back: right;
+}
 /* The ends of a span join the wash between them, so the span reads as one band. */
 .interspan-calendar-days td[data-start] {
-  background: linear-gradient(to right, transparent 50%, var(--interspan-color-bg-subtle) 50%);
+  background: linear-gradient(to var(--interspan-calendar-on), transparent 50%, var(--interspan-color-bg-subtle) 50%);
 }
 .interspan-calendar-days td[data-end] {
-  background: linear-gradient(to left, transparent 50%, var(--interspan-color-bg-subtle) 50%);
+  background: linear-gradient(to var(--interspan-calendar-back), transparent 50%, var(--interspan-color-bg-subtle) 50%);
 }
 .interspan-calendar-days button[aria-pressed="true"] {
   background: var(--interspan-color-bg-inverse);

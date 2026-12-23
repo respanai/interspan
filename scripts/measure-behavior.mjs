@@ -53,6 +53,35 @@ const uses = {
     await p.keyboard.press("Escape");
     await is("A refused close leaves the dialog open", () => [window.told.join(), document.querySelectorAll("dialog[open]").length].join(), "asked,1");
   },
+  async pendingButton(p, is) {
+    await p.keyboard.press("Tab");
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("Enter");
+    await is("A pending button keeps focus and acts once", () => [document.activeElement.textContent.trim(), window.told.join()].join(), "Save,saved");
+  },
+  async openedByKeys(p, is) {
+    const open = () => document.querySelectorAll(".interspan-picker-panel:popover-open").length;
+    const day = p.getByRole("combobox", { name: "Starts" });
+    await day.focus();
+    await p.keyboard.press("Enter");
+    await is("The day field opens its month", open, 1);
+    await p.keyboard.press("Tab");
+    await is("Tab leaves the month, closes it and goes on", () => [document.querySelectorAll(".interspan-picker-panel:popover-open").length, document.activeElement.textContent].join(), "0,Export");
+    await p.keyboard.press("Enter");
+    await p.waitForTimeout(100);
+    await p.keyboard.press("Tab");
+    await is("Tab leaves a menu, closes it and goes on", () => [document.querySelectorAll(".interspan-picker-panel:popover-open").length, document.activeElement.textContent.includes("Period")].join(), "0,true");
+    await p.keyboard.press("Enter");
+    await p.keyboard.press("End");
+    await p.keyboard.press("Enter");
+    await is("Custom takes the keys into its month", () => document.activeElement.hasAttribute("data-day"), true);
+  },
+  async rowNumbers(p, is) {
+    await is("A row's number is never cut", () => [...document.querySelectorAll(".interspan-rows-trail")].filter((el) => el.scrollWidth > el.clientWidth).length, 0);
+  },
+  async describedConfirm(p, is) {
+    await is("A confirm says what it does", () => document.getElementById(document.querySelector("dialog").getAttribute("aria-describedby"))?.textContent, "Requests with it stop.");
+  },
   async dialogInForm(p, is) {
     await p.getByRole("button", { name: "Open" }).click();
     await p.getByRole("button", { name: "Add", exact: true }).click();

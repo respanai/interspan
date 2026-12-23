@@ -78,15 +78,15 @@
     inset-block: calc((100% - var(--interspan-size-target)) / 2);
   }
   @media (hover: hover) {
-    .interspan-stepper-track button:not(:disabled):hover {
+    .interspan-stepper-track button:not(:disabled, [aria-disabled="true"]):hover {
       background: var(--interspan-color-bg-subtle-hover);
       color: var(--interspan-color-text);
     }
   }
-  .interspan-stepper-track button:not(:disabled):active {
+  .interspan-stepper-track button:not(:disabled, [aria-disabled="true"]):active {
     background: var(--interspan-color-bg-subtle-pressed);
   }
-  .interspan-stepper-track button:disabled {
+  .interspan-stepper-track button:is(:disabled, [aria-disabled="true"]) {
     color: var(--interspan-color-text-quaternary);
     cursor: not-allowed;
   }

@@ -2,6 +2,7 @@ import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, 
 import { Anchor } from "./link";
 import { Keyed, lasting } from "./keyed";
 import { focusStop } from "./focus-stop";
+import { readingKey } from "./tab-stops";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
 
@@ -107,7 +108,7 @@ export function Tabs(props: TabsProps) {
     setHasSwitched(true);
   };
   const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement }) => {
-    const move = MOVE[e.key];
+    const move = MOVE[readingKey(e)];
     if (!move) return;
     e.preventDefault();
     const next = move(open(), tabs().length);

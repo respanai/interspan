@@ -7,6 +7,9 @@
     font-size: 1em;
     line-height: 1;
     letter-spacing: var(--interspan-tracking-code);
+    /* Code reads left to right in any language. */
+    direction: ltr;
+    unicode-bidi: isolate;
   }
   /* A block is the code and its Copy side by side on one wash. Only the code scrolls, so a long line is never hidden under Copy. */
   .interspan-code-block {
@@ -64,6 +67,8 @@
     letter-spacing: var(--interspan-tracking-code);
     white-space: pre;
     tab-size: 2;
+    direction: ltr;
+    text-align: left;
   }
   .interspan-code-block code {
     font: inherit;

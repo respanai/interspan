@@ -2,6 +2,39 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.148.0 (2026-12-23)
+
+What a full accessibility audit found, in React and Solid
+
+From the keyboard
+- The focus ring is thinner, 2 instead of 3, now that it is dark enough to see. Lists that move with the arrows (Picker, Command, Menu) ring the row they are on.
+- Button and FileButton: a pending one keeps focus and its name, and acts once.
+- Picker: Custom takes the keys into its month.
+- Tab past the end of a date's month, a Custom range or a Menu closes it and goes on. Shift Tab goes back.
+- Calendar: the keys never land on a day that cannot be picked.
+- Stepper: at its end a button keeps focus. With no `unit` its buttons are named after the label.
+- Contents: after a jump, reading and Tab go on from that heading.
+- Toast: one with an action stays 20 seconds for someone on the keyboard, and says that F6 reaches it.
+
+Read out loud
+- Field date says its label, its day and whether it is required.
+- Dialog confirm says what it will do. HoverCard describes its link. ToolChain says each step's status. Command says Copied.
+- Table and Stat: a word with a hint is a button.
+
+Seen
+- ToolChain: each status has its own shape, not only its color.
+- Forced colors: the chosen row, tab, file and value, and the slider, are drawn.
+- ChatWorkspace and AgentWorkspace: at 400% zoom the page scrolls, so the messages have room.
+- Right to left: Slider, Calendar, Tabs, code and the arrow keys follow the reading direction.
+- Tooltip: the pointer can cross onto it to read it.
+- Tabs: asked for less motion, the mark moves at once.
+- Rows: a row’s number is whole again. 0.147.0 cut it in half.
+
+On touch
+- Checkbox, RadioGroup and Switch lines are 32 high. Video's scrubber is 42.
+- FileGrid: a tap on the selected file opens it, and so does a screen reader's press.
+- A dialog's long action wraps, a long Segmented takes a second line, and a long Badge stays inside its box.
+
 ## 0.147.1 (2026-12-23)
 
 - Grid: a shelf of awards with more in each place, such as a goal, stands three to a row under the desktop width too.

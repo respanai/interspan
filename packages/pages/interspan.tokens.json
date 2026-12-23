@@ -521,11 +521,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.65,
+          0.61,
           0.004,
           90
         ],
-        "hex": "#908f8c"
+        "hex": "#848380"
       },
       "$description": "The edge of a field reached from the keyboard"
     },
@@ -540,7 +540,7 @@
         "alpha": 0.8,
         "hex": "#6e6d6b"
       },
-      "$description": "Keyboard focus: the soft ring round a control"
+      "$description": "Keyboard focus: the thin ring round a control"
     },
     "shadow": {
       "$value": {
@@ -1167,11 +1167,11 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.5,
+          0.539,
           0.004,
           90
         ],
-        "hex": "#646361"
+        "hex": "#6f6e6c"
       }
     },
     "focus-ring": {
@@ -1761,7 +1761,7 @@
     },
     "focus": {
       "$value": {
-        "value": 3,
+        "value": 2,
         "unit": "px"
       },
       "$description": "Width of the focus ring"

@@ -431,6 +431,11 @@
           "target": "components/interspan/code-group.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/code-group.css",
           "type": "registry:file",
           "target": "components/interspan/styles/code-group.css"
@@ -653,6 +658,11 @@
           "target": "components/interspan/calendar.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/calendar.css",
           "type": "registry:file",
           "target": "components/interspan/styles/calendar.css"
@@ -695,6 +705,11 @@
           "path": "packages/pages/src/date-input.tsx",
           "type": "registry:file",
           "target": "components/interspan/date-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/field.css",
@@ -754,6 +769,11 @@
           "target": "components/interspan/emoji-picker.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/emoji-picker.css",
           "type": "registry:file",
           "target": "components/interspan/styles/emoji-picker.css"
@@ -777,6 +797,11 @@
           "path": "packages/pages/src/picker.tsx",
           "type": "registry:file",
           "target": "components/interspan/picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/clearable.tsx",
@@ -894,6 +919,11 @@
           "path": "packages/pages/src/menu.tsx",
           "type": "registry:file",
           "target": "components/interspan/menu.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/menu.css",
@@ -1042,6 +1072,11 @@
           "target": "components/interspan/segmented.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/segmented.css",
           "type": "registry:file",
           "target": "components/interspan/styles/segmented.css"
@@ -1174,6 +1209,11 @@
           "path": "packages/pages/src/tabs.tsx",
           "type": "registry:file",
           "target": "components/interspan/tabs.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/focus-stop.ts",
@@ -1473,6 +1513,11 @@
           "path": "packages/pages/src/contents.tsx",
           "type": "registry:file",
           "target": "components/interspan/contents.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/contents.css",

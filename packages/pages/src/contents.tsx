@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { readFrom } from "./tab-stops";
 import { headingOf } from "./anchor";
 import { zoomAt } from "./zoom";
 
@@ -79,6 +80,7 @@ export function Contents(props: {
       target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
       history.replaceState(null, "", href);
     }
+    readFrom(target);
     chosen.current = href;
     setCurrent(href);
   };

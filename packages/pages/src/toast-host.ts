@@ -83,7 +83,7 @@ export function toastWords(all: readonly ToastEntry[], read: Map<string, ToastTo
   for (const t of all) {
     if (t.isLeaving || read.get(t.id) === t.tone) continue;
     read.set(t.id, t.tone);
-    const line = [tones[t.tone] ? `${tones[t.tone]}: ${t.title}` : t.title, t.description].filter(Boolean).join(". ");
+    const line = [tones[t.tone] ? `${tones[t.tone]}: ${t.title}` : t.title, t.description, t.action && `Press F6 for ${t.action.name}`].filter(Boolean).join(". ");
     const urgency = t.tone === "error" ? "assertive" : "polite";
     words[urgency] = words[urgency] ? `${words[urgency]}. ${line}` : line;
   }

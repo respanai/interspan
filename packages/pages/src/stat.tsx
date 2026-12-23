@@ -54,9 +54,13 @@ export function Stat(props: {
       <p className="interspan-stat-label">
         {props.help ? (
           <Tooltip content={props.help}>
-            <span className="interspan-stat-help" tabIndex={props.href ? undefined : 0}>
-              {props.label}
-            </span>
+            {props.href ? (
+              <span className="interspan-stat-help">{props.label}</span>
+            ) : (
+              <button type="button" className="interspan-stat-help">
+                {props.label}
+              </button>
+            )}
           </Tooltip>
         ) : (
           props.label

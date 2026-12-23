@@ -288,7 +288,7 @@ export function Dialog(props: DialogProps) {
   if (props.kind === "confirm") {
     body = (
       <>
-        <Text size="body" tone="secondary">
+        <Text size="body" tone="secondary" id={`${id}-note`}>
           {props.consequence}
         </Text>
         {isPlaced ? fields("small", props.onConfirm, props.children) : null}
@@ -341,7 +341,7 @@ export function Dialog(props: DialogProps) {
       tabIndex={-1}
       data-width={width}
       aria-labelledby={id}
-      aria-describedby={props.kind === "secret" ? `${id}-note` : undefined}
+      aria-describedby={props.kind === "secret" || props.kind === "confirm" ? `${id}-note` : undefined}
       aria-busy={isPending || undefined}
       onClose={(e) => {
         const el = e.currentTarget;

@@ -262,7 +262,7 @@ export function Dialog(props: DialogProps) {
       <Match when={props.kind === "confirm" && props}>
         {(p) => (
           <>
-            <Text size="body" tone="secondary">
+            <Text size="body" tone="secondary" id={`${id}-note`}>
               {p().consequence}
             </Text>
             <Fields size="small" onStep={(data) => p().onConfirm(data)}>
@@ -328,7 +328,7 @@ export function Dialog(props: DialogProps) {
       tabIndex={-1}
       data-width={width()}
       aria-labelledby={id}
-      aria-describedby={props.kind === "secret" ? `${id}-note` : undefined}
+      aria-describedby={props.kind === "secret" || props.kind === "confirm" ? `${id}-note` : undefined}
       aria-busy={isPending() || undefined}
       onClose={(e) => {
         if (e.target !== dialog || dialog.open || !dialog.isConnected) return;

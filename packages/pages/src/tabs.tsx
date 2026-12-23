@@ -2,6 +2,7 @@
 import { Anchor } from "./link";
 import { useFocusStop } from "./focus-stop";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { readingKey } from "./tab-stops";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
 import { keysOf } from "./keys";
@@ -100,7 +101,7 @@ export function Tabs(props: TabsProps) {
     setHasSwitched(true);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const move = MOVE[e.key];
+    const move = MOVE[readingKey(e)];
     if (!move) return;
     e.preventDefault();
     const next = move(open, props.tabs.length);

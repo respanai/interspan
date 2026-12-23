@@ -1,6 +1,7 @@
 import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { Keyed } from "./keyed";
 import { headingOf } from "./anchor";
+import { readFrom } from "./tab-stops";
 import { zoomAt } from "./zoom";
 
 export type ContentsItem = { name: string; href: string };
@@ -79,6 +80,7 @@ export function Contents(props: {
       target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
       history.replaceState(null, "", href);
     }
+    readFrom(target);
     chosen = href;
     setCurrent(href);
   };

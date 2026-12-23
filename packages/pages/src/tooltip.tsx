@@ -7,6 +7,8 @@ import { Kbd } from "./kbd";
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
 const WARM = 300;
+// One shows at a time. A tip stays a moment after the pointer leaves, so the pointer can cross onto it; the next one ends that moment.
+let leaving: { from: object; close: () => void } | undefined;
 
 /**
  * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
@@ -14,6 +16,7 @@ const WARM = 300;
  * so the line it came from stays readable.
  */
 function useFloating(delays: { open: number; close: number }, forced: boolean | undefined, side: "top" | "bottom") {
+  const id = useId();
   // The anchor is kept in state, so what is read from it while rendering (its mode, its dialog) is current.
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -30,11 +33,23 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   // Opened while another had just closed: it skips the wait and arrives without moving.
   const [isInstant, setIsInstant] = useState(false);
   const show = (now = false) => {
+    if (leaving?.from !== timer) leaving?.close();
+    leaving = undefined;
     const isWarm = Date.now() - lastClosed < WARM;
     setIsInstant(isWarm);
     later(true, now || isWarm ? 0 : delays.open);
   };
-  const hide = () => later(false, delays.close);
+  const hide = () => {
+    leaving = {
+      from: timer,
+      close: () => {
+        clearTimeout(timer.current);
+        setHovered(false);
+        lastClosed = Date.now();
+      },
+    };
+    later(false, delays.close);
+  };
 
   const floating = usePlacement(open, anchor?.firstElementChild ?? anchor, side);
 
@@ -47,6 +62,21 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
+  // thing inside changes, and when the tooltip goes, so it never points at nothing.
+  useEffect(() => {
+    const target = anchor?.firstElementChild;
+    if (!target || !open) return;
+    // What already describes the thing, as a field's error, is read out first and stays.
+    const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
+    target.setAttribute("aria-describedby", [...words(), id].join(" "));
+    return () => {
+      const left = words().join(" ");
+      if (left) target.setAttribute("aria-describedby", left);
+      else target.removeAttribute("aria-describedby");
+    };
+  });
+
   const anchorProps = {
     ref: setAnchor,
     onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
@@ -57,7 +87,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     onBlur: hide,
   };
   const { mode, container } = floatingHost(anchor, open);
-  return { anchor, anchorProps, floating, show, hide, mode, container, isOpen: open, instant: isInstant ? "" : undefined };
+  return { id, anchorProps, floating, show, hide, mode, container, instant: isInstant ? "" : undefined };
 }
 
 /**
@@ -76,22 +106,7 @@ export function Tooltip(props: {
   open?: boolean;
   children: ReactNode;
 }) {
-  const id = useId();
-  const { anchor, anchorProps, floating, mode, container, isOpen, instant } = useFloating({ open: 400, close: 0 }, props.open, "top");
-  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
-  // thing inside changes, and when the tooltip goes, so it never points at nothing.
-  useEffect(() => {
-    const target = anchor?.firstElementChild;
-    if (!target || !isOpen) return;
-    // What already describes the thing, as a field's error, is read out first and stays.
-    const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
-    target.setAttribute("aria-describedby", [...words(), id].join(" "));
-    return () => {
-      const left = words().join(" ");
-      if (left) target.setAttribute("aria-describedby", left);
-      else target.removeAttribute("aria-describedby");
-    };
-  });
+  const { id, anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 400, close: 100 }, props.open, "top");
   return (
     <>
       <span className="interspan-floating-anchor" {...anchorProps}>
@@ -99,7 +114,7 @@ export function Tooltip(props: {
       </span>
       {container
         ? createPortal(
-            <div ref={floating} id={id} role="tooltip" popover="manual" className="interspan interspan-tooltip" data-mode={mode} data-instant={instant}>
+            <div ref={floating} id={id} role="tooltip" popover="manual" className="interspan interspan-tooltip" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
               <span className="interspan-tooltip-words">
                 {props.content}
                 {props.keys ? (
@@ -140,7 +155,7 @@ export function HoverCard(
     }
   ),
 ) {
-  const { anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "top");
+  const { id, anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "top");
   return (
     <>
       <span className="interspan-floating-anchor" {...anchorProps}>
@@ -148,7 +163,7 @@ export function HoverCard(
       </span>
       {container
         ? createPortal(
-            <div ref={floating} popover="manual" className="interspan interspan-hover-card" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
+            <div ref={floating} id={id} popover="manual" className="interspan interspan-hover-card" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
               {props.preview ?? (
                 <div className="interspan-hover-card-text">
                   <span className="interspan-hover-card-title">{props.title}</span>

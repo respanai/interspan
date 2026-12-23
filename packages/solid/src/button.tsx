@@ -100,6 +100,12 @@ type ActionProps = Common & { current?: never } & ((Labelled & (AsLink | AsButto
 
 export type ButtonProps = ActionProps | AsCurrent;
 
+/** A press while its action runs: nothing happens, and the form it belongs to is not sent again. */
+const refuse = (e: { preventDefault: () => void; stopPropagation: () => void }) => {
+  e.preventDefault();
+  e.stopPropagation();
+};
+
 /** A button owns its size. It takes no class and no style, so a page cannot give it another one. */
 export function Button(props: ButtonProps) {
   return (
@@ -177,13 +183,15 @@ function ActionButton(props: ActionProps) {
           form={props.form}
           name={props.name}
           value={props.value}
-          disabled={props.disabled || props.pending}
-          onClick={props.onClick}
+          disabled={props.disabled}
+          // Busy, not gone: it keeps focus and its name, and a press does nothing.
+          aria-disabled={props.pending || undefined}
+          onClick={(e) => (props.pending ? refuse(e) : props.onClick?.(e))}
           id={props.id}
-          onPointerDown={props.onPointerDown}
+          onPointerDown={(e) => props.pending || props.onPointerDown?.(e)}
           onPointerMove={props.onPointerMove}
           onPointerLeave={props.onPointerLeave}
-          onKeyDown={props.onKeyDown}
+          onKeyDown={(e) => props.pending || props.onKeyDown?.(e)}
           onFocus={props.onFocus}
           onBlur={props.onBlur}
         >

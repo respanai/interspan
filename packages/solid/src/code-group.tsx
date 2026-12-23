@@ -2,6 +2,7 @@ import { createSignal, createUniqueId, onCleanup, onMount } from "solid-js";
 import { Keyed } from "./keyed";
 import { CopyButton } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
+import { readingKey } from "./tab-stops";
 import { CodeLines, codeStyle } from "./code";
 import { codeText, type HighlightedCode } from "./code-types";
 
@@ -80,7 +81,7 @@ export function CodeGroup(props: {
     if (name) store(name);
   };
   const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement }) => {
-    const move = MOVE[e.key];
+    const move = MOVE[readingKey(e)];
     if (!move) return;
     e.preventDefault();
     const next = move(open(), props.items.length);
