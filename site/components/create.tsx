@@ -76,7 +76,7 @@ function cssFor(tokens: CreateTokens, choice: Choice) {
   if (Object.keys(light).length) blocks.push([':root,\n.interspan[data-mode="light"] {', ...declare(light), "}"].join("\n"));
   if (Object.keys(dark).length) blocks.push(['.interspan[data-mode="dark"],\n:root[data-mode="dark"] .interspan:not([data-mode]) {', ...declare(dark), "}"].join("\n"));
   if (dark.bg) blocks.push(`:root[data-mode="dark"] {\n  background: ${dark.bg};\n}`);
-  if (!blocks.length) return `/* Interspan as it ships: nothing to add. */\nimport "@interspan/react/style.css";`;
+  if (!blocks.length) return `/* Interspan as it ships: nothing to add. */\nimport "interspan/pages/style.css";`;
   return `/* After Interspan's style.css */\n${blocks.join("\n")}`;
 }
 

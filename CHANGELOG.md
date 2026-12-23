@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.144.3 (2026-12-23)
+## 0.145.1 (2026-12-23)
 
 - Callout: a note of one line keeps a rule tall enough to read as one.
 - Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
@@ -19,6 +19,14 @@ Semantic versions. Before 1.0, a minor can break.
 - Picker and Accordion: asked for less motion, the arrow turns at once.
 - Picker: a field whose list has an option for nothing shows that option, not "Choose".
 - The same in `@interspan/solid`.
+
+## 0.145.0 (2026-12-23)
+
+Getting started works from the first command
+
+- Docs: every install command and import is for `interspan`, the package on npm.
+- Install: steps for Next.js, Vite and SolidStart, each with whole files to paste.
+- `@interspan/solid` is a file on each GitHub release, so SolidJS projects can install it before it is on npm.
 
 ## 0.144.2 (2026-12-23)
 

@@ -6,21 +6,20 @@ A design system for pages that last. React and SolidJS components, tokens and an
 
 ## Install
 
-One package per framework, with the same components, props and stylesheet.
-
 ```
-npm i @interspan/react    # React 19 or newer
-npm i @interspan/solid    # SolidJS 1.9
+npm i interspan
 ```
 
 ```tsx
-import "@interspan/react/style.css"; // once, in the root layout: tokens, fonts and every component
+import "interspan/pages/style.css"; // once, in the root layout: tokens, fonts and every component
 
-import { Page, Section, Text, Button } from "@interspan/react";
-import { LineChart } from "@interspan/react/charts";
+import { Button, Page, Row, Section, Stack, Text } from "interspan/pages";
+import { LineChart } from "interspan/charts";
 ```
 
-For SolidJS, write `@interspan/solid` where this says `@interspan/react`. Next.js, Vite and SolidStart need no config; SolidStart renders the components on the server and hydrates them. The defaults are the opinions: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
+React 19 or newer. Take out the stylesheet your starter came with: Vite's `index.css` centers the page and changes its headings. Defaults cover the common case: a Button is small and secondary, Text is body size, and a Stack leaves 24px between its children.
+
+SolidJS 1.9 has the same components, props and stylesheet in its own package. It is not on npm yet: [Install](https://interspan.respan.ai/pages/install/) has the command, from the GitHub release. SolidStart renders the components on the server and hydrates them.
 
 In SolidJS the hooks are Solid primitives that return accessors: `createMode()`, `createMono()`, `createCopy()`. Header and Page draw `search` and `actions` in the row and in the phone menu, and a Page with `header="side"` draws its brand in the sidebar too, so write them inline.
 
