@@ -137,6 +137,7 @@ export const CHART_ITEMS = [
   { name: "LineChart", also: "time series graph trend forecast" },
   { name: "AreaChart", also: "stacked area graph" },
   { name: "BarChart", also: "column histogram graph" },
+  { name: "ChartPanel", also: "chart card actions export csv expand download view data grafana panel" },
   { name: "Sparkline", also: "trend mini chart" },
   { name: "Stat", also: "kpi metric number change delta" },
   { name: "Summary", also: "entity card hover card preview profile details" },

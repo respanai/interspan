@@ -1,5 +1,5 @@
 {
-  "version": "0.155.0",
+  "version": "0.156.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -754,6 +754,27 @@
         "line-chart"
       ]
     },
+    "chart-panel": {
+      "files": [
+        "chart-panel.tsx",
+        "chart-rows.ts",
+        "heading-level.ts",
+        "styles/chart-panel.css"
+      ],
+      "needs": [
+        "bar-chart",
+        "button",
+        "dialog",
+        "field",
+        "line-chart",
+        "menu",
+        "picker",
+        "stat",
+        "table",
+        "toolbar",
+        "tooltip"
+      ]
+    },
     "sparkline": {
       "files": [
         "sparkline.tsx",
@@ -966,5 +987,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.155.0/interspan-solid-0.155.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.156.0/interspan-solid-0.156.0.tgz"
 }
