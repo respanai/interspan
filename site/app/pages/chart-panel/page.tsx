@@ -14,7 +14,7 @@ export default function Page() {
       <Section name="Example">
         <Example name="chartpanel/basic" />
         <Text size="body">
-          The menu shows under the pointer or in focus, and always on a touch screen. Expand opens the chart with the rows behind it, to sort and search. Give the rows once.
+          The menu shows under the pointer or in focus, and always on a touch screen. Expand opens the chart with the rows behind it, to sort and search. Give the rows once. Press a series’ name to hide it, and again to show it.
         </Text>
       </Section>
       <Section name="Zoom">
@@ -36,6 +36,7 @@ export default function Page() {
             ["chart", "Which chart, and what it takes"],
             ["help", "What the name means, in a sentence"],
             ["value, previous, goodWhen, note", "One figure and how it moved, as a Stat has them"],
+            ["mark", "A ProviderLogo or an icon before a figure that is a name"],
             ["format", "What the numbers are", "count"],
             ["controls", "What shapes the chart, at the end of the name’s line"],
             ["state", "Why there is no chart"],

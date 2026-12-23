@@ -6,6 +6,7 @@ import { clockOf, seriesOf, tableSeries, type ChartProps, type LineSeries } from
 import type { GoodWhen } from "./change-of";
 import type { ChartFormat } from "./chart-format";
 import { addressOf, csvOf, linesOfRows, nameOfX, pickLines, saveCsv, type RowsColumn } from "./chart-rows";
+import { xKindOf } from "./chart-time";
 import { useCopy } from "./copy-button";
 import { Dialog } from "./dialog";
 import { Field } from "./field";
@@ -41,6 +42,8 @@ type Figure =
   | {
       /** The figure over the chart. undefined while loading: its place is kept. */
       value: number | string | undefined;
+      /** A ProviderLogo or an icon before the figure, where it is a name: the model that costs the most. */
+      mark?: ReactNode;
       /** The same measure, the period before. null keeps its line while it is not known yet. */
       previous?: number | null;
       /** Which way is good, which picks the color of a change. */
@@ -48,7 +51,7 @@ type Figure =
       /** A few words beside the change: "in 30 days". */
       note?: ReactNode;
     }
-  | { value?: never; previous?: never; goodWhen?: never; note?: never };
+  | { value?: never; mark?: never; previous?: never; goodWhen?: never; note?: never };
 
 export type ChartPanelProps<R extends object> = {
   /** Makes it a place on the page, so its link can be copied. */
@@ -91,28 +94,30 @@ function columnsOf<R extends object>(chart: PanelChart<R>, name: string, format:
   ];
 }
 
+/** What a name on the chart hides or shows. A series and what is drawn beside it come and go as one. */
+const seriesIn = <C extends RowsColumn & { of: string }>(columns: readonly C[]) => columns.filter((column) => column.key === column.of);
+
 const PAGE = 50;
 
 /** The chart again, as wide as a page, which of its series show, and the rows behind it. */
-function Expanded<R extends object>(props: { name: string; data: readonly R[]; format: ChartFormat; chart: PanelChart<R> }) {
-  const { name, data, chart } = props;
+function Expanded<R extends object>(props: { name: string; data: readonly R[]; format: ChartFormat; chart: PanelChart<R>; hidden: string[]; onHiddenChange: (hidden: string[]) => void }) {
+  const { name, data, chart, hidden, onHiddenChange } = props;
   const around = useTimeZone();
-  const [hidden, setHidden] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<TableSort>();
   const [from, setFrom] = useState(0);
   const all = columnsOf(chart, name, props.format);
-  // A series and what is drawn beside it come and go as one.
-  const series = all.filter((column) => column.key === column.of);
+  const series = seriesIn(all);
   const keys = series.map((column) => column.key);
   const columns = all.filter((column) => !hidden.includes(column.of));
   const lines = pickLines(linesOfRows(data, chart.x, columns, clockOf(chart.timeZone ?? around), chart.partial ?? false), query, sort);
   const start = from < lines.length ? from : 0;
   const end = Math.min(start + PAGE, lines.length);
+  const isInTime = xKindOf(data, chart.x) === "time";
   const counted = (n: number) => n.toLocaleString("en-US");
   return (
     <div className="interspan-chart-panel-expanded">
-      <Drawn chart={{ ...chart, size: "large" }} data={data} label={name} format={props.format} hidden={hidden} onHiddenChange={series.length > 1 ? setHidden : undefined} />
+      <Drawn chart={{ ...chart, size: "large" }} data={data} label={name} format={props.format} hidden={hidden} onHiddenChange={series.length > 1 ? onHiddenChange : undefined} />
       <div className="interspan-chart-panel-rows">
         <Toolbar>
           <Field label={say("Search rows")} hideLabel name="rows" type="search" placeholder={say("Search rows")} value={query} onChange={(words) => {
@@ -127,7 +132,7 @@ function Expanded<R extends object>(props: { name: string; data: readonly R[]; f
               options={series.map((column) => ({ value: column.key, label: column.name }))}
               value={hidden.length ? keys.filter((key) => !hidden.includes(key)) : []}
               onChange={(shown) => {
-                setHidden(shown.length ? keys.filter((key) => !shown.includes(key)) : []);
+                onHiddenChange(shown.length ? keys.filter((key) => !shown.includes(key)) : []);
                 setSort(undefined);
               }}
             />
@@ -135,7 +140,8 @@ function Expanded<R extends object>(props: { name: string; data: readonly R[]; f
         </Toolbar>
         <Table
           label={name}
-          columns={[{ name: nameOfX(data, chart.x), sortable: true }, ...columns.map((column) => ({ name: column.name, align: "end" as const, sortable: "descending" as const }))]}
+          pin={isInTime ? "first" : undefined}
+          columns={[{ name: nameOfX(data, chart.x), sortable: true, nowrap: isInTime }, ...columns.map((column) => ({ name: column.name, align: "end" as const, sortable: "descending" as const }))]}
           rows={lines.slice(start, end).map((line) => line.cells)}
           sort={sort}
           onSort={(next) => {
@@ -172,6 +178,10 @@ export function ChartPanel<R extends object>(props: ChartPanelProps<R>) {
   const { name, help, chart, state, data } = props;
   const format = props.format ?? "count";
   const [isOpen, setIsOpen] = useState(false);
+  // What is hidden on the panel is hidden in its dialog too. Other data can leave none of what was shown: then all of it is.
+  const [kept, setHidden] = useState<string[]>([]);
+  const keys = seriesIn(columnsOf(chart, name, format)).map((column) => column.key);
+  const hidden = keys.every((key) => kept.includes(key)) ? [] : kept.filter((key) => keys.includes(key));
   const [isCopied, copy] = useCopy(() => (props.id ? addressOf(props.id) : ""));
   const rows = state || !data?.length ? undefined : data;
   const items: MenuItem[] = [
@@ -211,7 +221,7 @@ export function ChartPanel<R extends object>(props: ChartPanelProps<R>) {
       </div>
       {"value" in props ? (
         <div className="interspan-stat" aria-busy={props.value === undefined || undefined}>
-          <StatNumber value={props.value} format={format} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
+          <StatNumber mark={props.mark} value={props.value} format={format} previous={props.previous} goodWhen={props.goodWhen} note={props.note} />
         </div>
       ) : null}
       {state ? (
@@ -220,11 +230,11 @@ export function ChartPanel<R extends object>(props: ChartPanelProps<R>) {
           {state.kind === "empty" ? state.action : state.retry ? <Button onClick={() => state.retry?.()}>{say("Retry")}</Button> : null}
         </div>
       ) : (
-        <Drawn chart={chart} data={data} label={name} format={format} loading={props.loading} />
+        <Drawn chart={chart} data={data} label={name} format={format} loading={props.loading} hidden={hidden} onHiddenChange={keys.length > 1 ? setHidden : undefined} />
       )}
       {rows ? (
         <Dialog open={isOpen} onClose={() => setIsOpen(false)} title={name} description={help} width="page">
-          {isOpen ? <Expanded name={name} data={rows} format={format} chart={chart} /> : null}
+          {isOpen ? <Expanded name={name} data={rows} format={format} chart={chart} hidden={hidden} onHiddenChange={setHidden} /> : null}
         </Dialog>
       ) : null}
     </section>

@@ -37,6 +37,7 @@ export default function Page() {
         rows={[
           ["label", "What the number is"],
           ["value", "The number, or a word. Left out while loading"],
+          ["mark", "A ProviderLogo or an icon before a value that is a name"],
           ["help", "What the label means, under the pointer or in focus"],
           ["muted", "Nothing to count: the value in gray"],
           ["tone", "warning, error: the number itself is bad, as a balance under zero is"],

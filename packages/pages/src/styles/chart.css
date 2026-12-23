@@ -608,6 +608,23 @@ a.interspan-stat .interspan-stat-help {
   letter-spacing: var(--interspan-tracking-title);
   overflow-wrap: anywhere;
 }
+/* A logo before the figure, centered on its capitals, and always on the line of its first word. */
+.interspan-stat-mark {
+  display: inline-flex;
+  align-items: center;
+  block-size: 1cap;
+  margin-inline-end: var(--interspan-space-8);
+}
+.interspan-stat-mark::before {
+  content: "\200b";
+  inline-size: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-stat-mark > :is(svg, img, .interspan-provider-logo) {
+  flex: none;
+  inline-size: var(--interspan-size-icon-large);
+  block-size: var(--interspan-size-icon-large);
+}
 /* The change and the note share a line. */
 .interspan-stat-foot {
   display: flex;

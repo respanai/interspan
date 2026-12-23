@@ -6,6 +6,10 @@ import { Stage } from "./stage";
 
 /** What a release added, shown live: the component's own example, with its page one click away. */
 const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
+  "0.158.0": [
+    { name: "ChartPanel", example: "chartpanel/basic" },
+    { name: "Stat", example: "stat/words" },
+  ],
   "0.157.0": [{ name: "SidePanel", example: "sidepanel/basic" }],
   "0.156.0": [{ name: "ChartPanel", example: "chartpanel/basic" }],
   "0.155.0": [{ name: "Section", example: "layout/wide" }],

@@ -468,6 +468,10 @@ const uses = {
     await is("A series hidden on the chart leaves the table too", () => document.querySelectorAll("dialog[open] .interspan-table-wrap thead th").length, 2);
     await p.keyboard.press("Escape");
     await is("Closed, focus is back on the menu", () => document.activeElement.getAttribute("aria-label"), "Actions for Cost by route");
+    const shown = () => [...document.querySelectorAll("#cost button.interspan-chart-name")].map((e) => `${e.textContent} ${e.getAttribute("aria-pressed")}`).sort().join();
+    await is("And it is hidden on the panel as well", shown, "Calls false,Cost true");
+    await p.locator("#cost > .interspan-chart button.interspan-chart-name", { hasText: "Calls" }).click();
+    await is("A press on its name there shows it again", shown, "Calls true,Cost true");
     const [file] = await Promise.all([p.waitForEvent("download"), pick("Download CSV")]);
     const text = await readFile(await file.path(), "utf8");
     await is("The file has a name, every row, and runs no formula", (x) => x, "cost-by-route.csv|121|Route,Cost,Calls|'=SUM(A1),0,0.25|route-4,111,", `${file.suggestedFilename()}|${text.split("\r\n").length}|${text.split("\r\n").slice(0, 2).join("|").slice(1)}|${text.split("\r\n")[4]}`);
@@ -551,6 +555,13 @@ const uses = {
     await is("On a phone it covers the page and holds it back", () => `${Math.round(document.querySelector(".interspan-side-panel").getBoundingClientRect().width)} ${document.querySelector(".interspan-side-panel").matches(":modal")}`, "390 true");
     await p.setViewportSize({ width: 1440, height: 800 });
     await is("Wider again, the page is back in use", () => document.querySelector(".interspan-side-panel").matches(":modal"), false);
+  },
+  // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
+  async datesInDialog(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("A time in a dialog's table keeps to one line", () => Math.max(...[...document.querySelectorAll("dialog time")].map((e) => e.getClientRects().length)), 1);
+    await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
+    await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
   },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
