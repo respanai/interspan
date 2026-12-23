@@ -14,7 +14,7 @@ export default function Page() {
       <Section name="Over a table">
         <Example name="toolbar/basic" />
         <Text size="body">
-          Every control takes one column, and a second row stands on the lines of the first. A button with words keeps its own width.
+          Every control takes one column, and a second row stands on the lines of the first. A button with words, and a Segmented, keep their own width. On a phone a Segmented fills its line.
         </Text>
       </Section>
       <Section name="Beside a title">

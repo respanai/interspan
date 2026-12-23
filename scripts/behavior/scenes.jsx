@@ -300,6 +300,11 @@ const scenes = {
       </I.Page>
     );
   },
+  fittedSwitch() {
+    const [view, set] = useValue("one");
+    const Switch3 = () => <Segmented label="View" options={[{ value: "one", label: "Requests" }, { value: "two", label: "All" }, { value: "three", label: "Tokens" }]} value={view()} onChange={set} />;
+    return <Stack><I.Heading title="Usage" actions={<I.ControlColumn><Switch3 /></I.ControlColumn>} /><I.Toolbar end={<Switch3 />}><Switch3 /></I.Toolbar></Stack>;
+  },
   longId() {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;

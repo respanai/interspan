@@ -574,6 +574,20 @@ const uses = {
     await p.keyboard.press("Tab");
     await is("A name with a meaning takes focus and says it", () => `${document.activeElement.textContent}: ${[...document.querySelectorAll("[role=tooltip]")].map((e) => e.textContent).join()}`, "Overloaded: OverloadedNo room.");
   },
+  async fittedSwitch(p, is) {
+    const widths = () => [...document.querySelectorAll(".interspan-segmented")].map((group) => [...group.children].map((option) => Math.round(option.getBoundingClientRect().width)).join("/")).join();
+    const before = await p.evaluate(widths);
+    await is("An option is as wide as its own label", () => [...document.querySelectorAll(".interspan-segmented > button")].map((option) => {
+      const words = document.createRange();
+      words.selectNodeContents(option);
+      return Math.round(option.getBoundingClientRect().width - words.getBoundingClientRect().width);
+    }).join(), Array(9).fill(24).join());
+    await is("The switches in a title and in a Toolbar's end stop at the page's edge", () => [0, 2].map((i) => Math.round(1000 - document.querySelectorAll(".interspan-segmented")[i].getBoundingClientRect().right)).join(), "0,0");
+    await p.getByRole("radio", { name: "All" }).first().click();
+    await is("Choosing another moves nothing", widths, before);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("On a phone a switch that fills its line has equal options", () => new Set([...document.querySelectorAll(".interspan-segmented")[2].children].map((option) => Math.round(option.getBoundingClientRect().width))).size, 1);
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },
