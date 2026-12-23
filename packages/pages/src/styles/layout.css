@@ -103,11 +103,12 @@
 }
 /* Plain has no fill, so its side padding is empty room: at either end of a row (a Row, a Form's buttons or note, a
    Dialog's buttons) it hangs, and its words meet the edge, at whatever size the button or its group gives it.
-   A mark that opens a menu stays inside: open, it is filled, and the fill must not pass the edge. */
-:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):first-child {
+   A mark that opens a menu stays inside: open, it is filled, and the fill must not pass the edge. One as wide as the
+   row meets both edges already, and its words stay centered under the button above. */
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup], [data-full-width]):first-child {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
-:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):last-child {
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup], [data-full-width]):last-child {
   margin-inline-end: calc(var(--interspan-control-padding) * -1);
 }
 /* A clipped workspace cannot lend a button the margin outside a row, so there the button gives up that side's padding, and
@@ -115,11 +116,11 @@
 :is(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:is(:first-child, :last-child) {
   margin-inline: 0;
 }
-:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup]):first-child {
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup], [data-full-width]):first-child {
   padding-inline-start: 0;
   background-color: transparent;
 }
-:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup]):last-child {
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup], [data-full-width]):last-child {
   padding-inline-end: 0;
   background-color: transparent;
 }
