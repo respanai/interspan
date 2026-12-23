@@ -21,6 +21,22 @@ const usePolled = () => {
 const Open = (props) => <Button variant="secondary" onClick={props.onClick}>Open</Button>;
 
 const scenes = {
+  accordion() {
+    const [count, setCount] = useValue(3);
+    const [isOpen, set] = useValue(true);
+    window.openSpend = () => set(true);
+    return (
+      <I.Accordion
+        items={[
+          { id: "errors", name: `Errors (${count()})`, content: "Failed today", onOpenChange: tell("errors"), end: <Button size="small" onClick={() => { tell("clear")(); setCount(0); }}>Clear</Button> },
+          { id: "spend", name: "Spend", content: "By model", open: isOpen(), onOpenChange: (on) => { tell("spend")(on); set(on); }, end: "$1.2K" },
+          { name: "Kept", content: "The page says no", open: false, onOpenChange: tell("kept") },
+          { name: "Alerts", content: "Who hears", disabled: true },
+          { name: "Notes", content: "What to know", defaultOpen: true, onOpenChange: tell("notes") },
+        ]}
+      />
+    );
+  },
   stepper() {
     const [seats, set] = useValue(7);
     return <Stepper label="Seats" min={1} step={5} value={seats()} onChange={(n) => { tell("seats")(n); set(n); }} />;

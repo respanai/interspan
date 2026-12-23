@@ -7,7 +7,7 @@
 .interspan-accordion {
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
-.interspan-accordion details {
+.interspan-accordion-item {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-accordion summary {
@@ -26,7 +26,7 @@
   .interspan-accordion summary::after {
     transition: background-color var(--interspan-duration-fast);
   }
-  .interspan-accordion summary:hover::after {
+  .interspan-accordion-item:not([data-disabled]) > details > summary:hover::after {
     background: var(--interspan-color-text);
   }
 }
@@ -44,6 +44,51 @@
 .interspan-accordion details[open] summary::after {
   mask-image: var(--interspan-glyph-minus);
 }
+/* With something at its end the line is two columns: the name's, and one as wide as what stands there. That stands beside
+   what opens the item, never in it, and over its room: the line reaches the full width behind it, so a press on a figure or
+   on the mark after it opens the item, and a press on a button there does the button's work. The answer takes the full
+   width too. 100cqi is the whole line, 100% the name's column. */
+.interspan-accordion-item[data-end] {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.interspan-accordion-item[data-end] > details > :is(summary, .interspan-accordion-body) {
+  margin-inline-end: calc(100% - 100cqi);
+}
+.interspan-accordion-item[data-end] > details > summary {
+  position: relative;
+  padding-inline-end: calc(100cqi - 100%);
+}
+.interspan-accordion-item[data-end] > details > summary::after {
+  position: absolute;
+  /* On the name's first line, as what stands at the end is. */
+  inset-block-start: calc((max(var(--interspan-size-target), 1lh + var(--interspan-space-16) * 2) - var(--interspan-size-box)) / 2);
+  inset-inline-end: 0;
+}
+.interspan-accordion-end {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  block-size: max(var(--interspan-size-target), 1lh + var(--interspan-space-16) * 2);
+  margin-inline: var(--interspan-space-24) calc(var(--interspan-size-box) + var(--interspan-space-24));
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.interspan-accordion-end :is(a, button, input, select, textarea, label, [tabindex], [popover], dialog) {
+  pointer-events: auto;
+}
+/* Disabled: its words and mark go faint. It stays as it is, and what stands at its end still works. */
+.interspan-accordion-item[data-disabled] > details > summary {
+  color: var(--interspan-color-text-quaternary);
+  cursor: not-allowed;
+}
+.interspan-accordion-item[data-disabled] > details > summary::after {
+  background: currentColor;
+}
 /* compact: small lines in the secondary text, an arrow before each name that turns down when it opens. Under a pointer,
    or open, the line goes to ink; no wash, no hairlines. */
 .interspan-accordion[data-variant="compact"] {
@@ -52,7 +97,7 @@
   gap: var(--interspan-space-16);
   border-top: 0;
 }
-.interspan-accordion[data-variant="compact"] details {
+.interspan-accordion[data-variant="compact"] > .interspan-accordion-item {
   border-bottom: 0;
 }
 .interspan-accordion[data-variant="compact"] summary {
@@ -78,7 +123,7 @@
     transition: none;
   }
 }
-.interspan-accordion[data-variant="compact"] details[open] summary {
+.interspan-accordion[data-variant="compact"] > .interspan-accordion-item:not([data-disabled]) > details[open] > summary {
   color: var(--interspan-color-text);
 }
 .interspan-accordion[data-variant="compact"] details[open] summary::after {
@@ -86,12 +131,24 @@
   rotate: none;
 }
 @media (hover: hover) {
-  .interspan-accordion[data-variant="compact"] summary:hover {
+  .interspan-accordion[data-variant="compact"] > .interspan-accordion-item:not([data-disabled]) > details > summary:hover {
     color: var(--interspan-color-text);
   }
-  .interspan-accordion[data-variant="compact"] summary:hover::after {
+  .interspan-accordion[data-variant="compact"] > .interspan-accordion-item:not([data-disabled]) > details > summary:hover::after {
     background: currentColor;
   }
+}
+/* Its arrow leads, so nothing follows what stands at the end, and only the name opens it. */
+.interspan-accordion[data-variant="compact"] > .interspan-accordion-item > details > summary {
+  margin-inline-end: 0;
+  padding-inline-end: 0;
+}
+.interspan-accordion[data-variant="compact"] > .interspan-accordion-item > details > summary::after {
+  position: static;
+}
+.interspan-accordion[data-variant="compact"] > .interspan-accordion-item > .interspan-accordion-end {
+  block-size: 1lh;
+  margin-inline-end: 0;
 }
 .interspan-accordion[data-variant="compact"] .interspan-accordion-body {
   padding-top: var(--interspan-space-12);
