@@ -35,6 +35,10 @@ On touch
 - FileGrid: a tap on the selected file opens it, and so does a screen reader's press.
 - A dialog's long action wraps, a long Segmented takes a second line, and a long Badge stays inside its box.
 
+## 0.147.1 (2026-12-23)
+
+- Grid: a shelf of awards with more in each place, such as a goal, stands three to a row under the desktop width too.
+
 ## 0.147.0 (2026-12-23)
 
 What a full behavior audit found, in React and Solid
