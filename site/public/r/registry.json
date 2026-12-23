@@ -2274,6 +2274,7 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/amount.json",
+        "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/change.json",
         "https://interspan.respan.ai/r/chart.json",
         "https://interspan.respan.ai/r/link.json",

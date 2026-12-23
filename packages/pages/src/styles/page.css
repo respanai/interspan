@@ -1201,8 +1201,18 @@
 .interspan-footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--interspan-space-8) var(--interspan-space-24);
+  gap: var(--interspan-space-16) var(--interspan-space-24);
   list-style: none;
+}
+@media (pointer: coarse) {
+  .interspan-footer,
+  .interspan-footer-links {
+    row-gap: calc(var(--interspan-size-target) - var(--interspan-space-8));
+  }
+  /* A list's rows are nearer than a finger is high: each menu keeps to its own row. */
+  .interspan-nav-actions > .interspan-button::after {
+    inset-block: calc(var(--interspan-space-4) / -2);
+  }
 }
 /* Everything in the foot is set at label size. A logo in the note stands on the baseline at capital height. */
 .interspan-footer svg {
@@ -1351,13 +1361,24 @@
   text-box: trim-both cap alphabetic;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
-/* Trimmed to its capitals, a link's rows are measured from ink: 16 apart, 24 on a phone, as the lab. The press area is a full target. */
+/* Trimmed to its capitals, a link's rows are measured from ink: 16 apart, 24 on a phone, as the lab. The press area
+   takes half of what is between two rows, so it never takes the other's. */
 .interspan-footer-group a::after,
 .interspan-footer-social a::after {
   content: "";
   position: absolute;
-  inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset: calc(var(--interspan-space-8) * -1);
+}
+@media (pointer: coarse) {
+  .interspan-footer-group ul {
+    gap: var(--interspan-space-24);
+  }
+  .interspan-footer-group a::after {
+    inset-block: calc(var(--interspan-space-12) * -1);
+  }
+  .interspan-footer-social a::after {
+    inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  }
 }
 /* Social marks are soft, as the line they stand on. */
 .interspan-footer-social a {
@@ -1430,6 +1451,12 @@
   }
   .interspan-footer-group ul {
     gap: var(--interspan-space-24);
+  }
+}
+@media (pointer: coarse) {
+  .interspan-footer-bottom,
+  .interspan-footer-legal {
+    row-gap: calc(var(--interspan-size-target) - var(--interspan-space-8));
   }
 }
 .interspan-footer-social {

@@ -2,7 +2,7 @@ import { createMemo, Show, useContext, type JSX } from "solid-js";
 import { flag } from "./flag";
 import { Anchor } from "./link";
 import { isFew, markedName, type NameMatch, type NamePart } from "./name-marks";
-import { InHoverCard, Tooltip } from "./tooltip";
+import { NameWithoutTip, Tooltip } from "./tooltip";
 
 export type NameProps = {
   /** What it is called. */
@@ -28,10 +28,11 @@ const Marked = (props: { parts: NamePart[] }) => <>{props.parts.map((part) => (p
 /**
  * The name of a thing, in a sentence or a table's cell: a project, a person, a model. It stands on the line of the words
  * around it, in their type. One line, ended by an ellipsis where there is no room, with the whole name in a tooltip.
- * Inside a HoverCard it has no tooltip, since the card says more.
+ * Where it opens a HoverCard it has no tooltip, since the card says more: give the card the same `state`.
  */
 export function Name(props: NameProps) {
-  const isInCard = useContext(InHoverCard);
+  const place = useContext(NameWithoutTip);
+  const isTold = place === "head";
   const parts = createMemo(() => markedName(props.name, props.code, props.showCode, props.match));
   // Read once: an element is made again at every read.
   const mark = createMemo(() => props.mark);
@@ -55,11 +56,18 @@ export function Name(props: NameProps) {
         </Show>
       </span>
       <Show when={props.state}>
-        {(state) => (
-          <span class="interspan-name-state" data-tone={state().tone}>
-            <span class="interspan-visually-hidden">, {state().label}</span>
-          </span>
-        )}
+        {(state) =>
+          isTold ? (
+            <span class="interspan-name-told" data-tone={state().tone}>
+              <span class="interspan-visually-hidden">, </span>
+              {state().label}
+            </span>
+          ) : (
+            <span class="interspan-name-state" data-tone={state().tone}>
+              <span class="interspan-visually-hidden">, {state().label}</span>
+            </span>
+          )
+        }
       </Show>
     </>
   );
@@ -67,19 +75,19 @@ export function Name(props: NameProps) {
     <Show
       when={props.href}
       fallback={
-        <span class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))}>
+        <span class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-told={flag(isTold && Boolean(props.state))}>
           <Body />
         </span>
       }
     >
       {(href) => (
-        <Anchor class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} href={href()}>
+        <Anchor class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-told={flag(isTold && Boolean(props.state))} href={href()}>
           <Body />
         </Anchor>
       )}
     </Show>
   );
-  if (isInCard) return <Whole />;
+  if (place) return <Whole />;
   return (
     <Tooltip content={parts().code.length ? `${props.name} ${props.code}` : props.name} detail={hidden() || undefined} whenCut={!hidden()}>
       <Whole />

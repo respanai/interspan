@@ -103,12 +103,12 @@ const uses = {
   },
   async amounts(p, is) {
     const tip = () => document.querySelector(".interspan-tooltip:popover-open")?.textContent ?? "none";
-    await is("Amounts are short", () => [...document.querySelectorAll(".interspan-amount")].map((e) => e.firstChild.textContent).join("; "), "$4.2K; 48.2K; 840; 3.2T; <0.1%; >−$0.01; €18.3K; —");
-    await is("The exact amount is read out", () => [...document.querySelectorAll(".interspan-amount > .interspan-visually-hidden")].map((e) => e.textContent).join("; "), "$4,204.50; 48,213 requests; 3,200,000,000,000; 0.042%; −$0.0031; €18,330");
-    await p.locator(".interspan-amount").nth(1).hover();
+    await is("Amounts are short", () => [...document.querySelectorAll(".interspan-amount")].map((e) => e.firstChild.textContent).join("; "), "$4.2K; $4.00; $932.71; 4.0K; 12.0%; 48.2K; 840; 3.2T; <0.1%; >−$0.01; €18.3K; —");
+    await is("The exact amount is read out", () => [...document.querySelectorAll(".interspan-amount > .interspan-visually-hidden")].map((e) => e.textContent).join("; "), "$4,204.50; 4,000; 48,213 requests; 3,200,000,000,000; 0.042%; −$0.0031; €18,330.00");
+    await p.locator(".interspan-amount").nth(5).hover();
     await p.waitForTimeout(500);
     await is("The exact amount is under the pointer", tip, "48,213 requests");
-    await p.locator(".interspan-amount").nth(2).hover();
+    await p.locator(".interspan-amount").nth(6).hover();
     await p.waitForTimeout(500);
     await is("An amount that is exact has no tooltip", tip, "none");
   },
@@ -130,14 +130,45 @@ const uses = {
     await is("The code and what is wrong are in the tooltip", open, "Claude Opus 5.5; claude-opus-5-5, Blocked");
     await is("What a search finds in the code alone shows it, marked", () => { const e = document.querySelectorAll(".interspan-name")[3]; return `${e.textContent}: ${[...e.querySelectorAll("mark")].map((m) => m.textContent).join()}`; }, "Claude Opus 5.5 claude-opus-5-5: opus-5");
     await over(4);
-    await is("Over a name with a card only the card opens", open, "Customer support assistant for the European region");
+    await is("Over a name with a card only the card opens, and says what is wrong", open, "Customer support assistant for the European region, Blocked");
+    await is("The name that opens it keeps to one line", () => document.querySelectorAll("p > * > .interspan-name-told, a[href='#in-card'] .interspan-name-told").length, 0);
     await is("The card tells the page as the pointer arrives", () => window.told.join(), "arrived");
     await p.locator(".interspan-hover-card a").hover();
     await p.waitForTimeout(600);
     await is("The card stays while the pointer is on it", () => document.querySelectorAll(".interspan-hover-card:popover-open").length, 1);
   },
+  async wrapped(p, is) {
+    await p.setViewportSize({ width: 1000, height: 1600 });
+    // Each thing answers over its whole box, and a short one 4 more.
+    const taken = () => [...document.querySelectorAll("a, button, [role=button], [role=radio]")].flatMap((e) => {
+      const more = e.closest(".interspan-link-row, .interspan-summary-links") ? 4 : 0;
+      return [...e.getClientRects()].flatMap((box) => [box.top - more + 1, (box.top + box.bottom) / 2, box.bottom + more - 1].map((y) => document.elementFromPoint((box.left + box.right) / 2, y)?.closest("a, button, [role=button], [role=radio]"))).some((hit) => hit !== e) ? [e.textContent] : [];
+    }).join();
+    const rows = () => ["nav ul", "nav ol", ".interspan-segmented", ".interspan-summary-links"].filter((row) => new Set([...document.querySelectorAll(`${row} :is(a, button)`)].map((e) => Math.round(e.getBoundingClientRect().top))).size < 2).join();
+    await is("Every row here is more than one", rows, "");
+    await is("On two rows each link keeps its own press", taken, "");
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("wrapped"));
+    await phone.waitForTimeout(100);
+    const found = await phone.evaluate(taken);
+    const near = await phone.evaluate(() => [...document.querySelectorAll(".interspan-link-row a, .interspan-breadcrumb a, .interspan-summary-links a")].filter((e) => parseFloat(getComputedStyle(e, "::after").height) < 43.9).length);
+    await phone.close();
+    await is("Under a finger too", (it) => it, "", found);
+    await is("A finger has 44 pixels on each row", (it) => it, 0, near);
+  },
+  async figures(p, is) {
+    const tops = (part) => new Set([...document.querySelectorAll(part)].map((e) => Math.round(e.getBoundingClientRect().top))).size;
+    await is("Labels start on one line", tops, 1, ".interspan-stat-label");
+    await is("Numbers share a line beside a label of two", tops, 1, ".interspan-stat-value");
+    await is("A label that explains itself grows down", () => document.querySelector(".interspan-stat-help").getClientRects()[0].top >= document.querySelector(".interspan-summary-line").getBoundingClientRect().bottom, true);
+    await is("In a card what is wrong is in words", () => { const e = document.querySelector(".interspan-name-told"); return `${e.innerText.replace(/\s+/g, " ").trim()} ${e.getBoundingClientRect().height > 5}`; }, ", Payment failed true");
+    await is("Its name is whole", () => { const e = document.querySelector(".interspan-name-words"); return e.scrollWidth <= e.clientWidth; }, true);
+    await p.keyboard.press("Tab");
+    await is("The label says what it means in focus", () => document.querySelector(".interspan-tooltip:popover-open")?.textContent, "Before fees.");
+  },
   async summaries(p, is) {
-    const height = () => Math.round(document.querySelector(".interspan-summary").getBoundingClientRect().height * 10) / 10;
+    const height = () => Math.round(document.querySelector(".interspan-summary").getBoundingClientRect().height);
     const loading = await p.evaluate(height);
     await is("A summary that loads is busy and blank", () => [document.querySelector(".interspan-summary").ariaBusy, document.querySelector(".interspan-summary").innerText.replace(/\s+/g, " ").trim()].join(": "), "true: Atlas Balance Spend Owner Top models Usage");
     await p.evaluate(() => window.setState("read"));
@@ -332,7 +363,7 @@ const uses = {
   },
   async numbers(p, is) {
     await p.waitForTimeout(100);
-    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value .interspan-amount")].map((e) => e.firstChild.textContent).join(), "1M,2m,1.0 s");
+    await is("Numbers carry into the next unit", () => [...document.querySelectorAll(".interspan-stat-value .interspan-amount")].map((e) => e.firstChild.textContent).join(), "1.0M,2m,1.0 s");
     await is("A count's axis has whole steps", () => [...document.querySelectorAll(".interspan-chart-values > span:not([aria-hidden])")].map((e) => e.textContent).filter((t) => t.includes(".")).length, 0);
   },
   async gaps(_, is) {
@@ -420,10 +451,10 @@ export async function measureBehavior(browser, eq) {
         await page.goto(`${base}/${framework}-page`);
         await page.evaluate((scene) => window.show(scene), name);
         await page.waitForTimeout(50);
-        await uses[name](page, async (what, read, wanted) => {
+        await uses[name](page, async (what, read, wanted, given) => {
           // What a press leads to is on the page a moment later.
           await page.waitForTimeout(250);
-          eq(`${what} (${framework})`, await page.evaluate(read), wanted);
+          eq(`${what} (${framework})`, await page.evaluate(read, given), wanted);
         });
         eq(`${name} raises no error (${framework})`, errors.join(), "");
       } catch (error) {

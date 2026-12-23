@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.154.1 (2026-12-23)
+
+- Links that take two rows no longer take each other's presses. A pointer's press area ends 8 around the words, and for a finger the rows stand a full target apart: Link, LinkRow, Breadcrumb, Summary and the footer. In a Segmented on two rows each option keeps its own press, and so does each of several copyable codes in one paragraph.
+- Summary: figures share a line when a label takes two, also with `help`. Its name wraps in place of an ellipsis, with the code name beside it and what is wrong under it in words, so a HoverCard says what the mark on its opener means.
+- Stat: a label with `help` that takes two lines grows down, not up over what is above.
+- Amount and Stat: numbers one under the other have the same decimals: $4.00 by $932.71, 4.0K by 4.2K, 12.0% by 12.4%.
+- The same in `@interspan/solid`.
+
 ## 0.154.0 (2026-12-23)
 
 Amounts, names, and a card filled by parts

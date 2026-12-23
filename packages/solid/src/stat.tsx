@@ -7,6 +7,7 @@ import { flag } from "./flag";
 import { Anchor } from "./link";
 import { Sparkline } from "./sparkline";
 import { Tooltip } from "./tooltip";
+import { WordButton } from "./word-button";
 
 /** The whole stat is a link, or its note can hold one: a link never stands in another. */
 type StatNote =
@@ -67,9 +68,7 @@ export function Stat(props: {
               {props.href ? (
                 <span class="interspan-stat-help">{props.label}</span>
               ) : (
-                <button type="button" class="interspan-stat-help">
-                  {props.label}
-                </button>
+                <WordButton class="interspan-stat-help">{props.label}</WordButton>
               )}
             </Tooltip>
           )}

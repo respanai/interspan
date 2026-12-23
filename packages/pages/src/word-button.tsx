@@ -12,6 +12,6 @@ function pressByKey(e: KeyboardEvent<HTMLElement>) {
  * Words of a line that are a button. A <button> is one box whatever its display says, so words that wrap in it stand on
  * their last line and run over what is above. These wrap as a link's do, line by line.
  */
-export function WordButton(props: { className: string; onClick: () => void; children: ReactNode; "aria-current"?: AriaAttributes["aria-current"]; "data-copy"?: string; "data-copied"?: "" }) {
+export function WordButton(props: { className: string; onClick?: () => void; children: ReactNode; "aria-current"?: AriaAttributes["aria-current"]; "data-copy"?: string; "data-copied"?: "" }) {
   return <span {...props} role="button" tabIndex={0} onKeyDown={pressByKey} />;
 }

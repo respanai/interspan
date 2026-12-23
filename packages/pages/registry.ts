@@ -91,7 +91,7 @@ export const registry = {
   "bar-chart": { files: ["bar-chart.tsx"], needs: ["chart", "line-chart"] },
   sparkline: { files: ["sparkline.tsx", "float.ts"], needs: ["chart"] },
   change: { files: ["change.tsx", "change-of.ts"], needs: ["chart"] },
-  stat: { files: ["stat.tsx"], needs: ["amount", "change", "chart", "link", "sparkline", "tooltip"] },
+  stat: { files: ["stat.tsx"], needs: ["amount", "button", "change", "chart", "link", "sparkline", "tooltip"] },
   summary: { files: ["summary.tsx", "styles/summary.css"], needs: ["amount", "inspector", "link", "name", "sparkline", "stat"] },
   meter: { files: ["meter.tsx"], needs: ["chart"] },
   progress: { files: ["progress.tsx"], needs: ["chart"] },
