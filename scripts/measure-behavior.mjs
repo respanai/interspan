@@ -157,6 +157,25 @@ const uses = {
     await is("Under a finger too", (it) => it, "", found);
     await is("A finger has 44 pixels on each row", (it) => it, 0, near);
   },
+  async wideSections(p, is) {
+    // How far the name's middle is from its toolbar's, and whether they overlap.
+    const lines = () => [...document.querySelectorAll(".interspan-wide-section")].slice(0, 2).map((part) => {
+      const name = part.querySelector(".interspan-heading-name").getBoundingClientRect(), field = part.querySelector(".interspan-toolbar .interspan-field").getBoundingClientRect();
+      return Math.abs((name.top + name.bottom) / 2 - (field.top + field.bottom) / 2) < 1.5 ? `one line ${name.right <= field.left}` : name.bottom < field.top ? "over" : "through";
+    }).join();
+    await p.setViewportSize({ width: 1300, height: 900 });
+    await is("A toolbar shares the name's line, and stands under it with an action", lines, "one line true,over");
+    await is("The search starts on the page's second column", () => {
+      const [part, field] = [".interspan-wide-section", ".interspan-toolbar .interspan-field"].map((e) => document.querySelector(e).getBoundingClientRect());
+      const gutter = parseFloat(getComputedStyle(document.querySelector(".interspan-toolbar-row")).columnGap);
+      return Math.abs(field.left - part.left - (part.width + gutter) / 4) < 1;
+    }, true);
+    await is("The content takes the whole width", () => { const part = document.querySelector(".interspan-wide-section"); return part.querySelector("table").getBoundingClientRect().width >= part.getBoundingClientRect().width - 1; }, true);
+    await p.setViewportSize({ width: 390, height: 900 });
+    await is("A phone has the name over the toolbar", lines, "over,over");
+    await is("Headings step down by themselves", () => [...document.querySelectorAll("h1,h2,h3,h4,h5")].map((e) => `${e.tagName} ${e.textContent}`).join(), "H1 Usage,H2 Routes,H2 Keys,H3 By owner,H3 By team,H3 Old keys,H4 Unused");
+    await is("The count has its separators", () => document.querySelector(".interspan-wide-section-count").textContent, "1,204");
+  },
   async figures(p, is) {
     const tops = (part) => new Set([...document.querySelectorAll(part)].map((e) => Math.round(e.getBoundingClientRect().top))).size;
     await is("Labels start on one line", tops, 1, ".interspan-stat-label");

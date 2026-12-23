@@ -34,6 +34,13 @@ export default function Page() {
       <Section name="Named section">
         <Example name="layout/section" />
       </Section>
+      <Section name="Wide section">
+        <Example name="layout/wide" />
+        <Text size="body">
+          For a table or a chart on a data page. With no action, a Toolbar it opens with shares the name’s line. A Heading
+          inside is read out one level under the name.
+        </Text>
+      </Section>
       <Section name="Separator">
         <Example name="layout/separator" />
       </Section>
@@ -83,6 +90,10 @@ export default function Page() {
             of="Section"
             rows={[
               ["name", "Heads column 1. The part fills columns 2 to 4."],
+              ["wide", "The name over the part, at the whole width"],
+              ["count", "How many it holds, after the name. With wide"],
+              ["badge", "What it stands at, after the name. With wide"],
+              ["action", "One button at the end of the name’s line. With wide"],
               ["id", "For a link to it"],
               ["children", "The part"],
             ]}

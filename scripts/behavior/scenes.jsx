@@ -134,6 +134,23 @@ const scenes = {
       <Summary name="Atlas" links={["Overview", "Usage", "Models", "Routes", "Limits", "Finance", "Risk"].map((label) => ({ label, href: `#${label}` }))} />
     </div>
   ),
+  // A table that brings its own toolbar, one with an action, and parts in parts.
+  wideSections: () => {
+    const Tool = () => <I.Toolbar><Field label="Search" hideLabel name="q" type="search" value="" onChange={nothing} /></I.Toolbar>;
+    const Rows = () => <Table label="Rows" columns={[{ name: "Name" }]} rows={[["One"]]} />;
+    return (
+      <Page layout="app" brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#">
+        <Heading title="Usage" />
+        <I.Section wide name="Routes" count={1204}><div><Stack><Tool /><Rows /></Stack></div></I.Section>
+        <I.Section wide name="Keys" count="50+" action={<Button size="small" variant="secondary">New key</Button>}>
+          <Tool />
+          <Heading title="By owner" />
+          <Heading title="By team" size="title" />
+          <I.Section wide name="Old keys"><Heading title="Unused" /></I.Section>
+        </I.Section>
+      </Page>
+    );
+  },
   figures: () => (
     <div style={{ width: "304px" }}>
       <Summary

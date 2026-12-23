@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Space } from "./tokens";
 import { flag } from "./flag";
 import { GridViews, type GridViewsProps } from "./grid-views";
+import { WideSection, type WideSectionProps } from "./wide-section";
 
 /** Things one under another, a step of the scale apart. */
 export function Stack(props: {
@@ -155,13 +156,27 @@ export function Cell(props: {
  * In an app (`layout="app"` or `"screen"`) named sections are settings: the first stands a section gap under the page
  * title, each part stops at a field's width (672) so its fields, tables and buttons end on one edge, and every control
  * and line of words in it takes the small size, whatever size each was given, so one column never mixes two heights.
+ * With `wide` it is a part of a data page, a table or a chart: the name stands over it, it takes the whole width, and its
+ * controls keep their size.
  */
-export function Section(props: {
-  id?: string;
-  /** The words over it, or beside it. */
-  name?: string;
-  children: ReactNode;
-}) {
+export function Section(
+  props:
+    | {
+        id?: string;
+        /** The words over it, or beside it. */
+        name?: string;
+        wide?: false;
+        count?: never;
+        badge?: never;
+        action?: never;
+        children: ReactNode;
+      }
+    | ({
+        /** A part of a data page: the name over it, and the whole width under it. */
+        wide: true;
+      } & WideSectionProps),
+) {
+  if (props.wide) return <WideSection {...props} />;
   if (!props.name) {
     return (
       <section className="interspan-section" id={props.id}>
