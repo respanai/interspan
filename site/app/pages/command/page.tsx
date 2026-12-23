@@ -34,7 +34,7 @@ export default function Page() {
           columns={[{ name: "Key", nowrap: true }, { name: "Does" }]}
           rows={[
             [<span key="1"><Kbd>Command</Kbd><Kbd>K</Kbd></span>, "Opens and closes. Ctrl K on Windows and Linux."],
-            [<Kbd key="2">/</Kbd>, "Opens, unless a field has focus."],
+            [<Kbd key="2">/</Kbd>, "Opens, unless a field has focus, or chordOnly is set."],
             [<span key="3"><Kbd>ArrowUp</Kbd><Kbd>ArrowDown</Kbd></span>, "Moves. Wraps at the ends."],
             [<Kbd key="4">Enter</Kbd>, "Opens, copies or runs."],
             [<Kbd key="5">Escape</Kbd>, "Closes."],

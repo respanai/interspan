@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.144.0 (2026-12-23)
+
+- Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).
+- Command: `chordOnly` leaves / alone, for a reader who turned single-key shortcuts off. ⌘K and Ctrl K still open it.
+- The same in `@interspan/solid`.
+
 ## 0.143.0 (2026-12-23)
 
 - Table: a row with a logo or a person beside its name reads from the name's first line. The figures and the menu used to center on the whole row, between the name's two lines.
