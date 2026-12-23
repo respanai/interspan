@@ -31,6 +31,7 @@ export { StickyRow } from "./sticky-row";
 export { Filters, type FilterComparison, type FilterField, type FilterRange, type FilterValue, type FilterValues } from "./filters";
 export { Toaster, toast, type ToastOptions, type ToastTone } from "./toast";
 export { Badge, Method, Status, type BadgeTone, type HttpMethod, type StatusTone } from "./badge";
+export { SidePanel, type SidePanelProps } from "./side-panel";
 export { Inspector, InspectorSection, Properties, type InspectorProps, type InspectorStatus, type Property } from "./inspector";
 export { Segmented, type SegmentedOption } from "./segmented";
 export { Slider } from "./slider";

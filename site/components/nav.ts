@@ -84,6 +84,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "EmptyState", also: "blank first run zero 404 not found error" },
       { name: "AppFrame", also: "app frame toolbar canvas status bar workspace editor timeline board screen shell" },
       { name: "Inspector", also: "side panel sheet drawer details properties dock selected" },
+      { name: "SidePanel", also: "assistant chat drawer sidebar copilot help resize" },
       { name: "Table", also: "grid columns data table sort pagination rows properties" },
       { name: "Video", also: "player video frame scrubber playback controls toolbar rotate speed live" },
       { name: "Figures", also: "stats metrics kpi numbers" },

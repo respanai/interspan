@@ -75,6 +75,7 @@ export default function Page() {
             ["nav", "The contents in groups, and the page you are on. See The nav"],
             ["header", "top, side, both. See Where the header stands", "top"],
             ["rail", "A column held in view beside the text from 1100 px. narrow: the page’s own contents. wide: half the page, for a request and its response."],
+            ["panel", "A SidePanel that stays from page to page, such as an assistant. From 1100 px the page makes room for it."],
             ["mode", "light or dark, always", "The reader’s setting"],
             ["modeSwitch", "A sun or moon switch at the end of a site’s header. An app keeps the mode in Settings, with ModeSetting."],
             ["footer", "position (fixed, end) and what the Footer holds. fixed takes note, links and maker only."],

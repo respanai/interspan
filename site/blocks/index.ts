@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 import ApiKeys from "./api-keys";
 import Article from "./article";
+import Assistant from "./assistant";
 import Changelog from "./changelog";
 import Dashboard from "./dashboard";
 import Plans from "./plans";
@@ -41,6 +42,7 @@ export const BLOCKS: Block[] = [
   { slug: "settings", name: "Settings", description: "Each group named in the first column, its controls one size in one column beside it, and a dialog before deleting.", category: "app", featured: true, madeOf: ["Page", "Field", "Select", "Table", "Segmented", "Slider", "Meter", "RadioGroup", "Checkbox", "Dialog"], Screen: Settings },
   { slug: "runs", name: "Runs board", description: "One screen: a toolbar, a board whose column names hold still while it scrolls, a status line, and the chosen run beside it.", category: "app", featured: true, madeOf: ["Page", "AppFrame", "Grid", "Rows", "Inspector", "Properties"], Screen: Runs },
   { slug: "plans", name: "Sidebar app", description: "An app’s places in a sidebar: the app switch beside the logo, search, places as rows, groups whose names are links, Docs, and who is signed in at its foot.", category: "app", featured: false, madeOf: ["Page", "Command", "Heading", "Table", "Badge"], Screen: Plans },
+  { slug: "assistant", name: "App with an assistant", description: "A chat at the window’s end that the page makes room for, and that goes on while it is closed.", category: "app", featured: true, madeOf: ["Page", "SidePanel", "Message", "PromptBox", "Menu", "BarChart", "Table"], Screen: Assistant },
   { slug: "project", name: "Project page", description: "A project’s tabs and filters stay under the title while its logs scroll by.", category: "app", featured: false, madeOf: ["Page", "Heading", "StickyRow", "TabLinks", "Toolbar", "Table"], Screen: Project },
   { slug: "admin", name: "Admin sidebar", description: "A console’s pages as rows with icons in sections, and a page holding pages under it, open while you are in it.", category: "app", featured: false, madeOf: ["Page", "Heading", "Table"], Screen: Admin },
   { slug: "api-keys", name: "API keys", description: "A titled table of keys with its action, and a dialog that makes one.", category: "app", featured: false, madeOf: ["Page", "Heading", "Table", "Dialog", "Field"], Screen: ApiKeys },

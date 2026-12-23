@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.157.0 (2026-12-23)
+
+A side panel that stays from page to page
+
+- SidePanel: a chat, or other help, at the window's end. Its title, its icon buttons and the PromptBox at its foot hold still while the rest scrolls. Closed, what it holds stays alive, so an answer goes on being written.
+- SidePanel: `follow` keeps the newest words in view until the reader scrolls up, and a button then jumps back. `onResize` lets its edge be dragged or moved with the arrow keys, 360 to 720 px, for the app to remember.
+- SidePanel: opened from a dialog or a sheet it stands on top, and focus goes back to what opened it.
+- Page: `panel` holds one. The page makes room for it from 1100 px, it lies over the page under that, and over all of it on a phone.
+- The same in `@interspan/solid`.
+
 ## 0.156.0 (2026-12-23)
 
 A chart with its actions

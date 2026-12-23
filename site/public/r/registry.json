@@ -1870,6 +1870,42 @@
       ]
     },
     {
+      "name": "interspan-side-panel",
+      "type": "registry:component",
+      "title": "Interspan side-panel",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/scroll-area.json",
+        "https://interspan.respan.ai/r/text.json",
+        "https://interspan.respan.ai/r/page.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/side-panel.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/side-panel.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/side-panel.tsx"
+        },
+        {
+          "path": "packages/pages/src/side-panel-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/side-panel-place.ts"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/side-panel.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/side-panel.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-inspector",
       "type": "registry:component",
       "title": "Interspan inspector",

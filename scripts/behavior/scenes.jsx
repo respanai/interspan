@@ -30,6 +30,45 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  // A chat beside the page: it goes on while closed, follows what is new, and stands over a dialog that opened it.
+  sidePanel: () => {
+    const [open, setOpen] = useValue(false);
+    const [width, setWidth] = useValue(undefined);
+    const [lines, setLines] = useValue(40);
+    const [isAsking, setIsAsking] = useValue(false);
+    window.write = () => setLines((n) => n + 5);
+    window.openAlone = () => setOpen(true);
+    return (
+      <Page
+        layout="app"
+        header="both"
+        home="#"
+        brand={{ logo: "App", href: "#", label: "App" }}
+        nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}
+        panel={
+          <I.SidePanel
+            open={open()}
+            onClose={() => { tell("close")(); setOpen(false); }}
+            title="Assistant"
+            follow
+            width={width()}
+            onResize={(to) => { tell("width")(to ?? "own"); setWidth(() => to); }}
+            actions={<Menu label="Recent" items={[{ name: "One", onSelect: tell("one") }]} />}
+            foot={<I.PromptBox label="Message" value="" onChange={nothing} onSubmit={() => setLines((n) => n + 1)} />}
+          >
+            <Switch label="Kept" />
+            <div id="lines" style={{ height: `${lines() * 24}px` }}>{lines()} lines</div>
+          </I.SidePanel>
+        }
+      >
+        <Button onClick={() => setOpen(true)}>Assistant</Button>
+        <Button onClick={() => setIsAsking(true)}>Budget</Button>
+        <Dialog open={isAsking()} onClose={() => setIsAsking(false)} title="Budget">
+          <Button onClick={() => setOpen(true)}>Ask</Button>
+        </Dialog>
+      </Page>
+    );
+  },
   // A chart with its actions: a menu that waits, a dialog with its rows, a file, a place to link to.
   chartPanel: () => {
     const [state, setState] = useValue(undefined);

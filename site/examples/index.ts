@@ -195,6 +195,7 @@ import select_basic from "./select/basic";
 import select_error from "./select/error";
 import select_sizes from "./select/sizes";
 import sidenote_basic from "./sidenote/basic";
+import sidepanel_basic from "./sidepanel/basic";
 import slider_basic from "./slider/basic";
 import sparkline_table from "./sparkline/table";
 import splitbutton_basic from "./splitbutton/basic";
@@ -455,6 +456,7 @@ export const examples = {
   "select/error": select_error,
   "select/sizes": select_sizes,
   "sidenote/basic": sidenote_basic,
+  "sidepanel/basic": sidepanel_basic,
   "slider/basic": slider_basic,
   "sparkline/table": sparkline_table,
   "splitbutton/basic": splitbutton_basic,

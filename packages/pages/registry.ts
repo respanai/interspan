@@ -76,6 +76,7 @@ export const registry = {
   "chat-reference": { files: ["chat-reference.tsx", "styles/chat.css"], needs: ["link"] },
   "agent-workspace": { files: ["agent-workspace.tsx", "styles/agent-workspace.css"], needs: ["app-frame", "button"] },
   "app-frame": { files: ["app-frame.tsx", "styles/app-frame.css"], needs: ["scroll-area"] },
+  "side-panel": { files: ["side-panel.tsx", "side-panel-place.ts", "tab-stops.ts", "styles/side-panel.css"], needs: ["button", "scroll-area", "text", "page"] },
   inspector: { files: ["inspector.tsx", "dialog-place.ts", "styles/inspector.css"], needs: ["badge", "scroll-area", "text", "layout"] },
   clauses: { files: ["clauses.tsx", "styles/clauses.css"] },
   pager: { files: ["pager.tsx", "styles/pager.css"], needs: ["link"] },
