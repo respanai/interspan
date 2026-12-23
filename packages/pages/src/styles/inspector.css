@@ -164,6 +164,10 @@
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
+/* A button is as wide as its words, as everywhere else. */
+.interspan-inspector-section > .interspan-button:not([data-full-width]) {
+  align-self: flex-start;
+}
 .interspan-inspector-section + .interspan-inspector-section {
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
