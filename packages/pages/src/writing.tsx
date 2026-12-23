@@ -1,6 +1,7 @@
 "use client";
 import type { Ref } from "react";
 import { flag } from "./flag";
+import { Textarea } from "./textarea";
 
 /**
  * A place to write without a box: the page itself takes the words. It grows with the text, so the page scrolls, not the
@@ -20,7 +21,7 @@ export function Writing({ ref, ...props }: {
 }) {
   const isTitle = props.size === "title";
   return (
-    <textarea
+    <Textarea
       ref={ref}
       className="interspan-writing"
       data-size={props.size}

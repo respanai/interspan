@@ -1,0 +1,25 @@
+{
+  "name": "interspan-change",
+  "type": "registry:component",
+  "title": "Interspan change",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.140.1/base.json",
+    "https://interspan.respan.ai/r/0.140.1/chart.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/change.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/change.tsx",
+      "content": "import { changeOf, type GoodWhen } from \"./change-of\";\n\n/**\n * How a number moved against another: +17.5%, or −0.8 pts for a rate. Green when it is good and red when it is bad,\n * which for costs, errors and latency means down: say so with `goodWhen=\"down\"`. neither keeps it gray, for a volume that\n * is neither. With no value it shows nothing.\n */\nexport function Change(props: {\n  /** The share it moved by: 0.175 is +17.5%. From ten times over it reads as a multiple, 28×. */\n  value: number | null | undefined;\n  /** points for a rate, whose change is a difference: 0.004 is +0.4 pts. */\n  unit?: \"percent\" | \"points\";\n  goodWhen?: GoodWhen;\n  /** Read out after it: what it is measured against. */\n  against?: string;\n}) {\n  if (props.value === null || props.value === undefined || !Number.isFinite(props.value)) return null;\n  const { text, tone } = changeOf(props.value, props.unit ?? \"percent\", props.goodWhen ?? \"up\");\n  return (\n    <span className=\"interspan-change\" data-tone={tone}>\n      {text}\n      <span className=\"interspan-visually-hidden\"> against {props.against ?? \"the period before\"}</span>\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/change-of.ts",
+      "type": "registry:file",
+      "target": "components/interspan/change-of.ts",
+      "content": "/** Which way is good news. */\nexport type GoodWhen = \"up\" | \"down\" | \"neither\";\n\n/** A change as words, signed, with its meaning. */\nexport function changeOf(value: number, unit: \"percent\" | \"points\", goodWhen: GoodWhen) {\n  const rounded = Math.round(value * 1000) / 10;\n  const sign = rounded > 0 ? \"+\" : rounded < 0 ? \"−\" : \"\";\n  const size = Math.abs(rounded);\n  // Past ten times over a percentage stops reading, and from almost nothing the multiple does too.\n  const text = unit === \"points\" ? `${sign}${size} pts` : value >= 999 ? \">999×\" : value >= 10 ? `${Math.round(1 + value)}×` : `${sign}${size}%`;\n  const tone: \"success\" | \"error\" | undefined = rounded === 0 || goodWhen === \"neither\" ? undefined : rounded > 0 === (goodWhen === \"up\") ? \"success\" : \"error\";\n  return { text, tone };\n}\n"
+    }
+  ]
+}

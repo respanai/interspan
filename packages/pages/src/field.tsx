@@ -2,6 +2,7 @@
 import { useId, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { DateInput } from "./date-input";
 import { flag, passThrough, type FieldPassThroughProps } from "./flag";
+import { Textarea } from "./textarea";
 import { useValidity } from "./validity";
 
 type Common = {
@@ -135,7 +136,7 @@ export function Field({ ref, ...props }: Common & (Line | Lines)) {
           onBlur={shared.onBlur}
         />
       ) : props.multiline ? (
-        <textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} rows={1} />
+        <Textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} rows={1} />
       ) : (
         <input
           {...shared}

@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.140.1 (2026-12-22)
+
+- PromptBox, Field and Writing: typing stays quick on a long page. Each key restyled the whole page before.
+
 ## 0.140.0 (2026-12-22)
 
 - `interspan lint` also reads components: a borrowed Interspan class, a class that reaches into a component, an Interspan variable set in place. `!important` fails too. `--overrides` leaves an app's own raw values alone.
