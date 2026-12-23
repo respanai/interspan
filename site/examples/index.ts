@@ -215,6 +215,7 @@ import toast_dialog from "./toast/dialog";
 import toast_progress from "./toast/progress";
 import toolbar_basic from "./toolbar/basic";
 import toolbar_heading from "./toolbar/heading";
+import toolbar_inspector from "./toolbar/inspector";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 import tooltip_keys from "./tooltip/keys";
@@ -442,6 +443,7 @@ export const examples = {
   "toast/progress": toast_progress,
   "toolbar/basic": toolbar_basic,
   "toolbar/heading": toolbar_heading,
+  "toolbar/inspector": toolbar_inspector,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
   "tooltip/keys": tooltip_keys,
