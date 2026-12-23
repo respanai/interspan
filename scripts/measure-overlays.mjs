@@ -152,6 +152,40 @@ export async function measureOverlays(browser, base, eq) {
     }
     await p.setViewportSize(window0);
 
+    // One line: a row's figures and menu stand with the name's first line beside its logo, and a button's words stand on the
+    // line of the words beside it, whether a mark comes before them, after them or not at all.
+    const lines = () => p.evaluate(() => {
+      const probe = (el, css) => { const s = document.createElement("span"); s.style.cssText = `display:inline-block;width:0;${css}`; el.prepend(s); const r = s.getBoundingClientRect(); s.remove(); return r; };
+      const base = (el) => probe(el, "height:0").bottom, middle = (el) => { const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+      const table = [...document.querySelectorAll(".interspan-table")].find((el) => el.querySelector("td .interspan-provider-logo"));
+      const rows = table ? [...table.querySelectorAll("tbody tr")].map((row) => {
+        const words = row.querySelector(".interspan-provider-logo + span"), at = base(words), caps = at - probe(words, "height:1cap").height / 2;
+        return Math.max(Math.abs(base(row.children[1]) - at), Math.abs(middle(row.querySelector(".interspan-provider-logo")) - caps), Math.abs(middle(row.querySelector("td:last-child svg")) - caps));
+      }) : [];
+      const buttons = [...document.querySelectorAll(".example-stage .interspan-button:not([data-icon-only]):has(> .interspan-button-icon)")].map((button) => {
+        const line = document.createElement("div"), words = document.createElement("span");
+        button.replaceWith(line); words.textContent = "Words"; line.append(words, button);
+        line.style.cssText = "display:flex;align-items:baseline";
+        const off = Math.abs(base(words) - base(button.querySelector(".interspan-button-label")));
+        line.replaceWith(button);
+        return off;
+      });
+      return { rows: rows.length, row: Math.max(0, ...rows), buttons: buttons.length, button: Math.max(0, ...buttons) };
+    });
+    for (const width of [1440, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await visit("/pages/table/");
+      const table = await lines();
+      eq(`Rows with logos at ${width}`, table.rows, 3);
+      eq(`A row with a logo at ${width} reads from its first line`, table.row, 0, 0.6);
+      eq(`Column edges at ${width} tell their width`, await p.locator(".interspan-table-edge:not([aria-valuenow])").count(), 0);
+      await visit("/pages/button/");
+      const button = await lines();
+      eq(`Buttons with a mark at ${width}`, Number(button.buttons > 1), 1);
+      eq(`A button with a mark at ${width} stands on its words' line`, button.button, 0, 0.6);
+    }
+    await p.setViewportSize(window0);
+
     // Toasts: three at most, pressable over a modal dialog, reached with F6.
     await visit("/pages/toast/");
     const toasts = p.locator(".interspan-toast:not([data-leaving])");

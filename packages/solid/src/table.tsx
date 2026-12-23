@@ -8,7 +8,7 @@ import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
 import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
 import { pressRow, stepRow } from "./table-press";
-import { dragColumn, keyColumn } from "./table-resize";
+import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
@@ -364,7 +364,7 @@ export function Table(props: {
                         role="separator"
                         aria-orientation="vertical"
                         aria-label={`Width of ${at(j).name || "Actions"}`}
-                        aria-valuenow={at(j).width}
+                        ref={(edge) => onMount(() => onCleanup(tellWidth(edge)))}
                         tabIndex={0}
                         onPointerDown={(e) => dragColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
                         onKeyDown={(e) => keyColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}

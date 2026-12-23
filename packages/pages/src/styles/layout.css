@@ -58,6 +58,10 @@
   gap: var(--interspan-gap);
   min-width: 0;
 }
+/* A logo and its name are one thing: where the room is short the name wraps, never away from its logo. */
+.interspan-row:has(> .interspan-provider-logo:first-child + :last-child:not(.interspan-provider-logo)) {
+  flex-wrap: nowrap;
+}
 .interspan-row[data-align="center"] {
   align-items: center;
 }

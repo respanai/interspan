@@ -19,6 +19,9 @@ export default function Page() {
       <Section name="People">
         <Example name="table/people" />
       </Section>
+      <Section name="Logos">
+        <Example name="table/logos" />
+      </Section>
       <Section name="A page at a time">
         <Example name="table/paged" />
       </Section>

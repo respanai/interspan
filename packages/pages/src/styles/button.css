@@ -118,6 +118,14 @@
 .interspan-button-icon {
   display: inline-flex;
   flex: none;
+  align-items: center;
+}
+/* A button's baseline is its first part's. A drawing has none of its own, so the mark carries the words': an unseen letter
+   on its middle. The button then stands on a line of text by its words, or by where they would be. */
+.interspan-button-icon::before {
+  content: "\200b";
+  inline-size: 0;
+  text-box: trim-both cap alphabetic;
 }
 .interspan-button-icon[data-side="left"] {
   margin-inline-end: var(--interspan-space-8);
