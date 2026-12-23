@@ -78,8 +78,9 @@
 .interspan-table thead[data-hidden] th {
   padding-block: 0;
 }
-/* A row is its letters and a step above and below them. */
-.interspan-table tbody :is(th, td) {
+/* A row is its letters and a step above and below them. Only the table's own rows: one inside a row's detail has its own
+   names, which take no line. */
+.interspan-table > tbody > * > :is(th, td) {
   text-box: trim-both cap alphabetic;
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
@@ -105,7 +106,7 @@
   line-height: 0;
   padding-block: calc(var(--interspan-space-16) - (var(--interspan-space-24) - 1cap) / 2);
 }
-.interspan-table tbody tr:last-child :is(th, td) {
+.interspan-table > tbody > tr:last-child > :is(th, td) {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-table [data-align="end"] {
@@ -415,10 +416,10 @@
   }
   /* A row with a column that stands under the rest: the short cells share the first line, its words take the next. */
   table.interspan-table[data-under],
-  table.interspan-table[data-under] :is(thead, tbody) {
+  table.interspan-table[data-under] > :is(thead, tbody) {
     display: block;
   }
-  table.interspan-table[data-under] tr {
+  table.interspan-table[data-under] > * > tr {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -427,10 +428,10 @@
     padding-block: var(--interspan-space-16);
     border-top: var(--interspan-size-line) solid var(--interspan-color-border);
   }
-  table.interspan-table[data-under] tbody tr:last-child {
+  table.interspan-table[data-under] > tbody > tr:last-child {
     border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
   }
-  table.interspan-table[data-under] thead tr {
+  table.interspan-table[data-under] > thead > tr {
     padding-top: 0;
     border-top: 0;
     row-gap: 0;
@@ -438,7 +439,7 @@
   table.interspan-table[data-under] thead[data-hidden] tr {
     padding-block: 0;
   }
-  table.interspan-table[data-under] :is(thead, tbody) :is(th, td) {
+  table.interspan-table[data-under] > :is(thead, tbody) > * > :is(th, td) {
     width: auto;
     padding: 0;
     border: 0;
