@@ -926,6 +926,29 @@
       ]
     },
     {
+      "name": "interspan-toolbar",
+      "type": "registry:component",
+      "title": "Interspan toolbar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/layout.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/toolbar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/toolbar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/toolbar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/toolbar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/toolbar.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-toast",
       "type": "registry:component",
       "title": "Interspan toast",

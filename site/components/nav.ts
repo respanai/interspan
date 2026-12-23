@@ -22,6 +22,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: { name: string; also: string }[]
       { name: "Select", also: "dropdown form choice" },
       { name: "Picker", also: "dropdown filter multiselect date range combobox toolbar" },
       { name: "Filters", also: "filter bar facets query toolbar clear search" },
+      { name: "Toolbar", also: "control row columns table actions view export align" },
       { name: "Checkbox", also: "tick toggle" },
       { name: "RadioGroup", also: "radio options choice" },
       { name: "Segmented", also: "segmented control toggle group button group mode tool switch" },

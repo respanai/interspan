@@ -52,7 +52,7 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-main > .interspan-section + .interspan-section {
   margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-name, .interspan-heading-actions) {
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
 }
@@ -89,6 +89,15 @@
      every page of the app. */
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] {
     grid-template-rows: minmax(var(--interspan-control-small-height), auto);
+  }
+  /* The title's first line stands on the middle of that height, however many lines it or its badges take. */
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] > :is(.interspan-heading-title, .interspan-heading-name):not(.interspan-app-frame-bar *) {
+    align-self: start;
+    margin-block-start: calc((var(--interspan-control-small-height) - 1cap) / 2);
+  }
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] > .interspan-heading-actions:not(.interspan-app-frame-bar *) {
+    align-self: start;
+    margin-block: 0;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
     position: sticky;

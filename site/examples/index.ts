@@ -212,6 +212,8 @@ import tiles_provider from "./tiles/provider";
 import toast_basic from "./toast/basic";
 import toast_dialog from "./toast/dialog";
 import toast_progress from "./toast/progress";
+import toolbar_basic from "./toolbar/basic";
+import toolbar_heading from "./toolbar/heading";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 import tooltip_keys from "./tooltip/keys";
@@ -436,6 +438,8 @@ export const examples = {
   "toast/basic": toast_basic,
   "toast/dialog": toast_dialog,
   "toast/progress": toast_progress,
+  "toolbar/basic": toolbar_basic,
+  "toolbar/heading": toolbar_heading,
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
   "tooltip/keys": tooltip_keys,

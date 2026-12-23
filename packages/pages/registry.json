@@ -1,5 +1,5 @@
 {
-  "version": "0.140.0",
+  "version": "0.141.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -311,6 +311,15 @@
         "field",
         "select",
         "button",
+        "layout"
+      ]
+    },
+    "toolbar": {
+      "files": [
+        "toolbar.tsx",
+        "styles/toolbar.css"
+      ],
+      "needs": [
         "layout"
       ]
     },

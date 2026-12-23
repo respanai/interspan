@@ -49,6 +49,7 @@ export default function Page() {
           rows={[
             [prop("fields"), "The fields, in the order they stand. A false one is left out.", "Required"],
             [prop("value, onChange"), "What is set, by key. {} filters nothing.", "Required"],
+            [prop("hideClear"), "Leaves out Clear all, where the page has one that clears its search too", "false"],
           ]}
         />
       </Section>

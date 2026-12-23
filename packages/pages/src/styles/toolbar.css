@@ -1,0 +1,85 @@
+/* Toolbar and ControlColumn: controls on the page's four columns, so the lines around one control run on into the next. */
+@layer interspan.components {
+.interspan-toolbar {
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.interspan-toolbar-row {
+  display: grid;
+  grid-template-columns: repeat(var(--interspan-layout-columns), minmax(0, 1fr));
+  align-items: center;
+  gap: var(--interspan-space-8) var(--interspan-layout-gutter);
+}
+/* Each filter is a control of the row, beside the search. */
+.interspan-toolbar .interspan-filters {
+  display: contents;
+}
+.interspan-toolbar-row > .interspan-control-column {
+  grid-row: 1;
+  grid-column: -2 / -1;
+}
+.interspan-control-column {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: end;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+/* A quarter of what holds it, less its share of the gutters, and never too narrow for a few words. */
+.interspan-control-column:not(.interspan-toolbar-row > *) {
+  inline-size: max(var(--interspan-space-168), calc((100cqi - var(--interspan-layout-gutter) * 3) / 4));
+}
+/* What opens fills its column: words at the start, arrow at the end, so both make a line down the column. */
+:is(.interspan-toolbar-row, .interspan-control-column) :is(.interspan-clearable, .interspan-segmented, .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only])):not(dialog *) {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+:is(.interspan-toolbar-row, .interspan-control-column) .interspan-button:is([aria-haspopup], .interspan-picker):not([data-icon-only], dialog *) {
+  justify-content: start;
+}
+:is(.interspan-toolbar-row, .interspan-control-column) .interspan-button > .interspan-picker-arrow:not(dialog *) {
+  margin-inline-start: auto;
+}
+:is(.interspan-toolbar-row, .interspan-control-column) .interspan-segmented > button:not(dialog *) {
+  flex: 1 1 0;
+  padding-inline: var(--interspan-space-4);
+}
+/* What acts keeps the width of its words. */
+.interspan-toolbar-row > .interspan-button:not([aria-haspopup], .interspan-picker),
+.interspan-toolbar-row > .interspan-filters > .interspan-button[data-variant="plain"]:not([aria-haspopup]) {
+  justify-self: start;
+}
+@container (max-width: 48rem) {
+  .interspan-toolbar-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* On a phone the search, and what acts on the whole, take the line. */
+@container (max-width: 32rem) {
+  .interspan-toolbar-row :is(.interspan-field, :has(> .interspan-field)):not(.interspan-field *, dialog *),
+  .interspan-toolbar-row > .interspan-control-column {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+}
+.interspan-toolbar-row:is(.interspan-inspector *, .interspan-popover-body *) {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* On a phone a group's controls are a finger high, a switch in it too. */
+@media (max-width: 639px) {
+  .interspan-toolbar-row .interspan-segmented > button {
+    height: calc(var(--interspan-control-height) - var(--interspan-segmented-inset) * 2);
+  }
+}
+/* As in Filters, a finger gets its own room around each control. */
+@media (pointer: coarse) and (min-width: 640px) {
+  .interspan-toolbar-row {
+    row-gap: calc(var(--interspan-size-target) - var(--interspan-control-small-height));
+  }
+}
+}

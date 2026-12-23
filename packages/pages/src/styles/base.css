@@ -259,7 +259,7 @@
    same button. */
 @media (max-width: 639px) {
   .interspan-page[data-layout="app"] .interspan-page-main :is(.interspan-heading-actions, .interspan-row, .interspan-empty-action, .interspan-dialog-actions, .interspan-file-button) > .interspan-button:is([data-size-default], .interspan-picker):not(.interspan-sized *, .interspan-table *),
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-actions > .interspan-button:is([data-size-default], [data-size="small"], .interspan-picker):not(.interspan-sized *) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main :is(.interspan-heading-actions, .interspan-heading-actions > :is(.interspan-control-column, .interspan-clearable, .interspan-floating-anchor), .interspan-heading-actions > .interspan-control-column > :is(.interspan-clearable, .interspan-floating-anchor)) > .interspan-button:is([data-size-default], [data-size="small"], .interspan-picker):not(.interspan-sized *) {
     --interspan-control-height: var(--interspan-control-large-height);
     --interspan-control-padding: var(--interspan-space-16);
     --interspan-control-font: var(--interspan-font-label);
