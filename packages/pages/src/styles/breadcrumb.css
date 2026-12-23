@@ -61,6 +61,7 @@
     content: none;
   }
   .interspan-page[data-layout="app"] .interspan-breadcrumb li:last-child > * {
+    min-inline-size: 0;
     overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
