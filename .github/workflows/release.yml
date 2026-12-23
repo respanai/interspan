@@ -1,61 +1,88 @@
-# Tags new versions and retries missing npm publications for the version on main.
-# The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md.
-# Releases made before this workflow are listed in scripts/release-history.txt and tagged once.
+# Releases every version on main that npm does not have yet, oldest first: a GitHub release with the packed package, then
+# npm. The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md.
+# Two jobs, so no build tool ever runs beside a credential: "build" runs the repository's code with a read-only token,
+# and "publish" only uploads the finished tarballs.
 name: release
 on:
   push:
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: write
+permissions: {}
 concurrency:
   group: release-main
   cancel-in-progress: false
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      versions: ${{ steps.pack.outputs.versions }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Tag earlier releases
-        run: |
-          while read -r tag sha; do
-            if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-              git tag "$tag" "$sha"
-              git push origin "$tag" || echo "could not tag $tag"
-            fi
-          done < scripts/release-history.txt
-      - uses: actions/setup-node@v7
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
+      - name: Pack what npm is missing
+        id: pack
+        run: node scripts/release-pack.mjs release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.pack.outputs.versions != ''
+        with:
+          name: release
+          path: release
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: needs.build.outputs.versions != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      # Signs each package's origin, and lets npm trust this workflow in place of a token.
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm ci
-      # The release carries the packed package, so a project can install a version from it before or without npm.
-      - name: Release this version
-        id: release
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: GitHub releases
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSIONS: ${{ needs.build.outputs.versions }}
         run: |
-          version=$(node -p "require('./packages/pages/package.json').version")
-          if gh release view "v$version" >/dev/null 2>&1; then
-            echo "v$version already has a GitHub release; checking npm publication below"
-          else
-            awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-            (cd packages/pages && npm pack --pack-destination ../..)
-            gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz"
-          fi
-      # Publishes the packages at one version, once an npm token is set as the NPM_TOKEN secret: @interspan/react and
-      # @interspan/solid, one per framework, and interspan, which carries `npx interspan add`.
-      # Each package is checked independently so a failed npm publish can be retried after its GitHub release exists.
-      - name: Publish to npm
+          for version in $VERSIONS; do
+            if gh release view "v$version" >/dev/null 2>&1; then echo "v$version has a GitHub release"; continue; fi
+            gh release create "v$version" --target "$(cat "release/$version/sha")" --title "Interspan $version" \
+              --notes-file "release/$version/notes.md" "release/$version/interspan-$version.tgz" && continue
+            # GitHub refuses a tag on an older commit whose workflows have since changed. npm still gets that version.
+            if [ "$version" = "${VERSIONS##* }" ]; then exit 1; fi
+            echo "::warning::v$version has no GitHub release"
+          done
+      # npm takes the workflow's own identity once each package names it as a trusted publisher, and NPM_TOKEN until then.
+      # The @interspan packages wait, with a warning, while npm has no @interspan organization. Any other failure is real.
+      - name: npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSIONS: ${{ needs.build.outputs.versions }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "No NPM_TOKEN secret: not published"; exit 0; fi
-          for dir in packages/pages packages/react packages/solid; do
-            name=$(node -p "require('./$dir/package.json').name")
-            version=$(node -p "require('./$dir/package.json').version")
-            if npm view --prefer-online "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
-            (cd "$dir" && npm publish --access public)
+          names="interspan"
+          if curl -s https://registry.npmjs.org/-/org/interspan/package | grep -q "Scope not found"; then
+            echo "::warning::npm has no @interspan organization, so @interspan/react and @interspan/solid are not published"
+          else
+            names="interspan @interspan/react @interspan/solid"
+          fi
+          for version in $VERSIONS; do
+            for name in $names; do
+              if npm view --prefer-online "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
+              file=$(echo "$name" | tr -d @ | tr / -)
+              npm publish "./release/$version/$file-$version.tgz" --access public --provenance --ignore-scripts
+            done
           done

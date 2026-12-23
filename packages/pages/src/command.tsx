@@ -62,6 +62,8 @@ type CommandProps = {
   placeholder: string;
   /** The groups listed before anything is typed. Without it, the first one. */
   start?: string[];
+  /** Only ⌘K and Ctrl K open it, never / alone. For a reader who turned single-key shortcuts off (WCAG 2.1.4). */
+  chordOnly?: boolean;
 } & (
   | { icon?: ReactNode; open?: never; onOpenChange?: never }
   /** Held by the page, which draws its own opener. ⌘K, Ctrl K and / still open it. */
@@ -93,7 +95,7 @@ export function Command(props: CommandProps) {
   // The trigger names the platform's key: ⌘ on Apple keyboards, Ctrl elsewhere. Hidden until known, so it never shows the wrong one.
   const hasCommandKey = useSyncExternalStore<boolean | undefined>(keepsStill, isApplePlatform, () => undefined);
 
-  const { items, sources = [], start } = props;
+  const { items, sources = [], start, chordOnly = false } = props;
   const [loaded, setLoaded] = useState<Loaded<CommandItem>[]>([]);
   const loaders = useRef<ReturnType<typeof optionLoader<CommandItem>>[]>([]);
   const stop = () => loaders.current.forEach((loader) => loader.stop());
@@ -147,7 +149,7 @@ export function Command(props: CommandProps) {
       if (e.target instanceof Element && e.target.closest(".interspan-terminal, [role=menu], [role=listbox]")) return;
       if (document.querySelector('dialog[open]:not(.interspan-command), [aria-modal=true]:not(.interspan-command)')) return;
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !chordOnly)) {
         e.preventDefault();
         const current = owners.find((owner) => owner.dialog.open);
         if (current) current.hide();
@@ -159,7 +161,7 @@ export function Command(props: CommandProps) {
       removeEventListener("keydown", onKey);
       owners.splice(owners.indexOf(me), 1);
     };
-  }, [setOpen]);
+  }, [setOpen, chordOnly]);
 
   useEffect(() => {
     const el = ref.current;

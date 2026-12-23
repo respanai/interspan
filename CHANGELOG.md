@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.143.1 (2026-12-23)
+## 0.144.1 (2026-12-23)
 
 - Callout: a note of one line keeps a rule tall enough to read as one.
 - Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
@@ -18,6 +18,12 @@ Semantic versions. Before 1.0, a minor can break.
 - Award: the count shows from 2 up. "×1" says nothing.
 - Picker and Accordion: asked for less motion, the arrow turns at once.
 - Picker: a field whose list has an option for nothing shows that option, not "Choose".
+- The same in `@interspan/solid`.
+
+## 0.144.0 (2026-12-23)
+
+- Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).
+- Command: `chordOnly` leaves / alone, for a reader who turned single-key shortcuts off. ⌘K and Ctrl K still open it.
 - The same in `@interspan/solid`.
 
 ## 0.143.0 (2026-12-23)
