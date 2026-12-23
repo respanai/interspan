@@ -88,6 +88,38 @@ const uses = {
     await p.keyboard.press("Escape");
     await is("A refused close leaves the dialog open", () => [window.told.join(), document.querySelectorAll("dialog[open]").length].join(), "asked,1");
   },
+  async times(p, is) {
+    const said = () => [...document.querySelectorAll(".interspan-time")].map((e) => e.textContent).join("; ");
+    const tip = () => [...document.querySelectorAll(".interspan-tooltip:popover-open > *")].map((e) => e.textContent.replace(/\d+ years/, "N years")).join("; ");
+    await is("Times say when", said, "Nov 3, 2020, 6:56 PM; Nov 3, 2020; 1 minute ago; Never");
+    await p.locator("time").first().hover();
+    await p.waitForTimeout(400);
+    await is("The exact time, its end, its zone and its age are under the pointer", tip, "Nov 3, 2020, 6:56 PM to 7:12 PM UTC; N years ago");
+    await p.evaluate(() => window.setZone("Asia/Tokyo"));
+    await is("The zone around them changes a time and leaves a day", () => [...document.querySelectorAll("time")].slice(0, 2).map((e) => e.textContent).join("; "), "Nov 4, 2020, 3:56 AM; Nov 3, 2020");
+    await p.waitForTimeout(11_000);
+    await is("A time keeps up with the clock", () => document.querySelectorAll("time")[2].textContent, "2 minutes ago");
+  },
+  async refresh(p, is) {
+    // Where each button stands, against where it stood first.
+    const hasStayed = () => {
+      const places = [...document.querySelectorAll("button")].map((e) => { const { x, y, width, height } = e.getBoundingClientRect(); return [x, y, width, height].join(); }).join(" ");
+      return (window.stood ??= places) === places;
+    };
+    const icon = p.locator("button").first();
+    await p.evaluate(hasStayed);
+    for (const state of ["stale", "running", "failed"]) {
+      await p.evaluate((next) => window.setState(next), state);
+      await is(`A refresh keeps its size when ${state}`, hasStayed, true);
+      if (state === "running") await icon.click({ force: true });
+      if (state === "running") await is("A press while it runs reads nothing", () => window.told.join(), "");
+    }
+    await is("After a failure it offers another try", () => [...document.querySelectorAll("button")].map((e) => e.getAttribute("aria-label") ?? e.innerText.trim()).join(), "Retry Stripe,Retry");
+    await icon.click();
+    await is("Another try reads again", () => window.told.join(), "read");
+    await p.keyboard.press("Tab");
+    await is("In focus it says the source and the age", () => [...document.querySelectorAll(".interspan-tooltip:popover-open > *")].map((e) => e.textContent).join("; "), "Stripe; Failed. Last updated 3 hours ago");
+  },
   async pendingButton(p, is) {
     await p.keyboard.press("Tab");
     await p.keyboard.press("Enter");

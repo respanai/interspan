@@ -34,6 +34,7 @@ import {
 import { useLabelLine } from "./line-chart";
 import { say } from "./words";
 import { highest, lonePoints, pathOf } from "./chart-format";
+import { useTimeZone } from "./time-zone";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
 export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & { format?: ChartFormat };
@@ -80,11 +81,13 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const hidden = props.hidden ?? NO_HIDDEN;
   const series = parts.filter((s) => !hidden.includes(s.key));
   const line = over && !hidden.includes(over.key) ? over : undefined;
-  const clock = clockOf(props.timeZone);
+  const around = useTimeZone();
+  const timeZone = props.timeZone ?? around;
+  const clock = clockOf(timeZone);
   const kind = xKindOf(rows, props.x);
   // A server counts its days in its own zone, so times left to the reader are written once the page is here.
   const isHydrated = useHydrated();
-  const isTimed = kind !== "time" || props.timeZone !== undefined || isHydrated;
+  const isTimed = kind !== "time" || timeZone !== undefined || isHydrated;
   const xs = rows.map((r, i) => xNumber(r, props.x, kind, i, clock));
   const step = kind === "time" ? stepOf(xs) : 1;
   const [plotRef, box] = usePlotSize();
@@ -276,7 +279,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${props.timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >

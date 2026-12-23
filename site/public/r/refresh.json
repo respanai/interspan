@@ -1,0 +1,34 @@
+{
+  "name": "interspan-refresh",
+  "type": "registry:component",
+  "title": "Interspan refresh",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/button.json",
+    "https://interspan.respan.ai/r/time.json",
+    "https://interspan.respan.ai/r/time-zone.json",
+    "https://interspan.respan.ai/r/tooltip.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/refresh.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/refresh.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/refresh.tsx",
+      "content": "\"use client\";\nimport { Button } from \"./button\";\nimport { flag } from \"./flag\";\nimport { sayFreshness, type RefreshState } from \"./refresh-words\";\nimport { useTicking } from \"./time\";\nimport { AGES, SECONDS, type TimeValue } from \"./time-words\";\nimport { useTimeZone } from \"./time-zone\";\nimport { Tooltip } from \"./tooltip\";\nimport { say } from \"./words\";\n\n/**\n * Reads data again. Under a pointer or in focus it says where the data comes from and how old it is. The page runs the\n * read and says how it stands; the button keeps its size in every state. When a read fails, say why on the page.\n */\nexport function Refresh(\n  props: {\n    /** Where the data comes from: \"Stripe\". */\n    source: string;\n    /** When it was last read. null: not yet. Left out, its age is not said. */\n    updated?: TimeValue | null;\n    /** The words on the button: \"Sync from OpenRouter\". Left out, it is an icon. */\n    label?: string;\n    /** Reads it again, or tries again after a failure. */\n    onRefresh: () => void;\n  } & RefreshState,\n) {\n  const zone = useTimeZone();\n  const { source, label } = props;\n  const state = props.state ?? \"fresh\";\n  const detail = useTicking(state === \"running\" ? SECONDS : AGES, () => sayFreshness({ ...props, now: Date.now(), zone }));\n  const isFailed = state === \"failed\";\n  const glyph = <span className=\"interspan-refresh-glyph\" />;\n  const mark = state === \"stale\" || isFailed ? <span className=\"interspan-refresh-mark\" data-state={state} /> : null;\n  const shared = { pending: state === \"running\", onClick: () => props.onRefresh() };\n  if (!label) return <Button {...shared} icon={<>{glyph}{mark}</>} label={say(isFailed ? \"Retry {source}\" : \"Refresh {source}\", { source })} detail={detail || undefined} />;\n  // Each stands with its own glyph, so the shorter is still centred on the button.\n  const words = [label, say(\"Retry\")].map((said) => (\n    <span key={said}>\n      <span className=\"interspan-button-icon\" data-side=\"left\" aria-hidden=\"true\">\n        {glyph}\n      </span>\n      {said}\n    </span>\n  ));\n  return (\n    <Tooltip content={source} detail={detail || undefined}>\n      <Button {...shared}>\n        <span className=\"interspan-refresh-words\" data-failed={flag(isFailed)}>\n          {words}\n        </span>\n        {mark}\n      </Button>\n    </Tooltip>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/refresh-words.ts",
+      "type": "registry:file",
+      "target": "components/interspan/refresh-words.ts",
+      "content": "// How a Refresh stands, in words. Plain functions, no framework, so every build shares them.\n\nimport { ageOf, elapsed, momentOf, type TimeValue } from \"./time-words\";\nimport { say } from \"./words\";\n\nexport type RefreshState =\n  | {\n      /** fresh (the default). stale: out of date, an orange mark. failed: the last read did not work, a red mark, and the button says Retry. running: a ring turns and presses do nothing. */\n      state?: \"fresh\" | \"stale\" | \"failed\";\n      since?: never;\n    }\n  | {\n      state: \"running\";\n      /** When this read began. The tooltip counts from it. */\n      since?: TimeValue | null;\n    };\n\n/** The second line of its tooltip: how old the data is, or how long the read has run. Empty where nothing is known. */\nexport function sayFreshness({ state, since, updated, zone, now }: RefreshState & { updated?: TimeValue | null; zone: string | undefined; now: number }): string {\n  if (state === \"running\") {\n    const began = momentOf(since);\n    return began ? say(\"Running for {time}\", { time: elapsed(began.at, now) }) : say(\"Running\");\n  }\n  const read = momentOf(updated);\n  const age = read && ageOf(read, zone, now);\n  if (state === \"failed\") return age ? say(\"Failed. Last updated {age}\", { age }) : say(\"Failed\");\n  if (state === \"stale\") return age ? say(\"Updated {age}, out of date\", { age }) : say(\"Out of date\");\n  return age ? say(\"Updated {age}\", { age }) : updated === undefined ? \"\" : say(\"Not updated yet\");\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/refresh.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/refresh.css",
+      "content": "/* Refresh: a Button with one glyph, and a mark in its corner when the data is out of date or could not be read. */\n@layer interspan.components {\n.interspan-refresh-glyph {\n  width: var(--interspan-size-box);\n  height: var(--interspan-size-box);\n  background: currentColor;\n  mask: var(--interspan-glyph-rotate) center / 100% no-repeat;\n}\n/* Flush in the button's corner, so it takes no room and lies on no drawing, at any size. */\n.interspan-refresh-mark {\n  position: absolute;\n  inset-block-start: 0;\n  inset-inline-end: 0;\n  width: var(--interspan-size-dot);\n  height: var(--interspan-size-dot);\n  background: var(--interspan-color-warning);\n}\n.interspan-refresh-mark[data-state=\"failed\"] {\n  background: var(--interspan-color-error);\n}\n/* Its words and \"Retry\" share one cell, so the button keeps the longer width. */\n.interspan-refresh-words {\n  display: inline-grid;\n}\n.interspan-refresh-words > * {\n  grid-area: 1 / 1;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n.interspan-refresh-words:not([data-failed]) > :last-child,\n.interspan-refresh-words[data-failed] > :first-child {\n  visibility: hidden;\n}\n}\n"
+    }
+  ]
+}

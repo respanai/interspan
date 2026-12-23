@@ -43,7 +43,7 @@ export default function Page() {
           ["previous", "The same measure, the period before. null keeps its line while loading"],
           ["goodWhen", "up, down, neither", "up"],
           ["trend", "The values that led here"],
-          ["note", "A few words under the number. Without href it can hold a Link or a <time>"],
+          ["note", "A few words under the number. Without href it can hold a Link or a Time"],
           ["href", "The page with its rows"],
         ]}
       />

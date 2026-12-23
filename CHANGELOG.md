@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.153.0 (2026-12-23)
+
+Times that read the same everywhere, and a refresh button
+
+- Time: when something was or will be, as "2 hours ago", "Nov 3, 2026" or "Oct 27, 6:56 PM". The exact time and its zone are under the pointer, with an end time for a span. It keeps up with the clock.
+- TimeZone: put one around the app, and every Time and chart inside follows it.
+- Refresh: reads data again, as an icon or with words. It shows fresh, out of date, running and failed in one size, and says the source and the age under the pointer.
+- Button: an icon alone can say a second line in its tooltip with `detail`.
+- The same in `@interspan/solid`.
+
 ## 0.152.5 (2026-12-23)
 
 - Table: a screen reader names a column by its name alone. With `onResize` it added the column's width, and with `selection` the box's label, over every cell.

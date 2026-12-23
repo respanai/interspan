@@ -17,7 +17,7 @@ type StatNote =
     }
   | {
       href?: never;
-      /** A few words under the number, which can hold a Link or a <time>. */
+      /** A few words under the number, which can hold a Link or a Time. */
       note?: ReactNode;
     };
 

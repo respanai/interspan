@@ -3,6 +3,7 @@
 
 /** Every word Interspan writes itself. {braces} hold what the component fills in. */
 export const WORDS = [
+  "{age} ago",
   "{count} pixels",
   "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms.",
   "{label}. Arrow keys move along it.",
@@ -48,6 +49,7 @@ export const WORDS = [
   "Could not search.",
   "Create in {name}",
   "Custom",
+  "{count}d",
   "Dark",
   "Decrease {label}",
   "{title}, details",
@@ -66,6 +68,7 @@ export const WORDS = [
   "Error",
   "Example {number}",
   "Failed",
+  "Failed. Last updated {age}",
   "Fewer {unit}",
   "{files} files",
   "Filters",
@@ -74,20 +77,25 @@ export const WORDS = [
   "Forecast",
   "From",
   "Good to know",
+  "{count}h",
   "{name}, high",
   "High priority",
+  "in {age}",
   "Increase {label}",
   "Jump to latest",
+  "just now",
   "Level {level}",
   "Light",
   "Live",
   "Loading page",
   "{name}, low",
   "Low priority",
+  "{count}m",
   "Medium priority",
   "Menu",
   "Menu, {attention}",
   "Message actions",
+  "{count}mo",
   "Mode",
   "Mono typeface",
   "More",
@@ -105,6 +113,7 @@ export const WORDS = [
   "No matches for “{query}”",
   "No priority",
   "Not counted",
+  "Not updated yet",
   "Not yet",
   "Note",
   "Notifications",
@@ -118,6 +127,7 @@ export const WORDS = [
   "Open in Claude",
   "Options",
   "{min} or more",
+  "Out of date",
   "Pages",
   "Pause",
   "Pick a day",
@@ -129,16 +139,19 @@ export const WORDS = [
   "Project",
   "Projects",
   "Range",
+  "Refresh {source}",
   "Remove your reaction",
   "{removed} removed",
   "Rename…",
   "Replying to",
   "Required",
   "Retry",
+  "Retry {source}",
   "{size} rows",
   "Rows on a page",
   "Run",
   "Running",
+  "Running for {time}",
   "Saved",
   "Search",
   "Search {label}",
@@ -163,6 +176,7 @@ export const WORDS = [
   "Times in {zone}",
   "Tip",
   "To",
+  "today",
   "{from} to {to}",
   "Top level",
   "Total",
@@ -172,15 +186,19 @@ export const WORDS = [
   "Type to search",
   "Unassigned",
   "Up to {max}",
+  "Updated {age}",
+  "Updated {age}, out of date",
   "Urgent",
   "Use “{typed}”",
   "Use {count} characters or fewer",
   "Use {count} characters or more",
   "View as Markdown",
+  "{count}w",
   "Waiting",
   "Warning",
   "Width of {name}",
   "Workspaces",
+  "{count}y",
 ] as const;
 
 export type Word = (typeof WORDS)[number];
@@ -220,4 +238,19 @@ export function sayDate(date: Date | number, options: Intl.DateTimeFormatOptions
   const known = formats.get(key) ?? new Intl.DateTimeFormat(locale, options);
   formats.set(key, known);
   return known.format(date);
+}
+
+const zones = new Map<string, boolean>();
+/** Whether this browser knows a time zone by its name ("UTC", "America/Los_Angeles"). */
+export function isTimeZone(name: string): boolean {
+  const known = zones.get(name);
+  if (known !== undefined) return known;
+  let is = true;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: name });
+  } catch {
+    is = false;
+  }
+  zones.set(name, is);
+  return is;
 }

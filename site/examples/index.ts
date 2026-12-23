@@ -173,6 +173,8 @@ import radiogroup_basic from "./radiogroup/basic";
 import radiogroup_described from "./radiogroup/described";
 import radiogroup_error from "./radiogroup/error";
 import radiogroup_small from "./radiogroup/small";
+import refresh_basic from "./refresh/basic";
+import refresh_states from "./refresh/states";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_open from "./rows/open";
@@ -222,6 +224,9 @@ import text_tones from "./text/tones";
 import tiles_basic from "./tiles/basic";
 import tiles_posts from "./tiles/posts";
 import tiles_provider from "./tiles/provider";
+import time_basic from "./time/basic";
+import time_span from "./time/span";
+import time_zone from "./time/zone";
 import toast_basic from "./toast/basic";
 import toast_dialog from "./toast/dialog";
 import toast_progress from "./toast/progress";
@@ -415,6 +420,8 @@ export const examples = {
   "radiogroup/described": radiogroup_described,
   "radiogroup/error": radiogroup_error,
   "radiogroup/small": radiogroup_small,
+  "refresh/basic": refresh_basic,
+  "refresh/states": refresh_states,
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/open": rows_open,
@@ -464,6 +471,9 @@ export const examples = {
   "tiles/basic": tiles_basic,
   "tiles/posts": tiles_posts,
   "tiles/provider": tiles_provider,
+  "time/basic": time_basic,
+  "time/span": time_span,
+  "time/zone": time_zone,
   "toast/basic": toast_basic,
   "toast/dialog": toast_dialog,
   "toast/progress": toast_progress,
