@@ -21,6 +21,15 @@
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-regular);
 }
+/* Its choice is in ink already, so under a pointer the soft parts beside it, its label and its arrow, come up to it. */
+@media (hover: hover) {
+  .interspan-picker[data-variant="plain"]:not(:disabled):hover > .interspan-picker-arrow {
+    background: var(--interspan-color-text);
+  }
+  .interspan-picker[data-variant="plain"]:not(:disabled):hover .interspan-picker-label {
+    color: var(--interspan-color-text);
+  }
+}
 .interspan-picker:disabled .interspan-picker-label {
   color: inherit;
 }

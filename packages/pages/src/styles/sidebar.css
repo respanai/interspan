@@ -190,20 +190,29 @@ button.interspan-scope {
   margin-inline-start: calc(var(--interspan-space-8) * -1);
   padding-inline: var(--interspan-control-small-padding);
 }
-.interspan-header .interspan-scope-workspace::after {
+/* The slash leads the project, so a workspace's name cut short keeps it. */
+.interspan-header .interspan-scope-workspace + .interspan-scope-project::before {
   content: "/";
   margin-inline: var(--interspan-space-8);
   color: var(--interspan-color-text-tertiary);
+  font-weight: var(--interspan-font-weight-regular);
 }
 .interspan-header .interspan-scope-names > span {
   /* Trimmed to its capitals, as a button's words are, so the names and the actions stand on one line. */
   text-box: trim-both cap alphabetic;
   max-inline-size: calc(var(--interspan-unit) * 28);
 }
+/* A long name gives way, never the menu's button past the page's edge. */
+.interspan-header-home:has(> .interspan-scope) {
+  min-inline-size: 0;
+}
 /* On a phone the project says it; the workspace is in the list. */
 @media (max-width: 639px) {
   .interspan-header .interspan-scope-workspace {
     display: none;
+  }
+  .interspan-header .interspan-scope-workspace + .interspan-scope-project::before {
+    content: none;
   }
   .interspan-header .interspan-scope {
     margin-inline-start: 0;
