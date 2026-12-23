@@ -3,6 +3,8 @@ import accordion_basic from "./accordion/basic";
 import accordion_compact from "./accordion/compact";
 import accordion_controlled from "./accordion/controlled";
 import agentworkspace_basic from "./agentworkspace/basic";
+import amount_basic from "./amount/basic";
+import amount_sentence from "./amount/sentence";
 import appframe_board from "./appframe/board";
 import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
@@ -137,6 +139,10 @@ import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
+import name_basic from "./name/basic";
+import name_long from "./name/long";
+import name_search from "./name/search";
+import name_sentence from "./name/sentence";
 import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
@@ -196,6 +202,9 @@ import stepper_calculator from "./stepper/calculator";
 import steps_basic from "./steps/basic";
 import steps_done from "./steps/done";
 import stickyrow_basic from "./stickyrow/basic";
+import summary_basic from "./summary/basic";
+import summary_loading from "./summary/loading";
+import summary_page from "./summary/page";
 import switch_basic from "./switch/basic";
 import switch_settings from "./switch/settings";
 import table_basic from "./table/basic";
@@ -250,6 +259,8 @@ export const examples = {
   "accordion/compact": accordion_compact,
   "accordion/controlled": accordion_controlled,
   "agentworkspace/basic": agentworkspace_basic,
+  "amount/basic": amount_basic,
+  "amount/sentence": amount_sentence,
   "appframe/board": appframe_board,
   "areachart/stacked": areachart_stacked,
   "artifactframe/basic": artifactframe_basic,
@@ -384,6 +395,10 @@ export const examples = {
   "modeswitch/basic": modeswitch_basic,
   "motion/press": motion_press,
   "motion/row": motion_row,
+  "name/basic": name_basic,
+  "name/long": name_long,
+  "name/search": name_search,
+  "name/sentence": name_sentence,
   "onetimecode/basic": onetimecode_basic,
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
@@ -443,6 +458,9 @@ export const examples = {
   "steps/basic": steps_basic,
   "steps/done": steps_done,
   "stickyrow/basic": stickyrow_basic,
+  "summary/basic": summary_basic,
+  "summary/loading": summary_loading,
+  "summary/page": summary_page,
   "switch/basic": switch_basic,
   "switch/settings": switch_settings,
   "table/basic": table_basic,

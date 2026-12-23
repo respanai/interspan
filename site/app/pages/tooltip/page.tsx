@@ -28,6 +28,7 @@ export default function Page() {
             ["children", "What it is over"],
             ["keys", "The keys that do the same, by name"],
             ["detail", "A second line, for what the words leave open"],
+            ["whenCut", "Only where an ellipsis ends the words under it, to say them whole"],
             ["open", "Holds it open", "Follows the pointer"],
           ]}
         />
@@ -36,7 +37,8 @@ export default function Page() {
             of="HoverCard"
             rows={[
               ["title, description", "A title over its line", "Required"],
-              ["preview", "In place of a title: the thing itself, a specimen or a picture"],
+              ["preview", "In place of a title: a specimen, a picture or a Summary"],
+              ["onArrive", "The pointer or the focus arrived: start loading what the card shows"],
               ["children", "What it is over"],
             ]}
           />

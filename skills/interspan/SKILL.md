@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.153.1/interspan-solid-0.153.1.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.154.0/interspan-solid-0.154.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -87,6 +87,7 @@ Read a component's page before using it, for its props and examples: https://int
 ### Text
 
 - [Accordion](https://interspan.respan.ai/pages/accordion.md): Questions that open to show their answers.
+- [Amount](https://interspan.respan.ai/pages/amount.md): A short number. The exact one is under the pointer.
 - [Badge](https://interspan.respan.ai/pages/badge.md): A short tag beside a name, and the method before an endpoint.
 - [Callout](https://interspan.respan.ai/pages/callout.md): A note beside the text.
 - [Clauses](https://interspan.respan.ai/pages/clauses.md): Numbered sections for terms and policies.
@@ -95,6 +96,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Compare](https://interspan.respan.ai/pages/compare.md): The right way beside the wrong way.
 - [Heading](https://interspan.respan.ai/pages/heading.md): A title, the line under it and its actions, spaced as one unit.
 - [List](https://interspan.respan.ai/pages/list.md): Bullets, numbers, ruled lines or a compact plain list.
+- [Name](https://interspan.respan.ai/pages/name.md): What a thing is called: a project, a person, a model.
 - [Prose](https://interspan.respan.ai/pages/prose.md): Styles for plain HTML, from Markdown or a CMS.
 - [Quote](https://interspan.respan.ai/pages/quote.md): Words someone said, and who said them.
 - [Sidenote](https://interspan.respan.ai/pages/sidenote.md): A note in the margin, level with the paragraph it belongs to.
@@ -154,6 +156,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Progress](https://interspan.respan.ai/pages/progress.md): How far a body of work has come, part by part.
 - [Sparkline](https://interspan.respan.ai/pages/sparkline.md): A trend in the space of a word.
 - [Stat](https://interspan.respan.ai/pages/stat.md): One number, and how it moved.
+- [Summary](https://interspan.respan.ai/pages/summary.md): What is known about one thing, in a card.
 
 ## Typography
 

@@ -62,6 +62,9 @@
 @import "./styles/tiles.css";
 @import "./styles/mode.css";
 @import "./styles/tooltip.css";
+@import "./styles/amount.css";
+@import "./styles/name.css";
+@import "./styles/summary.css";
 @import "./styles/time.css";
 @import "./styles/refresh.css";
 @import "./styles/toast.css";

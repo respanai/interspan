@@ -3,6 +3,7 @@ export { LineChart, AreaChart } from "./line-chart";
 export { BarChart } from "./bar-chart";
 export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";
+export { Summary, type SummaryFigure, type SummaryItem, type SummaryProps } from "./summary";
 export { Change } from "./change";
 export type { GoodWhen } from "./change-of";
 export { Meter, Share } from "./meter";

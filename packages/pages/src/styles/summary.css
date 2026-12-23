@@ -1,0 +1,104 @@
+/* Summary: the parts of a thing in one column, a step apart, in the sizes of a card. On a page it is a sheet on a hairline. In a
+   HoverCard the card is the sheet, at the width of its other cards. */
+@layer interspan.components {
+.interspan-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--interspan-space-24);
+  padding: var(--interspan-space-16);
+  background: var(--interspan-color-bg-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text);
+}
+.interspan-hover-card > .interspan-summary {
+  inline-size: calc(var(--interspan-space-168) + var(--interspan-space-104));
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+}
+.interspan-summary-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--interspan-space-12);
+}
+/* A name is a grid, so its words are what is trimmed to their capitals. */
+.interspan-summary .interspan-name-words {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-summary-head > .interspan-name {
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-summary-line {
+  overflow-wrap: anywhere;
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+/* Three equal places, however many there are, so a number stands in one place from card to card. */
+.interspan-summary-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--interspan-space-16);
+}
+.interspan-summary .interspan-stat {
+  row-gap: var(--interspan-space-12);
+}
+.interspan-summary .interspan-stat-value {
+  font-size: var(--interspan-text-body);
+  font-weight: var(--interspan-font-weight-regular);
+}
+.interspan-summary .interspan-stat-foot {
+  margin-block-start: 0;
+}
+/* One width for the names, so values start at one edge from card to card. */
+.interspan-summary .interspan-properties {
+  grid-template-columns: var(--interspan-space-104) minmax(0, 1fr);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.interspan-summary-list {
+  display: grid;
+  gap: var(--interspan-space-12);
+}
+.interspan-summary-list > p {
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-summary-list > ol {
+  display: grid;
+  gap: var(--interspan-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.interspan-summary-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  align-items: baseline;
+  column-gap: var(--interspan-space-16);
+}
+.interspan-summary-value {
+  text-box: trim-both cap alphabetic;
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+/* The links stand under a line from edge to edge. */
+.interspan-summary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-12) var(--interspan-space-16);
+  margin-inline: calc(var(--interspan-space-16) * -1);
+  padding: var(--interspan-space-16) var(--interspan-space-16) 0;
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+}
+.interspan-summary-links > .interspan-link {
+  font: inherit;
+  letter-spacing: inherit;
+}
+}

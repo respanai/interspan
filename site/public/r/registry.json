@@ -338,6 +338,63 @@
       ]
     },
     {
+      "name": "interspan-amount",
+      "type": "registry:component",
+      "title": "Interspan amount",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/amount.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/amount.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/amount.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-format.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-format.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/amount.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/amount.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-name",
+      "type": "registry:component",
+      "title": "Interspan name",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/name.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/name.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/name.tsx"
+        },
+        {
+          "path": "packages/pages/src/name-marks.ts",
+          "type": "registry:file",
+          "target": "components/interspan/name-marks.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/name.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/name.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-time-zone",
       "type": "registry:component",
       "title": "Interspan time-zone",
@@ -2216,6 +2273,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/amount.json",
         "https://interspan.respan.ai/r/change.json",
         "https://interspan.respan.ai/r/chart.json",
         "https://interspan.respan.ai/r/link.json",
@@ -2228,6 +2286,34 @@
           "path": "packages/pages/src/stat.tsx",
           "type": "registry:file",
           "target": "components/interspan/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-summary",
+      "type": "registry:component",
+      "title": "Interspan summary",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/amount.json",
+        "https://interspan.respan.ai/r/inspector.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/name.json",
+        "https://interspan.respan.ai/r/sparkline.json",
+        "https://interspan.respan.ai/r/stat.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/summary.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/summary.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/summary.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/summary.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/summary.css"
         }
       ]
     },

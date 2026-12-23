@@ -39,6 +39,7 @@ export default function Page() {
           ["value", "The number, or a word. Left out while loading"],
           ["help", "What the label means, under the pointer or in focus"],
           ["muted", "Nothing to count: the value in gray"],
+          ["tone", "warning, error: the number itself is bad, as a balance under zero is"],
           ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
           ["previous", "The same measure, the period before. null keeps its line while loading"],
           ["goodWhen", "up, down, neither", "up"],
