@@ -10,6 +10,19 @@ const within = (width: number) => Math.round(Math.min(MOST, Math.max(LEAST, widt
 const headOf = (handle: HTMLElement) => handle.closest("th") as HTMLElement;
 const widthOf = (head: HTMLElement) => head.getBoundingClientRect().width / zoomAt(head);
 
+/** Tells a screen reader how wide the column is, set by hand or by the table, and how narrow and wide it can be made. */
+export function tellWidth(handle: HTMLElement) {
+  const head = headOf(handle);
+  const observer = new ResizeObserver(() => {
+    const width = Math.round(widthOf(head));
+    handle.setAttribute("aria-valuemin", String(Math.min(LEAST, width)));
+    handle.setAttribute("aria-valuemax", String(Math.max(MOST, width)));
+    handle.setAttribute("aria-valuenow", String(width));
+  });
+  observer.observe(head);
+  return () => observer.disconnect();
+}
+
 /** Drags a column's edge. The column follows the pointer, and the page is told once, when it is let go. */
 export function dragColumn(e: PointerEvent, handle: HTMLElement, onResize: (width: number) => void) {
   if (e.button !== 0) return;

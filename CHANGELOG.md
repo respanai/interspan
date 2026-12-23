@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.143.0 (2026-12-23)
+
+- Table: a row with a logo or a person beside its name reads from the name's first line. The figures and the menu used to center on the whole row, between the name's two lines.
+- Table: marks at a row's end stand on the same line, alone or grouped in a `div` or `span`.
+- Table: a column's edge tells a screen reader its width, set by hand or not.
+- Button: with a mark before its words, or a mark alone, it stands on the line of the words beside it. It sat up to 3 off.
+- Row: a logo and its name stay side by side on a narrow screen. The name wraps instead of dropping under the logo.
+- ProviderLogo at the icon size, and Avatar: centered on the capitals beside them in any row set by baseline.
+- The same in `@interspan/solid`.
+
 ## 0.142.0 (2026-12-23)
 
 - Toolbar: controls on the page's four columns. Each takes one, words at the start and arrow at the end, and a second row stands on the lines of the first. `end` keeps the last column of the first row, for View and Export.

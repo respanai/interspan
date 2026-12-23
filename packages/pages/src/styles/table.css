@@ -237,22 +237,17 @@
   max-inline-size: none;
 }
 /* A mark alone (a row's menu) is a step smaller than a button with words and never hangs: open it is filled, and the fill
-   ends where the row's line does. It has no letters to share the row's baseline, so without the shift it would stand
-   on it. Its middle goes to the middle of the capitals beside it. */
+   ends where the row's line does. */
 .interspan-table td .interspan-button[data-icon-only] {
   width: var(--interspan-space-24);
   height: var(--interspan-space-24);
-  inset-block-start: calc(var(--interspan-button-icon-size) / 2 - 0.5cap);
 }
 .interspan-table td .interspan-button-label {
   flex: none;
 }
-/* Several marks grouped at a row's end are centered by their group, so none needs that shift, and they add nothing to its height. */
-.interspan-table td > :is(span, div):not(.interspan-floating-anchor) .interspan-button[data-icon-only] {
-  inset-block-start: 0;
-}
+/* Several marks grouped at a row's end add nothing to its height. */
 .interspan-table td:last-child > :is(span, div):has(> .interspan-button[data-icon-only]:last-child, > .interspan-floating-anchor:last-child > .interspan-button[data-icon-only]) {
-  margin-block: calc(var(--interspan-space-4) * -1.5);
+  margin-block: calc((1cap - var(--interspan-space-24)) / 2);
   justify-content: flex-end;
 }
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):first-child {
@@ -481,8 +476,9 @@
 }
 /* A row holding a drawing (a sparkline, a meter, a picture) centers every cell on the row's middle: a drawing has no
    baseline of its own, so lining up by baseline would drag the row's words down to the drawing's bottom edge. Single lines
-   of words centered in one row still share a baseline. A button's own mark is not a drawing: its row reads from the top. */
-.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, :is(img, svg):not(.interspan-button *)) > td {
+   of words centered in one row still share a baseline. A small mark is not a drawing: a button's own, a logo or a person
+   beside the name, or anything hidden from readers inside a cell's words. Its row reads from the first line. */
+.interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, td > :is(img, svg):not(.interspan-provider-logo), :is(img, svg):not(.interspan-button *, .interspan-avatar *, .interspan-provider-logo, .interspan-provider-logo *, [aria-hidden="true"], [aria-hidden="true"] *)) > td {
   vertical-align: middle;
 }
 /* A checkbox in a cell of its own has no words to share a line with, so its row is centered too. */
