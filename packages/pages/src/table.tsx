@@ -74,6 +74,9 @@ export type TableColumn = {
     }
 );
 
+/** A cell worth a line of its own under the first: a dash holds an empty column open, and says nothing without one. */
+const isSaid = (cell: ReactNode) => Boolean(cell) && cell !== "–";
+
 /** The sort a column's name asks for when pressed: the other way on the sorted column, else the way the column starts. */
 const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"] | undefined): TableSort => ({
   column: j,
@@ -241,10 +244,10 @@ export function Table(props: {
             ) : (
               first
             )}
-            {j === lead && folded.some((k) => cells[k]) ? (
+            {j === lead && folded.some((k) => isSaid(cells[k])) ? (
               <span className="interspan-table-folded">
                 {folded.map((k) =>
-                  cells[k] ? (
+                  isSaid(cells[k]) ? (
                     <span key={k}>
                       {props.columns[k]?.fold === "named" ? `${props.columns[k].name} ` : null}
                       {cells[k]}

@@ -242,11 +242,11 @@ export function Inspector(props: InspectorProps) {
   );
 }
 
-/** One kind of detail in an Inspector: its name, quiet, then the content in body text. */
-export function InspectorSection(props: { name: string; children: JSX.Element }) {
+/** One kind of detail in an Inspector: its name, then the content. `name` is left out when it is the only one: the title names it. */
+export function InspectorSection(props: { name?: string; children: JSX.Element }) {
   return (
     <section class="interspan-inspector-section">
-      <h3 class="interspan-inspector-section-name">{props.name}</h3>
+      {props.name ? <h3 class="interspan-inspector-section-name">{props.name}</h3> : null}
       {props.children}
     </section>
   );

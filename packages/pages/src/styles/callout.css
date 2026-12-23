@@ -65,6 +65,22 @@
   gap: var(--interspan-space-8);
   padding-top: var(--interspan-space-4);
 }
+/* In an app the note is set at the size of the work it stands in, its kind in ink over quieter words, so the kind is
+   never the smaller of the two. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-callout {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-callout .interspan-text[data-size="body"] {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-callout-kind {
+  color: var(--interspan-color-text);
+}
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-callout:has(> :is(.interspan-callout-kind, .interspan-callout-head)) > .interspan-callout-text {
+  color: var(--interspan-color-text-secondary);
+}
 /* A plain button's words stand under the note's, not a padding in. */
 .interspan-callout-action > .interspan-button[data-variant="plain"]:first-child {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);

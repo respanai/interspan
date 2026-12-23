@@ -1,4 +1,5 @@
-/* Select: a Field's box with the system's arrow at its end. The browser's own list opens, so it works the same with a finger. */
+/* Select: a Field's box with the system's arrow at its end. A finger gets the browser's own list; a pointer gets the
+   Picker's surface where the browser lets a page draw it, with the same rows and tick, and the browser's list elsewhere. */
 @layer interspan.components {
 .interspan-select select {
   display: block;
@@ -92,6 +93,64 @@
   background: none;
   outline: var(--interspan-size-line) dashed var(--interspan-color-border-strong);
   cursor: not-allowed;
+}
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    .interspan-select select,
+    .interspan-select select::picker(select) {
+      appearance: base-select;
+    }
+    .interspan-select select {
+      display: flex;
+      align-items: center;
+      text-align: start;
+    }
+    .interspan-select select::picker-icon {
+      display: none;
+    }
+    .interspan-select select::picker(select) {
+      box-sizing: border-box;
+      min-inline-size: anchor-size(self-inline);
+      margin-block: var(--interspan-space-4);
+      position-try-order: normal;
+      padding: 0;
+      border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+      border-radius: var(--interspan-radius-surface);
+      background: var(--interspan-color-bg-raised);
+      color: var(--interspan-color-text);
+    }
+    /* Rows as a Picker's: the words start where the box's do, and the tick stands under the box's arrow. */
+    .interspan-select select option {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--interspan-space-24);
+      min-block-size: var(--interspan-control-small-height);
+      padding-block: var(--interspan-space-4);
+      padding-inline: calc(var(--interspan-field-padding) - var(--interspan-size-line));
+      background: none;
+      color: var(--interspan-color-text);
+      font: var(--interspan-font-label);
+      letter-spacing: var(--interspan-tracking-label);
+    }
+    .interspan-select select option::checkmark {
+      content: "";
+      flex: none;
+      inline-size: var(--interspan-size-box);
+      block-size: var(--interspan-size-box);
+      margin-inline-end: calc(var(--interspan-space-4) * -1);
+      background: var(--interspan-color-bg-inverse);
+      mask: var(--interspan-glyph-tick) center / 100% no-repeat;
+    }
+    .interspan-select select option:is(:hover, :focus-visible) {
+      outline: none;
+      background: var(--interspan-color-bg-raised-hover);
+    }
+    .interspan-select select option:disabled {
+      display: none;
+    }
+  }
 }
 @media (max-width: 639px) {
   .interspan-select select,

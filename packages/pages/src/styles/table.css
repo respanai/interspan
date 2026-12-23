@@ -93,6 +93,10 @@
   display: inline-block;
   text-box: trim-both cap alphabetic;
 }
+/* Softer words after a cell's first ones are part of its line: untrimmed, both land on the same pixel of the baseline. */
+.interspan-table tbody td > span:not([class]) > span.interspan-text {
+  text-box: none;
+}
 /* A person in a cell (an Avatar) is not trimmed to capitals: the row holds the whole mark and its words, wrapped or not,
    so they never run into the rules. One line keeps the height of a row of words, the mark as far from the rules as a
    capital's half-leading would be. */
@@ -164,8 +168,11 @@
   text-underline-offset: 0.2em;
 }
 /* While rows load, the rows in view go faint, as a disabled control's words do, and keep their place. */
-.interspan-table[aria-busy="true"] tbody td {
+.interspan-table[aria-busy="true"] tbody :is(td, td .interspan-text, td .interspan-link, td .interspan-button, td .interspan-badge) {
   color: var(--interspan-color-text-quaternary);
+}
+.interspan-table[aria-busy="true"] tbody td :is(.interspan-progress, .interspan-meter, .interspan-sparkline, .interspan-avatar, img, svg) {
+  opacity: var(--interspan-opacity-held);
 }
 /* No rows: one line across the table that says why, with Retry after a failure. It keeps a button's height whatever it
    holds, so a blank body while loading, the line and its button all take one room. */
@@ -268,6 +275,10 @@
   .interspan-table th:is([data-narrow], [data-align="end"]) {
     width: calc(var(--interspan-space-24) + 8em);
   }
+  /* A last column that holds only each row's menu takes the mark's room, and the words get the rest. */
+  .interspan-table:has(tbody td:last-child > .interspan-button[data-icon-only]:only-child):not(:has(tbody td:last-child > :not(.interspan-button[data-icon-only]))) th:last-child:is([data-narrow], [data-align="end"]) {
+    width: calc(var(--interspan-space-24) * 2);
+  }
   /* The marks take their own room, so the words keep the column's width. */
   .interspan-table-frame[data-marks] > .interspan-table-wrap > .interspan-table > thead > tr > th:first-child {
     width: calc(var(--interspan-space-168) + var(--interspan-table-marks));
@@ -312,14 +323,14 @@
 .interspan-table-folded > span {
   text-box: trim-both cap alphabetic;
 }
-/* A control keeps its whole height: there are no words of the line's own to trim. */
-.interspan-table-folded > span:has(button, input) {
+/* A control or a drawing keeps its whole height: there are no words of the line's own to trim. */
+.interspan-table-folded > span:has(button, input, .interspan-share) {
   display: flex;
   gap: 1ch;
 }
-/* Six columns or more need more room than a phone leaves behind: they fold until the table has 720. The first column
+/* Six columns or more need more room than a phone leaves behind: they fold until the table has 768. The first column
    then takes what the others leave. */
-@container (max-width: 45rem) {
+@container (max-width: 48rem) {
   .interspan-table:has(th:nth-child(6)) [data-fold] {
     display: none;
   }
@@ -330,9 +341,26 @@
     width: auto;
   }
 }
+/* Seven with no narrow one at the end leave words no room at all until 960. */
+@container (max-width: 60rem) {
+  .interspan-table:has(th:nth-child(7):not([data-narrow])) [data-fold] {
+    display: none;
+  }
+  .interspan-table:has(th:nth-child(7):not([data-narrow])) .interspan-table-folded {
+    display: flex;
+  }
+  .interspan-table:has(th:nth-child(7):not([data-narrow])):has(th[data-fold]) th:first-child {
+    width: auto;
+  }
+}
 /* Folded, the columns left need less between them. Under 560 they size to their words, so nothing is set. */
-@container (min-width: 35rem) and (max-width: 45rem) {
+@container (min-width: 35rem) and (max-width: 48rem) {
   .interspan-table:has(th:nth-child(6)) {
+    min-width: var(--interspan-table-unfolded);
+  }
+}
+@container (min-width: 35rem) and (max-width: 60rem) {
+  .interspan-table:has(th:nth-child(7):not([data-narrow])) {
     min-width: var(--interspan-table-unfolded);
   }
 }
@@ -340,8 +368,11 @@
   .interspan-table [data-fold] {
     display: none;
   }
+  /* Each folded value takes a line of its own, short or long, so every row is one shape. */
   .interspan-table .interspan-table-folded {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
   /* A person's detail always stands under the name here, short or long, so every row is one shape. */
   .interspan-table .interspan-avatar-text {
@@ -755,6 +786,21 @@ button.interspan-table-arrow::before {
 @media (max-width: 639px) {
   .interspan-table-name > span {
     text-box: trim-both cap alphabetic;
+  }
+}
+/* On a desk an app's own table keeps its column names in view under the page's title while its rows scroll by, unless it is
+   too wide for its room and swipes. The first row's line is drawn on the names, so it stays with them. */
+@media (min-width: 1100px) {
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-table-frame:not([data-fill], [data-pin]) > .interspan-table-wrap:not(:has(+ .interspan-scroll-thumb[data-scrolls])) {
+    overflow: clip;
+    overflow-clip-margin: var(--interspan-space-4);
+    mask-image: none;
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-table-frame:not([data-fill], [data-pin]) > .interspan-table-wrap > .interspan-table > thead:not([data-hidden]) > tr > * {
+    position: sticky;
+    z-index: 2;
+    inset-block-start: var(--interspan-app-scroll-top, 0%);
+    background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 100% / 100% var(--interspan-size-line) var(--interspan-color-bg);
   }
 }
 /* Rows fade as they pass under the names and over the totals, as at every scroll edge; with no totals they fade at the foot. */
