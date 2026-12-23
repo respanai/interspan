@@ -1,5 +1,4 @@
 import { createMemo, Show, type JSX } from "solid-js";
-import { Amount } from "./amount";
 import type { ChartFormat, ChartTone } from "./chart-format";
 import { Keyed } from "./keyed";
 import { Link } from "./link";
@@ -8,6 +7,7 @@ import { Properties, type Property } from "./inspector";
 import { Sparkline } from "./sparkline";
 import { Stat } from "./stat";
 import { SummaryHead } from "./tooltip";
+import { TopList, type TopItem, type TopListItems } from "./top-lists";
 
 export type SummaryFigure = Omit<Parameters<typeof Stat>[0], "value" | "href" | "trend" | "note"> & {
   /** The number, or a word. */
@@ -16,7 +16,7 @@ export type SummaryFigure = Omit<Parameters<typeof Stat>[0], "value" | "href" | 
   note?: string;
 };
 
-export type SummaryItem = Omit<NameProps, "wrap" | "match"> & { value: number | string };
+export type SummaryItem = TopItem;
 
 export type SummaryProps = Omit<NameProps, "wrap" | "match" | "showCode"> & {
   /** What it is, on one line under the name: a plan, an owner. */
@@ -36,7 +36,7 @@ export type SummaryProps = Omit<NameProps, "wrap" | "match" | "showCode"> & {
   /** What needs no figure, as a name and a value. */
   facts?: readonly (Omit<Property, "value"> & { value?: JSX.Element })[];
   /** The first few of something, most first. */
-  list?: { label: string; items?: readonly SummaryItem[]; format?: ChartFormat };
+  list?: TopListItems;
   /** The pages about it. */
   links?: readonly { label: string; href: string }[];
   /** Its parts are blank, each in its place: give the labels it will have. */
@@ -46,8 +46,6 @@ export type SummaryProps = Omit<NameProps, "wrap" | "match" | "showCode"> & {
 };
 
 const BLANK = "\u00a0";
-/** How many lines a list keeps while it loads. */
-const FEW = 3;
 
 /**
  * What is known about one thing, in little: its name, up to three figures, a trend, a few facts, a short list and the pages
@@ -55,7 +53,6 @@ const FEW = 3;
  * frame of its own.
  */
 export function Summary(props: SummaryProps) {
-  const items = (): readonly (SummaryItem | undefined)[] => (props.loading ? Array.from({ length: FEW }, () => undefined) : (props.list?.items ?? []));
   // Read once: what is given as elements is made again at every read.
   const line = createMemo(() => props.line);
   const isWhole = () => !props.error;
@@ -91,29 +88,7 @@ export function Summary(props: SummaryProps) {
       <Show when={isWhole() && props.facts?.length}>
         <Properties items={(props.facts ?? []).map((fact) => ({ ...fact, value: props.loading ? BLANK : fact.value }))} />
       </Show>
-      <Show when={isWhole() && (props.loading || items().length > 0) && props.list}>
-        {(list) => (
-          <div class="interspan-summary-list">
-            <p>{list().label}</p>
-            <ol>
-              <Keyed each={items()} by={(item) => item?.name ?? ""}>
-                {(item) => (
-                  <li>
-                    <Show when={item()} fallback={<span class="interspan-summary-value">{BLANK}</span>}>
-                      {(known) => (
-                        <>
-                          <Name {...known()} />
-                          <span class="interspan-summary-value">{typeof known().value === "number" ? <Amount value={known().value as number} format={list().format} /> : known().value}</span>
-                        </>
-                      )}
-                    </Show>
-                  </li>
-                )}
-              </Keyed>
-            </ol>
-          </div>
-        )}
-      </Show>
+      <Show when={isWhole() && props.list}>{(list) => <TopList {...list()} loading={props.loading} />}</Show>
       <Show when={props.links?.length}>
         <div class="interspan-summary-links">
           <Keyed each={props.links} by={(link) => link.href}>

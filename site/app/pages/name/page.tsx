@@ -40,6 +40,7 @@ export default function Page() {
             ["href", "Its page. Leave it out in a row that is a link itself"],
             ["code", "The name machines use, in the tooltip"],
             ["showCode", "The code beside the name too"],
+            ["help", "What the name means, in the tooltip. Dots stand under it"],
             ["state", "What is wrong: a tone, warning or error, and its label"],
             ["match", "What was searched for, or the place of each letter found"],
             ["wrap", "Onto more lines, not cut"],

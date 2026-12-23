@@ -3,6 +3,7 @@ import { flag } from "./flag";
 import { Anchor } from "./link";
 import { isFew, markedName, type NameMatch, type NamePart } from "./name-marks";
 import { NameWithoutTip, Tooltip } from "./tooltip";
+import { WordButton } from "./word-button";
 
 export type NameProps = {
   /** What it is called. */
@@ -15,6 +16,8 @@ export type NameProps = {
   code?: string;
   /** Beside the name too, quietly. */
   showCode?: boolean;
+  /** What the name means, in a sentence. Its words are underlined, and say it under the pointer or in focus. */
+  help?: string;
   /** What is wrong with it, as a square after the name. The words are in the tooltip and read out. */
   state?: { tone: "warning" | "error"; label: string };
   /** What was searched for, marked in the name, or in the code where only that has it. Or the place of each letter found, from 0. */
@@ -36,7 +39,8 @@ export function Name(props: NameProps) {
   const parts = createMemo(() => markedName(props.name, props.code, props.showCode, props.match));
   // Read once: an element is made again at every read.
   const mark = createMemo(() => props.mark);
-  const hidden = () => [parts().code.length ? undefined : props.code, props.state?.label].filter(Boolean).join(", ");
+  const help = () => (place ? undefined : props.help);
+  const hidden = () => [parts().code.length ? undefined : props.code, props.state?.label, help()].filter(Boolean).join(", ");
   const Body = () => (
     <>
       <Show when={mark()}>
@@ -75,13 +79,22 @@ export function Name(props: NameProps) {
     <Show
       when={props.href}
       fallback={
-        <span class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-told={flag(isTold && Boolean(props.state))}>
-          <Body />
-        </span>
+        <Show
+          when={help()}
+          fallback={
+            <span class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-told={flag(isTold && Boolean(props.state))}>
+              <Body />
+            </span>
+          }
+        >
+          <WordButton class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-help="">
+            <Body />
+          </WordButton>
+        </Show>
       }
     >
       {(href) => (
-        <Anchor class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-told={flag(isTold && Boolean(props.state))} href={href()}>
+        <Anchor class="interspan-name" data-wrap={flag(props.wrap)} data-few={flag(isFew(parts()))} data-told={flag(isTold && Boolean(props.state))} data-help={flag(Boolean(help()))} href={href()}>
           <Body />
         </Anchor>
       )}

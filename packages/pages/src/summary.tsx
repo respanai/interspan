@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Amount } from "./amount";
 import type { ChartFormat, ChartTone } from "./chart-format";
 import { Link } from "./link";
 import { Name, type NameProps } from "./name";
@@ -7,6 +6,7 @@ import { Properties, type Property } from "./inspector";
 import { Sparkline } from "./sparkline";
 import { Stat } from "./stat";
 import { SummaryHead } from "./tooltip";
+import { TopList, type TopItem, type TopListItems } from "./top-lists";
 
 export type SummaryFigure = Omit<Parameters<typeof Stat>[0], "value" | "href" | "trend" | "note"> & {
   /** The number, or a word. */
@@ -15,7 +15,7 @@ export type SummaryFigure = Omit<Parameters<typeof Stat>[0], "value" | "href" | 
   note?: string;
 };
 
-export type SummaryItem = Omit<NameProps, "wrap" | "match"> & { value: number | string };
+export type SummaryItem = TopItem;
 
 export type SummaryProps = Omit<NameProps, "wrap" | "match" | "showCode"> & {
   /** What it is, on one line under the name: a plan, an owner. */
@@ -35,7 +35,7 @@ export type SummaryProps = Omit<NameProps, "wrap" | "match" | "showCode"> & {
   /** What needs no figure, as a name and a value. */
   facts?: readonly (Omit<Property, "value"> & { value?: ReactNode })[];
   /** The first few of something, most first. */
-  list?: { label: string; items?: readonly SummaryItem[]; format?: ChartFormat };
+  list?: TopListItems;
   /** The pages about it. */
   links?: readonly { label: string; href: string }[];
   /** Its parts are blank, each in its place: give the labels it will have. */
@@ -45,8 +45,6 @@ export type SummaryProps = Omit<NameProps, "wrap" | "match" | "showCode"> & {
 };
 
 const BLANK = "\u00a0";
-/** How many lines a list keeps while it loads. */
-const FEW = 3;
 
 /**
  * What is known about one thing, in little: its name, up to three figures, a trend, a few facts, a short list and the pages
@@ -55,7 +53,6 @@ const FEW = 3;
  */
 export function Summary(props: SummaryProps) {
   const { figures, trend, facts, list, links, loading, error } = props;
-  const items = loading ? Array.from({ length: FEW }, () => undefined) : (list?.items ?? []);
   return (
     <div className="interspan-summary" aria-busy={loading || undefined}>
       <div className="interspan-summary-head">
@@ -75,19 +72,7 @@ export function Summary(props: SummaryProps) {
       ) : null}
       {trend && !error ? <Sparkline {...trend} values={loading ? [] : (trend.values ?? [])} /> : null}
       {facts?.length && !error ? <Properties items={facts.map((fact) => ({ ...fact, value: loading ? BLANK : fact.value }))} /> : null}
-      {list && !error && (loading || items.length) ? (
-        <div className="interspan-summary-list">
-          <p>{list.label}</p>
-          <ol>
-            {items.map((item, i) => (
-              <li key={i}>
-                {item ? <Name {...item} /> : <span className="interspan-summary-value">{BLANK}</span>}
-                {item ? <span className="interspan-summary-value">{typeof item.value === "number" ? <Amount value={item.value} format={list.format} /> : item.value}</span> : null}
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
+      {list && !error ? <TopList {...list} loading={loading} /> : null}
       {links?.length ? (
         <div className="interspan-summary-links">
           {links.map((link) => (

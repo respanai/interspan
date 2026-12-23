@@ -1,5 +1,5 @@
 {
-  "version": "0.158.0",
+  "version": "0.159.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -126,6 +126,7 @@
         "styles/name.css"
       ],
       "needs": [
+        "button",
         "link",
         "tooltip"
       ]
@@ -821,6 +822,16 @@
         "tooltip"
       ]
     },
+    "top-lists": {
+      "files": [
+        "top-lists.tsx",
+        "styles/top-lists.css"
+      ],
+      "needs": [
+        "amount",
+        "name"
+      ]
+    },
     "summary": {
       "files": [
         "summary.tsx",
@@ -832,7 +843,8 @@
         "link",
         "name",
         "sparkline",
-        "stat"
+        "stat",
+        "top-lists"
       ]
     },
     "meter": {
@@ -1002,5 +1014,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.158.0/interspan-solid-0.158.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.159.0/interspan-solid-0.159.0.tgz"
 }

@@ -252,6 +252,8 @@ import toolchain_summary from "./toolchain/summary";
 import tooltip_basic from "./tooltip/basic";
 import tooltip_hover_card from "./tooltip/hover-card";
 import tooltip_keys from "./tooltip/keys";
+import toplists_basic from "./toplists/basic";
+import toplists_numbers from "./toplists/numbers";
 import video_clip from "./video/clip";
 import video_live from "./video/live";
 import video_tile from "./video/tile";
@@ -513,6 +515,8 @@ export const examples = {
   "tooltip/basic": tooltip_basic,
   "tooltip/hover-card": tooltip_hover_card,
   "tooltip/keys": tooltip_keys,
+  "toplists/basic": toplists_basic,
+  "toplists/numbers": toplists_numbers,
   "video/clip": video_clip,
   "video/live": video_live,
   "video/tile": video_tile,

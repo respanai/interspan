@@ -383,6 +383,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/tooltip.json"
       ],
@@ -2381,6 +2382,30 @@
       ]
     },
     {
+      "name": "interspan-top-lists",
+      "type": "registry:component",
+      "title": "Interspan top-lists",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/amount.json",
+        "https://interspan.respan.ai/r/name.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/top-lists.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/top-lists.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/top-lists.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/top-lists.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/top-lists.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-summary",
       "type": "registry:component",
       "title": "Interspan summary",
@@ -2392,7 +2417,8 @@
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/name.json",
         "https://interspan.respan.ai/r/sparkline.json",
-        "https://interspan.respan.ai/r/stat.json"
+        "https://interspan.respan.ai/r/stat.json",
+        "https://interspan.respan.ai/r/top-lists.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/summary.css.",
       "files": [

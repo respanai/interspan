@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import { splitProps, type JSX } from "solid-js";
 
 /** Enter and Space press it, once however long they are held, as they do a button. */
 function pressByKey(e: KeyboardEvent & { currentTarget: HTMLElement }) {
@@ -12,9 +12,10 @@ function pressByKey(e: KeyboardEvent & { currentTarget: HTMLElement }) {
  * their last line and run over what is above. These wrap as a link's do, line by line.
  */
 export function WordButton(props: { class: string; onClick?: () => void; children: JSX.Element; "aria-current"?: "true"; "data-copy"?: string; "data-copied"?: "" }) {
+  const [own, rest] = splitProps(props, ["onClick", "children"]);
   return (
-    <span class={props.class} role="button" tabIndex={0} aria-current={props["aria-current"]} data-copy={props["data-copy"]} data-copied={props["data-copied"]} onClick={() => props.onClick?.()} onKeyDown={pressByKey}>
-      {props.children}
+    <span {...rest} role="button" tabIndex={0} onClick={() => own.onClick?.()} onKeyDown={pressByKey}>
+      {own.children}
     </span>
   );
 }

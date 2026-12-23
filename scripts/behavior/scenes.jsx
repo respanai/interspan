@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { ChartPanel, LineChart, Sparkline, Stat, Summary } from "interspan-under-test/charts";
+import { ChartPanel, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -30,6 +30,16 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  topLists: () => (
+    <div id="lists" style={{ width: "320px" }}>
+      <TopLists lists={[
+        { label: "Gateway", items: [{ name: "Rate limited", value: "41%", href: "#limited", help: "Too many a minute." }, { name: "Timed out", value: "12%" }, { name: "Overloaded", value: "3%", help: "No room." }] },
+        { label: "Customer", items: [{ name: "Bad request", value: "22%", href: "#bad" }] },
+        { label: "Empty", items: [] },
+        { label: "Other", items: [{ name: "Hung up", value: "3%" }] },
+      ]} />
+    </div>
+  ),
   datesInDialog: () => (
     <Dialog open onClose={nothing} title="Runs">
       <Table label="Runs" columns={[{ name: "Run" }, { name: "Started" }, ...["Spend", "Requests", "Errors", "Latency"].map((name) => ({ name, align: "end" }))]} rows={[["Transcription", <I.Time value="2025-10-22T13:00:00Z" format="moment" />, "$1,204.50", "48,210", "12", "412 ms"]]} />
