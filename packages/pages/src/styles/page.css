@@ -469,7 +469,7 @@
   position: absolute;
   inset: calc(var(--interspan-space-8) * -1);
 }
-.interspan-nav-folder:has([aria-current="page"]) > button {
+.interspan-nav-folder[data-holds] > button {
   color: var(--interspan-color-text);
 }
 /* On the name's baseline, one cap high, so the trimmed name keeps the height of a page link beside it. */
@@ -1142,12 +1142,12 @@
 }
 /* A page's icon leads its name, 8 before it, an icon's size, in the name's own ink. The name keeps its trim, so a line with
    an icon is as tall as one without. */
-.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) {
+.interspan-nav :is(a, .interspan-nav-folder > button)[data-icon] {
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
 }
-.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
+.interspan-nav :is(a, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   text-box: trim-both cap alphabetic;
 }
 .interspan-nav-icon {
@@ -1459,8 +1459,12 @@
    and take only the room its capitals do, as the actions do. */
 @media (min-width: 640px) {
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))) {
-    grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) minmax(0, auto) auto;
+    grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) minmax(0, auto);
     column-gap: var(--interspan-space-8);
+  }
+  /* Its actions get a column only when it has some: an empty one would keep its gap at the page's edge. */
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))):has(> .interspan-heading-actions) {
+    grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) minmax(0, auto) auto;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))) > .interspan-heading-tools {
     grid-column: 2;
@@ -1567,7 +1571,7 @@
   }
 }
 @container (min-width:560px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table:not(:has(th[data-wide])) th:first-child:not([data-narrow]) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table:not([data-wide]) th:first-child:not([data-narrow]) {
     width: auto;
   }
 }

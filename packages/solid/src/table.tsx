@@ -8,7 +8,7 @@ import { createRightClick, type MenuItem } from "./menu";
 import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
-import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
@@ -346,7 +346,7 @@ export function Table(props: {
   return (
     <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
       <div ref={wrap} class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} style={{
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} {...columnsTold(shown().map(at))} style={{
             "--interspan-table-all": least(shown()),
             "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
             "min-width": room(),

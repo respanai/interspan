@@ -28,7 +28,7 @@
   opacity: var(--interspan-opacity-held);
 }
 /* Its plot is drawn once it is measured. Until then the labels keep their room unseen, so the chart arrives as one. */
-.interspan-chart:not([aria-busy]):has(> .interspan-chart-plot:empty) > :not(.interspan-chart-plot) {
+.interspan-chart:not([aria-busy]):has(> .interspan-chart-plot:empty) {
   visibility: hidden;
 }
 /* Lying down, the chart is as tall as its rows: a line for each bar. */

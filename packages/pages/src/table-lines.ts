@@ -1,5 +1,7 @@
 /** What a table's rows can be, whatever draws them (React or Solid), and the lines they make. */
 
+import { flag } from "./flag";
+
 type Opens =
   /** The page the row opens. The first cell's words are its link, and a press anywhere on the row follows it, so that cell holds no link of its own. */
   | { href: string; onOpen?: never }
@@ -35,6 +37,20 @@ export type TableRowOf<Node, Menu> = {
 export type TableGroup = { heading: string; trail?: string };
 
 export type TableItem<Node, Menu> = Node[] | TableRowOf<Node, Menu> | TableGroup;
+
+/** What the columns that show ask of the whole table, told on it so its styles never look through its cells: that costs a
+    page every time its words change. `lead`: the first column takes what the narrow ones leave. `folds`: how wide the
+    table is before its folding columns stand on their own. */
+export function columnsTold(columns: { align?: string; narrow?: boolean; wide?: boolean; under?: boolean; fold?: boolean | "named" }[]) {
+  const rest = columns.slice(1);
+  const isTight = columns[6] !== undefined && !columns[6].narrow;
+  return {
+    "data-wide": flag(columns.some((c) => c.wide)),
+    "data-under": flag(columns.some((c) => c.under)),
+    "data-lead": flag(rest.every((c) => c.narrow || c.align === "end")),
+    "data-folds": columns.length > 5 && rest.some((c) => c.fold) ? (isTight ? "960" : "768") : undefined,
+  };
+}
 
 /** One line of the body as it shows. */
 export type TableLine<Node, Menu> =

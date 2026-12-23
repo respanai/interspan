@@ -498,10 +498,10 @@ button.interspan-scope[aria-expanded="true"] {
 }
 /* With icons, a row's words start after the icon's room, and a page's own pages start on its name's edge, with a hairline
    down the icon's middle beside them, so the eye sees whose they are and where they end. The hairline takes no room. */
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):is(:has(> .interspan-nav-icon), [data-badge]) {
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):is([data-icon], [data-badge]) {
   display: flex;
 }
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
+.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   min-inline-size: 0;
   overflow-x: clip;
   white-space: nowrap;
@@ -513,12 +513,12 @@ button.interspan-scope[aria-expanded="true"] {
   position: relative;
   margin-top: 0;
 }
-.interspan-sidebar li:has(> a > .interspan-nav-icon) > .interspan-nav-sub > ul,
-.interspan-sidebar .interspan-nav-folder:has(> button > .interspan-nav-icon) > div > ul {
+.interspan-sidebar li > .interspan-nav-sub[data-icon] > ul,
+.interspan-sidebar .interspan-nav-folder[data-icon] > div > ul {
   padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-8));
 }
-.interspan-sidebar li:has(> a > .interspan-nav-icon) > .interspan-nav-sub > ul::before,
-.interspan-sidebar .interspan-nav-folder:has(> button > .interspan-nav-icon) > div > ul::before {
+.interspan-sidebar li > .interspan-nav-sub[data-icon] > ul::before,
+.interspan-sidebar .interspan-nav-folder[data-icon] > div > ul::before {
   content: "";
   position: absolute;
   inset-block: 0;
