@@ -3,6 +3,7 @@ import { color, colorDark, duration, ease, font, space, toHex } from "interspan/
 import { site } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
 import { CHART_ITEMS, COMPONENT_GROUPS, GROUPS, hrefOf } from "./nav";
+import { PACKAGES } from "./packages";
 
 const cssVar = (name: string) => `var(--interspan-${name})`;
 
@@ -63,5 +64,5 @@ export const searchItems: CommandItem[] = [
       href: `/skills/${p.name.toLowerCase()}/`,
     })),
   ),
-  { group: "Actions", title: "Copy install command", keywords: "npm install package", copy: `npm i @interspan/react` },
+  { group: "Actions", title: "Copy install command", keywords: "npm install package", copy: PACKAGES.react.install },
 ];

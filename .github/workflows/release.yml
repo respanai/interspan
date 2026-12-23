@@ -31,7 +31,8 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
       - run: npm ci
-      # The release carries the packed package, so a project can install a version from it before or without npm.
+      # The release carries the packed packages, so a project can install a version from it before or without npm. The docs
+      # send SolidJS readers to interspan-solid-<version>.tgz here.
       - name: Release this version
         id: release
         env:
@@ -43,7 +44,8 @@ jobs:
           else
             awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
             (cd packages/pages && npm pack --pack-destination ../..)
-            gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz"
+            (cd packages/solid && npm pack --pack-destination ../..)
+            gh release create "v$version" --target "$GITHUB_SHA" --title "Interspan $version" --notes-file notes.md "interspan-$version.tgz" "interspan-solid-$version.tgz"
           fi
       # Publishes the packages at one version, once an npm token is set as the NPM_TOKEN secret: @interspan/react and
       # @interspan/solid, one per framework, and interspan, which carries `npx interspan add`.
@@ -57,5 +59,10 @@ jobs:
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
             if npm view --prefer-online "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is on npm"; continue; fi
-            (cd "$dir" && npm publish --access public)
+            # The @interspan organization does not exist on npm yet: say so and go on, so a release still ends green.
+            if ! out=$(cd "$dir" && npm publish --access public 2>&1); then
+              echo "$out"
+              grep -q "Scope not found" <<< "$out" || exit 1
+              echo "::warning::$name is not on npm: the @interspan organization does not exist there"
+            fi
           done

@@ -4,6 +4,7 @@ import { CodeBlock, Tabs, Text } from "interspan/pages";
 import { highlight } from "interspan/highlight";
 import { registry, site, target, type RegistryItem, type RegistryName } from "interspan/pages/registry";
 import { Section } from "./doc";
+import { PACKAGES } from "./packages";
 
 const src = join(process.cwd(), "../packages/pages/src");
 const read = (file: string) => readFileSync(join(src, file), "utf8").trimEnd();
@@ -26,11 +27,11 @@ export async function Source(props: { name: Exclude<RegistryName, "base"> }) {
           variant="switch"
           tabs={[
             ...(["react", "solid"] as const).map((framework) => {
-              const pkg = `@interspan/${framework}`;
-              const charts = CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "${pkg}/charts";` : "";
+              const pkg = PACKAGES[framework];
+              const charts = CHART_ITEMS.has(props.name) ? `\nimport { ${exportOf(props.name)} } from "${pkg.charts}";` : "";
               return {
-                name: framework === "react" ? "React" : "SolidJS",
-                content: <CodeBlock code={`npm i ${pkg}\n\nimport "${pkg}/style.css";${charts}`} />,
+                name: pkg.name,
+                content: <CodeBlock code={`${pkg.install}\n\nimport "${pkg.style}";${charts}`} />,
               };
             }),
             {
