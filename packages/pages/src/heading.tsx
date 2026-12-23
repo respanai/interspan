@@ -2,6 +2,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
+import { keysOf } from "./keys";
 
 export type HeadingFact = { name: string; value: ReactNode };
 export type HeadingSize = "display" | "title" | "heading";
@@ -35,6 +36,7 @@ export function Heading(props: {
   tools?: ReactNode;
   id?: string;
 }) {
+  const keys = keysOf((props.facts ?? []).map((fact) => fact.name));
   const size = props.size ?? "display";
   const Tag = props.as ?? TAG[size];
   const heading = useRef<HTMLHeadingElement>(null);
@@ -81,8 +83,8 @@ export function Heading(props: {
       {props.description ? <p className="interspan-heading-description">{props.description}</p> : null}
       {props.facts?.length ? (
         <dl className="interspan-heading-facts">
-          {props.facts.map((fact) => (
-            <div key={fact.name}>
+          {props.facts.map((fact, i) => (
+            <div key={keys[i]}>
               <dt>{fact.name}</dt>
               <dd>{fact.value}</dd>
             </div>

@@ -60,7 +60,17 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
  * describe it to a screen reader. `keys` are the ones that do the same, each by its name: ["Command", "K"].
  * `detail` is a second line, for what the words leave open.
  */
-export function Tooltip(props: { content: string; keys?: string[]; detail?: string; open?: boolean; children: JSX.Element }) {
+export function Tooltip(props: {
+  /** The words. */
+  content: string;
+  /** The keys that do the same, each by its name: ["Command", "K"]. */
+  keys?: string[];
+  /** A second line, for what the words leave open. */
+  detail?: string;
+  /** Whether it is open. */
+  open?: boolean;
+  children: JSX.Element;
+}) {
   const id = createUniqueId();
   const f = createFloating({ open: 400, close: 0 }, () => props.open, "top");
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
@@ -68,9 +78,13 @@ export function Tooltip(props: { content: string; keys?: string[]; detail?: stri
   createEffect(() => {
     const target = f.anchor()?.firstElementChild;
     if (!target || !f.isOpen()) return;
-    target.setAttribute("aria-describedby", id);
+    // What already describes the thing, as a field's error, is read out first and stays.
+    const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
+    target.setAttribute("aria-describedby", [...words(), id].join(" "));
     onCleanup(() => {
-      if (target.getAttribute("aria-describedby") === id) target.removeAttribute("aria-describedby");
+      const left = words().join(" ");
+      if (left) target.setAttribute("aria-describedby", left);
+      else target.removeAttribute("aria-describedby");
     });
   });
   return (
@@ -110,8 +124,18 @@ export function Tooltip(props: { content: string; keys?: string[]; detail?: stri
  */
 export function HoverCard(
   props: { children: JSX.Element } & (
-    | { title: string; description: string; preview?: never }
-    | { preview: JSX.Element; title?: never; description?: never }
+    | {
+      title: string;
+      /** A line about it. */
+      description: string;
+      preview?: never;
+    }
+    | {
+      /** The thing itself, in place of a title and a line. */
+      preview: JSX.Element;
+      title?: never;
+      description?: never;
+    }
   ),
 ) {
   const f = createFloating({ open: 300, close: 150 }, () => undefined, "top");

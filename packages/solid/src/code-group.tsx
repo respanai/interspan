@@ -1,4 +1,5 @@
-import { createSignal, createUniqueId, For, onCleanup, onMount } from "solid-js";
+import { createSignal, createUniqueId, onCleanup, onMount } from "solid-js";
+import { Keyed } from "./keyed";
 import { CopyButton } from "./copy-button";
 import { ScrollThumb } from "./scroll-thumb";
 import { CodeLines, codeStyle } from "./code";
@@ -58,7 +59,14 @@ function createChoice(syncKey: () => string | undefined) {
  * One piece of code written several ways, such as an install line for npm, pnpm and bun. The names sit on the wash
  * above the code, and Copy copies the one in view. Groups with the same `syncKey` show the same choice, and keep it.
  */
-export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKey?: string }) {
+export function CodeGroup(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  /** What it holds, in order. */
+  items: CodeGroupItem[];
+  /** Groups with the same key show the same choice, and keep it. */
+  syncKey?: string;
+}) {
   const id = createUniqueId();
   const [stored, store] = createChoice(() => props.syncKey);
   const [local, setLocal] = createSignal(0);
@@ -83,7 +91,7 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
   return (
     <div class="interspan-code-block interspan-code-group" style={codeStyle(code())}>
       <div class="interspan-code-group-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
-        <For each={props.items}>
+        <Keyed each={props.items} by={(tab) => tab.name}>
           {(tab, i) => (
             <button
               type="button"
@@ -94,10 +102,10 @@ export function CodeGroup(props: { label: string; items: CodeGroupItem[]; syncKe
               tabIndex={i() === open() ? 0 : -1}
               onClick={() => choose(i())}
             >
-              {tab.name}
+              {tab().name}
             </button>
           )}
-        </For>
+        </Keyed>
       </div>
       <pre class="interspan-scroll" data-axis="x" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open()}`}>
         <CodeLines code={code()} />

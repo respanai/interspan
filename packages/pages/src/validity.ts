@@ -1,6 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { useFieldError } from "./field-error";
+import { useClearFieldError, useFieldError } from "./field-error";
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -29,6 +29,7 @@ function isAsked(control: Control): boolean {
  */
 export function useValidity(name: string, own: string | undefined) {
   const given = useFieldError(name, own);
+  const clearHeld = useClearFieldError(name);
   const [found, setFound] = useState<string>();
   return {
     error: given ?? found,
@@ -41,6 +42,9 @@ export function useValidity(name: string, own: string | undefined) {
       if (first === control) (focusOn ?? control).focus();
     },
     /** Call it when the field changes. */
-    clear: () => setFound(undefined),
+    clear: () => {
+      setFound(undefined);
+      clearHeld();
+    },
   };
 }

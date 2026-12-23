@@ -17,10 +17,15 @@ export type FileItem = { key: string; name: string; meta?: string } & (
  * The picture sits on a checkerboard, so a transparent image shows its edges.
  */
 export function FileGrid(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** What it holds, in order. */
   items: FileItem[];
+  /** What is chosen. */
   selected: string | null;
+  /** Runs with what was picked. */
   onSelect: (key: string) => void;
+  /** Runs with what was pressed, so the page can open it. */
   onOpen: (key: string) => void;
 }) {
   const folders = props.items.filter((item) => item.kind === "folder");

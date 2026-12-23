@@ -1,21 +1,26 @@
 import { Show, type JSX } from "solid-js";
+import { Anchor } from "./link";
 import { Avatar } from "./avatar";
 import type { MessageRole } from "./message";
 
 export type MessageRunProps = {
+  /** Who speaks: a person, the agent or the system. */
   role: MessageRole;
   /** Display label, such as You or Claude Code. */
   author: string;
   /** Replace the visible author with a mark. The author remains its accessible name and hover title. */
   authorIcon?: JSX.Element;
+  /** Where the name leads. */
   authorHref?: string;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
+  /** The picture beside the name. */
   avatarSrc?: string;
   /** Omit the avatar and its column while retaining the linked author and tag. */
   hideAvatar?: boolean;
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
   hideSender?: boolean;
+  /** A word after the name: a model, a role. */
   tag?: string;
   /** Full tag value when its visible label is shortened. */
   tagTitle?: string;
@@ -23,8 +28,11 @@ export type MessageRunProps = {
   tagIcon?: JSX.Element;
   /** Source label, such as the workspace and account that ran this turn. */
   source?: string;
+  /** Quiet words after the name: a time, a cost. */
   meta?: JSX.Element;
+  /** Its buttons. */
   actions?: JSX.Element;
+  /** Steps back, as a message that was replaced. */
   dimmed?: boolean;
   /** plain is an open conversation; bubble gives a person's turn a quiet wash and aligns it to the end. */
   variant?: "plain" | "bubble";
@@ -58,7 +66,7 @@ export function MessageRun(props: MessageRunProps) {
               {!props.hideSender ? <>
                 <span class="interspan-message-run-identity">
                   {props.authorHref ? (
-                    <a class="interspan-message-run-author" href={props.authorHref}>{speaker()}</a>
+                    <Anchor class="interspan-message-run-author" href={props.authorHref}>{speaker()}</Anchor>
                   ) : <span class="interspan-message-run-author">{speaker()}</span>}
                   {props.tagIcon || props.tag ? (
                     <span class="interspan-message-run-label" title={props.tagTitle ?? props.tag}>
@@ -83,10 +91,13 @@ export function MessageRun(props: MessageRunProps) {
 export type MessageRunItemProps = {
   /** Persistent thread entry, separate from hover actions. */
   thread?: JSX.Element;
+  /** Quiet words after the name: a time, a cost. */
   meta?: JSX.Element;
+  /** Its buttons. */
   actions?: JSX.Element;
   /** Reveal a raised toolbar beside this message’s footer on hover or keyboard focus. Touch keeps them in flow. */
   floatingActions?: boolean;
+  /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
   children: JSX.Element;
 };
@@ -108,8 +119,11 @@ export function MessageRunItem(props: MessageRunItemProps) {
 }
 
 export type MessageQuoteProps = {
+  /** Who wrote it. */
   author: string;
+  /** The first words of the message. */
   excerpt: string;
+  /** Runs on a press, so the page can go to the message. */
   onOpen: () => void;
   /** Pass a separate dismiss button when composing a reply. */
   cancel?: JSX.Element;
@@ -132,6 +146,7 @@ export function MessageQuote(props: MessageQuoteProps) {
 }
 
 export type MessageReactionProps = {
+  /** The emoji itself. */
   emoji: string;
   /** An image or SVG in place of the emoji for a custom reaction. */
   icon?: JSX.Element;
@@ -142,6 +157,7 @@ export type MessageReactionProps = {
   /** Whether the current person reacted. */
   pressed: boolean;
   disabled?: boolean;
+  /** Runs with whether you reacted. */
   onChange: (pressed: boolean) => void;
 };
 

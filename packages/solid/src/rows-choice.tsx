@@ -1,4 +1,5 @@
-import { createEffect, For, on, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, on, onCleanup, onMount, Show } from "solid-js";
+import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { Avatar } from "./avatar";
@@ -30,12 +31,21 @@ export type ChoiceRowsProps = {
   label: string;
   /** Keep the status beside the title when only the second line is too long. */
   compact?: boolean;
+  /** What it holds, in order. */
   items: RowChoice[];
   /** The chosen row's value. */
   value: string;
 } & (
-  | { onChange: (value: string) => void; onValueChange?: never }
-  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (value: string) => void }
+  | {
+    /** Runs with the new value. */
+    onChange: (value: string) => void;
+    onValueChange?: never;
+  }
+  | {
+    onChange?: never;
+    /** @deprecated Use `onChange`. */
+    onValueChange: (value: string) => void;
+  }
 );
 
 export type OpenRowsProps = {
@@ -45,6 +55,7 @@ export type OpenRowsProps = {
   compact?: boolean;
   /** Id of the item currently shown in the adjacent panel or dialog. */
   current?: string;
+  /** What it holds, in order. */
   items: RowOpen[];
 };
 
@@ -122,19 +133,19 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   };
   return (
     <ul ref={list} class="interspan-rows" data-choose="" data-compact={flag(props.compact)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
-      <For each={props.items}>
+      <Keyed each={props.items} by={(item) => item.value}>
         {(item, i) => (
           <li
             role="option"
             aria-selected={i() === chosen()}
             // One stop for the whole list: the chosen row, or the first when none is.
             tabIndex={i() === chosen() || (chosen() === -1 && i() === 0) ? 0 : -1}
-            onClick={() => item.value !== props.value && choose(item.value)}
+            onClick={() => item().value !== props.value && choose(item().value)}
           >
-            <Line item={item} hasBrands={hasBrands()} />
+            <Line item={item()} hasBrands={hasBrands()} />
           </li>
         )}
-      </For>
+      </Keyed>
     </ul>
   );
 }
@@ -176,15 +187,15 @@ export function OpenRows(props: OpenRowsProps) {
   const hasBrands = () => props.items.some((item) => item.brand || item.avatar);
   return (
     <ul ref={list} class="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
-      <For each={props.items}>
+      <Keyed each={props.items} by={(item) => item.id}>
         {(item) => (
           <li>
-            <button type="button" aria-current={props.current === item.id ? "true" : undefined} onClick={() => item.onOpen()}>
-              <Line item={item} hasBrands={hasBrands()} />
+            <button type="button" aria-current={props.current === item().id ? "true" : undefined} onClick={() => item().onOpen()}>
+              <Line item={item()} hasBrands={hasBrands()} />
             </button>
           </li>
         )}
-      </For>
+      </Keyed>
     </ul>
   );
 }

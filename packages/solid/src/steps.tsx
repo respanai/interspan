@@ -1,12 +1,14 @@
-import { For, type JSX } from "solid-js";
+import { createMemo, type JSX } from "solid-js";
+import { Keyed, lasting } from "./keyed";
 import { Dynamic } from "solid-js/web";
+import { anchorsOf } from "./anchor";
 import { flag } from "./flag";
 
 export type StepItem = {
   /** What to do, in a few words. It is the step's heading and, made into a slug, its anchor. */
   title: string;
-  /** The words, code and pictures of the step. */
-  content: JSX.Element;
+  /** The words, code and pictures of the step. As a function, `() => <Field />`, it is drawn once and kept when the list is given again with new data. */
+  content: JSX.Element | (() => JSX.Element);
   /** The reader has done it: a tick stands where the number was, and nothing moves. */
   done?: boolean;
 };
@@ -17,23 +19,31 @@ export type StepItem = {
  * page, where that margin is empty. A phone has no margin to spare, so there they always stand inside.
  * `as` is the level the titles are read out at: h2 where the steps stand right under the page's title. They look the same.
  */
-export function Steps(props: { items: StepItem[]; hang?: boolean; as?: "h2" | "h3" }) {
+export function Steps(props: {
+  /** What it holds, in order. */
+  items: StepItem[];
+  /** Moves the numbers out into the page's margin. */
+  hang?: boolean;
+  /** The element it is. It looks the same. */
+  as?: "h2" | "h3";
+}) {
+  const anchors = createMemo(() => anchorsOf(props.items));
   return (
     <ol class="interspan-steps" data-hang={flag(props.hang)}>
-      <For each={props.items}>
+      <Keyed each={props.items} by={(item) => item.title}>
         {(item, i) => (
-          <li data-done={flag(item.done)}>
-            <Dynamic component={props.as ?? "h3"} id={slug(item.title)}>
+          <li data-done={flag(item().done)}>
+            <Dynamic component={props.as ?? "h3"} id={anchors()[i()]}>
               <span class="interspan-steps-number" aria-hidden="true">
-                {item.done ? <Tick /> : i() + 1}
+                {item().done ? <Tick /> : i() + 1}
               </span>
-              {item.done ? <span class="interspan-visually-hidden">Done: </span> : null}
-              <a href={`#${slug(item.title)}`}>{item.title}</a>
+              {item().done ? <span class="interspan-visually-hidden">Done: </span> : null}
+              <a href={`#${anchors()[i()]}`}>{item().title}</a>
             </Dynamic>
-            <div class="interspan-steps-content">{item.content}</div>
+            <div class="interspan-steps-content">{lasting(() => item().content)()}</div>
           </li>
         )}
-      </For>
+      </Keyed>
     </ol>
   );
 }
@@ -43,10 +53,3 @@ const Tick = () => (
     <path d="m2 6.5 2.5 2.5 5.5-6" />
   </svg>
 );
-
-/** "Add the styles" becomes "add-the-styles". */
-const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");

@@ -1,4 +1,5 @@
-import { children, createSignal, For, Show, type JSX } from "solid-js";
+import { children, createSignal, Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { Dynamic } from "solid-js/web";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
@@ -93,14 +94,14 @@ export function Heading(props: {
       </Show>
       <Show when={props.facts?.length}>
         <dl class="interspan-heading-facts">
-          <For each={props.facts}>
+          <Keyed each={props.facts} by={(fact) => fact.name}>
             {(fact) => (
               <div>
-                <dt>{fact.name}</dt>
-                <dd>{fact.value}</dd>
+                <dt>{fact().name}</dt>
+                <dd>{fact().value}</dd>
               </div>
             )}
-          </For>
+          </Keyed>
         </dl>
       </Show>
       <Show when={tools()}>

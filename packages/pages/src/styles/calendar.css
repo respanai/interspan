@@ -105,4 +105,9 @@
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
+/* A field's Clear stands under its month, a step from the days, at the end the reader's hand is at. */
+.interspan-button.interspan-date-clear {
+  display: flex;
+  margin: var(--interspan-space-4) var(--interspan-space-8) var(--interspan-space-8) auto;
+}
 }

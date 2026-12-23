@@ -84,7 +84,11 @@ export function CopyCode(props: { text: string; children: JSX.Element }) {
  * that is shown short, and answers "Copied" in place. `text` is what it copies when that is not what it shows. For a name
  * from code use Code with `copy`.
  */
-export function CopyText(props: { children: string; text?: string }) {
+export function CopyText(props: {
+  children: string;
+  /** What it copies, when that is not what it shows. */
+  text?: string;
+}) {
   const text = () => props.text ?? props.children;
   const [copied, copy] = createCopy(text);
   return (

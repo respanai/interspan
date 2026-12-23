@@ -190,10 +190,15 @@ button.interspan-scope {
   margin-inline-start: calc(var(--interspan-space-8) * -1);
   padding-inline: var(--interspan-control-small-padding);
 }
-/* The slash leads the project, so a workspace's name cut short keeps it. */
+/* The slash leads the project, in room of its own that neither name can take, however long they are. */
+.interspan-header .interspan-scope-workspace + .interspan-scope-project {
+  position: relative;
+  padding-inline-start: calc(var(--interspan-space-8) * 2 + 0.5ch);
+}
 .interspan-header .interspan-scope-workspace + .interspan-scope-project::before {
   content: "/";
-  margin-inline: var(--interspan-space-8);
+  position: absolute;
+  inset-inline-start: var(--interspan-space-8);
   color: var(--interspan-color-text-tertiary);
   font-weight: var(--interspan-font-weight-regular);
 }
@@ -213,6 +218,9 @@ button.interspan-scope {
   }
   .interspan-header .interspan-scope-workspace + .interspan-scope-project::before {
     content: none;
+  }
+  .interspan-header .interspan-scope-workspace + .interspan-scope-project {
+    padding-inline-start: 0;
   }
   .interspan-header .interspan-scope {
     margin-inline-start: 0;

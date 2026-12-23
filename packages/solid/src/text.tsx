@@ -12,7 +12,9 @@ export type TextTone = "primary" | "secondary" | "tertiary" | "quaternary" | "er
 export function Text(props: {
   /** body when left out. */
   size?: TextSize;
+  /** The element it is. It looks the same. */
   as?: "p" | "h1" | "h2" | "h3" | "span" | "div";
+  /** How loud the words are. primary when left out. */
   tone?: TextTone;
   id?: string;
   ref?: HTMLElement | ((el: HTMLElement) => void);

@@ -21,9 +21,25 @@ type Common = {
 
 /** Words, with a mark before them (`leftIcon`, to tell the action apart) or after them (`rightIcon`, where it leads: an
  * arrow, a chevron). A mark is decoration: the words name the action. */
-type Labelled = { children: ReactNode; leftIcon?: ReactNode; rightIcon?: ReactNode; icon?: never; label?: never };
+type Labelled = {
+  children: ReactNode;
+  /** A mark before the words. */
+  leftIcon?: ReactNode;
+  /** A mark after the words. */
+  rightIcon?: ReactNode;
+  icon?: never;
+  label?: never;
+};
 /** A mark alone, as square as the button is high. `label` names the action: it is read out, and shown in a tooltip under a pointer. */
-type IconOnly = { icon: ReactNode; label: string; children?: never; leftIcon?: never; rightIcon?: never };
+type IconOnly = {
+  /** A mark before the words. */
+  icon: ReactNode;
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  children?: never;
+  leftIcon?: never;
+  rightIcon?: never;
+};
 
 type AsLink = LinkOpening & { href: string; ref?: Ref<HTMLAnchorElement>; copy?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
 type NotALink = { download?: never; prefetch?: never; newTab?: never };
@@ -39,10 +55,13 @@ type AsButton = NotALink & {
    * Give it from the start (false), so the width already holds both words. */
   saved?: boolean;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  /** submit sends the form it is in. button when left out. */
   type?: "button" | "submit";
   /** The id of the form it submits, when it sits outside that form, such as in a dialog's footer. */
   form?: string;
+  /** What a form sends it as. */
   name?: string;
+  /** What a form sends when this button sends it. */
   value?: string;
   /** What a menu, popover or tooltip trigger hands its button (Radix `asChild`): a menu opens on pointer down and on Enter, Space or an arrow key. */
   id?: string;
@@ -55,11 +74,36 @@ type AsButton = NotALink & {
 };
 
 /** A button that copies `copy` and says "Copied" for a moment, in its own width, so nothing beside it moves. */
-type AsCopy = NotALink & { copy: string; /** Runs once the text is on the clipboard, for what waits on the copy. */ onCopied?: () => void; ref?: Ref<HTMLButtonElement>; href?: never; pending?: never; saved?: never; onClick?: never; type?: never; form?: never; name?: never; value?: never; id?: never; onPointerDown?: never; onPointerMove?: never; onPointerLeave?: never; onKeyDown?: never; onFocus?: never; onBlur?: never };
+type AsCopy = NotALink & {
+  /** What a press copies. */
+  copy: string;
+  /** Runs once the text is on the clipboard, for what waits on the copy. */
+  onCopied?: () => void;
+  ref?: Ref<HTMLButtonElement>;
+  href?: never;
+  pending?: never;
+  saved?: never;
+  onClick?: never;
+  type?: never;
+  form?: never;
+  name?: never;
+  value?: never;
+  id?: never;
+  onPointerDown?: never;
+  onPointerMove?: never;
+  onPointerLeave?: never;
+  onKeyDown?: never;
+  onFocus?: never;
+  onBlur?: never;
+};
 
 /** The place someone is already in, standing where the button that leads there stands on other pages: the same size, words in ink with no fill,
  * read out as the current page, and nothing to press. */
-type AsCurrent = Omit<Common, "variant" | "disabled"> & { current: true; children: ReactNode };
+type AsCurrent = Omit<Common, "variant" | "disabled"> & {
+  /** The page or view this button leads to is the open one. */
+  current: true;
+  children: ReactNode;
+};
 
 type ActionProps = Common & { current?: never } & ((Labelled & (AsLink | AsButton | AsCopy)) | (IconOnly & (AsLink | AsButton)));
 

@@ -8,7 +8,9 @@ import { flag } from "./flag";
  * never smaller than the fields above it. `action` takes what a form's action does: an address.
  */
 export function Form(props: {
+  /** Where the form is sent, or what runs with what was written. */
   action?: string;
+  /** Runs with what was written. */
   onSubmit?: JSX.EventHandler<HTMLFormElement, SubmitEvent>;
   id?: string;
   /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form of its own, small for a few fields inside a dense panel. */

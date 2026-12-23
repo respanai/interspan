@@ -7,6 +7,7 @@ export type GridViewsProps = {
   views: string[];
   /** The Cell shown under the desktop width, by its name. Leave both out and the first shows; give both to hold it yourself, such as to show a detail once a row is chosen. */
   view?: string;
+  /** Runs with the name of the Cell that shows. */
   onViewChange?: (view: string) => void;
 };
 

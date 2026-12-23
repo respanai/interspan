@@ -11,6 +11,7 @@ export function Change(props: {
   value: number | null | undefined;
   /** points for a rate, whose change is a difference: 0.004 is +0.4 pts. */
   unit?: "percent" | "points";
+  /** Which way is good, which picks the color of a change. */
   goodWhen?: GoodWhen;
   /** Read out after it: what it is measured against. */
   against?: string;

@@ -1,5 +1,6 @@
 // Shared by React, Solid and the copyable registry item.
 export type WorkTagProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
   /** A category color from the data source. Only three or six hex digits with a leading # are accepted. */
   color?: string;
@@ -29,14 +30,20 @@ export type WorkGroup = {
 };
 
 export type WorkBoardProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A list, or a board of columns. */
   view: "list" | "board";
+  /** The groups, in order. */
   groups: readonly WorkGroup[];
+  /** What is chosen. */
   selected?: string | null;
   disabled?: boolean;
+  /** Runs with what was pressed, so the page can open it. */
   onOpen: (id: string) => void;
   /** Without this action, cards open but cannot be dragged or moved. */
   onMove?: (id: string, groupId: string) => void;
+  /** Runs with the group a new item was asked for in. */
   onCreate?: (groupId: string) => void;
 };
 

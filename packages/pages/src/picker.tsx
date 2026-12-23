@@ -4,11 +4,13 @@ import { createPortal } from "react-dom";
 import { Calendar } from "./calendar";
 import { Clearable } from "./clearable";
 import { ScrollThumb } from "./scroll-thumb";
-import { flag } from "./flag";
-import { useFieldError } from "./field-error";
+import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 import { optionLoader, type Loaded } from "./option-loader";
 import { countWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
+import { useFormReset, useOwnValue, type OwnValue } from "./own-value";
+import { isComposing, spendPress } from "./press";
+import { useValidity } from "./validity";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
 
 /** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
@@ -41,18 +43,29 @@ type InToolbar = {
   name?: never;
   size?: never;
   placeholder?: never;
+  required?: never;
   error?: never;
+  hint?: never;
+  onBlur?: never;
   fill?: never;
 };
 /** In a form: the box of a Field with its label over it, for a list that Select is too short for. Its form gets the value under `name`. */
 type InForm = {
   variant: "field";
+  /** What a form sends it as. */
   name: string;
+  /** large when left out. */
   size?: "small" | "large";
   /** Shown while nothing is picked. */
   placeholder?: string;
+  /** The form can't be sent without it. */
+  required?: boolean;
   /** What is wrong, in a few words. It turns the line red and is read out. */
   error?: string;
+  /** One line under the box on what to pick or how it is used. An error takes its place. */
+  hint?: string;
+  /** Runs when focus leaves the box. */
+  onBlur?: () => void;
   /** Fills what holds it, however wide, like a Field with `fill`. */
   fill?: boolean;
   icon?: never;
@@ -66,9 +79,15 @@ type Find = {
   load?: (words: string, signal: AbortSignal) => Promise<readonly PickerOption[]>;
   /** What to type, in the empty search line: "Name, email or ID". */
   searchFor?: string;
+  /** The options of what is picked, where `options` may not hold them yet: a page opened with a value from its address. The
+   * closed picker then says the label and not the value. */
+  chosen?: readonly PickerOption[];
 };
 /** The label is read out but not shown, where the choice says it alone ("Last 30 days"). */
-type HideLabel = { hideLabel?: boolean };
+type HideLabel = {
+  /** The label is read out but not shown. */
+  hideLabel?: boolean;
+};
 /** An option whose value is "" means no filter ("Anyone"): while it is picked, the closed picker shows only its label ("Assignee"). */
 type One = (
   | (InToolbar & {
@@ -82,30 +101,40 @@ type One = (
 ) &
   HideLabel &
   Find & {
+    /** What it is for. See the note over the component. */
     kind: "one";
+    /** What can be chosen, in order. */
     options: readonly PickerOption[];
-    value: string;
-    onChange: (value: string) => void;
     /** What was typed can be picked as it is, for a name the list may not know. */
     allowTyped?: boolean;
-  };
+  } & OwnValue<string>;
 type Many = InToolbar &
   Find & {
+  /** What it is for. See the note over the component. */
   kind: "many";
+  /** What can be chosen, in order. */
   options: readonly PickerOption[];
   /** Nothing picked means all of them. */
   value: readonly string[];
+  /** Runs with the new value. */
   onChange: (value: string[]) => void;
   hideLabel?: never;
 } & (
-    | { /** The plural the closed picker counts in: models gives All models, 3 models. */ noun: string; all?: never }
+    | {
+      /** The plural the closed picker counts in: models gives All models, 3 models. */
+      noun: string;
+      all?: never;
+    }
     | { /** In place of `noun`, makes it a filter, as for kind one: All providers, then Provider 3 and a joined cross. */ all: string; noun?: never }
   );
 type Range = InToolbar &
   HideLabel & {
+  /** What it is for. See the note over the component. */
   kind: "range";
+  /** The spans to pick with one press. */
   presets: readonly PickerOption[];
   value: PickerRange;
+  /** Runs with the new value. */
   onChange: (value: PickerRange) => void;
   /** The last day that can be picked (YYYY-MM-DD), such as today: days after it are shown and can't be picked. */
   latest?: string;
@@ -126,9 +155,10 @@ const SEARCH_FROM = 9;
  * kind one picks one option. kind many picks any number, and none means all. kind range picks a preset span or two days.
  * `all` makes one or many a filter, with a cross that clears it; a row of those is Filters.
  * It opens its own list under it, kept in the window, and works from the keyboard: arrows move, Enter picks, Escape closes.
- * In a form use Select for a short list, and `variant="field"` here for one to search.
+ * In a form use Select for a short list, and `variant="field"` here for one to search. kind one can keep its own value: leave
+ * `value` out, with a `defaultValue` or not.
  */
-export function Picker(props: Common & (One | Many | Range)) {
+export function Picker(props: Common & (One | Many | Range) & ControlPassThroughProps) {
   const id = useId();
   const listId = `${id}-list`;
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
@@ -146,18 +176,22 @@ export function Picker(props: Common & (One | Many | Range)) {
   // What was picked from a search, which the page's own options may never hold.
   const [found, setFound] = useState<readonly PickerOption[]>([]);
   useEffect(() => loader.stop, [loader]);
-  const error = useFieldError(props.name ?? "", props.error);
+  const { error, onInvalid, clear: clearError } = useValidity(props.name ?? "", props.error);
+  const [one, setOne] = useOwnValue<string>(props.kind === "one" ? props : {}, "");
+  useFormReset(trigger, () => props.kind === "one" && props.value === undefined && setOne(props.defaultValue ?? ""));
 
   const own = props.kind === "range" ? props.presets : props.options;
   const load = props.kind === "range" ? undefined : props.load;
   const allowsTyped = props.kind === "one" && props.allowTyped;
-  const picked = props.kind === "one" ? [props.value] : props.kind === "many" ? props.value : "preset" in props.value ? [props.value.preset] : [];
-  const options = [...own, ...found.filter((f) => picked.includes(f.value) && !own.some((o) => o.value === f.value))];
+  const picked = props.kind === "one" ? [one] : props.kind === "many" ? props.value : "preset" in props.value ? [props.value.preset] : [];
+  const known = (props.kind !== "range" && props.chosen) || [];
+  const more = [...found, ...known.filter((k) => !found.some((f) => f.value === k.value))];
+  const options = [...own, ...more.filter((f) => picked.includes(f.value) && !own.some((o) => o.value === f.value))];
   const isCustomValue = props.kind === "range" && "from" in props.value;
   const isSearchable = props.kind !== "range" && (load !== undefined || allowsTyped || own.length >= SEARCH_FROM);
   // What it says while nothing is picked, and its first row.
   const all = props.kind === "many" ? (props.all ?? `All ${props.noun}`) : props.kind === "one" ? props.all : undefined;
-  const isNone = (props.kind === "one" && props.value === "") || (props.kind === "many" && props.value.length === 0);
+  const isNone = (props.kind === "one" && one === "") || (props.kind === "many" && props.value.length === 0);
   const rows = pickerRows({
     options,
     found: loaded.options,
@@ -177,12 +211,12 @@ export function Picker(props: Common & (One | Many | Range)) {
   let shown: string;
   let shownIcon: ReactNode = null;
   const isField = props.variant === "field";
-  const isUnfiltered = props.kind === "one" && props.value === "" && all === undefined;
+  const isUnfiltered = props.kind === "one" && one === "" && all === undefined;
   if (isNone && all !== undefined) shown = all;
   else if (isUnfiltered) shown = isField ? (props.placeholder ?? "Choose") : props.label;
   else if (props.kind === "one") {
-    shown = nameOf(props.value);
-    shownIcon = options.find((o) => o.value === props.value)?.icon ?? null;
+    shown = nameOf(one);
+    shownIcon = options.find((o) => o.value === one)?.icon ?? null;
   } else if (props.kind === "many") shown = props.value.length === 1 ? nameOf(props.value[0] ?? "") : props.noun === undefined ? countWords(props.value.length) : `${props.value.length} ${props.noun}`;
   else shown = "from" in props.value ? spanWords(props.value.from, props.value.to) : nameOf(props.value.preset);
 
@@ -217,8 +251,9 @@ export function Picker(props: Common & (One | Many | Range)) {
     }
     const option = loaded.options?.find((o) => o.value === row.key);
     if (option) setFound([...found.filter((f) => f.value !== option.value), option]);
+    clearError();
     if (props.kind === "one") {
-      props.onChange(row.key);
+      setOne(row.key);
       close(true);
     } else if (props.kind === "many") {
       if (row.kind === "all") props.onChange([]);
@@ -236,7 +271,9 @@ export function Picker(props: Common & (One | Many | Range)) {
     if (!isOpen) return;
     const onPress = (e: PointerEvent) => {
       const target = e.target as Node;
-      if (!trigger?.contains(target) && !panel.current?.contains(target)) close(false);
+      if (trigger?.contains(target) || panel.current?.contains(target)) return;
+      spendPress(e);
+      close(false);
     };
     addEventListener("pointerdown", onPress, true);
     return () => removeEventListener("pointerdown", onPress, true);
@@ -253,6 +290,7 @@ export function Picker(props: Common & (One | Many | Range)) {
   const { mode, container } = floatingHost(trigger, isOpen);
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isComposing(e.nativeEvent)) return;
     if (!isOpen) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -378,12 +416,12 @@ export function Picker(props: Common & (One | Many | Range)) {
   const matches = rows.length - (step ? 1 : 0);
 
   const clear = () => {
-    if (props.kind === "one") props.onChange("");
+    if (props.kind === "one") setOne("");
     else if (props.kind === "many") props.onChange([]);
     close(true);
   };
   const button = (
-    <button {...opener} className="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen)} aria-label={props.label}>
+    <button {...passThrough(props)} {...opener} className="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen)} aria-label={props.label}>
       {props.icon ? (
         <span className="interspan-button-icon" data-side="only" aria-hidden="true">
           {props.icon}
@@ -412,7 +450,7 @@ export function Picker(props: Common & (One | Many | Range)) {
           <label htmlFor={id} className={props.hideLabel ? "interspan-visually-hidden" : undefined}>
             {props.label}
           </label>
-          <button {...opener} id={id} className="interspan-field-date" data-empty={isUnfiltered ? "" : undefined} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}>
+          <button {...passThrough(props)} {...opener} id={id} onBlur={() => props.onBlur?.()} className="interspan-field-date" data-empty={isUnfiltered ? "" : undefined} aria-invalid={error ? true : undefined} aria-describedby={describedBy(props, error ? `${id}-error` : props.hint ? `${id}-hint` : undefined)}>
             <span className="interspan-picker-chosen">
               {shownIcon ? (
                 <span className="interspan-picker-icon" aria-hidden="true">
@@ -422,10 +460,17 @@ export function Picker(props: Common & (One | Many | Range)) {
               <span>{shown}</span>
             </span>
           </button>
-          <input type="hidden" name={props.name} value={props.value} />
+          <span hidden>
+            {/* Text, not hidden: a browser checks no hidden input, so a required one would never be asked for. */}
+            <input name={props.name} value={one} required={props.required && !props.disabled} onChange={() => {}} onInvalid={(e) => onInvalid(e, trigger)} />
+          </span>
           {error ? (
             <p className="interspan-field-error" id={`${id}-error`} role="alert">
               {error}
+            </p>
+          ) : props.hint ? (
+            <p className="interspan-field-hint" id={`${id}-hint`}>
+              {props.hint}
             </p>
           ) : null}
         </div>
@@ -438,7 +483,7 @@ export function Picker(props: Common & (One | Many | Range)) {
       )}
       {container
         ? createPortal(
-            <div ref={panel} popover="manual" className="interspan interspan-picker-panel" data-mode={mode} data-width={load ? "panel" : undefined} onKeyDown={(e) => e.key === "Escape" && close(true)}>
+            <div ref={panel} popover="manual" className="interspan interspan-picker-panel" data-mode={mode} data-width={load ? "panel" : undefined} onKeyDown={(e) => e.key === "Escape" && !isComposing(e.nativeEvent) && close(true)}>
               {isSearchable ? (
                 <div className="interspan-picker-find" data-loading={flag(loaded.status === "loading")}>
                   <input

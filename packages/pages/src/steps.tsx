@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { anchorsOf } from "./anchor";
 import { flag } from "./flag";
 
 export type StepItem = {
@@ -16,18 +17,26 @@ export type StepItem = {
  * page, where that margin is empty. A phone has no margin to spare, so there they always stand inside.
  * `as` is the level the titles are read out at: h2 where the steps stand right under the page's title. They look the same.
  */
-export function Steps(props: { items: StepItem[]; hang?: boolean; as?: "h2" | "h3" }) {
+export function Steps(props: {
+  /** What it holds, in order. */
+  items: StepItem[];
+  /** Moves the numbers out into the page's margin. */
+  hang?: boolean;
+  /** The element it is. It looks the same. */
+  as?: "h2" | "h3";
+}) {
   const Title = props.as ?? "h3";
+  const anchors = anchorsOf(props.items);
   return (
     <ol className="interspan-steps" data-hang={flag(props.hang)}>
       {props.items.map((item, i) => (
-        <li key={item.title} data-done={flag(item.done)}>
-          <Title id={slug(item.title)}>
+        <li key={anchors[i]} data-done={flag(item.done)}>
+          <Title id={anchors[i]}>
             <span className="interspan-steps-number" aria-hidden="true">
               {item.done ? <Tick /> : i + 1}
             </span>
             {item.done ? <span className="interspan-visually-hidden">Done: </span> : null}
-            <a href={`#${slug(item.title)}`}>{item.title}</a>
+            <a href={`#${anchors[i]}`}>{item.title}</a>
           </Title>
           <div className="interspan-steps-content">{item.content}</div>
         </li>
@@ -41,10 +50,3 @@ const Tick = () => (
     <path d="m2 6.5 2.5 2.5 5.5-6" />
   </svg>
 );
-
-/** "Add the styles" becomes "add-the-styles". */
-const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");

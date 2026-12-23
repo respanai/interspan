@@ -1,9 +1,12 @@
+import { createOnPage } from "./on-page";
 import { batch, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { holdPage } from "./hold";
 import { Kbd } from "./kbd";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
+import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
@@ -59,9 +62,20 @@ type CommandProps = {
   /** Only ⌘K and Ctrl K open it, never / alone. For a reader who turned single-key shortcuts off (WCAG 2.1.4). */
   chordOnly?: boolean;
 } & (
-  | { icon?: JSX.Element; open?: never; onOpenChange?: never }
+  | {
+    /** A mark before the words. */
+    icon?: JSX.Element;
+    open?: never;
+    onOpenChange?: never;
+  }
   /** Held by the page, which draws its own opener. ⌘K, Ctrl K and / still open it. */
-  | { open: boolean; onOpenChange: (open: boolean) => void; icon?: never }
+  | {
+    /** Whether it is open. */
+    open: boolean;
+    /** Runs when it asks to open or close. */
+    onOpenChange: (open: boolean) => void;
+    icon?: never;
+  }
 );
 
 /**
@@ -151,8 +165,9 @@ export function Command(props: CommandProps) {
     });
   });
 
+  const isOnPage = createOnPage(() => dialog);
   createEffect(() => {
-    if (open() && !dialog.open) {
+    if (open() && isOnPage() && !dialog.open) {
       // Every opening starts clean. The browser still paints a closed card during its fade, so it is cleared on the way in.
       batch(() => {
         setQuery("");
@@ -203,6 +218,7 @@ export function Command(props: CommandProps) {
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isComposing(e)) return;
     // A search field takes the first Escape to clear itself. Here Escape always closes, typed or not.
     if (e.key === "Escape") {
       e.preventDefault();
@@ -276,7 +292,7 @@ export function Command(props: CommandProps) {
         }
       >
         {(href) => (
-          <a
+          <Anchor
             {...shared}
             href={href()}
             tabIndex={-1}
@@ -286,7 +302,7 @@ export function Command(props: CommandProps) {
             }}
           >
             <Content />
-          </a>
+          </Anchor>
         )}
       </Show>
     );

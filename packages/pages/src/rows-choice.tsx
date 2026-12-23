@@ -31,12 +31,21 @@ export type ChoiceRowsProps = {
   label: string;
   /** Keep the status beside the title when only the second line is too long. */
   compact?: boolean;
+  /** What it holds, in order. */
   items: RowChoice[];
   /** The chosen row's value. */
   value: string;
 } & (
-  | { onChange: (value: string) => void; onValueChange?: never }
-  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (value: string) => void }
+  | {
+    /** Runs with the new value. */
+    onChange: (value: string) => void;
+    onValueChange?: never;
+  }
+  | {
+    onChange?: never;
+    /** @deprecated Use `onChange`. */
+    onValueChange: (value: string) => void;
+  }
 );
 
 export type OpenRowsProps = {
@@ -46,6 +55,7 @@ export type OpenRowsProps = {
   compact?: boolean;
   /** Id of the item currently shown in the adjacent panel or dialog. */
   current?: string;
+  /** What it holds, in order. */
   items: RowOpen[];
 };
 

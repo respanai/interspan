@@ -1,12 +1,13 @@
 "use client";
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useSyncExternalStore } from "react";
+import { Anchor } from "./link";
 import { flag } from "./flag";
 import type { ProviderName } from "./provider-logo";
 
 // What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
 // A chart takes rows and reports clicks. It never fetches, filters or keeps time ranges: that is the app's.
 
-import { exact, type ChartFormat, type ChartTone } from "./chart-format";
+import { exact, walkedRows, type ChartFormat, type ChartTone } from "./chart-format";
 import { zoomAt } from "./zoom";
 export { compact, compactColumn, exact, matchScale, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
 export { clockOf, stepOf, xKindOf, xNumber } from "./chart-time";
@@ -42,15 +43,19 @@ export type ChartProps<R extends Row, S = ChartSeries<R>> = {
   data: readonly R[] | undefined;
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
+  /** The key of each row's place along the bottom: a date, a name. */
   x: AxisKey<R>;
   /** One key, or the series to draw. */
   y: NumberKey<R> | readonly S[];
   /** What the chart is, for screen readers and the data table behind it. */
   label: string;
+  /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
+  /** How tall it is. */
   size?: ChartSize;
   /** The time zone its days, months and hours are counted in: "UTC" for rows counted there. Left out, it is where the reader is. */
   timeZone?: string;
+  /** Lines drawn across at a value: a target, a limit. */
   marks?: readonly ChartMark[];
   /** The last row is a period still running: drawn lighter, and called so far. */
   partial?: boolean;
@@ -284,9 +289,9 @@ export function ChartFrame({ plotRef, ...props }: {
           ? null
           : props.values.map((t, i) => (
               t.href ? (
-                <a key={`${t.at}-${i}`} className="interspan-chart-value" href={t.href} aria-current={t.isCurrent || undefined} title={t.label} style={{ bottom: `${t.at * 100}%` }}>
+                <Anchor key={`${t.at}-${i}`} className="interspan-chart-value" href={t.href} aria-current={t.isCurrent || undefined} title={t.label} style={{ bottom: `${t.at * 100}%` }}>
                   {t.label}
-                </a>
+                </Anchor>
               ) : (
                 <span key={`${t.at}-${i}`} className="interspan-chart-value" data-current={flag(t.isCurrent)} data-pressed={flag(Boolean(props.onValue))} onClick={props.onValue && (() => props.onValue?.(i))} style={{ bottom: `${t.at * 100}%` }}>
                   {t.label}
@@ -328,20 +333,20 @@ export function ChartFrame({ plotRef, ...props }: {
       {names.length ? (
         <div className="interspan-chart-names" aria-hidden={props.onName ? undefined : "true"}>
           <span className="interspan-chart-sizer" aria-hidden="true">
-            {names.map((n) => (
-              <span key={n.label}>{n.label}</span>
+            {names.map((n, i) => (
+              <span key={i}>{n.label}</span>
             ))}
           </span>
           {props.loading
             ? null
-            : names.map((n) => {
+            : names.map((n, i) => {
                 const key = n.key;
                 return key !== undefined && props.onName ? (
-                  <button key={key} type="button" className="interspan-chart-name" aria-pressed={!n.isHidden} data-tone={n.tone} data-shade={n.shade} style={{ bottom: `${n.at * 100}%` }} onClick={() => props.onName?.(key)}>
+                  <button key={`${key}-button`} type="button" className="interspan-chart-name" aria-pressed={!n.isHidden} data-tone={n.tone} data-shade={n.shade} style={{ bottom: `${n.at * 100}%` }} onClick={() => props.onName?.(key)}>
                     {n.label}
                   </button>
                 ) : (
-                  <span key={n.label} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={{ bottom: `${n.at * 100}%` }}>
+                  <span key={i} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={{ bottom: `${n.at * 100}%` }}>
                     {n.label}
                   </span>
                 );
@@ -437,13 +442,18 @@ export function ChartTip(props: {
   );
 }
 
+const never = () => () => {};
+/** False on the server and in the first drawing after it, then true. */
+export const useHydrated = () => useSyncExternalStore(never, () => true, () => false);
+
 /** The numbers behind a chart, as a table a screen reader can walk. */
 export function ChartTable<R extends Row>(props: { label: string; rows: readonly R[]; xLabel: (row: R, i: number) => string; series: (Series & { format?: ChartFormat })[]; format: ChartFormat }) {
+  const walked = walkedRows(props.label, props.rows);
   return (
     // A table keeps its content's width whatever width it is given, so the hiding box is a div around it.
     <div className="interspan-visually-hidden">
       <table>
-      <caption>{props.label}</caption>
+      <caption>{walked.caption}</caption>
       <thead>
         <tr>
           <td />
@@ -455,9 +465,9 @@ export function ChartTable<R extends Row>(props: { label: string; rows: readonly
         </tr>
       </thead>
       <tbody>
-        {props.rows.map((row, i) => (
-          <tr key={i}>
-            <th scope="row">{props.xLabel(row, i)}</th>
+        {walked.rows.map(({ row, at }) => (
+          <tr key={at}>
+            <th scope="row">{props.xLabel(row, at)}</th>
             {props.series.map((s) => (
               <td key={s.key}>{exact(valueAt(row, s.key), s.format ?? props.format)}</td>
             ))}
