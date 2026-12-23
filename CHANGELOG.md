@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.160.0 (2026-12-23)
+
+- Segmented: in a Toolbar or a ControlColumn each option is as wide as its own label, as it is everywhere else, where all of them shared the column in equal parts. The group ends at the page's edge beside a title and in `end`, and starts its column in a Toolbar.
+- ControlColumn: beside a title it grows for a Segmented that needs more, so the options no longer take a second line on a small window.
+- On a phone nothing changes: a Segmented fills its line in equal parts.
+- The same in `@interspan/solid`.
+
 ## 0.159.0 (2026-12-23)
 
 - TopLists: the first few of something, as the list in a Summary has them: a label, then a short line for each with its name and its value. A few lists stand side by side where there is room, down to 144 px each. With `href` the whole line is the link.
