@@ -36,7 +36,7 @@ export const registry = {
   figure: { files: ["figure.tsx", "styles/figure.css"] },
   tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["figure", "link"] },
   calendar: { files: ["calendar.tsx", "styles/calendar.css"] },
-  field: { files: ["field.tsx", "field-error.ts", "validity.ts", "date-input.tsx", "styles/field.css"], needs: ["calendar", "picker"] },
+  field: { files: ["field.tsx", "textarea.tsx", "field-error.ts", "validity.ts", "date-input.tsx", "styles/field.css"], needs: ["calendar", "picker"] },
   select: { files: ["select.tsx", "field-error.ts", "validity.ts", "styles/select.css"], needs: ["field"] },
   "emoji-picker": { files: ["emoji-picker.tsx", "styles/emoji-picker.css"], needs: ["button", "picker"] },
   picker: { files: ["picker.tsx", "clearable.tsx", "picker-rows.ts", "picker-span.ts", "option-loader.ts", "float.ts", "field-error.ts", "styles/picker.css"], needs: ["button", "calendar", "field"] },
@@ -89,7 +89,7 @@ export const registry = {
   progress: { files: ["progress.tsx"], needs: ["chart"] },
   heading: { files: ["heading.tsx", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/heading.css"] },
   video: { files: ["video.tsx", "styles/video.css"], needs: ["kbd"] },
-  writing: { files: ["writing.tsx", "styles/writing.css"] },
+  writing: { files: ["writing.tsx", "textarea.tsx", "styles/writing.css"] },
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
   "file-button": { files: ["file-button.tsx", "styles/file-button.css"], needs: ["button"] },
@@ -102,7 +102,7 @@ export const registry = {
   "terminal-frame": { files: ["terminal-frame.tsx", "styles/terminal-frame.css"] },
   "artifact-frame": { files: ["artifact-frame.tsx", "styles/artifact-frame.css"] },
   comment: { files: ["comment.tsx", "styles/comment.css"], needs: ["badge"] },
-  "prompt-box": { files: ["prompt-box.tsx", "styles/prompt-box.css"] },
+  "prompt-box": { files: ["prompt-box.tsx", "textarea.tsx", "styles/prompt-box.css"] },
   "diff-block": { files: ["diff-block.tsx", "styles/diff-block.css"], needs: ["code", "chart"] },
 } as const satisfies Record<string, RegistryItem>;
 
