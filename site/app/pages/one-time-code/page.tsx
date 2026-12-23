@@ -31,6 +31,7 @@ export default function Page() {
             [<Code key="8" copy>onChange</Code>, "Runs with the cleaned code on every change.", "None"],
             [<Code key="4" copy>onComplete</Code>, "Runs with the code once every box is filled.", "None"],
             [<Code key="5" copy>error</Code>, "What is wrong.", "None"],
+            [<Code key="req" copy>required, disabled</Code>, "true, false", "false"],
           ]}
         />
       </Section>

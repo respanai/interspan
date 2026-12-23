@@ -2,6 +2,48 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.146.0 (2026-12-23)
+
+What a full behavior audit found, in React and Solid
+
+What the reader did stays
+- New data keeps what was chosen, typed and opened, in every Solid list. An item's content may be a function there, drawn once and kept.
+- Dialog, Inspector and Command: `onClose` may leave them open, as to ask Discard changes? A changed Switch counts as a change.
+- Dialog: works inside a form and inside a table row. A press outside or Escape closes one layer at a time.
+- A form's reset clears dates, one-time codes, pickers and sliders too.
+
+Controls say what the page holds
+- Select, Switch, Checkbox, Slider and Field never show a value the page did not take. A Select whose value is not in its options says so instead of naming the first.
+- Stepper: leaving it keeps the number. Slider and Stepper stay inside their ends.
+- `disabled`: Menu, SplitButton, ContextMenu, OneTimeCode, Segmented and Stepper take it.
+- `hint`, `onBlur` and `ref`: Select, Checkbox and RadioGroup take them, and a Picker with variant field.
+- Switch, Slider, Segmented, Stepper, Picker and Writing can keep their own value with `defaultValue` or `defaultChecked`.
+- Field date: `min`, `max`, `autoFocus`, `ref`, and Clear on a day that is not required.
+- Filters and Picker: a value set from the URL shows its name with `chosen`.
+- `data-*` and `aria-*` reach the page on every control.
+
+Charts and numbers
+- A value between two gaps draws a point. 150,000 values draw.
+- An axis counts whole things in whole steps, and never writes $0.25K. No more 1m 60s or 1000K.
+- A chart drawn on a server and in the browser agree on the day. An unknown currency or time zone no longer crashes the page.
+- DiffBlock counts changed lines that start with -- or ++.
+
+Focus, links and languages
+- Enter that confirms a Japanese, Chinese or Korean word no longer picks a row in Picker and Command.
+- Every link goes through LinkProvider: TabLinks, Pager, Command, MessageRun and BarChart too.
+- Focus returns after a pending button and after a Dialog is taken off the page.
+- Steps, Clauses and Contents: titles in any language get an anchor, and equal titles get one each.
+- Nav: a folder opens when the reader moves to a page inside it.
+
+Layout
+- Tabs and TabLinks fade where more waits past the edge. Breadcrumb is cut inside its box on a phone.
+- Long IDs wrap in their box. An empty list leaves nothing behind.
+- Meter: a limit of 0 reads as full.
+
+For developers
+- Wrong wiring warns once in the console on localhost: sorting with no `onSort`, `open` with no `onOpenChange`, ends the wrong way round.
+- Every prop that needs one has a comment in the editor.
+
 ## 0.145.0 (2026-12-23)
 
 Getting started works from the first command

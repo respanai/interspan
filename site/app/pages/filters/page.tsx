@@ -62,6 +62,7 @@ export default function Page() {
             [prop("defaultValue"), "one: in place of all, the option that stands while nothing is picked", "None"],
             [prop("options"), "one, many: as in Picker. compare: the values to pick from, in place of typing", "Required"],
             [prop("load, searchFor"), "one, many: as in Picker. A field with load always stands in the row", "None"],
+            [prop("chosen"), "one, many: the name of a set value that options or load do not hold, as when it comes from the URL", "None"],
             [prop("allowTyped, action"), "one: as in Picker", "None"],
             [prop("operators"), "compare: value, label. One alone is not asked for", "Required"],
             [prop("input"), "compare: number, text", "Required"],

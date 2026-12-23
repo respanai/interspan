@@ -4,7 +4,8 @@
   "title": "Interspan pager",
   "dependencies": [],
   "registryDependencies": [
-    "https://interspan.respan.ai/r/base.json"
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/link.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/pager.css.",
   "files": [
@@ -12,7 +13,7 @@
       "path": "packages/pages/src/pager.tsx",
       "type": "registry:file",
       "target": "components/interspan/pager.tsx",
-      "content": "export type PagerLink = { href: string; title: string };\n\n/** The page before and the page after, at the end of a page in a series. Next stands at the right edge, alone or not. */\nexport function Pager(props: { previous: PagerLink; next?: PagerLink } | { previous?: PagerLink; next: PagerLink }) {\n  return (\n    <nav className=\"interspan-pager\" aria-label=\"Pages\">\n      {props.previous ? (\n        <a href={props.previous.href} rel=\"prev\" data-direction=\"previous\">\n          <span className=\"interspan-pager-label\">Previous</span>\n          <span className=\"interspan-pager-title\">{props.previous.title}</span>\n        </a>\n      ) : null}\n      {props.next ? (\n        <a href={props.next.href} rel=\"next\" data-direction=\"next\">\n          <span className=\"interspan-pager-label\">Next</span>\n          <span className=\"interspan-pager-title\">{props.next.title}</span>\n        </a>\n      ) : null}\n    </nav>\n  );\n}\n"
+      "content": "import { Anchor } from \"./link\";\nexport type PagerLink = { href: string; title: string };\n\n/** The page before and the page after, at the end of a page in a series. Next stands at the right edge, alone or not. */\nexport function Pager(props: {\n  /** The page before. */\n  previous: PagerLink;\n  /** The page after. */\n  next?: PagerLink;\n} | {\n  /** The page before. */\n  previous?: PagerLink;\n  /** The page after. */\n  next: PagerLink;\n}) {\n  return (\n    <nav className=\"interspan-pager\" aria-label=\"Pages\">\n      {props.previous ? (\n        <Anchor href={props.previous.href} rel=\"prev\" data-direction=\"previous\">\n          <span className=\"interspan-pager-label\">Previous</span>\n          <span className=\"interspan-pager-title\">{props.previous.title}</span>\n        </Anchor>\n      ) : null}\n      {props.next ? (\n        <Anchor href={props.next.href} rel=\"next\" data-direction=\"next\">\n          <span className=\"interspan-pager-label\">Next</span>\n          <span className=\"interspan-pager-title\">{props.next.title}</span>\n        </Anchor>\n      ) : null}\n    </nav>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/pager.css",

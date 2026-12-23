@@ -138,8 +138,22 @@ export default function Page() {
               <Code key="n3" copy>
                 type
               </Code>,
-              "Adds date",
+              "text, email, password, search, url, number, time, date",
               "text",
+            ],
+            [
+              <Code key="ends" copy>
+                min, max, step
+              </Code>,
+              "The lowest, the highest and how far apart, for type number. min and max for a date",
+              "None",
+            ],
+            [
+              <Code key="left" copy>
+                onBlur
+              </Code>,
+              "Runs when it is left, to check it then",
+              "None",
             ],
           ]}
         />
