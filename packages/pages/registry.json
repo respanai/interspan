@@ -1,5 +1,5 @@
 {
-  "version": "0.153.0",
+  "version": "0.153.1",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -925,5 +925,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.153.0/interspan-solid-0.153.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.153.1/interspan-solid-0.153.1.tgz"
 }

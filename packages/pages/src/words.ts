@@ -230,14 +230,19 @@ export function say(word: Word, parts?: Record<string, string | number>): string
   return parts ? said.replace(/\{(\w+)\}/g, (part, name: string) => String(parts[name] ?? part)) : said;
 }
 
+type Parts = Intl.DateTimeFormatOptions;
+/** A day or an hour, never both in one: Safari joins the two with "at" where servers and other browsers write a comma. */
+type SaidParts = (Pick<Parts, "weekday" | "month" | "day" | "year" | "timeZone"> & { hour?: never }) | (Pick<Parts, "hour" | "minute" | "timeZone" | "timeZoneName"> & { day?: never });
+
 const formats = new Map<string, Intl.DateTimeFormat>();
-/** A date in the app's language. Each form is made once. */
-export function sayDate(date: Date | number, options: Intl.DateTimeFormatOptions): string {
+/** A date, or a time of day, in the app's language, the same from a server and in every browser. Each form is made once. */
+export function sayDate(date: Date | number, options: SaidParts): string {
   const { locale } = language();
   const key = `${locale}${JSON.stringify(options)}`;
   const known = formats.get(key) ?? new Intl.DateTimeFormat(locale, options);
   formats.set(key, known);
-  return known.format(date);
+  // Newer browsers put a narrow space before PM and older ones a plain one.
+  return known.format(date).replace(/[\u202f\u00a0]/g, " ");
 }
 
 const zones = new Map<string, boolean>();
