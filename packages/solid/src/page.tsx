@@ -1036,6 +1036,8 @@ export function Page(props: PageShape & {
   /** What in the contents waits for this person, in words: "2 need attention". Where the contents are in the menu (a phone,
    * a tablet), the menu's button wears an orange mark and reads the words out. */
   attention?: string;
+  /** A SidePanel at the window's end, beside every page: an assistant. Closed, it stays alive. */
+  panel?: JSX.Element;
   children: JSX.Element;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -1156,6 +1158,7 @@ export function Page(props: PageShape & {
           </div>
         )}
       </Show>
+      {props.panel}
     </div>
   );
 }

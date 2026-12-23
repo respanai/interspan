@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.156.0/interspan-solid-0.156.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.157.0/interspan-solid-0.157.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -119,6 +119,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [ProviderLogo](https://interspan.respan.ai/pages/provider-logo.md): A model provider’s logo, as tall as the capitals beside it.
 - [Rows](https://interspan.respan.ai/pages/rows.md): A list of things, one per line: links to open, or rows to choose from beside their detail.
 - [ScrollArea](https://interspan.respan.ai/pages/scroll-area.md): A region that scrolls on its own and fades where there is more.
+- [SidePanel](https://interspan.respan.ai/pages/side-panel.md): A chat, or other help, that stays beside every page of an app.
 - [Table](https://interspan.respan.ai/pages/table.md): Rows and columns of words and numbers.
 - [Tiles](https://interspan.respan.ai/pages/tiles.md): Pictures that open something, each over its title.
 - [Video](https://interspan.respan.ai/pages/video.md): A video in a black frame, with its controls along the foot.

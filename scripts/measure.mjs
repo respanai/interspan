@@ -40,7 +40,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
+const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
 const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
@@ -542,7 +542,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   // What is not a part of a page: a table's head and body, a chart's marks, code. A Form's buttons stand 40 under its
   // fields by rule, further than a door's title stands from them.
   const skip = "pre, svg, table, .interspan-code, .interspan-code-block, .interspan-chart, .interspan-visually-hidden, .interspan-form";
-  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
+  const blocks = ["admin", "api-keys", "article", "assistant", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const ctx = await b.newContext({ viewport: { width, height: 900 } });
     await ctx.addInitScript(ink);
@@ -610,7 +610,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 // name and over its labels; in a Form or a group of controls the fields and buttons share one size; and a page's title
 // is never under a section's name. Measured on every block at a desktop and a phone width.
 {
-  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
+  const blocks = ["admin", "api-keys", "article", "assistant", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
     for (const name of blocks) {

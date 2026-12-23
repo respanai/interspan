@@ -1,0 +1,121 @@
+/* SidePanel: at the window's end, from page to page. Its title and its foot hold still, and what it holds scrolls between
+   them. From the desktop width the page makes room for it; under that it lies over the page, and on a phone over all of it. */
+@layer interspan.components {
+.interspan-side-panel {
+  display: none;
+}
+.interspan-side-panel[data-open] {
+  position: fixed;
+  z-index: 11;
+  inset-block: 0;
+  inset-inline: auto 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  /* The page keeps room to work in, however wide the panel was set. */
+  inline-size: min(var(--interspan-panel-room), 100vw);
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text);
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+}
+.interspan-page {
+  --interspan-panel-room: min(var(--interspan-panel-width, var(--interspan-size-inspector)), max(var(--interspan-size-inspector), 100vw - var(--interspan-space-168) * 5));
+}
+.interspan-side-panel:focus {
+  outline: none;
+}
+/* Over a dialog the veil is the dialog's own. */
+.interspan-side-panel::backdrop {
+  background: transparent;
+}
+@media (min-width: 1100px) {
+  .interspan-page:has(> .interspan-side-panel[data-open]) {
+    padding-inline-end: calc(var(--interspan-panel-room) + var(--interspan-layout-margin));
+  }
+}
+.interspan-side-panel-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--interspan-space-16);
+  padding: var(--interspan-space-8) var(--interspan-space-16);
+}
+/* A conversation's name keeps to one line, and its letters are never cut. */
+.interspan-side-panel-head h2 {
+  overflow: hidden;
+  padding-block: var(--interspan-space-4);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The last one hangs by the room beside its mark, so the mark ends on the head's edge. */
+.interspan-side-panel-actions {
+  display: flex;
+  align-items: center;
+  margin-inline-end: calc((var(--interspan-control-small-height) - var(--interspan-size-box)) / -2);
+}
+.interspan-side-panel-cross {
+  inline-size: var(--interspan-size-box);
+  block-size: var(--interspan-size-box);
+  background: currentColor;
+  mask: var(--interspan-glyph-close) center / 100% no-repeat;
+}
+.interspan-side-panel-frame {
+  min-block-size: 0;
+}
+.interspan-side-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-gap-part);
+  padding: var(--interspan-space-16) var(--interspan-space-16) var(--interspan-space-24);
+}
+.interspan-side-panel-latest {
+  position: absolute;
+  inset-block-end: var(--interspan-space-8);
+  inset-inline-end: var(--interspan-space-16);
+}
+.interspan-side-panel-foot {
+  min-inline-size: 0;
+  padding: 0 var(--interspan-space-16) calc(var(--interspan-space-16) + env(safe-area-inset-bottom));
+}
+/* Its edge, on the line between it and the page. The line turns to ink only while it is held or has the focus. */
+.interspan-side-panel-edge {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: calc(var(--interspan-space-8) * -1);
+  inline-size: var(--interspan-space-16);
+  cursor: col-resize;
+  touch-action: none;
+}
+.interspan-side-panel-edge::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - var(--interspan-size-line));
+  inline-size: var(--interspan-size-line);
+}
+.interspan-side-panel-edge:is([data-dragging], :focus-visible)::after {
+  background: var(--interspan-color-text);
+}
+.interspan-side-panel-edge:focus-visible {
+  outline: none;
+}
+@media (max-width: 639px) {
+  .interspan-side-panel[data-open] {
+    inline-size: 100vw;
+    border: 0;
+  }
+  .interspan-side-panel-edge {
+    display: none;
+  }
+}
+}
