@@ -1,4 +1,5 @@
 import type { PointerEvent, ReactNode } from "react";
+import { say } from "./words";
 
 /** A square hairline frame for an embedded terminal canvas, with an optional drag grip, key bar and status line. */
 export function TerminalFrame(props: {
@@ -17,14 +18,14 @@ export function TerminalFrame(props: {
   children: ReactNode;
 }) {
   return (
-    <section className="interspan-terminal" aria-label={props.label ?? "Terminal"}>
+    <section className="interspan-terminal" aria-label={props.label ?? say("Terminal")}>
       <div className="interspan-terminal-canvas">{props.children}</div>
       {props.resizable && (
         <div
           className="interspan-terminal-grip"
           role="separator"
           aria-orientation="horizontal"
-          aria-label={props.resizeLabel ?? "Terminal height. Drag to change."}
+          aria-label={props.resizeLabel ?? say("Terminal height. Drag to change.")}
           onPointerDown={props.onResizeStart}
         />
       )}

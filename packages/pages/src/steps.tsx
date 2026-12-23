@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { anchorsOf } from "./anchor";
 import { flag } from "./flag";
+import { say } from "./words";
 
 export type StepItem = {
   /** What to do, in a few words. It is the step's heading and, made into a slug, its anchor. */
@@ -35,7 +36,7 @@ export function Steps(props: {
             <span className="interspan-steps-number" aria-hidden="true">
               {item.done ? <Tick /> : i + 1}
             </span>
-            {item.done ? <span className="interspan-visually-hidden">Done: </span> : null}
+            {item.done ? <span className="interspan-visually-hidden">{say("Done")}: </span> : null}
             <a href={`#${anchors[i]}`}>{item.title}</a>
           </Title>
           <div className="interspan-steps-content">{item.content}</div>

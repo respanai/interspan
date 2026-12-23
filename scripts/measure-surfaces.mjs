@@ -47,7 +47,7 @@ export async function measureSurfaces(b, base, eq) {
       // An open menu: a group's name stands closer to its own links than to the group before it.
       for (const path of ["/blocks/api-keys/view/", "/blocks/settings/view/", "/pages/table/"]) {
         await p.goto(base + path);
-        const opener = p.locator("header button[aria-expanded]:visible, header summary:visible").last();
+        const opener = p.locator(".interspan-header button[aria-expanded]:visible, .interspan-header summary:visible").last();
         await opener.click();
         await p.waitForTimeout(300);
         const off = await p.evaluate(() => {

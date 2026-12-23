@@ -14,9 +14,10 @@ export async function generateMetadata(props: { params: Promise<{ part: string }
   const part = find((await props.params).part);
   if (!part) return {};
   return pageMetadata({
-    title: `${ruleSetName(part.name)} · Interspan`,
+    title: `${ruleSetName(part.name)} - Interspan`,
     description: `${part.lead} ${part.rules.length} rules, each with where the system keeps it.`,
     path: `/skills/${part.name.toLowerCase()}/`,
+    markdown: true,
   });
 }
 

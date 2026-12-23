@@ -17,20 +17,19 @@ const TEAMS = [
 ];
 const labelOf = (key: "plan" | "region" | "owner", value: string) => FIELDS.flatMap((f) => (f.key === key ? [...f.options] : [])).find((o) => o.value === value)?.label;
 
+/** Whether a workspace passes every filter that is set. */
+const passes = (t: (typeof TEAMS)[number], { plan, region, members, owner }: FilterValues<typeof FIELDS>) =>
+  (!plan || t.plan === plan) &&
+  (!region || region.includes(t.region)) &&
+  (!owner || t.owner === owner) &&
+  t.members >= (members?.min ?? 0) &&
+  t.members <= (members?.max ?? Infinity);
+
 export default function ToolbarBasic() {
   const [search, setSearch] = useState("");
   const [value, setValue] = useState<FilterValues<typeof FIELDS>>({ plan: "team" });
   const [showsOwner, setShowsOwner] = useState(true);
-  const { plan, region, members, owner } = value;
-  const rows = TEAMS.filter(
-    (t) =>
-      t.name.toLowerCase().includes(search.toLowerCase()) &&
-      (!plan || t.plan === plan) &&
-      (!region || region.includes(t.region)) &&
-      (!owner || t.owner === owner) &&
-      t.members >= (members?.min ?? 0) &&
-      t.members <= (members?.max ?? Infinity),
-  );
+  const rows = TEAMS.filter((t) => t.name.toLowerCase().includes(search.toLowerCase()) && passes(t, value));
   return (
     <Stack gap={24}>
       <Grid>

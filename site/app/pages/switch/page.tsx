@@ -1,6 +1,7 @@
-import { Code, Table } from "interspan/pages";
+import { Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A setting that is on or off, and applies as it changes.";
@@ -26,17 +27,17 @@ export default function Page() {
         />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>label</Code>, "What turning it on means.", "Required"],
-            [<Code key="1" copy>checked, onChange</Code>, "On or off, owned by the page.", "Required"],
-            [<Code key="def" copy>defaultChecked</Code>, "The first state, kept by the switch", "false"],
-            [<Code key="s" copy>size</Code>, "small, large", "small in an app, else large"],
-            [<Code key="d" copy>disabled</Code>, "true, false", "false"],
-            [<Code key="h" copy>hideLabel</Code>, "true, false", "false"],
-          ]}
-        />
+        <Props
+        of="Switch"
+        rows={[
+          ["label", "What turning it on means."],
+          ["checked, onChange", "On or off, owned by the page."],
+          ["defaultChecked", "The first state, kept by the switch"],
+          ["size", "small, large", "small in an app, else large"],
+          ["disabled", "true, false"],
+          ["hideLabel", "true, false"],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

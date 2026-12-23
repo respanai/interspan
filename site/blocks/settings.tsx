@@ -119,7 +119,7 @@ export default function Settings() {
           ]}
         />
         <Checkbox label="Blur faces before anyone reviews a clip" name="blur" defaultChecked />
-        <Checkbox label="Train on this workspace's clips" name="train" disabled />
+        <Checkbox label="Train on this workspace’s clips" name="train" disabled />
       </Section>
       <Section name="Email">
         <Segmented

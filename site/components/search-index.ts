@@ -1,6 +1,6 @@
 import type { CommandItem } from "interspan/pages";
 import { color, colorDark, duration, ease, font, space, toHex } from "interspan/pages/tokens";
-import { site } from "interspan/pages/registry";
+import { repo } from "interspan/pages/registry";
 import { parts } from "@/craft/rules";
 import { CHART_ITEMS, COMPONENT_GROUPS, GROUPS, hrefOf } from "./nav";
 import { PACKAGES } from "./packages";
@@ -15,15 +15,38 @@ export const darkColorItems: Record<string, { trail: string; keywords: string }>
   ]),
 );
 
+/** What people type for a page that is not a component. Components carry theirs in nav.ts. */
+const PAGE_WORDS: Record<string, Record<string, string>> = {
+  Start: {
+    Install: "setup getting started quickstart next.js nextjs vite react solid solidjs solidstart typescript tailwind css shadcn npx cli registry upgrade update migration lint strict ssr router fonts accessibility a11y",
+    Hooks: "useCopy useMode chooseMode useMono createCopy clipboard format currency number duration",
+    Language: "translate translation i18n internationalization localization locale spanish words dates",
+    "Docs sites": "docs framework docs shell markdown mdx openapi api reference sidebar nextra mintlify",
+    Agents: "llms.txt markdown ai claude cursor codex mcp shadcn registry",
+    Changelog: "release version upgrade breaking changes",
+  },
+  Skills: {},
+  Foundations: {
+    Color: "palette colors border theme tailwind css variables tokens",
+    Type: "font typography text size inter mono",
+    Space: "spacing padding margin gap radius rounded corners z-index shadow",
+    Layout: "grid stack row flex columns divider separator hr section breakpoints responsive mobile",
+    Motion: "animation transition duration ease reduced motion",
+    Mode: "dark mode light theme theming system",
+  },
+};
+
 /** Everything the search finds, built once when the site is built. Actions are added in the browser. */
 export const searchItems: CommandItem[] = [
   // Each page under its nav group's name, so search and nav name things alike. The header's pages lead the first group.
   { group: "Start", title: "Overview", keywords: "docs", href: "/pages/" },
   { group: "Start", title: "Components", keywords: "all components", href: "/pages/components/" },
-  { group: "Start", title: "Skills", keywords: "agent skill", href: "/skills/" },
-  { group: "Start", title: "Blocks", keywords: "screens templates examples dashboard pricing sign in article changelog", href: "/blocks/" },
-  ...GROUPS.filter((g) => g.name !== "Components").flatMap((g) =>
-    g.items.map((i) => ({ group: g.name, title: i.name, href: i.href })),
+  { group: "Start", title: "Skills", keywords: "agent skill claude cursor rules", href: "/skills/" },
+  { group: "Start", title: "Blocks", keywords: "screens templates examples dashboard pricing sign in login article changelog settings", href: "/blocks/" },
+  { group: "Start", title: "Create", keywords: "theme theming brand color palette tokens tailwind css variables", href: "/create/" },
+  { group: "Start", title: "GitHub", keywords: "source repository issues license mit", href: `https://github.com/${repo}` },
+  ...GROUPS.filter((g) => g.name in PAGE_WORDS).flatMap((g) =>
+    g.items.map((i) => ({ group: g.name, title: i.name, href: i.href, keywords: PAGE_WORDS[g.name]?.[i.name] })),
   ),
   ...COMPONENT_GROUPS.flatMap((g) => g.items).map((i) => ({ group: "Components", title: i.name, href: hrefOf(i.name), keywords: i.also })),
   ...CHART_ITEMS.map((i) => ({ group: "Charts", title: i.name, href: hrefOf(i.name), keywords: i.also })),

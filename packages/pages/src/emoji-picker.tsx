@@ -3,6 +3,7 @@ import { useEffect, useId, useState, type ReactNode, type KeyboardEvent } from "
 import { createPortal } from "react-dom";
 import { Button } from "./button";
 import { floatingHost, usePlacement } from "./float";
+import { say } from "./words";
 import { readingKey } from "./tab-stops";
 import { spendPress } from "./press";
 
@@ -104,15 +105,15 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
     data-mode={props.mode} id={props.id} role="dialog" aria-label={props.label} tabIndex={-1} onKeyDown={keys}>
     <div className="interspan-emoji-top">
       {!query && props.quick?.map((item) => button(item, 0))}
-      <input aria-label="Search emoji" type="search" placeholder="Search" value={search} onChange={e => setSearch(e.currentTarget.value)} />
+      <input aria-label={say("Search emoji")} type="search" placeholder={say("Search")} value={search} onChange={e => setSearch(e.currentTarget.value)} />
     </div>
-    <div className="interspan-emoji-tabs" role="group" aria-label="Categories">
+    <div className="interspan-emoji-tabs" role="group" aria-label={say("Categories")}>
       {props.groups.map((group, i) => <button type="button" key={group.label} aria-label={group.label}
         aria-pressed={!query && i === category} onClick={() => { setSearch(""); setCategory(i); }}>{group.icon}</button>)}
     </div>
     <div key={query || category} className="interspan-emoji-grid">
       {options.map(button)}
-      {!options.length && <span role="status">{props.groups.length ? "No matches" : "Loading…"}</span>}
+      {!options.length && <span role="status">{props.groups.length ? say("No matches") : "\u00a0"}</span>}
     </div>
   </div>;
 }

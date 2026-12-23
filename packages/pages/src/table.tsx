@@ -13,6 +13,7 @@ import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type T
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
+import { say } from "./words";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
 export type TablePaging = {
@@ -157,7 +158,7 @@ const Row = memo(function Row(own: RowProps) {
                 <Checkbox
                   name={own.name}
                   size="small"
-                  label={`Select ${line.label}`}
+                  label={say("Select {label}", { label: line.label })}
                   hideLabel
                   checked={isChosen}
                   onChange={(on) => own.act.current?.choose(row.id, on)}
@@ -301,7 +302,7 @@ export function Table(props: {
   const isLive = lines.some((line) => line.kind === "row" && line.row && (line.row.menu || line.row.href || line.row.onOpen || isFolding(line.row)));
 
   const nameOf = (c: TableColumn, j: number) => {
-    if (!c.name) return <span className="interspan-visually-hidden">Actions</span>;
+    if (!c.name) return <span className="interspan-visually-hidden">{say("Actions")}</span>;
     if (props.header === false || c.hideName) return <span className="interspan-visually-hidden">{c.name}</span>;
     const onSort = c.sortable ? props.onSort : undefined;
     const direction = props.sort?.column === j ? props.sort.direction : undefined;
@@ -377,7 +378,7 @@ export function Table(props: {
                       <Checkbox
                         name={`${id}-all`}
                         size="small"
-                        label="Select all"
+                        label={say("Select all")}
                         hideLabel
                         disabled={ids.length === 0}
                         checked={count === 0 ? false : count === ids.length ? true : "mixed"}
@@ -393,7 +394,7 @@ export function Table(props: {
                       className="interspan-table-edge"
                       role="separator"
                       aria-orientation="vertical"
-                      aria-label={`Width of ${c.name || "Actions"}`}
+                      aria-label={say("Width of {name}", { name: c.name || say("Actions") })}
                       ref={tellWidth}
                       tabIndex={0}
                       onPointerDown={(e) => dragColumn(e.nativeEvent, e.currentTarget, (width) => props.onResize?.(j, width))}
@@ -426,7 +427,7 @@ export function Table(props: {
                     {state ? <span>{state.message}</span> : null}
                     {state?.kind === "error" && state.retry ? (
                       <Button size="small" variant="plain" onClick={state.retry}>
-                        Retry
+                        {say("Retry")}
                       </Button>
                     ) : null}
                   </div>
@@ -489,10 +490,10 @@ export function Table(props: {
             {paging.size ? (
               <Picker
                 kind="one"
-                label="Rows on a page"
+                label={say("Rows on a page")}
                 hideLabel
                 variant="plain"
-                options={paging.size.options.map((size) => ({ value: String(size), label: `${size} rows` }))}
+                options={paging.size.options.map((size) => ({ value: String(size), label: say("{size} rows", { size }) }))}
                 value={String(paging.size.value)}
                 onChange={(size) => paging.size?.onChange(Number(size))}
               />
@@ -500,10 +501,10 @@ export function Table(props: {
           </span>
           <span className="interspan-table-paging-steps">
             <Button size="small" variant="plain" disabled={!back} onClick={back}>
-              {isByTime ? "Newer" : "Previous"}
+              {isByTime ? say("Newer") : say("Previous")}
             </Button>
             <Button size="small" variant="plain" disabled={!on} onClick={on}>
-              {isByTime ? "Older" : "Next"}
+              {isByTime ? say("Older") : say("Next")}
             </Button>
           </span>
         </div>

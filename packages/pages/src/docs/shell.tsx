@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Command, LinkProvider, Page, type AnchorProps, type NavItem } from "../index";
 import type { DocsNode, ShellData } from "./nav";
+import { say } from "../words";
 
 type PageProps = ComponentProps<typeof Page>;
 
@@ -117,7 +118,7 @@ export function DocsShell(props: {
             current: pathname,
           }}
           modeSwitch
-          search={<Command items={data.search} placeholder="Search docs" />}
+          search={<Command items={data.search} placeholder={say("Search docs")} />}
           actions={props.actions ? <div className="interspan-docs-bar-end">{props.actions}</div> : undefined}
           footer={props.footer}
         >

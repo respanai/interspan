@@ -83,6 +83,6 @@ const clash = blocks.filter((b) => b in registry);
 if (clash.length) throw new Error(`A block and a component share a name: ${clash.join(", ")}`);
 writeFileSync(
   `${root}packages/pages/registry.json`,
-  JSON.stringify({ version, site: home, target, items: registry, blocks, blockTarget: "components/blocks" }, null, 2) + "\n",
+  JSON.stringify({ version, site: home, target, items: registry, blocks, blockTarget: "components/blocks", solid: `https://github.com/respanai/interspan/releases/download/v${version}/interspan-solid-${version}.tgz` }, null, 2) + "\n",
 );
 console.log("registry: packages/pages/registry.json written");

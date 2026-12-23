@@ -1,9 +1,10 @@
-import { Code, CodeBlock, Kbd, Table } from "interspan/pages";
-import { Doc, Example, Section } from "@/components/doc";
+import { Code, Text } from "interspan/pages";
+import { Doc, Example, Part, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props, Shape } from "@/components/props";
 import { Source } from "@/components/source";
 
-const LEAD = "Code in a sentence or a block, colored or drawn as a diagram, or a key to press.";
+const LEAD = "Code in a sentence or a block, colored, or a key to press.";
 
 export const metadata = docMetadata("Code", LEAD, "/pages/code/");
 
@@ -23,97 +24,65 @@ export default function Page() {
         <Example name="code/title" />
       </Section>
       <Section name="Highlighting">
+        <Text size="body">
+          Runs on the server, so no highlighter reaches the browser. With <Code>cacheComponents</Code> on, as in a new Next.js app, start the component with <Code>{`"use cache"`}</Code>. The same goes for diagrams.
+        </Text>
         <Example name="code/highlight" />
       </Section>
       <Section name="Theme">
         <Example name="code/theme" />
       </Section>
-      <Section name="Diagram">
-        <Example name="code/diagram" />
-        <Example name="code/sequence" />
-      </Section>
       <Section name="Key">
         <Example name="code/kbd" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Component", nowrap: true }, { name: "Prop", nowrap: true }, { name: "Values", under: true }]}
+        <Props
+          of="Code"
           rows={[
-            [
-              <Code key="1" copy>
-                Code
-              </Code>,
-              "children",
-              "The name, as text.",
-            ],
-            [
-              <Code key="copy-text" copy>
-                CopyText
-              </Code>,
-              "children, text",
-              "The value as shown, and what it copies when that differs.",
-            ],
-            [
-              <Code key="2" copy>
-                CodeBlock
-              </Code>,
-              <Code key="c" copy>
-                code
-              </Code>,
-              "The lines, as one string, or colored by highlight.",
-            ],
-            [
-              <Code key="4" copy>
-                CodeBlock
-              </Code>,
-              <Code key="t" copy>
-                title
-              </Code>,
-              "The file the lines belong in.",
-            ],
-            [
-              <Code key="wrap-block" copy>
-                CodeBlock
-              </Code>,
-              <Code key="wrap" copy>
-                wrap
-              </Code>,
-              "Long lines break to the next, for a key or an address that must be seen whole.",
-            ],
-            [
-              <Code key="5" copy>
-                highlight
-              </Code>,
-              "code, lang, theme",
-              "Colors code with Shiki. From /highlight, with shiki installed. Any Shiki language; an unknown one stays plain. Theme: interspan, any Shiki theme, or a light and dark pair. In Next.js with Cache Components, call it and drawDiagram in a function marked \"use cache\".",
-            ],
-            [
-              <Code key="6" copy>
-                Diagram
-              </Code>,
-              <Code key="d" copy>
-                diagram
-              </Code>,
-              "A drawing from drawDiagram, Mermaid source in. From /diagram, with mermaid installed.",
-            ],
-            [
-              <Code key="7" copy>
-                Diagram
-              </Code>,
-              <Code key="l" copy>
-                label
-              </Code>,
-              "What the diagram shows, for a screen reader.",
-            ],
-            [
-              <Code key="3" copy>
-                Kbd
-              </Code>,
-              "children",
-              "The key, as text.",
-            ],
+            ["children", "The name, as text"],
+            ["copy", "A click copies it. A string is copied in place of what is shown."],
           ]}
         />
+        <Part name="CodeBlock">
+          <Props
+            of="CodeBlock"
+            rows={[
+              ["code", "The lines, as one string, or colored by highlight"],
+              ["title", "The file the lines belong in"],
+              ["wrap", "Long lines break to the next, for a key or an address that must be seen whole"],
+            ]}
+          />
+        </Part>
+        <Part name="highlight">
+          <Text size="body">
+            From <Code>interspan/highlight</Code>, with <Code copy>shiki</Code> installed. A language it does not know stays plain.
+          </Text>
+          <Shape
+            name="Argument"
+            rows={[
+              ["code", "The lines, as one string", "Required"],
+              ["lang", "Any language Shiki knows", "Required"],
+              ["theme", "interspan, any Shiki theme, or a light and dark pair", "interspan"],
+            ]}
+          />
+        </Part>
+        <Part name="CopyText">
+          <Props
+            of="CopyText"
+            rows={[
+              ["children", "The value as shown"],
+              ["text", "What it copies, when that differs"],
+            ]}
+          />
+        </Part>
+        <Part name="Kbd">
+          <Props
+            of="Kbd"
+            rows={[
+              ["children", "The key, by name: Esc, K, Enter"],
+            ]}
+          />
+        </Part>
       </Section>
       <Source name="code" />
     </Doc>

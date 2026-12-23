@@ -90,3 +90,4 @@ export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from
 export { ChatWorkspace, type ChatWorkspaceProps } from "./chat-workspace";
 export { MessageRun, MessageRunItem, MessageQuote, type MessageQuoteProps, MessageReaction, type MessageRunProps, type MessageRunItemProps, type MessageReactionProps } from "./message-run";
 export { ChatReference, type ChatReferenceProps } from "./chat-reference";
+export { setLanguage, WORDS, type Word, type Words } from "./words";

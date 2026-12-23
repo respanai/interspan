@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A place to write without a box.";
@@ -14,60 +14,18 @@ export default function Page() {
         <Example name="writing/post" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="0" copy>
-                size
-              </Code>,
-              "title, lead, source",
-              "Required",
-            ],
-            [
-              <Code key="1" copy>
-                label
-              </Code>,
-              "Read out",
-              "Required",
-            ],
-            [
-              <Code key="2" copy>
-                value, onChange
-              </Code>,
-              "What is written",
-              "Required",
-            ],
-            [
-              <Code key="3" copy>
-                placeholder
-              </Code>,
-              "What goes there",
-              "None",
-            ],
-            [
-              <Code key="4" copy>
-                required
-              </Code>,
-              "true",
-              "false",
-            ],
-            [
-              <Code key="5" copy>
-                disabled
-              </Code>,
-              "true",
-              "false",
-            ],
-            [
-              <Code key="6" copy>
-                ref
-              </Code>,
-              "The textarea",
-              "None",
-            ],
-          ]}
-        />
+        <Props
+        of="Writing"
+        rows={[
+          ["size", "title, lead, source"],
+          ["label", "Read out"],
+          ["value, onChange", "What is written"],
+          ["placeholder", "What goes there"],
+          ["required", "true"],
+          ["disabled", "true"],
+          ["ref", "The textarea"],
+        ]}
+      />
       </Section>
       <Source name="writing" />
     </Doc>

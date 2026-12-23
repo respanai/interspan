@@ -3,6 +3,7 @@ import { Keyed } from "./keyed";
 import { headingOf } from "./anchor";
 import { readFrom } from "./tab-stops";
 import { zoomAt } from "./zoom";
+import { say } from "./words";
 
 export type ContentsItem = { name: string; href: string };
 
@@ -90,7 +91,7 @@ export function Contents(props: {
     <Show when={!props.rail || props.items.length >= 2}>
       <nav
         class="interspan-contents"
-        aria-label="On this page"
+        aria-label={say("On this page")}
         data-rail={props.rail ? "" : undefined}
         style={props.rail ? { "--interspan-contents-count": String(props.items.length) } : undefined}
       >

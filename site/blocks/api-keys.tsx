@@ -41,7 +41,7 @@ export default function ApiKeys() {
     >
       <Heading
         title="API keys"
-        description="Each key calls Span-03 on this workspace's credits."
+        description="Each key calls Span-03 on this workspace’s credits."
         actions={
           <Button variant="primary" onClick={() => setIsCreateOpen(true)}>
             Create key

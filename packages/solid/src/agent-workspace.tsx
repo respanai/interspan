@@ -1,6 +1,7 @@
 import { children, createEffect, createSignal, Show, untrack, type JSX } from "solid-js";
 import { AppFrame } from "./app-frame";
 import { Button } from "./button";
+import { say } from "./words";
 
 export type AgentWorkspaceFit = "content" | "screen";
 export type AgentWorkspaceProps = {
@@ -67,7 +68,7 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
           <div class="interspan-agent-workspace-latest">
             <Button
               variant="secondary"
-              label="Jump to latest"
+              label={say("Jump to latest")}
               icon={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" /></svg>}
               onFocus={() => setOnLatest(true)}
               onBlur={() => setOnLatest(false)}

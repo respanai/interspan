@@ -12,6 +12,7 @@ import { onFormReset, ownValue, type OwnValue } from "./own-value";
 import { isComposing, spendPress } from "./press";
 import { validity } from "./validity";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
+import { say } from "./words";
 import { drawnAround, drawnOnScroll, NONE_DRAWN, placeKeeper, widest, type Drawn } from "./picker-window";
 
 /** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
@@ -201,7 +202,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const isCustomValue = () => props.kind === "range" && "from" in props.value;
   const isSearchable = () => props.kind !== "range" && (load() !== undefined || allowsTyped() || own().length >= SEARCH_FROM);
   // What it says while nothing is picked, and its first row.
-  const all = () => (props.kind === "many" ? (props.all ?? `All ${props.noun}`) : props.kind === "one" ? props.all : undefined);
+  const all = () => (props.kind === "many" ? (props.all ?? say("All {noun}", { noun: props.noun })) : props.kind === "one" ? props.all : undefined);
   const isNone = () => (props.kind === "one" && one() === "") || (props.kind === "many" && props.value.length === 0);
   const rows = createMemo(() =>
     pickerRows({
@@ -248,7 +249,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const shown = () => {
     const none = all();
     if (isNone() && none !== undefined) return none;
-    if (isUnfiltered()) return isField() ? (props.placeholder ?? "Choose") : props.label;
+    if (isUnfiltered()) return isField() ? (props.placeholder ?? say("Choose")) : props.label;
     if (props.kind === "one") return nameOf(one());
     if (props.kind === "many") return props.value.length === 1 ? nameOf(props.value[0] ?? "") : props.noun === undefined ? countWords(props.value.length) : `${props.value.length} ${props.noun}`;
     const value = props.value;
@@ -409,12 +410,12 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
         <Calendar from={span().from} to={span().to} max={range.of.latest} onPick={(day) => setSpan({ ...span(), ...pickEnd(day, span().from, span().to) })} />
         <Show when={byHour()}>
           <div class="interspan-picker-times">
-            <Time name="From" at="fromTime" />
-            <Time name="To" at="toTime" />
+            <Time name={say("From")} at="fromTime" />
+            <Time name={say("To")} at="toTime" />
           </div>
         </Show>
         <Show when={range.of.zone}>
-          <p class="interspan-picker-zone">Times in {range.of.zone}</p>
+          <p class="interspan-picker-zone">{say("Times in {zone}", { zone: range.of.zone ?? "" })}</p>
         </Show>
         <Show when={wrong()}>
           <p class="interspan-picker-wrong" role="alert">
@@ -422,7 +423,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
           </p>
         </Show>
         <button class="interspan-button" data-size="small" data-variant="secondary" type="submit" disabled={!isWhole() || Boolean(wrong())}>
-          <span class="interspan-button-label">Apply</span>
+          <span class="interspan-button-label">{say("Apply")}</span>
         </button>
       </form>
     );
@@ -573,8 +574,8 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
                     ref={search}
                     class="interspan-picker-search"
                     type="search"
-                    placeholder={(props.kind !== "range" && props.searchFor) || "Search"}
-                    aria-label={`Search ${props.label.toLowerCase()}`}
+                    placeholder={(props.kind !== "range" && props.searchFor) || say("Search")}
+                    aria-label={say("Search {label}", { label: props.label.toLowerCase() })}
                     role="combobox"
                     aria-expanded={true}
                     aria-controls={listId}
@@ -647,10 +648,10 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
 function PickerState(props: { status: Loaded<PickerOption>["status"]; isIdle: boolean; onRetry: () => void }) {
   return (
     <p class="interspan-picker-none" role="status">
-      <Show when={props.status === "failed"} fallback={props.status === "loading" ? "\u00a0" : props.isIdle ? "Type to search" : "No matches"}>
-        Couldn’t search.{" "}
+      <Show when={props.status === "failed"} fallback={props.status === "loading" ? "\u00a0" : props.isIdle ? say("Type to search") : say("No matches")}>
+        {say("Could not search.")}{" "}
         <button type="button" class="interspan-picker-retry" onClick={() => props.onRetry()}>
-          Try again
+          {say("Try again")}
         </button>
       </Show>
     </p>

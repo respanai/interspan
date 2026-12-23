@@ -9,6 +9,7 @@ import { ScrollArea } from "./scroll-area";
 import { ClearFieldError, FieldError, FieldErrors } from "./field-error";
 import { Tabs, type TabsProps } from "./tabs";
 import { flag } from "./flag";
+import { say, type Word } from "./words";
 import { isSpent } from "./press";
 import { focusField, formAround, holdTop, outsideForm, reopen, writtenIn } from "./dialog-place";
 
@@ -111,7 +112,7 @@ export type DialogWidth = "measure" | "wide" | "page";
 export type DialogProps = TaskDialog | FormDialog | ConfirmDialog | SecretDialog | HeldDialog;
 
 const FIRST_FIELD = ".interspan-dialog-form :is(input:not([type=hidden]), textarea, select, [role=combobox]):not(:disabled)";
-const FALLBACK_ERROR = "That didn't work. Try again.";
+const FALLBACK_ERROR: Word = "Could not finish. Try again.";
 
 /** The secret under its name, in one line, with Copy at its end. Copying the whole of it by hand counts too. */
 function SecretField(props: { label: string; secret: string; isCopied: boolean; onCopied: () => void }) {
@@ -135,7 +136,7 @@ function SecretField(props: { label: string; secret: string; isCopied: boolean; 
         />
       </div>
       <Button variant={props.isCopied ? "secondary" : "primary"} copy={props.secret} onCopied={props.onCopied} data-dialog-copy="">
-        Copy
+        {say("Copy")}
       </Button>
     </Controls>
   );
@@ -242,7 +243,7 @@ export function Dialog(props: DialogProps) {
         requestAnimationFrame(() => focusField(ref.current, caught.fields));
         return;
       }
-      setError(caught instanceof Error && caught.message ? caught.message : FALLBACK_ERROR);
+      setError(caught instanceof Error && caught.message ? caught.message : say(FALLBACK_ERROR));
       // The pressed button was held while the step ran, so focus left it: give it back, to try again.
       requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("[data-dialog-primary]")?.focus());
     }
@@ -300,7 +301,7 @@ export function Dialog(props: DialogProps) {
           {props.confirmLabel}
         </Button>
         <Button variant="plain" disabled={isPending} onClick={ask} data-dialog-cancel="">
-          Cancel
+          {say("Cancel")}
         </Button>
       </>
     );
@@ -308,7 +309,7 @@ export function Dialog(props: DialogProps) {
     body = <SecretField label={props.label} secret={props.secret} isCopied={isCopied} onCopied={() => setIsCopied(true)} />;
     actions = (
       <Button variant="primary" disabled={!isCopied} onClick={ask}>
-        Done
+        {say("Done")}
       </Button>
     );
   } else if (props.kind === "form") {
@@ -319,7 +320,7 @@ export function Dialog(props: DialogProps) {
           {props.submitLabel}
         </Button>
         <Button variant="plain" disabled={isPending} onClick={ask}>
-          Cancel
+          {say("Cancel")}
         </Button>
       </>
     );
@@ -389,7 +390,7 @@ export function Dialog(props: DialogProps) {
             <button
               className="interspan-dialog-close"
               type="button"
-              aria-label={props.closeLabel ?? "Close"}
+              aria-label={props.closeLabel ?? say("Close")}
               disabled={isPending}
               onClick={ask}
             />

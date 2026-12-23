@@ -7,9 +7,9 @@ import { ldJson, NAME, pageMetadata, REPO, SITE } from "@/components/meta";
 import { current } from "@/changelog";
 
 export const metadata = pageMetadata({
-  title: "Interspan · Open source design system for React and SolidJS",
+  title: "Interspan - Open source design system for React and SolidJS",
   description:
-    "Interspan is Respan's open source design system. React and SolidJS components, design tokens and an agent skill, installed with npm and one stylesheet. MIT license.",
+    "Open source design system for React and SolidJS: components, charts, page layouts and design tokens. One npm package, one stylesheet, MIT license.",
   path: "/",
 });
 
@@ -36,7 +36,7 @@ const DATA = {
   ],
 };
 
-const PROOF = `${COMPONENTS.length + CHARTS.length} components · ${measured.measures.toLocaleString("en-US")} checks on every build · MIT license`;
+const PROOF = `${COMPONENTS.length + CHARTS.length} components, ${measured.measures.toLocaleString("en-US")} checks on every build, MIT license`;
 
 export default function Page() {
   return (

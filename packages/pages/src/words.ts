@@ -1,0 +1,222 @@
+// The words Interspan writes itself, such as "Copied" or "No matches". English is the key, so the code reads as the screen
+// does. Plain functions, no framework, so every build shares them.
+
+/** Every word Interspan writes itself. {braces} hold what the component fills in. */
+export const WORDS = [
+  "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms.",
+  "{label}. Arrow keys move along it.",
+  "Account",
+  "Actions",
+  "Actions for {name}",
+  "Add to {name}",
+  "Add your reaction",
+  "{added} added",
+  "{added} added, {removed} removed",
+  "against {what}",
+  "All {noun}",
+  "{name}, all workspaces",
+  "Apply",
+  "Apps",
+  "At least",
+  "At most",
+  "Breadcrumb",
+  "Built with",
+  "by",
+  "Cancel",
+  "Categories",
+  "Check the format",
+  "Choose",
+  "Choose {date} or earlier",
+  "Choose {date} or later",
+  "Choose a file",
+  "Choose one",
+  "Clear {label}",
+  "Clear all",
+  "Close",
+  "Code",
+  "Comment by {author}",
+  "Comparison",
+  "Contents",
+  "Copied",
+  "Copy",
+  "Copy page",
+  "Could not copy. Use View as Markdown.",
+  "Could not finish. Try again.",
+  "Could not rename. Try again.",
+  "Could not search {places}.",
+  "Could not search.",
+  "Create in {name}",
+  "Custom",
+  "Dark",
+  "Decrease {label}",
+  "{title}, details",
+  "Details",
+  "Do",
+  "Don’t",
+  "Done",
+  "Enter {max} or less",
+  "Enter {min} or more",
+  "Enter a multiple of {step}",
+  "Enter a number",
+  "Enter a web address, like https://example.com",
+  "Enter a whole number",
+  "Enter an email address, like name@example.com",
+  "Enter the whole date",
+  "Error",
+  "Example {number}",
+  "Failed",
+  "Fewer {unit}",
+  "{files} files",
+  "Filters",
+  "Find a project",
+  "{name}, forecast",
+  "Forecast",
+  "From",
+  "Good to know",
+  "{name}, high",
+  "High priority",
+  "Increase {label}",
+  "Jump to latest",
+  "Level {level}",
+  "Light",
+  "Live",
+  "Loading page",
+  "{name}, low",
+  "Low priority",
+  "Medium priority",
+  "Menu",
+  "Menu, {attention}",
+  "Message actions",
+  "Mode",
+  "Mono typeface",
+  "More",
+  "More {unit}",
+  "More filters",
+  "More ways to take this page",
+  "Move",
+  "Move {name}",
+  "Newer",
+  "Next",
+  "Next month",
+  "No data",
+  "No lines changed",
+  "No matches",
+  "No matches for “{query}”",
+  "No priority",
+  "Not counted",
+  "Not yet",
+  "Note",
+  "Notifications",
+  "{filled} of {goal}",
+  "{value} of {max}",
+  "{summary}, of {total}",
+  "Older",
+  "On this page",
+  "Open",
+  "Open in ChatGPT",
+  "Open in Claude",
+  "Options",
+  "{min} or more",
+  "Pages",
+  "Pause",
+  "Pick a day",
+  "Play",
+  "Press F6 for {name}",
+  "{name}, previous",
+  "Previous",
+  "Previous month",
+  "Project",
+  "Projects",
+  "Range",
+  "Remove your reaction",
+  "{removed} removed",
+  "Rename…",
+  "Replying to",
+  "Required",
+  "Retry",
+  "{size} rows",
+  "Rows on a page",
+  "Run",
+  "Running",
+  "Saved",
+  "Search",
+  "Search {label}",
+  "Search docs",
+  "Search emoji",
+  "Seek",
+  "Select {label}",
+  "Select all",
+  "Show",
+  "Site",
+  "Skip to content",
+  "{date}, so far",
+  "Speed {value}×, change",
+  "Step {number}",
+  "Switch to dark mode",
+  "Switch to light mode",
+  "System",
+  "Terminal",
+  "Terminal height. Drag to change.",
+  "the period before",
+  "Tick this to go on",
+  "Times in {zone}",
+  "Tip",
+  "To",
+  "{from} to {to}",
+  "Top level",
+  "Total",
+  "Try again",
+  "Turn a quarter",
+  "Turn back upright",
+  "Type to search",
+  "Unassigned",
+  "Up to {max}",
+  "Urgent",
+  "Use “{typed}”",
+  "Use {count} characters or fewer",
+  "Use {count} characters or more",
+  "View as Markdown",
+  "Waiting",
+  "Warning",
+  "Width of {name}",
+  "Workspaces",
+] as const;
+
+export type Word = (typeof WORDS)[number];
+/** Translations by their English. One left out stays English. */
+export type Words = Partial<Record<Word, string>>;
+
+type Language = { locale: string; words: Words };
+const ENGLISH: Language = { locale: "en-US", words: {} };
+
+// Held once for the page, whichever entry asks: a server and the charts can each load a copy of this file.
+const KEY = Symbol.for("interspan.language");
+const held = globalThis as { [KEY]?: Language };
+const language = () => held[KEY] ?? ENGLISH;
+
+/**
+ * The language Interspan's own words and dates are in, for the whole app. Call it once, in a file both the server and the
+ * browser load, before anything renders. Numbers keep their form: 1.2K, $40.
+ */
+export function setLanguage(locale: string, words: Words) {
+  held[KEY] = { locale, words };
+}
+
+/** The locale dates are written in. */
+export const localeOf = () => language().locale;
+
+/** One of Interspan's words in the app's language, with its {parts} filled in. */
+export function say(word: Word, parts?: Record<string, string | number>): string {
+  const said = language().words[word] ?? word;
+  return parts ? said.replace(/\{(\w+)\}/g, (part, name: string) => String(parts[name] ?? part)) : said;
+}
+
+const formats = new Map<string, Intl.DateTimeFormat>();
+/** A date in the app's language. Each form is made once. */
+export function sayDate(date: Date | number, options: Intl.DateTimeFormatOptions): string {
+  const { locale } = language();
+  const key = `${locale}${JSON.stringify(options)}`;
+  const known = formats.get(key) ?? new Intl.DateTimeFormat(locale, options);
+  formats.set(key, known);
+  return known.format(date);
+}

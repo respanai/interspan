@@ -463,7 +463,7 @@ export function RequestBuilder({ model: first, responses, relay }: { model: Requ
       ) : null}
       {reply.download ? (
         <Row gap={16}>
-          <Text as="span" tone="secondary">{`${reply.kind} · ${reply.bytes} bytes`}</Text>
+          <Text as="span" tone="secondary">{`${reply.kind}, ${(reply.bytes ?? 0).toLocaleString("en-US")} bytes`}</Text>
           <Button href={reply.download}>Download response</Button>
         </Row>
       ) : reply.body ? (

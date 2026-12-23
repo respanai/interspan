@@ -1,6 +1,7 @@
-import { Code, Kbd, Table } from "interspan/pages";
+import { Kbd, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "Site search. Opens pages, copies values, runs actions.";
@@ -17,17 +18,17 @@ export default function Page() {
         <Example name="command/live" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="1" copy>items</Code>, "group, title, icon, detail, trail or keys, keywords, and one of href, copy or run.", "Required"],
-            [<Code key="sources" copy>sources</Code>, "name and load, for what is looked up while typing. Each shows as it answers and can fail on its own.", "None"],
-            [<Code key="start" copy>start</Code>, "The groups listed before anything is typed.", "The first"],
-            [<Code key="2" copy>placeholder</Code>, "What the field asks for.", "Required"],
-            [<Code key="icon" copy>icon</Code>, "A decorative icon before Search in the desktop sidebar.", "None"],
-            [<Code key="open" copy>open, onOpenChange</Code>, "Held by the page, which draws its own opener. The keys still open it.", "Its own trigger"],
-          ]}
-        />
+        <Props
+        of="Command"
+        rows={[
+          ["items", "group, title, icon, detail, trail or keys, keywords, and one of href, copy or run."],
+          ["sources", "name and load, for what is looked up while typing. Each shows as it answers and can fail on its own."],
+          ["start", "The groups listed before anything is typed.", "The first"],
+          ["placeholder", "What the field asks for."],
+          ["icon", "A decorative icon before Search in the desktop sidebar."],
+          ["open, onOpenChange", "Held by the page, which draws its own opener. The keys still open it.", "Its own trigger"],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

@@ -5,6 +5,7 @@ import { Anchor } from "./link";
 import { opening, type LinkOpening } from "./link-opening";
 import { Tooltip } from "./tooltip";
 import { CopyingButton, CopyLabel } from "./copy-button";
+import { say } from "./words";
 
 export type ButtonSize = ControlSize;
 export type ButtonVariant = "primary" | "secondary" | "plain" | "danger" | "bracket";
@@ -153,7 +154,7 @@ function ActionButton({ ref, ...props }: ActionProps) {
           {isOut && !props.rightIcon ? <span aria-hidden="true"> ↗</span> : null}
         </span>
       ) : (
-        <CopyLabel isCopied={props.saved} done="Saved">
+        <CopyLabel isCopied={props.saved} done={say("Saved")}>
           {props.children}
         </CopyLabel>
       )}

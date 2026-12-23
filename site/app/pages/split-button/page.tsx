@@ -1,6 +1,7 @@
-import { Code, Table } from "interspan/pages";
+import { Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "One action, joined to a button that opens its close relatives.";
@@ -14,16 +15,16 @@ export default function Page() {
         <Example name="splitbutton/basic" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="0" copy>children</Code>, "The main action's words.", "Required"],
-            [<Code key="1" copy>onClick, href, copy</Code>, "What the main action does, where it goes, or the text it copies. With copy it says Copied for a moment, in its own width.", "Required"],
-            [<Code key="2" copy>label</Code>, "Names the opener for a screen reader: More ways to copy.", "Required"],
-            [<Code key="3" copy>items</Code>, "As in Menu.", "Required"],
-            [<Code key="4" copy>size</Code>, "small, large", "small"],
-          ]}
-        />
+        <Props
+        of="SplitButton"
+        rows={[
+          ["children", "The main action’s words."],
+          ["onClick, href, copy", "What the main action does, where it goes, or the text it copies. With copy it says Copied for a moment, in its own width.", "Required"],
+          ["label", "Names the opener for a screen reader: More ways to copy."],
+          ["items", "As in Menu."],
+          ["size", "small, large", "small"],
+        ]}
+      />
       </Section>
       <Section name="Keyboard">
         <Table

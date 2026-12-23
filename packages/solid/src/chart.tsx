@@ -8,6 +8,7 @@ import type { ProviderName } from "./provider-logo";
 
 import { exact, walkedRows, type ChartFormat, type ChartTone } from "./chart-format";
 import { zoomAt } from "./zoom";
+import { say, type Word } from "./words";
 export { compact, compactColumn, exact, matchScale, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
 export { clockOf, stepOf, xKindOf, xNumber } from "./chart-time";
 export type ChartSize = "small" | "large";
@@ -96,8 +97,8 @@ export function hiddenAfter(series: readonly Series[], hidden: readonly string[]
 /** What a screen reader's table lists: each series, then the lines drawn beside it. */
 export function tableSeries(series: readonly Series[], label: string): Series[] {
   return series.flatMap((s) => {
-    const beside = (key: string | undefined, what: string) => (key ? [{ ...s, key, name: `${s.name || label}, ${what}` }] : []);
-    return [s, ...beside(s.previous, "previous"), ...beside(s.forecast, "forecast"), ...beside(s.range?.[0], "low"), ...beside(s.range?.[1], "high")];
+    const beside = (key: string | undefined, what: Word) => (key ? [{ ...s, key, name: say(what, { name: s.name || label }) }] : []);
+    return [s, ...beside(s.previous, "{name}, previous"), ...beside(s.forecast, "{name}, forecast"), ...beside(s.range?.[0], "{name}, low"), ...beside(s.range?.[1], "{name}, high")];
   });
 }
 
@@ -326,14 +327,14 @@ export function ChartFrame(props: {
         tabIndex={props.empty || props.loading ? undefined : 0}
         role={props.empty || props.loading ? undefined : "application"}
         aria-roledescription="chart"
-        aria-label={props.empty || props.loading ? undefined : `${props.label}. Arrow keys move along it${props.zooms ? ", with Shift choose a range, and Enter zooms" : ""}.`}
+        aria-label={props.empty || props.loading ? undefined : say(props.zooms ? "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms." : "{label}. Arrow keys move along it.", { label: props.label })}
         data-selectable={flag(props.selectable)}
         data-zooms={flag(props.zooms)}
         {...props.on}
       >
         <Show when={!props.loading}>{props.children}</Show>
         <Show when={props.empty && !props.loading}>
-          <p class="interspan-chart-empty">No data</p>
+          <p class="interspan-chart-empty">{say("No data")}</p>
         </Show>
         {props.tip}
       </div>

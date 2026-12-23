@@ -3,14 +3,14 @@
 // so `npx interspan@0.27.0 add button` always copies the code of 0.27.0, with everything it needs.
 //
 //   npx interspan add button tabs   copy components and the base they need
-//   npx interspan add dashboard     copy a block, a whole screen, and install the package it imports from
+//   npx interspan add dashboard     copy a block, a whole screen, and install the package it imports from; in a SolidJS app, as SolidJS
 //   npx interspan add --all         copy every component
 //   npx interspan list              show what can be added
 //   npx interspan lint [paths]      strict styling: fail where a stylesheet restyles a component (opt in)
 //
 // Options: --dir <path> (default components/interspan), --overwrite, --no-install, --overrides (lint).
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,6 +34,7 @@ function usage(code) {
   npx interspan add --all       copy every component
   npx interspan list            show what can be added
   npx interspan lint [paths]    strict styling: fail where a stylesheet restyles a component
+                                --overrides leaves raw values alone, --words also finds words joined by a dot or a bar
 
   --dir <path>    where the files go (default ${manifest.target}, blocks ${manifest.blockTarget})
   --overwrite     replace files that are already there
@@ -95,8 +96,24 @@ const visit = (name) => {
 };
 wanted.forEach(visit);
 
+// What the project draws with: its own package first, then the framework it has. React when neither says.
+const has = (() => {
+  try {
+    const own = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
+    return (name) => Boolean(own.dependencies?.[name] ?? own.devDependencies?.[name]);
+  } catch {
+    return () => false;
+  }
+})();
+const isSolid = has("@interspan/solid") || (has("solid-js") && !has("react") && !has("interspan") && !has("@interspan/react"));
+if (isSolid && wanted.length) {
+  console.error("Components are copied as React. In a SolidJS app, use them from @interspan/solid, and add blocks: npx interspan list.");
+  process.exit(1);
+}
+
 if (wantedBlocks.length) {
   const blockDir = to ?? manifest.blockTarget;
+  const isScoped = !isSolid && has("@interspan/react") && !has("interspan");
   for (const name of wantedBlocks) {
     const file = join(process.cwd(), blockDir, `${name}.tsx`);
     if (existsSync(file) && !isOverwriting) {
@@ -104,20 +121,17 @@ if (wantedBlocks.length) {
       continue;
     }
     mkdirSync(dirname(file), { recursive: true });
-    copyFileSync(join(root, "dist", "blocks", `${name}.tsx`), file);
+    const source = readFileSync(join(root, "dist", "blocks", isSolid ? "solid" : "", `${name}.tsx`), "utf8");
+    // The same components under the name this project already has them by.
+    writeFileSync(file, isScoped ? source.replaceAll('"interspan/pages"', '"@interspan/react"').replaceAll('"interspan/', '"@interspan/react/') : source);
     console.log(`Added ${relative(process.cwd(), file)}`);
   }
-  const hasPackage = (() => {
-    try {
-      const own = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
-      return Boolean(own.dependencies?.interspan ?? own.devDependencies?.interspan);
-    } catch {
-      return false;
-    }
-  })();
-  if (!hasPackage) {
+  const need = isSolid
+    ? { has: has("@interspan/solid"), from: manifest.solid, style: "@interspan/solid/style.css" }
+    : { has: has("interspan") || isScoped, from: `interspan@${version}`, style: isScoped ? "@interspan/react/style.css" : "interspan/pages/style.css" };
+  if (!need.has) {
     const manager = existsSync("bun.lock") || existsSync("bun.lockb") ? "bun" : existsSync("pnpm-lock.yaml") ? "pnpm" : existsSync("yarn.lock") ? "yarn" : "npm";
-    const install = [manager, manager === "npm" ? "install" : "add", `interspan@${version}`];
+    const install = [manager, manager === "npm" ? "install" : "add", need.from];
     if (!isInstalling) console.log(`\nInstall: ${install.join(" ")}`);
     else {
       console.log(`\n${install.join(" ")}`);
@@ -125,7 +139,7 @@ if (wantedBlocks.length) {
       if (run.status !== 0) console.log(`Install failed. Run it yourself: ${install.join(" ")}`);
     }
   }
-  console.log(`\nImport once, in the root layout:\n  import "interspan/pages/style.css";`);
+  console.log(`\nImport once, in the root layout:\n  import "${need.style}";`);
   if (!wanted.length) process.exit(0);
 }
 

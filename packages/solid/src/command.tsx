@@ -8,6 +8,7 @@ import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
 import { safeHref } from "./link-opening";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
@@ -244,7 +245,7 @@ export function Command(props: CommandProps) {
 
   const Row = (row: { hit: Hit<CommandItem>; index: number; hasIcons: boolean }) => {
     const value = row.hit.item.copy;
-    const does = row.hit.item.copy !== undefined ? "Copy" : row.hit.item.run ? "Run" : "Open";
+    const does = row.hit.item.copy !== undefined ? say("Copy") : row.hit.item.run ? say("Run") : say("Open");
     const isCopied = () => value !== undefined && copied() === value;
     const shared = {
       id: `${id}-${row.index}`,
@@ -279,7 +280,7 @@ export function Command(props: CommandProps) {
           )}
         </Show>
         <span class="interspan-command-does" data-copied={isCopied() ? "" : undefined}>
-          {isCopied() ? "Copied" : does}
+          {isCopied() ? say("Copied") : does}
         </span>
       </>
     );
@@ -316,7 +317,7 @@ export function Command(props: CommandProps) {
       <Show when={props.open === undefined}>
         <button ref={trigger} class="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
           {props.icon ? <span class="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
-          <span class="interspan-command-trigger-label">Search</span>
+          <span class="interspan-command-trigger-label">{say("Search")}</span>
           <span class="interspan-command-trigger-keys" data-ready={hasCommandKey() === undefined ? undefined : ""}>
             <Show when={hasCommandKey() === false} fallback={<Kbd>Command</Kbd>}>
               <kbd class="interspan-kbd">Ctrl</kbd>
@@ -340,7 +341,7 @@ export function Command(props: CommandProps) {
         }}
       >
         <span class="interspan-visually-hidden" role="status">
-          {copied() === null ? "" : "Copied"}
+          {copied() === null ? "" : say("Copied")}
         </span>
         <input
           ref={input}
@@ -375,15 +376,15 @@ export function Command(props: CommandProps) {
               // While it looks, the line keeps its room and says nothing.
               <Show when={!groups().length}>
                 <p class="interspan-command-empty" role="status">
-                  {isLoading() ? "\u00a0" : `Nothing matches “${query().trim()}”`}
+                  {isLoading() ? "\u00a0" : say("No matches for “{query}”", { query: query().trim() })}
                 </p>
               </Show>
             }
           >
             <p class="interspan-command-empty" role="status">
-              Couldn’t search {failed().join(", ")}.{" "}
+              {say("Could not search {places}.", { places: failed().join(", ") })}{" "}
               <button type="button" class="interspan-command-retry" onClick={retry}>
-                Try again
+                {say("Try again")}
               </button>
             </p>
           </Show>
@@ -392,13 +393,13 @@ export function Command(props: CommandProps) {
         <div class="interspan-command-keys" aria-hidden="true">
           <span>
             <Kbd>ArrowUp</Kbd>
-            <Kbd>ArrowDown</Kbd> Move
+            <Kbd>ArrowDown</Kbd> {say("Move")}
           </span>
           <span>
-            <Kbd>Enter</Kbd> Choose
+            <Kbd>Enter</Kbd> {say("Choose")}
           </span>
           <span>
-            <Kbd>Escape</Kbd> Close
+            <Kbd>Escape</Kbd> {say("Close")}
           </span>
         </div>
       </dialog>

@@ -1,22 +1,17 @@
 import type { ReactNode } from "react";
-import { Code, Link, Table, Text } from "interspan/pages";
+import { Link, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
+import { Props, Shape } from "@/components/props";
 
-export const metadata = { title: "Page" };
+const LEAD = "The header, contents and footer every page sits in.";
 
-const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary" as const, narrow: true }];
-const prop = (name: string, values: string, fallback: string): ReactNode[] => [
-  <Code key={name} copy>
-    {name}
-  </Code>,
-  values,
-  fallback,
-];
+export const metadata = docMetadata("Page", LEAD, "/pages/page/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/page/" name="Page" lead="The header, contents and footer every page sits in.">
+    <Doc path="/pages/page/" name="Page" lead={LEAD}>
       <Section name="Header">
         <Example name="page/header" />
       </Section>
@@ -49,12 +44,12 @@ export default function Page() {
         <Table
           columns={[{ name: "position", nowrap: true }, { name: "Where it stands" }, { name: "For" }]}
           rows={[
-            ["fixed", "Held at the window's foot, one line, the page scrolling under it. At the end on a phone", "Docs, changelogs, product screens"],
-            ["end", "After the page, never above the window's foot", "Marketing, articles"],
+            ["fixed", "Held at the window’s foot, one line, the page scrolling under it. At the end on a phone", "Docs, changelogs, product screens"],
+            ["end", "After the page, never above the window’s foot", "Marketing, articles"],
           ]}
         />
         <Text size="body" tone="secondary">
-          A place is offered once: the Page leaves out any footer link the header already has.
+          A footer link that is already in the header is left out.
         </Text>
         <Example name="page/footer" />
       </Section>
@@ -64,55 +59,112 @@ export default function Page() {
         </Text>
       </Section>
       <Section name="Props">
-        <Table
-          columns={PROPS}
+        <Props
+          of="Page"
           rows={[
-            prop("brand", "The logo, where it leads and its label.", "Required"),
-            prop("brand.logoSize", "regular (15 high), large (20 high).", "regular"),
-            prop("home", "Where the name leads.", "Required"),
-            prop("name", "The site's name beside the logo.", "None"),
-            prop("links", "The site's main places. An optional icon precedes the name in a sidebar or menu.", "None"),
-            prop("maker", "Who makes the site: logo, href and label, after a hairline.", "None"),
-            prop("social", "Icon links, such as GitHub, at the end of the header.", "None"),
-            prop("search", "A Command.", "None"),
-            prop("actions", "Buttons at the end of the header.", "None"),
-            prop("nav", "Contents in groups, and the page you are on. An item with items is a folder that opens and closes; the folder holding this page starts open. A page left out marks the page whose address it sits under. An endpoint's page takes a method, shown after its name in the method's color. An optional badge with label and tone gives a row a readable status beside its name.", "None"),
-            prop("nav.groups", "Give a group onAction and actionLabel to add a button beside its name. The menu closes on mobile when the button is pressed.", "None"),
-            prop("nav.items", "Give a page actions for a menu opened with the ellipsis, right click or Shift+F10. For a custom editor, onRename handles double-click and F2 when rename is absent.", "None"),
-            prop("nav.items.rename", "Adds Rename… to the menu and enables inline editing. Set label to name the field. Update the item’s name in onSave(value), which receives the trimmed text and can return a promise. Throw an Error to show its message and keep the draft. Optional onStart can hold a list in place and return a cleanup function.", "None"),
-            prop("rail", "A column held in view beside the text from 1100 wide. narrow: the page's own contents. wide: half the page, for a request and response, and after the text under 1100. narrow is left out under 1100.", "None"),
-            prop("mode", "light or dark, always.", "The reader's setting"),
-            prop("modeSwitch", "A sun or moon switch at the end of a site's header. Not with mode, header side, or an app, screen or door layout: an app keeps the mode in Settings with ModeSetting.", "false"),
-            prop("footer", "position (fixed or end) and what the Footer holds. fixed takes note, links and maker only.", "None"),
-            prop("fluid", "Sizes grow with the window, for marketing.", "false"),
-            prop("width", "With layout app. window: the work fills the window, as canvases and wide tables want. column: the work stops at 1008 and stands in the middle, so forms, tables and charts share one width on a wide screen.", "window"),
-            prop("header", "top: a header across the page. side: an app's sidebar from 1100 wide (the logo and the app switch, search and actions, the places as rows, the groups, and the secondary rows and the account at its foot); the header and its menu under 1100. both: the header across the window, with the brand, the scope, links, social and actions, and the sidebar under it. From 1100 wide the two share one ground: the logo starts where the sidebar's rows do, and the actions end where the page does.", "top"),
-            prop("apps", "With header side. The apps one sign-in reaches: items (name, href) and current, the href of this one. Beside the logo, this app's name opens a menu of them: this one ticked, the others ending in ↗ and opening in place. At the top of the menu under 1100.", "None"),
-            prop("scope", "With header side or both. The workspace and the project shown, as one control: workspaces (id, name and their projects), current (the project's id) and onChange, which gets the project to go to. It opens the workspaces beside the projects of the one pointed at, or one level at a time on a phone, with a search from nine projects up. Beside the logo with both, over the search with side, and in the header under 1100. One workspace opens its projects alone; one project is its name. pending holds it while a switch lands.", "None"),
-            prop("card", "With header side or both. The workspace in brief above the account: an href, up to two figures (name, value, and a warning or error tone) and the other app (name, href). In the menu under 1100.", "None"),
-            prop("secondary", "With header side or both. Rows above the account for places like Docs and Support. Provide a name, href and optional icon. The one nav.current names is marked as the page you are on. External links open in a new tab.", "None"),
-            prop("attention", "What in the contents waits for this person, in words: \"2 need attention\". While the contents are in the menu, its button wears an orange mark and reads the words out.", "None"),
-            prop("account", "With header side or both. Who is signed in: name (often the email) and items, as Menu takes them. form: the id of a form to submit, for Sign out. A row at the sidebar's foot opening a menu above it; at the menu's foot under 1100.", "None"),
-            prop("layout", "document: a read, docs or marketing, on the full rhythm. app: screens people work in. The work starts 40 under the header, sections stand 64 apart, the page title is set at title size, and the page's parts stand 40 apart on their own, so no page picks a gap. screen: an app that is one screen, which never scrolls. door: one task alone (sign in, sign up, verify), its Narrow in the middle of the window, always fluid so it keeps the site's scale.", "document"),
+            ["layout", "document, app, screen, door. See Layouts", "document"],
+            ["brand", "The logo, where it leads and its label"],
+            ["brand.logoSize", "regular (15 px high), large (20 px high)", "regular"],
+            ["home", "Where the name leads"],
+            ["name", "The site’s name beside the logo"],
+            ["links", "The site’s main places. An icon shows before the name in a sidebar or a menu."],
+            ["maker", "Who makes the site: logo, href and label, after a hairline"],
+            ["social", "Icon links at the end of the header, such as GitHub"],
+            ["search", "A Command"],
+            ["actions", "Buttons at the end of the header"],
+            ["nav", "The contents in groups, and the page you are on. See The nav"],
+            ["header", "top, side, both. See Where the header stands", "top"],
+            ["rail", "A column held in view beside the text from 1100 px. narrow: the page’s own contents. wide: half the page, for a request and its response."],
+            ["mode", "light or dark, always", "The reader’s setting"],
+            ["modeSwitch", "A sun or moon switch at the end of a site’s header. An app keeps the mode in Settings, with ModeSetting."],
+            ["footer", "position (fixed, end) and what the Footer holds. fixed takes note, links and maker only."],
+            ["fluid", "Sizes grow with the window, for marketing"],
+            ["width", "With layout app. window fills the window. column stops at 1008 px, in the middle.", "window"],
+            ["apps", "With header side or both. The apps one sign-in reaches: items and current. The app’s name opens a menu of them."],
+            ["scope", "With header side or both. The workspace and project shown, as one control. See The scope"],
+            ["card", "With header side or both. The workspace in brief above the account: an href, up to two figures and the other app"],
+            ["secondary", "With header side or both. Rows above the account for places like Docs and Support: name, href, icon"],
+            ["account", "With header side or both. Who is signed in: name, and items as Menu takes them"],
+            ["attention", "What in the contents waits for this person, in words: “2 need attention”. On a phone the menu button wears a mark and reads it out."],
+            ["sidebarSearch", "With header both. The search stands in the sidebar in place of the header."],
           ]}
         />
-        <Table
-          columns={[{ name: "Header", nowrap: true }, PROPS[1], PROPS[2]]}
+      </Section>
+      <Section name="Layouts">
+        <Shape
+          name="Layout"
+          plain
           rows={[
-            prop("brand, home, name", "As on Page.", "Required"),
-            prop("links, search, actions, nav, apps, secondary, scope, card, account, attention", "As on Page.", "None"),
-            prop("modeSwitch", "A light and dark switch.", "false"),
+            ["document", "A page to read, docs or marketing, on the full rhythm"],
+            ["app", "Screens people work in. The work starts 40 px under the header, and its parts stand 40 px apart on their own."],
+            ["screen", "An app that is one screen and never scrolls"],
+            ["door", "One task alone, such as sign in: its Narrow in the middle of the window"],
           ]}
         />
-        <Table
-          columns={[{ name: "Footer", nowrap: true }, PROPS[1], PROPS[2]]}
+      </Section>
+      <Section name="Where the header stands">
+        <Shape
+          name="Header"
+          plain
           rows={[
-            prop("note", "One line.", "Required"),
-            prop("links", "Links on the note's line, or the closing line with groups. onClick in place of href makes a button: Cookie settings.", "None"),
-            prop("logo", "Above the note.", "None"),
-            prop("groups", "Up to four groups of links, on columns 2 to 4.", "None"),
-            prop("legal", "The copyright line.", "None"),
-            prop("social", "Name, href, an optional icon and an optional count: 1.2K.", "None"),
+            ["top", "A header across the page"],
+            ["side", "A sidebar from 1100 px wide: the logo, search, places, groups and the account at its foot. A header and a menu under that."],
+            ["both", "The header across the window, with the brand, scope, links and actions, and the sidebar under it"],
+          ]}
+        />
+      </Section>
+      <Section name="The nav">
+        <Shape
+          name="Part"
+          rows={[
+            ["current", "The href of the page you are on. A page left out marks the one whose address it sits under."],
+            ["groups[].name, items", "A name over its pages. An item with items is a folder; the one holding this page starts open.", "Required"],
+            ["groups[].onAction, actionLabel", "A button beside the group’s name, such as New"],
+            ["items[].name, href", "The page", "Required"],
+            ["items[].method", "An endpoint’s method, after its name in its own color"],
+            ["items[].badge", "label and tone: a status beside the name"],
+            ["items[].actions", "A menu, opened with the ellipsis, right click or Shift F10"],
+            ["items[].rename", "Edits the name in place: label names the field, onSave gets the trimmed text. Throw an Error to keep the draft and show its message."],
+            ["items[].onRename", "In place of rename, your own editor, on double click and F2"],
+          ]}
+        />
+        <Text size="body">Nav is the same list on its own, for a page that is not a Page.</Text>
+        <Props of="Nav" rows={[["groups", "The groups, as above"], ["current", "The href of the page you are on"]]} />
+      </Section>
+      <Section name="The scope">
+        <Shape
+          name="Part"
+          rows={[
+            ["workspaces", "id, name and projects for each", "Required"],
+            ["current", "The project’s id", "Required"],
+            ["onChange", "Gets the id of the project to go to", "Required"],
+            ["pending", "Holds it while a switch lands", "false"],
+          ]}
+        />
+        <Text size="body">
+          Workspaces open beside the projects of the one pointed at, or one level at a time on a phone. A search shows from nine projects.
+        </Text>
+      </Section>
+      <Section name="Header props">
+        <Props
+          of="Header"
+          rows={[
+            ["brand, home, name", "As on Page", "Required"],
+            ["links, search, actions, nav, apps, secondary, scope, card, account, attention", "As on Page"],
+            ["modeSwitch", "A light and dark switch"],
+          ]}
+        />
+      </Section>
+      <Section name="Footer props">
+        <Props
+          of="Footer"
+          rows={[
+            ["note", "One line"],
+            ["links", "Links on the note’s line, or the closing line with groups. onClick in place of href makes a button: Cookie settings."],
+            ["logo", "Above the note"],
+            ["groups", "Up to four groups of links, on columns 2 to 4"],
+            ["legal", "The copyright line"],
+            ["social", "name, href, an icon and a count: 1.2K"],
           ]}
         />
       </Section>

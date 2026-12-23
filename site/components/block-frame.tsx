@@ -1,17 +1,19 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Button, Code, CodeBlock, Link, Row, Segmented, Stack, Text } from "interspan/pages";
-import { hrefOf } from "./nav";
+import { Button, Code, Link, Row, Segmented, Stack, Text } from "interspan/pages";
+import { hrefOf, pageOf } from "./nav";
+import { colorsOf } from "./code-path";
+import { SourceCode } from "./source-code";
 
-type View = "preview" | "code";
+type View = "preview" | "react" | "solid";
 type Width = "desktop" | "tablet" | "phone";
 
 /**
- * A block live in a frame and its file. One row over the frame: Preview or Code on the left; the width, the command that
+ * A block live in a frame and its file. One row over the frame: Preview, React or SolidJS on the left; the width, the command that
  * adds it (a click copies it) and Open, to the block's page or, there, the block alone at full screen, on the right. The frame is as tall as the block at that width, so nothing scrolls inside it, and the block takes the
  * docs' light or dark and follows it. Under it, what it is made of.
  */
-export function BlockFrame(props: { slug: string; name: string; source: string; madeOf: string[]; open: { name: string; href: string } }) {
+export function BlockFrame(props: { slug: string; name: string; react: string; solid: string; madeOf: string[]; open: { name: string; href: string } }) {
   const [view, setView] = useState<View>("preview");
   const [width, setWidth] = useState<Width>("desktop");
   const frame = useRef<HTMLIFrameElement>(null);
@@ -71,12 +73,13 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
           onChange={(v) => setView(v as View)}
           options={[
             { value: "preview", label: "Preview" },
-            { value: "code", label: "Code" },
+            { value: "react", label: "React" },
+            { value: "solid", label: "SolidJS" },
           ]}
         />
         <Row gap={8}>
           {/* The width keeps its room while the code shows, so the row never moves. */}
-          <span className="block-frame-width" data-hidden={view === "code" ? "" : undefined}>
+          <span className="block-frame-width" data-hidden={view === "preview" ? undefined : ""}>
             <Segmented
               label="Width"
               value={width}
@@ -94,11 +97,11 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
           </Button>
         </Row>
       </div>
-      <div className="block-frame" data-view={view}>
+      <div className="block-frame" data-view={view === "preview" ? "preview" : "code"}>
         <div className="block-frame-stage" data-width={width} style={height ? ({ "--block-frame-height": `${height}px` } as CSSProperties) : undefined}>
           <iframe ref={frame} src={`/blocks/${props.slug}/view/`} title={props.name} scrolling="no" />
         </div>
-        {view === "code" ? <CodeBlock title={`${props.slug}.tsx`} code={props.source} /> : null}
+        {view === "preview" ? null : <SourceCode key={view} title={`${props.slug}.tsx`} source={props[view]} colors={colorsOf("blocks", props.slug, view)} />}
       </div>
       <Row gap={16} align="center">
         <Text size="label" tone="secondary">
@@ -106,7 +109,7 @@ export function BlockFrame(props: { slug: string; name: string; source: string; 
         </Text>
         {props.madeOf.map((c) => (
           <Text key={c} size="label">
-            <Link href={hrefOf(c)} variant="inline">
+            <Link href={pageOf(c) ?? hrefOf(c)} variant="inline">
               {c}
             </Link>
           </Text>

@@ -1,4 +1,5 @@
 import { createSignal, onMount, Show } from "solid-js";
+import { say } from "./words";
 
 export type FigureRatio = "16:9" | "3:2" | "1:1";
 
@@ -83,7 +84,7 @@ function FigureLoop(props: { video: string; poster: string; alt: string; priorit
         onPause={() => setIsPlaying(false)}
       />
       <button type="button" class="interspan-figure-control" onClick={toggle}>
-        {isPlaying() ? "Pause" : "Play"}
+        {isPlaying() ? say("Pause") : say("Play")}
       </button>
     </div>
   );

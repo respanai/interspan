@@ -1,4 +1,5 @@
 import { compact, type ChartFormat } from "./chart-format";
+import { say } from "./words";
 
 /**
  * How much of a limit is used: a budget, a quota, a plan. The bar turns orange at 80 percent and red at the limit.
@@ -31,7 +32,7 @@ export function Meter(props: {
         aria-valuemin={0}
         aria-valuemax={props.max}
         aria-valuenow={Math.min(props.value, props.max)}
-        aria-valuetext={`${compact(props.value, format())} of ${compact(props.max, format())}`}
+        aria-valuetext={say("{value} of {max}", { value: compact(props.value, format()), max: compact(props.max, format()) })}
       >
         <span class="interspan-meter-fill" style={{ "inline-size": `${Math.min(1, Math.max(0, share())) * 100}%` }} />
       </div>

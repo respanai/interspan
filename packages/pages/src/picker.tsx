@@ -13,6 +13,7 @@ import { useFormReset, useOwnValue, type OwnValue } from "./own-value";
 import { isComposing, spendPress } from "./press";
 import { useValidity } from "./validity";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
+import { say } from "./words";
 import { drawnAround, drawnOnScroll, NONE_DRAWN, placeKeeper, widest } from "./picker-window";
 
 /** `icon`: a mark before the label in the list, as a provider's logo, and before the choice once it is picked. */
@@ -195,7 +196,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const isCustomValue = props.kind === "range" && "from" in props.value;
   const isSearchable = props.kind !== "range" && (load !== undefined || allowsTyped || own.length >= SEARCH_FROM);
   // What it says while nothing is picked, and its first row.
-  const all = props.kind === "many" ? (props.all ?? `All ${props.noun}`) : props.kind === "one" ? props.all : undefined;
+  const all = props.kind === "many" ? (props.all ?? say("All {noun}", { noun: props.noun })) : props.kind === "one" ? props.all : undefined;
   const isNone = (props.kind === "one" && one === "") || (props.kind === "many" && props.value.length === 0);
   const rows = pickerRows({
     options,
@@ -226,7 +227,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   // A field whose list has an option for nothing, "No project", shows that option.
   const isUnfiltered = props.kind === "one" && one === "" && all === undefined && !(isField && options.some((o) => o.value === ""));
   if (isNone && all !== undefined) shown = all;
-  else if (isUnfiltered) shown = isField ? (props.placeholder ?? "Choose") : props.label;
+  else if (isUnfiltered) shown = isField ? (props.placeholder ?? say("Choose")) : props.label;
   else if (props.kind === "one") {
     shown = nameOf(one);
     shownIcon = options.find((o) => o.value === one)?.icon ?? null;
@@ -380,18 +381,18 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
         <Calendar from={span.from} to={span.to} max={latest} onPick={(day) => setSpan({ ...span, ...pickEnd(day, span.from, span.to) })} />
         {byHour ? (
           <div className="interspan-picker-times">
-            {time("From", "fromTime")}
-            {time("To", "toTime")}
+            {time(say("From"), "fromTime")}
+            {time(say("To"), "toTime")}
           </div>
         ) : null}
-        {zone ? <p className="interspan-picker-zone">Times in {zone}</p> : null}
+        {zone ? <p className="interspan-picker-zone">{say("Times in {zone}", { zone })}</p> : null}
         {wrong ? (
           <p className="interspan-picker-wrong" role="alert">
             {wrong}
           </p>
         ) : null}
         <button className="interspan-button" data-size="small" data-variant="secondary" type="submit" disabled={!isWhole || Boolean(wrong)}>
-          <span className="interspan-button-label">Apply</span>
+          <span className="interspan-button-label">{say("Apply")}</span>
         </button>
       </form>
     );
@@ -523,8 +524,8 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
                     ref={search}
                     className="interspan-picker-search"
                     type="search"
-                    placeholder={props.searchFor ?? "Search"}
-                    aria-label={`Search ${props.label.toLowerCase()}`}
+                    placeholder={props.searchFor ?? say("Search")}
+                    aria-label={say("Search {label}", { label: props.label.toLowerCase() })}
                     role="combobox"
                     aria-expanded
                     aria-controls={listId}
@@ -591,17 +592,17 @@ function PickerState(props: { status: Loaded<PickerOption>["status"]; isIdle: bo
     <p className="interspan-picker-none" role="status">
       {props.status === "failed" ? (
         <>
-          Couldn’t search.{" "}
+          {say("Could not search.")}{" "}
           <button type="button" className="interspan-picker-retry" onClick={props.onRetry}>
-            Try again
+            {say("Try again")}
           </button>
         </>
       ) : props.status === "loading" ? (
         "\u00a0"
       ) : props.isIdle ? (
-        "Type to search"
+        say("Type to search")
       ) : (
-        "No matches"
+        say("No matches")
       )}
     </p>
   );

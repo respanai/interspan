@@ -1,6 +1,7 @@
-import { Code, Table } from "interspan/pages";
-import { Doc, Example, Section } from "@/components/doc";
+import { Table, Text } from "interspan/pages";
+import { Doc, Example, Part, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A few words on hover or focus. A hover card previews a link.";
@@ -20,17 +21,26 @@ export default function Page() {
         <Example name="tooltip/hover-card" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
+        <Props
+          of="Tooltip"
           rows={[
-            [<Code key="1" copy>content</Code>, "Tooltip: a few words.", "Required"],
-            [<Code key="keys" copy>keys</Code>, "Tooltip: the keys that do the same, by name.", "None"],
-            [<Code key="detail" copy>detail</Code>, "Tooltip: a second line, for what the words leave open.", "None"],
-            [<Code key="3" copy>title, description</Code>, "HoverCard: a title over its line, set by the card.", "Required"],
-            [<Code key="4" copy>preview</Code>, "HoverCard, in place of a title: the thing itself, a specimen or a picture.", "None"],
-            [<Code key="2" copy>open</Code>, "Tooltip only. Holds it open.", "Follows the pointer"],
+            ["content", "A few words"],
+            ["children", "What it is over"],
+            ["keys", "The keys that do the same, by name"],
+            ["detail", "A second line, for what the words leave open"],
+            ["open", "Holds it open", "Follows the pointer"],
           ]}
         />
+        <Part name="HoverCard">
+          <Props
+            of="HoverCard"
+            rows={[
+              ["title, description", "A title over its line", "Required"],
+              ["preview", "In place of a title: the thing itself, a specimen or a picture"],
+              ["children", "What it is over"],
+            ]}
+          />
+        </Part>
       </Section>
       <Section name="Rules">
         <Table
