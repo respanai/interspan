@@ -192,6 +192,7 @@ import table_empty from "./table/empty";
 import table_fill from "./table/fill";
 import table_fold from "./table/fold";
 import table_groups from "./table/groups";
+import table_logos from "./table/logos";
 import table_no_header from "./table/no-header";
 import table_open from "./table/open";
 import table_paged from "./table/paged";
@@ -418,6 +419,7 @@ export const examples = {
   "table/fill": table_fill,
   "table/fold": table_fold,
   "table/groups": table_groups,
+  "table/logos": table_logos,
   "table/no-header": table_no_header,
   "table/open": table_open,
   "table/paged": table_paged,

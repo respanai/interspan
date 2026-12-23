@@ -90,12 +90,27 @@ export function ProviderLogo(
 ) {
   if (props.name === undefined) return <ProviderPicture {...props} />;
   const logo = LOGOS[props.name];
+  const shared = {
+    className: "interspan-provider-logo",
+    "data-provider": props.colored ? props.name : undefined,
+    role: props.decorative ? undefined : "img",
+    "aria-label": props.decorative ? undefined : logo.title,
+    "aria-hidden": props.decorative ? true : undefined,
+  };
+  const paths = logo.paths.map((d) => <path key={d} d={d} />);
+  if (props.size === undefined) {
+    return (
+      <svg {...shared} viewBox={logo.viewBox} fill="currentColor">
+        {paths}
+      </svg>
+    );
+  }
   return (
-    <svg className="interspan-provider-logo" data-size={props.size} data-provider={props.colored ? props.name : undefined} viewBox={logo.viewBox} fill="currentColor" role={props.decorative ? undefined : "img"} aria-label={props.decorative ? undefined : logo.title} aria-hidden={props.decorative ? true : undefined}>
-      {logo.paths.map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
+    <span {...shared} data-size={props.size}>
+      <svg viewBox={logo.viewBox} fill="currentColor" aria-hidden="true">
+        {paths}
+      </svg>
+    </span>
   );
 }
 
@@ -103,7 +118,7 @@ function ProviderPicture(props: { src: string | null; label: string; decorative?
   const { src, label } = props;
   return (
     <span className="interspan-provider-logo" data-size={props.size} data-picture="" role={props.decorative ? undefined : "img"} aria-label={props.decorative ? undefined : label} aria-hidden={props.decorative ? true : undefined}>
-      {label.trim().slice(0, 1).toUpperCase()}
+      <span className="interspan-provider-logo-letter">{label.trim().slice(0, 1).toUpperCase()}</span>
       {src ? <img key={src} ref={syncPicture} src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => syncPicture(e.currentTarget)} onError={(e) => syncPicture(e.currentTarget)} /> : null}
     </span>
   );
