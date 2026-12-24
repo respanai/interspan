@@ -407,6 +407,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
             if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list")) return false;
+            // Words cut with an ellipsis measure their whole length: the box that cuts them is the one to judge.
+            if (getComputedStyle(e.parentElement).textOverflow === "ellipsis") return false;
             const r = e.getBoundingClientRect();
             return r.width > 0 && (r.left < box.left - 0.5 || r.right > box.right + 0.5);
           });

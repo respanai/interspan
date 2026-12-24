@@ -24,7 +24,10 @@ export async function measureTargets(browser, base, eq) {
             const a = first.getBoundingClientRect(), b = second.getBoundingClientRect();
             const right = parseFloat(getComputedStyle(first, "::after").right) || 0;
             const left = parseFloat(getComputedStyle(second, "::after").left) || 0;
-            return Number(a.height === b.height && a.top === b.top &&
+            // A field's press area above and below it is a clear border: what is seen starts inside it.
+            const edge = (e) => (getComputedStyle(e).backgroundClip === "padding-box" ? e.clientTop : 0);
+            const tall = (e, r) => r.height - edge(e) * 2, top = (e, r) => r.top + edge(e);
+            return Number(tall(first, a) === tall(second, b) && top(first, a) === top(second, b) &&
               a.right - right <= b.left + left + 0.1 &&
               first.contains(document.elementFromPoint(a.right - 1, a.top + a.height / 2)) &&
               second.contains(document.elementFromPoint(b.left + 1, b.top + b.height / 2)));
