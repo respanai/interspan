@@ -98,6 +98,15 @@ const uses = {
     await is("The exact time, its end, its zone and its age are under the pointer", tip, "Nov 3, 2020, 6:56 PM to 7:12 PM UTC; N years ago");
     await p.evaluate(() => window.setZone("Asia/Tokyo"));
     await is("The zone around them changes a time and leaves a day", () => [...document.querySelectorAll("time")].slice(0, 2).map((e) => e.textContent).join("; "), "Nov 4, 2020, 3:56 AM; Nov 3, 2020");
+    // Dublin says its offset in summer: IST is India's.
+    for (const [zone, name] of [["Asia/Kolkata", "IST"], ["Europe/Berlin", "CET"], ["Asia/Tokyo", "GMT+9"], ["Europe/Dublin", "GMT"]]) {
+      await p.mouse.move(0, 0);
+      await p.evaluate((next) => window.setZone(next), zone);
+      await p.waitForTimeout(300);
+      await p.locator("time").first().hover();
+      await p.waitForTimeout(400);
+      await is(`${zone} is called ${name}`, () => document.querySelector(".interspan-tooltip:popover-open > *").textContent.split(/[AP]M /).at(-1), name);
+    }
     await p.waitForTimeout(11_000);
     await is("A time keeps up with the clock", () => document.querySelectorAll("time")[2].textContent, "2 minutes ago");
   },
@@ -557,6 +566,54 @@ const uses = {
     await is("Wider again, the page is back in use", () => document.querySelector(".interspan-side-panel").matches(":modal"), false);
   },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
+  async phoneGaps(p, is) {
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("phoneGaps"));
+    await phone.waitForSelector("tbody tr");
+    const seen = await phone.evaluate(() => {
+      const linesOf = (el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()];
+      };
+      const names = [...document.querySelectorAll("tbody .interspan-name-text")].map((el) => {
+        const row = el.closest("tr").getBoundingClientRect();
+        const lines = linesOf(el);
+        return { isInside: lines.length > 1 && lines.at(-1).bottom <= row.bottom && lines[0].top >= row.top, isHung: Math.abs(lines[0].left - lines.at(-1).left) < 1, drop: Math.round(lines[0].top - linesOf(el.closest("tr").cells[1])[0].top) };
+      });
+      /** How far a finger can be from the middle of a thing and still press it, all the way across. */
+      const reach = (el, way) => {
+        const hit = el.closest("label") ?? el;
+        const box = el.getBoundingClientRect();
+        const middle = [box.left + (way === "x" ? box.width / 2 : 20), box.top + box.height / 2];
+        let n = 0;
+        for (let d = -60; d <= 60; d++) if (hit.contains(document.elementFromPoint(middle[0] + (way === "x" ? d : 0), middle[1] + (way === "y" ? d : 0)))) n++;
+        return n;
+      };
+      const [value, next] = [...document.querySelectorAll(".interspan-properties dd")];
+      return {
+        names,
+        box: reach(document.querySelector("tbody input"), "x"),
+        arrow: reach(document.querySelector("tbody button.interspan-table-arrow"), "x"),
+        fields: [...document.querySelectorAll(".interspan-field :is(input:not([aria-hidden]), select, .interspan-field-date)")].filter((el) => el.offsetHeight).map((el) => reach(el, "y")),
+        apart: linesOf(value).at(-1).bottom <= linesOf(next)[0].top + 6,
+      };
+    });
+    const chosen = await phone.locator("tbody input").first().boundingBox();
+    await phone.touchscreen.tap(chosen.x + chosen.width + 10, chosen.y + chosen.height / 2);
+    const told = await phone.evaluate(() => `${window.told.join()} ${location.hash}`);
+    const small = await phone.locator("input[name=name]").boundingBox();
+    await phone.touchscreen.tap(small.x + 40, small.y + small.height - 2);
+    const focused = await phone.evaluate(() => `${document.activeElement.name} ${getComputedStyle(document.activeElement).boxShadow.includes("inset")}`);
+    await phone.close();
+    await is("A wrapped name stays in its row on the figure's line, its lines under each other after a mark too", (it) => it, "true true 0; true true 0", seen.names.filter((one) => one.isInside || one.drop).map((one) => `${one.isInside} ${one.isHung} ${one.drop}`).join("; "));
+    await is("It pushes down the fact under it", (it) => it, true, seen.apart);
+    await is("A finger has 44 pixels for a row's box and for its arrow", (it) => it, "44 44", `${seen.box} ${seen.arrow}`);
+    await is("Beside the box it chooses the row and opens nothing", (it) => it, "chose a ", told);
+    await is("And its height over small fields", (it) => it, "44 44 44 44", seen.fields.join(" "));
+    await is("A press beside a small field writes in it, and its line shows", (it) => it, "name true", focused);
+  },
   async chartZones(p, is) {
     const plots = p.locator(".interspan-chart-plot");
     const title = () => document.querySelector(".interspan-chart-tip-title")?.textContent ?? "none";

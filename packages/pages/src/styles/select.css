@@ -9,8 +9,8 @@
   border: 0;
   border-radius: var(--interspan-radius);
   background: var(--interspan-color-bg-subtle);
-  outline: var(--interspan-size-line) solid transparent;
-  outline-offset: calc(var(--interspan-size-line) * -1);
+  outline: var(--interspan-field-line-size) solid var(--interspan-field-line);
+  outline-offset: calc(var(--interspan-field-line-size) * -1);
   -webkit-appearance: none;
   appearance: none;
   color: var(--interspan-color-text);
@@ -33,7 +33,8 @@
 /* The arrow: the system's mark at the end of the box, hung a quarter into the padding as the Picker's is. */
 .interspan-select-control {
   position: relative;
-  display: block;
+  /* It holds the margin of the select's touch room (field.css). */
+  display: flow-root;
 }
 .interspan-select-mark {
   position: absolute;
@@ -87,7 +88,7 @@
   }
 }
 .interspan-select[data-invalid] select {
-  outline-color: var(--interspan-color-error);
+  --interspan-field-line: var(--interspan-color-error);
 }
 .interspan-select select:disabled {
   color: var(--interspan-color-text-secondary);

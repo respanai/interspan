@@ -40,6 +40,31 @@ const scenes = {
       ]} />
     </div>
   ),
+  // What a finger meets on a phone: long names that wrap, a box before a row's own link, small fields.
+  phoneGaps: () => {
+    const long = "llama-5-405b-instruct-turbo-long-context-preview";
+    return (
+      <div style={{ padding: "24px" }}>
+        <Stack gap={24}>
+          <Table
+            label="Models"
+            columns={[{ name: "Model" }, { name: "Spend", align: "end" }]}
+            selection={{ selected: [], onChange: (ids) => tell("chose")(ids.join()) }}
+            rows={[
+              { id: "a", href: "#a", cells: [<I.Name wrap name={long} />, "$4"] },
+              { id: "b", href: "#b", cells: [<I.Name wrap mark={<I.ProviderLogo name="anthropic" decorative />} name={long} />, "$4"] },
+              { id: "c", detail: "More", cells: ["Short", "$4"] },
+            ]}
+          />
+          <I.Properties items={[{ name: "Model", value: <I.Name wrap name={long + long} /> }, { name: "Next", value: "Here" }]} />
+          <Field size="small" label="Name" name="name" />
+          <Select size="small" label="Plan" name="plan" options={[{ value: "team", label: "Team" }]} />
+          <Field size="small" type="date" label="Day" name="day" />
+          <Field size="small" label="Find" hideLabel name="find" />
+        </Stack>
+      </div>
+    );
+  },
   // Hours and days counted in UTC, on a page counted in Los Angeles, then on none.
   chartZones: () => {
     const hours = ["12", "13", "14", "15"].map((h, i) => ({ at: `2026-12-12T${h}:00:00Z`, n: i + 1 }));

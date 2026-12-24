@@ -5,6 +5,9 @@
    on a phone so iOS does not zoom. */
 @layer interspan.components {
 .interspan-field {
+  /* The line inside the box: none at rest, ink in focus, red with an error. */
+  --interspan-field-line: transparent;
+  --interspan-field-line-size: var(--interspan-size-line);
   display: flex;
   flex-direction: column;
   /* Never longer than four modules of the grid (672), so a long field still ends on a column edge, and it fills
@@ -34,8 +37,8 @@
   color: var(--interspan-color-text);
   font: var(--interspan-control-font);
   letter-spacing: var(--interspan-control-tracking);
-  outline: var(--interspan-size-line) solid transparent;
-  outline-offset: calc(var(--interspan-size-line) * -1);
+  outline: var(--interspan-field-line-size) solid var(--interspan-field-line);
+  outline-offset: calc(var(--interspan-field-line-size) * -1);
   resize: none;
   transition:
     background-color var(--interspan-duration-fast),
@@ -68,19 +71,19 @@
   }
 }
 .interspan-field > :is(input, textarea, .interspan-field-date):focus {
-  outline-color: var(--interspan-color-text);
+  --interspan-field-line: var(--interspan-color-text);
 }
 .interspan-select[data-keyboard-focus] select:focus {
-  outline: var(--interspan-size-line) solid var(--interspan-color-text);
-  outline-offset: calc(var(--interspan-size-line) * -1);
+  --interspan-field-line: var(--interspan-color-text);
+  outline: var(--interspan-field-line-size) solid var(--interspan-field-line);
 }
 .interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date) {
-  outline-color: var(--interspan-color-error);
+  --interspan-field-line: var(--interspan-color-error);
 }
 .interspan-field[data-invalid] > :is(input, textarea, .interspan-field-date):focus,
 .interspan-select[data-invalid][data-keyboard-focus] select:focus {
-  outline: var(--interspan-size-outline) solid var(--interspan-color-error);
-  outline-offset: calc(var(--interspan-size-outline) * -1);
+  --interspan-field-line: var(--interspan-color-error);
+  --interspan-field-line-size: var(--interspan-size-outline);
 }
 .interspan-field-error {
   margin-top: var(--interspan-gap-item);
@@ -131,7 +134,7 @@
   mask: var(--interspan-glyph-chevron-down) center / 100% no-repeat;
 }
 .interspan-field-date[aria-expanded="true"] {
-  outline-color: var(--interspan-color-text);
+  --interspan-field-line: var(--interspan-color-text);
 }
 .interspan-field-date[aria-expanded="true"]::after {
   rotate: 180deg;
@@ -144,6 +147,39 @@
   .interspan-sized[data-size] .interspan-field > :is(input, textarea, .interspan-field-date),
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] > .interspan-section-content .interspan-field > :is(input, textarea, .interspan-field-date) {
     font-size: var(--interspan-size-input-phone);
+  }
+}
+
+/* A finger gets the target's height around a small box, as it does around a small button. An input draws nothing around
+   itself, so the room is its own border: unseen, and given back by its margin, so nothing moves. Its line stands inside that
+   border as a shadow would, since an outline is drawn around it. In high contrast shadows are gone, and the box stays. */
+@media (pointer: coarse) and (forced-colors: none) {
+  .interspan-field {
+    --interspan-field-reach: calc((max(var(--interspan-size-target), var(--interspan-control-height)) - var(--interspan-control-height)) / 2);
+  }
+  .interspan-field > :is(input, textarea):not(:disabled),
+  .interspan-select select:not(:disabled) {
+    min-height: calc(var(--interspan-control-height) + 2 * var(--interspan-field-reach));
+    margin-block: calc(var(--interspan-field-reach) * -1);
+    border-block: var(--interspan-field-reach) solid transparent;
+    background-clip: padding-box;
+    outline-style: none;
+    box-shadow: inset 0 0 0 var(--interspan-field-line-size) var(--interspan-field-line);
+  }
+  /* What the browser filled in keeps the page's ground (base.css), under the line. */
+  .interspan-field > :is(input, textarea):autofill {
+    box-shadow:
+      inset 0 0 0 var(--interspan-field-line-size) var(--interspan-field-line),
+      inset 0 0 0 100vmax var(--interspan-color-bg);
+  }
+  .interspan-field > .interspan-field-date {
+    position: relative;
+  }
+  .interspan-field > .interspan-field-date::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc(var(--interspan-field-reach) * -1);
   }
 }
 

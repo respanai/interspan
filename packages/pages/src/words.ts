@@ -242,9 +242,35 @@ export function say(word: Word, parts?: Record<string, string | number>): string
 
 type Parts = Intl.DateTimeFormatOptions;
 /** A day or an hour, never both in one: Safari joins the two with "at" where servers and other browsers write a comma. */
-type SaidParts = (Pick<Parts, "weekday" | "month" | "day" | "year" | "timeZone"> & { hour?: never }) | (Pick<Parts, "hour" | "minute" | "timeZone" | "timeZoneName"> & { day?: never });
+type SaidParts = (Pick<Parts, "weekday" | "month" | "day" | "year" | "timeZone"> & { hour?: never; timeZoneName?: never }) | (Pick<Parts, "hour" | "minute" | "timeZone" | "timeZoneName"> & { day?: never });
 
 const formats = new Map<string, Intl.DateTimeFormat>();
+/** "GMT+5:30": what a language calls a zone it has no short name for. */
+const OFFSET = /(?:GMT|UTC)[+\-\u2212]\d[\d:]*/;
+/** Each English knows the zones of its own part of the world: IST, CET and BST, AEDT, SGT, HKT. No two of these give one
+ * zone two names, or two zones one: IST is India's here, and Ireland and Israel keep their offset. */
+const ENGLISHES = ["en-GB", "en-IN", "en-AU", "en-SG", "en-HK"];
+const zoneFormats = new Map<string, Intl.DateTimeFormat>();
+const zoneIn = (locale: string, timeZone: string, at: Date | number) => {
+  const key = `${locale} ${timeZone}`;
+  const known = zoneFormats.get(key) ?? new Intl.DateTimeFormat(locale, { hour: "numeric", timeZone, timeZoneName: "short" });
+  zoneFormats.set(key, known);
+  return known.formatToParts(at).find((part) => part.type === "timeZoneName")?.value ?? "";
+};
+/** What a time zone is called at a time: "PST", "PDT", "IST". Its offset, "GMT+9", where it has no short name in the app's language. */
+export function zoneNameAt(timeZone: string, at: Date | number): string {
+  const { locale } = language();
+  const own = zoneIn(locale, timeZone, at);
+  if (!OFFSET.test(own) || !/^en\b/.test(locale)) return own;
+  // Some browsers call Dublin's winter GMT+0 where servers say GMT.
+  if (/[+\-\u2212]0$/.test(own)) return "GMT";
+  for (const english of ENGLISHES) {
+    const name = zoneIn(english, timeZone, at);
+    if (!OFFSET.test(name)) return name;
+  }
+  return own;
+}
+
 /** A date, or a time of day, in the app's language, the same from a server and in every browser. Each form is made once. */
 export function sayDate(date: Date | number, options: SaidParts): string {
   const { locale } = language();
@@ -252,7 +278,8 @@ export function sayDate(date: Date | number, options: SaidParts): string {
   const known = formats.get(key) ?? new Intl.DateTimeFormat(locale, options);
   formats.set(key, known);
   // Newer browsers put a narrow space before PM and older ones a plain one.
-  return known.format(date).replace(/[\u202f\u00a0]/g, " ");
+  const said = known.format(date).replace(/[\u202f\u00a0]/g, " ");
+  return options.timeZoneName && options.timeZone ? said.replace(OFFSET, zoneNameAt(options.timeZone, date)) : said;
 }
 
 const zones = new Map<string, boolean>();

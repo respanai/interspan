@@ -21,7 +21,8 @@ export default function Page() {
         <Example name="time/zone" />
         <Text size="body">
           Put one <Code>TimeZone</Code> around the app. Charts follow it too. With none, times are in UTC, since a server can’t
-          know where the reader is. A date with no hour is the same day in every zone.
+          know where the reader is. A zone goes by its short name, PST or IST, or by its offset where it has none. A date with
+          no hour is the same day in every zone.
         </Text>
       </Section>
       <Section name="Spans and no time">
