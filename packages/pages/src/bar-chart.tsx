@@ -83,7 +83,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const line = over && !hidden.includes(over.key) ? over : undefined;
   const around = useTimeZone();
   const timeZone = props.timeZone ?? around;
-  const clock = clockOf(timeZone);
+  const clock = clockOf(props.timeZone, around);
   const kind = xKindOf(rows, props.x);
   // A server counts its days in its own zone, so times left to the reader are written once the page is here.
   const isHydrated = useHydrated();
@@ -157,13 +157,14 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const linePlaces = linePoints.map((p) => p && ([p.x, p.y] as const));
   const linePath = (from: number, to: number) => pathOf(linePlaces.slice(from, to));
 
-  const xLabelOf = (row: R, i: number) => (kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
+  /** What a row is called. Its zone is left off where the words beside it say it. */
+  const xLabelOf = (row: R, i: number, isZoned = true) => (kind === "time" ? clock[isZoned ? "zonedTime" : "longTime"](xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
   const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
   const valueTicks: Tick[] = scale.ticks.map((t) => ({ at: valueAtAxis(t), label: fmt(t) }));
   const rowTicks: Tick[] = (() => {
     if (!run || !n) return [];
     // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
-    if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
+    if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i, false), href: hrefOf(r), isCurrent: isCurrent(r) }));
     const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
     if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
     if (kind === "time" && n > 1) {
@@ -235,7 +236,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const tip = (() => {
     if (active === null || !rows[active]) return null;
     const row = rows[active];
-    if (span) return <ChartTip title={span.map((i) => xLabelOf(rows[i] as R, i)).join(" – ")} rows={[]} at={(active + 0.5) / n} />;
+    if (span) return <ChartTip title={span.map((i, end) => xLabelOf(rows[i] as R, i, end === 1)).join(" – ")} rows={[]} at={(active + 0.5) / n} />;
     const isPartial = props.partial && active === n - 1;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.onSelect) && all.length > 1 && key === aimed;
@@ -279,7 +280,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""} ${around ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >

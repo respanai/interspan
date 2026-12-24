@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.162.0 (2026-12-24)
+
+- Charts: where rows are closer than a day, the tooltip names the zone they are counted in, "Dec 12, 14:00 UTC". The rows in a ChartPanel's dialog do too. A chart in the reader's own time names none.
+- Charts: days counted in another zone than the TimeZone around the chart name theirs, "Dec 12, 2026 UTC".
+- The same in `@interspan/solid`.
+
 ## 0.161.0 (2026-12-23)
 
 Badges to open

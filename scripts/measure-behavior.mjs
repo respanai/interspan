@@ -557,6 +557,34 @@ const uses = {
     await is("Wider again, the page is back in use", () => document.querySelector(".interspan-side-panel").matches(":modal"), false);
   },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
+  async chartZones(p, is) {
+    const plots = p.locator(".interspan-chart-plot");
+    const title = () => document.querySelector(".interspan-chart-tip-title")?.textContent ?? "none";
+    const over = async (nth) => {
+      await plots.nth(nth).scrollIntoViewIfNeeded();
+      const box = await plots.nth(nth).boundingBox();
+      await p.mouse.move(box.x + box.width * 0.64, box.y + box.height / 2);
+      return box;
+    };
+    await over(0);
+    await is("An hour is read with the zone its chart is given", title, "Dec 12, 14:00 UTC");
+    const box = await over(0);
+    await p.mouse.down();
+    await p.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 4 });
+    await is("A range says its zone once", title, "Dec 12, 14:00 – Dec 12, 15:00 UTC");
+    await p.keyboard.press("Escape");
+    await p.mouse.up();
+    await over(1);
+    await is("Or with the zone around it", title, "Dec 12, 06:00 PST");
+    await over(2);
+    await is("A day counted in another zone than its page's names it", title, "Dec 12, 2026 UTC");
+    await over(3);
+    await is("A day of the page's own zone does not", title, "Dec 12, 2026");
+    await over(4);
+    await is("Nor does one with no zone around it", title, "Dec 12, 2026");
+    await over(5);
+    await is("The reader's own hours name no zone", () => /^Dec 1\d, \d\d:00$/.test(document.querySelector(".interspan-chart-tip-title")?.textContent), true);
+  },
   async datesInDialog(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
     await is("A time in a dialog's table keeps to one line", () => Math.max(...[...document.querySelectorAll("dialog time")].map((e) => e.getClientRects().length)), 1);

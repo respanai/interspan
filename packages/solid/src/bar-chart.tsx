@@ -95,7 +95,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const hidden = props.hidden ?? NO_HIDDEN;
     const series = parts.filter((s) => !hidden.includes(s.key));
     const line = over && !hidden.includes(over.key) ? over : undefined;
-    const clock = clockOf(props.timeZone ?? around());
+    const clock = clockOf(props.timeZone, around());
     const kind = xKindOf(data, props.x);
     const xs = data.map((r, i) => xNumber(r, props.x, kind, i, clock));
     const step = kind === "time" ? stepOf(xs) : 1;
@@ -155,13 +155,14 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const linePlaces = linePoints.map((p) => p && ([p.x, p.y] as const));
     const linePath = (from: number, to: number) => pathOf(linePlaces.slice(from, to));
 
-    const xLabelOf = (row: R, i: number) => (kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
+    /** What a row is called. Its zone is left off where the words beside it say it. */
+    const xLabelOf = (row: R, i: number, isZoned = true) => (kind === "time" ? clock[isZoned ? "zonedTime" : "longTime"](xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
     const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
     const valueTicks: Tick[] = scale.ticks.map((t) => ({ at: valueAtAxis(t), label: fmt(t) }));
     const rowTicks: Tick[] = (() => {
       if (!run || !n) return [];
       // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
-      if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
+      if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i, false), href: hrefOf(r), isCurrent: isCurrent(r) }));
       const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
       if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
       if (kind === "time" && n > 1) {
@@ -262,7 +263,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const row = at === null ? undefined : v.data[at];
     if (at === null || !row) return null;
     const chosen = span();
-    if (chosen) return { title: chosen.map((i) => v.xLabelOf(v.data[i] as R, i)).join(" – "), rows: [], at: (at + 0.5) / v.n, down: undefined };
+    if (chosen) return { title: chosen.map((i, end) => v.xLabelOf(v.data[i] as R, i, end === 1)).join(" – "), rows: [], at: (at + 0.5) / v.n, down: undefined };
     const isPartial = props.partial && at === v.n - 1;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.onSelect) && v.all.length > 1 && key === aimed();

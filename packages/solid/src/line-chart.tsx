@@ -79,7 +79,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const all = seriesOf(chart.y);
     const hidden = chart.hidden ?? [];
     const series = all.filter((s) => !hidden.includes(s.key));
-    const clock = clockOf(chart.timeZone ?? around());
+    const clock = clockOf(chart.timeZone, around());
     const kind = xKindOf(data, chart.x);
     const xs = data.map((r, i) => xNumber(r, chart.x, kind, i, clock));
     const step = kind === "time" ? stepOf(xs) : 1;
@@ -103,9 +103,10 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const px = (x: number) => xAt(x) * W;
     const py = (v: number) => (1 - yAt(v)) * H;
 
-    const xLabelOf = (row: R, i: number) => {
+    /** What a row is called. Its zone is left off where the words beside it say it. */
+    const xLabelOf = (row: R, i: number, isZoned = true) => {
       const v = (row as Record<string, unknown>)[chart.x];
-      if (kind === "time") return clock.longTime(xs[i] ?? 0, step);
+      if (kind === "time") return clock[isZoned ? "zonedTime" : "longTime"](xs[i] ?? 0, step);
       return String(v);
     };
     const xLabels: Tick[] = (() => {
@@ -240,7 +241,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const row = at === null ? undefined : v.data[at];
     if (at === null || !row) return null;
     const chosen = span();
-    if (chosen) return { title: chosen.map((i) => v.xLabelOf(v.data[i] as R, i)).join(" – "), at: v.xAt(v.xs[at] ?? 0), rows: [] };
+    if (chosen) return { title: chosen.map((i, end) => v.xLabelOf(v.data[i] as R, i, end === 1)).join(" – "), at: v.xAt(v.xs[at] ?? 0), rows: [] };
     const isPartial = at === v.running;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.chart.onSelect) && v.series.length > 1 && key === aimed();

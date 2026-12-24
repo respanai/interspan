@@ -68,7 +68,7 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
   const series = all.filter((s) => !hidden.includes(s.key));
   const around = useTimeZone();
   const timeZone = props.timeZone ?? around;
-  const clock = clockOf(timeZone);
+  const clock = clockOf(props.timeZone, around);
   const kind = xKindOf(rows, props.x);
   // A server counts its days in its own zone, so times left to the reader are written once the page is here.
   const isHydrated = useHydrated();
@@ -98,9 +98,10 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
   const px = (x: number) => xAt(x) * W;
   const py = (v: number) => (1 - yAt(v)) * H;
 
-  const xLabelOf = (row: R, i: number) => {
+  /** What a row is called. Its zone is left off where the words beside it say it. */
+  const xLabelOf = (row: R, i: number, isZoned = true) => {
     const v = (row as Record<string, unknown>)[props.x];
-    if (kind === "time") return clock.longTime(xs[i] ?? 0, step);
+    if (kind === "time") return clock[isZoned ? "zonedTime" : "longTime"](xs[i] ?? 0, step);
     return String(v);
   };
   const xLabels: Tick[] = (() => {
@@ -212,7 +213,7 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
   const tip = (() => {
     if (active === null || !rows[active]) return null;
     const row = rows[active];
-    if (span) return <ChartTip title={span.map((i) => xLabelOf(rows[i] as R, i)).join(" – ")} at={xAt(xs[active] ?? 0)} rows={[]} />;
+    if (span) return <ChartTip title={span.map((i, end) => xLabelOf(rows[i] as R, i, end === 1)).join(" – ")} at={xAt(xs[active] ?? 0)} rows={[]} />;
     const isPartial = active === running;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.onSelect) && series.length > 1 && key === aimed;
@@ -253,7 +254,7 @@ function Lines<R extends object>(props: ChartProps<R, LineSeries<R>> & { stacked
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""} ${around ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >

@@ -121,7 +121,7 @@ function Expanded<R extends object>(props: { name: string; data: readonly R[]; f
   const series = () => seriesIn(all());
   const keys = () => series().map((column) => column.key);
   const columns = createMemo(() => all().filter((column) => !hidden().includes(column.of)));
-  const said = createMemo(() => linesOfRows(props.data, props.chart.x, columns(), clockOf(props.chart.timeZone ?? around()), props.chart.partial ?? false));
+  const said = createMemo(() => linesOfRows(props.data, props.chart.x, columns(), clockOf(props.chart.timeZone, around()), props.chart.partial ?? false));
   const lines = createMemo(() => pickLines(said(), query(), sort()));
   const start = () => (from() < lines().length ? from() : 0);
   const end = () => Math.min(start() + PAGE, lines().length);
