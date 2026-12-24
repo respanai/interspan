@@ -24,7 +24,7 @@ export default function Page() {
           ["label", "What the chart is, for screen readers"],
           ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
           ["size", "small, large", "large"],
-          ["timeZone", "Where its days and hours are counted, such as \"UTC\"", "The reader’s"],
+          ["timeZone", "Where its days and hours are counted, such as \"UTC\". An hour is read with its zone, and a day where the TimeZone around it is another", "The reader’s"],
           ["marks", "Lines at values: value, label, tone"],
           ["partial", "The last row is a period still running"],
           ["onSelect", "A point or bar pressed, or Enter on the one in focus. Given the row, and the key of the series pressed"],

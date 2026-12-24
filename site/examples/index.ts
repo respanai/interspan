@@ -117,6 +117,7 @@ import layout_wide from "./layout/wide";
 import linechart_basic from "./linechart/basic";
 import linechart_compare from "./linechart/compare";
 import linechart_forecast from "./linechart/forecast";
+import linechart_hours from "./linechart/hours";
 import linechart_providers from "./linechart/providers";
 import linechart_series from "./linechart/series";
 import linechart_zone from "./linechart/zone";
@@ -381,6 +382,7 @@ export const examples = {
   "linechart/basic": linechart_basic,
   "linechart/compare": linechart_compare,
   "linechart/forecast": linechart_forecast,
+  "linechart/hours": linechart_hours,
   "linechart/providers": linechart_providers,
   "linechart/series": linechart_series,
   "linechart/zone": linechart_zone,

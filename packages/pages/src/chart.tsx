@@ -54,7 +54,8 @@ export type ChartProps<R extends Row, S = ChartSeries<R>> = {
   format?: ChartFormat;
   /** How tall it is. */
   size?: ChartSize;
-  /** The time zone its days, months and hours are counted in: "UTC" for rows counted there. Left out, it is the TimeZone around it, or where the reader is. */
+  /** The time zone its days, months and hours are counted in: "UTC" for rows counted there. Left out, it is the TimeZone around it, or where the reader is.
+   * Hours are read with the zone's name, and days where the TimeZone around it is another. */
   timeZone?: string;
   /** Lines drawn across at a value: a target, a limit. */
   marks?: readonly ChartMark[];

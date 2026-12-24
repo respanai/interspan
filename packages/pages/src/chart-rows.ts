@@ -33,7 +33,7 @@ export function linesOfRows(rows: readonly object[], x: string, columns: readonl
     return texts.some((text) => text.includes(".")) ? values.map((v, i) => (v === null ? (texts[i] ?? "") : precise(v, c.format))) : texts;
   });
   return rows.map((row, i) => {
-    const at = kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[x]);
+    const at = kind === "time" ? clock.zonedTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[x]);
     return {
       id: String(i),
       cells: [partial && i === rows.length - 1 ? say("{date}, so far", { date: at }) : at, ...said.map((column) => column[i] ?? "")],

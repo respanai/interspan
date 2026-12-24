@@ -40,19 +40,21 @@ type Wall = { year: number; month: number; day: number; hour: number; minute: nu
 export type Clock = ReturnType<typeof makeClock>;
 
 const clocks = new Map<string, Clock>();
-/** The clock of a time zone by its name ("UTC", "America/Los_Angeles"), or of where the reader is. Each is made once. One the
-    browser doesn't know is counted where the reader is: the chart is still drawn. */
-export function clockOf(timeZone: string | undefined): Clock {
+const knownZone = (name: string | undefined) => (name !== undefined && isTimeZone(name) ? name : undefined);
+/** The clock of the time zone a chart is given by its name ("UTC", "America/Los_Angeles"), or of the TimeZone around it, or of
+    where the reader is. Each is made once. One the browser doesn't know is counted where the reader is: the chart is still
+    drawn. */
+export function clockOf(given: string | undefined, around?: string): Clock {
   const locale = localeOf();
-  const key = `${locale} ${timeZone ?? ""}`;
+  const key = `${locale} ${given ?? ""} ${around ?? ""}`;
   const known = clocks.get(key);
   if (known) return known;
-  const clock = makeClock(timeZone !== undefined && isTimeZone(timeZone) ? timeZone : undefined, locale);
+  const clock = makeClock(knownZone(given ?? around), knownZone(around), locale);
   clocks.set(key, clock);
   return clock;
 }
 
-function makeClock(timeZone: string | undefined, locale: string) {
+function makeClock(timeZone: string | undefined, around: string | undefined, locale: string) {
   const dateFormat = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone });
   const MONTH_DAY = dateFormat({ month: "short", day: "numeric" });
   const MONTH_YEAR = dateFormat({ month: "short", year: "numeric" });
@@ -60,6 +62,14 @@ function makeClock(timeZone: string | undefined, locale: string) {
   const MONTH = dateFormat({ month: "short" });
   const FULL_DATE = dateFormat({ month: "short", day: "numeric", year: "numeric" });
   const TIME = dateFormat({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const zoneName = (zone: string | undefined) => {
+    if (zone === undefined) return () => "";
+    const format = new Intl.DateTimeFormat(locale, { hour: "numeric", timeZone: zone, timeZoneName: "short" });
+    return (t: number) => format.formatToParts(t).find((part) => part.type === "timeZoneName")?.value ?? "";
+  };
+  /** What the zone is called at a time, "PST" or "PDT". Nothing where the reader's own is counted in. */
+  const nameAt = zoneName(timeZone);
+  const nameAround = zoneName(around);
   // Read as numbers and never shown, so it stays in digits every language can count with.
   const WALL = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23", timeZone });
 
@@ -123,6 +133,11 @@ function makeClock(timeZone: string | undefined, locale: string) {
     return MONTH_DAY.format(t);
   };
 
+  const longTime = (t: number, step: number) => {
+    if (step < DAY) return `${MONTH_DAY.format(t)}, ${TIME.format(t)}`;
+    return (step >= 28 * DAY ? MONTH_LONG : FULL_DATE).format(t);
+  };
+
   return {
     /** A row's time. A date with no time is that day's midnight here. */
     timeOf(v: string) {
@@ -131,9 +146,12 @@ function makeClock(timeZone: string | undefined, locale: string) {
     },
     yearOf: (t: number) => wall(t).year,
     /** A time in a tooltip, at the grain of the data: Dec 12, 14:00 / Dec 12, 2026 / December 2026. */
-    longTime(t: number, step: number) {
-      if (step < DAY) return `${MONTH_DAY.format(t)}, ${TIME.format(t)}`;
-      return (step >= 28 * DAY ? MONTH_LONG : FULL_DATE).format(t);
+    longTime,
+    /** The same with the zone it is counted in: Dec 12, 14:00 UTC. A day has it only where the page around counts in another. */
+    zonedTime(t: number, step: number) {
+      const zone = nameAt(t);
+      const isNamed = zone !== "" && (step < DAY || (around !== undefined && zone !== nameAround(t)));
+      return isNamed ? `${longTime(t, step)} ${zone}` : longTime(t, step);
     },
     shortTime,
     /** The bars to name where rows are closer than a day: those on round hours, and each day at its first bar. Where days are

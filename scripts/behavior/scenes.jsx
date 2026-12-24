@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { ChartPanel, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { BarChart, ChartPanel, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -40,6 +40,23 @@ const scenes = {
       ]} />
     </div>
   ),
+  // Hours and days counted in UTC, on a page counted in Los Angeles, then on none.
+  chartZones: () => {
+    const hours = ["12", "13", "14", "15"].map((h, i) => ({ at: `2026-12-12T${h}:00:00Z`, n: i + 1 }));
+    const days = ["10", "11", "12", "13"].map((d, i) => ({ at: `2026-12-${d}`, n: i + 1 }));
+    return (
+      <div style={{ width: "480px" }}>
+        <I.TimeZone name="America/Los_Angeles">
+          <LineChart label="Given" data={hours} x="at" y="n" timeZone="UTC" onZoom={nothing} />
+          <LineChart label="Around" data={hours} x="at" y="n" />
+          <BarChart label="Other days" data={days} x="at" y="n" timeZone="UTC" />
+          <BarChart label="Same days" data={days} x="at" y="n" />
+        </I.TimeZone>
+        <LineChart label="Lone days" data={days} x="at" y="n" timeZone="UTC" />
+        <LineChart label="Reader" data={hours} x="at" y="n" />
+      </div>
+    );
+  },
   datesInDialog: () => (
     <Dialog open onClose={nothing} title="Runs">
       <Table label="Runs" columns={[{ name: "Run" }, { name: "Started" }, ...["Spend", "Requests", "Errors", "Latency"].map((name) => ({ name, align: "end" }))]} rows={[["Transcription", <I.Time value="2025-10-22T13:00:00Z" format="moment" />, "$1,204.50", "48,210", "12", "412 ms"]]} />

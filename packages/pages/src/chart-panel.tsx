@@ -110,7 +110,7 @@ function Expanded<R extends object>(props: { name: string; data: readonly R[]; f
   const series = seriesIn(all);
   const keys = series.map((column) => column.key);
   const columns = all.filter((column) => !hidden.includes(column.of));
-  const lines = pickLines(linesOfRows(data, chart.x, columns, clockOf(chart.timeZone ?? around), chart.partial ?? false), query, sort);
+  const lines = pickLines(linesOfRows(data, chart.x, columns, clockOf(chart.timeZone, around), chart.partial ?? false), query, sort);
   const start = from < lines.length ? from : 0;
   const end = Math.min(start + PAGE, lines.length);
   const isInTime = xKindOf(data, chart.x) === "time";
