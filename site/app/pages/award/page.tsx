@@ -16,7 +16,7 @@ export default function Page() {
         of="Award"
         rows={[
           ["name", "What it is called, or who holds it. Read out where it is not shown."],
-          ["art", "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom, target, star, swords, heart, shield or chest."],
+          ["art", "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom, target, star, swords, heart, shield, chest, sprout, bloom, tree, house, pot, book, lamp, telescope or mug."],
           ["count", "How many times it was earned, which sets its level: 1, 5 or 15 times. 0 is not yet: a gray shape."],
           ["size", "small in a line of words, large with its name."],
           ["showName", "Sets the name under the picture."],

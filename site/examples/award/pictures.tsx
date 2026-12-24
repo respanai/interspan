@@ -1,6 +1,6 @@
 import { Award, Row } from "interspan/pages";
 
-const ART = ["crown", "rocket", "bolt", "pickaxe", "trophy", "flag", "flame", "broom", "target", "star", "swords", "heart", "shield", "chest"] as const;
+const ART = ["crown", "rocket", "bolt", "pickaxe", "trophy", "flag", "flame", "broom", "target", "star", "swords", "heart", "shield", "chest", "sprout", "bloom", "tree", "house", "pot", "book", "lamp", "telescope", "mug"] as const;
 
 export default function AwardPictures() {
   return (
