@@ -49,6 +49,26 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* Onto more lines it is words in the line, as any others, so what holds it trims the last of them and grows with the rest.
+   A mark stands clear of every line: each starts after its room. */
+.interspan-name[data-wrap]:not(.interspan-summary-head > *) {
+  display: inline;
+}
+.interspan-name[data-wrap]:not(.interspan-summary-head > *) > .interspan-name-state {
+  display: inline-block;
+}
+.interspan-name[data-wrap]:not(.interspan-summary-head > *):has(> .interspan-name-mark) {
+  --interspan-name-hang: calc(var(--interspan-size-icon) + var(--interspan-space-8));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline-start: var(--interspan-name-hang);
+}
+.interspan-name[data-wrap]:not(.interspan-summary-head > *):has(> .interspan-name-mark .interspan-avatar-mark) {
+  --interspan-name-hang: calc(var(--interspan-size-icon-large) + var(--interspan-space-8));
+}
+.interspan-name[data-wrap]:not(.interspan-summary-head > *) > .interspan-name-mark {
+  margin-inline-start: calc(var(--interspan-name-hang) * -1);
+}
 .interspan-name-code {
   margin-inline-start: var(--interspan-space-4);
   font-family: var(--interspan-font-family-mono);

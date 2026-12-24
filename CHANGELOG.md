@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.164.0 (2026-12-24)
+
+Phone fixes, and time zones by their short names
+
+- Name: with `wrap` it no longer runs out of a Table's row or over the fact under it. A sentence goes on after it on the same line, and with a mark each line starts after the mark.
+- Table: on a touch screen the box that chooses a row takes 44 px, up to the row's words. An arrow beside it stands further off, so each has its own.
+- Field and Select: on a touch screen a small one is pressed over 44 px, as a small Button is. It looks as it did.
+- Time and the charts: more zones go by their short name in English: IST for India, CET, BST, AEDT, SGT, HKT, where they said GMT+5:30 and so on. No name stands for two zones, so Ireland's summer and Israel keep their offset, as does a zone with no such name.
+- The same in `@interspan/solid`.
+
 ## 0.163.0 (2026-12-24)
 
 - Award: nine more pictures. A plant that grows (sprout, bloom, tree), a house and what stands in it (pot, book, lamp, telescope), and a mug.

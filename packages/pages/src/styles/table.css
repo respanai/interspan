@@ -534,12 +534,14 @@
 .interspan-table-frame {
   --interspan-table-mark: calc(var(--interspan-size-box) + var(--interspan-space-12));
   --interspan-table-marks: calc(var(--interspan-table-mark) * 0);
+  /* From a box to the arrow after it. */
+  --interspan-table-pitch: var(--interspan-table-mark);
 }
 .interspan-table-frame[data-marks="1"] > .interspan-table-wrap > .interspan-table {
   --interspan-table-marks: var(--interspan-table-mark);
 }
 .interspan-table-frame[data-marks="2"] > .interspan-table-wrap > .interspan-table {
-  --interspan-table-marks: calc(var(--interspan-table-mark) * 2);
+  --interspan-table-marks: calc(var(--interspan-table-mark) + var(--interspan-table-pitch));
 }
 .interspan-table-frame[data-marks] > .interspan-table-wrap > .interspan-table > * > tr:not([data-group], [data-detail]) > :first-child:not([data-state]) {
   padding-inline-start: calc(var(--interspan-table-marks) + var(--interspan-table-depth, 0) * var(--interspan-table-mark));
@@ -558,7 +560,7 @@
   translate: 0 -50%;
 }
 .interspan-table-lead > div.interspan-choice:not([data-invalid], :last-child) {
-  inset-inline-end: calc(var(--interspan-space-12) + var(--interspan-table-mark));
+  inset-inline-end: calc(var(--interspan-space-12) + var(--interspan-table-pitch));
 }
 /* With no words to hold it open, the line keeps the height it has with them, so the box stands in its middle. */
 .interspan-table-lead > .interspan-choice .interspan-choice-option {
@@ -597,6 +599,17 @@ button.interspan-table-arrow::before {
   position: absolute;
   inset-inline: calc(var(--interspan-space-12) / -2);
   inset-block: calc((100% - var(--interspan-size-target)) / 2);
+}
+/* A finger's whole target: up to the words after the mark, and the rest into the room before the table. A box and an arrow
+   stand a target apart, so each has its own. */
+@media (pointer: coarse) {
+  .interspan-table-frame {
+    --interspan-table-pitch: var(--interspan-size-target);
+  }
+  .interspan-table-lead > .interspan-choice .interspan-choice-option::before,
+  button.interspan-table-arrow::before {
+    inset-inline: calc(var(--interspan-size-box) + var(--interspan-space-12) - var(--interspan-size-target)) calc(var(--interspan-space-12) * -1);
+  }
 }
 /* What a row opens: its first cell's words, as a link or a button, in the row's own ink. The rest of the row is pressed
    through it. The keyboard's ring stands on the words. */

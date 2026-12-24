@@ -13,7 +13,7 @@ export default function TimeInZone() {
           onChange={setZone}
           options={[
             { value: "UTC", label: "UTC" },
-            { value: "Asia/Tokyo", label: "Tokyo" },
+            { value: "Asia/Kolkata", label: "India" },
           ]}
         />
       </Row>

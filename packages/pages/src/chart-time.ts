@@ -2,7 +2,7 @@
 // Days, months and hours are counted where the reader is, or in the time zone the chart is given.
 // Plain functions, no framework, so every build shares them.
 
-import { isTimeZone, localeOf } from "./words";
+import { isTimeZone, localeOf, zoneNameAt } from "./words";
 
 type Row = object;
 export type XKind = "time" | "number" | "name";
@@ -62,14 +62,6 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
   const MONTH = dateFormat({ month: "short" });
   const FULL_DATE = dateFormat({ month: "short", day: "numeric", year: "numeric" });
   const TIME = dateFormat({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  const zoneName = (zone: string | undefined) => {
-    if (zone === undefined) return () => "";
-    const format = new Intl.DateTimeFormat(locale, { hour: "numeric", timeZone: zone, timeZoneName: "short" });
-    return (t: number) => format.formatToParts(t).find((part) => part.type === "timeZoneName")?.value ?? "";
-  };
-  /** What the zone is called at a time, "PST" or "PDT". Nothing where the reader's own is counted in. */
-  const nameAt = zoneName(timeZone);
-  const nameAround = zoneName(around);
   // Read as numbers and never shown, so it stays in digits every language can count with.
   const WALL = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23", timeZone });
 
@@ -149,8 +141,9 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
     longTime,
     /** The same with the zone it is counted in: Dec 12, 14:00 UTC. A day has it only where the page around counts in another. */
     zonedTime(t: number, step: number) {
-      const zone = nameAt(t);
-      const isNamed = zone !== "" && (step < DAY || (around !== undefined && zone !== nameAround(t)));
+      if (timeZone === undefined) return longTime(t, step);
+      const zone = zoneNameAt(timeZone, t);
+      const isNamed = step < DAY || (around !== undefined && zone !== zoneNameAt(around, t));
       return isNamed ? `${longTime(t, step)} ${zone}` : longTime(t, step);
     },
     shortTime,
