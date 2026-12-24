@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.163.0 (2026-12-24)
+
+- Award: nine more pictures. A plant that grows (sprout, bloom, tree), a house and what stands in it (pot, book, lamp, telescope), and a mug.
+- The same in `@interspan/solid`.
+
 ## 0.162.0 (2026-12-24)
 
 - Charts: where rows are closer than a day, the tooltip names the zone they are counted in, "Dec 12, 14:00 UTC". The rows in a ChartPanel's dialog do too. A chart in the reader's own time names none.
