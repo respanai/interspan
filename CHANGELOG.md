@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.165.0 (2026-12-28)
+
+A sheet beside its list
+
+- Inspector: `beside` on a sheet keeps the page in use from 1100 px. No veil, the bar and the search key stay in reach, and a press on another row shows that row. Under 1100 px it lies over the page as before, and so it does in browsers that can't hold a fixed panel in an app's page (Safari before 18.4). Focus that goes to a control it covers closes it.
+- Inspector: on any sheet, Up and Down go to the thing before and after, and focus stays in the sheet when a step reaches the end of the list.
+- Table: the row that becomes `current` scrolls into view, so stepping past the last row on screen keeps the list in step. Once its panel closes, focus goes back to it.
+- Table: one that sizes its columns by what they hold (`narrow` with `nowrap`) no longer swipes while there is room for all of it.
+- Table: a Time that starts a cell starts with a capital, "Just now", as the words around it do.
+- Table: `fold: "hidden"` leaves a column out where the others fold, for a fact the row opens to.
+- The same in `@interspan/solid`.
+
 ## 0.164.0 (2026-12-24)
 
 Phone fixes, and time zones by their short names

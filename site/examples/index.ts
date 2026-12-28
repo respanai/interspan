@@ -104,6 +104,7 @@ import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
+import inspector_beside from "./inspector/beside";
 import inspector_column from "./inspector/column";
 import inspector_docked from "./inspector/docked";
 import inspector_sheet from "./inspector/sheet";
@@ -369,6 +370,7 @@ export const examples = {
   "heading/section": heading_section,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
+  "inspector/beside": inspector_beside,
   "inspector/column": inspector_column,
   "inspector/docked": inspector_docked,
   "inspector/sheet": inspector_sheet,

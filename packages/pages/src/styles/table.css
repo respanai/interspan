@@ -265,6 +265,10 @@
 .interspan-table td:not([data-align="end"]) > .interspan-button[data-variant="plain"][data-size="small"]:not([data-icon-only]):first-child {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
+/* A time alone in its cell starts it, as the words in the rows around it do: "Just now" over "Never". */
+.interspan-table tbody td:has(> .interspan-time:first-child)::first-letter {
+  text-transform: uppercase;
+}
 /* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
 /* A time is one word to its reader: without room the table swipes before "1:00 PM" breaks. */
 @container (max-width: 34.999rem) {
@@ -312,6 +316,8 @@
      columns by what they hold and the rest share what is left. */
   .interspan-table:has(th[data-narrow][data-nowrap]) {
     table-layout: auto;
+    /* What it holds is the least it can be, so it never swipes with room to spare. */
+    min-width: 0;
   }
   /* When every other column is narrow, the first takes what is left. */
   .interspan-table[data-lead] th:first-child {
