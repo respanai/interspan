@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.164.1 (2026-12-28)
+
+- Table: a Switch or a Checkbox in a cell of its own stands on the row's first line, beside the name, also when more lines stand under it. Its row is as tall as a row of words. On a touch screen it takes 44 px.
+- Page: on a phone, the account's rows in the menu show their icons, as they do in the sidebar's menu.
+- The same in `@interspan/solid`.
+
 ## 0.164.0 (2026-12-24)
 
 Phone fixes, and time zones by their short names

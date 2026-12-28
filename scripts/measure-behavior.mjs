@@ -597,6 +597,10 @@ const uses = {
         box: reach(document.querySelector("tbody input"), "x"),
         arrow: reach(document.querySelector("tbody button.interspan-table-arrow"), "x"),
         fields: [...document.querySelectorAll(".interspan-field :is(input:not([aria-hidden]), select, .interspan-field-date)")].filter((el) => el.offsetHeight).map((el) => reach(el, "y")),
+        switches: [...document.querySelectorAll("tbody [role=switch]")].map((el) => {
+          const box = el.getBoundingClientRect(), name = linesOf(el.closest("tr").cells[0])[0];
+          return `${Math.abs((box.top + box.bottom - name.top - name.bottom) / 2) < 2} ${reach(el, "x") >= 44}`;
+        }),
         apart: linesOf(value).at(-1).bottom <= linesOf(next)[0].top + 6,
       };
     });
@@ -610,9 +614,18 @@ const uses = {
     await is("A wrapped name stays in its row on the figure's line, its lines under each other after a mark too", (it) => it, "true true 0; true true 0", seen.names.filter((one) => one.isInside || one.drop).map((one) => `${one.isInside} ${one.isHung} ${one.drop}`).join("; "));
     await is("It pushes down the fact under it", (it) => it, true, seen.apart);
     await is("A finger has 44 pixels for a row's box and for its arrow", (it) => it, "44 44", `${seen.box} ${seen.arrow}`);
+    await is("A switch stands on its row's first line, with 44 pixels for a finger", (it) => it, "true true,true true", seen.switches.join());
     await is("Beside the box it chooses the row and opens nothing", (it) => it, "chose a ", told);
     await is("And its height over small fields", (it) => it, "44 44 44 44", seen.fields.join(" "));
     await is("A press beside a small field writes in it, and its line shows", (it) => it, "name true", focused);
+  },
+  async accountMenu(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.locator(".interspan-header-menu").click();
+    await is("The account's rows show their icons on the line and the edge of the page's own", () => [...document.querySelectorAll(".interspan-menu nav li > :is(a, button)")].map((e) => {
+      const icon = e.querySelector("svg").getBoundingClientRect(), row = e.getBoundingClientRect();
+      return `${e.textContent} ${Math.round(icon.left - document.querySelector(".interspan-menu nav li a").getBoundingClientRect().left)} ${Math.abs(icon.top + icon.bottom - row.top - row.bottom) < 2}`;
+    }).join(), "Home 0 true,Profile 0 true,Appearance 0 true");
   },
   async chartZones(p, is) {
     const plots = p.locator(".interspan-chart-plot");
