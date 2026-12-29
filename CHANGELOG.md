@@ -12,6 +12,8 @@ A sheet beside its list
 - Table: one that sizes its columns by what they hold (`narrow` with `nowrap`) no longer swipes while there is room for all of it.
 - Table: a Time that starts a cell starts with a capital, "Just now", as the words around it do.
 - Table: `fold: "hidden"` leaves a column out where the others fold, for a fact the row opens to.
+- Against, in `interspan/charts`: one thing against the usual one, a bar for each measure, with the usual as one line through all of them.
+- Figures: `size="small"` for a few facts in a panel, a name over each value.
 - The same in `@interspan/solid`.
 
 ## 0.164.0 (2026-12-24)

@@ -91,6 +91,7 @@ import figure_basic from "./figure/basic";
 import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import figures_choose from "./figures/choose";
+import figures_small from "./figures/small";
 import filebutton_basic from "./filebutton/basic";
 import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
@@ -139,6 +140,7 @@ import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_reactions from "./messagerun/reactions";
+import meter_against from "./meter/against";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
 import meter_share from "./meter/share";
@@ -357,6 +359,7 @@ export const examples = {
   "figure/video": figure_video,
   "figures/basic": figures_basic,
   "figures/choose": figures_choose,
+  "figures/small": figures_small,
   "filebutton/basic": filebutton_basic,
   "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,
@@ -405,6 +408,7 @@ export const examples = {
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
   "messagerun/reactions": messagerun_reactions,
+  "meter/against": meter_against,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
   "meter/share": meter_share,

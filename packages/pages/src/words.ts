@@ -15,6 +15,8 @@ export const WORDS = [
   "{added} added",
   "{added} added, {removed} removed",
   "against {what}",
+  "The usual {usual}",
+  "{times} the usual {usual}",
   "All {noun}",
   "{name}, all workspaces",
   "All series",

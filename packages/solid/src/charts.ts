@@ -8,7 +8,7 @@ export { TopLists, type TopItem, type TopListsProps } from "./top-lists";
 export { Summary, type SummaryFigure, type SummaryItem, type SummaryProps } from "./summary";
 export { Change } from "./change";
 export type { GoodWhen } from "./change-of";
-export { Meter, Share } from "./meter";
+export { Against, Meter, Share, type AgainstItem } from "./meter";
 export { Progress, type ProgressPart } from "./progress";
 export { compact, exact, type ChartFormat, type ChartTone } from "./chart-format";
 export type { ChartSize, ChartSeries, ChartMark, ChartProps, SeriesPaint } from "./chart";

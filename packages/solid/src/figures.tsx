@@ -33,6 +33,8 @@ export function Figures(props: {
   items: FigureItem[];
   /** New figures are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
+  /** small: facts in a panel, three to a row, each name over its value at the size of the text around them. */
+  size?: "small";
 } & FiguresChoice): JSX.Element {
   const words = (item: FigureItem) => (
     <>
@@ -44,7 +46,7 @@ export function Figures(props: {
     <Show
       when={props.value !== undefined}
       fallback={
-        <dl class="interspan-figures" aria-busy={props.loading || undefined}>
+        <dl class="interspan-figures" data-size={props.size} aria-busy={props.loading || undefined}>
           <Keyed each={props.items} by={(item) => item.name}>
             {(item) => (
               <div>

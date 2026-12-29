@@ -32,6 +32,8 @@ export function Figures(props: {
   items: FigureItem[];
   /** New figures are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
+  /** small: facts in a panel, three to a row, each name over its value at the size of the text around them. */
+  size?: "small";
 } & FiguresChoice) {
   const keys = keysOf(props.items.map((item) => item.name));
   if (props.value !== undefined) {
@@ -56,7 +58,7 @@ export function Figures(props: {
     );
   }
   return (
-    <dl className="interspan-figures" aria-busy={props.loading || undefined}>
+    <dl className="interspan-figures" data-size={props.size} aria-busy={props.loading || undefined}>
       {props.items.map((item, i) => (
         <div key={keys[i]}>
           <dt>{item.name}</dt>
