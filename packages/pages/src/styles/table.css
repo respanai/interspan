@@ -516,14 +516,9 @@
 .interspan-table tbody tr:has(.interspan-sparkline, .interspan-meter, .interspan-progress, td > :is(img, svg):not(.interspan-provider-logo), :is(img, svg):not(.interspan-button *, .interspan-avatar *, .interspan-provider-logo, .interspan-provider-logo *, [aria-hidden="true"], [aria-hidden="true"] *)) > td[data-align] {
   vertical-align: middle;
 }
-/* A checkbox or a switch in a cell of its own takes the room of a line of words and stands on the row's first line, so it
-   stays beside the name when more lines stand under it. */
-.interspan-table tbody > tr > td:has(> .interspan-choice, > :not(.interspan-table-lead) > .interspan-choice) {
-  vertical-align: top;
-}
-.interspan-table tbody > tr > td > .interspan-choice,
-.interspan-table tbody > tr > td > :not(.interspan-table-lead) > .interspan-choice {
-  margin-block: calc((1cap - var(--interspan-choice-height)) / 2);
+/* A checkbox in a cell of its own has no words to share a line with, so its row is centered too. */
+.interspan-table tbody tr:has(> td > .interspan-choice, > td > :not(.interspan-table-lead) > .interspan-choice) > td[data-align] {
+  vertical-align: middle;
 }
 /* A finger's whole target around a mark with no words, as wide as it is tall. */
 @media (pointer: coarse) {
