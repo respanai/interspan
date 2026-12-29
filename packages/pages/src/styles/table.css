@@ -526,6 +526,14 @@
 .interspan-table tbody tr:has(> td > .interspan-choice, > td > :not(.interspan-table-lead) > .interspan-choice) > td[data-align] {
   vertical-align: middle;
 }
+/* A finger's whole target around a mark with no words, as wide as it is tall. */
+@media (pointer: coarse) {
+  .interspan-table td .interspan-choice-option:has(> .interspan-visually-hidden)::before {
+    content: "";
+    position: absolute;
+    inset: calc((100% - var(--interspan-size-target)) / 2);
+  }
+}
 /* A sparkline alone in its cell keeps a sparkline's width, at the start of its column, so twelve points read as a shape, not
    a chart pulled across the page. One set beside a figure takes the room it is given there. */
 .interspan-table td > .interspan-sparkline {

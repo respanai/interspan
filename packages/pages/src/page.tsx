@@ -643,21 +643,29 @@ function AccountRows(props: { items: MenuAction[] }) {
   return (
     <nav className="interspan-nav" aria-label={say("Account")}>
       <ul>
-        {props.items.map((i) => (
-          <li key={i.name}>
-            {i.href ? (
-              <Anchor href={i.href}>{i.name}</Anchor>
-            ) : i.form ? (
-              <button type="submit" form={i.form} disabled={i.disabled}>
-                {i.name}
-              </button>
-            ) : (
-              <button type="button" onClick={i.onSelect} disabled={i.disabled}>
-                {i.name}
-              </button>
-            )}
-          </li>
-        ))}
+        {props.items.map((i) => {
+          const words = (
+            <>
+              {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
+              {i.icon ? <span>{i.name}</span> : i.name}
+            </>
+          );
+          return (
+            <li key={i.name}>
+              {i.href ? (
+                <Anchor href={i.href} data-icon={flag(!!i.icon)}>{words}</Anchor>
+              ) : i.form ? (
+                <button type="submit" form={i.form} disabled={i.disabled} data-icon={flag(!!i.icon)}>
+                  {words}
+                </button>
+              ) : (
+                <button type="button" onClick={i.onSelect} disabled={i.disabled} data-icon={flag(!!i.icon)}>
+                  {words}
+                </button>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
