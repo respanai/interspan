@@ -224,6 +224,12 @@ function AppRows(props: { apps: AppSwitch }) {
 
 /** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. */
 function AccountRows(props: { items: MenuAction[] }) {
+  const words = (i: MenuAction) => (
+    <Show when={i.icon} fallback={i.name}>
+      <span class="interspan-nav-icon" aria-hidden="true">{i.icon}</span>
+      <span>{i.name}</span>
+    </Show>
+  );
   return (
     <nav class="interspan-nav" aria-label={say("Account")}>
       <ul>
@@ -231,14 +237,14 @@ function AccountRows(props: { items: MenuAction[] }) {
           {(i) => (
             <li>
               {i().href ? (
-                <Anchor href={i().href ?? ""}>{i().name}</Anchor>
+                <Anchor href={i().href ?? ""} data-icon={flag(!!i().icon)}>{words(i())}</Anchor>
               ) : i().form ? (
-                <button type="submit" form={i().form} disabled={i().disabled}>
-                  {i().name}
+                <button type="submit" form={i().form} disabled={i().disabled} data-icon={flag(!!i().icon)}>
+                  {words(i())}
                 </button>
               ) : (
-                <button type="button" onClick={() => i().onSelect?.()} disabled={i().disabled}>
-                  {i().name}
+                <button type="button" onClick={() => i().onSelect?.()} disabled={i().disabled} data-icon={flag(!!i().icon)}>
+                  {words(i())}
                 </button>
               )}
             </li>

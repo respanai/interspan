@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.164.1 (2026-12-28)
+
+- Table: on a touch screen a Switch or a Checkbox in a cell of its own takes 44 px. It looks as it did.
+- Page: on a phone, the account's rows in the menu show their icons, as they do in the sidebar's menu.
+- The same in `@interspan/solid`.
+
 ## 0.164.0 (2026-12-24)
 
 Phone fixes, and time zones by their short names

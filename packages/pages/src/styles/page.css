@@ -1155,12 +1155,12 @@
 }
 /* A page's icon leads its name, 8 before it, an icon's size, in the name's own ink. The name keeps its trim, so a line with
    an icon is as tall as one without. */
-.interspan-nav :is(a, .interspan-nav-folder > button)[data-icon] {
+.interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] {
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
 }
-.interspan-nav :is(a, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
+.interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   text-box: trim-both cap alphabetic;
 }
 .interspan-nav-icon {

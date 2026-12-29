@@ -61,10 +61,30 @@ const scenes = {
           <Select size="small" label="Plan" name="plan" options={[{ value: "team", label: "Team" }]} />
           <Field size="small" type="date" label="Day" name="day" />
           <Field size="small" label="Find" hideLabel name="find" />
+          <Table
+            label="Plugins"
+            columns={[{ name: "Plugin" }, { name: "Uses", fold: true }, { name: "On", narrow: true }]}
+            rows={[
+              ["Inbox", ""],
+              ["Chat", "Inbox, artifacts"],
+            ].map(([name, uses]) => [name, uses, <I.Switch label={`Turn on ${name}`} hideLabel name={name} />])}
+          />
         </Stack>
       </div>
     );
   },
+  // An app whose account does more than sign out.
+  accountMenu: () => (
+    <I.Page
+      layout="app"
+      name="App"
+      brand={{ logo: <svg width="16" height="16" viewBox="0 0 16 16" />, href: "#home", label: "App" }}
+      nav={{ current: "#home", groups: [{ name: "Work", items: [{ name: "Home", href: "#home", icon: <svg width="16" height="16" viewBox="0 0 16 16" /> }] }] }}
+      account={{ name: "ada@example.com", items: [{ name: "Profile", href: "#profile", icon: <svg width="16" height="16" viewBox="0 0 16 16" /> }, { name: "Appearance", onSelect: nothing, icon: <svg width="16" height="16" viewBox="0 0 16 16" /> }] }}
+    >
+      <I.Text>Home</I.Text>
+    </I.Page>
+  ),
   // Hours and days counted in UTC, on a page counted in Los Angeles, then on none.
   chartZones: () => {
     const hours = ["12", "13", "14", "15"].map((h, i) => ({ at: `2026-12-12T${h}:00:00Z`, n: i + 1 }));
