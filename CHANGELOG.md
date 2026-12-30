@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.169.0 (2026-12-30)
+
+Status marks as issue trackers draw them
+
+- WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Canceled keeps its color as it is.
+- WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
+- WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
 ## 0.168.0 (2026-12-30)
 
 Badges by tier, decorations to wear on a picture, a picture for the head of a profile, and a person's card wherever they are drawn

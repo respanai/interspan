@@ -90,6 +90,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Video", also: "player video frame scrubber playback controls toolbar rotate speed live" },
       { name: "Figures", also: "stats metrics kpi numbers" },
       { name: "WorkBoard", also: "kanban list issues cards workflow status worktag priority labels" },
+      { name: "WorkStatus", also: "issue state icon progress triage backlog done" },
       { name: "WorkTag", also: "label chip issue color" },
       { name: "Rows", also: "posts releases list" },
       { name: "Figure", also: "image picture video caption" },
