@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.166.1 (2026-12-30)
+
+- ProviderLogo: `colored` draws Codex in its blue to violet and Antigravity in its four colors. They took the text's color.
+- The same in `@interspan/solid`.
+
 ## 0.166.0 (2026-12-30)
 
 Lists to scan and act on, as an inbox

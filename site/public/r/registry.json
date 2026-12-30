@@ -2092,6 +2092,11 @@
           "target": "components/interspan/provider-logo.tsx"
         },
         {
+          "path": "packages/pages/src/provider-art.ts",
+          "type": "registry:file",
+          "target": "components/interspan/provider-art.ts"
+        },
+        {
           "path": "packages/pages/src/provider-picture.tsx",
           "type": "registry:file",
           "target": "components/interspan/provider-picture.tsx"
