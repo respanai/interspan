@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.165.0 (2026-12-30)
+
+- Tiles: `badge` on an item ends its title's line with a tag, as it does on Rows. Titles and metas in a row stay on the same lines with or without one.
+- Tiles: a title of one long word, like a file's name, breaks inside its tile.
+- The same in `@interspan/solid`.
+
 ## 0.164.1 (2026-12-28)
 
 - Table: on a touch screen a Switch or a Checkbox in a cell of its own takes 44 px. It looks as it did.
