@@ -70,15 +70,13 @@
   gap: var(--interspan-size-outline);
 }
 .interspan-diff-stat-squares > i {
-  inline-size: var(--interspan-space-8);
-  block-size: var(--interspan-space-8);
-  background: var(--interspan-color-border-raised);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-border-raised);
 }
 .interspan-diff-stat-squares > [data-kind="add"] {
-  background: var(--interspan-color-success);
+  border-color: var(--interspan-color-success);
 }
 .interspan-diff-stat-squares > [data-kind="del"] {
-  background: var(--interspan-color-error);
+  border-color: var(--interspan-color-error);
 }
 .interspan-diff-scroll {
   position: relative;

@@ -71,9 +71,7 @@
   :where(.interspan) :focus-visible {
     outline: var(--interspan-size-focus) solid Highlight;
   }
-  /* A mark drawn as a fill carries its meaning: a meter's amount, a status, a chart's key. */
-  .interspan-status::before,
-  .interspan-name-state,
+  /* A mark drawn as a fill carries its meaning: a meter's amount, a chart's key. */
   .interspan-refresh-mark,
   .interspan-meter-fill,
   .interspan-toolchain [data-status="done"] .interspan-toolchain-dot,

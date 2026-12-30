@@ -1885,6 +1885,13 @@
       },
       "$description": "A chart's data line"
     },
+    "square": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "A mark that is a square: unread, a status, what waits in a menu. Two whole borders on a box of nothing, so it stays square at any zoom"
+    },
     "dot": {
       "$value": {
         "value": 6,

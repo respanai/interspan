@@ -17,6 +17,13 @@ Badges by tier, decorations to wear on a picture, a picture for the head of a pr
 - Rows: a picture `across` has a column of its own. It lay over the title.
 - The same in `@interspan/solid`.
 
+## 0.166.3 (2026-12-30)
+
+- Page and Header: the mark on the menu button is square on every screen, zoom and text size. Safari could draw it a pixel wider than tall, and large text cut its top off.
+- Page and Header: the menu button's two lines are sharp. They fell between pixels.
+- Badge `unread`, Status, Name and the squares of a diff's count: square at every zoom and text size too.
+- The same in `@interspan/solid`.
+
 ## 0.166.2 (2026-12-30)
 
 - ProviderLogo: `colored` draws Codex in its blue to violet and Antigravity in its four colors. They took the text's color.
