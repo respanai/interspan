@@ -2,13 +2,25 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.171.0 (2026-12-30)
+## 0.172.0 (2026-12-30)
 
 Status marks as issue trackers draw them
 
 - WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Every mark takes its `color` exactly, where open circles were mixed with the text color.
 - WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
+## 0.171.0 (2026-12-30)
+
+A conversation on a phone reads like a messenger
+
+- MessageStamp: when the messages under it were sent, in the middle of the conversation.
+- MessageRunItem: on touch, `floatingActions` stand beside the message's first line, not on a row under it. Give them one mark there, a Menu.
+- MessageRun: on touch, plain messages in a row stand 24 px apart, so two short ones no longer read as one.
+- Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
+- Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
+- PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
 - The same in `@interspan/solid`.
 
 ## 0.170.1 (2026-12-30)

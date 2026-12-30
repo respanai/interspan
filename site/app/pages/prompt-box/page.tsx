@@ -17,6 +17,9 @@ export default function Page() {
       <Section name="On an empty screen">
         <Example name="promptbox/hero" />
       </Section>
+      <Section name="On one line">
+        <Example name="promptbox/line" />
+      </Section>
       <Section name="Not sent">
         <Example name="promptbox/error" />
       </Section>
@@ -34,7 +37,7 @@ export default function Page() {
             ["context", "One quiet line over the controls"],
             ["error", "Why the message did not go, in place of the hint"],
             ["hint", "Keys, hidden on touch"],
-            ["variant", "default, or hero for an empty screen", "default"],
+            ["variant", "default, hero for an empty screen, or line for a messenger on a phone: a mark or two each side of the words", "default"],
             ["fill", "As wide as what holds it, past 672 px"],
             ["rows", "Lines it stands tall before it grows", "1, or 3 with hero"],
             ["autoGrow", "Grows with the words", "true"],

@@ -20,6 +20,9 @@ export default function Page() {
           An item with <Code>checked</Code> is on or off, and the menu stays open. One with <Code>options</Code> is one choice of several.
         </Text>
       </Section>
+      <Section name="Reactions">
+        <Example name="menu/reactions" />
+      </Section>
       <Section name="Keys and states">
         <Example name="menu/states" />
       </Section>
@@ -36,6 +39,7 @@ export default function Page() {
           ["items[].options", "value and label each, with value and onChange on the item. The picked one carries the tick."],
           ["items[].disabled", "Shown and read out, not pressed.", "false"],
           ["items[].keys", "The keys that do the same, by name. The page listens for them."],
+          ["reactions", "quick, groups, selected and onChange: a row of emoji over a message’s actions, with all the others at its end. Five fit a phone."],
           ["align", "start, or end for a menu at the end of a row, such as a header’s.", "start"],
           ["items[].danger", "Use for destructive actions that open a confirmation.", "false"],
           ["size", "small, large", "small"],
@@ -50,6 +54,7 @@ export default function Page() {
             ["Enter, Space, Down", "Open, on the first action."],
             ["Up", "Open, on the last action."],
             ["Arrow keys, Home, End", "Move between actions."],
+            ["Left, Right", "Move along the reactions."],
             ["A letter", "Go to the next action that starts with it."],
             ["Escape", "Close, back on the button."],
             ["Tab", "Close and move on."],
