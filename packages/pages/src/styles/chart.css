@@ -440,6 +440,11 @@ button.interspan-chart-name[aria-pressed="false"] {
   stroke-width: var(--interspan-size-outline);
 }
 
+/* A provider's logo before a name, in the names, down the side and in the tooltip. */
+.interspan-chart .interspan-provider-logo {
+  margin-inline-end: var(--interspan-space-8);
+}
+
 /* The tooltip: a sheet beside the point, the time on top, each value exact. It never takes the pointer. */
 .interspan-chart-tip {
   position: absolute;

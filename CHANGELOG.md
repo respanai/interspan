@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.177.0 (2026-12-30)
+
+Awards on the reverse of the page, and logos in charts
+
+- Award: each picture stands on a square that is the reverse of the page, black in light mode and white in dark, as an honor's plate does. Small it is 22 px, large 66. Not earned yet, it is an outline.
+- BarChart, LineChart: a series takes `logo`, the provider's logo before its name, beside the chart and in the tooltip. It leaves the color alone, where `brand` sets it.
+- BarChart: lying down, `logo` names the key of the provider whose logo stands before each row's name.
+- The same in `@interspan/solid`.
+
 ## 0.176.0 (2026-12-30)
 
 Progress on awards of every tier, and names over lying bars

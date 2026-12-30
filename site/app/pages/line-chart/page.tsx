@@ -41,7 +41,7 @@ export default function Page() {
           ["data", "Rows, in order along x. Left out while loading"],
           ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
           ["x", "A key: dates, ISO date strings, numbers or names"],
-          ["y", "A key, or series: key, name, tone, brand, previous, forecast, range"],
+          ["y", "A key, or series: key, name, tone, brand, logo, previous, forecast, range"],
           ["label", "What the chart is, for screen readers"],
           ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
           ["size", "small, large", "large"],

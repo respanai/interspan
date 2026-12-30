@@ -30,6 +30,7 @@ import {
   type Tick,
   type TipRow,
 } from "./chart";
+import type { ProviderName } from "./provider-logo";
 import { createPlot } from "./line-chart";
 import { say } from "./words";
 import { highest, lonePoints, pathOf } from "./chart-format";
@@ -41,11 +42,15 @@ export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & 
 /** The keys of a row whose values are addresses, or missing. */
 type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
 
+/** The keys of a row whose values are providers, or missing. */
+type LogoKey<R extends object> = { [K in keyof R]-?: R[K] extends ProviderName | null | undefined ? K : never }[keyof R] & string;
+
 type Standing<R extends object> = {
   horizontal?: false;
   /** A series drawn as a line over the bars. */
   line?: BarChartLine<R>;
   href?: never;
+  logo?: never;
   current?: never;
   values?: never;
 };
@@ -55,6 +60,8 @@ type Lying<R extends object> = {
   line?: never;
   /** The key of where a row leads. Its name is a link, and a press on its bar follows it. */
   href?: LinkKey<R>;
+  /** The key of the provider whose logo stands before a row's name: whose model it is, or whose agent. */
+  logo?: LogoKey<R>;
   /** The `x` of the row chosen, which stays marked. */
   current?: string | number | null;
   /** Each bar's value at its end of the chart, in place of the axis. */
@@ -75,6 +82,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const around = useTimeZone();
   let element: HTMLDivElement | undefined;
   const rows = () => props.data ?? [];
+  const logoOf = (row: R) => (props.logo && ((row as Record<string, unknown>)[props.logo] as ProviderName | null | undefined)) || undefined;
   const hrefOf = (row: R) => (props.href && ((row as Record<string, unknown>)[props.href] as string | null | undefined)) || undefined;
   const pick = (i: number, key?: string) => {
     const row = rows()[i];
@@ -163,7 +171,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const rowTicks: Tick[] = (() => {
       if (!run || !n) return [];
       // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
-      if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i, false), href: hrefOf(r), isCurrent: isCurrent(r) }));
+      if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i, false), logo: logoOf(r), href: hrefOf(r), isCurrent: isCurrent(r) }));
       const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
       if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
       if (kind === "time" && n > 1) {
@@ -195,13 +203,13 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
         const last = segments[n - 1]?.parts ?? [];
         series.forEach((s, k) => {
           const p = last[k];
-          if (p && s.name && segments.some((bar) => bar.parts[k]?.from !== bar.parts[k]?.to)) list.push({ key: s.key, label: s.name, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
+          if (p && s.name && segments.some((bar) => bar.parts[k]?.from !== bar.parts[k]?.to)) list.push({ key: s.key, label: s.name, logo: s.logo, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
         });
       }
       const end = linePoints.findLast((p) => p !== null);
-      if (line && end) list.push({ key: line.key, label: line.name, at: end.at, tone: line.tone, shade: line.shade });
+      if (line && end) list.push({ key: line.key, label: line.name, logo: line.logo, at: end.at, tone: line.tone, shade: line.shade });
       // A hidden series waits at the foot of the names, to be shown again.
-      if (props.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
+      if (props.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, logo: s.logo, at: 0, isHidden: true });
       if (!horizontal) for (const m of props.marks ?? []) list.push({ label: m.label, at: valueAtAxis(m.value), tone: m.tone, mark: true });
       return horizontal ? list : spreadNames(list, H, props.onHiddenChange ? Math.max(NAME_TARGET, plot.line()) : plot.line() * 0.8);
     })();
@@ -268,15 +276,15 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const isPartial = props.partial && at === v.n - 1;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.onSelect) && v.all.length > 1 && key === aimed();
-    const bars: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
+    const bars: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, logo: s.logo, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
     const total = v.series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
     const line = v.line;
-    const lineRow: TipRow[] = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? v.format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
+    const lineRow: TipRow[] = line ? [{ name: line.name, logo: line.logo, value: exact(valueAt(row, line.key), line.format ?? v.format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
     const totalRow: TipRow[] = v.series.length > 1 ? [{ name: say("Total"), value: exact(total, v.format), total: true }] : [];
     const tipRows = [...bars, ...totalRow, ...lineRow];
     const title = isPartial ? say("{date}, so far", { date: v.xLabelOf(row, at) }) : v.xLabelOf(row, at);
     const middle = (at + 0.5) / v.n;
-    return v.horizontal ? { title, rows: tipRows, at: v.valueAtAxis(v.segments[at]?.up ?? 0), down: middle } : { title, rows: tipRows, at: middle, down: undefined };
+    return v.horizontal ? { title, logo: logoOf(row), rows: tipRows, at: v.valueAtAxis(v.segments[at]?.up ?? 0), down: middle } : { title, rows: tipRows, at: middle, down: undefined };
   });
 
   const band = createMemo(() => {
@@ -307,7 +315,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       empty={props.data !== undefined && view().n === 0}
       loading={props.data === undefined}
       held={props.loading}
-      tip={<Show when={tip()}>{(t) => <ChartTip title={t().title} rows={t().rows} at={t().at} down={t().down} />}</Show>}
+      tip={<Show when={tip()}>{(t) => <ChartTip title={t().title} logo={t().logo} rows={t().rows} at={t().at} down={t().down} />}</Show>}
       table={<ChartTable label={props.label} rows={rows()} xLabel={view().xLabelOf} series={tableSeries(view().all, props.label)} format={view().format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
