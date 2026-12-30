@@ -40,6 +40,8 @@
   min-inline-size: calc(100cqi - var(--interspan-space-8));
   inline-size: calc(100cqi - var(--interspan-space-8));
   padding-block-end: 0;
+  /* A table's room for its rings, and its swipe to a phone's edge, end with the work: they never let the canvas slide sideways. */
+  overflow-x: clip;
 }
 .interspan-agent-workspace-content {
   display: flex;
