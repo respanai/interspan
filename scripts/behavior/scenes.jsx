@@ -350,6 +350,7 @@ const scenes = {
   openedByKeys: () => <Stack><Field label="Starts" name="day" type="date" required /><Menu label="Export" items={[{ name: "As CSV", onSelect: nothing }]} /><Picker kind="range" label="Period" presets={three} latest="2026-12-22" value={{ preset: "one" }} onChange={nothing} /></Stack>,
   describedConfirm: () => <Dialog kind="confirm" title="Delete key" consequence="Requests with it stop." confirmLabel="Delete" open onClose={nothing} onConfirm={nothing} />,
   emptyMenu: () => <Menu label="Actions" items={[]} />,
+  fingerInList: () => <div style={{ height: "3000px" }}><Picker kind="one" label="Person" hideLabel options={Array.from({ length: 20 }, (_, i) => ({ value: String(i), label: `Person ${i}` }))} value="0" onChange={tell("picked")} /></div>,
   composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
   polledTabs() {
     const count = usePolled();

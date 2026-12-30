@@ -422,8 +422,9 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
       aria-posinset={isPart ? index + 1 : undefined}
       data-active={flag(index === at)}
       data-kind={row.kind}
-      onPointerMove={() => {
-        if (index === at) return;
+      onPointerMove={(e) => {
+        // A finger scrolls the list: the row under it is not picked out, which would move the list under the drag.
+        if (index === at || e.pointerType === "touch") return;
         setHasMoved(true);
         setActive(index);
       }}

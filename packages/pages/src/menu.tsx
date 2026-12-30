@@ -214,7 +214,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
             "data-divider": flag(row.isApart && !row.heading),
             "data-danger": flag(item.danger),
             "data-keep-nav-open": flag(item.keepNavOpen),
-            onPointerMove: () => index !== active && setActive(index),
+            onPointerMove: (e: ReactPointerEvent) => index !== active && e.pointerType !== "touch" && setActive(index),
             onClick: (e: MouseEvent) => (row.isDisabled ? e.preventDefault() : row.pick(state.close)),
           };
           const content = (

@@ -119,6 +119,8 @@
   min-height: 0;
   max-height: calc(var(--interspan-control-small-height) * 10.5);
   padding: 0;
+  /* At either end the drag or the wheel stops with the list. The page behind never takes it. */
+  overscroll-behavior-y: contain;
   /* Rows drawn above the ones in view are made room for in picker-window.ts, in every browser. */
   overflow-anchor: none;
 }
