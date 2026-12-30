@@ -1117,7 +1117,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 29);
+  eq(at + " awards shown", awards.length, 33);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1131,7 +1131,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " tiers in order", Number(tiers.map((award) => award.tier).join() === "common,rare,epic,legendary"), 1);
   for (const award of tiers) {
     eq(`${at} ${award.tier} award steps`, award.steps, 0);
-    eq(`${at} ${award.tier} award shades`, award.shades, award.tier === "epic" ? 6 : award.tier === "legendary" ? 12 : 3);
+    eq(`${at} ${award.tier} award shades`, award.shades, award.tier === "epic" ? 6 : award.tier === "legendary" ? 13 : 3);
   }
   // What hangs on a face takes no room, sits on its middle and keeps its pixels whole.
   await p.goto(base + "/pages/avatar/");
