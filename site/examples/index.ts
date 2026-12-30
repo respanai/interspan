@@ -284,6 +284,7 @@ import video_clip from "./video/clip";
 import video_live from "./video/live";
 import video_tile from "./video/tile";
 import workboard_basic from "./workboard/basic";
+import workstatus_basic from "./workstatus/basic";
 import worktag_basic from "./worktag/basic";
 import writing_post from "./writing/post";
 
@@ -573,6 +574,7 @@ export const examples = {
   "video/live": video_live,
   "video/tile": video_tile,
   "workboard/basic": workboard_basic,
+  "workstatus/basic": workstatus_basic,
   "worktag/basic": worktag_basic,
   "writing/post": writing_post,
 };
