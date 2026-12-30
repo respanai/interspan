@@ -233,6 +233,19 @@
     opacity: 0;
   }
 }
+/* Read through a list: the sheet starts under the page's bar and is a panel's width, so the rows beside it still say which
+   they are. */
+.interspan-inspector-sheet[data-beside] {
+  position: fixed;
+  z-index: 10;
+  inset-block: var(--interspan-size-header) 0;
+  inset-inline: auto 0;
+  max-width: var(--interspan-size-inspector);
+  height: auto;
+}
+.interspan-page[data-header="side"]:not([data-bar]) .interspan-inspector-sheet[data-beside] {
+  inset-block-start: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .interspan-inspector-sheet,
   .interspan-inspector-sheet::backdrop {

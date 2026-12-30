@@ -151,7 +151,7 @@ export function Command(props: CommandProps) {
     const onKey = (e: KeyboardEvent) => {
       if (owners[0] !== me || e.defaultPrevented || e.isComposing) return;
       if (e.target instanceof Element && e.target.closest(".interspan-terminal, [role=menu], [role=listbox]")) return;
-      if (document.querySelector('dialog[open]:not(.interspan-command), [aria-modal=true]:not(.interspan-command)')) return;
+      if (document.querySelector('dialog:modal:not(.interspan-command), [aria-modal=true]:not(.interspan-command)')) return;
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !props.chordOnly)) {
         e.preventDefault();

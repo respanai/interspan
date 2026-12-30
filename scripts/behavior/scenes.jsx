@@ -401,6 +401,23 @@ const scenes = {
     const Switch3 = () => <Segmented label="View" options={[{ value: "one", label: "Requests" }, { value: "two", label: "All" }, { value: "three", label: "Tokens" }]} value={view()} onChange={set} />;
     return <Stack><I.Heading title="Usage" actions={<I.ControlColumn><Switch3 /></I.ControlColumn>} /><I.Toolbar end={<Switch3 />}><Switch3 /></I.Toolbar></Stack>;
   },
+  sheetBeside() {
+    const [at, set] = useValue(-1);
+    const names = ["One", "Two", "Three"];
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="both" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+        <div style={{ display: "flex", "justify-content": "flex-end", justifyContent: "flex-end" }}><Button>Export</Button></div>
+        <Table
+          label="Logs"
+          columns={[{ name: "Name" }, { name: "Note" }, { name: "Rate", fold: "hidden" }]}
+          rows={names.map((name, i) => ({ id: name, cells: [name, `note ${name}`, "$0.34"], current: i === at(), onOpen: () => set(i) }))}
+        />
+        <I.Inspector open={at() >= 0} beside title={names[at()] ?? ""} onClose={() => set(-1)} onPrevious={at() > 0 ? () => set(at() - 1) : undefined} onNext={at() >= 0 && at() < 2 ? () => set(at() + 1) : undefined}>
+          <I.InspectorSection><Text>Facts</Text></I.InspectorSection>
+        </I.Inspector>
+      </Page>
+    );
+  },
   longId() {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;

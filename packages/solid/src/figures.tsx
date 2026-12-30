@@ -2,10 +2,12 @@ import { Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
 
 export type FigureItem = {
-  value: string;
+  value: JSX.Element;
   name: string;
   /** Among figures that are chosen, one that has nothing to draw: it is read, never pressed. */
   still?: boolean;
+  /** In a panel, a number the rest explain: at title size. */
+  lead?: boolean;
 };
 
 /** Leave all three out and the figures are read. Give them and they choose, by name, what is drawn under them. */
@@ -33,6 +35,8 @@ export function Figures(props: {
   items: FigureItem[];
   /** New figures are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
+  /** small: facts in a panel, two to a row, each name over its value at the size of the text around them. */
+  size?: "small";
 } & FiguresChoice): JSX.Element {
   const words = (item: FigureItem) => (
     <>
@@ -44,10 +48,10 @@ export function Figures(props: {
     <Show
       when={props.value !== undefined}
       fallback={
-        <dl class="interspan-figures" aria-busy={props.loading || undefined}>
+        <dl class="interspan-figures" data-size={props.size} aria-busy={props.loading || undefined}>
           <Keyed each={props.items} by={(item) => item.name}>
             {(item) => (
-              <div>
+              <div data-lead={item().lead ? "" : undefined}>
                 <dt>{item().name}</dt>
                 <dd>{item().value}</dd>
               </div>

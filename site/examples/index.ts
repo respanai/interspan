@@ -91,6 +91,7 @@ import figure_basic from "./figure/basic";
 import figure_video from "./figure/video";
 import figures_basic from "./figures/basic";
 import figures_choose from "./figures/choose";
+import figures_small from "./figures/small";
 import filebutton_basic from "./filebutton/basic";
 import filebutton_owned from "./filebutton/owned";
 import filegrid_library from "./filegrid/library";
@@ -104,6 +105,7 @@ import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
+import inspector_beside from "./inspector/beside";
 import inspector_column from "./inspector/column";
 import inspector_docked from "./inspector/docked";
 import inspector_sheet from "./inspector/sheet";
@@ -359,6 +361,7 @@ export const examples = {
   "figure/video": figure_video,
   "figures/basic": figures_basic,
   "figures/choose": figures_choose,
+  "figures/small": figures_small,
   "filebutton/basic": filebutton_basic,
   "filebutton/owned": filebutton_owned,
   "filegrid/library": filegrid_library,
@@ -372,6 +375,7 @@ export const examples = {
   "heading/section": heading_section,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
+  "inspector/beside": inspector_beside,
   "inspector/column": inspector_column,
   "inspector/docked": inspector_docked,
   "inspector/sheet": inspector_sheet,
