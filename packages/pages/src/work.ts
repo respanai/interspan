@@ -1,5 +1,6 @@
 // Shared by React, Solid and the copyable registry item.
 import type { AvatarDecoration } from "./decoration-art";
+import type { ProviderName } from "./provider-art";
 import { say, type Word } from "./words";
 export type WorkTagProps = {
   /** What it is, in a few words. Read out where it is not shown. */
@@ -8,6 +9,8 @@ export type WorkTagProps = {
   color?: string;
   /** "violet" is the old name of purple, kept for now. */
   tone?: "neutral" | "blue" | "purple" | "violet" | "green" | "orange" | "red" | "teal" | "pink" | "brown";
+  /** Whose it is, by its logo in place of the square: the agent at work on an item. */
+  brand?: ProviderName;
 };
 
 export type WorkItem = {

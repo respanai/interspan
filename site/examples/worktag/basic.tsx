@@ -7,6 +7,7 @@ export default function WorkTagBasic() {
       <WorkTag label="Feature" tone="blue" />
       <WorkTag label="Research" tone="purple" />
       <WorkTag label="Docs" />
+      <WorkTag label="Codex" brand="codex" />
     </Row>
   );
 }

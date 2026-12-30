@@ -1,5 +1,5 @@
 import { createUniqueId, For, Show } from "solid-js";
-import { GLOW_STOPS, PROVIDER_ART, type ProviderArt } from "./provider-art";
+import { GLOW_STOPS, PROVIDER_ART, type ProviderArt, type ProviderName } from "./provider-art";
 
 /**
  * Provider logos, one color: each takes the color of the text around it, so it works on any background, light or dark.
@@ -74,9 +74,9 @@ const LOGOS = {
   vercel: { title: "Vercel", viewBox: "-0.48 -0.48 12.959 12.959", paths: [
     "M6.00009 1L11.9255 11H0.074707L6.00009 1Z",
   ] },
-} as const;
+} as const satisfies Record<ProviderName, unknown>;
 
-export type ProviderName = keyof typeof LOGOS;
+export type { ProviderName };
 
 /**
  * A provider's logo, square, as tall as the box it sits in. Read out by name unless `decorative`, as beside its written name.
