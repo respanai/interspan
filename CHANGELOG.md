@@ -2,12 +2,39 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.174.0 (2026-12-30)
+## 0.175.0 (2026-12-30)
 
 Progress on awards of every tier, and names over lying bars
 
 - Award: `progress` works with a tier and on an honor: the level, and a square for each time the next one takes, in the tier's color. It takes the place of "×3", also without a tier, so what is earned once reads as one thing that grows.
 - BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
+- The same in `@interspan/solid`.
+
+## 0.173.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
+- The same in `@interspan/solid`.
+
+## 0.173.1 (2026-12-30)
+
+Words beside each other stand on one line
+
+- Words set in a plain line stood up to a pixel off the words of a button beside them, since a box is not centered on its letters. They are now centered on their capitals in Segmented, Badge, Avatar, Kbd, Command, Menu, Picker, ScopePicker, Rows, WorkBoard, Message, Comment, Stepper, and a Table's paging. Heights and widths stay as they were.
+- Avatar and Kbd: the initials and the key are a step smaller than the words beside them, and now share their baseline.
+- Award: a picture alone among words centers on their capitals. It hung a pixel low.
+- WorkBoard: on the board, a card's first line is as tall with nobody on it, so its menu stays on the middle of its ID, on a phone too.
+- The same in `@interspan/solid`.
+
+## 0.173.0 (2026-12-30)
+
+Decorations that move, and a banner for the head of a profile
+
+- Avatar: at `size="profile"` a decoration is drawn finer and moves, for five seconds and then while it is pointed at: 48 cells round the face where a small one has 16. Its tier still sets its colors, `legendary` in bands of pink, purple and teal.
+- Avatar: smaller, a decoration keeps its picture and stands still. It moves a pixel at a time while it is pointed at.
+- ProfileBanner: the head of a person's page or card, with the scene of what they wear: northern lights, fireworks, a storm, stars rushing past, fire or falling leaves. An Avatar of size profile stands over its edge. In a HoverCard it is the whole card, to its edges.
+- ProfileBanner moves for five seconds as it comes into view, then while its scene or picture is pointed at.
+- Twelve frames a second, and only what is on screen in a tab in front is drawn. Asked for less motion, each stands still.
+- DecorationPicker: each choice shows its banner. One moves for five seconds as it is picked, and while it is pointed at.
 - The same in `@interspan/solid`.
 
 ## 0.172.1 (2026-12-30)

@@ -7,6 +7,7 @@ import { measureOverlays } from "./measure-overlays.mjs";
 import { measureGlyphs } from "./measure-glyphs.mjs";
 import { measureRows } from "./measure-rows.mjs";
 import { measureSurfaces } from "./measure-surfaces.mjs";
+import { measureLines } from "./measure-lines.mjs";
 import { createServer } from "node:http";
 import { execSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
@@ -42,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -1228,12 +1229,23 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 14);
+  eq(at + " decorations shown", worn.length, 20);
   for (const [i, art] of worn.entries()) {
-    eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 112 }[art.size]);
+    eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);
     eq(`${at} decoration ${i} takes no room`, art.same, 1);
   }
+  // A banner fills its width with whole cells of 2.5, and the picture stands 64 over its edge.
+  await p.goto(base + "/pages/profile-banner/");
+  const banner = await p.locator(".interspan-profile-banner").first().evaluate((el) => {
+    const scene = el.firstElementChild.getBoundingClientRect(), canvas = el.querySelector("canvas"), cells = canvas.getBoundingClientRect();
+    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top };
+  });
+  eq(at + " banner height", banner.height, 180);
+  eq(at + " banner cell", banner.cell, 2.5, 0.01);
+  eq(at + " banner rows", banner.rows, 72);
+  eq(at + " banner filled to its end", Number(banner.spare > -0.1 && banner.spare < 2.5), 1);
+  eq(at + " picture over the banner", banner.over, 64);
   // A decoration not earned cannot be picked, and the keys pass it by.
   await p.goto(base + "/pages/decoration-picker/");
   const picker = p.locator(".interspan-decorations").first();
@@ -1241,6 +1253,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await picker.locator("input:checked").focus();
   await p.keyboard.press("ArrowDown");
   eq(at + " keys go from the last earned to none", await picker.locator("input").first().evaluate((el) => Number(el.checked)), 1);
+  // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
+  await p.goto(base + "/pages/message-run/");
+  await p.evaluate(() => document.fonts.ready);
+  const after = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run-author")].filter((el) => el.checkVisibility()).flatMap((el) => {
+    const meta = el.closest(".interspan-message-run-who").querySelector(".interspan-message-run-meta");
+    if (!meta || el.closest('[data-role="assistant"]')) return [];
+    const plate = meta.querySelector(".interspan-award-plate"), name = el.getBoundingClientRect(), box = (plate ?? meta).getBoundingClientRect();
+    return [{ gap: Math.max(box.left - name.right, name.left - box.right), off: plate ? Math.abs(box.top + box.height / 2 - name.top - name.height / 2) : 0, isUnder: box.top >= name.bottom }];
+  }));
+  eq(at + " words after a speaker's name", after.length, 6);
+  for (const [i, { gap, off, isUnder }] of after.entries()) {
+    // On a phone a long plate goes to a line of its own.
+    if (isUnder && width < 640) continue;
+    eq(`${at} after name ${i} gap`, gap, 12);
+    eq(`${at} after name ${i} off its middle`, Number(off <= 1), 1);
+  }
   // A workspace can answer a missing profile photo with 204. Exercise both states in the same demo.
   const missingPhoto = colorScheme === "dark";
   if (missingPhoto) await p.route("**/icon.svg", route => route.fulfill({ status: 204 }));
@@ -1673,6 +1701,7 @@ await measureRows(b, base, eq);
 await measureBehavior(b, (what, got, want) => eq(got === want ? what : `${what}, got "${got}"`, Number(got === want), 1));
 await measureSurfaces(b, base, eq);
 await measureGlyphs(b, base, eq);
+await measureLines(b, base, eq);
 await measureTargets(b, base, eq);
 await measureCuts(b, base, eq);
 await b.close();
