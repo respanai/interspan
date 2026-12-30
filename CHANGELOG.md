@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.169.0 (2026-12-30)
+## 0.170.0 (2026-12-30)
 
 Badges for the few
 
@@ -11,6 +11,14 @@ Badges for the few
 - An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
 - Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
 - MessageRun: the picture is centered on the name beside it. It hung below.
+- The same in `@interspan/solid`.
+
+## 0.169.0 (2026-12-30)
+
+Steps at the foot of the sidebar
+
+- Page and Header: a row in `secondary` takes `onSelect` in place of `href`, for a step done here such as "Retry connection". It is a button that looks as the links beside it do. In the menu it closes the menu first and gives focus back to the menu's button.
+- Page and Header: folders and the account's steps in the menu can be pressed along the whole row, as its links can.
 - The same in `@interspan/solid`.
 
 ## 0.168.1 (2026-12-30)
