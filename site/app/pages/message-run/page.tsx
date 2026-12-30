@@ -10,6 +10,7 @@ export const metadata = docMetadata("MessageRun", LEAD, "/pages/message-run/");
 export default function Page() {
   return <Doc path="/pages/message-run/" name="MessageRun" lead={LEAD}>
     <Section name="Grouped messages"><Example name="messagerun/basic" /></Section>
+    <Section name="Who it is"><Example name="messagerun/preview" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
     <Section name="Props"><Props
@@ -27,6 +28,8 @@ export default function Page() {
           ["actions", "Controls appear on hover and keyboard focus. On touch screens they stay visible. An icon menu gains a fill on interaction."],
           ["authorHref", "Where the speaker’s name leads"],
           ["avatarSrc", "The speaker’s picture"],
+          ["avatarDecoration", "Something earned, hung over the picture’s edge: { art, tier }, as on an Avatar"],
+          ["authorPreview", "More on who speaks, such as what they earned, in a HoverCard over the picture and the name"],
           ["dimmed", "Sets it back, for a message that is not sent yet"],
           ["children", "MessageRunItems, one for each message"],
         ]}

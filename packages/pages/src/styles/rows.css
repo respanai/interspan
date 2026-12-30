@@ -225,6 +225,15 @@
   text-overflow: ellipsis;
   text-decoration: none;
 }
+/* The title is as wide as its words, so a person's card opens over them and not over the room beside them. */
+.interspan-rows-text > .interspan-rows-title {
+  align-self: flex-start;
+  max-inline-size: 100%;
+}
+.interspan-rows-line > .interspan-rows-title {
+  justify-self: start;
+  max-inline-size: 100%;
+}
 .interspan-rows-detail {
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
@@ -276,6 +285,11 @@
   --interspan-rows-hang: var(--interspan-space-16);
   margin-inline: calc((var(--interspan-space-8) + var(--interspan-rows-hang)) * -1) calc(var(--interspan-space-8) * -1);
 }
+/* A picture is too wide to hang. It takes a column inside the list, with room for unread beside it. */
+.interspan-rows[data-across]:has(.interspan-rows-mark > .interspan-avatar) {
+  --interspan-rows-hang: var(--interspan-space-40);
+  margin-inline-start: calc(var(--interspan-space-8) * -1);
+}
 .interspan-rows-line {
   flex: 1;
   min-inline-size: 0;
@@ -286,6 +300,8 @@
 }
 .interspan-rows-mark {
   display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
   align-self: center;
   color: var(--interspan-color-text-tertiary);
 }

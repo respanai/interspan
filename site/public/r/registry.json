@@ -1640,7 +1640,8 @@
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/brand-mark.json",
         "https://interspan.respan.ai/r/avatar.json",
-        "https://interspan.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
       "files": [
@@ -1786,7 +1787,8 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/message.json",
-        "https://interspan.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/tooltip.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
       "files": [
@@ -2659,7 +2661,7 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/avatar.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/avatar.css, @/components/interspan/styles/pixels.css.",
       "files": [
         {
           "path": "packages/pages/src/avatar.tsx",
@@ -2672,9 +2674,24 @@
           "target": "components/interspan/initials.ts"
         },
         {
+          "path": "packages/pages/src/decoration-art.ts",
+          "type": "registry:file",
+          "target": "components/interspan/decoration-art.ts"
+        },
+        {
+          "path": "packages/pages/src/pixels.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixels.ts"
+        },
+        {
           "path": "packages/pages/src/styles/avatar.css",
           "type": "registry:file",
           "target": "components/interspan/styles/avatar.css"
+        },
+        {
+          "path": "packages/pages/src/styles/pixels.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/pixels.css"
         }
       ]
     },
@@ -2687,7 +2704,7 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/link.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/award.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/award.css, @/components/interspan/styles/pixels.css.",
       "files": [
         {
           "path": "packages/pages/src/award.tsx",
@@ -2700,9 +2717,42 @@
           "target": "components/interspan/award-art.ts"
         },
         {
+          "path": "packages/pages/src/pixels.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixels.ts"
+        },
+        {
           "path": "packages/pages/src/styles/award.css",
           "type": "registry:file",
           "target": "components/interspan/styles/award.css"
+        },
+        {
+          "path": "packages/pages/src/styles/pixels.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/pixels.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-decoration-picker",
+      "type": "registry:component",
+      "title": "Interspan decoration-picker",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/decoration-picker.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/decoration-picker.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/decoration-picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/decoration-picker.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/decoration-picker.css"
         }
       ]
     },

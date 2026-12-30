@@ -29,7 +29,7 @@ export default function ChatWorkspaceBasic(props: { as?: "h1" | "h2" }) {
       hint="Enter sends, Shift+Enter adds a line" />}
     status={<span>Team conversation</span>}
   >
-    <MessageRun role="user" author="Pat" identity="Pat Kim" avatarSrc="/icon.svg" meta="9:41">
+    <MessageRun role="user" author="Pat" identity="Pat Kim" avatarSrc="/icon.svg" avatarDecoration={{ art: "laurel", tier: "rare" }} meta="9:41">
       <MessageRunItem>Can we make search easier to use on a phone?</MessageRunItem>
       <MessageRunItem>I’ve linked the current flow below.</MessageRunItem>
       <MessageRunItem><ChatReference href="#flow" title="Search flow" kind="Artifact" detail="Version 2" /></MessageRunItem>

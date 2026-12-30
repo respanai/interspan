@@ -3,14 +3,22 @@ import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEve
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { Avatar } from "./avatar";
+import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
+import { PartCard } from "./tooltip";
 import { Button } from "./button";
 
 type RowLine = {
   /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
   brand?: BrandName;
-  /** A person instead of a brand, with a fallback when no photo is available. */
-  avatar?: { name: string; src?: string };
+  /** A person instead of a brand, with a fallback when no photo is available, and what they earned and wear. */
+  avatar?: {
+    name: string;
+    src?: string;
+    decoration?: AvatarDecoration;
+    /** More on them, in a HoverCard over the picture and the title. */
+    preview?: ReactNode;
+  };
   /** A mark of the page's own instead of a brand or a person: what kind of thing the row is. Drawn at the icon size. */
   icon?: ReactNode;
   title: string;
@@ -71,6 +79,9 @@ export type OpenRowsProps = {
   /** What it holds, in order. */
   items: RowOpen[];
 };
+
+/** Where a person's card opens in a row. */
+const PERSON = ".interspan-rows-brand, .interspan-rows-mark > .interspan-avatar, .interspan-rows-title";
 
 /** As much of a cut title as still tells one row from the next. */
 const READABLE = 320;
@@ -140,6 +151,8 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   const choose = (value: string) => (props.onChange ?? props.onValueChange)?.(value);
   const onKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
     const move = MOVE[e.key];
+    // A person's card is drawn elsewhere on the page, and its keys and presses are its own.
+    if (!e.currentTarget.contains(e.target as Node)) return;
     if (!move || !props.items.length) return;
     e.preventDefault();
     const next = move(chosen === -1 ? 0 : chosen, props.items.length);
@@ -159,9 +172,10 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             aria-selected={isChosen}
             // One stop for the whole list: the chosen row, or the first when none is.
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
-            onClick={() => item.value !== props.value && choose(item.value)}
+            onClick={(e) => e.currentTarget.contains(e.target as Node) && item.value !== props.value && choose(item.value)}
           >
             <Line item={item} hasBrands={hasBrands} />
+            {item.avatar?.preview ? <PartCard over={PERSON}>{item.avatar.preview}</PartCard> : null}
           </li>
         );
       })}
@@ -245,6 +259,7 @@ export function OpenRows(props: OpenRowsProps) {
             <button type="button" aria-expanded={item.expanded} aria-current={props.current === item.id ? "true" : undefined} onClick={item.onOpen}>
               {props.across ? <AcrossLine item={item} /> : <Line item={item} hasBrands={hasBrands} />}
             </button>
+            {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
           </li>
         ),
       )}
@@ -353,6 +368,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
           />
         ))}
       </span>
+      {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
     </li>
   );
 }

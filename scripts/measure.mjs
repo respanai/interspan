@@ -902,7 +902,7 @@ for (const width of [1100, 1440, 1920]) {
   const p = await b.newPage({ viewport: { width: 390, height: 900 } });
   await p.goto(base + "/pages/rows/");
   await p.evaluate(() => document.fonts.ready);
-  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]:not([data-across])");
+  const rows = p.locator(".interspan-rows:is([data-choose], [data-open]):not([data-across]):has(.interspan-rows-end)");
   await p.locator(".interspan-rows[data-choose][data-stacked]").waitFor();
   const aligned = () => rows.evaluateAll((lists) => lists.every((list) => {
     const stacked = list.hasAttribute("data-stacked");
@@ -972,7 +972,7 @@ for (const width of [1100, 1440, 1920]) {
   eq("Rows across drop the note when folded", narrow.note, 0);
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.getByRole("option", { name: /Li Wen/ }).press("Home");
-  eq("Rows Home chooses the first row", await p.locator('.interspan-rows [aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
+  eq("Rows Home chooses the first row", await rows.locator('[aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
   await p.locator(".interspan-rows[data-open] button").first().click();
   await p.getByRole("dialog").waitFor();
   const current = p.locator('.interspan-rows[data-open] [aria-current="true"]');
@@ -1172,13 +1172,46 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 29);
+  eq(at + " awards shown", awards.length, 32);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
     eq(`${at} award ${i} steps`, awards[i].steps, steps);
     eq(`${at} award ${i} filled`, awards[i].filled, filled);
   }
+  // A tier takes the level's place: no count of levels, and each tier has more colors than the last.
+  const tiers = await p.evaluate(() => [...document.querySelectorAll(".interspan-award[data-tier]:not([data-level])")].filter((el) => el.checkVisibility()).map((el) => ({
+    tier: el.dataset.tier, steps: el.querySelectorAll(".interspan-award-steps").length, shades: new Set([...el.querySelectorAll("path")].map((path) => getComputedStyle(path).fill)).size,
+  })));
+  eq(at + " tiers in order", Number(tiers.map((award) => award.tier).join() === "common,rare,epic"), 1);
+  for (const award of tiers) {
+    eq(`${at} ${award.tier} award steps`, award.steps, 0);
+    eq(`${at} ${award.tier} award shades`, award.shades, award.tier === "epic" ? 6 : 3);
+  }
+  // What hangs on a face takes no room, sits on its middle and keeps its pixels whole.
+  await p.goto(base + "/pages/avatar/");
+  const worn = await p.evaluate(() => [...document.querySelectorAll(".interspan-avatar-decoration")].filter((el) => el.checkVisibility()).map((el) => {
+    const mark = el.parentElement, face = mark.getBoundingClientRect(), art = el.getBoundingClientRect();
+    const rest = [mark.offsetWidth, mark.parentElement.offsetWidth, mark.parentElement.offsetHeight].join();
+    const off = Math.abs(face.x + face.width / 2 - art.x - art.width / 2) + Math.abs(face.y + face.height / 2 - art.y - art.height / 2);
+    el.style.display = "none";
+    const same = rest === [mark.offsetWidth, mark.parentElement.offsetWidth, mark.parentElement.offsetHeight].join();
+    el.style.display = "";
+    return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
+  }));
+  eq(at + " decorations shown", worn.length, 14);
+  for (const [i, art] of worn.entries()) {
+    eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 112 }[art.size]);
+    eq(`${at} decoration ${i} off the middle`, art.off, 0);
+    eq(`${at} decoration ${i} takes no room`, art.same, 1);
+  }
+  // A decoration not earned cannot be picked, and the keys pass it by.
+  await p.goto(base + "/pages/decoration-picker/");
+  const picker = p.locator(".interspan-decorations").first();
+  eq(at + " decorations to pick", await picker.locator("input:enabled").count(), 4);
+  await picker.locator("input:checked").focus();
+  await p.keyboard.press("ArrowDown");
+  eq(at + " keys go from the last earned to none", await picker.locator("input").first().evaluate((el) => Number(el.checked)), 1);
   // A workspace can answer a missing profile photo with 204. Exercise both states in the same demo.
   const missingPhoto = colorScheme === "dark";
   if (missingPhoto) await p.route("**/icon.svg", route => route.fulfill({ status: 204 }));

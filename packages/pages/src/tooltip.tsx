@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
+import { createContext, useCallback, useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { floatingHost, usePlacement } from "./float";
 import { Kbd } from "./kbd";
@@ -16,6 +16,10 @@ export const NameWithoutTip = createContext<"opener" | "head" | undefined>(undef
 export const SummaryHead = (props: { children: ReactNode }) => <NameWithoutTip.Provider value="head">{props.children}</NameWithoutTip.Provider>;
 
 
+/** Where a card stands and what it describes, when its anchor holds more than the thing itself. */
+type Parts = { over: string; focus?: string };
+const describedIn = (anchor: Element | null, parts?: Parts) => (parts ? (parts.focus ? anchor?.querySelector(parts.focus) : anchor) : anchor?.firstElementChild);
+
 /** Whether an ellipsis ends any of its words. */
 const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
 
@@ -24,10 +28,10 @@ const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => 
  * top: above its anchor, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
  * so the line it came from stays readable.
  */
-function useFloating(delays: { open: number; close: number }, forced: boolean | undefined, side: "top" | "bottom", whenCut = false, onArrive?: () => void) {
+function useFloating(delays: { open: number; close: number }, forced: boolean | undefined, side: "top" | "topStart" | "bottom", whenCut = false, onArrive?: () => void, parts?: Parts) {
   const id = useId();
   // The anchor is kept in state, so what is read from it while rendering (its mode, its dialog) is current.
-  const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [hovered, setHovered] = useState(false);
   const open = forced ?? hovered;
@@ -60,7 +64,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     later(false, delays.close);
   };
 
-  const floating = usePlacement(open, anchor?.firstElementChild ?? anchor, side);
+  const floating = usePlacement(open, (parts ? anchor?.querySelector(parts.over) : anchor?.firstElementChild) ?? anchor, side);
 
   useEffect(() => {
     if (!open) return;
@@ -74,7 +78,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
   // thing inside changes, and when the tooltip goes, so it never points at nothing.
   useEffect(() => {
-    const target = anchor?.firstElementChild;
+    const target = describedIn(anchor, parts);
     if (!target || !open) return;
     // What already describes the thing, as a field's error, is read out first and stays.
     const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
@@ -101,7 +105,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     onBlur: hide,
   };
   const { mode, container } = floatingHost(anchor, open);
-  return { id, anchorProps, floating, show, hide, mode, container, instant: isInstant ? "" : undefined };
+  return { id, anchor, anchorProps, arrive, dismiss: () => later(false, 0), floating, show, hide, mode, container, instant: isInstant ? "" : undefined };
 }
 
 /**
@@ -175,25 +179,76 @@ export function HoverCard(
     }
   ),
 ) {
-  const { id, anchorProps, floating, show, hide, mode, container, instant } = useFloating({ open: 300, close: 150 }, undefined, "top", false, props.onArrive);
+  const card = useFloating({ open: 300, close: 150 }, undefined, "top", false, props.onArrive);
   return (
     <>
-      <span className="interspan-floating-anchor" {...anchorProps}>
+      <span className="interspan-floating-anchor" {...card.anchorProps}>
         <NameWithoutTip.Provider value="opener">{props.children}</NameWithoutTip.Provider>
       </span>
-      {container
-        ? createPortal(
-            <div ref={floating} id={id} popover="manual" className="interspan interspan-hover-card" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
-              {props.preview ?? (
-                <div className="interspan-hover-card-text">
-                  <span className="interspan-hover-card-title">{props.title}</span>
-                  <span className="interspan-hover-card-description">{props.description}</span>
-                </div>
-              )}
-            </div>,
-            container,
-          )
-        : null}
+      <Card floating={card}>
+        {props.preview ?? (
+          <div className="interspan-hover-card-text">
+            <span className="interspan-hover-card-title">{props.title}</span>
+            <span className="interspan-hover-card-description">{props.description}</span>
+          </div>
+        )}
+      </Card>
+    </>
+  );
+}
+
+function Card(props: { floating: ReturnType<typeof useFloating>; children: ReactNode }) {
+  const { id, floating, show, hide, mode, container, instant } = props.floating;
+  if (!container) return null;
+  return createPortal(
+    <div ref={floating} id={id} popover="manual" className="interspan interspan-hover-card" data-mode={mode} data-instant={instant} onPointerEnter={() => show(true)} onPointerLeave={hide}>
+      {props.children}
+    </div>,
+    container,
+  );
+}
+
+/**
+ * A HoverCard for a part that another component draws. It draws nothing itself: put last inside the element that holds the
+ * parts, it opens over any of them (`over`, a selector), stands by the first, and stays put from one to the next.
+ * `focus` is what takes the keyboard's focus there; without one it is the element itself.
+ */
+export function PartCard(props: Parts & { children: ReactNode }) {
+  const { over, focus } = props;
+  const card = useFloating({ open: 300, close: 150 }, undefined, "topStart", false, undefined, { over, focus });
+  const { anchor, anchorProps, arrive, dismiss, hide } = card;
+  const setAnchor = anchorProps.ref;
+  const mark = useCallback((el: HTMLElement | null) => setAnchor(el?.parentElement ?? null), [setAnchor]);
+  const isOver = useRef(false);
+  useEffect(() => {
+    if (!anchor) return;
+    const partOf = (at: EventTarget | null) => at instanceof Element && anchor.contains(at) && at.closest(over) !== null;
+    const isFocus = (at: EventTarget | null) => at === describedIn(anchor, { over, focus });
+    const on = {
+      pointerover: (e: globalThis.PointerEvent) => {
+        if (e.pointerType !== "mouse" || isOver.current || !partOf(e.target)) return;
+        isOver.current = true;
+        arrive(false);
+      },
+      pointerout: (e: globalThis.PointerEvent) => {
+        if (!isOver.current || partOf(e.relatedTarget)) return;
+        isOver.current = false;
+        hide();
+      },
+      pointerdown: dismiss,
+      focusin: (e: globalThis.FocusEvent) => isFocus(e.target) && (e.target as Element).matches(":focus-visible") && arrive(true),
+      focusout: (e: globalThis.FocusEvent) => isFocus(e.target) && hide(),
+    };
+    const all = Object.entries(on) as [string, EventListener][];
+    for (const [name, run] of all) anchor.addEventListener(name, run);
+    return () => {
+      for (const [name, run] of all) anchor.removeEventListener(name, run);
+    };
+  });
+  return (
+    <>
+      <span ref={mark} hidden />
+      <Card floating={card}>{props.children}</Card>
     </>
   );
 }

@@ -30,6 +30,30 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  decorations: () => {
+    const [worn, wear] = useValue("bolts");
+    const count = usePolled();
+    const pick = (value) => { tell("wear")(value); if (value !== "leaves") wear(() => value); };
+    return <Stack>
+      <I.DecorationPicker label="Decoration" name={`Maya ${count()}`} value={worn()} onChange={pick} items={[
+        { art: "bolts", tier: "rare", name: "Bolts", earned: true }, { art: "leaves", tier: "common", name: "Leaves", earned: true },
+        { art: "crown", tier: "epic", name: "Crown", earned: count() > 0, description: "First" }]} />
+      <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }]} />
+    </Stack>;
+  },
+  // What is known about a person, over their picture and name in parts that draw both.
+  people: () => {
+    const [chosen, choose] = useValue("maya");
+    const card = (id) => <a href={`#card-${id}`} onClick={(e) => e.preventDefault()}>{`About ${id}`}</a>;
+    return <div style={{ padding: "160px 24px 0", width: "480px" }}>
+      <I.MessageRun role="user" author="Ada" authorPreview={card("ada")}><I.MessageRunItem>Hello</I.MessageRunItem></I.MessageRun>
+      <div id="choose"><I.Rows label="Team" value={chosen()} onChange={(value) => { tell("choose")(value); choose(() => value); }} items={[
+        { value: "maya", title: "Maya", description: "Design", avatar: { name: "Maya", preview: card("maya") } },
+        { value: "alex", title: "Alex", avatar: { name: "Alex", preview: card("alex") } }, { value: "sam", title: "Sam" }]} /></div>
+      <div id="open"><I.Rows label="People" items={[{ id: "noor", title: "Noor", onOpen: () => tell("open")("noor"), avatar: { name: "Noor", preview: card("noor") } }]} /></div>
+      <div id="across"><I.Rows across label="Mail" items={["Zoe", "Ian"].map((name) => ({ id: name, title: name, topic: "Topic", trail: "9:02", badge: { tone: "unread", label: "Unread" }, onOpen: nothing, avatar: { name, preview: card(name) }, actions: name === "Ian" ? [{ label: "Archive", icon: <svg />, onSelect: nothing }] : undefined }))} /></div>
+    </div>;
+  },
   topLists: () => (
     <div id="lists" style={{ width: "320px" }}>
       <TopLists lists={[

@@ -455,7 +455,7 @@ a.interspan-message-run-author {
 }
 /* Text links can meet either edge of a clipped reading pane. Mark the text
    itself and keep its focus cue visible in high contrast mode. */
-:is(.interspan-chat-reference, a.interspan-message-run-author, .interspan-heading-description .interspan-link):focus-visible {
+:is(.interspan-chat-reference, .interspan-message-run-author, .interspan-heading-description .interspan-link):focus-visible {
   outline-color: transparent;
   background: var(--interspan-color-bg-selected);
   text-decoration: underline var(--interspan-size-outline);
