@@ -2,12 +2,14 @@
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { flag, passThrough, type ControlPassThroughProps } from "./flag";
+import { EmojiPanel, type EmojiChoice, type EmojiGroup } from "./emoji-picker";
 import { floatingHost, usePlacement } from "./float";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
 import { CopyLabel, useCopy } from "./copy-button";
 import { spendPress } from "./press";
+import { readingKey } from "./tab-stops";
 import { ScrollThumb } from "./scroll-thumb";
 import { Text } from "./text";
 import { say } from "./words";
@@ -44,6 +46,18 @@ export type MenuItem =
       Kind<{ options: MenuOption[]; value: string; onChange: (value: string) => void }> & { icon?: never; danger?: never; disabled?: never; keys?: never; keepNavOpen?: never });
 
 export type MenuOption = { value: string; label: string; icon?: ReactNode; disabled?: boolean };
+
+/** Reactions over a message's actions: the few used most in one row, and a mark at its end for all the others. */
+export type MenuReactions = {
+  /** The few in the row. Five fit a phone. */
+  quick: readonly EmojiChoice[];
+  /** All of them, by group. */
+  groups: readonly EmojiGroup[];
+  /** The ones you gave. */
+  selected: readonly string[];
+  /** Runs with the emoji and whether it is now yours. */
+  onChange: (emoji: string, pressed: boolean) => void;
+};
 
 /** One line of the open list: an action, or one option of a choice. */
 type MenuRow = {
@@ -99,6 +113,27 @@ function rowsOf(items: MenuItem[]): MenuRow[] {
   });
 }
 
+const MORE_REACTIONS = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>;
+
+/** The row of reactions reads as the menu's first rows, so the same keys reach them. */
+function reactionsOf(reactions: MenuReactions | undefined, more: () => void): MenuRow[] {
+  if (!reactions) return [];
+  const row = (name: string, icon: ReactNode, pick: () => void, isChecked?: boolean): MenuRow => ({
+    name, icon, isChecked, role: isChecked === undefined ? "menuitem" : "menuitemcheckbox", isDisabled: false, isApart: false, item: { name, onSelect: pick },
+    pick: (close) => {
+      close(true);
+      pick();
+    },
+  });
+  return [
+    ...reactions.quick.map((choice) => {
+      const isMine = reactions.selected.includes(choice.emoji);
+      return row(choice.name, choice.icon?.() ?? choice.emoji, () => reactions.onChange(choice.emoji, !isMine), isMine);
+    }),
+    row(say("More reactions"), MORE_REACTIONS, more),
+  ];
+}
+
 /** Whether the menu is open and where its keys start: the part the opener and the list share. */
 function useMenuState() {
   const id = useId();
@@ -140,11 +175,13 @@ type MenuState = ReturnType<typeof useMenuState>;
  * back, Tab closes and moves on. A disabled row is reached, so it is read out, and does nothing.
  * It is made when the menu opens and gone when it closes.
  */
-function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string; point?: { x: number; y: number } }) {
+function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string; point?: { x: number; y: number }; reactions?: MenuReactions; onMoreReactions?: () => void }) {
   const { state, point } = props;
-  const rows = rowsOf(props.items);
-  const withIcons = rows.some((row) => row.icon);
-  const withTicks = rows.some((row) => row.isChecked !== undefined);
+  const reactions = reactionsOf(props.reactions, () => props.onMoreReactions?.());
+  const actions = rowsOf(props.items);
+  const rows = [...reactions, ...actions];
+  const withIcons = actions.some((row) => row.icon);
+  const withTicks = actions.some((row) => row.isChecked !== undefined);
   const [active, setActive] = useState(state.start === "last" ? rows.length - 1 : 0);
   const panel = usePlacement(true, state.anchor, props.side ?? "bottom", !point, props.alignEnd, point);
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
@@ -174,7 +211,16 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
       e.preventDefault();
       setActive((to + rows.length) % rows.length);
     };
-    if (e.key === "ArrowDown") move(active + 1);
+    // The reactions stand side by side: Left and Right go along them, Up and Down past them.
+    const isReaction = active < reactions.length;
+    const along = isReaction ? { ArrowRight: 1, ArrowLeft: -1 }[readingKey(e)] : undefined;
+    if (along) {
+      e.preventDefault();
+      setActive((active + along + reactions.length) % reactions.length);
+    } else if (isReaction && e.key === "ArrowDown" && actions.length) move(reactions.length);
+    else if (e.key === "ArrowUp" && reactions.length && active === reactions.length) move(0);
+    else if (isReaction && e.key === "ArrowUp") move(rows.length - 1);
+    else if (e.key === "ArrowDown") move(active + 1);
     else if (e.key === "ArrowUp") move(active - 1);
     else if (e.key === "Home") move(0);
     else if (e.key === "End") move(rows.length - 1);
@@ -198,7 +244,21 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
     // A press in the menu is not a press on the row it opened from, though React hands it on.
     <div ref={panel} popover="manual" className="interspan interspan-picker-panel" data-mode={mode} onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
       <div className="interspan-picker-list interspan-scroll" data-axis="y" id={state.id} role="menu" aria-label={props.label} onKeyDown={onKeyDown}>
-        {rows.map((row, index) => {
+        {reactions.length ? (
+          <div className="interspan-menu-reactions" role="none">
+            {reactions.map((row, index) => (
+              <button
+                key={index} type="button" role={row.role} tabIndex={-1} aria-label={row.name} aria-checked={row.isChecked} data-active={flag(index === active)}
+                onPointerMove={(e) => index !== active && e.pointerType !== "touch" && setActive(index)}
+                onClick={() => row.pick(state.close)}
+              >
+                {row.icon}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {actions.map((row, at) => {
+          const index = at + reactions.length;
           const { item } = row;
           // An app switch: the app you are in ends in the tick a Picker gives what is picked; each other in the arrow that says
           // it leaves for another app.
@@ -382,6 +442,8 @@ export function Menu(props: {
   icon?: ReactNode;
   /** What it holds, in order. */
   items: MenuItem[];
+  /** A row of emoji over the actions, for a message's menu. */
+  reactions?: MenuReactions;
   /** small when left out. */
   size?: ButtonSize;
   /** primary when opening it is the one filled action in view, such as a site header's "Get started". plain: words with no fill, for an app's
@@ -393,6 +455,10 @@ export function Menu(props: {
   disabled?: boolean;
 } & ControlPassThroughProps) {
   const menu = useMenuState();
+  const { reactions } = props;
+  const [isReacting, setReacting] = useState(false);
+  const emojiId = useId();
+  const host = floatingHost(menu.anchor, isReacting);
   return (
     <>
       <button
@@ -415,7 +481,22 @@ export function Menu(props: {
           <span className="interspan-picker-arrow" aria-hidden="true" />
         </>}
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd={props.align === "end"} /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd={props.align === "end"} reactions={reactions} onMoreReactions={() => setReacting(true)} /> : null}
+      {reactions && isReacting && menu.anchor && host.container ? createPortal(
+        <EmojiPanel
+          label={say("More reactions")} groups={reactions.groups} quick={reactions.quick} selected={reactions.selected} anchor={menu.anchor} id={emojiId} mode={host.mode}
+          close={(restore) => {
+            setReacting(false);
+            if (restore) menu.anchor?.focus({ preventScroll: true });
+          }}
+          onSelect={(emoji) => {
+            setReacting(false);
+            menu.anchor?.focus({ preventScroll: true });
+            if (!reactions.selected.includes(emoji)) reactions.onChange(emoji, true);
+          }}
+        />,
+        host.container,
+      ) : null}
     </>
   );
 }

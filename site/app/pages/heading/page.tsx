@@ -19,6 +19,9 @@ export default function Page() {
       <Section name="Badges and facts">
         <Example name="heading/facts" />
       </Section>
+      <Section name="A screen on a phone">
+        <Example name="heading/back" />
+      </Section>
       <Section name="Props">
         <Props
         of="Heading"
@@ -27,6 +30,7 @@ export default function Page() {
           ["rename", "Set label, editing and onEditingChange to edit the title in place on double-click or from a menu. Save the trimmed title in onSave. Throw an error to keep the draft visible."],
           ["size", "display (h1), title (h2), heading (h3)", "display"],
           ["description", "One or two sentences, 24 px under a page title, 16 px under the others"],
+          ["back", "name and href of where the screen was opened from: an arrow before the title, all on one middle"],
           ["badges", "Beside the title: a Badge, a star"],
           ["facts", "name and value for each, on one line under the title"],
           ["actions", "Buttons on the title’s line, at the end"],
