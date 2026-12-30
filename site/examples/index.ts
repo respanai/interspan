@@ -16,6 +16,7 @@ import award_basic from "./award/basic";
 import award_honors from "./award/honors";
 import award_inline from "./award/inline";
 import award_new from "./award/new";
+import award_once from "./award/once";
 import award_pictures from "./award/pictures";
 import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
@@ -301,6 +302,7 @@ export const examples = {
   "award/honors": award_honors,
   "award/inline": award_inline,
   "award/new": award_new,
+  "award/once": award_once,
   "award/pictures": award_pictures,
   "award/tiers": award_tiers,
   "badge/basic": badge_basic,

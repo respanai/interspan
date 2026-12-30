@@ -491,6 +491,21 @@ const scenes = {
     const items = ["One", "Two", "Three"].map((title) => ({ id: title, title, topic: "Topic", description: "First words", trail: "9:02 AM", onOpen: () => tell("open")(title), actions: ["Archive", "Star"].map((label) => ({ label, icon: <svg />, onSelect: () => tell(label)(title) })) }));
     return <div style={{ padding: "24px" }}><Rows across label="Mail" items={items} /><div dir="rtl"><Rows across label="Mail, right to left" items={items} /></div></div>;
   },
+  /** Lists of people, icons, brands and all of them, one under another, and one whose ends go under its words. */
+  stackedLists: () => {
+    // Drawn anew for each row: in Solid one drawing can stand in one place only.
+    const mark = (kind) => (kind === "icon" ? <svg /> : kind === "brand" ? "youtube" : { name: "Ada" });
+    const list = (kinds, more) => <Rows label={kinds.join()} items={kinds.map((kind) => ({ id: kind, title: kind, description: "Detail", [kind]: mark(kind), onOpen: nothing, ...more }))} />;
+    return (
+      <div style={{ padding: "24px", width: "320px" }}>
+        {list(["avatar"])}
+        {list(["icon"])}
+        {list(["brand"])}
+        {list(["avatar", "icon", "brand"])}
+        {list(["avatar", "icon", "brand"], { description: "Words as long as the row is wide, or nearly", trail: "7 nights" })}
+      </div>
+    );
+  },
   // Its styles read what the page is off attributes the components set, so each must be there in both.
   told: () => (
     <Page
