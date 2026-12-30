@@ -105,7 +105,7 @@ export const registry = {
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
   "file-button": { files: ["file-button.tsx", "styles/file-button.css"], needs: ["button"] },
   avatar: { files: ["avatar.tsx", "initials.ts", "decoration-art.ts", "pixels.ts", "styles/avatar.css", "styles/pixels.css"] },
-  award: { files: ["award.tsx", "award-art.ts", "pixels.ts", "styles/award.css", "styles/pixels.css"], needs: ["link"] },
+  award: { files: ["award.tsx", "award-art.ts", "honor-art.ts", "pixels.ts", "styles/award.css", "styles/pixels.css"], needs: ["link"] },
   "decoration-picker": { files: ["decoration-picker.tsx", "styles/decoration-picker.css"], needs: ["avatar"] },
   "empty-state": { files: ["empty-state.tsx", "styles/empty-state.css"] },
   message: { files: ["message.tsx", "styles/message.css"], needs: ["avatar"] },

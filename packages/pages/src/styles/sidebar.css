@@ -369,7 +369,7 @@ button.interspan-scope[aria-expanded="true"] {
   flex: none;
   margin-block-start: var(--interspan-space-16);
 }
-.interspan-sidebar .interspan-sidebar-links a {
+.interspan-sidebar .interspan-sidebar-links :is(a, li > button) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -385,7 +385,7 @@ button.interspan-scope[aria-expanded="true"] {
   text-box: none;
 }
 /* A row: one line, as tall as a small control, its words 8 in. */
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button),
+.interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button),
 .interspan-sidebar .interspan-command-trigger {
   display: block;
   inline-size: 100%;
@@ -477,11 +477,11 @@ button.interspan-scope[aria-expanded="true"] {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)::after {
+.interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button)::after {
   inset: 0;
 }
 /* Rows fill the sidebar's width, so a ring drawn outside them would be cut at its edges: it is drawn just inside. */
-.interspan-sidebar :is(.interspan-nav a, .interspan-nav-folder > button, .interspan-command-trigger):focus-visible {
+.interspan-sidebar :is(.interspan-nav a, .interspan-nav li > button, .interspan-command-trigger):focus-visible {
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-sidebar .interspan-nav a[data-holds] {
@@ -492,7 +492,7 @@ button.interspan-scope[aria-expanded="true"] {
   color: var(--interspan-color-text);
 }
 @media (hover: hover) {
-  .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):hover,
+  .interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button):hover,
   .interspan-sidebar .interspan-command-trigger:hover {
     color: var(--interspan-color-text);
   }
@@ -502,10 +502,10 @@ button.interspan-scope[aria-expanded="true"] {
 }
 /* With icons, a row's words start after the icon's room, and a page's own pages start on its name's edge, with a hairline
    down the icon's middle beside them, so the eye sees whose they are and where they end. The hairline takes no room. */
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button):is([data-icon], [data-badge]) {
+.interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button):is([data-icon], [data-badge]) {
   display: flex;
 }
-.interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
+.interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   min-inline-size: 0;
   overflow-x: clip;
   white-space: nowrap;

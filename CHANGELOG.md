@@ -2,12 +2,31 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.169.0 (2026-12-30)
+## 0.171.0 (2026-12-30)
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
 - Inspector: Tabs with `variant="line"` straight in it part it into views. The names stand on its text edge and their line runs side to side, as the sections' lines do.
 - Heading: on a phone in an app, small fields, selects, pickers and filled buttons in `tools` are as tall as a Segmented beside them, 44 px. They stayed at 32.
 - Page: `brand.markWidth` centers a logo's mark over the icons of the sidebar's rows.
+- The same in `@interspan/solid`.
+
+## 0.170.0 (2026-12-30)
+
+Badges for the few
+
+- Award and NewAwards: `tier="legendary"`, bands of pink, purple and teal with an ink edge. Decorations take it too.
+- Award and NewAwards: `tier="honor"` is one plate, the reverse of the page, with its picture and name on it at any size and an edge in the same three colors. Not earned yet, it is a gray outline.
+- An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
+- MessageRun: the picture is centered on the name beside it. It hung below.
+- The same in `@interspan/solid`.
+
+## 0.169.0 (2026-12-30)
+
+Steps at the foot of the sidebar
+
+- Page and Header: a row in `secondary` takes `onSelect` in place of `href`, for a step done here such as "Retry connection". It is a button that looks as the links beside it do. In the menu it closes the menu first and gives focus back to the menu's button.
+- Page and Header: folders and the account's steps in the menu can be pressed along the whole row, as its links can.
 - The same in `@interspan/solid`.
 
 ## 0.168.1 (2026-12-30)

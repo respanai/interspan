@@ -56,8 +56,9 @@ export type LogoSize = "regular" | "large";
  * The others open in place, as one product. */
 export type AppSwitch = { items: { name: string; href: string }[]; current: string };
 
-/** A row at the foot of an app's sidebar, above the account: Docs, Support. The one `nav.current` names is the page you are on. */
-export type SecondaryLink = { name: string; href: string; icon?: ReactNode };
+/** A row at the foot of an app's sidebar, above the account: a page with `href` (Docs, Support), or with `onSelect` a step
+ * done here ("Retry connection"), a button that looks the same. The page `nav.current` names is the one you are on. */
+export type SecondaryLink = { name: string; icon?: ReactNode } & ({ href: string; onSelect?: never } | { onSelect: () => void; href?: never });
 
 /** The workspace in brief, at the foot of an app's sidebar: up to two figures (what is left, what is spent) that lead to
  * the page they are read on, and the other app this sign-in reaches, one press away. A figure still being read has no
@@ -343,17 +344,38 @@ function AppRows(props: { apps: AppSwitch }) {
 
 /** Rows that leave the work for a moment, at the foot of an app's sidebar above the account: Docs, Support, What's new.
  * One off the site ends in ↗ and opens in a new tab. */
-function SecondaryRows(props: { items: SecondaryLink[]; current?: string }) {
+function SecondaryRows(props: { items: SecondaryLink[]; current?: string; closeMenu?: () => void }) {
   return (
     <nav className="interspan-nav interspan-sidebar-links" aria-label={say("More")}>
       <ul>
         {props.items.map((l) => {
+          const words = (
+            <>
+              {l.icon ? <span className="interspan-nav-icon" aria-hidden="true">{l.icon}</span> : null}
+              <span className="interspan-apps-name">{l.name}</span>
+            </>
+          );
+          if (l.href === undefined) {
+            return (
+              <li key={l.name}>
+                <button
+                  type="button"
+                  data-icon={flag(!!l.icon)}
+                  onClick={() => {
+                    props.closeMenu?.();
+                    l.onSelect();
+                  }}
+                >
+                  {words}
+                </button>
+              </li>
+            );
+          }
           const isOut = /^https?:\/\//.test(l.href);
           return (
             <li key={l.href}>
               <Anchor href={l.href} aria-current={l.href === props.current ? "page" : undefined} data-icon={flag(!!l.icon)} target={isOut ? "_blank" : undefined} rel={isOut ? "noreferrer" : undefined}>
-                {l.icon ? <span className="interspan-nav-icon" aria-hidden="true">{l.icon}</span> : null}
-                <span className="interspan-apps-name">{l.name}</span>
+                {words}
                 {isOut ? <span className="interspan-apps-mark" aria-hidden="true">↗</span> : null}
               </Anchor>
             </li>
@@ -630,7 +652,7 @@ export function Header(props: {
             ))}
           </nav>
           {props.actions ? <div className="interspan-menu-phone interspan-menu-actions">{props.actions}</div> : null}
-          {props.secondary?.length ? <SecondaryRows items={props.secondary} current={props.nav?.current} /> : null}
+          {props.secondary?.length ? <SecondaryRows items={props.secondary} current={props.nav?.current} closeMenu={() => close(true)} /> : null}
           {props.card ? <CardRows card={props.card} /> : null}
           {props.account ? (
             <div className="interspan-menu-account">
@@ -875,7 +897,7 @@ type PageShape =
       apps?: AppSwitch;
       /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
-      /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
+      /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
       secondary?: SecondaryLink[];
       /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
        * width. It opens the workspaces and the projects of each, with a search once there are many. Not with `apps` or a `name`. */
