@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.172.0 (2026-12-30)
+## 0.173.0 (2026-12-30)
 
 Decorations that move, and a banner for the head of a profile
 
