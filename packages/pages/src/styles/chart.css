@@ -145,6 +145,34 @@
   white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
+/* Lying down, no bar's end is the place for the names of its parts: they stand in a line over the bars, in the same order. */
+.interspan-chart[data-horizontal]:has(> .interspan-chart-names) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.interspan-chart[data-horizontal][data-second]:has(> .interspan-chart-names) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.interspan-chart[data-horizontal]:has(> .interspan-chart-names) :is(.interspan-chart-values, .interspan-chart-plot) {
+  grid-row: 2;
+}
+.interspan-chart[data-horizontal]:has(> .interspan-chart-names) .interspan-chart-axis {
+  grid-row: 3;
+}
+.interspan-chart[data-horizontal] > .interspan-chart-names {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-12) var(--interspan-space-16);
+  margin-inline-start: 0;
+}
+.interspan-chart[data-horizontal] > .interspan-chart-names .interspan-chart-sizer {
+  display: none;
+}
+.interspan-chart[data-horizontal] .interspan-chart-name {
+  position: relative;
+  translate: none;
+}
 .interspan-chart-name[data-mark] {
   color: var(--interspan-color-text-tertiary);
 }

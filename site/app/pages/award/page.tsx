@@ -11,6 +11,7 @@ export default function Page() {
     <Section name="Levels"><Example name="award/basic" /></Section>
     <Section name="Tiers"><Example name="award/tiers" /></Section>
     <Section name="Honors"><Example name="award/honors" /></Section>
+    <Section name="Earned once, then progress"><Example name="award/once" /></Section>
     <Section name="Pictures"><Example name="award/pictures" /></Section>
     <Section name="After a name"><Example name="award/inline" /></Section>
     <Section name="Just earned"><Example name="award/new" /></Section>
@@ -24,7 +25,7 @@ export default function Page() {
           ["size", "small in a line of words, large with its name."],
           ["showName", "Sets the name under the picture. An honor always says it."],
           ["description", "What it is for, under the name."],
-          ["progress", "The level, and a square for each time the next one takes. Not with a tier."],
+          ["progress", "Large with its name: the level, and a square for each time the next one takes, in place of how many times. For what is earned once and then only grows."],
           ["href", "Where the name leads: the person who holds it."],
         ]}
       /></Section>

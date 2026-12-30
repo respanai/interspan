@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.176.0 (2026-12-30)
+## 0.177.0 (2026-12-30)
 
 An app's menu on a phone keeps the sidebar's rhythm
 
@@ -10,6 +10,14 @@ An app's menu on a phone keeps the sidebar's rhythm
 - Page and Header: rows and group names there stand 44 px apart, with 16 more between groups, whether or not a group has an add button. A page with `layout="screen"` had wider gaps than one with `layout="app"`.
 - Page, Header, Nav, Rows and Tiles: the name of something unread takes weight 600, `--interspan-font-weight-unread`. At 500 it was hard to tell from the names beside it.
 - Nav: a row with a badge and no icon is as tall as the rows beside it.
+- The same in `@interspan/solid`.
+
+## 0.176.0 (2026-12-30)
+
+Progress on awards of every tier, and names over lying bars
+
+- Award: `progress` works with a tier and on an honor: the level, and a square for each time the next one takes, in the tier's color. It takes the place of "×3", also without a tier, so what is earned once reads as one thing that grows.
+- BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
 - The same in `@interspan/solid`.
 
 ## 0.175.0 (2026-12-30)
