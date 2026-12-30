@@ -60,6 +60,21 @@ const uses = {
     await is("In the menu it closes the menu and gives focus back", () => `${!!document.querySelector(".interspan-menu[data-open]")} ${document.activeElement.className}`, "false interspan-header-menu");
     await is("and runs", () => window.told.length, 3);
   },
+  async phoneMenu(p, is) {
+    await p.setViewportSize({ width: 390, height: 900 });
+    await p.locator(".interspan-header-menu").click();
+    await is("Every row in an app's menu is one line, cut short inside the menu", () => {
+      const line = parseFloat(getComputedStyle(document.querySelector(".interspan-menu")).lineHeight);
+      const rows = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length);
+      return `${rows.length} rows, ${rows.filter((e) => e.getBoundingClientRect().height > line || e.getBoundingClientRect().right > innerWidth).length} off`;
+    }, "10 rows, 0 off");
+    await is("Rows stand 44 apart, a group's name with them, and 16 more stands between groups", () => {
+      const middle = (e) => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; };
+      const all = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length).map(middle);
+      return all.slice(1).map((y, i) => Math.round(y - all[i])).join();
+    }, "44,44,60,44,44,44,60,44,60");
+    await is("An unread name is bold, a read one is not", () => [...document.querySelectorAll('.interspan-menu a:is([href="/a"], [href="/b"])')].map((e) => getComputedStyle(e).fontWeight).join(), "600,400");
+  },
   async decorations(p, is) {
     const held = () => document.querySelector(".interspan-decorations input:checked").value;
     const crown = p.getByRole("radio", { name: /Crown/ });

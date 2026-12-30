@@ -81,6 +81,7 @@
   --interspan-mark-close: "]";
   --interspan-font-weight-regular: 400;
   --interspan-font-weight-strong: 500;
+  --interspan-font-weight-unread: 600;
   --interspan-tracking-display: -0.022em;
   --interspan-tracking-title: -0.016em;
   --interspan-tracking-heading: -0.012em;
