@@ -2,6 +2,7 @@ import { createContext, createEffect, createSignal, createUniqueId, For, onClean
 import { Portal } from "solid-js/web";
 import { createPlacement, floatingHost } from "./float";
 import { Kbd } from "./kbd";
+import { isMouseMove, watchMouse } from "./mouse-move";
 
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
@@ -18,12 +19,6 @@ export const SummaryHead = (props: { children: JSX.Element }) => <NameWithoutTip
 /** Where a card stands and what it describes, when its anchor holds more than the thing itself. */
 type Parts = { over: string; focus?: string };
 const describedIn = (anchor: Element | undefined, parts?: Parts) => (parts ? (parts.focus ? anchor?.querySelector(parts.focus) : anchor) : anchor?.firstElementChild);
-
-/**
- * Whether the mouse itself moved. Once the page moves under a mouse that stands still, a browser says the mouse entered
- * what is now there, and Safari says it moved too, by nothing. Neither is a reader pointing at it.
- */
-const isMouseMove = (e: PointerEvent) => e.pointerType === "mouse" && !(e.movementX === 0 && e.movementY === 0);
 
 /** Whether an ellipsis ends any of its words. */
 const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
@@ -72,6 +67,7 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
     onCleanup(() => removeEventListener("keydown", onKey));
   });
   onCleanup(() => clearTimeout(timer));
+  onMount(watchMouse);
 
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
   // thing inside changes, and when the tooltip goes, so it never points at nothing.

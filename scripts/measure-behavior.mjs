@@ -54,18 +54,20 @@ const uses = {
     await is("Once earned it can be picked", held, "crown");
   },
   async stillMouse(p, is) {
+    // Newer versions of Chrome say 0 for how far a page's first move went.
+    await p.evaluate(() => { for (const by of ["movementX", "movementY"]) Object.defineProperty(MouseEvent.prototype, by, { get: () => 0 }); });
     const open = () => [...document.querySelectorAll(":is(.interspan-tooltip, .interspan-hover-card):popover-open")].map((e) => e.textContent).join(" + ") || "none";
     for (const [what, target, words] of [["Tooltip", "#tip button", "Words"], ["HoverCard", "#card a", "CardA line"], ["A row's card", "#part .interspan-rows-title", "About Maya"]]) {
       await p.evaluate(() => window.cover());
       const box = await p.locator(target).boundingBox();
-      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      const [x, y] = [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
       await p.mouse.move(x, y);
       await p.mouse.down();
       await p.mouse.up();
       await p.waitForTimeout(700);
       await is(`${what}: what covered it is gone`, ([x, y, target]) => document.querySelector(target).contains(document.elementFromPoint(x, y)), true, [x, y, target]);
       await is(`${what} stays closed under a mouse that stands still`, open, "none");
-      // Safari sends a move by nothing. There is no Safari to run here.
+      // Safari sends a move to where the mouse was. There is no Safari to run here.
       await p.evaluate(([x, y]) => document.elementFromPoint(x, y).dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerType: "mouse", clientX: x, clientY: y })), [x, y]);
       await p.waitForTimeout(500);
       await is(`${what} stays closed as the browser says it moved by nothing`, open, "none");

@@ -3,6 +3,7 @@ import { createContext, useCallback, useEffect, useId, useRef, useState, type Fo
 import { createPortal } from "react-dom";
 import { floatingHost, usePlacement } from "./float";
 import { Kbd } from "./kbd";
+import { isMouseMove, watchMouse } from "./mouse-move";
 
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
@@ -19,12 +20,6 @@ export const SummaryHead = (props: { children: ReactNode }) => <NameWithoutTip.P
 /** Where a card stands and what it describes, when its anchor holds more than the thing itself. */
 type Parts = { over: string; focus?: string };
 const describedIn = (anchor: Element | null, parts?: Parts) => (parts ? (parts.focus ? anchor?.querySelector(parts.focus) : anchor) : anchor?.firstElementChild);
-
-/**
- * Whether the mouse itself moved. Once the page moves under a mouse that stands still, a browser says the mouse entered
- * what is now there, and Safari says it moved too, by nothing. Neither is a reader pointing at it.
- */
-const isMouseMove = (e: Pick<globalThis.PointerEvent, "pointerType" | "movementX" | "movementY">) => e.pointerType === "mouse" && !(e.movementX === 0 && e.movementY === 0);
 
 /** Whether an ellipsis ends any of its words. */
 const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
@@ -80,6 +75,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   }, [open]);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(watchMouse, []);
 
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
   // thing inside changes, and when the tooltip goes, so it never points at nothing.
