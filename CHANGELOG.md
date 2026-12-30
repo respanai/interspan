@@ -2,13 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.1 (2026-12-30)
+## 0.170.2 (2026-12-30)
 
 Titles on one line across lists
 
 - Rows to choose from and rows that open something: the room before a title is 24 px in every list with marks, as it was only beside a picture. Lists of people, channels and files stacked on a page start their titles on one line. Titles after an icon or a brand move 8 px.
 - Rows: icons and brands start on the page's edge, as pictures do. Beside pictures an icon stood 4 px in, and a brand was drawn larger than in a list of its own.
 - Rows: when a row's end goes under its words, a picture is centered on the words. It stood 4 px low.
+- The same in `@interspan/solid`.
+
+## 0.170.1 (2026-12-30)
+
+- HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
+- HoverCard: `onArrive` waits for the same, so a page loads nothing for a mouse that stands still.
 - The same in `@interspan/solid`.
 
 ## 0.170.0 (2026-12-30)
