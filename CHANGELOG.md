@@ -2,10 +2,21 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.169.1 (2026-12-30)
+## 0.170.1 (2026-12-30)
 
 - HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
 - HoverCard: `onArrive` waits for the same, so a page loads nothing for a mouse that stands still.
+- The same in `@interspan/solid`.
+
+## 0.170.0 (2026-12-30)
+
+Badges for the few
+
+- Award and NewAwards: `tier="legendary"`, bands of pink, purple and teal with an ink edge. Decorations take it too.
+- Award and NewAwards: `tier="honor"` is one plate, the reverse of the page, with its picture and name on it at any size and an edge in the same three colors. Not earned yet, it is a gray outline.
+- An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
+- MessageRun: the picture is centered on the name beside it. It hung below.
 - The same in `@interspan/solid`.
 
 ## 0.169.0 (2026-12-30)

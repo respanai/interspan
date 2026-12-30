@@ -1,5 +1,5 @@
 {
-  "version": "0.169.1",
+  "version": "0.170.1",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -933,6 +933,7 @@
       "files": [
         "award.tsx",
         "award-art.ts",
+        "honor-art.ts",
         "pixels.ts",
         "styles/award.css",
         "styles/pixels.css"
@@ -1035,5 +1036,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.169.1/interspan-solid-0.169.1.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.170.1/interspan-solid-0.170.1.tgz"
 }
