@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.165.0 (2026-12-30)
+## 0.166.0 (2026-12-30)
 
 Badges by tier, and decorations to wear on a picture
 
@@ -10,6 +10,13 @@ Badges by tier, and decorations to wear on a picture
 - Avatar: `decoration`, something earned that hangs over the picture's edge: laurel, crown, flame, leaves, bolts or stars, in its tier's colors. It takes no room, so nothing moves when it is put on.
 - MessageRun takes the same as `avatarDecoration`, and Rows and WorkBoard inside `avatar` and `assignee`.
 - DecorationPicker: the choices on someone's own picture. The ones not earned yet are gray and say what they take.
+- Award: twelve more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `bar`, `podium`, `medal`, `coins`, `bubble`, `check` and `list`.
+- The same in `@interspan/solid`.
+
+## 0.165.0 (2026-12-30)
+
+- Tiles: `badge` on an item ends its title's line with a tag, as it does on Rows. Titles and metas in a row stay on the same lines with or without one.
+- Tiles: a title of one long word, like a file's name, breaks inside its tile.
 - The same in `@interspan/solid`.
 
 ## 0.164.2 (2026-12-30)

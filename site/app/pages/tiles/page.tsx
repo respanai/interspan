@@ -16,6 +16,9 @@ export default function Page() {
       <Section name="Meta first">
         <Example name="tiles/posts" />
       </Section>
+      <Section name="Badge">
+        <Example name="tiles/badge" />
+      </Section>
       <Section name="Image provider">
         <Example name="tiles/provider" />
       </Section>
@@ -23,7 +26,7 @@ export default function Page() {
         <Props
         of="Tiles"
         rows={[
-          ["items", "href, src, title, meta"],
+          ["items", "href, src, title, meta, badge: { tone, label }"],
           ["columns", "2, 3, 4"],
           ["ratio", "16:9, 3:2, 1:1"],
           ["order", "title-meta, meta-title", "title-meta"],

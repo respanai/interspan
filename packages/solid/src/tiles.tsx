@@ -1,5 +1,6 @@
 import { Show } from "solid-js";
 import { Keyed } from "./keyed";
+import { Badge, type BadgeTone } from "./badge";
 import type { FigureRatio } from "./figure";
 import { Image } from "./image";
 import { Anchor } from "./link";
@@ -11,6 +12,8 @@ export type TileItem = {
   title: string;
   /** What goes with the title: a client, a year, a category. */
   meta?: string;
+  /** A tag that ends the title's line: a state, a kind. */
+  badge?: { tone: BadgeTone; label: string };
 };
 
 /** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
@@ -48,7 +51,10 @@ export function Tiles(props: {
               <span class="interspan-tiles-image">
                 <Image src={item().src} alt="" sizes={SIZES[props.columns]} priority={i() < (props.priority ?? 0)} />
               </span>
-              <span class="interspan-tiles-title">{item().title}</span>
+              <span class="interspan-tiles-head">
+                <span class="interspan-tiles-title">{item().title}</span>
+                <Show when={item().badge}>{(badge) => <Badge tone={badge().tone}>{badge().label}</Badge>}</Show>
+              </span>
               <Show when={item().meta}>
                 <span class="interspan-tiles-meta">{item().meta}</span>
               </Show>
