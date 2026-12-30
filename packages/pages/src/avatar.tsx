@@ -1,6 +1,8 @@
 "use client";
 import { decorationArt, type AvatarDecoration } from "./decoration-art";
 import { initialsOf } from "./initials";
+import { PixelCanvas } from "./pixel-canvas";
+import { DECORATION_CELLS, decorations } from "./pixel-decorations";
 import { pixelPaths } from "./pixels";
 
 export type AvatarKind = "person" | "agent" | "system";
@@ -22,7 +24,7 @@ export function Avatar(props: {
   size?: "small" | "large" | "profile" | "medium";
   /** A circle, for a face among round ones. Square otherwise. */
   round?: boolean;
-  /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. */
+  /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. It moves at size profile, and smaller only under a pointer. */
   decoration?: AvatarDecoration;
   /** The name stands beside it. */
   showName?: boolean;
@@ -42,11 +44,13 @@ export function Avatar(props: {
           <img key={props.src} ref={syncPhoto} src={props.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
             onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />
         )}
-        {props.decoration && (
-          <svg className="interspan-avatar-decoration interspan-pixels" data-tier={props.decoration.tier} viewBox="0 0 16 16" shapeRendering="crispEdges">
+        {props.decoration && (size === "profile" ? (
+          <PixelCanvas className="interspan-avatar-decoration" picture={decorations[props.decoration.art]} tier={props.decoration.tier} cells={DECORATION_CELLS} />
+        ) : (
+          <svg className="interspan-avatar-decoration interspan-pixels" data-art={props.decoration.art} data-tier={props.decoration.tier} viewBox="0 0 16 16" shapeRendering="crispEdges">
             {pixelPaths(decorationArt[props.decoration.art], props.decoration.tier).map(({ shade, band, d }) => <path key={d} data-shade={shade} data-band={band} d={d} />)}
           </svg>
-        )}
+        ))}
       </span>
       {props.showName && (
         <span className="interspan-avatar-text">

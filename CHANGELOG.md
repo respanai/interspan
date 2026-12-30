@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.169.0 (2026-12-30)
+
+Decorations that move, and a banner for the head of a profile
+
+- Avatar: at `size="profile"` a decoration is drawn finer and moves, 48 cells round the face where a small one has 16. Its tier still sets its colors.
+- Avatar: smaller, a decoration keeps its picture and stands still. It moves a pixel at a time while it is pointed at.
+- ProfileBanner: the head of a person's page or card, with the scene of what they wear: northern lights, fireworks, a storm, stars rushing past, fire or falling leaves. An Avatar of size profile stands over its edge. In a HoverCard it is the whole card, to its edges.
+- Twelve frames a second, and only what is on screen in a tab in front is drawn. Asked for less motion, each stands still.
+- DecorationPicker: each choice shows its banner. The one picked moves, and the one under the pointer.
+- The same in `@interspan/solid`.
+
 ## 0.168.0 (2026-12-30)
 
 Badges by tier, decorations to wear on a picture, a picture for the head of a profile, and a person's card wherever they are drawn

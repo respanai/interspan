@@ -41,6 +41,19 @@ const scenes = {
       <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }]} />
     </Stack>;
   },
+  // Pixel pictures that move: in sight, past the end of the window, and small.
+  moving: () => {
+    const [art, wear] = useValue("crown");
+    return <div style={{ padding: "24px", width: "600px" }}>
+      <Button variant="secondary" onClick={() => wear(() => "leaves")}>Wear</Button>
+      <I.ProfileBanner decoration={{ art: art(), tier: "epic" }}><I.Avatar name="Maya" size="profile" showName decoration={{ art: art(), tier: "epic" }} /></I.ProfileBanner>
+      <I.Avatar name="Alex" size="large" decoration={{ art: "crown", tier: "epic" }} />
+      <I.DecorationPicker label="Decoration" name="Maya" value="bolts" onChange={nothing} items={[
+        { art: "bolts", tier: "rare", name: "Bolts", earned: true }, { art: "leaves", tier: "common", name: "Leaves", earned: true }, { art: "stars", tier: "rare", name: "Stars", earned: false }]} />
+      <div style={{ height: "2000px" }} />
+      <div id="far"><I.ProfileBanner decoration={{ art: "stars", tier: "rare" }} /></div>
+    </div>;
+  },
   // What is known about a person, over their picture and name in parts that draw both.
   people: () => {
     const [chosen, choose] = useValue("maya");

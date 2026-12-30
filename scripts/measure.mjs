@@ -42,7 +42,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -1199,12 +1199,23 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 14);
+  eq(at + " decorations shown", worn.length, 20);
   for (const [i, art] of worn.entries()) {
-    eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 112 }[art.size]);
+    eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);
     eq(`${at} decoration ${i} takes no room`, art.same, 1);
   }
+  // A banner fills its width with whole cells of 2.5, and the picture stands 64 over its edge.
+  await p.goto(base + "/pages/profile-banner/");
+  const banner = await p.locator(".interspan-profile-banner").first().evaluate((el) => {
+    const scene = el.firstElementChild.getBoundingClientRect(), canvas = el.querySelector("canvas"), cells = canvas.getBoundingClientRect();
+    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top };
+  });
+  eq(at + " banner height", banner.height, 180);
+  eq(at + " banner cell", banner.cell, 2.5, 0.01);
+  eq(at + " banner rows", banner.rows, 72);
+  eq(at + " banner filled to its end", Number(banner.spare > -0.1 && banner.spare < 2.5), 1);
+  eq(at + " picture over the banner", banner.over, 64);
   // A decoration not earned cannot be picked, and the keys pass it by.
   await p.goto(base + "/pages/decoration-picker/");
   const picker = p.locator(".interspan-decorations").first();

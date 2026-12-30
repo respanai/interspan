@@ -53,6 +53,37 @@ const uses = {
     await crown.click();
     await is("Once earned it can be picked", held, "crown");
   },
+  async moving(p, is) {
+    // Which pictures changed in a moment, by their place on the page.
+    const moved = async () => {
+      const read = () => p.evaluate(() => [...document.querySelectorAll("canvas")].map((el) => el.toDataURL()));
+      const before = await read();
+      await p.waitForTimeout(400);
+      const after = await read();
+      return after.flatMap((one, i) => (one === before[i] ? [] : [i])).join();
+    };
+    const say = async (what, want) => { const got = await moved(); await is(what, `"${got}"`, want); };
+    await say("A banner and its picture move, and in a picker the one picked; what is past the window does not", "0,1,2,3");
+    await p.getByRole("radio", { name: "Leaves" }).hover({ force: true });
+    await say("The one pointed at moves too", "0,1,2,3,4,5");
+    await p.getByRole("radio", { name: "Stars" }).hover({ force: true });
+    await say("One not earned does not, and the one left stops", "0,1,2,3");
+    await is("A small one stands still", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "none");
+    await p.locator(".interspan-avatar[data-size=large]").hover();
+    await is("And hops while it is pointed at", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "interspan-decoration-hop");
+    const crown = await p.evaluate(() => document.querySelector("canvas").toDataURL());
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.waitForTimeout(100);
+    await say("Asked for less motion, all stand still", "");
+    await is("A small one too", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "none");
+    await p.getByRole("button", { name: "Wear" }).click();
+    await p.waitForTimeout(100);
+    await is("Another is drawn as soon as it is worn", (was) => document.querySelector("canvas").toDataURL() !== was, true, crown);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.evaluate(() => document.querySelector("#far").scrollIntoView());
+    await p.waitForTimeout(100);
+    await say("Scrolled to, the last one moves and the first ones wait", "8");
+  },
   async people(p, is) {
     const open = () => [...document.querySelectorAll(".interspan-hover-card:popover-open")].map((e) => e.textContent).join(" + ") || "none";
     const over = async (selector, nth = 0) => { await p.locator(selector).nth(nth).hover(); await p.waitForTimeout(500); };

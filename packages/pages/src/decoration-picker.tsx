@@ -1,7 +1,9 @@
 "use client";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration, DecorationArt } from "./decoration-art";
+import { PixelsMove } from "./pixel-canvas";
+import { ProfileBanner } from "./profile-banner";
 import { say } from "./words";
 
 /** One decoration to pick. */
@@ -15,8 +17,9 @@ export type DecorationChoice = AvatarDecoration & {
 };
 
 /**
- * What someone wears on their face, picked on the face itself. The ones not earned yet are there in gray, with what each
- * takes. None is always first. Arrow keys move the choice, as browsers do.
+ * What someone wears on their face, picked on the face itself, over the banner it brings to their profile. The one picked
+ * moves, and the one under the pointer. The ones not earned yet are there in gray, with what each takes. None is always
+ * first. Arrow keys move the choice, as browsers do.
  */
 export function DecorationPicker(props: {
   /** What it is, in a few words. */
@@ -35,8 +38,14 @@ export function DecorationPicker(props: {
   onChange: (value: DecorationArt | null) => void;
 }) {
   const group = useId();
+  const [over, setOver] = useState<DecorationArt | null>(null);
   const option = (item: DecorationChoice | null) => (
-    <label key={item?.art ?? ""} className="interspan-decoration-option">
+    <label
+      key={item?.art ?? ""}
+      className="interspan-decoration-option"
+      onPointerEnter={(e) => item?.earned && e.pointerType === "mouse" && setOver(item.art)}
+      onPointerLeave={() => setOver(null)}
+    >
       <input
         type="radio"
         name={group}
@@ -45,7 +54,10 @@ export function DecorationPicker(props: {
         disabled={item?.earned === false}
         onChange={() => props.onChange(item?.art ?? null)}
       />
-      <Avatar name={props.name} src={props.src} round={props.round} size="large" decoration={item ?? undefined} />
+      <PixelsMove.Provider value={item !== null && (over === item.art || props.value === item.art)}>
+        {item ? <ProfileBanner decoration={item} /> : null}
+        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={item ?? undefined} />
+      </PixelsMove.Provider>
       <span className="interspan-decoration-name">{item ? item.name : say("None")}</span>
       {item?.description ? <span className="interspan-decoration-description">{item.description}</span> : null}
     </label>

@@ -2679,6 +2679,26 @@
           "target": "components/interspan/decoration-art.ts"
         },
         {
+          "path": "packages/pages/src/pixel-canvas.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-canvas.tsx"
+        },
+        {
+          "path": "packages/pages/src/pixel-decorations.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-decorations.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-grid.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-grid.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-player.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-player.ts"
+        },
+        {
           "path": "packages/pages/src/pixels.ts",
           "type": "registry:file",
           "target": "components/interspan/pixels.ts"
@@ -2740,7 +2760,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
-        "https://interspan.respan.ai/r/avatar.json"
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/profile-banner.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/decoration-picker.css.",
       "files": [
@@ -2753,6 +2774,34 @@
           "path": "packages/pages/src/styles/decoration-picker.css",
           "type": "registry:file",
           "target": "components/interspan/styles/decoration-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-profile-banner",
+      "type": "registry:component",
+      "title": "Interspan profile-banner",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/profile-banner.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/profile-banner.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/profile-banner.tsx"
+        },
+        {
+          "path": "packages/pages/src/pixel-scenes.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-scenes.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/profile-banner.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/profile-banner.css"
         }
       ]
     },
