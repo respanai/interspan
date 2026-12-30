@@ -4,10 +4,13 @@ import { Button, Field, Form, Nav, Stack } from "interspan/pages";
 
 export default function Navigation() {
   const [threads, setThreads] = useState(["Research notes", "Release plan"]);
+  const [open, setOpen] = useState(true);
   const [draft, setDraft] = useState<string>();
   return <Stack gap={16}>
     <Nav current="#thread-0" groups={[{
       name: "Threads",
+      open,
+      onOpenChange: setOpen,
       onAction: () => setDraft(""),
       actionLabel: "New thread",
       items: threads.map((name, id) => ({

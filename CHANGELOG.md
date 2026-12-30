@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.174.0 (2026-12-30)
+## 0.175.0 (2026-12-30)
 
 An app's menu on a phone keeps the sidebar's rhythm
 
@@ -10,6 +10,20 @@ An app's menu on a phone keeps the sidebar's rhythm
 - Page and Header: rows and group names there stand 44 px apart, with 16 more between groups, whether or not a group has an add button. A page with `layout="screen"` had wider gaps than one with `layout="app"`.
 - Page, Header, Nav, Rows and Tiles: the name of something unread takes weight 600, `--interspan-font-weight-unread`. At 500 it was hard to tell from the names beside it.
 - Nav: a row with a badge and no icon is as tall as the rows beside it.
+- The same in `@interspan/solid`.
+
+## 0.174.0 (2026-12-30)
+
+Sidebar groups that fold
+
+- Page, Header and Nav: a group in `nav.groups` takes `open` and `onOpenChange`. Its name becomes the button that opens and closes it, with a folder's arrow, and the page keeps which. The add button stays.
+- Closed, a group still shows the page you are on and the pages whose badge is unread, warning or error.
+- A group that folds takes no `href`: its name does one thing.
+- The same in `@interspan/solid`.
+
+## 0.173.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
 - The same in `@interspan/solid`.
 
 ## 0.173.1 (2026-12-30)

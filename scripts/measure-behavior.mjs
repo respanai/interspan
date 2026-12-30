@@ -39,6 +39,45 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async foldingGroups(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const places = p.locator(".interspan-sidebar");
+    const channels = places.getByRole("button", { name: "Channels", exact: true });
+    const rows = () => [...document.querySelectorAll(":is(.interspan-sidebar, .interspan-menu[data-open]) :is(li > a, .interspan-nav-folder > button)")].filter((e) => e.checkVisibility()).map((e) => e.textContent).join();
+    await is("A group starts as the page says", rows, "general,design3,random,betaBeta,Archive,Logs");
+    await places.getByRole("button", { name: "Archive" }).click();
+    const add = () => Math.round(document.querySelector('.interspan-sidebar [aria-label="New channel"]').getBoundingClientRect().top);
+    const top = await p.evaluate(add);
+    await channels.click();
+    await is("Closed, it keeps the page you are on and what is unread", rows, "general,design3,Logs");
+    await is("Its name says it is closed", () => document.querySelector(".interspan-sidebar .interspan-nav-fold").getAttribute("aria-expanded"), "false");
+    await is("The add button holds still", add, top);
+    await places.getByRole("button", { name: "New channel" }).click();
+    await is("and adds without opening it", () => window.told.join(), "Channels false,add");
+    await p.evaluate(() => window.go("/random"));
+    await is("The page you go to is the one kept", rows, "design3,random,Logs");
+    await p.evaluate(() => window.go("/2025"));
+    await is("A folder that holds the page you are on is kept", rows, "design3,Archive,2025,Logs");
+    await p.evaluate(() => window.go("/general"));
+    await channels.press("Enter");
+    await is("Opened by key, a folder in it is as it was left", rows, "general,design3,random,betaBeta,Archive,2025,Logs");
+    await is("Names closed with nothing kept stand as far apart as groups do", () => {
+      const [, dms, boxes] = [...document.querySelectorAll(".interspan-sidebar .interspan-nav-name")].map((e) => e.getBoundingClientRect());
+      return Math.round(boxes.top - dms.bottom);
+    }, 16);
+    await is("A name's words start where the rows' words do", () => {
+      const left = (e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.round(range.getBoundingClientRect().left); };
+      return left(document.querySelector(".interspan-sidebar .interspan-nav-fold > span")) - left(document.querySelector(".interspan-sidebar li > a"));
+    }, 0);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.getByRole("button", { name: "Menu" }).click();
+    const menu = p.locator(".interspan-menu");
+    await menu.getByRole("button", { name: "Channels", exact: true }).click();
+    await is("In the menu it closes the same way and the menu stays", rows, "general,design3,Logs");
+    await menu.getByRole("button", { name: "DMs" }).click();
+    await is("and opens", rows, "general,design3,Maya,Logs");
+    await is("Each name is a finger high", () => Math.min(...[...document.querySelectorAll(".interspan-menu .interspan-nav-fold")].map((e) => Math.round(parseFloat(getComputedStyle(e, "::after").height)))), 44);
+  },
   async sidebarActions(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const inSidebar = p.locator(".interspan-sidebar");
@@ -67,12 +106,12 @@ const uses = {
       const line = parseFloat(getComputedStyle(document.querySelector(".interspan-menu")).lineHeight);
       const rows = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length);
       return `${rows.length} rows, ${rows.filter((e) => e.getBoundingClientRect().height > line || e.getBoundingClientRect().right > innerWidth).length} off`;
-    }, "10 rows, 0 off");
+    }, "11 rows, 0 off");
     await is("Rows stand 44 apart, a group's name with them, and 16 more stands between groups", () => {
       const middle = (e) => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; };
       const all = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length).map(middle);
       return all.slice(1).map((y, i) => Math.round(y - all[i])).join();
-    }, "44,44,60,44,44,44,60,44,60");
+    }, "44,44,60,44,44,44,60,60,44,60");
     await is("An unread name is bold, a read one is not", () => [...document.querySelectorAll('.interspan-menu a:is([href="/a"], [href="/b"])')].map((e) => getComputedStyle(e).fontWeight).join(), "600,400");
   },
   async decorations(p, is) {
