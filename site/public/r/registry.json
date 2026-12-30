@@ -2717,6 +2717,11 @@
           "target": "components/interspan/award-art.ts"
         },
         {
+          "path": "packages/pages/src/honor-art.ts",
+          "type": "registry:file",
+          "target": "components/interspan/honor-art.ts"
+        },
+        {
           "path": "packages/pages/src/pixels.ts",
           "type": "registry:file",
           "target": "components/interspan/pixels.ts"

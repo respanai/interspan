@@ -2,13 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.0 (2026-12-30)
+## 0.171.0 (2026-12-30)
 
 Status marks as issue trackers draw them
 
 - WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Canceled keeps its color as it is.
 - WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
+## 0.170.0 (2026-12-30)
+
+Badges for the few
+
+- Award and NewAwards: `tier="legendary"`, bands of pink, purple and teal with an ink edge. Decorations take it too.
+- Award and NewAwards: `tier="honor"` is one plate, the reverse of the page, with its picture and name on it at any size and an edge in the same three colors. Not earned yet, it is a gray outline.
+- An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
+- MessageRun: the picture is centered on the name beside it. It hung below.
 - The same in `@interspan/solid`.
 
 ## 0.169.0 (2026-12-30)

@@ -8,11 +8,12 @@ const LEAD = "Nine grays, black and white, eight hues. A color appears only wher
 
 export const metadata = docMetadata("Color", LEAD, "/pages/color/");
 
-// Grays, then hues, then the providers' own colors.
+// Grays, then hues, then the providers' own colors, then an honor's plate.
 const PALETTE: PaletteName[] = [
   ...(["gray-1", "gray-2", "gray-3", "gray-4", "gray-5", "gray-6", "gray-7", "gray-8", "gray-9", "black", "white"] as const),
   ...(["red", "orange", "green", "blue", "teal", "purple", "pink", "brown"] as const),
   ...(["provider-anthropic", "provider-google", "provider-mistral", "provider-meta", "provider-deepseek"] as const),
+  ...(["honor-1", "honor-2", "honor-3", "honor-ground", "honor-ink"] as const),
 ];
 
 // Backgrounds, text, borders and focus, meaning, series.

@@ -2,17 +2,19 @@
 
 const shades = { d: "edge", b: "body", l: "light" } as const;
 
-/** How hard it was to earn, which is its color. Each is plainly worth more than the last: common a dull brown, rare blue, epic purple over pink. */
-export type AwardTier = "common" | "rare" | "epic";
+/** How hard it was to earn, which is its color. Each is plainly worth more than the last: common a dull brown, rare blue, epic purple over pink, legendary all of them and teal in bands. */
+export type AwardTier = "common" | "rare" | "epic" | "legendary";
 
 /** One path: a shade and, in a picture of many colors, which of them. */
 export type PixelPath = { shade: (typeof shades)[keyof typeof shades]; band?: number; d: string };
 
-/** Which of its tier's colors a pixel takes: epic turns halfway down what is drawn. */
-function bandOf(rows: string[], tier: AwardTier | undefined, y: number) {
-  if (tier !== "epic") return undefined;
-  const drawn = rows.flatMap((row, i) => (/[dbl]/.test(row) ? [i] : []));
-  return y * 2 < drawn[0]! + drawn.at(-1)! + 1 ? 0 : 1;
+/** Which of its tier's colors a pixel takes. A legendary edge is ink all round, so the shape holds at the smallest size. */
+function bandOf(rows: string[], tier: AwardTier | undefined, key: string, x: number, y: number) {
+  if (tier === "epic") {
+    const drawn = rows.flatMap((row, i) => (/[dbl]/.test(row) ? [i] : []));
+    return y * 2 < drawn[0]! + drawn.at(-1)! + 1 ? 0 : 1;
+  }
+  return tier === "legendary" && key !== "d" ? Math.floor((x + y) / 3) % 3 : undefined;
 }
 
 const drawn = new Map<string[], Map<AwardTier | undefined, PixelPath[]>>();
@@ -24,11 +26,11 @@ export function pixelPaths(rows: string[], tier?: AwardTier) {
   if (made) return made;
   const paths = new Map<string, PixelPath>();
   rows.forEach((row, y) => {
-    const band = bandOf(rows, tier, y);
     for (let x = 0; x < row.length; ) {
       const key = row[x] as keyof typeof shades;
+      const band = bandOf(rows, tier, key, x, y);
       const start = x;
-      while (x < row.length && row[x] === key) x++;
+      while (x < row.length && row[x] === key && bandOf(rows, tier, key, x, y) === band) x++;
       if (!shades[key]) continue;
       const name = `${key}${band ?? ""}`;
       const path = paths.get(name) ?? { shade: shades[key], band, d: "" };
