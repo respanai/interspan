@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.164.2 (2026-12-30)
+
+- Picker, Menu, Popover and the rest that floats: on a phone, a finger's drag in an open one never scrolls the page behind it, at the end of a list, on its search line or on a list that fits.
+- Picker and Menu: a list no longer shifts as a finger starts to scroll it.
+- The same in `@interspan/solid`.
+
 ## 0.164.1 (2026-12-28)
 
 - Table: on a touch screen a Switch or a Checkbox in a cell of its own takes 44 px. It looks as it did.
