@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.1 (2026-12-30)
+## 0.170.2 (2026-12-30)
 
 Words beside each other stand on one line
 
@@ -10,6 +10,12 @@ Words beside each other stand on one line
 - Avatar and Kbd: the initials and the key are a step smaller than the words beside them, and now share their baseline.
 - Award: a picture alone among words centers on their capitals. It hung a pixel low.
 - WorkBoard: on the board, a card's first line is as tall with nobody on it, so its menu stays on the middle of its ID, on a phone too.
+- The same in `@interspan/solid`.
+
+## 0.170.1 (2026-12-30)
+
+- HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
+- HoverCard: `onArrive` waits for the same, so a page loads nothing for a mouse that stands still.
 - The same in `@interspan/solid`.
 
 ## 0.170.0 (2026-12-30)
