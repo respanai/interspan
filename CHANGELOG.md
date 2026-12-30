@@ -2,6 +2,37 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.174.0 (2026-12-30)
+
+An app's menu on a phone keeps the sidebar's rhythm
+
+- Page and Header: in an app's menu every row and every group's name is one line. A name too long for it ends in an ellipsis.
+- Page and Header: rows and group names there stand 44 px apart, with 16 more between groups, whether or not a group has an add button. A page with `layout="screen"` had wider gaps than one with `layout="app"`.
+- Page, Header, Nav, Rows and Tiles: the name of something unread takes weight 600, `--interspan-font-weight-unread`. At 500 it was hard to tell from the names beside it.
+- Nav: a row with a badge and no icon is as tall as the rows beside it.
+- The same in `@interspan/solid`.
+
+## 0.173.0 (2026-12-30)
+
+Decorations that move, and a banner for the head of a profile
+
+- Avatar: at `size="profile"` a decoration is drawn finer and moves, for five seconds and then while it is pointed at: 48 cells round the face where a small one has 16. Its tier still sets its colors, `legendary` in bands of pink, purple and teal.
+- Avatar: smaller, a decoration keeps its picture and stands still. It moves a pixel at a time while it is pointed at.
+- ProfileBanner: the head of a person's page or card, with the scene of what they wear: northern lights, fireworks, a storm, stars rushing past, fire or falling leaves. An Avatar of size profile stands over its edge. In a HoverCard it is the whole card, to its edges.
+- ProfileBanner moves for five seconds as it comes into view, then while its scene or picture is pointed at.
+- Twelve frames a second, and only what is on screen in a tab in front is drawn. Asked for less motion, each stands still.
+- DecorationPicker: each choice shows its banner. One moves for five seconds as it is picked, and while it is pointed at.
+- The same in `@interspan/solid`.
+
+## 0.172.1 (2026-12-30)
+
+Titles on one line across lists
+
+- Rows to choose from and rows that open something: the room before a title is 24 px in every list with marks, as it was only beside a picture. Lists of people, channels and files stacked on a page start their titles on one line. Titles after an icon or a brand move 8 px.
+- Rows: icons and brands start on the page's edge, as pictures do. Beside pictures an icon stood 4 px in, and a brand was drawn larger than in a list of its own.
+- Rows: when a row's end goes under its words, a picture is centered on the words. It stood 4 px low.
+- The same in `@interspan/solid`.
+
 ## 0.172.0 (2026-12-30)
 
 A heat map of a year, or of a week's hours

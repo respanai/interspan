@@ -12,6 +12,7 @@ export default function Page() {
     <Section name="Round"><Example name="avatar/round" /></Section>
     <Section name="Decorations"><Example name="avatar/decorations" /></Section>
     <Section name="Profile"><Example name="avatar/profile" /></Section>
+    <Section name="Decorations on a profile"><Example name="avatar/profiles" /></Section>
     <Section name="Props"><Props
         of="Avatar"
         rows={[
@@ -20,7 +21,7 @@ export default function Page() {
           ["kind", "person, agent or system. Agents wear inverse ink."],
           ["size", "small in a line of text, large beside a name and its description, profile at the head of a person’s page or card."],
           ["round", "A circle, for a face among round ones."],
-          ["decoration", "Something earned, hung over the edge: { art, tier }. art is laurel, crown, flame, leaves, bolts or stars; tier is an Award’s. It takes no room."],
+          ["decoration", "Something earned, hung over the edge: { art, tier }. art is laurel, crown, flame, leaves, bolts or stars; tier is an Award’s. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer."],
           ["showName", "Sets the name beside the mark."],
           ["description", "More on it, beside the name: a role, a handle."],
           ["detail", "The older name of description"],

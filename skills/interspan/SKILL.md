@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.172.0/interspan-solid-0.172.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.174.0/interspan-solid-0.174.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -55,7 +55,7 @@ Read a component's page before using it, for its props and examples: https://int
 ### Forms
 
 - [Checkbox](https://interspan.respan.ai/pages/checkbox.md): A box to tick beside what it means.
-- [DecorationPicker](https://interspan.respan.ai/pages/decoration-picker.md): What someone earned to wear on their picture, picked on the picture itself.
+- [DecorationPicker](https://interspan.respan.ai/pages/decoration-picker.md): What someone earned to wear on their picture, picked on the picture and its banner.
 - [Dropzone](https://interspan.respan.ai/pages/dropzone.md): An area that takes dropped files.
 - [EmojiPicker](https://interspan.respan.ai/pages/emoji-picker.md): A button that opens emoji to react with, and the few used most beside it.
 - [Field](https://interspan.respan.ai/pages/field.md): A label, a box to write in and one error.
@@ -117,6 +117,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Figures](https://interspan.respan.ai/pages/figures.md): A row of key numbers, each with its label.
 - [FileGrid](https://interspan.respan.ai/pages/file-grid.md): Folders and files to browse.
 - [Inspector](https://interspan.respan.ai/pages/inspector.md): One selected thing, in detail, beside the work or over it.
+- [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.
 - [ProviderLogo](https://interspan.respan.ai/pages/provider-logo.md): A model provider’s logo, as tall as the capitals beside it.
 - [Rows](https://interspan.respan.ai/pages/rows.md): A list of things, one per line: links to open, or rows to choose from beside their detail.
 - [ScrollArea](https://interspan.respan.ai/pages/scroll-area.md): A region that scrolls on its own and fades where there is more.
@@ -171,7 +172,7 @@ Type, measure and alignment.
 - One size per level. Things a person reads as peers (a field’s words, a button’s, an option, a row of a table, a line in the same group) are one size, whatever component draws them. Labels and column names sit a step under them. Kept in: `--interspan-control-font`, `Section`, `Form`, `measure`.
 - A parent never reads smaller than what it holds: a section’s name is at least its items’ size, a page title at least a section’s. Only a number made to be the hero (a stat, a price) stands over its name, on purpose. Kept in: `Section`, `Heading`, `measure`.
 - On a phone, body text is the input’s size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section’s name and what is typed, 13 for everything else, its tables and buttons too. Kept in: `--interspan-font-body`, `--interspan-size-input-phone`.
-- Two weights. Hierarchy comes from size and space before weight. Kept in: `--interspan-font-weight-regular`, `--interspan-font-weight-strong`.
+- Two weights, and a third only for the name of what is unread. Hierarchy comes from size and space before weight. Kept in: `--interspan-font-weight-regular`, `--interspan-font-weight-strong`, `--interspan-font-weight-unread`.
 - A line of reading text stops at about seventy characters. Kept in: `--interspan-size-measure`.
 - Edges align by the letters, not by the boxes around them. Kept in: `text-box: trim-both cap alphabetic`, `measure`.
 - Numbers in a column take equal widths and align at the end. Kept in: `align: "end"`.

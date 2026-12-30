@@ -93,6 +93,44 @@ const uses = {
     await is("Once earned it can be picked", held, "crown");
     await is("Once earned an honor has its colors", honors, "GOATEver earned,Top eng×2 earned,10x engineer earned,MonthFirst earned");
   },
+  async moving(p, is) {
+    // Which pictures changed in a moment, by their place on the page.
+    const moved = async () => {
+      const read = () => p.evaluate(() => [...document.querySelectorAll("canvas")].map((el) => el.toDataURL()));
+      const before = await read();
+      await p.waitForTimeout(400);
+      const after = await read();
+      return after.flatMap((one, i) => (one === before[i] ? [] : [i])).join();
+    };
+    const say = async (what, want) => { const got = await moved(); await is(what, `"${got}"`, want); };
+    await say("A banner and its picture move, and in a picker the one picked; what is past the window does not", "0,1,2,3");
+    await p.waitForTimeout(5000);
+    await say("After five seconds all rest", "");
+    await p.evaluate(() => document.querySelector("#far").scrollIntoView());
+    await p.waitForTimeout(100);
+    await say("The last one plays once it is scrolled to", "8");
+    await p.evaluate(() => scrollTo(0, 0));
+    await p.locator(".interspan-avatar-name").first().hover();
+    await say("Words under a banner do not play it", "");
+    await p.locator(".interspan-profile-banner-scene").first().hover();
+    await say("Its scene plays it and its picture", "0,1");
+    await p.getByRole("radio", { name: "Leaves" }).hover({ force: true });
+    await say("A choice pointed at moves, and what was left rests", "4,5");
+    await p.getByRole("radio", { name: "Stars" }).hover({ force: true });
+    await say("One not earned does not", "");
+    await is("A small one stands still", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "none");
+    await p.locator(".interspan-avatar[data-size=large]").hover();
+    await is("And hops while it is pointed at", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "interspan-decoration-hop");
+    await p.locator(".interspan-profile-banner-scene").first().hover();
+    const crown = await p.evaluate(() => document.querySelector("canvas").toDataURL());
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.waitForTimeout(100);
+    await say("Asked for less motion, all stand still", "");
+    await is("A small one too", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "none");
+    await p.getByRole("button", { name: "Wear" }).click();
+    await p.waitForTimeout(100);
+    await is("Another is drawn as soon as it is worn", (was) => document.querySelector("canvas").toDataURL() !== was, true, crown);
+  },
   async stillMouse(p, is) {
     // Newer versions of Chrome say 0 for how far a page's first move went.
     await p.evaluate(() => { for (const by of ["movementX", "movementY"]) Object.defineProperty(MouseEvent.prototype, by, { get: () => 0 }); });
@@ -188,6 +226,16 @@ const uses = {
     await p.keyboard.press("ArrowDown");
     await p.waitForTimeout(400);
     await is("A row without one shows none", open, "none");
+  },
+  async stackedLists(p, is) {
+    const starts = (selector) => new Set([...document.querySelectorAll(selector)].map((e) => Math.round(e.getBoundingClientRect().left))).size;
+    await is("Titles of stacked lists start on one line, whatever marks they have", starts, 1, ".interspan-rows-title");
+    await is("Their marks start on one line too", starts, 1, ".interspan-rows-brand > *");
+    await is("The last list puts its ends under its words", () => document.querySelectorAll(".interspan-rows[data-stacked]").length, 1);
+    await is("Every mark is centered on its words", () => [...document.querySelectorAll(".interspan-rows li")].every((li) => {
+      const middle = (part) => { const r = li.querySelector(part).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+      return Math.abs(middle(".interspan-rows-brand > *") - middle(".interspan-rows-text")) <= 1;
+    }), true);
   },
   async tabLinks(p, is) {
     const isWhole = () => {
