@@ -270,6 +270,9 @@ a.interspan-message-run-author {
   justify-content: flex-end;
   overflow-wrap: anywhere;
 }
+/* The name stands beside the picture on this side too, with what follows it further in. */
+.interspan-message-run[data-variant="bubble"] :is(.interspan-message-run-who, .interspan-message-run-identity) { flex-direction: row-reverse; }
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-who { justify-content: flex-start; }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-body {
   align-self: flex-end;
   inline-size: fit-content;
@@ -292,6 +295,9 @@ a.interspan-message-run-author {
   }
 }
 .interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
+/* The link's words, not its padding, stand on the message's edge. */
+.interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-thread:has(> .interspan-button) { margin-inline-start: calc(-1 * var(--interspan-space-4)); }
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-thread:has(> .interspan-button) { margin-inline-end: calc(-1 * var(--interspan-space-4)); }
 @container (max-width: 219px) {
   .interspan-message-run-actions .interspan-emoji-quick { display: none; }
 }
@@ -366,19 +372,20 @@ a.interspan-message-run-author {
   grid-area: 2 / 2;
   place-self: center end;
 }
+/* Outgoing messages are the same grid, mirrored. */
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] { grid-template-columns: auto minmax(0, 1fr); }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
-  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  grid-template-columns: fit-content(max(50%, 100% - var(--interspan-space-104))) minmax(0, 1fr);
 }
-.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
-  justify-self: end;
-}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body { justify-self: end; }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot {
   grid-column: 2;
-  container-type: normal;
   justify-content: end;
 }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
   grid-column: 1;
+  justify-self: start;
+  flex-direction: row-reverse;
 }
 @media (hover: hover) and (pointer: fine) {
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
@@ -404,6 +411,8 @@ a.interspan-message-run-author {
   .interspan-message-run-actions { opacity: 1; pointer-events: auto; }
   /* Alone under a message, a mark starts on the words' edge (see Button). */
   .interspan-message-run-foot > .interspan-message-run-actions:only-child { padding-inline-start: 0; }
+  /* One mark alone ends on the edge of an outgoing message. */
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-foot > .interspan-message-run-actions:only-child:has(> :only-child) { padding-inline-end: 0; }
   /* On touch the strip is always in view, so it is quiet: its marks stand on the footer's line with no box, a finger apart. */
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
     padding-inline: 0;

@@ -64,6 +64,36 @@
   width: var(--interspan-control-small-height);
   height: var(--interspan-control-small-height);
 }
+/* The head of a profile: 80, and seven pixels to each of the 16. Its name leads and what is beside it goes under. */
+.interspan-avatar[data-size="profile"] {
+  gap: var(--interspan-space-24);
+}
+.interspan-avatar[data-size="profile"]::before {
+  margin-inline-end: calc(var(--interspan-space-24) * -1);
+}
+.interspan-avatar[data-size="profile"] .interspan-avatar-mark {
+  width: calc(2 * var(--interspan-space-40));
+  height: calc(2 * var(--interspan-space-40));
+  font: var(--interspan-font-title);
+  font-family: var(--interspan-font-family-mono);
+}
+.interspan-avatar[data-size="profile"] .interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(7 * var(--interspan-size-icon));
+}
+.interspan-avatar[data-size="profile"] .interspan-avatar-text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--interspan-space-4);
+}
+.interspan-avatar[data-size="profile"] .interspan-avatar-name {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+}
+.interspan-avatar[data-size="profile"] .interspan-avatar-detail {
+  font: var(--interspan-font-body);
+  letter-spacing: var(--interspan-tracking-body);
+  color: var(--interspan-color-text-secondary);
+}
 .interspan-avatar[data-kind="agent"] .interspan-avatar-mark {
   background: var(--interspan-color-bg-inverse);
   border-color: var(--interspan-color-bg-inverse);

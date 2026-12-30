@@ -9,6 +9,7 @@ const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
   "0.167.0": [
     { name: "Award", example: "award/tiers" },
     { name: "Avatar", example: "avatar/decorations" },
+    { name: "Avatar", example: "avatar/profile" },
     { name: "DecorationPicker", example: "decorationpicker/basic" },
     { name: "MessageRun", example: "messagerun/preview" },
     { name: "Rows", example: "rows/people" },

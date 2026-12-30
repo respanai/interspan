@@ -4,16 +4,23 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## 0.167.0 (2026-12-30)
 
-Badges by tier, decorations to wear on a picture, and a person's card wherever they are drawn
+Badges by tier, decorations to wear on a picture, a picture for the head of a profile, and a person's card wherever they are drawn
 
 - Award and NewAwards: `tier` says how hard a badge is to earn and sets its color however often it was earned: `common` a dull brown, `rare` blue, `epic` purple over pink, `legendary` seven colors in bands with an ink edge. It takes the place of the level and its squares. Without it nothing changes.
 - Avatar: `decoration`, something earned that hangs over the picture's edge: laurel, crown, flame, leaves, bolts or stars, in its tier's colors. It takes no room, so nothing moves when it is put on.
 - MessageRun takes the same as `avatarDecoration`, and Rows and WorkBoard inside `avatar` and `assignee`.
 - DecorationPicker: the choices on someone's own picture. The ones not earned yet are gray and say what they take.
-- Award: twelve more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `bar`, `podium`, `medal`, `coins`, `bubble`, `check` and `list`.
+- Avatar: `size="profile"`, 80 px, with a larger name over its description.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `bar`, `podium`, `medal`, `coins`, `bubble`, `check`, `list`, `second` and `third`.
 - MessageRun: `authorPreview` opens in a HoverCard over the speaker's picture and name. It stays put as the pointer goes from one to the other, and opens as the keyboard reaches the name.
 - Rows: `preview` on an item's `avatar` does the same over its picture and title, in rows to choose from, rows that open something and rows `across`.
 - Rows: a picture `across` has a column of its own. It lay over the title.
+- The same in `@interspan/solid`.
+
+## 0.166.1 (2026-12-30)
+
+- MessageRun: with `variant="bubble"` a message is a received one mirrored. From the end of the line: the picture, the name, then the tag and the time. The reply link ends on the bubble's edge, and the buttons stand at the far side with the menu outermost.
+- MessageRunItem: a small Button as the `thread` starts on the message's edge with its words. It used to stand 4 px in.
 - The same in `@interspan/solid`.
 
 ## 0.166.0 (2026-12-30)
