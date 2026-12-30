@@ -14,6 +14,14 @@ Decorations that move, and a banner for the head of a profile
 - DecorationPicker: each choice shows its banner. One moves for five seconds as it is picked, and while it is pointed at.
 - The same in `@interspan/solid`.
 
+## 0.168.1 (2026-12-30)
+
+A workspace holds still sideways
+
+- AgentWorkspace and ChatWorkspace: work that holds a Table no longer slides sideways by the room the table keeps around itself, 24 px on a phone and 12 on a desktop.
+- ChatWorkspace: the bar no longer slides by a small button's touch area.
+- The same in `@interspan/solid`.
+
 ## 0.168.0 (2026-12-30)
 
 Badges by tier, decorations to wear on a picture, a picture for the head of a profile, and a person's card wherever they are drawn

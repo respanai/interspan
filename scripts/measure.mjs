@@ -1256,6 +1256,30 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} window y`, before.y, 0);
   eq(`${at} transcript/prompt start`, before.contentX, before.promptX);
   eq(`${at} transcript/prompt width`, before.contentWidth, before.promptWidth);
+  // A table's own room and a small button's touch area reach past the edge, and neither lets anything slide sideways.
+  const slid = await p.evaluate(() => {
+    const table = document.createElement("div");
+    table.className = "interspan-table-wrap interspan-scroll";
+    table.innerHTML = '<table class="interspan-table"><tbody><tr><td>Plan</td></tr></tbody></table>';
+    document.querySelector(".interspan-agent-workspace-content").append(table);
+    const button = document.createElement("button");
+    button.className = "interspan-button";
+    Object.assign(button.dataset, { variant: "plain", size: "small", iconOnly: "" });
+    button.style.cssText = "position: absolute; inset-inline-end: -6px";
+    const bar = document.querySelector(".interspan-app-frame-bar");
+    bar.style.position = "relative";
+    bar.append(button);
+    const by = ["[data-interspan-canvas]", ".interspan-app-frame-bar"].map((selector) => {
+      const el = document.querySelector(selector), style = getComputedStyle(el);
+      return style.overflowX === "hidden" ? 0 : el.scrollWidth - el.clientWidth;
+    });
+    table.remove();
+    button.remove();
+    bar.style.position = "";
+    return by;
+  });
+  eq(`${at} work slides sideways`, slid[0], 0);
+  eq(`${at} bar slides sideways`, slid[1], 0);
   eq(`${at} toolbar rules`, before.toolbarRule, 0);
   eq(`${at} footer rules`, before.footerRule, 0);
   // Force a title wrap in the space available to a link inside a narrow reply.
