@@ -35,7 +35,7 @@ export type MessageRunProps = {
   actions?: ReactNode;
   /** Steps back, as a message that was replaced. */
   dimmed?: boolean;
-  /** plain is an open conversation; bubble gives a person's turn a quiet wash and aligns it to the end. */
+  /** plain is an open conversation; bubble is the same message mirrored to the end, its body on a quiet wash. */
   variant?: "plain" | "bubble";
   children: ReactNode;
 };
