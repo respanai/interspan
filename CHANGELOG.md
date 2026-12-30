@@ -2,10 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.164.3 (2026-12-30)
+## 0.165.1 (2026-12-30)
 
 - Picker, Menu, Popover and the rest that floats: on a phone, a finger's drag in an open one never scrolls the page behind it, at the end of a list, on its search line or on a list that fits.
 - Picker and Menu: a list no longer shifts as a finger starts to scroll it.
+- The same in `@interspan/solid`.
+
+## 0.165.0 (2026-12-30)
+
+- Tiles: `badge` on an item ends its title's line with a tag, as it does on Rows. Titles and metas in a row stay on the same lines with or without one.
+- Tiles: a title of one long word, like a file's name, breaks inside its tile.
 - The same in `@interspan/solid`.
 
 ## 0.164.2 (2026-12-30)

@@ -1,3 +1,4 @@
+import { Badge, type BadgeTone } from "./badge";
 import type { FigureRatio } from "./figure";
 import { Image } from "./image";
 import { Anchor } from "./link";
@@ -9,6 +10,8 @@ export type TileItem = {
   title: string;
   /** What goes with the title: a client, a year, a category. */
   meta?: string;
+  /** A tag that ends the title's line: a state, a kind. */
+  badge?: { tone: BadgeTone; label: string };
 };
 
 /** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
@@ -45,7 +48,10 @@ export function Tiles(props: {
             <span className="interspan-tiles-image">
               <Image src={item.src} alt="" sizes={SIZES[props.columns]} priority={i < (props.priority ?? 0)} />
             </span>
-            <span className="interspan-tiles-title">{item.title}</span>
+            <span className="interspan-tiles-head">
+              <span className="interspan-tiles-title">{item.title}</span>
+              {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+            </span>
             {item.meta ? <span className="interspan-tiles-meta">{item.meta}</span> : null}
           </Anchor>
         </li>
