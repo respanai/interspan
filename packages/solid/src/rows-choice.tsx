@@ -1,7 +1,7 @@
 import { createEffect, on, onCleanup, onMount, Show } from "solid-js";
 import { Keyed } from "./keyed";
 import { flag } from "./flag";
-import { Badge, type BadgeTone } from "./badge";
+import { Badge, type BadgeTone, type StatusTone } from "./badge";
 import { Avatar } from "./avatar";
 import { BrandMark, type BrandName } from "./brand-mark";
 
@@ -11,13 +11,16 @@ type RowLine = {
   /** A person instead of a brand, with a fallback when no photo is available. */
   avatar?: { name: string; src?: string };
   title: string;
+  /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
+   * start on one edge. */
+  status?: { tone: StatusTone; label: string };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
-  /** A state beside the trail, in its meaning's color. */
+  /** A tag at the end of the line: Unread, a mark. For how a thing stands use `status`. */
   badge?: { tone: BadgeTone; label: string };
 };
 
@@ -119,6 +122,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   stacked(() => list);
   const chosen = () => props.items.findIndex((item) => item.value === props.value);
   const hasBrands = () => props.items.some((item) => item.brand || item.avatar);
+  const hasStatus = () => props.items.some((item) => item.status);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   createEffect(
     on(
@@ -138,7 +142,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     list.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
-    <ul ref={list} class="interspan-rows" data-choose="" data-compact={flag(props.compact)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
+    <ul ref={list} class="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={flag(hasStatus())} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
       <Keyed each={props.items} by={(item) => item.value}>
         {(item, i) => (
           <li
@@ -148,7 +152,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             tabIndex={i() === chosen() || (chosen() === -1 && i() === 0) ? 0 : -1}
             onClick={() => item().value !== props.value && choose(item().value)}
           >
-            <Line item={item()} hasBrands={hasBrands()} />
+            <Line item={item()} hasBrands={hasBrands()} hasStatus={hasStatus()} />
           </li>
         )}
       </Keyed>
@@ -156,7 +160,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   );
 }
 
-function Line(props: { item: RowLine; hasBrands: boolean }) {
+function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) {
   return (
     <>
       <Show when={props.hasBrands}>
@@ -182,6 +186,12 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
           </span>
         </Show>
       </span>
+      {/* After the title, so a reader hears the name first. It stands before it. */}
+      <Show when={props.hasStatus}>
+        <span class="interspan-rows-status">
+          <Show when={props.item.status}>{(status) => <Badge tone={status().tone}>{status().label}</Badge>}</Show>
+        </span>
+      </Show>
     </>
   );
 }
@@ -191,13 +201,14 @@ export function OpenRows(props: OpenRowsProps) {
   let list!: HTMLUListElement;
   stacked(() => list);
   const hasBrands = () => props.items.some((item) => item.brand || item.avatar);
+  const hasStatus = () => props.items.some((item) => item.status);
   return (
-    <ul ref={list} class="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
+    <ul ref={list} class="interspan-rows" data-open="" data-compact={flag(props.compact)} data-status={flag(hasStatus())} aria-label={props.label}>
       <Keyed each={props.items} by={(item) => item.id}>
         {(item) => (
           <li>
             <button type="button" aria-current={props.current === item().id ? "true" : undefined} onClick={() => item().onOpen()}>
-              <Line item={item()} hasBrands={hasBrands()} />
+              <Line item={item()} hasBrands={hasBrands()} hasStatus={hasStatus()} />
             </button>
           </li>
         )}

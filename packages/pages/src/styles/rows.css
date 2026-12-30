@@ -164,6 +164,37 @@
   inline-size: 100%;
   block-size: 100%;
 }
+/* How a thing stands leads its row, on the title's line. The list measures one column for all its tags, and gives them
+   the same room as the next list when they are short and the page is wide, so titles start on one edge down the page. */
+.interspan-rows[data-status] {
+  display: grid;
+  grid-template-columns: minmax(min(calc(var(--interspan-space-104) + var(--interspan-space-8)), 15%), max-content) minmax(0, 1fr);
+  column-gap: var(--interspan-space-12);
+}
+.interspan-rows[data-status]:has(.interspan-rows-brand) {
+  grid-template-columns: max-content minmax(min(calc(var(--interspan-space-104) + var(--interspan-space-8)), 15%), max-content) minmax(0, 1fr);
+}
+.interspan-rows[data-status] li,
+.interspan-rows[data-status][data-open] button {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+.interspan-rows[data-status][data-choose] li,
+.interspan-rows[data-status][data-open] button {
+  align-content: center;
+  align-items: baseline;
+}
+.interspan-rows-status {
+  order: -1;
+  white-space: nowrap;
+}
+.interspan-rows[data-status] .interspan-rows-brand {
+  order: -2;
+}
+.interspan-rows-status > .interspan-badge {
+  font-size: var(--interspan-text-overline);
+}
 /* Give every title the space up to the end column. Compact lists allow the secondary line to
    truncate here. When stacking is necessary, let the text take the full line so the end can keep
    its natural width and move back beside the title as soon as there is room. */

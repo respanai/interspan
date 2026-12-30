@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type RefObject } from "react";
 import { flag } from "./flag";
-import { Badge, type BadgeTone } from "./badge";
+import { Badge, type BadgeTone, type StatusTone } from "./badge";
 import { Avatar } from "./avatar";
 import { BrandMark, type BrandName } from "./brand-mark";
 
@@ -11,13 +11,16 @@ type RowLine = {
   /** A person instead of a brand, with a fallback when no photo is available. */
   avatar?: { name: string; src?: string };
   title: string;
+  /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
+   * start on one edge. */
+  status?: { tone: StatusTone; label: string };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
-  /** A state beside the trail, in its meaning's color. */
+  /** A tag at the end of the line: Unread, a mark. For how a thing stands use `status`. */
   badge?: { tone: BadgeTone; label: string };
 };
 
@@ -120,6 +123,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   useStacked(list);
   const chosen = props.items.findIndex((item) => item.value === props.value);
   const hasBrands = props.items.some((item) => item.brand || item.avatar);
+  const hasStatus = props.items.some((item) => item.status);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   useEffect(() => {
     list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
@@ -136,7 +140,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     list.current?.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
-    <ul ref={list} className="interspan-rows" data-choose="" data-compact={flag(props.compact)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
+    <ul ref={list} className="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={flag(hasStatus)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
       {props.items.map((item, i) => {
         const isChosen = i === chosen;
         return (
@@ -148,7 +152,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
             onClick={() => item.value !== props.value && choose(item.value)}
           >
-            <Line item={item} hasBrands={hasBrands} />
+            <Line item={item} hasBrands={hasBrands} hasStatus={hasStatus} />
           </li>
         );
       })}
@@ -156,7 +160,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   );
 }
 
-function Line(props: { item: RowLine; hasBrands: boolean }) {
+function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) {
   const { item } = props;
   const description = item.description ?? item.detail;
   return (
@@ -176,6 +180,8 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
           </span>
         )}
       </span>
+      {/* After the title, so a reader hears the name first. It stands before it. */}
+      {props.hasStatus ? <span className="interspan-rows-status">{item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}</span> : null}
     </>
   );
 }
@@ -185,12 +191,13 @@ export function OpenRows(props: OpenRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   useStacked(list);
   const hasBrands = props.items.some((item) => item.brand || item.avatar);
+  const hasStatus = props.items.some((item) => item.status);
   return (
-    <ul ref={list} className="interspan-rows" data-open="" data-compact={flag(props.compact)} aria-label={props.label}>
+    <ul ref={list} className="interspan-rows" data-open="" data-compact={flag(props.compact)} data-status={flag(hasStatus)} aria-label={props.label}>
       {props.items.map((item) => (
         <li key={item.id}>
           <button type="button" aria-current={props.current === item.id ? "true" : undefined} onClick={item.onOpen}>
-            <Line item={item} hasBrands={hasBrands} />
+            <Line item={item} hasBrands={hasBrands} hasStatus={hasStatus} />
           </button>
         </li>
       ))}

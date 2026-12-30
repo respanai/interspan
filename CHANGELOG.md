@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.165.0 (2026-12-30)
+
+- Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line, for Unread and other marks.
+- The same in `@interspan/solid`.
+
 ## 0.164.2 (2026-12-30)
 
 - Table: on a phone, a table with a column that stands under the rest keeps every row, the names and the totals on the same columns. Each row used to space its own cells by what they held.

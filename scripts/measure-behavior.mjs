@@ -611,6 +611,26 @@ const uses = {
     await is("With room again each is back in its column, pictures too", () => [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].slice(1).filter((cell) => cell.querySelector("svg, .interspan-badge") || cell.textContent).length).join(), "4,4,4,4");
   },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
+  // A row's state leads it on its title's line, and the titles of a list start on one edge.
+  async rowStatus(p, is) {
+    const seen = () => [...document.querySelectorAll(".interspan-rows")].map((list) => {
+      const titles = [...list.querySelectorAll(".interspan-rows-title")];
+      const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
+      return [
+        new Set(titles.map((el) => Math.round(el.getBoundingClientRect().left))).size,
+        [...list.querySelectorAll(".interspan-rows-status > .interspan-badge")].map((tag) => {
+          const title = tag.closest("li").querySelector(".interspan-rows-title");
+          return tag.getBoundingClientRect().right < title.getBoundingClientRect().left && Math.abs(middle(tag) - middle(title)) <= 2.5;
+        }).join(),
+        [...list.querySelectorAll("li")].every((row) => Math.abs(middle(row) - middle(row.querySelector(".interspan-rows-body"))) <= 1),
+        list.scrollWidth > list.clientWidth,
+      ].join(" ");
+    }).join("; ");
+    for (const width of [1000, 390, 320]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`Tags lead their titles, which share an edge, in the middle of their rows, at ${width}`, seen, "1 true,true true false; 1 true,true true false");
+    }
+  },
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });
     await phone.goto(p.url());

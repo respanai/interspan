@@ -367,6 +367,17 @@ const scenes = {
     const count = usePolled();
     return <Rows label="Threads" items={[0, 1, 2].map((i) => ({ id: `r${i}`, title: `Row ${i}`, trail: count(), onOpen: nothing }))} />;
   },
+  // How things stand, before their names: long and short tags, a row with none, a second line, an end.
+  rowStatus: () => (
+    <div style={{ padding: "24px" }}>
+      <Rows compact label="Sessions" items={[
+        { id: "a", status: { tone: "warning", label: "Needs attention" }, title: "Stopped by hand", description: "notes on the workstation", trail: "5 h ago", onOpen: nothing },
+        { id: "b", status: { tone: "neutral", label: "Idle" }, title: "Compare", trail: "5 h ago", onOpen: nothing },
+        { id: "c", title: "A name long enough to be cut on a phone and to leave no room for more", trail: "5 h ago", onOpen: nothing },
+      ]} />
+      <Rows label="Boxes" value="x" onChange={nothing} items={[{ value: "x", brand: "x", status: { tone: "success", label: "Online" }, title: "workstation" }, { value: "y", status: { tone: "error", label: "Offline" }, title: "laptop" }]} />
+    </div>
+  ),
   rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");
