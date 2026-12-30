@@ -996,6 +996,9 @@
 .interspan-menu .interspan-nav a {
   width: auto;
 }
+.interspan-menu .interspan-nav li > button {
+  inline-size: 100%;
+}
 /* An app's groups stand further apart than their rows, which are a finger high. */
 .interspan-page[data-layout="app"] .interspan-menu .interspan-nav {
   gap: var(--interspan-space-40);

@@ -56,8 +56,9 @@ export type LogoSize = "regular" | "large";
  * The others open in place, as one product. */
 export type AppSwitch = { items: { name: string; href: string }[]; current: string };
 
-/** A row at the foot of an app's sidebar, above the account: Docs, Support. The one `nav.current` names is the page you are on. */
-export type SecondaryLink = { name: string; href: string; icon?: JSX.Element };
+/** A row at the foot of an app's sidebar, above the account: a page with `href` (Docs, Support), or with `onSelect` a step
+ * done here ("Retry connection"), a button that looks the same. The page `nav.current` names is the one you are on. */
+export type SecondaryLink = { name: string; icon?: JSX.Element } & ({ href: string; onSelect?: never } | { onSelect: () => void; href?: never });
 
 /** The workspace in brief, at the foot of an app's sidebar: up to two figures (what is left, what is spent) that lead to
  * the page they are read on, and the other app this sign-in reaches, one press away. A figure still being read has no
@@ -257,24 +258,46 @@ function AccountRows(props: { items: MenuAction[] }) {
 
 /** Rows that leave the work for a moment, at the foot of an app's sidebar above the account: Docs, Support, What's new.
  * One off the site ends in ↗ and opens in a new tab. */
-function SecondaryRows(props: { items: SecondaryLink[]; current?: string }) {
+function SecondaryRows(props: { items: SecondaryLink[]; current?: string; closeMenu?: () => void }) {
+  const words = (l: SecondaryLink) => (
+    <>
+      {l.icon ? <span class="interspan-nav-icon" aria-hidden="true">{l.icon}</span> : null}
+      <span class="interspan-apps-name">{l.name}</span>
+    </>
+  );
   return (
     <nav class="interspan-nav interspan-sidebar-links" aria-label={say("More")}>
       <ul>
-        <Keyed each={props.items} by={(l) => l.name}>
+        <Keyed each={props.items} by={(l) => l.href ?? l.name}>
           {(l) => {
-            const isOut = () => /^https?:\/\//.test(l().href);
+            const href = () => l().href ?? "";
+            const isOut = () => /^https?:\/\//.test(href());
             return (
               <li>
-                <Anchor href={l().href} aria-current={l().href === props.current ? "page" : undefined} data-icon={flag(!!l().icon)} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
-                  {l().icon ? <span class="interspan-nav-icon" aria-hidden="true">{l().icon}</span> : null}
-                  <span class="interspan-apps-name">{l().name}</span>
-                  <Show when={isOut()}>
-                    <span class="interspan-apps-mark" aria-hidden="true">
-                      ↗
-                    </span>
-                  </Show>
-                </Anchor>
+                <Show
+                  when={l().href === undefined}
+                  fallback={
+                    <Anchor href={href()} aria-current={href() === props.current ? "page" : undefined} data-icon={flag(!!l().icon)} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
+                      {words(l())}
+                      <Show when={isOut()}>
+                        <span class="interspan-apps-mark" aria-hidden="true">
+                          ↗
+                        </span>
+                      </Show>
+                    </Anchor>
+                  }
+                >
+                  <button
+                    type="button"
+                    data-icon={flag(!!l().icon)}
+                    onClick={() => {
+                      props.closeMenu?.();
+                      l().onSelect?.();
+                    }}
+                  >
+                    {words(l())}
+                  </button>
+                </Show>
               </li>
             );
           }}
@@ -736,7 +759,7 @@ export function Header(props: {
             <div class="interspan-menu-phone interspan-menu-actions">{props.actions}</div>
           </Show>
           <Show when={props.secondary?.length}>
-            <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} />
+            <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} closeMenu={() => close(true)} />
           </Show>
           <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
           <Show when={props.account}>
@@ -975,7 +998,7 @@ type PageShape =
       apps?: AppSwitch;
       /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
-      /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗. */
+      /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
       secondary?: SecondaryLink[];
       /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
        * width. It opens the workspaces and the projects of each, with a search once there are many. Not with `apps` or a `name`. */
