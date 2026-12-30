@@ -43,6 +43,7 @@ export default function Page() {
           of="TabLinks"
           rows={[
             ["label", "What the tabs are views of, for a screen reader"],
+            ["variant", "line, or switch for names alone in an app’s bar", "line"],
             ["tabs", "name, href and count for each"],
             ["current", "The open one’s name"],
           ]}

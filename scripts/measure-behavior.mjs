@@ -768,6 +768,48 @@ const uses = {
     await p.setViewportSize({ width: 390, height: 800 });
     await is("On a phone a switch that fills its line has equal options", () => new Set([...document.querySelectorAll(".interspan-segmented")[2].children].map((option) => Math.round(option.getBoundingClientRect().width))).size, 1);
   },
+  async rowActions(p, is) {
+    // With the keys: the row, then its actions, which show while it holds focus.
+    await p.keyboard.press("Tab");
+    await p.keyboard.press("Tab");
+    await is("The keys reach a row's actions", () => `${document.activeElement.getAttribute("aria-label")} ${getComputedStyle(document.activeElement).visibility}`, "Archive visible");
+    await p.keyboard.press("Enter");
+    await is("An action acts without opening the row", () => window.told.join(), "Archive One");
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("rowActions"));
+    await phone.waitForSelector("li[data-actions]");
+    const cdp = await phone.context().newCDPSession(phone);
+    const swipe = async (list, by) => {
+      const box = await phone.locator(".interspan-rows").nth(list).locator("li").first().boundingBox();
+      const y = box.y + box.height / 2, x = by < 0 ? box.x + box.width - 20 : box.x + 20;
+      const touch = (type, at) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: at === undefined ? [] : [{ x: at, y }] });
+      await touch("touchStart", x);
+      for (let i = 1; i <= 8; i++) await touch("touchMove", x + (by * i) / 8);
+      await touch("touchEnd");
+      await phone.waitForTimeout(400);
+    };
+    /** Which rows are swiped, and whether the actions can be pressed: the thing under the middle of each is itself. */
+    const state = () => phone.evaluate(() => [...document.querySelectorAll("li[data-swiped]")].map((li) => [...li.querySelectorAll(".interspan-rows-actions button")].map((b) => {
+      const r = b.getBoundingClientRect();
+      return `${b.getAttribute("aria-label")} ${b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))} ${r.width >= 44 && r.height >= 44}`;
+    }).join()).join("/"));
+    const same = (it) => it;
+    const named = await phone.getByRole("button", { name: "Archive" }).count();
+    await is("A screen reader finds the actions on touch, without the swipe", same, 6, named);
+    await phone.locator(".interspan-rows li > button").first().tap();
+    await is("A tap opens the row", same, "open One", await phone.evaluate(() => window.told.join()));
+    await swipe(0, -90);
+    await is("A swipe toward the start shows the actions", same, "Archive true true,Star true true", await state());
+    await phone.touchscreen.tap(200, 700);
+    await is("A touch elsewhere puts them away", same, "", await state());
+    await swipe(1, 90);
+    await is("Read right to left, the swipe runs the other way", same, "Archive true true,Star true true", await state());
+    await phone.touchscreen.tap(200, 700);
+    await swipe(0, -280);
+    await is("A long swipe does the first, and opens nothing", same, "open One,Archive One", await phone.evaluate(() => window.told.join()));
+    await phone.close();
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },

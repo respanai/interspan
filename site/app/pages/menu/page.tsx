@@ -39,7 +39,7 @@ export default function Page() {
           ["align", "start, or end for a menu at the end of a row, such as a header’s.", "start"],
           ["items[].danger", "Use for destructive actions that open a confirmation.", "false"],
           ["size", "small, large", "small"],
-          ["variant", "secondary, or primary when opening it is the one filled action in view. Not with icon.", "secondary"],
+          ["variant", "secondary, primary when opening it is the one filled action in view, or plain for words with no fill, in an app’s bar. Not with icon.", "secondary"],
         ]}
       />
       </Section>

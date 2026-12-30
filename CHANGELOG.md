@@ -2,10 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.165.2 (2026-12-30)
+## 0.166.1 (2026-12-30)
 
 - MessageRun: with `variant="bubble"` a message is a received one mirrored. From the end of the line: the picture, the name, then the tag and the time. The reply link ends on the bubble's edge, and the buttons stand at the far side with the menu outermost.
 - MessageRunItem: a small Button as the `thread` starts on the message's edge with its words. It used to stand 4 px in.
+- The same in `@interspan/solid`.
+
+## 0.166.0 (2026-12-30)
+
+Lists to scan and act on, as an inbox
+
+- Rows: `across` puts each open row on one line in columns, the title, then `topic` and description, then `note` and trail, so names line up under names and times under times. A list under 560 wide folds each row in two.
+- Rows: `actions` act on an open row without opening it, as Archive does. With a pointer or the keys they show over the row's end, so nothing moves. On touch a swipe shows them, and a long swipe does the first.
+- Rows: `icon` gives a row a mark of the page's own, and `expanded` says that the row's own list is open under it.
+- Rows: an unread mark sits right after the title it marks. It stood at the row's far end.
+- TabLinks: `variant="switch"` shows the names alone, for an app's bar.
+- Menu: `variant="plain"` opens from words with no fill.
+- Writing: `size="reading"` for a letter or a comment.
+- Command: the chosen line keeps its keys. It swapped them for "Run".
 - The same in `@interspan/solid`.
 
 ## 0.165.1 (2026-12-30)
