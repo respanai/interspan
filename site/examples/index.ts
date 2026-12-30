@@ -237,6 +237,7 @@ import tabs_switch from "./tabs/switch";
 import terminalframe_basic from "./terminalframe/basic";
 import text_sizes from "./text/sizes";
 import text_tones from "./text/tones";
+import tiles_badge from "./tiles/badge";
 import tiles_basic from "./tiles/basic";
 import tiles_posts from "./tiles/posts";
 import tiles_provider from "./tiles/provider";
@@ -502,6 +503,7 @@ export const examples = {
   "terminalframe/basic": terminalframe_basic,
   "text/sizes": text_sizes,
   "text/tones": text_tones,
+  "tiles/badge": tiles_badge,
   "tiles/basic": tiles_basic,
   "tiles/posts": tiles_posts,
   "tiles/provider": tiles_provider,
