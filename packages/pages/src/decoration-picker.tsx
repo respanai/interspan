@@ -2,6 +2,8 @@
 import { useId } from "react";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration, DecorationArt } from "./decoration-art";
+import { PixelsOpen } from "./pixel-canvas";
+import { ProfileBanner } from "./profile-banner";
 import { say } from "./words";
 
 /** One decoration to pick. */
@@ -15,8 +17,9 @@ export type DecorationChoice = AvatarDecoration & {
 };
 
 /**
- * What someone wears on their face, picked on the face itself. The ones not earned yet are there in gray, with what each
- * takes. None is always first. Arrow keys move the choice, as browsers do.
+ * What someone wears on their face, picked on the face itself, over the banner it brings to their profile. One moves for a
+ * moment as it is picked, and while it is pointed at. The ones not earned yet are there in gray, with what each takes.
+ * None is always first. Arrow keys move the choice, as browsers do.
  */
 export function DecorationPicker(props: {
   /** What it is, in a few words. */
@@ -45,7 +48,10 @@ export function DecorationPicker(props: {
         disabled={item?.earned === false}
         onChange={() => props.onChange(item?.art ?? null)}
       />
-      <Avatar name={props.name} src={props.src} round={props.round} size="large" decoration={item ?? undefined} />
+      <PixelsOpen.Provider value={item !== null && props.value === item.art}>
+        {item ? <ProfileBanner decoration={item} /> : null}
+        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={item ?? undefined} />
+      </PixelsOpen.Provider>
       <span className="interspan-decoration-name">{item ? item.name : say("None")}</span>
       {item?.description ? <span className="interspan-decoration-description">{item.description}</span> : null}
     </label>

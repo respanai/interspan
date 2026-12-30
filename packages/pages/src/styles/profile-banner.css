@@ -1,0 +1,50 @@
+/* ProfileBanner: a pixel scene from edge to edge, 72 cells high on a page and 60 in a card, and who it is about under it.
+   Its ground is the same in light and dark. A cell is the size of one round an Avatar of size profile. */
+@layer interspan.components {
+.interspan-profile-banner {
+  --interspan-pixel: calc(var(--interspan-space-40) / 16);
+  --interspan-banner-rows: 72;
+  --interspan-banner-over: var(--interspan-space-64);
+  min-width: 0;
+}
+.interspan-profile-banner-scene {
+  block-size: calc(var(--interspan-banner-rows) * var(--interspan-pixel));
+  overflow: hidden;
+}
+/* The scroll margin is the size of a cell for the script, which reads it resolved, in pixels. */
+.interspan-profile-banner-pixels {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  scroll-margin: var(--interspan-pixel);
+  image-rendering: pixelated;
+}
+.interspan-profile-banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--interspan-space-24);
+  padding: 0 var(--interspan-space-24) var(--interspan-space-24);
+}
+/* The picture stands over the scene's edge, and the name goes under it, clear of what hangs on it. */
+.interspan-profile-banner-content > .interspan-avatar[data-size="profile"] {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-block-start: calc(var(--interspan-banner-over) * -1);
+}
+.interspan-profile-banner-content > .interspan-avatar[data-size="profile"]::before {
+  content: none;
+}
+/* In a card it is the card: no padding round it, and one width for every person. */
+.interspan-hover-card:has(> .interspan-profile-banner) {
+  padding: 0;
+}
+.interspan-hover-card > .interspan-profile-banner {
+  --interspan-banner-rows: 60;
+  --interspan-banner-over: var(--interspan-space-40);
+  inline-size: calc(var(--interspan-space-40) * 8);
+  max-inline-size: 100%;
+}
+}
