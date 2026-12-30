@@ -77,6 +77,17 @@ const scenes = {
       <Heatmap label="Empty" by="day" data={[]} />
     </div>;
   },
+  // Something lies over the page, and goes away under a mouse that stands still.
+  stillMouse: () => {
+    const [isCovered, cover] = useValue(true);
+    window.cover = () => cover(() => true);
+    return <div style={{ padding: "160px 24px", width: "480px" }}>
+      <p id="tip"><I.Tooltip content="Words"><Button variant="secondary">Tip</Button></I.Tooltip></p>
+      <p id="card"><I.HoverCard onArrive={tell("arrived")} title="Card" description="A line"><I.Link href="#name">Name</I.Link></I.HoverCard></p>
+      <div id="part"><Rows label="Team" value="maya" onChange={nothing} items={[{ value: "maya", title: "Maya", avatar: { name: "Maya", preview: "About Maya" } }]} /></div>
+      <div id="cover" style={{ position: "fixed", inset: 0, display: isCovered() ? "block" : "none" }} onClick={() => cover(() => false)} />
+    </div>;
+  },
   topLists: () => (
     <div id="lists" style={{ width: "320px" }}>
       <TopLists lists={[

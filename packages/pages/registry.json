@@ -103,6 +103,7 @@
       "files": [
         "tooltip.tsx",
         "float.ts",
+        "mouse-move.ts",
         "styles/tooltip.css"
       ],
       "needs": [
