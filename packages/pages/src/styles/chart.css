@@ -703,59 +703,6 @@ a.interspan-stat:focus-visible {
 .interspan-table-folded .interspan-share-bar {
   display: none;
 }
-/* Against the usual: the name and the words on one line, the bar under them as a Meter's is. The usual is an ink line
-   through the bar, at one place in every row, so the rows read as one drawing. */
-.interspan-against {
-  display: grid;
-  row-gap: var(--interspan-space-24);
-  margin: 0;
-  font: var(--interspan-font-label);
-  letter-spacing: var(--interspan-tracking-label);
-}
-.interspan-against > div {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--interspan-space-12) var(--interspan-space-16);
-}
-.interspan-against :is(dt, dd) {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.interspan-against :is(dt, dd):not(.interspan-against-track) {
-  text-box: trim-both cap alphabetic;
-}
-.interspan-against dd {
-  color: var(--interspan-color-text-secondary);
-  font-variant-numeric: tabular-nums;
-  text-align: end;
-}
-.interspan-against-track {
-  position: relative;
-  grid-column: 1 / -1;
-  block-size: var(--interspan-size-meter);
-  background: var(--interspan-color-border);
-}
-.interspan-against-fill {
-  display: block;
-  block-size: 100%;
-  background: var(--interspan-color-text-tertiary);
-}
-.interspan-against-usual {
-  position: absolute;
-  inset-block: calc(var(--interspan-space-4) * -1);
-  inline-size: var(--interspan-size-line);
-  background: var(--interspan-color-text);
-}
-/* High contrast drops backgrounds: the bar and the usual are drawn as lines. */
-@media (forced-colors: active) {
-  .interspan-against-track {
-    outline: var(--interspan-size-line) solid CanvasText;
-  }
-  .interspan-against-fill,
-  .interspan-against-usual {
-    border-inline-end: var(--interspan-size-focus) solid CanvasText;
-  }
-}
 .interspan-share[data-tone="success"] .interspan-share-fill {
   background: var(--interspan-color-success);
 }

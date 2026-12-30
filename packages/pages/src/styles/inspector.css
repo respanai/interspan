@@ -164,10 +164,6 @@
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
-/* A drawing under a number or a fact is a thing of its own: it stands further off than the number's own note does. */
-.interspan-inspector-section > * + .interspan-against {
-  margin-block-start: var(--interspan-space-12);
-}
 /* A button is as wide as its words, as everywhere else. */
 .interspan-inspector-section > .interspan-button:not([data-full-width]) {
   align-self: flex-start;

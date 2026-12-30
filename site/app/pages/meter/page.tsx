@@ -19,9 +19,6 @@ export default function Page() {
       <Section name="Against a goal">
         <Example name="meter/goal" />
       </Section>
-      <Section name="Against the usual">
-        <Example name="meter/against" />
-      </Section>
       <Section name="Props">
         <Part name="Meter">
           <Props
@@ -43,9 +40,6 @@ export default function Page() {
               ["goal", "The whole is a goal: the percent goes past 100, green once reached and orange before"],
             ]}
           />
-        </Part>
-        <Part name="Against">
-          <Props of="Against" rows={[["items", "One to four measures. Each a name, its value, the usual value, and a label that says the usual with its unit"]]} />
         </Part>
       </Section>
       <Source name="meter" />

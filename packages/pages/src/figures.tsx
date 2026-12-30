@@ -1,10 +1,13 @@
+import type { ReactNode } from "react";
 import { keysOf } from "./keys";
 
 export type FigureItem = {
-  value: string;
+  value: ReactNode;
   name: string;
   /** Among figures that are chosen, one that has nothing to draw: it is read, never pressed. */
   still?: boolean;
+  /** In a panel, a number the rest explain: at title size. */
+  lead?: boolean;
 };
 
 /** Leave all three out and the figures are read. Give them and they choose, by name, what is drawn under them. */
@@ -32,7 +35,7 @@ export function Figures(props: {
   items: FigureItem[];
   /** New figures are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
-  /** small: facts in a panel, three to a row, each name over its value at the size of the text around them. */
+  /** small: facts in a panel, two to a row, each name over its value at the size of the text around them. */
   size?: "small";
 } & FiguresChoice) {
   const keys = keysOf(props.items.map((item) => item.name));
@@ -60,7 +63,7 @@ export function Figures(props: {
   return (
     <dl className="interspan-figures" data-size={props.size} aria-busy={props.loading || undefined}>
       {props.items.map((item, i) => (
-        <div key={keys[i]}>
+        <div key={keys[i]} data-lead={item.lead ? "" : undefined}>
           <dt>{item.name}</dt>
           <dd>{item.value}</dd>
         </div>

@@ -5,9 +5,10 @@ export default function FiguresSmall() {
     <Figures
       size="small"
       items={[
-        { name: "Size", value: "720p" },
-        { name: "Frame rate", value: "5 fps" },
-        { name: "Questions", value: "3" },
+        { name: "Cost", value: "$1.62", lead: true },
+        { name: "Length", value: "2:54:00", lead: true },
+        { name: "Started", value: "Dec 29, 00:12" },
+        { name: "Ended", value: "Dec 29, 03:06" },
       ]}
     />
   );

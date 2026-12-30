@@ -1,6 +1,4 @@
-import type { JSX } from "solid-js";
 import { compact, type ChartFormat } from "./chart-format";
-import { Keyed } from "./keyed";
 import { say } from "./words";
 
 /**
@@ -64,53 +62,5 @@ export function Share(props: {
         <span class="interspan-share-fill" style={{ "inline-size": `${part() * 100}%` }} />
       </span>
     </span>
-  );
-}
-
-export type AgainstItem = {
-  /** What is measured: "Length". */
-  name: string;
-  value: number;
-  /** The same measure of the usual one. */
-  usual: number;
-  /** The usual one in words, with its unit: "1:40:00", "$0.56". */
-  label: string;
-};
-
-/** How many times the usual, in words. Within 5 percent it is the usual. */
-function timesOf(item: AgainstItem) {
-  const times = item.usual > 0 ? item.value / item.usual : 0;
-  if (Math.abs(times - 1) < 0.05) return say("The usual {usual}", { usual: item.label });
-  const shown = times < 0.1 ? "<0.1" : times < 10 ? String(Math.round(times * 10) / 10) : String(Math.round(times));
-  return say("{times} the usual {usual}", { times: `${shown}×`, usual: item.label });
-}
-
-/** The longest bar's end, in times the usual. At least twice, so the usual never stands past the middle. */
-const reachOf = (items: readonly AgainstItem[]) => Math.max(2, ...items.map((item) => (item.usual > 0 ? item.value / item.usual : 0)));
-
-/**
- * One thing against the usual one, a bar for each measure. The usual stands at one place in all of them, as a line, so a
- * bar past it says at once which measure is out of the ordinary. Neither side is good or bad, so nothing takes a color.
- */
-export function Against(props: {
-  /** One to four measures, the one that explains most first. */
-  items: readonly AgainstItem[];
-}): JSX.Element {
-  const reach = () => reachOf(props.items);
-  return (
-    <dl class="interspan-against">
-      <Keyed each={props.items} by={(item) => item.name}>
-        {(item) => (
-          <div>
-            <dt>{item().name}</dt>
-            <dd>{timesOf(item())}</dd>
-            <dd class="interspan-against-track" aria-hidden="true">
-              <span class="interspan-against-fill" style={{ "inline-size": `${((item().usual > 0 ? item().value / item().usual : 0) / reach()) * 100}%` }} />
-              <span class="interspan-against-usual" style={{ "inset-inline-start": `${100 / reach()}%` }} />
-            </dd>
-          </div>
-        )}
-      </Keyed>
-    </dl>
   );
 }

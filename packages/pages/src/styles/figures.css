@@ -107,7 +107,7 @@
 }
 /* In a panel: a name over its value, as a Stat's stands, and no larger than the text around them. */
 .interspan-figures[data-size="small"] {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--interspan-unit) * 10, (100% - 2 * var(--interspan-space-16)) / 3)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--interspan-unit) * 10, (100% - var(--interspan-space-16)) / 2)), 1fr));
   gap: var(--interspan-space-24) var(--interspan-space-16);
 }
 .interspan-figures[data-size="small"] div {
@@ -121,5 +121,12 @@
   font: var(--interspan-font-body);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
+  /* A name or a link in a panel wraps: only numbers hold their line. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.interspan-figures[data-size="small"] [data-lead] dd {
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
 }
 }
