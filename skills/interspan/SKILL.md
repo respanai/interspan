@@ -154,6 +154,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [AreaChart](https://interspan.respan.ai/pages/area-chart.md): Parts of a whole over time, stacked.
 - [BarChart](https://interspan.respan.ai/pages/bar-chart.md): A bar for each row. Series stack.
 - [ChartPanel](https://interspan.respan.ai/pages/chart-panel.md): A chart with its name, its figure and what can be done with it.
+- [Heatmap](https://interspan.respan.ai/pages/heatmap.md): How much happened, day by day or hour by hour.
 - [LineChart](https://interspan.respan.ai/pages/line-chart.md): Values over time, one line per series.
 - [Meter](https://interspan.respan.ai/pages/meter.md): How much of a limit is used.
 - [Progress](https://interspan.respan.ai/pages/progress.md): How far a body of work has come, part by part.

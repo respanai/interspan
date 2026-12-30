@@ -134,6 +134,8 @@ type Aiming = {
   onPick: (row: number, series: string | undefined) => void;
   /** Given, two rows can be chosen by dragging, or with Shift and the arrow keys. */
   onZoom?: (from: number, to: number) => void;
+  /** Where a key goes from the row in focus, where rows stand in more than one line. Left out, the arrows go one row on or back. */
+  move?: (key: string, now: number | null) => number | undefined;
 };
 
 /** The row a key moves to, from the one in focus. */
@@ -151,7 +153,7 @@ const moved = (key: string, n: number, now: number | null): number | undefined =
  * Which row is in focus, under the pointer or moved to with the arrow keys, and the span of rows being chosen to zoom into.
  * `on` is what the plot listens to.
  */
-export function useActive(count: number, { aim, onPick, onZoom }: Aiming) {
+export function useActive(count: number, { aim, onPick, onZoom, move }: Aiming) {
   const [chosen, setChosen] = useState<Aim | null>(null);
   const [anchor, setAnchor] = useState<number | null>(null);
   // A drag ends in a click, which picks nothing.
@@ -200,7 +202,7 @@ export function useActive(count: number, { aim, onPick, onZoom }: Aiming) {
       setAnchor(null);
     },
     onKeyDown: (e: KeyboardEvent) => {
-      const to = count ? moved(e.key, count, active) : undefined;
+      const to = count ? (move ?? ((key, from) => moved(key, count, from)))(e.key, active) : undefined;
       if (to !== undefined) {
         e.preventDefault();
         setAnchor(onZoom && e.shiftKey ? (anchor ?? active) : null);
@@ -246,7 +248,8 @@ export type ChartName = { label: string; at: number; tone?: ChartTone; shade?: S
  * The plot is measured; labels are placed in percent of it, so they sit on their lines at any size.
  */
 export function ChartFrame({ plotRef, ...props }: {
-  kind: "line" | "bar";
+  /** What it draws. A heat map is of days or of hours. */
+  kind: "line" | "bar" | "day" | "hour";
   label: string;
   size: ChartSize;
   /** Beside the plot: labels and where they stand, 0 at the bottom and 1 at the top. The value axis, or a horizontal chart's names. */
