@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 import { awardArt, type AwardArt } from "./award-art";
 import { flag } from "./flag";
-import { honorArt, honorPath, honorSays, type HonorArt } from "./honor-art";
+import { honorArt, honorPath, type HonorArt } from "./honor-art";
 import { Anchor } from "./link";
 import { awardLevel, pixelPaths, type AwardTier } from "./pixels";
 import { say } from "./words";
@@ -91,16 +91,9 @@ export function Award(props: {
   );
 }
 
-/** The name, where it leads, and how many times from 2 up. What its picture draws of it is read out and not written. */
-function Title(props: { name: string; drawn?: string; count: number; href?: string }) {
-  const name = () => (
-    <span class="interspan-award-name">
-      <Show when={props.drawn}>
-        <span class="interspan-visually-hidden">{props.drawn}</span>
-      </Show>
-      {props.name.slice(props.drawn?.length)}
-    </span>
-  );
+/** The name, where it leads, and how many times from 2 up. */
+function Title(props: { name: string; count: number; href?: string }) {
+  const name = () => <span class="interspan-award-name">{props.name}</span>;
   return (
     <span class="interspan-award-title">
       <Show when={props.href} fallback={name()}>
@@ -120,7 +113,7 @@ function Honor(props: { name: string; art: HonorArt; count: number; size?: "smal
         <svg class="interspan-award-emblem" viewBox={`0 0 ${honorArt[props.art][0]!.length} 14`} shape-rendering="crispEdges" aria-hidden="true">
           <path d={honorPath(props.art)} />
         </svg>
-        <Title name={props.name} drawn={honorSays(props.art, props.name)} count={props.count} href={props.href} />
+        <Title name={props.name} count={props.count} href={props.href} />
       </span>
       <Show when={props.size === "large" && props.description}>
         <span class="interspan-award-description">{props.description}</span>

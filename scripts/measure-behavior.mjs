@@ -44,7 +44,6 @@ const uses = {
     const crown = p.getByRole("radio", { name: /Crown/ });
     const honors = () => [...document.querySelectorAll('.interspan-award[data-tier="honor"]')].map((e) => `${e.textContent} ${e.dataset.level ?? "earned"}`).join();
     await is("An honor always says its name, and is an outline until it is earned", honors, "GOATEver earned,Top eng×2 earned,10x engineer earned,MonthFirst 0");
-    await is("A picture that says 10x leaves the rest to write", () => [...document.querySelectorAll(".interspan-award-plate")].filter((e) => /10x/.test(e.textContent)).map((e) => e.querySelector(".interspan-award-name").lastChild.textContent).join(), "engineer");
     await is("Its name leads to who holds it", () => document.querySelector(".interspan-award-plate a").getAttribute("href"), "#maya");
     await is("A tier says no level, and a badge without one does", () => [...document.querySelectorAll('.interspan-award:not([data-tier="honor"])')].map((e) => [e.dataset.tier, e.querySelectorAll(".interspan-award-steps").length].join(" ")).join(), "common 0, 1");
     await crown.click({ force: true });

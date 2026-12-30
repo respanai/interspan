@@ -71,6 +71,3 @@ export type HonorArt = keyof typeof honorArt;
 /** A picture as one path, each run of pixels a bar of its own. */
 export const honorPath = (art: HonorArt) =>
   honorArt[art].flatMap((row, y) => [...row.matchAll(/x+/g)].map(({ 0: run, index }) => `M${index} ${y}h${run.length}v1h-${run.length}z`)).join("");
-
-/** What a picture already says of a name, so the plate doesn't write it twice: "10x" for honorTen. */
-export const honorSays = (art: HonorArt, name: string) => (art === "honorTen" && name.startsWith("10x ") ? "10x " : "");

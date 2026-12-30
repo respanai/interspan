@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { awardArt, type AwardArt } from "./award-art";
 import { flag } from "./flag";
-import { honorArt, honorPath, honorSays, type HonorArt } from "./honor-art";
+import { honorArt, honorPath, type HonorArt } from "./honor-art";
 import { Anchor } from "./link";
 import { awardLevel, pixelPaths, type AwardTier } from "./pixels";
 import { say } from "./words";
@@ -86,14 +86,9 @@ export function Award(props: {
   );
 }
 
-/** The name, where it leads, and how many times from 2 up. What its picture draws of it is read out and not written. */
-function Title(props: { name: string; drawn?: string; count: number; href?: string }) {
-  const name = (
-    <span className="interspan-award-name">
-      {props.drawn ? <span className="interspan-visually-hidden">{props.drawn}</span> : null}
-      {props.name.slice(props.drawn?.length)}
-    </span>
-  );
+/** The name, where it leads, and how many times from 2 up. */
+function Title(props: { name: string; count: number; href?: string }) {
+  const name = <span className="interspan-award-name">{props.name}</span>;
   return (
     <span className="interspan-award-title">
       {props.href ? <Anchor href={props.href}>{name}</Anchor> : name}
@@ -109,7 +104,7 @@ function Honor(props: { name: string; art: HonorArt; count: number; size?: "smal
         <svg className="interspan-award-emblem" viewBox={`0 0 ${honorArt[props.art][0]!.length} 14`} shapeRendering="crispEdges" aria-hidden="true">
           <path d={honorPath(props.art)} />
         </svg>
-        <Title name={props.name} drawn={honorSays(props.art, props.name)} count={props.count} href={props.href} />
+        <Title name={props.name} count={props.count} href={props.href} />
       </span>
       {props.size === "large" && props.description ? <span className="interspan-award-description">{props.description}</span> : null}
     </span>
