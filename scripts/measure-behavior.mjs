@@ -132,6 +132,16 @@ const uses = {
     await p.waitForTimeout(400);
     await is("A row without one shows none", open, "none");
   },
+  async stackedLists(p, is) {
+    const starts = (selector) => new Set([...document.querySelectorAll(selector)].map((e) => Math.round(e.getBoundingClientRect().left))).size;
+    await is("Titles of stacked lists start on one line, whatever marks they have", starts, 1, ".interspan-rows-title");
+    await is("Their marks start on one line too", starts, 1, ".interspan-rows-brand > *");
+    await is("The last list puts its ends under its words", () => document.querySelectorAll(".interspan-rows[data-stacked]").length, 1);
+    await is("Every mark is centered on its words", () => [...document.querySelectorAll(".interspan-rows li")].every((li) => {
+      const middle = (part) => { const r = li.querySelector(part).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+      return Math.abs(middle(".interspan-rows-brand > *") - middle(".interspan-rows-text")) <= 1;
+    }), true);
+  },
   async tabLinks(p, is) {
     const isWhole = () => {
       const row = document.querySelector(".interspan-tabs-list").getBoundingClientRect();
