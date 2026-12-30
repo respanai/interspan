@@ -421,6 +421,42 @@ a.interspan-message-run-author {
     color: var(--interspan-color-text-tertiary);
   }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
+  /* They stand beside the message, on its first line, so a message takes no more height than its words. */
+  .interspan-message-run-item[data-floating-actions],
+  .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) { grid-template-columns: minmax(0, 1fr) auto; }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body { grid-area: 1 / 1; align-self: start; }
+  /* Plain messages in a row have no box to part them, and each keeps a finger's room for its mark. */
+  .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-items:has(.interspan-message-run-item[data-floating-actions]) { gap: var(--interspan-space-24); }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    grid-area: 1 / 2;
+    align-self: start;
+    /* The words are trimmed to their capitals, so the mark takes that room and overhangs it. */
+    margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
+  }
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot { grid-area: 2 / 1 / auto / -1; }
+  /* Outgoing they stand right before the bubble, whatever its width. */
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions],
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) {
+    grid-template-columns: minmax(min-content, 1fr) auto;
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body {
+    grid-column: 2;
+    max-inline-size: 100%;
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    grid-column: 1;
+    justify-self: end;
+    margin-block: calc(var(--interspan-space-12) + (1cap - var(--interspan-control-small-height)) / 2) 0;
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot { grid-column: 1 / -1; }
+}
+/* When what is under it was sent: in the middle, as far from the messages above as from those below. */
+.interspan-message-stamp {
+  color: var(--interspan-color-text-tertiary);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 .interspan-chat-reference {
   display: inline-flex;

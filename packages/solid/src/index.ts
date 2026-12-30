@@ -24,7 +24,7 @@ export { AppFrame } from "./app-frame";
 export { EmojiPicker, type EmojiChoice, type EmojiGroup, type EmojiPickerProps } from "./emoji-picker";
 export { Picker, type PickerOption, type PickerRange } from "./picker";
 export type { ProjectScope } from "./scope-picker";
-export { Menu, ContextMenu, SplitButton, type MenuAction, type MenuItem, type MenuOption } from "./menu";
+export { Menu, ContextMenu, SplitButton, type MenuAction, type MenuItem, type MenuOption, type MenuReactions } from "./menu";
 export { Popover, type PopoverWidth } from "./popover";
 export { Toolbar, ControlColumn } from "./toolbar";
 export { StickyRow } from "./sticky-row";
@@ -99,6 +99,6 @@ export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type Pro
 export { DiffBlock, DiffStat, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";
 export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from "./agent-workspace";
 export { ChatWorkspace, type ChatWorkspaceProps } from "./chat-workspace";
-export { MessageRun, MessageRunItem, MessageQuote, type MessageQuoteProps, MessageReaction, type MessageRunProps, type MessageRunItemProps, type MessageReactionProps } from "./message-run";
+export { MessageRun, MessageRunItem, MessageStamp, MessageQuote, type MessageQuoteProps, MessageReaction, type MessageRunProps, type MessageRunItemProps, type MessageReactionProps } from "./message-run";
 export { ChatReference, type ChatReferenceProps } from "./chat-reference";
 export { setLanguage, WORDS, type Word, type Words } from "./words";
