@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.2 (2026-12-30)
+## 0.171.1 (2026-12-30)
 
 Words beside each other stand on one line
 
@@ -10,6 +10,18 @@ Words beside each other stand on one line
 - Avatar and Kbd: the initials and the key are a step smaller than the words beside them, and now share their baseline.
 - Award: a picture alone among words centers on their capitals. It hung a pixel low.
 - WorkBoard: on the board, a card's first line is as tall with nobody on it, so its menu stays on the middle of its ID, on a phone too.
+- The same in `@interspan/solid`.
+
+## 0.171.0 (2026-12-30)
+
+A conversation on a phone reads like a messenger
+
+- MessageStamp: when the messages under it were sent, in the middle of the conversation.
+- MessageRunItem: on touch, `floatingActions` stand beside the message's first line, not on a row under it. Give them one mark there, a Menu.
+- MessageRun: on touch, plain messages in a row stand 24 px apart, so two short ones no longer read as one.
+- Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
+- Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
+- PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
 - The same in `@interspan/solid`.
 
 ## 0.170.1 (2026-12-30)

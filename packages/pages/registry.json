@@ -1,5 +1,5 @@
 {
-  "version": "0.170.2",
+  "version": "0.171.1",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -359,7 +359,8 @@
         "button",
         "link",
         "text",
-        "kbd"
+        "kbd",
+        "emoji-picker"
       ]
     },
     "popover": {
@@ -878,6 +879,9 @@
         "rename-input.tsx",
         "styles/rename.css",
         "styles/heading.css"
+      ],
+      "needs": [
+        "link"
       ]
     },
     "video": {
@@ -1036,5 +1040,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.170.2/interspan-solid-0.170.2.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.171.1/interspan-solid-0.171.1.tgz"
 }

@@ -211,4 +211,31 @@
     display: none;
   }
 }
+/* The controls beside the words, on their last line, as a messenger has them. Files, a preview and a context strip keep the whole width. */
+.interspan-promptbox[data-variant="line"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-auto-flow: dense; /* The controls come after the words on the page and go back to the words' own row. */
+  align-items: end;
+}
+.interspan-promptbox[data-variant="line"] > * { grid-column: 1 / -1; }
+.interspan-promptbox[data-variant="line"] > .interspan-promptbox-input {
+  grid-column: 2;
+  align-self: center;
+  padding-inline: var(--interspan-space-8);
+}
+.interspan-promptbox[data-variant="line"] > .interspan-promptbox-bar { display: contents; }
+.interspan-promptbox[data-variant="line"] :is(.interspan-promptbox-leading, .interspan-promptbox-trailing) {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+  /* As tall as one line of words, so a small control stands on the middle of the last. */
+  font: var(--interspan-font-body);
+  min-block-size: calc(1lh + var(--interspan-space-12) * 2);
+  padding: var(--interspan-space-4);
+}
+.interspan-promptbox[data-variant="line"] .interspan-promptbox-leading { grid-column: 1; }
+.interspan-promptbox[data-variant="line"] .interspan-promptbox-trailing { grid-column: 3; }
 }
