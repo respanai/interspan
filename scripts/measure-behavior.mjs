@@ -481,6 +481,28 @@ const uses = {
     await p.mouse.click(5, 5);
     await is("A press outside closes the list, not the dialog", () => [window.told.join(), document.querySelectorAll(".interspan-picker-panel").length].join(), ",0");
   },
+  async reactions(p, is) {
+    const opener = p.getByRole("button", { name: "Actions" });
+    const active = () => document.querySelector("[role=menu] [data-active]")?.getAttribute("aria-label") ?? document.querySelector("[role=menu] [data-active]")?.textContent;
+    await opener.press("Enter");
+    await is("A menu with reactions opens on the first", active, "Ant");
+    await is("Yours are ticked", () => [...document.querySelectorAll("[role=menuitemcheckbox]")].map((e) => e.ariaChecked).join(), "false,true");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowRight");
+    await is("Right goes along the row", active, "More reactions");
+    await p.keyboard.press("ArrowDown");
+    await is("Down goes past it", active, "Reply");
+    await p.keyboard.press("ArrowUp");
+    await p.keyboard.press("Enter");
+    await is("One is given and the menu closes", () => [window.told.join(), document.querySelectorAll("[role=menu]").length, document.activeElement.textContent].join(), "a true,0,Actions");
+    await opener.click();
+    await p.getByRole("menuitemcheckbox", { name: "Bee" }).click();
+    await is("Yours is taken back", () => window.told.join(), "a true,b false");
+    await opener.click();
+    await p.getByRole("menuitem", { name: "More reactions" }).click();
+    await p.getByRole("button", { name: "Cat" }).click();
+    await is("All the others open from its end", () => [window.told.at(-1), document.activeElement.textContent].join(), "c true,Actions");
+  },
   async emptyMenu(p, is) {
     const button = p.getByRole("button", { name: "Actions" });
     await button.press("Enter").catch(() => {});
