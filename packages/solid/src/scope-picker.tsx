@@ -180,7 +180,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
       onPointerMove={(e) => e.pointerType !== "touch" && onProject(row.index)}
       onClick={() => pick(row.project.id)}
     >
-      <span class="interspan-picker-option-label">{row.project.name}</span>
+      <span class="interspan-picker-option-label"><span class="interspan-picker-name">{row.project.name}</span></span>
       <span class="interspan-picker-tick" aria-hidden="true" />
     </div>
   );
@@ -269,7 +269,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                                 onPointerMove={(e) => onWorkspace(e, index())}
                                 onClick={() => toProjects(space)}
                               >
-                                <span class="interspan-picker-option-label">{space.name}</span>
+                                <span class="interspan-picker-option-label"><span class="interspan-picker-name">{space.name}</span></span>
                                 <span class="interspan-picker-tick" aria-hidden="true" />
                               </div>
                             )}

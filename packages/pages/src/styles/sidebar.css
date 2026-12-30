@@ -427,9 +427,6 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar .interspan-nav-icon + .interspan-apps-name {
   margin-inline-end: auto;
 }
-.interspan-sidebar .interspan-command-trigger-label {
-  text-box: none;
-}
 /* An app may keep search beside the brand. Keep the full target and accessible name.
    A Command without an icon still shows its label. */
 .interspan-sidebar-brand {
