@@ -1,6 +1,8 @@
 // interspan/charts: charts drawn by Interspan, apart from the pages entry so a page with no chart carries none of this.
 export { LineChart, AreaChart } from "./line-chart";
 export { BarChart } from "./bar-chart";
+export { Heatmap } from "./heatmap";
+export type { HeatDay, HeatHour, HeatmapProps } from "./heat";
 export { ChartPanel, type ChartPanelProps, type ChartPanelState, type PanelChart } from "./chart-panel";
 export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";

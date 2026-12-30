@@ -2,13 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.172.0 (2026-12-30)
+## 0.173.0 (2026-12-30)
 
 Sidebar groups that fold
 
 - Page, Header and Nav: a group in `nav.groups` takes `open` and `onOpenChange`. Its name becomes the button that opens and closes it, with a folder's arrow, and the page keeps which. The add button stays.
 - Closed, a group still shows the page you are on and the pages whose badge is unread, warning or error.
 - A group that folds takes no `href`: its name does one thing.
+- The same in `@interspan/solid`.
+
+## 0.172.0 (2026-12-30)
+
+A heat map of a year, or of a week's hours
+
+- Heatmap, from `interspan/charts`: `by="day"` draws the last year with a column for each week and the months over it, `by="hour"` the hours of a week. It fills its width with square cells. Where a year has no room, as on a phone, the cells keep their size and the latest weeks show.
+- Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take a legendary badge's bands. Each step is further from the page than the last, in light and in dark.
+- Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
 - The same in `@interspan/solid`.
 
 ## 0.171.0 (2026-12-30)
