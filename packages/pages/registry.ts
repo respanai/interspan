@@ -22,7 +22,7 @@ export const registry = {
   button: { files: ["button.tsx", "copy-button.tsx", "word-button.tsx", "styles/button.css"], needs: ["link", "tooltip"] },
   link: { files: ["link.tsx", "link-opening.ts", "styles/link.css"] },
   table: { files: ["table.tsx", "table-lines.ts", "table-press.ts", "table-resize.ts", "styles/table.css"], needs: ["button", "tooltip", "checkbox", "menu", "picker", "link"] },
-  tooltip: { files: ["tooltip.tsx", "float.ts", "styles/tooltip.css"], needs: ["kbd"] },
+  tooltip: { files: ["tooltip.tsx", "float.ts", "mouse-move.ts", "styles/tooltip.css"], needs: ["kbd"] },
   amount: { files: ["amount.tsx", "chart-format.ts", "styles/amount.css"], needs: ["tooltip"] },
   name: { files: ["name.tsx", "name-marks.ts", "styles/name.css"], needs: ["button", "link", "tooltip"] },
   "time-zone": { files: ["time-zone.tsx"] },
