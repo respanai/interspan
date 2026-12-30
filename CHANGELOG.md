@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.171.1 (2026-12-30)
+## 0.172.1 (2026-12-30)
 
 Words beside each other stand on one line
 
@@ -10,6 +10,15 @@ Words beside each other stand on one line
 - Avatar and Kbd: the initials and the key are a step smaller than the words beside them, and now share their baseline.
 - Award: a picture alone among words centers on their capitals. It hung a pixel low.
 - WorkBoard: on the board, a card's first line is as tall with nobody on it, so its menu stays on the middle of its ID, on a phone too.
+- The same in `@interspan/solid`.
+
+## 0.172.0 (2026-12-30)
+
+A heat map of a year, or of a week's hours
+
+- Heatmap, from `interspan/charts`: `by="day"` draws the last year with a column for each week and the months over it, `by="hour"` the hours of a week. It fills its width with square cells. Where a year has no room, as on a phone, the cells keep their size and the latest weeks show.
+- Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take a legendary badge's bands. Each step is further from the page than the last, in light and in dark.
+- Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
 - The same in `@interspan/solid`.
 
 ## 0.171.0 (2026-12-30)

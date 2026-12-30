@@ -900,6 +900,46 @@ const uses = {
     await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
     await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
   },
+  async heat(p, is) {
+    const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
+    const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
+    const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
+    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×184 2×72 3×72", 0);
+    await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
+    await is("Days all alike are all the first step", steps, "0×367 1×2", 1);
+    await is("A chart that loads is as tall as one that is drawn", () => [3, 4].map((i) => document.querySelectorAll(".interspan-chart-plot")[i].offsetHeight - document.querySelector(".interspan-chart-plot").offsetHeight).join(), "0,0");
+    await plot(0).focus();
+    await p.keyboard.press("End");
+    await is("End goes to the day still running", tip, "Dec 31, 2026, so far: 4");
+    await p.keyboard.press("ArrowRight");
+    await is("No key goes past it", tip, "Dec 31, 2026, so far: 4");
+    await p.keyboard.press("ArrowLeft");
+    await is("Left goes a week back", tip, "Dec 24, 2026: 7");
+    await p.keyboard.press("ArrowDown");
+    await is("Down goes to the next day", tip, "Dec 25, 2026: 8");
+    await p.keyboard.press("Enter");
+    await is("Enter chooses its row", () => window.told.join(), "day 358");
+    const box = await plot(0).boundingBox();
+    await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
+    await is("A day still to come says nothing", tip, "");
+    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 4.5 / 7);
+    await is("A press chooses the day under it", () => window.told.at(-1), "day 364");
+    await plot(2).focus();
+    await p.keyboard.press("Home");
+    await p.keyboard.press("ArrowDown");
+    for (let i = 0; i < 14; i++) await p.keyboard.press("ArrowRight");
+    await is("An hour is read with its weekday and zone", tip, "Monday, 14:00 UTC: 2");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("Enter");
+    await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
+    await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
+    await plot(0).focus();
+    await p.keyboard.press("Home");
+    const cell = () => { const d = document.querySelector(".interspan-chart-heat").getAttribute("d"); return Number(/h([\d.]+)/.exec(d)[1]) >= 10; };
+    await is("On a phone the cells keep their size", cell, true);
+    await p.keyboard.press("End");
+    await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
   async topLists(p, is) {
     const places = () => [...document.querySelectorAll(".interspan-top-list")].map((e) => Math.round(e.getBoundingClientRect().left - document.querySelector("#lists").getBoundingClientRect().left)).join();
     await is("Two lists stand side by side in 320, a third under the shorter, an empty one nowhere", places, "0,172,172");
