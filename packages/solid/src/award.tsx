@@ -27,7 +27,7 @@ export function Award(props: {
   href?: string;
 } & (
   | {
-      /** How hard it is to earn, which sets its color however often it was: common a dull brown, rare blue, epic purple over pink, legendary every color. */
+      /** How hard it is to earn, which sets its color however often it was: common a dull brown, rare blue, epic purple over pink. */
       tier: AwardTier;
       progress?: never;
     }

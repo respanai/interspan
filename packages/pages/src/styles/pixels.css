@@ -35,32 +35,4 @@
 .interspan-pixels[data-tier="epic"] [data-band="1"] {
   --interspan-pixels-body: var(--interspan-color-pink);
 }
-.interspan-pixels[data-tier="legendary"] [data-shade="edge"] {
-  fill: var(--interspan-color-text);
-}
-/* The bands are the show, so its light leans to them and not to white. */
-.interspan-pixels[data-tier="legendary"] [data-shade="light"] {
-  fill: color-mix(in oklab, var(--interspan-pixels-body) 65%, var(--interspan-color-white));
-}
-.interspan-pixels[data-tier="legendary"] [data-band="0"] {
-  --interspan-pixels-body: var(--interspan-color-red);
-}
-.interspan-pixels[data-tier="legendary"] [data-band="1"] {
-  --interspan-pixels-body: var(--interspan-color-orange);
-}
-.interspan-pixels[data-tier="legendary"] [data-band="2"] {
-  --interspan-pixels-body: var(--interspan-color-pink);
-}
-.interspan-pixels[data-tier="legendary"] [data-band="3"] {
-  --interspan-pixels-body: var(--interspan-color-purple);
-}
-.interspan-pixels[data-tier="legendary"] [data-band="4"] {
-  --interspan-pixels-body: var(--interspan-color-blue);
-}
-.interspan-pixels[data-tier="legendary"] [data-band="5"] {
-  --interspan-pixels-body: var(--interspan-color-teal);
-}
-.interspan-pixels[data-tier="legendary"] [data-band="6"] {
-  --interspan-pixels-body: var(--interspan-color-green);
-}
 }

@@ -3,8 +3,8 @@ import { useState } from "react";
 import { Award, Row, Rows, type AwardArt, type AwardTier } from "interspan/pages";
 
 const PEOPLE: { value: string; title: string; description: string; earned: { art: AwardArt; name: string; count: number; tier: AwardTier }[] }[] = [
-  { value: "maya", title: "Maya Patel", description: "Design", earned: [{ art: "medal", name: "MVP", count: 2, tier: "legendary" }, { art: "stopwatch", name: "On time", count: 6, tier: "epic" }] },
-  { value: "alex", title: "Alex Chen", description: "Engineering", earned: [{ art: "branch", name: "Shipped", count: 12, tier: "rare" }, { art: "mug", name: "Early", count: 1, tier: "common" }] },
+  { value: "maya", title: "Maya Patel", description: "Design", earned: [{ art: "trophy", name: "MVP", count: 2, tier: "epic" }, { art: "target", name: "On time", count: 6, tier: "rare" }] },
+  { value: "alex", title: "Alex Chen", description: "Engineering", earned: [{ art: "sprout", name: "Shipped", count: 12, tier: "rare" }, { art: "mug", name: "Early", count: 1, tier: "common" }] },
 ];
 
 export default function RowsPeople() {

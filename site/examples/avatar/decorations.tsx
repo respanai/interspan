@@ -6,7 +6,7 @@ const WORN = [
   { art: "laurel", tier: "rare" },
   { art: "stars", tier: "epic" },
   { art: "flame", tier: "epic" },
-  { art: "crown", tier: "legendary" },
+  { art: "crown", tier: "epic" },
 ] as const;
 
 export default function AvatarDecorations() {

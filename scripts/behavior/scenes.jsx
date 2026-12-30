@@ -37,7 +37,7 @@ const scenes = {
     return <Stack>
       <I.DecorationPicker label="Decoration" name={`Maya ${count()}`} value={worn()} onChange={pick} items={[
         { art: "bolts", tier: "rare", name: "Bolts", earned: true }, { art: "leaves", tier: "common", name: "Leaves", earned: true },
-        { art: "crown", tier: "legendary", name: "Crown", earned: count() > 0, description: "First" }]} />
+        { art: "crown", tier: "epic", name: "Crown", earned: count() > 0, description: "First" }]} />
       <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }]} />
     </Stack>;
   },
