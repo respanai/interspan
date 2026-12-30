@@ -11,6 +11,7 @@ import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
 import avatar_decorations from "./avatar/decorations";
 import avatar_profile from "./avatar/profile";
+import avatar_profiles from "./avatar/profiles";
 import avatar_round from "./avatar/round";
 import award_basic from "./award/basic";
 import award_honors from "./award/honors";
@@ -149,6 +150,7 @@ import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
+import messagerun_honors from "./messagerun/honors";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
@@ -185,6 +187,9 @@ import picker_search from "./picker/search";
 import popover_basic from "./popover/basic";
 import popover_dialog from "./popover/dialog";
 import popover_inline from "./popover/inline";
+import profilebanner_basic from "./profilebanner/basic";
+import profilebanner_card from "./profilebanner/card";
+import profilebanner_scenes from "./profilebanner/scenes";
 import progress_basic from "./progress/basic";
 import promptbar_basic from "./promptbar/basic";
 import promptbox_basic from "./promptbox/basic";
@@ -295,6 +300,7 @@ export const examples = {
   "avatar/basic": avatar_basic,
   "avatar/decorations": avatar_decorations,
   "avatar/profile": avatar_profile,
+  "avatar/profiles": avatar_profiles,
   "avatar/round": avatar_round,
   "award/basic": award_basic,
   "award/honors": award_honors,
@@ -433,6 +439,7 @@ export const examples = {
   "menu/states": menu_states,
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
+  "messagerun/honors": messagerun_honors,
   "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,
@@ -469,6 +476,9 @@ export const examples = {
   "popover/basic": popover_basic,
   "popover/dialog": popover_dialog,
   "popover/inline": popover_inline,
+  "profilebanner/basic": profilebanner_basic,
+  "profilebanner/card": profilebanner_card,
+  "profilebanner/scenes": profilebanner_scenes,
   "progress/basic": progress_basic,
   "promptbar/basic": promptbar_basic,
   "promptbox/basic": promptbox_basic,

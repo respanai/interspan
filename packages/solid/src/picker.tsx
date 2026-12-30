@@ -454,9 +454,9 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
             {r.row.icon}
           </span>
         </Show>
-        <Show when={r.row.note} fallback={r.row.label}>
+        <Show when={r.row.note} fallback={<span class="interspan-picker-name">{r.row.label}</span>}>
           <span class="interspan-picker-words">
-            <span>{r.row.label}</span>
+            <span class="interspan-picker-name">{r.row.label}</span>
             <span class="interspan-picker-note">{r.row.note}</span>
           </span>
         </Show>
