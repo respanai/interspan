@@ -1050,6 +1050,18 @@ for (const width of [1100, 1440, 1920]) {
   eq("Sidebar headings ellipsize without cutting off descenders", Number(truncation), 1);
   await p.close();
 }
+// The mark on the menu button is whole pixels each way, at any text size, and the button's own box never cuts it.
+for (const text of [16, 17, 19, 23]) {
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  await p.goto(base + "/demos/chat/");
+  await p.addStyleTag({ content: `html { font-size: ${text}px !important; }` });
+  const mark = await p.locator(".interspan-header-attention").evaluate((el) => {
+    const { width, height } = el.getBoundingClientRect();
+    return width > 0 && width === height && Number.isInteger(width) && getComputedStyle(el).backgroundImage === "none";
+  });
+  eq(`Menu mark is square at ${text} px text`, Number(mark), 1);
+  await p.close();
+}
 // A closing search still paints during the exit transition. It must never expand back to its unfiltered list.
 for (const width of [1440, 940, 390]) {
   const p = await b.newPage({ viewport: { width, height: 900 }, reducedMotion: width === 390 ? "reduce" : "no-preference" });
@@ -1426,7 +1438,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     link.append(probe);
     const result = {
       square: badge.offsetWidth === badge.offsetHeight && dot.width === dot.height && parseFloat(dot.width) > 0 && dot.borderRadius === "0px",
-      blue: dot.backgroundColor === getComputedStyle(probe).color,
+      blue: ["Top", "Right", "Bottom", "Left"].every((side) => dot[`border${side}Color`] === getComputedStyle(probe).color && dot[`border${side}Width`] === dot.borderTopWidth),
       strong: getComputedStyle(link).fontWeight === getComputedStyle(badge).fontWeight,
     };
     probe.remove();

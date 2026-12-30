@@ -38,9 +38,7 @@
 .interspan-badge[data-tone="unread"]::before {
   content: "";
   flex: none;
-  inline-size: var(--interspan-space-8);
-  block-size: var(--interspan-space-8);
-  background: var(--interspan-color-blue);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-blue);
 }
 .interspan-badge[data-mono] {
   font-family: var(--interspan-font-family-mono);
@@ -64,11 +62,9 @@
 .interspan-status::before {
   content: "";
   display: inline-block;
-  inline-size: var(--interspan-space-8);
-  block-size: var(--interspan-space-8);
   margin-inline-end: var(--interspan-space-8);
-  vertical-align: calc((1cap - var(--interspan-space-8)) / 2);
-  background: var(--interspan-status-color);
+  vertical-align: calc((1cap - var(--interspan-size-square)) / 2);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-status-color);
 }
 .interspan-status[data-tone="neutral"] {
   --interspan-status-color: var(--interspan-color-text-quaternary);
