@@ -1,0 +1,195 @@
+// The cells of a heat map: a year of days, a column to a week, or a week of hours, a line to a weekday.
+// Plain functions, no framework, so every build shares them.
+
+import type { ChartFormat } from "./chart-format";
+import type { Clock } from "./chart-time";
+import { isTimeZone, sayDate, zoneNameAt } from "./words";
+
+/** How much happened on a day, written "2026-12-30". */
+export type HeatDay = { day: string; value: number };
+/** How much happened in an hour of a weekday: 0 is Sunday, as `getDay()` counts, and hours run from 0 to 23. */
+export type HeatHour = { weekday: number; hour: number; value: number };
+
+type Shared = {
+  /** What it counts, for screen readers and the data table behind it. */
+  label: string;
+  /** What the numbers are, which says how they are written. */
+  format?: ChartFormat;
+  /** Other rows are on their way. The ones shown go faint and keep their place. */
+  loading?: boolean;
+  /** The time zone the rows are counted in. Left out, it is the TimeZone around it. An hour is read with its name, and a day where the TimeZone around it is another. */
+  timeZone?: string;
+};
+export type HeatmapProps<D extends HeatDay, H extends HeatHour> = Shared &
+  (
+    | {
+        /** Days: a column to a week, the last year up to the latest row. */
+        by: "day";
+        /** A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing. */
+        data: readonly D[] | undefined;
+        /** The latest day is still running: it is outlined, and called so far. */
+        partial?: boolean;
+        /** A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing. */
+        onSelect?: (row: D) => void;
+      }
+    | {
+        /** Hours: a line to a weekday, a column to an hour. */
+        by: "hour";
+        data: readonly H[] | undefined;
+        partial?: never;
+        onSelect?: (row: H) => void;
+      }
+  );
+
+const WEEKS = 53;
+const HOURS = 24;
+const DAY = 86_400_000;
+/** Between cells, and the ring around the one in focus. */
+const GAP = 2;
+
+/** One cell. Its step is 0 for none, 1 to 3, and 4 for the few best. */
+export type HeatCell = { row?: HeatDay | HeatHour; value: number; step: number; day?: string; weekday: number; hour: number };
+
+/**
+ * The most a step from 1 to 3 holds. Half the cells with anything in them are the first step, up to three quarters the second,
+ * all but the best twentieth the third. They go by rank, so one huge day leaves the rest as they were. Of a few cells the
+ * best alone stands over the third, and cells all alike are all the first.
+ */
+function limitsOf(values: number[]): number[] {
+  const ranked = values.filter((v) => v > 0).sort((a, b) => a - b);
+  return [0.5, 0.75, 0.95].map((part) => ranked[Math.max(0, Math.min(Math.ceil(ranked.length * part) - 1, ranked.length - 2))] ?? 0);
+}
+
+/** Every cell in order: day after day from a Sunday 52 weeks back, or hour after hour from Sunday's first. */
+export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour)[]): HeatCell[] {
+  const cells: HeatCell[] = [];
+  if (!rows.length) return cells;
+  if (by === "day") {
+    const known = new Map<number, HeatDay>();
+    for (const row of rows as readonly HeatDay[]) {
+      const at = Date.parse(row.day.slice(0, 10));
+      if (!Number.isNaN(at)) known.set(at, row);
+    }
+    if (!known.size) return cells;
+    let last = -Infinity;
+    for (const at of known.keys()) last = Math.max(last, at);
+    const first = last - (new Date(last).getUTCDay() + (WEEKS - 1) * 7) * DAY;
+    for (let at = first; at <= last; at += DAY) {
+      const row = known.get(at);
+      cells.push({ row, value: row?.value ?? 0, step: 0, day: new Date(at).toISOString().slice(0, 10), weekday: new Date(at).getUTCDay(), hour: 0 });
+    }
+  } else {
+    for (let i = 0; i < 7 * HOURS; i++) cells.push({ value: 0, step: 0, weekday: Math.floor(i / HOURS), hour: i % HOURS });
+    for (const row of rows as readonly HeatHour[]) {
+      const cell = cells[row.weekday * HOURS + row.hour];
+      if (cell) Object.assign(cell, { row, value: row.value });
+    }
+  }
+  const limits = limitsOf(cells.map((cell) => cell.value));
+  for (const cell of cells) if (cell.value > 0) cell.step = 1 + limits.filter((most) => cell.value > most).length;
+  return cells;
+}
+
+/** The rows a screen reader's table lists, in order. */
+export const heatRows = (cells: readonly HeatCell[]) => cells.filter((cell) => cell.row);
+
+const weekdayName = (weekday: number, form: "short" | "long") => sayDate(Date.UTC(2000, 0, 2 + weekday), { weekday: form, timeZone: "UTC" });
+const hourName = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
+
+/** What a cell is called: Dec 30, 2026, or Monday, 14:00 PST. */
+export function heatName(cell: HeatCell, clock: Clock, timeZone: string | undefined): string {
+  if (cell.day) return clock.zonedTime(clock.timeOf(cell.day), DAY);
+  const zone = timeZone && isTimeZone(timeZone) ? ` ${zoneNameAt(timeZone, Date.now())}` : "";
+  return `${weekdayName(cell.weekday, "long")}, ${hourName(cell.hour)}${zone}`;
+}
+
+export type HeatGrid = ReturnType<typeof heatGrid>;
+
+/**
+ * Where the cells stand in a plot of a size chart.css sets. A year that fits fills the width. Where it doesn't, the cells keep
+ * their least size and the oldest weeks are left out. Edges fall on whole pixels of the screen, so every cell is as large.
+ */
+export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: number, height: number) {
+  const isDay = by === "day";
+  const most = isDay ? WEEKS : HOURS;
+  const isWhole = !isDay || !height || width / height > WEEKS / 7 - 0.05;
+  const columns = isWhole ? most : Math.max(1, Math.min(most, Math.floor((width + GAP) / ((height + GAP) / 7) + 0.01)));
+  const dots = globalThis.devicePixelRatio || 1;
+  const size = Math.max(1, Math.floor(((width + GAP) / columns - GAP) * dots + 0.01) / dots);
+  const pitch = columns > 1 ? (width - size) / (columns - 1) : 0;
+  const snap = (v: number) => Math.round(v * dots) / dots;
+  const xOf = (column: number) => snap(column * pitch);
+  const yOf = (line: number) => snap(line * Math.min(pitch, (height - size) / 6));
+  /** The first cell shown. */
+  const first = isDay ? (WEEKS - columns) * 7 : 0;
+  const count = cells.length;
+  const placeOf = (i: number) => (isDay ? { x: xOf(Math.floor((i - first) / 7)), y: yOf(i % 7) } : { x: xOf(i % HOURS), y: yOf(Math.floor(i / HOURS)) });
+  const near = (v: number, end: number) => Math.min(end, Math.max(0, Math.floor((v + GAP / 2) / (pitch || 1))));
+
+  const lines = [1, 3, 5].map((line) => ({ at: height ? 1 - (yOf(line) + size / 2) / height : 1 - (line + 0.5) / 7, label: weekdayName(line, "short") }));
+  const heads: { at: number; label: string }[] = [];
+  if (width && count) {
+    if (isDay) {
+      // A month is named over the week its first day is in, with 12 of air before it.
+      let free = 0;
+      for (let i = first; i < count; i++) {
+        const day = cells[i]?.day;
+        if (!day?.endsWith("-01")) continue;
+        const label = sayDate(Date.parse(day), { month: "short", timeZone: "UTC" });
+        const from = Math.min(placeOf(i).x, width - label.length * 8);
+        if (from < free) continue;
+        heads.push({ at: placeOf(i).x / width, label });
+        free = from + label.length * 8 + 12;
+      }
+    } else for (const hour of [0, 6, 12, 18]) heads.push({ at: xOf(hour) / width, label: hourName(hour) });
+  }
+
+  return {
+    first,
+    size,
+    placeOf,
+    lines,
+    heads,
+    /** One path for each step, and three for the last: its bands. */
+    paths: (() => {
+      const paths = ["", "", "", ""];
+      const bands = ["", "", ""];
+      const part = size / BITS;
+      cells.forEach((cell, i) => {
+        if (i < first) return;
+        const { x, y } = placeOf(i);
+        if (cell.step < 4) paths[cell.step] += `M${x},${y}h${size}v${size}h${-size}z`;
+        else for (const bit of BAND_BITS) bands[bit.band] += `M${x + bit.x * part},${y + bit.y * part}h${bit.length * part}v${part}h${-bit.length * part}z`;
+      });
+      return [...paths.map((d, step) => ({ step, band: undefined, d })), ...bands.map((d, band) => ({ step: 4, band, d }))].filter((path) => path.d);
+    })(),
+    /** The cell under a point. None where no day has come yet. */
+    cellAt(x: number, y: number): number | null {
+      const column = near(x, columns - 1);
+      const line = near(y, 6);
+      const i = isDay ? first + column * 7 + line : line * HOURS + column;
+      return i < count ? i : null;
+    },
+    /** The cell a key moves to: across to the next week or hour, down to the next day. At an edge it stays. */
+    move(key: string, now: number | null): number | undefined {
+      const [across, down] = isDay ? [7, 1] : [1, HOURS];
+      if (key === "Home") return first;
+      if (key === "End") return count - 1;
+      const by = { ArrowRight: across, ArrowLeft: -across, ArrowDown: down, ArrowUp: -down }[key];
+      if (!by) return undefined;
+      if (now === null || now < first) return by > 0 ? first : count - 1;
+      return now + by >= first && now + by < count ? now + by : now;
+    },
+  };
+}
+
+// The best few are drawn in small squares: three bands from corner to corner, as a legendary badge is.
+const BITS = 5;
+const BAND_BITS: { x: number; y: number; length: number; band: number }[] = [];
+for (let y = 0; y < BITS; y++)
+  for (let x = 0; x < BITS; x++) {
+    const band = Math.floor((x + y) / 3) % 3;
+    const last = BAND_BITS.at(-1);
+    if (last && last.y === y && last.band === band) last.length++;
+    else BAND_BITS.push({ x, y, length: 1, band });
+  }
