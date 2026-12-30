@@ -3,13 +3,14 @@ import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type RefObject 
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { Avatar } from "./avatar";
+import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
 
 type RowLine = {
   /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
   brand?: BrandName;
-  /** A person instead of a brand, with a fallback when no photo is available. */
-  avatar?: { name: string; src?: string };
+  /** A person instead of a brand, with a fallback when no photo is available, and what they earned and wear. */
+  avatar?: { name: string; src?: string; decoration?: AvatarDecoration };
   title: string;
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;

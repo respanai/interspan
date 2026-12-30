@@ -1,4 +1,5 @@
 // Shared by React, Solid and the copyable registry item.
+import type { AvatarDecoration } from "./decoration-art";
 import { say, type Word } from "./words";
 export type WorkTagProps = {
   /** What it is, in a few words. Read out where it is not shown. */
@@ -15,7 +16,7 @@ export type WorkItem = {
   identifier?: string;
   /** None, urgent, high, medium and low, in that order. */
   priority?: number;
-  assignee?: { name: string; src?: string } | null;
+  assignee?: { name: string; src?: string; decoration?: AvatarDecoration } | null;
   project?: string;
   meta?: string;
   tags?: readonly WorkTagProps[];

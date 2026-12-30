@@ -41,9 +41,24 @@
   letter-spacing: var(--interspan-tracking-code);
   text-transform: uppercase;
 }
-.interspan-avatar[data-round] .interspan-avatar-mark {
-  overflow: hidden;
+.interspan-avatar[data-round] .interspan-avatar-mark,
+.interspan-avatar[data-round] .interspan-avatar-mark > img {
   border-radius: 50%;
+}
+/* What hangs on it is drawn over its edge and takes no room, so nothing moves when it is put on. Its pixels stay whole: two
+   to each of the 16 on a small one, three on a large one. */
+.interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(2 * var(--interspan-size-icon));
+  position: absolute;
+  inset-block-start: calc(50% - var(--interspan-avatar-frame) / 2);
+  inset-inline-start: calc(50% - var(--interspan-avatar-frame) / 2);
+  inline-size: var(--interspan-avatar-frame);
+  block-size: var(--interspan-avatar-frame);
+  max-inline-size: none;
+  pointer-events: none;
+}
+.interspan-avatar[data-size="large"] .interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(3 * var(--interspan-size-icon));
 }
 .interspan-avatar[data-size="large"] .interspan-avatar-mark {
   width: var(--interspan-control-small-height);

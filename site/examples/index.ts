@@ -9,11 +9,13 @@ import appframe_board from "./appframe/board";
 import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
+import avatar_decorations from "./avatar/decorations";
 import avatar_round from "./avatar/round";
 import award_basic from "./award/basic";
 import award_inline from "./award/inline";
 import award_new from "./award/new";
 import award_pictures from "./award/pictures";
+import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
 import badge_status from "./badge/status";
 import barchart_basic from "./barchart/basic";
@@ -71,6 +73,7 @@ import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
 import contextmenu_basic from "./contextmenu/basic";
+import decorationpicker_basic from "./decorationpicker/basic";
 import dialog_basic from "./dialog/basic";
 import dialog_brief from "./dialog/brief";
 import dialog_changes from "./dialog/changes";
@@ -274,11 +277,13 @@ export const examples = {
   "areachart/stacked": areachart_stacked,
   "artifactframe/basic": artifactframe_basic,
   "avatar/basic": avatar_basic,
+  "avatar/decorations": avatar_decorations,
   "avatar/round": avatar_round,
   "award/basic": award_basic,
   "award/inline": award_inline,
   "award/new": award_new,
   "award/pictures": award_pictures,
+  "award/tiers": award_tiers,
   "badge/basic": badge_basic,
   "badge/status": badge_status,
   "barchart/basic": barchart_basic,
@@ -336,6 +341,7 @@ export const examples = {
   "contents/columns": contents_columns,
   "contents/rail": contents_rail,
   "contextmenu/basic": contextmenu_basic,
+  "decorationpicker/basic": decorationpicker_basic,
   "dialog/basic": dialog_basic,
   "dialog/brief": dialog_brief,
   "dialog/changes": dialog_changes,

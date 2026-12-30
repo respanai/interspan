@@ -39,6 +39,20 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async decorations(p, is) {
+    const held = () => document.querySelector(".interspan-decorations input:checked").value;
+    const crown = p.getByRole("radio", { name: /Crown/ });
+    await is("A tier says no level, and a badge without one does", () => [...document.querySelectorAll(".interspan-award")].map((e) => [e.dataset.tier, e.querySelectorAll(".interspan-award-steps").length].join(" ")).join(), "common 0, 1");
+    await crown.click({ force: true });
+    await is("A decoration not earned cannot be picked", () => window.told.length, 0);
+    await p.getByRole("radio", { name: "Leaves" }).click();
+    await is("The picker shows what the page holds, not what it refused", held, "bolts");
+    await p.getByRole("radio", { name: "None" }).click();
+    await is("None takes it off", () => `${window.told.join()} ${document.querySelector(".interspan-decorations input:checked").value}`, "wear leaves,wear null ");
+    await p.evaluate(() => window.poll());
+    await crown.click();
+    await is("Once earned it can be picked", held, "crown");
+  },
   async tabLinks(p, is) {
     const isWhole = () => {
       const row = document.querySelector(".interspan-tabs-list").getBoundingClientRect();

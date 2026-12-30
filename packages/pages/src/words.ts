@@ -120,6 +120,7 @@ export const WORDS = [
   "No priority",
   "Not counted",
   "Not updated yet",
+  "None",
   "Not yet",
   "Note",
   "Notifications",

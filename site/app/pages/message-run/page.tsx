@@ -27,6 +27,7 @@ export default function Page() {
           ["actions", "Controls appear on hover and keyboard focus. On touch screens they stay visible. An icon menu gains a fill on interaction."],
           ["authorHref", "Where the speaker’s name leads"],
           ["avatarSrc", "The speaker’s picture"],
+          ["avatarDecoration", "Something earned, hung over the picture’s edge: { art, tier }, as on an Avatar"],
           ["dimmed", "Sets it back, for a message that is not sent yet"],
           ["children", "MessageRunItems, one for each message"],
         ]}

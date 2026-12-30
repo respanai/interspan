@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.165.0 (2026-12-30)
+
+Badges by tier, and decorations to wear on a picture
+
+- Award and NewAwards: `tier` says how hard a badge is to earn and sets its color however often it was earned: `common` a dull brown, `rare` blue, `epic` purple over pink, `legendary` seven colors in bands with an ink edge. It takes the place of the level and its squares. Without it nothing changes.
+- Avatar: `decoration`, something earned that hangs over the picture's edge: laurel, crown, flame, leaves, bolts or stars, in its tier's colors. It takes no room, so nothing moves when it is put on.
+- MessageRun takes the same as `avatarDecoration`, and Rows and WorkBoard inside `avatar` and `assignee`.
+- DecorationPicker: the choices on someone's own picture. The ones not earned yet are gray and say what they take.
+- The same in `@interspan/solid`.
+
 ## 0.164.1 (2026-12-28)
 
 - Table: on a touch screen a Switch or a Checkbox in a cell of its own takes 44 px. It looks as it did.

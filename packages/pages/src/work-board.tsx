@@ -58,7 +58,7 @@ function Card({ item, group, board }: { item: WorkItem; group: WorkGroup; board:
       <span className="interspan-work-project" title={item.project}>{item.project}</span>
       <span className="interspan-work-meta" title={item.meta}>{item.meta}</span>
       <span className="interspan-work-person" title={item.assignee?.name ?? say("Unassigned")}>
-        {item.assignee ? <Avatar name={item.assignee.name} src={item.assignee.src} /> :
+        {item.assignee ? <Avatar name={item.assignee.name} src={item.assignee.src} decoration={item.assignee.decoration} /> :
           <svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" strokeWidth="1.5" fill="none">
             <circle cx="8" cy="5" r="3" /><path d="M2 15a6 5.5 0 0 1 12 0" />
           </svg>}

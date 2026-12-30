@@ -1,5 +1,5 @@
-/** An Award's pictures, 16 by 16: d the edge, b the body, l the light, a dot nothing. */
-const pictures = {
+/** An Award's pictures (pixels.ts). */
+export const awardArt = {
   crown: [
     "................",
     ".......dd.......",
@@ -415,24 +415,5 @@ const pictures = {
     "................",
   ],
 };
-export type AwardArt = keyof typeof pictures;
+export type AwardArt = keyof typeof awardArt;
 
-const shades = { d: "edge", b: "body", l: "light" } as const;
-export type AwardShade = (typeof shades)[keyof typeof shades];
-
-/** One path a shade, each run of equal pixels a bar of its own. */
-const pathsOf = (rows: string[]) =>
-  (Object.keys(shades) as (keyof typeof shades)[]).map((key) => ({
-    shade: shades[key],
-    d: rows.flatMap((row, y) => [...row.matchAll(new RegExp(`${key}+`, "g"))].map((run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`)).join(""),
-  }));
-export const awardArt = Object.fromEntries(Object.entries(pictures).map(([name, rows]) => [name, pathsOf(rows)])) as Record<AwardArt, { shade: AwardShade; d: string }[]>;
-
-/** How many times each level takes. */
-const LEVELS = [1, 5, 15];
-/** The level a count is at, 0 before the first, and the count that takes the next. At the top it is the top's own. */
-export function awardLevel(count: number) {
-  const level = LEVELS.filter((n) => count >= n).length;
-  const goal = LEVELS[Math.max(level, 1)] ?? LEVELS[LEVELS.length - 1]!;
-  return { level, goal, filled: Math.min(count, goal), top: level === LEVELS.length };
-}

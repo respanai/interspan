@@ -36,6 +36,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Writing", also: "textarea editor title" },
       { name: "FileButton", also: "upload file input" },
       { name: "EmojiPicker", also: "emoji smiley reaction" },
+      { name: "DecorationPicker", also: "avatar frame decoration badge cosmetic profile" },
       { name: "Dropzone", also: "upload drag drop file loading" },
     ],
   },
@@ -79,7 +80,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
     name: "Data and media",
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
-      { name: "Avatar", also: "person agent initials picture image group" },
+      { name: "Avatar", also: "person agent initials picture image group decoration frame" },
       { name: "Award", also: "badge achievement medal trophy earned profile" },
       { name: "EmptyState", also: "blank first run zero 404 not found error" },
       { name: "AppFrame", also: "app frame toolbar canvas status bar workspace editor timeline board screen shell" },

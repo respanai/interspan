@@ -1,27 +1,10 @@
-/* Award: a pixel picture in three shades of its level's color. The pixels stay whole, so its size is a multiple of the 16
-   it is drawn on. Not earned yet, it is one gray shape. */
+/* Award: a pixel picture (pixels.css). The pixels stay whole, so its size is a multiple of the 16 it is drawn on. */
 @layer interspan.components {
 .interspan-award {
-  --interspan-award-body: var(--interspan-color-border-raised);
-  --interspan-award-edge: var(--interspan-award-body);
-  --interspan-award-light: var(--interspan-award-body);
   display: inline-flex;
   gap: var(--interspan-space-8);
   min-width: 0;
   vertical-align: middle;
-}
-.interspan-award:not([data-level="0"]) {
-  --interspan-award-edge: color-mix(in oklab, var(--interspan-award-body) 60%, var(--interspan-color-black));
-  --interspan-award-light: color-mix(in oklab, var(--interspan-award-body) 40%, var(--interspan-color-white));
-}
-.interspan-award[data-level="1"] {
-  --interspan-award-body: var(--interspan-color-blue);
-}
-.interspan-award[data-level="2"] {
-  --interspan-award-body: var(--interspan-color-purple);
-}
-.interspan-award[data-level="3"] {
-  --interspan-award-body: var(--interspan-color-pink);
 }
 .interspan-award[data-size="large"] {
   flex-direction: column;
@@ -41,15 +24,6 @@
 .interspan-award[data-size="large"] .interspan-award-art {
   width: calc(4 * var(--interspan-size-icon));
   height: calc(4 * var(--interspan-size-icon));
-}
-.interspan-award-art > [data-shade="edge"] {
-  fill: var(--interspan-award-edge);
-}
-.interspan-award-art > [data-shade="body"] {
-  fill: var(--interspan-award-body);
-}
-.interspan-award-art > [data-shade="light"] {
-  fill: var(--interspan-award-light);
 }
 /* Under a pointer an earned one hops once, a pixel of its own at a time. */
 @media (hover: hover) {
@@ -112,7 +86,7 @@
   background: var(--interspan-color-border-raised);
 }
 .interspan-award-steps > [data-filled] {
-  background: var(--interspan-award-body);
+  background: var(--interspan-pixels-body);
 }
 /* New ones: each waits its turn, arrives, and hops once it is there. */
 .interspan-new-awards {

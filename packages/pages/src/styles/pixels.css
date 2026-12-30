@@ -1,0 +1,66 @@
+/* Pixels: a picture in three flat shades of a color, for an Award and what hangs on an Avatar. The color is its tier's, or
+   its level's when it has none. Not earned yet, it is one gray shape. A picture of many colors names each path's band. */
+@layer interspan.components {
+.interspan-pixels {
+  --interspan-pixels-body: var(--interspan-color-border-raised);
+}
+.interspan-pixels path {
+  fill: var(--interspan-pixels-body);
+}
+.interspan-pixels:is([data-level="1"], [data-tier="rare"]) {
+  --interspan-pixels-body: var(--interspan-color-blue);
+}
+.interspan-pixels[data-level="2"] {
+  --interspan-pixels-body: var(--interspan-color-purple);
+}
+.interspan-pixels[data-level="3"] {
+  --interspan-pixels-body: var(--interspan-color-pink);
+}
+.interspan-pixels:where([data-tier], [data-level]:not([data-level="0"])) [data-shade="edge"] {
+  fill: color-mix(in oklab, var(--interspan-pixels-body) 60%, var(--interspan-color-black));
+}
+.interspan-pixels:where([data-tier], [data-level]:not([data-level="0"])) [data-shade="light"] {
+  fill: color-mix(in oklab, var(--interspan-pixels-body) 40%, var(--interspan-color-white));
+}
+/* Common is dull on purpose: brown, and its shades stay close to it. */
+.interspan-pixels[data-tier="common"] {
+  --interspan-pixels-body: color-mix(in oklab, var(--interspan-color-brown) 70%, var(--interspan-color-text-tertiary));
+}
+.interspan-pixels[data-tier="common"] [data-shade="light"] {
+  fill: color-mix(in oklab, var(--interspan-pixels-body) 75%, var(--interspan-color-white));
+}
+.interspan-pixels[data-tier="epic"] {
+  --interspan-pixels-body: var(--interspan-color-purple);
+}
+.interspan-pixels[data-tier="epic"] [data-band="1"] {
+  --interspan-pixels-body: var(--interspan-color-pink);
+}
+.interspan-pixels[data-tier="legendary"] [data-shade="edge"] {
+  fill: var(--interspan-color-text);
+}
+/* The bands are the show, so its light leans to them and not to white. */
+.interspan-pixels[data-tier="legendary"] [data-shade="light"] {
+  fill: color-mix(in oklab, var(--interspan-pixels-body) 65%, var(--interspan-color-white));
+}
+.interspan-pixels[data-tier="legendary"] [data-band="0"] {
+  --interspan-pixels-body: var(--interspan-color-red);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="1"] {
+  --interspan-pixels-body: var(--interspan-color-orange);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="2"] {
+  --interspan-pixels-body: var(--interspan-color-pink);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="3"] {
+  --interspan-pixels-body: var(--interspan-color-purple);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="4"] {
+  --interspan-pixels-body: var(--interspan-color-blue);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="5"] {
+  --interspan-pixels-body: var(--interspan-color-teal);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="6"] {
+  --interspan-pixels-body: var(--interspan-color-green);
+}
+}

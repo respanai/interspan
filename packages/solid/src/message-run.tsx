@@ -1,6 +1,7 @@
 import { Show, type JSX } from "solid-js";
 import { Anchor } from "./link";
 import { Avatar } from "./avatar";
+import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { say } from "./words";
 
@@ -17,6 +18,8 @@ export type MessageRunProps = {
   identity?: string;
   /** The picture beside the name. */
   avatarSrc?: string;
+  /** Something earned, hung over the picture's edge. */
+  avatarDecoration?: AvatarDecoration;
   /** Omit the avatar and its column while retaining the linked author and tag. */
   hideAvatar?: boolean;
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
@@ -58,7 +61,7 @@ export function MessageRun(props: MessageRunProps) {
       aria-label={props.hideSender ? props.author : undefined}
     >
       {!props.hideSender && !props.hideAvatar ? (
-        <span class="interspan-message-run-avatar"><Avatar src={props.avatarSrc} name={props.identity ?? props.author} kind={kind()} size="small" /></span>
+        <span class="interspan-message-run-avatar"><Avatar src={props.avatarSrc} decoration={props.avatarDecoration} name={props.identity ?? props.author} kind={kind()} size="small" /></span>
       ) : null}
       <div class="interspan-message-run-main">
         {!props.hideSender || props.meta || props.actions ? (
