@@ -2,13 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.171.1 (2026-12-30)
+## 0.172.1 (2026-12-30)
 
 Titles on one line across lists
 
 - Rows to choose from and rows that open something: the room before a title is 24 px in every list with marks, as it was only beside a picture. Lists of people, channels and files stacked on a page start their titles on one line. Titles after an icon or a brand move 8 px.
 - Rows: icons and brands start on the page's edge, as pictures do. Beside pictures an icon stood 4 px in, and a brand was drawn larger than in a list of its own.
 - Rows: when a row's end goes under its words, a picture is centered on the words. It stood 4 px low.
+- The same in `@interspan/solid`.
+
+## 0.172.0 (2026-12-30)
+
+A heat map of a year, or of a week's hours
+
+- Heatmap, from `interspan/charts`: `by="day"` draws the last year with a column for each week and the months over it, `by="hour"` the hours of a week. It fills its width with square cells. Where a year has no room, as on a phone, the cells keep their size and the latest weeks show.
+- Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take a legendary badge's bands. Each step is further from the page than the last, in light and in dark.
+- Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
 - The same in `@interspan/solid`.
 
 ## 0.171.0 (2026-12-30)

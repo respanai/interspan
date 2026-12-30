@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { BarChart, ChartPanel, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { BarChart, ChartPanel, Heatmap, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -62,6 +62,19 @@ const scenes = {
         { value: "alex", title: "Alex", avatar: { name: "Alex", preview: card("alex") } }, { value: "sam", title: "Sam" }]} /></div>
       <div id="open"><I.Rows label="People" items={[{ id: "noor", title: "Noor", onOpen: () => tell("open")("noor"), avatar: { name: "Noor", preview: card("noor") } }]} /></div>
       <div id="across"><I.Rows across label="Mail" items={["Zoe", "Ian"].map((name) => ({ id: name, title: name, topic: "Topic", trail: "9:02", badge: { tone: "unread", label: "Unread" }, onOpen: nothing, avatar: { name, preview: card(name) }, actions: name === "Ian" ? [{ label: "Archive", icon: <svg />, onSelect: nothing }] : undefined }))} /></div>
+    </div>;
+  },
+  // A year of days with one huge one, a few of them, hours, and one still loading.
+  heat: () => {
+    const start = Date.parse("2026-01-01");
+    const days = Array.from({ length: 364 }, (_, i) => ({ day: new Date(start + i * 864e5).toISOString().slice(0, 10), value: i === 200 ? 90000 : i % 10, id: i })).filter((row) => row.value);
+    days.push({ day: "2026-12-31", value: 4, id: 364 });
+    return <div id="heat" style={{ width: "900px" }}>
+      <Heatmap label="Days" by="day" data={days} partial onSelect={(row) => tell("day")(row.id)} />
+      <Heatmap label="Alike" by="day" data={[{ day: "2026-12-29", value: 3 }, { day: "2026-12-31", value: 3 }]} timeZone="UTC" />
+      <Heatmap label="Hours" by="hour" data={[{ weekday: 1, hour: 14, value: 2 }, { weekday: 3, hour: 9, value: 1 }]} timeZone="UTC" onSelect={(row) => tell("hour")(row.hour)} />
+      <Heatmap label="Loading" by="day" data={undefined} />
+      <Heatmap label="Empty" by="day" data={[]} />
     </div>;
   },
   // Something lies over the page, and goes away under a mouse that stands still.
