@@ -505,7 +505,7 @@ export function Table(props: {
       {paging ? (
         <div className="interspan-table-paging">
           <span className="interspan-table-paging-range">
-            {paging.range}
+            <span className="interspan-table-paging-words">{paging.range}</span>
             {paging.size ? (
               <Picker
                 kind="one"

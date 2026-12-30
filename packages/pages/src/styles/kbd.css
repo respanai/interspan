@@ -8,8 +8,9 @@
   min-width: var(--interspan-kbd-height);
   height: var(--interspan-kbd-height);
   /* The line is trimmed to its capitals and centered by padding, so a letter's capitals and a drawn symbol sit in the
-     middle of the cap, and the cap keeps the words' baseline beside it. */
-  padding: calc((var(--interspan-kbd-height) - 1cap) / 2) var(--interspan-space-4) 0;
+     middle of the cap. The words beside it are a step larger, so it stands lower by half of what their capitals have
+     over its own: a cap centered beside words then shares their baseline. */
+  padding: calc((var(--interspan-kbd-height) - 1cap) / 2 + 1cap / 24) var(--interspan-space-4) 0;
   background: var(--interspan-color-bg-subtle);
   font: var(--interspan-font-small);
   font-family: var(--interspan-font-family-mono);

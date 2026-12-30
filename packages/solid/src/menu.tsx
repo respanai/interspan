@@ -220,12 +220,12 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
                   };
                   const Content = () => (
                     <>
-                      <Show when={withIcons()} fallback={row().name}>
+                      <Show when={withIcons()} fallback={<span class="interspan-picker-name">{row().name}</span>}>
                         <span class="interspan-picker-option-label">
                           <span class="interspan-picker-icon" aria-hidden="true">
                             {row().icon}
                           </span>
-                          {row().name}
+                          <span class="interspan-picker-name">{row().name}</span>
                         </span>
                       </Show>
                       <Show when={item().keys}>
