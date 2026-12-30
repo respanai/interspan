@@ -1,4 +1,4 @@
-/* DecorationPicker: the same face once for each decoration, large enough to judge it. The chosen one takes an ink frame
+/* DecorationPicker: the same face once for each decoration, on the banner it brings, large enough to judge it. The chosen one takes an ink frame
    inside its edge, as a FileGrid's does, so nothing moves. */
 @layer interspan.components {
 .interspan-decorations {
@@ -23,7 +23,7 @@
   align-items: flex-start;
   gap: var(--interspan-space-4);
   min-width: 0;
-  padding: var(--interspan-space-24) var(--interspan-space-16) var(--interspan-space-16);
+  padding: var(--interspan-space-64) var(--interspan-space-24) var(--interspan-space-16);
   border: var(--interspan-size-line) solid var(--interspan-color-border);
   cursor: pointer;
   transition: border-color var(--interspan-duration-fast);
@@ -53,7 +53,15 @@
     border-color: var(--interspan-color-border-strong);
   }
 }
-/* The size of a large Award, with the decoration as much larger as on a large Avatar. */
+/* A profile in small: its banner to the tile's edges, and the picture over the banner's lower edge. A cell is two pixels in
+   both, and the face the 32 cells it always is. */
+.interspan-decoration-option .interspan-profile-banner {
+  --interspan-pixel: calc(var(--interspan-size-icon) / 8);
+  --interspan-banner-rows: 48;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
 .interspan-decoration-option .interspan-avatar[data-size] .interspan-avatar-mark {
   inline-size: calc(4 * var(--interspan-size-icon));
   block-size: calc(4 * var(--interspan-size-icon));
@@ -62,9 +70,13 @@
 .interspan-decoration-option .interspan-avatar[data-size] .interspan-avatar-decoration {
   --interspan-avatar-frame: calc(6 * var(--interspan-size-icon));
 }
-/* Not earned yet, a decoration is one gray shape, as an Award is. */
-.interspan-decoration-option:has(:disabled) .interspan-pixels path[data-shade] {
-  fill: var(--interspan-color-border-raised);
+/* Not earned yet, all of it is gray, as an Award is, and what hangs on the face stays whole over its banner. */
+.interspan-decoration-option:has(:disabled) .interspan-profile-banner {
+  filter: saturate(0);
+  opacity: 0.4;
+}
+.interspan-decoration-option:has(:disabled) .interspan-avatar-decoration {
+  filter: saturate(0) contrast(0.5);
 }
 .interspan-decoration-name {
   margin-block-start: var(--interspan-space-24);

@@ -90,6 +90,7 @@ export { ArtifactFrame } from "./artifact-frame";
 export { Comment, type CommentReply } from "./comment";
 export { Avatar, type AvatarKind } from "./avatar";
 export { DecorationPicker, type DecorationChoice } from "./decoration-picker";
+export { ProfileBanner } from "./profile-banner";
 export type { AvatarDecoration, DecorationArt } from "./decoration-art";
 export { Award, NewAwards } from "./award";
 export type { NewAward } from "./award";
