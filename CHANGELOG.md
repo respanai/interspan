@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.175.0 (2026-12-30)
+## 0.176.0 (2026-12-30)
 
 An app's menu on a phone keeps the sidebar's rhythm
 
@@ -10,6 +10,15 @@ An app's menu on a phone keeps the sidebar's rhythm
 - Page and Header: rows and group names there stand 44 px apart, with 16 more between groups, whether or not a group has an add button. A page with `layout="screen"` had wider gaps than one with `layout="app"`.
 - Page, Header, Nav, Rows and Tiles: the name of something unread takes weight 600, `--interspan-font-weight-unread`. At 500 it was hard to tell from the names beside it.
 - Nav: a row with a badge and no icon is as tall as the rows beside it.
+- The same in `@interspan/solid`.
+
+## 0.175.0 (2026-12-30)
+
+Status marks as issue trackers draw them
+
+- WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Every mark takes its `color` exactly, where open circles were mixed with the text color.
+- WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
+- WorkStatus: the same mark on its own, for a row, a menu or a panel.
 - The same in `@interspan/solid`.
 
 ## 0.174.0 (2026-12-30)
