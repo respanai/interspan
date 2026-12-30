@@ -11,6 +11,16 @@ Status marks as issue trackers draw them
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
 - The same in `@interspan/solid`.
 
+## 0.173.1 (2026-12-30)
+
+Words beside each other stand on one line
+
+- Words set in a plain line stood up to a pixel off the words of a button beside them, since a box is not centered on its letters. They are now centered on their capitals in Segmented, Badge, Avatar, Kbd, Command, Menu, Picker, ScopePicker, Rows, WorkBoard, Message, Comment, Stepper, and a Table's paging. Heights and widths stay as they were.
+- Avatar and Kbd: the initials and the key are a step smaller than the words beside them, and now share their baseline.
+- Award: a picture alone among words centers on their capitals. It hung a pixel low.
+- WorkBoard: on the board, a card's first line is as tall with nobody on it, so its menu stays on the middle of its ID, on a phone too.
+- The same in `@interspan/solid`.
+
 ## 0.173.0 (2026-12-30)
 
 Decorations that move, and a banner for the head of a profile

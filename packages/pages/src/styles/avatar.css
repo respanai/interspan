@@ -28,9 +28,14 @@
 .interspan-avatar-mark {
   position: relative;
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  /* The initials are trimmed to their capitals, then centered. The name beside them is a step larger, so they stand lower
+     by half of what its capitals have over theirs, and the two share a baseline. */
+  display: inline-block;
+  box-sizing: border-box;
+  align-content: center;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+  padding-block-start: calc(1cap / 12);
   width: var(--interspan-space-24);
   height: var(--interspan-space-24);
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
@@ -83,6 +88,7 @@
 .interspan-avatar[data-size="profile"] .interspan-avatar-mark {
   width: calc(2 * var(--interspan-space-40));
   height: calc(2 * var(--interspan-space-40));
+  padding-block-start: 0;
   font: var(--interspan-font-title);
   font-family: var(--interspan-font-family-mono);
 }

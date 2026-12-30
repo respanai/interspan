@@ -438,11 +438,11 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
         ) : null}
         {row.note ? (
           <span className="interspan-picker-words">
-            <span>{row.label}</span>
+            <span className="interspan-picker-name">{row.label}</span>
             <span className="interspan-picker-note">{row.note}</span>
           </span>
         ) : (
-          row.label
+          <span className="interspan-picker-name">{row.label}</span>
         )}
       </span>
       {row.count === undefined ? null : <span className="interspan-picker-count">{countWords(row.count)}</span>}
