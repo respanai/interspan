@@ -19,6 +19,7 @@
   flex-direction: column;
   gap: var(--interspan-gap);
   min-height: 0;
+  overscroll-behavior-y: contain;
   padding: var(--interspan-space-16);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);

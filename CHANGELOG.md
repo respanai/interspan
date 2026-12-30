@@ -2,23 +2,23 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.167.0 (2026-12-30)
-
-A person's card, wherever they are drawn
-
-- MessageRun: `authorPreview` opens in a HoverCard over the speaker's picture and name. It stays put as the pointer goes from one to the other, and opens as the keyboard reaches the name.
-- Rows: `preview` on an item's `avatar` does the same over its picture and title, in rows to choose from and rows that open something.
-- The same in `@interspan/solid`.
-
 ## 0.166.0 (2026-12-30)
 
-Badges by tier, and decorations to wear on a picture
+Badges by tier, decorations to wear on a picture, and a person's card wherever they are drawn
 
 - Award and NewAwards: `tier` says how hard a badge is to earn and sets its color however often it was earned: `common` a dull brown, `rare` blue, `epic` purple over pink, `legendary` seven colors in bands with an ink edge. It takes the place of the level and its squares. Without it nothing changes.
 - Avatar: `decoration`, something earned that hangs over the picture's edge: laurel, crown, flame, leaves, bolts or stars, in its tier's colors. It takes no room, so nothing moves when it is put on.
 - MessageRun takes the same as `avatarDecoration`, and Rows and WorkBoard inside `avatar` and `assignee`.
 - DecorationPicker: the choices on someone's own picture. The ones not earned yet are gray and say what they take.
 - Award: twelve more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `bar`, `podium`, `medal`, `coins`, `bubble`, `check` and `list`.
+- MessageRun: `authorPreview` opens in a HoverCard over the speaker's picture and name. It stays put as the pointer goes from one to the other, and opens as the keyboard reaches the name.
+- Rows: `preview` on an item's `avatar` does the same over its picture and title, in rows to choose from and rows that open something.
+- The same in `@interspan/solid`.
+
+## 0.165.1 (2026-12-30)
+
+- Picker, Menu, Popover and the rest that floats: on a phone, a finger's drag in an open one never scrolls the page behind it, at the end of a list, on its search line or on a list that fits.
+- Picker and Menu: a list no longer shifts as a finger starts to scroll it.
 - The same in `@interspan/solid`.
 
 ## 0.165.0 (2026-12-30)

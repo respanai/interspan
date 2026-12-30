@@ -929,7 +929,7 @@ for (const width of [1100, 1440, 1920]) {
   await p.locator(".interspan-rows[data-stacked]").first().waitFor({ state: "hidden" });
   eq("Rows wide end alignment after resize", Number(await aligned()), 1);
   await p.getByRole("option", { name: /Li Wen/ }).press("Home");
-  eq("Rows Home chooses the first row", await p.locator('.interspan-rows [aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
+  eq("Rows Home chooses the first row", await rows.locator('[aria-selected="true"]').evaluate((el) => Number(el === el.parentElement.firstElementChild)), 1);
   await p.locator(".interspan-rows[data-open] button").first().click();
   await p.getByRole("dialog").waitFor();
   const current = p.locator('.interspan-rows[data-open] [aria-current="true"]');
