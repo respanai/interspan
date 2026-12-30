@@ -778,30 +778,36 @@
 .interspan-header-menu::after {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: calc(50% - var(--interspan-size-mark) / 2);
+  top: calc(50% - var(--interspan-size-line) / 2);
   width: var(--interspan-size-mark);
   height: var(--interspan-size-line);
   background: currentColor;
 }
+/* Placed, not moved: a box is drawn on whole pixels where a translate blurs it. */
 .interspan-header-menu::before {
-  translate: -50% calc(-50% - var(--interspan-space-4));
+  margin-top: calc(var(--interspan-space-4) * -1);
 }
 .interspan-header-menu::after {
-  translate: -50% calc(-50% + var(--interspan-space-4));
+  margin-top: var(--interspan-space-4);
 }
 .interspan-header-menu[aria-expanded="true"]::before {
-  translate: -50% -50%;
+  margin-top: 0;
   rotate: 45deg;
 }
 .interspan-header-menu[aria-expanded="true"]::after {
-  translate: -50% -50%;
+  margin-top: 0;
   rotate: -45deg;
 }
 /* Something in the menu waits for you: a square on the lines' far corner. Open, the menu says it itself. */
-.interspan-header-menu[data-attention][aria-expanded="false"] {
-  background: linear-gradient(var(--interspan-color-warning), var(--interspan-color-warning)) no-repeat
-    calc(50% + var(--interspan-size-mark) / 2) calc(50% - var(--interspan-space-12)) / var(--interspan-space-8) var(--interspan-space-8);
+.interspan-header-attention {
+  position: absolute;
+  left: calc(50% + (var(--interspan-size-mark) - var(--interspan-size-square)) / 2);
+  top: calc(50% - var(--interspan-space-12) - var(--interspan-size-square) / 2);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-warning);
+}
+.interspan-header-menu[aria-expanded="true"] > .interspan-header-attention {
+  display: none;
 }
 @media (max-width: 1099px) {
   .interspan-header[data-menu="nav"] .interspan-header-menu {

@@ -584,11 +584,12 @@ export function Header(props: {
               className="interspan-header-menu"
               type="button"
               aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
-              data-attention={props.attention ? "" : undefined}
               aria-expanded={open}
               aria-controls={id}
               onClick={() => (open ? close(true) : setOpen(true))}
-            />
+            >
+              {props.attention ? <span className="interspan-header-attention" /> : null}
+            </button>
           ) : null}
         </div>
       </header>

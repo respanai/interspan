@@ -112,6 +112,7 @@
   --interspan-size-chart-large: 280px;
   --interspan-size-spark: 24px;
   --interspan-size-stroke: 1.5px;
+  --interspan-size-square: round(var(--interspan-unit), 2px);
   --interspan-size-dot: 6px;
   --interspan-size-meter: 4px;
   --interspan-size-scrollbar: 2px;
@@ -192,6 +193,7 @@
     --interspan-size-header: calc(var(--interspan-unit) * 8);
     --interspan-size-measure: calc(var(--interspan-unit) * 55);
     --interspan-size-logo-large: calc(var(--interspan-unit) * 3);
+    --interspan-size-square: round(var(--interspan-unit), 2px);
     --interspan-layout-margin: calc(var(--interspan-unit) * 8);
     --interspan-layout-gutter: calc(var(--interspan-unit) * 3);
     --interspan-layout-section: calc(var(--interspan-unit) * 13);

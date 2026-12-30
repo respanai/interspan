@@ -63,7 +63,7 @@
 /* Unread is a square with no words: it stands on the middle of the title's capitals. */
 .interspan-tiles-head > .interspan-badge[data-tone="unread"] {
   position: relative;
-  inset-block-end: calc((1cap - var(--interspan-space-8)) / 2);
+  inset-block-end: calc((1cap - var(--interspan-size-square)) / 2);
   font: inherit;
 }
 .interspan-tiles-head:has(> .interspan-badge[data-tone="unread"]) > .interspan-tiles-title {
