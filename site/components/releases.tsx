@@ -12,6 +12,12 @@ const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
     { name: "Avatar", example: "avatar/profiles" },
     { name: "DecorationPicker", example: "decorationpicker/basic" },
   ],
+  "0.171.0": [
+    { name: "MessageRun", example: "messagerun/stamps" },
+    { name: "Menu", example: "menu/reactions" },
+    { name: "Heading", example: "heading/back" },
+    { name: "PromptBox", example: "promptbox/line" },
+  ],
   "0.170.0": [{ name: "Award", example: "award/honors" }],
   "0.168.0": [
     { name: "Award", example: "award/tiers" },

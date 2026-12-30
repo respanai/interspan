@@ -115,6 +115,7 @@ export const WORDS = [
   "Next month",
   "No data",
   "No lines changed",
+  "More reactions",
   "No matches",
   "No matches for “{query}”",
   "No priority",

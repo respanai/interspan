@@ -251,4 +251,36 @@
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }
+/* A way back stands before the title, its arrow on the page's edge, and everything on the line shares one middle. The finger's area
+   grows inward from the arrow. */
+.interspan-heading[data-back] { grid-template-columns: auto minmax(0, 1fr) auto; }
+.interspan-heading[data-back] > :is(.interspan-heading-title, .interspan-heading-name) { grid-column: 2; }
+.interspan-heading[data-back] > :is(.interspan-heading-description, .interspan-heading-facts, .interspan-heading-tools) { grid-column: 2 / -1; }
+.interspan-heading[data-back] > .interspan-heading-actions {
+  grid-column: 3;
+  align-self: center;
+  margin-block: 0;
+}
+.interspan-heading-back {
+  position: relative;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--interspan-control-small-height);
+  margin-inline-end: calc(var(--interspan-space-12) * -1);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-heading-back > svg {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+.interspan-heading-back::after {
+  content: "";
+  position: absolute;
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+  inset-inline: 0 calc(100% - var(--interspan-size-target));
+}
+@media (hover: hover) {
+  .interspan-heading-back:hover { color: var(--interspan-color-text); }
+}
 }

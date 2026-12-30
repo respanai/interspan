@@ -3,6 +3,7 @@ import { Keyed } from "./keyed";
 import { Dynamic } from "solid-js/web";
 import type { RenameOptions } from "./rename";
 import { HeadingLevel, HEADINGS, levelUnder, type HeadingTag } from "./heading-level";
+import { Anchor } from "./link";
 import { RenameInput } from "./rename-input";
 
 export type HeadingFact = { name: string; value: JSX.Element };
@@ -36,6 +37,8 @@ export function Heading(props: {
    * pickers alone stand on the title's line from a tablet up, before the actions. There the
    * title and its tools hold at the window's top while the work scrolls. */
   tools?: JSX.Element;
+  /** Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to. */
+  back?: { name: string; href: string };
   id?: string;
 }) {
   const level = useContext(HeadingLevel);
@@ -79,7 +82,8 @@ export function Heading(props: {
     </Dynamic>
   );
   return (
-    <div class="interspan-heading" data-size={size()}>
+    <div class="interspan-heading" data-size={size()} data-back={props.back ? "" : undefined}>
+      <Show when={props.back}>{(back) => <Anchor class="interspan-heading-back" href={back().href} aria-label={back().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
       <Show when={badges()} fallback={<Title />}>
         <div class="interspan-heading-name">
           <Title />

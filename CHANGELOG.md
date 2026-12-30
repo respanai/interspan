@@ -14,6 +14,18 @@ Decorations that move, and a banner for the head of a profile
 - DecorationPicker: each choice shows its banner. One moves for five seconds as it is picked, and while it is pointed at.
 - The same in `@interspan/solid`.
 
+## 0.171.0 (2026-12-30)
+
+A conversation on a phone reads like a messenger
+
+- MessageStamp: when the messages under it were sent, in the middle of the conversation.
+- MessageRunItem: on touch, `floatingActions` stand beside the message's first line, not on a row under it. Give them one mark there, a Menu.
+- MessageRun: on touch, plain messages in a row stand 24 px apart, so two short ones no longer read as one.
+- Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
+- Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
+- PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
+- The same in `@interspan/solid`.
+
 ## 0.170.1 (2026-12-30)
 
 - HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
