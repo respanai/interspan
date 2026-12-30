@@ -744,6 +744,7 @@ a.interspan-stat:focus-visible {
 }
 .interspan-meter-track {
   display: block;
+  position: relative;
   block-size: var(--interspan-size-meter);
   background: var(--interspan-color-border);
 }
@@ -763,6 +764,35 @@ a.interspan-stat:focus-visible {
 }
 .interspan-meter[data-tone] .interspan-meter-fill {
   background: var(--interspan-chart-color);
+}
+/* With a line under it the bar is the thing to read, not a rule between two lines: twice as high. */
+.interspan-meter:has(> .interspan-meter-foot) .interspan-meter-track {
+  block-size: calc(2 * var(--interspan-size-meter));
+}
+/* Where an even use would stand by now: a tick across the bar, cut out of it by an edge in the page's color, so it reads
+   on the fill and on the bare track alike. */
+.interspan-meter-mark {
+  position: absolute;
+  inset-block: calc(-1 * var(--interspan-space-4));
+  inline-size: var(--interspan-size-outline);
+  margin-inline-start: calc(-0.5 * var(--interspan-size-outline));
+  background: var(--interspan-color-text);
+  box-shadow: 0 0 0 var(--interspan-size-outline) var(--interspan-color-bg);
+}
+/* The line under the bar: when it starts over, then what the pace comes to. Too long for one line, the pace goes under. */
+.interspan-meter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--interspan-gap-item) var(--interspan-space-16);
+  color: var(--interspan-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-meter-foot > span {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-meter-pace[data-over] {
+  color: var(--interspan-color-warning-text);
 }
 
 /* Progress: a meter's head, one bar of parts from ink to soft, and a key of counts under it. Gray by default: how far

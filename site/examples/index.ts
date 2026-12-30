@@ -154,6 +154,7 @@ import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
+import meter_pace from "./meter/pace";
 import meter_share from "./meter/share";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
@@ -206,6 +207,7 @@ import rows_across from "./rows/across";
 import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
+import rows_limits from "./rows/limits";
 import rows_open from "./rows/open";
 import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
@@ -438,6 +440,7 @@ export const examples = {
   "messagerun/stamps": messagerun_stamps,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
+  "meter/pace": meter_pace,
   "meter/share": meter_share,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
@@ -490,6 +493,7 @@ export const examples = {
   "rows/actions": rows_actions,
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
+  "rows/limits": rows_limits,
   "rows/open": rows_open,
   "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,

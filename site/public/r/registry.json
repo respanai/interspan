@@ -1662,6 +1662,11 @@
           "target": "components/interspan/rows-choice.tsx"
         },
         {
+          "path": "packages/pages/src/chart-format.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-format.ts"
+        },
+        {
           "path": "packages/pages/src/styles/rows.css",
           "type": "registry:file",
           "target": "components/interspan/styles/rows.css"
