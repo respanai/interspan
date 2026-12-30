@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
-import { Doc, Example, Section } from "@/components/doc";
+import { Doc, Example, Part, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "How much of a limit is used.";
@@ -20,15 +20,27 @@ export default function Page() {
         <Example name="meter/goal" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="a" copy>label</Code>, "What is measured", "Required"],
-            [<Code key="b" copy>value</Code>, "How much is used", "Required"],
-            [<Code key="c" copy>max</Code>, "The limit", "Required"],
-            [<Code key="d" copy>format</Code>, 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
-          ]}
-        />
+        <Part name="Meter">
+          <Props
+            of="Meter"
+            rows={[
+              ["label", "What is measured"],
+              ["value", "How much is used"],
+              ["max", "The limit"],
+              ["format", 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
+            ]}
+          />
+        </Part>
+        <Part name="Share">
+          <Props
+            of="Share"
+            rows={[
+              ["value", "The row’s part"],
+              ["of", "The whole"],
+              ["goal", "The whole is a goal: the percent goes past 100, green once reached and orange before"],
+            ]}
+          />
+        </Part>
       </Section>
       <Source name="meter" />
     </Doc>

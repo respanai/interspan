@@ -1,5 +1,6 @@
 import { createSignal, createUniqueId, Index, Show } from "solid-js";
-import { flag } from "./flag";
+import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
+import { onFormReset } from "./own-value";
 import { fieldError } from "./field-error";
 
 /**
@@ -9,7 +10,9 @@ import { fieldError } from "./field-error";
  * Leave `value` out and it keeps its own code; give `value` and `onChange` to hold it, for example to clear it after a wrong code.
  */
 export function OneTimeCode(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** What a form sends it as. */
   name: string;
   /** How many digits. Six is what most services send. */
   length?: 4 | 6 | 8;
@@ -19,10 +22,15 @@ export function OneTimeCode(props: {
   value?: string;
   /** Every change, with the code cleaned: digits only, or capitals and digits. */
   onChange?: (code: string) => void;
+  /** Runs once every box is filled. */
   onComplete?: (code: string) => void;
+  /** The form can't be sent without it. */
+  required?: boolean;
+  /** Shown, not written in: while a code is being checked. */
+  disabled?: boolean;
   /** What is wrong, in a few words. It turns the boxes red and is read out. */
   error?: string;
-}) {
+} & ControlPassThroughProps) {
   const length = () => props.length ?? 6;
   const hasLetters = () => props.characters === "letters and digits";
   const id = createUniqueId();
@@ -31,6 +39,12 @@ export function OneTimeCode(props: {
   const clean = (raw: string) => (hasLetters() ? raw.toUpperCase().replace(/[^A-Z0-9]/g, "") : raw.replace(/\D/g, "")).slice(0, length());
   const [ownCode, setOwnCode] = createSignal("");
   const code = () => (props.value === undefined ? ownCode() : clean(props.value));
+  const [input, setInput] = createSignal<HTMLInputElement>();
+  onFormReset(input, () => {
+    if (props.value === undefined) setOwnCode("");
+    const el = input();
+    if (el) el.value = code();
+  });
   const [isFocused, setIsFocused] = createSignal(false);
 
   const change = (input: HTMLInputElement) => {
@@ -52,6 +66,8 @@ export function OneTimeCode(props: {
       <label for={id}>{props.label}</label>
       <div class="interspan-one-time-code-boxes" style={{ "--interspan-code-length": String(length()) }}>
         <input
+          {...passThrough(props)}
+          ref={setInput}
           id={id}
           name={props.name}
           value={code()}
@@ -68,8 +84,10 @@ export function OneTimeCode(props: {
           autocomplete="one-time-code"
           pattern={hasLetters() ? "[A-Za-z0-9]*" : "[0-9]*"}
           spellcheck={false}
+          required={props.required}
+          disabled={props.disabled}
           aria-invalid={error() ? true : undefined}
-          aria-describedby={error() ? errorId : undefined}
+          aria-describedby={describedBy(props, error() ? errorId : undefined)}
         />
         <Index each={Array.from({ length: length() })}>
           {(_, i) => (

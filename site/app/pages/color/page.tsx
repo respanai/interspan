@@ -4,7 +4,7 @@ import { Doc, Section, Swatch } from "@/components/doc";
 import { ByMode } from "@/components/by-mode";
 import { docMetadata } from "@/components/meta";
 
-const LEAD = "One palette: nine grays, black and white, eight hues. Every role points at one of them. A color appears only where it means something.";
+const LEAD = "Nine grays, black and white, eight hues. A color appears only where it means something.";
 
 export const metadata = docMetadata("Color", LEAD, "/pages/color/");
 

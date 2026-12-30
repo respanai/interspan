@@ -2,8 +2,9 @@ import { createComputed, createEffect, createSignal, createUniqueId, onCleanup, 
 import { Portal } from "solid-js/web";
 import type { ButtonSize } from "./button";
 import { Clearable } from "./clearable";
-import { flag } from "./flag";
+import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { createPlacement, floatingHost } from "./float";
+import { isSpent, spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 import { firstStop, tabStops } from "./tab-stops";
 
@@ -43,17 +44,30 @@ export function Popover(
     onClear?: () => void;
     /** A name over the content. Also read out with the button, so give one where the label can't stand alone ("+3"). */
     title?: string;
+    /** small when left out. */
     size?: ButtonSize;
     /** The edge of the button the panel lines up with: end for a button at the end of a row. */
     align?: "start" | "end";
+    /** How wide the panel is. */
     width?: PopoverWidth;
     disabled?: boolean;
-    /** Give both to hold the open state yourself; leave both out and the Popover holds it. */
-    open?: boolean;
-    onOpenChange?: (open: boolean) => void;
     /** What it holds, its parts 16 apart. As a function it is handed `close`, for a button that applies and is done. */
     children: JSX.Element | ((close: () => void) => JSX.Element);
-  },
+  } & (
+      | {
+        /** Give both to hold the open state yourself; leave `open` out and the Popover holds it. */
+        open: boolean;
+        /** Runs when it asks to open or close. */
+        onOpenChange: (open: boolean) => void;
+      }
+      | {
+        /** Whether it is open. */
+        open?: undefined;
+        /** Runs when it asks to open or close. */
+        onOpenChange?: (open: boolean) => void;
+      }
+    ) &
+    ControlPassThroughProps,
 ) {
   const id = createUniqueId();
   const [trigger, setTrigger] = createSignal<HTMLButtonElement>();
@@ -70,6 +84,7 @@ export function Popover(
   const isInline = () => props.variant === "inline";
   const Button = () => (
     <button
+      {...passThrough(props)}
       ref={setTrigger}
       type="button"
       class={isInline() ? "interspan-popover-inline" : "interspan-button interspan-picker"}
@@ -168,22 +183,35 @@ function PopoverPanel(props: {
   // a toast, which may answer what the panel just did.
   const isInside = (target: EventTarget | null) =>
     !(target instanceof Node) || trigger.contains(target) || panel()?.contains(target) || (target instanceof Element && target.closest(".interspan-toaster") !== null);
-  const onOutside = (e: Event) => {
-    if (!isInside(e.target)) props.onClose();
+  // One open inside this one is on top of it, and closes first.
+  const hasInner = () => panel()?.querySelector(".interspan-popover") != null;
+  // A press that closed what is on top has done its work, and so has the focus it moves.
+  let isPressSpent = false;
+  const onPress = (e: Event) => {
+    isPressSpent = isSpent(e) || hasInner();
+    if (isPressSpent || isInside(e.target)) return;
+    spendPress(e);
+    props.onClose();
   };
+  const onFocus = (e: Event) => {
+    if (!isPressSpent && !isInside(e.target)) props.onClose();
+  };
+  const onRelease = () => (isPressSpent = false);
   // Whatever is open inside takes Escape first and marks it as used.
   const onKey = (e: KeyboardEvent) => {
-    if (e.key !== "Escape" || e.defaultPrevented) return;
+    if (e.key !== "Escape" || e.defaultPrevented || hasInner()) return;
     e.preventDefault();
     props.onClose();
     trigger.focus({ preventScroll: true });
   };
-  document.addEventListener("pointerdown", onOutside, true);
-  document.addEventListener("focusin", onOutside);
+  document.addEventListener("pointerdown", onPress, true);
+  document.addEventListener("pointerup", onRelease, true);
+  document.addEventListener("focusin", onFocus);
   addEventListener("keydown", onKey);
   onCleanup(() => {
-    document.removeEventListener("pointerdown", onOutside, true);
-    document.removeEventListener("focusin", onOutside);
+    document.removeEventListener("pointerdown", onPress, true);
+    document.removeEventListener("pointerup", onRelease, true);
+    document.removeEventListener("focusin", onFocus);
     removeEventListener("keydown", onKey);
   });
 

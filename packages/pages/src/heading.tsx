@@ -1,23 +1,26 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useContext, useRef, useState, type ReactNode } from "react";
 import type { RenameOptions } from "./rename";
+import { HeadingLevel, HEADINGS, levelUnder, type HeadingTag } from "./heading-level";
 import { RenameInput } from "./rename-input";
+import { keysOf } from "./keys";
 
 export type HeadingFact = { name: string; value: ReactNode };
 export type HeadingSize = "display" | "title" | "heading";
-const TAG = { display: "h1", title: "h2", heading: "h3" } as const;
+const LEVEL = { display: 1, title: 2, heading: 3 } as const;
 
 /**
  * A title, the line that says what it is about and the actions that belong to it, set as one unit: the line stands
  * 24 under a page title and 16 under the others, and the actions sit on the title's line at the end.
  * Use it for every page and section title that has words or actions with it, so no page picks its own gap.
- * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3).
+ * display is the page's title (h1), title a part of the page (h2), heading a group inside a part (h3). In a wide Section
+ * it is read out at least one level under the section's name.
  */
 export function Heading(props: {
-  /** display when left out. */
+  /** display when left out, and heading in a wide Section. */
   size?: HeadingSize;
   /** The level it is read out at, where the size alone would say the wrong one: h1 for the title-size name of an app's screen. */
-  as?: "h1" | "h2" | "h3";
+  as?: HeadingTag;
   title: string;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
@@ -27,7 +30,7 @@ export function Heading(props: {
   description?: ReactNode;
   /** What there is to know of it at a glance, on one line under the title, the most important first. */
   facts?: HeadingFact[];
-  /** Buttons for what the page or part is for. One primary at most. */
+  /** Buttons for what the page or part is for. One primary at most. A ControlColumn last keeps a time range over a Toolbar's end. */
   actions?: ReactNode;
   /** A page title's filters and search: what shapes the list under it, on its own lines under the title. In an app,
    * pickers alone stand on the title's line from a tablet up, before the actions. There the
@@ -35,8 +38,10 @@ export function Heading(props: {
   tools?: ReactNode;
   id?: string;
 }) {
-  const size = props.size ?? "display";
-  const Tag = props.as ?? TAG[size];
+  const keys = keysOf((props.facts ?? []).map((fact) => fact.name));
+  const level = useContext(HeadingLevel);
+  const size = props.size ?? (level ? "heading" : "display");
+  const Tag = props.as ?? HEADINGS[levelUnder(level, LEVEL[size])];
   const heading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState("");
   const rename = props.rename;
@@ -81,8 +86,8 @@ export function Heading(props: {
       {props.description ? <p className="interspan-heading-description">{props.description}</p> : null}
       {props.facts?.length ? (
         <dl className="interspan-heading-facts">
-          {props.facts.map((fact) => (
-            <div key={fact.name}>
+          {props.facts.map((fact, i) => (
+            <div key={keys[i]}>
               <dt>{fact.name}</dt>
               <dd>{fact.value}</dd>
             </div>

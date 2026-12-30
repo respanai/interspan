@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Dialog, Properties, Rows } from "interspan/pages";
 
 const BRIEFS = [
-  { id: "falls", brand: "youtube" as const, title: "Falls at night", description: "Elder care · Record every incident and discuss follow-up with night staff", trail: "7 nights", audience: "Night managers" },
+  { id: "falls", brand: "youtube" as const, title: "Falls at night", description: "Elder care. Record every incident and discuss follow-up with night staff", trail: "7 nights", audience: "Night managers" },
   { id: "doors", brand: "linkedin" as const, title: "Doors left open", description: "Security", trail: "3 sites", audience: "Site leads" },
   { id: "queues", brand: "x" as const, title: "Queues at the counter", description: "Retail", trail: "2 stores", audience: "Store managers" },
 ];

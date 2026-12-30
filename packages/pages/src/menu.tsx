@@ -1,14 +1,16 @@
 "use client";
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { flag } from "./flag";
+import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
 import { CopyLabel, useCopy } from "./copy-button";
+import { spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 import { Text } from "./text";
+import { say } from "./words";
 
 type Shared = {
   name: string;
@@ -45,7 +47,6 @@ export type MenuOption = { value: string; label: string; icon?: ReactNode; disab
 
 /** One line of the open list: an action, or one option of a choice. */
 type MenuRow = {
-  key: string;
   name: string;
   icon?: ReactNode;
   role: "menuitem" | "menuitemcheckbox" | "menuitemradio";
@@ -65,7 +66,6 @@ function rowsOf(items: MenuItem[]): MenuRow[] {
     const isApart = index > 0 && (item.group !== before?.group || item.options !== undefined || before?.options !== undefined);
     if (item.options)
       return item.options.map((option, at) => ({
-        key: `${item.name} ${option.value}`,
         name: option.label,
         icon: option.icon,
         role: "menuitemradio",
@@ -81,7 +81,6 @@ function rowsOf(items: MenuItem[]): MenuRow[] {
       }));
     return [
       {
-        key: item.name,
         name: item.name,
         icon: item.icon,
         role: item.checked === undefined ? "menuitem" : "menuitemcheckbox",
@@ -158,10 +157,17 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
   useEffect(() => {
     const onPress = (e: PointerEvent) => {
       const target = e.target as Node;
-      if ((point || !state.anchor?.contains(target)) && !panel.current?.contains(target)) state.close(false);
+      if ((!point && state.anchor?.contains(target)) || panel.current?.contains(target)) return;
+      spendPress(e);
+      state.close(false);
     };
     addEventListener("pointerdown", onPress, true);
     return () => removeEventListener("pointerdown", onPress, true);
+  });
+  // Its last row can go while it is open, and an empty panel would hold no key.
+  const isEmpty = rows.length === 0;
+  useEffect(() => {
+    if (isEmpty) state.close(true);
   });
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const move = (to: number) => {
@@ -175,7 +181,11 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
     else if (e.key === "Escape") {
       e.preventDefault();
       state.close(true);
-    } else if (e.key === "Tab") state.close(false);
+    } else if (e.key === "Tab") {
+      // The list is drawn at the end of the page but belongs after its button: Tab goes on from there, Shift Tab back to it.
+      if (e.shiftKey) e.preventDefault();
+      state.close(true);
+    }
     else if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const letter = e.key.toLowerCase();
       const next = rows.findIndex((_, i) => rows[(active + 1 + i) % rows.length]?.name.toLowerCase().startsWith(letter));
@@ -241,7 +251,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
             </button>
           );
           return (
-            <Fragment key={row.key}>
+            <Fragment key={index}>
               {row.heading ? (
                 <div className="interspan-menu-heading" data-divider={flag(row.isApart)} aria-hidden="true">
                   {row.heading}
@@ -338,11 +348,18 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
  * Shift F10 or the Menu key from whatever in it has focus. Every action in it must also be reachable without it, such as
  * from a Menu in the row's end, since nothing on the page says it is there. For a table's rows use Table's own `menu`.
  */
-export function ContextMenu(props: { label: string; items: MenuItem[]; children: ReactNode }) {
+export function ContextMenu(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  /** What it holds, in order. */
+  items: MenuItem[];
+  /** Leaves the right click to the browser, as a menu with no items does. */ disabled?: boolean;
+  children: ReactNode;
+}) {
   const wrap = useRef<HTMLSpanElement>(null);
   const { listeners, list } = useRightClick(() => {
     const over = wrap.current?.firstElementChild;
-    return over ? { over: over as HTMLElement, label: props.label, items: props.items } : null;
+    return over && !props.disabled && props.items.length ? { over: over as HTMLElement, label: props.label, items: props.items } : null;
   });
   return (
     <>
@@ -359,21 +376,29 @@ export function ContextMenu(props: { label: string; items: MenuItem[]; children:
  * ("Export") and one arrow says it opens. Closed it is a small secondary button, so it lines up with buttons and pickers.
  */
 export function Menu(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A mark before the words. */
   icon?: ReactNode;
+  /** What it holds, in order. */
   items: MenuItem[];
+  /** small when left out. */
   size?: ButtonSize;
   /** primary when opening it is the one filled action in view, such as a site header's "Get started". plain: words with no fill, for an app's
    * bar. Not with an icon. */
   variant?: "primary" | "secondary" | "plain";
   /** The edge of the opener the list lines up with: end for a menu at the end of a row, such as a header's. */
   align?: "start" | "end";
-}) {
+  /** Shown, not opened. A menu with no items is held the same way. */
+  disabled?: boolean;
+} & ControlPassThroughProps) {
   const menu = useMenuState();
   return (
     <>
       <button
+        {...passThrough(props)}
         {...menu.openerProps}
+        disabled={props.disabled || props.items.length === 0}
         ref={(el) => {
           menu.setOpener(el);
           menu.setAnchor(el);
@@ -406,6 +431,7 @@ export function AccountMenu(props: { name: string; items: MenuAction[] }) {
     <>
       <button
         {...menu.openerProps}
+        disabled={props.items.length === 0}
         ref={(el) => {
           menu.setOpener(el);
           menu.setAnchor(el);
@@ -416,7 +442,7 @@ export function AccountMenu(props: { name: string; items: MenuAction[] }) {
         <span className="interspan-account-name">{props.name}</span>
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label="Account" side="top" /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={say("Account")} side="top" /> : null}
     </>
   );
 }
@@ -445,36 +471,50 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
         </Text>
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label="Apps" current={props.current} /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={say("Apps")} current={props.current} /> : null}
     </>
   );
 }
 
 /** The main action: a press, a link, or `copy`, which copies the text and says "Copied" for a moment in its own width. */
-type SplitMain = { onClick: () => void; href?: never; copy?: never } | { href: string; onClick?: never; copy?: never } | { copy: string; onClick?: never; href?: never };
+type SplitMain = { onClick: () => void; href?: never; copy?: never } | { href: string; onClick?: never; copy?: never } | {
+  /** What a press copies. */
+  copy: string;
+  onClick?: never;
+  href?: never;
+};
 
 /**
  * One action and its close relatives: the main action as a button, joined to a square button that opens the others
  * ("Copy page", then View as Markdown, Open in Claude). Two buttons, two focus stops; `label` names the opener for a screen
  * reader ("More ways to copy"). The menu opens under both, as wide as both at least, its end on the opener's end.
  */
-export function SplitButton(props: SplitMain & { children: ReactNode; label: string; items: MenuItem[]; size?: ButtonSize }) {
+export function SplitButton(props: SplitMain & {
+  children: ReactNode;
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  /** What it holds, in order. */
+  items: MenuItem[];
+  /** small when left out. */
+  size?: ButtonSize;
+  /** Holds both buttons. */ disabled?: boolean;
+}) {
   const menu = useMenuState();
   const size = props.size ?? "small";
   const [copied, copy] = useCopy(props.copy ?? "");
   const main = props.copy !== undefined ? <CopyLabel isCopied={copied}>{props.children}</CopyLabel> : <span className="interspan-button-label">{props.children}</span>;
   return (
     <span ref={(el) => menu.setAnchor(el)} className="interspan-split" data-size={size}>
-      {props.href !== undefined ? (
+      {props.href !== undefined && !props.disabled ? (
         <Anchor className="interspan-button" data-size={size} data-variant="secondary" href={props.href}>
           {main}
         </Anchor>
       ) : (
-        <button type="button" className="interspan-button" data-size={size} data-variant="secondary" onClick={props.copy !== undefined ? copy : props.onClick}>
+        <button type="button" className="interspan-button" data-size={size} data-variant="secondary" disabled={props.disabled} onClick={props.copy !== undefined ? copy : props.onClick}>
           {main}
         </button>
       )}
-      <button {...menu.openerProps} ref={(el) => menu.setOpener(el)} type="button" className="interspan-button interspan-split-opener" data-size={size} data-variant="secondary" aria-label={props.label}>
+      <button {...menu.openerProps} disabled={props.disabled || props.items.length === 0} ref={(el) => menu.setOpener(el)} type="button" className="interspan-button interspan-split-opener" data-size={size} data-variant="secondary" aria-label={props.label}>
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>
       {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd /> : null}

@@ -7,7 +7,12 @@ export type LinkVariant = "inline" | "standalone" | "subtle";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (Next.js Link takes it); a plain <a> never gets it. */
-export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; ref?: Ref<HTMLAnchorElement>; prefetch?: boolean };
+export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string;
+  ref?: Ref<HTMLAnchorElement>;
+  /** Passed to the router's link: false waits for a press. */
+  prefetch?: boolean;
+};
 
 const LinkComponent = createContext<ComponentType<AnchorProps> | null>(null);
 
@@ -15,7 +20,11 @@ const LinkComponent = createContext<ComponentType<AnchorProps> | null>(null);
  * The link every component renders, for a router's own: Next.js Link, for one.
  * Without it every link is a plain <a>. Links that leave the site, and links to a place on the same page, always are.
  */
-export function LinkProvider(props: { component: ComponentType<AnchorProps>; children: ReactNode }) {
+export function LinkProvider(props: {
+  /** What every component draws in place of the plain element. */
+  component: ComponentType<AnchorProps>;
+  children: ReactNode;
+}) {
   return <LinkComponent.Provider value={props.component}>{props.children}</LinkComponent.Provider>;
 }
 
@@ -37,7 +46,12 @@ export function Anchor(props: AnchorProps) {
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
-export function Link(props: { href: string; variant: LinkVariant; children: ReactNode } & LinkOpening & PassThroughProps) {
+export function Link(props: {
+  href: string;
+  /** How it looks. See the note over the component. */
+  variant: LinkVariant;
+  children: ReactNode;
+} & LinkOpening & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
     <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} href={props.href}>

@@ -1,0 +1,25 @@
+{
+  "name": "interspan-message",
+  "type": "registry:component",
+  "title": "Interspan message",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.141.1/base.json",
+    "https://interspan.respan.ai/r/0.141.1/avatar.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/message.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/message.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/message.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Avatar } from \"./avatar\";\n\nexport type MessageRole = \"user\" | \"assistant\" | \"system\";\n\n/** One turn in an agent conversation: a person, the agent, or the system. Actions stay quiet until hover or focus. */\nexport function Message(props: {\n  role: MessageRole;\n  author: string;\n  tag?: string;\n  meta?: string;\n  actions?: ReactNode;\n  dimmed?: boolean;\n  plain?: boolean;\n  children: ReactNode;\n}) {\n  const kind = props.role === \"user\" ? \"person\" : props.role === \"assistant\" ? \"agent\" : \"system\";\n  return (\n    <article\n      className=\"interspan-message\"\n      data-role={props.role}\n      data-dimmed={props.dimmed ? \"true\" : undefined}\n    >\n      <header className=\"interspan-message-head\">\n        <span className=\"interspan-message-who\">\n          <Avatar name={props.author} kind={kind} size=\"small\" />\n          <span className=\"interspan-message-author\">{props.author}</span>\n          {props.tag && <span className=\"interspan-message-tag\">{props.tag}</span>}\n          {props.meta && <span className=\"interspan-message-meta\">{props.meta}</span>}\n        </span>\n        {props.actions && <span className=\"interspan-message-actions\">{props.actions}</span>}\n      </header>\n      <div className=\"interspan-message-body\" data-plain={props.plain ? \"true\" : undefined}>\n        {props.children}\n      </div>\n    </article>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/message.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/message.css",
+      "content": "/* Message: one turn in an agent conversation. Human turns sit on a wash with an ink rail; agent turns sit open with an inverse mark. */\n@layer interspan.components {\n.interspan-message {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-12);\n  min-width: 0;\n}\n.interspan-message[data-role=\"user\"] {\n  background: var(--interspan-color-bg-subtle);\n  border: var(--interspan-size-line) solid var(--interspan-color-border);\n  border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-text);\n  padding: var(--interspan-space-16);\n}\n.interspan-message[data-role=\"assistant\"] {\n  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border-strong);\n  padding-inline-start: var(--interspan-space-16);\n}\n.interspan-message[data-role=\"system\"] {\n  border-inline-start: var(--interspan-size-line) dashed var(--interspan-color-border-strong);\n  padding-inline-start: var(--interspan-space-12);\n}\n.interspan-message[data-dimmed=\"true\"] {\n  opacity: var(--interspan-opacity-pressed);\n}\n.interspan-message-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--interspan-space-12);\n  min-width: 0;\n}\n.interspan-message-who {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--interspan-space-8);\n  min-width: 0;\n}\n.interspan-message-author {\n  font: var(--interspan-font-label);\n  font-weight: var(--interspan-font-weight-strong);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text);\n}\n.interspan-message-tag {\n  padding: 0 var(--interspan-space-4);\n  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);\n  font: var(--interspan-font-overline);\n  letter-spacing: var(--interspan-tracking-code);\n  color: var(--interspan-color-text-secondary);\n}\n.interspan-message[data-role=\"assistant\"] .interspan-message-tag {\n  background: var(--interspan-color-bg-subtle);\n  color: var(--interspan-color-text);\n}\n.interspan-message-meta {\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-tertiary);\n}\n.interspan-message-actions {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--interspan-space-4);\n  flex: none;\n}\n@media (hover: hover) {\n  .interspan-message-actions {\n    opacity: 0;\n  }\n  .interspan-message:hover .interspan-message-actions,\n  .interspan-message:focus-within .interspan-message-actions {\n    opacity: 1;\n  }\n}\n.interspan-message-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--interspan-space-8);\n  min-width: 0;\n}\n.interspan-message-body[data-plain=\"true\"] {\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n}\n"
+    }
+  ]
+}

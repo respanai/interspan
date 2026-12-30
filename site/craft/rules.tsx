@@ -32,15 +32,15 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
-        rule: "One size per level. Things a person reads as peers (a field's words, a button's, an option, a row of a table, a line in the same group) are one size, whatever component draws them. Labels and column names sit a step under them.",
+        rule: "One size per level. Things a person reads as peers (a field’s words, a button’s, an option, a row of a table, a line in the same group) are one size, whatever component draws them. Labels and column names sit a step under them.",
         kept: ["--interspan-control-font", "Section", "Form", "measure"],
       },
       {
-        rule: "A parent never reads smaller than what it holds: a section's name is at least its items' size, a page title at least a section's. Only a number made to be the hero (a stat, a price) stands over its name, on purpose.",
+        rule: "A parent never reads smaller than what it holds: a section’s name is at least its items’ size, a page title at least a section’s. Only a number made to be the hero (a stat, a price) stands over its name, on purpose.",
         kept: ["Section", "Heading", "measure"],
       },
       {
-        rule: "On a phone, body text is the input's size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section's name and what is typed, 13 for everything else, its tables and buttons too.",
+        rule: "On a phone, body text is the input’s size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section’s name and what is typed, 13 for everything else, its tables and buttons too.",
         kept: ["--interspan-font-body", "--interspan-size-input-phone"],
       },
       {
@@ -138,6 +138,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         no: <Text size="body">Your Draft Was Successfully Saved!</Text>,
       },
       {
+        rule: "No words joined by a dot or a bar, no small label line over a heading, no 01, 02 numbering and no colored left border. A comma or a line of its own does it.",
+        kept: ["interspan lint --words"],
+      },
+      {
+        rule: "A badge marks an exception a person must notice, never the default state or a plain detail.",
+        kept: ["Badge"],
+      },
+      {
         rule: "A button names what it does.",
         yes: (
           <Button size="small" variant="primary">
@@ -151,9 +159,13 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         ),
       },
       {
+        rule: "A chart always shows a point that stands alone, such as a value between two gaps.",
+        kept: ["LineChart", "Sparkline"],
+      },
+      {
         rule: "Numbers carry their unit and one precision: 1.2K, $40, 12 ms.",
-        yes: <Text size="body">1.2K requests · $40 · 12 ms</Text>,
-        no: <Text size="body">1200.00 requests · 40 · 0.012s</Text>,
+        yes: <Text size="body">1.2K requests cost $40 at 12 ms each</Text>,
+        no: <Text size="body">1200.00 requests cost 40 at 0.012s each</Text>,
       },
     ],
   },
@@ -210,7 +222,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-size-target"],
       },
       {
-        rule: "Focus on a field is one hairline of ink, however it was reached. On anything pressed it shows from the keyboard only, as a soft gray ring round the control's edge, or the component's own rule or tint.",
+        rule: "Focus on a field is one hairline of ink, however it was reached. On anything pressed it shows from the keyboard only, as a soft gray ring round the control’s edge, or the component’s own rule or tint.",
         kept: [":focus-visible", "--interspan-color-focus-ring", "--interspan-size-focus"],
       },
       {
@@ -251,6 +263,9 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["CodeBlock", "measure"],
       },
       {
+        rule: "What is on its way keeps its room: one skeleton in the shape of what is coming. Never several in a row, and never a flash of the empty state first.",
+      },
+      {
         rule: "Square corners and hairlines. Depth is a line, never a shadow. A site that wants round corners sets data-shape=\"round\" on html once; never round one part by hand.",
         kept: ["--interspan-radius", "--interspan-radius-surface", "--interspan-radius-mark", "--interspan-size-line"],
       },
@@ -277,7 +292,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Dock", "--interspan-size-inspector"],
       },
       {
-        rule: "Three levels of text in a panel: its title, a section's name, the content. Nothing else gets a size or weight of its own.",
+        rule: "Three levels of text in a panel: its title, a section’s name, the content. Nothing else gets a size or weight of its own.",
         kept: ["Inspector", "InspectorSection"],
       },
       {
@@ -336,15 +351,15 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-gap-item", "--interspan-gap-label", "--interspan-gap-part", "--interspan-space-40", "--interspan-layout-section"],
       },
       {
-        rule: "A label stands 12 from what it names, whatever it names: a field's box, a list's first line, a slider's thumb, a meter's bar, a Segmented's options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room.",
+        rule: "A label stands 12 from what it names, whatever it names: a field’s box, a list’s first line, a slider’s thumb, a meter’s bar, a Segmented’s options. Never closer than the lines it names stand to each other: a label is shorter than a line, so at the same step it reads as closer. Every label on a page stands the same step, so a field, a list and a slider under one another line up. Next to type at title size the step grows, so its descenders keep their room.",
         kept: ["Field", "Select", "Slider", "Meter", "Progress", "RadioGroup", "Segmented hideLabel={false}", "Stat"],
       },
       {
-        rule: "A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar's label set under it, a label's step off.",
+        rule: "A note stands 8 under what it is about, closer than a label stands over it: a hint or an error under its field. A key under a bar is the bar’s label set under it, a label’s step off.",
         kept: ["Field hint", "Field error", "Progress"],
       },
       {
-        rule: "The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup's options are. A line is pressed whole and lines touch, so each is a 24 high target.",
+        rule: "The lines of one list stand 8 apart, mark to mark (a line every 24), closer than its label stands over them (12) and the list stands to what follows (24). Checkboxes in a run are one list, as a RadioGroup’s options are. A line is pressed whole and lines touch, so each is a 24 high target.",
         kept: ["RadioGroup", "Checkbox"],
       },
       {
@@ -360,11 +375,11 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Heading", "Narrow", 'Page layout="app"', "measure"],
       },
       {
-        rule: "Words that say what a button does are its label: a label's step (12) over the row of buttons, not a part's step off. A Section in an app sets this for words over a Row.",
+        rule: "Words that say what a button does are its label: a label’s step (12) over the row of buttons, not a part’s step off. A Section in an app sets this for words over a Row.",
         kept: ["Section", "Row", "Text"],
       },
       {
-        rule: "In a grid of small groups (stats, figures), rows stand a part's step apart, at least twice what a group holds inside, so each reads as one.",
+        rule: "In a grid of small groups (stats, figures), rows stand a part’s step apart, at least twice what a group holds inside, so each reads as one.",
         kept: ["Grid", "Stat"],
       },
       {
@@ -372,7 +387,7 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["Form", "Section", "Narrow", "Dialog actions", 'Page layout="app"'],
       },
       {
-        rule: "A gap is measured between what is seen: words from their capitals to their baseline, a control from its fill, a finger's empty target given back.",
+        rule: "A gap is measured between what is seen: words from their capitals to their baseline, a control from its fill, a finger’s empty target given back.",
         kept: ["text-box: trim-both cap alphabetic", "Slider", "Checkbox", "measure"],
       },
     ],
@@ -386,11 +401,11 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ['Page layout="app"'],
       },
       {
-        rule: "A title and its line and its actions are one unit. The action a page is for sits on its title's line.",
+        rule: "A title and its line and its actions are one unit. The action a page is for sits on its title’s line.",
         kept: ["Heading"],
       },
       {
-        rule: "One task alone stands in one narrow column in the middle of the window, at the site's scale: a title, then the form.",
+        rule: "One task alone stands in one narrow column in the middle of the window, at the site’s scale: a title, then the form.",
         kept: ['Page layout="door"', "Narrow"],
       },
       {
@@ -406,11 +421,14 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["AppFrame inspector"],
       },
       {
+        rule: "Before showing work, delete what a person can do without, then look again and delete more, with the code it leaves behind.",
+      },
+      {
         rule: "A screen is done when it holds at 320 wide, with its menu open, its longest words wrapped, its text at twice the size and nothing in its lists. The first screen of a desktop shows none of these.",
         kept: ["npm run measure"],
       },
       {
-        rule: "On a phone long words take their own line. A reference table's third column stands under its row, two fields in a row stack, and a wide drawing scrolls rather than shrinks.",
+        rule: "On a phone long words take their own line. A reference table’s third column stands under its row, two fields in a row stack, and a wide drawing scrolls rather than shrinks.",
         kept: ["Table under", "Row", "Diagram"],
       },
     ],

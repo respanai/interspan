@@ -20,6 +20,8 @@ import {
   type HighlightedCode,
   type HttpMethod,
 } from "../index";
+import { say } from "../words";
+import { anchorsOf } from "../anchor";
 
 type Content = { children?: ReactNode; title?: string; id?: string };
 
@@ -162,14 +164,7 @@ function Steps({ children }: Content) {
   );
 }
 const stepsOf = (children: ReactNode) =>
-  named(childrenOf<Content>(children, Step, "Steps"), (step, index) => step.props.title || `Step ${index + 1}`);
-/** Interspan's Steps gives each step's heading this anchor. */
-const stepAnchor = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
+  named(childrenOf<Content>(children, Step, "Steps"), (step, index) => step.props.title || say("Step {number}", { number: index + 1 }));
 /**
  * The page's parts for the rail: each second-level heading, and inside it the third-level headings and the steps
  * that stand on the page itself. What sits inside tabs or an accordion is not always on the page, so it is left out.
@@ -186,9 +181,12 @@ export function outline(
         parts.push({ name: text(child.props.children), href: "#" + child.props.id, items: [] });
       else if (child.type === "h3" && child.props.id)
         parts.at(-1)?.items.push({ name: text(child.props.children), href: "#" + child.props.id });
-      else if (child.type === Steps)
-        for (const { name } of stepsOf(child.props.children))
-          parts.at(-1)?.items.push({ name, href: "#" + stepAnchor(name) });
+      else if (child.type === Steps) {
+        const steps = stepsOf(child.props.children);
+        // Interspan's Steps gives its headings these anchors.
+        for (const [i, anchor] of anchorsOf(steps.map(({ name }) => ({ title: name }))).entries())
+          parts.at(-1)?.items.push({ name: steps[i]?.name ?? "", href: "#" + anchor });
+      }
     }
   };
   walk(children);
@@ -216,12 +214,12 @@ const Note = note("note"),
   Warning = note("warning");
 
 function Accordion({ children, title }: Content) {
-  return <Disclosure items={[{ name: title ?? "Details", content: <Flow>{children}</Flow> }]} />;
+  return <Disclosure items={[{ name: title ?? say("Details"), content: <Flow>{children}</Flow> }]} />;
 }
 function AccordionGroup({ children }: Content) {
   const items = named(
     childrenOf<Content>(children, Accordion, "AccordionGroup"),
-    (item) => item.props.title ?? "Details",
+    (item) => item.props.title ?? say("Details"),
   );
   return (
     <>
@@ -278,7 +276,7 @@ function fold(children: ReactNode) {
         child
       ),
     );
-  return { name: summary ? text(summary) : "Details", content: <Flow>{content}</Flow> };
+  return { name: summary ? text(summary) : say("Details"), content: <Flow>{content}</Flow> };
 }
 
 const METHODS = new Set<string>(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]);
@@ -374,7 +372,7 @@ export function docsComponents(resolve: DocsResolve = {}) {
   async function Tabs({ children }: Content) {
     const tabs = named(
       childrenOf<Content>(children, Tab, "Tabs"),
-      (tab, index) => tab.props.title || `Example ${index + 1}`,
+      (tab, index) => tab.props.title || say("Example {number}", { number: index + 1 }),
     );
     // The same code written several ways is a CodeGroup: the choice is kept and shared by every group with the same names.
     const blocks = tabs.map(({ item }) => {
@@ -389,7 +387,7 @@ export function docsComponents(resolve: DocsResolve = {}) {
       const code = await Promise.all(blocks.map((block) => color(block!)));
       return (
         <CodeGroup
-          label="Code"
+          label={say("Code")}
           syncKey={tabs.map((tab) => tab.name).join("|")}
           items={tabs.map((tab, index) => ({ name: tab.name, code: code[index]! }))}
         />
@@ -399,7 +397,7 @@ export function docsComponents(resolve: DocsResolve = {}) {
       <>
         {aliases(children)}
         <Views
-          label="Options"
+          label={say("Options")}
           variant="line"
           tabs={tabs.map(({ item, name }) => ({ name, content: <Flow>{item.props.children}</Flow> }))}
         />

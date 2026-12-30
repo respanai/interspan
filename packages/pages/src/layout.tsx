@@ -2,9 +2,16 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Space } from "./tokens";
 import { flag } from "./flag";
 import { GridViews, type GridViewsProps } from "./grid-views";
+import { WideSection, type WideSectionProps } from "./wide-section";
 
 /** Things one under another, a step of the scale apart. */
-export function Stack(props: { /** 24 when left out. */ gap?: Space; as?: "div" | "section" | "header"; children: ReactNode }) {
+export function Stack(props: {
+  /** 24 when left out. */
+  gap?: Space;
+  /** The element it is. It looks the same. */
+  as?: "div" | "section" | "header";
+  children: ReactNode;
+}) {
   const Tag = props.as ?? "div";
   return (
     <Tag className="interspan-stack" data-gap={props.gap ?? 24}>
@@ -64,7 +71,11 @@ export function Controls(props: {
  * phone over the screen, until closed.
  * The dock fills the height it is given, so give its parent one (the window under the header, say).
  */
-export function Dock(props: { panel: ReactNode; children: ReactNode }) {
+export function Dock(props: {
+  /** The controls or the detail beside it. */
+  panel: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div className="interspan-dock">
       <div className="interspan-dock-main">{props.children}</div>
@@ -79,6 +90,7 @@ export function Dock(props: { panel: ReactNode; children: ReactNode }) {
  * still be read at, then the panel goes under it.
  */
 export function Beside(props: {
+  /** The controls or the detail beside it. */
   panel: ReactNode;
   children: ReactNode;
   /** The figure's width over its height. The figure then narrows so it never stands taller than the window under the
@@ -110,7 +122,11 @@ export type GridColumn = 1 | 2 | 3 | 4;
 /** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.
  * Content that has nothing for the fourth column uses three, so nothing is left blank on the right. Under the desktop width
  * the Cells stack; give `views`, one name per Cell, and one Cell shows at a time there instead, picked by a switch over it. */
-export function Grid(props: { columns?: 3 | 4; children: ReactNode } & (Partial<Record<keyof GridViewsProps, never>> | GridViewsProps)) {
+export function Grid(props: {
+  /** How many to a row on a desktop. */
+  columns?: 3 | 4;
+  children: ReactNode;
+} & (Partial<Record<keyof GridViewsProps, never>> | GridViewsProps)) {
   if (props.views) return <GridViews {...props} columns={props.columns ?? 4} />;
   return (
     <div className="interspan-grid" data-columns={props.columns ?? 4}>
@@ -120,7 +136,13 @@ export function Grid(props: { columns?: 3 | 4; children: ReactNode } & (Partial<
 }
 
 /** A place on the Grid: how many columns it spans and, if it matters, the column it starts on. Under the desktop width it takes the full row. */
-export function Cell(props: { span: GridColumn; start?: GridColumn; children: ReactNode }) {
+export function Cell(props: {
+  /** How many columns it takes. */
+  span: GridColumn;
+  /** The column it starts on. The next free one when left out. */
+  start?: GridColumn;
+  children: ReactNode;
+}) {
   return (
     <div className="interspan-cell" data-span={props.span} data-start={props.start}>
       {props.children}
@@ -134,8 +156,27 @@ export function Cell(props: { span: GridColumn; start?: GridColumn; children: Re
  * In an app (`layout="app"` or `"screen"`) named sections are settings: the first stands a section gap under the page
  * title, each part stops at a field's width (672) so its fields, tables and buttons end on one edge, and every control
  * and line of words in it takes the small size, whatever size each was given, so one column never mixes two heights.
+ * With `wide` it is a part of a data page, a table or a chart: the name stands over it, it takes the whole width, and its
+ * controls keep their size.
  */
-export function Section(props: { id?: string; name?: string; children: ReactNode }) {
+export function Section(
+  props:
+    | {
+        id?: string;
+        /** The words over it, or beside it. */
+        name?: string;
+        wide?: false;
+        count?: never;
+        badge?: never;
+        action?: never;
+        children: ReactNode;
+      }
+    | ({
+        /** A part of a data page: the name over it, and the whole width under it. */
+        wide: true;
+      } & WideSectionProps),
+) {
+  if (props.wide) return <WideSection {...props} />;
   if (!props.name) {
     return (
       <section className="interspan-section" id={props.id}>
@@ -155,7 +196,10 @@ export function Section(props: { id?: string; name?: string; children: ReactNode
 }
 
 /** A hairline. Use it only where the structure needs one. With a `label` ("or"), the word sits between two hairlines, for two ways to do one thing. */
-export function Separator(props: { label?: string }) {
+export function Separator(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label?: string;
+}) {
   if (props.label)
     return (
       <div className="interspan-separator" role="separator" data-label="">

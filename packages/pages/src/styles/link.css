@@ -1,4 +1,5 @@
-/* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. */
+/* Link: inline sits in a sentence on a hairline; standalone and subtle stand on their own line with a full touch target. A
+   pointer is exact, so for it the press area ends 8 around the words and leaves the row beside alone. */
 @layer interspan.components {
 .interspan-link {
   min-inline-size: 0;
@@ -23,8 +24,12 @@
 .interspan-link:is([data-variant="standalone"], [data-variant="subtle"])::after {
   content: "";
   position: absolute;
-  inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset: calc(var(--interspan-space-8) * -1);
+}
+@media (pointer: coarse) {
+  .interspan-link:is([data-variant="standalone"], [data-variant="subtle"])::after {
+    inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  }
 }
 .interspan-link[data-variant="standalone"] {
   font-weight: var(--interspan-font-weight-strong);

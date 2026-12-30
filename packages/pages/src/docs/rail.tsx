@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { say } from "../words";
 
 export type RailItem = { name: string; href: string; items?: { name: string; href: string }[] };
 
@@ -68,7 +69,7 @@ export function Rail({ items }: { items: RailItem[] }) {
   return (
     <nav
       className="interspan-contents interspan-docs-rail"
-      aria-label="On this page"
+      aria-label={say("On this page")}
       data-rail=""
       style={{ "--interspan-contents-count": count } as CSSProperties}
     >

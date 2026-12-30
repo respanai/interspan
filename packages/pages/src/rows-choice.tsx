@@ -40,12 +40,21 @@ export type ChoiceRowsProps = {
   label: string;
   /** Keep the status beside the title when only the second line is too long. */
   compact?: boolean;
+  /** What it holds, in order. */
   items: RowChoice[];
   /** The chosen row's value. */
   value: string;
 } & (
-  | { onChange: (value: string) => void; onValueChange?: never }
-  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (value: string) => void }
+  | {
+    /** Runs with the new value. */
+    onChange: (value: string) => void;
+    onValueChange?: never;
+  }
+  | {
+    onChange?: never;
+    /** @deprecated Use `onChange`. */
+    onValueChange: (value: string) => void;
+  }
 );
 
 export type OpenRowsProps = {
@@ -59,8 +68,12 @@ export type OpenRowsProps = {
   across?: boolean;
   /** Id of the item currently shown in the adjacent panel or dialog. */
   current?: string;
+  /** What it holds, in order. */
   items: RowOpen[];
 };
+
+/** As much of a cut title as still tells one row from the next. */
+const READABLE = 320;
 
 /** One list reads as one rhythm: when any row can't hold its words and its end on one line, every row puts its end
  * under its words. Measured from the words' full widths, so the answer never depends on the layout it sets. */
@@ -82,7 +95,10 @@ function useStacked(list: RefObject<HTMLUListElement | null>) {
         if (!end) return false;
         const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), width));
         const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
-        return words + gap + end.getBoundingClientRect().width > body.getBoundingClientRect().width + 0.5;
+        const line = body.getBoundingClientRect().width + 0.5;
+        const room = line - gap - end.getBoundingClientRect().width;
+        // Words longer than the whole line are cut either way, so with room to read they never move every row's end.
+        return words > room && !(words > line && room >= READABLE);
       });
       ul.toggleAttribute("data-stacked", needs);
       // A stacked row's mark stays centered on its words, not on the words and the end under them.
@@ -239,6 +255,8 @@ export function OpenRows(props: OpenRowsProps) {
 /** How far a finger travels before the row follows it sideways, and the share of the row past which a swipe does the first action. */
 const SLOP = 8;
 const THROUGH = 0.55;
+/** A swipe runs toward the start: left, or right where the words run right to left. */
+const toward = (row: HTMLElement) => (getComputedStyle(row).direction === "rtl" ? -1 : 1);
 
 /** A row with actions of its own. The row and each action are separate buttons, side by side, never one inside another. */
 function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean; hasBrands: boolean }) {
@@ -250,7 +268,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
   const slide = (x: number, follow: boolean) => {
     const li = row.current;
     if (!li) return;
-    li.style.setProperty("--interspan-rows-swipe", `${x}px`);
+    li.style.setProperty("--interspan-rows-swipe", `${x * toward(li)}px`);
     li.toggleAttribute("data-swiping", follow);
     li.toggleAttribute("data-swiped", x < 0 && !follow);
   };
@@ -271,7 +289,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
   const onPointerMove = (e: PointerEvent<HTMLLIElement>) => {
     const d = drag.current;
     if (!d) return;
-    const dx = e.clientX - d.x;
+    const dx = (e.clientX - d.x) * toward(e.currentTarget);
     const dy = e.clientY - d.y;
     if (d.sideways === undefined) {
       if (Math.abs(dx) < SLOP && Math.abs(dy) < SLOP) return;

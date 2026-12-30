@@ -1,10 +1,19 @@
-import { createEffect, createMemo, createSignal, createUniqueId, For, on, onCleanup, Show, untrack, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, Show, untrack, type JSX } from "solid-js";
+import { Anchor } from "./link";
+import { keepInView } from "./keep-in-view";
+import { Keyed, lasting } from "./keyed";
 import { focusStop } from "./focus-stop";
+import { readingKey } from "./tab-stops";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
 
 /** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
-export type TabItem = { name: string; count?: number; content: JSX.Element };
+export type TabItem = {
+  name: string;
+  count?: number;
+  /** As a function, `() => <Field />`, it is drawn once and kept when the list is given again with new data. */
+  content: JSX.Element | (() => JSX.Element);
+};
 
 const MOVE: Record<string, (at: number, count: number) => number> = {
   ArrowRight: (at, count) => (at + 1) % count,
@@ -15,12 +24,30 @@ const MOVE: Record<string, (at: number, count: number) => number> = {
 
 /** Which tab is open, by its name. Leave both out and the first tab opens; give `value` and `onChange` to hold it yourself. */
 type TabsState =
-  | ({ value?: undefined; defaultValue?: string } & Partial<TabsChange>)
-  | ({ value: string; defaultValue?: undefined } & TabsChange);
+  | ({
+    /** The name of the open tab, when the page owns it. */
+    value?: undefined;
+    /** What it starts with, when it keeps its own. */
+    defaultValue?: string;
+  } & Partial<TabsChange>)
+  | ({
+    /** The name of the open tab, when the page owns it. */
+    value: string;
+    /** What it starts with, when it keeps its own. */
+    defaultValue?: undefined;
+  } & TabsChange);
 /** Runs with the name of the tab that opens. */
 type TabsChange =
-  | { onChange: (name: string) => void; onValueChange?: never }
-  | { onChange?: never; /** @deprecated Use `onChange`. */ onValueChange: (name: string) => void };
+  | {
+    /** Runs with the new value. */
+    onChange: (name: string) => void;
+    onValueChange?: never;
+  }
+  | {
+    onChange?: never;
+    /** @deprecated Use `onChange`. */
+    onValueChange: (name: string) => void;
+  };
 
 /**
  * Views of one thing, one open at a time. Arrow keys, Home and End move between the names.
@@ -30,8 +57,11 @@ type TabsChange =
  * scrolled from the keyboard; a panel holding a field, a button or a link is no stop of its own.
  */
 export type TabsProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** How it looks. See the note over the component. */
   variant: "line" | "switch";
+  /** The tabs, in order, each with a name of its own. */
   tabs: TabItem[];
   /** The names hold still and the open panel scrolls under them. For tabs in a box of fixed or capped height: a dialog, a panel. */
   scroll?: boolean;
@@ -79,7 +109,7 @@ export function Tabs(props: TabsProps) {
     setHasSwitched(true);
   };
   const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement }) => {
-    const move = MOVE[e.key];
+    const move = MOVE[readingKey(e)];
     if (!move) return;
     e.preventDefault();
     const next = move(open(), tabs().length);
@@ -87,18 +117,18 @@ export function Tabs(props: TabsProps) {
     e.currentTarget.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]')[next]?.focus();
   };
   const Panels = () => (
-    <For each={tabs()}>
+    <Keyed each={tabs()} by={(tab) => tab.name}>
       {(tab, i) => (
         <TabPanel id={`${id}-panel-${i()}`} labelledBy={`${id}-tab-${i()}`} isOpen={i() === open()}>
-          {tab.content}
+          {lasting(() => tab().content)()}
         </TabPanel>
       )}
-    </For>
+    </Keyed>
   );
   return (
     <div class="interspan-tabs" data-variant={props.variant} data-switched={isSwitched() ? "" : undefined} data-scroll={props.scroll ? "" : undefined}>
       <div ref={list} class="interspan-tabs-list" role="tablist" aria-label={props.label} onKeyDown={onKeyDown}>
-        <For each={tabs()}>
+        <Keyed each={tabs()} by={(tab) => tab.name}>
           {(tab, i) => (
             <button
               class="interspan-tab"
@@ -110,11 +140,11 @@ export function Tabs(props: TabsProps) {
               tabIndex={i() === open() ? 0 : -1}
               onClick={() => choose(i())}
             >
-              {tab.name}
-              <TabCount count={tab.count} />
+              {tab().name}
+              <TabCount count={tab().count} />
             </button>
           )}
-        </For>
+        </Keyed>
         <Show when={mark()}>
           {(m) => (
             <span
@@ -143,37 +173,31 @@ export type TabLink = { name: string; href: string; count?: number | string };
  * at once. A row wider than its place scrolls, with the open name in view.
  */
 export function TabLinks(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
   /** line when left out. switch: names alone, the open one in ink, for an app's bar where a rule would cut the page. */
   variant?: "line" | "switch";
+  /** The tabs, in order, each with a name of its own. */
   tabs: TabLink[];
+  /** The name of the open tab. */
   current: string;
 }) {
   let list!: HTMLDivElement;
-  createEffect(on(() => props.current, () => keepInView(list)));
+  createEffect(on(() => props.current, () => onCleanup(keepInView(list))));
   return (
     <nav class="interspan-tabs" data-variant={props.variant ?? "line"} aria-label={props.label}>
       <div ref={list} class="interspan-tabs-list">
-        <For each={props.tabs}>
+        <Keyed each={props.tabs} by={(tab) => tab.name}>
           {(tab) => (
-            <a class="interspan-tab" href={tab.href} aria-current={tab.name === props.current ? "page" : undefined}>
-              {tab.name}
-              <TabCount count={tab.count} />
-            </a>
+            <Anchor class="interspan-tab" href={tab().href} aria-current={tab().name === props.current ? "page" : undefined}>
+              {tab().name}
+              <TabCount count={tab().count} />
+            </Anchor>
           )}
-        </For>
+        </Keyed>
       </div>
     </nav>
   );
-}
-
-/** Scrolls the row, never the page, until the open name shows whole. */
-function keepInView(list: HTMLElement) {
-  const open = list.querySelector('[aria-current="page"]');
-  if (!open) return;
-  const row = list.getBoundingClientRect();
-  const box = open.getBoundingClientRect();
-  if (box.left < row.left || box.right > row.right) list.scrollLeft += (box.left - row.left - (row.width - box.width) / 2) / zoomAt(list);
 }
 
 const TabCount = (props: { count?: number | string }) => (

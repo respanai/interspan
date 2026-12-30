@@ -109,7 +109,7 @@ export default function Runs() {
         toolbar={
           <Heading
             title="Training runs"
-            description="Dock safety · 4 machines · updated 2 minutes ago"
+            description="Dock safety, 4 machines, updated 2 minutes ago"
             actions={
               <Segmented
                 label="View"
@@ -129,7 +129,7 @@ export default function Runs() {
               {STAGES.map((stage) => (
                 <Cell key={stage} span={1}>
                   <Text size="label" tone="secondary">
-                    {`${stage} · ${RUNS.filter((r) => r.stage === stage).length}`}
+                    {`${stage} (${RUNS.filter((r) => r.stage === stage).length})`}
                   </Text>
                 </Cell>
               ))}
@@ -139,7 +139,7 @@ export default function Runs() {
         status={
           <>
             <Text size="label" tone="secondary">
-              {`${RUNS.length} runs this week · 1 late`}
+              {`${RUNS.length} runs this week, 1 late`}
             </Text>
             <Text size="label" tone="tertiary">
               Times in PST
@@ -148,7 +148,7 @@ export default function Runs() {
         }
         inspector={
           run ? (
-            <Inspector title={run.name} description={`${run.id} · ${run.machine}`} onClose={close}>
+            <Inspector title={run.name} description={`${run.id} on ${run.machine}`} onClose={close}>
               <InspectorSection name="Run">
                 <Properties items={facts} />
               </InspectorSection>

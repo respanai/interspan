@@ -1,3 +1,4 @@
+import { Badge, type BadgeTone } from "./badge";
 import type { FigureRatio } from "./figure";
 import { Image } from "./image";
 import { Anchor } from "./link";
@@ -9,6 +10,8 @@ export type TileItem = {
   title: string;
   /** What goes with the title: a client, a year, a category. */
   meta?: string;
+  /** A tag that ends the title's line: a state, a kind. */
+  badge?: { tone: BadgeTone; label: string };
 };
 
 /** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
@@ -25,7 +28,18 @@ const SIZES = {
  * Pictures that open something, each over its title: work, projects, posts. Two to four to a row, one on a phone.
  * Images render through ImageProvider when there is one. `priority` loads the first tiles at once: those in view when the page opens.
  */
-export function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: FigureRatio; order?: TileOrder; priority?: number }) {
+export function Tiles(props: {
+  /** What it holds, in order. */
+  items: TileItem[];
+  /** How many to a row on a desktop. */
+  columns: 2 | 3 | 4;
+  /** The shape it keeps, width to height. */
+  ratio: FigureRatio;
+  /** Which line comes first: the title, or the line about it. */
+  order?: TileOrder;
+  /** How many of the first load at once. */
+  priority?: number;
+}) {
   return (
     <ul className="interspan-tiles" data-columns={props.columns} data-ratio={props.ratio} data-order={props.order ?? "title-meta"}>
       {props.items.map((item, i) => (
@@ -34,7 +48,10 @@ export function Tiles(props: { items: TileItem[]; columns: 2 | 3 | 4; ratio: Fig
             <span className="interspan-tiles-image">
               <Image src={item.src} alt="" sizes={SIZES[props.columns]} priority={i < (props.priority ?? 0)} />
             </span>
-            <span className="interspan-tiles-title">{item.title}</span>
+            <span className="interspan-tiles-head">
+              <span className="interspan-tiles-title">{item.title}</span>
+              {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+            </span>
             {item.meta ? <span className="interspan-tiles-meta">{item.meta}</span> : null}
           </Anchor>
         </li>

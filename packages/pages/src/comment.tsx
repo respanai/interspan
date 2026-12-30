@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Badge, type BadgeTone } from "./badge";
+import { say } from "./words";
 
 export type CommentReply = {
   id: string;
@@ -10,16 +11,22 @@ export type CommentReply = {
 
 /** A review comment anchored to an artifact or diff, with optional quote, status badge, replies and actions. */
 export function Comment(props: {
+  /** Who wrote it. */
   author: string;
+  /** Quiet words after the name: a time, a cost. */
   meta?: ReactNode;
+  /** A state after the name. */
   badge?: { tone: BadgeTone; label: string };
+  /** The words it is about. */
   quote?: string;
+  /** The answers under it. */
   replies?: CommentReply[];
+  /** Its buttons. */
   actions?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <article className="interspan-comment" aria-label={`Comment by ${props.author}`}>
+    <article className="interspan-comment" aria-label={say("Comment by {author}", { author: props.author })}>
       <header className="interspan-comment-head">
         <span className="interspan-comment-author">{props.author}</span>
         {props.meta && <span className="interspan-comment-meta">{props.meta}</span>}

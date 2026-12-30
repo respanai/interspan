@@ -58,6 +58,10 @@
   gap: var(--interspan-gap);
   min-width: 0;
 }
+/* A logo and its name are one thing: where the room is short the name wraps, never away from its logo. */
+.interspan-row:has(> .interspan-provider-logo:first-child + :last-child:not(.interspan-provider-logo)) {
+  flex-wrap: nowrap;
+}
 .interspan-row[data-align="center"] {
   align-items: center;
 }
@@ -99,11 +103,12 @@
 }
 /* Plain has no fill, so its side padding is empty room: at either end of a row (a Row, a Form's buttons or note, a
    Dialog's buttons) it hangs, and its words meet the edge, at whatever size the button or its group gives it.
-   A mark that opens a menu stays inside: open, it is filled, and the fill must not pass the edge. */
-:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):first-child {
+   A mark that opens a menu stays inside: open, it is filled, and the fill must not pass the edge. One as wide as the
+   row meets both edges already, and its words stay centered under the button above. */
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup], [data-full-width]):first-child {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
-:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup]):last-child {
+:is(.interspan-row, .interspan-form-actions, .interspan-form-note, .interspan-dialog-actions) > .interspan-button[data-variant="plain"]:not([data-icon-only][aria-haspopup], [data-full-width]):last-child {
   margin-inline-end: calc(var(--interspan-control-padding) * -1);
 }
 /* A clipped workspace cannot lend a button the margin outside a row, so there the button gives up that side's padding, and
@@ -111,11 +116,11 @@
 :is(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:is(:first-child, :last-child) {
   margin-inline: 0;
 }
-:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup]):first-child {
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup], [data-full-width]):first-child {
   padding-inline-start: 0;
   background-color: transparent;
 }
-:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup]):last-child {
+:where(.interspan-page[data-layout="screen"], .interspan-inspector, .interspan-scroll) :is(.interspan-row, .interspan-form-actions, .interspan-form-note) > .interspan-button[data-variant="plain"]:not([data-icon-only], [aria-haspopup], [data-full-width]):last-child {
   padding-inline-end: 0;
   background-color: transparent;
 }
@@ -215,6 +220,16 @@
     row-gap: var(--interspan-gap-part);
   }
   .interspan-grid:has(> .interspan-cell > .interspan-stat:only-child) > .interspan-cell[data-span="1"] {
+    grid-column: auto;
+  }
+}
+/* A shelf of large awards is many small things: under the desktop width it keeps three to a row down to a phone, where
+   each lies along its own row. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .interspan-grid:has(> .interspan-cell .interspan-award[data-size="large"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .interspan-grid:has(> .interspan-cell .interspan-award[data-size="large"]) > .interspan-cell[data-span="1"] {
     grid-column: auto;
   }
 }

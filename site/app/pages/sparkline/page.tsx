@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A trend in the space of a word.";
@@ -14,16 +14,17 @@ export default function Page() {
         <Example name="sparkline/table" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="a" copy>values</Code>, "Numbers, null for a gap", "Required"],
-            [<Code key="b" copy>tone</Code>, "neutral, success, warning, error", "neutral"],
-            [<Code key="c" copy>label</Code>, "Names the trend; without it the line is decoration", "None"],
-            [<Code key="d" copy>points</Code>, "What each value is (a day, an hour), shown in the tip", "None"],
-            [<Code key="e" copy>format</Code>, 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
-          ]}
-        />
+        <Props
+        of="Sparkline"
+        rows={[
+          ["values", "Numbers, null for a gap"],
+          ["tone", "neutral, success, warning, error", "neutral"],
+          ["label", "Names the trend; without it the line is decoration"],
+          ["points", "What each value is (a day, an hour), shown in the tip"],
+          ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
+          ["brand", "A provider’s name: the line takes its color"],
+        ]}
+      />
       </Section>
       <Source name="sparkline" />
     </Doc>

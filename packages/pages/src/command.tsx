@@ -1,11 +1,15 @@
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
+import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
+import { safeHref } from "./link-opening";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
 export type CommandItem = {
@@ -62,10 +66,23 @@ type CommandProps = {
   placeholder: string;
   /** The groups listed before anything is typed. Without it, the first one. */
   start?: string[];
+  /** Only ⌘K and Ctrl K open it, never / alone. For a reader who turned single-key shortcuts off (WCAG 2.1.4). */
+  chordOnly?: boolean;
 } & (
-  | { icon?: ReactNode; open?: never; onOpenChange?: never }
+  | {
+    /** A mark before the words. */
+    icon?: ReactNode;
+    open?: never;
+    onOpenChange?: never;
+  }
   /** Held by the page, which draws its own opener. ⌘K, Ctrl K and / still open it. */
-  | { open: boolean; onOpenChange: (open: boolean) => void; icon?: never }
+  | {
+    /** Whether it is open. */
+    open: boolean;
+    /** Runs when it asks to open or close. */
+    onOpenChange: (open: boolean) => void;
+    icon?: never;
+  }
 );
 
 /**
@@ -93,7 +110,7 @@ export function Command(props: CommandProps) {
   // The trigger names the platform's key: ⌘ on Apple keyboards, Ctrl elsewhere. Hidden until known, so it never shows the wrong one.
   const hasCommandKey = useSyncExternalStore<boolean | undefined>(keepsStill, isApplePlatform, () => undefined);
 
-  const { items, sources = [], start } = props;
+  const { items, sources = [], start, chordOnly = false } = props;
   const [loaded, setLoaded] = useState<Loaded<CommandItem>[]>([]);
   const loaders = useRef<ReturnType<typeof optionLoader<CommandItem>>[]>([]);
   const stop = () => loaders.current.forEach((loader) => loader.stop());
@@ -147,7 +164,7 @@ export function Command(props: CommandProps) {
       if (e.target instanceof Element && e.target.closest(".interspan-terminal, [role=menu], [role=listbox]")) return;
       if (document.querySelector('dialog[open]:not(.interspan-command), [aria-modal=true]:not(.interspan-command)')) return;
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !chordOnly)) {
         e.preventDefault();
         const current = owners.find((owner) => owner.dialog.open);
         if (current) current.hide();
@@ -159,7 +176,7 @@ export function Command(props: CommandProps) {
       removeEventListener("keydown", onKey);
       owners.splice(owners.indexOf(me), 1);
     };
-  }, [setOpen]);
+  }, [setOpen, chordOnly]);
 
   useEffect(() => {
     const el = ref.current;
@@ -179,8 +196,10 @@ export function Command(props: CommandProps) {
     if (!hit) return;
     const { item } = hit;
     if (item.href !== undefined) {
+      const href = safeHref(item.href);
+      if (href === undefined) return;
       if (isNewTab) {
-        window.open(item.href, "_blank", "noopener");
+        window.open(href, "_blank", "noopener");
         return;
       }
       // Through the link itself, so whatever answers a click on it (a router, a preview) answers this too.
@@ -190,7 +209,7 @@ export function Command(props: CommandProps) {
         return;
       }
       setOpen(false);
-      location.assign(item.href);
+      location.assign(href);
       return;
     }
     if (item.run) {
@@ -207,6 +226,7 @@ export function Command(props: CommandProps) {
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (isComposing(e.nativeEvent)) return;
     // A search field takes the first Escape to clear itself. Here Escape always closes, typed or not.
     if (e.key === "Escape") {
       e.preventDefault();
@@ -231,7 +251,7 @@ export function Command(props: CommandProps) {
     index += 1;
     const i = index;
     const value = hit.item.copy;
-    const does = hit.item.copy !== undefined ? "Copy" : hit.item.run ? "Run" : "Open";
+    const does = hit.item.copy !== undefined ? say("Copy") : hit.item.run ? say("Run") : say("Open");
     const isCopied = value !== undefined && copied === value;
     const key = commandKey(hit.item);
     const shared = {
@@ -263,7 +283,7 @@ export function Command(props: CommandProps) {
           </span>
         ) : null}
         <span className="interspan-command-does" data-copied={isCopied ? "" : undefined}>
-          {isCopied ? "Copied" : does}
+          {isCopied ? say("Copied") : does}
         </span>
       </>
     );
@@ -271,7 +291,7 @@ export function Command(props: CommandProps) {
     // A plain click follows it and closes the card; a click that opens a new tab leaves the card open.
     if (hit.item.href !== undefined)
       return (
-        <a
+        <Anchor
           key={key}
           {...shared}
           href={hit.item.href}
@@ -282,7 +302,7 @@ export function Command(props: CommandProps) {
           }}
         >
           {content}
-        </a>
+        </Anchor>
       );
     return (
       <div key={key} {...shared} onClick={() => choose(hit)}>
@@ -296,7 +316,7 @@ export function Command(props: CommandProps) {
       {props.open === undefined ? (
         <button ref={trigger} className="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
           {props.icon ? <span className="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
-          <span className="interspan-command-trigger-label">Search</span>
+          <span className="interspan-command-trigger-label">{say("Search")}</span>
           <span className="interspan-command-trigger-keys" data-ready={hasCommandKey === undefined ? undefined : ""}>
             {hasCommandKey === false ? <kbd className="interspan-kbd">Ctrl</kbd> : <Kbd>Command</Kbd>}
             <Kbd>K</Kbd>
@@ -317,6 +337,9 @@ export function Command(props: CommandProps) {
           isPressOnVeil.current = false;
         }}
       >
+        <span className="interspan-visually-hidden" role="status">
+          {copied === null ? "" : say("Copied")}
+        </span>
         <input
           ref={input}
           className="interspan-command-input"
@@ -344,27 +367,27 @@ export function Command(props: CommandProps) {
             ))}
           {failed.length ? (
             <p className="interspan-command-empty" role="status">
-              Couldn’t search {failed.join(", ")}.{" "}
+              {say("Could not search {places}.", { places: failed.join(", ") })}{" "}
               <button type="button" className="interspan-command-retry" onClick={retry}>
-                Try again
+                {say("Try again")}
               </button>
             </p>
           ) : groups.length ? null : (
             // While it looks, the line keeps its room and says nothing.
-            <p className="interspan-command-empty" role="status">{isLoading ? "\u00a0" : `Nothing matches “${query.trim()}”`}</p>
+            <p className="interspan-command-empty" role="status">{isLoading ? "\u00a0" : say("No matches for “{query}”", { query: query.trim() })}</p>
           )}
         </div>
         <ScrollThumb axis="y" />
         <div className="interspan-command-keys" aria-hidden="true">
           <span>
             <Kbd>ArrowUp</Kbd>
-            <Kbd>ArrowDown</Kbd> Move
+            <Kbd>ArrowDown</Kbd> {say("Move")}
           </span>
           <span>
-            <Kbd>Enter</Kbd> Choose
+            <Kbd>Enter</Kbd> {say("Choose")}
           </span>
           <span>
-            <Kbd>Escape</Kbd> Close
+            <Kbd>Escape</Kbd> {say("Close")}
           </span>
         </div>
       </dialog>

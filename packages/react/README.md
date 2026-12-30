@@ -1,8 +1,8 @@
 # Interspan
 
-Interspan for React: an open source design system by [Respan](https://respan.ai). One install, one stylesheet, opinionated defaults. Built from scratch, with no dependencies beyond React.
+Interspan for React: an open source design system by [Respan](https://respan.ai). One package, one stylesheet. Built from scratch, with no dependencies beyond React.
 
-[Docs](https://interspan.respan.ai) · [Components](https://interspan.respan.ai/pages/components/) · [Blocks](https://interspan.respan.ai/blocks/) · [Changelog](https://interspan.respan.ai/pages/changelog/) · [GitHub](https://github.com/respanai/interspan)
+[Docs](https://interspan.respan.ai), [Components](https://interspan.respan.ai/pages/components/), [Blocks](https://interspan.respan.ai/blocks/), [Changelog](https://interspan.respan.ai/pages/changelog/), [GitHub](https://github.com/respanai/interspan)
 
 ## Install
 
@@ -10,7 +10,7 @@ Interspan for React: an open source design system by [Respan](https://respan.ai)
 npm i @interspan/react
 ```
 
-Import the stylesheet once, in your root layout. It carries the tokens, the fonts and every component.
+Import the stylesheet once, in your root layout. It carries the tokens, the fonts and every component. Take out the stylesheet your starter came with: Vite's `index.css` centers the page and changes its headings.
 
 ```tsx
 import "@interspan/react/style.css";
@@ -19,36 +19,42 @@ import "@interspan/react/style.css";
 ## Use
 
 ```tsx
-import { Page, Section, Text, Button } from "@interspan/react";
+import { Button, Page, Row, Section, Stack, Text } from "@interspan/react";
 
 export default function Home() {
   return (
     <Page brand={{ logo: "Acme", href: "/", label: "Acme" }} home="/">
       <Section>
-        <Text as="h1" size="display">Hello</Text>
-        <Button variant="primary">Start</Button>
+        <Stack gap={24}>
+          <Text as="h1" size="display">Hello</Text>
+          <Row>
+            <Button variant="primary">Start</Button>
+          </Row>
+        </Stack>
       </Section>
     </Page>
   );
 }
 ```
 
-Next.js and Vite need no config. React 19 or newer. For SolidJS, install [@interspan/solid](https://www.npmjs.com/package/@interspan/solid).
+React 19 or newer. For SolidJS, see [Install](https://interspan.respan.ai/pages/install/).
 
-The defaults are the opinions. A Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
+Defaults cover the common case: a Button is small and secondary, Text is body size, and a Stack leaves 24px between its children.
 
 ## What is in it
 
 | Group | Parts |
 | --- | --- |
-| Actions | Button, Menu, SplitButton, Link, LinkCard, CallToAction |
-| Forms | Field, Select, Picker, Checkbox, RadioGroup, Segmented, Slider, OneTimeCode, Writing, FileButton, Dropzone |
-| Navigation | Page, Breadcrumb, Contents, Tabs, LinkRow, Pager, Command |
-| Text | Text, Heading, Prose, List, Steps, Quote, Callout, Badge, Compare, Sidenote, Accordion, Clauses, Code, CodeGroup, Diagram |
-| Data and media | ScrollArea, Table, Figures, Rows, Figure, Tiles, FileGrid |
-| Overlays | Dialog, Tooltip |
-| Charts | LineChart, AreaChart, BarChart, Sparkline, Stat, Meter, Progress, from `@interspan/react/charts` |
-| Code colors and diagrams | `highlight` from `@interspan/react/highlight` (with `shiki`), `drawDiagram` from `@interspan/react/diagram` (with `mermaid`), for CodeBlock, CodeGroup and Diagram. Both optional |
+| Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, Refresh, SplitButton |
+| Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
+| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
+| Text | Accordion, Amount, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Name, Prose, Quote, Sidenote, Steps, Text, Time |
+| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkTag |
+| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
+| Overlays | Dialog, Popover, Toast, Tooltip |
+| Charts | AreaChart, BarChart, ChartPanel, LineChart, Meter, Progress, Sparkline, Stat, Summary, TopLists, from `@interspan/react/charts` |
+| Code colors | `highlight` from `@interspan/react/highlight`, with `shiki` |
+| Diagrams | `drawDiagram` from `@interspan/react/diagram`, with `mermaid` |
 
 Light and dark modes, a fixed size scale for product screens and a fluid one for marketing pages (`<Page fluid>`).
 

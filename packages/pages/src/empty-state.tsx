@@ -16,12 +16,16 @@ export type EmptyPlace = "card" | "page" | "row" | "frame";
 
 /** An empty place with a clear next step: what goes here, one line, and the way to fill it. */
 export function EmptyState(props: {
+  /** Where it stands. See the note over its type. */
   place?: EmptyPlace;
   title: string;
   /** A line drawing over the words, by its address: black on nothing, turned to white in dark mode. For page, row and frame. */
   art?: string;
+  /** A line about it. */
   description?: ReactNode;
+  /** One Button after the words. */
   action?: ReactNode;
+  /** Things to try, each a press. */
   suggestions?: EmptySuggestion[];
 }) {
   // A row stands in a section, under the section's own name.

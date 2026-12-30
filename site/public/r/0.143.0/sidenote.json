@@ -1,0 +1,24 @@
+{
+  "name": "interspan-sidenote",
+  "type": "registry:component",
+  "title": "Interspan sidenote",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/0.143.0/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/sidenote.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/sidenote.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/sidenote.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\n/**\n * A note in the margin beside the paragraph it belongs to, the way a printed book keeps an aside out of the line of reading.\n * On a page with contents beside it, the note sits in the fourth column, level with the paragraph's first line.\n * Narrower, it follows the paragraph on a hairline.\n */\nexport function Sidenote(props: { note: ReactNode; children: ReactNode }) {\n  return (\n    <div className=\"interspan-sidenote\">\n      {props.children}\n      <div className=\"interspan-sidenote-note\" role=\"note\">\n        {props.note}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/sidenote.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/sidenote.css",
+      "content": "/* Sidenote: the note leaves the column and stands in the margin column, one gutter away, on the paragraph's first line. */\n@layer interspan.components {\n.interspan-sidenote {\n  position: relative;\n}\n.interspan-sidenote-note {\n  margin-top: var(--interspan-space-16);\n  padding-inline-start: var(--interspan-space-16);\n  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-secondary);\n}\n@media (min-width: 1100px) {\n  .interspan-page-main:not([data-wide]) .interspan-sidenote {\n    max-inline-size: var(--interspan-page-reading);\n  }\n  .interspan-page-main:not([data-wide]) .interspan-sidenote-note {\n    position: absolute;\n    top: 0;\n    left: calc(100% + var(--interspan-layout-gutter));\n    width: calc((100% - var(--interspan-layout-gutter)) / 2);\n    margin-top: 0;\n  }\n}\n}\n"
+    }
+  ]
+}

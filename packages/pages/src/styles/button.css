@@ -104,10 +104,28 @@
   margin-inline-start: var(--interspan-space-4);
   vertical-align: middle;
 }
+/* Several parts in one label (a line and its count) stand side by side, a step apart, and the one that truncates gives way. */
+.interspan-button-label:not([data-swap]):has(> :nth-child(2)):not(:has(> .interspan-kbd)) {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+}
+.interspan-button-label:not([data-swap]) > svg:not(:only-child) {
+  flex: none;
+  margin-inline-start: 0;
+}
 /* A mark before or after the words, as tall as a capital and a half, a step of space from them. It takes the label's color. */
 .interspan-button-icon {
   display: inline-flex;
   flex: none;
+  align-items: center;
+}
+/* A button's baseline is its first part's. A drawing has none of its own, so the mark carries the words': an unseen letter
+   on its middle. The button then stands on a line of text by its words, or by where they would be. */
+.interspan-button-icon::before {
+  content: "\200b";
+  inline-size: 0;
+  text-box: trim-both cap alphabetic;
 }
 .interspan-button-icon[data-side="left"] {
   margin-inline-end: var(--interspan-space-8);
@@ -155,6 +173,17 @@
 .interspan-button[data-full-width] {
   display: flex;
   width: 100%;
+}
+/* Then its parts share the whole width, with a closing mark at the end. One that opens the rows below it starts where they do. */
+.interspan-button[data-full-width] > .interspan-button-label:not([data-swap]):has(> :nth-child(2)) {
+  flex: 1;
+  gap: var(--interspan-space-8);
+}
+.interspan-button[data-full-width] > .interspan-button-label:not([data-swap]) > svg:last-child:not(:only-child) {
+  margin-inline-start: auto;
+}
+.interspan-button[data-full-width][data-variant="plain"][aria-expanded] {
+  justify-content: flex-start;
 }
 .interspan-button:is(:disabled, [aria-disabled="true"]) {
   cursor: default;
@@ -254,13 +283,19 @@
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"]):not(:disabled, [aria-disabled="true"])[aria-expanded="true"] {
   background-color: var(--interspan-color-bg-inverse-pressed);
 }
+/* On a full fill, in ink, in a brand's color or in red, the ring is a hairline of the words' color just inside the edge, so
+   it stands off any of them. */
+.interspan-button:is([data-variant="primary"], [data-variant="bracket"], [data-variant="danger"]):focus-visible {
+  outline: var(--interspan-size-line) solid var(--interspan-color-text-inverse);
+  outline-offset: calc((var(--interspan-size-focus) + var(--interspan-size-line)) * -1);
+}
 /* Pending: its action runs. The button keeps its size, its place and its resting fill (it is busy, not unavailable);
    a ring turns where its words were, centred on the button, so the words never change and nothing beside it moves. */
 .interspan-button[data-pending] {
   cursor: progress;
 }
 .interspan-button[data-pending] > :not(.interspan-button-spinner) {
-  visibility: hidden;
+  opacity: 0;
 }
 .interspan-button:is([data-variant="primary"], [data-variant="bracket"])[data-pending] {
   background-color: var(--interspan-color-bg-inverse);

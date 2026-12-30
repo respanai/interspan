@@ -16,15 +16,23 @@
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
+.interspan-segmented:empty,
+.interspan-segmented-field:has(> .interspan-segmented:empty) {
+  display: none;
+}
 .interspan-segmented {
   --interspan-segmented-inset: calc(var(--interspan-space-4) / 2);
   display: inline-flex;
   flex: none;
-  /* As wide as its options and never wider, even where a column or a row would stretch it. */
-  max-inline-size: max-content;
+  /* As wide as its options and never wider, even where a column or a row would stretch it. Options too long for one line
+     take a second one, so none is cut and the page never widens. */
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
   padding: var(--interspan-segmented-inset);
   border-radius: var(--interspan-radius);
   background: var(--interspan-color-bg-subtle);
+  isolation: isolate;
 }
 .interspan-segmented button {
   position: relative;
@@ -44,12 +52,19 @@
     background-color var(--interspan-duration-fast),
     color var(--interspan-duration-fast);
 }
-/* A finger gets the full target without the row taking the room. */
+/* The press area takes the track's rim, and a finger gets the full target without the row taking the room. It is behind every
+   option, so where they take two rows none takes another's press. */
 .interspan-segmented button::after {
   content: "";
   position: absolute;
+  z-index: -1;
   inset-inline: 0;
-  inset-block: calc((var(--interspan-control-small-height) - var(--interspan-segmented-inset) * 2 - var(--interspan-size-target)) / 2);
+  inset-block: calc(var(--interspan-segmented-inset) * -1);
+}
+@media (pointer: coarse) {
+  .interspan-segmented button::after {
+    inset-block: calc((var(--interspan-control-small-height) - var(--interspan-segmented-inset) * 2 - var(--interspan-size-target)) / 2);
+  }
 }
 .interspan-segmented button[aria-checked="true"] {
   background: var(--interspan-color-bg-subtle-pressed);
@@ -85,10 +100,10 @@
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 }
-/* On a phone a settings group in an app is a finger's height throughout, so its switch is as tall as its fields and buttons. */
+/* On a phone an app's controls are a finger's height, so its switches are as tall as its fields and buttons. */
 @layer interspan.components {
 @media (max-width: 639px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section[data-named] .interspan-segmented button {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-segmented button {
     height: calc(var(--interspan-control-large-height) - var(--interspan-segmented-inset) * 2);
     padding-inline: var(--interspan-space-16);
   }

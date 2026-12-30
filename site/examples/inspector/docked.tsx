@@ -17,7 +17,7 @@ export default function InspectorDocked() {
     <Dock
       panel={
         step ? (
-          <Inspector title={step.title} status={{ label: step.state, tone: step.tone }} description="14:02 → ~16:30 · in 1h 12m" onClose={() => setSelected(null)}>
+          <Inspector title={step.title} status={{ label: step.state, tone: step.tone }} description="14:02 to about 16:30, in 1h 12m" onClose={() => setSelected(null)}>
             <InspectorSection name="Now">
               <Text>Epoch 3 of 8, loss 0.41</Text>
             </InspectorSection>

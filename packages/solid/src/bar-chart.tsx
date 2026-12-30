@@ -31,6 +31,9 @@ import {
   type TipRow,
 } from "./chart";
 import { createPlot } from "./line-chart";
+import { say } from "./words";
+import { highest, lonePoints, pathOf } from "./chart-format";
+import { useTimeZone } from "./time-zone";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
 export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & { format?: ChartFormat };
@@ -38,7 +41,14 @@ export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & 
 /** The keys of a row whose values are addresses, or missing. */
 type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
 
-type Standing<R extends object> = { horizontal?: false; line?: BarChartLine<R>; href?: never; current?: never; values?: never };
+type Standing<R extends object> = {
+  horizontal?: false;
+  /** A series drawn as a line over the bars. */
+  line?: BarChartLine<R>;
+  href?: never;
+  current?: never;
+  values?: never;
+};
 type Lying<R extends object> = {
   /** Names down the side, one bar to a line: a ranking. */
   horizontal: true;
@@ -61,6 +71,7 @@ const NO_HIDDEN: readonly string[] = [];
  */
 export function BarChart<R extends object>(props: BarChartProps<R>) {
   const plot = createPlot();
+  const around = useTimeZone();
   let element: HTMLDivElement | undefined;
   const rows = () => props.data ?? [];
   const hrefOf = (row: R) => (props.href && ((row as Record<string, unknown>)[props.href] as string | null | undefined)) || undefined;
@@ -84,7 +95,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const hidden = props.hidden ?? NO_HIDDEN;
     const series = parts.filter((s) => !hidden.includes(s.key));
     const line = over && !hidden.includes(over.key) ? over : undefined;
-    const clock = clockOf(props.timeZone);
+    const clock = clockOf(props.timeZone, around());
     const kind = xKindOf(data, props.x);
     const xs = data.map((r, i) => xNumber(r, props.x, kind, i, clock));
     const step = kind === "time" ? stepOf(xs) : 1;
@@ -141,16 +152,17 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       const v = valueAt(r, line.key);
       return v === null ? null : { x: (i + 0.5) * band, y: (1 - lineAt(v)) * H, at: lineAt(v) };
     }) : [];
-    const linePath = (from: number, to: number) =>
-      linePoints.slice(from, to).reduce((d, p, i, some) => (p ? `${d}${some[i - 1] ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}` : d), "");
+    const linePlaces = linePoints.map((p) => p && ([p.x, p.y] as const));
+    const linePath = (from: number, to: number) => pathOf(linePlaces.slice(from, to));
 
-    const xLabelOf = (row: R, i: number) => (kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
+    /** What a row is called. Its zone is left off where the words beside it say it. */
+    const xLabelOf = (row: R, i: number, isZoned = true) => (kind === "time" ? clock[isZoned ? "zonedTime" : "longTime"](xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
     const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
     const valueTicks: Tick[] = scale.ticks.map((t) => ({ at: valueAtAxis(t), label: fmt(t) }));
     const rowTicks: Tick[] = (() => {
       if (!run || !n) return [];
       // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
-      if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
+      if (horizontal) return data.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i, false), href: hrefOf(r), isCurrent: isCurrent(r) }));
       const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
       if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
       if (kind === "time" && n > 1) {
@@ -165,12 +177,12 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
         // The last label moves in from the plot's end, so a rhythm must leave it that room too.
         const isTight = (every: number) => {
           const ticks = ticksAt(every);
-          return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
+          return (W / n) * every < highest(ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
         };
         while (every < n && isTight(every)) every++;
         return ticksAt(every);
       }
-      const longest = Math.max(...data.map((r, i) => xLabelOf(r, i).length));
+      const longest = highest(data.map((r, i) => xLabelOf(r, i).length));
       const every = Math.ceil(n / fit(W, longest));
       return data.flatMap((r, i) => (i % every === 0 ? [{ at: (i + 0.5) / n, label: xLabelOf(r, i) }] : []));
     })();
@@ -223,7 +235,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
 
     const currentAt = horizontal ? data.findIndex(isCurrent) : -1;
     const settled = props.partial && n > 1 ? n - 1 : n;
-    const linePaths = line ? { settled: linePath(0, settled), partial: settled < n ? linePath(n - 2, n) : null } : undefined;
+    const linePaths = line ? { settled: linePath(0, settled), partial: settled < n ? linePath(n - 2, n) : null, lone: lonePoints(linePlaces) } : undefined;
 
     return { isDense, seriesAt, all, line, linePoints, linePaths, endValues, currentAt, format, size, horizontal, data, series, segments, scale, valueAtAxis, band, xLabelOf, valueTicks, rowTicks, names, bars, grid, marks, zero: axisAt(0), W, H, n };
   });
@@ -251,7 +263,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const row = at === null ? undefined : v.data[at];
     if (at === null || !row) return null;
     const chosen = span();
-    if (chosen) return { title: chosen.map((i) => v.xLabelOf(v.data[i] as R, i)).join(" – "), rows: [], at: (at + 0.5) / v.n, down: undefined };
+    if (chosen) return { title: chosen.map((i, end) => v.xLabelOf(v.data[i] as R, i, end === 1)).join(" – "), rows: [], at: (at + 0.5) / v.n, down: undefined };
     const isPartial = props.partial && at === v.n - 1;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.onSelect) && v.all.length > 1 && key === aimed();
@@ -259,9 +271,9 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const total = v.series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
     const line = v.line;
     const lineRow: TipRow[] = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? v.format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
-    const totalRow: TipRow[] = v.series.length > 1 ? [{ name: "Total", value: exact(total, v.format), total: true }] : [];
+    const totalRow: TipRow[] = v.series.length > 1 ? [{ name: say("Total"), value: exact(total, v.format), total: true }] : [];
     const tipRows = [...bars, ...totalRow, ...lineRow];
-    const title = `${v.xLabelOf(row, at)}${isPartial ? ", so far" : ""}`;
+    const title = isPartial ? say("{date}, so far", { date: v.xLabelOf(row, at) }) : v.xLabelOf(row, at);
     const middle = (at + 0.5) / v.n;
     return v.horizontal ? { title, rows: tipRows, at: v.valueAtAxis(v.segments[at]?.up ?? 0), down: middle } : { title, rows: tipRows, at: middle, down: undefined };
   });
@@ -340,6 +352,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
               <>
                 <path class="interspan-chart-line" data-tone={view().line?.tone} data-shade={view().line?.shade} d={paths().settled} />
                 <Show when={paths().partial}>{(d) => <path class="interspan-chart-line" data-tone={view().line?.tone} data-shade={view().line?.shade} data-partial="" d={d()} />}</Show>
+                <Show when={paths().lone}>{(d) => <path class="interspan-chart-line" data-tone={view().line?.tone} data-shade={view().line?.shade} data-lone="" d={d()} />}</Show>
                 <Show when={view().linePoints[active() ?? -1]}>{(p) => <circle class="interspan-chart-dot" data-tone={view().line?.tone} data-shade={view().line?.shade} cx={p().x} cy={p().y} r={3} />}</Show>
               </>
             )}

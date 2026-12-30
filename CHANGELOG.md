@@ -2,6 +2,440 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.166.0 (2026-12-30)
+
+Lists to scan and act on, as an inbox
+
+- Rows: `across` puts each open row on one line in columns, the title, then `topic` and description, then `note` and trail, so names line up under names and times under times. A list under 560 wide folds each row in two.
+- Rows: `actions` act on an open row without opening it, as Archive does. With a pointer or the keys they show over the row's end, so nothing moves. On touch a swipe shows them, and a long swipe does the first.
+- Rows: `icon` gives a row a mark of the page's own, and `expanded` says that the row's own list is open under it.
+- Rows: an unread mark sits right after the title it marks. It stood at the row's far end.
+- TabLinks: `variant="switch"` shows the names alone, for an app's bar.
+- Menu: `variant="plain"` opens from words with no fill.
+- Writing: `size="reading"` for a letter or a comment.
+- Command: the chosen line keeps its keys. It swapped them for "Run".
+- The same in `@interspan/solid`.
+
+## 0.165.0 (2026-12-30)
+
+- Tiles: `badge` on an item ends its title's line with a tag, as it does on Rows. Titles and metas in a row stay on the same lines with or without one.
+- Tiles: a title of one long word, like a file's name, breaks inside its tile.
+- The same in `@interspan/solid`.
+
+## 0.164.2 (2026-12-30)
+
+- Table: on a phone, a table with a column that stands under the rest keeps every row, the names and the totals on the same columns. Each row used to space its own cells by what they held.
+- Table: on a phone, what folds under a person, a name with an owner or larger words no longer lies on the line above it, and stands clear of the rule under it.
+- The same in `@interspan/solid`, where a picture or a badge that folds is no longer lost.
+
+## 0.164.1 (2026-12-28)
+
+- Table: on a touch screen a Switch or a Checkbox in a cell of its own takes 44 px. It looks as it did.
+- Page: on a phone, the account's rows in the menu show their icons, as they do in the sidebar's menu.
+- The same in `@interspan/solid`.
+
+## 0.164.0 (2026-12-24)
+
+Phone fixes, and time zones by their short names
+
+- Name: with `wrap` it no longer runs out of a Table's row or over the fact under it. A sentence goes on after it on the same line, and with a mark each line starts after the mark.
+- Table: on a touch screen the box that chooses a row takes 44 px, up to the row's words. An arrow beside it stands further off, so each has its own.
+- Field and Select: on a touch screen a small one is pressed over 44 px, as a small Button is. It looks as it did.
+- Time and the charts: more zones go by their short name in English: IST for India, CET, BST, AEDT, SGT, HKT, where they said GMT+5:30 and so on. No name stands for two zones, so Ireland's summer and Israel keep their offset, as does a zone with no such name.
+- The same in `@interspan/solid`.
+
+## 0.163.0 (2026-12-24)
+
+- Award: nine more pictures. A plant that grows (sprout, bloom, tree), a house and what stands in it (pot, book, lamp, telescope), and a mug.
+- The same in `@interspan/solid`.
+
+## 0.162.0 (2026-12-24)
+
+- Charts: where rows are closer than a day, the tooltip names the zone they are counted in, "Dec 12, 14:00 UTC". The rows in a ChartPanel's dialog do too. A chart in the reader's own time names none.
+- Charts: days counted in another zone than the TimeZone around the chart name theirs, "Dec 12, 2026 UTC".
+- The same in `@interspan/solid`.
+
+## 0.161.0 (2026-12-23)
+
+Badges to open
+
+- NewAwards: what was just earned, in a Dialog someone opened for it. Each arrives after the one before it and hops once; asked for less motion, they fade in one by one. A level reached since the last time is said in place of the description.
+- Award: a chest, for what waits to be opened.
+- The same in `@interspan/solid`.
+
+## 0.160.0 (2026-12-23)
+
+- Segmented: in a Toolbar or a ControlColumn each option is as wide as its own label, as it is everywhere else, where all of them shared the column in equal parts. The group ends at the page's edge beside a title and in `end`, and starts its column in a Toolbar.
+- ControlColumn: beside a title it grows for a Segmented that needs more, so the options no longer take a second line on a small window.
+- On a phone nothing changes: a Segmented fills its line in equal parts.
+- The same in `@interspan/solid`.
+
+## 0.159.0 (2026-12-23)
+
+- TopLists: the first few of something, as the list in a Summary has them: a label, then a short line for each with its name and its value. A few lists stand side by side where there is room, down to 144 px each. With `href` the whole line is the link.
+- Name, and an item of a list: `help` says what the name means, in its tooltip.
+- The same in `@interspan/solid`.
+
+## 0.158.0 (2026-12-23)
+
+- ChartPanel: press a series' name beside the chart to hide it, and again to show it. The dialog opens with the same ones hidden.
+- ChartPanel and Stat: `mark` puts a ProviderLogo or an icon before the figure, for one that is a name.
+- ChartPanel: on a phone the date of each row keeps to one line and stays in view while the other columns swipe.
+- Table: in a Dialog it no longer breaks a word or a time in the middle on a phone. It swipes, as it does on a page. For a date you write yourself, give its column `nowrap`, or use Time.
+- The same in `@interspan/solid`.
+
+## 0.157.0 (2026-12-23)
+
+A side panel that stays from page to page
+
+- SidePanel: a chat, or other help, at the window's end. Its title, its icon buttons and the PromptBox at its foot hold still while the rest scrolls. Closed, what it holds stays alive, so an answer goes on being written.
+- SidePanel: `follow` keeps the newest words in view until the reader scrolls up, and a button then jumps back. `onResize` lets its edge be dragged or moved with the arrow keys, 360 to 720 px, for the app to remember.
+- SidePanel: opened from a dialog or a sheet it stands on top, and focus goes back to what opened it.
+- Page: `panel` holds one. The page makes room for it from 1100 px, it lies over the page under that, and over all of it on a phone.
+- The same in `@interspan/solid`.
+
+## 0.156.0 (2026-12-23)
+
+A chart with its actions
+
+- ChartPanel, from `interspan/charts`: a name with help, one figure and its change, and controls around a line, area or bar chart. Its menu expands it to a dialog with the rows behind it, which sort and search, and which series show; downloads them as CSV; copies its link; and opens it elsewhere. It shows under the pointer or in focus, and always on a touch screen. The rows are given once.
+- ChartPanel: loading, empty and failed stand at the chart's own height. `onResetZoom` shows Reset zoom while zoomed in.
+- The same in `@interspan/solid`.
+
+## 0.155.0 (2026-12-23)
+
+A titled part of a data page
+
+- Section: with `wide`, the name stands over the content and the content takes the whole width, for a table or a chart. It has a count, a badge and one action on the name's line, and its controls keep their size.
+- Section: a Toolbar that opens a wide part with no action shares the name's line, also inside a table component of your own.
+- Heading: inside a wide Section it is read out one level under the section's name, and its size is `heading` when left out.
+- The same in `@interspan/solid`.
+
+## 0.154.1 (2026-12-23)
+
+- Links that take two rows no longer take each other's presses. A pointer's press area ends 8 around the words, and for a finger the rows stand a full target apart: Link, LinkRow, Breadcrumb, Summary and the footer. In a Segmented on two rows each option keeps its own press, and so does each of several copyable codes in one paragraph.
+- Summary: figures share a line when a label takes two, also with `help`. Its name wraps in place of an ellipsis, with the code name beside it and what is wrong under it in words, so a HoverCard says what the mark on its opener means.
+- Stat: a label with `help` that takes two lines grows down, not up over what is above.
+- Amount and Stat: numbers one under the other have the same decimals: $4.00 by $932.71, 4.0K by 4.2K, 12.0% by 12.4%.
+- The same in `@interspan/solid`.
+
+## 0.154.0 (2026-12-23)
+
+Amounts, names, and a card filled by parts
+
+- Amount: a short number, "$4.2K", with the exact one in its tooltip and read out, "$4,204.50". It takes the charts' formats and a unit.
+- Name: the name of a project, a person or a model, with a mark, a link, its code name and what is wrong with it. It stands in a sentence or a cell, ends in an ellipsis or wraps, and marks what a search found.
+- Summary: what is known about one thing, by parts: figures, a trend, facts, a short list and links. It fills a HoverCard or stands on a page, and keeps its places while it loads.
+- HoverCard: `onArrive` starts loading as the pointer arrives.
+- Tooltip: `whenCut` opens only over words that end in an ellipsis.
+- Stat: `tone` colors a number that is bad itself. Its exact number is in a tooltip and read out.
+- Charts and amounts: 17 currencies, such as HUF and COP, had cents in Safari and none on a server. Every browser now writes the same.
+- The same in `@interspan/solid`.
+
+## 0.153.1 (2026-12-23)
+
+- Time: a date with its hour reads the same in Safari as on the server, "Oct 27, 6:56 PM". Safari wrote "Oct 27 at 6:56 PM" once the page woke, and the line got wider.
+- The same in `@interspan/solid`.
+
+## 0.153.0 (2026-12-23)
+
+Times that read the same everywhere, and a refresh button
+
+- Time: when something was or will be, as "2 hours ago", "Nov 3, 2026" or "Oct 27, 6:56 PM". The exact time and its zone are under the pointer, with an end time for a span. It keeps up with the clock.
+- TimeZone: put one around the app, and every Time and chart inside follows it.
+- Refresh: reads data again, as an icon or with words. It shows fresh, out of date, running and failed in one size, and says the source and the age under the pointer.
+- Button: an icon alone can say a second line in its tooltip with `detail`.
+- The same in `@interspan/solid`.
+
+## 0.152.5 (2026-12-23)
+
+- Table: a screen reader names a column by its name alone. With `onResize` it added the column's width, and with `selection` the box's label, over every cell.
+- Table: the edge a reader drags says its width in pixels, not a bare number.
+- The same in `@interspan/solid`.
+
+## 0.152.4 (2026-12-23)
+
+- Table: a long name in a row with `onOpen` wraps inside its row, with the figures on its first line, as in a row with `href`. It ran over the rows above.
+- Table: a person's long name wraps inside a row that opens something.
+- Code: a long value with `copy` wraps with the sentence around it, line by line.
+- The same in `@interspan/solid`.
+
+## 0.152.3 (2026-12-23)
+
+- Table: options in a row stay on one line on a desktop, so they never lie over the row under them.
+- Table: a column that stands `under` its row on a phone can hold a control, at its whole height.
+- The same in `@interspan/solid`.
+
+## 0.152.2 (2026-12-23)
+
+- Table: a table inside a row's detail draws one thin line over its rows, not two. With its column names shown, no line runs through them.
+- The same in `@interspan/solid`.
+
+## 0.152.1 (2026-12-23)
+
+- TabLinks: the open tab comes into view even when its row is drawn before it has its size, as on a page that loads in parts. A row the reader has scrolled stays where they left it.
+- The same in `@interspan/solid`.
+
+## 0.152.0 (2026-12-23)
+
+- Accordion: the page can open an item with `open` and `onOpenChange`, or start it open with `defaultOpen`. `onOpenChange` alone tells the page what the reader opened.
+- Accordion: an `id` keeps an item open when its name changes, as one with a count does.
+- Accordion: `end` puts a figure, a badge or a button at the end of the line, beside what opens the item. `disabled` keeps an item as it is.
+- The same in `@interspan/solid`.
+
+## 0.151.0 (2026-12-23)
+
+Tabs and filters that stay in view
+
+- StickyRow: a page's TabLinks or Toolbar stays under the app header and title while the page scrolls. Rows stack, the lowest ends in one line, and a table's column names stand under them.
+- It lets go where the rows would take over a third of the window. A phone keeps one short row.
+- Project page: a new block that shows it.
+- Page: in an app, nothing in the work passes over the header or the sidebar.
+- The same in `@interspan/solid`.
+
+## 0.150.1 (2026-12-23)
+
+- ProviderLogo: the set is a fifth smaller. Every mark looks the same.
+- The same in `@interspan/solid`.
+
+## 0.150.0 (2026-12-23)
+
+- Speed: changing words on a large page is quick again, about 5 ms on a page of 4,800 elements where 0.147 to 0.149 took 70. Styles no longer look through a page from above for what a table, a list of pages or a button holds.
+- `npm run lint` fails on a style that would bring that back: a `:has()` above an element with no class or attribute.
+- Heading: in an app, pickers beside a title with no actions end at the page's edge again, not 8 before it.
+- Table in SolidJS: with seven columns, what folds under the first column no longer goes missing between 720 and 960.
+- The same in `@interspan/solid`.
+
+## 0.149.0 (2026-12-23)
+
+Docs that work as shown, and words you can translate
+
+Your language
+- `setLanguage` translates every word Interspan writes itself, 177 of them, and its dates. Set it once, in React and SolidJS. `WORDS` is the list, and TypeScript refuses a word that is not on it.
+- A form's errors are Interspan's own and say what to do: Enter 5 or more, Choose Dec 24, 2026 or later. The browser's words are gone.
+- What failed reads one way in Dialog, Page and lists, and says to try again.
+
+Docs
+- Every example shows its SolidJS code beside React.
+- Every prop of every component is listed, with what is required, straight from the types. Table's columns and rows have lists of their own.
+- New pages: Text, Diagram, ProviderLogo, BrandMark, EmojiPicker, Message, ToolChain, PromptBox, Hooks, Language, Docs sites and Agents.
+- Each heading has a link, and long pages list their sections at the side.
+- Copy page gives any page as Markdown, and `llms.txt` lists them for an AI agent. The skill names every component and how to set it up.
+- Search shows a component once and finds the common names for it.
+- Each page has its own picture and description when shared.
+- The changelog shows recent releases. Earlier ones are a page away.
+
+Lint
+- `interspan lint --words` finds words joined with a dot or a bar. It is off unless asked for.
+
+Numbers
+- Figures: trillions read as T, 5.5T instead of 5500B, in Stat, charts and meters. What rounds up to a thousand of its unit takes the next: 999.7B is 1T.
+- Times keep a space before their unit, 640 ms and 1.5 s, in charts, Stat and tables.
+- The same in `@interspan/solid`.
+
+## 0.148.0 (2026-12-23)
+
+What a full accessibility audit found, in React and Solid
+
+From the keyboard
+- The focus ring is thinner, 2 instead of 3, now that it is dark enough to see. Lists that move with the arrows (Picker, Command, Menu) ring the row they are on.
+- Button and FileButton: a pending one keeps focus and its name, and acts once.
+- Picker: Custom takes the keys into its month.
+- Tab past the end of a date's month, a Custom range or a Menu closes it and goes on. Shift Tab goes back.
+- Calendar: the keys never land on a day that cannot be picked.
+- Stepper: at its end a button keeps focus. With no `unit` its buttons are named after the label.
+- Contents: after a jump, reading and Tab go on from that heading.
+- Toast: one with an action stays 20 seconds for someone on the keyboard, and says that F6 reaches it.
+
+Read out loud
+- Field date says its label, its day and whether it is required.
+- Dialog confirm says what it will do. HoverCard describes its link. ToolChain says each step's status. Command says Copied.
+- Table and Stat: a word with a hint is a button.
+
+Seen
+- ToolChain: each status has its own shape, not only its color.
+- Forced colors: the chosen row, tab, file and value, and the slider, are drawn.
+- ChatWorkspace and AgentWorkspace: at 400% zoom the page scrolls, so the messages have room.
+- Right to left: Slider, Calendar, Tabs, code and the arrow keys follow the reading direction.
+- Tooltip: the pointer can cross onto it to read it.
+- Tabs: asked for less motion, the mark moves at once.
+- Rows: a row’s number is whole again. 0.147.0 cut it in half.
+
+On touch
+- Checkbox, RadioGroup and Switch lines are 32 high. Video's scrubber is 42.
+- FileGrid: a tap on the selected file opens it, and so does a screen reader's press.
+- A dialog's long action wraps, a long Segmented takes a second line, and a long Badge stays inside its box.
+
+## 0.147.1 (2026-12-23)
+
+- Grid: a shelf of awards with more in each place, such as a goal, stands three to a row under the desktop width too.
+
+## 0.147.0 (2026-12-23)
+
+What a full behavior audit found, in React and Solid
+
+What the reader did stays
+- New data keeps what was chosen, typed and opened, in every Solid list. An item's content may be a function there, drawn once and kept.
+- Dialog, Inspector and Command: `onClose` may leave them open, as to ask Discard changes? A changed Switch counts as a change.
+- Dialog: works inside a form and inside a table row. A press outside or Escape closes one layer at a time.
+- A form's reset clears dates, one-time codes, pickers and sliders too.
+
+Controls say what the page holds
+- Select, Switch, Checkbox, Slider and Field never show a value the page did not take. A Select whose value is not in its options says so instead of naming the first.
+- Stepper: leaving it keeps the number. Slider and Stepper stay inside their ends.
+- `disabled`: Menu, SplitButton, ContextMenu, OneTimeCode, Segmented and Stepper take it.
+- `hint`, `onBlur` and `ref`: Select, Checkbox and RadioGroup take them, and a Picker with variant field.
+- Switch, Slider, Segmented, Stepper, Picker and Writing can keep their own value with `defaultValue` or `defaultChecked`.
+- Field date: `min`, `max`, `autoFocus`, `ref`, and Clear on a day that is not required.
+- Filters and Picker: a value set from the URL shows its name with `chosen`.
+- `data-*` and `aria-*` reach the page on every control.
+
+Charts and numbers
+- A value between two gaps draws a point. 150,000 values draw.
+- An axis counts whole things in whole steps, and never writes $0.25K. No more 1m 60s or 1000K.
+- A chart drawn on a server and in the browser agree on the day. An unknown currency or time zone no longer crashes the page.
+- DiffBlock counts changed lines that start with -- or ++.
+
+Focus, links and languages
+- Enter that confirms a Japanese, Chinese or Korean word no longer picks a row in Picker and Command.
+- Every link goes through LinkProvider: TabLinks, Pager, Command, MessageRun and BarChart too.
+- Focus returns after a pending button and after a Dialog is taken off the page.
+- Steps, Clauses and Contents: titles in any language get an anchor, and equal titles get one each.
+- Nav: a folder opens when the reader moves to a page inside it.
+
+Layout
+- Tabs and TabLinks fade where more waits past the edge. Breadcrumb is cut inside its box on a phone.
+- AgentWorkspace and ChatWorkspace: what scrolls under the title fades out. In a short window, as on a phone's side, the header's fade no longer covers the title.
+- Long IDs wrap in their box. An empty list leaves nothing behind.
+- Meter: a limit of 0 reads as full.
+
+For developers
+- Wrong wiring warns once in the console on localhost: sorting with no `onSort`, `open` with no `onOpenChange`, ends the wrong way round.
+- Every prop that needs one has a comment in the editor.
+- The same in `@interspan/solid`.
+
+## 0.146.0 (2026-12-23)
+
+Faster lists, charts and pages, and safer links
+
+- Table: ticking a row no longer slows down with the page. In a table of 500 rows the browser restyled for 223 ms, now 5.
+- Picker: a long list opens at once. Only the rows near the reader are drawn, so 5,000 options open in 0.13 s, not 3.9.
+- Charts: the hover follows the pointer on long data. The hidden table behind a chart is no longer rebuilt at each move.
+- Scrolling boxes are measured together before the first paint, so a page with many code blocks or tables is ready sooner.
+- Links: an address that would run a script is never set, in Link, Command, Pager, Tabs, MessageRun and charts, in React and SolidJS.
+- ProviderLogo renders on the server.
+- API docs: a request goes straight to the API. To send it through your own server, pass `relay={{ path, header }}` to ApiPage. The page no longer assumes one.
+- API docs: the sample key reads `YOUR_API_KEY`.
+- `interspan add`: `--dir=path` works, and a flag it does not know stops it.
+- Types for the stylesheet imports, and `interspan/pages/registry` is compiled JavaScript.
+- The same in `@interspan/solid`.
+
+## 0.145.2 (2026-12-23)
+
+- Heading: with the reader’s text at 200% a title beside its pickers keeps whole words.
+- Header and Breadcrumb: in larger text on a phone the menu button and a long trail stay inside the window.
+
+## 0.145.1 (2026-12-23)
+
+- Callout: a note of one line keeps a rule tall enough to read as one.
+- Dialog: a list that scrolls inside one has room for a hovered row and its focus ring.
+- Heading: on a phone a title stands at one height on every page, in a screen's own bar too.
+- Heading: words alone beside a title stand on its line.
+- Heading: on a phone three icons keep to the title's line, at 320 too.
+- Table: folded under a row's name on a phone, a badge stands clear of the words above it.
+- Inspector: a button in a section keeps its own width.
+- MessageRun: who wrote it stays whole and where it ran is cut first.
+- Rows: one title too long for any line no longer moves the end of every row under its words.
+- PromptBox: on touch its controls keep to one line, so typing never adds a second. A model's name gives way first.
+- Tooltip: a press closes it, so it never covers what the press opened.
+- Award: the count shows from 2 up. "×1" says nothing.
+- Grid: under the desktop width a shelf of large awards stands three to a row, not one tall column.
+- Picker and Accordion: asked for less motion, the arrow turns at once.
+- Picker: a field whose list has an option for nothing shows that option, not "Choose".
+- The same in `@interspan/solid`.
+
+## 0.145.0 (2026-12-23)
+
+Getting started works from the first command
+
+- Docs: every install command and import is for `interspan`, the package on npm.
+- Install: steps for Next.js, Vite and SolidStart, each with whole files to paste.
+- `@interspan/solid` is a file on each GitHub release, so SolidJS projects can install it before it is on npm.
+
+## 0.144.2 (2026-12-23)
+
+- Toolbar: in an Inspector or a dialog its controls fill their column, as they do on the page.
+- ControlColumn: on a phone three segments fit it anywhere, not only beside a title.
+- Heading: on a phone a button inside an element of your own, to hide it at a width, is as tall and as wide as the buttons beside it.
+- The same in `@interspan/solid`.
+
+## 0.144.1 (2026-12-23)
+
+- Button: a plain full-width button at the end of a Form keeps its words centered under the button above. In a dialog over an app they sat half a padding to one side.
+- The same in `@interspan/solid`.
+
+## 0.144.0 (2026-12-23)
+
+- Focus: the ring round a control is darker, so it stands at 3:1 or more on the page and on a quiet fill, in light and dark (`color-focus-ring`).
+- Command: `chordOnly` leaves / alone, for a reader who turned single-key shortcuts off. ⌘K and Ctrl K still open it.
+- The same in `@interspan/solid`.
+
+## 0.143.0 (2026-12-23)
+
+- Table: a row with a logo or a person beside its name reads from the name's first line. The figures and the menu used to center on the whole row, between the name's two lines.
+- Table: marks at a row's end stand on the same line, alone or grouped in a `div` or `span`.
+- Table: a column's edge tells a screen reader its width, set by hand or not.
+- Button: with a mark before its words, or a mark alone, it stands on the line of the words beside it. It sat up to 3 off.
+- Row: a logo and its name stay side by side on a narrow screen. The name wraps instead of dropping under the logo.
+- ProviderLogo at the icon size, and Avatar: centered on the capitals beside them in any row set by baseline.
+- The same in `@interspan/solid`.
+
+## 0.142.0 (2026-12-23)
+
+- Toolbar: controls on the page's four columns. Each takes one, words at the start and arrow at the end, and a second row stands on the lines of the first. `end` keeps the last column of the first row, for View and Export.
+- ControlColumn: the same column in a Heading's `actions` or an app's top bar, for a control and the icon button beside it.
+- Filters: `hideClear` leaves out Clear all, where the page has its own.
+- Heading: actions stand on the title's first line, however many lines the title or its badges take. Badges that wrap clear the title.
+- Heading: a checkbox among actions stands 16 off the buttons. In an app on a phone, actions go two to a row.
+- The same in `@interspan/solid`.
+
+## 0.141.1 (2026-12-22)
+
+- PromptBox, Field and Writing: typing stays quick on a long page. Each key restyled the whole page before.
+
+## 0.141.0 (2026-12-22)
+
+- Table: on a desk an app's own table keeps its column names in view under the page's title.
+- Table: a last column of menus alone is as wide as a menu. Seven columns fold their extra ones on a tablet instead of crushing words. On a phone each folded value takes a line of its own, and an empty one is left out.
+- Table: softer words after a cell's first ones stand on its baseline. While rows load, colored words and drawings go faint with the rest.
+- Select: with a mouse it opens the same list as Picker, where the browser can draw one.
+- Picker: plain, its label and arrow come up to ink under a pointer.
+- Popover and Picker: a list that would pass the column's edge ends where its button ends.
+- Callout: in an app its words are label size and its kind is in ink. Its button is 44 high on a phone.
+- Page: in a wide window an app's column ends where its bar does, and the room goes to a section's content, not its name.
+- Page: the project keeps its slash, and a long name no longer pushes the menu button on a phone.
+- Inspector: narrower, with its facts in label size. A section's `name` is optional.
+- RadioGroup, Checkbox and Segmented: in an app on a phone, small words in a row 44 high.
+- Chart: the labels arrive with the drawing.
+- The same in `@interspan/solid`.
+
+## 0.140.0 (2026-12-22)
+
+- `interspan lint` also reads components: a borrowed Interspan class, a class that reaches into a component, an Interspan variable set in place. `!important` fails too. `--overrides` leaves an app's own raw values alone.
+- `interspan lint`: a theme for the whole app, under `[data-theme]`, may set `--interspan-color-*`.
+- Install: a layer order that makes Interspan's components win over every style in an app.
+- Table: `roomy` gives rows of 52, and of 72 where the first cell holds a second line under its name.
+- Table: a sparkline beside a figure fills its room, a checkbox in a cell of its own is centered, icons grouped at a row's end line up, and the line for no rows stays in view in a wide table.
+- Button: several parts in one label stand side by side. At full width they share the row, with a closing mark at the end.
+- Badge: an icon stands on the words' line.
+- Heading: in an app on a phone, a picker or a menu beside a button moves the actions under the title. Badges that wrap keep their height.
+- Breadcrumb: in an app on a phone, one line with the page and what is above it.
+- Stat: trends in one row share a line.
+- Tooltip: hidden while a picker or a popover is open.
+- Properties: outside an inspector the names take more room, so a longer one keeps to one line.
+- Page: an app's menu sets its groups further apart than its rows, and search shows no keys on a phone.
+- The same in `@interspan/solid`.
+
 ## 0.139.0 (2026-12-22)
 
 - Filters: one row that narrows a page or a table. A field picks one, picks many, takes words, compares, or runs from one number to another. Not set, it says what it lets through ("All projects"). Set, it names itself ("Project Acme") and a cross clears it.

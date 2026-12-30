@@ -1,6 +1,6 @@
 // The whole screens, where parts meet: what a look at one component misses. Every block and demo at a desktop, a phone and
 // the narrowest phone, with the phone's menu open too, and the states only long words or a submit bring out.
-const BLOCKS = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
+const BLOCKS = ["admin", "api-keys", "article", "assistant", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
 const SCREENS = [...BLOCKS.map((name) => `/blocks/${name}/view/`), "/demos/chat/", "/demos/agent-workspace/", "/demos/lab/", "/demos/release/", "/demos/docs/"];
 const REFERENCE = ["/pages/changelog/", "/pages/components/", "/pages/page/", "/pages/table/", "/pages/layout/", "/pages/field/", "/pages/heading/", "/pages/select/", "/pages/stepper/", "/pages/one-time-code/"];
 
@@ -47,7 +47,7 @@ export async function measureSurfaces(b, base, eq) {
       // An open menu: a group's name stands closer to its own links than to the group before it.
       for (const path of ["/blocks/api-keys/view/", "/blocks/settings/view/", "/pages/table/"]) {
         await p.goto(base + path);
-        const opener = p.locator("header button[aria-expanded]:visible, header summary:visible").last();
+        const opener = p.locator(".interspan-header button[aria-expanded]:visible, .interspan-header summary:visible").last();
         await opener.click();
         await p.waitForTimeout(300);
         const off = await p.evaluate(() => {

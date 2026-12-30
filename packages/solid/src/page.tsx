@@ -1,4 +1,5 @@
-import { children, createEffect, createMemo, createSignal, createUniqueId, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { children, createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, onMount, Show, untrack, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { holdPage } from "./hold";
 import { scrollState } from "./scroll-state";
@@ -14,6 +15,7 @@ import { zoomAt } from "./zoom";
 import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
+import { say } from "./words";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
@@ -94,18 +96,18 @@ const UNDER_PHONE = "(max-width: 639px)";
 function SocialList(props: { class: string; items: SocialLink[] }) {
   return (
     <ul class={props.class}>
-      <For each={props.items}>
+      <Keyed each={props.items} by={(s) => s.name}>
         {(s) => (
           <li>
-            <Anchor href={s.href} aria-label={s.icon ? [s.name, s.count].filter(Boolean).join(" ") : undefined} data-icon={s.icon ? "" : undefined}>
-              {s.icon ?? s.name}
-              <Show when={s.count}>
-                <span class="interspan-footer-count">{s.count}</span>
+            <Anchor href={s().href} aria-label={s().icon ? [s().name, s().count].filter(Boolean).join(" ") : undefined} data-icon={s().icon ? "" : undefined}>
+              {s().icon ?? s().name}
+              <Show when={s().count}>
+                <span class="interspan-footer-count">{s().count}</span>
               </Show>
             </Anchor>
           </li>
         )}
-      </For>
+      </Keyed>
     </ul>
   );
 }
@@ -114,16 +116,16 @@ function SocialList(props: { class: string; items: SocialLink[] }) {
 function NavList(props: { items: HeaderLink[] }) {
   return (
     <ul>
-      <For each={props.items}>
+      <Keyed each={props.items} by={(i) => i.name}>
         {(i) => (
           <li>
-            <Anchor href={i.href} aria-current={i.current ? "page" : undefined}>
-              {i.icon ? <span class="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
-              {i.icon ? <span>{i.name}</span> : i.name}
+            <Anchor href={i().href} aria-current={i().current ? "page" : undefined} data-icon={flag(!!i().icon)}>
+              {i().icon ? <span class="interspan-nav-icon" aria-hidden="true">{i().icon}</span> : null}
+              {i().icon ? <span>{i().name}</span> : i().name}
             </Anchor>
           </li>
         )}
-      </For>
+      </Keyed>
     </ul>
   );
 }
@@ -144,7 +146,7 @@ function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
         <Button
           size="small"
           variant="plain"
-          label={props.group.actionLabel ?? `Add to ${props.group.name}`}
+          label={props.group.actionLabel ?? say("Add to {name}", { name: props.group.name })}
           onClick={() => {
             props.closeMenu?.();
             props.group.onAction?.();
@@ -199,14 +201,14 @@ function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Ma
  * it leaves for another app. They open in place. */
 function AppRows(props: { apps: AppSwitch }) {
   return (
-    <nav class="interspan-nav interspan-apps" aria-label="Apps">
+    <nav class="interspan-nav interspan-apps" aria-label={say("Apps")}>
       <ul>
-        <For each={props.apps.items}>
+        <Keyed each={props.apps.items} by={(a) => a.href}>
           {(a) => (
             <li>
-              <Anchor href={a.href} aria-current={a.href === props.apps.current ? "true" : undefined}>
-                <span class="interspan-apps-name">{a.name}</span>
-                <Show when={a.href !== props.apps.current}>
+              <Anchor href={a().href} aria-current={a().href === props.apps.current ? "true" : undefined}>
+                <span class="interspan-apps-name">{a().name}</span>
+                <Show when={a().href !== props.apps.current}>
                   <span class="interspan-apps-mark" aria-hidden="true">
                     ↗
                   </span>
@@ -214,7 +216,7 @@ function AppRows(props: { apps: AppSwitch }) {
               </Anchor>
             </li>
           )}
-        </For>
+        </Keyed>
       </ul>
     </nav>
   );
@@ -222,26 +224,32 @@ function AppRows(props: { apps: AppSwitch }) {
 
 /** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. */
 function AccountRows(props: { items: MenuAction[] }) {
+  const words = (i: MenuAction) => (
+    <Show when={i.icon} fallback={i.name}>
+      <span class="interspan-nav-icon" aria-hidden="true">{i.icon}</span>
+      <span>{i.name}</span>
+    </Show>
+  );
   return (
-    <nav class="interspan-nav" aria-label="Account">
+    <nav class="interspan-nav" aria-label={say("Account")}>
       <ul>
-        <For each={props.items}>
+        <Keyed each={props.items} by={(i) => i.name}>
           {(i) => (
             <li>
-              {i.href ? (
-                <Anchor href={i.href}>{i.name}</Anchor>
-              ) : i.form ? (
-                <button type="submit" form={i.form} disabled={i.disabled}>
-                  {i.name}
+              {i().href ? (
+                <Anchor href={i().href ?? ""} data-icon={flag(!!i().icon)}>{words(i())}</Anchor>
+              ) : i().form ? (
+                <button type="submit" form={i().form} disabled={i().disabled} data-icon={flag(!!i().icon)}>
+                  {words(i())}
                 </button>
               ) : (
-                <button type="button" onClick={() => i.onSelect?.()} disabled={i.disabled}>
-                  {i.name}
+                <button type="button" onClick={() => i().onSelect?.()} disabled={i().disabled} data-icon={flag(!!i().icon)}>
+                  {words(i())}
                 </button>
               )}
             </li>
           )}
-        </For>
+        </Keyed>
       </ul>
     </nav>
   );
@@ -251,16 +259,16 @@ function AccountRows(props: { items: MenuAction[] }) {
  * One off the site ends in ↗ and opens in a new tab. */
 function SecondaryRows(props: { items: SecondaryLink[]; current?: string }) {
   return (
-    <nav class="interspan-nav interspan-sidebar-links" aria-label="More">
+    <nav class="interspan-nav interspan-sidebar-links" aria-label={say("More")}>
       <ul>
-        <For each={props.items}>
+        <Keyed each={props.items} by={(l) => l.name}>
           {(l) => {
-            const isOut = () => /^https?:\/\//.test(l.href);
+            const isOut = () => /^https?:\/\//.test(l().href);
             return (
               <li>
-                <Anchor href={l.href} aria-current={l.href === props.current ? "page" : undefined} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
-                  {l.icon ? <span class="interspan-nav-icon" aria-hidden="true">{l.icon}</span> : null}
-                  <span class="interspan-apps-name">{l.name}</span>
+                <Anchor href={l().href} aria-current={l().href === props.current ? "page" : undefined} data-icon={flag(!!l().icon)} target={isOut() ? "_blank" : undefined} rel={isOut() ? "noreferrer" : undefined}>
+                  {l().icon ? <span class="interspan-nav-icon" aria-hidden="true">{l().icon}</span> : null}
+                  <span class="interspan-apps-name">{l().name}</span>
                   <Show when={isOut()}>
                     <span class="interspan-apps-mark" aria-hidden="true">
                       ↗
@@ -270,7 +278,7 @@ function SecondaryRows(props: { items: SecondaryLink[]; current?: string }) {
               </li>
             );
           }}
-        </For>
+        </Keyed>
       </ul>
     </nav>
   );
@@ -281,14 +289,14 @@ function CardRows(props: { card: SidebarCard }) {
   return (
     <div class="interspan-sidebar-card">
       <Anchor href={props.card.href}>
-        <For each={props.card.figures}>
+        <Keyed each={props.card.figures} by={(f) => f.name}>
           {(f) => (
             <span class="interspan-sidebar-card-line">
-              <span>{f.name}</span>
-              <span class="interspan-sidebar-card-value" data-tone={f.tone}>{f.value}</span>
+              <span>{f().name}</span>
+              <span class="interspan-sidebar-card-value" data-tone={f().tone}>{f().value}</span>
             </span>
           )}
-        </For>
+        </Keyed>
       </Anchor>
       <Show when={props.card.app}>
         {(app) => (
@@ -345,18 +353,18 @@ function PageSidebar(props: {
           </Show>
         </div>
       </Show>
-      <nav ref={places} class="interspan-nav interspan-scroll" data-axis="y" aria-label="Site">
+      <nav ref={places} class="interspan-nav interspan-scroll" data-axis="y" aria-label={say("Site")}>
         <Show when={props.links?.length}>
           <NavList items={props.links ?? []} />
         </Show>
-        <For each={props.nav?.groups}>
+        <Keyed each={props.nav?.groups} by={(g) => g.name}>
           {(g) => (
             <div>
-              <NavName group={g} />
-              <NavTree items={g.items} here={here()} />
+              <NavName group={g()} />
+              <NavTree items={g().items} here={here()} />
             </div>
           )}
-        </For>
+        </Keyed>
       </nav>
       <Show when={props.secondary?.length}>
         <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} />
@@ -377,15 +385,13 @@ function PageSidebar(props: {
 function NavTree(props: { items: NavItem[]; here: string | undefined }) {
   return (
     <ul>
-      <For each={props.items}>
-        {(i) =>
-          i.href === undefined ? (
-            <NavFolder name={i.name} icon={i.icon} badge={i.badge} items={i.items} here={props.here} />
-          ) : (
-            <NavPage item={i} here={props.here} />
-          )
-        }
-      </For>
+      <Keyed each={props.items} by={(i) => i.name}>
+        {(i) => (
+          <Show when={i().href !== undefined} fallback={<NavFolder name={i().name} icon={i().icon} badge={i().badge} items={i().items ?? []} here={props.here} />}>
+            <NavPage item={i() as Extract<NavItem, { href: string }>} here={props.here} />
+          </Show>
+        )}
+      </Keyed>
     </ul>
   );
 }
@@ -417,7 +423,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
   };
   const actions = createMemo<MenuItem[]>(() => {
     const items = props.item.actions ?? [];
-    return props.item.rename ? [{ name: "Rename…", onSelect: begin, keepNavOpen: true }, ...items] : items;
+    return props.item.rename ? [{ name: say("Rename…"), onSelect: begin, keepNavOpen: true }, ...items] : items;
   });
   const icon = () => (
     <Show when={props.item.icon}>
@@ -443,6 +449,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           event.preventDefault();
           begin();
         }}
+        data-icon={flag(!!props.item.icon)}
         data-method={props.item.method ? "" : undefined}
         data-badge={props.item.badge ? "" : undefined}
         data-holds={isOpen() && props.item.href !== props.here ? "" : undefined}
@@ -456,7 +463,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
       </Anchor>
       <Show when={actions().length}>
         <span class="interspan-nav-actions">
-          <Menu label={"Actions for " + props.item.name} items={actions()} icon={
+          <Menu label={say("Actions for {name}", { name: props.item.name })} items={actions()} icon={
             <svg viewBox="0 0 16 16" fill="currentColor">
               <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
             </svg>
@@ -482,7 +489,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
       </Show>
       <Show when={isOpen() && props.item.items}>
         {(items) => (
-          <div class="interspan-nav-sub">
+          <div class="interspan-nav-sub" data-icon={flag(!!props.item.icon)}>
             <NavTree items={items()} here={props.here} />
           </div>
         )}
@@ -492,12 +499,14 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
 }
 
 function NavFolder(props: { name: string; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items: NavItem[]; here: string | undefined }) {
-  const holdsHere = props.here !== undefined && pagesOf(props.items).includes(props.here);
-  const [isOpen, setIsOpen] = createSignal(holdsHere);
+  const holdsHere = createMemo(() => props.here !== undefined && pagesOf(props.items).includes(props.here));
+  const [isOpen, setIsOpen] = createSignal(untrack(holdsHere));
+  // It opens when the page inside it is reached some other way, a search or a link. Closed by hand, it stays closed.
+  createEffect(on(holdsHere, (holds) => holds && setIsOpen(true), { defer: true }));
   const id = createUniqueId();
   return (
-    <li class="interspan-nav-folder" data-open={flag(isOpen())}>
-      <button type="button" data-badge={props.badge ? "" : undefined} aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
+    <li class="interspan-nav-folder" data-open={flag(isOpen())} data-holds={flag(holdsHere())} data-icon={flag(!!props.icon)}>
+      <button type="button" data-icon={flag(!!props.icon)} data-badge={props.badge ? "" : undefined} aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
         <Show when={props.icon}>
           <span class="interspan-nav-icon" aria-hidden="true">{props.icon}</span>
         </Show>
@@ -522,8 +531,11 @@ function NavFolder(props: { name: string; icon?: JSX.Element; badge?: { label: s
  * `search` and `actions` are drawn twice, in the row and in the menu: write them inline, so each place gets its own.
  */
 export function Header(props: {
+  /** The logo and the name at its start. */
   brand: Brand;
+  /** Where the logo leads. */
   home: string;
+  /** The product's name, beside the logo. */
   name?: string;
   /** Who makes the site, in words after its name, soft: "by Respan". Once on a page: not also in the footer. */
   maker?: Maker;
@@ -650,14 +662,14 @@ export function Header(props: {
         <HomeMark brand={brand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div class="interspan-header-end">
           <Show when={props.links?.length}>
-            <nav class="interspan-header-links" aria-label="Site">
-              <For each={props.links}>
+            <nav class="interspan-header-links" aria-label={say("Site")}>
+              <Keyed each={props.links} by={(l) => l.name}>
                 {(l) => (
-                  <Anchor href={l.href} aria-current={l.current ? "page" : undefined}>
-                    {l.name}
+                  <Anchor href={l().href} aria-current={l().current ? "page" : undefined}>
+                    {l().name}
                   </Anchor>
                 )}
-              </For>
+              </Keyed>
             </nav>
           </Show>
           <Show when={"search" in props}>
@@ -680,7 +692,7 @@ export function Header(props: {
               ref={button}
               class="interspan-header-menu"
               type="button"
-              aria-label={props.attention ? `Menu, ${props.attention}` : "Menu"}
+              aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
               data-attention={props.attention ? "" : undefined}
               aria-expanded={open()}
               aria-controls={id}
@@ -702,20 +714,20 @@ export function Header(props: {
           <Show when={"search" in props}>
             <div class="interspan-menu-phone">{props.search}</div>
           </Show>
-          <nav class="interspan-nav" aria-label="Menu">
+          <nav class="interspan-nav" aria-label={say("Menu")}>
             <Show when={menuLinks().length}>
               <div class="interspan-menu-phone">
                 <NavList items={menuLinks()} />
               </div>
             </Show>
-            <For each={props.nav?.groups}>
+            <Keyed each={props.nav?.groups} by={(g) => g.name}>
               {(g) => (
                 <div>
-                  <NavName group={g} closeMenu={() => close(false)} />
-                  <NavTree items={g.items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
+                  <NavName group={g()} closeMenu={() => close(false)} />
+                  <NavTree items={g().items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
                 </div>
               )}
-            </For>
+            </Keyed>
           </nav>
           <Show when={"actions" in props}>
             <div class="interspan-menu-phone interspan-menu-actions">{props.actions}</div>
@@ -747,24 +759,30 @@ export function Header(props: {
 
 /** Contents of a site, in groups, with folders that open and close. The page you are on is in ink, and the folders holding
  * it start open. A page not in the contents marks the page it sits under. */
-export function Nav(props: { groups: NavGroup[]; current: string }) {
+export function Nav(props: {
+  /** The groups, in order. */
+  groups: NavGroup[];
+  /** The address of the page that is open. */
+  current: string;
+}) {
   const here = () => hereIn(props.groups, props.current);
   return (
-    <nav class="interspan-nav" aria-label="Contents">
-      <For each={props.groups}>
+    <nav class="interspan-nav" aria-label={say("Contents")}>
+      <Keyed each={props.groups} by={(g) => g.name}>
         {(g) => (
           <div>
-            <NavName group={g} />
-            <NavTree items={g.items} here={here()} />
+            <NavName group={g()} />
+            <NavTree items={g().items} here={here()} />
           </div>
         )}
-      </For>
+      </Keyed>
     </nav>
   );
 }
 
 /** What a footer holds. */
 export type FooterProps = {
+  /** The words at its start. */
   note: JSX.Element;
   /** Links on the note's line, or on the closing line with groups. A link with onClick is a button that looks the same. */
   links?: FooterLink[];
@@ -774,6 +792,7 @@ export type FooterProps = {
   groups?: LinkGroup[];
   /** The copyright line. For an action beside it, such as cookie settings, give a link with onClick. */
   legal?: JSX.Element;
+  /** Links to the site's other places. */
   social?: SocialLink[];
   /** Who makes the site, at the end of a one-line foot: "by" and their logo, soft, ink under a pointer. */
   maker?: Brand;
@@ -803,26 +822,26 @@ export function Footer(props: FooterProps) {
   const Links = () => (
     <Show when={props.links?.length}>
       <ul class="interspan-footer-links">
-        <For each={props.links}>
+        <Keyed each={props.links} by={(l) => l.name}>
           {(l) => (
             <li>
               <Show
-                when={l.onClick}
+                when={l().onClick}
                 fallback={
-                  <Link href={l.href ?? ""} variant="subtle">
-                    {l.name}
+                  <Link href={l().href ?? ""} variant="subtle">
+                    {l().name}
                   </Link>
                 }
               >
                 {(onClick) => (
                   <button class="interspan-link" data-variant="subtle" type="button" onClick={() => onClick()()}>
-                    {l.name}
+                    {l().name}
                   </button>
                 )}
               </Show>
             </li>
           )}
-        </For>
+        </Keyed>
       </ul>
     </Show>
   );
@@ -839,7 +858,7 @@ export function Footer(props: FooterProps) {
             {(maker) => (
               <Text as="span" size="label" tone="secondary">
                 <span class="interspan-footer-maker">
-                  by
+                  {say("by")}
                   <Anchor href={maker().href} aria-label={maker().label}>
                     {maker().logo}
                   </Anchor>
@@ -862,24 +881,24 @@ export function Footer(props: FooterProps) {
           </div>
           <Show when={props.groups?.length}>
             <div class="interspan-footer-groups" data-groups={Math.min(props.groups?.length ?? 0, 4)}>
-              <For each={props.groups?.slice(0, 4)}>
+              <Keyed each={props.groups?.slice(0, 4)} by={(g) => g.name}>
                 {(g) => (
                   <div class="interspan-footer-group">
                     <Text as="div" size="label" tone="secondary">
-                      {g.name}
+                      {g().name}
                     </Text>
                     <ul>
-                      <For each={g.items}>
+                      <Keyed each={g().items} by={(i) => i.name}>
                         {(i) => (
                           <li>
-                            <Anchor href={i.href}>{i.name}</Anchor>
+                            <Anchor href={i().href}>{i().name}</Anchor>
                           </li>
                         )}
-                      </For>
+                      </Keyed>
                     </ul>
                   </div>
                 )}
-              </For>
+              </Keyed>
             </div>
           </Show>
         </div>
@@ -917,6 +936,7 @@ type PageShape =
   | {
       /** top (the default): a header across the page. */
       header?: "top";
+      /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
       layout?: "document";
       /** A light and dark switch, a sun or a moon, at the end of the header. Most pages leave it out and follow the reader's setting. Not with `mode`. */
       modeSwitch?: boolean;
@@ -927,12 +947,24 @@ type PageShape =
       scope?: never;
       account?: never;
     }
-  | { header?: "top"; layout: Exclude<PageLayout, "document">; modeSwitch?: never; apps?: never; sidebarSearch?: never; secondary?: never; card?: never; scope?: never; account?: never }
+  | {
+    header?: "top";
+    /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
+    layout: Exclude<PageLayout, "document">;
+    modeSwitch?: never;
+    apps?: never;
+    sidebarSearch?: never;
+    secondary?: never;
+    card?: never;
+    scope?: never;
+    account?: never;
+  }
   | {
       /** side: for an app, a sidebar at the window's start from the desktop width: the logo and the app switch, the search, the
        * actions, the places as rows, the contents' groups, and at its foot the secondary rows and the account. Under the
        * desktop width it is the header, with its menu. The brand is then drawn in both: write it inline, so each gets its own logo. */
       header: "side";
+      /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
       layout?: PageLayout;
       modeSwitch?: never;
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
@@ -956,6 +988,7 @@ type PageShape =
        * has them, so they hold still between the two, and one column of an app ends under the last action. The logo starts where
        * the sidebar's rows do. */
       header: "both";
+      /** What kind of page it is: a document, an app, one screen, or a door such as a sign in. */
       layout?: PageLayout;
       modeSwitch?: never;
       apps?: never;
@@ -974,12 +1007,17 @@ type PageShape =
  * its Settings (ModeSetting) instead.
  */
 export function Page(props: PageShape & {
+  /** The logo and the name at its start. */
   brand: Brand;
+  /** Where the logo leads. */
   home: string;
+  /** The product's name, beside the logo. */
   name?: string;
+  /** The site's contents, and the page that is open. */
   nav?: { groups: NavGroup[]; current: string };
   /** Who makes the site: their logo after the site's name, past a hairline. */
   maker?: Maker;
+  /** Light or dark, whatever the reader's setting. */
   mode?: ModeName;
   /** The site's main places, on the right of the header. In the menu on a phone. */
   links?: HeaderLink[];
@@ -1004,6 +1042,8 @@ export function Page(props: PageShape & {
   /** What in the contents waits for this person, in words: "2 need attention". Where the contents are in the menu (a phone,
    * a tablet), the menu's button wears an orange mark and reads the words out. */
   attention?: string;
+  /** A SidePanel at the window's end, beside every page: an assistant. Closed, it stays alive. */
+  panel?: JSX.Element;
   children: JSX.Element;
 }) {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
@@ -1060,7 +1100,7 @@ export function Page(props: PageShape & {
     >
       <Show when={isSide()}>
         <a class="interspan-page-skip" href="#main" onClick={skipToMain}>
-          Skip to content
+          {say("Skip to content")}
         </a>
       </Show>
       <Show when={isSide() && !isUnderBar()}>
@@ -1124,6 +1164,7 @@ export function Page(props: PageShape & {
           </div>
         )}
       </Show>
+      {props.panel}
     </div>
   );
 }
@@ -1141,7 +1182,7 @@ function skipToMain(event: { preventDefault: () => void }) {
 /** While the next page loads: a hairline across the window's top, so a press answers at once. Render it while a navigation is
  * pending, from anywhere on the page: it lies over everything and moves nothing. */
 export function PageProgress() {
-  return <span class="interspan-page-progress" role="status" aria-label="Loading page" />;
+  return <span class="interspan-page-progress" role="status" aria-label={say("Loading page")} />;
 }
 
 /** A footer with every place the header already offers taken out: its links, social links, groups' links, and the maker

@@ -4,7 +4,9 @@ import { createPortal } from "react-dom";
 import { flag } from "./flag";
 import { floatingHost, usePlacement } from "./float";
 import { scopeFound, scopeHere } from "./scope-rows";
+import { isComposing, spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
 
 /** Where someone is in an app that keeps its work in projects, and its projects in workspaces. */
 export type ProjectScope = {
@@ -90,7 +92,9 @@ export function ScopePicker(props: { scope: ProjectScope }) {
     if (!isOpen) return;
     const onPress = (e: PointerEvent) => {
       const target = e.target as Node;
-      if (!trigger?.contains(target) && !panel.current?.contains(target)) close(false);
+      if (trigger?.contains(target) || panel.current?.contains(target)) return;
+      spendPress(e);
+      close(false);
     };
     addEventListener("pointerdown", onPress, true);
     return () => removeEventListener("pointerdown", onPress, true);
@@ -107,6 +111,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
   const { mode, container } = floatingHost(trigger, isOpen);
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isComposing(e.nativeEvent)) return;
     if (!isOpen) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -194,7 +199,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
         type="button"
         className="interspan-scope"
         role="combobox"
-        aria-label="Project"
+        aria-label={say("Project")}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? lists : undefined}
@@ -208,15 +213,15 @@ export function ScopePicker(props: { scope: ProjectScope }) {
       </button>
       {container
         ? createPortal(
-            <div ref={panel} popover="manual" className="interspan interspan-picker-panel interspan-scope-panel" data-mode={mode} data-level={level} data-levels={flag(hasLevels)} onKeyDown={(e) => e.key === "Escape" && close(true)}>
+            <div ref={panel} popover="manual" className="interspan interspan-picker-panel interspan-scope-panel" data-mode={mode} data-level={level} data-levels={flag(hasLevels)} onKeyDown={(e) => e.key === "Escape" && !isComposing(e.nativeEvent) && close(true)}>
               {isSearchable ? (
                 <div className="interspan-picker-find">
                   <input
                     ref={search}
                     className="interspan-picker-search"
                     type="search"
-                    placeholder="Find a project"
-                    aria-label="Find a project"
+                    placeholder={say("Find a project")}
+                    aria-label={say("Find a project")}
                     role="combobox"
                     aria-expanded
                     aria-controls={lists}
@@ -236,7 +241,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
               ) : null}
               {found ? (
                 <div className="interspan-scope-level">
-                  <div {...list} id={`${id}-projects`} aria-label="Projects">
+                  <div {...list} id={`${id}-projects`} aria-label={say("Projects")}>
                     {found.map((part, n) => (
                       <div key={part.space.id} role="group" aria-label={part.space.name}>
                         {hasLevels ? (
@@ -249,7 +254,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                     ))}
                     {found.length ? null : (
                       <p className="interspan-picker-none" role="status">
-                        No matches
+                        {say("No matches")}
                       </p>
                     )}
                   </div>
@@ -260,9 +265,9 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                   {hasLevels ? (
                     <div className="interspan-scope-level" data-level="workspaces">
                       <p className="interspan-picker-group" aria-hidden="true">
-                        Workspaces
+                        {say("Workspaces")}
                       </p>
-                      <div {...list} id={`${id}-workspaces`} aria-label="Workspaces">
+                      <div {...list} id={`${id}-workspaces`} aria-label={say("Workspaces")}>
                         {workspaces.map((space, index) => (
                           <div
                             key={space.id}
@@ -286,15 +291,15 @@ export function ScopePicker(props: { scope: ProjectScope }) {
                     {hasLevels ? (
                       <>
                         <p className="interspan-picker-group" aria-hidden="true">
-                          Projects
+                          {say("Projects")}
                         </p>
-                        <button type="button" className="interspan-scope-back" tabIndex={-1} aria-label={`${shown?.name}, all workspaces`} onMouseDown={(e) => e.preventDefault()} onClick={toWorkspaces}>
+                        <button type="button" className="interspan-scope-back" tabIndex={-1} aria-label={say("{name}, all workspaces", { name: shown?.name ?? "" })} onMouseDown={(e) => e.preventDefault()} onClick={toWorkspaces}>
                           <span className="interspan-scope-back-arrow" aria-hidden="true" />
                           {shown?.name}
                         </button>
                       </>
                     ) : null}
-                    <div {...list} id={`${id}-projects`} aria-label="Projects">
+                    <div {...list} id={`${id}-projects`} aria-label={say("Projects")}>
                       {projects.map(projectRow)}
                     </div>
                     <ScrollThumb axis="y" />

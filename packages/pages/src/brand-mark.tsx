@@ -35,7 +35,12 @@ const MARKS = {
 export type BrandName = "google" | keyof typeof MARKS;
 
 /** A brand's mark, square, as tall as the box it sits in (a Button's icon slot, a link's line). Read out by name unless `decorative`, as beside its written name. */
-export function BrandMark(props: { name: BrandName; decorative?: boolean }) {
+export function BrandMark(props: {
+  /** One of the set. */
+  name: BrandName;
+  /** Not read out, as beside its written name. */
+  decorative?: boolean;
+}) {
   const label = props.decorative ? { "aria-hidden": true } : { role: "img", "aria-label": props.name === "google" ? "Google" : MARKS[props.name].title };
   if (props.name === "google") {
     return (

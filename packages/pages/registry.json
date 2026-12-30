@@ -1,5 +1,5 @@
 {
-  "version": "0.139.0",
+  "version": "0.166.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -16,8 +16,15 @@
         "styles/scroll.css",
         "scroll-thumb.tsx",
         "scroll-state.ts",
+        "layout-queue.ts",
         "focus-stop.ts",
-        "zoom.ts"
+        "zoom.ts",
+        "advice.ts",
+        "anchor.ts",
+        "keys.ts",
+        "own-value.ts",
+        "press.ts",
+        "words.ts"
       ],
       "packages": [
         "@fontsource-variable/inter"
@@ -47,9 +54,12 @@
       "files": [
         "layout.tsx",
         "grid-views.tsx",
-        "styles/layout.css"
+        "wide-section.tsx",
+        "styles/layout.css",
+        "styles/wide-section.css"
       ],
       "needs": [
+        "heading",
         "segmented"
       ]
     },
@@ -57,6 +67,7 @@
       "files": [
         "button.tsx",
         "copy-button.tsx",
+        "word-button.tsx",
         "styles/button.css"
       ],
       "needs": [
@@ -98,6 +109,57 @@
         "kbd"
       ]
     },
+    "amount": {
+      "files": [
+        "amount.tsx",
+        "chart-format.ts",
+        "styles/amount.css"
+      ],
+      "needs": [
+        "tooltip"
+      ]
+    },
+    "name": {
+      "files": [
+        "name.tsx",
+        "name-marks.ts",
+        "styles/name.css"
+      ],
+      "needs": [
+        "button",
+        "link",
+        "tooltip"
+      ]
+    },
+    "time-zone": {
+      "files": [
+        "time-zone.tsx"
+      ]
+    },
+    "time": {
+      "files": [
+        "time.tsx",
+        "time-words.ts",
+        "styles/time.css"
+      ],
+      "needs": [
+        "time-zone",
+        "tooltip"
+      ]
+    },
+    "refresh": {
+      "files": [
+        "refresh.tsx",
+        "refresh-words.ts",
+        "styles/refresh.css"
+      ],
+      "needs": [
+        "button",
+        "time",
+        "time-zone",
+        "tooltip"
+      ]
+    },
     "code": {
       "files": [
         "code.tsx",
@@ -134,6 +196,7 @@
     "code-group": {
       "files": [
         "code-group.tsx",
+        "tab-stops.ts",
         "styles/code-group.css"
       ],
       "needs": [
@@ -150,6 +213,7 @@
       "files": [
         "command.tsx",
         "command-match.ts",
+        "link-opening.ts",
         "option-loader.ts",
         "styles/command.css"
       ],
@@ -196,21 +260,26 @@
       ],
       "needs": [
         "figure",
-        "link"
+        "link",
+        "badge"
       ]
     },
     "calendar": {
       "files": [
         "calendar.tsx",
+        "tab-stops.ts",
         "styles/calendar.css"
       ]
     },
     "field": {
       "files": [
         "field.tsx",
+        "textarea.tsx",
         "field-error.ts",
         "validity.ts",
+        "validity-words.ts",
         "date-input.tsx",
+        "tab-stops.ts",
         "styles/field.css"
       ],
       "needs": [
@@ -223,6 +292,7 @@
         "select.tsx",
         "field-error.ts",
         "validity.ts",
+        "validity-words.ts",
         "styles/select.css"
       ],
       "needs": [
@@ -232,6 +302,7 @@
     "emoji-picker": {
       "files": [
         "emoji-picker.tsx",
+        "tab-stops.ts",
         "styles/emoji-picker.css"
       ],
       "needs": [
@@ -242,8 +313,10 @@
     "picker": {
       "files": [
         "picker.tsx",
+        "tab-stops.ts",
         "clearable.tsx",
         "picker-rows.ts",
+        "picker-window.ts",
         "picker-span.ts",
         "option-loader.ts",
         "float.ts",
@@ -261,6 +334,7 @@
         "checkbox.tsx",
         "field-error.ts",
         "validity.ts",
+        "validity-words.ts",
         "styles/choice.css"
       ],
       "needs": [
@@ -276,6 +350,7 @@
     "menu": {
       "files": [
         "menu.tsx",
+        "tab-stops.ts",
         "styles/menu.css"
       ],
       "needs": [
@@ -314,6 +389,24 @@
         "layout"
       ]
     },
+    "toolbar": {
+      "files": [
+        "toolbar.tsx",
+        "styles/toolbar.css"
+      ],
+      "needs": [
+        "layout"
+      ]
+    },
+    "sticky-row": {
+      "files": [
+        "sticky-row.tsx",
+        "styles/sticky-row.css"
+      ],
+      "needs": [
+        "page"
+      ]
+    },
     "toast": {
       "files": [
         "toast.tsx",
@@ -325,6 +418,7 @@
     "segmented": {
       "files": [
         "segmented.tsx",
+        "tab-stops.ts",
         "styles/segmented.css"
       ],
       "needs": [
@@ -345,6 +439,7 @@
         "radio-group.tsx",
         "field-error.ts",
         "validity.ts",
+        "validity-words.ts",
         "styles/choice.css"
       ],
       "needs": [
@@ -368,11 +463,14 @@
     "tabs": {
       "files": [
         "tabs.tsx",
+        "keep-in-view.ts",
+        "tab-stops.ts",
         "focus-stop.ts",
         "styles/tabs.css"
       ],
       "needs": [
-        "scroll-area"
+        "scroll-area",
+        "link"
       ]
     },
     "accordion": {
@@ -406,6 +504,7 @@
     "stepper": {
       "files": [
         "stepper.tsx",
+        "stepper-value.ts",
         "styles/stepper.css"
       ]
     },
@@ -470,6 +569,7 @@
     "contents": {
       "files": [
         "contents.tsx",
+        "tab-stops.ts",
         "styles/contents.css"
       ]
     },
@@ -495,7 +595,8 @@
       ],
       "needs": [
         "avatar",
-        "message"
+        "message",
+        "link"
       ]
     },
     "chat-reference": {
@@ -526,9 +627,24 @@
         "scroll-area"
       ]
     },
+    "side-panel": {
+      "files": [
+        "side-panel.tsx",
+        "side-panel-place.ts",
+        "tab-stops.ts",
+        "styles/side-panel.css"
+      ],
+      "needs": [
+        "button",
+        "scroll-area",
+        "text",
+        "page"
+      ]
+    },
     "inspector": {
       "files": [
         "inspector.tsx",
+        "dialog-place.ts",
         "styles/inspector.css"
       ],
       "needs": [
@@ -548,6 +664,9 @@
       "files": [
         "pager.tsx",
         "styles/pager.css"
+      ],
+      "needs": [
+        "link"
       ]
     },
     "breadcrumb": {
@@ -589,6 +708,7 @@
     "provider-logo": {
       "files": [
         "provider-logo.tsx",
+        "provider-picture.tsx",
         "styles/provider-logo.css"
       ]
     },
@@ -604,6 +724,7 @@
         "scope-picker.tsx",
         "scope-rows.ts",
         "page-scroll.ts",
+        "sticky-row-place.ts",
         "rename.ts",
         "rename-input.tsx",
         "styles/rename.css",
@@ -628,7 +749,9 @@
         "styles/chart.css"
       ],
       "needs": [
-        "provider-logo"
+        "provider-logo",
+        "link",
+        "time-zone"
       ]
     },
     "line-chart": {
@@ -646,6 +769,27 @@
       "needs": [
         "chart",
         "line-chart"
+      ]
+    },
+    "chart-panel": {
+      "files": [
+        "chart-panel.tsx",
+        "chart-rows.ts",
+        "heading-level.ts",
+        "styles/chart-panel.css"
+      ],
+      "needs": [
+        "bar-chart",
+        "button",
+        "dialog",
+        "field",
+        "line-chart",
+        "menu",
+        "picker",
+        "stat",
+        "table",
+        "toolbar",
+        "tooltip"
       ]
     },
     "sparkline": {
@@ -671,11 +815,38 @@
         "stat.tsx"
       ],
       "needs": [
+        "amount",
+        "button",
         "change",
         "chart",
         "link",
         "sparkline",
         "tooltip"
+      ]
+    },
+    "top-lists": {
+      "files": [
+        "top-lists.tsx",
+        "styles/top-lists.css"
+      ],
+      "needs": [
+        "amount",
+        "name"
+      ]
+    },
+    "summary": {
+      "files": [
+        "summary.tsx",
+        "styles/summary.css"
+      ],
+      "needs": [
+        "amount",
+        "inspector",
+        "link",
+        "name",
+        "sparkline",
+        "stat",
+        "top-lists"
       ]
     },
     "meter": {
@@ -697,6 +868,7 @@
     "heading": {
       "files": [
         "heading.tsx",
+        "heading-level.ts",
         "rename.ts",
         "rename-input.tsx",
         "styles/rename.css",
@@ -706,6 +878,7 @@
     "video": {
       "files": [
         "video.tsx",
+        "video-time.ts",
         "styles/video.css"
       ],
       "needs": [
@@ -715,6 +888,7 @@
     "writing": {
       "files": [
         "writing.tsx",
+        "textarea.tsx",
         "styles/writing.css"
       ]
     },
@@ -743,6 +917,7 @@
     "avatar": {
       "files": [
         "avatar.tsx",
+        "initials.ts",
         "styles/avatar.css"
       ]
     },
@@ -807,12 +982,14 @@
     "prompt-box": {
       "files": [
         "prompt-box.tsx",
+        "textarea.tsx",
         "styles/prompt-box.css"
       ]
     },
     "diff-block": {
       "files": [
         "diff-block.tsx",
+        "diff-lines.ts",
         "styles/diff-block.css"
       ],
       "needs": [
@@ -825,10 +1002,12 @@
     "admin",
     "api-keys",
     "article",
+    "assistant",
     "changelog",
     "dashboard",
     "plans",
     "pricing",
+    "project",
     "reference",
     "review",
     "runs",
@@ -836,5 +1015,6 @@
     "sign-in",
     "verify"
   ],
-  "blockTarget": "components/blocks"
+  "blockTarget": "components/blocks",
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.166.0/interspan-solid-0.166.0.tgz"
 }

@@ -1,4 +1,5 @@
 import { changeOf, type GoodWhen } from "./change-of";
+import { say } from "./words";
 
 /**
  * How a number moved against another: +17.5%, or −0.8 pts for a rate. Green when it is good and red when it is bad,
@@ -10,6 +11,7 @@ export function Change(props: {
   value: number | null | undefined;
   /** points for a rate, whose change is a difference: 0.004 is +0.4 pts. */
   unit?: "percent" | "points";
+  /** Which way is good, which picks the color of a change. */
   goodWhen?: GoodWhen;
   /** Read out after it: what it is measured against. */
   against?: string;
@@ -19,7 +21,7 @@ export function Change(props: {
   return (
     <span className="interspan-change" data-tone={tone}>
       {text}
-      <span className="interspan-visually-hidden"> against {props.against ?? "the period before"}</span>
+      <span className="interspan-visually-hidden"> {say("against {what}", { what: props.against ?? say("the period before") })}</span>
     </span>
   );
 }

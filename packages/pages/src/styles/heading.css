@@ -1,6 +1,12 @@
 /* Heading: a title, its line and its actions. Text is trimmed to its letters, so the gap between the title and its line (24 under a page title, 16 under the others)
    is measured from the title's baseline to the line's capitals: more than the line's own leading, so the two read as
    two things that belong together, never as one cramped block. */
+/* The title's capitals, measured where it is set, so the badges after it can take their height. */
+@property --interspan-heading-cap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
 @layer interspan.components {
 .interspan-heading {
   display: grid;
@@ -13,6 +19,10 @@
 .interspan-heading:has(> .interspan-heading-actions) {
   grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) auto;
 }
+/* A ControlColumn takes a quarter of the heading, so the heading is what it measures. */
+.interspan-heading:has(> .interspan-heading-actions .interspan-control-column) {
+  container-type: inline-size;
+}
 .interspan-heading-title {
   grid-column: 1;
   margin: 0;
@@ -24,12 +34,13 @@
 /* Badges stand after the title's last word where they fit, on the middle of its capitals, and on a line of their own where
    they don't. */
 .interspan-heading-name {
+  --interspan-heading-cap: 1cap;
   grid-column: 1;
   min-inline-size: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--interspan-space-12);
+  gap: var(--interspan-space-16) var(--interspan-space-12);
 }
 .interspan-heading-name > .interspan-heading-title {
   flex: 0 1 auto;
@@ -38,10 +49,11 @@
 /* They take only the room the capitals beside them do, so a title keeps one place with a badge or without. */
 .interspan-heading-badges {
   flex: none;
+  font: var(--interspan-font-body);
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
-  block-size: 0;
+  block-size: var(--interspan-heading-cap);
 }
 /* The facts: a name in the soft ink, its value in full ink after it, as many on a line as fit. */
 .interspan-heading-facts {
@@ -76,26 +88,28 @@
 .interspan-heading[data-size="display"] {
   --interspan-heading-gap: var(--interspan-space-24);
 }
-.interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
+.interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-name, .interspan-heading-actions) {
   font: var(--interspan-font-display);
   letter-spacing: var(--interspan-tracking-display);
 }
-.interspan-heading[data-size="title"] :is(.interspan-heading-title, .interspan-heading-actions) {
+.interspan-heading[data-size="title"] :is(.interspan-heading-title, .interspan-heading-name, .interspan-heading-actions) {
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
 }
-.interspan-heading[data-size="heading"] :is(.interspan-heading-title, .interspan-heading-actions) {
+.interspan-heading[data-size="heading"] :is(.interspan-heading-title, .interspan-heading-name, .interspan-heading-actions) {
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
 }
 /* The controls stand on the title's line and never part it from the words under it: they take only the room the title's
-   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. In a frame's
-   bar, whose edge clips, they keep their whole height. */
+   capitals do, and overhang it equally above and below, so a heading keeps one gap with actions or without. Words alone
+   stand in a control's height too, or they would hang above the line. In a frame's bar, whose edge clips, they keep
+   their whole height. */
 .interspan-heading-actions {
+  min-block-size: var(--interspan-control-small-height);
   margin-block: calc((1cap - var(--interspan-control-small-height)) / 2);
   grid-column: 2;
   grid-row: 1;
-  align-self: center;
+  align-self: start;
   min-inline-size: 0;
   display: flex;
   flex-wrap: wrap;
@@ -103,20 +117,43 @@
   justify-content: end;
   gap: var(--interspan-space-8);
 }
+/* Two columns stand a gutter apart, each on its own. */
+.interspan-heading-actions > .interspan-control-column:has(~ .interspan-control-column) {
+  margin-inline-end: calc(var(--interspan-layout-gutter) - var(--interspan-space-8));
+}
+/* A checkbox has no box around its words, so it stands a step further off the buttons beside it. */
+.interspan-heading-actions > .interspan-choice:not(:first-child) {
+  margin-inline-start: var(--interspan-space-8);
+}
+.interspan-heading-actions > .interspan-choice:not(:last-child) {
+  margin-inline-end: var(--interspan-space-8);
+}
 /* In an app on a phone every control is a finger high, so it overhangs the title by that much more. */
 @media (max-width: 639px) {
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading-actions {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-actions {
+    min-block-size: var(--interspan-control-large-height);
     margin-block: calc((1cap - var(--interspan-control-large-height)) / 2);
   }
 }
-.interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
-  margin-block: 0;
+/* With a mouse a screen's own bar is as tall as its controls. On a phone its title stands where a page's does. */
+@media (min-width: 640px) {
+  .interspan-heading-actions:is(.interspan-app-frame-bar *, .interspan-page .interspan-app-frame-bar *) {
+    align-self: center;
+    margin-block: 0;
+  }
+}
+/* On a phone an icon's own 44 is room enough, so three of them keep to the title's line. */
+@media (max-width: 639px) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-actions:not(:has(.interspan-button:not([data-icon-only]))) {
+    gap: 0;
+  }
 }
 /* The same at the top of a ScrollArea, straight in it or first in what it holds: its edge would cut them. */
 .interspan-heading-actions:is(
   .interspan-scroll > .interspan-heading:first-child > *,
   .interspan-scroll > :first-child > .interspan-heading:first-child > *
 ) {
+  align-self: center;
   margin-block: 0;
 }
 /* On a phone a document's title keeps the whole line, but for a few marks, which stand at its end. Actions with words stand
@@ -134,16 +171,48 @@
     margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
   }
   /* In an app one button shares the title's line. Two never fit beside it, and nor does one once the reader's text is
-     larger: they stand under the title and its line, as a document's do. */
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading:has(> .interspan-heading-actions :is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button)) {
+     larger: they stand under the title and its line, as a document's do. A picker or a menu beside a button counts as one more. */
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading:has(> .interspan-heading-actions :is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > .interspan-heading-actions > :nth-child(2 of :not([popover], dialog))) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button)) {
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) {
     grid-column: 1;
     grid-row: auto;
     order: 1;
     justify-content: start;
     margin-block: calc(var(--interspan-space-24) - var(--interspan-heading-gap)) 0;
+  }
+  /* There they go two to a row, on the halves the controls under them stand on. A ControlColumn with an icon button takes
+     the row, so the icon ends it. */
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) {
+    justify-self: stretch;
+    --interspan-heading-share: 1 1 35%;
+    column-gap: var(--interspan-layout-gutter);
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(.interspan-button:not([data-icon-only]), .interspan-file-button, .interspan-split, .interspan-clearable, .interspan-segmented, .interspan-choice, .interspan-control-column),
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > .interspan-floating-anchor > :is(.interspan-button:not([data-icon-only]), .interspan-file-button, .interspan-split, .interspan-clearable, .interspan-segmented, .interspan-choice, .interspan-control-column),
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(span, div):not([class*="interspan-"]) > .interspan-button:not([data-icon-only]) {
+    flex: 1 1 35%;
+    max-inline-size: none;
+    margin-inline: 0;
+  }
+  /* A button in an element of the page's own (to hide it at a width) fills that element's half. */
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions > :is(span, div):not([class*="interspan-"]):has(> .interspan-button:not([data-icon-only])) {
+    flex: var(--interspan-heading-share, 0 1 auto);
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(:is(.interspan-button, .interspan-file-button) ~ :is(.interspan-button, .interspan-file-button), > :nth-child(2 of :not([popover], dialog))) > :is(span, div):not([class*="interspan-"]) > .interspan-button:not([data-icon-only]) {
+    inline-size: 100%;
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(> :nth-child(2)) > .interspan-control-column:has(.interspan-button[data-icon-only]) {
+    flex-basis: 100%;
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions:has(> :nth-child(2)) > .interspan-button[data-icon-only]:last-child {
+    margin-inline-start: auto;
+  }
+  .interspan-page[data-layout="app"] .interspan-page-main .interspan-heading > .interspan-heading-actions .interspan-segmented > button {
+    flex: 1 1 0;
+    padding-inline: var(--interspan-space-4);
+    height: calc(var(--interspan-control-large-height) - var(--interspan-segmented-inset) * 2);
   }
   /* A smaller title shares its line with its actions; its words still take the whole width under both. In an app the
      controls are a finger high and hang over that line, so there the words stay beside them. */

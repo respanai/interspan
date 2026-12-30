@@ -7,7 +7,7 @@ export default function Uptime() {
       <Figures
         items={[
           { value: "99.98%", name: "Uptime" },
-          { value: "388ms", name: "Median latency" },
+          { value: "388 ms", name: "Median latency" },
           { value: "1.4M", name: "Requests" },
           { value: "0.02%", name: "Errors" },
         ]}

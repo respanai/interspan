@@ -6,10 +6,25 @@
   width: 1cap;
   height: 1cap;
 }
+/* At the icon's size it is taller than a capital, so it centers on the words' capitals: an unseen letter on its middle gives
+   it their baseline, in a line of text and in a row. */
 .interspan-provider-logo[data-size="icon"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   width: var(--interspan-size-icon);
   height: var(--interspan-size-icon);
-  vertical-align: middle;
+}
+.interspan-provider-logo[data-size="icon"]::before {
+  content: "\200b";
+  inline-size: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-provider-logo > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
 }
 /* Colored: the provider's own color. OpenAI, xAI and Vercel are black or white, so theirs is the text's. */
 .interspan-provider-logo:is([data-provider="anthropic"], [data-provider="claude-code"]) {
@@ -30,11 +45,15 @@
 /* A picture: brand art is drawn for a white ground, so it has one in both modes. The letter under it shows until it is there. */
 .interspan-provider-logo[data-picture] {
   position: relative;
-  display: inline-grid;
-  place-items: center;
   overflow: hidden;
   background: var(--interspan-color-white);
   color: var(--interspan-color-black);
+}
+.interspan-provider-logo-letter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   font: var(--interspan-font-overline);
 }
 .interspan-provider-logo[data-picture] > img {

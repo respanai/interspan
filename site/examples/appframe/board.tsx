@@ -46,7 +46,7 @@ export default function AppFrameBoard() {
         <Heading
           size="title"
           title="Training runs"
-          description="Dock safety · updated 2 minutes ago"
+          description="Dock safety, updated 2 minutes ago"
           actions={
             <Segmented
               label="View"
@@ -68,7 +68,7 @@ export default function AppFrameBoard() {
                 <Text
                   size="label"
                   tone="secondary"
-                >{`${stage} · ${RUNS.filter((r) => r.stage === stage).length}`}</Text>
+                >{`${stage} (${RUNS.filter((r) => r.stage === stage).length})`}</Text>
               </Cell>
             ))}
           </Grid>

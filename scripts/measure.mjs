@@ -1,6 +1,7 @@
 // Measures the built site in a browser and fails when a rendered value is not its token.
 // It serves site/out itself. Run `npm run measure` after a build.
 import { cutControls, measureCuts } from "./measure-cuts.mjs";
+import { measureBehavior } from "./measure-behavior.mjs";
 import { measureTargets } from "./measure-targets.mjs";
 import { measureOverlays } from "./measure-overlays.mjs";
 import { measureGlyphs } from "./measure-glyphs.mjs";
@@ -39,9 +40,9 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, done));
 const base = `http://localhost:${server.address().port}`;
 
-const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "changelog", "reference"];
+const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -82,7 +83,10 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
       const cs = (el, pseudo) => getComputedStyle(el, pseudo);
       const main = document.querySelector(".interspan-page-main");
       const h1 = document.querySelector("h1");
-      const lead = h1.nextElementSibling;
+      // A title with actions beside it (Heading) names its line; any other title is followed by it.
+      const said = document.querySelector("main .interspan-heading:has(h1) > .interspan-heading-description");
+      const lead = said ?? h1.nextElementSibling;
+      const rail = document.querySelector(".interspan-page-rail");
       const wide = main.hasAttribute("data-wide");
       const h2 = document.querySelector("section > h2");
       const header = document.querySelector(".interspan-header");
@@ -99,9 +103,9 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           })
           .slice(0, 3)
           .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} right ${Math.round(r(el).right)}`),
-        mainLeft: r(main).left, mainRight: r(main).right, sideRight: (() => { const n = document.querySelector(".interspan-page-side nav"); return n ? r(n).right : 0; })(), bar: r(document.querySelector(".interspan-header")).height,
+        mainLeft: r(main).left, mainRight: Math.max(r(main).right, rail ? r(rail).right : 0), sideRight: (() => { const n = document.querySelector(".interspan-page-side nav"); return n ? r(n).right : 0; })(), bar: r(document.querySelector(".interspan-header")).height,
         h1: { size: parseFloat(cs(h1).fontSize), weight: +cs(h1).fontWeight, bottom: r(h1).bottom },
-        leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize),
+        leadTop: r(lead).top, leadSize: parseFloat(cs(lead).fontSize), leadFont: said ? "body" : "lead",
         ...(h2 ? {
           h2Size: parseFloat(cs(h2).fontSize), h2Top: r(h2).top, h2NextTop: r(h2.nextElementSibling.matches('.interspan-table-wrap') ? h2.nextElementSibling.firstElementChild : h2.nextElementSibling).top, h2Bottom: r(h2).bottom,
           sectionGap: r(h2.parentElement).top - r(h2.parentElement.previousElementSibling).bottom,
@@ -110,13 +114,13 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         buttons: [...document.querySelectorAll(".interspan-button:not([data-full-width])")].filter((el) => el.checkVisibility()).map((el) => ({
           coarse: matchMedia("(pointer: coarse)").matches,
           compactAction: el.matches('.interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-button[data-size="small"][data-icon-only]') && matchMedia("(hover: hover) and (pointer: fine)").matches,
-          size: el.closest(".interspan-controls")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
+          size: el.closest(".interspan-controls, .interspan-toolbar-row")?.dataset.size ?? el.dataset.size, inControls: !!el.closest(".interspan-controls, .interspan-toolbar-row"), h: r(el).height, w: r(el).width, square: el.classList.contains("interspan-split-opener") || el.hasAttribute("data-icon-only"), pad: parseFloat(cs(el).paddingLeft), padR: parseFloat(cs(el).paddingRight),
           inRow: !!el.closest(".interspan-table tbody"), font: parseFloat(cs(el).fontSize), weight: +cs(el).fontWeight, choice: el.matches('.interspan-picker[data-variant="plain"]:not([data-icon-only])'), radius: parseFloat(cs(el).borderRadius), round: !!el.closest('[data-shape="round"]'),
           tap: el.dataset.size === "small" ? r(el).height - parseFloat(cs(el, "::after").top) - parseFloat(cs(el, "::after").bottom) : r(el).height,
         })),
         inputs: [...document.querySelectorAll(".interspan-field input")].filter((el) => el.offsetParent).map((el) => {
           // In an app or screen page a field or group given no size is small, and a finger's height on a phone.
-          const holder = el.closest(".interspan-controls") ?? el.closest(".interspan-sized") ?? el.closest(".interspan-field");
+          const holder = el.closest(".interspan-controls, .interspan-toolbar-row") ?? el.closest(".interspan-sized") ?? el.closest(".interspan-field");
           const appDefault = holder.hasAttribute("data-size-default") && !!el.closest('.interspan-page:is([data-layout="app"], [data-layout="screen"])');
           return { size: appDefault ? "small" : holder.dataset.size ?? "large", phoneRow: !!el.closest(".interspan-sized") || appDefault, height: r(el).height };
         }),
@@ -143,7 +147,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
     if (path !== "/create/") {
       eq(`${at} head size`, m.h1.size, fontAt("display", width));
       eq(`${at} head weight`, m.h1.weight, t.font.display.weight, 0);
-      eq(`${at} lead size`, m.leadSize, fontAt("lead", width));
+      eq(`${at} lead size`, m.leadSize, fontAt(m.leadFont, width));
       eq(`${at} head to lead`, m.leadTop - m.h1.bottom, spaceAt(24, width));
     }
     if (m.h2Size) eq(`${at} section heading size`, m.h2Size, fontAt("heading", width));
@@ -403,13 +407,15 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
             if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list")) return false;
+            // Words cut with an ellipsis measure their whole length: the box that cuts them is the one to judge.
+            if (getComputedStyle(e.parentElement).textOverflow === "ellipsis") return false;
             const r = e.getBoundingClientRect();
             return r.width > 0 && (r.left < box.left - 0.5 || r.right > box.right + 0.5);
           });
           if (off) out.push(`outside its example frame: ${name(off)}`);
         }
         for (const e of document.querySelectorAll("input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], input[type=color], input[type=range], select"))
-          if (shown(e) && getComputedStyle(e).opacity !== "0" && (!(e.tagName === "SELECT" || e.type === "range") || getComputedStyle(e).appearance !== "none")) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
+          if (shown(e) && getComputedStyle(e).opacity !== "0" && (!(e.tagName === "SELECT" || e.type === "range") || !["none", "base-select"].includes(getComputedStyle(e).appearance))) out.push(`browser control: ${e.tagName.toLowerCase()} ${e.type}`);
         const lines = (e) => {
           const ys = [];
           const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
@@ -538,7 +544,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   // What is not a part of a page: a table's head and body, a chart's marks, code. A Form's buttons stand 40 under its
   // fields by rule, further than a door's title stands from them.
   const skip = "pre, svg, table, .interspan-code, .interspan-code-block, .interspan-chart, .interspan-visually-hidden, .interspan-form";
-  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
+  const blocks = ["admin", "api-keys", "article", "assistant", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const ctx = await b.newContext({ viewport: { width, height: 900 } });
     await ctx.addInitScript(ink);
@@ -606,7 +612,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 // name and over its labels; in a Form or a group of controls the fields and buttons share one size; and a page's title
 // is never under a section's name. Measured on every block at a desktop and a phone width.
 {
-  const blocks = ["admin", "api-keys", "article", "changelog", "dashboard", "plans", "pricing", "reference", "review", "runs", "settings", "sign-in", "verify"];
+  const blocks = ["admin", "api-keys", "article", "assistant", "changelog", "dashboard", "plans", "pricing", "project", "reference", "review", "runs", "settings", "sign-in", "verify"];
   for (const width of [1440, 390]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
     for (const name of blocks) {
@@ -863,10 +869,10 @@ for (const width of [1100, 1440, 1920]) {
   const panel = p.getByRole("dialog", { name: "Add reaction" });
   const actor = p.getByRole("img", { name: "Claude Code", exact: true }).first();
   eq("agent mark has accessible name and hover title", Number(await actor.getAttribute("title") === "Claude Code"), 1);
-  const reaction = p.getByRole("button", { name: "Heart · 1 · You" });
+  const reaction = p.getByRole("button", { name: "Heart, 1, You" });
   eq("my reaction is pressed", Number(await reaction.getAttribute("aria-pressed") === "true"), 1);
   eq("my reaction has a visible check", await reaction.locator(".interspan-message-reaction-face > svg").count(), 1);
-  eq("a teammate's reaction has no check", await p.getByRole("button", { name: "Thumbs up · 1 · Pat" }).locator(".interspan-message-reaction-face > svg").count(), 0);
+  eq("a teammate's reaction has no check", await p.getByRole("button", { name: "Thumbs up, 1, Pat" }).locator(".interspan-message-reaction-face > svg").count(), 0);
   const row = p.locator(".interspan-message-run-item[data-floating-actions]").first();
   const height = (await row.boundingBox()).height;
   await row.hover();
@@ -877,14 +883,14 @@ for (const width of [1100, 1440, 1920]) {
   await panel.getByLabel("Search emoji").fill("rock");
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Enter");
-  await p.getByRole("button", { name: "Rocket · 1 · You" }).waitFor();
+  await p.getByRole("button", { name: "Rocket, 1, You" }).waitFor();
   await row.hover();
   await trigger.click();
   await panel.getByRole("button", { name: "Travel" }).click();
   const rocket = panel.getByRole("button", { name: "Rocket" });
   eq("picker reflects selected reaction", Number(await rocket.getAttribute("aria-pressed") === "true"), 1);
   await rocket.click();
-  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "Rocket · 1 · You" }).count(), 1);
+  eq("picker leaves a reaction selected", await p.getByRole("button", { name: "Rocket, 1, You" }).count(), 1);
   await trigger.click();
   await p.keyboard.press("Escape");
   eq("picker restores keyboard focus", await trigger.evaluate(el => Number(el === document.activeElement)), 1);
@@ -1150,11 +1156,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   p.on("pageerror", (error) => errors.push(error.message));
   // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
-  const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].map((el) => {
+  const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].filter((el) => el.checkVisibility()).map((el) => {
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 18);
+  eq(at + " awards shown", awards.length, 29);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1218,7 +1224,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const assistant = p.locator('.interspan-message-run[data-role="assistant"][data-hide-avatar]');
   eq(`${at} hidden avatar keeps author link`, await assistant.locator("a.interspan-message-run-author").count(), 1);
   eq(`${at} no avatar gutter`, (await assistant.locator(".interspan-message-run-body").first().boundingBox()).x, before.contentX);
-  // Even a toolbar without top padding must contain its controls at every heading size.
+  // A toolbar must contain its controls at every heading size.
   const contained = await p.locator(".interspan-heading").first().evaluate((original) => {
     const heading = original.cloneNode(true);
     const actions = heading.querySelector(".interspan-heading-actions");
@@ -1232,7 +1238,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     original.after(heading);
     const results = ["display", "title", "heading"].map((size) => {
       heading.dataset.size = size;
-      const bounds = heading.getBoundingClientRect();
+      // The bar clips, so it holds them whole. On a phone they overhang the heading itself.
+      const bounds = heading.closest(".interspan-app-frame-bar").getBoundingClientRect();
       return [...actions.children].every((button) => {
         const r = button.getBoundingClientRect();
         return r.top >= bounds.top && r.bottom <= bounds.bottom && r.left >= bounds.left && r.right <= bounds.right;
@@ -1241,7 +1248,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     heading.remove();
     return results;
   });
-  for (const [index, fits] of contained.entries()) eq(`${at} heading ${index} contains actions`, Number(fits), 1);
+  for (const [index, fits] of contained.entries()) eq(`${at} bar contains actions of heading ${index}`, Number(fits), 1);
   if (width >= 1100) {
     const starts = await p.locator(".interspan-sidebar").evaluate((sidebar) => {
       const left = (selector) => sidebar.querySelector(selector).getBoundingClientRect().left;
@@ -1560,6 +1567,7 @@ for (const colorScheme of ["light", "dark"]) {
 }
 await measureOverlays(b, base, eq);
 await measureRows(b, base, eq);
+await measureBehavior(b, (what, got, want) => eq(got === want ? what : `${what}, got "${got}"`, Number(got === want), 1));
 await measureSurfaces(b, base, eq);
 await measureGlyphs(b, base, eq);
 await measureTargets(b, base, eq);

@@ -1,12 +1,14 @@
-import { createMemo, createEffect, createSignal, For, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js";
+import { createMemo, createEffect, createSignal, For, Index, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js";
+import { Anchor } from "./link";
 import { flag } from "./flag";
 import type { ProviderName } from "./provider-logo";
 
 // What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
 // A chart takes rows and reports clicks. It never fetches, filters or keeps time ranges: that is the app's.
 
-import { exact, type ChartFormat, type ChartTone } from "./chart-format";
+import { exact, walkedRows, type ChartFormat, type ChartTone } from "./chart-format";
 import { zoomAt } from "./zoom";
+import { say, type Word } from "./words";
 export { compact, compactColumn, exact, matchScale, niceStep, tickFormatter, valueScale, type ChartFormat, type ChartTone, type Scale } from "./chart-format";
 export { clockOf, stepOf, xKindOf, xNumber } from "./chart-time";
 export type ChartSize = "small" | "large";
@@ -41,15 +43,20 @@ export type ChartProps<R extends Row, S = ChartSeries<R>> = {
   data: readonly R[] | undefined;
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
+  /** The key of each row's place along the bottom: a date, a name. */
   x: AxisKey<R>;
   /** One key, or the series to draw. */
   y: NumberKey<R> | readonly S[];
   /** What the chart is, for screen readers and the data table behind it. */
   label: string;
+  /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
+  /** How tall it is. */
   size?: ChartSize;
-  /** The time zone its days, months and hours are counted in: "UTC" for rows counted there. Left out, it is where the reader is. */
+  /** The time zone its days, months and hours are counted in: "UTC" for rows counted there. Left out, it is the TimeZone around it, or where the reader is.
+   * Hours are read with the zone's name, and days where the TimeZone around it is another. */
   timeZone?: string;
+  /** Lines drawn across at a value: a target, a limit. */
   marks?: readonly ChartMark[];
   /** The last row is a period still running: drawn lighter, and called so far. */
   partial?: boolean;
@@ -91,8 +98,8 @@ export function hiddenAfter(series: readonly Series[], hidden: readonly string[]
 /** What a screen reader's table lists: each series, then the lines drawn beside it. */
 export function tableSeries(series: readonly Series[], label: string): Series[] {
   return series.flatMap((s) => {
-    const beside = (key: string | undefined, what: string) => (key ? [{ ...s, key, name: `${s.name || label}, ${what}` }] : []);
-    return [s, ...beside(s.previous, "previous"), ...beside(s.forecast, "forecast"), ...beside(s.range?.[0], "low"), ...beside(s.range?.[1], "high")];
+    const beside = (key: string | undefined, what: Word) => (key ? [{ ...s, key, name: say(what, { name: s.name || label }) }] : []);
+    return [s, ...beside(s.previous, "{name}, previous"), ...beside(s.forecast, "{name}, forecast"), ...beside(s.range?.[0], "{name}, low"), ...beside(s.range?.[1], "{name}, high")];
   });
 }
 
@@ -307,9 +314,9 @@ export function ChartFrame(props: {
                   </span>
                 }
               >
-                <a class="interspan-chart-value" href={t.href} aria-current={t.isCurrent || undefined} title={t.label} style={{ bottom: `${t.at * 100}%` }}>
+                <Anchor class="interspan-chart-value" href={t.href ?? ""} aria-current={t.isCurrent || undefined} title={t.label} style={{ bottom: `${t.at * 100}%` }}>
                   {t.label}
-                </a>
+                </Anchor>
               </Show>
             )}
           </For>
@@ -321,14 +328,14 @@ export function ChartFrame(props: {
         tabIndex={props.empty || props.loading ? undefined : 0}
         role={props.empty || props.loading ? undefined : "application"}
         aria-roledescription="chart"
-        aria-label={props.empty || props.loading ? undefined : `${props.label}. Arrow keys move along it${props.zooms ? ", with Shift choose a range, and Enter zooms" : ""}.`}
+        aria-label={props.empty || props.loading ? undefined : say(props.zooms ? "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms." : "{label}. Arrow keys move along it.", { label: props.label })}
         data-selectable={flag(props.selectable)}
         data-zooms={flag(props.zooms)}
         {...props.on}
       >
         <Show when={!props.loading}>{props.children}</Show>
         <Show when={props.empty && !props.loading}>
-          <p class="interspan-chart-empty">No data</p>
+          <p class="interspan-chart-empty">{say("No data")}</p>
         </Show>
         {props.tip}
       </div>
@@ -451,21 +458,22 @@ export function ChartTip(props: {
       <Show when={props.rows.length}>
       <table>
         <tbody>
-          <For each={props.rows}>
+          {/* By place, not name: the rows change order with their values, and moving one restyles the whole chart. */}
+          <Index each={props.rows}>
             {(r) => (
-              <tr data-total={flag(r.total)} data-aimed={flag(r.isAimed)}>
-                <Show when={r.name}>
+              <tr data-total={flag(r().total)} data-aimed={flag(r().isAimed)}>
+                <Show when={r().name}>
                   <th scope="row">
-                    <Show when={!r.total}>
-                      <i class="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />
+                    <Show when={!r().total}>
+                      <i class="interspan-chart-swatch" data-tone={r().tone} data-shade={r().shade} data-field={flag(r().field)} data-dashed={flag(r().dashed)} />
                     </Show>
-                    {r.name}
+                    {r().name}
                   </th>
                 </Show>
-                <td data-alone={flag(!r.name)}>{r.value}</td>
+                <td data-alone={flag(!r().name)}>{r().value}</td>
               </tr>
             )}
-          </For>
+          </Index>
         </tbody>
       </table>
       </Show>
@@ -475,11 +483,12 @@ export function ChartTip(props: {
 
 /** The numbers behind a chart, as a table a screen reader can walk. */
 export function ChartTable<R extends Row>(props: { label: string; rows: readonly R[]; xLabel: (row: R, i: number) => string; series: (Series & { format?: ChartFormat })[]; format: ChartFormat }) {
+  const walked = createMemo(() => walkedRows(props.label, props.rows));
   return (
     // A table keeps its content's width whatever width it is given, so the hiding box is a div around it.
     <div class="interspan-visually-hidden">
       <table>
-        <caption>{props.label}</caption>
+        <caption>{walked().caption}</caption>
         <thead>
           <tr>
             <td />
@@ -487,10 +496,10 @@ export function ChartTable<R extends Row>(props: { label: string; rows: readonly
           </tr>
         </thead>
         <tbody>
-          <For each={props.rows}>
-            {(row, i) => (
+          <For each={walked().rows}>
+            {({ row, at }) => (
               <tr>
-                <th scope="row">{props.xLabel(row, i())}</th>
+                <th scope="row">{props.xLabel(row, at)}</th>
                 <For each={props.series}>{(s) => <td>{exact(valueAt(row, s.key), s.format ?? props.format)}</td>}</For>
               </tr>
             )}

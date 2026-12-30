@@ -2,18 +2,14 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { flag } from "./flag";
 import { Kbd } from "./kbd";
+import { say } from "./words";
+import { formatVideoTime } from "./video-time";
 
 /** A fixed shape, the clip's own as width over height (2.56), or fill: as big as the box it is put in, both ways. */
 export type VideoAspect = "16/9" | "4/3" | "1/1" | "9/16" | "fill" | number;
 export type VideoRotation = 0 | 90 | 180 | 270;
 
-/** Seconds as m:ss.s, in mono so the digits never jump. */
-export function formatVideoTime(seconds: number) {
-  const s = Math.max(0, seconds);
-  const minutes = Math.floor(s / 60);
-  const rest = (s - minutes * 60).toFixed(1).padStart(4, "0");
-  return `${minutes}:${rest}`;
-}
+export { formatVideoTime };
 
 /**
  * The frame a video plays in: black in both modes, a fixed shape whatever the video's own, the picture letterboxed inside
@@ -22,11 +18,17 @@ export function formatVideoTime(seconds: number) {
  * turns the picture. `chip` is a word or two in the top corner (the camera), upright on a shade. `bar` is a VideoBar along the foot.
  */
 export function VideoFrame(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** The shape of the frame, whatever the video's own. */
   aspect?: VideoAspect;
+  /** How far the picture is turned. */
   rotation?: VideoRotation;
+  /** Drawn over the picture, and turned with it. */
   overlay?: ReactNode;
+  /** A word or two in the top corner. */
   chip?: string;
+  /** The controls along its foot: a VideoBar. */
   bar?: ReactNode;
   children: ReactNode;
 }) {
@@ -48,7 +50,9 @@ export function VideoFrame(props: {
 }
 
 type BarBase = {
+  /** Whether it plays now. */
   playing: boolean;
+  /** Runs with what a press asks for: true to play. */
   onPlay: (playing: boolean) => void;
   /** Seconds played, or for live, seconds since it started. */
   time: number;
@@ -76,7 +80,24 @@ type BarTools = {
  */
 export function VideoBar(
   props: BarBase &
-    (({ kind: "clip"; duration: number; onSeek: (time: number) => void } & BarTools) | { kind: "tile"; duration: number; onSeek: (time: number) => void } | ({ kind: "live" } & BarTools)),
+    (({
+      /** What it is for. See the note over the component. */
+      kind: "clip";
+      /** How long it is, in seconds. */
+      duration: number;
+      /** Runs with the time, in seconds, to go to. */
+      onSeek: (time: number) => void;
+    } & BarTools) | {
+      /** What it is for. See the note over the component. */
+      kind: "tile";
+      /** How long it is, in seconds. */
+      duration: number;
+      /** Runs with the time, in seconds, to go to. */
+      onSeek: (time: number) => void;
+    } | ({
+      /** What it is for. See the note over the component. */
+      kind: "live";
+    } & BarTools)),
 ) {
   const tools = props.kind === "tile" ? undefined : props;
   const keep = (e: PointerEvent) => e.preventDefault();
@@ -84,13 +105,13 @@ export function VideoBar(
     <div className="interspan-video-bar" data-kind={props.kind} data-playing={flag(props.playing)} data-hidden={flag(props.hidden)} inert={props.hidden || undefined}>
       {props.kind === "live" ? null : <Scrubber time={props.time} duration={props.duration} onSeek={props.onSeek} />}
       <div className="interspan-video-tools">
-        <button type="button" className="interspan-video-control" aria-label={props.playing ? "Pause" : "Play"} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
+        <button type="button" className="interspan-video-control" aria-label={props.playing ? say("Pause") : say("Play")} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
           <span className="interspan-video-glyph" data-glyph={props.playing ? "pause" : "play"} aria-hidden="true" />
           {tools?.playKeys ? <Kbd>{tools.playKeys}</Kbd> : null}
         </button>
         {props.kind === "live" ? (
           <span className="interspan-video-time">
-            <span className="interspan-video-live">Live</span> {formatVideoTime(props.time)}
+            <span className="interspan-video-live">{say("Live")}</span> {formatVideoTime(props.time)}
           </span>
         ) : (
           <span className="interspan-video-time">
@@ -101,7 +122,7 @@ export function VideoBar(
         {tools?.rotation || tools?.rate || tools?.actions?.length ? (
           <span className="interspan-video-end">
             {tools.rotation && tools.rotation.value !== 0 ? (
-              <button type="button" className="interspan-video-control" aria-label="Turn back upright" onPointerDown={keep} onClick={() => tools.rotation?.onChange(0)}>
+              <button type="button" className="interspan-video-control" aria-label={say("Turn back upright")} onPointerDown={keep} onClick={() => tools.rotation?.onChange(0)}>
                 {tools.rotation.value}°
               </button>
             ) : null}
@@ -110,7 +131,7 @@ export function VideoBar(
                 type="button"
                 className="interspan-video-control"
                 data-square=""
-                aria-label="Turn a quarter"
+                aria-label={say("Turn a quarter")}
                 onPointerDown={keep}
                 onClick={() => tools.rotation?.onChange((((tools.rotation.value + 90) % 360) as VideoRotation))}
               >
@@ -121,7 +142,7 @@ export function VideoBar(
               <button
                 type="button"
                 className="interspan-video-control"
-                aria-label={`Speed ${tools.rate.value}×, change`}
+                aria-label={say("Speed {value}×, change", { value: tools.rate.value })}
                 onPointerDown={keep}
                 onClick={() => {
                   const rate = tools.rate;
@@ -173,7 +194,7 @@ function Scrubber(props: { time: number; duration: number; onSeek: (time: number
       className="interspan-video-scrubber"
       role="slider"
       tabIndex={0}
-      aria-label="Seek"
+      aria-label={say("Seek")}
       aria-valuemin={0}
       aria-valuemax={Number(props.duration.toFixed(1))}
       aria-valuenow={Number(props.time.toFixed(1))}
@@ -209,7 +230,12 @@ function Scrubber(props: { time: number; duration: number; onSeek: (time: number
 
 /** A row under a VideoFrame for the tools that belong to the video but not inside it (a tool switch, zoom, the clip's
  * name), as wide as the frame: start on the left, end on the right. */
-export function VideoToolbar(props: { start?: ReactNode; end?: ReactNode }) {
+export function VideoToolbar(props: {
+  /** The tools on the left. */
+  start?: ReactNode;
+  /** The tools on the right. */
+  end?: ReactNode;
+}) {
   return (
     <div className="interspan-video-toolbar">
       <div className="interspan-video-toolbar-start">{props.start}</div>

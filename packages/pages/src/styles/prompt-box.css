@@ -167,6 +167,14 @@
     padding-inline: var(--interspan-space-4);
   }
   .interspan-promptbox-leading { display: contents; }
+  /* One line whatever joins it, so starting to type never adds a second: a model's name gives way first. */
+  .interspan-promptbox-trailing {
+    flex: 1 1 0;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .interspan-promptbox-trailing:has(> :nth-child(4)) { min-inline-size: calc(var(--interspan-size-target) * 5); }
+  .interspan-promptbox-trailing > .interspan-button:not([data-icon-only]) { padding-inline: var(--interspan-space-4); }
   .interspan-promptbox-bar :is(.interspan-button, .interspan-select)[data-size="small"] {
     --interspan-control-height: var(--interspan-size-target);
     min-inline-size: var(--interspan-size-target);

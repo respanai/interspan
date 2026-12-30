@@ -1,18 +1,12 @@
 import { Code, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "The menu a right click opens.";
 
 export const metadata = docMetadata("ContextMenu", LEAD, "/pages/context-menu/");
-
-const prop = (name: string) => (
-  <Code key={name} copy>
-    {name}
-  </Code>
-);
-const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary" as const, narrow: true }];
 
 export default function Page() {
   return (
@@ -25,12 +19,12 @@ export default function Page() {
         </Text>
       </Section>
       <Section name="Props">
-        <Table
-          columns={PROPS}
+        <Props
+          of="ContextMenu"
           rows={[
-            [prop("label"), "Names the actions, for a screen reader.", "Required"],
-            [prop("items"), "The same items as Menu.", "Required"],
-            [prop("children"), "One element it opens over.", "Required"],
+            ["label", "Names the actions, for a screen reader"],
+            ["items", "The same items as Menu"],
+            ["children", "One element it opens over"],
           ]}
         />
       </Section>

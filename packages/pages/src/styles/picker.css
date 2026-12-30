@@ -21,6 +21,15 @@
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-regular);
 }
+/* Its choice is in ink already, so under a pointer the soft parts beside it, its label and its arrow, come up to it. */
+@media (hover: hover) {
+  .interspan-picker[data-variant="plain"]:not(:disabled):hover > .interspan-picker-arrow {
+    background: var(--interspan-color-text);
+  }
+  .interspan-picker[data-variant="plain"]:not(:disabled):hover .interspan-picker-label {
+    color: var(--interspan-color-text);
+  }
+}
 .interspan-picker:disabled .interspan-picker-label {
   color: inherit;
 }
@@ -110,6 +119,8 @@
   min-height: 0;
   max-height: calc(var(--interspan-control-small-height) * 10.5);
   padding: 0;
+  /* Rows drawn above the ones in view are made room for in picker-window.ts, in every browser. */
+  overflow-anchor: none;
 }
 /* Keep a preset reachable above the calendar. In a short window the panel
    scrolls to Apply instead of collapsing the preset list to zero. */
@@ -137,6 +148,14 @@
 }
 /* A row's mark sits before its label, a step from it, at the small icon size and centered on the words, in the quiet ink.
    When one option has a mark every row keeps its room, so labels start on one edge and rows keep one height. */
+/* Of a long list only some rows are drawn. The widest, unseen and with no height, holds the list's width. */
+.interspan-picker-option[data-sizer] {
+  height: 0;
+  min-height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .interspan-picker-option-label {
   display: flex;
   align-items: center;
@@ -293,6 +312,9 @@
 @media (prefers-reduced-motion: reduce) {
   .interspan-picker-find[data-loading]::after {
     animation: none;
+  }
+  .interspan-picker-arrow {
+    transition: none;
   }
 }
 /* Search: a line at the top that stays while the list scrolls under it. */

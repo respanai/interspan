@@ -4,10 +4,14 @@
    box, and what follows is measured from the track and not from empty room. */
 @layer interspan.components {
 .interspan-slider {
+  --interspan-slider-on: right;
   --interspan-slider-slack: calc((var(--interspan-control-small-height) - var(--interspan-size-mark)) / 2);
   display: grid;
   row-gap: var(--interspan-gap-label);
   min-width: calc(var(--interspan-space-104) + var(--interspan-space-24));
+}
+.interspan-slider:dir(rtl) {
+  --interspan-slider-on: left;
 }
 .interspan-slider label {
   font: var(--interspan-font-label);
@@ -31,11 +35,11 @@
 }
 .interspan-slider input::-webkit-slider-runnable-track {
   height: var(--interspan-size-line);
-  background: linear-gradient(to right, var(--interspan-color-bg-inverse) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
+  background: linear-gradient(to var(--interspan-slider-on), var(--interspan-color-bg-inverse) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
 }
 .interspan-slider input::-moz-range-track {
   height: var(--interspan-size-line);
-  background: linear-gradient(to right, var(--interspan-color-bg-inverse) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
+  background: linear-gradient(to var(--interspan-slider-on), var(--interspan-color-bg-inverse) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
 }
 .interspan-slider input::-webkit-slider-thumb {
   appearance: none;
@@ -79,10 +83,10 @@
   cursor: not-allowed;
 }
 .interspan-slider input:disabled::-webkit-slider-runnable-track {
-  background: linear-gradient(to right, var(--interspan-color-text-quaternary) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
+  background: linear-gradient(to var(--interspan-slider-on), var(--interspan-color-text-quaternary) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
 }
 .interspan-slider input:disabled::-moz-range-track {
-  background: linear-gradient(to right, var(--interspan-color-text-quaternary) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
+  background: linear-gradient(to var(--interspan-slider-on), var(--interspan-color-text-quaternary) calc(var(--interspan-slider-share) * 100%), var(--interspan-color-border-strong) 0);
 }
 .interspan-slider input:disabled::-webkit-slider-thumb {
   background: var(--interspan-color-text-quaternary);

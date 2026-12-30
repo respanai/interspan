@@ -11,7 +11,11 @@ const cut = (text: string): ReactNode =>
  * A name from code inside a sentence.
  * With `copy` a click copies it: `copy` alone copies what is shown, a string copies that string instead.
  */
-export function Code(props: { children: string; copy?: true | string }) {
+export function Code(props: {
+  children: string;
+  /** A press copies it: true copies what is shown, a string copies that. */
+  copy?: true | string;
+}) {
   if (props.copy) return <CopyCode text={props.copy === true ? props.children : props.copy}>{cut(props.children)}</CopyCode>;
   return <code className="interspan-code">{cut(props.children)}</code>;
 }
@@ -30,7 +34,13 @@ export const codeStyle = (code: string | HighlightedCode) => codeColors(code) as
  * Lines of code on a wash, with a button that copies them. A `title` names the file they belong in. `code` is the lines as
  * one string, or colored by `highlight` from interspan/highlight. `wrap` is for one long value, such as a key: all of it shows.
  */
-export function CodeBlock(props: { code: string | HighlightedCode; title?: string; wrap?: boolean }) {
+export function CodeBlock(props: {
+  /** The lines as one string, or colored by `highlight`. */
+  code: string | HighlightedCode;
+  title?: string;
+  /** Long lines break instead of scrolling. For one long value, such as a key. */
+  wrap?: boolean;
+}) {
   return (
     <div className="interspan-code-block" data-titled={props.title ? "" : undefined} data-wrap={props.wrap ? "" : undefined} style={codeStyle(props.code)}>
       {props.title ? <div className="interspan-code-title">{props.title}</div> : null}

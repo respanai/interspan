@@ -68,6 +68,11 @@
           "target": "components/interspan/scroll-state.ts"
         },
         {
+          "path": "packages/pages/src/layout-queue.ts",
+          "type": "registry:file",
+          "target": "components/interspan/layout-queue.ts"
+        },
+        {
           "path": "packages/pages/src/focus-stop.ts",
           "type": "registry:file",
           "target": "components/interspan/focus-stop.ts"
@@ -76,6 +81,36 @@
           "path": "packages/pages/src/zoom.ts",
           "type": "registry:file",
           "target": "components/interspan/zoom.ts"
+        },
+        {
+          "path": "packages/pages/src/advice.ts",
+          "type": "registry:file",
+          "target": "components/interspan/advice.ts"
+        },
+        {
+          "path": "packages/pages/src/anchor.ts",
+          "type": "registry:file",
+          "target": "components/interspan/anchor.ts"
+        },
+        {
+          "path": "packages/pages/src/keys.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keys.ts"
+        },
+        {
+          "path": "packages/pages/src/own-value.ts",
+          "type": "registry:file",
+          "target": "components/interspan/own-value.ts"
+        },
+        {
+          "path": "packages/pages/src/press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/press.ts"
+        },
+        {
+          "path": "packages/pages/src/words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/words.ts"
         }
       ]
     },
@@ -149,9 +184,10 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/heading.json",
         "https://interspan.respan.ai/r/segmented.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/layout.css, @/components/interspan/styles/wide-section.css.",
       "files": [
         {
           "path": "packages/pages/src/layout.tsx",
@@ -164,9 +200,19 @@
           "target": "components/interspan/grid-views.tsx"
         },
         {
+          "path": "packages/pages/src/wide-section.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/wide-section.tsx"
+        },
+        {
           "path": "packages/pages/src/styles/layout.css",
           "type": "registry:file",
           "target": "components/interspan/styles/layout.css"
+        },
+        {
+          "path": "packages/pages/src/styles/wide-section.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/wide-section.css"
         }
       ]
     },
@@ -191,6 +237,11 @@
           "path": "packages/pages/src/copy-button.tsx",
           "type": "registry:file",
           "target": "components/interspan/copy-button.tsx"
+        },
+        {
+          "path": "packages/pages/src/word-button.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/word-button.tsx"
         },
         {
           "path": "packages/pages/src/styles/button.css",
@@ -298,6 +349,141 @@
       ]
     },
     {
+      "name": "interspan-amount",
+      "type": "registry:component",
+      "title": "Interspan amount",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/amount.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/amount.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/amount.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-format.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-format.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/amount.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/amount.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-name",
+      "type": "registry:component",
+      "title": "Interspan name",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/name.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/name.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/name.tsx"
+        },
+        {
+          "path": "packages/pages/src/name-marks.ts",
+          "type": "registry:file",
+          "target": "components/interspan/name-marks.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/name.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/name.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-time-zone",
+      "type": "registry:component",
+      "title": "Interspan time-zone",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/time-zone.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/time-zone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-time",
+      "type": "registry:component",
+      "title": "Interspan time",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/time-zone.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/time.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/time.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/time.tsx"
+        },
+        {
+          "path": "packages/pages/src/time-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/time-words.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/time.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/time.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-refresh",
+      "type": "registry:component",
+      "title": "Interspan refresh",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/time.json",
+        "https://interspan.respan.ai/r/time-zone.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/refresh.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/refresh.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/refresh.tsx"
+        },
+        {
+          "path": "packages/pages/src/refresh-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/refresh-words.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/refresh.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/refresh.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-code",
       "type": "registry:component",
       "title": "Interspan code",
@@ -401,6 +587,11 @@
           "target": "components/interspan/code-group.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/code-group.css",
           "type": "registry:file",
           "target": "components/interspan/styles/code-group.css"
@@ -450,6 +641,11 @@
           "path": "packages/pages/src/command-match.ts",
           "type": "registry:file",
           "target": "components/interspan/command-match.ts"
+        },
+        {
+          "path": "packages/pages/src/link-opening.ts",
+          "type": "registry:file",
+          "target": "components/interspan/link-opening.ts"
         },
         {
           "path": "packages/pages/src/option-loader.ts",
@@ -581,7 +777,8 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/figure.json",
-        "https://interspan.respan.ai/r/link.json"
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/badge.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tiles.css.",
       "files": [
@@ -618,6 +815,11 @@
           "target": "components/interspan/calendar.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/calendar.css",
           "type": "registry:file",
           "target": "components/interspan/styles/calendar.css"
@@ -642,6 +844,11 @@
           "target": "components/interspan/field.tsx"
         },
         {
+          "path": "packages/pages/src/textarea.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/textarea.tsx"
+        },
+        {
           "path": "packages/pages/src/field-error.ts",
           "type": "registry:file",
           "target": "components/interspan/field-error.ts"
@@ -652,9 +859,19 @@
           "target": "components/interspan/validity.ts"
         },
         {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
+        },
+        {
           "path": "packages/pages/src/date-input.tsx",
           "type": "registry:file",
           "target": "components/interspan/date-input.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/field.css",
@@ -690,6 +907,11 @@
           "target": "components/interspan/validity.ts"
         },
         {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
+        },
+        {
           "path": "packages/pages/src/styles/select.css",
           "type": "registry:file",
           "target": "components/interspan/styles/select.css"
@@ -712,6 +934,11 @@
           "path": "packages/pages/src/emoji-picker.tsx",
           "type": "registry:file",
           "target": "components/interspan/emoji-picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/emoji-picker.css",
@@ -739,6 +966,11 @@
           "target": "components/interspan/picker.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/clearable.tsx",
           "type": "registry:file",
           "target": "components/interspan/clearable.tsx"
@@ -747,6 +979,11 @@
           "path": "packages/pages/src/picker-rows.ts",
           "type": "registry:file",
           "target": "components/interspan/picker-rows.ts"
+        },
+        {
+          "path": "packages/pages/src/picker-window.ts",
+          "type": "registry:file",
+          "target": "components/interspan/picker-window.ts"
         },
         {
           "path": "packages/pages/src/picker-span.ts",
@@ -802,6 +1039,11 @@
           "target": "components/interspan/validity.ts"
         },
         {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
+        },
+        {
           "path": "packages/pages/src/styles/choice.css",
           "type": "registry:file",
           "target": "components/interspan/styles/choice.css"
@@ -849,6 +1091,11 @@
           "path": "packages/pages/src/menu.tsx",
           "type": "registry:file",
           "target": "components/interspan/menu.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/menu.css",
@@ -926,6 +1173,52 @@
       ]
     },
     {
+      "name": "interspan-toolbar",
+      "type": "registry:component",
+      "title": "Interspan toolbar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/layout.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/toolbar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/toolbar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/toolbar.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/toolbar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/toolbar.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-sticky-row",
+      "type": "registry:component",
+      "title": "Interspan sticky-row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/page.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/sticky-row.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/sticky-row.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/sticky-row.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/sticky-row.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/sticky-row.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-toast",
       "type": "registry:component",
       "title": "Interspan toast",
@@ -972,6 +1265,11 @@
           "path": "packages/pages/src/segmented.tsx",
           "type": "registry:file",
           "target": "components/interspan/segmented.tsx"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/styles/segmented.css",
@@ -1028,6 +1326,11 @@
           "path": "packages/pages/src/validity.ts",
           "type": "registry:file",
           "target": "components/interspan/validity.ts"
+        },
+        {
+          "path": "packages/pages/src/validity-words.ts",
+          "type": "registry:file",
+          "target": "components/interspan/validity-words.ts"
         },
         {
           "path": "packages/pages/src/styles/choice.css",
@@ -1097,7 +1400,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
-        "https://interspan.respan.ai/r/scroll-area.json"
+        "https://interspan.respan.ai/r/scroll-area.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tabs.css.",
       "files": [
@@ -1105,6 +1409,16 @@
           "path": "packages/pages/src/tabs.tsx",
           "type": "registry:file",
           "target": "components/interspan/tabs.tsx"
+        },
+        {
+          "path": "packages/pages/src/keep-in-view.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keep-in-view.ts"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
         },
         {
           "path": "packages/pages/src/focus-stop.ts",
@@ -1214,6 +1528,11 @@
           "path": "packages/pages/src/stepper.tsx",
           "type": "registry:file",
           "target": "components/interspan/stepper.tsx"
+        },
+        {
+          "path": "packages/pages/src/stepper-value.ts",
+          "type": "registry:file",
+          "target": "components/interspan/stepper-value.ts"
         },
         {
           "path": "packages/pages/src/styles/stepper.css",
@@ -1402,6 +1721,11 @@
           "target": "components/interspan/contents.tsx"
         },
         {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
           "path": "packages/pages/src/styles/contents.css",
           "type": "registry:file",
           "target": "components/interspan/styles/contents.css"
@@ -1461,7 +1785,8 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/avatar.json",
-        "https://interspan.respan.ai/r/message.json"
+        "https://interspan.respan.ai/r/message.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
       "files": [
@@ -1548,6 +1873,42 @@
       ]
     },
     {
+      "name": "interspan-side-panel",
+      "type": "registry:component",
+      "title": "Interspan side-panel",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/scroll-area.json",
+        "https://interspan.respan.ai/r/text.json",
+        "https://interspan.respan.ai/r/page.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/side-panel.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/side-panel.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/side-panel.tsx"
+        },
+        {
+          "path": "packages/pages/src/side-panel-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/side-panel-place.ts"
+        },
+        {
+          "path": "packages/pages/src/tab-stops.ts",
+          "type": "registry:file",
+          "target": "components/interspan/tab-stops.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/side-panel.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/side-panel.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-inspector",
       "type": "registry:component",
       "title": "Interspan inspector",
@@ -1565,6 +1926,11 @@
           "path": "packages/pages/src/inspector.tsx",
           "type": "registry:file",
           "target": "components/interspan/inspector.tsx"
+        },
+        {
+          "path": "packages/pages/src/dialog-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/dialog-place.ts"
         },
         {
           "path": "packages/pages/src/styles/inspector.css",
@@ -1601,7 +1967,8 @@
       "title": "Interspan pager",
       "dependencies": [],
       "registryDependencies": [
-        "https://interspan.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/pager.css.",
       "files": [
@@ -1725,6 +2092,11 @@
           "target": "components/interspan/provider-logo.tsx"
         },
         {
+          "path": "packages/pages/src/provider-picture.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/provider-picture.tsx"
+        },
+        {
           "path": "packages/pages/src/styles/provider-logo.css",
           "type": "registry:file",
           "target": "components/interspan/styles/provider-logo.css"
@@ -1790,6 +2162,11 @@
           "target": "components/interspan/page-scroll.ts"
         },
         {
+          "path": "packages/pages/src/sticky-row-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/sticky-row-place.ts"
+        },
+        {
           "path": "packages/pages/src/rename.ts",
           "type": "registry:file",
           "target": "components/interspan/rename.ts"
@@ -1823,7 +2200,9 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
-        "https://interspan.respan.ai/r/provider-logo.json"
+        "https://interspan.respan.ai/r/provider-logo.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/time-zone.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/chart.css.",
       "files": [
@@ -1892,6 +2271,49 @@
       ]
     },
     {
+      "name": "interspan-chart-panel",
+      "type": "registry:component",
+      "title": "Interspan chart-panel",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/bar-chart.json",
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/dialog.json",
+        "https://interspan.respan.ai/r/field.json",
+        "https://interspan.respan.ai/r/line-chart.json",
+        "https://interspan.respan.ai/r/menu.json",
+        "https://interspan.respan.ai/r/picker.json",
+        "https://interspan.respan.ai/r/stat.json",
+        "https://interspan.respan.ai/r/table.json",
+        "https://interspan.respan.ai/r/toolbar.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/chart-panel.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/chart-panel.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/chart-panel.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-rows.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-rows.ts"
+        },
+        {
+          "path": "packages/pages/src/heading-level.ts",
+          "type": "registry:file",
+          "target": "components/interspan/heading-level.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/chart-panel.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/chart-panel.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-sparkline",
       "type": "registry:component",
       "title": "Interspan sparkline",
@@ -1944,6 +2366,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/amount.json",
+        "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/change.json",
         "https://interspan.respan.ai/r/chart.json",
         "https://interspan.respan.ai/r/link.json",
@@ -1956,6 +2380,59 @@
           "path": "packages/pages/src/stat.tsx",
           "type": "registry:file",
           "target": "components/interspan/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interspan-top-lists",
+      "type": "registry:component",
+      "title": "Interspan top-lists",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/amount.json",
+        "https://interspan.respan.ai/r/name.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/top-lists.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/top-lists.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/top-lists.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/top-lists.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/top-lists.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-summary",
+      "type": "registry:component",
+      "title": "Interspan summary",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/amount.json",
+        "https://interspan.respan.ai/r/inspector.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/name.json",
+        "https://interspan.respan.ai/r/sparkline.json",
+        "https://interspan.respan.ai/r/stat.json",
+        "https://interspan.respan.ai/r/top-lists.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/summary.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/summary.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/summary.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/summary.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/summary.css"
         }
       ]
     },
@@ -2011,6 +2488,11 @@
           "target": "components/interspan/heading.tsx"
         },
         {
+          "path": "packages/pages/src/heading-level.ts",
+          "type": "registry:file",
+          "target": "components/interspan/heading-level.ts"
+        },
+        {
           "path": "packages/pages/src/rename.ts",
           "type": "registry:file",
           "target": "components/interspan/rename.ts"
@@ -2049,6 +2531,11 @@
           "target": "components/interspan/video.tsx"
         },
         {
+          "path": "packages/pages/src/video-time.ts",
+          "type": "registry:file",
+          "target": "components/interspan/video-time.ts"
+        },
+        {
           "path": "packages/pages/src/styles/video.css",
           "type": "registry:file",
           "target": "components/interspan/styles/video.css"
@@ -2069,6 +2556,11 @@
           "path": "packages/pages/src/writing.tsx",
           "type": "registry:file",
           "target": "components/interspan/writing.tsx"
+        },
+        {
+          "path": "packages/pages/src/textarea.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/textarea.tsx"
         },
         {
           "path": "packages/pages/src/styles/writing.css",
@@ -2163,6 +2655,11 @@
           "path": "packages/pages/src/avatar.tsx",
           "type": "registry:file",
           "target": "components/interspan/avatar.tsx"
+        },
+        {
+          "path": "packages/pages/src/initials.ts",
+          "type": "registry:file",
+          "target": "components/interspan/initials.ts"
         },
         {
           "path": "packages/pages/src/styles/avatar.css",
@@ -2371,6 +2868,11 @@
           "target": "components/interspan/prompt-box.tsx"
         },
         {
+          "path": "packages/pages/src/textarea.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/textarea.tsx"
+        },
+        {
           "path": "packages/pages/src/styles/prompt-box.css",
           "type": "registry:file",
           "target": "components/interspan/styles/prompt-box.css"
@@ -2393,6 +2895,11 @@
           "path": "packages/pages/src/diff-block.tsx",
           "type": "registry:file",
           "target": "components/interspan/diff-block.tsx"
+        },
+        {
+          "path": "packages/pages/src/diff-lines.ts",
+          "type": "registry:file",
+          "target": "components/interspan/diff-lines.ts"
         },
         {
           "path": "packages/pages/src/styles/diff-block.css",

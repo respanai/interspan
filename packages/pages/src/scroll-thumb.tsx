@@ -1,6 +1,7 @@
 "use client";
 import { useId, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { FOCUSABLE } from "./focus-stop";
+import { measureNoMore, measureTogether } from "./layout-queue";
 import { measureOverflow } from "./scroll-state";
 import { zoomAt } from "./zoom";
 
@@ -38,47 +39,57 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     const own = box.style.getPropertyValue("scroll-timeline");
     box.style.setProperty("scroll-timeline", `${own ? `${own}, ` : ""}${timeline} ${isX ? "inline" : "block"}`);
     bar.style.setProperty("animation-timeline", timeline);
-    const at = () => {
+    const readScrolled = () => {
       const client = isX ? box.clientWidth : box.clientHeight;
       const full = isX ? box.scrollWidth : box.scrollHeight;
-      const scrolled = (isX ? box.scrollLeft : box.scrollTop) / Math.max(1, full - client);
-      // Where the browser cannot tie the bar to the scroll, this places it; where it can, the timeline wins.
-      bar.style.setProperty("--interspan-thumb-at", `${scrolled * travel}px`);
+      return (isX ? box.scrollLeft : box.scrollTop) / Math.max(1, full - client);
     };
-    const place = () => {
-      const scrolls = measureOverflow(box, isX ? "x" : "y") > 1;
+    // Where the browser cannot tie the bar to the scroll, this places it; where it can, the timeline wins.
+    const placeAt = (scrolled: number) => bar.style.setProperty("--interspan-thumb-at", `${scrolled * travel}px`);
+    const measure = () => {
+      const { hidden, mark } = measureOverflow(box, isX ? "x" : "y");
+      const scrolls = hidden > 1;
       // A box that scrolls and holds nothing to focus or choose (code, a diff, a drawing) is itself a stop, so the keyboard can scroll it.
       const isStop = scrolls && !box.querySelector(`${FOCUSABLE}, [role="option"]`);
-      if (isStop && !box.hasAttribute("tabindex")) {
-        box.tabIndex = 0;
-        isOurStop = true;
-      } else if (!isStop && isOurStop) {
-        box.removeAttribute("tabindex");
-        isOurStop = false;
-      }
-      bar.toggleAttribute("data-scrolls", scrolls);
-      if (!scrolls) return;
+      const setStop = () => {
+        mark();
+        if (isStop && !box.hasAttribute("tabindex")) {
+          box.tabIndex = 0;
+          isOurStop = true;
+        } else if (!isStop && isOurStop) {
+          box.removeAttribute("tabindex");
+          isOurStop = false;
+        }
+        bar.toggleAttribute("data-scrolls", scrolls);
+      };
+      if (!scrolls) return setStop;
       const css = getComputedStyle(bar);
       const end = parseFloat(css.getPropertyValue("--interspan-thumb-end")) || 0;
       const client = isX ? box.clientWidth : box.clientHeight;
       const full = isX ? box.scrollWidth : box.scrollHeight;
       const track = client - end * 2;
       const length = Math.max(LEAST, Math.min(track * MOST, (client / full) * track));
-      travel = Math.max(0, track - length);
       // Laid over the box exactly, to the fraction of a pixel, wherever the box sits in its parent.
       const zoom = zoomAt(bar);
       const from = parent.getBoundingClientRect();
       const rect = box.getBoundingClientRect();
-      bar.style.setProperty("--interspan-thumb-length", `${length}px`);
-      bar.style.setProperty("--interspan-thumb-travel", `${travel}px`);
-      bar.style.setProperty("--interspan-thumb-left", `${(rect.left - from.left) / zoom - parent.clientLeft}px`);
-      bar.style.setProperty("--interspan-thumb-top", `${(rect.top - from.top) / zoom - parent.clientTop}px`);
-      bar.style.setProperty("--interspan-thumb-width", `${rect.width / zoom}px`);
-      bar.style.setProperty("--interspan-thumb-height", `${rect.height / zoom}px`);
-      at();
+      const [left, top] = [parent.clientLeft, parent.clientTop];
+      const scrolled = readScrolled();
+      return () => {
+        setStop();
+        travel = Math.max(0, track - length);
+        bar.style.setProperty("--interspan-thumb-length", `${length}px`);
+        bar.style.setProperty("--interspan-thumb-travel", `${travel}px`);
+        bar.style.setProperty("--interspan-thumb-left", `${(rect.left - from.left) / zoom - left}px`);
+        bar.style.setProperty("--interspan-thumb-top", `${(rect.top - from.top) / zoom - top}px`);
+        bar.style.setProperty("--interspan-thumb-width", `${rect.width / zoom}px`);
+        bar.style.setProperty("--interspan-thumb-height", `${rect.height / zoom}px`);
+        placeAt(scrolled);
+      };
     };
+    const place = () => measureTogether(measure);
     const onScroll = () => {
-      at();
+      placeAt(readScrolled());
       bar.setAttribute("data-active", "");
       window.clearTimeout(linger);
       linger = window.setTimeout(() => bar.removeAttribute("data-active"), LINGER);
@@ -91,6 +102,7 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     resize.observe(box);
     for (const child of Array.from(box.children)) resize.observe(child);
     return () => {
+      measureNoMore(measure);
       window.clearTimeout(linger);
       box.removeEventListener("scroll", onScroll);
       resize.disconnect();

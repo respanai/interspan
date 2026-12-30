@@ -27,6 +27,14 @@ export type DataProps = { [key: `data-${string}`]: string };
  */
 export type FieldPassThroughProps = DataProps &
   Pick<AriaAttributes, "aria-expanded" | "aria-controls" | "aria-activedescendant" | "aria-autocomplete"> & {
+    /** combobox where it suggests as it is written. */
     role?: "combobox";
+    /** The word on a phone's Enter key. */
     enterKeyHint?: "search" | "go" | "done" | "next" | "send" | "enter" | "previous";
   };
+
+/** What a control is described by: the words the page gave, then the control's own, such as its hint or its error. */
+export const describedBy = (props: object, own?: string) => [(props as { "aria-describedby"?: string })["aria-describedby"], own].filter(Boolean).join(" ") || undefined;
+
+/** What a control passes on as given: any data-* attribute, and what else describes it. */
+export type ControlPassThroughProps = DataProps & { "aria-describedby"?: string };

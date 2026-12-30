@@ -1,35 +1,26 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
+import { docMetadata } from "@/components/meta";
 import { Source } from "@/components/source";
+import { Props } from "@/components/props";
 
-export const metadata = { title: "Breadcrumb" };
+const LEAD = "Where a page sits, from the top down to it.";
+
+export const metadata = docMetadata("Breadcrumb", LEAD, "/pages/breadcrumb/");
 
 export default function Page() {
   return (
-    <Doc path="/pages/breadcrumb/" name="Breadcrumb" lead="Where a page sits, from the top down to it.">
+    <Doc path="/pages/breadcrumb/" name="Breadcrumb" lead={LEAD}>
       <Section name="Breadcrumb">
         <Example name="breadcrumb/basic" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="0" copy>
-                items
-              </Code>,
-              "name, href",
-              "Required",
-            ],
-            [
-              <Code key="n0" copy>
-                items[].onSelect
-              </Code>,
-              "Instead of href: a place inside this page, such as a folder",
-              "None",
-            ],
-          ]}
-        />
+        <Props
+        of="Breadcrumb"
+        rows={[
+          ["items", "name, href"],
+          ["items[].onSelect", "Instead of href: a place inside this page, such as a folder"],
+        ]}
+      />
       </Section>
       <Source name="breadcrumb" />
     </Doc>

@@ -13,6 +13,7 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 import { flag } from "./flag";
+import { Textarea } from "./textarea";
 
 export type PromptBoxVariant = "default" | "hero";
 
@@ -36,12 +37,14 @@ export type PromptBoxProps = {
   /** Called whenever the user edits the text. */
   onChange: (value: string) => void;
   placeholder?: string;
+  /** What a form sends it as. */
   name?: string;
   /** Accessible name for the textarea (set as aria-label). */
   label: string;
   /** Rows of text the box is tall at least before it grows. Defaults to 1, and 3 for `hero`. */
   rows?: number;
   disabled?: boolean;
+  /** The words can be read and copied, not changed. */
   readOnly?: boolean;
   /** Grow the textarea vertically with its content up to the composer cap. Defaults to true. */
   autoGrow?: boolean;
@@ -56,7 +59,9 @@ export type PromptBoxProps = {
   onKeyDown?: KeyboardEventHandler<HTMLTextAreaElement>;
   onFocus?: FocusEventHandler<HTMLTextAreaElement>;
   onBlur?: FocusEventHandler<HTMLTextAreaElement>;
+  /** Runs when the caret moves or words are selected. */
   onSelect?: ReactEventHandler<HTMLTextAreaElement>;
+  /** Runs on a paste, before the words go in. */
   onPaste?: ClipboardEventHandler<HTMLTextAreaElement>;
   /** Extra ARIA combobox / enterKeyHint / data-* attributes forwarded onto the textarea. */
   textareaProps?: PromptBoxTextareaProps;
@@ -148,7 +153,7 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
         }}
       >
         {props.attachments ? <div className="interspan-promptbox-attachments">{props.attachments}</div> : null}
-        <textarea
+        <Textarea
           {...props.textareaProps}
           ref={internalRef}
           className="interspan-promptbox-input"

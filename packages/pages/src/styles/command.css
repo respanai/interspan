@@ -227,6 +227,12 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
+/* On a phone the soft detail gives up its room before the name is cut. */
+@media (max-width: 639px) {
+  .interspan-command-detail {
+    flex-shrink: 99;
+  }
+}
 .interspan-command-title {
   flex: 0 1 auto;
   min-width: 0;

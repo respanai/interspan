@@ -1,15 +1,19 @@
-import { createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Match, onMount, Show, Switch, type JSX } from "solid-js";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
 import { flag } from "./flag";
+import { Keyed, lasting } from "./keyed";
 import { Anchor } from "./link";
 import { createRightClick, type MenuItem } from "./menu";
+import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
-import { chosenFrom, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
-import { pressRow, stepRow } from "./table-press";
-import { dragColumn, keyColumn } from "./table-resize";
+import { acrossOf, chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { isOver, pressRow, stepRow } from "./table-press";
+import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
+import { say } from "./words";
+import { WordButton } from "./word-button";
 
 /** Which rows are shown, "1–50 of 1,204", the steps to the pages either side, and how many rows a page holds. */
 export type TablePaging = {
@@ -21,7 +25,8 @@ export type TablePaging = {
   | { /** Rows in any other order. */ onPrevious?: () => void; onNext?: () => void; onNewer?: never; onOlder?: never }
 );
 
-/** A row that opens a page or a panel, unfolds, or answers a right click. A row of words and numbers is its cells alone. */
+/** A row that opens a page or a panel, unfolds, or answers a right click. A row of words and numbers is its cells alone.
+ * A `detail` given as a function, `() => <Form … />`, is drawn once, so what is typed in it stays when the rows are given again. */
 export type TableRow = TableRowOf<JSX.Element, MenuItem>;
 export type { TableGroup };
 
@@ -73,6 +78,9 @@ export type TableColumn = {
     }
 );
 
+/** A cell worth a line of its own under the first: a dash holds an empty column open, and says nothing without one. */
+const isSaid = (cell: JSX.Element) => Boolean(cell) && cell !== "–";
+
 /** The sort a column's name asks for when pressed: the other way on the sorted column, else the way the column starts. */
 const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"] | undefined): TableSort => ({
   column: j,
@@ -94,40 +102,70 @@ const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"]
  * selection: boxes at the start of the rows. The page keeps the ids and shows what can be done with them.
  * footer: the totals, one cell per column, under the rows.
  * fill: as tall as the room it is given and no taller. The rows scroll under the column names and over the totals.
+ * roomy: rows of 52, and of 72 where the first cell holds a second line under its name (an owner under a project).
  * state: in place of the rows, one line that says why there are none, and Retry after a failure.
  * loading: rows are on their way. With rows, they go faint and keep their place; without, the body is blank at the
  * state line's height, so nothing jumps when the rows or the state arrive.
  */
 export function Table(props: {
+  /** The columns, in order. Each row gives one cell for each. */
   columns: TableColumn[];
   /** Cells in the columns' order. A row that does more is a TableRow, and `{ heading }` names the rows after it. */
   rows: (JSX.Element[] | TableRow | TableGroup)[];
+  /** What the table holds, shown above it. */
   caption?: string;
+  /** What it is, in a few words. Read out where it is not shown. */
   label?: string;
+  /** false hides the column names. They are still read out. */
   header?: boolean;
+  /** Which rows these are, and the steps to the pages either side. */
   paging?: TablePaging;
+  /** The column that stays in view while the table swipes sideways. */
   pin?: "first" | "last";
+  /** The column the rows are sorted by, and which way. */
   sort?: TableSort;
+  /** Runs with the sort a pressed column name asks for. The page sorts the rows. */
   onSort?: (sort: TableSort) => void;
+  /** Runs with a column and its new width, or no width to give it its own back. Every edge can then be dragged. */
   onResize?: (column: number, width: number | undefined) => void;
+  /** Boxes at the start of the rows. The page keeps the ids. */
   selection?: TableSelection;
+  /** The totals, one cell for each column. */
   footer?: JSX.Element[];
+  /** As tall as its room. The rows scroll between the names and the totals. */
   fill?: boolean;
+  /** Taller rows, for a first cell of two lines. */
+  roomy?: boolean;
+  /** Why there are no rows, shown in their place. */
   state?: TableState;
+  /** The rows are on their way. Those there go faint and keep their place. */
   loading?: boolean;
 }) {
   const id = createUniqueId();
+  createEffect(() => adviseTable(props));
   const [opened, setOpened] = createSignal<Record<string, boolean>>({});
   let body: HTMLTableSectionElement | undefined;
   let wrap: HTMLDivElement | undefined;
   // An element stands in one place at a time, so a folded cell's words move to the first column and back, as table.css folds
-  // the column: on a phone, and with six columns or more until the table is 720 (45rem) wide.
-  const [isFolded, setIsFolded] = createSignal(false);
+  // the column: on a phone, and with six columns or more until the table has the room columnsTold asks for.
+  // It leaves one place before it is put in the other: Solid clears a place by its element, wherever that stands by then.
+  const [place, setPlace] = createSignal<"cell" | "none" | "folded">("cell");
+  let wanted: "cell" | "folded" = "cell";
+  const move = () => {
+    if (place() === wanted) return;
+    setPlace("none");
+    setPlace(wanted);
+  };
   onMount(() => {
     if (!wrap || !props.columns.some((c) => c.fold)) return;
     const phone = window.matchMedia("(max-width: 639px)");
     let width = Infinity;
-    const read = () => setIsFolded(phone.matches || (shown().length >= 6 && width <= 45 * parseFloat(getComputedStyle(document.documentElement).fontSize)));
+    const read = () => {
+      const isFolded = phone.matches || width <= (Number(told()["data-folds"] ?? 0) / 16) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      wanted = isFolded ? "folded" : "cell";
+      // On its own, so each of the two steps is drawn: within an effect Solid would draw only the last.
+      queueMicrotask(move);
+    };
     const room = new ResizeObserver(([entry]) => {
       width = entry?.contentRect.width ?? width;
       read();
@@ -146,9 +184,11 @@ export function Table(props: {
   const shown = createMemo(() => columns().flatMap((c, j) => (c.hidden ? [] : [j])));
   const at = (j: number) => columns()[j] as TableColumn;
   const lead = () => shown()[0] ?? 0;
+  const told = createMemo(() => columnsTold(shown().map(at)));
   // Rows given in place are made anew each time they are read, so they are read once.
   const rows = createMemo(() => props.rows);
-  const folded = () => (isFolded() ? shown().filter((j) => at(j).fold && j !== lead()) : []);
+  const canFold = (j: number) => Boolean(at(j).fold) && j !== lead();
+  const folded = () => (place() === "folded" ? shown().filter(canFold) : []);
   const takesRest = () => shown().find((j) => at(j).wide) ?? lead();
   const isOpen = (row: TableRow) => row.open ?? opened()[row.id] ?? false;
   const kept = keeping();
@@ -167,7 +207,7 @@ export function Table(props: {
 
   const right = createRightClick((target) => {
     const over = target.closest<HTMLElement>("tr");
-    const line = over?.parentElement === body ? lines().find((one) => one.kind === "row" && one.key === over?.dataset.key) : undefined;
+    const line = body && over?.parentElement === body && !isOver(target, body) ? lines().find((one) => one.kind === "row" && one.key === over?.dataset.key) : undefined;
     return over && line?.kind === "row" && line.row?.menu ? { over, label: line.label, items: line.row.menu } : null;
   });
 
@@ -193,14 +233,14 @@ export function Table(props: {
         </button>
       ) : at(j).hint !== undefined ? (
         // Focusable, so the hint opens from the keyboard too.
-        <span data-hint="" tabIndex={0}>
+        <button type="button" data-hint="">
           {at(j).name}
-        </span>
+        </button>
       ) : (
         at(j).name
       );
     return (
-      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || "Actions"}</span>}>
+      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || say("Actions")}</span>}>
         <Show when={at(j).hint} fallback={name()}>
           {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
         </Show>
@@ -208,19 +248,34 @@ export function Table(props: {
     );
   };
 
-  const RowLine = (own: { line: Extract<TableLine<JSX.Element, MenuItem>, { kind: "row" }> }) => {
-    const { row, cells, label, depth } = own.line;
-    const opens = row !== undefined && (row.href !== undefined || row.onOpen !== undefined);
-    const isChosen = () => row !== undefined && chosen().has(row.id);
-    const current = () => (row?.current ? "true" : undefined);
+  const RowLine = (own: { line: Extract<Line, { kind: "row" }> }) => {
+    const row = () => own.line.row;
+    const cells = () => own.line.cells;
+    const label = () => own.line.label;
+    const depth = () => own.line.depth;
+    const opens = () => row()?.href !== undefined || row()?.onOpen !== undefined;
+    const isRowOpen = () => {
+      const one = row();
+      return one !== undefined && isFolding(one) && isOpen(one);
+    };
+    const first = (j: number) =>
+      j === lead() && props.roomy ? (
+        <span class="interspan-table-name">
+          <span>{cells()[j]}</span>
+        </span>
+      ) : (
+        cells()[j]
+      );
+    const isChosen = () => chosen().has(row()?.id ?? "");
+    const current = () => (row()?.current ? "true" : undefined);
     return (
       <tr
         data-key={own.line.key}
-        data-press={flag(opens || isFolding(row))}
+        data-press={flag(opens() || isFolding(row()))}
         data-selected={flag(isChosen())}
-        data-current={flag(row?.current || right.over()?.dataset.key === own.line.key)}
-        data-open={flag(row !== undefined && isFolding(row) && isOpen(row))}
-        style={depth ? { "--interspan-table-depth": depth } : undefined}
+        data-current={flag(row()?.current || right.over()?.dataset.key === own.line.key)}
+        data-open={flag(isRowOpen())}
+        style={{ "--interspan-table-depth": depth() || undefined }}
       >
         <For each={shown()}>
           {(j) => (
@@ -232,46 +287,52 @@ export function Table(props: {
               data-under={flag(at(j).under)}
               data-fold={flag(at(j).fold && j !== lead())}
             >
-              <Show when={j === lead() && marks() > 0 && row}>
+              <Show when={j === lead() && marks() > 0 && row()}>
                 <span class="interspan-table-lead">
-                  <Show when={depth === 0 && props.selection}>
+                  <Show when={depth() === 0 && props.selection}>
                     {(selection) => (
                       <Checkbox
                         name={`${id}-row`}
                         size="small"
-                        label={`Select ${label}`}
+                        label={say("Select {label}", { label: label() })}
                         hideLabel
                         checked={isChosen()}
-                        onChange={(on) => row && selection().onChange(on ? [...selection().selected, row.id] : selection().selected.filter((one) => one !== row.id))}
+                        onChange={(on) => {
+                          const one = row()?.id;
+                          if (one !== undefined) selection().onChange(on ? [...selection().selected, one] : selection().selected.filter((other) => other !== one));
+                        }}
                       />
                     )}
                   </Show>
                   <Show when={hasArrows()}>
-                    <Show when={row && isFolding(row)} fallback={<span class="interspan-table-arrow" aria-hidden="true" />}>
-                      <button type="button" class="interspan-table-arrow" aria-label={label} aria-expanded={row && isOpen(row)} onClick={() => row && turn(row, !isOpen(row))} />
+                    <Show when={isFolding(row())} fallback={<span class="interspan-table-arrow" aria-hidden="true" />}>
+                      <button type="button" class="interspan-table-arrow" aria-label={label()} aria-expanded={isRowOpen()} onClick={() => {
+                        const one = row();
+                        if (one) turn(one, !isOpen(one));
+                      }} />
                     </Show>
                   </Show>
                 </span>
               </Show>
-              <Show when={!folded().includes(j)}>
-                <Show when={j === lead() && opens} fallback={cells[j]}>
-                  {row?.href !== undefined ? (
-                    <Anchor class="interspan-table-open" href={row.href} aria-current={current()}>
-                      {cells[j]}
+              <Show when={place() === "cell" || !canFold(j)}>
+                <Show when={j === lead() && opens()} fallback={first(j)}>
+                  {row()?.href !== undefined ? (
+                    <Anchor class="interspan-table-open" href={row()?.href ?? ""} aria-current={current()}>
+                      {first(j)}
                     </Anchor>
                   ) : (
-                    <button type="button" class="interspan-table-open" aria-current={current()} onClick={() => row?.onOpen?.()}>
-                      {cells[j]}
-                    </button>
+                    <WordButton class="interspan-table-open" aria-current={current()} onClick={() => row()?.onOpen?.()}>
+                      {first(j)}
+                    </WordButton>
                   )}
                 </Show>
               </Show>
-              <Show when={j === lead() && folded().some((k) => cells[k])}>
+              <Show when={j === lead() && folded().some((k) => isSaid(cells()[k]))}>
                 <span class="interspan-table-folded">
-                  <For each={folded().filter((k) => cells[k])}>{(k) => (
+                  <For each={folded().filter((k) => isSaid(cells()[k]))}>{(k) => (
                       <span>
                         {at(k).fold === "named" ? `${at(k).name} ` : null}
-                        {cells[k]}
+                        {cells()[k]}
                       </span>
                     )}</For>
                 </span>
@@ -291,6 +352,7 @@ export function Table(props: {
   const on = () => (isByTime() ? props.paging?.onOlder : props.paging?.onNext);
   // Columns the reader made wide push the table past its room, so it swipes, before they squeeze the others to nothing.
   const sized = () => shown().filter((j) => at(j).width !== undefined);
+  const hasEdge = (j: number) => props.onResize !== undefined && props.header !== false && j !== takesRest();
   const isSizing = () => props.onResize !== undefined || sized().length > 0;
   const room = () => (sized().length ? `calc(${sized().reduce((sum, j) => sum + (at(j).width ?? 0), 0)}px + ${shown().length - sized().length} * var(--interspan-space-104))` : undefined);
   // Columns set by rule keep at least this between them, counted with the folded ones and without.
@@ -301,9 +363,10 @@ export function Table(props: {
   return (
     <div class="interspan-table-frame" data-pin={props.pin} data-fill={flag(props.fill)} data-marks={marks() || undefined}>
       <div ref={wrap} class="interspan-table-wrap interspan-scroll" data-axis={props.fill ? "both" : "x"}>
-        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} style={{
+        <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} {...told()} style={{
             "--interspan-table-all": least(shown()),
             "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
+            "--interspan-table-across": acrossOf(shown().map(at), shown().indexOf(lead())),
             "min-width": room(),
           }}>
           <Show when={props.caption}>
@@ -315,6 +378,8 @@ export function Table(props: {
                 {(j) => (
                   <th
                     scope="col"
+                    // The column's name alone: a screen reader reads it over every cell, without the box or the edge beside it.
+                    aria-label={hasEdge(j) || (j === lead() && props.selection) ? at(j).name || say("Actions") : undefined}
                     data-align={at(j).align ?? "start"}
                     data-narrow={flag(at(j).narrow)}
                     data-wide={flag(at(j).wide)}
@@ -331,7 +396,7 @@ export function Table(props: {
                           <Checkbox
                             name={`${id}-all`}
                             size="small"
-                            label="Select all"
+                            label={say("Select all")}
                             hideLabel
                             disabled={ids().length === 0}
                             checked={count() === 0 ? false : count() === ids().length ? true : "mixed"}
@@ -345,13 +410,13 @@ export function Table(props: {
                       )}
                     </Show>
                     {nameOf(j)}
-                    <Show when={props.onResize && props.header !== false && j !== takesRest()}>
+                    <Show when={hasEdge(j)}>
                       <span
                         class="interspan-table-edge"
                         role="separator"
                         aria-orientation="vertical"
-                        aria-label={`Width of ${at(j).name || "Actions"}`}
-                        aria-valuenow={at(j).width}
+                        aria-label={say("Width of {name}", { name: at(j).name || say("Actions") })}
+                        ref={(edge) => onMount(() => onCleanup(tellWidth(edge)))}
                         tabIndex={0}
                         onPointerDown={(e) => dragColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
                         onKeyDown={(e) => keyColumn(e, e.currentTarget, (width) => props.onResize?.(j, width))}
@@ -383,7 +448,7 @@ export function Table(props: {
                       <Show when={retry()}>
                         {(onRetry) => (
                           <Button size="small" variant="plain" onClick={() => onRetry()()}>
-                            Retry
+                            {say("Retry")}
                           </Button>
                         )}
                       </Show>
@@ -392,30 +457,25 @@ export function Table(props: {
                 </tr>
               }
             >
-              <For each={lines()}>
-                {(line) =>
-                  line.kind === "row" ? (
-                    <RowLine line={line} />
-                  ) : line.kind === "group" ? (
-                    <tr data-group="">
-                      <th scope="colgroup" colSpan={shown().length}>
-                        <span class="interspan-table-group">
-                          <span>{line.group.heading}</span>
-                          <Show when={line.group.trail}>
-                            <span>{line.group.trail}</span>
-                          </Show>
-                        </span>
-                      </th>
-                    </tr>
-                  ) : (
-                    <tr data-detail="" style={line.depth ? { "--interspan-table-depth": line.depth } : undefined}>
-                      <td colSpan={shown().length}>
-                        <div class="interspan-table-detail interspan-sized" data-size="small">{line.detail}</div>
-                      </td>
-                    </tr>
-                  )
-                }
-              </For>
+              <Keyed each={lines()} by={(line) => `${line.kind} ${line.key}`}>
+                {(line) => (
+                  <Switch>
+                    <Match when={line().kind === "row"}>
+                      <RowLine line={line() as Extract<Line, { kind: "row" }>} />
+                    </Match>
+                    <Match when={line().kind === "group"}>
+                      <tr data-group="">
+                        <th scope="colgroup" colSpan={shown().length}>
+                          <GroupLine group={(line() as Extract<Line, { kind: "group" }>).group} />
+                        </th>
+                      </tr>
+                    </Match>
+                    <Match when={line().kind === "detail"}>
+                      <DetailLine line={line() as Extract<Line, { kind: "detail" }>} columns={shown().length} />
+                    </Match>
+                  </Switch>
+                )}
+              </Keyed>
             </Show>
           </tbody>
           <Show when={!state() && !isBlank() && props.footer}>
@@ -449,10 +509,10 @@ export function Table(props: {
                 {(size) => (
                   <Picker
                     kind="one"
-                    label="Rows on a page"
+                    label={say("Rows on a page")}
                     hideLabel
                     variant="plain"
-                    options={size().options.map((one) => ({ value: String(one), label: `${one} rows` }))}
+                    options={size().options.map((one) => ({ value: String(one), label: say("{size} rows", { size: one }) }))}
                     value={String(size().value)}
                     onChange={(one) => size().onChange(Number(one))}
                   />
@@ -461,10 +521,10 @@ export function Table(props: {
             </span>
             <span class="interspan-table-paging-steps">
               <Button size="small" variant="plain" disabled={!back()} onClick={() => back()?.()}>
-                {isByTime() ? "Newer" : "Previous"}
+                {isByTime() ? say("Newer") : say("Previous")}
               </Button>
               <Button size="small" variant="plain" disabled={!on()} onClick={() => on()?.()}>
-                {isByTime() ? "Older" : "Next"}
+                {isByTime() ? say("Older") : say("Next")}
               </Button>
             </span>
           </div>
@@ -475,6 +535,29 @@ export function Table(props: {
 }
 
 type Line = TableLine<JSX.Element, MenuItem>;
+
+function GroupLine(props: { group: TableGroup }) {
+  return (
+    <span class="interspan-table-group">
+      <span>{props.group.heading}</span>
+      <Show when={props.group.trail}>
+        <span>{props.group.trail}</span>
+      </Show>
+    </span>
+  );
+}
+
+function DetailLine(props: { line: Extract<Line, { kind: "detail" }>; columns: number }) {
+  return (
+    <tr data-detail="" style={{ "--interspan-table-depth": props.line.depth || undefined }}>
+      <td colSpan={props.columns}>
+        <div class="interspan-table-detail interspan-sized" data-size="small">
+          {lasting(() => props.line.detail)()}
+        </div>
+      </td>
+    </tr>
+  );
+}
 
 /** A line keeps its elements while the row it stands for is the same, so opening one row never draws the others again, and
  * the arrow that was pressed keeps focus. */

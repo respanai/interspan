@@ -5,9 +5,9 @@ import { Cell, Grid, Inspector, InspectorSection, Properties, Rows, Text, type B
 type Creator = { value: string; title: string; description: string; trail: number; tone: BadgeTone; verdict: string; since: string; why: string };
 
 const CREATORS: Creator[] = [
-  { value: "mara", title: "Mara Okafor", description: "@mara · English", trail: 42, tone: "success", verdict: "Keep", since: "March", why: "Films night shifts in a care home. Clear audio, steady frames." },
-  { value: "li", title: "Li Wen", description: "@liwen · Chinese", trail: 17, tone: "warning", verdict: "Review", since: "June", why: "Good falls footage, but faces are not blurred in 6 clips." },
-  { value: "sam", title: "Sam Ortiz", description: "@samortiz · Spanish", trail: 9, tone: "neutral", verdict: "New", since: "Last week", why: "Not reviewed yet." },
+  { value: "mara", title: "Mara Okafor", description: "@mara, English", trail: 42, tone: "success", verdict: "Keep", since: "March", why: "Films night shifts in a care home. Clear audio, steady frames." },
+  { value: "li", title: "Li Wen", description: "@liwen, Chinese", trail: 17, tone: "warning", verdict: "Review", since: "June", why: "Good falls footage, but faces are not blurred in 6 clips." },
+  { value: "sam", title: "Sam Ortiz", description: "@samortiz, Spanish", trail: 9, tone: "neutral", verdict: "New", since: "Last week", why: "Not reviewed yet." },
 ];
 
 export default function InspectorColumn() {
@@ -27,13 +27,13 @@ export default function InspectorColumn() {
         />
       </Cell>
       <Cell span={2}>
-        <Inspector title={creator.title} status={{ label: creator.verdict, tone: creator.tone }} description={`${creator.description} · since ${creator.since}`}>
+        <Inspector title={creator.title} status={{ label: creator.verdict, tone: creator.tone }} description={`${creator.description}, since ${creator.since}`}>
           <InspectorSection name="Clips">
             <Properties
               items={[
                 { name: "Sent", value: creator.trail },
                 { name: "Kept", value: Math.round(creator.trail * 0.7) },
-                { name: "Language", value: creator.description.split(" · ")[1] },
+                { name: "Language", value: creator.description.split(", ")[1] },
               ]}
             />
           </InspectorSection>

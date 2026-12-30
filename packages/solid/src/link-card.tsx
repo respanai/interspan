@@ -6,7 +6,15 @@ import { Anchor } from "./link";
  * whole box is the link, through the app's router when there is one. A link that leaves the site says so with an arrow.
  * Cards side by side in a grid share one height and their names share a line.
  */
-export function LinkCard(props: { href: string; name: string; logo?: JSX.Element; description?: string }) {
+export function LinkCard(props: {
+  href: string;
+  /** What it leads to. */
+  name: string;
+  /** A small mark before the name. */
+  logo?: JSX.Element;
+  /** A line about it. */
+  description?: string;
+}) {
   const external = () => /^https?:\/\//.test(props.href);
   const logo = children(() => props.logo);
   return (

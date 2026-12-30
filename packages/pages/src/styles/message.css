@@ -38,6 +38,8 @@
   min-width: 0;
 }
 .interspan-message-author {
+  overflow-wrap: anywhere;
+  min-width: 0;
   font: var(--interspan-font-label);
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-label);
@@ -55,6 +57,8 @@
   color: var(--interspan-color-text);
 }
 .interspan-message-meta {
+  overflow-wrap: anywhere;
+  min-width: 0;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);

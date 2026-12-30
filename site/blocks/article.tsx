@@ -38,7 +38,7 @@ export default function Article() {
           <Stack gap={40}>
             <Stack gap={24}>
               <Text size="label" tone="secondary">
-                Research · March 3
+                Research, March 3
               </Text>
               <Text as="h1" size="display">
                 Introducing Tide-2

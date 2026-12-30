@@ -1,13 +1,17 @@
 import { createContext, splitProps, useContext, type Component, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { passThrough, type PassThroughProps } from "./flag";
-import { opening, type LinkOpening } from "./link-opening";
+import { opening, safeHref, type LinkOpening } from "./link-opening";
 
 export type LinkVariant = "inline" | "standalone" | "subtle";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (a router's link may take it); a plain <a> never gets it. */
-export type AnchorProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean };
+export type AnchorProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string;
+  /** Passed to the router's link: false waits for a press. */
+  prefetch?: boolean;
+};
 
 const LinkComponent = createContext<Component<AnchorProps> | null>(null);
 
@@ -15,7 +19,11 @@ const LinkComponent = createContext<Component<AnchorProps> | null>(null);
  * The link every component renders, for a router's own: Solid Router's A, for one.
  * Without it every link is a plain <a>. Links that leave the site, and links to a place on the same page, always are.
  */
-export function LinkProvider(props: { component: Component<AnchorProps>; children: JSX.Element }) {
+export function LinkProvider(props: {
+  /** What every component draws in place of the plain element. */
+  component: Component<AnchorProps>;
+  children: JSX.Element;
+}) {
   return <LinkComponent.Provider value={props.component}>{props.children}</LinkComponent.Provider>;
 }
 
@@ -24,9 +32,10 @@ const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || /^(mailto|t
 /** An <a>, or the provider's link for a page on this site. Every component that renders an href renders it through this. */
 export function Anchor(props: AnchorProps) {
   const Provided = useContext(LinkComponent);
-  const isPlain = () => !Provided || isExternal(props.href) || props.href.startsWith("#") || props.download !== undefined;
-  const [, plain] = splitProps(props, ["prefetch"]);
-  return <Dynamic component={isPlain() || !Provided ? "a" : Provided} {...(isPlain() ? plain : props)} />;
+  const href = () => safeHref(props.href);
+  const isPlain = () => !Provided || href() === undefined || isExternal(props.href) || props.href.startsWith("#") || props.download !== undefined;
+  const [, plain] = splitProps(props, ["prefetch", "href"]);
+  return <Dynamic component={isPlain() || !Provided ? "a" : Provided} {...plain} prefetch={isPlain() ? undefined : props.prefetch} href={href()} />;
 }
 
 /**
@@ -34,7 +43,12 @@ export function Anchor(props: AnchorProps) {
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
-export function Link(props: { href: string; variant: LinkVariant; children: JSX.Element } & LinkOpening & PassThroughProps) {
+export function Link(props: {
+  href: string;
+  /** How it looks. See the note over the component. */
+  variant: LinkVariant;
+  children: JSX.Element;
+} & LinkOpening & PassThroughProps) {
   const [own] = splitProps(props, ["href", "variant", "children"]);
   const external = () => /^https?:\/\//.test(own.href);
   return (

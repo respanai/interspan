@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Stack } from "../../index";
 import { Beside } from "../beside";
+import type { Relay } from "./page";
 import type { RequestModel } from "./request";
 import { RequestBuilder, type ApiExample } from "./request-builder";
 
@@ -15,10 +16,11 @@ export function ApiView(props: {
   responses: ApiExample[];
   header: ReactNode;
   footer: ReactNode;
+  relay?: Relay;
   children: ReactNode;
 }) {
   return (
-    <Beside rail={<RequestBuilder model={props.model} responses={props.responses} />} kind="code" narrow="below">
+    <Beside rail={<RequestBuilder model={props.model} responses={props.responses} relay={props.relay} />} kind="code" narrow="below">
       <Stack gap={64}>
         {props.header}
         {props.children}

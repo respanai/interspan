@@ -1,18 +1,12 @@
 import { Code, Table, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Shape } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "Says how something you started turned out.";
 
 export const metadata = docMetadata("Toast", LEAD, "/pages/toast/");
-
-const prop = (name: string) => (
-  <Code key={name} copy>
-    {name}
-  </Code>
-);
-const PROPS = [{ name: "Prop", nowrap: true }, { name: "Values" }, { name: "Default", tone: "secondary" as const, narrow: true }];
 
 export default function Page() {
   return (
@@ -47,18 +41,20 @@ export default function Page() {
         />
       </Section>
       <Section name="Options">
-        <Table
-          columns={PROPS}
+        <Shape
+          name="Option"
           rows={[
-            [prop("title"), "What happened, in a few words.", "Required"],
-            [prop("tone"), "note, success, warning, error, loading", "note"],
-            [prop("description"), "One line under it.", "None"],
-            [prop("action"), "name and onSelect. Pressing it closes the toast, unless it is loading.", "None"],
-            [prop("id"), "Change the toast with this id.", "A new toast"],
-            [prop("closeAfter"), "Milliseconds, or false to stay.", "5000, or 10000 with an action. error and loading stay."],
-            [prop("toast.close(id)"), "Close it.", "None"],
+            ["title", "What happened, in a few words", "Required"],
+            ["tone", "note, success, warning, error, loading", "note"],
+            ["description", "One line under it"],
+            ["action", "name and onSelect. Pressing it closes the toast, unless it is loading."],
+            ["id", "Change the toast with this id", "A new toast"],
+            ["closeAfter", "Milliseconds, or false to stay", "5,000 ms, or 10,000 ms with an action. error and loading stay."],
           ]}
         />
+        <Text size="body">
+          <Code copy>toast.close(id)</Code> closes one.
+        </Text>
       </Section>
       <Section name="Behavior">
         <Table

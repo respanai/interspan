@@ -17,7 +17,11 @@ const ImageComponent = createContext<Component<ImageProps> | null>(null);
  * The image every component renders, for a framework's own: an image CDN's component, for one, given that the box has its shape already.
  * Without it every image is a plain <img>, lazy unless it has priority.
  */
-export function ImageProvider(props: { component: Component<ImageProps>; children: JSX.Element }) {
+export function ImageProvider(props: {
+  /** What every component draws in place of the plain element. */
+  component: Component<ImageProps>;
+  children: JSX.Element;
+}) {
   return <ImageComponent.Provider value={props.component}>{props.children}</ImageComponent.Provider>;
 }
 

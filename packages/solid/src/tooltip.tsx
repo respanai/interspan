@@ -1,4 +1,4 @@
-import { createEffect, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { createContext, createEffect, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
 import { Portal } from "solid-js/web";
 import { createPlacement, floatingHost } from "./float";
 import { Kbd } from "./kbd";
@@ -6,33 +6,52 @@ import { Kbd } from "./kbd";
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
 const WARM = 300;
+// One shows at a time. A tip stays a moment after the pointer leaves, so the pointer can cross onto it; the next one ends that moment.
+let leaving: { from: object; close: () => void } | undefined;
+
+/** Where a Name opens no tip of its own: the thing that opens a HoverCard, which says more, and the head of a Summary, which says all of it in words. */
+export const NameWithoutTip = createContext<"opener" | "head" | undefined>(undefined);
+/** The head of a Summary, which a server can draw too. */
+export const SummaryHead = (props: { children: JSX.Element }) => <NameWithoutTip.Provider value="head">{props.children}</NameWithoutTip.Provider>;
+
+
+/** Whether an ellipsis ends any of its words. */
+const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
 
 /**
  * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
  * top: above its anchor, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
  * so the line it came from stays readable.
  */
-function createFloating(delays: { open: number; close: number }, forced: () => boolean | undefined, side: "top" | "bottom") {
+function createFloating(delays: { open: number; close: number }, forced: () => boolean | undefined, side: "top" | "bottom", whenCut: () => boolean | undefined = () => false, onArrive?: () => void) {
+  const id = createUniqueId();
   const [anchor, setAnchor] = createSignal<HTMLSpanElement>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const [hovered, setHovered] = createSignal(false);
   const isOpen = () => forced() ?? hovered();
 
+  const settle = (next: boolean) => {
+    clearTimeout(timer);
+    setHovered(next);
+    if (!next) lastClosed = Date.now();
+  };
   const later = (next: boolean, wait: number) => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      setHovered(next);
-      if (!next) lastClosed = Date.now();
-    }, wait);
+    timer = setTimeout(() => settle(next), wait);
   };
   // Opened while another had just closed: it skips the wait and arrives without moving.
   const [isInstant, setIsInstant] = createSignal(false);
   const show = (now = false) => {
+    if (leaving?.from !== settle) leaving?.close();
+    leaving = undefined;
     const isWarm = Date.now() - lastClosed < WARM;
     setIsInstant(isWarm);
     later(true, now || isWarm ? 0 : delays.open);
   };
-  const hide = () => later(false, delays.close);
+  const hide = () => {
+    leaving = { from: settle, close: () => settle(false) };
+    later(false, delays.close);
+  };
 
   const [floating, setFloating] = createPlacement(isOpen, () => anchor()?.firstElementChild ?? anchor(), side);
 
@@ -44,15 +63,38 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
   });
   onCleanup(() => clearTimeout(timer));
 
+  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
+  // thing inside changes, and when the tooltip goes, so it never points at nothing.
+  createEffect(() => {
+    const target = anchor()?.firstElementChild;
+    if (!target || !isOpen()) return;
+    // What already describes the thing, as a field's error, is read out first and stays.
+    const words = () => (target.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((word) => word && word !== id);
+    target.setAttribute("aria-describedby", [...words(), id].join(" "));
+    onCleanup(() => {
+      const left = words().join(" ");
+      if (left) target.setAttribute("aria-describedby", left);
+      else target.removeAttribute("aria-describedby");
+    });
+  });
+
+  const arrive = (now: boolean) => {
+    const el = anchor();
+    if (whenCut() && !(el && isCut(el))) return;
+    onArrive?.();
+    show(now);
+  };
   const anchorProps = {
     ref: setAnchor,
-    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && show(),
+    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && arrive(false),
     onPointerLeave: hide,
-    onFocusIn: () => show(true),
+    // A press has answered what the words would say. They would only cover what it opened.
+    onPointerDown: () => later(false, 0),
+    onFocusIn: (e: FocusEvent) => (e.target as Element).matches(":focus-visible") && arrive(true),
     onFocusOut: hide,
   };
   const host = () => floatingHost(anchor(), isOpen());
-  return { anchor, anchorProps, floating, setFloating, show, hide, host, isOpen, instant: () => (isInstant() ? "" : undefined) };
+  return { id, anchorProps, floating, setFloating, show, hide, host, instant: () => (isInstant() ? "" : undefined) };
 }
 
 /**
@@ -60,19 +102,20 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
  * describe it to a screen reader. `keys` are the ones that do the same, each by its name: ["Command", "K"].
  * `detail` is a second line, for what the words leave open.
  */
-export function Tooltip(props: { content: string; keys?: string[]; detail?: string; open?: boolean; children: JSX.Element }) {
-  const id = createUniqueId();
-  const f = createFloating({ open: 400, close: 0 }, () => props.open, "top");
-  // The words describe the thing only while they show. The description is taken off when the tip closes, when the
-  // thing inside changes, and when the tooltip goes, so it never points at nothing.
-  createEffect(() => {
-    const target = f.anchor()?.firstElementChild;
-    if (!target || !f.isOpen()) return;
-    target.setAttribute("aria-describedby", id);
-    onCleanup(() => {
-      if (target.getAttribute("aria-describedby") === id) target.removeAttribute("aria-describedby");
-    });
-  });
+export function Tooltip(props: {
+  /** The words. */
+  content: string;
+  /** The keys that do the same, each by its name: ["Command", "K"]. */
+  keys?: string[];
+  /** A second line, for what the words leave open. */
+  detail?: string;
+  /** Only where an ellipsis ends the words under it, to say them whole. */
+  whenCut?: boolean;
+  /** Whether it is open. */
+  open?: boolean;
+  children: JSX.Element;
+}) {
+  const f = createFloating({ open: 400, close: 100 }, () => props.open, "top", () => props.whenCut);
   return (
     <>
       <span class="interspan-floating-anchor" {...f.anchorProps}>
@@ -81,7 +124,7 @@ export function Tooltip(props: { content: string; keys?: string[]; detail?: stri
       <Show when={f.host().container}>
         {(container) => (
           <Portal mount={container()}>
-            <div ref={f.setFloating} id={id} role="tooltip" popover="manual" class="interspan interspan-tooltip" data-mode={f.host().mode} data-instant={f.instant()}>
+            <div ref={f.setFloating} id={f.id} role="tooltip" popover="manual" class="interspan interspan-tooltip" data-mode={f.host().mode} data-instant={f.instant()} onPointerEnter={() => f.show(true)} onPointerLeave={f.hide}>
               <span class="interspan-tooltip-words">
                 {props.content}
                 <Show when={props.keys}>
@@ -106,25 +149,40 @@ export function Tooltip(props: { content: string; keys?: string[]; detail?: stri
 /**
  * A look at what a link leads to, above it so the lines under it stay readable, before you follow it. The card stays open while the pointer is on it.
  * Give a `title` and a `description`, and the card sets them: the title in ink at body size over a soft line at label size,
- * at one width. Or give a `preview` of the thing itself, a specimen or a picture.
+ * at one width. Or give a `preview` of the thing itself: a specimen, a picture, or a Summary of what is known about it.
  */
 export function HoverCard(
-  props: { children: JSX.Element } & (
-    | { title: string; description: string; preview?: never }
-    | { preview: JSX.Element; title?: never; description?: never }
+  props: {
+    children: JSX.Element;
+    /** Called as the pointer or the focus arrives, a moment before it opens: where to start loading. */
+    onArrive?: () => void;
+  } & (
+    | {
+      title: string;
+      /** A line about it. */
+      description: string;
+      preview?: never;
+    }
+    | {
+      /** The thing itself, in place of a title and a line. */
+      preview: JSX.Element;
+      title?: never;
+      description?: never;
+    }
   ),
 ) {
-  const f = createFloating({ open: 300, close: 150 }, () => undefined, "top");
+  const f = createFloating({ open: 300, close: 150 }, () => undefined, "top", undefined, () => props.onArrive?.());
   return (
     <>
       <span class="interspan-floating-anchor" {...f.anchorProps}>
-        {props.children}
+        <NameWithoutTip.Provider value="opener">{props.children}</NameWithoutTip.Provider>
       </span>
       <Show when={f.host().container}>
         {(container) => (
           <Portal mount={container()}>
             <div
               ref={f.setFloating}
+              id={f.id}
               popover="manual"
               class="interspan interspan-hover-card"
               data-mode={f.host().mode}

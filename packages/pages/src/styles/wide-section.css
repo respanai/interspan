@@ -1,0 +1,63 @@
+/* A wide Section: a part of a data page. Its name stands over the content and the content takes the whole width. */
+@layer interspan.components {
+.interspan-wide-section {
+  min-inline-size: 0;
+}
+/* A Stack and an app's page set the gap between their parts. Anywhere else they stand as far apart. */
+.interspan-wide-section + .interspan-wide-section:not(.interspan-stack > *, .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > *) {
+  margin-block-start: var(--interspan-space-40);
+}
+.interspan-wide-section-head {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+}
+.interspan-wide-section-head > .interspan-heading {
+  margin-block-end: var(--interspan-gap-part);
+}
+/* One inside another is a step smaller, so it reads as a part of it. */
+.interspan-wide-section .interspan-wide-section > .interspan-wide-section-head :is(.interspan-heading-title, .interspan-heading-name, .interspan-wide-section-count) {
+  font: var(--interspan-font-body);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-body);
+}
+/* The count is on the name's line and in its size, in the softer ink. */
+.interspan-wide-section-count {
+  font: var(--interspan-font-heading);
+  font-weight: var(--interspan-font-weight-regular);
+  letter-spacing: var(--interspan-tracking-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--interspan-color-text-tertiary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-wide-section .interspan-wide-section > .interspan-wide-section-head .interspan-wide-section-count {
+  font-weight: var(--interspan-font-weight-regular);
+}
+.interspan-wide-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-gap-part);
+  min-inline-size: 0;
+}
+.interspan-wide-section-content > * {
+  min-inline-size: 0;
+}
+/* It opens with a toolbar and has no action: the name takes the first of the page's four columns and the controls the other
+   three, on one line, once the row is wide enough for four. The toolbar can be one or two boxes in, as in a table that
+   brings its own. A name of two lines hangs over the line equally above and below. */
+@container (min-width: 48.0625rem) {
+  .interspan-wide-section[data-alone]:has(> .interspan-wide-section-content > .interspan-toolbar:first-child, > .interspan-wide-section-content > :first-child > .interspan-toolbar:first-child, > .interspan-wide-section-content > :first-child > :first-child > .interspan-toolbar:first-child) > .interspan-wide-section-head > .interspan-heading {
+    box-sizing: border-box;
+    align-content: center;
+    inline-size: calc((100% - var(--interspan-layout-gutter) * 3) / 4);
+    block-size: var(--interspan-control-small-height);
+    margin-block-end: calc(var(--interspan-control-small-height) * -1);
+  }
+  .interspan-wide-section[data-alone] > .interspan-wide-section-content > .interspan-toolbar:first-child > .interspan-toolbar-row,
+  .interspan-wide-section[data-alone] > .interspan-wide-section-content > :first-child > .interspan-toolbar:first-child > .interspan-toolbar-row,
+  .interspan-wide-section[data-alone] > .interspan-wide-section-content > :first-child > :first-child > .interspan-toolbar:first-child > .interspan-toolbar-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline-start: calc((100% + var(--interspan-layout-gutter)) / 4);
+  }
+}
+}

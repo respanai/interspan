@@ -8,6 +8,18 @@
   min-block-size: 0;
   overflow: hidden;
 }
+/* On a phone its bar's controls overhang the title, as they do on a page, so both edges that clip start that much higher. */
+@media (max-width: 639px) {
+  .interspan-agent-workspace,
+  .interspan-chat-workspace .interspan-app-frame-bar {
+    padding-block-start: var(--interspan-space-16);
+    margin-block-start: calc(var(--interspan-space-16) * -1);
+  }
+  /* That room is not the toolbar's, so its share of the height is counted without it. */
+  .interspan-chat-workspace .interspan-app-frame-bar {
+    box-sizing: content-box;
+  }
+}
 .interspan-agent-workspace > .interspan-app-frame {
   flex: 1;
   min-block-size: 0;
@@ -45,6 +57,15 @@
   align-items: flex-end;
   justify-content: flex-end;
   block-size: 0;
+}
+/* What scrolls under the title fades out as at every scroll edge. The foot stays whole: the mark to the newest work stands there. */
+@supports (animation-timeline: scroll()) {
+  .interspan-agent-workspace .interspan-app-frame-canvas > .interspan-scroll {
+    mask-image: linear-gradient(to bottom, transparent, black var(--interspan-scroll-before));
+    animation: interspan-scroll-before both;
+    animation-timeline: scroll(self block);
+    animation-range: 0 var(--interspan-space-24);
+  }
 }
 .interspan-agent-workspace[data-fit="screen"] .interspan-app-frame-work {
   block-size: 100%;
@@ -90,11 +111,24 @@
   min-block-size: 0;
   padding-block-end: var(--interspan-space-8);
 }
-.interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > :not(dialog) {
+.interspan-page[data-layout="screen"] .interspan-page-main > :not(dialog) {
   flex-shrink: 0;
 }
 .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > .interspan-agent-workspace {
   flex: 1;
   min-block-size: 0;
+}
+/* A narrow window with no height left, as a desktop at 400% zoom is: the page scrolls, and the work keeps a height it can
+   be read in. */
+@media (max-width: 639px) and (max-height: 400px) {
+  .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) {
+    block-size: auto;
+    min-block-size: 100dvh;
+    overflow: visible;
+  }
+  .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) .interspan-page-main > :is(.interspan-agent-workspace, .interspan-chat-workspace) {
+    flex: none;
+    block-size: calc(var(--interspan-space-168) * 3);
+  }
 }
 }

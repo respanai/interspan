@@ -1,18 +1,15 @@
-import { children, createSignal, For, Show, type JSX } from "solid-js";
+import { children, createSignal, Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { Kbd } from "./kbd";
+import { say } from "./words";
+import { formatVideoTime } from "./video-time";
 
 /** A fixed shape, the clip's own as width over height (2.56), or fill: as big as the box it is put in, both ways. */
 export type VideoAspect = "16/9" | "4/3" | "1/1" | "9/16" | "fill" | number;
 export type VideoRotation = 0 | 90 | 180 | 270;
 
-/** Seconds as m:ss.s, in mono so the digits never jump. */
-export function formatVideoTime(seconds: number) {
-  const s = Math.max(0, seconds);
-  const minutes = Math.floor(s / 60);
-  const rest = (s - minutes * 60).toFixed(1).padStart(4, "0");
-  return `${minutes}:${rest}`;
-}
+export { formatVideoTime };
 
 /**
  * The frame a video plays in: black in both modes, a fixed shape whatever the video's own, the picture letterboxed inside
@@ -21,11 +18,17 @@ export function formatVideoTime(seconds: number) {
  * turns the picture. `chip` is a word or two in the top corner (the camera), upright on a shade. `bar` is a VideoBar along the foot.
  */
 export function VideoFrame(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** The shape of the frame, whatever the video's own. */
   aspect?: VideoAspect;
+  /** How far the picture is turned. */
   rotation?: VideoRotation;
+  /** Drawn over the picture, and turned with it. */
   overlay?: JSX.Element;
+  /** A word or two in the top corner. */
   chip?: string;
+  /** The controls along its foot: a VideoBar. */
   bar?: JSX.Element;
   children: JSX.Element;
 }) {
@@ -52,7 +55,9 @@ export function VideoFrame(props: {
 }
 
 type BarBase = {
+  /** Whether it plays now. */
   playing: boolean;
+  /** Runs with what a press asks for: true to play. */
   onPlay: (playing: boolean) => void;
   /** Seconds played, or for live, seconds since it started. */
   time: number;
@@ -80,7 +85,24 @@ type BarTools = {
  */
 export function VideoBar(
   props: BarBase &
-    (({ kind: "clip"; duration: number; onSeek: (time: number) => void } & BarTools) | { kind: "tile"; duration: number; onSeek: (time: number) => void } | ({ kind: "live" } & BarTools)),
+    (({
+      /** What it is for. See the note over the component. */
+      kind: "clip";
+      /** How long it is, in seconds. */
+      duration: number;
+      /** Runs with the time, in seconds, to go to. */
+      onSeek: (time: number) => void;
+    } & BarTools) | {
+      /** What it is for. See the note over the component. */
+      kind: "tile";
+      /** How long it is, in seconds. */
+      duration: number;
+      /** Runs with the time, in seconds, to go to. */
+      onSeek: (time: number) => void;
+    } | ({
+      /** What it is for. See the note over the component. */
+      kind: "live";
+    } & BarTools)),
 ) {
   const tools = (): BarTools | undefined => (props.kind === "tile" ? undefined : props);
   const duration = () => (props.kind === "live" ? 0 : props.duration);
@@ -97,7 +119,7 @@ export function VideoBar(
         <Scrubber time={props.time} duration={duration()} onSeek={(time) => props.kind !== "live" && props.onSeek(time)} />
       </Show>
       <div class="interspan-video-tools">
-        <button type="button" class="interspan-video-control" aria-label={props.playing ? "Pause" : "Play"} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
+        <button type="button" class="interspan-video-control" aria-label={props.playing ? say("Pause") : say("Play")} onPointerDown={keep} onClick={() => props.onPlay(!props.playing)}>
           <span class="interspan-video-glyph" data-glyph={props.playing ? "pause" : "play"} aria-hidden="true" />
           <Show when={tools()?.playKeys}>{(keys) => <Kbd>{keys()}</Kbd>}</Show>
         </button>
@@ -113,7 +135,7 @@ export function VideoBar(
           }
         >
           <span class="interspan-video-time">
-            <span class="interspan-video-live">Live</span> {formatVideoTime(props.time)}
+            <span class="interspan-video-live">{say("Live")}</span> {formatVideoTime(props.time)}
           </span>
         </Show>
         <Show when={tools()?.rotation || tools()?.rate || tools()?.actions?.length}>
@@ -122,7 +144,7 @@ export function VideoBar(
               {(rotation) => (
                 <>
                   <Show when={rotation().value !== 0}>
-                    <button type="button" class="interspan-video-control" aria-label="Turn back upright" onPointerDown={keep} onClick={() => rotation().onChange(0)}>
+                    <button type="button" class="interspan-video-control" aria-label={say("Turn back upright")} onPointerDown={keep} onClick={() => rotation().onChange(0)}>
                       {rotation().value}°
                     </button>
                   </Show>
@@ -130,7 +152,7 @@ export function VideoBar(
                     type="button"
                     class="interspan-video-control"
                     data-square=""
-                    aria-label="Turn a quarter"
+                    aria-label={say("Turn a quarter")}
                     onPointerDown={keep}
                     onClick={() => rotation().onChange(((rotation().value + 90) % 360) as VideoRotation)}
                   >
@@ -144,7 +166,7 @@ export function VideoBar(
                 <button
                   type="button"
                   class="interspan-video-control"
-                  aria-label={`Speed ${rate().value}×, change`}
+                  aria-label={say("Speed {value}×, change", { value: rate().value })}
                   onPointerDown={keep}
                   onClick={() => {
                     const at = rate().options.indexOf(rate().value);
@@ -155,14 +177,14 @@ export function VideoBar(
                 </button>
               )}
             </Show>
-            <For each={tools()?.actions}>
+            <Keyed each={tools()?.actions} by={(action) => action.label}>
               {(action) => (
-                <button type="button" class="interspan-video-control" data-word="" onPointerDown={keep} onClick={() => action.onPress()}>
-                  {action.label}
-                  <Show when={action.keys}>{(keys) => <Kbd>{keys()}</Kbd>}</Show>
+                <button type="button" class="interspan-video-control" data-word="" onPointerDown={keep} onClick={() => action().onPress()}>
+                  {action().label}
+                  <Show when={action().keys}>{(keys) => <Kbd>{keys()}</Kbd>}</Show>
                 </button>
               )}
-            </For>
+            </Keyed>
           </span>
         </Show>
       </div>
@@ -197,7 +219,7 @@ function Scrubber(props: { time: number; duration: number; onSeek: (time: number
       class="interspan-video-scrubber"
       role="slider"
       tabIndex={0}
-      aria-label="Seek"
+      aria-label={say("Seek")}
       aria-valuemin={0}
       aria-valuemax={Number(props.duration.toFixed(1))}
       aria-valuenow={Number(props.time.toFixed(1))}
@@ -233,7 +255,12 @@ function Scrubber(props: { time: number; duration: number; onSeek: (time: number
 
 /** A row under a VideoFrame for the tools that belong to the video but not inside it (a tool switch, zoom, the clip's
  * name), as wide as the frame: start on the left, end on the right. */
-export function VideoToolbar(props: { start?: JSX.Element; end?: JSX.Element }) {
+export function VideoToolbar(props: {
+  /** The tools on the left. */
+  start?: JSX.Element;
+  /** The tools on the right. */
+  end?: JSX.Element;
+}) {
   return (
     <div class="interspan-video-toolbar">
       <div class="interspan-video-toolbar-start">{props.start}</div>

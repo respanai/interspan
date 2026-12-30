@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { anchorsOf } from "./anchor";
 import { flag } from "./flag";
 
 export type ClauseItem = {
@@ -20,11 +21,21 @@ export type ClauseItem = {
  * what is beside it. `hang` moves them out into the page's margin, so the words line up with the page's other text:
  * for a full legal page, where that margin is empty.
  */
-export function Clauses(props: { items: ClauseItem[]; numbered?: boolean; size?: "body" | "lead"; hang?: boolean }) {
+export function Clauses(props: {
+  /** What it holds, in order. */
+  items: ClauseItem[];
+  /** Numbers each paragraph under its clause: 5.1, 5.2. */
+  numbered?: boolean;
+  /** lead sets the clauses' names larger, for a long document. */
+  size?: "body" | "lead";
+  /** Moves the numbers out into the page's margin. */
+  hang?: boolean;
+}) {
+  const anchors = anchorsOf(props.items.map((item) => ({ title: item.number ? `${item.number} ${item.title}` : item.title, id: item.id })));
   return (
     <ol className="interspan-clauses" data-size={props.size ?? "body"} data-hang={flag(props.hang)}>
-      {props.items.map((item) => {
-        const id = item.id ?? slug(item.number ? `${item.number} ${item.title}` : item.title);
+      {props.items.map((item, i) => {
+        const id = anchors[i];
         const base = item.number?.replace(/\.$/, "");
         return (
           <li key={id}>
@@ -48,10 +59,3 @@ export function Clauses(props: { items: ClauseItem[]; numbered?: boolean; size?:
     </ol>
   );
 }
-
-/** "5.1 Prepaid gateway credits" becomes "5-1-prepaid-gateway-credits". */
-const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");

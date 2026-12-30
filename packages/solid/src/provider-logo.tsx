@@ -84,9 +84,28 @@ export type ProviderName = keyof typeof LOGOS;
  * it is there, or when there is none, the first letter stands in.
  */
 export function ProviderLogo(
-  props: { decorative?: boolean; size?: "icon" } & (
-    | { name: ProviderName; colored?: boolean; src?: never; label?: never }
-    | { src: string | null; label: string; name?: never; colored?: never }
+  props: {
+    /** Not read out, as beside its written name. */
+    decorative?: boolean;
+    /** icon draws it at an icon's size. */
+    size?: "icon";
+  } & (
+    | {
+      /** One of the set. */
+      name: ProviderName;
+      /** In the provider's own colors. */
+      colored?: boolean;
+      src?: never;
+      label?: never;
+    }
+    | {
+      /** The picture of a provider outside the set. null while there is none. */
+      src: string | null;
+      /** What it is, in a few words. Read out where it is not shown. */
+      label: string;
+      name?: never;
+      colored?: never;
+    }
   ),
 ) {
   return (
@@ -98,19 +117,37 @@ export function ProviderLogo(
 
 function ProviderMark(props: { name: ProviderName; decorative?: boolean; size?: "icon"; colored?: boolean }) {
   const logo = () => LOGOS[props.name];
+  const paths = () => <For each={logo().paths as readonly string[]}>{(d) => <path d={d} />}</For>;
   return (
-    <svg
-      class="interspan-provider-logo"
-      data-size={props.size}
-      data-provider={props.colored ? props.name : undefined}
-      viewBox={logo().viewBox}
-      fill="currentColor"
-      role={props.decorative ? undefined : "img"}
-      aria-label={props.decorative ? undefined : logo().title}
-      aria-hidden={props.decorative ? true : undefined}
+    <Show
+      when={props.size}
+      fallback={
+        <svg
+          class="interspan-provider-logo"
+          data-provider={props.colored ? props.name : undefined}
+          viewBox={logo().viewBox}
+          fill="currentColor"
+          role={props.decorative ? undefined : "img"}
+          aria-label={props.decorative ? undefined : logo().title}
+          aria-hidden={props.decorative ? true : undefined}
+        >
+          {paths()}
+        </svg>
+      }
     >
-      <For each={logo().paths as readonly string[]}>{(d) => <path d={d} />}</For>
-    </svg>
+      <span
+        class="interspan-provider-logo"
+        data-size={props.size}
+        data-provider={props.colored ? props.name : undefined}
+        role={props.decorative ? undefined : "img"}
+        aria-label={props.decorative ? undefined : logo().title}
+        aria-hidden={props.decorative ? true : undefined}
+      >
+        <svg viewBox={logo().viewBox} fill="currentColor" aria-hidden="true">
+          {paths()}
+        </svg>
+      </span>
+    </Show>
   );
 }
 
@@ -124,7 +161,7 @@ function ProviderPicture(props: { src: string | null; label: string; decorative?
       aria-label={props.decorative ? undefined : props.label}
       aria-hidden={props.decorative ? true : undefined}
     >
-      {props.label.trim().slice(0, 1).toUpperCase()}
+      <span class="interspan-provider-logo-letter">{props.label.trim().slice(0, 1).toUpperCase()}</span>
       <Show when={props.src} keyed>
         {(src) => <img ref={syncPicture} src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => syncPicture(e.currentTarget)} onError={(e) => syncPicture(e.currentTarget)} />}
       </Show>

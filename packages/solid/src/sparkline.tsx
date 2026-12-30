@@ -1,6 +1,6 @@
 import { createMemo, createSignal, Show } from "solid-js";
 import { Portal } from "solid-js/web";
-import { exact, type ChartFormat, type ChartTone } from "./chart-format";
+import { exact, highest, lonePoints, lowest, pathOf, type ChartFormat, type ChartTone } from "./chart-format";
 import { createPlacement, floatingHost } from "./float";
 import type { ProviderName } from "./provider-logo";
 
@@ -15,10 +15,15 @@ const HEIGHT = 24;
  * With a `label` it is an image that names its trend; without one it is decoration, and the text beside it carries the numbers.
  */
 export function Sparkline(props: {
+  /** The numbers, in order. null leaves a gap. */
   values: readonly (number | null)[];
+  /** What it means, which picks its color. */
   tone?: ChartTone;
+  /** Drawn in this provider's own color. */
   brand?: ProviderName;
+  /** What it is, in a few words. Read out where it is not shown. */
   label?: string;
+  /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
   /** What each value is, in order: "Dec 3", "14:00". Shown in the tip above the value. */
   points?: readonly string[];
@@ -32,23 +37,17 @@ export function Sparkline(props: {
   const line = createMemo(() => {
     const values = props.values;
     const known = values.filter((v): v is number => v !== null);
-    if (known.length < 2) return null;
-    const lo = Math.min(...known);
-    const hi = Math.max(...known);
-    const last = values.length - 1;
+    if (known.length === 0) return null;
+    const lo = lowest(known);
+    const hi = highest(known);
+    // One value alone stands at the end, where the latest does.
+    const last = Math.max(1, values.length - 1);
     // A flat trend sits in the middle; otherwise the lowest value is the bottom and the highest the top.
     const yOf = (v: number) => (hi === lo ? 0.5 : 1 - (v - lo) / (hi - lo));
-    let d = "";
-    let open = false;
-    values.forEach((v, i) => {
-      if (v === null) {
-        open = false;
-        return;
-      }
-      d += `${open ? "L" : "M"}${((i / last) * WIDTH).toFixed(2)},${(yOf(v) * HEIGHT).toFixed(2)}`;
-      open = true;
-    });
-    return { d, last, yOf, latest: values.findLastIndex((v) => v !== null) };
+    const xOf = (i: number) => (values.length === 1 ? 1 : i / last);
+    const points = values.map((v, i) => (v === null ? null : ([xOf(i) * WIDTH, yOf(v) * HEIGHT] as const)));
+    const d = `${pathOf(points)}${lonePoints(points)}`;
+    return { d, last, xOf, yOf, latest: values.findLastIndex((v) => v !== null) };
   });
   const shown = () => active() ?? line()?.latest ?? 0;
   const value = () => props.values[shown()] ?? null;
@@ -83,10 +82,10 @@ export function Sparkline(props: {
             <path d={l().d} />
           </svg>
           <Show when={value() !== null}>
-            <span class="interspan-sparkline-dot" style={{ left: `${(shown() / l().last) * 100}%`, top: `${l().yOf(value() ?? 0) * 100}%` }} />
+            <span class="interspan-sparkline-dot" style={{ left: `${l().xOf(shown()) * 100}%`, top: `${l().yOf(value() ?? 0) * 100}%` }} />
           </Show>
           <Show when={active() !== null}>
-            <span ref={setColumn} class="interspan-sparkline-column" style={{ left: `${((active() ?? 0) / l().last) * 100}%` }} />
+            <span ref={setColumn} class="interspan-sparkline-column" style={{ left: `${l().xOf(active() ?? 0) * 100}%` }} />
           </Show>
           <Show when={value() !== null && host().container}>
             {(container) => (

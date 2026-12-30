@@ -2,6 +2,7 @@
 // Plain functions, no framework, so every build shares them.
 
 import { exact, type ChartFormat } from "./chart-format";
+import { say } from "./words";
 
 type Known = number | null;
 export type RangePoint = { row: number; low: number; high: number };
@@ -50,7 +51,7 @@ function joinOf(actual: readonly Known[], expected: readonly Known[]) {
 export function forecastTip(name: string, { forecast, low, high }: { forecast: Known; low: Known; high: Known }, format: ChartFormat) {
   const named = (what: string) => (name ? `${name}, ${what.toLowerCase()}` : what);
   return [
-    ...(forecast === null ? [] : [{ name: named("Forecast"), value: exact(forecast, format), dashed: true }]),
-    ...(low === null || high === null ? [] : [{ name: named("Range"), value: `${exact(low, format)} – ${exact(high, format)}`, field: true }]),
+    ...(forecast === null ? [] : [{ name: named(say("Forecast")), value: exact(forecast, format), dashed: true }]),
+    ...(low === null || high === null ? [] : [{ name: named(say("Range")), value: `${exact(low, format)} – ${exact(high, format)}`, field: true }]),
   ];
 }

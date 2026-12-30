@@ -23,7 +23,7 @@ export default function TableRetry() {
       label="Models"
       columns={[{ name: "Model", wide: true }, { name: "Context", align: "end" }, { name: "Input", align: "end" }]}
       rows={rows}
-      state={rows.length ? undefined : { kind: "error", message: "Couldn't load models", retry }}
+      state={rows.length ? undefined : { kind: "error", message: "Could not load models", retry }}
       loading={isLoading}
     />
   );

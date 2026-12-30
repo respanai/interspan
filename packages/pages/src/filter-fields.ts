@@ -1,5 +1,6 @@
 // What a row of filters knows without drawing it: which fields are set, what a set one says, and which of them wait in the
 // list at its end. Plain functions, shared by the React and the Solid row.
+import { say } from "./words";
 
 type Option = { value: string; label: string; group?: string };
 type Named = {
@@ -14,6 +15,8 @@ type Listed<O> = {
   load?: (words: string, signal: AbortSignal) => Promise<readonly O[]>;
   /** What to type, in the empty search line: "Name or ID". */
   searchFor?: string;
+  /** The options of what is set, where `options` may not hold them: a page opened with the filter in its address. */
+  chosen?: readonly O[];
 };
 /** A unit set beside a number: "$" before it, "ms" or "%" after it. */
 type Unit = { text: string; side: "before" | "after" };
@@ -134,11 +137,12 @@ export function readWaiting(picked: string) {
 }
 
 /** The options with what is picked among them, so a value the list does not know can still be seen and taken back. */
-export function withPicked<O extends Option>(field: Pick<Listed<O>, "options" | "load">, picked: readonly string[]): readonly (O | Option)[] {
-  const { options } = field;
+export function withPicked<O extends Option>(field: Pick<Listed<O>, "options" | "load" | "chosen">, picked: readonly string[]): readonly (O | Option)[] {
+  const isIn = (list: readonly Option[], value: string) => list.some((o) => o.value === value);
+  const known = [...field.options, ...(field.chosen ?? []).filter((c) => !isIn(field.options, c.value))];
   // What a search found keeps its name in the Picker itself.
-  if (field.load) return options;
-  return [...options, ...picked.filter((value) => value !== "" && !options.some((o) => o.value === value)).map((value) => ({ value, label: value }))];
+  if (field.load) return known;
+  return [...known, ...picked.filter((value) => value !== "" && !isIn(known, value)).map((value) => ({ value, label: value }))];
 }
 
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 });
@@ -158,8 +162,8 @@ export function wordsOf(field: Field, value: FilterValue | undefined): string | 
     const preset = field.presets?.find((p) => sameRange(p, range));
     if (preset) return preset.label;
     const [min, max] = [range.min, range.max].map((n) => (n === undefined ? undefined : before(field.unit) + number.format(n)));
-    if (min === undefined) return `Up to ${max}${after(field.unit)}`;
-    return max === undefined ? `${min}${after(field.unit)} or more` : `${min} to ${max}${after(field.unit)}`;
+    if (min === undefined) return say("Up to {max}", { max: `${max}${after(field.unit)}` });
+    return max === undefined ? say("{min} or more", { min: `${min}${after(field.unit)}` }) : say("{from} to {to}", { from: min, to: `${max}${after(field.unit)}` });
   }
   return String(value);
 }

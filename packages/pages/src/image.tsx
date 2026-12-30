@@ -17,7 +17,11 @@ const ImageComponent = createContext<ComponentType<ImageProps> | null>(null);
  * The image every component renders, for a framework's own: next/image, for one, given `fill`, since the box has its shape already.
  * Without it every image is a plain <img>, lazy unless it has priority.
  */
-export function ImageProvider(props: { component: ComponentType<ImageProps>; children: ReactNode }) {
+export function ImageProvider(props: {
+  /** What every component draws in place of the plain element. */
+  component: ComponentType<ImageProps>;
+  children: ReactNode;
+}) {
   return <ImageComponent.Provider value={props.component}>{props.children}</ImageComponent.Provider>;
 }
 

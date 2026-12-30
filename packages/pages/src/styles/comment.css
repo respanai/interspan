@@ -18,9 +18,13 @@
   color: var(--interspan-color-text-secondary);
 }
 .interspan-comment-author {
+  overflow-wrap: anywhere;
+  min-width: 0;
   color: var(--interspan-color-text);
 }
 .interspan-comment-meta {
+  overflow-wrap: anywhere;
+  min-width: 0;
   color: var(--interspan-color-text-tertiary);
 }
 .interspan-comment-quote {

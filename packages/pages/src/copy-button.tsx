@@ -2,6 +2,8 @@
 import { useRef, useState, type ReactNode, type Ref } from "react";
 import { Tooltip } from "./tooltip";
 import { flag } from "./flag";
+import { say } from "./words";
+import { WordButton } from "./word-button";
 
 /**
  * Copies text. Where the clipboard API is refused (an insecure page, a frame without permission), the older
@@ -29,12 +31,12 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Copies text, then holds a "copied" state for a moment. */
-export function useCopy(text: string, onCopied?: () => void) {
+/** Copies text, then holds a "copied" state for a moment. A function says the text when it is copied, for what changes with no drawing. */
+export function useCopy(text: string | (() => string), onCopied?: () => void) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = () =>
-    copyText(text).then((isCopied) => {
+    copyText(typeof text === "string" ? text : text()).then((isCopied) => {
       if (!isCopied) return;
       clearTimeout(timer.current);
       setCopied(true);
@@ -52,7 +54,7 @@ export function CopyLabel(props: { isCopied: boolean; done?: string; children: R
   return (
     <span className="interspan-button-label" data-swap="" data-copied={flag(props.isCopied)} aria-live="polite">
       <span>{props.children}</span>
-      <span>{props.done ?? "Copied"}</span>
+      <span>{props.done ?? say("Copied")}</span>
     </span>
   );
 }
@@ -74,7 +76,7 @@ export function CopyButton(props: { text: string }) {
   const [copied, copy] = useCopy(props.text);
   return (
     <button className="interspan-code-copy" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? say("Copied") : say("Copy")}</span>
     </button>
   );
 }
@@ -83,10 +85,10 @@ export function CopyButton(props: { text: string }) {
 export function CopyCode(props: { text: string; children: ReactNode }) {
   const [copied, copy] = useCopy(props.text);
   return (
-    <Tooltip content={copied ? "Copied" : "Copy"} open={copied || undefined}>
-      <button className="interspan-code" type="button" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
+    <Tooltip content={copied ? say("Copied") : say("Copy")} open={copied || undefined}>
+      <WordButton className="interspan-code" data-copy={props.text} data-copied={flag(copied)} onClick={copy}>
         {props.children}
-      </button>
+      </WordButton>
     </Tooltip>
   );
 }
@@ -96,11 +98,15 @@ export function CopyCode(props: { text: string; children: ReactNode }) {
  * that is shown short, and answers "Copied" in place. `text` is what it copies when that is not what it shows. For a name
  * from code use Code with `copy`.
  */
-export function CopyText(props: { children: string; text?: string }) {
+export function CopyText(props: {
+  children: string;
+  /** What it copies, when that is not what it shows. */
+  text?: string;
+}) {
   const text = props.text ?? props.children;
   const [copied, copy] = useCopy(text);
   return (
-    <Tooltip content={copied ? "Copied" : "Copy"} detail={text === props.children ? undefined : text} open={copied || undefined}>
+    <Tooltip content={copied ? say("Copied") : say("Copy")} detail={text === props.children ? undefined : text} open={copied || undefined}>
       <button className="interspan-copy-text" type="button" data-copied={flag(copied)} onClick={copy}>
         {props.children}
       </button>

@@ -1,0 +1,15 @@
+/* Amount: a number in the type around it. Its figures are of one width, so numbers under each other line up. */
+@layer interspan.components {
+.interspan-amount {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.interspan-amount[data-empty] {
+  color: var(--interspan-color-text-tertiary);
+}
+/* Copied, it is the number that shows. */
+.interspan-amount > .interspan-visually-hidden {
+  user-select: none;
+}
+}

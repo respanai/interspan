@@ -25,7 +25,7 @@ export default function DialogHeld() {
         }
       >
         <Text size="body" tone="secondary">
-          This account can't use the app yet. Join the waitlist and we'll write when it opens.
+          This account can’t use the app yet. Join the waitlist and we’ll write when it opens.
         </Text>
       </Dialog>
     </>

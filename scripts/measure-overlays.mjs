@@ -128,6 +128,95 @@ export async function measureOverlays(browser, base, eq) {
     await p.keyboard.press("Escape");
     await has("Left without a value, it waits again", many.getByRole("button", { name: "IP address" }), 0);
 
+    // Toolbar: every control stands on the columns the figures over it do, and the title's ControlColumn on its end.
+    const window0 = p.viewportSize();
+    for (const width of [1440, 900, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await visit("/pages/toolbar/");
+      const off = await p.evaluate(() => {
+        const edges = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.right]; };
+        const row = document.querySelector(".interspan-toolbar-row"), [start] = edges(row), style = getComputedStyle(row);
+        const tracks = style.gridTemplateColumns.split(" ").map(parseFloat), gap = parseFloat(style.columnGap);
+        const lefts = tracks.map((_, i) => start + tracks.slice(0, i).reduce((sum, w) => sum + w + gap, 0));
+        const rights = lefts.map((left, i) => left + tracks[i]);
+        const near = (lines, at) => lines.some((line) => Math.abs(line - at) < 0.6);
+        const wrong = [...row.querySelectorAll(":scope > .interspan-field, .interspan-clearable, .interspan-filters > .interspan-picker, :scope > .interspan-control-column")]
+          .filter((el) => { const [l, r] = edges(el); return !near(lefts, l) || !near(rights, r); }).length;
+        const figures = [...document.querySelectorAll(".example-stage .interspan-cell")].filter((el) => !near(lefts, edges(el)[0])).length;
+        const ends = [row.querySelector(".interspan-control-column"), document.querySelector(".interspan-heading .interspan-control-column")].map(edges);
+        return { wrong, figures, title: Math.abs(ends[0][1] - ends[1][1]) + Math.abs(ends[0][0] - ends[1][0]) };
+      });
+      eq(`Toolbar at ${width}: controls off its columns`, off.wrong, 0);
+      eq(`Toolbar at ${width}: figures off its columns`, off.figures, 0);
+      if (width === 1440) eq("The title's ControlColumn stands over the toolbar's end", off.title, 0, 1);
+    }
+    await p.setViewportSize(window0);
+
+    // One line: a row's figures and menu stand with the name's first line beside its logo, and a button's words stand on the
+    // line of the words beside it, whether a mark comes before them, after them or not at all.
+    const lines = () => p.evaluate(() => {
+      const probe = (el, css) => { const s = document.createElement("span"); s.style.cssText = `display:inline-block;width:0;${css}`; el.prepend(s); const r = s.getBoundingClientRect(); s.remove(); return r; };
+      const base = (el) => probe(el, "height:0").bottom, middle = (el) => { const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+      const table = [...document.querySelectorAll(".interspan-table")].find((el) => el.querySelector("td .interspan-provider-logo"));
+      const rows = table ? [...table.querySelectorAll("tbody tr")].map((row) => {
+        const words = row.querySelector(".interspan-provider-logo + span"), at = base(words), caps = at - probe(words, "height:1cap").height / 2;
+        return Math.max(Math.abs(base(row.children[1]) - at), Math.abs(middle(row.querySelector(".interspan-provider-logo")) - caps), Math.abs(middle(row.querySelector("td:last-child svg")) - caps));
+      }) : [];
+      const buttons = [...document.querySelectorAll(".example-stage .interspan-button:not([data-icon-only]):has(> .interspan-button-icon)")].map((button) => {
+        const line = document.createElement("div"), words = document.createElement("span");
+        button.replaceWith(line); words.textContent = "Words"; line.append(words, button);
+        line.style.cssText = "display:flex;align-items:baseline";
+        const off = Math.abs(base(words) - base(button.querySelector(".interspan-button-label")));
+        line.replaceWith(button);
+        return off;
+      });
+      return { rows: rows.length, row: Math.max(0, ...rows), buttons: buttons.length, button: Math.max(0, ...buttons) };
+    });
+    for (const width of [1440, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await visit("/pages/table/");
+      const table = await lines();
+      eq(`Rows with logos at ${width}`, table.rows, 3);
+      eq(`A row with a logo at ${width} reads from its first line`, table.row, 0, 0.6);
+      // The page is drawn before its script runs; the script tells the width.
+      await p.locator(".interspan-table-edge[aria-valuenow]").first().waitFor();
+      eq(`Column edges at ${width} tell their width`, await p.locator(".interspan-table-edge:not([aria-valuenow])").count(), 0);
+      await visit("/pages/button/");
+      const button = await lines();
+      eq(`Buttons with a mark at ${width}`, Number(button.buttons > 1), 1);
+      eq(`A button with a mark at ${width} stands on its words' line`, button.button, 0, 0.6);
+    }
+    await p.setViewportSize(window0);
+
+    // On a phone: a toolbar in an Inspector fills its column, and a header button in an element of the page's own is a
+    // peer of the one beside it.
+    await p.setViewportSize({ width: 390, height: 900 });
+    await visit("/pages/toolbar/");
+    await p.locator(".example-stage").getByRole("button", { name: "Filters", exact: true }).click();
+    const drawer = await p.evaluate(() => {
+      const row = document.querySelector("dialog[open] .interspan-toolbar-row"), line = row.getBoundingClientRect();
+      const controls = [...row.querySelectorAll(".interspan-clearable, .interspan-segmented, .interspan-filters > .interspan-picker")];
+      return { controls: controls.length, off: Math.max(...controls.map((el) => Math.abs(el.getBoundingClientRect().left - line.left) + Math.abs(el.getBoundingClientRect().right - line.right))) };
+    });
+    eq("Controls in the Inspector's toolbar", drawer.controls, 3);
+    eq("The Inspector's toolbar controls fill its column", drawer.off, 0, 0.6);
+    await visit("/blocks/admin/view/");
+    const peers = await p.evaluate(() => {
+      const heading = document.querySelector('.interspan-page[data-layout="app"] .interspan-page-main .interspan-heading');
+      const actions = document.createElement("div"), span = document.createElement("span"), button = document.createElement("button");
+      actions.className = "interspan-heading-actions";
+      Object.assign(button.dataset, { size: "small", sizeDefault: "", variant: "secondary" });
+      button.className = "interspan-button"; button.innerHTML = '<span class="interspan-button-label">Export</span>';
+      span.append(button.cloneNode(true)); actions.append(button, span);
+      heading.querySelector(":scope > .interspan-heading-actions")?.remove();
+      heading.append(actions);
+      const [a, b] = [button, span.firstChild].map((el) => el.getBoundingClientRect());
+      return { height: b.height, tall: a.height - b.height, wide: a.width - b.width, top: a.top - b.top };
+    });
+    eq("A wrapped header button is a finger high", peers.height, 44);
+    eq("A wrapped header button matches the one beside it", Math.abs(peers.tall) + Math.abs(peers.wide) + Math.abs(peers.top), 0, 0.6);
+    await p.setViewportSize(window0);
+
     // Toasts: three at most, pressable over a modal dialog, reached with F6.
     await visit("/pages/toast/");
     const toasts = p.locator(".interspan-toast:not([data-leaving])");

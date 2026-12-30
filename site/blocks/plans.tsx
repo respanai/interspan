@@ -77,7 +77,7 @@ export default function Plans() {
       <form id="sign-out" action="#signed-out" hidden />
       <Heading
         title="Plans"
-        description="Dock safety · 4 plans"
+        description="Dock safety, 4 plans"
         actions={<Button variant="primary">New plan</Button>}
       />
       <Table

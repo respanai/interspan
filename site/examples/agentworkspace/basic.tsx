@@ -41,8 +41,8 @@ export default function AgentWorkspaceBasic(props: { as?: "h1" | "h2" }) {
       </Inspector> : undefined}
       prompt={<PromptBox fill label="Message" value={text} onChange={setText} onSubmit={send} placeholder="Ask the agent…"
         trailing={<Button size="small" variant="primary" disabled={!text.trim()} onClick={send}>Send</Button>}
-        hint="Enter sends · Shift+Enter adds a line" />}
-      status={<><span>Workstation · /projects/search</span><span>Default model</span></>}
+        hint="Enter sends, Shift+Enter adds a line" />}
+      status={<><span>Workstation, /projects/search</span><span>Default model</span></>}
     >
       <Message role="user" author="Alex">Review search on a phone. Check the empty state and the result list.</Message>
       <Message role="assistant" author="Agent" tag="Agent">I’ll inspect the current flow and compare the empty, loading and populated states.</Message>

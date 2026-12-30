@@ -1,8 +1,11 @@
 // interspan/charts: charts drawn by Interspan, apart from the pages entry so a page with no chart carries none of this.
 export { LineChart, AreaChart } from "./line-chart";
 export { BarChart } from "./bar-chart";
+export { ChartPanel, type ChartPanelProps, type ChartPanelState, type PanelChart } from "./chart-panel";
 export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";
+export { TopLists, type TopItem, type TopListsProps } from "./top-lists";
+export { Summary, type SummaryFigure, type SummaryItem, type SummaryProps } from "./summary";
 export { Change } from "./change";
 export type { GoodWhen } from "./change-of";
 export { Meter, Share } from "./meter";

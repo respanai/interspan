@@ -40,7 +40,7 @@ export const codeHtml = (code: HighlightedCode) =>
         .map((token) => {
           if (!token.color) return escape(token.text);
           const kind = /^var\(--interspan-code-token-([a-z-]+)\)$/.exec(token.color)?.[1];
-          const open = kind && KINDS.has(kind) ? `<span data-token="${kind}">` : `<span style="color:${token.color.replace(/["<>&]/g, "")}">`;
+          const open = kind && KINDS.has(kind) ? `<span data-token="${kind}">` : `<span style="color:${token.color.replace(/["<>&;]/g, "")}">`;
           return `${open}${escape(token.text)}</span>`;
         })
         .join(""),

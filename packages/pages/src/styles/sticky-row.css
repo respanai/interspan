@@ -1,0 +1,56 @@
+/* StickyRow: a row of controls that stays under an app's header and title. sticky-row-place.ts marks the rows it holds and
+   gives each its place. */
+@layer interspan.components {
+.interspan-sticky-row {
+  min-inline-size: 0;
+}
+/* Held, it keeps a step of room over and under its controls, taken back outside, so it rests where it would without. */
+.interspan-sticky-row[data-held] {
+  --interspan-sticky-room: var(--interspan-space-12);
+  position: sticky;
+  top: var(--interspan-sticky-top);
+  /* Over a table's column names, and each row over the next. */
+  z-index: calc(7 - var(--interspan-sticky-order));
+  padding-block: var(--interspan-sticky-room);
+  margin-block: calc(var(--interspan-sticky-room) * -1);
+}
+/* Tabs have their room in them, and their line is their end. */
+.interspan-sticky-row[data-held]:has(.interspan-tabs-list) {
+  --interspan-sticky-room: 0%;
+}
+/* Paper behind it, out past the column by as much as a row's tint or a focus ring reaches. */
+.interspan-sticky-row[data-held]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: calc(var(--interspan-layout-gutter) * -1);
+  background: var(--interspan-color-bg);
+  pointer-events: none;
+}
+/* A table's column names under it end in the line instead. Tabs keep them a step off their own line, on paper too. */
+.interspan-sticky-row[data-names]:has(.interspan-tabs-list)::before {
+  inset-block-end: calc(var(--interspan-space-12) * -1);
+}
+.interspan-sticky-row[data-names] ~ .interspan-table-frame > .interspan-table-wrap > .interspan-table > thead > tr > *::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: var(--interspan-space-12);
+  background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+  pointer-events: none;
+}
+/* The lowest ends in one line, and what passes under it fades. */
+.interspan-sticky-row[data-stuck]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - var(--interspan-size-line));
+  inset-inline: 0;
+  block-size: var(--interspan-space-12);
+  background:
+    linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 0 / 100% var(--interspan-size-line),
+    linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+  pointer-events: none;
+}
+}

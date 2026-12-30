@@ -5,7 +5,11 @@ import type { ReactNode } from "react";
  * On a page with contents beside it, the note sits in the fourth column, level with the paragraph's first line.
  * Narrower, it follows the paragraph on a hairline.
  */
-export function Sidenote(props: { note: ReactNode; children: ReactNode }) {
+export function Sidenote(props: {
+  /** The words in the margin. */
+  note: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div className="interspan-sidenote">
       {props.children}

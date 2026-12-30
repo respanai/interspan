@@ -1,11 +1,21 @@
 import { compact, type ChartFormat } from "./chart-format";
+import { say } from "./words";
 
 /**
  * How much of a limit is used: a budget, a quota, a plan. The bar turns orange at 80 percent and red at the limit.
  */
-export function Meter(props: { label: string; value: number; max: number; format?: ChartFormat }) {
+export function Meter(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label: string;
+  /** How much is used. */
+  value: number;
+  /** The limit. */
+  max: number;
+  /** What the numbers are, which says how they are written. */
+  format?: ChartFormat;
+}) {
   const format = props.format ?? "count";
-  const share = props.max > 0 ? props.value / props.max : 0;
+  const share = props.max > 0 ? props.value / props.max : props.value > 0 ? 1 : 0;
   const tone = share >= 1 ? "error" : share >= 0.8 ? "warning" : undefined;
   return (
     <div className="interspan-meter" data-tone={tone}>
@@ -22,7 +32,7 @@ export function Meter(props: { label: string; value: number; max: number; format
         aria-valuemin={0}
         aria-valuemax={props.max}
         aria-valuenow={Math.min(props.value, props.max)}
-        aria-valuetext={`${compact(props.value, format)} of ${compact(props.max, format)}`}
+        aria-valuetext={say("{value} of {max}", { value: compact(props.value, format), max: compact(props.max, format) })}
       >
         <span className="interspan-meter-fill" style={{ inlineSize: `${Math.min(1, Math.max(0, share)) * 100}%` }} />
       </div>
@@ -35,7 +45,14 @@ export function Meter(props: { label: string; value: number; max: number; format
  * With `goal`, the whole is a goal and not a total: the percent goes past 100, and the bar is green once it is reached and
  * orange before.
  */
-export function Share(props: { value: number; of: number; goal?: boolean }) {
+export function Share(props: {
+  /** This row's part. */
+  value: number;
+  /** The whole. */
+  of: number;
+  /** The whole is a goal: it can go past 100%. */
+  goal?: boolean;
+}) {
   const whole = props.of > 0 ? Math.max(0, props.value / props.of) : 0;
   const part = Math.min(1, whole);
   return (

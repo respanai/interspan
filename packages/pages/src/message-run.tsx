@@ -1,21 +1,27 @@
 import type { ReactNode } from "react";
+import { Anchor } from "./link";
 import { Avatar } from "./avatar";
 import type { MessageRole } from "./message";
+import { say } from "./words";
 
 export type MessageRunProps = {
+  /** Who speaks: a person, the agent or the system. */
   role: MessageRole;
   /** Display label, such as You or Claude Code. */
   author: string;
   /** Replace the visible author with a mark. The author remains its accessible name and hover title. */
   authorIcon?: ReactNode;
+  /** Where the name leads. */
   authorHref?: string;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
+  /** The picture beside the name. */
   avatarSrc?: string;
   /** Omit the avatar and its column while retaining the linked author and tag. */
   hideAvatar?: boolean;
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
   hideSender?: boolean;
+  /** A word after the name: a model, a role. */
   tag?: string;
   /** Full tag value when its visible label is shortened. */
   tagTitle?: string;
@@ -23,8 +29,11 @@ export type MessageRunProps = {
   tagIcon?: ReactNode;
   /** Source label, such as the workspace and account that ran this turn. */
   source?: string;
+  /** Quiet words after the name: a time, a cost. */
   meta?: ReactNode;
+  /** Its buttons. */
   actions?: ReactNode;
+  /** Steps back, as a message that was replaced. */
   dimmed?: boolean;
   /** plain is an open conversation; bubble gives a person's turn a quiet wash and aligns it to the end. */
   variant?: "plain" | "bubble";
@@ -58,7 +67,7 @@ export function MessageRun(props: MessageRunProps) {
               {!props.hideSender ? <>
                 <span className="interspan-message-run-identity">
                   {props.authorHref ? (
-                    <a className="interspan-message-run-author" href={props.authorHref}>{speaker}</a>
+                    <Anchor className="interspan-message-run-author" href={props.authorHref}>{speaker}</Anchor>
                   ) : <span className="interspan-message-run-author">{speaker}</span>}
                   {props.tagIcon || props.tag ? (
                     <span className="interspan-message-run-label" title={props.tagTitle ?? props.tag}>
@@ -83,10 +92,13 @@ export function MessageRun(props: MessageRunProps) {
 export type MessageRunItemProps = {
   /** Persistent thread entry, separate from hover actions. */
   thread?: ReactNode;
+  /** Quiet words after the name: a time, a cost. */
   meta?: ReactNode;
+  /** Its buttons. */
   actions?: ReactNode;
   /** Reveal a raised toolbar beside this message’s footer on hover or keyboard focus. Touch keeps them in flow. */
   floatingActions?: boolean;
+  /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
   children: ReactNode;
 };
@@ -102,14 +114,17 @@ export function MessageRunItem(props: MessageRunItemProps) {
         {props.meta ? <span className="interspan-message-run-meta">{props.meta}</span> : null}
         {inlineActions ? <span className="interspan-message-run-actions">{inlineActions}</span> : null}
       </div> : null}
-      {props.floatingActions && props.actions ? <span className="interspan-message-run-actions" role="group" aria-label="Message actions">{props.actions}</span> : null}
+      {props.floatingActions && props.actions ? <span className="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span> : null}
     </div>
   );
 }
 
 export type MessageQuoteProps = {
+  /** Who wrote it. */
   author: string;
+  /** The first words of the message. */
   excerpt: string;
+  /** Runs on a press, so the page can go to the message. */
   onOpen: () => void;
   /** Pass a separate dismiss button when composing a reply. */
   cancel?: ReactNode;
@@ -123,7 +138,7 @@ export function MessageQuote(props: MessageQuoteProps) {
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M6 3 2 7l4 4M2 7h7a5 5 0 0 1 5 5v1" />
         </svg>
-        <span className="interspan-message-quote-author">{props.cancel ? "Replying to " : ""}<strong>{props.author}</strong></span>
+        <span className="interspan-message-quote-author">{props.cancel ? `${say("Replying to")} ` : ""}<strong>{props.author}</strong></span>
         <span className="interspan-message-quote-excerpt">{props.excerpt}</span>
       </button>
       {props.cancel}
@@ -132,6 +147,7 @@ export function MessageQuote(props: MessageQuoteProps) {
 }
 
 export type MessageReactionProps = {
+  /** The emoji itself. */
   emoji: string;
   /** An image or SVG in place of the emoji for a custom reaction. */
   icon?: ReactNode;
@@ -142,6 +158,7 @@ export type MessageReactionProps = {
   /** Whether the current person reacted. */
   pressed: boolean;
   disabled?: boolean;
+  /** Runs with whether you reacted. */
   onChange: (pressed: boolean) => void;
 };
 
@@ -152,9 +169,9 @@ export function MessageReaction(props: MessageReactionProps) {
     <button
       type="button"
       className="interspan-message-reaction"
-      aria-label={`${props.name} · ${props.users.length} · ${who}`}
+      aria-label={`${props.name}, ${props.users.length}, ${who}`}
       aria-pressed={props.pressed}
-      title={props.disabled ? who : `${who} · ${props.pressed ? "Remove your reaction" : "Add your reaction"}`}
+      title={props.disabled ? who : `${who}. ${props.pressed ? say("Remove your reaction") : say("Add your reaction")}`}
       disabled={props.disabled}
       onClick={() => props.onChange(!props.pressed)}
     >

@@ -1,6 +1,7 @@
-import { Code, Sidenote, Table, Text } from "interspan/pages";
+import { Sidenote, Text } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "A note in the margin, level with the paragraph it belongs to.";
@@ -22,25 +23,13 @@ export default function Page() {
         <Example name="sidenote/basic" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="1" copy>
-                note
-              </Code>,
-              "The remark. A sentence or two.",
-              "Required",
-            ],
-            [
-              <Code key="2" copy>
-                children
-              </Code>,
-              "The paragraph it belongs to.",
-              "Required",
-            ],
-          ]}
-        />
+        <Props
+        of="Sidenote"
+        rows={[
+          ["note", "The remark. A sentence or two."],
+          ["children", "The paragraph it belongs to."],
+        ]}
+      />
       </Section>
       <Source name="sidenote" />
     </Doc>

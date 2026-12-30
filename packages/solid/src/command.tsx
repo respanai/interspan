@@ -1,10 +1,15 @@
+import { createOnPage } from "./on-page";
 import { batch, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { holdPage } from "./hold";
 import { Kbd } from "./kbd";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
+import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
+import { safeHref } from "./link-opening";
 
 /** One thing to find. It opens a page, copies a value such as a token, or runs an action such as a mode switch. */
 export type CommandItem = {
@@ -56,10 +61,23 @@ type CommandProps = {
   placeholder: string;
   /** The groups listed before anything is typed. Without it, the first one. */
   start?: string[];
+  /** Only ⌘K and Ctrl K open it, never / alone. For a reader who turned single-key shortcuts off (WCAG 2.1.4). */
+  chordOnly?: boolean;
 } & (
-  | { icon?: JSX.Element; open?: never; onOpenChange?: never }
+  | {
+    /** A mark before the words. */
+    icon?: JSX.Element;
+    open?: never;
+    onOpenChange?: never;
+  }
   /** Held by the page, which draws its own opener. ⌘K, Ctrl K and / still open it. */
-  | { open: boolean; onOpenChange: (open: boolean) => void; icon?: never }
+  | {
+    /** Whether it is open. */
+    open: boolean;
+    /** Runs when it asks to open or close. */
+    onOpenChange: (open: boolean) => void;
+    icon?: never;
+  }
 );
 
 /**
@@ -135,7 +153,7 @@ export function Command(props: CommandProps) {
       if (e.target instanceof Element && e.target.closest(".interspan-terminal, [role=menu], [role=listbox]")) return;
       if (document.querySelector('dialog[open]:not(.interspan-command), [aria-modal=true]:not(.interspan-command)')) return;
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !props.chordOnly)) {
         e.preventDefault();
         const current = owners.find((owner) => owner.dialog.open);
         if (current) current.hide();
@@ -149,8 +167,9 @@ export function Command(props: CommandProps) {
     });
   });
 
+  const isOnPage = createOnPage(() => dialog);
   createEffect(() => {
-    if (open() && !dialog.open) {
+    if (open() && isOnPage() && !dialog.open) {
       // Every opening starts clean. The browser still paints a closed card during its fade, so it is cleared on the way in.
       batch(() => {
         setQuery("");
@@ -172,8 +191,10 @@ export function Command(props: CommandProps) {
     if (!hit) return;
     const { item } = hit;
     if (item.href !== undefined) {
+      const href = safeHref(item.href);
+      if (href === undefined) return;
       if (isNewTab) {
-        window.open(item.href, "_blank", "noopener");
+        window.open(href, "_blank", "noopener");
         return;
       }
       // Through the link itself, so whatever answers a click on it (a router, a preview) answers this too.
@@ -183,7 +204,7 @@ export function Command(props: CommandProps) {
         return;
       }
       setOpen(false);
-      location.assign(item.href);
+      location.assign(href);
       return;
     }
     if (item.run) {
@@ -201,6 +222,7 @@ export function Command(props: CommandProps) {
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isComposing(e)) return;
     // A search field takes the first Escape to clear itself. Here Escape always closes, typed or not.
     if (e.key === "Escape") {
       e.preventDefault();
@@ -223,7 +245,7 @@ export function Command(props: CommandProps) {
 
   const Row = (row: { hit: Hit<CommandItem>; index: number; hasIcons: boolean }) => {
     const value = row.hit.item.copy;
-    const does = row.hit.item.copy !== undefined ? "Copy" : row.hit.item.run ? "Run" : "Open";
+    const does = row.hit.item.copy !== undefined ? say("Copy") : row.hit.item.run ? say("Run") : say("Open");
     const isCopied = () => value !== undefined && copied() === value;
     const shared = {
       id: `${id}-${row.index}`,
@@ -258,7 +280,7 @@ export function Command(props: CommandProps) {
           )}
         </Show>
         <span class="interspan-command-does" data-copied={isCopied() ? "" : undefined}>
-          {isCopied() ? "Copied" : does}
+          {isCopied() ? say("Copied") : does}
         </span>
       </>
     );
@@ -274,7 +296,7 @@ export function Command(props: CommandProps) {
         }
       >
         {(href) => (
-          <a
+          <Anchor
             {...shared}
             href={href()}
             tabIndex={-1}
@@ -284,7 +306,7 @@ export function Command(props: CommandProps) {
             }}
           >
             <Content />
-          </a>
+          </Anchor>
         )}
       </Show>
     );
@@ -295,7 +317,7 @@ export function Command(props: CommandProps) {
       <Show when={props.open === undefined}>
         <button ref={trigger} class="interspan-command-trigger" type="button" onClick={() => setOpen(true)}>
           {props.icon ? <span class="interspan-command-trigger-icon" aria-hidden="true">{props.icon}</span> : null}
-          <span class="interspan-command-trigger-label">Search</span>
+          <span class="interspan-command-trigger-label">{say("Search")}</span>
           <span class="interspan-command-trigger-keys" data-ready={hasCommandKey() === undefined ? undefined : ""}>
             <Show when={hasCommandKey() === false} fallback={<Kbd>Command</Kbd>}>
               <kbd class="interspan-kbd">Ctrl</kbd>
@@ -318,6 +340,9 @@ export function Command(props: CommandProps) {
           isPressOnVeil = false;
         }}
       >
+        <span class="interspan-visually-hidden" role="status">
+          {copied() === null ? "" : say("Copied")}
+        </span>
         <input
           ref={input}
           class="interspan-command-input"
@@ -351,15 +376,15 @@ export function Command(props: CommandProps) {
               // While it looks, the line keeps its room and says nothing.
               <Show when={!groups().length}>
                 <p class="interspan-command-empty" role="status">
-                  {isLoading() ? "\u00a0" : `Nothing matches “${query().trim()}”`}
+                  {isLoading() ? "\u00a0" : say("No matches for “{query}”", { query: query().trim() })}
                 </p>
               </Show>
             }
           >
             <p class="interspan-command-empty" role="status">
-              Couldn’t search {failed().join(", ")}.{" "}
+              {say("Could not search {places}.", { places: failed().join(", ") })}{" "}
               <button type="button" class="interspan-command-retry" onClick={retry}>
-                Try again
+                {say("Try again")}
               </button>
             </p>
           </Show>
@@ -368,13 +393,13 @@ export function Command(props: CommandProps) {
         <div class="interspan-command-keys" aria-hidden="true">
           <span>
             <Kbd>ArrowUp</Kbd>
-            <Kbd>ArrowDown</Kbd> Move
+            <Kbd>ArrowDown</Kbd> {say("Move")}
           </span>
           <span>
-            <Kbd>Enter</Kbd> Choose
+            <Kbd>Enter</Kbd> {say("Choose")}
           </span>
           <span>
-            <Kbd>Escape</Kbd> Close
+            <Kbd>Escape</Kbd> {say("Close")}
           </span>
         </div>
       </dialog>

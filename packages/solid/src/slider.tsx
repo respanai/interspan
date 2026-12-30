@@ -1,27 +1,39 @@
-import { createUniqueId, Show } from "solid-js";
+import { createUniqueId, onMount, Show, untrack } from "solid-js";
+import { adviseRange } from "./advice";
 import { compact, type ChartFormat } from "./chart-format";
+import { passThrough, type ControlPassThroughProps } from "./flag";
+import { hold, ownValue, type OwnValue } from "./own-value";
 
 /**
  * A value along a range, set by dragging: zoom, volume, a threshold. A hairline track, a square thumb in ink.
  * The label is read out; give `hideLabel` where the row around it already says what it is. `format` shows the value
  * after the track, in a width kept for the longest value, so the track never moves as it changes.
+ * Give `value` and `onChange` to own it, or `defaultValue` to let it keep its own.
  */
 export function Slider(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** The label is read out but not shown, where the row around it already says what it is. */
   hideLabel?: boolean;
+  /** The least it can be. */
   min: number;
+  /** The most it can be. */
   max: number;
+  /** How far apart the values stand: 1 when left out. */
   step?: number;
-  value: number;
-  onChange: (value: number) => void;
   /** Shows the value after the track, written as a Meter writes it: count, money, percent (of 1) or duration. A count
    * keeps as many decimals as `step` has, so 0.7 and 1.0 line up. Leave it out where the page shows the value. */
   format?: ChartFormat;
+  /** Shown, not moved: a value this person may not change. */
   disabled?: boolean;
-}) {
+} & OwnValue<number> & ControlPassThroughProps) {
   const id = createUniqueId();
-  const share = () => (props.max > props.min ? (props.value - props.min) / (props.max - props.min) : 0);
-  const write = (v: number) => written(v, props.format ?? "count", props.step ?? 1);
+  onMount(() => adviseRange(props));
+  const [value, setValue] = ownValue<number>(props, untrack(() => props.min));
+  // A step of nothing would leave the thumb where it is.
+  const step = () => (props.step && props.step > 0 ? props.step : 1);
+  const share = () => (props.max > props.min ? Math.min(1, Math.max(0, (value() - props.min) / (props.max - props.min))) : 0);
+  const write = (v: number) => written(v, props.format ?? "count", step());
   const widest = () => Math.max(write(props.min).length, write(props.max).length);
   return (
     <div class="interspan-slider" data-value={props.format ? "" : undefined}>
@@ -30,18 +42,22 @@ export function Slider(props: {
       </label>
       <input
         id={id}
+        {...passThrough(props)}
         type="range"
         min={props.min}
         max={props.max}
-        step={props.step ?? 1}
-        value={props.value}
+        step={step()}
+        value={value()}
         disabled={props.disabled}
-        onInput={(e) => props.onChange(Number(e.currentTarget.value))}
+        onInput={(e) => {
+          setValue(Number(e.currentTarget.value));
+          hold(e.currentTarget, String(value()));
+        }}
         style={{ "--interspan-slider-share": String(share()) }}
       />
       <Show when={props.format}>
         <output for={id} style={{ "--interspan-slider-widest": String(widest()) }}>
-          {write(props.value)}
+          {write(value())}
         </output>
       </Show>
     </div>

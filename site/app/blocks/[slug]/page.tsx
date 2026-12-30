@@ -18,8 +18,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const category = categoryOf(slug);
   const block = blockOf(slug);
   const path = `/blocks/${slug}/`;
-  if (category) return pageMetadata({ title: `${category.name} blocks · Interspan`, description: `${category.name} screens made only of Interspan components.`, path });
-  if (block) return pageMetadata({ title: `${block.name} block · Interspan`, description: block.description, path });
+  if (category) return pageMetadata({ title: `${category.name} blocks - Interspan`, description: `${category.name} screens made only of Interspan components.`, path });
+  if (block) return pageMetadata({ title: `${block.name} block - Interspan`, description: block.description, path });
   return {};
 }
 

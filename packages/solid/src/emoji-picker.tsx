@@ -1,18 +1,29 @@
 import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 import { Portal } from "solid-js/web";
 import { Button } from "./button";
 import { createPlacement, floatingHost } from "./float";
+import { say } from "./words";
+import { readingKey } from "./tab-stops";
+import { spendPress } from "./press";
 
 /** The value is the stable reaction key. A custom emoji can supply its own mark. */
 export type EmojiChoice = { emoji: string; name: string; icon?: () => JSX.Element };
 export type EmojiGroup = { label: string; icon: string; items: readonly EmojiChoice[] };
 export type EmojiPickerProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A mark before the words. */
   icon: JSX.Element;
+  /** The groups, in order. */
   groups: readonly EmojiGroup[];
+  /** The few shown first. */
   quick?: readonly EmojiChoice[];
+  /** What is chosen. */
   selected?: readonly string[];
+  /** Runs when it opens. */
   onOpen?: () => void;
+  /** Runs with what was picked. */
   onSelect: (emoji: string) => void;
 };
 
@@ -33,13 +44,13 @@ export function EmojiPicker(props: EmojiPickerProps) {
     <>
       <Show when={props.quick?.length}>
         <span class="interspan-emoji-quick">
-          <For each={props.quick}>
+          <Keyed each={props.quick} by={(item) => item.name}>
             {(item) => (
-              <button type="button" aria-label={item.name} aria-pressed={!!props.selected?.includes(item.emoji)} onClick={() => choose(item.emoji)}>
-                {item.icon?.() ?? item.emoji}
+              <button type="button" aria-label={item().name} aria-pressed={!!props.selected?.includes(item().emoji)} onClick={() => choose(item().emoji)}>
+                {item().icon?.() ?? item().emoji}
               </button>
             )}
-          </For>
+          </Keyed>
         </span>
       </Show>
       <Button
@@ -74,7 +85,9 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
   const [panel, setPanel] = createPlacement(() => true, () => props.anchor, "top");
   const outside = (event: Event) => {
     const target = event.target as Node;
-    if (!panel()?.contains(target) && !props.anchor.contains(target)) props.close(false);
+    if (panel()?.contains(target) || props.anchor.contains(target)) return;
+    spendPress(event);
+    props.close(false);
   };
   document.addEventListener("pointerdown", outside, true);
   document.addEventListener("focusin", outside, true);
@@ -108,7 +121,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
     if (index < 0 && event.key !== "ArrowDown") return;
     const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
     const next = ({ ArrowRight: index + 1, ArrowLeft: index - 1, ArrowDown: index < 0 ? 0 : index + columns,
-      ArrowUp: index - columns, Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key];
+      ArrowUp: index - columns, Home: 0, End: buttons.length - 1 } as Record<string, number>)[readingKey(event)];
     if (next === undefined) return;
     event.preventDefault();
     if (next < 0) event.currentTarget.querySelector("input")?.focus();
@@ -121,9 +134,9 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
         <Show when={!query()}>
           <For each={props.quick}>{(item) => button(item, () => 0)}</For>
         </Show>
-        <input aria-label="Search emoji" type="search" placeholder="Search" value={search()} onInput={e => setSearch(e.currentTarget.value)} />
+        <input aria-label={say("Search emoji")} type="search" placeholder={say("Search")} value={search()} onInput={e => setSearch(e.currentTarget.value)} />
       </div>
-      <div class="interspan-emoji-tabs" role="group" aria-label="Categories">
+      <div class="interspan-emoji-tabs" role="group" aria-label={say("Categories")}>
         <For each={props.groups}>
           {(group, i) => (
             <button type="button" aria-label={group.label} aria-pressed={!query() && i() === category()}
@@ -132,7 +145,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
         </For>
       </div>
       <div ref={grid} class="interspan-emoji-grid">
-        <For each={options()} fallback={<span role="status">{props.groups.length ? "No matches" : "Loading…"}</span>}>{button}</For>
+        <For each={options()} fallback={<span role="status">{props.groups.length ? say("No matches") : "\u00a0"}</span>}>{button}</For>
       </div>
     </div>
   );

@@ -1,5 +1,9 @@
 /* CodeGroup: a CodeBlock whose first line holds the names. The open one is ink and stands on the hairline in ink. */
 @layer interspan.components {
+/* No code to show: no empty box. */
+.interspan-code-group:has(> .interspan-code-group-list:empty) {
+  display: none;
+}
 .interspan-code-group-list {
   grid-area: title;
   display: flex;

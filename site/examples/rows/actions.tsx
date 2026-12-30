@@ -16,8 +16,8 @@ const receipt = (
 );
 
 const MAIL = [
-  { id: "1", title: "Priya Raman", description: "Gateway volume tier · If the tier works we can move all traffic next week", trail: "3:26 PM", unread: true },
-  { id: "2", title: "Leo Martins", description: "Order form redlines · Only the termination clause is open", trail: "9:02 AM", unread: false },
+  { id: "1", title: "Priya Raman", description: "If the tier works we can move all traffic next week", trail: "3:26 PM", unread: true },
+  { id: "2", title: "Leo Martins", description: "Only the termination clause is open on the order form", trail: "9:02 AM", unread: false },
   { id: "3", title: "Receipts", icon: receipt, description: "Stripe, AWS, Mercury", trail: "4", unread: false },
 ];
 

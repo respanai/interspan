@@ -12,7 +12,7 @@
       "path": "packages/pages/src/quote.tsx",
       "type": "registry:file",
       "target": "components/interspan/quote.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\n/** Someone's words at lead size, who said them under. */\nexport function Quote(props: { by: string; children: ReactNode }) {\n  return (\n    <figure className=\"interspan-quote\">\n      <blockquote>{props.children}</blockquote>\n      <figcaption>{props.by}</figcaption>\n    </figure>\n  );\n}\n"
+      "content": "import type { ReactNode } from \"react\";\n\n/** Someone's words at lead size, who said them under. */\nexport function Quote(props: {\n  /** Who said it. */\n  by: string;\n  children: ReactNode;\n}) {\n  return (\n    <figure className=\"interspan-quote\">\n      <blockquote>{props.children}</blockquote>\n      <figcaption>{props.by}</figcaption>\n    </figure>\n  );\n}\n"
     },
     {
       "path": "packages/pages/src/styles/quote.css",

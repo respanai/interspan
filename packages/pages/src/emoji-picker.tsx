@@ -3,17 +3,27 @@ import { useEffect, useId, useState, type ReactNode, type KeyboardEvent } from "
 import { createPortal } from "react-dom";
 import { Button } from "./button";
 import { floatingHost, usePlacement } from "./float";
+import { say } from "./words";
+import { readingKey } from "./tab-stops";
+import { spendPress } from "./press";
 
 /** The value is the stable reaction key. A custom emoji can supply its own mark. */
 export type EmojiChoice = { emoji: string; name: string; icon?: () => ReactNode };
 export type EmojiGroup = { label: string; icon: string; items: readonly EmojiChoice[] };
 export type EmojiPickerProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A mark before the words. */
   icon: ReactNode;
+  /** The groups, in order. */
   groups: readonly EmojiGroup[];
+  /** The few shown first. */
   quick?: readonly EmojiChoice[];
+  /** What is chosen. */
   selected?: readonly string[];
+  /** Runs when it opens. */
   onOpen?: () => void;
+  /** Runs with what was picked. */
   onSelect: (emoji: string) => void;
 };
 
@@ -53,7 +63,9 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
   useEffect(() => {
     const outside = (event: Event) => {
       const target = event.target as Node;
-      if (!panel.current?.contains(target) && !props.anchor.contains(target)) props.close(false);
+      if (panel.current?.contains(target) || props.anchor.contains(target)) return;
+      spendPress(event);
+      props.close(false);
     };
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("focusin", outside, true);
@@ -83,7 +95,7 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
     if (index < 0 && event.key !== "ArrowDown") return;
     const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
     const next = ({ ArrowRight: index + 1, ArrowLeft: index - 1, ArrowDown: index < 0 ? 0 : index + columns,
-      ArrowUp: index - columns, Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key];
+      ArrowUp: index - columns, Home: 0, End: buttons.length - 1 } as Record<string, number>)[readingKey(event)];
     if (next === undefined) return;
     event.preventDefault();
     if (next < 0) event.currentTarget.querySelector("input")?.focus();
@@ -93,15 +105,15 @@ function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string
     data-mode={props.mode} id={props.id} role="dialog" aria-label={props.label} tabIndex={-1} onKeyDown={keys}>
     <div className="interspan-emoji-top">
       {!query && props.quick?.map((item) => button(item, 0))}
-      <input aria-label="Search emoji" type="search" placeholder="Search" value={search} onChange={e => setSearch(e.currentTarget.value)} />
+      <input aria-label={say("Search emoji")} type="search" placeholder={say("Search")} value={search} onChange={e => setSearch(e.currentTarget.value)} />
     </div>
-    <div className="interspan-emoji-tabs" role="group" aria-label="Categories">
+    <div className="interspan-emoji-tabs" role="group" aria-label={say("Categories")}>
       {props.groups.map((group, i) => <button type="button" key={group.label} aria-label={group.label}
         aria-pressed={!query && i === category} onClick={() => { setSearch(""); setCategory(i); }}>{group.icon}</button>)}
     </div>
     <div key={query || category} className="interspan-emoji-grid">
       {options.map(button)}
-      {!options.length && <span role="status">{props.groups.length ? "No matches" : "Loading…"}</span>}
+      {!options.length && <span role="status">{props.groups.length ? say("No matches") : "\u00a0"}</span>}
     </div>
   </div>;
 }

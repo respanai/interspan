@@ -29,6 +29,9 @@
       "interspan/pages": [
         "../packages/pages/src/index.ts"
       ],
+      "interspan/docs": [
+        "../packages/pages/src/docs/index.ts"
+      ],
       "interspan/pages/tokens": [
         "../packages/pages/src/tokens.ts"
       ],
@@ -60,6 +63,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "samples",
+    "solid",
+    ".solid"
   ]
 }

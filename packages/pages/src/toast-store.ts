@@ -1,6 +1,7 @@
 // The toasts on screen, kept outside any component so a toast can be raised from anywhere: a handler, a fetch wrapper, a
 // file with no component in it. One file for every framework; Toaster draws what is here.
 
+import { advise, isBuilding } from "./advice";
 import { duration } from "./tokens";
 
 /** note says something happened. success and error say how it ended. warning says it ended with something to know. loading
@@ -17,7 +18,7 @@ export type ToastOptions = {
   action?: { name: string; onSelect: () => void };
   /** The id of a toast to change in place, as `toast` returned it. A toast with that id that has closed is shown again. */
   id?: string;
-  /** Milliseconds until it closes, or false to stay until closed. Left out: 5 seconds, 10 with an action, and an error or
+  /** Milliseconds until it closes, or false to stay until closed. Left out: 5 seconds, 10 with an action (20 for a reader on the keyboard), and an error or
    * loading stays. The clock stops while the toasts are pointed at or hold focus, and while the tab is hidden. */
   closeAfter?: number | false;
 };
@@ -28,6 +29,11 @@ export type ToastEntry = Omit<ToastOptions, "id" | "tone"> & { id: string; tone:
 export const TOAST_LIMIT = 3;
 const READ = 5000;
 const READ_AND_ACT = 10000;
+/** From the keyboard a toast has to be reached first, so it waits twice as long. */
+const REACH_AND_ACT = 20000;
+
+/** Whether the reader last moved with the keys (the mode script notes it on the page). */
+const isKeying = () => typeof document !== "undefined" && document.documentElement.dataset.input === "keyboard";
 
 type Clock = { left: number; since: number; timer?: ReturnType<typeof setTimeout> };
 
@@ -98,6 +104,16 @@ export function dismissToast(id: string) {
   closeToast(id);
 }
 
+let isReminded = false;
+/** A toast with nowhere to show waits, and says nothing. Where the page still has no Toaster a moment later, whoever builds it is told, once. */
+function remind() {
+  if (isReminded || !isBuilding()) return;
+  isReminded = true;
+  setTimeout(() => {
+    if (listeners.size === 0) advise("a toast was raised, and the page has no <Toaster />, so nobody sees it.");
+  }, 1000);
+}
+
 function show(options: ToastOptions): string {
   const { id = `toast-${++count}`, tone = "note", ...rest } = options;
   if (hushed.has(id)) {
@@ -108,7 +124,8 @@ function show(options: ToastOptions): string {
   const old = clocks.get(id);
   if (old) clearTimeout(old.timer);
   clocks.delete(id);
-  const closeAfter = options.closeAfter ?? (tone === "error" || tone === "loading" ? false : options.action ? READ_AND_ACT : READ);
+  const closeAfter = options.closeAfter ?? (tone === "error" || tone === "loading" ? false : options.action ? (isKeying() ? REACH_AND_ACT : READ_AND_ACT) : READ);
+  if (listeners.size === 0) remind();
   if (closeAfter !== false) clocks.set(id, { left: closeAfter, since: 0 });
   set(entries.some((t) => t.id === id) ? entries.map((t) => (t.id === id ? entry : t)) : [...entries, entry]);
   return id;

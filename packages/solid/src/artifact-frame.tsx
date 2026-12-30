@@ -6,7 +6,18 @@ export function ArtifactFrame(props: {
   /** Inline documents are static. Even a caller-supplied sandbox cannot enable scripts. */
   iframeRef?: (el: HTMLIFrameElement) => void;
   children?: JSX.Element;
-} & ({ src?: string; srcDoc?: never; sandbox?: string } | { srcDoc: string; src?: never; sandbox?: never })) {
+} & ({
+  /** The address of what it shows. */
+  src?: string;
+  srcDoc?: never;
+  /** What the page in it may do, as the browser's sandbox names it. */
+  sandbox?: string;
+} | {
+  /** The page itself, as HTML. */
+  srcDoc: string;
+  src?: never;
+  sandbox?: never;
+})) {
   return (
     <Show
       when={props.src || props.srcDoc !== undefined}

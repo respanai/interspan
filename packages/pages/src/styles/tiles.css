@@ -1,4 +1,4 @@
-/* Tiles: a picture at a set shape, its title under it and the meta under that, or the meta over the title.
+/* Tiles: a picture at a set shape, its title under it and the meta under that, or the meta over the title. A badge ends the title's line.
    The title underlines under a pointer. */
 @layer interspan.components {
 .interspan-tiles {
@@ -48,7 +48,31 @@
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
 }
+/* The badge ends the title's first line, on the picture's edge. Its fill is taller than the title's capitals, so its margins
+   give that back: a tile with a badge and one without keep their titles and metas on the same lines. */
+.interspan-tiles-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--interspan-space-12);
+}
+.interspan-tiles-head > .interspan-badge {
+  flex: none;
+  max-inline-size: 50%;
+  margin-block: -1lh;
+}
+/* Unread is a square with no words: it stands on the middle of the title's capitals. */
+.interspan-tiles-head > .interspan-badge[data-tone="unread"] {
+  position: relative;
+  inset-block-end: calc((1cap - var(--interspan-space-8)) / 2);
+  font: inherit;
+}
+.interspan-tiles-head:has(> .interspan-badge[data-tone="unread"]) > .interspan-tiles-title {
+  font-weight: var(--interspan-font-weight-strong);
+}
 .interspan-tiles-title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   text-decoration: underline transparent var(--interspan-size-line);
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);

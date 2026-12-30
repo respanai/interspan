@@ -12,9 +12,9 @@ import "./site.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Interspan", template: "%s · Interspan" },
+  title: { default: "Interspan", template: "%s - Interspan" },
   description:
-    "Interspan is Respan's open source design system. React and SolidJS components, design tokens and an agent skill, installed with npm and one stylesheet. MIT license.",
+    "Open source design system for React and SolidJS: components, charts, page layouts and design tokens. One npm package, one stylesheet, MIT license.",
   applicationName: "Interspan",
 };
 

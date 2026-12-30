@@ -1,3 +1,4 @@
+import { placeRows } from "./sticky-row-place";
 import { zoomAt } from "./zoom";
 
 // The app title can wrap and its filters can change height. Reserve the space
@@ -17,6 +18,7 @@ export function observeAppScroll(page: HTMLElement) {
     main.toggleAttribute("data-scroll-heading", release);
     const top = Math.max(header.getBoundingClientRect().height, release ? 0 : edge);
     html.style.setProperty("--interspan-app-scroll-top", `${top / zoomAt(html)}px`);
+    placeRows();
   };
   const resize = new ResizeObserver(measure);
   resize.observe(header);

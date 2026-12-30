@@ -164,6 +164,10 @@
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
 }
+/* A button is as wide as its words, as everywhere else. */
+.interspan-inspector-section > .interspan-button:not([data-full-width]) {
+  align-self: flex-start;
+}
 .interspan-inspector-section + .interspan-inspector-section {
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
@@ -174,13 +178,13 @@
   letter-spacing: var(--interspan-tracking-body);
   text-box: trim-both cap alphabetic;
 }
-/* Over the page: a sheet as tall as the window, on its end side, as wide as a wide dialog. The veil is a dialog's. It
+/* Over the page: a sheet as tall as the window, on its end side, as wide as a panel of facts needs, so a name and its value read as one line. The veil is a dialog's. It
    comes a short way from its side and fades in, and leaves faster than it came. On a phone it takes the whole window. */
 .interspan-inspector-sheet {
   box-sizing: border-box;
   margin: 0 0 0 auto;
   width: 100%;
-  max-width: calc(var(--interspan-space-168) * 4);
+  max-width: calc(var(--interspan-space-168) * 3);
   height: 100dvh;
   max-height: none;
   padding: 0;
@@ -240,6 +244,11 @@
     padding-inline: var(--interspan-space-24);
   }
 }
+/* Over an app's page its facts are the size of the table's they came from. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-inspector-sheet :is(.interspan-inspector-section, .interspan-inspector-section-name, .interspan-properties) {
+  font-size: var(--interspan-text-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
 @media (max-width: 639px) {
   .interspan-inspector-sheet {
     border: 0;
@@ -265,6 +274,12 @@
   /* A name or value that wraps keeps its lines closer than the next row, so one fact never reads as two. */
   line-height: 1.3;
   letter-spacing: var(--interspan-tracking-body);
+}
+/* With room, a name like "Requests, Nov 2026" keeps to one line. An inspector has none to give. */
+@media (min-width: 640px) {
+  .interspan-properties:not(.interspan-inspector *) {
+    grid-template-columns: var(--interspan-space-168) minmax(0, 1fr);
+  }
 }
 .interspan-properties > div {
   display: contents;

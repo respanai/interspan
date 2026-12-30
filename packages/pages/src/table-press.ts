@@ -1,13 +1,21 @@
 /** What answers a press itself, so the row under it does not. */
 const OWN = "a, button, input, select, textarea, label, summary, [contenteditable='true'], [role='button'], [role='menuitem'], [role='option']";
 
+/** What opens over the page from a cell stands in the row, but is no part of it: a press on its words is not a press on the row. */
+const OVER = "dialog, [popover]";
+/** Whether the element is in something open over the page that this table holds. */
+export const isOver = (target: Element, table: Element) => {
+  const over = target.closest(OVER);
+  return over !== null && table.contains(over);
+};
+
 /** A press on a row's room is a press on what the row opens: its link or button, else its arrow. A press on a control in
  * the row, or one that ends a selection of its words, is not. With Command, Control or the wheel's button a link opens in a new tab. */
 export function pressRow(e: MouseEvent, body: HTMLElement) {
   const target = e.target;
   if (!(target instanceof Element) || !body.contains(target)) return;
   const row = target.closest("tr");
-  if (!row || row.parentElement !== body || target.closest(OWN)) return;
+  if (!row || row.parentElement !== body || target.closest(OWN) || isOver(target, body)) return;
   const control = row.querySelector<HTMLElement>(":scope > td > .interspan-table-open") ?? row.querySelector<HTMLElement>(":scope > td > .interspan-table-lead .interspan-table-arrow");
   if (!control) return;
   const selection = getSelection();

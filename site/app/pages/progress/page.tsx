@@ -1,6 +1,6 @@
-import { Code, Table } from "interspan/pages";
 import { Doc, Example, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "How far a body of work has come, part by part.";
@@ -14,16 +14,16 @@ export default function Page() {
         <Example name="progress/basic" />
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [<Code key="a" copy>label</Code>, "What is measured", "Required"],
-            [<Code key="b" copy>parts</Code>, "name, value; in order, most done first", "Required"],
-            [<Code key="c" copy>total</Code>, "All the work; what no part counts is left bare", "Required"],
-            [<Code key="d" copy>rest</Code>, "The name of what is left: New, To review", "Not counted"],
-            [<Code key="e" copy>note</Code>, "A muted line beside the total: About 12 min left", "None"],
-          ]}
-        />
+        <Props
+        of="Progress"
+        rows={[
+          ["label", "What is measured"],
+          ["parts", "name, value; in order, most done first"],
+          ["total", "All the work; what no part counts is left bare"],
+          ["rest", "The name of what is left: New, To review", "Not counted"],
+          ["note", "A muted line beside the total: About 12 min left"],
+        ]}
+      />
       </Section>
       <Source name="progress" />
     </Doc>

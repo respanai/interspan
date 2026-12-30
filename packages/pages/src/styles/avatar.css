@@ -6,6 +6,13 @@
   gap: var(--interspan-space-8);
   min-width: 0;
 }
+/* The mark's initials are smaller than the words beside it, so an unseen letter in those words' size gives it their line. */
+.interspan-avatar::before {
+  content: "\200b";
+  inline-size: 0;
+  margin-inline-end: calc(var(--interspan-space-8) * -1);
+  text-box: trim-both cap alphabetic;
+}
 .interspan-avatar-mark > img {
   position: absolute;
   inset: 0;

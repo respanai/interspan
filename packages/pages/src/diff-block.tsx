@@ -1,7 +1,9 @@
 import { compact } from "./chart-format";
 import { CopyButton } from "./copy-button";
+import { parseDiff } from "./diff-lines";
 import { flag } from "./flag";
 import { ScrollThumb } from "./scroll-thumb";
+import { say } from "./words";
 
 export type DiffMaxHeight = "compact" | "full";
 
@@ -18,62 +20,13 @@ export type DiffBlockProps = {
   maxHeight?: DiffMaxHeight;
 };
 
-type DiffLineKind = "add" | "del" | "hunk" | "meta" | "ctx";
-type DiffLine = { kind: DiffLineKind; text: string };
-
-function isMetaLine(line: string): boolean {
-  return (
-    line === "---" ||
-    line === "+++" ||
-    line.startsWith("--- ") ||
-    line.startsWith("+++ ") ||
-    line.startsWith("---\t") ||
-    line.startsWith("+++\t") ||
-    line.startsWith("diff --git ") ||
-    line.startsWith("index ") ||
-    line.startsWith("new file mode ") ||
-    line.startsWith("deleted file mode ") ||
-    line.startsWith("old mode ") ||
-    line.startsWith("new mode ") ||
-    line.startsWith("rename from ") ||
-    line.startsWith("rename to ") ||
-    line.startsWith("similarity index ") ||
-    line.startsWith("Binary files ") ||
-    line.startsWith("\\ No newline")
-  );
-}
-
-function parseDiff(diff: string): { lines: DiffLine[]; added: number; removed: number } {
-  if (!diff) return { lines: [], added: 0, removed: 0 };
-  const raw = diff.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
-  const lines: DiffLine[] = [];
-  let added = 0;
-  let removed = 0;
-  for (const text of raw) {
-    if (text.startsWith("@@")) {
-      lines.push({ kind: "hunk", text });
-    } else if (isMetaLine(text)) {
-      lines.push({ kind: "meta", text });
-    } else if (text.startsWith("+")) {
-      added += 1;
-      lines.push({ kind: "add", text });
-    } else if (text.startsWith("-")) {
-      removed += 1;
-      lines.push({ kind: "del", text });
-    } else {
-      lines.push({ kind: "ctx", text });
-    }
-  }
-  return { lines, added, removed };
-}
-
 /** The counts in words, for a screen reader: "12 lines added, 4 removed". */
 function statWords(added: number, removed: number): string {
   const lines = (n: number) => `${n} ${n === 1 ? "line" : "lines"}`;
-  if (added > 0 && removed > 0) return `${lines(added)} added, ${removed} removed`;
-  if (added > 0) return `${lines(added)} added`;
-  if (removed === 0) return "No lines changed";
-  return `${lines(removed)} removed`;
+  if (added > 0 && removed > 0) return say("{added} added, {removed} removed", { added: lines(added), removed });
+  if (added > 0) return say("{added} added", { added: lines(added) });
+  if (removed === 0) return say("No lines changed");
+  return say("{removed} removed", { removed: lines(removed) });
 }
 
 const SQUARES = 5;
@@ -81,7 +34,12 @@ const SQUARES = 5;
  * How many lines a change added and removed, for a row of commits, files or repos: green with a plus, red with a minus,
  * then five squares split by their share. A change under five lines gets a square a line; what is left stays gray.
  */
-export function DiffStat(props: { added: number; removed: number }) {
+export function DiffStat(props: {
+  /** Lines added. */
+  added: number;
+  /** Lines removed. */
+  removed: number;
+}) {
   const share = (n: number) => Math.floor((n * SQUARES) / Math.max(props.added + props.removed, SQUARES));
   const green = share(props.added);
   const red = share(props.removed);

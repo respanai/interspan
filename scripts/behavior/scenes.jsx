@@ -1,0 +1,437 @@
+// Small pages that put a component where it can go wrong: with a page that refuses, with new data while in use, inside
+// another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
+// pointer and keyboard, and says what must be true.
+import * as I from "interspan-under-test";
+import { BarChart, ChartPanel, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { mount, once, useValue } from "framework";
+
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+
+/** What the page was told, in order. */
+window.told = [];
+const tell = (name) => (value) => window.told.push(value === undefined ? name : `${name} ${value}`);
+const nothing = () => {};
+const three = ["One", "Two", "Three"].map((label) => ({ value: label.toLowerCase(), label }));
+/** A page that asks for its data again and gets new objects with the same names. */
+const usePolled = () => {
+  const [count, set] = useValue(0);
+  window.poll = () => set((n) => n + 1);
+  return count;
+};
+const Open = (props) => <Button variant="secondary" onClick={props.onClick}>Open</Button>;
+
+/** Dates as Safari writes them, "Nov 3 at 6:56 PM" where Chromium has a comma. There is no Safari to run here. */
+const asSafari = () => {
+  const own = Object.getOwnPropertyDescriptor(Intl.DateTimeFormat.prototype, "format").get;
+  Object.defineProperty(Intl.DateTimeFormat.prototype, "format", { configurable: true, get() { return (at) => own.call(this)(at).replace(/, (?=\d+:\d\d)/, " at "); } });
+};
+
+const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1}`, cost: (i * 37) % 120, calls: i === 3 ? null : i + 0.25 }));
+panelRows[0].route = "=SUM(A1)";
+
+const scenes = {
+  topLists: () => (
+    <div id="lists" style={{ width: "320px" }}>
+      <TopLists lists={[
+        { label: "Gateway", items: [{ name: "Rate limited", value: "41%", href: "#limited", help: "Too many a minute." }, { name: "Timed out", value: "12%" }, { name: "Overloaded", value: "3%", help: "No room." }] },
+        { label: "Customer", items: [{ name: "Bad request", value: "22%", href: "#bad" }] },
+        { label: "Empty", items: [] },
+        { label: "Other", items: [{ name: "Hung up", value: "3%" }] },
+      ]} />
+    </div>
+  ),
+  // A column that stands under the rest, and rows whose words are long and short.
+  underTable: () => (
+    <div style={{ padding: "24px" }}>
+      <Table
+        label="Benchmarks"
+        columns={[{ name: "Measure" }, { name: "Against the bar", hideName: true, wide: true, under: true }, { name: "Repo", fold: true }, { name: "Team" }, { name: "Typical", align: "end", narrow: true }, { name: "Points", align: "end", narrow: true }]}
+        rows={[
+          { heading: "Output", trail: "A name and a trail, which take no column of their own" },
+          ["Lines/week", "5% of the bar, said at a length that takes more than the one line a phone has", "one", "2.1K", "9K", "11 of 50"],
+          { id: "commits", open: true, detail: "What is under a row is as wide as the table, and moves no column of it either.", cells: ["Commits/week", "2%", "one", "Backend and data", "35", "3 of 20"] },
+          ["Score", "37%", "one", "37%", "70%", "37 of 100"],
+          ["Hours", "", "one", "4", "28", "–"],
+        ]}
+        footer={["Total", "", "", "", "142", "–"]}
+      />
+    </div>
+  ),
+  // The same with a code too long for a phone beside a short one.
+  underCodes: () => <Table label="Props" columns={[{ name: "Prop", nowrap: true }, { name: "What it does", under: true }, { name: "Default", narrow: true }]} rows={[[<I.Code>links, search, actions, nav, apps, secondary, language</I.Code>, "As on Page", "small in an app, else large"], [<I.Code>size</I.Code>, "Its height", "None"]]} />,
+  // What folds under a person, a name with an owner and plain words: pictures, a badge, words.
+  foldedTable: () => {
+    const cells = (first) => [first, <I.Row gap={4}><I.Award name="First" art="crown" count={2} /><I.Award name="Second" art="rocket" count={1} /></I.Row>, <I.Badge tone="warning">Away</I.Badge>, "Engineering", "someone@example.com"];
+    return (
+      <div style={{ padding: "24px" }}>
+        <Table label="People" columns={[{ name: "Name" }, ...["Awards", "Status", "Role", "Email"].map((name) => ({ name, fold: true }))]} rows={[
+          { id: "a", href: "#a", cells: cells(<I.Avatar name="Ada" showName />) },
+          cells(<I.Avatar name="Ada" showName />),
+          cells(<Text as="span" size="heading">Ada</Text>),
+          cells("Ada"),
+        ]} />
+      </div>
+    );
+  },
+  // What a finger meets on a phone: long names that wrap, a box before a row's own link, small fields.
+  phoneGaps: () => {
+    const long = "llama-5-405b-instruct-turbo-long-context-preview";
+    return (
+      <div style={{ padding: "24px" }}>
+        <Stack gap={24}>
+          <Table
+            label="Models"
+            columns={[{ name: "Model" }, { name: "Spend", align: "end" }]}
+            selection={{ selected: [], onChange: (ids) => tell("chose")(ids.join()) }}
+            rows={[
+              { id: "a", href: "#a", cells: [<I.Name wrap name={long} />, "$4"] },
+              { id: "b", href: "#b", cells: [<I.Name wrap mark={<I.ProviderLogo name="anthropic" decorative />} name={long} />, "$4"] },
+              { id: "c", detail: "More", cells: ["Short", "$4"] },
+            ]}
+          />
+          <I.Properties items={[{ name: "Model", value: <I.Name wrap name={long + long} /> }, { name: "Next", value: "Here" }]} />
+          <Field size="small" label="Name" name="name" />
+          <Select size="small" label="Plan" name="plan" options={[{ value: "team", label: "Team" }]} />
+          <Field size="small" type="date" label="Day" name="day" />
+          <Field size="small" label="Find" hideLabel name="find" />
+          <Table
+            label="Plugins"
+            columns={[{ name: "Plugin" }, { name: "Uses", fold: true }, { name: "On", narrow: true }]}
+            rows={[
+              ["Inbox", ""],
+              ["Chat", "Inbox, artifacts"],
+            ].map(([name, uses]) => [name, uses, <I.Switch label={`Turn on ${name}`} hideLabel name={name} />])}
+          />
+        </Stack>
+      </div>
+    );
+  },
+  // An app whose account does more than sign out.
+  accountMenu: () => (
+    <I.Page
+      layout="app"
+      name="App"
+      brand={{ logo: <svg width="16" height="16" viewBox="0 0 16 16" />, href: "#home", label: "App" }}
+      nav={{ current: "#home", groups: [{ name: "Work", items: [{ name: "Home", href: "#home", icon: <svg width="16" height="16" viewBox="0 0 16 16" /> }] }] }}
+      account={{ name: "ada@example.com", items: [{ name: "Profile", href: "#profile", icon: <svg width="16" height="16" viewBox="0 0 16 16" /> }, { name: "Appearance", onSelect: nothing, icon: <svg width="16" height="16" viewBox="0 0 16 16" /> }] }}
+    >
+      <I.Text>Home</I.Text>
+    </I.Page>
+  ),
+  // Hours and days counted in UTC, on a page counted in Los Angeles, then on none.
+  chartZones: () => {
+    const hours = ["12", "13", "14", "15"].map((h, i) => ({ at: `2026-12-12T${h}:00:00Z`, n: i + 1 }));
+    const days = ["10", "11", "12", "13"].map((d, i) => ({ at: `2026-12-${d}`, n: i + 1 }));
+    return (
+      <div style={{ width: "480px" }}>
+        <I.TimeZone name="America/Los_Angeles">
+          <LineChart label="Given" data={hours} x="at" y="n" timeZone="UTC" onZoom={nothing} />
+          <LineChart label="Around" data={hours} x="at" y="n" />
+          <BarChart label="Other days" data={days} x="at" y="n" timeZone="UTC" />
+          <BarChart label="Same days" data={days} x="at" y="n" />
+        </I.TimeZone>
+        <LineChart label="Lone days" data={days} x="at" y="n" timeZone="UTC" />
+        <LineChart label="Reader" data={hours} x="at" y="n" />
+      </div>
+    );
+  },
+  datesInDialog: () => (
+    <Dialog open onClose={nothing} title="Runs">
+      <Table label="Runs" columns={[{ name: "Run" }, { name: "Started" }, ...["Spend", "Requests", "Errors", "Latency"].map((name) => ({ name, align: "end" }))]} rows={[["Transcription", <I.Time value="2025-10-22T13:00:00Z" format="moment" />, "$1,204.50", "48,210", "12", "412 ms"]]} />
+    </Dialog>
+  ),
+  // A chat beside the page: it goes on while closed, follows what is new, and stands over a dialog that opened it.
+  sidePanel: () => {
+    const [open, setOpen] = useValue(false);
+    const [width, setWidth] = useValue(undefined);
+    const [lines, setLines] = useValue(40);
+    const [isAsking, setIsAsking] = useValue(false);
+    window.write = () => setLines((n) => n + 5);
+    window.openAlone = () => setOpen(true);
+    return (
+      <Page
+        layout="app"
+        header="both"
+        home="#"
+        brand={{ logo: "App", href: "#", label: "App" }}
+        nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}
+        panel={
+          <I.SidePanel
+            open={open()}
+            onClose={() => { tell("close")(); setOpen(false); }}
+            title="Assistant"
+            follow
+            width={width()}
+            onResize={(to) => { tell("width")(to ?? "own"); setWidth(() => to); }}
+            actions={<Menu label="Recent" items={[{ name: "One", onSelect: tell("one") }]} />}
+            foot={<I.PromptBox label="Message" value="" onChange={nothing} onSubmit={() => setLines((n) => n + 1)} />}
+          >
+            <Switch label="Kept" />
+            <div id="lines" style={{ height: `${lines() * 24}px` }}>{lines()} lines</div>
+          </I.SidePanel>
+        }
+      >
+        <Button onClick={() => setOpen(true)}>Assistant</Button>
+        <Button onClick={() => setIsAsking(true)}>Budget</Button>
+        <Dialog open={isAsking()} onClose={() => setIsAsking(false)} title="Budget">
+          <Button onClick={() => setOpen(true)}>Ask</Button>
+        </Dialog>
+      </Page>
+    );
+  },
+  // A chart with its actions: a menu that waits, a dialog with its rows, a file, a place to link to.
+  chartPanel: () => {
+    const [state, setState] = useValue(undefined);
+    window.fail = () => setState(() => ({ kind: "error", message: "It did not answer", retry: tell("retry") }));
+    window.settle = () => setState(() => undefined);
+    return (
+      <I.Section wide name="Usage">
+        <ChartPanel id="cost" name="Cost by route" help="Before credits." value={7140} previous={7000} format="money" data={panelRows} state={state()} chart={{ kind: "bar", x: "route", y: [{ key: "cost", name: "Cost" }, { key: "calls", name: "Calls" }] }} elsewhere={{ label: "Open in PostHog", href: "#there" }} onResetZoom={tell("reset")} />
+      </I.Section>
+    );
+  },
+  // As a page that is still on its way: the row is there before it is shown.
+  tabLinks: () => (
+    <div id="late" style={{ display: "none", width: "320px" }}>
+      <I.TabLinks label="Metrics" current="Promotions" tabs={["Overview", "Usage", "Providers", "Website", "Promotions", "Product"].map((name) => ({ name, href: `#${name}` }))} />
+    </div>
+  ),
+  // The same names, opened by a link and by a press: words alone, then a person.
+  wrappedNames: () => (
+    <div style={{ width: "360px" }}>
+      {[(name) => name, (name) => <I.Avatar kind="user" name={name} showName />].map((draw, i) => {
+        const cells = () => [draw("anthropic/claude-sonnet-5-6 with extended thinking for the Europe gateway, production traffic only"), "$640"];
+        return <I.Table label={String(i)} columns={[{ name: "Model" }, { name: "Spend", align: "end" }]} rows={[{ id: "link", cells: cells(), href: "#a" }, { id: "press", cells: cells(), onOpen: tell("opened") }]} />;
+      })}
+    </div>
+  ),
+  sizedTable: () => <I.Table label="Keys" columns={[{ name: "Name" }, { name: "Team", sortable: true }, { name: "", narrow: true }]} rows={[{ id: "a", cells: ["Production", "Growth", ""] }]} selection={{ selected: [], onChange: nothing }} onSort={nothing} onResize={nothing} />,
+  nestedTable: () => (
+    <I.Table label="Keys" columns={[{ name: "Name" }]} rows={[false, true].map((header) => ({ id: String(header), cells: ["Production"], open: true, detail: <I.Table label="Models" header={header} columns={[{ name: "Model" }]} rows={[["gpt-5.5"]]} /> }))} />
+  ),
+  accordion() {
+    const [count, setCount] = useValue(3);
+    const [isOpen, set] = useValue(true);
+    window.openSpend = () => set(true);
+    return (
+      <I.Accordion
+        items={[
+          { id: "errors", name: `Errors (${count()})`, content: "Failed today", onOpenChange: tell("errors"), end: <Button size="small" onClick={() => { tell("clear")(); setCount(0); }}>Clear</Button> },
+          { id: "spend", name: "Spend", content: "By model", open: isOpen(), onOpenChange: (on) => { tell("spend")(on); set(on); }, end: "$1.2K" },
+          { name: "Kept", content: "The page says no", open: false, onOpenChange: tell("kept") },
+          { name: "Alerts", content: "Who hears", disabled: true },
+          { name: "Notes", content: "What to know", defaultOpen: true, onOpenChange: tell("notes") },
+        ]}
+      />
+    );
+  },
+  stepper() {
+    const [seats, set] = useValue(7);
+    return <Stepper label="Seats" min={1} step={5} value={seats()} onChange={(n) => { tell("seats")(n); set(n); }} />;
+  },
+  refusedDialog() {
+    const [isOpen, set] = useValue(false);
+    return <><Open onClick={() => set(true)} /><Dialog title="Edit key" open={isOpen()} onClose={() => tell("asked")()} actions={<Button variant="primary">Save</Button>}><Text>Words not saved</Text></Dialog></>;
+  },
+  dialogInForm() {
+    const [isOpen, set] = useValue(false);
+    return (
+      <form onSubmit={(e) => { e.preventDefault(); tell("page form")(); }}>
+        <Field label="Name" name="name" />
+        <Open onClick={() => set(true)} />
+        <Dialog kind="form" title="Add key" open={isOpen()} onClose={() => set(false)} submitLabel="Add" onSubmit={() => { tell("dialog form")(); }}><Field label="Key" name="key" /></Dialog>
+      </form>
+    );
+  },
+  dialogError() {
+    const [isOpen, set] = useValue(false);
+    const [team, setTeam] = useValue("one");
+    return <><Open onClick={() => set(true)} /><Dialog kind="form" title="New key" open={isOpen()} onClose={() => set(false)} submitLabel="Create" onSubmit={() => { throw new FieldError({ team: "This team is full." }); }}><Picker variant="field" kind="one" label="Team" name="team" options={three} value={team()} onChange={setTeam} /></Dialog></>;
+  },
+  dialogInRow() {
+    const [isOpen, set] = useValue(false);
+    return <Table label="Keys" columns={[{ name: "Name" }, { name: "" }]} rows={[{ id: "a", onOpen: () => tell("row")(), cells: ["Production", <span><Open onClick={() => set(true)} /><Dialog title="Delete key" open={isOpen()} onClose={() => set(false)} actions={<Button variant="primary">Delete</Button>}><Text>Requests with it stop.</Text></Dialog></span>] }]} />;
+  },
+  refusedControls: () => <Stack><Switch label="Live" checked={false} onChange={nothing} /><Checkbox label="Invoices" name="c" checked={false} onChange={nothing} /><RadioGroup label="Plan" name="r" options={three} value="two" onChange={nothing} /><Select label="Team" name="s" options={three} value="two" onChange={nothing} /><Slider label="Zoom" min={0} max={5} value={2} onChange={nothing} /></Stack>,
+  ownControls: () => <Stack><Switch label="Live" onChange={nothing} /><Slider label="Zoom" min={0} max={5} defaultValue={2} /><Segmented label="Mode" options={three} /><Stepper label="Seats" defaultValue={3} /></Stack>,
+  unlistedSelect: () => <form><Select label="Model" name="model" options={three} value="retired" onChange={nothing} /></form>,
+  resetForm: () => <form><Field label="Expires" name="day" type="date" /><OneTimeCode label="Code" name="code" /><Button type="reset" variant="secondary">Reset</Button></form>,
+  popoverInPopover: () => <Popover label="Outer"><Stack><Text>Outside</Text><Popover label="Inner"><Field label="In" name="in" /></Popover></Stack></Popover>,
+  pickerInDialog: () => <Dialog title="Filter" open onClose={() => tell("dialog")()} actions={<Button variant="primary">Done</Button>}><Picker kind="one" label="Team" options={three} value="one" onChange={nothing} /></Dialog>,
+  times() {
+    asSafari();
+    const [zone, set] = useValue("UTC");
+    window.setZone = set;
+    return (
+      <I.TimeZone name={zone()}>
+        <p><I.Time value="2020-11-03T18:56:00Z" until="2020-11-03T19:12:00Z" format="moment" /></p>
+        <p><I.Time value="2020-11-03" format="day" /></p>
+        <p><I.Time value={Date.now() - 117_000} /></p>
+        <p><I.Time value={null} empty="Never" /></p>
+      </I.TimeZone>
+    );
+  },
+  amounts: () => <p>{[[4204.5, "money"], [4, "money"], [932.71, "money"], [4000, "count"], [0.12, "percent"], [48_213, "count", "requests"], [840, "count"], [3.2e12, "count"], [0.00042, "percent"], [-0.0031, "money"], [18_330, { money: "EUR" }], [null, "count"]].map(([value, format, unit]) => <span><I.Amount value={value} format={format} unit={unit} />; </span>)}</p>,
+  names: () => {
+    const long = "Customer support assistant for the European region";
+    const mark = () => <I.ProviderLogo name="openai" decorative />;
+    return (
+      <div style={{ width: "200px" }}>
+        <p>Plain words</p>
+        <p>On <I.Name name="Atlas" mark={mark()} href="#atlas" /></p>
+        <p><I.Name name={long} mark={mark()} href="#long" /></p>
+        <p><I.Name name="Claude Opus 5.5" code="claude-opus-5-5" state={{ tone: "error", label: "Blocked" }} /></p>
+        <p><I.Name name="Claude Opus 5.5" code="claude-opus-5-5" match="opus-5" /></p>
+        <p><I.HoverCard onArrive={tell("arrived")} preview={<Summary name={long} href="#card" state={{ tone: "error", label: "Blocked" }} />}><I.Name name={long} href="#in-card" state={{ tone: "error", label: "Blocked" }} /></I.HoverCard></p>
+        <I.Table label="Names" columns={[{ name: "Name" }, { name: "Cost" }]} rows={[[<I.Name name={long} mark={mark()} />, "$640"]]} />
+      </div>
+    );
+  },
+  // Everything takes more than one row, and each thing on it keeps its own press.
+  wrapped: () => (
+    <div style={{ width: "150px", display: "grid", gap: "40px", padding: "40px" }}>
+      <I.LinkRow label="Pages" current="#one" items={["One", "Two", "Three", "Four", "Five", "Six"].map((name) => ({ name, href: `#${name}` }))} />
+      <I.Breadcrumb items={["Projects", "Atlas", "Settings", "Members", "Roles"].map((name) => ({ name, href: `#${name}` }))} />
+      <Segmented label="Range" value="one" onChange={nothing} options={three} />
+      <Text>Give <I.Code copy="one">one</I.Code>, <I.Code copy="two">two</I.Code>, <I.Code copy="three">three</I.Code>, <I.Code copy="four">four</I.Code> or <I.Code copy="five">five</I.Code>.</Text>
+      <Summary name="Atlas" links={["Overview", "Usage", "Models", "Routes", "Limits", "Finance", "Risk"].map((label) => ({ label, href: `#${label}` }))} />
+    </div>
+  ),
+  // A table that brings its own toolbar, one with an action, and parts in parts.
+  wideSections: () => {
+    const Tool = () => <I.Toolbar><Field label="Search" hideLabel name="q" type="search" value="" onChange={nothing} /></I.Toolbar>;
+    const Rows = () => <Table label="Rows" columns={[{ name: "Name" }]} rows={[["One"]]} />;
+    return (
+      <Page layout="app" brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#">
+        <Heading title="Usage" />
+        <I.Section wide name="Routes" count={1204}><div><Stack><Tool /><Rows /></Stack></div></I.Section>
+        <I.Section wide name="Keys" count="50+" action={<Button size="small" variant="secondary">New key</Button>}>
+          <Tool />
+          <Heading title="By owner" />
+          <Heading title="By team" size="title" />
+          <I.Section wide name="Old keys"><Heading title="Unused" /></I.Section>
+        </I.Section>
+      </Page>
+    );
+  },
+  figures: () => (
+    <div style={{ width: "304px" }}>
+      <Summary
+        name="Customer support assistant for the European region" code="customer-support-eu" line="Team plan" state={{ tone: "error", label: "Payment failed" }}
+        figures={[{ label: "Balance", value: 4, format: "money" }, { label: "Ledger est. margin", help: "Before fees.", value: 0.12, format: "percent" }, { label: "Spend over 30 days", value: 932.71, format: "money", note: "in 2.1K" }]}
+      />
+    </div>
+  ),
+  summaries() {
+    const [state, set] = useValue("loading");
+    window.setState = set;
+    const read = (value) => (state() === "loading" ? undefined : value);
+    return (
+      <Summary
+        name="Atlas" href="#atlas" line={read("Team plan")} loading={state() === "loading"} error={state() === "failed" ? "Timed out." : undefined}
+        figures={[{ label: "Balance", value: read(-182.4), format: "money", tone: "error", note: "3 days" }, { label: "Spend", value: read(3820), format: "money", previous: 3210 }]}
+        trend={{ label: "Spend", values: read([1, 3, 2]) }}
+        facts={[{ name: "Owner", value: read("Maya Patel") }]}
+        list={{ label: "Top models", format: "money", items: read([{ name: "One", value: 2410 }, { name: "Two", value: 980 }, { name: "Three", value: 430 }]) }}
+        links={[{ label: "Usage", href: "#usage" }]}
+      />
+    );
+  },
+  refresh() {
+    const [state, set] = useValue("fresh");
+    window.setState = set;
+    const run = () => ({ state: state(), since: state() === "running" ? Date.now() - 5000 : undefined });
+    return <Stack>{[undefined, "Sync from OpenRouter"].map((label) => <div><I.Refresh source="Stripe" label={label} updated={Date.now() - 3.5 * 3_600_000} onRefresh={tell("read")} {...run()} /></div>)}</Stack>;
+  },
+  pendingButton() {
+    const [isPending, set] = useValue(false);
+    return <Button variant="primary" pending={isPending()} onClick={() => { tell("saved")(); set(true); }}>Save</Button>;
+  },
+  openedByKeys: () => <Stack><Field label="Starts" name="day" type="date" required /><Menu label="Export" items={[{ name: "As CSV", onSelect: nothing }]} /><Picker kind="range" label="Period" presets={three} latest="2026-12-22" value={{ preset: "one" }} onChange={nothing} /></Stack>,
+  describedConfirm: () => <Dialog kind="confirm" title="Delete key" consequence="Requests with it stop." confirmLabel="Delete" open onClose={nothing} onConfirm={nothing} />,
+  emptyMenu: () => <Menu label="Actions" items={[]} />,
+  composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
+  polledTabs() {
+    const count = usePolled();
+    return <Tabs label="Key" variant="line" tabs={[{ name: "Notes", content: once(() => <Field label="Note" name="note" />) }, { name: "Usage", count: count(), content: "" }]} />;
+  },
+  polledTable() {
+    const count = usePolled();
+    return <Table label="Keys" columns={[{ name: "Name" }, { name: "Requests" }]} rows={[0, 1].map((i) => ({ id: `r${i}`, detail: once(() => <Field label="Note" name={`n${i}`} />), cells: [`Row ${i}`, String(count())] }))} />;
+  },
+  polledForm() {
+    const count = usePolled();
+    return <form><RadioGroup label="Plan" name="plan" options={three.map((o) => ({ ...o, label: `${o.label} ${count()}` }))} /><Select label="Team" name="team" options={three.map((o) => ({ ...o, label: `${o.label} ${count()}` }))} /></form>;
+  },
+  polledRows() {
+    const count = usePolled();
+    return <Rows label="Threads" items={[0, 1, 2].map((i) => ({ id: `r${i}`, title: `Row ${i}`, trail: count(), onOpen: nothing }))} />;
+  },
+  rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
+  movedNav() {
+    const [at, set] = useValue("/a");
+    window.go = set;
+    return <Nav current={at()} groups={[{ name: "Docs", items: [{ name: "A", href: "/a" }, { name: "Deep", items: [{ name: "One", href: "/deep/one" }] }] }]} />;
+  },
+  twiceNamed: () => <Command placeholder="Search" open onOpenChange={nothing} items={[{ group: "Pages", title: "Usage", href: "/usage" }, { group: "Pages", title: "Usage by key", href: "/usage/key" }]} sources={[{ name: "Pages", load: async () => [{ group: "Pages", title: "Usage", href: "/usage" }] }]} />,
+  anchors: () => <Steps items={["安装", "Install", "Install"].map((title) => ({ title, content: "" }))} />,
+  numbers: () => <Stack><Stat label="a" value={999_950} /><Stat label="b" value={119_700} format="duration" /><Stat label="c" value={999.6} format="duration" /><LineChart label="Few" data={[{ at: 1, v: 0 }, { at: 2, v: 1 }]} x="at" y={[{ key: "v", name: "Few" }]} /></Stack>,
+  gaps: () => <Sparkline label="Gaps" values={[4, null, 9, null, 6, 7]} />,
+  long: () => <LineChart label="Long" data={Array.from({ length: 150_000 }, (_, at) => ({ at, v: at % 100 }))} x="at" y={[{ key: "v", name: "Long" }]} />,
+  nothing: () => <div><Tabs label="T" variant="line" tabs={[]} /><I.Accordion items={[]} /><Rows items={[]} /><I.CodeGroup label="C" items={[]} /><Segmented label="S" options={[]} value="" onChange={nothing} /></div>,
+  heldRows() {
+    const [isTall, set] = useValue(false);
+    window.grow = set;
+    const Controls = () => <I.StickyRow><I.Toolbar><Field label="Search" hideLabel name="q" type="search" /></I.Toolbar></I.StickyRow>;
+    return (
+      <I.Page layout="app" header="side" home="/" brand={{ logo: <Text as="span" size="heading">Acme</Text>, href: "/", label: "Acme" }} nav={{ current: "/a", groups: [{ name: "App", items: [{ name: "A", href: "/a" }] }] }}>
+        <div id="work">
+          <header id="bar" style={{ position: "sticky", top: "var(--interspan-size-header)", height: "50px", "z-index": 20, zIndex: 20 }}>Projects</header>
+          <I.StickyRow><I.TabLinks label="Project" current="Usage" tabs={[{ name: "Usage", href: "#usage" }, { name: "Logs", href: "#logs" }]} /></I.StickyRow>
+          <section><Controls /><div style={{ height: "1000px" }} /></section>
+          <section><I.StickyRow><div style={{ height: isTall() ? "260px" : "32px" }}>Scope</div></I.StickyRow><div style={{ height: "2000px" }} /></section>
+          <div style={{ overflow: "auto" }}><Controls /></div>
+        </div>
+      </I.Page>
+    );
+  },
+  fittedSwitch() {
+    const [view, set] = useValue("one");
+    const Switch3 = () => <Segmented label="View" options={[{ value: "one", label: "Requests" }, { value: "two", label: "All" }, { value: "three", label: "Tokens" }]} value={view()} onChange={set} />;
+    return <Stack><I.Heading title="Usage" actions={<I.ControlColumn><Switch3 /></I.ControlColumn>} /><I.Toolbar end={<Switch3 />}><Switch3 /></I.Toolbar></Stack>;
+  },
+  longId() {
+    const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
+    return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
+  },
+  // Rows with actions of their own, as an inbox, in both directions of reading.
+  rowActions: () => {
+    const items = ["One", "Two", "Three"].map((title) => ({ id: title, title, topic: "Topic", description: "First words", trail: "9:02 AM", onOpen: () => tell("open")(title), actions: ["Archive", "Star"].map((label) => ({ label, icon: <svg />, onSelect: () => tell(label)(title) })) }));
+    return <div style={{ padding: "24px" }}><Rows across label="Mail" items={items} /><div dir="rtl"><Rows across label="Mail, right to left" items={items} /></div></div>;
+  },
+  // Its styles read what the page is off attributes the components set, so each must be there in both.
+  told: () => (
+    <Page
+      brand={{ logo: "A", label: "Acme", href: "#" }}
+      name="Acme"
+      home="#"
+      layout="app"
+      header="both"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Projects", icon: <svg />, items: [{ name: "One", href: "/one" }] }, { name: "Usage", href: "/usage" }] }], current: "/one" }}
+    >
+      <Heading size="display" title="Usage" tools={<Picker kind="one" label="Days" hideLabel options={three} value="one" onChange={nothing} />} />
+      <Table
+        label="Keys"
+        columns={["Name", "Team", "Region", "Model", "Owner", "State", "Notes"].map((name, j) => ({ name, fold: j > 3 }))}
+        rows={[["a", "b", "c", "d", "e", "f", "g"]]}
+      />
+    </Page>
+  ),
+};
+
+let leave;
+window.show = (name) => {
+  leave?.();
+  window.told.length = 0;
+  leave = mount(scenes[name], document.querySelector("#root"));
+};

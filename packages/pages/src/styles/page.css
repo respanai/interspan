@@ -52,7 +52,7 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-page-main > .interspan-section + .interspan-section {
   margin-top: calc(var(--interspan-layout-section) - var(--interspan-space-40));
 }
-.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-actions) {
+.interspan-page:is([data-layout="app"], [data-layout="screen"], [data-layout="door"]) .interspan-heading[data-size="display"] :is(.interspan-heading-title, .interspan-heading-name, .interspan-heading-actions) {
   font: var(--interspan-font-title);
   letter-spacing: var(--interspan-tracking-title);
 }
@@ -89,6 +89,15 @@
      every page of the app. */
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] {
     grid-template-rows: minmax(var(--interspan-control-small-height), auto);
+  }
+  /* The title's first line stands on the middle of that height, however many lines it or its badges take. */
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] > :is(.interspan-heading-title, .interspan-heading-name):not(.interspan-app-frame-bar *) {
+    align-self: start;
+    margin-block-start: calc((var(--interspan-control-small-height) - 1cap) / 2);
+  }
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading[data-size="display"] > .interspan-heading-actions:not(.interspan-app-frame-bar *) {
+    align-self: start;
+    margin-block: 0;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
     position: sticky;
@@ -133,6 +142,19 @@
       animation-range: 0 var(--interspan-space-24);
     }
   }
+}
+/* What an app holds in its work passes under the header, never over it. */
+.interspan-page[data-layout="app"] .interspan-page-main {
+  isolation: isolate;
+}
+/* Held rows pass under the title when what holds them ends, and while one stands there the work fades under it, not under
+   the header or the title (StickyRow). */
+.interspan-page[data-rows] .interspan-page-main > .interspan-heading[data-size="display"] {
+  z-index: 8;
+}
+.interspan-page[data-rows="stuck"] > .interspan-header::after,
+.interspan-page[data-rows="stuck"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
+  visibility: hidden;
 }
 /* A door: one task alone, in the middle of the window. As much room is kept under the work as the header and the page's
    top take above it, so the door sits on the window's own middle and not low in it. Two equal spacers and not centring,
@@ -228,9 +250,9 @@
     animation: none;
   }
 }
-/* The browser scrolls focused items clear of the app header and title. */
+/* The browser scrolls focused items clear of the app header, its title and the rows held under them (StickyRow). */
 :root[data-interspan-page] {
-  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-space-24));
+  scroll-padding-block-start: calc(var(--interspan-app-scroll-top) + var(--interspan-app-scroll-rows, 0%) + var(--interspan-space-24));
 }
 /* An app's bars hold still: a pull past the top or the end moves nothing. A finger keeps the pull, which reloads the page. */
 @media (hover: hover) and (pointer: fine) {
@@ -249,6 +271,8 @@
     height: var(--interspan-space-12);
     pointer-events: none;
     background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+    /* Nothing scrolls, nothing fades: then the animation does not run. */
+    opacity: 0;
     animation: interspan-page-fade both;
     animation-timeline: scroll(root block);
     animation-range: 0 var(--interspan-space-12);
@@ -260,7 +284,7 @@
 @media (min-width: 640px) {
   /* Whatever takes focus or is linked to scrolls clear of the held header and footer, never under them. */
   :root[data-interspan-footer="fixed"] {
-    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-space-24)));
+    scroll-padding-block-start: max(calc(var(--interspan-size-header) + var(--interspan-space-16)), calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-app-scroll-rows, 0%) + var(--interspan-space-24)));
     scroll-padding-block-end: calc(var(--interspan-size-header) + var(--interspan-space-16));
   }
   .interspan-page[data-footer="fixed"] > .interspan-page-foot {
@@ -283,6 +307,8 @@
       inset-inline: 0;
       height: var(--interspan-space-12);
       pointer-events: none;
+      /* Nothing scrolls, nothing fades: then the animation does not run. */
+      opacity: 0;
       animation: interspan-page-fade both;
       animation-timeline: scroll(root block);
     }
@@ -456,7 +482,7 @@
   position: absolute;
   inset: calc(var(--interspan-space-8) * -1);
 }
-.interspan-nav-folder:has([aria-current="page"]) > button {
+.interspan-nav-folder[data-holds] > button {
   color: var(--interspan-color-text);
 }
 /* On the name's baseline, one cap high, so the trimmed name keeps the height of a page link beside it. */
@@ -646,6 +672,11 @@
 @media (max-width: 639px) {
   .interspan-header-home {
     gap: var(--interspan-space-8);
+  }
+  /* In larger text the button's words give way, never the menu after it. */
+  .interspan-header-end,
+  .interspan-header-actions {
+    min-inline-size: 0;
   }
   .interspan-header-end {
     gap: var(--interspan-space-16);
@@ -863,6 +894,8 @@
     margin-block: calc(var(--interspan-space-24) * -1) calc(var(--interspan-space-40) * -1);
     pointer-events: none;
     background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
+    /* Nothing scrolls, nothing fades: then the animation does not run. */
+    opacity: 0;
     animation: interspan-page-fade both;
     animation-timeline: scroll(nearest block);
     animation-range: 0 var(--interspan-space-24);
@@ -956,6 +989,16 @@
 }
 .interspan-menu .interspan-nav a {
   width: auto;
+}
+/* An app's groups stand further apart than their rows, which are a finger high. */
+.interspan-page[data-layout="app"] .interspan-menu .interspan-nav {
+  gap: var(--interspan-space-40);
+}
+/* Search is one tap on a phone: its keys are for a keyboard. */
+@media (max-width: 639px) {
+  .interspan-header-actions .interspan-kbd {
+    display: none;
+  }
 }
 .interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button, li > button)::after {
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
@@ -1112,12 +1155,12 @@
 }
 /* A page's icon leads its name, 8 before it, an icon's size, in the name's own ink. The name keeps its trim, so a line with
    an icon is as tall as one without. */
-.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) {
+.interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] {
   display: flex;
   align-items: center;
   gap: var(--interspan-space-8);
 }
-.interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-icon) > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
+.interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
   text-box: trim-both cap alphabetic;
 }
 .interspan-nav-icon {
@@ -1158,8 +1201,18 @@
 .interspan-footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--interspan-space-8) var(--interspan-space-24);
+  gap: var(--interspan-space-16) var(--interspan-space-24);
   list-style: none;
+}
+@media (pointer: coarse) {
+  .interspan-footer,
+  .interspan-footer-links {
+    row-gap: calc(var(--interspan-size-target) - var(--interspan-space-8));
+  }
+  /* A list's rows are nearer than a finger is high: each menu keeps to its own row. */
+  .interspan-nav-actions > .interspan-button::after {
+    inset-block: calc(var(--interspan-space-4) / -2);
+  }
 }
 /* Everything in the foot is set at label size. A logo in the note stands on the baseline at capital height. */
 .interspan-footer svg {
@@ -1308,13 +1361,24 @@
   text-box: trim-both cap alphabetic;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
-/* Trimmed to its capitals, a link's rows are measured from ink: 16 apart, 24 on a phone, as the lab. The press area is a full target. */
+/* Trimmed to its capitals, a link's rows are measured from ink: 16 apart, 24 on a phone, as the lab. The press area
+   takes half of what is between two rows, so it never takes the other's. */
 .interspan-footer-group a::after,
 .interspan-footer-social a::after {
   content: "";
   position: absolute;
-  inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset: calc(var(--interspan-space-8) * -1);
+}
+@media (pointer: coarse) {
+  .interspan-footer-group ul {
+    gap: var(--interspan-space-24);
+  }
+  .interspan-footer-group a::after {
+    inset-block: calc(var(--interspan-space-12) * -1);
+  }
+  .interspan-footer-social a::after {
+    inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  }
 }
 /* Social marks are soft, as the line they stand on. */
 .interspan-footer-social a {
@@ -1389,6 +1453,12 @@
     gap: var(--interspan-space-24);
   }
 }
+@media (pointer: coarse) {
+  .interspan-footer-bottom,
+  .interspan-footer-legal {
+    row-gap: calc(var(--interspan-size-target) - var(--interspan-space-8));
+  }
+}
 .interspan-footer-social {
   display: flex;
   align-items: center;
@@ -1429,8 +1499,12 @@
    and take only the room its capitals do, as the actions do. */
 @media (min-width: 640px) {
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))) {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) minmax(0, auto);
     column-gap: var(--interspan-space-8);
+  }
+  /* Its actions get a column only when it has some: an empty one would keep its gap at the page's edge. */
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))):has(> .interspan-heading-actions) {
+    grid-template-columns: minmax(min(40%, var(--interspan-space-104)), 1fr) minmax(0, auto) auto;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]:has(> .interspan-heading-tools .interspan-picker):not(:has(> .interspan-heading-tools :is(.interspan-field, .interspan-select, .interspan-segmented):not([popover] *))) > .interspan-heading-tools {
     grid-column: 2;
@@ -1447,8 +1521,12 @@
   font-weight: var(--interspan-font-weight-strong);
   letter-spacing: var(--interspan-tracking-body);
 }
+/* A line or two under an app's title is not reading text: it runs as wide as a settings group before it wraps. */
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-heading > .interspan-heading-description {
+  max-inline-size: calc(var(--interspan-space-168) * 4);
+}
 /* A table's caption there names a part of the page, as a section's name does, so the two are set alike. */
-.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main > .interspan-table-frame caption {
+.interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-table-frame caption {
   font-weight: var(--interspan-font-weight-strong);
   color: var(--interspan-color-text);
 }
@@ -1471,10 +1549,14 @@
   /* Under the site's bar the column ends where the bar does, up to a 1920 window. */
   .interspan-page[data-layout="app"][data-bar][data-width="column"] .interspan-page-main,
   .interspan-page[data-layout="app"][data-bar] .interspan-page-main:has(> .interspan-section[data-named]) {
-    max-inline-size: calc(var(--interspan-space-104) * 14);
+    max-inline-size: calc(var(--interspan-space-104) * 14 + var(--interspan-space-64));
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-section[data-named] {
-    grid-template-columns: minmax(var(--interspan-space-104), 1fr) minmax(0, calc(var(--interspan-space-168) * 4));
+    grid-template-columns: clamp(var(--interspan-space-104), 100% - var(--interspan-space-168) * 4 - var(--interspan-layout-gutter), var(--interspan-space-168) * 3) minmax(0, 1fr);
+  }
+  /* A name never stands further than three modules from its part: past that, the part grows to the column's edge. */
+  .interspan-page[data-layout="app"] .interspan-page-main > .interspan-section[data-named] > .interspan-section-content {
+    max-inline-size: none;
   }
 }
 /* Under the desktop width the name stands over its part, so in one column the part runs to the same edge as a table or a chart on the next page. */
@@ -1529,7 +1611,7 @@
   }
 }
 @container (min-width:560px) {
-  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table th:first-child:not([data-narrow]) {
+  .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-section-content .interspan-table:not([data-wide]) th:first-child:not([data-narrow]) {
     width: auto;
   }
 }

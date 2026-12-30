@@ -1,0 +1,18 @@
+{
+  "name": "interspan-time-zone",
+  "type": "registry:component",
+  "title": "Interspan time-zone",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json"
+  ],
+  "docs": "Import once, in the root layout: .",
+  "files": [
+    {
+      "path": "packages/pages/src/time-zone.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/time-zone.tsx",
+      "content": "\"use client\";\nimport { createContext, useContext, type ReactNode } from \"react\";\n\nconst Zone = createContext<string | undefined>(undefined);\n\n/**\n * The time zone everything inside is counted in: each Time, and each chart that names none of its own. Put one around the\n * app, and a switch between UTC and local changes them all.\n */\nexport function TimeZone(props: {\n  /** By its name: \"UTC\", \"America/Los_Angeles\". */\n  name: string;\n  children: ReactNode;\n}) {\n  return <Zone.Provider value={props.name}>{props.children}</Zone.Provider>;\n}\n\n/** The name of the zone around a part of the page. undefined where there is none. */\nexport const useTimeZone = () => useContext(Zone);\n"
+    }
+  ]
+}

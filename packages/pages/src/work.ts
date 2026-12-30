@@ -1,5 +1,7 @@
 // Shared by React, Solid and the copyable registry item.
+import { say, type Word } from "./words";
 export type WorkTagProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
   /** A category color from the data source. Only three or six hex digits with a leading # are accepted. */
   color?: string;
@@ -29,25 +31,31 @@ export type WorkGroup = {
 };
 
 export type WorkBoardProps = {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** A list, or a board of columns. */
   view: "list" | "board";
+  /** The groups, in order. */
   groups: readonly WorkGroup[];
+  /** What is chosen. */
   selected?: string | null;
   disabled?: boolean;
+  /** Runs with what was pressed, so the page can open it. */
   onOpen: (id: string) => void;
   /** Without this action, cards open but cannot be dragged or moved. */
   onMove?: (id: string, groupId: string) => void;
+  /** Runs with the group a new item was asked for in. */
   onCreate?: (groupId: string) => void;
 };
 
 export const workColor = (value?: string) =>
   value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? { "--interspan-work-color": value } : undefined;
 
-export const priorities = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];
+export const priorities: Word[] = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];
 
 export function workLabel(item: WorkItem) {
-  return [item.identifier, item.title, item.priority === undefined ? undefined : priorities[item.priority],
-    item.assignee === null ? "Unassigned" : item.assignee?.name, item.project, item.meta,
+  return [item.identifier, item.title, item.priority === undefined ? undefined : say(priorities[item.priority] ?? "No priority"),
+    item.assignee === null ? say("Unassigned") : item.assignee?.name, item.project, item.meta,
     ...item.tags?.map(tag => tag.label) ?? []].filter(Boolean).join(", ");
 }
 

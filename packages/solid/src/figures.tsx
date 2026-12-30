@@ -1,4 +1,5 @@
-import { For, Show, type JSX } from "solid-js";
+import { Show, type JSX } from "solid-js";
+import { Keyed } from "./keyed";
 
 export type FigureItem = {
   value: string;
@@ -8,7 +9,19 @@ export type FigureItem = {
 };
 
 /** Leave all three out and the figures are read. Give them and they choose, by name, what is drawn under them. */
-type FiguresChoice = { value?: undefined; onChange?: never; label?: never } | { value: string; onChange: (name: string) => void; /** What is chosen, read out: "Chart". */ label: string };
+type FiguresChoice = {
+  /** The key of the chosen one. */
+  value?: undefined;
+  onChange?: never;
+  label?: never;
+} | {
+  /** The key of the chosen one. */
+  value: string;
+  /** Runs with the new value. */
+  onChange: (name: string) => void;
+  /** What is chosen, read out: "Chart". */
+  label: string;
+};
 
 /**
  * A few numbers that matter, side by side: each a figure over its name. Four to a row, two on a phone.
@@ -16,6 +29,7 @@ type FiguresChoice = { value?: undefined; onChange?: never; label?: never } | { 
  * the chosen one stands on an ink line.
  */
 export function Figures(props: {
+  /** What it holds, in order. */
   items: FigureItem[];
   /** New figures are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
@@ -31,27 +45,27 @@ export function Figures(props: {
       when={props.value !== undefined}
       fallback={
         <dl class="interspan-figures" aria-busy={props.loading || undefined}>
-          <For each={props.items}>
+          <Keyed each={props.items} by={(item) => item.name}>
             {(item) => (
               <div>
-                <dt>{item.name}</dt>
-                <dd>{item.value}</dd>
+                <dt>{item().name}</dt>
+                <dd>{item().value}</dd>
               </div>
             )}
-          </For>
+          </Keyed>
         </dl>
       }
     >
       <div class="interspan-figures" data-choice="" role="group" aria-label={props.label} aria-busy={props.loading || undefined}>
-        <For each={props.items}>
+        <Keyed each={props.items} by={(item) => item.name}>
           {(item) => (
-            <Show when={!item.still} fallback={<div>{words(item)}</div>}>
-              <button type="button" aria-pressed={item.name === props.value} onClick={() => props.onChange?.(item.name)}>
-                {words(item)}
+            <Show when={!item().still} fallback={<div>{words(item())}</div>}>
+              <button type="button" aria-pressed={item().name === props.value} onClick={() => props.onChange?.(item().name)}>
+                {words(item())}
               </button>
             </Show>
           )}
-        </For>
+        </Keyed>
       </div>
     </Show>
   );

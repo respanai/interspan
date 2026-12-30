@@ -2,6 +2,7 @@ import { Button, Code, Stack, Table, Text } from "interspan/pages";
 import { control, font, radius, size } from "interspan/pages/tokens";
 import { Doc, Example, Pair, Section } from "@/components/doc";
 import { docMetadata } from "@/components/meta";
+import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
 const LEAD = "An action. Primary, bracket, secondary, plain or danger.";
@@ -38,7 +39,7 @@ export default function Page() {
       </Section>
       <Section name="Round">
         <Text size="body">
-          Corners are square. A site that wants round ones sets <Code copy>{'data-shape="round"'}</Code> on <Code>html</Code>, once: buttons, fields and tracks take a 6 corner, what floats (dialogs, menus, tooltips) 8, and small marks (checkboxes, badges, thumbs) 4. Set it on any element to round only what is inside.
+          Corners are square. A site that wants round ones sets <Code copy>{'data-shape="round"'}</Code> on <Code>html</Code>, once: buttons, fields and tracks take a 6 px corner, what floats (dialogs, menus, tooltips) 8 px, and small marks (checkboxes, badges, thumbs) 4 px. Set it on any element to round only what is inside.
         </Text>
         <Example name="button/round" />
       </Section>
@@ -47,7 +48,7 @@ export default function Page() {
         <Table
           columns={[{ name: "Prop", nowrap: true }, { name: "Use" }]}
           rows={[
-            ["leftIcon", "A mark before the words, to tell the action apart. 16 in a small button, 20 in a large one, in the label's color."],
+            ["leftIcon", "A mark before the words, to tell the action apart. 16 px in a small button, 20 px in a large one, in the label’s color."],
             ["rightIcon", "A mark after the words, for where it leads: an arrow, a chevron. Same size and color."],
             ["icon and label", "A mark alone, square. The label is read out and shown in a tooltip under a pointer."],
           ]}
@@ -69,13 +70,13 @@ export default function Page() {
       <Section name="Pending">
         <Example name="button/pending" />
         <Text size="body">
-          <Code copy>pending</Code> while its action runs: a ring turns in place of the words and presses do nothing. Size, place and fill stay, so nothing beside it moves. Dialog's buttons do this on their own.
+          <Code copy>pending</Code> while its action runs: a ring turns in place of the words and presses do nothing. Size, place and fill stay, so nothing beside it moves. Dialog’s buttons do this on their own.
         </Text>
       </Section>
       <Section name="Saved">
         <Example name="button/saved" />
         <Text size="body">
-          <Code copy>saved</Code> for a moment after a Save worked: the button says Saved in its own width, so nothing beside it moves. Give it false from the start, so the width already holds both words.
+          <Code copy>saved</Code> for a moment after a Save worked: the button says Saved in its own width, so nothing beside it moves. Pass false until then, not undefined, so the button is wide enough for both words from the first paint.
         </Text>
       </Section>
       <Section name="Copy">
@@ -194,102 +195,34 @@ export default function Page() {
         </Stack>
       </Section>
       <Section name="Props">
-        <Table
-          columns={[{ name: "Prop", nowrap: true }, { name: "Values", under: true }, { name: "Default", tone: "secondary", narrow: true }]}
-          rows={[
-            [
-              <Code key="1" copy>
-                size
-              </Code>,
-              "small, large",
-              "small",
-            ],
-            [
-              <Code key="2" copy>
-                variant
-              </Code>,
-              "primary, bracket, secondary, plain",
-              "secondary",
-            ],
-            [
-              <Code key="3" copy>
-                href
-              </Code>,
-              "Renders a link.",
-              "None",
-            ],
-            [
-              <Code key="dl" copy>
-                download
-              </Code>,
-              "With href, saves the file instead of opening it. A string names the file. Always a plain a.",
-              "None",
-            ],
-            [
-              <Code key="nt" copy>
-                newTab
-              </Code>,
-              "With href: true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.",
-              "Off the site: new tab",
-            ],
-            [
-              <Code key="pf" copy>
-                prefetch
-              </Code>,
-              "With href, passed to the LinkProvider component, for one Next.js Link's prefetch.",
-              "The component's own",
-            ],
-            [
-              <Code key="4" copy>
-                fullWidth
-              </Code>,
-              "Fills its container.",
-              "false",
-            ],
-            [
-              <Code key="5" copy>
-                disabled
-              </Code>,
-              "Cannot be pressed.",
-              "false",
-            ],
-            [
-              <Code key="current" copy>
-                current
-              </Code>,
-              "Names the place someone is in: a button's size, words with no fill, not pressed. Takes size and fullWidth.",
-              "None",
-            ],
-            [
-              <Code key="pending" copy>
-                pending
-              </Code>,
-              "Its action runs: a ring turns in its place, at its size, and presses do nothing. Not on a link or a copy button.",
-              "false",
-            ],
-            [
-              <Code key="saved" copy>
-                saved
-              </Code>,
-              "It worked: the button says Saved in its own width, for as long as this is true. Not on a link or a copy button.",
-              "None",
-            ],
-            [
-              <Code key="6" copy>
-                data-*
-              </Code>,
-              "Passed on as given, for analytics.",
-              "None",
-            ],
-            [
-              <Code key="7" copy>
-                aria-*
-              </Code>,
-              "label, describedby, controls, expanded, haspopup, current; busy while its step runs, live for words that change in place.",
-              "None",
-            ],
-          ]}
-        />
+        <Props
+        of="Button"
+        rows={[
+          ["size", "small, large", "small"],
+          ["variant", "primary, bracket, secondary, plain", "secondary"],
+          ["href", "Renders a link."],
+          ["download", "With href, saves the file instead of opening it. A string names the file. Always a plain a."],
+          ["newTab", "With href: true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.", "Off the site: new tab"],
+          ["prefetch", "With href, passed to the LinkProvider component, for one Next.js Link’s prefetch.", "The component’s own"],
+          ["fullWidth", "Fills its container."],
+          ["disabled", "Cannot be pressed."],
+          ["current", "Names the place someone is in: a button’s size, words with no fill, not pressed. Takes size and fullWidth.", "None"],
+          ["pending", "Its action runs: a ring turns in its place, at its size, and presses do nothing. Not on a link or a copy button."],
+          ["saved", "It worked: the button says Saved in its own width, for as long as this is true. Not on a link or a copy button.", "None"],
+          ["data-*", "Passed on as given, for analytics."],
+          ["aria-*", "label, describedby, controls, expanded, haspopup, current; busy while its step runs, live for words that change in place."],
+          ["leftIcon, rightIcon", "A mark before or after the words"],
+          ["icon, label", "A mark alone, and the name it is read out by"],
+          ["copy", "The text a press copies"],
+          ["onClick", "Runs on a press"],
+          ["onCopied", "Runs once the text is copied"],
+          ["type", "button, submit", "button"],
+          ["name, value", "What the form sends when this button submits it"],
+          ["form", "The id of a form elsewhere on the page"],
+          ["onFocus, onBlur, onKeyDown", "As on a button element"],
+          ["onPointerDown, onPointerMove, onPointerLeave", "As on a button element"],
+        ]}
+      />
       </Section>
       <Source name="button" />
     </Doc>

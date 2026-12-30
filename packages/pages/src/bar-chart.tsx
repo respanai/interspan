@@ -17,6 +17,7 @@ import {
   tableSeries,
   tickFormatter,
   useActive,
+  useHydrated,
   usePlotSize,
   valueAt,
   valueScale,
@@ -31,6 +32,9 @@ import {
   type Series,
 } from "./chart";
 import { useLabelLine } from "./line-chart";
+import { say } from "./words";
+import { highest, lonePoints, pathOf } from "./chart-format";
+import { useTimeZone } from "./time-zone";
 
 /** A line over the bars, at the middle of each. With a `format` of its own it is another kind of number, and is read off a second axis at the end. */
 export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & { format?: ChartFormat };
@@ -38,7 +42,14 @@ export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & 
 /** The keys of a row whose values are addresses, or missing. */
 type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
 
-type Standing<R extends object> = { horizontal?: false; line?: BarChartLine<R>; href?: never; current?: never; values?: never };
+type Standing<R extends object> = {
+  horizontal?: false;
+  /** A series drawn as a line over the bars. */
+  line?: BarChartLine<R>;
+  href?: never;
+  current?: never;
+  values?: never;
+};
 type Lying<R extends object> = {
   /** Names down the side, one bar to a line: a ranking. */
   horizontal: true;
@@ -70,8 +81,13 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const hidden = props.hidden ?? NO_HIDDEN;
   const series = parts.filter((s) => !hidden.includes(s.key));
   const line = over && !hidden.includes(over.key) ? over : undefined;
-  const clock = clockOf(props.timeZone);
+  const around = useTimeZone();
+  const timeZone = props.timeZone ?? around;
+  const clock = clockOf(props.timeZone, around);
   const kind = xKindOf(rows, props.x);
+  // A server counts its days in its own zone, so times left to the reader are written once the page is here.
+  const isHydrated = useHydrated();
+  const isTimed = kind !== "time" || timeZone !== undefined || isHydrated;
   const xs = rows.map((r, i) => xNumber(r, props.x, kind, i, clock));
   const step = kind === "time" ? stepOf(xs) : 1;
   const [plotRef, box] = usePlotSize();
@@ -138,16 +154,17 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const v = valueAt(r, line.key);
     return v === null ? null : { x: (i + 0.5) * band, y: (1 - lineAt(v)) * H, at: lineAt(v) };
   }) : [];
-  const linePath = (from: number, to: number) =>
-    linePoints.slice(from, to).reduce((d, p, i, some) => (p ? `${d}${some[i - 1] ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}` : d), "");
+  const linePlaces = linePoints.map((p) => p && ([p.x, p.y] as const));
+  const linePath = (from: number, to: number) => pathOf(linePlaces.slice(from, to));
 
-  const xLabelOf = (row: R, i: number) => (kind === "time" ? clock.longTime(xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
+  /** What a row is called. Its zone is left off where the words beside it say it. */
+  const xLabelOf = (row: R, i: number, isZoned = true) => (kind === "time" ? clock[isZoned ? "zonedTime" : "longTime"](xs[i] ?? 0, step) : String((row as Record<string, unknown>)[props.x]));
   const isCurrent = (row: R) => props.current !== undefined && props.current !== null && (row as Record<string, unknown>)[props.x] === props.current;
   const valueTicks: Tick[] = scale.ticks.map((t) => ({ at: valueAtAxis(t), label: fmt(t) }));
   const rowTicks: Tick[] = (() => {
     if (!run || !n) return [];
     // Down the side every name has its line; under the plot, as many as fit, on round times where the rows are times.
-    if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i), href: hrefOf(r), isCurrent: isCurrent(r) }));
+    if (horizontal) return rows.map((r, i) => ({ at: 1 - (i + 0.5) / n, label: xLabelOf(r, i, false), href: hrefOf(r), isCurrent: isCurrent(r) }));
     const hours = kind === "time" ? clock.hourLabels(xs, step, fit(W, 6)) : [];
     if (hours.length) return hours.map(({ row, label }) => ({ at: (row + 0.5) / n, label }));
     if (kind === "time" && n > 1) {
@@ -162,12 +179,12 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       // The last label moves in from the plot's end, so a rhythm must leave it that room too.
       const isTight = (every: number) => {
         const ticks = ticksAt(every);
-        return (W / n) * every < Math.max(...ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
+        return (W / n) * every < highest(ticks.map((t) => t.label.length)) * 8 + 40 || clearLabels(ticks, W).length < ticks.length;
       };
       while (every < n && isTight(every)) every++;
       return ticksAt(every);
     }
-    const longest = Math.max(...rows.map((r, i) => xLabelOf(r, i).length));
+    const longest = highest(rows.map((r, i) => xLabelOf(r, i).length));
     const every = Math.ceil(n / fit(W, longest));
     return rows.flatMap((r, i) => (i % every === 0 ? [{ at: (i + 0.5) / n, label: xLabelOf(r, i) }] : []));
   })();
@@ -219,15 +236,15 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const tip = (() => {
     if (active === null || !rows[active]) return null;
     const row = rows[active];
-    if (span) return <ChartTip title={span.map((i) => xLabelOf(rows[i] as R, i)).join(" – ")} rows={[]} at={(active + 0.5) / n} />;
+    if (span) return <ChartTip title={span.map((i, end) => xLabelOf(rows[i] as R, i, end === 1)).join(" – ")} rows={[]} at={(active + 0.5) / n} />;
     const isPartial = props.partial && active === n - 1;
     // Which one a press would choose is said where there is a choice.
     const isAimed = (key: string) => Boolean(props.onSelect) && all.length > 1 && key === aimed;
     const bars = [...series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
     const total = series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
     const lineRow = line ? [{ name: line.name, value: exact(valueAt(row, line.key), line.format ?? format), tone: line.tone, shade: line.shade, isAimed: isAimed(line.key) }] : [];
-    const tipRows = [...bars, ...(series.length > 1 ? [{ name: "Total", value: exact(total, format), total: true }] : []), ...lineRow];
-    const title = `${xLabelOf(row, active)}${isPartial ? ", so far" : ""}`;
+    const tipRows = [...bars, ...(series.length > 1 ? [{ name: say("Total"), value: exact(total, format), total: true }] : []), ...lineRow];
+    const title = isPartial ? say("{date}, so far", { date: xLabelOf(row, active) }) : xLabelOf(row, active);
     const middle = (active + 0.5) / n;
     return horizontal ? (
       <ChartTip title={title} rows={tipRows} at={valueAtAxis(segments[active]?.up ?? 0)} down={middle} />
@@ -263,7 +280,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       loading={props.data === undefined}
       held={props.loading}
       tip={tip}
-      table={<ChartTable label={props.label} rows={rows} xLabel={xLabelOf} series={tableSeries(all, props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={isTimed ? rows : []} xLabel={xLabelOf} x={`${props.x} ${timeZone ?? ""} ${around ?? ""}`} series={tableSeries(all, props.label)} format={format} />}
       on={on}
       zooms={Boolean(props.onZoom)}
     >
@@ -303,6 +320,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
             <>
               <path className="interspan-chart-line" data-tone={line.tone} data-shade={line.shade} d={linePath(0, props.partial && n > 1 ? n - 1 : n)} />
               {props.partial && n > 1 ? <path className="interspan-chart-line" data-tone={line.tone} data-shade={line.shade} data-partial="" d={linePath(n - 2, n)} /> : null}
+              <path className="interspan-chart-line" data-tone={line.tone} data-shade={line.shade} data-lone="" d={lonePoints(linePlaces)} />
               {active !== null && linePoints[active] ? <circle className="interspan-chart-dot" data-tone={line.tone} data-shade={line.shade} cx={linePoints[active].x} cy={linePoints[active].y} r={3} /> : null}
             </>
           ) : null}

@@ -26,7 +26,7 @@ export default function ChatWorkspaceBasic(props: { as?: "h1" | "h2" }) {
     prompt={<PromptBox fill label="Message" value={text} onChange={setText} onSubmit={send} placeholder="Message #design…"
       leading={<Button size="small" variant="plain" onClick={() => setText((t) => t + "@")}>@</Button>}
       trailing={<Button size="small" variant="primary" disabled={!text.trim()} onClick={send}>Send</Button>}
-      hint="Enter sends · Shift+Enter adds a line" />}
+      hint="Enter sends, Shift+Enter adds a line" />}
     status={<span>Team conversation</span>}
   >
     <MessageRun role="user" author="Pat" identity="Pat Kim" avatarSrc="/icon.svg" meta="9:41">

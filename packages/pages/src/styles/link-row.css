@@ -1,5 +1,5 @@
 /* LinkRow: links on one line, soft; the page you are on is ink on an ink rule, so it shows without color too.
-   The row wraps when it is full, and each link is a full touch target. */
+   The row wraps when it is full. Each link is a full touch target, and for a finger the rows stand that far apart. */
 @layer interspan.components {
 .interspan-link-row ul {
   display: flex;
@@ -24,8 +24,15 @@
 .interspan-link-row a::after {
   content: "";
   position: absolute;
-  inset-inline: calc(var(--interspan-space-8) * -1);
-  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset: calc(var(--interspan-space-8) * -1);
+}
+@media (pointer: coarse) {
+  .interspan-link-row ul {
+    row-gap: calc(var(--interspan-size-target) - 1cap);
+  }
+  .interspan-link-row a::after {
+    inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  }
 }
 .interspan-link-row a[aria-current="page"] {
   color: var(--interspan-color-text);

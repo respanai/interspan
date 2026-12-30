@@ -4,6 +4,7 @@ import { mono, type MonoName, type ModeName } from "./tokens";
 import { MODE_KEY, MONO_KEY, SYSTEM_DARK } from "./mode-script";
 import { Tooltip } from "./tooltip";
 import { Segmented } from "./segmented";
+import { say } from "./words";
 
 /** The reader's choice of mode: `system` follows their device, light or dark at any hour, and is where everyone starts. */
 export type ModeChoice = "system" | ModeName;
@@ -46,10 +47,10 @@ export function chooseMode(choice: ModeChoice) {
   } catch {}
 }
 
-const choices: { value: ModeChoice; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
+const choices = (): { value: ModeChoice; label: string }[] => [
+  { value: "system", label: say("System") },
+  { value: "light", label: say("Light") },
+  { value: "dark", label: say("Dark") },
 ];
 
 /**
@@ -59,7 +60,7 @@ const choices: { value: ModeChoice; label: string }[] = [
  */
 export function ModeSetting() {
   const choice = useModeChoice();
-  return <Segmented label="Mode" options={choices} value={choice ?? ""} onChange={(value) => chooseMode(value as ModeChoice)} />;
+  return <Segmented label={say("Mode")} options={choices()} value={choice ?? ""} onChange={(value) => chooseMode(value as ModeChoice)} />;
 }
 
 /**
@@ -70,7 +71,7 @@ export function ModeSetting() {
 export function ModeSwitch() {
   const mode = useMode();
   const next: ModeName = mode === "dark" ? "light" : "dark";
-  const name = `Switch to ${next} mode`;
+  const name = next === "dark" ? say("Switch to dark mode") : say("Switch to light mode");
   return (
     <Tooltip content={name}>
       <button type="button" className="interspan-mode-switch" data-mode={mode} aria-label={name} onClick={() => chooseMode(next)}>
@@ -99,7 +100,7 @@ export function chooseMono(name: MonoName) {
 export function MonoSwitch() {
   const current = useMono();
   return (
-    <span className="interspan-mono-switch" role="group" aria-label="Mono typeface" data-ready={current ? "" : undefined}>
+    <span className="interspan-mono-switch" role="group" aria-label={say("Mono typeface")} data-ready={current ? "" : undefined}>
       {(Object.keys(mono) as MonoName[]).map((name) => (
         <button key={name} type="button" aria-pressed={current === name} onClick={() => chooseMono(name)}>
           {mono[name].name}

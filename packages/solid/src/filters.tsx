@@ -9,6 +9,7 @@ import { Select } from "./select";
 import { tabStops } from "./tab-stops";
 import { isSet, rangeOf, readWaiting, splitFields, waitingOptions, withPicked, withValues, wordsOf } from "./filter-fields";
 import type { FilterComparison, FilterFieldOf, FilterRange, FilterValue, FilterValues } from "./filter-fields";
+import { say } from "./words";
 
 export type { FilterComparison, FilterRange, FilterValue, FilterValues };
 /**
@@ -29,8 +30,12 @@ type Typed = Kind<"text" | "compare" | "range">;
 export function Filters<const Fields extends readonly (FilterField | false | null | undefined)[]>(props: {
   /** In the order they stand, most used first. A false one is left out. */
   fields: Fields;
+  /** What it holds, when the page owns it. */
   value: FilterValues<Fields>;
+  /** Runs with the new value. */
   onChange: (value: FilterValues<Fields>) => void;
+  /** Leaves out Clear all, where the page has one that clears its search too. */
+  hideClear?: boolean;
 }) {
   let row: HTMLDivElement | undefined;
   // The control in focus, while the row or a panel of its has it.
@@ -82,7 +87,8 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
               load={one().load}
               allowTyped={one().allowTyped}
               action={one().action}
-              options={withPicked(one(), [picked()])}
+              options={one().options}
+              chosen={withPicked(one(), [picked()])}
               value={picked()}
               onChange={(next: string) => (next === "" ? clear(at.key) : change({ [at.key]: next }))}
             />
@@ -96,7 +102,8 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
               all={field().all}
               searchFor={field().searchFor}
               load={field().load}
-              options={withPicked(field(), many())}
+              options={field().options}
+              chosen={withPicked(field(), many())}
               value={many()}
               onChange={(next) => change({ [at.key]: next })}
             />
@@ -122,7 +129,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
       ref={row}
       class="interspan-filters"
       role="group"
-      aria-label="Filters"
+      aria-label={say("Filters")}
       onFocusIn={(e) => (focused = e.target)}
       // Focus also leaves a control that is taken away. Only one still there was left on purpose.
       onFocusOut={(e) => {
@@ -136,7 +143,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
       <Show when={split().waiting.length > 0}>
         <Picker
           kind="one"
-          label="More filters"
+          label={say("More filters")}
           value=""
           options={waitingOptions(split().waiting)}
           onChange={(picked: string) => {
@@ -147,7 +154,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
           }}
         />
       </Show>
-      <Show when={set().length > 1}>
+      <Show when={set().length > 1 && !props.hideClear}>
         <Button
           variant="plain"
           onClick={() => {
@@ -156,7 +163,7 @@ export function Filters<const Fields extends readonly (FilterField | false | nul
             change(Object.fromEntries(keys.map((key) => [key, undefined])));
           }}
         >
-          Clear all
+          {say("Clear all")}
         </Button>
       </Show>
     </div>
@@ -197,7 +204,7 @@ function TypedFilter(props: { field: Typed; value: FilterValue | undefined; isAd
 
 const ApplyButton = () => (
   <Button variant="primary" type="submit">
-    Apply
+    {say("Apply")}
   </Button>
 );
 
@@ -213,7 +220,7 @@ function ValueForm(props: { field: Kind<"text" | "compare">; value: string | Fil
   };
   const compare = field.kind === "compare" ? field : undefined;
   const Box = (): JSX.Element => {
-    if (compare?.options) return <Select label={field.label} hideLabel name={field.key} value={value()} onChange={change} error={error()} placeholder="Choose" options={[...compare.options]} />;
+    if (compare?.options) return <Select label={field.label} hideLabel name={field.key} value={value()} onChange={change} error={error()} placeholder={say("Choose")} options={[...compare.options]} />;
     if (compare?.input === "number")
       return <Field label={field.label} hideLabel name={field.key} value={value()} onChange={change} error={error()} type="number" step="any" unit={compare.unit} placeholder={compare.placeholder} autoFocus />;
     return <Field label={field.label} hideLabel name={field.key} value={value()} onChange={change} error={error()} placeholder={field.kind === "text" ? field.placeholder : compare?.placeholder} autoComplete="off" autoFocus />;
@@ -231,7 +238,7 @@ function ValueForm(props: { field: Kind<"text" | "compare">; value: string | Fil
       }}
     >
       <Show when={compare && compare.operators.length > 1 && compare}>
-        {(compare) => <Select label="Comparison" hideLabel name={`${field.key}-operator`} value={operator()} onChange={setOperator} options={[...compare().operators]} />}
+        {(compare) => <Select label={say("Comparison")} hideLabel name={`${field.key}-operator`} value={operator()} onChange={setOperator} options={[...compare().operators]} />}
       </Show>
       <Box />
     </Form>
@@ -259,8 +266,8 @@ function RangeForm(props: { field: Kind<"range">; value: FilterRange | undefined
         )}
       </Show>
       <Row gap={8}>
-        <Field label="At least" name={`${field.key}-min`} type="number" step="any" unit={field.unit} value={min()} onChange={setMin} autoFocus />
-        <Field label="At most" name={`${field.key}-max`} type="number" step="any" unit={field.unit} value={max()} onChange={setMax} />
+        <Field label={say("At least")} name={`${field.key}-min`} type="number" step="any" unit={field.unit} value={min()} onChange={setMin} autoFocus />
+        <Field label={say("At most")} name={`${field.key}-max`} type="number" step="any" unit={field.unit} value={max()} onChange={setMax} />
       </Row>
     </Form>
   );

@@ -125,10 +125,11 @@
   flex: 0 1 auto;
   min-block-size: var(--interspan-size-target);
   min-block-size: calc-size(max-content, min(size, var(--interspan-space-104)));
-  margin: calc(var(--interspan-space-4) * -1);
+  margin: calc(var(--interspan-space-4) * -1) calc(var(--interspan-space-8) * -1);
 }
+/* At the sides a step more, so the fill of a row under the pointer hangs past its words and is never cut. */
 .interspan-dialog-content {
-  padding: var(--interspan-space-4);
+  padding: var(--interspan-space-4) var(--interspan-space-8);
 }
 .interspan-dialog-foot {
   flex: none;
@@ -142,6 +143,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--interspan-space-8);
+}
+/* An action too long for its line wraps in full: what it will do is never cut to dots. */
+.interspan-dialog-actions .interspan-button {
+  height: auto;
+  min-height: var(--interspan-control-height);
+  /* What one line has over and under it, so more lines keep the same edge. */
+  padding-block: calc((var(--interspan-control-height) - 1cap) / 2 - var(--interspan-space-4));
+}
+.interspan-dialog-actions .interspan-button-label:not([data-swap]) {
+  white-space: normal;
+  text-align: start;
 }
 /* On a phone every dialog's buttons are a finger high with the phone's words, whatever the dialog holds: a confirm, a
    secret and a form answer with the same button. */

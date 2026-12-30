@@ -1,5 +1,5 @@
 import { Stat } from "interspan/charts";
-import { Cell, Grid, Link } from "interspan/pages";
+import { Cell, Grid, Link, Time } from "interspan/pages";
 
 export default function StatHelp() {
   return (
@@ -17,7 +17,7 @@ export default function StatHelp() {
               <Link href="#statement" variant="inline">
                 Statement
               </Link>
-              , <time dateTime="2026-12-22T14:00:00Z">2h ago</time>
+              , <Time value="2026-12-01" format="day" />
             </>
           }
         />

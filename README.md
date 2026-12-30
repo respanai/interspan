@@ -2,35 +2,45 @@
 
 A design system for pages that last. React and SolidJS components, tokens and an agent skill, by Respan.
 
-[Docs](https://interspan.respan.ai) · [Install](https://interspan.respan.ai/pages/install/) · [Components](https://interspan.respan.ai/pages/components/) · [Changelog](CHANGELOG.md) · MIT license
+[Docs](https://interspan.respan.ai), [Install](https://interspan.respan.ai/pages/install/), [Components](https://interspan.respan.ai/pages/components/), [Changelog](CHANGELOG.md), MIT license
 
 ## Install
 
-One package per framework, with the same components, props and stylesheet.
-
 ```
-npm i @interspan/react    # React 19 or newer
-npm i @interspan/solid    # SolidJS 1.9
+npm i interspan
 ```
 
 ```tsx
-import "@interspan/react/style.css"; // once, in the root layout: tokens, fonts and every component
+import "interspan/pages/style.css"; // once, in the root layout: tokens, fonts and every component
 
-import { Page, Section, Text, Button } from "@interspan/react";
-import { LineChart } from "@interspan/react/charts";
+import { Button, Page, Row, Section, Stack, Text } from "interspan/pages";
+import { LineChart } from "interspan/charts";
 ```
 
-For SolidJS, write `@interspan/solid` where this says `@interspan/react`. Next.js, Vite and SolidStart need no config; SolidStart renders the components on the server and hydrates them. The defaults are the opinions: a Button is small and secondary, Text is body, a Stack is 24 apart. Set a prop only to say something else.
+React 19 or newer. Take out the stylesheet your starter came with: Vite's `index.css` centers the page and changes its headings. Defaults cover the common case: a Button is small and secondary, Text is body size, and a Stack leaves 24px between its children.
+
+SolidJS 1.9 has the same components, props and stylesheet in its own package. It is not on npm yet: [Install](https://interspan.respan.ai/pages/install/) has the command, from the GitHub release. SolidStart renders the components on the server and hydrates them.
 
 In SolidJS the hooks are Solid primitives that return accessors: `createMode()`, `createMono()`, `createCopy()`. Header and Page draw `search` and `actions` in the row and in the phone menu, and a Page with `header="side"` draws its brand in the sidebar too, so write them inline.
 
 To change a component itself, copy its React source into your project with `npx interspan add button`. `npx interspan list` shows every item.
 
-Strict styling is optional: `npx interspan lint` fails where a stylesheet restyles a component (an Interspan class, an element a component draws, an Interspan variable, a raw value). Respan's own apps run it in their build.
+Strict styling is optional: `npx interspan lint` fails where a stylesheet restyles a component (an Interspan class, an element a component draws, an Interspan variable, a raw value) or a class reaches into one; `--overrides` leaves raw values alone. Respan's own apps run it in their build.
 
 ## Components
 
-Accordion, Button, Callout, Code, Command, Contents, Dialog, Field, Figure, Figures, Link, List, One-time code, Prose, Quote, Rows, Sidenote, Table, Tabs, Tooltip. Text, Layout, Kbd, Mode and Page install the same way.
+| Group | Parts |
+| --- | --- |
+| Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, Refresh, SplitButton |
+| Forms | Checkbox, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
+| Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
+| Text | Accordion, Amount, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Name, Prose, Quote, Sidenote, Steps, Text, Time |
+| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, ProviderLogo, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkTag |
+| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
+| Overlays | Dialog, Popover, Toast, Tooltip |
+| Charts | AreaChart, BarChart, ChartPanel, LineChart, Meter, Progress, Sparkline, Stat, Summary, TopLists, from `interspan/charts` |
+| Code colors | `highlight` from `interspan/highlight`, with `shiki` |
+| Diagrams | `drawDiagram` from `interspan/diagram`, with `mermaid` |
 
 Each has a page with examples, props and source at [interspan.respan.ai/pages/components](https://interspan.respan.ai/pages/components/).
 

@@ -9,7 +9,9 @@ import { flag } from "./flag";
  * action that gets the form's data.
  */
 export function Form(props: {
+  /** Where the form is sent, or what runs with what was written. */
   action?: string | ((data: FormData) => void | Promise<void>);
+  /** Runs with what was written. */
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
   id?: string;
   /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form of its own, small for a few fields inside a dense panel. */

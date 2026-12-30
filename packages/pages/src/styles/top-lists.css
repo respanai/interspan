@@ -1,0 +1,65 @@
+/* TopLists: each a label over its lines, a name at the start and its value at the end. As many stand side by side as there is
+   room for, and a short one stands under another, so none is left alone on a row. A Summary's list is one of them. */
+@layer interspan.components {
+.interspan-top-lists {
+  columns: calc(var(--interspan-space-104) + var(--interspan-space-40)) var(--interspan-top-lists);
+  column-gap: var(--interspan-space-24);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-top-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--interspan-space-12);
+  break-inside: avoid;
+}
+/* The space over a list goes where it starts a column. */
+.interspan-top-list + .interspan-top-list {
+  margin-block-start: var(--interspan-space-24);
+}
+.interspan-top-list > p {
+  overflow-wrap: anywhere;
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-top-list > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--interspan-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.interspan-top-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  align-items: baseline;
+  column-gap: var(--interspan-space-16);
+}
+.interspan-top-list .interspan-name-words {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-top-list-value {
+  text-box: trim-both cap alphabetic;
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+/* A line that leads somewhere is pressed anywhere along it, its value too. Lines meet halfway, so none takes another's press. */
+.interspan-top-list a.interspan-name::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc(var(--interspan-space-12) / -2);
+}
+/* For a finger they stand a target apart. */
+@media (pointer: coarse) {
+  .interspan-top-list[data-links] > ol {
+    row-gap: calc(var(--interspan-size-target) - 1cap);
+  }
+  .interspan-top-list a.interspan-name::after {
+    inset-block: calc((100% - var(--interspan-size-target)) / 2);
+  }
+}
+}

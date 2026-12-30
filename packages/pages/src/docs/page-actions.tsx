@@ -9,6 +9,7 @@ import {
   writeDocsClipboard,
   type DocsCopyStatus,
 } from "./copy";
+import { say } from "../words";
 
 /** A keyed reader/control owns one session; leaving it invalidates late outcomes. */
 function useDocsCopy() {
@@ -55,7 +56,7 @@ export function PageActions({ markdown, url }: { markdown: string; url: string }
   return (
     <Row gap={16}>
       <SplitButton
-        label="More ways to take this page"
+        label={say("More ways to take this page")}
         onClick={() =>
           void copy(async (signal) => {
             const page = await readDocsMarkdown(new URL(markdown, window.location.origin).href, signal);
@@ -63,19 +64,19 @@ export function PageActions({ markdown, url }: { markdown: string; url: string }
           })
         }
         items={[
-          { name: "View as Markdown", href: markdown },
-          { name: "Open in Claude", href: "https://claude.ai/new?q=" + encodeURIComponent(prompt(url)) },
+          { name: say("View as Markdown"), href: markdown },
+          { name: say("Open in Claude"), href: "https://claude.ai/new?q=" + encodeURIComponent(prompt(url)) },
           {
-            name: "Open in ChatGPT",
+            name: say("Open in ChatGPT"),
             href: "https://chatgpt.com/?hints=search&prompt=" + encodeURIComponent(prompt(url)),
           },
         ]}
       >
-        {status === "copied" ? "Copied" : "Copy page"}
+        {status === "copied" ? say("Copied") : say("Copy page")}
       </SplitButton>
       {status === "error" ? (
         <Text as="span" size="label" tone="secondary">
-          Could not copy. Use View as Markdown.
+          {say("Could not copy. Use View as Markdown.")}
         </Text>
       ) : null}
     </Row>

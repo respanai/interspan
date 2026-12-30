@@ -1,0 +1,35 @@
+/* Refresh: a Button with one glyph, and a mark in its corner when the data is out of date or could not be read. */
+@layer interspan.components {
+.interspan-refresh-glyph {
+  width: var(--interspan-size-box);
+  height: var(--interspan-size-box);
+  background: currentColor;
+  mask: var(--interspan-glyph-rotate) center / 100% no-repeat;
+}
+/* Flush in the button's corner, so it takes no room and lies on no drawing, at any size. */
+.interspan-refresh-mark {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: var(--interspan-size-dot);
+  height: var(--interspan-size-dot);
+  background: var(--interspan-color-warning);
+}
+.interspan-refresh-mark[data-state="failed"] {
+  background: var(--interspan-color-error);
+}
+/* Its words and "Retry" share one cell, so the button keeps the longer width. */
+.interspan-refresh-words {
+  display: inline-grid;
+}
+.interspan-refresh-words > * {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.interspan-refresh-words:not([data-failed]) > :last-child,
+.interspan-refresh-words[data-failed] > :first-child {
+  visibility: hidden;
+}
+}

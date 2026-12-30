@@ -1,5 +1,7 @@
-import { For, Show } from "solid-js";
+import { Show } from "solid-js";
+import { Keyed } from "./keyed";
 import { compact } from "./chart-format";
+import { say } from "./words";
 
 export type ProgressPart = { name: string; value: number };
 
@@ -8,8 +10,11 @@ export type ProgressPart = { name: string; value: number };
  * and what is left of the total is the bare track. Each part's count and share are named under it.
  */
 export function Progress(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** The parts, in order, from ink to soft. */
   parts: ProgressPart[];
+  /** All there is. */
   total: number;
   /** The name of what is left: "New", "To review". Not counted when left out. */
   rest?: string;
@@ -40,30 +45,30 @@ export function Progress(props: {
         aria-valuemin={0}
         aria-valuemax={total()}
         aria-valuenow={Math.min(counted(), total())}
-        aria-valuetext={`${summary()}, of ${compact(total(), "count")}`}
+        aria-valuetext={say("{summary}, of {total}", { summary: summary(), total: compact(total(), "count") })}
       >
-        <For each={props.parts}>
-          {(p, i) => <span class="interspan-progress-part" data-step={Math.min(i(), 2)} style={{ "inline-size": `${shareOf(Math.max(p.value, 0)) * 100}%` }} />}
-        </For>
+        <Keyed each={props.parts} by={(p) => p.name}>
+          {(p, i) => <span class="interspan-progress-part" data-step={Math.min(i(), 2)} style={{ "inline-size": `${shareOf(Math.max(p().value, 0)) * 100}%` }} />}
+        </Keyed>
       </div>
       <ul class="interspan-progress-key">
-        <For each={props.parts}>
+        <Keyed each={props.parts} by={(p) => p.name}>
           {(p, i) => (
             <li>
               <span class="interspan-progress-swatch" data-step={Math.min(i(), 2)} aria-hidden="true" />
-              <span>{p.name}</span>
+              <span>{p().name}</span>
               <span class="interspan-progress-count">
-                {compact(p.value, "count")} · {percent(p.value)}
+                {compact(p().value, "count")} ({percent(p().value)})
               </span>
             </li>
           )}
-        </For>
+        </Keyed>
         <Show when={rest() > 0}>
           <li>
             <span class="interspan-progress-swatch" data-step="rest" aria-hidden="true" />
-            <span>{props.rest ?? "Not counted"}</span>
+            <span>{props.rest ?? say("Not counted")}</span>
             <span class="interspan-progress-count">
-              {compact(rest(), "count")} · {percent(rest())}
+              {compact(rest(), "count")} ({percent(rest())})
             </span>
           </li>
         </Show>

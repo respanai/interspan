@@ -1,0 +1,25 @@
+{
+  "name": "interspan-sticky-row",
+  "type": "registry:component",
+  "title": "Interspan sticky-row",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/page.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/sticky-row.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/sticky-row.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/sticky-row.tsx",
+      "content": "\"use client\";\nimport { useEffect, useRef, type ReactNode } from \"react\";\nimport { holdRow } from \"./sticky-row-place\";\n\n/**\n * A row that stays in view under an app's header and title while the page scrolls: TabLinks, a Toolbar, or both side by\n * side. Rows stack, and the lowest ends in one hairline. It lets go where the rows would take over a third of the window,\n * and a phone keeps one short row. Outside a Page with layout \"app\", or inside a dialog or a scroller, it is a plain row.\n */\nexport function StickyRow(props: { children: ReactNode }) {\n  const row = useRef<HTMLDivElement>(null);\n  useEffect(() => (row.current ? holdRow(row.current) : undefined), []);\n  return (\n    <div ref={row} className=\"interspan-sticky-row\">\n      {props.children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/sticky-row.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/sticky-row.css",
+      "content": "/* StickyRow: a row of controls that stays under an app's header and title. sticky-row-place.ts marks the rows it holds and\n   gives each its place. */\n@layer interspan.components {\n.interspan-sticky-row {\n  min-inline-size: 0;\n}\n/* Held, it keeps a step of room over and under its controls, taken back outside, so it rests where it would without. */\n.interspan-sticky-row[data-held] {\n  --interspan-sticky-room: var(--interspan-space-12);\n  position: sticky;\n  top: var(--interspan-sticky-top);\n  /* Over a table's column names, and each row over the next. */\n  z-index: calc(7 - var(--interspan-sticky-order));\n  padding-block: var(--interspan-sticky-room);\n  margin-block: calc(var(--interspan-sticky-room) * -1);\n}\n/* Tabs have their room in them, and their line is their end. */\n.interspan-sticky-row[data-held]:has(.interspan-tabs-list) {\n  --interspan-sticky-room: 0%;\n}\n/* Paper behind it, out past the column by as much as a row's tint or a focus ring reaches. */\n.interspan-sticky-row[data-held]::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset-block: 0;\n  inset-inline: calc(var(--interspan-layout-gutter) * -1);\n  background: var(--interspan-color-bg);\n  pointer-events: none;\n}\n/* A table's column names under it end in the line instead. Tabs keep them a step off their own line, on paper too. */\n.interspan-sticky-row[data-names]:has(.interspan-tabs-list)::before {\n  inset-block-end: calc(var(--interspan-space-12) * -1);\n}\n.interspan-sticky-row[data-names] ~ .interspan-table-frame > .interspan-table-wrap > .interspan-table > thead > tr > *::before {\n  content: \"\";\n  position: absolute;\n  inset-block-start: 100%;\n  inset-inline: 0;\n  block-size: var(--interspan-space-12);\n  background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);\n  pointer-events: none;\n}\n/* The lowest ends in one line, and what passes under it fades. */\n.interspan-sticky-row[data-stuck]::after {\n  content: \"\";\n  position: absolute;\n  inset-block-start: calc(100% - var(--interspan-size-line));\n  inset-inline: 0;\n  block-size: var(--interspan-space-12);\n  background:\n    linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 0 / 100% var(--interspan-size-line),\n    linear-gradient(to bottom, var(--interspan-color-bg), transparent);\n  pointer-events: none;\n}\n}\n"
+    }
+  ]
+}

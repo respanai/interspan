@@ -3,9 +3,16 @@ import { Dynamic } from "solid-js/web";
 import type { Space } from "./tokens";
 import { flag } from "./flag";
 import { GridViews, type GridViewsProps } from "./grid-views";
+import { WideSection, type WideSectionProps } from "./wide-section";
 
 /** Things one under another, a step of the scale apart. */
-export function Stack(props: { /** 24 when left out. */ gap?: Space; as?: "div" | "section" | "header"; children: JSX.Element }) {
+export function Stack(props: {
+  /** 24 when left out. */
+  gap?: Space;
+  /** The element it is. It looks the same. */
+  as?: "div" | "section" | "header";
+  children: JSX.Element;
+}) {
   return (
     <Dynamic component={props.as ?? "div"} class="interspan-stack" data-gap={props.gap ?? 24}>
       {props.children}
@@ -64,7 +71,11 @@ export function Controls(props: {
  * phone over the screen, until closed.
  * The dock fills the height it is given, so give its parent one (the window under the header, say).
  */
-export function Dock(props: { panel: JSX.Element; children: JSX.Element }) {
+export function Dock(props: {
+  /** The controls or the detail beside it. */
+  panel: JSX.Element;
+  children: JSX.Element;
+}) {
   const panel = children(() => props.panel);
   return (
     <div class="interspan-dock">
@@ -82,6 +93,7 @@ export function Dock(props: { panel: JSX.Element; children: JSX.Element }) {
  * still be read at, then the panel goes under it.
  */
 export function Beside(props: {
+  /** The controls or the detail beside it. */
   panel: JSX.Element;
   children: JSX.Element;
   /** The figure's width over its height. The figure then narrows so it never stands taller than the window under the
@@ -113,7 +125,11 @@ export type GridColumn = 1 | 2 | 3 | 4;
 /** The page's four columns, or three for three equal things side by side (plans, a narrow form in the middle). Put Cells in it.
  * Content that has nothing for the fourth column uses three, so nothing is left blank on the right. Under the desktop width
  * the Cells stack; give `views`, one name per Cell, and one Cell shows at a time there instead, picked by a switch over it. */
-export function Grid(props: { columns?: 3 | 4; children: JSX.Element } & (Partial<Record<keyof GridViewsProps, never>> | GridViewsProps)) {
+export function Grid(props: {
+  /** How many to a row on a desktop. */
+  columns?: 3 | 4;
+  children: JSX.Element;
+} & (Partial<Record<keyof GridViewsProps, never>> | GridViewsProps)) {
   return (
     <Show
       when={props.views}
@@ -133,7 +149,13 @@ export function Grid(props: { columns?: 3 | 4; children: JSX.Element } & (Partia
 }
 
 /** A place on the Grid: how many columns it spans and, if it matters, the column it starts on. Under the desktop width it takes the full row. */
-export function Cell(props: { span: GridColumn; start?: GridColumn; children: JSX.Element }) {
+export function Cell(props: {
+  /** How many columns it takes. */
+  span: GridColumn;
+  /** The column it starts on. The next free one when left out. */
+  start?: GridColumn;
+  children: JSX.Element;
+}) {
   return (
     <div class="interspan-cell" data-span={props.span} data-start={props.start}>
       {props.children}
@@ -147,8 +169,27 @@ export function Cell(props: { span: GridColumn; start?: GridColumn; children: JS
  * In an app (`layout="app"` or `"screen"`) named sections are settings: the first stands a section gap under the page
  * title, each part stops at a field's width (672) so its fields, tables and buttons end on one edge, and every control
  * and line of words in it takes the small size, whatever size each was given, so one column never mixes two heights.
+ * With `wide` it is a part of a data page, a table or a chart: the name stands over it, it takes the whole width, and its
+ * controls keep their size.
  */
-export function Section(props: { id?: string; name?: string; children: JSX.Element }) {
+export function Section(
+  props:
+    | {
+        id?: string;
+        /** The words over it, or beside it. */
+        name?: string;
+        wide?: false;
+        count?: never;
+        badge?: never;
+        action?: never;
+        children: JSX.Element;
+      }
+    | ({
+        /** A part of a data page: the name over it, and the whole width under it. */
+        wide: true;
+      } & WideSectionProps),
+) {
+  if (props.wide) return <WideSection {...props} />;
   const nameId = () => (props.id ? `${props.id}-name` : undefined);
   return (
     <Show
@@ -170,7 +211,10 @@ export function Section(props: { id?: string; name?: string; children: JSX.Eleme
 }
 
 /** A hairline. Use it only where the structure needs one. With a `label` ("or"), the word sits between two hairlines, for two ways to do one thing. */
-export function Separator(props: { label?: string }) {
+export function Separator(props: {
+  /** What it is, in a few words. Read out where it is not shown. */
+  label?: string;
+}) {
   return (
     <Show when={props.label} fallback={<hr class="interspan-separator" />}>
       <div class="interspan-separator" role="separator" data-label="">
