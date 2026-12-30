@@ -2289,6 +2289,39 @@
       ]
     },
     {
+      "name": "interspan-heatmap",
+      "type": "registry:component",
+      "title": "Interspan heatmap",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/heatmap.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/heatmap.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/heatmap.tsx"
+        },
+        {
+          "path": "packages/pages/src/heat.ts",
+          "type": "registry:file",
+          "target": "components/interspan/heat.ts"
+        },
+        {
+          "path": "packages/pages/src/pixels.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixels.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/heatmap.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/heatmap.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-chart-panel",
       "type": "registry:component",
       "title": "Interspan chart-panel",

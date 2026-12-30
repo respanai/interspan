@@ -1,0 +1,84 @@
+/* A heat map, in the frame of a chart: weekdays beside the cells, months or hours over them. The box follows the width, so
+   nothing moves once the cells are drawn: a year of weeks, or a day of hours, by seven. */
+@layer interspan.components {
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) {
+  grid-template-rows: auto auto;
+  row-gap: var(--interspan-space-8);
+  block-size: auto;
+}
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > :is(.interspan-chart-plot, .interspan-chart-values) {
+  grid-row: 2;
+}
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-axis {
+  grid-row: 1;
+}
+/* Cells stop at 24, so a wide page never turns them into tiles. */
+.interspan-chart[data-kind="day"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
+  inline-size: 100%;
+  max-inline-size: calc(53 * var(--interspan-space-24));
+}
+.interspan-chart[data-kind="hour"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
+  inline-size: 100%;
+  max-inline-size: calc(24 * var(--interspan-space-24));
+}
+/* A cell is never under 12, its gap with it. Where a year of those is too wide, weeks are left out. */
+.interspan-chart[data-kind="day"] > .interspan-chart-plot {
+  aspect-ratio: 53 / 7;
+  min-block-size: calc(7 * var(--interspan-space-12) - var(--interspan-size-outline));
+}
+.interspan-chart[data-kind="hour"] > .interspan-chart-plot {
+  aspect-ratio: 24 / 7;
+}
+/* A month or an hour starts over its column. The last moves in from the end. */
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) .interspan-chart-tick {
+  translate: min(0%, (1 - var(--interspan-chart-at)) * 100cqi - 100%) 0;
+}
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) :is(.interspan-chart-tick, .interspan-chart-value, .interspan-chart-values > .interspan-chart-sizer) {
+  font-family: var(--interspan-font-family-sans);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-chart[data-kind="hour"] .interspan-chart-tick {
+  font-family: var(--interspan-font-family-mono);
+  letter-spacing: var(--interspan-tracking-code);
+}
+/* What a cell says stands over it, so the days around it stay in view. */
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) .interspan-chart-tip[data-down] {
+  translate: -50% calc(-100% - var(--interspan-space-16));
+}
+
+/* Each step is further from the page than the one before, in light and in dark, so the order reads with no color at all. */
+.interspan-chart-heat {
+  fill: var(--interspan-color-border);
+  shape-rendering: crispEdges;
+}
+.interspan-chart-heat[data-step="1"] {
+  fill: color-mix(in oklab, var(--interspan-color-teal) 37%, var(--interspan-color-bg));
+}
+.interspan-chart-heat[data-step="2"] {
+  fill: color-mix(in oklab, var(--interspan-color-purple) 56%, var(--interspan-color-bg));
+}
+.interspan-chart-heat[data-step="3"] {
+  fill: color-mix(in oklab, var(--interspan-color-pink) 85%, var(--interspan-color-bg));
+}
+/* The best few take bands of all three, in full color. */
+.interspan-chart-heat[data-band="0"] {
+  fill: var(--interspan-color-pink);
+}
+.interspan-chart-heat[data-band="1"] {
+  fill: var(--interspan-color-purple);
+}
+.interspan-chart-heat[data-band="2"] {
+  fill: var(--interspan-color-teal);
+}
+/* The day still running, and the cell in focus: a ring that fills the gap around it. */
+.interspan-chart-today {
+  fill: none;
+  stroke: var(--interspan-color-text-tertiary);
+  stroke-width: var(--interspan-size-line);
+}
+.interspan-chart-ring {
+  fill: none;
+  stroke: var(--interspan-color-text);
+  stroke-width: var(--interspan-size-outline);
+}
+}
