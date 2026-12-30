@@ -3,7 +3,7 @@ import { docMetadata } from "@/components/meta";
 import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
-const LEAD = "What someone earned to wear on their picture, picked on the picture itself.";
+const LEAD = "What someone earned to wear on their picture, picked on the picture and its banner.";
 export const metadata = docMetadata("DecorationPicker", LEAD, "/pages/decoration-picker/");
 
 export default function Page() {
