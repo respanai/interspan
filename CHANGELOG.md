@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.173.2 (2026-12-30)
+
+- MessageRun: a name stands on one line with the initials in the picture beside it. It stood up to a pixel over them.
+- The same in `@interspan/solid`.
+
 ## 0.173.1 (2026-12-30)
 
 Words beside each other stand on one line
