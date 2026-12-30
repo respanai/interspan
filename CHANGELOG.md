@@ -2,10 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.173.2 (2026-12-30)
+## 0.174.1 (2026-12-30)
 
 - MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
 - Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
+- The same in `@interspan/solid`.
+
+## 0.174.0 (2026-12-30)
+
+Sidebar groups that fold
+
+- Page, Header and Nav: a group in `nav.groups` takes `open` and `onOpenChange`. Its name becomes the button that opens and closes it, with a folder's arrow, and the page keeps which. The add button stays.
+- Closed, a group still shows the page you are on and the pages whose badge is unread, warning or error.
+- A group that folds takes no `href`: its name does one thing.
+- The same in `@interspan/solid`.
+
+## 0.173.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
 - The same in `@interspan/solid`.
 
 ## 0.173.1 (2026-12-30)

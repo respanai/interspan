@@ -30,6 +30,30 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  // Groups whose names open and close them, held by the page.
+  foldingGroups: () => {
+    const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });
+    const [here, go] = useValue("/general");
+    window.go = go;
+    const fold = (name) => ({ name, open: open()[name], onOpenChange: (to) => { tell(name)(to); setOpen({ ...open(), [name]: to }); } });
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side"
+        nav={{ current: here(), groups: [
+          { ...fold("Channels"), onAction: () => tell("add")(), actionLabel: "New channel", items: [
+            { name: "general", href: "/general" },
+            { name: "design", href: "/design", badge: { label: "3", tone: "unread" }, actions: [{ name: "Mute", onSelect: nothing }] },
+            { name: "random", href: "/random", actions: [{ name: "Mute", onSelect: nothing }] },
+            { name: "beta", href: "/beta", badge: { label: "Beta", tone: "neutral" } },
+            { name: "Archive", items: [{ name: "2025", href: "/2025" }] },
+          ] },
+          { ...fold("DMs"), items: [{ name: "Maya", href: "/maya" }] },
+          { ...fold("Boxes"), items: [] },
+          { name: "Work", href: "/work", items: [{ name: "Logs", href: "/logs" }] },
+        ] }}>
+        <Text>general</Text>
+      </Page>
+    );
+  },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}
