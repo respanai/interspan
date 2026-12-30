@@ -108,6 +108,10 @@
   gap: var(--interspan-space-8);
   min-inline-size: 0;
 }
+/* An honor's plate is taller than the line. It takes the line's room and no more, so the name stays beside its picture. */
+.interspan-message-run-who .interspan-award-plate {
+  margin-block: calc(var(--interspan-space-4) / -2);
+}
 .interspan-message-run-author {
   font: var(--interspan-font-label);
   font-weight: var(--interspan-font-weight-strong);
@@ -206,6 +210,14 @@ a.interspan-message-run-author {
 }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head :is(.interspan-message-run-meta, .interspan-message-run-meta .interspan-text) {
   font: var(--interspan-font-small);
+}
+/* Its row centers, and the time is a step smaller than the name, so its line stands lower by half of what the name's
+   capitals have over its own: the two share a baseline. */
+@supports (text-box: trim-both cap alphabetic) {
+  .interspan-message-run[data-role="assistant"] .interspan-message-run-head .interspan-message-run-meta {
+    padding-block: calc((1lh - 1cap) / 2 + 1cap / 24) calc((1lh - 1cap) / 2 - 1cap / 24);
+    text-box: trim-both cap alphabetic;
+  }
 }
 @container speaker (max-width: 479px) {
   .interspan-message-run[data-role="assistant"] .interspan-message-run-who:not(:has(.interspan-message-run-author:only-child > .interspan-message-run-mark)) {

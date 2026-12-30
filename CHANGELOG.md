@@ -4,7 +4,8 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## 0.173.2 (2026-12-30)
 
-- MessageRun: a name stands on one line with the initials in the picture beside it. It stood up to a pixel over them.
+- MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
+- Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
 - The same in `@interspan/solid`.
 
 ## 0.173.1 (2026-12-30)

@@ -105,6 +105,8 @@
   flex-direction: column;
   align-items: flex-start;
   max-inline-size: 100%;
+  /* Its line is the foot of its picture, 7 units under the middle, so among words its middle is the middle of their capitals. */
+  vertical-align: calc(1cap / 2 - 7 * var(--interspan-size-icon) / 16);
 }
 .interspan-award[data-tier="honor"][data-size="large"] {
   gap: var(--interspan-space-12);

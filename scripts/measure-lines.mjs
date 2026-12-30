@@ -3,7 +3,7 @@
 // and a browser paints letters on whole pixels, so it shows as one.
 const paths = ["badge", "button", "chat-workspace", "comment", "filters", "menu", "message", "message-run", "picker", "rows", "segmented", "stepper", "table", "toolbar", "work-board"].map((n) => `/pages/${n}/`);
 
-/** How far a speaker's initials stand off the line of the name beside them, a step larger, at most. */
+/** How far a speaker's initials and time stand off the line of the name beside them, a step larger, at most. */
 const offSpeaker = () => {
   const baseOf = (element) => {
     const stand = document.createElement("span");
@@ -16,7 +16,9 @@ const offSpeaker = () => {
   return Math.max(...[...document.querySelectorAll("main .interspan-message-run")].flatMap((run) => {
     const mark = run.querySelector(":scope > .interspan-message-run-avatar .interspan-avatar-mark:not(:has(img))");
     const name = run.querySelector(".interspan-message-run-author:not(:has(.interspan-message-run-mark))");
-    return mark && name ? [Math.abs(baseOf(mark) - baseOf(name))] : [];
+    const time = run.querySelector(".interspan-message-run-head .interspan-message-run-meta");
+    const isBeside = (other) => other && name && Math.abs(baseOf(other) - baseOf(name)) < 8;
+    return [mark, time].filter(isBeside).map((other) => Math.abs(baseOf(other) - baseOf(name)));
   }));
 };
 
@@ -78,7 +80,7 @@ export async function measureLines(browser, base, eq) {
       eq(`${width} ${path} words off their row's line (${lines.off.slice(0, 4).join(", ")})`, lines.off.length, 0);
     }
     await page.goto(base + "/pages/message-run/");
-    eq(`${width} a speaker's initials on the name's line`, await page.evaluate(offSpeaker), 0, 0.2);
+    eq(`${width} a speaker's initials and time on the name's line`, await page.evaluate(offSpeaker), 0, 0.2);
     eq(`${width} rows compared`, Number(compared > 20), 1);
     await page.close();
   }
