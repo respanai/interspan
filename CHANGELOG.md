@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.166.1 (2026-12-30)
+
+- MessageRun: with `variant="bubble"` a message is a received one mirrored. From the end of the line: the picture, the name, then the tag and the time. The reply link ends on the bubble's edge, and the buttons stand at the far side with the menu outermost.
+- MessageRunItem: a small Button as the `thread` starts on the message's edge with its words. It used to stand 4 px in.
+- The same in `@interspan/solid`.
+
 ## 0.166.0 (2026-12-30)
 
 Lists to scan and act on, as an inbox
