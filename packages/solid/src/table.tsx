@@ -8,7 +8,7 @@ import { createRightClick, type MenuItem } from "./menu";
 import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
-import { chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { acrossOf, chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
 import { followCurrent, isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
@@ -148,12 +148,24 @@ export function Table(props: {
   let wrap: HTMLDivElement | undefined;
   // An element stands in one place at a time, so a folded cell's words move to the first column and back, as table.css folds
   // the column: on a phone, and with six columns or more until the table has the room columnsTold asks for.
-  const [isFolded, setIsFolded] = createSignal(false);
+  // It leaves one place before it is put in the other: Solid clears a place by its element, wherever that stands by then.
+  const [place, setPlace] = createSignal<"cell" | "none" | "folded">("cell");
+  let wanted: "cell" | "folded" = "cell";
+  const move = () => {
+    if (place() === wanted) return;
+    setPlace("none");
+    setPlace(wanted);
+  };
   onMount(() => {
     if (!wrap || !props.columns.some((c) => c.fold)) return;
     const phone = window.matchMedia("(max-width: 639px)");
     let width = Infinity;
-    const read = () => setIsFolded(phone.matches || width <= (Number(told()["data-folds"] ?? 0) / 16) * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    const read = () => {
+      const isFolded = phone.matches || width <= (Number(told()["data-folds"] ?? 0) / 16) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      wanted = isFolded ? "folded" : "cell";
+      // On its own, so each of the two steps is drawn: within an effect Solid would draw only the last.
+      queueMicrotask(move);
+    };
     const room = new ResizeObserver(([entry]) => {
       width = entry?.contentRect.width ?? width;
       read();
@@ -175,7 +187,8 @@ export function Table(props: {
   const told = createMemo(() => columnsTold(shown().map(at)));
   // Rows given in place are made anew each time they are read, so they are read once.
   const rows = createMemo(() => props.rows);
-  const folded = () => (isFolded() ? shown().filter((j) => at(j).fold && at(j).fold !== "hidden" && j !== lead()) : []);
+  const canFold = (j: number) => Boolean(at(j).fold) && j !== lead();
+  const folded = () => (place() === "folded" ? shown().filter((j) => canFold(j) && at(j).fold !== "hidden") : []);
   const takesRest = () => shown().find((j) => at(j).wide) ?? lead();
   const isOpen = (row: TableRow) => row.open ?? opened()[row.id] ?? false;
   const kept = keeping();
@@ -310,7 +323,7 @@ export function Table(props: {
                   </Show>
                 </span>
               </Show>
-              <Show when={!folded().includes(j)}>
+              <Show when={place() === "cell" || !canFold(j)}>
                 <Show when={j === lead() && opens()} fallback={first(j)}>
                   {row()?.href !== undefined ? (
                     <Anchor class="interspan-table-open" href={row()?.href ?? ""} aria-current={current()}>
@@ -362,6 +375,7 @@ export function Table(props: {
         <table class="interspan-table" aria-label={props.caption ? undefined : props.label} aria-busy={props.loading || undefined} data-sized={flag(sized().length > 0)} data-roomy={flag(props.roomy)} {...told()} style={{
             "--interspan-table-all": least(shown()),
             "--interspan-table-unfolded": least(shown().filter((j) => !at(j).fold || j === lead())),
+            "--interspan-table-across": acrossOf(shown().map(at), shown().indexOf(lead())),
             "min-width": room(),
           }}>
           <Show when={props.caption}>

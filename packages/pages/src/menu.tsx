@@ -214,7 +214,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
             "data-divider": flag(row.isApart && !row.heading),
             "data-danger": flag(item.danger),
             "data-keep-nav-open": flag(item.keepNavOpen),
-            onPointerMove: () => index !== active && setActive(index),
+            onPointerMove: (e: ReactPointerEvent) => index !== active && e.pointerType !== "touch" && setActive(index),
             onClick: (e: MouseEvent) => (row.isDisabled ? e.preventDefault() : row.pick(state.close)),
           };
           const content = (
@@ -384,8 +384,9 @@ export function Menu(props: {
   items: MenuItem[];
   /** small when left out. */
   size?: ButtonSize;
-  /** primary when opening it is the one filled action in view, such as a site header's "Get started". Not with an icon. */
-  variant?: "primary" | "secondary";
+  /** primary when opening it is the one filled action in view, such as a site header's "Get started". plain: words with no fill, for an app's
+   * bar. Not with an icon. */
+  variant?: "primary" | "secondary" | "plain";
   /** The edge of the opener the list lines up with: end for a menu at the end of a row, such as a header's. */
   align?: "start" | "end";
   /** Shown, not opened. A menu with no items is held the same way. */

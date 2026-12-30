@@ -17,7 +17,7 @@ export default function Page() {
         <Props
         of="Writing"
         rows={[
-          ["size", "title, lead, source"],
+          ["size", "title, lead, reading, source"],
           ["label", "Read out"],
           ["value, onChange", "What is written"],
           ["placeholder", "What goes there"],

@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.165.0 (2026-12-28)
+## 0.167.0 (2026-12-30)
 
 A sheet beside its list
 
@@ -14,6 +14,49 @@ A sheet beside its list
 - Table: `fold: "hidden"` leaves a column out where the others fold, for a fact the row opens to.
 - Figures: `size="small"` for the facts in a panel, two to a row, a name over each value. `lead` sets the ones the rest explain at title size. A value can hold a Link.
 - The same in `@interspan/solid`.
+
+## 0.166.2 (2026-12-30)
+
+- ProviderLogo: `colored` draws Codex in its blue to violet and Antigravity in its four colors. They took the text's color.
+- The same in `@interspan/solid`.
+
+## 0.166.1 (2026-12-30)
+
+- MessageRun: with `variant="bubble"` a message is a received one mirrored. From the end of the line: the picture, the name, then the tag and the time. The reply link ends on the bubble's edge, and the buttons stand at the far side with the menu outermost.
+- MessageRunItem: a small Button as the `thread` starts on the message's edge with its words. It used to stand 4 px in.
+- The same in `@interspan/solid`.
+
+## 0.166.0 (2026-12-30)
+
+Lists to scan and act on, as an inbox
+
+- Rows: `across` puts each open row on one line in columns, the title, then `topic` and description, then `note` and trail, so names line up under names and times under times. A list under 560 wide folds each row in two.
+- Rows: `actions` act on an open row without opening it, as Archive does. With a pointer or the keys they show over the row's end, so nothing moves. On touch a swipe shows them, and a long swipe does the first.
+- Rows: `icon` gives a row a mark of the page's own, and `expanded` says that the row's own list is open under it.
+- Rows: an unread mark sits right after the title it marks. It stood at the row's far end.
+- TabLinks: `variant="switch"` shows the names alone, for an app's bar.
+- Menu: `variant="plain"` opens from words with no fill.
+- Writing: `size="reading"` for a letter or a comment.
+- Command: the chosen line keeps its keys. It swapped them for "Run".
+- The same in `@interspan/solid`.
+
+## 0.165.1 (2026-12-30)
+
+- Picker, Menu, Popover and the rest that floats: on a phone, a finger's drag in an open one never scrolls the page behind it, at the end of a list, on its search line or on a list that fits.
+- Picker and Menu: a list no longer shifts as a finger starts to scroll it.
+- The same in `@interspan/solid`.
+
+## 0.165.0 (2026-12-30)
+
+- Tiles: `badge` on an item ends its title's line with a tag, as it does on Rows. Titles and metas in a row stay on the same lines with or without one.
+- Tiles: a title of one long word, like a file's name, breaks inside its tile.
+- The same in `@interspan/solid`.
+
+## 0.164.2 (2026-12-30)
+
+- Table: on a phone, a table with a column that stands under the rest keeps every row, the names and the totals on the same columns. Each row used to space its own cells by what they held.
+- Table: on a phone, what folds under a person, a name with an owner or larger words no longer lies on the line above it, and stands clear of the rule under it.
+- The same in `@interspan/solid`, where a picture or a badge that folds is no longer lost.
 
 ## 0.164.1 (2026-12-28)
 

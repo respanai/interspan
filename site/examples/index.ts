@@ -189,6 +189,8 @@ import radiogroup_error from "./radiogroup/error";
 import radiogroup_small from "./radiogroup/small";
 import refresh_basic from "./refresh/basic";
 import refresh_states from "./refresh/states";
+import rows_across from "./rows/across";
+import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_open from "./rows/open";
@@ -239,6 +241,7 @@ import tabs_switch from "./tabs/switch";
 import terminalframe_basic from "./terminalframe/basic";
 import text_sizes from "./text/sizes";
 import text_tones from "./text/tones";
+import tiles_badge from "./tiles/badge";
 import tiles_basic from "./tiles/basic";
 import tiles_posts from "./tiles/posts";
 import tiles_provider from "./tiles/provider";
@@ -456,6 +459,8 @@ export const examples = {
   "radiogroup/small": radiogroup_small,
   "refresh/basic": refresh_basic,
   "refresh/states": refresh_states,
+  "rows/across": rows_across,
+  "rows/actions": rows_actions,
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/open": rows_open,
@@ -506,6 +511,7 @@ export const examples = {
   "terminalframe/basic": terminalframe_basic,
   "text/sizes": text_sizes,
   "text/tones": text_tones,
+  "tiles/badge": tiles_badge,
   "tiles/basic": tiles_basic,
   "tiles/posts": tiles_posts,
   "tiles/provider": tiles_provider,

@@ -40,6 +40,39 @@ const scenes = {
       ]} />
     </div>
   ),
+  // A column that stands under the rest, and rows whose words are long and short.
+  underTable: () => (
+    <div style={{ padding: "24px" }}>
+      <Table
+        label="Benchmarks"
+        columns={[{ name: "Measure" }, { name: "Against the bar", hideName: true, wide: true, under: true }, { name: "Repo", fold: true }, { name: "Team" }, { name: "Typical", align: "end", narrow: true }, { name: "Points", align: "end", narrow: true }]}
+        rows={[
+          { heading: "Output", trail: "A name and a trail, which take no column of their own" },
+          ["Lines/week", "5% of the bar, said at a length that takes more than the one line a phone has", "one", "2.1K", "9K", "11 of 50"],
+          { id: "commits", open: true, detail: "What is under a row is as wide as the table, and moves no column of it either.", cells: ["Commits/week", "2%", "one", "Backend and data", "35", "3 of 20"] },
+          ["Score", "37%", "one", "37%", "70%", "37 of 100"],
+          ["Hours", "", "one", "4", "28", "–"],
+        ]}
+        footer={["Total", "", "", "", "142", "–"]}
+      />
+    </div>
+  ),
+  // The same with a code too long for a phone beside a short one.
+  underCodes: () => <Table label="Props" columns={[{ name: "Prop", nowrap: true }, { name: "What it does", under: true }, { name: "Default", narrow: true }]} rows={[[<I.Code>links, search, actions, nav, apps, secondary, language</I.Code>, "As on Page", "small in an app, else large"], [<I.Code>size</I.Code>, "Its height", "None"]]} />,
+  // What folds under a person, a name with an owner and plain words: pictures, a badge, words.
+  foldedTable: () => {
+    const cells = (first) => [first, <I.Row gap={4}><I.Award name="First" art="crown" count={2} /><I.Award name="Second" art="rocket" count={1} /></I.Row>, <I.Badge tone="warning">Away</I.Badge>, "Engineering", "someone@example.com"];
+    return (
+      <div style={{ padding: "24px" }}>
+        <Table label="People" columns={[{ name: "Name" }, ...["Awards", "Status", "Role", "Email"].map((name) => ({ name, fold: true }))]} rows={[
+          { id: "a", href: "#a", cells: cells(<I.Avatar name="Ada" showName />) },
+          cells(<I.Avatar name="Ada" showName />),
+          cells(<Text as="span" size="heading">Ada</Text>),
+          cells("Ada"),
+        ]} />
+      </div>
+    );
+  },
   // What a finger meets on a phone: long names that wrap, a box before a row's own link, small fields.
   phoneGaps: () => {
     const long = "llama-5-405b-instruct-turbo-long-context-preview";
@@ -317,6 +350,7 @@ const scenes = {
   openedByKeys: () => <Stack><Field label="Starts" name="day" type="date" required /><Menu label="Export" items={[{ name: "As CSV", onSelect: nothing }]} /><Picker kind="range" label="Period" presets={three} latest="2026-12-22" value={{ preset: "one" }} onChange={nothing} /></Stack>,
   describedConfirm: () => <Dialog kind="confirm" title="Delete key" consequence="Requests with it stop." confirmLabel="Delete" open onClose={nothing} onConfirm={nothing} />,
   emptyMenu: () => <Menu label="Actions" items={[]} />,
+  fingerInList: () => <div style={{ height: "3000px" }}><Picker kind="one" label="Person" hideLabel options={Array.from({ length: 20 }, (_, i) => ({ value: String(i), label: `Person ${i}` }))} value="0" onChange={tell("picked")} /></div>,
   composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
   polledTabs() {
     const count = usePolled();
@@ -387,6 +421,11 @@ const scenes = {
   longId() {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
+  },
+  // Rows with actions of their own, as an inbox, in both directions of reading.
+  rowActions: () => {
+    const items = ["One", "Two", "Three"].map((title) => ({ id: title, title, topic: "Topic", description: "First words", trail: "9:02 AM", onOpen: () => tell("open")(title), actions: ["Archive", "Star"].map((label) => ({ label, icon: <svg />, onSelect: () => tell(label)(title) })) }));
+    return <div style={{ padding: "24px" }}><Rows across label="Mail" items={items} /><div dir="rtl"><Rows across label="Mail, right to left" items={items} /></div></div>;
   },
   // Its styles read what the page is off attributes the components set, so each must be there in both.
   told: () => (

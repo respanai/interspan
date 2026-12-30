@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { GLOW_STOPS, PROVIDER_ART, type ProviderArt } from "./provider-art";
 import { ProviderPicture } from "./provider-picture";
 
 /**
@@ -92,19 +94,53 @@ export function ProviderLogo(
     "aria-label": props.decorative ? undefined : logo.title,
     "aria-hidden": props.decorative ? true : undefined,
   };
-  const paths = logo.paths.map((d) => <path key={d} d={d} />);
+  const art = props.colored ? PROVIDER_ART[props.name] : undefined;
+  const viewBox = art?.viewBox ?? logo.viewBox;
+  const drawing = art ? <Art art={art} /> : logo.paths.map((d) => <path key={d} d={d} />);
   if (props.size === undefined) {
     return (
-      <svg {...shared} viewBox={logo.viewBox} fill="currentColor">
-        {paths}
+      <svg {...shared} viewBox={viewBox} fill="currentColor">
+        {drawing}
       </svg>
     );
   }
   return (
     <span {...shared} data-size={props.size}>
-      <svg viewBox={logo.viewBox} fill="currentColor" aria-hidden="true">
-        {paths}
+      <svg viewBox={viewBox} fill="currentColor" aria-hidden="true">
+        {drawing}
       </svg>
     </span>
+  );
+}
+
+function Art({ art }: { art: ProviderArt }) {
+  // Every drawing has its own ids: one that is hidden can't lend its colors to another. Only letters a url() can hold.
+  const id = useId().replace(/[^\w-]/g, "");
+  const { ground, glows = [], marks } = art;
+  const box = { x: "-50%", y: "-50%", width: "200%", height: "200%" };
+  return (
+    <>
+      <defs>
+        <clipPath id={`${id}-shape`}>
+          <path d={art.outline} />
+        </clipPath>
+        {typeof ground === "string" ? null : (
+          <linearGradient id={`${id}-ground`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={ground.from} y2={ground.to}>
+            {ground.colors.map((color, i) => <stop key={color} offset={i / (ground.colors.length - 1)} stopColor={color} />)}
+          </linearGradient>
+        )}
+        {glows.map((glow, i) => (
+          <radialGradient key={glow.at} id={`${id}-${i}`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={glow.at}>
+            {GLOW_STOPS.map((offset, stop) => <stop key={offset} offset={offset} stopColor={glow.color} stopOpacity={glow.opacity[stop]} />)}
+            <stop offset="1" stopColor={glow.color} stopOpacity="0" />
+          </radialGradient>
+        ))}
+      </defs>
+      <g clipPath={`url(#${id}-shape)`}>
+        <rect {...box} fill={typeof ground === "string" ? ground : `url(#${id}-ground)`} />
+        {glows.map((glow, i) => <rect key={glow.at} {...box} fill={`url(#${id}-${i})`} />)}
+      </g>
+      {marks ? <path d={marks} fill="#fff" /> : null}
+    </>
   );
 }

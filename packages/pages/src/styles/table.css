@@ -338,14 +338,25 @@
   flex-wrap: wrap;
   gap: var(--interspan-space-8) var(--interspan-space-12);
   margin-block-start: var(--interspan-space-12);
+  /* A cell that holds a person, a name's block or larger words has no line height of its own, for its first line's sake.
+     These lines are text whatever stands over them, or they would lie on each other. */
+  line-height: 1.5;
   color: var(--interspan-color-text-secondary);
   white-space: normal;
+}
+/* Under a person the last line stands as far from the rule as any row's words: the cell's own room is set for the mark. */
+.interspan-table tbody :is(th, td):has(> .interspan-avatar, > .interspan-table-open > .interspan-avatar) > .interspan-table-folded {
+  margin-block-end: calc((var(--interspan-space-24) - 1cap) / 2);
 }
 .interspan-table-folded {
   display: none;
 }
 .interspan-table-folded > span {
   text-box: trim-both cap alphabetic;
+}
+/* A picture of any kind is taller than capitals, so its line is never trimmed to them. */
+.interspan-table-folded > span:has(svg:not(.interspan-link *), img) {
+  text-box: none;
 }
 /* A control, a drawing or a badge keeps its whole height: there are no words of the line's own to trim. */
 .interspan-table-folded > span:has(button, input, .interspan-share, .interspan-badge) {
@@ -397,6 +408,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    row-gap: var(--interspan-space-12);
   }
   /* A person's detail always stands under the name here, short or long, so every row is one shape. */
   .interspan-table .interspan-avatar-text {
@@ -428,17 +440,23 @@
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-space-12);
   }
-  /* A row with a column that stands under the rest: the short cells share the first line, its words take the next. */
-  table.interspan-table[data-under],
-  table.interspan-table[data-under] > :is(thead, tbody) {
-    display: block;
+  /* A row with a column that stands under the rest: the short cells share the first line, its words take the next. The
+     table holds the columns and every row takes them from it, the names and the totals too, so a cell never stands where
+     its own row's words would put it. */
+  table.interspan-table[data-under] {
+    display: grid;
+    grid-template-columns: repeat(var(--interspan-table-across), auto);
+    min-inline-size: min-content;
   }
-  table.interspan-table[data-under] > * > tr {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  table.interspan-table[data-under] > :is(caption, thead, tbody, tfoot),
+  table.interspan-table[data-under] > :is(thead, tbody, tfoot) > tr {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  table.interspan-table[data-under] > :is(thead, tbody, tfoot) > tr {
     align-items: baseline;
-    gap: var(--interspan-gap-label);
+    row-gap: var(--interspan-gap-label);
     padding-block: var(--interspan-space-16);
     border-top: var(--interspan-size-line) solid var(--interspan-color-border);
   }
@@ -453,14 +471,29 @@
   table.interspan-table[data-under] thead[data-hidden] tr {
     padding-block: 0;
   }
-  table.interspan-table[data-under] > :is(thead, tbody) > * > :is(th, td) {
+  table.interspan-table[data-under] > :is(thead, tbody, tfoot) > * > :is(th, td) {
     width: auto;
     padding: 0;
     border: 0;
   }
+  table.interspan-table[data-under] > :is(thead, tbody, tfoot) > * > :is(th, td):not(:first-child, [data-under]) {
+    padding-inline-start: var(--interspan-space-12);
+  }
+  /* One long name would widen its column for every row, so here words wrap, a code anywhere. Numbers keep to one line. */
+  table.interspan-table[data-under] > :is(thead, tbody, tfoot) > * > :is(th, td):is([data-narrow], [data-nowrap]):not([data-align="end"]) {
+    white-space: normal;
+  }
+  table.interspan-table[data-under] > :is(tbody, tfoot) > * > td[data-nowrap]:not([data-align="end"]) {
+    overflow-wrap: anywhere;
+  }
+  /* Across the whole table, and as wide as it: its words never widen a column. */
+  .interspan-table :is(th, td)[data-under],
+  table.interspan-table[data-under] > tbody > tr > :is(th, td)[colspan] {
+    grid-column: 1 / -1;
+    contain: inline-size;
+  }
   .interspan-table :is(th, td)[data-under] {
     order: 1;
-    flex-basis: 100%;
   }
   /* A control, a drawing or a badge keeps its whole height here too, and a row with nothing to say keeps no line for it. */
   .interspan-table tbody td[data-under]:has(button, input, .interspan-share, .interspan-badge) {

@@ -565,6 +565,51 @@ const uses = {
     await p.setViewportSize({ width: 1440, height: 800 });
     await is("Wider again, the page is back in use", () => document.querySelector(".interspan-side-panel").matches(":modal"), false);
   },
+  // On a phone every row, the names and the totals stand on the same columns, whatever each one says.
+  async underTable(p, is) {
+    // Where each column's words start, or end when they are set to the end: one place each.
+    const columns = () => {
+      const places = {};
+      for (const row of document.querySelectorAll("tr")) for (const cell of row.cells) {
+        if (cell.colSpan > 1 || !cell.getClientRects().length) continue;
+        const box = cell.getBoundingClientRect();
+        (places[cell.cellIndex] ??= new Set()).add(Math.round(cell.dataset.align === "end" ? box.right : box.left));
+      }
+      return Object.values(places).map((at) => at.size).join();
+    };
+    for (const [width, want] of [[1000, "1,1,1,1,1,1"], [390, "1,1,1,1,1"], [320, "1,1,1,1,1"]]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`Each column of a table is one line at ${width}`, columns, want);
+      await is(`What crosses the table is as wide as it at ${width}`, () => { const wide = document.querySelector("table").getBoundingClientRect().width; return [...document.querySelectorAll(innerWidth < 640 ? "[data-under]:not(table, :empty), [colspan]" : "[colspan]")].filter((e) => Math.abs(e.getBoundingClientRect().width - wide) > 1).length; }, 0);
+    }
+  },
+  async underCodes(p, is) {
+    await p.setViewportSize({ width: 390, height: 900 });
+    await is("A long code wraps, so the table fits the phone", () => { const wrap = document.querySelector(".interspan-table-wrap"); return wrap.scrollWidth - wrap.clientWidth; }, 0);
+    await is("And its columns hold", () => new Set([...document.querySelectorAll("tr")].map((row) => Math.round(row.cells[2].getBoundingClientRect().left))).size, 1);
+  },
+  // What folds under a row's first words on a phone: lines apart, and clear of the rule under them.
+  async foldedTable(p, is) {
+    await p.setViewportSize({ width: 390, height: 900 });
+    const lines = () => [...document.querySelectorAll("tbody tr")].map((row) => {
+      const end = row.getBoundingClientRect().bottom;
+      const boxes = [...row.querySelectorAll(".interspan-table-folded > span")].map((line) => {
+        const drawn = line.querySelector("svg, .interspan-badge");
+        if (drawn) return drawn.getBoundingClientRect();
+        // Words by their letters: a line box is taller than what is seen.
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const box = range.getBoundingClientRect(), size = parseFloat(getComputedStyle(line).fontSize), middle = (box.top + box.bottom) / 2;
+        return { top: middle - size * 0.4, bottom: middle + size * 0.4 };
+      });
+      return `${boxes.length} ${boxes.every((box, i) => !i || box.top - boxes[i - 1].bottom >= 4)} ${end - boxes.at(-1).bottom >= 10}`;
+    }).join();
+    // Safari gives a trimmed line with no line height no room at all, where Chromium keeps its letters'.
+    await is("Each of those lines has a line height of its own", () => [...document.querySelectorAll(".interspan-table-folded > span")].filter((line) => !(parseFloat(getComputedStyle(line).lineHeight) >= parseFloat(getComputedStyle(line).fontSize))).length, 0);
+    await is("What folds under any first words stands line by line, clear of the rule", lines, Array(4).fill("4 true true").join());
+    await p.setViewportSize({ width: 1000, height: 900 });
+    await is("With room again each is back in its column, pictures too", () => [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].slice(1).filter((cell) => cell.querySelector("svg, .interspan-badge") || cell.textContent).length).join(), "4,4,4,4");
+  },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });
@@ -618,6 +663,43 @@ const uses = {
     await is("Beside the box it chooses the row and opens nothing", (it) => it, "chose a ", told);
     await is("And its height over small fields", (it) => it, "44 44 44 44", seen.fields.join(" "));
     await is("A press beside a small field writes in it, and its line shows", (it) => it, "name true", focused);
+  },
+  async fingerInList(p, is) {
+    const phone = await (await p.context().browser().newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true })).newPage();
+    await phone.goto(p.url());
+    await phone.evaluate(() => {
+      document.head.insertAdjacentHTML("beforeend", '<meta name="viewport" content="width=device-width">');
+      window.show("fingerInList");
+    });
+    // Safari hands a drag to the page from a box with nothing to scroll, whatever its overscroll-behavior. Off, this browser does too.
+    await phone.addStyleTag({ content: ".interspan-picker-panel { overscroll-behavior: auto !important; }" });
+    await phone.getByRole("combobox").tap();
+    const list = phone.locator(".interspan-picker-list");
+    const touch = await phone.context().newCDPSession(phone);
+    const drag = async (from, by) => {
+      const box = await from.boundingBox();
+      const x = box.x + 40, y = box.y + box.height / 2;
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      for (let step = 1; step <= 10; step++) await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y + (by * step) / 10 }] });
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await phone.waitForTimeout(250);
+      return phone.evaluate(() => [document.querySelector(".interspan-picker-list").scrollTop, scrollY]);
+    };
+    const [once] = await drag(list, -100);
+    await is("A finger scrolls a list", (it) => it, true, once > 50);
+    await list.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await drag(list, -150);
+    const [, past] = await drag(list, -150);
+    await is("At the list's end the page behind stays", (it) => it, 0, past);
+    const [, search] = await drag(phone.getByRole("combobox", { name: /search/i }), -150);
+    await is("A drag on its search line leaves the page too", (it) => it, 0, search);
+    await phone.getByRole("combobox", { name: /search/i }).fill("Person 19");
+    const [, short] = await drag(list, -150);
+    await is("And so does one on a list that fits", (it) => it, 0, short);
+    await phone.getByRole("option", { name: "Person 19" }).tap();
+    await phone.waitForTimeout(250);
+    await is("A tap still picks", (it) => it, "picked 19", await phone.evaluate(() => window.told.join()));
+    await phone.context().close();
   },
   async accountMenu(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
@@ -713,6 +795,48 @@ const uses = {
     await is("It makes way for a control it hides", () => document.querySelector(".interspan-inspector-sheet").open, false);
     await p.setViewportSize({ width: 390, height: 800 });
     await is("A hidden fold says nothing on a phone", () => [...document.querySelectorAll("tbody tr")].some((row) => row.innerText.includes("$0.34")), false);
+  },
+  async rowActions(p, is) {
+    // With the keys: the row, then its actions, which show while it holds focus.
+    await p.keyboard.press("Tab");
+    await p.keyboard.press("Tab");
+    await is("The keys reach a row's actions", () => `${document.activeElement.getAttribute("aria-label")} ${getComputedStyle(document.activeElement).visibility}`, "Archive visible");
+    await p.keyboard.press("Enter");
+    await is("An action acts without opening the row", () => window.told.join(), "Archive One");
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("rowActions"));
+    await phone.waitForSelector("li[data-actions]");
+    const cdp = await phone.context().newCDPSession(phone);
+    const swipe = async (list, by) => {
+      const box = await phone.locator(".interspan-rows").nth(list).locator("li").first().boundingBox();
+      const y = box.y + box.height / 2, x = by < 0 ? box.x + box.width - 20 : box.x + 20;
+      const touch = (type, at) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: at === undefined ? [] : [{ x: at, y }] });
+      await touch("touchStart", x);
+      for (let i = 1; i <= 8; i++) await touch("touchMove", x + (by * i) / 8);
+      await touch("touchEnd");
+      await phone.waitForTimeout(400);
+    };
+    /** Which rows are swiped, and whether the actions can be pressed: the thing under the middle of each is itself. */
+    const state = () => phone.evaluate(() => [...document.querySelectorAll("li[data-swiped]")].map((li) => [...li.querySelectorAll(".interspan-rows-actions button")].map((b) => {
+      const r = b.getBoundingClientRect();
+      return `${b.getAttribute("aria-label")} ${b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))} ${r.width >= 44 && r.height >= 44}`;
+    }).join()).join("/"));
+    const same = (it) => it;
+    const named = await phone.getByRole("button", { name: "Archive" }).count();
+    await is("A screen reader finds the actions on touch, without the swipe", same, 6, named);
+    await phone.locator(".interspan-rows li > button").first().tap();
+    await is("A tap opens the row", same, "open One", await phone.evaluate(() => window.told.join()));
+    await swipe(0, -90);
+    await is("A swipe toward the start shows the actions", same, "Archive true true,Star true true", await state());
+    await phone.touchscreen.tap(200, 700);
+    await is("A touch elsewhere puts them away", same, "", await state());
+    await swipe(1, 90);
+    await is("Read right to left, the swipe runs the other way", same, "Archive true true,Star true true", await state());
+    await phone.touchscreen.tap(200, 700);
+    await swipe(0, -280);
+    await is("A long swipe does the first, and opens nothing", same, "open One,Archive One", await phone.evaluate(() => window.told.join()));
+    await phone.close();
   },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
