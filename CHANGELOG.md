@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.174.1 (2026-12-30)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
+- The same in `@interspan/solid`.
+
 ## 0.173.1 (2026-12-30)
 
 Words beside each other stand on one line

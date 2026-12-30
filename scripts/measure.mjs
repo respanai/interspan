@@ -1238,13 +1238,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await p.goto(base + "/pages/profile-banner/");
   const banner = await p.locator(".interspan-profile-banner").first().evaluate((el) => {
     const scene = el.firstElementChild.getBoundingClientRect(), canvas = el.querySelector("canvas"), cells = canvas.getBoundingClientRect();
-    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top };
+    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top, clear: el.querySelector(".interspan-avatar-text").getBoundingClientRect().top - el.querySelector(".interspan-avatar-decoration").getBoundingClientRect().bottom };
   });
   eq(at + " banner height", banner.height, 180);
   eq(at + " banner cell", banner.cell, 2.5, 0.01);
   eq(at + " banner rows", banner.rows, 72);
   eq(at + " banner filled to its end", Number(banner.spare > -0.1 && banner.spare < 2.5), 1);
   eq(at + " picture over the banner", banner.over, 64);
+  eq(at + " name clear of what the picture wears", banner.clear, 12);
   // A decoration not earned cannot be picked, and the keys pass it by.
   await p.goto(base + "/pages/decoration-picker/");
   const picker = p.locator(".interspan-decorations").first();
