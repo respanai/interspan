@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.166.0 (2026-12-30)
+## 0.167.0 (2026-12-30)
 
 Badges by tier, decorations to wear on a picture, and a person's card wherever they are drawn
 
@@ -12,7 +12,22 @@ Badges by tier, decorations to wear on a picture, and a person's card wherever t
 - DecorationPicker: the choices on someone's own picture. The ones not earned yet are gray and say what they take.
 - Award: twelve more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `bar`, `podium`, `medal`, `coins`, `bubble`, `check` and `list`.
 - MessageRun: `authorPreview` opens in a HoverCard over the speaker's picture and name. It stays put as the pointer goes from one to the other, and opens as the keyboard reaches the name.
-- Rows: `preview` on an item's `avatar` does the same over its picture and title, in rows to choose from and rows that open something.
+- Rows: `preview` on an item's `avatar` does the same over its picture and title, in rows to choose from, rows that open something and rows `across`.
+- Rows: a picture `across` has a column of its own. It lay over the title.
+- The same in `@interspan/solid`.
+
+## 0.166.0 (2026-12-30)
+
+Lists to scan and act on, as an inbox
+
+- Rows: `across` puts each open row on one line in columns, the title, then `topic` and description, then `note` and trail, so names line up under names and times under times. A list under 560 wide folds each row in two.
+- Rows: `actions` act on an open row without opening it, as Archive does. With a pointer or the keys they show over the row's end, so nothing moves. On touch a swipe shows them, and a long swipe does the first.
+- Rows: `icon` gives a row a mark of the page's own, and `expanded` says that the row's own list is open under it.
+- Rows: an unread mark sits right after the title it marks. It stood at the row's far end.
+- TabLinks: `variant="switch"` shows the names alone, for an app's bar.
+- Menu: `variant="plain"` opens from words with no fill.
+- Writing: `size="reading"` for a letter or a comment.
+- Command: the chosen line keeps its keys. It swapped them for "Run".
 - The same in `@interspan/solid`.
 
 ## 0.165.1 (2026-12-30)

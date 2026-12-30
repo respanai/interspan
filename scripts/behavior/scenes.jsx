@@ -51,6 +51,7 @@ const scenes = {
         { value: "maya", title: "Maya", description: "Design", avatar: { name: "Maya", preview: card("maya") } },
         { value: "alex", title: "Alex", avatar: { name: "Alex", preview: card("alex") } }, { value: "sam", title: "Sam" }]} /></div>
       <div id="open"><I.Rows label="People" items={[{ id: "noor", title: "Noor", onOpen: () => tell("open")("noor"), avatar: { name: "Noor", preview: card("noor") } }]} /></div>
+      <div id="across"><I.Rows across label="Mail" items={["Zoe", "Ian"].map((name) => ({ id: name, title: name, topic: "Topic", trail: "9:02", badge: { tone: "unread", label: "Unread" }, onOpen: nothing, avatar: { name, preview: card(name) }, actions: name === "Ian" ? [{ label: "Archive", icon: <svg />, onSelect: nothing }] : undefined }))} /></div>
     </div>;
   },
   topLists: () => (
@@ -427,6 +428,11 @@ const scenes = {
   longId() {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
+  },
+  // Rows with actions of their own, as an inbox, in both directions of reading.
+  rowActions: () => {
+    const items = ["One", "Two", "Three"].map((title) => ({ id: title, title, topic: "Topic", description: "First words", trail: "9:02 AM", onOpen: () => tell("open")(title), actions: ["Archive", "Star"].map((label) => ({ label, icon: <svg />, onSelect: () => tell(label)(title) })) }));
+    return <div style={{ padding: "24px" }}><Rows across label="Mail" items={items} /><div dir="rtl"><Rows across label="Mail, right to left" items={items} /></div></div>;
   },
   // Its styles read what the page is off attributes the components set, so each must be there in both.
   told: () => (

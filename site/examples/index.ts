@@ -191,6 +191,8 @@ import radiogroup_error from "./radiogroup/error";
 import radiogroup_small from "./radiogroup/small";
 import refresh_basic from "./refresh/basic";
 import refresh_states from "./refresh/states";
+import rows_across from "./rows/across";
+import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_open from "./rows/open";
@@ -462,6 +464,8 @@ export const examples = {
   "radiogroup/small": radiogroup_small,
   "refresh/basic": refresh_basic,
   "refresh/states": refresh_states,
+  "rows/across": rows_across,
+  "rows/actions": rows_actions,
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/open": rows_open,
