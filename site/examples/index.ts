@@ -140,6 +140,7 @@ import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
+import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
@@ -193,6 +194,7 @@ import refresh_states from "./refresh/states";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_open from "./rows/open";
+import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
 import segmented_basic from "./segmented/basic";
 import segmented_keys from "./segmented/keys";
@@ -409,6 +411,7 @@ export const examples = {
   "menu/states": menu_states,
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
+  "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
@@ -462,6 +465,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/open": rows_open,
+  "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,
   "segmented/basic": segmented_basic,
   "segmented/keys": segmented_keys,

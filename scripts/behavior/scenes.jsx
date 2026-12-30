@@ -41,6 +41,18 @@ const scenes = {
       <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }]} />
     </Stack>;
   },
+  // What is known about a person, over their picture and name in parts that draw both.
+  people: () => {
+    const [chosen, choose] = useValue("maya");
+    const card = (id) => <a href={`#card-${id}`} onClick={(e) => e.preventDefault()}>{`About ${id}`}</a>;
+    return <div style={{ padding: "160px 24px 0", width: "480px" }}>
+      <I.MessageRun role="user" author="Ada" authorPreview={card("ada")}><I.MessageRunItem>Hello</I.MessageRunItem></I.MessageRun>
+      <div id="choose"><I.Rows label="Team" value={chosen()} onChange={(value) => { tell("choose")(value); choose(() => value); }} items={[
+        { value: "maya", title: "Maya", description: "Design", avatar: { name: "Maya", preview: card("maya") } },
+        { value: "alex", title: "Alex", avatar: { name: "Alex", preview: card("alex") } }, { value: "sam", title: "Sam" }]} /></div>
+      <div id="open"><I.Rows label="People" items={[{ id: "noor", title: "Noor", onOpen: () => tell("open")("noor"), avatar: { name: "Noor", preview: card("noor") } }]} /></div>
+    </div>;
+  },
   topLists: () => (
     <div id="lists" style={{ width: "320px" }}>
       <TopLists lists={[

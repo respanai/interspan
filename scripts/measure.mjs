@@ -902,7 +902,7 @@ for (const width of [1100, 1440, 1920]) {
   const p = await b.newPage({ viewport: { width: 390, height: 900 } });
   await p.goto(base + "/pages/rows/");
   await p.evaluate(() => document.fonts.ready);
-  const rows = p.locator(".interspan-rows[data-choose], .interspan-rows[data-open]");
+  const rows = p.locator(".interspan-rows:is([data-choose], [data-open]):has(.interspan-rows-end)");
   await p.locator(".interspan-rows[data-choose][data-stacked]").waitFor();
   const aligned = () => rows.evaluateAll((lists) => lists.every((list) => {
     const stacked = list.hasAttribute("data-stacked");

@@ -28,6 +28,9 @@ export default function Page() {
           something in place, such as a dialog. It has the same second line, count and badge, and nothing stays chosen.
         </Text>
       </Section>
+      <Section name="People">
+        <Example name="rows/people" />
+      </Section>
       <Section name="Props">
         <Props
           of="Rows"
@@ -50,6 +53,7 @@ export default function Page() {
             ["trail", "A category or a place at the end; a count when choosing"],
             ["description", "Choose and open: a second line under the title"],
             ["badge", "Choose and open: a state at the end, with tone and label"],
+            ["avatar", "Choose and open: a person in place of a brand, with name, src, decoration, and preview: more on them, in a HoverCard over the picture and the title"],
             ["brand", "Choose and open: a BrandMark’s name, leading the row, such as the channel it came from"],
           ]}
         />

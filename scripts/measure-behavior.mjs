@@ -53,6 +53,55 @@ const uses = {
     await crown.click();
     await is("Once earned it can be picked", held, "crown");
   },
+  async people(p, is) {
+    const open = () => [...document.querySelectorAll(".interspan-hover-card:popover-open")].map((e) => e.textContent).join(" + ") || "none";
+    const over = async (selector, nth = 0) => { await p.locator(selector).nth(nth).hover(); await p.waitForTimeout(500); };
+    const away = async () => { await p.mouse.move(0, 0); await p.waitForTimeout(500); };
+    const left = () => document.querySelector(".interspan-hover-card").getBoundingClientRect().left;
+    await over(".interspan-message-run-avatar");
+    await is("A picture opens the card", open, "About ada");
+    const at = await p.evaluate(left);
+    await over(".interspan-message-run-author");
+    await is("The card stays as the pointer goes on to the name", open, "About ada");
+    await is("It does not move", left, at);
+    await over(".interspan-hover-card a");
+    await is("The pointer can go onto it", open, "About ada");
+    await over(".interspan-message-run-body");
+    await is("The message under the name does not open it", open, "none");
+    await over("#choose .interspan-rows-title");
+    await is("A row's title opens the card", open, "About maya");
+    await over("#choose .interspan-rows-brand", 1);
+    await is("The next row's opens in its place", open, "About alex");
+    await p.locator(".interspan-hover-card a").click();
+    await is("A press in the card does not choose the row", () => window.told.join(), "");
+    await away();
+    const row = await p.locator("#choose li").first().boundingBox();
+    await p.mouse.move(row.x + row.width - 20, row.y + row.height / 2);
+    await p.waitForTimeout(500);
+    await is("The room beside a title opens nothing", open, "none");
+    await over("#open .interspan-rows-title");
+    await is("A row that opens something has its card too", open, "About noor");
+    await p.locator("#open button").click();
+    await p.waitForTimeout(100);
+    await is("A press opens the row and puts the card away", open, "none");
+    await is("The row tells the page", () => window.told.join(), "open noor");
+    await away();
+    await p.keyboard.press("Tab");
+    await p.locator(".interspan-message-run-author").focus();
+    await p.waitForTimeout(200);
+    await is("The keyboard opens a speaker's card", open, "About ada");
+    await is("The name is described by it", () => document.activeElement.getAttribute("aria-describedby") === document.querySelector(".interspan-hover-card").id, true);
+    await p.keyboard.press("Escape");
+    await p.waitForTimeout(100);
+    await is("Escape puts it away", open, "none");
+    await p.locator("#choose li").first().focus();
+    await p.keyboard.press("ArrowDown");
+    await p.waitForTimeout(200);
+    await is("The arrows bring each row's card", open, "About alex");
+    await p.keyboard.press("ArrowDown");
+    await p.waitForTimeout(400);
+    await is("A row without one shows none", open, "none");
+  },
   async tabLinks(p, is) {
     const isWhole = () => {
       const row = document.querySelector(".interspan-tabs-list").getBoundingClientRect();

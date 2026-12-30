@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.167.0 (2026-12-30)
+
+A person's card, wherever they are drawn
+
+- MessageRun: `authorPreview` opens in a HoverCard over the speaker's picture and name. It stays put as the pointer goes from one to the other, and opens as the keyboard reaches the name.
+- Rows: `preview` on an item's `avatar` does the same over its picture and title, in rows to choose from and rows that open something.
+- The same in `@interspan/solid`.
+
 ## 0.166.0 (2026-12-30)
 
 Badges by tier, and decorations to wear on a picture
