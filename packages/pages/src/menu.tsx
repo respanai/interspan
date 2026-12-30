@@ -284,10 +284,10 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
                   <span className="interspan-picker-icon" aria-hidden="true">
                     {row.icon}
                   </span>
-                  {row.name}
+                  <span className="interspan-picker-name">{row.name}</span>
                 </span>
               ) : (
-                row.name
+                <span className="interspan-picker-name">{row.name}</span>
               )}
               {item.keys ? (
                 <span className="interspan-menu-keys">

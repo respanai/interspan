@@ -213,7 +213,8 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-/* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. */
+/* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. The lines
+   themselves center on their capitals (base.css). */
 .interspan-rows:is([data-choose], [data-open]) span {
   text-box: none;
 }

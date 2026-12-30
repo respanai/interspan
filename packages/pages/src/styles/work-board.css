@@ -207,6 +207,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "id id person" "title title title" "tags tags tags" "priority project meta";
+  /* The first line is as tall with nobody on it, so the menu over it stays on its middle. */
+  grid-template-rows: minmax(var(--interspan-space-24), auto);
   align-items: center;
   column-gap: var(--interspan-space-8);
   padding: var(--interspan-space-8) var(--work-edge) var(--work-edge);
@@ -240,7 +242,8 @@
 }
 @media (pointer: coarse) {
   .interspan-work { --work-hit: var(--interspan-size-target); }
-  .interspan-work-lanes .interspan-work-open[draggable="true"] { padding-block-start: var(--interspan-space-16); }
+  /* The menu is as tall as a finger, and the first line stays on its middle. */
+  .interspan-work-lanes .interspan-work-open[draggable="true"] { padding-block-start: calc(var(--interspan-space-4) + (var(--work-hit) - var(--interspan-space-24)) / 2); }
 }
 @media (hover: hover) {
   .interspan-work-item:has(.interspan-work-open:enabled):hover { background: var(--interspan-color-bg-subtle); }
