@@ -2,13 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.172.0 (2026-12-30)
+## 0.173.0 (2026-12-30)
 
 Status marks as issue trackers draw them
 
 - WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Every mark takes its `color` exactly, where open circles were mixed with the text color.
 - WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
+## 0.172.0 (2026-12-30)
+
+A heat map of a year, or of a week's hours
+
+- Heatmap, from `interspan/charts`: `by="day"` draws the last year with a column for each week and the months over it, `by="hour"` the hours of a week. It fills its width with square cells. Where a year has no room, as on a phone, the cells keep their size and the latest weeks show.
+- Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take a legendary badge's bands. Each step is further from the page than the last, in light and in dark.
+- Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
 - The same in `@interspan/solid`.
 
 ## 0.171.0 (2026-12-30)
