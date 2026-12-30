@@ -604,6 +604,8 @@ const uses = {
       });
       return `${boxes.length} ${boxes.every((box, i) => !i || box.top - boxes[i - 1].bottom >= 4)} ${end - boxes.at(-1).bottom >= 10}`;
     }).join();
+    // Safari gives a trimmed line with no line height no room at all, where Chromium keeps its letters'.
+    await is("Each of those lines has a line height of its own", () => [...document.querySelectorAll(".interspan-table-folded > span")].filter((line) => !(parseFloat(getComputedStyle(line).lineHeight) >= parseFloat(getComputedStyle(line).fontSize))).length, 0);
     await is("What folds under any first words stands line by line, clear of the rule", lines, Array(4).fill("4 true true").join());
     await p.setViewportSize({ width: 1000, height: 900 });
     await is("With room again each is back in its column, pictures too", () => [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].slice(1).filter((cell) => cell.querySelector("svg, .interspan-badge") || cell.textContent).length).join(), "4,4,4,4");
