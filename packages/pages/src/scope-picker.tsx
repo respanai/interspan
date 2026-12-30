@@ -176,7 +176,7 @@ export function ScopePicker(props: { scope: ProjectScope }) {
       role="option"
       aria-selected={project.id === current}
       data-active={flag(!isInWorkspaces && index === at)}
-      onPointerMove={() => onProject(index)}
+      onPointerMove={(e) => e.pointerType !== "touch" && onProject(index)}
       onClick={() => pick(project.id)}
     >
       <span className="interspan-picker-option-label">{project.name}</span>

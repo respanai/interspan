@@ -29,6 +29,23 @@ export default function Page() {
           <Code>status</Code> leads each name with a small tag, so how it stands is read together with what it is.
         </Text>
       </Section>
+      <Section name="Actions">
+        <Example name="rows/actions" />
+        <Text size="body">
+          Give a row <Code>actions</Code> and they act on it without opening it, as Archive on a message. With a pointer
+          they show over the row&apos;s end while it is pointed at or holds focus, so nothing moves. On touch a swipe toward
+          the start shows them, and a swipe across most of the row does the first. An unread badge sits right after the
+          title, and <Code>icon</Code> gives a row a mark of the page&apos;s own.
+        </Text>
+      </Section>
+      <Section name="Across">
+        <Example name="rows/across" />
+        <Text size="body">
+          For many rows to scan, as an inbox, add <Code>across</Code>. Each row is one line in columns, so names line up
+          under names and times under times. The unread mark hangs before the title. A list under 560 wide folds each row in
+          two.
+        </Text>
+      </Section>
       <Section name="Props">
         <Props
           of="Rows"
@@ -37,6 +54,8 @@ export default function Page() {
             ["label", "What the list is, read out. Needed when rows are chosen or open something"],
             ["value, onChange", "The href of the chosen row, and what runs when another is chosen. The rows are then a list to pick from"],
             ["onValueChange", "The older name of onChange"],
+            ["compact", "Shorten the second line to keep the status beside the title"],
+            ["across", "Open: each row on one line, in columns, for many rows to scan"],
             ["current", "The id of the row whose panel or dialog is open"],
           ]}
         />
@@ -53,6 +72,12 @@ export default function Page() {
             ["status", "Choose and open: how it stands, a small tag before the title, with tone and label"],
             ["badge", "Choose and open: a mark at the end, such as Unread, with tone and label"],
             ["brand", "Choose and open: a BrandMark’s name, leading the row, such as the channel it came from"],
+            ["avatar", "Choose and open: a person in place of a brand, with name and src"],
+            ["icon", "Choose and open: a mark of the page’s own in place of a brand"],
+            ["actions", "Open: what acts on the row without opening it, each with label, icon and onSelect. The first is the one done most"],
+            ["topic", "Open, across: leads the description in ink, such as a subject"],
+            ["note", "Open, across: a word in a column of its own before the trail. Hidden when the list folds"],
+            ["expanded", "Open: whether the row’s own list is open under it"],
           ]}
         />
       </Section>
