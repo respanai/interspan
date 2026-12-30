@@ -150,6 +150,7 @@ import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
+import messagerun_honors from "./messagerun/honors";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
@@ -439,6 +440,7 @@ export const examples = {
   "menu/states": menu_states,
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
+  "messagerun/honors": messagerun_honors,
   "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,
