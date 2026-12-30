@@ -2,13 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.174.0 (2026-12-30)
+## 0.175.0 (2026-12-30)
 
 Status marks as issue trackers draw them
 
 - WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Every mark takes its `color` exactly, where open circles were mixed with the text color.
 - WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
+## 0.174.0 (2026-12-30)
+
+Sidebar groups that fold
+
+- Page, Header and Nav: a group in `nav.groups` takes `open` and `onOpenChange`. Its name becomes the button that opens and closes it, with a folder's arrow, and the page keeps which. The add button stays.
+- Closed, a group still shows the page you are on and the pages whose badge is unread, warning or error.
+- A group that folds takes no `href`: its name does one thing.
 - The same in `@interspan/solid`.
 
 ## 0.173.2 (2026-12-30)
