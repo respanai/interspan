@@ -2,11 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.175.1 (2026-12-30)
+## 0.176.1 (2026-12-30)
 
 - MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
 - Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
 - Heading: on a phone, a plain icon that ends the actions stands on the page's edge with its tip too. It stood 14 px in.
+- The same in `@interspan/solid`.
+
+## 0.176.0 (2026-12-30)
+
+Progress on awards of every tier, and names over lying bars
+
+- Award: `progress` works with a tier and on an honor: the level, and a square for each time the next one takes, in the tier's color. It takes the place of "×3", also without a tier, so what is earned once reads as one thing that grows.
+- BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
 - The same in `@interspan/solid`.
 
 ## 0.175.0 (2026-12-30)

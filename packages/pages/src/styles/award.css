@@ -89,6 +89,7 @@
 }
 .interspan-award-steps {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: var(--interspan-size-outline);
 }
 .interspan-award-steps > span {
@@ -97,7 +98,11 @@
   background: var(--interspan-color-border-raised);
 }
 .interspan-award-steps > [data-filled] {
-  background: var(--interspan-pixels-body);
+  background: var(--interspan-pixels-body, var(--interspan-color-text));
+}
+/* A plate parts its lines itself. */
+.interspan-award[data-tier="honor"] > .interspan-award-progress {
+  margin-block-start: 0;
 }
 /* An honor is one plate at any size, the reverse of the page: its picture and its name in one color, and an edge in three.
    All of it is drawn on units, 1 px small and 2 large: 22 of them tall, the name 12. */
