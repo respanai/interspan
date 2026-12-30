@@ -7,6 +7,15 @@ Semantic versions. Before 1.0, a minor can break.
 - Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
 - The same in `@interspan/solid`.
 
+## 0.175.0 (2026-12-30)
+
+Status marks as issue trackers draw them
+
+- WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Every mark takes its `color` exactly, where open circles were mixed with the text color.
+- WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
+- WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
 ## 0.174.0 (2026-12-30)
 
 Sidebar groups that fold
