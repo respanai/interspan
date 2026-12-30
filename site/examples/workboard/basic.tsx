@@ -14,6 +14,7 @@ const initial: WorkGroup[] = [
       tags: [{ label: "Bug", color: "#de6759" }, { label: "Mobile", tone: "purple" }],
       assignee: { name: "Jules Park" }, meta: "Dec 11" },
   ] },
+  { id: "review", label: "In review", state: "started", progress: 0.75, color: "#26895d", items: [] },
   { id: "done", label: "Done", state: "completed", color: "#6580e6", items: [
     { id: "108", identifier: "ENG-108", title: "Restore keyboard focus after sending", priority: 4,
       tags: [{ label: "Accessibility", tone: "green" }], assignee: { name: "Jo Huang" }, meta: "Dec 9" },

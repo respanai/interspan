@@ -4,8 +4,8 @@ import { Avatar } from "./avatar";
 import { Button } from "./button";
 import { Menu } from "./menu";
 import { ScrollArea } from "./scroll-area";
-import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workLabel,
-  type WorkBoardProps, type WorkGroup, type WorkItem, type WorkTagProps } from "./work";
+import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workLabel, workMarks, workShare,
+  type WorkBoardProps, type WorkGroup, type WorkItem, type WorkStatusProps, type WorkTagProps } from "./work";
 import { say } from "./words";
 
 /** A workspace label. The color is data, the type and contrast come from the theme. */
@@ -15,14 +15,15 @@ export function WorkTag(props: WorkTagProps) {
   </span>;
 }
 
-function Status({ group }: { group: WorkGroup }) {
-  return <svg className="interspan-work-status" data-state={group.state} style={workColor(group.color) as CSSProperties}
+/** A status as issue trackers draw it: dashed, open, filled as far as it is, or closed. Decorative, so name the status beside it. */
+export function WorkStatus(props: WorkStatusProps) {
+  const mark = workMarks[props.state ?? ""];
+  return <svg className="interspan-work-status" data-state={props.state} style={workColor(props.color) as CSSProperties}
     viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" strokeWidth="1.5" fill="none">
-    <circle cx="8" cy="8" r="6.25" strokeDasharray={group.state === "backlog" ? "2 2" : undefined} />
-    {group.state === "started" && <path d="M8 3.75a4.25 4.25 0 0 1 0 8.5z" fill="currentColor" stroke="none" />}
-    {group.state === "completed" && <path d="m5 8 2 2 4-4" />}
-    {group.state === "canceled" && <path d="m5.5 5.5 5 5m0-5-5 5" />}
-    {group.state === "triage" && <path d="M8 4v5m0 1v1.5" />}
+    {mark
+      ? <path d={mark} fill="currentColor" fillRule="evenodd" stroke="none" />
+      : <circle cx="8" cy="8" r="6" strokeDasharray={props.state === "backlog" ? "1.4 1.74" : undefined} strokeDashoffset={props.state === "backlog" ? 0.65 : undefined} />}
+    {props.state === "started" && <circle cx="8" cy="8" r="2" strokeWidth="4" strokeDasharray={workShare(props.progress)} transform="rotate(-90 8 8)" />}
   </svg>;
 }
 
@@ -49,7 +50,7 @@ function Card({ item, group, board }: { item: WorkItem; group: WorkGroup; board:
       draggable={movable} onDragStart={e => startWorkDrag(e.currentTarget, e.dataTransfer)} onDragEnd={e => endWorkDrag(e.currentTarget)}>
       <Priority value={item.priority} />
       <span className="interspan-work-id">{item.identifier}</span>
-      <Status group={group} />
+      <WorkStatus state={group.state} progress={group.progress} color={group.color} />
       <span className="interspan-work-title">{item.title}</span>
       {!!item.tags?.length && <span className="interspan-work-tags">
         {item.tags.slice(0, 2).map((tag, i) => <WorkTag key={i} {...tag} />)}
@@ -77,7 +78,7 @@ export function WorkBoard(props: WorkBoardProps) {
       onDragOver={e => workDrop(e.currentTarget, e, props)} onDrop={e => workDrop(e.currentTarget, e, props)}
       onDragLeave={e => { if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) e.currentTarget.removeAttribute("data-target"); }}>
       <div className="interspan-work-heading">
-        <Status group={group} />
+        <WorkStatus state={group.state} progress={group.progress} color={group.color} />
         <span className="interspan-work-name" title={group.label}>{group.label}</span>
         <span className="interspan-work-count">{group.items.length}</span>
         {props.onCreate && <Button variant="plain" size="small" label={say("Create in {name}", { name: group.label })} disabled={props.disabled}
