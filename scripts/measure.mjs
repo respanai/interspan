@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "month-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -773,6 +773,20 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await draft.fill("Meeting notes");
   await p.getByRole("button", { name: "Create thread", exact: true }).click();
   await thread("Meeting notes").waitFor();
+  await p.close();
+}
+// A bar covers its days, a week holds all of them at any width, and the open event is told.
+for (const width of [320, 1440]) {
+  const p = await b.newPage({ viewport: { width, height: 900 } });
+  await p.goto(base + "/pages/month-calendar/");
+  const at = "month-calendar " + width;
+  const month = p.locator(".interspan-month");
+  await month.getByRole("button", { name: "Search 2.0, December 10" }).press("Enter");
+  eq(at + " open", await month.locator('[aria-current="true"]').count(), 1);
+  eq(at + " bars", await month.getByRole("button", { name: /^Pat, / }).count(), 2);
+  const [day, bar] = await month.evaluate((el) => [".interspan-month-day", '[aria-label^="Winter break"]'].map((s) => el.querySelector(s).getBoundingClientRect().width));
+  eq(at + " bar over its days", Math.round(bar / day), 3);
+  eq(at + " viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
   await p.close();
 }
 // The list and board share a selection. Docked boards scroll within their own bounds.

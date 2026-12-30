@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.175.0 (2026-12-30)
+
+A month as a page
+
+- MonthCalendar: a month with everything on it written out, and what runs over several days as one bar. In an AppFrame it fills the window, and a full week grows instead of ending in "+3". On a phone an event shows its icon.
+- The same in `@interspan/solid`.
+
 ## 0.174.0 (2026-12-30)
 
 Sidebar groups that fold
