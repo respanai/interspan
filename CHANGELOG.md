@@ -7,6 +7,20 @@ Semantic versions. Before 1.0, a minor can break.
 - Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
 - The same in `@interspan/solid`.
 
+## 0.174.0 (2026-12-30)
+
+Sidebar groups that fold
+
+- Page, Header and Nav: a group in `nav.groups` takes `open` and `onOpenChange`. Its name becomes the button that opens and closes it, with a folder's arrow, and the page keeps which. The add button stays.
+- Closed, a group still shows the page you are on and the pages whose badge is unread, warning or error.
+- A group that folds takes no `href`: its name does one thing.
+- The same in `@interspan/solid`.
+
+## 0.173.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
+- The same in `@interspan/solid`.
+
 ## 0.173.1 (2026-12-30)
 
 Words beside each other stand on one line

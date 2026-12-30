@@ -536,7 +536,8 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar .interspan-nav-name .interspan-text {
   color: var(--interspan-color-text-tertiary);
 }
-.interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a)) {
+.interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a, .interspan-nav-fold)),
+.interspan-sidebar .interspan-nav-fold > span:first-child {
   min-inline-size: 0;
   overflow-x: clip;
   text-overflow: ellipsis;
@@ -562,6 +563,18 @@ button.interspan-scope[aria-expanded="true"] {
   .interspan-sidebar .interspan-nav .interspan-nav-name a:hover {
     color: var(--interspan-color-text);
   }
+}
+/* On touch a name that opens its group is as tall as the rows. */
+@media (pointer: coarse) {
+  .interspan-sidebar .interspan-nav-name:has(.interspan-nav-fold) {
+    block-size: var(--interspan-sidebar-row);
+  }
+  .interspan-sidebar .interspan-nav-fold::after {
+    inset-block: calc((100% - var(--interspan-sidebar-row)) / 2);
+  }
+}
+.interspan-sidebar .interspan-nav-fold:focus-visible {
+  outline-offset: var(--interspan-space-4);
 }
 /* The workspace's card: what it has and has spent, a link to where that is read in full, then under a hairline the way to
    the other app. Its words stand on the rows' edge, so the card itself takes the rows' own box. */

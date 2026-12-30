@@ -508,6 +508,46 @@
     color: var(--interspan-color-text);
   }
 }
+/* A group whose name opens and closes it: the name and its arrow, pressed along the whole line up to the add button. */
+.interspan-nav-name:has(.interspan-nav-fold) > .interspan-text {
+  flex: 1 1 auto;
+}
+.interspan-nav-fold {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
+}
+.interspan-nav-fold::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--interspan-space-8) * -1);
+  inset-inline: calc(var(--interspan-space-8) * -1) 0;
+}
+.interspan-nav-fold > span:first-child {
+  min-inline-size: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-nav-fold > .interspan-nav-folder-arrow {
+  flex: none;
+}
+.interspan-nav-fold[aria-expanded="true"] > .interspan-nav-folder-arrow {
+  rotate: 180deg;
+}
+@media (hover: hover) {
+  .interspan-nav-fold:hover {
+    color: var(--interspan-color-text);
+  }
+}
 /* Under the desktop width the contents leave the side for the header's menu. */
 @media (max-width: 1099px) {
   .interspan-page-main {
@@ -1013,6 +1053,9 @@
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
   inset-inline: 0;
 }
+.interspan-menu .interspan-nav-fold::after {
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
+}
 /* The apps one sign-in reaches lead the menu; the one you are on is in ink, the others end in the arrow that leaves. */
 .interspan-apps a[aria-current="true"] {
   color: var(--interspan-color-text);
@@ -1087,6 +1130,10 @@
 .interspan-sidebar .interspan-nav-name:has(.interspan-button) {
   padding-inline-end: var(--interspan-space-4);
 }
+/* Closed with nothing kept in view, a name keeps no room for rows. */
+.interspan-nav .interspan-nav-name[data-alone] {
+  margin-bottom: 0;
+}
 :is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-size-target); }
 :is(.interspan-sidebar, .interspan-menu) :is(.interspan-nav-name, .interspan-nav-actions) .interspan-button[data-size="small"] {
   --interspan-control-height: var(--nav-action);
@@ -1097,6 +1144,10 @@
 .interspan-nav li[data-actions] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+/* Out of view in a closed group, whatever a row's own display is. */
+.interspan-nav :is(ul, li)[hidden] {
+  display: none;
 }
 .interspan-nav li[data-actions] > a,
 .interspan-nav-actions {
