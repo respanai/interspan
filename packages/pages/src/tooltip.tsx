@@ -3,6 +3,7 @@ import { createContext, useCallback, useEffect, useId, useRef, useState, type Fo
 import { createPortal } from "react-dom";
 import { floatingHost, usePlacement } from "./float";
 import { Kbd } from "./kbd";
+import { isMouseMove, watchMouse } from "./mouse-move";
 
 // Once one floating thing has shown, the next shows at once, so moving along a row of them reads as one gesture.
 let lastClosed = 0;
@@ -24,7 +25,7 @@ const describedIn = (anchor: Element | null, parts?: Parts) => (parts ? (parts.f
 const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
 
 /**
- * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
+ * Opens after a pause under a mouse that moved onto it, at once on keyboard focus; closes on leave, blur and Escape.
  * top: above its anchor, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
  * so the line it came from stays readable.
  */
@@ -74,6 +75,7 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
   }, [open]);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(watchMouse, []);
 
   // The words describe the thing only while they show. The description is taken off when the tip closes, when the
   // thing inside changes, and when the tooltip goes, so it never points at nothing.
@@ -95,12 +97,27 @@ function useFloating(delays: { open: number; close: number }, forced: boolean | 
     onArrive?.();
     show(now);
   };
+  // The mouse is on it and has not moved there yet.
+  const isWaiting = useRef(false);
   const anchorProps = {
     ref: setAnchor,
-    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && arrive(false),
-    onPointerLeave: hide,
+    onPointerEnter: () => {
+      isWaiting.current = true;
+    },
+    onPointerMove: (e: PointerEvent) => {
+      if (!isWaiting.current || !isMouseMove(e)) return;
+      isWaiting.current = false;
+      arrive(false);
+    },
+    onPointerLeave: () => {
+      isWaiting.current = false;
+      hide();
+    },
     // A press has answered what the words would say. They would only cover what it opened.
-    onPointerDown: () => later(false, 0),
+    onPointerDown: () => {
+      isWaiting.current = false;
+      later(false, 0);
+    },
     onFocus: (e: FocusEvent) => e.target.matches(":focus-visible") && arrive(true),
     onBlur: hide,
   };
@@ -225,8 +242,8 @@ export function PartCard(props: Parts & { children: ReactNode }) {
     const partOf = (at: EventTarget | null) => at instanceof Element && anchor.contains(at) && at.closest(over) !== null;
     const isFocus = (at: EventTarget | null) => at === describedIn(anchor, { over, focus });
     const on = {
-      pointerover: (e: globalThis.PointerEvent) => {
-        if (e.pointerType !== "mouse" || isOver.current || !partOf(e.target)) return;
+      pointermove: (e: globalThis.PointerEvent) => {
+        if (isOver.current || !isMouseMove(e) || !partOf(e.target)) return;
         isOver.current = true;
         arrive(false);
       },
@@ -235,7 +252,10 @@ export function PartCard(props: Parts & { children: ReactNode }) {
         isOver.current = false;
         hide();
       },
-      pointerdown: dismiss,
+      pointerdown: (e: globalThis.PointerEvent) => {
+        if (partOf(e.target)) isOver.current = true;
+        dismiss();
+      },
       focusin: (e: globalThis.FocusEvent) => isFocus(e.target) && (e.target as Element).matches(":focus-visible") && arrive(true),
       focusout: (e: globalThis.FocusEvent) => isFocus(e.target) && hide(),
     };

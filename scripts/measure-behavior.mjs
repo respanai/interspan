@@ -116,6 +116,44 @@ const uses = {
     await p.waitForTimeout(100);
     await is("Another is drawn as soon as it is worn", (was) => document.querySelector("canvas").toDataURL() !== was, true, crown);
   },
+  async stillMouse(p, is) {
+    // Newer versions of Chrome say 0 for how far a page's first move went.
+    await p.evaluate(() => { for (const by of ["movementX", "movementY"]) Object.defineProperty(MouseEvent.prototype, by, { get: () => 0 }); });
+    const open = () => [...document.querySelectorAll(":is(.interspan-tooltip, .interspan-hover-card):popover-open")].map((e) => e.textContent).join(" + ") || "none";
+    for (const [what, target, words] of [["Tooltip", "#tip button", "Words"], ["HoverCard", "#card a", "CardA line"], ["A row's card", "#part .interspan-rows-title", "About Maya"]]) {
+      await p.evaluate(() => window.cover());
+      const box = await p.locator(target).boundingBox();
+      const [x, y] = [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
+      await p.mouse.move(x, y);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.waitForTimeout(700);
+      await is(`${what}: what covered it is gone`, ([x, y, target]) => document.querySelector(target).contains(document.elementFromPoint(x, y)), true, [x, y, target]);
+      await is(`${what} stays closed under a mouse that stands still`, open, "none");
+      // Safari sends a move to where the mouse was. There is no Safari to run here.
+      await p.evaluate(([x, y]) => document.elementFromPoint(x, y).dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerType: "mouse", clientX: x, clientY: y })), [x, y]);
+      await p.waitForTimeout(500);
+      await is(`${what} stays closed as the browser says it moved by nothing`, open, "none");
+      if (what === "HoverCard") await is("A page is not told to load what a still mouse is over", () => window.told.length, 0);
+      await p.mouse.move(x + 2, y);
+      await p.waitForTimeout(500);
+      await is(`${what} opens once the mouse moves`, open, words);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.mouse.move(x, y);
+      await p.waitForTimeout(500);
+      await is(`${what} stays closed after a press, as the mouse moves on`, open, "none");
+      await p.mouse.move(0, 0);
+      await p.waitForTimeout(500);
+    }
+    // From the last thing on the page, Tab goes to the browser first.
+    await p.keyboard.press("Tab");
+    for (const words of ["Words", "CardA line", "About Maya"]) {
+      await p.keyboard.press("Tab");
+      await p.waitForTimeout(500);
+      await is(`The keyboard opens ${words}`, open, words);
+    }
+  },
   async people(p, is) {
     const open = () => [...document.querySelectorAll(".interspan-hover-card:popover-open")].map((e) => e.textContent).join(" + ") || "none";
     const over = async (selector, nth = 0) => { await p.locator(selector).nth(nth).hover(); await p.waitForTimeout(500); };
