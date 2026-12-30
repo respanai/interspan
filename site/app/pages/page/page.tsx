@@ -65,6 +65,7 @@ export default function Page() {
             ["layout", "document, app, screen, door. See Layouts", "document"],
             ["brand", "The logo, where it leads and its label"],
             ["brand.logoSize", "regular (15 px high), large (20 px high)", "regular"],
+            ["brand.markWidth", "The width of the mark at the logo’s start, in logo heights: 1.35 for a mark 27 wide in a logo 20 high. In a sidebar whose rows have icons, the mark centers over them."],
             ["home", "Where the name leads"],
             ["name", "The site’s name beside the logo"],
             ["links", "The site’s main places. An icon shows before the name in a sidebar or a menu."],

@@ -403,6 +403,22 @@ const scenes = {
       <Rows label="Boxes" value="x" onChange={nothing} items={[{ value: "x", brand: "x", status: { tone: "success", label: "Online" }, title: "workstation" }, { value: "y", status: { tone: "error", label: "Offline" }, title: "laptop" }]} />
     </div>
   ),
+  toolHeights: () => (
+    <Page header="side" layout="app" home="/" brand={{ logo: <svg viewBox="0 0 120 20"><path d="M0 0H120V20H0Z" /></svg>, href: "/", label: "Mark" }}>
+      <Heading size="display" title="Chats" tools={<div>
+        <Segmented label="Status" value="all" onChange={nothing} options={[{ value: "all", label: "All" }, { value: "mine", label: "Mine" }]} />
+        <Picker kind="one" label="Seen by" hideLabel value="all" onChange={nothing} options={[{ value: "all", label: "Everyone" }]} />
+        <Field size="small" label="Search" hideLabel type="search" name="q" />
+        <Select size="small" label="Box" hideLabel name="box" options={[{ value: "a", label: "A" }]} />
+        <Button size="small" onClick={nothing}>Clear</Button>
+      </div>} />
+    </Page>
+  ),
+  sidebarMark: () => (
+    <Page header="side" layout="app" home="/" brand={{ logo: <svg viewBox="0 0 120 20"><path d="M0 0H27V20H0Z" /><path d="M40 0H120V20H40Z" /></svg>, href: "/", label: "Mark", markWidth: 27 / 20 }} links={[{ name: "Inbox", href: "/inbox", icon: <svg viewBox="0 0 16 16"><path d="M0 0H16V16H0Z" /></svg> }]}>
+      <Text>Page</Text>
+    </Page>
+  ),
   panelTabs: () => (
     <div style={{ width: "340px", height: "400px" }}>
       <I.Inspector title="Session" onClose={nothing}>

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
 import { flag } from "./flag";
@@ -74,7 +74,14 @@ export type SidebarCard = {
 export type Account = { name: string; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
-export type Brand = { logo: ReactNode; href: string; label: string; logoSize?: LogoSize };
+export type Brand = {
+  logo: ReactNode;
+  href: string;
+  label: string;
+  logoSize?: LogoSize;
+  /** The width of the mark at a logo's start, in logo heights. In a sidebar whose rows have icons, the mark centers over them. */
+  markWidth?: number;
+};
 
 /** Who makes the site: their logo after the site's own name in the header, past a hairline, smaller and soft. `label` is read out. */
 export type Maker = { logo: ReactNode; href: string; label: string };
@@ -281,7 +288,12 @@ function NavFolder(props: { item: { name: string; items: NavItem[]; icon?: React
 /** The brand, the site's name and who makes it: the header's start, and the sidebar's top. */
 function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker; apps?: AppSwitch; scope?: ProjectScope }) {
   return (
-    <div className="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
+    <div
+      className="interspan-header-home"
+      data-logo={props.brand.logoSize ?? "regular"}
+      data-mark={flag(props.brand.markWidth !== undefined)}
+      style={{ "--interspan-logo-mark": props.brand.markWidth } as CSSProperties}
+    >
       <Anchor href={props.brand.href} aria-label={props.brand.label}>
         {props.brand.logo}
       </Anchor>

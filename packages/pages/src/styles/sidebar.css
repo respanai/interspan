@@ -117,6 +117,10 @@
 .interspan-sidebar .interspan-header-home {
   gap: var(--interspan-space-12);
 }
+/* A logo's mark is wider or narrower than an icon. Over rows with icons its middle stands on theirs. */
+.interspan-sidebar:has(.interspan-nav-icon) .interspan-header-home[data-mark] {
+  margin-inline-start: calc((var(--interspan-size-icon) - var(--interspan-header-logo) * var(--interspan-logo-mark)) / 2);
+}
 .interspan-sidebar-tools {
   display: flex;
   flex-direction: column;

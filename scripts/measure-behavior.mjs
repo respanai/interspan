@@ -702,6 +702,24 @@ const uses = {
       await is(`Tags lead their titles, which share an edge, in the middle of their rows, at ${width}`, seen, "1 true,true true false; 1 true,true true false");
     }
   },
+  // The filters under a title are one height at every width, whatever size each was given.
+  async toolHeights(p, is) {
+    for (const [width, height] of [[1000, 32], [390, 44]]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`A title's tools are one height at ${width}`, () => {
+        const tools = document.querySelector(".interspan-heading-tools");
+        const controls = tools.querySelectorAll(".interspan-segmented, .interspan-button, input, select");
+        return [controls.length, ...new Set([...controls].map((control) => Math.round(control.getBoundingClientRect().height)))].join();
+      }, `5,${height}`);
+    }
+  },
+  // A wide mark and the icons under it share a middle, and the logo takes the room it did.
+  async sidebarMark(p, is) {
+    await is("A logo's mark centers over the sidebar's icons", () => {
+      const middle = (find) => { const box = document.querySelector(find).getBoundingClientRect(); return box.left + box.width / 2; };
+      return Math.abs(middle(".interspan-sidebar .interspan-header-home path") - middle(".interspan-sidebar .interspan-nav-icon")) < 0.1;
+    }, true);
+  },
   // Tabs in an inspector: names on the title's edge, their line from side to side, the sections with the room they always have.
   async panelTabs(p, is) {
     for (const width of [1000, 390]) {

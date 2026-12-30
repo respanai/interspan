@@ -6,6 +6,8 @@ Semantic versions. Before 1.0, a minor can break.
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
 - Inspector: Tabs with `variant="line"` straight in it part it into views. The names stand on its text edge and their line runs side to side, as the sections' lines do.
+- Heading: on a phone in an app, small fields, selects, pickers and filled buttons in `tools` are as tall as a Segmented beside them, 44 px. They stayed at 32.
+- Page: `brand.markWidth` centers a logo's mark over the icons of the sidebar's rows.
 - The same in `@interspan/solid`.
 
 ## 0.168.0 (2026-12-30)
