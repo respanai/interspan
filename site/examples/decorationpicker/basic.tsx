@@ -17,7 +17,7 @@ export default function DecorationPickerBasic() {
         { art: "laurel", tier: "rare", name: "Laurel", earned: true },
         { art: "stars", tier: "epic", name: "Stars", earned: false, description: "Ship 50 changes" },
         { art: "flame", tier: "epic", name: "Flame", earned: false, description: "Ship every day for a month" },
-        { art: "crown", tier: "epic", name: "Crown", earned: false, description: "Best quarter on the team" },
+        { art: "crown", tier: "legendary", name: "Crown", earned: false, description: "Best quarter on the team" },
       ]}
     />
   );

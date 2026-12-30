@@ -10,7 +10,7 @@
 // where they can, so none of them shouts over the others.
 //
 // There are two layers. The palette is the only place a color is written: nine grays, black and white, eight hues and
-// the providers' own colors. Every role (bg, text, border, error, series-1…) points at one of them, or mixes two.
+// the providers' own colors, and an honor's plate. Every role (bg, text, border, error, series-1…) points at one of them, or mixes two.
 // Nothing has a color of its own: not video, not focus, not borders.
 type Color = { l: number; c: number; h: number; alpha?: number; use: string; value: string; css?: string; ref?: string };
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -26,6 +26,12 @@ const oklch = (l: number, c: number, h: number, use = "", alpha?: number): Color
 const HUE = 90; // every gray, in both modes: a faint warmth
 const TINT = 0.004; // the chroma of every gray
 const gray = (l: number, use = "") => oklch(l, TINT, HUE, use);
+
+// Three hues that an honor also takes, from the other mode.
+const BANDS = {
+  light: { teal: oklch(0.6, 0.1, 195, "A series"), purple: oklch(0.56, 0.15, 305, "A series"), pink: oklch(0.62, 0.16, 355, "A series") },
+  dark: { teal: oklch(0.75, 0.11, 195), purple: oklch(0.72, 0.14, 305), pink: oklch(0.75, 0.14, 355) },
+};
 
 export const palette = {
   // Grays: 1 is the page, 9 is the ink. Dark mode turns the ramp over, so a step keeps its job in both.
@@ -46,9 +52,9 @@ export const palette = {
   orange: oklch(0.64, 0.14, 55, "Warning"),
   green: oklch(0.53, 0.15, 147, "Good outcome"),
   blue: oklch(0.579, 0.186, 268, "Yours: the first series"),
-  teal: oklch(0.6, 0.1, 195, "A series"),
-  purple: oklch(0.56, 0.15, 305, "A series"),
-  pink: oklch(0.62, 0.16, 355, "A series"),
+  teal: BANDS.light.teal,
+  purple: BANDS.light.purple,
+  pink: BANDS.light.pink,
   brown: oklch(0.52, 0.07, 60, "A series"),
   // Providers: their own colors, for their series. The ones whose color is black or white take the text's.
   "provider-anthropic": oklch(0.672, 0.131, 39, "Anthropic's series"),
@@ -56,6 +62,12 @@ export const palette = {
   "provider-mistral": oklch(0.665, 0.214, 38, "Mistral's series"),
   "provider-meta": oklch(0.564, 0.24, 261, "Meta's series"),
   "provider-deepseek": oklch(0.592, 0.22, 270, "DeepSeek's series"),
+  // An honor's plate is the reverse of the page, so its edge takes the other mode's pink, purple and teal.
+  "honor-1": { ...BANDS.dark.pink, use: "An honor's edge" },
+  "honor-2": { ...BANDS.dark.purple, use: "An honor's edge" },
+  "honor-3": { ...BANDS.dark.teal, use: "An honor's edge" },
+  "honor-ground": oklch(0.145, 0, HUE, "An honor's plate"),
+  "honor-ink": oklch(1, 0, HUE, "The picture and the name on it"),
 };
 export type PaletteName = keyof typeof palette;
 
@@ -76,15 +88,20 @@ export const paletteDark: Record<PaletteName, Color> = {
   orange: oklch(0.72, 0.15, 55),
   green: oklch(0.72, 0.15, 147),
   blue: oklch(0.7, 0.15, 268),
-  teal: oklch(0.75, 0.11, 195),
-  purple: oklch(0.72, 0.14, 305),
-  pink: oklch(0.75, 0.14, 355),
+  teal: BANDS.dark.teal,
+  purple: BANDS.dark.purple,
+  pink: BANDS.dark.pink,
   brown: oklch(0.68, 0.07, 60),
   "provider-anthropic": oklch(0.672, 0.131, 39),
   "provider-google": oklch(0.68, 0.15, 260),
   "provider-mistral": oklch(0.68, 0.2, 38),
   "provider-meta": oklch(0.64, 0.18, 261),
   "provider-deepseek": oklch(0.66, 0.17, 270),
+  "honor-1": BANDS.light.pink,
+  "honor-2": BANDS.light.purple,
+  "honor-3": BANDS.light.teal,
+  "honor-ground": oklch(1, 0, HUE),
+  "honor-ink": oklch(0.145, 0, HUE),
 };
 
 // A role points at a palette color or an earlier role, or mixes one into another (or into nothing, for a see-through color).
@@ -186,6 +203,7 @@ export const readable = [
   ["text-inverse", "bg-inverse"],
   ["text-inverse", "error"],
   ["white", "black"],
+  ["honor-ink", "honor-ground"],
   ["error", "bg"],
   ["success", "bg"],
   ["warning-text", "bg"],

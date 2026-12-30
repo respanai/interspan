@@ -289,6 +289,66 @@
       },
       "$description": "DeepSeek's series"
     },
+    "honor-1": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.75,
+          0.14,
+          355
+        ],
+        "hex": "#f286b2"
+      },
+      "$description": "An honor's edge"
+    },
+    "honor-2": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.72,
+          0.14,
+          305
+        ],
+        "hex": "#b98cea"
+      },
+      "$description": "An honor's edge"
+    },
+    "honor-3": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.75,
+          0.11,
+          195
+        ],
+        "hex": "#43c3c3"
+      },
+      "$description": "An honor's edge"
+    },
+    "honor-ground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.145,
+          0,
+          90
+        ],
+        "hex": "#0a0a0a"
+      },
+      "$description": "An honor's plate"
+    },
+    "honor-ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "The picture and the name on it"
+    },
     "bg": {
       "$value": {
         "colorSpace": "oklch",
@@ -952,6 +1012,61 @@
           270
         ],
         "hex": "#6b89f9"
+      }
+    },
+    "honor-1": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.62,
+          0.16,
+          355
+        ],
+        "hex": "#cd568b"
+      }
+    },
+    "honor-2": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.56,
+          0.15,
+          305
+        ],
+        "hex": "#8959ba"
+      }
+    },
+    "honor-3": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.1,
+          195
+        ],
+        "hex": "#0f9293"
+      }
+    },
+    "honor-ground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          90
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "honor-ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.145,
+          0,
+          90
+        ],
+        "hex": "#0a0a0a"
       }
     },
     "bg": {
