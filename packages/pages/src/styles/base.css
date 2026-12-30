@@ -281,6 +281,7 @@
    button there shows no box, so it keeps its room. */
 @media (max-width: 639px) {
   .interspan-page[data-layout="app"] .interspan-page-main :is(.interspan-heading-actions, .interspan-row, .interspan-empty-action, .interspan-callout-action, .interspan-dialog-actions, .interspan-file-button) > .interspan-button:is([data-size-default], .interspan-picker):not(.interspan-sized *, .interspan-table *),
+  .interspan-page[data-layout="app"] .interspan-page-main :is(.interspan-heading-actions, .interspan-row, .interspan-empty-action, .interspan-callout-action, .interspan-dialog-actions, .interspan-file-button) > .interspan-floating-anchor > .interspan-button:is([data-size-default], .interspan-picker):not(.interspan-sized *, .interspan-table *),
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main :is(.interspan-heading-actions, .interspan-heading-tools, .interspan-empty[data-place="page"] .interspan-empty-action) .interspan-button:is([data-size-default], [data-size="small"], .interspan-picker):not(.interspan-sized *, .interspan-heading-tools [data-variant="plain"], :is(.interspan-heading-actions, .interspan-heading-tools) :is(dialog, [popover]) *),
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-main .interspan-heading-tools :is(.interspan-field, .interspan-select)[data-size="small"]:not(.interspan-sized *, .interspan-heading-tools :is(dialog, [popover]) *) {
     --interspan-field-padding: var(--interspan-space-16);

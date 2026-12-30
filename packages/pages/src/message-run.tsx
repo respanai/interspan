@@ -126,6 +126,11 @@ export function MessageRunItem(props: MessageRunItemProps) {
   );
 }
 
+/** When the messages under it were sent, in the middle of the conversation: a day, or a day and a time. */
+export function MessageStamp(props: { children: ReactNode }) {
+  return <div className="interspan-message-stamp">{props.children}</div>;
+}
+
 export type MessageQuoteProps = {
   /** Who wrote it. */
   author: string;

@@ -8,13 +8,16 @@ export type AwardTier = "common" | "rare" | "epic" | "legendary";
 /** One path: a shade and, in a picture of many colors, which of them. */
 export type PixelPath = { shade: (typeof shades)[keyof typeof shades]; band?: number; d: string };
 
+/** The three bands of what is legendary, corner to corner: 0 pink, 1 purple, 2 teal. A Heatmap's best cells take them too. */
+export const legendaryBand = (x: number, y: number) => Math.floor((x + y) / 3) % 3;
+
 /** Which of its tier's colors a pixel takes. A legendary edge is ink all round, so the shape holds at the smallest size. */
 function bandOf(rows: string[], tier: AwardTier | undefined, key: string, x: number, y: number) {
   if (tier === "epic") {
     const drawn = rows.flatMap((row, i) => (/[dbl]/.test(row) ? [i] : []));
     return y * 2 < drawn[0]! + drawn.at(-1)! + 1 ? 0 : 1;
   }
-  return tier === "legendary" && key !== "d" ? Math.floor((x + y) / 3) % 3 : undefined;
+  return tier === "legendary" && key !== "d" ? legendaryBand(x, y) : undefined;
 }
 
 const drawn = new Map<string[], Map<AwardTier | undefined, PixelPath[]>>();

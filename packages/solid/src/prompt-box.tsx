@@ -1,7 +1,7 @@
 import { createEffect, createSignal, onCleanup, Show, type JSX } from "solid-js";
 import { flag } from "./flag";
 
-export type PromptBoxVariant = "default" | "hero";
+export type PromptBoxVariant = "default" | "hero" | "line";
 
 const sizesToContent = () => typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("field-sizing", "content");
 
@@ -34,7 +34,8 @@ export type PromptBoxProps = {
   readOnly?: boolean;
   /** Grow the textarea vertically with its content up to the composer cap. Defaults to true. */
   autoGrow?: boolean;
-  /** hero gives the composer more rows to start with, on a landing or empty screen. */
+  /** hero gives the composer more rows to start with, on a landing or empty screen. line stands its controls beside the words, as a
+   * messenger on a phone does: a mark or two each side, no pickers. They keep to the last line as the words grow. */
   variant?: PromptBoxVariant;
   /** Fill its container width instead of stopping at four columns (672). */
   fill?: boolean;

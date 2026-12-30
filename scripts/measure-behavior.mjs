@@ -78,6 +78,44 @@ const uses = {
     await is("Once earned it can be picked", held, "crown");
     await is("Once earned an honor has its colors", honors, "GOATEver earned,Top eng×2 earned,10x engineer earned,MonthFirst earned");
   },
+  async stillMouse(p, is) {
+    // Newer versions of Chrome say 0 for how far a page's first move went.
+    await p.evaluate(() => { for (const by of ["movementX", "movementY"]) Object.defineProperty(MouseEvent.prototype, by, { get: () => 0 }); });
+    const open = () => [...document.querySelectorAll(":is(.interspan-tooltip, .interspan-hover-card):popover-open")].map((e) => e.textContent).join(" + ") || "none";
+    for (const [what, target, words] of [["Tooltip", "#tip button", "Words"], ["HoverCard", "#card a", "CardA line"], ["A row's card", "#part .interspan-rows-title", "About Maya"]]) {
+      await p.evaluate(() => window.cover());
+      const box = await p.locator(target).boundingBox();
+      const [x, y] = [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
+      await p.mouse.move(x, y);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.waitForTimeout(700);
+      await is(`${what}: what covered it is gone`, ([x, y, target]) => document.querySelector(target).contains(document.elementFromPoint(x, y)), true, [x, y, target]);
+      await is(`${what} stays closed under a mouse that stands still`, open, "none");
+      // Safari sends a move to where the mouse was. There is no Safari to run here.
+      await p.evaluate(([x, y]) => document.elementFromPoint(x, y).dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerType: "mouse", clientX: x, clientY: y })), [x, y]);
+      await p.waitForTimeout(500);
+      await is(`${what} stays closed as the browser says it moved by nothing`, open, "none");
+      if (what === "HoverCard") await is("A page is not told to load what a still mouse is over", () => window.told.length, 0);
+      await p.mouse.move(x + 2, y);
+      await p.waitForTimeout(500);
+      await is(`${what} opens once the mouse moves`, open, words);
+      await p.mouse.down();
+      await p.mouse.up();
+      await p.mouse.move(x, y);
+      await p.waitForTimeout(500);
+      await is(`${what} stays closed after a press, as the mouse moves on`, open, "none");
+      await p.mouse.move(0, 0);
+      await p.waitForTimeout(500);
+    }
+    // From the last thing on the page, Tab goes to the browser first.
+    await p.keyboard.press("Tab");
+    for (const words of ["Words", "CardA line", "About Maya"]) {
+      await p.keyboard.press("Tab");
+      await p.waitForTimeout(500);
+      await is(`The keyboard opens ${words}`, open, words);
+    }
+  },
   async people(p, is) {
     const open = () => [...document.querySelectorAll(".interspan-hover-card:popover-open")].map((e) => e.textContent).join(" + ") || "none";
     const over = async (selector, nth = 0) => { await p.locator(selector).nth(nth).hover(); await p.waitForTimeout(500); };
@@ -403,6 +441,28 @@ const uses = {
     await p.getByRole("combobox").click();
     await p.mouse.click(5, 5);
     await is("A press outside closes the list, not the dialog", () => [window.told.join(), document.querySelectorAll(".interspan-picker-panel").length].join(), ",0");
+  },
+  async reactions(p, is) {
+    const opener = p.getByRole("button", { name: "Actions" });
+    const active = () => document.querySelector("[role=menu] [data-active]")?.getAttribute("aria-label") ?? document.querySelector("[role=menu] [data-active]")?.textContent;
+    await opener.press("Enter");
+    await is("A menu with reactions opens on the first", active, "Ant");
+    await is("Yours are ticked", () => [...document.querySelectorAll("[role=menuitemcheckbox]")].map((e) => e.ariaChecked).join(), "false,true");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowRight");
+    await is("Right goes along the row", active, "More reactions");
+    await p.keyboard.press("ArrowDown");
+    await is("Down goes past it", active, "Reply");
+    await p.keyboard.press("ArrowUp");
+    await p.keyboard.press("Enter");
+    await is("One is given and the menu closes", () => [window.told.join(), document.querySelectorAll("[role=menu]").length, document.activeElement.textContent].join(), "a true,0,Actions");
+    await opener.click();
+    await p.getByRole("menuitemcheckbox", { name: "Bee" }).click();
+    await is("Yours is taken back", () => window.told.join(), "a true,b false");
+    await opener.click();
+    await p.getByRole("menuitem", { name: "More reactions" }).click();
+    await p.getByRole("button", { name: "Cat" }).click();
+    await is("All the others open from its end", () => [window.told.at(-1), document.activeElement.textContent].join(), "c true,Actions");
   },
   async emptyMenu(p, is) {
     const button = p.getByRole("button", { name: "Actions" });
@@ -888,6 +948,46 @@ const uses = {
     await is("A time in a dialog's table keeps to one line", () => Math.max(...[...document.querySelectorAll("dialog time")].map((e) => e.getClientRects().length)), 1);
     await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
     await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
+  },
+  async heat(p, is) {
+    const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
+    const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
+    const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
+    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×184 2×72 3×72", 0);
+    await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
+    await is("Days all alike are all the first step", steps, "0×367 1×2", 1);
+    await is("A chart that loads is as tall as one that is drawn", () => [3, 4].map((i) => document.querySelectorAll(".interspan-chart-plot")[i].offsetHeight - document.querySelector(".interspan-chart-plot").offsetHeight).join(), "0,0");
+    await plot(0).focus();
+    await p.keyboard.press("End");
+    await is("End goes to the day still running", tip, "Dec 31, 2026, so far: 4");
+    await p.keyboard.press("ArrowRight");
+    await is("No key goes past it", tip, "Dec 31, 2026, so far: 4");
+    await p.keyboard.press("ArrowLeft");
+    await is("Left goes a week back", tip, "Dec 24, 2026: 7");
+    await p.keyboard.press("ArrowDown");
+    await is("Down goes to the next day", tip, "Dec 25, 2026: 8");
+    await p.keyboard.press("Enter");
+    await is("Enter chooses its row", () => window.told.join(), "day 358");
+    const box = await plot(0).boundingBox();
+    await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
+    await is("A day still to come says nothing", tip, "");
+    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 4.5 / 7);
+    await is("A press chooses the day under it", () => window.told.at(-1), "day 364");
+    await plot(2).focus();
+    await p.keyboard.press("Home");
+    await p.keyboard.press("ArrowDown");
+    for (let i = 0; i < 14; i++) await p.keyboard.press("ArrowRight");
+    await is("An hour is read with its weekday and zone", tip, "Monday, 14:00 UTC: 2");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("Enter");
+    await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
+    await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
+    await plot(0).focus();
+    await p.keyboard.press("Home");
+    const cell = () => { const d = document.querySelector(".interspan-chart-heat").getAttribute("d"); return Number(/h([\d.]+)/.exec(d)[1]) >= 10; };
+    await is("On a phone the cells keep their size", cell, true);
+    await p.keyboard.press("End");
+    await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
   },
   async topLists(p, is) {
     const places = () => [...document.querySelectorAll(".interspan-top-list")].map((e) => Math.round(e.getBoundingClientRect().left - document.querySelector("#lists").getBoundingClientRect().left)).join();

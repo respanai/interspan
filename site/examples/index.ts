@@ -105,9 +105,13 @@ import filters_more from "./filters/more";
 import form_compact from "./form/compact";
 import form_settings from "./form/settings";
 import form_sign_in from "./form/sign-in";
+import heading_back from "./heading/back";
 import heading_facts from "./heading/facts";
 import heading_page from "./heading/page";
 import heading_section from "./heading/section";
+import heatmap_basic from "./heatmap/basic";
+import heatmap_hours from "./heatmap/hours";
+import heatmap_select from "./heatmap/select";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
 import inspector_beside from "./inspector/beside";
@@ -140,12 +144,14 @@ import list_number from "./list/number";
 import list_plain from "./list/plain";
 import list_ruled from "./list/ruled";
 import menu_basic from "./menu/basic";
+import menu_reactions from "./menu/reactions";
 import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
+import messagerun_stamps from "./messagerun/stamps";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
 import meter_share from "./meter/share";
@@ -184,6 +190,7 @@ import promptbar_basic from "./promptbar/basic";
 import promptbox_basic from "./promptbox/basic";
 import promptbox_error from "./promptbox/error";
 import promptbox_hero from "./promptbox/hero";
+import promptbox_line from "./promptbox/line";
 import prose_basic from "./prose/basic";
 import providerlogo_all from "./providerlogo/all";
 import providerlogo_inline from "./providerlogo/inline";
@@ -382,9 +389,13 @@ export const examples = {
   "form/compact": form_compact,
   "form/settings": form_settings,
   "form/sign-in": form_sign_in,
+  "heading/back": heading_back,
   "heading/facts": heading_facts,
   "heading/page": heading_page,
   "heading/section": heading_section,
+  "heatmap/basic": heatmap_basic,
+  "heatmap/hours": heatmap_hours,
+  "heatmap/select": heatmap_select,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
   "inspector/beside": inspector_beside,
@@ -417,12 +428,14 @@ export const examples = {
   "list/plain": list_plain,
   "list/ruled": list_ruled,
   "menu/basic": menu_basic,
+  "menu/reactions": menu_reactions,
   "menu/settings": menu_settings,
   "menu/states": menu_states,
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
   "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
+  "messagerun/stamps": messagerun_stamps,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
   "meter/share": meter_share,
@@ -461,6 +474,7 @@ export const examples = {
   "promptbox/basic": promptbox_basic,
   "promptbox/error": promptbox_error,
   "promptbox/hero": promptbox_hero,
+  "promptbox/line": promptbox_line,
   "prose/basic": prose_basic,
   "providerlogo/all": providerlogo_all,
   "providerlogo/inline": providerlogo_inline,

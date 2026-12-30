@@ -192,12 +192,22 @@
 .interspan-rows[data-status] .interspan-rows-brand {
   order: -2;
 }
-/* A picture has no words to stand on, so it centers on the title and detail, or on them alone when the end is under them. */
+/* A face centers on the title and detail, or on them alone when the end is under them. */
 .interspan-rows[data-status]:not([data-stacked]) .interspan-rows-brand {
   align-self: center;
 }
 .interspan-rows[data-status][data-stacked] .interspan-rows-brand {
   align-self: start;
+}
+/* A small mark reads with the tag and the title, so it stands on their line: an empty letter gives it their baseline.
+   A face is taller than a line and stays centered. */
+.interspan-rows[data-status]:not(:has(.interspan-rows-brand > .interspan-avatar)) .interspan-rows-brand:not(:empty) {
+  align-self: baseline;
+  align-items: center;
+  margin-block-start: 0;
+}
+.interspan-rows[data-status]:not(:has(.interspan-rows-brand > .interspan-avatar)) .interspan-rows-brand:not(:empty)::before {
+  content: "\200b";
 }
 .interspan-rows-status > .interspan-badge {
   font-size: var(--interspan-text-overline);
