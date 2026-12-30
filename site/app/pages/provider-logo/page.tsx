@@ -27,7 +27,7 @@ export default function Page() {
           rows={[
             ["name", "openai, anthropic, google, mistral, meta, deepseek, xai, vercel, claude-code, codex, antigravity"],
             ["src, label", "In place of name, for any other provider: its picture and what it is called"],
-            ["colored", "In the provider’s own color. A black or white one takes the text’s.", "The text’s color"],
+            ["colored", "In the provider’s own colors. A black or white one takes the text’s.", "The text’s color"],
             ["size", "icon for a logo that stands alone", "The height of a capital"],
             ["decorative", "Not read out, for a logo beside its written name"],
           ]}

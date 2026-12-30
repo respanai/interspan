@@ -1,4 +1,5 @@
-import { For, Show } from "solid-js";
+import { createUniqueId, For, Show } from "solid-js";
+import { GLOW_STOPS, PROVIDER_ART, type ProviderArt } from "./provider-art";
 
 /**
  * Provider logos, one color: each takes the color of the text around it, so it works on any background, light or dark.
@@ -117,7 +118,13 @@ export function ProviderLogo(
 
 function ProviderMark(props: { name: ProviderName; decorative?: boolean; size?: "icon"; colored?: boolean }) {
   const logo = () => LOGOS[props.name];
-  const paths = () => <For each={logo().paths as readonly string[]}>{(d) => <path d={d} />}</For>;
+  const art = () => (props.colored ? PROVIDER_ART[props.name] : undefined);
+  const viewBox = () => art()?.viewBox ?? logo().viewBox;
+  const drawing = () => (
+    <Show when={art()} fallback={<For each={logo().paths as readonly string[]}>{(d) => <path d={d} />}</For>}>
+      {(art) => <Art art={art()} />}
+    </Show>
+  );
   return (
     <Show
       when={props.size}
@@ -125,13 +132,13 @@ function ProviderMark(props: { name: ProviderName; decorative?: boolean; size?: 
         <svg
           class="interspan-provider-logo"
           data-provider={props.colored ? props.name : undefined}
-          viewBox={logo().viewBox}
+          viewBox={viewBox()}
           fill="currentColor"
           role={props.decorative ? undefined : "img"}
           aria-label={props.decorative ? undefined : logo().title}
           aria-hidden={props.decorative ? true : undefined}
         >
-          {paths()}
+          {drawing()}
         </svg>
       }
     >
@@ -143,11 +150,48 @@ function ProviderMark(props: { name: ProviderName; decorative?: boolean; size?: 
         aria-label={props.decorative ? undefined : logo().title}
         aria-hidden={props.decorative ? true : undefined}
       >
-        <svg viewBox={logo().viewBox} fill="currentColor" aria-hidden="true">
-          {paths()}
+        <svg viewBox={viewBox()} fill="currentColor" aria-hidden="true">
+          {drawing()}
         </svg>
       </span>
     </Show>
+  );
+}
+
+function Art(props: { art: ProviderArt }) {
+  // Every drawing has its own ids: one that is hidden can't lend its colors to another. Only letters a url() can hold.
+  const id = createUniqueId().replace(/[^\w-]/g, "");
+  const glows = () => props.art.glows ?? [];
+  const fade = () => (typeof props.art.ground === "string" ? undefined : props.art.ground);
+  const box = { x: "-50%", y: "-50%", width: "200%", height: "200%" };
+  return (
+    <>
+      <defs>
+        <clipPath id={`${id}-shape`}>
+          <path d={props.art.outline} />
+        </clipPath>
+        <Show when={fade()}>
+          {(fade) => (
+            <linearGradient id={`${id}-ground`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={fade().from} y2={fade().to}>
+              <For each={fade().colors}>{(color, i) => <stop offset={i() / (fade().colors.length - 1)} stop-color={color} />}</For>
+            </linearGradient>
+          )}
+        </Show>
+        <For each={glows()}>
+          {(glow, i) => (
+            <radialGradient id={`${id}-${i()}`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={glow.at}>
+              <For each={GLOW_STOPS}>{(offset, stop) => <stop offset={offset} stop-color={glow.color} stop-opacity={glow.opacity[stop()]} />}</For>
+              <stop offset="1" stop-color={glow.color} stop-opacity="0" />
+            </radialGradient>
+          )}
+        </For>
+      </defs>
+      <g clip-path={`url(#${id}-shape)`}>
+        <rect {...box} fill={typeof props.art.ground === "string" ? props.art.ground : `url(#${id}-ground)`} />
+        <For each={glows()}>{(_, i) => <rect {...box} fill={`url(#${id}-${i()})`} />}</For>
+      </g>
+      <Show when={props.art.marks}>{(marks) => <path d={marks()} fill="#fff" />}</Show>
+    </>
   );
 }
 

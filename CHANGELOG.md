@@ -17,6 +17,11 @@ Badges by tier, decorations to wear on a picture, a picture for the head of a pr
 - Rows: a picture `across` has a column of its own. It lay over the title.
 - The same in `@interspan/solid`.
 
+## 0.166.2 (2026-12-30)
+
+- ProviderLogo: `colored` draws Codex in its blue to violet and Antigravity in its four colors. They took the text's color.
+- The same in `@interspan/solid`.
+
 ## 0.166.1 (2026-12-30)
 
 - MessageRun: with `variant="bubble"` a message is a received one mirrored. From the end of the line: the picture, the name, then the tag and the time. The reply link ends on the bubble's edge, and the buttons stand at the far side with the menu outermost.

@@ -84,7 +84,7 @@ export const registry = {
   "link-row": { files: ["link-row.tsx", "styles/link-row.css"], needs: ["link"] },
   "call-to-action": { files: ["call-to-action.tsx", "styles/call-to-action.css"], needs: ["button"] },
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"], needs: ["link"] },
-  "provider-logo": { files: ["provider-logo.tsx", "provider-picture.tsx", "styles/provider-logo.css"] },
+  "provider-logo": { files: ["provider-logo.tsx", "provider-art.ts", "provider-picture.tsx", "styles/provider-logo.css"] },
   "brand-mark": { files: ["brand-mark.tsx", "styles/brand-mark.css"] },
   page: { files: ["page.tsx", "scope-picker.tsx", "scope-rows.ts", "page-scroll.ts", "sticky-row-place.ts", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/page.css", "styles/sidebar.css"], needs: ["text", "link", "mode", "badge", "menu", "picker"] },
   chart: { files: ["chart.tsx", "chart-format.ts", "chart-time.ts", "chart-forecast.ts", "styles/chart.css"], needs: ["provider-logo", "link", "time-zone"] },
