@@ -6,6 +6,7 @@ Semantic versions. Before 1.0, a minor can break.
 
 - MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
 - Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
+- Heading: on a phone, a plain icon that ends the actions stands on the page's edge with its tip too. It stood 14 px in.
 - The same in `@interspan/solid`.
 
 ## 0.175.0 (2026-12-30)
