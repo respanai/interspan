@@ -11,6 +11,12 @@ Status marks as issue trackers draw them
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
 - The same in `@interspan/solid`.
 
+## 0.170.1 (2026-12-30)
+
+- HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
+- HoverCard: `onArrive` waits for the same, so a page loads nothing for a mouse that stands still.
+- The same in `@interspan/solid`.
+
 ## 0.170.0 (2026-12-30)
 
 Badges for the few
