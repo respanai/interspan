@@ -71,7 +71,13 @@
   inline-size: 100%;
 }
 .interspan-message-run[data-dimmed="true"] { opacity: var(--interspan-opacity-pressed); }
-.interspan-message-run-avatar { padding-block-start: var(--interspan-space-4); }
+/* The picture's middle is the middle of the name's line, which is shorter than it. */
+.interspan-message-run-avatar {
+  display: flex;
+  align-items: center;
+  block-size: 1lh;
+  font: var(--interspan-font-label);
+}
 .interspan-message-run .interspan-message-run-avatar .interspan-avatar-mark {
   border: 0;
   background: var(--interspan-color-bg-subtle);

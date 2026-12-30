@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { awardArt, type AwardArt } from "./award-art";
 import { flag } from "./flag";
+import { honorArt, honorPath, type HonorArt } from "./honor-art";
 import { Anchor } from "./link";
 import { awardLevel, pixelPaths, type AwardTier } from "./pixels";
 import { say } from "./words";
@@ -8,39 +9,49 @@ import { say } from "./words";
 /**
  * Something earned, as a pixel picture. Its color is its tier, which says how hard it is to earn. Without one it is its
  * level, which comes from how often it was earned: once, 5 times, 15 times. Not earned yet, it is a gray shape. Large with its name on a profile or a board, or the picture alone in a
- * line of words, after someone's name.
+ * line of words, after someone's name. An honor, for the very few, is a plate that always says its name.
  */
 export function Award(props: {
   /** What it is called, or who holds it. Read out where it is not shown. */
   name: string;
-  /** The picture. */
-  art: AwardArt;
   /** How many times it was earned, shown from 2 up. 0 is not yet. */
   count: number;
   /** small in a line of words, large with its name. */
   size?: "small" | "large";
-  /** The name stands beside it. */
-  showName?: boolean;
   /** What it is for, under the name. */
   description?: string;
   /** Where the name leads: the person who holds it. */
   href?: string;
 } & (
   | {
-      /** How hard it is to earn, which sets its color however often it was: common a dull brown, rare blue, epic purple over pink. */
+      /** The very few: a plate with its name on it at any size. */
+      tier: "honor";
+      /** The picture, one of the honors' own. */
+      art: HonorArt;
+      showName?: true;
+      progress?: never;
+    }
+  | {
+      /** How hard it is to earn, which sets its color however often it was: common a dull brown, rare blue, epic purple over pink, legendary bands of pink, purple and teal. */
       tier: AwardTier;
+      /** The picture. */
+      art: AwardArt;
+      /** The name stands beside it. */
+      showName?: boolean;
       progress?: never;
     }
   | {
       tier?: never;
+      art: AwardArt;
+      showName?: boolean;
       /** The level, and a square for each time the next one takes. */
       progress?: boolean;
     }
 )) {
+  if (props.tier === "honor") return <Honor {...props} />;
   const { level, goal, filled, top } = awardLevel(props.count);
   // Not earned yet has no color, whatever its tier.
   const tier = props.count > 0 ? props.tier : undefined;
-  const name = <span className="interspan-award-name">{props.name}</span>;
   return (
     <span
       className="interspan-award interspan-pixels"
@@ -57,10 +68,7 @@ export function Award(props: {
       </svg>
       {props.showName ? (
         <span className="interspan-award-text">
-          <span className="interspan-award-title">
-            {props.href ? <Anchor href={props.href}>{name}</Anchor> : name}
-            {props.count > 1 ? <span className="interspan-award-count">×{props.count}</span> : null}
-          </span>
+          <Title name={props.name} count={props.count} href={props.href} />
           {props.description ? <span className="interspan-award-description">{props.description}</span> : null}
           {props.progress && !props.tier ? (
             <span className="interspan-award-progress">
@@ -78,22 +86,54 @@ export function Award(props: {
   );
 }
 
+/** The name, where it leads, and how many times from 2 up. */
+function Title(props: { name: string; count: number; href?: string }) {
+  const name = <span className="interspan-award-name">{props.name}</span>;
+  return (
+    <span className="interspan-award-title">
+      {props.href ? <Anchor href={props.href}>{name}</Anchor> : name}
+      {props.count > 1 ? <span className="interspan-award-count">×{props.count}</span> : null}
+    </span>
+  );
+}
+
+function Honor(props: { name: string; art: HonorArt; count: number; size?: "small" | "large"; description?: string; href?: string }) {
+  return (
+    <span className="interspan-award" data-size={props.size ?? "small"} data-tier="honor" data-level={props.count > 0 ? undefined : 0}>
+      <span className="interspan-award-plate">
+        <svg className="interspan-award-emblem" viewBox={`0 0 ${honorArt[props.art][0]!.length} 14`} shapeRendering="crispEdges" aria-hidden="true">
+          <path d={honorPath(props.art)} />
+        </svg>
+        <Title name={props.name} count={props.count} href={props.href} />
+      </span>
+      {props.size === "large" && props.description ? <span className="interspan-award-description">{props.description}</span> : null}
+    </span>
+  );
+}
+
 export type NewAward = {
   /** What it is called. */
   name: string;
-  art: AwardArt;
   /** How many times it was earned by now. */
   count: number;
   /** What it is for. */
   description?: string;
 } & (
   | {
+      /** The very few: a plate with its name on it. */
+      tier: "honor";
+      art: HonorArt;
+      was?: never;
+    }
+  | {
       /** How hard it is to earn, which sets its color. Levels are left out. */
       tier: AwardTier;
+      art: AwardArt;
       was?: never;
     }
   | {
       tier?: never;
+      art: AwardArt;
       /** How many times it was earned before. A level reached since then is said in place of the description. */
       was: number;
     }
@@ -103,6 +143,9 @@ const newsOf = ({ count, was, description }: NewAward) => {
   const { level } = awardLevel(count);
   return was && level > awardLevel(was).level ? say("Reached level {level}", { level }) : description;
 };
+
+const kindOf = (item: NewAward) =>
+  item.tier === "honor" ? { tier: item.tier, art: item.art } : item.tier ? { tier: item.tier, art: item.art, showName: true } : { art: item.art, showName: true, progress: true };
 
 /**
  * What was just earned, shown once in a Dialog that someone opened for it. Each arrives after the one before it and hops.
@@ -118,7 +161,7 @@ export function NewAwards(props: {
     <ul className="interspan-new-awards" aria-label={props.label}>
       {props.items.map((item, i) => (
         <li key={item.name} style={{ "--interspan-award-turn": i } as CSSProperties}>
-          <Award name={item.name} art={item.art} count={item.count} description={newsOf(item)} size="large" showName {...(item.tier ? { tier: item.tier } : { progress: true })} />
+          <Award name={item.name} count={item.count} description={newsOf(item)} size="large" {...kindOf(item)} />
         </li>
       ))}
     </ul>

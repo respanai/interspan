@@ -5,9 +5,9 @@ export default function MessageRunPreview() {
     <Stack gap={16}>
       <Avatar name="Maya Patel" description="Design" decoration={{ art: "laurel", tier: "epic" }} size="large" showName />
       <Row gap={16}>
-        <Award art="trophy" name="MVP" count={2} tier="epic" />
-        <Award art="target" name="On time" count={6} tier="epic" />
-        <Award art="sprout" name="Shipped" count={12} tier="rare" />
+        <Award art="medal" name="MVP" count={2} tier="legendary" />
+        <Award art="stopwatch" name="On time" count={6} tier="epic" />
+        <Award art="branch" name="Shipped" count={12} tier="rare" />
         <Award art="mug" name="Early" count={1} tier="common" />
       </Row>
     </Stack>

@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.0 (2026-12-30)
+## 0.171.0 (2026-12-30)
 
 A conversation on a phone reads like a messenger
 
@@ -12,6 +12,17 @@ A conversation on a phone reads like a messenger
 - Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
 - Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
 - PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
+- The same in `@interspan/solid`.
+
+## 0.170.0 (2026-12-30)
+
+Badges for the few
+
+- Award and NewAwards: `tier="legendary"`, bands of pink, purple and teal with an ink edge. Decorations take it too.
+- Award and NewAwards: `tier="honor"` is one plate, the reverse of the page, with its picture and name on it at any size and an edge in the same three colors. Not earned yet, it is a gray outline.
+- An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
+- MessageRun: the picture is centered on the name beside it. It hung below.
 - The same in `@interspan/solid`.
 
 ## 0.169.0 (2026-12-30)

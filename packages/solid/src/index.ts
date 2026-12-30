@@ -93,6 +93,7 @@ export type { AvatarDecoration, DecorationArt } from "./decoration-art";
 export { Award, NewAwards } from "./award";
 export type { NewAward } from "./award";
 export type { AwardArt } from "./award-art";
+export type { HonorArt } from "./honor-art";
 export type { AwardTier } from "./pixels";
 export { EmptyState, type EmptyPlace, type EmptySuggestion } from "./empty-state";
 export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type PromptBoxProps } from "./prompt-box";
