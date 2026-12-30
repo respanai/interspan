@@ -11,6 +11,14 @@ A heat map of a year, or of a week's hours
 - Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
 - The same in `@interspan/solid`.
 
+## 0.169.0 (2026-12-30)
+
+Steps at the foot of the sidebar
+
+- Page and Header: a row in `secondary` takes `onSelect` in place of `href`, for a step done here such as "Retry connection". It is a button that looks as the links beside it do. In the menu it closes the menu first and gives focus back to the menu's button.
+- Page and Header: folders and the account's steps in the menu can be pressed along the whole row, as its links can.
+- The same in `@interspan/solid`.
+
 ## 0.168.1 (2026-12-30)
 
 A workspace holds still sideways
