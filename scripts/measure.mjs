@@ -1196,7 +1196,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const red = (color) => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = color; canvas.fillRect(0, 0, 1, 1); return canvas.getImageData(0, 0, 1, 1).data[0]; };
     const ground = getComputedStyle(plate, "::before"), text = getComputedStyle(name);
     return {
-      size: el.dataset.size, isEarned: !el.dataset.level, isTen: /10x/.test(el.textContent), height: box.height, art: art.height, ratio: art.width / art.height, top: art.top - box.top, start: art.left - box.left, gap: words.left - art.right, end: box.right - words.right,
+      size: el.dataset.size, room: el.getBoundingClientRect().width, isEarned: !el.dataset.level, isTen: /10x/.test(el.textContent), height: box.height, art: art.height, ratio: art.width / art.height, top: art.top - box.top, start: art.left - box.left, gap: words.left - art.right, end: box.right - words.right,
       isWhole: name.scrollWidth <= name.clientWidth + 1, font: parseFloat(text.fontSize), weight: text.fontWeight, isMono: /mono/i.test(text.fontFamily.split(",")[0]),
       hasGround: ground.content !== "none", ground: red(ground.backgroundColor), ink: red(text.color), isOneColor: getComputedStyle(el.querySelector("path")).fill === text.color,
     };
@@ -1204,7 +1204,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " honors shown", honors.length, 8);
   for (const [i, honor] of honors.entries()) {
     const it = `${at} honor ${i}`;
-    const unit = honor.size !== "large" ? 1 : width < 640 ? 1.5 : 2;
+    const unit = honor.size !== "large" ? 1 : width >= 640 ? 2 : honor.room >= 320 ? 1.5 : 1;
     for (const [what, units] of Object.entries({ height: 22, art: 14, top: 4, start: 6, gap: 6, end: 8, font: 12 })) eq(`${it} ${what}`, honor[what], units * unit);
     if (honor.isTen) eq(`${it} picture 19 by 14`, Math.round(honor.ratio * 14), 19);
     eq(`${it} name whole`, Number(honor.isWhole), 1);

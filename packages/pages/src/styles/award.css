@@ -91,19 +91,32 @@
 /* An honor is one plate at any size, the reverse of the page: its picture and its name in one color, and an edge in three.
    All of it is drawn on units, 1 px small and 2 large: 22 of them tall, the name 12. */
 .interspan-award[data-tier="honor"] {
-  --interspan-honor-unit: calc(var(--interspan-size-icon) / 16);
   flex-direction: column;
   align-items: flex-start;
   max-inline-size: 100%;
 }
 .interspan-award[data-tier="honor"][data-size="large"] {
-  --interspan-honor-unit: calc(var(--interspan-size-icon) / 8);
   gap: var(--interspan-space-12);
 }
-/* A name of 22 letters at the large size is wider than a phone, so there a unit is one and a half. */
+.interspan-award-plate {
+  --interspan-honor-unit: calc(var(--interspan-size-icon) / 16);
+}
+.interspan-award[data-size="large"] > .interspan-award-plate {
+  --interspan-honor-unit: calc(var(--interspan-size-icon) / 8);
+}
+/* On a phone a large one goes by its room, so a name of 22 letters and its count are never cut: a unit is one and a half, or one. */
 @media (max-width: 639px) {
   .interspan-award[data-tier="honor"][data-size="large"] {
+    container: honor / inline-size;
+    inline-size: 100%;
+  }
+  .interspan-award[data-size="large"] > .interspan-award-plate {
     --interspan-honor-unit: calc(3 * var(--interspan-size-icon) / 32);
+  }
+}
+@container honor (max-width: 319px) {
+  .interspan-award[data-size="large"] > .interspan-award-plate {
+    --interspan-honor-unit: calc(var(--interspan-size-icon) / 16);
   }
 }
 .interspan-award-plate {
