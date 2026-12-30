@@ -61,8 +61,23 @@
     padding-inline: 0;
     background: transparent;
   }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-foot > .interspan-message-run-actions:only-child:has(> :only-child) .interspan-menu-opener[data-icon-only]:last-child {
+    justify-content: end;
+    padding-inline: 0;
+    background: transparent;
+  }
+  /* Mirrored in an outgoing message, where the last mark stands on the start edge. */
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child {
+    justify-content: start;
+    padding-inline: 0;
+    background: transparent;
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child::after,
   .interspan-message-run-foot > .interspan-message-run-actions:only-child .interspan-button[data-icon-only]:first-child::after {
     inset-inline: 0 min(0%, calc(100% - var(--interspan-size-target)));
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-foot > .interspan-message-run-actions:only-child:has(> :only-child) .interspan-button[data-icon-only]:last-child::after {
+    inset-inline: min(0%, calc(100% - var(--interspan-size-target))) 0;
   }
   /* Reserve room between targets without changing the height of just one
      peer. Include buttons wrapped by native forms and floating anchors. */

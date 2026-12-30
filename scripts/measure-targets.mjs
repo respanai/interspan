@@ -54,6 +54,20 @@ export async function measureTargets(browser, base, eq) {
         return Number(label.clientWidth > 0 && label.scrollWidth <= label.clientWidth + 1 &&
           bar.left >= foot.getBoundingClientRect().right && bar.top >= body.bottom && bar.bottom <= el.getBoundingClientRect().bottom + 1);
       });
+      // A sent message is a received one mirrored: each part stands as far from its own edge.
+      const sides = await page.evaluate(() => {
+        const [received, sent] = ["plain", "bubble"].map(variant => {
+          const run = document.querySelector(`.interspan-message-run[data-variant="${variant}"]:has(.interspan-message-run-avatar)`);
+          run.querySelector(".interspan-message-run-thread").innerHTML = '<button class="interspan-button" data-size="small" data-variant="plain"><span class="interspan-button-label">6 replies</span></button>';
+          const edge = run.getBoundingClientRect();
+          const far = selector => { const r = run.querySelector(selector).getBoundingClientRect(); return Math.round(variant === "plain" ? r.left - edge.left : edge.right - r.right); };
+          return ["avatar", "author", "head .interspan-message-run-meta", "body", "thread .interspan-button-label"].map(part => far(`.interspan-message-run-${part}`));
+        });
+        // The time stands past the name, whose width differs.
+        const past = side => side[2] > side[1];
+        return { same: [0, 1, 3, 4].every(i => Math.abs(received[i] - sent[i]) <= 1), past: past(received) && past(sent), edge: Math.abs(sent[4] - sent[3]) <= 1 };
+      });
+      eq("sent message mirrors a received one", Number(sides.same && sides.past && sides.edge), 1);
       eq("narrow action strip wraps without hiding the reply count", fits, 1);
     } finally {
       await page.close();

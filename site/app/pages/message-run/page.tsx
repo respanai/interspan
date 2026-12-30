@@ -19,7 +19,7 @@ export default function Page() {
           ["author", "Displayed speaker label."],
           ["authorIcon", "Show an agent logo in place of the name. The name stays available on hover and to screen readers."],
           ["identity", "Actual person or agent name for the avatar. Defaults to author."],
-          ["variant", "Use plain for incoming conversation and bubble for the signed-in person’s messages at the end of the line."],
+          ["variant", "Use plain for incoming conversation and bubble for the signed-in person’s messages: the same parts, mirrored to the end of the line, with a filled body."],
           ["hideAvatar", "Remove the avatar column. The author and optional link stay visible."],
           ["hideSender", "Hide the avatar, author and tag. Assistive technology can still read the author."],
           ["meta", "A timestamp or other short context."],

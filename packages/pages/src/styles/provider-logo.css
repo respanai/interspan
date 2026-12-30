@@ -26,7 +26,7 @@
   inline-size: 100%;
   block-size: 100%;
 }
-/* Colored: the provider's own color. OpenAI, xAI and Vercel are black or white, so theirs is the text's. */
+/* Colored: the provider’s own color. Codex and Antigravity have several, drawn in provider-art.ts. OpenAI, xAI and Vercel are black or white, so theirs is the text's. */
 .interspan-provider-logo:is([data-provider="anthropic"], [data-provider="claude-code"]) {
   color: var(--interspan-color-provider-anthropic);
 }

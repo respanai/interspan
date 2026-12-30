@@ -10,6 +10,8 @@ export default function MessageRunBasic() {
       <MessageRunItem>I’ll group related changes and keep the review in this thread.</MessageRunItem>
       <MessageRunItem><ChatReference href="#review" title="Review changes" kind="Artifact" detail="Version 2" /></MessageRunItem>
     </MessageRun>
-    <MessageRun role="user" author="You" identity="Alex Li" variant="bubble" hideSender><MessageRunItem>Start with the empty state.</MessageRunItem></MessageRun>
+    <MessageRun role="user" author="Alex" identity="Alex Li" variant="bubble" meta="9:43">
+      <MessageRunItem thread={<ChatReference href="#review" title="1 reply" />}>Start with the empty state.</MessageRunItem>
+    </MessageRun>
   </Stack>;
 }

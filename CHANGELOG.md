@@ -7,6 +7,24 @@ Semantic versions. Before 1.0, a minor can break.
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
 - The same in `@interspan/solid`.
 
+## 0.166.3 (2026-12-30)
+
+- Page and Header: the mark on the menu button is square on every screen, zoom and text size. Safari could draw it a pixel wider than tall, and large text cut its top off.
+- Page and Header: the menu button's two lines are sharp. They fell between pixels.
+- Badge `unread`, Status, Name and the squares of a diff's count: square at every zoom and text size too.
+- The same in `@interspan/solid`.
+
+## 0.166.2 (2026-12-30)
+
+- ProviderLogo: `colored` draws Codex in its blue to violet and Antigravity in its four colors. They took the text's color.
+- The same in `@interspan/solid`.
+
+## 0.166.1 (2026-12-30)
+
+- MessageRun: with `variant="bubble"` a message is a received one mirrored. From the end of the line: the picture, the name, then the tag and the time. The reply link ends on the bubble's edge, and the buttons stand at the far side with the menu outermost.
+- MessageRunItem: a small Button as the `thread` starts on the message's edge with its words. It used to stand 4 px in.
+- The same in `@interspan/solid`.
+
 ## 0.166.0 (2026-12-30)
 
 Lists to scan and act on, as an inbox

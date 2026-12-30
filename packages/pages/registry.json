@@ -708,6 +708,7 @@
     "provider-logo": {
       "files": [
         "provider-logo.tsx",
+        "provider-art.ts",
         "provider-picture.tsx",
         "styles/provider-logo.css"
       ]

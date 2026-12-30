@@ -693,11 +693,14 @@ export function Header(props: {
               class="interspan-header-menu"
               type="button"
               aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
-              data-attention={props.attention ? "" : undefined}
               aria-expanded={open()}
               aria-controls={id}
               onClick={() => (open() ? close(true) : setOpen(true))}
-            />
+            >
+              <Show when={props.attention}>
+                <span class="interspan-header-attention" />
+              </Show>
+            </button>
           </Show>
         </div>
       </header>
