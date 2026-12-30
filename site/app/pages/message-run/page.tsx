@@ -10,6 +10,7 @@ export const metadata = docMetadata("MessageRun", LEAD, "/pages/message-run/");
 export default function Page() {
   return <Doc path="/pages/message-run/" name="MessageRun" lead={LEAD}>
     <Section name="Grouped messages"><Example name="messagerun/basic" /></Section>
+    <Section name="When it was"><Text>A phone has no room for a time on each message. Say it in the middle once a day begins or the talk picks up again.</Text><Example name="messagerun/stamps" /></Section>
     <Section name="Who it is"><Example name="messagerun/preview" /></Section>
     <Section name="Honors"><Example name="messagerun/honors" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
@@ -41,7 +42,7 @@ export default function Page() {
           rows={[
             ["children", "One message, attachment or tool call"],
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
-            ["floatingActions", "A toolbar over the message’s footer on hover or focus. On touch give it two: a reaction, and a Menu with the rest."],
+            ["floatingActions", "A toolbar over the message’s footer on hover or focus. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest."],
             ["meta", "A time, or other short context"],
             ["plain", "No bubble, for an attachment or a card"],
           ]}
@@ -55,6 +56,9 @@ export default function Page() {
               ["onOpen", "Goes to the original"],
             ]}
           />
+        </Part>
+        <Part name="MessageStamp">
+          <Props of="MessageStamp" rows={[["children", "A day, or a day and a time, in a time element"]]} />
         </Part>
         <Part name="MessageReaction">
           <Props
