@@ -9,7 +9,7 @@ import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
 import { acrossOf, chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
-import { isOver, pressRow, stepRow } from "./table-press";
+import { followCurrent, isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
 import { say } from "./words";
@@ -56,8 +56,8 @@ export type TableColumn = {
   hint?: string;
   /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window; with six columns
    * or more, until the table is 720 wide. named: with the column's name before it, for a value that doesn't say what it is
-   * alone ("Created Oct 23, 2026"). */
-  fold?: boolean | "named";
+   * alone ("Created Oct 23, 2026"). hidden: it steps out there, for a fact the row opens to. */
+  fold?: boolean | "named" | "hidden";
   /** Its name is a button that sorts the rows by it, through the table's onSort. "descending" asks for the highest first, for
    * a column read to find the most (Cost, Length). */
   sortable?: boolean | "descending";
@@ -188,7 +188,7 @@ export function Table(props: {
   // Rows given in place are made anew each time they are read, so they are read once.
   const rows = createMemo(() => props.rows);
   const canFold = (j: number) => Boolean(at(j).fold) && j !== lead();
-  const folded = () => (place() === "folded" ? shown().filter(canFold) : []);
+  const folded = () => (place() === "folded" ? shown().filter((j) => canFold(j) && at(j).fold !== "hidden") : []);
   const takesRest = () => shown().find((j) => at(j).wide) ?? lead();
   const isOpen = (row: TableRow) => row.open ?? opened()[row.id] ?? false;
   const kept = keeping();
@@ -268,8 +268,17 @@ export function Table(props: {
       );
     const isChosen = () => chosen().has(row()?.id ?? "");
     const current = () => (row()?.current ? "true" : undefined);
+    let line!: HTMLTableRowElement;
+    // The row that becomes the open one comes into view, as when the panel beside the table steps past the last one on screen.
+    let wasCurrent = row()?.current === true;
+    createEffect(() => {
+      const isCurrent = row()?.current === true;
+      if (isCurrent !== wasCurrent) followCurrent(line, isCurrent);
+      wasCurrent = isCurrent;
+    });
     return (
       <tr
+        ref={line}
         data-key={own.line.key}
         data-press={flag(opens() || isFolding(row()))}
         data-selected={flag(isChosen())}

@@ -788,6 +788,34 @@ const uses = {
     await p.setViewportSize({ width: 390, height: 800 });
     await is("On a phone a switch that fills its line has equal options", () => new Set([...document.querySelectorAll(".interspan-segmented")[2].children].map((option) => Math.round(option.getBoundingClientRect().width))).size, 1);
   },
+  async sheetBeside(p, is) {
+    const sheet = () => { const el = document.querySelector(".interspan-inspector-sheet"); return `${el.open ? (el.matches(":modal") ? "modal" : "beside") : "closed"} ${el.querySelector("h2").textContent}`; };
+    const focus = () => document.activeElement.className;
+    await p.setViewportSize({ width: 1440, height: 800 });
+    await p.getByText("note One").click();
+    await is("A sheet beside its list leaves the page in use", sheet, "beside One");
+    await is("It ends at the window's end, under the bar", () => { const box = document.querySelector(".interspan-inspector-sheet").getBoundingClientRect(); return [innerWidth - box.right, box.top, innerHeight - box.bottom].join(); }, "0,64,0");
+    await p.getByText("note Two").click();
+    await is("A press on another row shows that row", sheet, "beside Two");
+    await is("And the keys stay with the sheet", focus, "interspan-inspector-sheet");
+    await p.keyboard.press("ArrowDown");
+    await is("Down goes to the next", sheet, "beside Three");
+    await p.getByRole("button", { name: "Previous" }).click();
+    await p.getByRole("button", { name: "Next" }).click();
+    await is("A step held at the end hands the focus to the sheet", focus, "interspan-inspector-sheet");
+    await p.setViewportSize({ width: 1000, height: 800 });
+    await is("A window with no room for both puts it over the page", sheet, "modal Three");
+    await p.setViewportSize({ width: 1440, height: 800 });
+    await is("And with room it stands beside it again", sheet, "beside Three");
+    await p.keyboard.press("Escape");
+    await is("Escape closes it", () => document.querySelector(".interspan-inspector-sheet").open, false);
+    await is("And the focus is back on its row", () => document.activeElement.textContent, "Three");
+    await p.keyboard.press("Enter");
+    await p.getByRole("button", { name: "Export" }).focus();
+    await is("It makes way for a control it hides", () => document.querySelector(".interspan-inspector-sheet").open, false);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("A hidden fold says nothing on a phone", () => [...document.querySelectorAll("tbody tr")].some((row) => row.innerText.includes("$0.34")), false);
+  },
   async rowActions(p, is) {
     // With the keys: the row, then its actions, which show while it holds focus.
     await p.keyboard.press("Tab");

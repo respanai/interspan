@@ -99,7 +99,7 @@ export default function Page() {
             ["wide", "Takes what the others leave", "false"],
             ["nowrap", "Its words stay on one line", "false"],
             ["under", "On a phone, a line of its own under the row, as wide as the table", "false"],
-            ["fold", "On a phone, in small soft words under the first column. With six columns or more, wherever the table is under 720 px. named puts the column’s name before it, as Created Oct 23", "false"],
+            ["fold", "On a phone, in small soft words under the first column. With six columns or more, wherever the table is under 720 px. named puts the column’s name before it, as Created Oct 23. hidden leaves it out there, for a fact the row opens to", "false"],
             ["hint", "A few words on what it holds, in a tooltip on its name"],
             ["sortable", "Its name sorts the rows. descending asks for the highest first", "false"],
             ["hidden", "Left out of the table. The rows still give its cell", "false"],

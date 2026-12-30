@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { Badge, type BadgeTone } from "./badge";
 import { useHoldPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
@@ -7,7 +7,9 @@ import { Text } from "./text";
 import { say } from "./words";
 import { reopen } from "./dialog-place";
 import { isSpent } from "./press";
+import { flag } from "./flag";
 import { keysOf } from "./keys";
+import { hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
 
 /** When an inspector fills the window it owns focus. Leave nested dialogs and body portals usable. */
 function watchInspector(panel: HTMLElement) {
@@ -90,6 +92,7 @@ type Shared = {
 /** Beside the work: in a `Dock`, or standing open in a column of the page. */
 type Beside = Shared & {
   open?: never;
+  beside?: never;
   /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
   onClose?: () => void;
 };
@@ -101,6 +104,9 @@ type Over = Shared & {
   /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
    * leaves `open` as it is keeps the sheet as it is. */
   onClose: () => void;
+  /** Read through a list: from 1100 the page beside the sheet stays in use, with no veil, so a press on another row shows
+   * that row. A press on the page then doesn't close it. Under 1100 it lies over the page as it does without. */
+  beside?: boolean;
 };
 
 export type InspectorProps = Beside | Over;
@@ -110,10 +116,10 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
   const description = props.description ?? props.meta;
   const states = props.status ? [props.status].flat() : [];
   const hasSteps = props.onPrevious !== undefined || props.onNext !== undefined;
-  // The next thing starts from its top.
   const step = (go?: () => void) => (e: MouseEvent<HTMLElement>) => {
-    e.currentTarget.closest(".interspan-inspector")?.querySelector(":scope > .interspan-scroll-frame > .interspan-scroll")?.scrollTo({ top: 0, behavior: "instant" });
+    startOver(e.currentTarget.closest(".interspan-inspector"));
     go?.();
+    keepFocus(e.currentTarget.closest("dialog"));
   };
   return (
     <>
@@ -204,21 +210,24 @@ function OverInspector(props: Over) {
       if (el?.open) el.close();
     };
   }, []);
-  useHoldPage(props.open);
+  const hasRoom = useSyncExternalStore(watchRoomBeside, hasRoomBeside, () => false);
+  const isBeside = props.beside === true && hasRoom;
+  useHoldPage(props.open && !isBeside);
+  const asking = useRef(ask);
+  useLayoutEffect(() => {
+    asking.current = ask;
+  });
   useEffect(() => {
     const el = sheet.current;
     if (!el) return;
-    if (props.open && !el.open) {
-      el.showModal();
-      // The sheet itself takes focus, so no button rings and Tab starts at its first one.
-      el.focus();
-    }
-    if (!props.open && el.open) el.close();
-  }, [props.open]);
+    if (props.open) return openSheet(el, isBeside, () => asking.current());
+    if (el.open) el.close();
+  }, [props.open, isBeside]);
   return (
     <dialog
       ref={sheet}
       className="interspan-inspector-sheet"
+      data-beside={flag(isBeside)}
       tabIndex={-1}
       aria-labelledby={id}
       onClose={(e) => {
@@ -238,6 +247,7 @@ function OverInspector(props: Over) {
         if (isPressOnPage.current && e.target === e.currentTarget) ask();
         isPressOnPage.current = false;
       }}
+      onKeyDown={(e) => stepSheet(e.nativeEvent, e.currentTarget, props.onPrevious, props.onNext)}
     >
       <div className="interspan-inspector">
         <Parts {...shown} id={id} onClose={ask} />
@@ -251,6 +261,7 @@ function OverInspector(props: Over) {
  * with `open`, on a sheet from the side over the page. Three levels and no more: the title, a section's name, the content.
  * The title, its line and the actions stay put; the sections scroll between them in their own box.
  * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
+ * On a sheet, Up and Down go to the thing before and after.
  */
 export function Inspector(props: InspectorProps) {
   return props.open === undefined ? <BesideInspector {...props} /> : <OverInspector {...props} />;
