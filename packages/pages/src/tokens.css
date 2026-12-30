@@ -24,6 +24,11 @@
   --interspan-color-provider-mistral: oklch(0.665 0.214 38);
   --interspan-color-provider-meta: oklch(0.564 0.24 261);
   --interspan-color-provider-deepseek: oklch(0.592 0.22 270);
+  --interspan-color-honor-1: oklch(0.75 0.14 355);
+  --interspan-color-honor-2: oklch(0.72 0.14 305);
+  --interspan-color-honor-3: oklch(0.75 0.11 195);
+  --interspan-color-honor-ground: oklch(0.145 0 90);
+  --interspan-color-honor-ink: oklch(1 0 90);
   --interspan-color-bg: var(--interspan-color-gray-1);
   --interspan-color-bg-subtle: var(--interspan-color-gray-2);
   --interspan-color-bg-subtle-hover: var(--interspan-color-gray-3);
@@ -237,6 +242,11 @@
   --interspan-color-provider-mistral: oklch(0.68 0.2 38);
   --interspan-color-provider-meta: oklch(0.64 0.18 261);
   --interspan-color-provider-deepseek: oklch(0.66 0.17 270);
+  --interspan-color-honor-1: oklch(0.62 0.16 355);
+  --interspan-color-honor-2: oklch(0.56 0.15 305);
+  --interspan-color-honor-3: oklch(0.6 0.1 195);
+  --interspan-color-honor-ground: oklch(1 0 90);
+  --interspan-color-honor-ink: oklch(0.145 0 90);
   --interspan-color-bg: var(--interspan-color-gray-1);
   --interspan-color-bg-subtle: var(--interspan-color-gray-2);
   --interspan-color-bg-subtle-hover: var(--interspan-color-gray-3);
@@ -321,6 +331,11 @@
   --interspan-color-provider-mistral: oklch(0.665 0.214 38);
   --interspan-color-provider-meta: oklch(0.564 0.24 261);
   --interspan-color-provider-deepseek: oklch(0.592 0.22 270);
+  --interspan-color-honor-1: oklch(0.75 0.14 355);
+  --interspan-color-honor-2: oklch(0.72 0.14 305);
+  --interspan-color-honor-3: oklch(0.75 0.11 195);
+  --interspan-color-honor-ground: oklch(0.145 0 90);
+  --interspan-color-honor-ink: oklch(1 0 90);
   --interspan-color-bg: var(--interspan-color-gray-1);
   --interspan-color-bg-subtle: var(--interspan-color-gray-2);
   --interspan-color-bg-subtle-hover: var(--interspan-color-gray-3);
