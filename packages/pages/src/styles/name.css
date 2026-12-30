@@ -79,14 +79,12 @@
 .interspan-name-state {
   position: relative;
   grid-column: 3;
-  inline-size: var(--interspan-space-8);
-  block-size: var(--interspan-space-8);
   margin-inline-start: var(--interspan-space-8);
-  translate: 0 calc((var(--interspan-space-8) - 1cap) / 2);
-  background: var(--interspan-color-error);
+  translate: 0 calc((var(--interspan-size-square) - 1cap) / 2);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-error);
 }
 .interspan-name-state[data-tone="warning"] {
-  background: var(--interspan-color-warning);
+  border-color: var(--interspan-color-warning);
 }
 /* At the head of a Summary what is wrong is said: a line under the name, from the mark's edge. */
 .interspan-name[data-told] {
@@ -105,14 +103,12 @@
 .interspan-name-told::before {
   content: "";
   display: inline-block;
-  inline-size: var(--interspan-space-8);
-  block-size: var(--interspan-space-8);
   margin-inline-end: var(--interspan-space-8);
-  vertical-align: calc((1cap - var(--interspan-space-8)) / 2);
-  background: var(--interspan-color-error);
+  vertical-align: calc((1cap - var(--interspan-size-square)) / 2);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-error);
 }
 .interspan-name-told[data-tone="warning"]::before {
-  background: var(--interspan-color-warning);
+  border-color: var(--interspan-color-warning);
 }
 /* What a search found is in ink on a quiet fill, and the code comes forward with it. */
 .interspan-name mark {

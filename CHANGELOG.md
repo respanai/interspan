@@ -15,6 +15,13 @@ A sheet beside its list
 - Figures: `size="small"` for the facts in a panel, two to a row, a name over each value. `lead` sets the ones the rest explain at title size. A value can hold a Link.
 - The same in `@interspan/solid`.
 
+## 0.166.3 (2026-12-30)
+
+- Page and Header: the mark on the menu button is square on every screen, zoom and text size. Safari could draw it a pixel wider than tall, and large text cut its top off.
+- Page and Header: the menu button's two lines are sharp. They fell between pixels.
+- Badge `unread`, Status, Name and the squares of a diff's count: square at every zoom and text size too.
+- The same in `@interspan/solid`.
+
 ## 0.166.2 (2026-12-30)
 
 - ProviderLogo: `colored` draws Codex in its blue to violet and Antigravity in its four colors. They took the text's color.

@@ -315,6 +315,7 @@ export const size = {
   "chart-large": { value: 280, use: "Height of a large chart, axes included" },
   spark: { value: 24, use: "Height of a sparkline" },
   stroke: { value: 1.5, use: "A chart's data line" },
+  square: { value: 8, css: "round(var(--interspan-unit), 2px)", fluid: true, use: "A mark that is a square: unread, a status, what waits in a menu. Two whole borders on a box of nothing, so it stays square at any zoom" },
   dot: { value: 6, use: "A point marked on a line: the latest value, or the one under the pointer" },
   meter: { value: 4, use: "Thickness of a meter's bar" },
   scrollbar: { value: 2, use: "Thickness of a scrollbar, drawn over the content so it takes no room" },
