@@ -68,7 +68,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
             <Show when={host.container}>
               {(container) => (
                 <Portal mount={container()}>
-                  <Panel {...props} anchor={target} id={id} mode={host.mode} close={close} onSelect={choose} />
+                  <EmojiPanel {...props} anchor={target} id={id} mode={host.mode} close={close} onSelect={choose} />
                 </Portal>
               )}
             </Show>
@@ -79,7 +79,8 @@ export function EmojiPicker(props: EmojiPickerProps) {
   );
 }
 
-function Panel(props: EmojiPickerProps & { anchor: HTMLButtonElement; id: string; mode?: string; close: (restore: boolean) => void }) {
+/** The open choice, over whatever opened it: the picker's own button, or a Menu's. */
+export function EmojiPanel(props: Omit<EmojiPickerProps, "icon" | "onOpen"> & { anchor: HTMLElement; id: string; mode?: string; close: (restore: boolean) => void }) {
   const [category, setCategory] = createSignal(0);
   const [search, setSearch] = createSignal("");
   const [panel, setPanel] = createPlacement(() => true, () => props.anchor, "top");

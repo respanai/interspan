@@ -2,6 +2,7 @@
 import { useContext, useRef, useState, type ReactNode } from "react";
 import type { RenameOptions } from "./rename";
 import { HeadingLevel, HEADINGS, levelUnder, type HeadingTag } from "./heading-level";
+import { Anchor } from "./link";
 import { RenameInput } from "./rename-input";
 import { keysOf } from "./keys";
 
@@ -36,6 +37,8 @@ export function Heading(props: {
    * pickers alone stand on the title's line from a tablet up, before the actions. There the
    * title and its tools hold at the window's top while the work scrolls. */
   tools?: ReactNode;
+  /** Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to. */
+  back?: { name: string; href: string };
   id?: string;
 }) {
   const keys = keysOf((props.facts ?? []).map((fact) => fact.name));
@@ -72,7 +75,8 @@ export function Heading(props: {
     </Tag>
   );
   return (
-    <div className="interspan-heading" data-size={size}>
+    <div className="interspan-heading" data-size={size} data-back={props.back ? "" : undefined}>
+      {props.back ? <Anchor className="interspan-heading-back" href={props.back.href} aria-label={props.back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
       {props.badges ? (
         <div className="interspan-heading-name">
           {title}

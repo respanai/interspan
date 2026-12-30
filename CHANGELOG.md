@@ -2,13 +2,25 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.171.0 (2026-12-30)
+## 0.172.0 (2026-12-30)
 
 A heat map of a year, or of a week's hours
 
 - Heatmap, from `interspan/charts`: `by="day"` draws the last year with a column for each week and the months over it, `by="hour"` the hours of a week. It fills its width with square cells. Where a year has no room, as on a phone, the cells keep their size and the latest weeks show.
 - Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take a legendary badge's bands. Each step is further from the page than the last, in light and in dark.
 - Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
+- The same in `@interspan/solid`.
+
+## 0.171.0 (2026-12-30)
+
+A conversation on a phone reads like a messenger
+
+- MessageStamp: when the messages under it were sent, in the middle of the conversation.
+- MessageRunItem: on touch, `floatingActions` stand beside the message's first line, not on a row under it. Give them one mark there, a Menu.
+- MessageRun: on touch, plain messages in a row stand 24 px apart, so two short ones no longer read as one.
+- Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
+- Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
+- PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
 - The same in `@interspan/solid`.
 
 ## 0.170.1 (2026-12-30)
