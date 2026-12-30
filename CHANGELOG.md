@@ -11,6 +11,15 @@ Status marks as issue trackers draw them
 - WorkStatus: the same mark on its own, for a row, a menu or a panel.
 - The same in `@interspan/solid`.
 
+## 0.172.1 (2026-12-30)
+
+Titles on one line across lists
+
+- Rows to choose from and rows that open something: the room before a title is 24 px in every list with marks, as it was only beside a picture. Lists of people, channels and files stacked on a page start their titles on one line. Titles after an icon or a brand move 8 px.
+- Rows: icons and brands start on the page's edge, as pictures do. Beside pictures an icon stood 4 px in, and a brand was drawn larger than in a list of its own.
+- Rows: when a row's end goes under its words, a picture is centered on the words. It stood 4 px low.
+- The same in `@interspan/solid`.
+
 ## 0.172.0 (2026-12-30)
 
 A heat map of a year, or of a week's hours
