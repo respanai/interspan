@@ -25,7 +25,7 @@ export default function Page() {
       </Section>
       <Section name="Steps">
         <Text size="body">
-          Steps go by rank among the cells above 0, so one huge day leaves the rest as they were: half are teal, the next quarter purple, then pink. The best twentieth take bands of all three.
+          Steps go by rank among the cells above 0, so one huge day leaves the rest as they were: half are teal, the next quarter purple, then pink. The best twentieth take a legendary badge’s bands.
         </Text>
       </Section>
       <Section name="Props">

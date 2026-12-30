@@ -2,13 +2,24 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.0 (2026-12-30)
+## 0.171.0 (2026-12-30)
 
 A heat map of a year, or of a week's hours
 
 - Heatmap, from `interspan/charts`: `by="day"` draws the last year with a column for each week and the months over it, `by="hour"` the hours of a week. It fills its width with square cells. Where a year has no room, as on a phone, the cells keep their size and the latest weeks show.
-- Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take bands of all three. Each step is further from the page than the last, in light and in dark.
+- Heatmap: steps go by rank among the cells above 0, so one huge day leaves the rest as they were. Half are teal, the next quarter purple, then pink, and the best twentieth take a legendary badge's bands. Each step is further from the page than the last, in light and in dark.
 - Heatmap: the pointer and the arrow keys read a cell, `onSelect` gives its row, and `partial` outlines a day still running.
+- The same in `@interspan/solid`.
+
+## 0.170.0 (2026-12-30)
+
+Badges for the few
+
+- Award and NewAwards: `tier="legendary"`, bands of pink, purple and teal with an ink edge. Decorations take it too.
+- Award and NewAwards: `tier="honor"` is one plate, the reverse of the page, with its picture and name on it at any size and an edge in the same three colors. Not earned yet, it is a gray outline.
+- An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
+- MessageRun: the picture is centered on the name beside it. It hung below.
 - The same in `@interspan/solid`.
 
 ## 0.169.0 (2026-12-30)

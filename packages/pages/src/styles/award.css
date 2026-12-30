@@ -88,6 +88,115 @@
 .interspan-award-steps > [data-filled] {
   background: var(--interspan-pixels-body);
 }
+/* An honor is one plate at any size, the reverse of the page: its picture and its name in one color, and an edge in three.
+   All of it is drawn on units, 1 px small and 2 large: 22 of them tall, the name 12. */
+.interspan-award[data-tier="honor"] {
+  flex-direction: column;
+  align-items: flex-start;
+  max-inline-size: 100%;
+}
+.interspan-award[data-tier="honor"][data-size="large"] {
+  gap: var(--interspan-space-12);
+}
+.interspan-award-plate {
+  --interspan-honor-unit: calc(var(--interspan-size-icon) / 16);
+}
+.interspan-award[data-size="large"] > .interspan-award-plate {
+  --interspan-honor-unit: calc(var(--interspan-size-icon) / 8);
+}
+/* On a phone a large one goes by its room, so a name of 22 letters and its count are never cut: a unit is one and a half, or one. */
+@media (max-width: 639px) {
+  .interspan-award[data-tier="honor"][data-size="large"] {
+    container: honor / inline-size;
+    inline-size: 100%;
+  }
+  .interspan-award[data-size="large"] > .interspan-award-plate {
+    --interspan-honor-unit: calc(3 * var(--interspan-size-icon) / 32);
+  }
+}
+@container honor (max-width: 319px) {
+  .interspan-award[data-size="large"] > .interspan-award-plate {
+    --interspan-honor-unit: calc(var(--interspan-size-icon) / 16);
+  }
+}
+.interspan-award-plate {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--interspan-honor-unit));
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  block-size: calc(22 * var(--interspan-honor-unit));
+  padding-inline: calc(6 * var(--interspan-honor-unit)) calc(8 * var(--interspan-honor-unit));
+  color: var(--interspan-color-honor-ink);
+}
+/* The ground and the edge are layers of their own, so the picture and the name stand over both. */
+.interspan-award-plate::before,
+.interspan-award-plate::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+/* The ground ends under the edge, so none of it shows past it where a side falls between two pixels. */
+.interspan-award-plate::before {
+  inset: calc(var(--interspan-honor-unit) / 2);
+  background: var(--interspan-color-honor-ground);
+}
+/* A band is 5 units along the edge, so 5 over the root of 2 across it. Half a unit on, each square of the edge has one color. */
+.interspan-award-plate::after {
+  --interspan-honor-band: calc(5 * var(--interspan-honor-unit) / sqrt(2));
+  --interspan-honor-half: calc(var(--interspan-honor-unit) / sqrt(8));
+  background: repeating-linear-gradient(
+    135deg,
+    var(--interspan-color-honor-1) 0 calc(var(--interspan-honor-band) + var(--interspan-honor-half)),
+    var(--interspan-color-honor-2) 0 calc(2 * var(--interspan-honor-band) + var(--interspan-honor-half)),
+    var(--interspan-color-honor-3) 0 calc(3 * var(--interspan-honor-band) + var(--interspan-honor-half)),
+    var(--interspan-color-honor-1) 0 calc(3 * var(--interspan-honor-band) + var(--interspan-honor-half))
+  );
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--interspan-honor-unit) var(--interspan-honor-unit), calc(100% - var(--interspan-honor-unit)) var(--interspan-honor-unit), calc(100% - var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)), var(--interspan-honor-unit) calc(100% - var(--interspan-honor-unit)), var(--interspan-honor-unit) var(--interspan-honor-unit));
+}
+.interspan-award-emblem {
+  flex: none;
+  height: calc(14 * var(--interspan-honor-unit));
+  fill: currentColor;
+}
+.interspan-award-plate > .interspan-award-title {
+  display: flex;
+  min-inline-size: 0;
+  font: var(--interspan-font-code);
+  font-size: calc(12 * var(--interspan-honor-unit));
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-code);
+  white-space: nowrap;
+  color: inherit;
+}
+.interspan-award-plate .interspan-award-title > a {
+  min-inline-size: 0;
+}
+.interspan-award-plate .interspan-award-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.interspan-award-plate .interspan-award-count {
+  margin-inline-start: 1ch;
+  font-weight: var(--interspan-font-weight-regular);
+  color: color-mix(in oklab, currentColor 64%, var(--interspan-color-honor-ground));
+}
+/* Not earned yet, it has no ground of its own and its edge is gray. */
+.interspan-award[data-level="0"] .interspan-award-plate {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-award[data-level="0"] .interspan-award-plate::before {
+  content: none;
+}
+.interspan-award[data-level="0"] .interspan-award-plate::after {
+  background: var(--interspan-color-border-strong);
+}
+.interspan-new-awards > li:has(> [data-tier="honor"]) {
+  grid-column: 1 / -1;
+}
 /* New ones: each waits its turn, arrives, and hops once it is there. */
 .interspan-new-awards {
   display: grid;
@@ -101,7 +210,7 @@
   --interspan-award-wait: calc(var(--interspan-award-turn) * var(--interspan-duration-arrive));
   animation: interspan-award-arrive var(--interspan-duration-arrive) var(--interspan-ease-arrive) var(--interspan-award-wait) backwards;
 }
-.interspan-new-awards > li .interspan-award-art {
+.interspan-new-awards > li :is(.interspan-award-art, .interspan-award-plate) {
   animation: interspan-award-hop var(--interspan-duration-arrive) steps(2, jump-none) calc(var(--interspan-award-wait) + var(--interspan-duration-arrive)) 2 alternate;
 }
 @keyframes interspan-award-arrive {

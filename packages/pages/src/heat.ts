@@ -3,6 +3,7 @@
 
 import type { ChartFormat } from "./chart-format";
 import type { Clock } from "./chart-time";
+import { legendaryBand } from "./pixels";
 import { isTimeZone, sayDate, zoneNameAt } from "./words";
 
 /** How much happened on a day, written "2026-12-30". */
@@ -188,7 +189,7 @@ const BITS = 5;
 const BAND_BITS: { x: number; y: number; length: number; band: number }[] = [];
 for (let y = 0; y < BITS; y++)
   for (let x = 0; x < BITS; x++) {
-    const band = Math.floor((x + y) / 3) % 3;
+    const band = legendaryBand(x, y);
     const last = BAND_BITS.at(-1);
     if (last && last.y === y && last.band === band) last.length++;
     else BAND_BITS.push({ x, y, length: 1, band });
