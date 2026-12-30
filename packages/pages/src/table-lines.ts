@@ -52,6 +52,11 @@ export function columnsTold(columns: { align?: string; narrow?: boolean; wide?: 
   };
 }
 
+/** How many columns share a row's first line on a phone, where the folded ones step out and the ones under the rest take
+    lines of their own. */
+export const acrossOf = (columns: { under?: boolean; fold?: boolean | "named" }[], lead: number) =>
+  Math.max(1, columns.filter((c, i) => !c.under && !(c.fold && i !== lead)).length);
+
 /** One line of the body as it shows. */
 export type TableLine<Node, Menu> =
   | { kind: "group"; key: string; group: TableGroup }
