@@ -9,7 +9,7 @@ import { useRightClick, type MenuItem } from "./menu";
 import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
-import { chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
+import { acrossOf, chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
 import { isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
@@ -345,6 +345,7 @@ export function Table(props: {
   const style = {
     "--interspan-table-all": least(shown.map(({ c }) => c)),
     "--interspan-table-unfolded": least(shown.flatMap(({ c, j }) => (folded.includes(j) ? [] : [c]))),
+    "--interspan-table-across": acrossOf(shown.map(({ c }) => c), shown.findIndex(({ j }) => j === lead)),
     minWidth: room,
   } as CSSProperties;
   return (

@@ -565,6 +565,49 @@ const uses = {
     await p.setViewportSize({ width: 1440, height: 800 });
     await is("Wider again, the page is back in use", () => document.querySelector(".interspan-side-panel").matches(":modal"), false);
   },
+  // On a phone every row, the names and the totals stand on the same columns, whatever each one says.
+  async underTable(p, is) {
+    // Where each column's words start, or end when they are set to the end: one place each.
+    const columns = () => {
+      const places = {};
+      for (const row of document.querySelectorAll("tr")) for (const cell of row.cells) {
+        if (cell.colSpan > 1 || !cell.getClientRects().length) continue;
+        const box = cell.getBoundingClientRect();
+        (places[cell.cellIndex] ??= new Set()).add(Math.round(cell.dataset.align === "end" ? box.right : box.left));
+      }
+      return Object.values(places).map((at) => at.size).join();
+    };
+    for (const [width, want] of [[1000, "1,1,1,1,1,1"], [390, "1,1,1,1,1"], [320, "1,1,1,1,1"]]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`Each column of a table is one line at ${width}`, columns, want);
+      await is(`What crosses the table is as wide as it at ${width}`, () => { const wide = document.querySelector("table").getBoundingClientRect().width; return [...document.querySelectorAll(innerWidth < 640 ? "[data-under]:not(table, :empty), [colspan]" : "[colspan]")].filter((e) => Math.abs(e.getBoundingClientRect().width - wide) > 1).length; }, 0);
+    }
+  },
+  async underCodes(p, is) {
+    await p.setViewportSize({ width: 390, height: 900 });
+    await is("A long code wraps, so the table fits the phone", () => { const wrap = document.querySelector(".interspan-table-wrap"); return wrap.scrollWidth - wrap.clientWidth; }, 0);
+    await is("And its columns hold", () => new Set([...document.querySelectorAll("tr")].map((row) => Math.round(row.cells[2].getBoundingClientRect().left))).size, 1);
+  },
+  // What folds under a row's first words on a phone: lines apart, and clear of the rule under them.
+  async foldedTable(p, is) {
+    await p.setViewportSize({ width: 390, height: 900 });
+    const lines = () => [...document.querySelectorAll("tbody tr")].map((row) => {
+      const end = row.getBoundingClientRect().bottom;
+      const boxes = [...row.querySelectorAll(".interspan-table-folded > span")].map((line) => {
+        const drawn = line.querySelector("svg, .interspan-badge");
+        if (drawn) return drawn.getBoundingClientRect();
+        // Words by their letters: a line box is taller than what is seen.
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const box = range.getBoundingClientRect(), size = parseFloat(getComputedStyle(line).fontSize), middle = (box.top + box.bottom) / 2;
+        return { top: middle - size * 0.4, bottom: middle + size * 0.4 };
+      });
+      return `${boxes.length} ${boxes.every((box, i) => !i || box.top - boxes[i - 1].bottom >= 4)} ${end - boxes.at(-1).bottom >= 10}`;
+    }).join();
+    await is("What folds under any first words stands line by line, clear of the rule", lines, Array(4).fill("4 true true").join());
+    await p.setViewportSize({ width: 1000, height: 900 });
+    await is("With room again each is back in its column, pictures too", () => [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].slice(1).filter((cell) => cell.querySelector("svg, .interspan-badge") || cell.textContent).length).join(), "4,4,4,4");
+  },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });
