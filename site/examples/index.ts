@@ -25,6 +25,7 @@ import barchart_horizontal from "./barchart/horizontal";
 import barchart_line from "./barchart/line";
 import barchart_links from "./barchart/links";
 import barchart_negative from "./barchart/negative";
+import barchart_parts from "./barchart/parts";
 import barchart_stacked from "./barchart/stacked";
 import barchart_values from "./barchart/values";
 import brandmark_basic from "./brandmark/basic";
@@ -306,6 +307,7 @@ export const examples = {
   "barchart/line": barchart_line,
   "barchart/links": barchart_links,
   "barchart/negative": barchart_negative,
+  "barchart/parts": barchart_parts,
   "barchart/stacked": barchart_stacked,
   "barchart/values": barchart_values,
   "brandmark/basic": brandmark_basic,

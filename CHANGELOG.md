@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.172.0 (2026-12-30)
+
+- BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
+- The same in `@interspan/solid`.
+
 ## 0.171.0 (2026-12-30)
 
 A conversation on a phone reads like a messenger

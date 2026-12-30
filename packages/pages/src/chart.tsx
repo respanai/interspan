@@ -278,6 +278,8 @@ export function ChartFrame({ plotRef, ...props }: {
   children: ReactNode;
 }) {
   const names = props.names ?? [];
+  // Lying down they stand in a line, else each at its value.
+  const placeOf = (n: ChartName) => (props.horizontal ? undefined : { bottom: `${n.at * 100}%` });
   return (
     <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} data-second={flag(Boolean(props.endValues))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || props.held || undefined} data-held={flag(Boolean(props.held))}>
       <div className="interspan-chart-values" aria-hidden={props.values.some((t) => t.href) ? undefined : "true"}>
@@ -344,11 +346,11 @@ export function ChartFrame({ plotRef, ...props }: {
             : names.map((n, i) => {
                 const key = n.key;
                 return key !== undefined && props.onName ? (
-                  <button key={`${key}-button`} type="button" className="interspan-chart-name" aria-pressed={!n.isHidden} data-tone={n.tone} data-shade={n.shade} style={{ bottom: `${n.at * 100}%` }} onClick={() => props.onName?.(key)}>
+                  <button key={`${key}-button`} type="button" className="interspan-chart-name" aria-pressed={!n.isHidden} data-tone={n.tone} data-shade={n.shade} style={placeOf(n)} onClick={() => props.onName?.(key)}>
                     {n.label}
                   </button>
                 ) : (
-                  <span key={i} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={{ bottom: `${n.at * 100}%` }}>
+                  <span key={i} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={placeOf(n)}>
                     {n.label}
                   </span>
                 );

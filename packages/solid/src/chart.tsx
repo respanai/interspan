@@ -286,6 +286,8 @@ export function ChartFrame(props: {
   children: JSX.Element;
 }) {
   const names = () => props.names ?? [];
+  // Lying down they stand in a line, else each at its value.
+  const placeOf = (n: ChartName) => (props.horizontal ? undefined : { bottom: `${n.at * 100}%` });
   return (
     <figure
       class="interspan-chart"
@@ -371,12 +373,12 @@ export function ChartFrame(props: {
                   <Show
                     when={name().key !== undefined && props.onName}
                     fallback={
-                      <span class="interspan-chart-name" data-tone={name().tone} data-shade={name().shade} data-mark={flag(name().mark)} style={{ bottom: `${name().at * 100}%` }}>
+                      <span class="interspan-chart-name" data-tone={name().tone} data-shade={name().shade} data-mark={flag(name().mark)} style={placeOf(name())}>
                         {label}
                       </span>
                     }
                   >
-                    <button type="button" class="interspan-chart-name" aria-pressed={!name().isHidden} data-tone={name().tone} data-shade={name().shade} style={{ bottom: `${name().at * 100}%` }} onClick={() => props.onName?.(name().key ?? "")}>
+                    <button type="button" class="interspan-chart-name" aria-pressed={!name().isHidden} data-tone={name().tone} data-shade={name().shade} style={placeOf(name())} onClick={() => props.onName?.(name().key ?? "")}>
                       {label}
                     </button>
                   </Show>
