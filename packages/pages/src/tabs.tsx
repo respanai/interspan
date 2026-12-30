@@ -157,6 +157,8 @@ export type TabLink = { name: string; href: string; count?: number | string };
 export function TabLinks(props: {
   /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** line when left out. switch: names alone, the open one in ink, for an app's bar where a rule would cut the page. */
+  variant?: "line" | "switch";
   /** The tabs, in order, each with a name of its own. */
   tabs: TabLink[];
   /** The name of the open tab. */
@@ -167,7 +169,7 @@ export function TabLinks(props: {
   const { current } = props;
   useLayoutEffect(() => (list.current ? keepInView(list.current) : undefined), [current]);
   return (
-    <nav className="interspan-tabs" data-variant="line" aria-label={props.label}>
+    <nav className="interspan-tabs" data-variant={props.variant ?? "line"} aria-label={props.label}>
       <div ref={list} className="interspan-tabs-list">
         {props.tabs.map((tab, i) => (
           <Anchor key={keys[i]} className="interspan-tab" href={tab.href} aria-current={tab.name === current ? "page" : undefined}>

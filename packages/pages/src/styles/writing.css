@@ -27,6 +27,11 @@
   letter-spacing: var(--interspan-tracking-lead);
   color: var(--interspan-color-text-secondary);
 }
+.interspan-writing[data-size="reading"] {
+  min-height: var(--interspan-space-104);
+  font: var(--interspan-font-reading);
+  letter-spacing: var(--interspan-tracking-reading);
+}
 .interspan-writing[data-size="source"] {
   min-height: calc(var(--interspan-space-168) * 3);
   font: var(--interspan-font-code);

@@ -2,6 +2,20 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.166.0 (2026-12-30)
+
+Lists to scan and act on, as an inbox
+
+- Rows: `across` puts each open row on one line in columns, the title, then `topic` and description, then `note` and trail, so names line up under names and times under times. A list under 560 wide folds each row in two.
+- Rows: `actions` act on an open row without opening it, as Archive does. With a pointer or the keys they show over the row's end, so nothing moves. On touch a swipe shows them, and a long swipe does the first.
+- Rows: `icon` gives a row a mark of the page's own, and `expanded` says that the row's own list is open under it.
+- Rows: an unread mark sits right after the title it marks. It stood at the row's far end.
+- TabLinks: `variant="switch"` shows the names alone, for an app's bar.
+- Menu: `variant="plain"` opens from words with no fill.
+- Writing: `size="reading"` for a letter or a comment.
+- Command: the chosen line keeps its keys. It swapped them for "Run".
+- The same in `@interspan/solid`.
+
 ## 0.165.1 (2026-12-30)
 
 - Picker, Menu, Popover and the rest that floats: on a phone, a finger's drag in an open one never scrolls the page behind it, at the end of a list, on its search line or on a list that fits.
