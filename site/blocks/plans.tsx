@@ -65,7 +65,7 @@ export default function Plans() {
         ],
         current: "#plans",
       }}
-      secondary={[{ name: "Docs", href: "https://labwork.dev/docs" }]}
+      secondary={[{ name: "Docs", href: "https://labwork.dev/docs" }, { name: "Reload to update", onSelect: () => location.reload() }]}
       account={{
         name: "mira@labwork.dev",
         items: [

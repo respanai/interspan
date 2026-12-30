@@ -84,7 +84,7 @@ export default function Page() {
             ["apps", "With header side or both. The apps one sign-in reaches: items and current. The app’s name opens a menu of them."],
             ["scope", "With header side or both. The workspace and project shown, as one control. See The scope"],
             ["card", "With header side or both. The workspace in brief above the account: an href, up to two figures and the other app"],
-            ["secondary", "With header side or both. Rows above the account for places like Docs and Support: name, href, icon"],
+            ["secondary", "With header side or both. Rows above the account: name, icon, and href for a page (Docs, Support) or onSelect for a step done here (Retry connection)"],
             ["account", "With header side or both. Who is signed in: name, and items as Menu takes them"],
             ["attention", "What in the contents waits for this person, in words: “2 need attention”. On a phone the menu button wears a mark and reads it out."],
             ["sidebarSearch", "With header both. The search stands in the sidebar in place of the header."],
