@@ -139,7 +139,9 @@
   z-index: -1;
   inset: 0;
 }
+/* The ground ends under the edge, so none of it shows past it where a side falls between two pixels. */
 .interspan-award-plate::before {
+  inset: calc(var(--interspan-honor-unit) / 2);
   background: var(--interspan-color-honor-ground);
 }
 /* A band is 5 units along the edge, so 5 over the root of 2 across it. Half a unit on, each square of the edge has one color. */
