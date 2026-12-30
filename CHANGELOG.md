@@ -2,13 +2,25 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.170.2 (2026-12-30)
+## 0.171.1 (2026-12-30)
 
 Titles on one line across lists
 
 - Rows to choose from and rows that open something: the room before a title is 24 px in every list with marks, as it was only beside a picture. Lists of people, channels and files stacked on a page start their titles on one line. Titles after an icon or a brand move 8 px.
 - Rows: icons and brands start on the page's edge, as pictures do. Beside pictures an icon stood 4 px in, and a brand was drawn larger than in a list of its own.
 - Rows: when a row's end goes under its words, a picture is centered on the words. It stood 4 px low.
+- The same in `@interspan/solid`.
+
+## 0.171.0 (2026-12-30)
+
+A conversation on a phone reads like a messenger
+
+- MessageStamp: when the messages under it were sent, in the middle of the conversation.
+- MessageRunItem: on touch, `floatingActions` stand beside the message's first line, not on a row under it. Give them one mark there, a Menu.
+- MessageRun: on touch, plain messages in a row stand 24 px apart, so two short ones no longer read as one.
+- Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
+- Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
+- PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
 - The same in `@interspan/solid`.
 
 ## 0.170.1 (2026-12-30)
