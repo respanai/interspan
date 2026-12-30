@@ -33,13 +33,14 @@ export default function Page() {
             name="Part"
             rows={[
               ["id, label", "What it is, and its name", "Required"],
-              ["state", "triage, backlog, unstarted, started, completed, canceled: its mark"],
+              ["state", "triage, backlog, unstarted, started, completed, canceled, duplicate: its mark"],
+              ["progress", "How full the mark of a started group is, from 0 to 1. Half when left out"],
               ["color", "A color for its mark, as a hex value"],
               ["items", "id, title, identifier, priority (1 urgent, 2 high, 3 medium, 4 low), tags, project, assignee, meta", "Required"],
             ]}
           />
           <Text size="body">
-            <Link href="/pages/work-tag/" variant="inline">WorkTag</Link> is the label on a card, on its own.
+            <Link href="/pages/work-tag/" variant="inline">WorkTag</Link> is the label on a card, on its own. <Link href="/pages/work-status/" variant="inline">WorkStatus</Link> is the mark.
           </Text>
         </Part>
       </Section>
