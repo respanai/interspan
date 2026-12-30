@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.169.0 (2026-12-30)
+## 0.170.0 (2026-12-30)
 
 A conversation on a phone reads like a messenger
 
@@ -12,6 +12,14 @@ A conversation on a phone reads like a messenger
 - Menu: `reactions`, a row of emoji over the actions, with all the others at its end. Left and Right go along it.
 - Heading: `back`, an arrow before the title to where the screen was opened from. The arrow, the title and the actions share one middle.
 - PromptBox: `variant="line"` stands the controls beside the words. They keep to the last line as the words grow.
+- The same in `@interspan/solid`.
+
+## 0.169.0 (2026-12-30)
+
+Steps at the foot of the sidebar
+
+- Page and Header: a row in `secondary` takes `onSelect` in place of `href`, for a step done here such as "Retry connection". It is a button that looks as the links beside it do. In the menu it closes the menu first and gives focus back to the menu's button.
+- Page and Header: folders and the account's steps in the menu can be pressed along the whole row, as its links can.
 - The same in `@interspan/solid`.
 
 ## 0.168.1 (2026-12-30)

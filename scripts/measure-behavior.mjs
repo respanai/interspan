@@ -39,6 +39,27 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async sidebarActions(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const inSidebar = p.locator(".interspan-sidebar");
+    await inSidebar.getByRole("button", { name: "Retry connection" }).click();
+    await inSidebar.getByRole("button", { name: "Reload" }).press("Enter");
+    await is("A sidebar row with onSelect is a button that runs it once", () => window.told.join(), "retry after,reload");
+    await p.mouse.move(600, 10);
+    await is("It lines up with the links beside it", () => {
+      const looks = [...document.querySelectorAll(".interspan-sidebar .interspan-sidebar-links :is(a, button)")].map((e) => {
+        const { left, width, height } = e.getBoundingClientRect();
+        const { font, color, letterSpacing } = getComputedStyle(e);
+        return [left, width, height, font, color, letterSpacing].join(" ");
+      });
+      return `${looks.length} rows, ${new Set(looks).size} look`;
+    }, "3 rows, 1 look");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.getByRole("button", { name: "Menu" }).click();
+    await p.locator(".interspan-menu").getByRole("button", { name: "Retry connection" }).click();
+    await is("In the menu it closes the menu and gives focus back", () => `${!!document.querySelector(".interspan-menu[data-open]")} ${document.activeElement.className}`, "false interspan-header-menu");
+    await is("and runs", () => window.told.length, 3);
+  },
   async decorations(p, is) {
     const held = () => document.querySelector(".interspan-decorations input:checked").value;
     const crown = p.getByRole("radio", { name: /Crown/ });

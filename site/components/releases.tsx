@@ -6,7 +6,7 @@ import { Stage } from "./stage";
 
 /** What a release added, shown live: the component's own example, with its page one click away. */
 const SHOWN: Record<string, { name: string; example: ExampleName }[]> = {
-  "0.169.0": [
+  "0.170.0": [
     { name: "MessageRun", example: "messagerun/stamps" },
     { name: "Menu", example: "menu/reactions" },
     { name: "Heading", example: "heading/back" },
