@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.173.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
+- The same in `@interspan/solid`.
+
 ## 0.173.1 (2026-12-30)
 
 Words beside each other stand on one line
