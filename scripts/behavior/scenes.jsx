@@ -37,8 +37,11 @@ const scenes = {
     return <Stack>
       <I.DecorationPicker label="Decoration" name={`Maya ${count()}`} value={worn()} onChange={pick} items={[
         { art: "bolts", tier: "rare", name: "Bolts", earned: true }, { art: "leaves", tier: "common", name: "Leaves", earned: true },
-        { art: "crown", tier: "epic", name: "Crown", earned: count() > 0, description: "First" }]} />
-      <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }]} />
+        { art: "crown", tier: "legendary", name: "Crown", earned: count() > 0, description: "First" }]} />
+      <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }, { art: "honorGoat", tier: "honor", name: "GOAT", count: 1, description: "Ever" }]} />
+      <I.Award tier="honor" art="honorCrown" name="Top eng" count={2} href="#maya" />
+      <I.Award tier="honor" art="honorTen" name="10x engineer" count={1} />
+      <I.Award tier="honor" art="honorOne" name="Month" count={count()} size="large" description="First" />
     </Stack>;
   },
   // What is known about a person, over their picture and name in parts that draw both.

@@ -1168,11 +1168,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   p.on("pageerror", (error) => errors.push(error.message));
   // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
-  const awards = await p.evaluate(() => [...document.querySelectorAll(".interspan-award")].filter((el) => el.checkVisibility()).map((el) => {
+  const awards = await p.evaluate(() => [...document.querySelectorAll('.interspan-award:not([data-tier="honor"])')].filter((el) => el.checkVisibility()).map((el) => {
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 32);
+  eq(at + " awards shown", awards.length, 47);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1180,13 +1180,41 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(`${at} award ${i} filled`, awards[i].filled, filled);
   }
   // A tier takes the level's place: no count of levels, and each tier has more colors than the last.
-  const tiers = await p.evaluate(() => [...document.querySelectorAll(".interspan-award[data-tier]:not([data-level])")].filter((el) => el.checkVisibility()).map((el) => ({
+  const tiers = await p.evaluate(() => [...document.querySelectorAll('.interspan-award[data-tier]:not([data-level], [data-tier="honor"])')].filter((el) => el.checkVisibility()).map((el) => ({
     tier: el.dataset.tier, steps: el.querySelectorAll(".interspan-award-steps").length, shades: new Set([...el.querySelectorAll("path")].map((path) => getComputedStyle(path).fill)).size,
   })));
-  eq(at + " tiers in order", Number(tiers.map((award) => award.tier).join() === "common,rare,epic"), 1);
+  eq(at + " tiers in order", Number(tiers.map((award) => award.tier).join() === "common,rare,epic,legendary"), 1);
   for (const award of tiers) {
     eq(`${at} ${award.tier} award steps`, award.steps, 0);
-    eq(`${at} ${award.tier} award shades`, award.shades, award.tier === "epic" ? 6 : 3);
+    eq(`${at} ${award.tier} award shades`, award.shades, award.tier === "epic" ? 6 : award.tier === "legendary" ? 7 : 3);
+  }
+  // An honor is a plate of 22 units with its picture and name on it at any size, the reverse of the page, and an outline until it is earned.
+  const honors = await p.evaluate(() => [...document.querySelectorAll('.interspan-award[data-tier="honor"]')].filter((el) => el.checkVisibility()).map((el) => {
+    const plate = el.querySelector(".interspan-award-plate"), box = plate.getBoundingClientRect(), art = el.querySelector("svg").getBoundingClientRect();
+    const name = el.querySelector(".interspan-award-name"), words = el.querySelector(".interspan-award-title").getBoundingClientRect();
+    const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const red = (color) => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = color; canvas.fillRect(0, 0, 1, 1); return canvas.getImageData(0, 0, 1, 1).data[0]; };
+    const ground = getComputedStyle(plate, "::before"), text = getComputedStyle(name);
+    return {
+      size: el.dataset.size, isEarned: !el.dataset.level, isTen: /10x/.test(el.textContent), height: box.height, art: art.height, ratio: art.width / art.height, top: art.top - box.top, start: art.left - box.left, gap: words.left - art.right, end: box.right - words.right,
+      isWhole: name.scrollWidth <= name.clientWidth + 1, font: parseFloat(text.fontSize), weight: text.fontWeight, isMono: /mono/i.test(text.fontFamily.split(",")[0]),
+      hasGround: ground.content !== "none", ground: red(ground.backgroundColor), ink: red(text.color), isOneColor: getComputedStyle(el.querySelector("path")).fill === text.color,
+    };
+  }));
+  eq(at + " honors shown", honors.length, 8);
+  for (const [i, honor] of honors.entries()) {
+    const it = `${at} honor ${i}`;
+    const unit = honor.size !== "large" ? 1 : width < 640 ? 1.5 : 2;
+    for (const [what, units] of Object.entries({ height: 22, art: 14, top: 4, start: 6, gap: 6, end: 8, font: 12 })) eq(`${it} ${what}`, honor[what], units * unit);
+    if (honor.isTen) eq(`${it} picture 19 by 14`, Math.round(honor.ratio * 14), 19);
+    eq(`${it} name whole`, Number(honor.isWhole), 1);
+    eq(`${it} name weight`, Number(honor.weight), 500);
+    eq(`${it} name in mono`, Number(honor.isMono), 1);
+    eq(`${it} picture in the name's color`, Number(honor.isOneColor), 1);
+    eq(`${it} ground once earned`, Number(honor.hasGround), Number(honor.isEarned));
+    if (!honor.isEarned) continue;
+    eq(`${it} ground`, honor.ground, colorScheme === "dark" ? 255 : 10);
+    eq(`${it} ink`, honor.ink, colorScheme === "dark" ? 10 : 255);
   }
   // What hangs on a face takes no room, sits on its middle and keeps its pixels whole.
   await p.goto(base + "/pages/avatar/");
