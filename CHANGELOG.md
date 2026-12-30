@@ -8,6 +8,12 @@ Semantic versions. Before 1.0, a minor can break.
 - Tiles: a title of one long word, like a file's name, breaks inside its tile.
 - The same in `@interspan/solid`.
 
+## 0.164.2 (2026-12-30)
+
+- Table: on a phone, a table with a column that stands under the rest keeps every row, the names and the totals on the same columns. Each row used to space its own cells by what they held.
+- Table: on a phone, what folds under a person, a name with an owner or larger words no longer lies on the line above it, and stands clear of the rule under it.
+- The same in `@interspan/solid`, where a picture or a badge that folds is no longer lost.
+
 ## 0.164.1 (2026-12-28)
 
 - Table: on a touch screen a Switch or a Checkbox in a cell of its own takes 44 px. It looks as it did.
