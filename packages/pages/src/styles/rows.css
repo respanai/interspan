@@ -192,6 +192,13 @@
 .interspan-rows[data-status] .interspan-rows-brand {
   order: -2;
 }
+/* A picture has no words to stand on, so it centers on the title and detail, or on them alone when the end is under them. */
+.interspan-rows[data-status]:not([data-stacked]) .interspan-rows-brand {
+  align-self: center;
+}
+.interspan-rows[data-status][data-stacked] .interspan-rows-brand {
+  align-self: start;
+}
 .interspan-rows-status > .interspan-badge {
   font-size: var(--interspan-text-overline);
 }
