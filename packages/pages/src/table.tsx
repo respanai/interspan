@@ -10,7 +10,7 @@ import { adviseTable } from "./advice";
 import { Picker } from "./picker";
 import { ScrollThumb } from "./scroll-thumb";
 import { acrossOf, chosenFrom, columnsTold, isFolding, linesOf, type TableGroup, type TableLine, type TableRowOf } from "./table-lines";
-import { isOver, pressRow, stepRow } from "./table-press";
+import { followCurrent, isOver, pressRow, stepRow } from "./table-press";
 import { dragColumn, keyColumn, tellWidth } from "./table-resize";
 import { Tooltip } from "./tooltip";
 import { say } from "./words";
@@ -56,8 +56,8 @@ export type TableColumn = {
   hint?: string;
   /** On a phone the column stands under the first, quieter, in the same row, so the table fits the window; with six columns
    * or more, until the table is 720 wide. named: with the column's name before it, for a value that doesn't say what it is
-   * alone ("Created Oct 23, 2026"). */
-  fold?: boolean | "named";
+   * alone ("Created Oct 23, 2026"). hidden: it steps out there, for a fact the row opens to. */
+  fold?: boolean | "named" | "hidden";
   /** Its name is a button that sorts the rows by it, through the table's onSort. "descending" asks for the highest first, for
    * a column read to find the most (Cost, Length). */
   sortable?: boolean | "descending";
@@ -89,7 +89,7 @@ const nextSort = (column: TableColumn, j: number, sorted: TableSort["direction"]
 
 /** The columns that show, each with the number it was given, so a hidden one never moves the sort or the cells of the others. */
 const shownOf = (columns: TableColumn[]) => columns.flatMap((c, j) => (c.hidden ? [] : [{ c, j }]));
-const foldedOf = (shown: ReturnType<typeof shownOf>, lead: number) => shown.flatMap(({ c, j }) => (c.fold && j !== lead ? [j] : []));
+const foldedOf = (shown: ReturnType<typeof shownOf>, lead: number) => shown.flatMap(({ c, j }) => (c.fold && c.fold !== "hidden" && j !== lead ? [j] : []));
 
 /** Columns written in place are new each time the page draws, and mostly the same ones: the last are kept while nothing in them changed. */
 function useSameColumns(columns: TableColumn[]) {
@@ -118,6 +118,17 @@ function isSameRow(a: RowProps, b: RowProps) {
   return old === now || (old?.id === now?.id && old?.href === now?.href && old?.current === now?.current && !old?.onOpen === !now?.onOpen && isFolding(old) === isFolding(now));
 }
 
+/** Follows the row whose panel is open, from when that changes. A row open as the page loads moves nothing. */
+function useCurrent(isCurrent: boolean) {
+  const row = useRef<HTMLTableRowElement>(null);
+  const was = useRef(isCurrent);
+  useEffect(() => {
+    if (isCurrent !== was.current && row.current) followCurrent(row.current, isCurrent);
+    was.current = isCurrent;
+  }, [isCurrent]);
+  return row;
+}
+
 /** One row. It is drawn again only when something in it changed, so a tick or an open row in a table of a thousand draws one. */
 const Row = memo(function Row(own: RowProps) {
   const { line, columns, isChosen } = own;
@@ -134,8 +145,10 @@ const Row = memo(function Row(own: RowProps) {
     cells[lead]
   );
   const current = row?.current ? "true" : undefined;
+  const at = useCurrent(row?.current === true);
   return (
     <tr
+      ref={at}
       data-key={line.key}
       data-press={flag(opens || isFolding(row))}
       data-selected={flag(isChosen)}
@@ -344,7 +357,7 @@ export function Table(props: {
   const hasEdge = (j: number) => props.onResize !== undefined && props.header !== false && j !== takesRest;
   const style = {
     "--interspan-table-all": least(shown.map(({ c }) => c)),
-    "--interspan-table-unfolded": least(shown.flatMap(({ c, j }) => (folded.includes(j) ? [] : [c]))),
+    "--interspan-table-unfolded": least(shown.flatMap(({ c, j }) => (c.fold && j !== lead ? [] : [c]))),
     "--interspan-table-across": acrossOf(shown.map(({ c }) => c), shown.findIndex(({ j }) => j === lead)),
     minWidth: room,
   } as CSSProperties;

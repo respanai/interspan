@@ -25,6 +25,16 @@ export function pressRow(e: MouseEvent, body: HTMLElement) {
   else if (e.button === 0 && !isAway) control.click();
 }
 
+/** The row that becomes the open one comes into view, as when the panel beside the table steps past the last one on screen.
+ * Once its panel has closed it takes back a focus that went nowhere, so the keys go on from there. */
+export function followCurrent(row: HTMLElement, isCurrent: boolean) {
+  if (isCurrent) return row.scrollIntoView({ block: "nearest", behavior: "instant" });
+  requestAnimationFrame(() => {
+    if (document.activeElement !== document.body || document.querySelector(".interspan-table > tbody > [data-current]")) return;
+    row.querySelector<HTMLElement>(":scope > td > .interspan-table-open")?.focus({ preventScroll: true });
+  });
+}
+
 /** Up and down step between the names the rows open by, as they do in any list. */
 export function stepRow(e: KeyboardEvent, body: HTMLElement) {
   if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;

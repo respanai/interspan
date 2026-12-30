@@ -41,7 +41,7 @@ export type TableItem<Node, Menu> = Node[] | TableRowOf<Node, Menu> | TableGroup
 /** What the columns that show ask of the whole table, told on it so its styles never look through its cells: that costs a
     page every time its words change. `lead`: the first column takes what the narrow ones leave. `folds`: how wide the
     table is before its folding columns stand on their own. */
-export function columnsTold(columns: { align?: string; narrow?: boolean; wide?: boolean; under?: boolean; fold?: boolean | "named" }[]) {
+export function columnsTold(columns: { align?: string; narrow?: boolean; wide?: boolean; under?: boolean; fold?: boolean | "named" | "hidden" }[]) {
   const rest = columns.slice(1);
   const isTight = columns[6] !== undefined && !columns[6].narrow;
   return {
@@ -54,7 +54,7 @@ export function columnsTold(columns: { align?: string; narrow?: boolean; wide?: 
 
 /** How many columns share a row's first line on a phone, where the folded ones step out and the ones under the rest take
     lines of their own. */
-export const acrossOf = (columns: { under?: boolean; fold?: boolean | "named" }[], lead: number) =>
+export const acrossOf = (columns: { under?: boolean; fold?: boolean | "named" | "hidden" }[], lead: number) =>
   Math.max(1, columns.filter((c, i) => !c.under && !(c.fold && i !== lead)).length);
 
 /** One line of the body as it shows. */

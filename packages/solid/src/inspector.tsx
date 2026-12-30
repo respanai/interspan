@@ -1,6 +1,8 @@
 import { createOnPage } from "./on-page";
-import { children, createEffect, createMemo, createUniqueId, For, onCleanup, Show, type JSX } from "solid-js";
+import { children, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { flag } from "./flag";
 import { Keyed } from "./keyed";
+import { hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
 import { Badge, type BadgeTone } from "./badge";
 import { holdPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
@@ -90,6 +92,7 @@ type Shared = {
 /** Beside the work: in a `Dock`, or standing open in a column of the page. */
 type Beside = Shared & {
   open?: never;
+  beside?: never;
   /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
   onClose?: () => void;
 };
@@ -101,6 +104,9 @@ type Over = Shared & {
   /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
    * leaves `open` as it is keeps the sheet as it is. */
   onClose: () => void;
+  /** Read through a list: from 1100 the page beside the sheet stays in use, with no veil, so a press on another row shows
+   * that row. A press on the page then doesn't close it. Under 1100 it lies over the page as it does without. */
+  beside?: boolean;
 };
 
 export type InspectorProps = Beside | Over;
@@ -110,10 +116,11 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
   const description = () => props.description ?? props.meta;
   const states = () => (props.status ? [props.status].flat() : []);
   const hasSteps = () => props.onPrevious !== undefined || props.onNext !== undefined;
-  // The next thing starts from its top.
   const step = (e: MouseEvent & { currentTarget: HTMLElement }, go?: () => void) => {
-    e.currentTarget.closest(".interspan-inspector")?.querySelector(":scope > .interspan-scroll-frame > .interspan-scroll")?.scrollTo({ top: 0, behavior: "instant" });
+    const inspector = e.currentTarget.closest(".interspan-inspector");
+    startOver(inspector);
     go?.();
+    keepFocus(inspector?.closest("dialog") ?? null);
   };
   return (
     <>
@@ -200,20 +207,30 @@ function OverInspector(props: Over) {
   };
   // Taken off the page while open: closing first gives focus back to what opened it.
   onCleanup(() => sheet?.open && sheet.close());
-  holdPage(() => props.open);
+  const [hasRoom, setHasRoom] = createSignal(false);
+  onMount(() => {
+    const read = () => setHasRoom(hasRoomBeside());
+    read();
+    onCleanup(watchRoomBeside(read));
+  });
+  const isBeside = createMemo(() => props.beside === true && hasRoom());
+  // Read once here, so going from one thing to the next leaves an open sheet as it is.
+  const isOpen = createMemo(() => props.open);
+  const isHeld = createMemo(() => isOpen() && !isBeside());
+  holdPage(isHeld);
   const isOnPage = createOnPage(() => sheet);
   createEffect(() => {
-    if (props.open && isOnPage() && !sheet.open) {
-      sheet.showModal();
-      // The sheet itself takes focus, so no button rings and Tab starts at its first one.
-      sheet.focus();
+    if (isOpen() && isOnPage()) {
+      const undo = openSheet(sheet, isBeside(), ask);
+      if (undo) onCleanup(undo);
     }
-    if (!props.open && sheet.open) sheet.close();
+    if (!isOpen() && sheet.open) sheet.close();
   });
   return (
     <dialog
       ref={sheet}
       class="interspan-inspector-sheet"
+      data-beside={flag(isBeside())}
       tabIndex={-1}
       aria-labelledby={id}
       onClose={(e) => {
@@ -232,6 +249,7 @@ function OverInspector(props: Over) {
         if (isPressOnPage && e.target === e.currentTarget) ask();
         isPressOnPage = false;
       }}
+      onKeyDown={(e) => stepSheet(e, e.currentTarget, props.onPrevious, props.onNext)}
     >
       <div class="interspan-inspector">
         <Parts
@@ -257,6 +275,7 @@ function OverInspector(props: Over) {
  * with `open`, on a sheet from the side over the page. Three levels and no more: the title, a section's name, the content.
  * The title, its line and the actions stay put; the sections scroll between them in their own box.
  * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
+ * On a sheet, Up and Down go to the thing before and after.
  */
 export function Inspector(props: InspectorProps) {
   return (
