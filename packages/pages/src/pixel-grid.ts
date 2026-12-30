@@ -1,6 +1,6 @@
 import type { AwardTier } from "./pixels";
 
-// What the moving pixel pictures are drawn with (pixel-decorations.ts, pixel-scenes.ts). Each is a pure function of a frame
+// What the moving pixel pictures are drawn with (pixel-decorations.ts, pixel-scene.ts). Each is a pure function of a frame
 // number, twelve to a second, so a frame is always the same and any one of them can stand still.
 
 export type Rgb = readonly [number, number, number];

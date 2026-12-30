@@ -957,7 +957,7 @@
     "profile-banner": {
       "files": [
         "profile-banner.tsx",
-        "pixel-scenes.ts",
+        "pixel-scene.ts",
         "styles/profile-banner.css"
       ],
       "needs": [

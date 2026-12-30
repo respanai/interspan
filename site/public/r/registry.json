@@ -2794,9 +2794,9 @@
           "target": "components/interspan/profile-banner.tsx"
         },
         {
-          "path": "packages/pages/src/pixel-scenes.ts",
+          "path": "packages/pages/src/pixel-scene.ts",
           "type": "registry:file",
-          "target": "components/interspan/pixel-scenes.ts"
+          "target": "components/interspan/pixel-scene.ts"
         },
         {
           "path": "packages/pages/src/styles/profile-banner.css",

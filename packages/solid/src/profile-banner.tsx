@@ -2,7 +2,7 @@ import { Show, type JSX } from "solid-js";
 import type { AvatarDecoration } from "./decoration-art";
 import { PixelCanvas } from "./pixel-canvas";
 import { palettes } from "./pixel-grid";
-import { scenes } from "./pixel-scenes";
+import { scenes } from "./pixel-scene";
 
 /**
  * The head of a person's page, or of their card: the scene of what they wear, moving, and under it who they are. Give it an
