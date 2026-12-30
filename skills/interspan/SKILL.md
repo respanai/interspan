@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.168.0/interspan-solid-0.168.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.169.0/interspan-solid-0.169.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -55,6 +55,7 @@ Read a component's page before using it, for its props and examples: https://int
 ### Forms
 
 - [Checkbox](https://interspan.respan.ai/pages/checkbox.md): A box to tick beside what it means.
+- [DecorationPicker](https://interspan.respan.ai/pages/decoration-picker.md): What someone earned to wear on their picture, picked on the picture itself.
 - [Dropzone](https://interspan.respan.ai/pages/dropzone.md): An area that takes dropped files.
 - [EmojiPicker](https://interspan.respan.ai/pages/emoji-picker.md): A button that opens emoji to react with, and the few used most beside it.
 - [Field](https://interspan.respan.ai/pages/field.md): A label, a box to write in and one error.

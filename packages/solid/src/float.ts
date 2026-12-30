@@ -1,9 +1,11 @@
 import { createEffect, createSignal, onCleanup, type Accessor } from "solid-js";
 import { sidesAt, zoomAt } from "./zoom";
 
+type Side = "top" | "topStart" | "bottom";
+
 /**
  * Places a fixed popover beside what it belongs to while it is open, and again on scroll, resize and when it changes size.
- * top: above, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
+ * top: above, or below when there is no room; topStart: the same from its start edge. bottom: under it from its start edge, or above when there is no room,
  * so the line it came from stays readable. `matchWidth` makes it at least as wide as what it belongs to. `alignEnd` lines a
  * bottom popover up with the end edge instead, for a menu opened by an arrow at the end of a control.
  * Returns the ref to put on the floating element, and the element.
@@ -11,7 +13,7 @@ import { sidesAt, zoomAt } from "./zoom";
 export function createPlacement(
   isOpen: Accessor<boolean>,
   target: Accessor<Element | null | undefined>,
-  side: "top" | "bottom",
+  side: Side,
   matchWidth = false,
   alignEnd = false,
   /** Open at a point on the target, from its top left corner, rather than along its edge: where a right click landed. */
@@ -70,9 +72,9 @@ export function createPlacement(
       const isPast = column !== undefined && (isRtl ? edge.right / zoom - f.offsetWidth < column.left / zoom - 1 : edge.left / zoom + f.offsetWidth > column.right / zoom + 1);
       const fromRight = (isAtEnd || isPast) !== isRtl;
       const left =
-        side === "bottom"
-          ? clamp(fromRight ? r.right - f.offsetWidth : r.left, f.offsetWidth, viewWidth)
-          : clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, viewWidth);
+        side === "top"
+          ? clamp(r.left + r.width / 2 - f.offsetWidth / 2, f.offsetWidth, viewWidth)
+          : clamp(fromRight ? r.right - f.offsetWidth : r.left, f.offsetWidth, viewWidth);
       f.style.left = `${Math.round(left + x0)}px`;
       f.style.top = `${Math.round(top + y0)}px`;
     };

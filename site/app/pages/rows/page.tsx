@@ -29,6 +29,9 @@ export default function Page() {
           <Code>status</Code> leads each name with a small tag, so how it stands is read together with what it is.
         </Text>
       </Section>
+      <Section name="People">
+        <Example name="rows/people" />
+      </Section>
       <Section name="Actions">
         <Example name="rows/actions" />
         <Text size="body">
@@ -71,8 +74,8 @@ export default function Page() {
             ["description", "Choose and open: a second line under the title"],
             ["status", "Choose and open: how it stands, a small tag before the title, with tone and label"],
             ["badge", "Choose and open: a mark at the end, such as Unread, with tone and label"],
+            ["avatar", "Choose and open: a person in place of a brand, with name, src, decoration, and preview: more on them, in a HoverCard over the picture and the title"],
             ["brand", "Choose and open: a BrandMark’s name, leading the row, such as the channel it came from"],
-            ["avatar", "Choose and open: a person in place of a brand, with name and src"],
             ["icon", "Choose and open: a mark of the page’s own in place of a brand"],
             ["actions", "Open: what acts on the row without opening it, each with label, icon and onSelect. The first is the one done most"],
             ["topic", "Open, across: leads the description in ink, such as a subject"],

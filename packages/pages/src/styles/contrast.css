@@ -40,6 +40,7 @@
   .interspan-rows[data-choose] li[aria-selected="true"],
   .interspan-rows[data-open] button[aria-current="true"],
   .interspan-file-grid-file[aria-pressed="true"],
+  .interspan-decoration-option:has(:checked),
   .interspan-emoji-panel button[aria-pressed="true"],
   .interspan-command-item[aria-selected="true"],
   .interspan-menu-item:focus-visible {

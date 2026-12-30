@@ -9,11 +9,14 @@ import appframe_board from "./appframe/board";
 import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
+import avatar_decorations from "./avatar/decorations";
+import avatar_profile from "./avatar/profile";
 import avatar_round from "./avatar/round";
 import award_basic from "./award/basic";
 import award_inline from "./award/inline";
 import award_new from "./award/new";
 import award_pictures from "./award/pictures";
+import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
 import badge_status from "./badge/status";
 import barchart_basic from "./barchart/basic";
@@ -71,6 +74,7 @@ import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
 import contextmenu_basic from "./contextmenu/basic";
+import decorationpicker_basic from "./decorationpicker/basic";
 import dialog_basic from "./dialog/basic";
 import dialog_brief from "./dialog/brief";
 import dialog_changes from "./dialog/changes";
@@ -139,6 +143,7 @@ import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
+import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
@@ -194,6 +199,7 @@ import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_open from "./rows/open";
+import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
 import segmented_basic from "./segmented/basic";
 import segmented_keys from "./segmented/keys";
@@ -279,11 +285,14 @@ export const examples = {
   "areachart/stacked": areachart_stacked,
   "artifactframe/basic": artifactframe_basic,
   "avatar/basic": avatar_basic,
+  "avatar/decorations": avatar_decorations,
+  "avatar/profile": avatar_profile,
   "avatar/round": avatar_round,
   "award/basic": award_basic,
   "award/inline": award_inline,
   "award/new": award_new,
   "award/pictures": award_pictures,
+  "award/tiers": award_tiers,
   "badge/basic": badge_basic,
   "badge/status": badge_status,
   "barchart/basic": barchart_basic,
@@ -341,6 +350,7 @@ export const examples = {
   "contents/columns": contents_columns,
   "contents/rail": contents_rail,
   "contextmenu/basic": contextmenu_basic,
+  "decorationpicker/basic": decorationpicker_basic,
   "dialog/basic": dialog_basic,
   "dialog/brief": dialog_brief,
   "dialog/changes": dialog_changes,
@@ -409,6 +419,7 @@ export const examples = {
   "menu/states": menu_states,
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
+  "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
@@ -464,6 +475,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/open": rows_open,
+  "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,
   "segmented/basic": segmented_basic,
   "segmented/keys": segmented_keys,

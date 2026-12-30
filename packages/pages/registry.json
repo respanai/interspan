@@ -1,5 +1,5 @@
 {
-  "version": "0.168.0",
+  "version": "0.169.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -551,7 +551,8 @@
         "badge",
         "brand-mark",
         "avatar",
-        "button"
+        "button",
+        "tooltip"
       ]
     },
     "figures": {
@@ -596,7 +597,8 @@
       "needs": [
         "avatar",
         "message",
-        "link"
+        "link",
+        "tooltip"
       ]
     },
     "chat-reference": {
@@ -920,17 +922,31 @@
       "files": [
         "avatar.tsx",
         "initials.ts",
-        "styles/avatar.css"
+        "decoration-art.ts",
+        "pixels.ts",
+        "styles/avatar.css",
+        "styles/pixels.css"
       ]
     },
     "award": {
       "files": [
         "award.tsx",
         "award-art.ts",
-        "styles/award.css"
+        "pixels.ts",
+        "styles/award.css",
+        "styles/pixels.css"
       ],
       "needs": [
         "link"
+      ]
+    },
+    "decoration-picker": {
+      "files": [
+        "decoration-picker.tsx",
+        "styles/decoration-picker.css"
+      ],
+      "needs": [
+        "avatar"
       ]
     },
     "empty-state": {
@@ -1018,5 +1034,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.168.0/interspan-solid-0.168.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.169.0/interspan-solid-0.169.0.tgz"
 }

@@ -1,0 +1,84 @@
+/* DecorationPicker: the same face once for each decoration, large enough to judge it. The chosen one takes an ink frame
+   inside its edge, as a FileGrid's does, so nothing moves. */
+@layer interspan.components {
+.interspan-decorations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--interspan-space-104) + var(--interspan-space-24)), 1fr));
+  gap: var(--interspan-space-12);
+  min-width: 0;
+  border: 0;
+}
+.interspan-decorations > legend {
+  margin-block-end: var(--interspan-gap-label);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-decoration-option {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--interspan-space-4);
+  min-width: 0;
+  padding: var(--interspan-space-24) var(--interspan-space-16) var(--interspan-space-16);
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+  cursor: pointer;
+  transition: border-color var(--interspan-duration-fast);
+}
+.interspan-decoration-option:has(:checked) {
+  border-color: var(--interspan-color-text);
+}
+.interspan-decoration-option:has(:disabled) {
+  cursor: default;
+}
+/* The whole tile is the radio: pressed, focused and read as one. */
+.interspan-decoration-option > input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  z-index: 1;
+  opacity: 0;
+  cursor: inherit;
+}
+.interspan-decoration-option:has(:focus-visible) {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+}
+@media (hover: hover) {
+  .interspan-decoration-option:not(:has(:checked, :disabled)):hover {
+    border-color: var(--interspan-color-border-strong);
+  }
+}
+/* The size of a large Award, with the decoration as much larger as on a large Avatar. */
+.interspan-decoration-option .interspan-avatar[data-size] .interspan-avatar-mark {
+  inline-size: calc(4 * var(--interspan-size-icon));
+  block-size: calc(4 * var(--interspan-size-icon));
+  font: var(--interspan-font-lead);
+}
+.interspan-decoration-option .interspan-avatar[data-size] .interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(6 * var(--interspan-size-icon));
+}
+/* Not earned yet, a decoration is one gray shape, as an Award is. */
+.interspan-decoration-option:has(:disabled) .interspan-pixels path[data-shade] {
+  fill: var(--interspan-color-border-raised);
+}
+.interspan-decoration-name {
+  margin-block-start: var(--interspan-space-24);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text);
+  overflow-wrap: anywhere;
+}
+.interspan-decoration-option:has(:disabled) > .interspan-decoration-name {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-decoration-description {
+  font: var(--interspan-font-small);
+  letter-spacing: var(--interspan-tracking-small);
+  color: var(--interspan-color-text-tertiary);
+}
+}

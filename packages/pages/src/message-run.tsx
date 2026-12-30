@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Anchor } from "./link";
 import { Avatar } from "./avatar";
+import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
+import { PartCard } from "./tooltip";
 import { say } from "./words";
 
 export type MessageRunProps = {
@@ -13,10 +15,14 @@ export type MessageRunProps = {
   authorIcon?: ReactNode;
   /** Where the name leads. */
   authorHref?: string;
+  /** More on who speaks, in a HoverCard over the picture and the name. */
+  authorPreview?: ReactNode;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
   /** The picture beside the name. */
   avatarSrc?: string;
+  /** Something earned, hung over the picture's edge. */
+  avatarDecoration?: AvatarDecoration;
   /** Omit the avatar and its column while retaining the linked author and tag. */
   hideAvatar?: boolean;
   /** Omit the avatar, author and tag. The run keeps its accessible speaker name. */
@@ -43,7 +49,7 @@ export type MessageRunProps = {
 /** Consecutive messages from one speaker, with one identity and no rules between messages. */
 export function MessageRun(props: MessageRunProps) {
   const speaker = props.authorIcon ? (
-    <span className="interspan-message-run-mark" role="img" aria-label={props.author} title={props.author}>
+    <span className="interspan-message-run-mark" role="img" aria-label={props.author} title={props.authorPreview ? undefined : props.author}>
       {props.authorIcon}
     </span>
   ) : props.author;
@@ -58,7 +64,7 @@ export function MessageRun(props: MessageRunProps) {
       aria-label={props.hideSender ? props.author : undefined}
     >
       {!props.hideSender && !props.hideAvatar ? (
-        <span className="interspan-message-run-avatar"><Avatar src={props.avatarSrc} name={props.identity ?? props.author} kind={kind} size="small" /></span>
+        <span className="interspan-message-run-avatar"><Avatar src={props.avatarSrc} decoration={props.avatarDecoration} name={props.identity ?? props.author} kind={kind} size="small" /></span>
       ) : null}
       <div className="interspan-message-run-main">
         {!props.hideSender || props.meta || props.actions ? (
@@ -68,7 +74,7 @@ export function MessageRun(props: MessageRunProps) {
                 <span className="interspan-message-run-identity">
                   {props.authorHref ? (
                     <Anchor className="interspan-message-run-author" href={props.authorHref}>{speaker}</Anchor>
-                  ) : <span className="interspan-message-run-author">{speaker}</span>}
+                  ) : <span className="interspan-message-run-author" tabIndex={props.authorPreview ? 0 : undefined}>{speaker}</span>}
                   {props.tagIcon || props.tag ? (
                     <span className="interspan-message-run-label" title={props.tagTitle ?? props.tag}>
                       {props.tagIcon ? <span aria-hidden="true" className="interspan-message-run-mark">{props.tagIcon}</span> : null}
@@ -85,6 +91,7 @@ export function MessageRun(props: MessageRunProps) {
         ) : null}
         <div className="interspan-message-run-items">{props.children}</div>
       </div>
+      {props.authorPreview && !props.hideSender ? <PartCard over=".interspan-message-run-avatar, .interspan-message-run-author" focus=".interspan-message-run-author">{props.authorPreview}</PartCard> : null}
     </article>
   );
 }
