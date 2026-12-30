@@ -1293,6 +1293,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(`${at} wrapped link fits`, Number(linked.contained), 1);
   eq(`${at} reference card rules`, before.referenceRule, 0);
   eq(`${at} tool feed rules`, before.toolRule, 0);
+  const besideName = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run:has(.interspan-message-run-avatar)")].map((run) => {
+    const middle = (el) => { const box = el.getBoundingClientRect(); return box.y + box.height / 2; };
+    return Math.abs(middle(run.querySelector(".interspan-avatar-mark")) - middle(run.querySelector(".interspan-message-run-author")));
+  }));
+  eq(`${at} pictures centered on their names`, Math.max(...besideName), 0);
   eq(`${at} one avatar unless hidden`, before.avatars, before.runs - 1);
   const assistant = p.locator('.interspan-message-run[data-role="assistant"][data-hide-avatar]');
   eq(`${at} hidden avatar keeps author link`, await assistant.locator("a.interspan-message-run-author").count(), 1);

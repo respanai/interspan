@@ -131,7 +131,7 @@
   padding-inline: calc(6 * var(--interspan-honor-unit)) calc(8 * var(--interspan-honor-unit));
   color: var(--interspan-color-honor-ink);
 }
-/* The ground and the edge are layers of their own, so the stepped corners cut nothing that stands on them, a focus ring included. */
+/* The ground and the edge are layers of their own, so the picture and the name stand over both. */
 .interspan-award-plate::before,
 .interspan-award-plate::after {
   content: "";
@@ -141,29 +141,6 @@
 }
 .interspan-award-plate::before {
   background: var(--interspan-color-honor-ground);
-  clip-path: polygon(
-    calc(2 * var(--interspan-honor-unit)) 0,
-    calc(100% - 2 * var(--interspan-honor-unit)) 0,
-    calc(100% - 2 * var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(100% - var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(100% - var(--interspan-honor-unit)) calc(2 * var(--interspan-honor-unit)),
-    100% calc(2 * var(--interspan-honor-unit)),
-    100% calc(100% - 2 * var(--interspan-honor-unit)),
-    calc(100% - var(--interspan-honor-unit)) calc(100% - 2 * var(--interspan-honor-unit)),
-    calc(100% - var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    calc(100% - 2 * var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    calc(100% - 2 * var(--interspan-honor-unit)) 100%,
-    calc(2 * var(--interspan-honor-unit)) 100%,
-    calc(2 * var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(100% - var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(100% - 2 * var(--interspan-honor-unit)),
-    0 calc(100% - 2 * var(--interspan-honor-unit)),
-    0 calc(2 * var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(2 * var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) var(--interspan-honor-unit),
-    calc(2 * var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(2 * var(--interspan-honor-unit)) 0
-  );
 }
 /* A band is 5 units along the edge, so 5 over the root of 2 across it. Half a unit on, each square of the edge has one color. */
 .interspan-award-plate::after {
@@ -176,43 +153,7 @@
     var(--interspan-color-honor-3) 0 calc(3 * var(--interspan-honor-band) + var(--interspan-honor-half)),
     var(--interspan-color-honor-1) 0 calc(3 * var(--interspan-honor-band) + var(--interspan-honor-half))
   );
-  clip-path: polygon(
-    evenodd,
-    calc(2 * var(--interspan-honor-unit)) 0,
-    calc(100% - 2 * var(--interspan-honor-unit)) 0,
-    calc(100% - 2 * var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(100% - var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(100% - var(--interspan-honor-unit)) calc(2 * var(--interspan-honor-unit)),
-    100% calc(2 * var(--interspan-honor-unit)),
-    100% calc(100% - 2 * var(--interspan-honor-unit)),
-    calc(100% - var(--interspan-honor-unit)) calc(100% - 2 * var(--interspan-honor-unit)),
-    calc(100% - var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    calc(100% - 2 * var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    calc(100% - 2 * var(--interspan-honor-unit)) 100%,
-    calc(2 * var(--interspan-honor-unit)) 100%,
-    calc(2 * var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(100% - var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(100% - 2 * var(--interspan-honor-unit)),
-    0 calc(100% - 2 * var(--interspan-honor-unit)),
-    0 calc(2 * var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(2 * var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) var(--interspan-honor-unit),
-    calc(2 * var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(2 * var(--interspan-honor-unit)) 0,
-    calc(2 * var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(100% - 2 * var(--interspan-honor-unit)) var(--interspan-honor-unit),
-    calc(100% - 2 * var(--interspan-honor-unit)) calc(2 * var(--interspan-honor-unit)),
-    calc(100% - var(--interspan-honor-unit)) calc(2 * var(--interspan-honor-unit)),
-    calc(100% - var(--interspan-honor-unit)) calc(100% - 2 * var(--interspan-honor-unit)),
-    calc(100% - 2 * var(--interspan-honor-unit)) calc(100% - 2 * var(--interspan-honor-unit)),
-    calc(100% - 2 * var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    calc(2 * var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)),
-    calc(2 * var(--interspan-honor-unit)) calc(100% - 2 * var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(100% - 2 * var(--interspan-honor-unit)),
-    var(--interspan-honor-unit) calc(2 * var(--interspan-honor-unit)),
-    calc(2 * var(--interspan-honor-unit)) calc(2 * var(--interspan-honor-unit)),
-    calc(2 * var(--interspan-honor-unit)) var(--interspan-honor-unit)
-  );
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--interspan-honor-unit) var(--interspan-honor-unit), calc(100% - var(--interspan-honor-unit)) var(--interspan-honor-unit), calc(100% - var(--interspan-honor-unit)) calc(100% - var(--interspan-honor-unit)), var(--interspan-honor-unit) calc(100% - var(--interspan-honor-unit)), var(--interspan-honor-unit) var(--interspan-honor-unit));
 }
 .interspan-award-emblem {
   flex: none;
