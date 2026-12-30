@@ -105,8 +105,15 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--interspan-space-8);
+  gap: var(--interspan-space-8) var(--interspan-space-12);
   min-inline-size: 0;
+}
+/* A dot parts where it ran from the name, as far from one as from the other. */
+.interspan-message-run-who:has(> .interspan-message-run-source) {
+  column-gap: var(--interspan-space-8);
+}
+.interspan-message-run-source + .interspan-message-run-meta {
+  margin-inline-start: var(--interspan-space-4);
 }
 .interspan-message-run-author {
   font: var(--interspan-font-label);
@@ -202,7 +209,6 @@ a.interspan-message-run-author {
 .interspan-message-run[data-role="assistant"] .interspan-message-run-identity { flex: none; max-inline-size: 60cqi; }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head .interspan-message-run-meta {
   flex: none;
-  margin-inline-start: var(--interspan-space-4);
 }
 .interspan-message-run[data-role="assistant"] .interspan-message-run-head :is(.interspan-message-run-meta, .interspan-message-run-meta .interspan-text) {
   font: var(--interspan-font-small);

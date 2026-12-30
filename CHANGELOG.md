@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.170.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
+- The same in `@interspan/solid`.
+
 ## 0.170.1 (2026-12-30)
 
 - HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
