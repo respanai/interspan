@@ -19,11 +19,17 @@ export const SummaryHead = (props: { children: JSX.Element }) => <NameWithoutTip
 type Parts = { over: string; focus?: string };
 const describedIn = (anchor: Element | undefined, parts?: Parts) => (parts ? (parts.focus ? anchor?.querySelector(parts.focus) : anchor) : anchor?.firstElementChild);
 
+/**
+ * Whether the mouse itself moved. Once the page moves under a mouse that stands still, a browser says the mouse entered
+ * what is now there, and Safari says it moved too, by nothing. Neither is a reader pointing at it.
+ */
+const isMouseMove = (e: PointerEvent) => e.pointerType === "mouse" && !(e.movementX === 0 && e.movementY === 0);
+
 /** Whether an ellipsis ends any of its words. */
 const isCut = (el: Element) => [el, ...el.querySelectorAll("*")].some((part) => part.scrollWidth > part.clientWidth && getComputedStyle(part).textOverflow === "ellipsis");
 
 /**
- * Opens after a pause under a pointer, at once on keyboard focus; closes on leave, blur and Escape.
+ * Opens after a pause under a mouse that moved onto it, at once on keyboard focus; closes on leave, blur and Escape.
  * top: above its anchor, or below when there is no room. bottom: under it from its start edge, or above when there is no room,
  * so the line it came from stays readable.
  */
@@ -88,12 +94,25 @@ function createFloating(delays: { open: number; close: number }, forced: () => b
     onArrive?.();
     show(now);
   };
+  // The mouse is on it and has not moved there yet.
+  let isWaiting = false;
   const anchorProps = {
     ref: setAnchor,
-    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && arrive(false),
-    onPointerLeave: hide,
+    onPointerEnter: () => (isWaiting = true),
+    onPointerMove: (e: PointerEvent) => {
+      if (!isWaiting || !isMouseMove(e)) return;
+      isWaiting = false;
+      arrive(false);
+    },
+    onPointerLeave: () => {
+      isWaiting = false;
+      hide();
+    },
     // A press has answered what the words would say. They would only cover what it opened.
-    onPointerDown: () => later(false, 0),
+    onPointerDown: () => {
+      isWaiting = false;
+      later(false, 0);
+    },
     onFocusIn: (e: FocusEvent) => (e.target as Element).matches(":focus-visible") && arrive(true),
     onFocusOut: hide,
   };
@@ -234,8 +253,8 @@ export function PartCard(props: Parts & { children: JSX.Element }) {
     const partOf = (at: EventTarget | null) => at instanceof Element && anchor.contains(at) && at.closest(parts.over) !== null;
     const isFocus = (at: EventTarget | null) => at === describedIn(anchor, parts);
     const on = {
-      pointerover: (e: PointerEvent) => {
-        if (e.pointerType !== "mouse" || isOver || !partOf(e.target)) return;
+      pointermove: (e: PointerEvent) => {
+        if (isOver || !isMouseMove(e) || !partOf(e.target)) return;
         isOver = true;
         f.arrive(false);
       },
@@ -244,7 +263,10 @@ export function PartCard(props: Parts & { children: JSX.Element }) {
         isOver = false;
         f.hide();
       },
-      pointerdown: f.dismiss,
+      pointerdown: (e: PointerEvent) => {
+        if (partOf(e.target)) isOver = true;
+        f.dismiss();
+      },
       focusin: (e: FocusEvent) => isFocus(e.target) && (e.target as Element).matches(":focus-visible") && f.arrive(true),
       focusout: (e: FocusEvent) => isFocus(e.target) && f.hide(),
     };
