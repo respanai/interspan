@@ -117,7 +117,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Figures](https://interspan.respan.ai/pages/figures.md): A row of key numbers, each with its label.
 - [FileGrid](https://interspan.respan.ai/pages/file-grid.md): Folders and files to browse.
 - [Inspector](https://interspan.respan.ai/pages/inspector.md): One selected thing, in detail, beside the work or over it.
-- [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned.
+- [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.
 - [ProviderLogo](https://interspan.respan.ai/pages/provider-logo.md): A model provider’s logo, as tall as the capitals beside it.
 - [Rows](https://interspan.respan.ai/pages/rows.md): A list of things, one per line: links to open, or rows to choose from beside their detail.
 - [ScrollArea](https://interspan.respan.ai/pages/scroll-area.md): A region that scrolls on its own and fades where there is more.

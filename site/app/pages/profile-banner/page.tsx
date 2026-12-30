@@ -3,7 +3,7 @@ import { docMetadata } from "@/components/meta";
 import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
-const LEAD = "The head of a person’s page or card: the scene of what they earned.";
+const LEAD = "The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.";
 export const metadata = docMetadata("ProfileBanner", LEAD, "/pages/profile-banner/");
 
 export default function Page() {

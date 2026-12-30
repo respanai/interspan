@@ -24,7 +24,7 @@ export function Avatar(props: {
   size?: "small" | "large" | "profile" | "medium";
   /** A circle, for a face among round ones. Square otherwise. */
   round?: boolean;
-  /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. It moves at size profile, and smaller only under a pointer. */
+  /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer. */
   decoration?: AvatarDecoration;
   /** The name stands beside it. */
   showName?: boolean;
