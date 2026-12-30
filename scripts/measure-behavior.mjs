@@ -664,6 +664,43 @@ const uses = {
     await is("And its height over small fields", (it) => it, "44 44 44 44", seen.fields.join(" "));
     await is("A press beside a small field writes in it, and its line shows", (it) => it, "name true", focused);
   },
+  async fingerInList(p, is) {
+    const phone = await (await p.context().browser().newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true })).newPage();
+    await phone.goto(p.url());
+    await phone.evaluate(() => {
+      document.head.insertAdjacentHTML("beforeend", '<meta name="viewport" content="width=device-width">');
+      window.show("fingerInList");
+    });
+    // Safari hands a drag to the page from a box with nothing to scroll, whatever its overscroll-behavior. Off, this browser does too.
+    await phone.addStyleTag({ content: ".interspan-picker-panel { overscroll-behavior: auto !important; }" });
+    await phone.getByRole("combobox").tap();
+    const list = phone.locator(".interspan-picker-list");
+    const touch = await phone.context().newCDPSession(phone);
+    const drag = async (from, by) => {
+      const box = await from.boundingBox();
+      const x = box.x + 40, y = box.y + box.height / 2;
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      for (let step = 1; step <= 10; step++) await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y + (by * step) / 10 }] });
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await phone.waitForTimeout(250);
+      return phone.evaluate(() => [document.querySelector(".interspan-picker-list").scrollTop, scrollY]);
+    };
+    const [once] = await drag(list, -100);
+    await is("A finger scrolls a list", (it) => it, true, once > 50);
+    await list.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await drag(list, -150);
+    const [, past] = await drag(list, -150);
+    await is("At the list's end the page behind stays", (it) => it, 0, past);
+    const [, search] = await drag(phone.getByRole("combobox", { name: /search/i }), -150);
+    await is("A drag on its search line leaves the page too", (it) => it, 0, search);
+    await phone.getByRole("combobox", { name: /search/i }).fill("Person 19");
+    const [, short] = await drag(list, -150);
+    await is("And so does one on a list that fits", (it) => it, 0, short);
+    await phone.getByRole("option", { name: "Person 19" }).tap();
+    await phone.waitForTimeout(250);
+    await is("A tap still picks", (it) => it, "picked 19", await phone.evaluate(() => window.told.join()));
+    await phone.context().close();
+  },
   async accountMenu(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
     await p.locator(".interspan-header-menu").click();

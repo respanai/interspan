@@ -215,7 +215,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
                     get "data-divider"() { return flag(row().isApart && !row().heading); },
                     get "data-danger"() { return flag(item().danger); },
                     get "data-keep-nav-open"() { return flag(item().keepNavOpen); },
-                    onPointerMove: () => index !== active() && setActive(index),
+                    onPointerMove: (e: PointerEvent) => index !== active() && e.pointerType !== "touch" && setActive(index),
                     onClick: (e: MouseEvent) => (row().isDisabled ? e.preventDefault() : row().pick(state.close)),
                   };
                   const Content = () => (

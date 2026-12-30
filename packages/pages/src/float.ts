@@ -84,17 +84,37 @@ export function usePlacement(
     observer.observe(target);
     addEventListener("scroll", place, true);
     addEventListener("resize", place);
+    f.addEventListener("touchmove", holdDrag, { passive: false });
     window.visualViewport?.addEventListener("scroll", place);
     window.visualViewport?.addEventListener("resize", place);
     return () => {
       observer.disconnect();
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
+      f.removeEventListener("touchmove", holdDrag);
       window.visualViewport?.removeEventListener("scroll", place);
       window.visualViewport?.removeEventListener("resize", place);
     };
   }, [isOpen, target, side, matchWidth, alignEnd, point]);
   return floating;
+}
+
+/**
+ * Keeps a finger's drag on something that floats from scrolling the page behind it. A box in it that scrolls takes the drag,
+ * and holds it at its ends in CSS. Anywhere else (a search line, a list that fits) there is nothing to scroll, and Safari
+ * hands the drag to the page whatever overscroll-behavior says, so it is stopped here.
+ */
+function holdDrag(e: TouchEvent) {
+  // Two fingers zoom, and a drag that already scrolls cannot be stopped.
+  if (e.touches.length > 1 || !e.cancelable) return;
+  const floating = e.currentTarget;
+  for (let el = e.target instanceof Element ? e.target : null; el; el = el === floating ? null : el.parentElement) {
+    if (el.matches('input[type="range"]')) return;
+    const { overflowX, overflowY } = getComputedStyle(el);
+    if (/auto|scroll/.test(overflowY) && el.scrollHeight > el.clientHeight) return;
+    if (/auto|scroll/.test(overflowX) && el.scrollWidth > el.clientWidth) return;
+  }
+  e.preventDefault();
 }
 
 /** Where a floating thing goes and which mode it takes: it leaves the page's flow, so it takes the mode of where it was anchored,
