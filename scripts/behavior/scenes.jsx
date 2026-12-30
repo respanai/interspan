@@ -30,6 +30,13 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  // Steps done here among the pages at a sidebar's foot, and in the header's menu.
+  sidebarActions: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}
+      secondary={[{ name: "Docs", icon: <svg />, href: "#docs" }, { name: "Retry connection", icon: <svg />, onSelect: () => tell("retry")(document.querySelector(".interspan-menu[data-open]") ? "over" : "after") }, { name: "Reload", onSelect: () => tell("reload")() }]}>
+      <Text>Logs</Text>
+    </Page>
+  ),
   decorations: () => {
     const [worn, wear] = useValue("bolts");
     const count = usePolled();

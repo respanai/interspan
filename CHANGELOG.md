@@ -2,10 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.168.2 (2026-12-30)
+## 0.169.1 (2026-12-30)
 
 - HoverCard, Tooltip and the cards on Rows and MessageRun open only once the mouse itself moves onto the thing. They opened by themselves when a menu closed or the page scrolled and left something under a mouse that stood still, and could cover the button about to be pressed. The keyboard's focus opens them as before.
 - HoverCard: `onArrive` waits for the same, so a page loads nothing for a mouse that stands still.
+- The same in `@interspan/solid`.
+
+## 0.169.0 (2026-12-30)
+
+Steps at the foot of the sidebar
+
+- Page and Header: a row in `secondary` takes `onSelect` in place of `href`, for a step done here such as "Retry connection". It is a button that looks as the links beside it do. In the menu it closes the menu first and gives focus back to the menu's button.
+- Page and Header: folders and the account's steps in the menu can be pressed along the whole row, as its links can.
 - The same in `@interspan/solid`.
 
 ## 0.168.1 (2026-12-30)
