@@ -1252,6 +1252,22 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await picker.locator("input:checked").focus();
   await p.keyboard.press("ArrowDown");
   eq(at + " keys go from the last earned to none", await picker.locator("input").first().evaluate((el) => Number(el.checked)), 1);
+  // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
+  await p.goto(base + "/pages/message-run/");
+  await p.evaluate(() => document.fonts.ready);
+  const after = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run-author")].filter((el) => el.checkVisibility()).flatMap((el) => {
+    const meta = el.closest(".interspan-message-run-who").querySelector(".interspan-message-run-meta");
+    if (!meta || el.closest('[data-role="assistant"]')) return [];
+    const plate = meta.querySelector(".interspan-award-plate"), name = el.getBoundingClientRect(), box = (plate ?? meta).getBoundingClientRect();
+    return [{ gap: Math.max(box.left - name.right, name.left - box.right), off: plate ? Math.abs(box.top + box.height / 2 - name.top - name.height / 2) : 0, isUnder: box.top >= name.bottom }];
+  }));
+  eq(at + " words after a speaker's name", after.length, 6);
+  for (const [i, { gap, off, isUnder }] of after.entries()) {
+    // On a phone a long plate goes to a line of its own.
+    if (isUnder && width < 640) continue;
+    eq(`${at} after name ${i} gap`, gap, 12);
+    eq(`${at} after name ${i} off its middle`, Number(off <= 1), 1);
+  }
   // A workspace can answer a missing profile photo with 204. Exercise both states in the same demo.
   const missingPhoto = colorScheme === "dark";
   if (missingPhoto) await p.route("**/icon.svg", route => route.fulfill({ status: 204 }));

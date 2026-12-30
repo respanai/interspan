@@ -12,6 +12,7 @@ export default function Page() {
     <Section name="Grouped messages"><Example name="messagerun/basic" /></Section>
     <Section name="When it was"><Text>A phone has no room for a time on each message. Say it in the middle once a day begins or the talk picks up again.</Text><Example name="messagerun/stamps" /></Section>
     <Section name="Who it is"><Example name="messagerun/preview" /></Section>
+    <Section name="Honors"><Example name="messagerun/honors" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
     <Section name="Props"><Props
@@ -24,7 +25,7 @@ export default function Page() {
           ["variant", "Use plain for incoming conversation and bubble for the signed-in person’s messages: the same parts, mirrored to the end of the line, with a filled body."],
           ["hideAvatar", "Remove the avatar column. The author and optional link stay visible."],
           ["hideSender", "Hide the avatar, author and tag. Assistive technology can still read the author."],
-          ["meta", "A timestamp or other short context."],
+          ["meta", "A timestamp, an Award or other short context."],
           ["tag", "Agent or model label. No colored pill."],
           ["actions", "Controls appear on hover and keyboard focus. On touch screens they stay visible. An icon menu gains a fill on interaction."],
           ["authorHref", "Where the speaker’s name leads"],

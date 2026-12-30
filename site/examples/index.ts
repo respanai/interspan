@@ -150,6 +150,7 @@ import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
 import messagerun_basic from "./messagerun/basic";
+import messagerun_honors from "./messagerun/honors";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
@@ -285,6 +286,7 @@ import video_clip from "./video/clip";
 import video_live from "./video/live";
 import video_tile from "./video/tile";
 import workboard_basic from "./workboard/basic";
+import workstatus_basic from "./workstatus/basic";
 import worktag_basic from "./worktag/basic";
 import writing_post from "./writing/post";
 
@@ -440,6 +442,7 @@ export const examples = {
   "menu/states": menu_states,
   "message/basic": message_basic,
   "messagerun/basic": messagerun_basic,
+  "messagerun/honors": messagerun_honors,
   "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,
@@ -575,6 +578,7 @@ export const examples = {
   "video/live": video_live,
   "video/tile": video_tile,
   "workboard/basic": workboard_basic,
+  "workstatus/basic": workstatus_basic,
   "worktag/basic": worktag_basic,
   "writing/post": writing_post,
 };

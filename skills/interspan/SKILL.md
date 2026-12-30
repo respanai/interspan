@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.174.0/interspan-solid-0.174.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.176.0/interspan-solid-0.176.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -126,6 +126,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Tiles](https://interspan.respan.ai/pages/tiles.md): Pictures that open something, each over its title.
 - [Video](https://interspan.respan.ai/pages/video.md): A video in a black frame, with its controls along the foot.
 - [WorkBoard](https://interspan.respan.ai/pages/work-board.md): Issues as a grouped list or a board. Drag a card to move it, or use its menu.
+- [WorkStatus](https://interspan.respan.ai/pages/work-status.md): The mark of a work item’s status, as issue trackers draw it.
 - [WorkTag](https://interspan.respan.ai/pages/work-tag.md): A label on a work item, in its own color.
 
 ### Chat and agents
