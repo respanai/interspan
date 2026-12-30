@@ -379,6 +379,13 @@ const scenes = {
       <Rows label="Boxes" value="x" onChange={nothing} items={[{ value: "x", brand: "x", status: { tone: "success", label: "Online" }, title: "workstation" }, { value: "y", status: { tone: "error", label: "Offline" }, title: "laptop" }]} />
     </div>
   ),
+  panelTabs: () => (
+    <div style={{ width: "340px", height: "400px" }}>
+      <I.Inspector title="Session" onClose={nothing}>
+        <Tabs label="Session" variant="line" tabs={[{ name: "Details", content: <I.InspectorSection name="Access"><Text>alice</Text></I.InspectorSection> }, { name: "Activity", content: <I.InspectorSection><Text>Renamed</Text></I.InspectorSection> }]} />
+      </I.Inspector>
+    </div>
+  ),
   rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");

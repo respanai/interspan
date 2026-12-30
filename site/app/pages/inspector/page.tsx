@@ -36,7 +36,7 @@ export default function Page() {
           ["onPrevious, onNext", "The thing before and after it in its list. The one left out is held. On a sheet, Up and Down do the same"],
           ["loading", "What it holds goes faint until the next is in. With nothing yet, the body is blank"],
           ["actions", "Buttons in view under the sections, the main one first"],
-          ["children", "InspectorSection, one per kind of detail", "Required"],
+          ["children", "InspectorSection, one per kind of detail. More than fits one view goes in Tabs with variant line, straight in the inspector, its sections in each tab", "Required"],
           ["meta", "The older name of description"],
         ]}
       />

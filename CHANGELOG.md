@@ -5,6 +5,7 @@ Semantic versions. Before 1.0, a minor can break.
 ## 0.168.0 (2026-12-30)
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
+- Inspector: Tabs with `variant="line"` straight in it part it into views. The names stand on its text edge and their line runs side to side, as the sections' lines do.
 - The same in `@interspan/solid`.
 
 ## 0.167.0 (2026-12-30)

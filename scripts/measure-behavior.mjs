@@ -610,7 +610,6 @@ const uses = {
     await p.setViewportSize({ width: 1000, height: 900 });
     await is("With room again each is back in its column, pictures too", () => [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].slice(1).filter((cell) => cell.querySelector("svg, .interspan-badge") || cell.textContent).length).join(), "4,4,4,4");
   },
-  // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   // A row's state leads it on its title's line, and the titles of a list start on one edge.
   async rowStatus(p, is) {
     const seen = () => [...document.querySelectorAll(".interspan-rows")].map((list) => {
@@ -631,6 +630,18 @@ const uses = {
       await is(`Tags lead their titles, which share an edge, in the middle of their rows, at ${width}`, seen, "1 true,true true false; 1 true,true true false");
     }
   },
+  // Tabs in an inspector: names on the title's edge, their line from side to side, the sections with the room they always have.
+  async panelTabs(p, is) {
+    for (const width of [1000, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`Tabs part an inspector on its own edges at ${width}`, () => {
+        const left = (find) => { const range = document.createRange(); range.selectNodeContents(document.querySelector(find)); return Math.round(range.getBoundingClientRect().left); };
+        const list = document.querySelector(".interspan-tabs-list"), panel = document.querySelector(".interspan-inspector").getBoundingClientRect(), row = list.getBoundingClientRect(), section = document.querySelector(".interspan-inspector-section").getBoundingClientRect();
+        return [left(".interspan-tab") - left(".interspan-inspector h2"), left(".interspan-inspector-section-name") - left(".interspan-inspector h2"), Math.round(row.left - panel.left), Math.round(panel.right - row.right), getComputedStyle(list).backgroundSize.split(" ")[0], Math.round(section.top - row.bottom)].join();
+      }, "0,0,0,0,100%,0");
+    }
+  },
+  // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });
     await phone.goto(p.url());
