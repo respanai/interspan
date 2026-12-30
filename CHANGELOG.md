@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.169.0 (2026-12-30)
+## 0.171.0 (2026-12-30)
 
 Decorations that move, and a banner for the head of a profile
 
@@ -12,6 +12,25 @@ Decorations that move, and a banner for the head of a profile
 - ProfileBanner moves for five seconds as it comes into view, then while its scene or picture is pointed at.
 - Twelve frames a second, and only what is on screen in a tab in front is drawn. Asked for less motion, each stands still.
 - DecorationPicker: each choice shows its banner. One moves for five seconds as it is picked, and while it is pointed at.
+- The same in `@interspan/solid`.
+
+## 0.170.0 (2026-12-30)
+
+Badges for the few
+
+- Award and NewAwards: `tier="legendary"`, bands of pink, purple and teal with an ink edge. Decorations take it too.
+- Award and NewAwards: `tier="honor"` is one plate, the reverse of the page, with its picture and name on it at any size and an edge in the same three colors. Not earned yet, it is a gray outline.
+- An honor's pictures are its own: `honorGoat`, `honorTen`, `honorCrown` and `honorOne`. `HonorArt` is their type.
+- Award: fourteen more pictures: `stopwatch`, `branch`, `calendar`, `bots`, `shoe`, `hundred`, `podium`, `medal`, `coins`, `bubble`, `hourglass`, `list`, `second` and `third`.
+- MessageRun: the picture is centered on the name beside it. It hung below.
+- The same in `@interspan/solid`.
+
+## 0.169.0 (2026-12-30)
+
+Steps at the foot of the sidebar
+
+- Page and Header: a row in `secondary` takes `onSelect` in place of `href`, for a step done here such as "Retry connection". It is a button that looks as the links beside it do. In the menu it closes the menu first and gives focus back to the menu's button.
+- Page and Header: folders and the account's steps in the menu can be pressed along the whole row, as its links can.
 - The same in `@interspan/solid`.
 
 ## 0.168.1 (2026-12-30)

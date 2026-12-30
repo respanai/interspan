@@ -35,4 +35,16 @@
 .interspan-pixels[data-tier="epic"] [data-band="1"] {
   --interspan-pixels-body: var(--interspan-color-pink);
 }
+.interspan-pixels[data-tier="legendary"] [data-shade="edge"] {
+  fill: var(--interspan-color-text);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="0"] {
+  --interspan-pixels-body: var(--interspan-color-pink);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="1"] {
+  --interspan-pixels-body: var(--interspan-color-purple);
+}
+.interspan-pixels[data-tier="legendary"] [data-band="2"] {
+  --interspan-pixels-body: var(--interspan-color-teal);
+}
 }

@@ -14,6 +14,7 @@ import avatar_profile from "./avatar/profile";
 import avatar_profiles from "./avatar/profiles";
 import avatar_round from "./avatar/round";
 import award_basic from "./award/basic";
+import award_honors from "./award/honors";
 import award_inline from "./award/inline";
 import award_new from "./award/new";
 import award_pictures from "./award/pictures";
@@ -294,6 +295,7 @@ export const examples = {
   "avatar/profiles": avatar_profiles,
   "avatar/round": avatar_round,
   "award/basic": award_basic,
+  "award/honors": award_honors,
   "award/inline": award_inline,
   "award/new": award_new,
   "award/pictures": award_pictures,
