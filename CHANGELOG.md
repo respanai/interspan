@@ -6,7 +6,7 @@ Semantic versions. Before 1.0, a minor can break.
 
 Decorations that move, and a banner for the head of a profile
 
-- Avatar: at `size="profile"` a decoration is drawn finer and moves, for five seconds and then while it is pointed at: 48 cells round the face where a small one has 16. Its tier still sets its colors.
+- Avatar: at `size="profile"` a decoration is drawn finer and moves, for five seconds and then while it is pointed at: 48 cells round the face where a small one has 16. Its tier still sets its colors, `legendary` in bands of pink, purple and teal.
 - Avatar: smaller, a decoration keeps its picture and stands still. It moves a pixel at a time while it is pointed at.
 - ProfileBanner: the head of a person's page or card, with the scene of what they wear: northern lights, fireworks, a storm, stars rushing past, fire or falling leaves. An Avatar of size profile stands over its edge. In a HoverCard it is the whole card, to its edges.
 - ProfileBanner moves for five seconds as it comes into view, then while its scene or picture is pointed at.

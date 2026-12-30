@@ -166,12 +166,21 @@ const leaves: Drawing = (grid, frame, { main, dull }) => {
   }
 };
 
+/** Draws in bands across, nine cells wide as three are on a small one, where the colors are banded. */
+const banded = (draw: Drawing): Drawing => (grid, frame, colors) => {
+  if (!colors.bands) return draw(grid, frame, colors);
+  colors.bands.forEach((of, band, all) => {
+    const isIn = (x: number, y: number) => Math.floor((Math.floor(x) + Math.floor(y)) / 9) % all.length === band;
+    draw({ ...grid, set: (x, y, color) => isIn(x, y) && grid.set(x, y, color) }, frame, { main: of, second: of, third: of, dull: false });
+  });
+};
+
 /** Each decoration, and the frame it stands still at. */
 export const decorations: Record<DecorationArt, { draw: Drawing; still: number }> = {
-  crown: { draw: crown, still: 48 },
-  laurel: { draw: laurel, still: 0 },
-  bolts: { draw: bolts, still: 8 },
-  stars: { draw: stars, still: 0 },
-  flame: { draw: fire, still: 24 },
-  leaves: { draw: leaves, still: 16 },
+  crown: { draw: banded(crown), still: 48 },
+  laurel: { draw: banded(laurel), still: 0 },
+  bolts: { draw: banded(bolts), still: 8 },
+  stars: { draw: banded(stars), still: 0 },
+  flame: { draw: banded(fire), still: 24 },
+  leaves: { draw: banded(leaves), still: 16 },
 };

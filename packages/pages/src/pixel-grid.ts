@@ -26,13 +26,15 @@ const ramp = (h: number, c: number): Ramp => [
 ];
 const pink = ramp(355, 0.17), purple = ramp(305, 0.17), teal = ramp(195, 0.11), blue = ramp(268, 0.18), brown = ramp(60, 0.075);
 
-/** The colors a picture is drawn in: `main` and two beside it. `dull` is set where all are brown, whose light steps are left out. */
-export type Palette = { main: Ramp; second: Ramp; third: Ramp; dull: boolean };
-/** A tier's colors, as an Award's: common brown, rare blue, epic purple with pink and teal. */
+/** The colors a picture is drawn in: `main` and two beside it. `dull` is set where all are brown, whose light steps are left out.
+ *  With `bands` a decoration is drawn in one after the other, across it. */
+export type Palette = { main: Ramp; second: Ramp; third: Ramp; dull: boolean; bands?: Ramp[] };
+/** A tier's colors, as an Award's: common brown, rare blue, epic purple with pink and teal, legendary pink, purple and teal in bands. */
 export const palettes: Record<AwardTier, Palette> = {
   common: { main: brown, second: brown, third: brown, dull: true },
   rare: { main: blue, second: blue, third: blue, dull: false },
   epic: { main: purple, second: pink, third: teal, dull: false },
+  legendary: { main: pink, second: teal, third: purple, dull: false, bands: [pink, purple, teal] },
 };
 
 /** Cells to color. Outside its edges nothing is drawn. */
