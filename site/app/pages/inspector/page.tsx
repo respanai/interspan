@@ -17,6 +17,9 @@ export default function Page() {
       <Section name="Views">
         <Example name="inspector/views" />
       </Section>
+      <Section name="Back and tools">
+        <Example name="inspector/tools" />
+      </Section>
       <Section name="Sheet">
         <Example name="inspector/sheet" />
       </Section>
@@ -40,6 +43,8 @@ export default function Page() {
           ["onPrevious, onNext", "The thing before and after it in its list. The one left out is held. On a sheet, Up and Down do the same"],
           ["loading", "What it holds goes faint until the next is in. With nothing yet, the body is blank"],
           ["actions", "Buttons in view under the sections, the main one first"],
+          ["tools", "Two or three icon buttons beside the cross, for the whole thing. With them the title keeps to one line"],
+          ["onBack", "A chevron before the title, back to the list it was opened from in the same panel"],
           ["children", "InspectorSection, one per kind of detail. More than fits one view goes in Tabs with variant line, straight in the inspector, its sections in each tab", "Required"],
           ["meta", "The older name of description"],
         ]}

@@ -84,6 +84,11 @@ type Shared = {
   onNext?: () => void;
   /** Its details are on their way. What it holds goes faint and keeps its place; with nothing yet, the body is blank. */
   loading?: boolean;
+  /** Icon buttons for the whole thing, beside the cross: resolve it, go to where it began. Two or three `Button`s with a `label`.
+   * With them the title keeps to one line. */
+  tools?: ReactNode;
+  /** It was opened from a list in the same panel: a chevron before the title goes back there. */
+  onBack?: () => void;
   /** What can be done with it, the main one first. They stay in view under the sections. */
   actions?: ReactNode;
   /** InspectorSection, one per kind of detail. */
@@ -140,12 +145,14 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
   };
   return (
     <>
-      <header className="interspan-inspector-head">
+      <header className="interspan-inspector-head" data-back={flag(Boolean(props.onBack))} data-tools={flag(Boolean(props.tools))}>
+                {props.onBack ? <button className="interspan-inspector-control" data-mark="back" type="button" aria-label={say("Back")} onClick={props.onBack} /> : null}
         <Text as="h2" size="heading" id={props.id}>
-          {props.title}
+          {props.tools ? <span title={props.title}>{props.title}</span> : props.title}
         </Text>
-        {hasSteps || props.onClose ? (
+        {props.tools || hasSteps || props.onClose ? (
           <div className="interspan-inspector-controls">
+            {props.tools ? <div className="interspan-inspector-tools">{props.tools}</div> : null}
             {hasSteps ? (
               <>
                 <button className="interspan-inspector-control" data-mark="previous" type="button" aria-label={say("Previous")} disabled={!props.onPrevious} onClick={step(props.onPrevious)} />

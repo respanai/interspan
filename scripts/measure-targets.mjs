@@ -52,7 +52,7 @@ export async function measureTargets(browser, base, eq) {
         const label = foot.querySelector(".interspan-button-label");
         const bar = actions.getBoundingClientRect(), body = el.querySelector(".interspan-message-run-body").getBoundingClientRect();
         return Number(label.clientWidth > 0 && label.scrollWidth <= label.clientWidth + 1 &&
-          bar.left >= foot.getBoundingClientRect().right && bar.top >= body.bottom && bar.bottom <= el.getBoundingClientRect().bottom + 1);
+          bar.bottom <= body.top + 1 && bar.right <= el.getBoundingClientRect().right + 1);
       });
       // A sent message is a received one mirrored: each part stands as far from its own edge.
       const sides = await page.evaluate(() => {
@@ -68,7 +68,7 @@ export async function measureTargets(browser, base, eq) {
         return { same: [0, 1, 3, 4].every(i => Math.abs(received[i] - sent[i]) <= 1), past: past(received) && past(sent), edge: Math.abs(sent[4] - sent[3]) <= 1 };
       });
       eq("sent message mirrors a received one", Number(sides.same && sides.past && sides.edge), 1);
-      eq("narrow action strip wraps without hiding the reply count", fits, 1);
+      eq("the action strip covers neither the message nor its reply count", fits, 1);
     } finally {
       await page.close();
     }

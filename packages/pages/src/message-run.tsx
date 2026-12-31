@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Anchor } from "./link";
 import { Avatar } from "./avatar";
+import { Badge, type BadgeTone } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { PartCard } from "./tooltip";
@@ -100,7 +101,7 @@ export function MessageRun(props: MessageRunProps) {
 }
 
 export type MessageRunItemProps = {
-  /** Persistent thread entry, separate from hover actions. */
+  /** The thread that hangs from it, a MessageThread. It stays in view, apart from the hover actions. */
   thread?: ReactNode;
   /** MessageReactions people left. They stand on the footer's line, so a reaction moves nothing under the message. */
   reactions?: ReactNode;
@@ -108,7 +109,7 @@ export type MessageRunItemProps = {
   meta?: ReactNode;
   /** Its buttons. */
   actions?: ReactNode;
-  /** Reveal a raised toolbar beside this message’s footer on hover or keyboard focus. Touch keeps them in flow. */
+  /** Reveal a raised toolbar over this message’s top edge on hover or keyboard focus. Touch keeps them in flow. */
   floatingActions?: boolean;
   /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
@@ -129,6 +130,54 @@ export function MessageRunItem(props: MessageRunItemProps) {
       </div> : null}
       {props.floatingActions && props.actions ? <span className="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span> : null}
     </div>
+  );
+}
+
+/** A word on the thread, and its color by meaning. */
+export type MessageThreadStatus = { label: string; tone: BadgeTone };
+
+export type MessageThreadReply = {
+  /** Who wrote it. */
+  author: string;
+  /** Their picture. Initials stand in for it. */
+  avatarSrc?: string;
+  /** Its first words, cut to one line. */
+  excerpt: string;
+  /** How long ago: 2h ago. */
+  meta?: ReactNode;
+};
+
+export type MessageThreadProps = {
+  /** How many replies it has. */
+  count: number;
+  /** The newest reply. Leave it out where nobody needs it, as on a resolved thread: a line then stands in for the card. */
+  last?: MessageThreadReply;
+  /** What to know before opening it, such as Resolved or Unread. */
+  status?: MessageThreadStatus | MessageThreadStatus[];
+  /** Runs on a press, so the page can open the thread. */
+  onOpen: () => void;
+};
+
+/** The thread that hangs from a message: how many replies, and the newest one. A line joins it to the picture of who began it.
+ * It goes in a MessageRunItem's `thread`. */
+export function MessageThread(props: MessageThreadProps) {
+  const { count, last } = props;
+  const states = props.status ? [props.status].flat() : [];
+  return (
+    <button type="button" className="interspan-message-thread" onClick={props.onOpen}>
+      <span className="interspan-message-thread-head">
+        <strong>{count === 1 ? say("1 reply") : say("{count} replies", { count })}</strong>
+        {states.map((state) => <Badge key={state.label} tone={state.tone}>{state.label}</Badge>)}
+      </span>
+      {last ? (
+        <span className="interspan-message-thread-last">
+          <Avatar name={last.author} src={last.avatarSrc} />
+          <span className="interspan-message-thread-author">{last.author}</span>
+          <span className="interspan-message-thread-excerpt" title={last.excerpt}>{last.excerpt}</span>
+          {last.meta ? <span className="interspan-message-run-meta">{last.meta}</span> : null}
+        </span>
+      ) : null}
+    </button>
   );
 }
 

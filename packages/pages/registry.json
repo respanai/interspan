@@ -1,5 +1,5 @@
 {
-  "version": "0.187.0",
+  "version": "0.188.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -622,6 +622,7 @@
       ],
       "needs": [
         "avatar",
+        "badge",
         "message",
         "link",
         "tooltip"
@@ -1115,5 +1116,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.187.0/interspan-solid-0.187.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.188.0/interspan-solid-0.188.0.tgz"
 }
