@@ -20,7 +20,7 @@ export default function Page() {
         rows={[
           ["name", "What it is called, or who holds it. Read out where it is not shown."],
           ["art", "Its picture: crown, rocket, bolt, pickaxe, trophy, flag, flame, broom, target, star, swords, heart, shield, chest, sprout, bloom, tree, house, pot, book, lamp, telescope, mug, stopwatch, branch, calendar, bots, shoe, hundred, podium, medal, coins, bubble, hourglass, list, second or third. An honor has its own: honorGoat, honorTen, honorCrown or honorOne."],
-          ["count", "How many times it was earned, which sets its level: 1, 5 or 15 times. 0 is not yet: a gray shape in an outline."],
+          ["count", "How many times it was earned, which sets its level: 1, 5 or 15 times. 0 is not yet: a gray shape."],
           ["tier", "How hard it is to earn, which sets its color in place of the level: common a dull brown, rare blue, epic purple over pink, legendary bands of pink, purple and teal. honor is for the very few: a plate, the reverse of the page, with its name on it at any size."],
           ["size", "small in a line of words, large with its name."],
           ["showName", "Sets the name under the picture. An honor always says it."],
