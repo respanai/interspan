@@ -1284,6 +1284,19 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(`${at} decoration ${i} off the middle`, art.off, 0);
     eq(`${at} decoration ${i} takes no room`, art.same, 1);
   }
+  // Faces in a stack step by 16 and part by a line, and the count follows them.
+  const stacks = await p.evaluate(() => [...document.querySelectorAll(".interspan-avatar-stack")].filter((el) => el.checkVisibility()).map((el) => {
+    const faces = [...el.querySelectorAll(".interspan-avatar-mark")].map((mark) => mark.getBoundingClientRect());
+    return { faces: faces.length, width: faces[0].width, steps: faces.slice(1).map((face, i) => face.x - faces[i].x), more: el.querySelector(".interspan-avatar-stack-more")?.textContent ?? "", label: el.getAttribute("aria-label") };
+  }));
+  eq(at + " stacks shown", stacks.length, 2);
+  for (const [i, stack] of stacks.entries()) {
+    eq(`${at} stack ${i} faces`, stack.faces, [3, 5][i]);
+    eq(`${at} stack ${i} face`, stack.width, 20);
+    for (const step of stack.steps) eq(`${at} stack ${i} step`, step, 16);
+    eq(`${at} stack ${i} count`, Number(stack.more === ["", "+2"][i]), 1);
+    eq(`${at} stack ${i} names everyone`, stack.label.split(", ").length, [3, 7][i]);
+  }
   // A banner fills its width with whole cells of 2.5, and the picture stands 64 over its edge.
   await p.goto(base + "/pages/profile-banner/");
   const banner = await p.locator(".interspan-profile-banner").first().evaluate((el) => {

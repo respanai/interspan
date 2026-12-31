@@ -80,7 +80,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
     name: "Data and media",
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
-      { name: "Avatar", also: "person agent initials picture image group decoration frame" },
+      { name: "Avatar", also: "person agent initials picture image group stack facepile decoration frame" },
       { name: "ProfileBanner", also: "cover header scene pixel animated profile person card" },
       { name: "Award", also: "badge achievement medal trophy earned profile" },
       { name: "EmptyState", also: "blank first run zero 404 not found error" },
@@ -159,7 +159,7 @@ export const hrefOf = (name: string) => `/pages/${name.replace(/([a-z])([A-Z])/g
 
 /** Things with a name of their own that live on another component's page. */
 const LIVES_ON: Record<string, string> = {
-  Calendar: "Picker", Change: "Stat", Chart: "LineChart", CodeBlock: "Code", Grid: "Layout", Highlight: "Code", HoverCard: "Tooltip", Kbd: "Code",
+  AvatarStack: "Avatar", Calendar: "Picker", Change: "Stat", Chart: "LineChart", CodeBlock: "Code", Grid: "Layout", Highlight: "Code", HoverCard: "Tooltip", Kbd: "Code",
   Method: "Badge", Properties: "Inspector", Row: "Layout", Separator: "Layout", Stack: "Layout", Status: "Badge", TabLinks: "Tabs", TimeZone: "Time", VideoFrame: "Video",
 };
 const PAGES = () => new Set([...COMPONENTS, ...CHARTS, ...FOUNDATIONS].map(hrefOf));
