@@ -3,6 +3,9 @@
 /** The providers ProviderLogo draws. */
 export type ProviderName = "claude-code" | "codex" | "antigravity" | "openai" | "anthropic" | "google" | "mistral" | "meta" | "deepseek" | "xai" | "vercel";
 
+/** An agent's logo stands in its own colors, a model company's in the color of the text: where both name a row, the color says which works. */
+export const isAgent = (name: ProviderName) => name === "claude-code" || name === "codex" || name === "antigravity";
+
 /** Light over the shape: a color at its center that is gone at its edge. Opacity at the center, a third and two thirds out. */
 type Glow = { at: string; color: string; opacity: readonly [number, number, number] };
 

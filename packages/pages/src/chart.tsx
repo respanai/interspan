@@ -2,6 +2,7 @@
 import { memo, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useSyncExternalStore } from "react";
 import { Anchor } from "./link";
 import { flag } from "./flag";
+import { isAgent } from "./provider-art";
 import { ProviderLogo, type ProviderName } from "./provider-logo";
 
 // What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
@@ -24,7 +25,7 @@ export type AxisKey<R extends Row> = { [K in keyof R]-?: R[K] extends string | n
  * One series. `previous` names the key of the same measure a period earlier, drawn dashed behind it.
  * Its color comes from what it is. `tone`: an outcome (good, at risk, failed). `brand`: a provider's own color.
  * Otherwise one series is ink, and two or more (or one beside providers) are told apart by the series colors, the first being yours;
- * past five, the rest are gray. `logo`: the provider's logo before its name, where the series is one or runs on one. It leaves the color alone.
+ * past five, the rest are gray. `logo`: the provider's logo before its name, where the series is one or runs on one: an agent's in its own colors, a company's in the text's. It leaves the series' color alone.
  */
 export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; logo?: ProviderName; previous?: NumberKey<R> };
 
@@ -244,7 +245,7 @@ export function clearLabels(ticks: Tick[], width: number): Tick[] {
 export type ChartName = { label: string; logo?: ProviderName; at: number; tone?: ChartTone; shade?: SeriesPaint; mark?: boolean; key?: string; isHidden?: boolean };
 
 /** A name on a chart, after its logo when it has one. */
-const nameWith = (logo: ProviderName | undefined, name: string) => (logo ? <><ProviderLogo name={logo} size="icon" colored decorative />{name}</> : name);
+const nameWith = (logo: ProviderName | undefined, name: string) => (logo ? <><ProviderLogo name={logo} size="icon" colored={isAgent(logo)} decorative />{name}</> : name);
 
 /**
  * The frame every chart draws in: value labels beside the plot, x labels under it, names and marks at the end of their lines.

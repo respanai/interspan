@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Avatar } from "./avatar";
 import { Button } from "./button";
 import { Menu } from "./menu";
+import { isAgent } from "./provider-art";
 import { ProviderLogo } from "./provider-logo";
 import { ScrollArea } from "./scroll-area";
 import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workLabel, workMarks, workShare,
@@ -12,7 +13,7 @@ import { say } from "./words";
 /** A workspace label. The color is data, the type and contrast come from the theme. */
 export function WorkTag(props: WorkTagProps) {
   return <span className="interspan-work-tag" data-tone={props.tone} style={workColor(props.color) as CSSProperties} title={props.label}>
-    {props.logo && <ProviderLogo name={props.logo} size="icon" colored decorative />}
+    {props.logo && <ProviderLogo name={props.logo} size="icon" colored={isAgent(props.logo)} decorative />}
     <span>{props.label}</span>
   </span>;
 }
