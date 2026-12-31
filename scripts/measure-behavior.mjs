@@ -746,6 +746,22 @@ const uses = {
     await p.evaluate(() => window.show("anchors"));
     await is("Nothing stays behind", () => document.documentElement.style.length, 0);
   },
+  async heldTitle(p, is) {
+    for (const width of [1200, 700]) {
+      await p.setViewportSize({ width, height: 700 });
+      await p.evaluate(() => {
+        const middle = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
+        window.scrollBy(0, middle(document.querySelector(".interspan-wide-section-head button")) - middle(document.querySelector("h1")));
+      });
+      await is(`A section's name and action pass under the held title at ${width}`, () => {
+        const title = document.querySelector(".interspan-heading[data-page-title]");
+        return [".interspan-wide-section-head button", ".interspan-wide-section:last-child .interspan-heading-title"].map((what) => {
+          const b = document.querySelector(what).getBoundingClientRect();
+          return title.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2));
+        }).join();
+      }, "true,true");
+    }
+  },
   async chartPanel(p, is) {
     const more = p.getByRole("button", { name: "Actions for Cost by route" });
     const seen = () => getComputedStyle(document.querySelector(".interspan-chart-panel-menu")).opacity;

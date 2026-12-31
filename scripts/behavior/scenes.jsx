@@ -563,6 +563,15 @@ const scenes = {
       </I.Page>
     );
   },
+  heldTitle() {
+    return (
+      <I.Page layout="app" header="side" home="/" brand={{ logo: <Text as="span" size="heading">Acme</Text>, href: "/", label: "Acme" }} nav={{ current: "/a", groups: [{ name: "App", items: [{ name: "A", href: "/a" }] }] }}>
+        <I.Heading title="Admin" />
+        <I.Section wide name="People"><div style={{ height: "600px" }} /></I.Section>
+        <I.Section wide name="Rules" action={<Button size="small">Add rule</Button>}><div style={{ height: "2000px" }} /></I.Section>
+      </I.Page>
+    );
+  },
   fittedSwitch() {
     const [view, set] = useValue("one");
     const Switch3 = () => <Segmented label="View" options={[{ value: "one", label: "Requests" }, { value: "two", label: "All" }, { value: "three", label: "Tokens" }]} value={view()} onChange={set} />;

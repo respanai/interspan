@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.184.1 (2026-12-31)
+
+- Page: in an app, all that scrolls passes under the held title. The name and the button of a wide Section were drawn over it.
+- Charts: the tooltip shows over a held title, as every other tooltip does.
+- The same in `@interspan/solid`.
+
 ## 0.184.0 (2026-12-31)
 
 A month you can move things in, and a year
