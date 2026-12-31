@@ -898,6 +898,63 @@ const uses = {
     await p.setViewportSize({ width: 1000, height: 900 });
     await is("With room again each is back in its column, pictures too", () => [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].slice(1).filter((cell) => cell.querySelector("svg, .interspan-badge") || cell.textContent).length).join(), "4,4,4,4");
   },
+  // A row's state leads it on its title's line, and the titles of a list start on one edge.
+  async rowStatus(p, is) {
+    const seen = () => [...document.querySelectorAll(".interspan-rows")].map((list) => {
+      const titles = [...list.querySelectorAll(".interspan-rows-title")];
+      const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
+      return [
+        new Set(titles.map((el) => Math.round(el.getBoundingClientRect().left))).size,
+        [...list.querySelectorAll(".interspan-rows-status > .interspan-badge")].map((tag) => {
+          const title = tag.closest("li").querySelector(".interspan-rows-title");
+          return tag.getBoundingClientRect().right < title.getBoundingClientRect().left && Math.abs(middle(tag) - middle(title)) <= 2.5;
+        }).join(),
+        [...list.querySelectorAll("li")].every((row) => Math.abs(middle(row) - middle(row.querySelector(".interspan-rows-body"))) <= 1),
+        list.scrollWidth > list.clientWidth,
+      ].join(" ");
+    }).join("; ");
+    for (const width of [1000, 390, 320]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`Tags lead their titles, which share an edge, in the middle of their rows, at ${width}`, seen, "1 true,true true false; 1 true,true true false");
+    }
+  },
+  // The filters under a title are one height at every width, whatever size each was given.
+  async toolHeights(p, is) {
+    for (const [width, height] of [[1000, 32], [390, 44]]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`A title's tools are one height at ${width}`, () => {
+        const tools = document.querySelector(".interspan-heading-tools");
+        const controls = tools.querySelectorAll(".interspan-segmented, .interspan-button, input, select");
+        return [controls.length, ...new Set([...controls].map((control) => Math.round(control.getBoundingClientRect().height)))].join();
+      }, `5,${height}`);
+    }
+  },
+  // A wide mark and the icons under it share a middle, and the logo takes the room it did.
+  async sidebarMark(p, is) {
+    await p.setViewportSize({ width: 1280, height: 900 });
+    await is("The sidebar shows", () => document.querySelector(".interspan-sidebar .interspan-nav-icon").getBoundingClientRect().width > 0, true);
+    await is("A logo's mark centers over the sidebar's icons", () => {
+      const middle = (find) => { const box = document.querySelector(find).getBoundingClientRect(); return box.left + box.width / 2; };
+      return Math.abs(middle(".interspan-sidebar .interspan-header-home path") - middle(".interspan-sidebar .interspan-nav-icon")) < 0.1;
+    }, true);
+    await is("A logo's name starts where the sidebar's words do", () => {
+      const row = document.querySelector(".interspan-sidebar .interspan-nav a"), range = document.createRange();
+      range.selectNodeContents(row.querySelector("span:last-child"));
+      const words = range.getBoundingClientRect().left + parseFloat(getComputedStyle(row).fontSize) / 12;
+      return Math.abs(document.querySelectorAll(".interspan-sidebar .interspan-header-home path")[1].getBoundingClientRect().left - words) < 0.1;
+    }, true);
+  },
+  // Tabs in an inspector: names on the title's edge, their line from side to side, the sections with the room they always have.
+  async panelTabs(p, is) {
+    for (const width of [1000, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await is(`Tabs part an inspector on its own edges at ${width}`, () => {
+        const left = (find) => { const range = document.createRange(); range.selectNodeContents(document.querySelector(find)); return Math.round(range.getBoundingClientRect().left); };
+        const list = document.querySelector(".interspan-tabs-list"), panel = document.querySelector(".interspan-inspector").getBoundingClientRect(), row = list.getBoundingClientRect(), section = document.querySelector(".interspan-inspector-section").getBoundingClientRect();
+        return [left(".interspan-tab") - left(".interspan-inspector h2"), left(".interspan-inspector-section-name") - left(".interspan-inspector h2"), Math.round(row.left - panel.left), Math.round(panel.right - row.right), getComputedStyle(list).backgroundSize.split(" ")[0], Math.round(section.top - row.bottom)].join();
+      }, "0,0,0,0,100%,0");
+    }
+  },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });

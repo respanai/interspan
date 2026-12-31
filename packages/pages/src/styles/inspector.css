@@ -171,6 +171,23 @@
 .interspan-inspector-section + .interspan-inspector-section {
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+/* Tabs that part a long inspector into views: the names stand on the head's text edge, their hairline runs side to side
+   as the sections' do, and a section brings its own room. */
+.interspan-inspector-body > .interspan-tabs > .interspan-tabs-list {
+  margin-inline: 0;
+  padding-inline: var(--interspan-space-16);
+  background-position: 0 100%;
+  background-size: 100% var(--interspan-size-line);
+}
+.interspan-inspector-body > .interspan-tabs > .interspan-tab-panel {
+  padding-top: 0;
+}
+.interspan-inspector[data-standing] .interspan-inspector-body > .interspan-tabs > .interspan-tabs-list {
+  margin-inline: calc(var(--interspan-tabs-reach) * -1);
+  padding-inline: var(--interspan-tabs-reach);
+  background-position: var(--interspan-tabs-reach) 100%;
+  background-size: calc(100% - var(--interspan-tabs-reach) * 2) var(--interspan-size-line);
+}
 .interspan-inspector-section-name {
   overflow-wrap: anywhere;
   font: var(--interspan-font-body);
@@ -254,6 +271,9 @@
 }
 @media (min-width: 640px) {
   .interspan-inspector-sheet :is(.interspan-inspector-head, .interspan-inspector-section, .interspan-inspector-actions) {
+    padding-inline: var(--interspan-space-24);
+  }
+  .interspan-inspector-sheet .interspan-inspector-body > .interspan-tabs > .interspan-tabs-list {
     padding-inline: var(--interspan-space-24);
   }
 }
