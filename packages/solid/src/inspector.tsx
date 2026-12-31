@@ -6,6 +6,7 @@ import { hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBes
 import { Badge, type BadgeTone } from "./badge";
 import { holdPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
+import { Tabs, type TabsProps } from "./tabs";
 import { Text } from "./text";
 import { say } from "./words";
 import { reopen } from "./dialog-place";
@@ -91,14 +92,30 @@ type Shared = {
 
 /** Beside the work: in a `Dock`, or standing open in a column of the page. */
 type Beside = Shared & {
+  views?: never;
   open?: never;
   beside?: never;
   /** Docked, it closes: the cross and Escape call this. Left out, it stands open in a column of the page, with no cross. */
   onClose?: () => void;
 };
 
+/** One panel for several views of the work beside it: their names stand in the head as tabs, in the title's place, and the open
+ * one fills the panel. Each view holds its own facts and scrolls under the names. */
+type Viewed = {
+  /** What the panel is, read out in place of a shown title. */
+  title: string;
+  /** The views, as tabs in the head. A view's content is InspectorSections, or one thing that fills the panel's height. */
+  views: TabsProps extends infer T ? (T extends unknown ? Omit<T, "variant" | "scroll"> : never) : never;
+  /** The cross and Escape call this. */
+  onClose: () => void;
+  open?: never;
+  beside?: never;
+  children?: never;
+};
+
 /** A sheet from the side, over the page. */
 type Over = Shared & {
+  views?: never;
   /** Given, the inspector is a sheet over the page, and this says whether it is open. */
   open: boolean;
   /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
@@ -109,7 +126,7 @@ type Over = Shared & {
   beside?: boolean;
 };
 
-export type InspectorProps = Beside | Over;
+export type InspectorProps = Beside | Viewed | Over;
 
 /** The head, the sections in their own scroll, and the actions under them. */
 function Parts(props: Shared & { id: string; onClose?: () => void }) {
@@ -160,7 +177,24 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
   );
 }
 
-function BesideInspector(props: Beside) {
+/** The names in the head, with the cross at their end, over the open view. */
+function Views(props: Viewed & { id: string }) {
+  return (
+    <>
+      <header class="interspan-inspector-head">
+        <h2 class="interspan-visually-hidden" id={props.id}>
+          {props.title}
+        </h2>
+        <div class="interspan-inspector-controls">
+          <button class="interspan-inspector-control interspan-inspector-close" data-mark="close" type="button" aria-label={say("Close")} onClick={() => props.onClose()} />
+        </div>
+      </header>
+      <Tabs {...props.views} variant="line" scroll />
+    </>
+  );
+}
+
+function BesideInspector(props: Beside | Viewed) {
   const id = createUniqueId();
   let panel!: HTMLElement;
   createEffect(() => {
@@ -171,6 +205,7 @@ function BesideInspector(props: Beside) {
       ref={panel}
       class="interspan-inspector"
       data-standing={props.onClose ? undefined : ""}
+      data-views={props.views ? "" : undefined}
       aria-labelledby={id}
       onKeyDown={(e) => {
         if (e.key !== "Escape" || e.defaultPrevented || !(e.target instanceof Element)) return;
@@ -178,7 +213,9 @@ function BesideInspector(props: Beside) {
         if (e.target.closest("dialog[open], .interspan-inspector") === e.currentTarget) props.onClose?.();
       }}
     >
-      <Parts {...props} id={id} />
+      <Show when={props.views} fallback={<Parts {...(props as Beside)} id={id} />}>
+        <Views {...(props as Viewed)} id={id} />
+      </Show>
     </aside>
   );
 }
@@ -276,6 +313,7 @@ function OverInspector(props: Over) {
  * The title, its line and the actions stay put; the sections scroll between them in their own box.
  * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
  * On a sheet, Up and Down go to the thing before and after.
+ * With `views` it is one panel for several things about the work, such as a chat's details and its threads, a tab for each.
  */
 export function Inspector(props: InspectorProps) {
   return (

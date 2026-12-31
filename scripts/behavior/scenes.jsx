@@ -535,6 +535,18 @@ const scenes = {
       </I.Inspector>
     </div>
   ),
+  panelViews() {
+    const [view, set] = useValue("Details");
+    return (
+      <div style={{ width: "340px", height: "400px" }}>
+        <I.Inspector title="Beside the chat" onClose={() => (window.told = "closed")} views={{ label: "Chat", value: view(), onChange: set, tabs: [
+          { name: "Details", content: <I.InspectorSection name="Access"><Text>alice</Text></I.InspectorSection> },
+          { name: "Threads", content: <div id="fill" style={{ height: "100%" }}>Reply</div> },
+          ...["Pinned", "Saved", "Search", "Activity"].map((name) => ({ name, content: <Text>{name}</Text> })),
+        ] }} />
+      </div>
+    );
+  },
   rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");
