@@ -7,6 +7,10 @@ import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
 import { PartCard } from "./tooltip";
 import { Button } from "./button";
+import { Menu, type MenuItem } from "./menu";
+import { Anchor } from "./link";
+import { opening } from "./link-opening";
+import { say } from "./words";
 
 type RowLine = {
   /** Where it came from, by its mark at the start of the row: a channel, a network. Rows without one keep the room. */
@@ -42,14 +46,20 @@ type RowLine = {
 
 export type RowChoice = RowLine & { value: string };
 
+/** One thing that belongs to an open row, on the line under it: where it leads, or with `onSelect` something done here, such as
+ * showing the rest. `isClosed` strikes it through: it ended without being done. */
+export type RowLink = { label: string; icon?: JSX.Element; isClosed?: boolean } & ({ href: string; onSelect?: never } | { href?: never; onSelect: () => void });
+
 /** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others.
  * `topic` leads the description in ink: a message's subject before its first words.
  * `expanded` says whether the row's own list is open under it, for a row that opens in place; open, its title is strong.
  * `note` is a word in a column of its own before the trail, when `across`: which account, which list.
  * `actions` act on the row without opening it, as Archive on a message: with a pointer they show over the row's end while
  * it is pointed at or holds focus, in the end's own room, so nothing moves; on touch a swipe toward the start shows them,
- * and a swipe across most of the row does the first. The first is the one done most. */
-export type RowOpen = RowLine & { id: string; topic?: string; note?: string; expanded?: boolean; onOpen: () => void; actions?: { label: string; icon: JSX.Element; onSelect: () => void }[] };
+ * and a swipe across most of the row does the first. The first is the one done most.
+ * `menu` holds everything that can be done to the row, behind a mark after them. `links` are what belongs to it, such as the
+ * pull requests of a task, on a line of their own under its words. */
+export type RowOpen = RowLine & { id: string; topic?: string; note?: string; expanded?: boolean; onOpen: () => void; actions?: { label: string; icon: JSX.Element; onSelect: () => void }[]; menu?: MenuItem[]; links?: RowLink[] };
 
 export type ChoiceRowsProps = {
   /** Read out for the list. */
@@ -301,15 +311,16 @@ export function OpenRows(props: OpenRowsProps) {
       <Keyed each={props.items} by={(item) => item.id}>
         {(item) => (
           <Show
-            when={item().actions?.length}
+            when={item().actions?.length || item().menu?.length}
             fallback={
-              <li>
+              <li data-links={flag(!!item().links?.length)}>
                 <button type="button" aria-expanded={item().expanded} aria-current={props.current === item().id ? "true" : undefined} onClick={() => item().onOpen()}>
                   <Show when={props.across} fallback={<Line item={item()} hasBrands={hasBrands()} hasStatus={hasStatus()} />}>
                     <AcrossLine item={item()} />
                   </Show>
                 </button>
                 <Show when={item().avatar?.preview}>{(preview) => <PartCard over={PERSON} focus="button">{preview()}</PartCard>}</Show>
+                <RowLinks links={item().links} hasBrands={hasBrands()} />
               </li>
             }
           >
@@ -318,6 +329,27 @@ export function OpenRows(props: OpenRowsProps) {
         )}
       </Keyed>
     </ul>
+  );
+}
+
+const more = () => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8h.01M8 8h.01M13 8h.01" /></svg>;
+
+/** What belongs to a row, under its words. Beside the row's button, never in it, so each is a link of its own. */
+function RowLinks(props: { links?: RowLink[]; hasBrands: boolean }) {
+  return (
+    <Show when={props.links?.length}>
+      <span class="interspan-rows-links" data-brands={flag(props.hasBrands)}>
+        <For each={props.links}>
+          {(link) =>
+            link.href !== undefined ? (
+              <Anchor {...opening({ href: link.href })} href={link.href} data-closed={flag(link.isClosed)}>{link.icon}<span>{link.label}</span></Anchor>
+            ) : (
+              <button type="button" data-closed={flag(link.isClosed)} onClick={() => link.onSelect()}>{link.icon}<span>{link.label}</span></button>
+            )
+          }
+        </For>
+      </span>
+    </Show>
   );
 }
 
@@ -382,6 +414,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
     <li
       ref={row}
       data-actions=""
+      data-links={flag(!!props.item.links?.length)}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -419,8 +452,12 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
             />
           )}
         </For>
+        <Show when={props.item.menu?.length}>
+          <Menu icon={more()} label={say("More")} align="end" items={props.item.menu ?? []} />
+        </Show>
       </span>
       <Show when={props.item.avatar?.preview}>{(preview) => <PartCard over={PERSON} focus="button">{preview()}</PartCard>}</Show>
+      <RowLinks links={props.item.links} hasBrands={props.hasBrands} />
     </li>
   );
 }

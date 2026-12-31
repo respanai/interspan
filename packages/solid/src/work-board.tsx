@@ -27,7 +27,7 @@ export function WorkStatus(props: WorkStatusProps) {
     {mark()
       ? <path d={mark()} fill="currentColor" fill-rule="evenodd" stroke="none" />
       : <circle cx="8" cy="8" r="6" stroke-dasharray={props.state === "backlog" ? "1.4 1.74" : undefined} stroke-dashoffset={props.state === "backlog" ? 0.65 : undefined} />}
-    {props.state === "started" && <circle cx="8" cy="8" r="2" stroke-width="4" stroke-dasharray={workShare(props.progress)} transform="rotate(-90 8 8)" />}
+    {props.state === "started" && <path d={workShare(props.progress)} fill="currentColor" stroke="none" />}
   </svg>;
 }
 

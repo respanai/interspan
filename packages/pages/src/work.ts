@@ -76,8 +76,13 @@ export const workMarks: Readonly<Record<string, string>> = {
   duplicate: canceled,
 };
 
-/** The filled part of a started mark: a dash as long as its share of the circle, drawn as wide as the circle. */
-export const workShare = (progress = 0.5) => `${Math.min(1, Math.max(0, progress)) * 4 * Math.PI} 100`;
+/** The filled part of a started mark, as a slice from the top. A path, not a dash along a circle: a dash's length is only near its angle, so three quarters ended past 270°. */
+export const workShare = (progress = 0.5) => {
+  const share = Math.min(1, Math.max(0, progress)), angle = share * 2 * Math.PI;
+  if (share === 1) return "M8 4a4 4 0 0 1 0 8 4 4 0 0 1 0-8z";
+  const at = (value: number) => Number((8 + 4 * value).toFixed(4));
+  return `M8 8V4A4 4 0 ${share > 0.5 ? 1 : 0} 1 ${at(Math.sin(angle))} ${at(-Math.cos(angle))}z`;
+};
 
 export const priorities: Word[] = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];
 

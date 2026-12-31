@@ -567,7 +567,8 @@
         "brand-mark",
         "avatar",
         "button",
-        "tooltip"
+        "tooltip",
+        "menu"
       ]
     },
     "figures": {
@@ -963,6 +964,7 @@
         "pixel-farm.ts",
         "pixel-future.ts",
         "pixel-legend.ts",
+        "pixel-rail.ts",
         "pixel-grid.ts",
         "pixel-player.ts",
         "pixels.ts",
