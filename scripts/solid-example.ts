@@ -31,7 +31,7 @@ const PACKAGES: Record<string, string> = {
 const ATTRIBUTES: Record<string, string> = { className: "class", htmlFor: "for", strokeWidth: "stroke-width", strokeLinecap: "stroke-linecap", strokeLinejoin: "stroke-linejoin", fillRule: "fill-rule", clipRule: "clip-rule", dateTime: "datetime", srcSet: "srcset", tabIndex: "tabindex", playsInline: "playsinline", autoPlay: "autoplay", autoFocus: "autofocus" };
 
 /** The package's hooks, as the SolidJS one names them. */
-const HOOKS: Record<string, string> = { useCopy: "createCopy", useMode: "createMode", useModeChoice: "createModeChoice", useMono: "createMono" };
+const HOOKS: Record<string, string> = { useCopy: "createCopy", useMode: "createMode", useModeChoice: "createModeChoice", useMono: "createMono", useTheme: "createTheme" };
 const UNITLESS = new Set(["flex", "flexGrow", "flexShrink", "fontWeight", "gridColumn", "gridRow", "lineHeight", "opacity", "order", "zIndex"]);
 
 type Edit = { start: number; end: number; text: string };

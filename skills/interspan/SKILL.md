@@ -70,6 +70,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Slider](https://interspan.respan.ai/pages/slider.md): A value along a range, set by dragging.
 - [Stepper](https://interspan.respan.ai/pages/stepper.md): A whole number set by steps, or typed.
 - [Switch](https://interspan.respan.ai/pages/switch.md): A setting that is on or off, and applies as it changes.
+- [ThemePicker](https://interspan.respan.ai/pages/theme-picker.md): A theme for the whole site, just for fun, and remembered.
 - [Toolbar](https://interspan.respan.ai/pages/toolbar.md): Controls on the page’s four columns.
 - [Writing](https://interspan.respan.ai/pages/writing.md): A place to write without a box.
 

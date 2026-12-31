@@ -58,13 +58,13 @@
   max-inline-size: calc(var(--interspan-space-168) + var(--interspan-space-104));
 }
 .interspan-tooltip .interspan-kbd {
-  background: color-mix(in oklch, var(--interspan-color-text-inverse) 16%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-text-inverse) 16%, transparent);
   color: inherit;
 }
 /* The second line is the same size, one step softer. */
 .interspan-tooltip-detail {
   display: block;
-  color: color-mix(in oklch, var(--interspan-color-text-inverse) 72%, transparent);
+  color: color-mix(in oklab, var(--interspan-color-text-inverse) 72%, transparent);
 }
 /* HoverCard: a small sheet of paper on a hairline, padded like a cell. */
 .interspan-hover-card {

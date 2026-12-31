@@ -104,6 +104,31 @@ export const paletteDark: Record<PaletteName, Color> = {
   "honor-ink": oklch(0.145, 0, HUE),
 };
 
+// Themes: a reader's own choice, for fun. A theme gives the grays one hue, much stronger than the page's own warmth, and the
+// dark fill a color of its own. What means something (red, orange, green, the series) stays as it is.
+const TINTS = {
+  light: { l: [0.971, 0.941, 0.901, 0.856, 0.75, 0.63, 0.505, 0.43, 0.24], c: [1, 1.6, 2.2, 2.8, 3.2, 3.2, 3, 2.8, 2] },
+  dark: { l: [0.17, 0.225, 0.275, 0.335, 0.46, 0.52, 0.64, 0.76, 0.965], c: [1, 1.2, 1.4, 1.6, 1.8, 1.8, 1.7, 1.4, 0.6] },
+} as const;
+type Theme = { light: Partial<Record<PaletteName, Color>>; dark: Partial<Record<PaletteName, Color>>; fill: { light: Color; dark: Color } };
+const theme = (hue: number, tint: { light: number; dark: number }, fill: Theme["fill"]): Theme => {
+  const grays = (mode: "light" | "dark") =>
+    Object.fromEntries(TINTS[mode].l.map((l, i) => [`gray-${i + 1}`, oklch(l, round(tint[mode] * (TINTS[mode].c[i] ?? 1)), hue)])) as Partial<Record<PaletteName, Color>>;
+  return { light: grays("light"), dark: grays("dark"), fill };
+};
+/** The themes by name. Their scenes are in theme-scene.ts. */
+export const themes = {
+  // Cream and ginger.
+  cat: theme(68, { light: 0.014, dark: 0.013 }, { light: oklch(0.5, 0.115, 50), dark: oklch(0.8, 0.115, 65) }),
+  // Pink, with a bow's red.
+  ribbon: theme(355, { light: 0.0155, dark: 0.016 }, { light: oklch(0.54, 0.19, 5), dark: oklch(0.8, 0.105, 355) }),
+  // Yellow and blue.
+  critters: theme(98, { light: 0.026, dark: 0.013 }, { light: oklch(0.48, 0.15, 262), dark: oklch(0.86, 0.145, 95) }),
+  // Sea and sky.
+  otter: theme(225, { light: 0.014, dark: 0.016 }, { light: oklch(0.48, 0.09, 235), dark: oklch(0.8, 0.085, 220) }),
+} as const satisfies Record<string, Theme>;
+export type ThemeName = keyof typeof themes;
+
 // A role points at a palette color or an earlier role, or mixes one into another (or into nothing, for a see-through color).
 type Ref = string | { mix: string; amount: number; into: string | "transparent" };
 const role = (use: string, light: Ref, dark: Ref = light) => ({ use, light, dark });
@@ -156,13 +181,25 @@ const roles = {
 };
 export type RoleName = keyof typeof roles;
 
+/** Two colors mixed as CSS mixes them in OKLab: straight through, not round the wheel, where orange into a blue page is green. */
+function mixed(a: Color, b: Color, k: number, use: string) {
+  const at = (v: Color) => [v.c * Math.cos((v.h * Math.PI) / 180), v.c * Math.sin((v.h * Math.PI) / 180)] as const;
+  const [ax, ay] = at(a), [bx, by] = at(b);
+  const x = ax * k + bx * (1 - k), y = ay * k + by * (1 - k);
+  return oklch(a.l * k + b.l * (1 - k), round(Math.hypot(x, y)), Math.round((Math.atan2(y, x) * 180) / Math.PI + 360) % 360, use);
+}
+
 /** A role resolved against one palette: its OKLCH for checks and docs, and the CSS that points at the palette. */
-function resolve(set: Record<PaletteName, Color>, mode: "light" | "dark") {
+function resolve(set: Record<PaletteName, Color>, mode: "light" | "dark", fill?: Color) {
   const out: Record<string, Color> = { ...set };
   const name = (r: string) => `var(--interspan-color-${r})`;
   for (const [key, spec] of Object.entries(roles)) {
     const ref = spec[mode];
     const base = spec.use;
+    if (fill && key === "bg-inverse") {
+      out[key] = { ...fill, use: base };
+      continue;
+    }
     if (typeof ref === "string") {
       const to = out[ref] as Color;
       out[key] = { ...to, use: base, css: name(ref), ref };
@@ -170,15 +207,15 @@ function resolve(set: Record<PaletteName, Color>, mode: "light" | "dark") {
     }
     const a = out[ref.mix] as Color;
     const k = ref.amount / 100;
-    const mixed =
+    const made =
       ref.into === "transparent"
         ? oklch(a.l, a.c, a.h, base, round(k * (a.alpha ?? 1)))
         : (() => {
             const b = out[ref.into] as Color;
-            return oklch(a.l * k + b.l * (1 - k), round(a.c * k + b.c * (1 - k)), a.h, base);
+            return mixed(a, b, k, base);
           })();
     const into = ref.into === "transparent" ? "transparent" : name(ref.into);
-    out[key] = { ...mixed, css: `color-mix(in oklch, ${name(ref.mix)} ${ref.amount}%, ${into})`, ref: `${ref.mix} ${ref.amount}% into ${ref.into}` };
+    out[key] = { ...made, css: `color-mix(in oklab, ${name(ref.mix)} ${ref.amount}%, ${into})`, ref: `${ref.mix} ${ref.amount}% into ${ref.into}` };
   }
   return out as Record<PaletteName | RoleName, Color>;
 }
@@ -186,6 +223,10 @@ function resolve(set: Record<PaletteName, Color>, mode: "light" | "dark") {
 export const color = resolve(palette, "light");
 // The dark mode changes the palette; the roles keep pointing where they point, but for the few marked above.
 export const colorDark = resolve(paletteDark, "dark");
+
+/** Every color as a theme has it, in one mode. */
+export const themeColor = (name: ThemeName, mode: "light" | "dark") =>
+  resolve({ ...(mode === "light" ? palette : paletteDark), ...themes[name][mode] }, mode, themes[name].fill[mode]);
 
 // Pairs of text and ground that must stay readable. The token build fails if one drops under 4.5 to 1.
 export const readable = [

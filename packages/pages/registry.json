@@ -510,6 +510,16 @@
         "styles/stepper.css"
       ]
     },
+    "theme": {
+      "files": [
+        "theme.tsx",
+        "styles/theme.css"
+      ],
+      "needs": [
+        "mode",
+        "avatar"
+      ]
+    },
     "mode": {
       "files": [
         "mode.tsx",
@@ -756,6 +766,7 @@
         "text",
         "link",
         "mode",
+        "theme",
         "badge",
         "menu",
         "picker"
@@ -961,6 +972,8 @@
         "pixel-future.ts",
         "pixel-legend.ts",
         "pixel-rail.ts",
+        "pixel-companions.ts",
+        "theme-scene.ts",
         "pixel-grid.ts",
         "pixel-player.ts",
         "pixels.ts",

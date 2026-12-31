@@ -1548,6 +1548,30 @@
       ]
     },
     {
+      "name": "interspan-theme",
+      "type": "registry:component",
+      "title": "Interspan theme",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/mode.json",
+        "https://interspan.respan.ai/r/avatar.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/theme.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/theme.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/theme.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/theme.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/theme.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-mode",
       "type": "registry:component",
       "title": "Interspan mode",
@@ -2185,6 +2209,7 @@
         "https://interspan.respan.ai/r/text.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/mode.json",
+        "https://interspan.respan.ai/r/theme.json",
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/menu.json",
         "https://interspan.respan.ai/r/picker.json"
@@ -2789,6 +2814,16 @@
           "path": "packages/pages/src/pixel-rail.ts",
           "type": "registry:file",
           "target": "components/interspan/pixel-rail.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-companions.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-companions.ts"
+        },
+        {
+          "path": "packages/pages/src/theme-scene.ts",
+          "type": "registry:file",
+          "target": "components/interspan/theme-scene.ts"
         },
         {
           "path": "packages/pages/src/pixel-grid.ts",
