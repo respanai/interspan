@@ -2,6 +2,29 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.188.0 (2026-12-31)
+
+Threads you can read from the conversation
+
+- Avatar, ProfileBanner and DecorationPicker: `cat`, `ribbon`, `critters` and `otter` go with the themes of the same name.
+- ThemePicker: an item with `toEarn` stands under the others, in gray, with what it takes.
+- BarChart, LineChart, AreaChart and ChartPanel: series are named in a row over the plot, each after a square of its color. They stood beside the plot and took their width from it, so a chart grew and shrank with its longest name. A mark is still named at its end.
+- A series that is hidden keeps its place among the names, with an empty square. It moved to the foot of them.
+- A series with `tone: "neutral"` beside others is the gray of the rest. It had almost no color, so "Others" was not to be seen on a dark page.
+- BarChart: bars under 3 px wide close up into one shape. On a phone, 12 weeks of stacked days read as dashes.
+- Picker: `steady` makes the closed picker as wide as its longest choice, so nothing beside it moves when another is picked.
+- Picker: the row that picks none, "All people", is set apart from the options by a line, and leaves no room for a mark it doesn't have. With `kind="many"`, one that is picked shows its mark on the closed picker.
+- Heading: on a phone, words in `badges` stand on the title's middle. They stood at the top of its line.
+- MessageThread: the thread that hangs from a message, in a MessageRunItem's `thread`. A card says how many replies there are and shows the newest one, joined by a line to the picture of who began it. Without `last`, as on a resolved thread, it is one quiet line.
+- MessageRunItem: `floatingActions` stand over the message's top edge, at the end of the name's line, and take no room. The gaps between messages are one size now.
+- Inspector: `tools`, two or three icon buttons beside the cross. With them the title keeps to one line.
+- Inspector: `onBack`, a chevron before the title that goes back to the list it was opened from.
+- The same in `@interspan/solid`.
+- ThemePicker: the whole site in one of four themes, cat, ribbon, critters or otter, each with its own colors in light and in dark. The choice is remembered, and modeScript applies it before the first paint. `useTheme` reads it and `chooseTheme` sets it.
+- Page `scene` draws the theme's pixel scene along the foot of the page, behind the work.
+- The same in `@interspan/solid`, where `createTheme` reads the theme.
+- Colors mix in OKLab, so a tint of orange or red keeps its hue on a page of any color.
+
 ## 0.187.0 (2026-12-31)
 
 A train to earn, and digits that read
