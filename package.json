@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
-    "lint": "node scripts/lint-values.mjs && node scripts/check-lint-cli.mjs && node scripts/lint-words.mjs && node scripts/check-words.ts",
+    "lint": "node scripts/version.mjs --check && node scripts/lint-values.mjs && node scripts/check-lint-cli.mjs && node scripts/lint-words.mjs && node scripts/check-words.ts",
     "lint:react": "eslint --max-warnings 0 packages/pages/src",
     "typecheck": "tsc -p packages/pages && tsc -p packages/solid && node scripts/check-solid.ts && node scripts/check-solid-examples.ts && tsc -p site",
     "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",

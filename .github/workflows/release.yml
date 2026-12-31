@@ -1,8 +1,10 @@
 # Releases every version on main that npm does not have yet, oldest first: a GitHub release with the packed packages, then
 # npm. The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md. The docs send
 # SolidJS readers to the release's interspan-solid tarball while that package is not on npm.
-# Two jobs, so no build tool ever runs beside a credential: "build" runs the repository's code with a read-only token,
-# and "publish" only uploads the finished tarballs.
+# Pull requests leave their notes in .changes. "version" gives what waits there the next version, in a commit on
+# release/next, and has Check run on it. When that passes, auto-merge.yml puts the commit on main and starts this again.
+# No build tool ever runs beside a credential: "build" runs the repository's code with a read-only token, "publish" only
+# uploads the finished tarballs, and "version" runs one script of main's that needs nothing installed.
 name: release
 on:
   push:
@@ -13,6 +15,47 @@ concurrency:
   group: release-main
   cancel-in-progress: false
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Write the version commit
+        id: write
+        run: |
+          node scripts/version.mjs
+          if [ -z "$(git status --porcelain)" ]; then exit 0; fi
+          version=$(node -p "require('./packages/pages/package.json').version")
+          # Commits are Andy's, as scripts/check-commits.mjs asks.
+          git config user.name "Andy Li"
+          git config user.email "49136517+Andydy25@users.noreply.github.com"
+          git add -A
+          git commit -qm "chore(release): $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Check it
+        if: steps.write.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # A merge can start this twice. The commit being checked stands while it is on top of the same main.
+          if sha=$(gh api "repos/$GH_REPO/git/ref/heads/release/next" --jq .object.sha 2>/dev/null); then
+            parent=$(gh api "repos/$GH_REPO/commits/$sha" --jq '.parents[0].sha')
+            runs=$(gh api "repos/$GH_REPO/actions/workflows/check.yml/runs?event=workflow_dispatch&head_sha=$sha" --jq .total_count)
+            if [ "$parent" = "$(git rev-parse HEAD^)" ] && [ "$runs" -gt 0 ]; then echo "$sha is being checked"; exit 0; fi
+          fi
+          gh auth setup-git
+          git push --force "https://github.com/$GH_REPO.git" HEAD:refs/heads/release/next
+          gh workflow run check.yml --ref release/next
   build:
     runs-on: ubuntu-latest
     permissions:
