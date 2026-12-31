@@ -360,6 +360,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         undefined, { timeout: 5000 });
       // Parts measure themselves once the fonts are in; read the page after that.
       await p.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+      // A scrolling box takes its data-fits a moment later (scroll-state.ts). Give each that hides nothing time to take it; one that
+      // never does is still found below.
+      await p.waitForFunction(() => [...document.querySelectorAll('[data-axis="x"]')].every((e) => {
+        const past = e.scrollWidth - e.clientWidth, cs = getComputedStyle(e);
+        return past <= 0.5 || past - parseFloat(cs.paddingInlineEnd) > 2 || !/(auto|scroll)/.test(cs.overflowX);
+      }), undefined, { timeout: 3000 }).catch(() => {});
       const found = await p.evaluate((desktop) => {
         const out = [];
         const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length > 0;
