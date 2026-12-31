@@ -190,6 +190,7 @@ export const WORDS = [
   "Times in {zone}",
   "Tip",
   "To",
+  "To earn",
   "today",
   "{from} to {to}",
   "Top level",
