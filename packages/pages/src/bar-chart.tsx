@@ -68,7 +68,8 @@ const NO_HIDDEN: readonly string[] = [];
 
 /**
  * A bar for each row: comparison across names, or counts per period. Two or more series stack, as parts of one whole;
- * values under zero hang below the line. A `line` runs over them. `horizontal` lays long names down the side, one bar to a line.
+ * values under zero hang below the line. A `line` runs over them. `horizontal` lays long names down the side, one bar to a line,
+ * and names its series over them.
  */
 export function BarChart<R extends object>(props: BarChartProps<R>) {
   const format = props.format ?? "count";
@@ -191,8 +192,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
 
   const names = (() => {
     const list: ChartName[] = [];
-    if (!horizontal && all.length > 1 && n) {
-      // Every series drawn is named, at its place in the last bar, though its part there may be nothing.
+    if (all.length > 1 && n) {
+      // Every series drawn is named, over the bars that lie down and else at its place in the last bar, though its part there may be nothing.
       const last = segments[n - 1]?.parts ?? [];
       series.forEach((s, k) => {
         const p = last[k];
@@ -202,9 +203,9 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const end = linePoints.findLast((p) => p !== null);
     if (line && end) list.push({ key: line.key, label: line.name, at: end.at, tone: line.tone, shade: line.shade });
     // A hidden series waits at the foot of the names, to be shown again.
-    if (!horizontal && props.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
+    if (props.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
     if (!horizontal) for (const m of props.marks ?? []) list.push({ label: m.label, at: valueAtAxis(m.value), tone: m.tone, mark: true });
-    return spreadNames(list, H, props.onHiddenChange ? Math.max(NAME_TARGET, labelLine) : labelLine * 0.8);
+    return horizontal ? list : spreadNames(list, H, props.onHiddenChange ? Math.max(NAME_TARGET, labelLine) : labelLine * 0.8);
   })();
 
   // Where a part of a bar or the line is under the pointer, along the values.
