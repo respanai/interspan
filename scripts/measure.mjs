@@ -1187,14 +1187,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const at = `${width} ${colorScheme} ChatWorkspace`;
   const errors = [];
   p.on("pageerror", (error) => errors.push(error.message));
-  // An award's picture stands on a square of 22 whole units, 16 of them the picture's pixels, and one square of its steps is filled each time it was earned.
+  // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
   const awards = await p.evaluate(() => [...document.querySelectorAll('.interspan-award:not([data-tier="honor"])')].filter((el) => el.checkVisibility()).map((el) => {
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
   eq(at + " awards shown", awards.length, 51);
-  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 66 : 22);
+  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
     eq(`${at} award ${i} steps`, awards[i].steps, steps);
