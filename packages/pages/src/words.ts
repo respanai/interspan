@@ -10,6 +10,7 @@ export const WORDS = [
   "Account",
   "Actions",
   "Actions for {name}",
+  "Add on {date}",
   "Add to {name}",
   "Add your reaction",
   "{added} added",

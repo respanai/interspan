@@ -162,6 +162,7 @@ import meter_pace from "./meter/pace";
 import meter_share from "./meter/share";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
+import monthcalendar_basic from "./monthcalendar/basic";
 import motion_press from "./motion/press";
 import motion_row from "./motion/row";
 import name_basic from "./name/basic";
@@ -456,6 +457,7 @@ export const examples = {
   "meter/share": meter_share,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
+  "monthcalendar/basic": monthcalendar_basic,
   "motion/press": motion_press,
   "motion/row": motion_row,
   "name/basic": name_basic,

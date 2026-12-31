@@ -1605,6 +1605,33 @@
       ]
     },
     {
+      "name": "interspan-month-calendar",
+      "type": "registry:component",
+      "title": "Interspan month-calendar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/month-calendar.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/month-calendar.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/month-calendar.tsx"
+        },
+        {
+          "path": "packages/pages/src/month.ts",
+          "type": "registry:file",
+          "target": "components/interspan/month.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/month-calendar.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/month-calendar.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-work-board",
       "type": "registry:component",
       "title": "Interspan work-board",
