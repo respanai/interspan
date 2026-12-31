@@ -2,9 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.183.2 (2026-12-31)
+## 0.183.3 (2026-12-31)
 
 - Page: with `phoneHeader="title"`, the page's own icons, the main action and the menu stand evenly in the title's row. A last icon with a tooltip stood 14 px off its middle, and the main action's icon 4 px.
+- The same in `@interspan/solid`.
+
+## 0.183.2 (2026-12-31)
+
+- Table: a time that starts its cell still starts with a capital, but no longer makes the browser work out half the page's styles again at every change. On a busy page that was half of all style work.
 - The same in `@interspan/solid`.
 
 ## 0.183.1 (2026-12-31)

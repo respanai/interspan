@@ -266,8 +266,15 @@
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
 /* A time alone in its cell starts it, as the words in the rows around it do: "Just now" over "Never". */
-.interspan-table tbody td:has(> .interspan-time:first-child)::first-letter {
-  text-transform: uppercase;
+/* In two steps: with :has() straight before ::first-letter the browser works out the styles of half the page again at every
+   change anywhere on it. A browser without style queries leaves the letter small. */
+.interspan-table tbody td:has(> .interspan-time:first-child) {
+  --interspan-table-starts: time;
+}
+@container style(--interspan-table-starts: time) {
+  .interspan-table tbody td::first-letter {
+    text-transform: uppercase;
+  }
 }
 /* 560 at the browser's own text size: with larger text a table needs that much more room before its columns are set. */
 /* A time is one word to its reader: without room the table swipes before "1:00 PM" breaks. */
