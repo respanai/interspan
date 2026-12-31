@@ -2,6 +2,21 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.185.0 (2026-12-31)
+
+Faces in a stack
+
+- Page: in an app, all that scrolls passes under the held title. The name and the button of a wide Section were drawn over it.
+- Charts: the tooltip shows over a held title, as every other tooltip does.
+- Inspector: `views` puts a tab for each view in the head, in the title's place and on one line with the cross. The title is read out, and the open view fills the panel.
+- Heatmap: with `by="hour"` the cells fill the width of its column. They stop growing in height at 24, so a wide page makes them wider, not taller. Before, the whole chart stopped at 576 px.
+- BrandMark: slack and discord, in the text's color like the other social marks.
+- DecorationPicker: the ones not earned yet stand in a group of their own, “To earn”, under those to pick. They were mixed in between.
+- ScrollArea, Page, Command and everything else that scrolls: content that was scrolled and then came to fit no longer keeps its fade over the first row.
+- AvatarStack: a few people as one small mark, each face over the edge of the one before. Five show, then a count, with every name in the tooltip.
+- Heatmap: with `by="day"` January is named by its year, 2027, so a year that spans two Januaries no longer names both Jan. Where December stands too close, as on a phone in the first days of January, the year takes its place.
+- The same in `@interspan/solid`.
+
 ## 0.184.1 (2026-12-31)
 
 - Page: a primary action alone in the sidebar is as wide as the rows under it, with its icon and words over theirs.
