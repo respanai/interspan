@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.178.1 (2026-12-31)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
+- The same in `@interspan/solid`.
+
 ## 0.178.0 (2026-12-30)
 
 A limit says when it starts over, and whether it lasts until then
