@@ -608,7 +608,7 @@ export function Header(props: {
 
   return (
     <>
-      <header ref={bar} onClick={closeForLink} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined}>
+      <header ref={bar} onClick={closeForLink} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined} data-open={flag(open)}>
         <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div className="interspan-header-end">
           {props.links?.length ? (
@@ -878,6 +878,7 @@ type PageShape =
       modeSwitch?: boolean;
       apps?: never;
       sidebarSearch?: never;
+      phoneHeader?: never;
       secondary?: never;
       card?: never;
       scope?: never;
@@ -890,6 +891,7 @@ type PageShape =
     modeSwitch?: never;
     apps?: never;
     sidebarSearch?: never;
+    phoneHeader?: never;
     secondary?: never;
     card?: never;
     scope?: never;
@@ -908,6 +910,11 @@ type PageShape =
       apps?: AppSwitch;
       /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
+      /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
+       * title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while
+       * the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or
+       * as a workspace's toolbar. */
+      phoneHeader?: "bar" | "title";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
       secondary?: SecondaryLink[];
       /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
@@ -929,6 +936,7 @@ type PageShape =
       modeSwitch?: never;
       apps?: never;
       sidebarSearch?: never;
+      phoneHeader?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
       /** The workspace and project shown, beside the logo: one control, opening the workspaces and the projects of each. With it, `brand` is the mark alone. */
@@ -985,6 +993,7 @@ export function Page(props: PageShape & {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
   // side's room is the window less the header and the footer, whatever the footer holds.
   const page = useRef<HTMLDivElement>(null);
+  const [back, setBack] = useState<{ name: string; href: string } | null>(null);
   const hasNav = !!props.nav;
   const isFootFixed = props.footer?.position === "fixed";
   useEffect(() => {
@@ -1005,8 +1014,8 @@ export function Page(props: PageShape & {
     };
   }, [isFootFixed]);
   useEffect(() => {
-    if (page.current && props.layout === "app") return observeAppScroll(page.current);
-  }, [props.layout]);
+    if (page.current && props.layout === "app") return observeAppScroll(page.current, setBack);
+  }, [props.layout, props.phoneHeader]);
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   useEffect(() => {
     const html = document.documentElement;
@@ -1016,7 +1025,7 @@ export function Page(props: PageShape & {
   const isUnderBar = props.header === "both";
   const isSide = props.header === "side" || isUnderBar;
   return (
-    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
+    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-phone-header={props.phoneHeader} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
       {isSide ? (
         <a className="interspan-page-skip" href="#main" onClick={skipToMain}>
           {say("Skip to content")}
@@ -1058,7 +1067,9 @@ export function Page(props: PageShape & {
         scope={props.scope}
         account={props.account}
         attention={props.attention}
-      />
+      >
+        {back && props.layout === "app" ? <Anchor className="interspan-heading-back interspan-header-back" href={back.href} aria-label={back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
+      </Header>
       {isUnderBar ? <PageSidebar home={props.home} nav={props.nav} secondary={props.secondary} card={props.card} account={props.account} /> : null}
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
       <div className="interspan-page-body">

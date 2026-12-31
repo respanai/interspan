@@ -2,12 +2,37 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.179.0 (2026-12-31)
+## 0.181.0 (2026-12-31)
 
 An agent's logo on a tag and on a linked thread
 
-- WorkTag, and a WorkBoard item's `tags`: `brand` puts a provider's logo in place of the square, as the agent at work on an item.
-- ChatReference: `brand` puts it in place of the link mark.
+- WorkTag, and a WorkBoard item's `tags`: `logo` puts a provider's logo in place of the square, as the agent at work on an item.
+- ChatReference: `logo` puts it in place of the link mark.
+- The same in `@interspan/solid`.
+
+## 0.180.0 (2026-12-31)
+
+An app with no bar over its work on a phone
+
+- Page: `phoneHeader="title"`, for a page with `header="side"`. On a phone the main action, as its icon, and the menu stand at the end of the page title's line. The row holds at the window's top while the work scrolls, and the logo is at the head of the open menu.
+- There, a page's title is one line long. Its icons go before the two, its actions with words under it, and badges with no room step out whole.
+- The title is the page's own Heading, straight in the Page, as a workspace's toolbar, or anywhere in the page with `back`.
+- Left out, nothing changes.
+- The same in `@interspan/solid`.
+
+## 0.179.0 (2026-12-31)
+
+Awards on the reverse of the page, and logos in charts
+
+- Award: each picture stands on a square that is the reverse of the page, black in light mode and white in dark, as an honor's plate does. Small it is 22 px, large 66. Not earned yet, it is an outline.
+- BarChart, LineChart: a series takes `logo`, the provider's logo before its name, beside the chart and in the tooltip. It leaves the color alone, where `brand` sets it.
+- BarChart: lying down, `logo` names the key of the provider whose logo stands before each row's name.
+- Award: a large picture without its name takes only its own height. An unseen letter stood over it and pushed it 27 px down.
+- The same in `@interspan/solid`.
+
+## 0.178.1 (2026-12-31)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
 - The same in `@interspan/solid`.
 
 ## 0.178.0 (2026-12-30)

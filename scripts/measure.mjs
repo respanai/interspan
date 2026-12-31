@@ -360,6 +360,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         undefined, { timeout: 5000 });
       // Parts measure themselves once the fonts are in; read the page after that.
       await p.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+      // A scrolling box takes its data-fits a moment later (scroll-state.ts). Give each that hides nothing time to take it; one that
+      // never does is still found below.
+      await p.waitForFunction(() => [...document.querySelectorAll('[data-axis="x"]')].every((e) => {
+        const past = e.scrollWidth - e.clientWidth, cs = getComputedStyle(e);
+        return past <= 0.5 || past - parseFloat(cs.paddingInlineEnd) > 2 || !/(auto|scroll)/.test(cs.overflowX);
+      }), undefined, { timeout: 3000 }).catch(() => {});
       const found = await p.evaluate((desktop) => {
         const out = [];
         const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length > 0;
@@ -1167,14 +1173,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const at = `${width} ${colorScheme} ChatWorkspace`;
   const errors = [];
   p.on("pageerror", (error) => errors.push(error.message));
-  // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
+  // An award's picture stands on a square of 22 whole units, 16 of them the picture's pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
   const awards = await p.evaluate(() => [...document.querySelectorAll('.interspan-award:not([data-tier="honor"])')].filter((el) => el.checkVisibility()).map((el) => {
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
   eq(at + " awards shown", awards.length, 51);
-  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
+  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 66 : 22);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
     eq(`${at} award ${i} steps`, awards[i].steps, steps);
@@ -1239,13 +1245,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await p.goto(base + "/pages/profile-banner/");
   const banner = await p.locator(".interspan-profile-banner").first().evaluate((el) => {
     const scene = el.firstElementChild.getBoundingClientRect(), canvas = el.querySelector("canvas"), cells = canvas.getBoundingClientRect();
-    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top };
+    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top, clear: el.querySelector(".interspan-avatar-text").getBoundingClientRect().top - el.querySelector(".interspan-avatar-decoration").getBoundingClientRect().bottom };
   });
   eq(at + " banner height", banner.height, 180);
   eq(at + " banner cell", banner.cell, 2.5, 0.01);
   eq(at + " banner rows", banner.rows, 72);
   eq(at + " banner filled to its end", Number(banner.spare > -0.1 && banner.spare < 2.5), 1);
   eq(at + " picture over the banner", banner.over, 64);
+  eq(at + " name clear of what the picture wears", banner.clear, 12);
   // A decoration not earned cannot be picked, and the keys pass it by.
   await p.goto(base + "/pages/decoration-picker/");
   const picker = p.locator(".interspan-decorations").first();

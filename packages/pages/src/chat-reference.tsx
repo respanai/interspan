@@ -9,14 +9,14 @@ export type ChatReferenceProps = {
   /** A second line, for what the words leave open. */
   detail?: string;
   /** Whose it is, by its logo in place of the link mark: the agent of a thread. */
-  brand?: ProviderName;
+  logo?: ProviderName;
 };
 
 /** A linked artifact, thread or file within a conversation. One quiet row, with no surrounding card or rule. */
 export function ChatReference(props: ChatReferenceProps) {
   return <Anchor href={props.href} className="interspan-chat-reference">
     <span className="interspan-chat-reference-title">
-      {props.brand ? <ProviderLogo name={props.brand} colored decorative />
+      {props.logo ? <ProviderLogo name={props.logo} colored decorative />
         : <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5.5 10.5 5-5M6 5l1.5-1.5a3 3 0 0 1 4.25 4.25L10 9.5M6 6.5 4.25 8.25a3 3 0 0 0 4.25 4.25L10 11" /></svg>}
       {props.title}
     </span>

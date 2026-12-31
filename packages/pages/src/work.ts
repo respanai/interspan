@@ -10,7 +10,7 @@ export type WorkTagProps = {
   /** "violet" is the old name of purple, kept for now. */
   tone?: "neutral" | "blue" | "purple" | "violet" | "green" | "orange" | "red" | "teal" | "pink" | "brown";
   /** Whose it is, by its logo in place of the square: the agent at work on an item. */
-  brand?: ProviderName;
+  logo?: ProviderName;
 };
 
 export type WorkStatusProps = {
