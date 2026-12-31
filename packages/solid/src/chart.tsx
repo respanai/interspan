@@ -84,7 +84,8 @@ export function seriesOf<R extends Row>(y: ChartProps<R, LineSeries<R>>["y"]): S
   const isCategory = plain >= 2 || (plain === 1 && list.some((s) => s.brand));
   let slot = 0;
   return list.map((s, i) => {
-    const shade: SeriesPaint = s.brand ?? (isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
+    // Beside others, neutral is the gray of the rest. Alone it is ink, as any series is.
+    const shade: SeriesPaint = s.brand ?? (s.tone === "neutral" && list.length > 1 ? "s6" : isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
     return { key: s.key, name: s.name, logo: s.logo, tone: s.tone, previous: s.previous, forecast: s.forecast, range: s.range, shade };
   });
 }
@@ -249,14 +250,17 @@ export function clearLabels(ticks: Tick[], width: number): Tick[] {
   }
 }
 
-/** A name at the end of its line: a mark's, or a series' (`key`), which can be hidden. */
-export type ChartName = { label: string; logo?: ProviderName; at: number; tone?: ChartTone; shade?: SeriesPaint; mark?: boolean; key?: string; isHidden?: boolean };
+/** A mark's name, at the end of its line. */
+export type ChartName = { label: string; at: number; tone?: ChartTone };
+/** A series in the row over the plot: its swatch as it is drawn, then its name. With a `key` it can be hidden. */
+export type ChartKey = { label: string; logo?: ProviderName; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; key?: string; isHidden?: boolean };
 
 /** A name on a chart, after its logo when it has one. */
 const nameWith = (logo: ProviderName | undefined, name: string) => <><Show when={logo}>{(known) => <ProviderLogo name={known()} size="icon" colored={isAgent(known())} decorative />}</Show>{name}</>;
 
 /**
- * The frame every chart draws in: value labels beside the plot, x labels under it, names and marks at the end of their lines.
+ * The frame every chart draws in: value labels beside the plot, x labels under it, what each color is over it, and marks named at the end of their lines.
+ * Nothing a series is called stands beside the plot, so its width is the same however long the names are.
  * The plot is measured; labels are placed in percent of it, so they sit on their lines at any size.
  */
 export function ChartFrame(props: {
@@ -268,10 +272,12 @@ export function ChartFrame(props: {
   values: Tick[];
   /** Under the plot, 0 to 1 from the left. */
   xLabels: Tick[];
-  /** Beside the plot's end, 0 to 1 from the bottom. */
+  /** Over the plot, in one row that wraps: what each color is. */
+  keys?: ChartKey[];
+  /** Presses on one of them, by its series' key. Left out, they are words. */
+  onKey?: (key: string) => void;
+  /** Beside the plot's end, 0 to 1 from the bottom: what the marks are called. */
   names?: ChartName[];
-  /** Presses on a name, by its series' key. Left out, names are words. */
-  onName?: (key: string) => void;
   /** Beside the plot's end, before the names: the labels of a second value axis. */
   endValues?: Tick[];
   /** Presses on a horizontal chart's name, by its row. */
@@ -293,8 +299,7 @@ export function ChartFrame(props: {
   children: JSX.Element;
 }) {
   const names = () => props.names ?? [];
-  // Lying down they stand in a line, else each at its value.
-  const placeOf = (n: ChartName) => (props.horizontal ? undefined : { bottom: `${n.at * 100}%` });
+  const keys = () => props.keys ?? [];
   return (
     <figure
       class="interspan-chart"
@@ -307,6 +312,29 @@ export function ChartFrame(props: {
       aria-busy={props.loading || props.held || undefined}
       data-held={flag(Boolean(props.held))}
     >
+      <Show when={keys().length}>
+        <div class="interspan-chart-keys" aria-hidden={props.onKey ? undefined : "true"}>
+          {/* By its label, so a pressed name keeps its button, and the focus on it. */}
+          <For each={keys().map((k) => k.label)}>
+            {(label) => {
+              const key = createMemo<ChartKey>((last) => keys().find((k) => k.label === label) ?? last ?? { label });
+              const words = () => (
+                <>
+                  <i class="interspan-chart-swatch" data-tone={key().tone} data-shade={key().shade} data-field={flag(key().field)} data-dashed={flag(key().dashed || key().isHidden)} />
+                  {nameWith(key().logo, label)}
+                </>
+              );
+              return (
+                <Show when={key().key !== undefined && props.onKey} fallback={<span class="interspan-chart-key">{words()}</span>}>
+                  <button type="button" class="interspan-chart-key" aria-pressed={!key().isHidden} onClick={() => props.onKey?.(key().key ?? "")}>
+                    {words()}
+                  </button>
+                </Show>
+              );
+            }}
+          </For>
+        </div>
+      </Show>
       <div class="interspan-chart-values" aria-hidden={props.values.some((t) => t.href) ? undefined : "true"}>
         {/* Every label again, unseen and with no height, sizes the column; the seen ones stand on their lines. */}
         <span class="interspan-chart-sizer" aria-hidden="true">
@@ -367,30 +395,17 @@ export function ChartFrame(props: {
         )}
       </Show>
       <Show when={names().length}>
-        <div class="interspan-chart-names" aria-hidden={props.onName ? undefined : "true"}>
-          <span class="interspan-chart-sizer" aria-hidden="true">
-            <For each={names()}>{(n) => <span>{nameWith(n.logo, n.label)}</span>}</For>
+        <div class="interspan-chart-names" aria-hidden="true">
+          <span class="interspan-chart-sizer">
+            <For each={names()}>{(n) => <span>{n.label}</span>}</For>
           </span>
           <Show when={!props.loading}>
-            {/* By its label, so a pressed name keeps its button, and the focus on it, as the others move. */}
-            <For each={names().map((n) => n.label)}>
-              {(label) => {
-                const name = createMemo<ChartName>((last) => names().find((n) => n.label === label) ?? last ?? { label, at: 0 });
-                return (
-                  <Show
-                    when={name().key !== undefined && props.onName}
-                    fallback={
-                      <span class="interspan-chart-name" data-tone={name().tone} data-shade={name().shade} data-mark={flag(name().mark)} style={placeOf(name())}>
-                        {nameWith(name().logo, label)}
-                      </span>
-                    }
-                  >
-                    <button type="button" class="interspan-chart-name" aria-pressed={!name().isHidden} data-tone={name().tone} data-shade={name().shade} style={placeOf(name())} onClick={() => props.onName?.(name().key ?? "")}>
-                      {nameWith(name().logo, label)}
-                    </button>
-                  </Show>
-                );
-              }}
+            <For each={names()}>
+              {(n) => (
+                <span class="interspan-chart-name" data-tone={n.tone} style={{ bottom: `${n.at * 100}%` }}>
+                  {n.label}
+                </span>
+              )}
             </For>
           </Show>
         </div>
@@ -410,9 +425,6 @@ export function ChartFrame(props: {
     </figure>
   );
 }
-
-/** Names that are pressed stand this far apart, a target each. */
-export const NAME_TARGET = 24;
 
 /** Names placed at their line's end, pushed apart so none overlaps, and kept inside the plot. */
 export function spreadNames<T extends { at: number }>(names: T[], height: number, lineHeight: number): T[] {

@@ -51,3 +51,6 @@ export function pickerParts<Icon>(rows: readonly PickerRow<Icon>[], from = 0) {
 const short = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 /** How many there are of an option, in the room a list has: 940, 1.3K. */
 export const countWords = (count: number) => short.format(count);
+
+/** Several picked, on the closed picker: one is named, more are counted. */
+export const manyWords = (names: readonly string[], noun?: string) => (names.length === 1 ? names.join() : noun === undefined ? countWords(names.length) : `${names.length} ${noun}`);

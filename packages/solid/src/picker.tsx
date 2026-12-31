@@ -7,7 +7,7 @@ import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./
 import { createPlacement, floatingHost } from "./float";
 import { isTabOut } from "./tab-stops";
 import { optionLoader, type Loaded } from "./option-loader";
-import { countWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
+import { countWords, manyWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
 import { onFormReset, ownValue, type OwnValue } from "./own-value";
 import { isComposing, spendPress } from "./press";
 import { validity } from "./validity";
@@ -40,6 +40,8 @@ type Common = {
 type InToolbar = {
   /** plain: the choice and its arrow with no fill, for a choice made in a table's row or a sidebar. */
   variant?: "secondary" | "plain";
+  /** Closed, it is as wide as its longest choice, so nothing beside it moves when another is picked. Then its first row clears it, not a cross. For a short list. */
+  steady?: boolean;
   /** A mark alone in place of the words, on a plain square button, where the choice already stands beside it: a breadcrumb's name. */
   icon?: JSX.Element;
   name?: never;
@@ -71,6 +73,7 @@ type InForm = {
   /** Fills what holds it, however wide, like a Field with `fill`. */
   fill?: boolean;
   icon?: never;
+  steady?: never;
 };
 type Find = {
   /**
@@ -240,9 +243,12 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   // A field whose list has an option for nothing, "No project", shows that option.
   const isUnfiltered = () => props.kind === "one" && one() === "" && all() === undefined && !(isField() && options().some((o) => o.value === ""));
   // A mark is a node, and a node stands in one place: the closed picker shows a copy, so the open list keeps its own.
+  // One mark can stand in the list and on the button at once, so the button takes a copy.
+  const copyOf = (mark: JSX.Element) => (typeof Node !== "undefined" && mark instanceof Node ? mark.cloneNode(true) : mark);
   const shownIcon = () => {
-    const mark = props.kind === "one" && !isNone() ? options().find((o) => o.value === one())?.icon : undefined;
-    return typeof Node !== "undefined" && mark instanceof Node ? mark.cloneNode(true) : mark;
+    const only = props.kind === "one" && !isNone() ? one() : props.kind === "many" && props.value.length === 1 ? props.value[0] : undefined;
+    const mark = only === undefined ? undefined : options().find((o) => o.value === only)?.icon;
+    return copyOf(mark);
   };
   // A filter that is not set says all of it in its own words.
   const hasLabel = () => !props.hideLabel && !isUnfiltered() && !(isNone() && all() !== undefined) && (props.kind !== "many" || props.all !== undefined);
@@ -251,9 +257,15 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
     if (isNone() && none !== undefined) return none;
     if (isUnfiltered()) return isField() ? (props.placeholder ?? say("Choose")) : props.label;
     if (props.kind === "one") return nameOf(one());
-    if (props.kind === "many") return props.value.length === 1 ? nameOf(props.value[0] ?? "") : props.noun === undefined ? countWords(props.value.length) : `${props.value.length} ${props.noun}`;
+    if (props.kind === "many") return manyWords(props.value.map(nameOf), props.noun);
     const value = props.value;
     return "from" in value ? spanWords(value.from, value.to) : nameOf(value.preset);
+  };
+
+  // Steady, every choice is there unseen, and the widest sets the width.
+  const widths = () => {
+    const before = props.hideLabel || (props.kind === "many" && props.noun !== undefined) ? "" : `${props.label} `;
+    return [...options().map((o) => before + o.label), all() ?? "", ...(props.kind === "many" && props.noun !== undefined ? [`${options().length} ${props.noun}`] : [])];
   };
 
   const type = (words: string, rest?: number) => {
@@ -449,7 +461,8 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
       onClick={() => choose(r.row)}
     >
       <span class="interspan-picker-option-label">
-        <Show when={hasIcons()}>
+        {/* What picks none is no option among them: it has no mark, and starts on the edge theirs do. */}
+        <Show when={hasIcons() && r.row.kind !== "all"}>
           <span class="interspan-picker-icon" aria-hidden="true">
             {r.row.icon}
           </span>
@@ -489,29 +502,52 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
     onKeyDown,
   };
 
-  const isFilter = () => props.kind !== "range" && props.all !== undefined && !props.icon;
+  const isFilter = () => props.kind !== "range" && props.all !== undefined && !props.icon && !props.steady;
   const clear = () => {
     if (props.kind === "one") setOne("");
     else if (props.kind === "many") props.onChange([]);
     close(true);
   };
+  const Face = () => (
+    <>
+      <Show when={shownIcon()}>
+        <span class="interspan-button-icon" data-side="left" aria-hidden="true">
+          {shownIcon()}
+        </span>
+      </Show>
+      <span class="interspan-button-label">
+        <Show when={hasLabel()}>
+          <span class="interspan-picker-label">{props.label} </span>
+        </Show>
+        {shown()}
+      </span>
+    </>
+  );
   const Button = () => (
     <button {...passThrough(props)} {...opener} ref={setTrigger} class="interspan-button interspan-picker" data-size="small" data-variant={props.icon ? "plain" : (props.variant ?? "secondary")} data-icon-only={flag(props.icon !== undefined)} data-open={flag(isOpen())} aria-label={props.label}>
       <Show
         when={props.icon}
         fallback={
           <>
-            <Show when={shownIcon()}>
-              <span class="interspan-button-icon" data-side="left" aria-hidden="true">
-                {shownIcon()}
+            <Show when={props.steady} fallback={<Face />}>
+              <span class="interspan-picker-steady">
+                <span class="interspan-picker-face">
+                  <Face />
+                </span>
+                <span class="interspan-picker-face" data-sizer="" aria-hidden="true">
+                  <Show when={options().find((o) => o.icon)}>
+                    {(marked) => (
+                      <span class="interspan-button-icon" data-side="left" aria-hidden="true">
+                        {copyOf(marked().icon)}
+                      </span>
+                    )}
+                  </Show>
+                  <span class="interspan-picker-widths">
+                    <For each={widths()}>{(words) => <span data-words={words} />}</For>
+                  </span>
+                </span>
               </span>
             </Show>
-            <span class="interspan-button-label">
-              <Show when={hasLabel()}>
-                <span class="interspan-picker-label">{props.label} </span>
-              </Show>
-              {shown()}
-            </span>
             <span class="interspan-picker-arrow" aria-hidden="true" />
           </>
         }
