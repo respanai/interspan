@@ -12,6 +12,11 @@ Awards on the reverse of the page, and logos in charts
 - Award: a large picture without its name takes only its own height. An unseen letter stood over it and pushed it 27 px down.
 - The same in `@interspan/solid`.
 
+## 0.178.1 (2026-12-31)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
+- The same in `@interspan/solid`.
+
 ## 0.178.0 (2026-12-30)
 
 A limit says when it starts over, and whether it lasts until then
