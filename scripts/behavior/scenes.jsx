@@ -153,6 +153,7 @@ const scenes = {
       <Heatmap label="Hours" by="hour" data={[{ weekday: 1, hour: 14, value: 2 }, { weekday: 3, hour: 9, value: 1 }]} timeZone="UTC" onSelect={(row) => tell("hour")(row.hour)} />
       <Heatmap label="Loading" by="day" data={undefined} />
       <Heatmap label="Empty" by="day" data={[]} />
+      <Heatmap label="New year" by="day" data={[{ day: "2027-01-01", value: 1 }]} partial />
     </div>;
   },
   // Something lies over the page, and goes away under a mouse that stands still.

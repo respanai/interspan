@@ -133,14 +133,16 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
   const heads: { at: number; label: string }[] = [];
   if (width && count) {
     if (isDay) {
-      // A month is named over the week its first day is in, with 12 of air before it.
+      // A month is named over the week its first day is in, with 12 of air before it. January is its year, so two in one
+      // chart are never alike, and takes the place of a December too close to it.
       let free = 0;
       for (let i = first; i < count; i++) {
         const day = cells[i]?.day;
         if (!day?.endsWith("-01")) continue;
-        const label = sayDate(Date.parse(day), { month: "short", timeZone: "UTC" });
+        const isYear = day.endsWith("-01-01");
+        const label = sayDate(Date.parse(day), { ...(isYear ? { year: "numeric" } : { month: "short" }), timeZone: "UTC" });
         const from = Math.min(placeOf(i).x, width - label.length * 8);
-        if (from < free) continue;
+        if (from < free && !(isYear && heads.pop())) continue;
         heads.push({ at: placeOf(i).x / width, label });
         free = from + label.length * 8 + 12;
       }
