@@ -57,6 +57,17 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
+  // More places than the window holds, until most of them go.
+  scrollFade: () => {
+    const [many, setMany] = useValue(true);
+    window.few = () => setMany(false);
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side"
+        nav={{ groups: [{ name: "Work", items: Array.from({ length: many() ? 60 : 3 }, (_, i) => ({ name: `Place ${i}`, href: `/${i}` })) }], current: "/none" }}>
+        <Heading title="Work" />
+      </Page>
+    );
+  },
   // Groups whose names open and close them, held by the page.
   foldingGroups: () => {
     const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });
