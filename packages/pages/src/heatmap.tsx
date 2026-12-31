@@ -1,7 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import { ChartFrame, ChartTable, ChartTip, clockOf, seriesOf, tableSeries, useActive, usePlotSize } from "./chart";
-import { heatCells, heatGrid, heatName, heatRows, heatTip, type HeatDay, type HeatHour, type HeatmapProps } from "./heat";
+import { heatCells, heatGrid, heatName, heatRows, heatTip, heatTitle, type HeatDay, type HeatHour, type HeatmapProps } from "./heat";
 import { useTimeZone } from "./time-zone";
 import { say } from "./words";
 
@@ -53,14 +53,14 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
       tip={
         at !== null && place && width ? (
           <ChartTip
-            title={props.partial && at === last ? say("{date}, so far", { date: nameOf(at) }) : nameOf(at)}
+            title={heatTitle(props.partial && at === last ? say("{date}, so far", { date: nameOf(at) }) : nameOf(at), cells[at])}
             rows={heatTip(cells[at], parts, format)}
             at={(place.x + grid.size / 2) / width}
             down={(place.y + grid.tall / 2) / height}
           />
         ) : null
       }
-      table={<ChartTable label={props.label} rows={rows} xLabel={(cell) => heatName(cell, clock, props.timeZone ?? around)} x={`${by} ${props.timeZone ?? ""} ${around ?? ""}`} series={tableSeries([...seriesOf<{ value: number }>("value"), ...seriesOf<Record<string, number>>(parts ?? [])], props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={rows} xLabel={(cell) => heatTitle(heatName(cell, clock, props.timeZone ?? around), cell)} x={`${by} ${props.timeZone ?? ""} ${around ?? ""}`} series={tableSeries(parts ? seriesOf<Record<string, number>>(parts) : seriesOf<{ value: number }>("value"), props.label)} format={format} />}
       on={on}
       zooms={false}
     >
@@ -69,6 +69,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
           {grid.paths.map((path) => (
             <path key={`${path.step}${path.band ?? ""}`} className="interspan-chart-heat" data-step={path.step} data-band={path.band} d={path.d} />
           ))}
+          {grid.off ? <path className="interspan-chart-off" d={grid.off} /> : null}
           {today ? <rect className="interspan-chart-today" x={today.x + 0.5} y={today.y + 0.5} width={grid.size - 1} height={grid.tall - 1} /> : null}
           {place ? <rect className="interspan-chart-ring" x={place.x - 1} y={place.y - 1} width={grid.size + 2} height={grid.tall + 2} /> : null}
         </svg>
