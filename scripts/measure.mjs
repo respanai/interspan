@@ -1187,20 +1187,21 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 47);
+  eq(at + " awards shown", awards.length, 51);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
     eq(`${at} award ${i} steps`, awards[i].steps, steps);
     eq(`${at} award ${i} filled`, awards[i].filled, filled);
   }
-  // A tier takes the level's place: no count of levels, and each tier has more colors than the last.
+  // A tier takes the level's place, and shows levels only where asked; each tier has more colors than the last.
   const tiers = await p.evaluate(() => [...document.querySelectorAll('.interspan-award[data-tier]:not([data-level], [data-tier="honor"])')].filter((el) => el.checkVisibility()).map((el) => ({
     tier: el.dataset.tier, steps: el.querySelectorAll(".interspan-award-steps").length, shades: new Set([...el.querySelectorAll("path")].map((path) => getComputedStyle(path).fill)).size,
   })));
-  eq(at + " tiers in order", Number(tiers.map((award) => award.tier).join() === "common,rare,epic,legendary"), 1);
-  for (const award of tiers) {
-    eq(`${at} ${award.tier} award steps`, award.steps, 0);
+  eq(at + " tiers in order", Number(tiers.map((award) => award.tier).join() === "common,rare,epic,legendary,legendary,epic,rare"), 1);
+  for (const [i, award] of tiers.entries()) {
+    // The first four count how many times, the others show progress.
+    eq(`${at} ${award.tier} award steps`, award.steps, i < 4 ? 0 : 1);
     eq(`${at} ${award.tier} award shades`, award.shades, award.tier === "epic" ? 6 : award.tier === "legendary" ? 7 : 3);
   }
   // An honor is a plate of 22 units with its picture and name on it at any size, the reverse of the page, and an outline until it is earned.
@@ -1216,7 +1217,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
       hasGround: ground.content !== "none", ground: red(ground.backgroundColor), ink: red(text.color), isOneColor: getComputedStyle(el.querySelector("path")).fill === text.color,
     };
   }));
-  eq(at + " honors shown", honors.length, 8);
+  eq(at + " honors shown", honors.length, 9);
   for (const [i, honor] of honors.entries()) {
     const it = `${at} honor ${i}`;
     const unit = honor.size !== "large" ? 1 : width >= 640 ? 2 : honor.room >= 320 ? 1.5 : 1;

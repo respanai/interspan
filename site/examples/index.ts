@@ -17,6 +17,7 @@ import award_basic from "./award/basic";
 import award_honors from "./award/honors";
 import award_inline from "./award/inline";
 import award_new from "./award/new";
+import award_once from "./award/once";
 import award_pictures from "./award/pictures";
 import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
@@ -26,6 +27,7 @@ import barchart_horizontal from "./barchart/horizontal";
 import barchart_line from "./barchart/line";
 import barchart_links from "./barchart/links";
 import barchart_negative from "./barchart/negative";
+import barchart_parts from "./barchart/parts";
 import barchart_stacked from "./barchart/stacked";
 import barchart_values from "./barchart/values";
 import brandmark_basic from "./brandmark/basic";
@@ -308,6 +310,7 @@ export const examples = {
   "award/honors": award_honors,
   "award/inline": award_inline,
   "award/new": award_new,
+  "award/once": award_once,
   "award/pictures": award_pictures,
   "award/tiers": award_tiers,
   "badge/basic": badge_basic,
@@ -317,6 +320,7 @@ export const examples = {
   "barchart/line": barchart_line,
   "barchart/links": barchart_links,
   "barchart/negative": barchart_negative,
+  "barchart/parts": barchart_parts,
   "barchart/stacked": barchart_stacked,
   "barchart/values": barchart_values,
   "brandmark/basic": brandmark_basic,

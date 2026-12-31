@@ -2,11 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.176.0 (2026-12-30)
+## 0.177.0 (2026-12-30)
 
 A month as a page
 
 - MonthCalendar: a month with everything on it written out, and what runs over several days as one bar. In an AppFrame it fills the window, and a full week grows instead of ending in "+3". On a phone an event shows its icon.
+- The same in `@interspan/solid`.
+
+## 0.176.0 (2026-12-30)
+
+Progress on awards of every tier, and names over lying bars
+
+- Award: `progress` works with a tier and on an honor: the level, and a square for each time the next one takes, in the tier's color. It takes the place of "×3", also without a tier, so what is earned once reads as one thing that grows.
+- BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
 - The same in `@interspan/solid`.
 
 ## 0.175.0 (2026-12-30)

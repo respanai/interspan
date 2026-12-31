@@ -35,6 +35,10 @@
 .interspan-pixels[data-tier="epic"] [data-band="1"] {
   --interspan-pixels-body: var(--interspan-color-pink);
 }
+/* What it colors beside its picture. */
+.interspan-pixels[data-tier="legendary"] {
+  --interspan-pixels-body: var(--interspan-color-pink);
+}
 .interspan-pixels[data-tier="legendary"] [data-shade="edge"] {
   fill: var(--interspan-color-text);
 }
