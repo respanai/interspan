@@ -174,7 +174,7 @@
   .interspan-page[data-phone-header="title"] .interspan-page-main > .interspan-heading[data-page-title] {
     order: -1;
   }
-  .interspan-page[data-phone-header="title"] .interspan-page-main > .interspan-heading[data-page-title]:not(:has(> :is(.interspan-heading-description, .interspan-heading-facts, .interspan-heading-tools))) {
+  .interspan-page[data-phone-header="title"] .interspan-page-main > .interspan-heading[data-page-title]:not(:has(> :is(.interspan-heading-description, .interspan-heading-facts, .interspan-heading-tools))):not(:has(> .interspan-heading-actions :is(.interspan-button-label, .interspan-segmented, .interspan-file-button, .interspan-field, .interspan-select, .interspan-control-column, .interspan-text):not([popover] *))) {
     margin-block-end: calc(var(--interspan-space-24) * -1);
   }
   .interspan-page[data-phone-header="title"][data-layout="screen"] .interspan-page-main > .interspan-callout {
