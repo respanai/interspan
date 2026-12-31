@@ -212,10 +212,11 @@ const ribbons: Drawing = (grid, frame) => {
     apple(grid, Math.round(width * 0.1), frame);
     [0.03, 0.18, 0.21, 0.43, 0.49, 0.52, 0.75, 0.78, 0.96].forEach((at, k) => flower(grid, Math.round(width * at), frame, k));
   }
-  cottage(grid, isWide ? Math.round(width * 0.66) : Math.round(width * 0.36), frame);
-  const at = isWide ? width * 0.3 : width * 0.74;
+  const isTile = width < 100;
+  cottage(grid, Math.round(width * (isTile ? 0.36 : isWide ? 0.66 : 0.62)), frame);
+  const at = width * (isTile ? 0.74 : isWide ? 0.3 : 0.16);
   strawberry(grid, Math.round(at), frame, 0);
-  if (width >= 100) strawberry(grid, Math.round(at + 18), frame, 1);
+  if (!isTile) strawberry(grid, Math.round(at + 18), frame, 1);
   if (isWide) {
     const big = new Sheet().rows(0, 0, BOW.flatMap((row) => { const wide = [...row].map((mark) => mark + mark).join(""); return [wide, wide]; }), red);
     big.put(grid, Math.round(width * 0.86), floorOf(grid) - 17, rose);
