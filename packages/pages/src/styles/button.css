@@ -47,6 +47,7 @@
   /* A mark that ends a line, or starts one, stands on its edge with its glyph, as words do. The finger's area grows inward,
      so nothing reaches past an edge that clips. */
   .interspan-heading-actions > .interspan-button[data-icon-only][data-variant="plain"]:last-child,
+  .interspan-heading-actions > .interspan-floating-anchor:last-child > .interspan-button[data-icon-only][data-variant="plain"],
   .interspan-message-run:not([data-variant="bubble"]) [data-floating-actions] > .interspan-message-run-actions .interspan-menu-opener[data-icon-only]:last-child {
     justify-content: end;
     padding-inline: 0;

@@ -7,11 +7,11 @@
   vertical-align: middle;
 }
 /* A picture alone among words centers on their capitals: an unseen letter gives it their line. */
-.interspan-award:has(> .interspan-award-art:only-child) {
+.interspan-award:not([data-size="large"]):has(> .interspan-award-art:only-child) {
   align-items: center;
   vertical-align: baseline;
 }
-.interspan-award:has(> .interspan-award-art:only-child)::before {
+.interspan-award:not([data-size="large"]):has(> .interspan-award-art:only-child)::before {
   content: "\200b";
   inline-size: 0;
   margin-inline-end: calc(var(--interspan-space-8) * -1);
@@ -127,6 +127,8 @@
   flex-direction: column;
   align-items: flex-start;
   max-inline-size: 100%;
+  /* Its line is the foot of its picture, 7 units under the middle, so among words its middle is the middle of their capitals. */
+  vertical-align: calc(1cap / 2 - 7 * var(--interspan-size-icon) / 16);
 }
 .interspan-award[data-tier="honor"][data-size="large"] {
   gap: var(--interspan-space-12);
