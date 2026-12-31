@@ -43,6 +43,7 @@ export default function Page() {
             ["children", "One message, attachment or tool call"],
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
             ["floatingActions", "A toolbar over the message’s footer on hover or focus. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest."],
+            ["reactions", "MessageReactions, on the footer’s line beside the thread link"],
             ["meta", "A time, or other short context"],
             ["plain", "No bubble, for an attachment or a card"],
           ]}

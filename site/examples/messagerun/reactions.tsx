@@ -1,5 +1,5 @@
 "use client";
-import { EmojiPicker, MessageQuote, MessageReaction, MessageRunItem, Row, Stack } from "interspan/pages";
+import { EmojiPicker, MessageQuote, MessageReaction, MessageRunItem, Stack } from "interspan/pages";
 import { useState } from "react";
 
 const quick = [{ emoji: "👍", name: "Thumbs up" }, { emoji: "❤️", name: "Heart" }, { emoji: "😂", name: "Laugh" }];
@@ -14,11 +14,10 @@ export default function Reactions() {
   return <Stack gap={8}>
     <MessageQuote author="Pat" excerpt="Can we simplify the review?" onOpen={() => document.querySelector(".interspan-message-run")?.scrollIntoView({ block: "center" })} />
     <MessageRunItem floatingActions actions={<EmojiPicker label="Add reaction" icon={<span>+</span>} groups={groups} selected={selected}
-      quick={quick} onSelect={emoji => change([...selected, emoji])} />}>The changes are ready to review.</MessageRunItem>
-    <Row gap={4}>
-      {choices.filter(({ emoji }) => emoji === "👍" || selected.includes(emoji)).map(({ emoji, name }) =>
+      quick={quick} onSelect={emoji => change([...selected, emoji])} />}
+      reactions={choices.filter(({ emoji }) => emoji === "👍" || selected.includes(emoji)).map(({ emoji, name }) =>
         <MessageReaction key={emoji} emoji={emoji} name={name} users={[...(emoji === "👍" ? ["Pat"] : []), ...(selected.includes(emoji) ? ["You"] : [])]}
           pressed={selected.includes(emoji)} onChange={active => change(active ? [...selected, emoji] : selected.filter(item => item !== emoji))} />)}
-    </Row>
+    >The changes are ready to review.</MessageRunItem>
   </Stack>;
 }
