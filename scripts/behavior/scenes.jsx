@@ -40,6 +40,14 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
+  // The page's own icons before those two, the last with a tooltip.
+  phoneHeaderIcons: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
+    </Page>
+  ),
   // Groups whose names open and close them, held by the page.
   foldingGroups: () => {
     const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });

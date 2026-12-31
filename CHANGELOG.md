@@ -2,11 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.183.3 (2026-12-31)
+## 0.183.4 (2026-12-31)
 
 A model's logo in the text's color, an agent's in its own
 
 - Charts, WorkTag and ChatReference: a `logo` of a model company, such as Anthropic, takes the color of the text. Claude Code, Codex and Antigravity keep their own.
+- The same in `@interspan/solid`.
+
+## 0.183.3 (2026-12-31)
+
+- Page: with `phoneHeader="title"`, the page's own icons, the main action and the menu stand evenly in the title's row. A last icon with a tooltip stood 14 px off its middle, and the main action's icon 4 px.
 - The same in `@interspan/solid`.
 
 ## 0.183.2 (2026-12-31)
