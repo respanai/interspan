@@ -951,12 +951,26 @@
         "initials.ts",
         "decoration-art.ts",
         "pixel-canvas.tsx",
+        "pixel-brush.ts",
         "pixel-decorations.ts",
+        "pixel-farm.ts",
+        "pixel-future.ts",
+        "pixel-legend.ts",
         "pixel-grid.ts",
         "pixel-player.ts",
         "pixels.ts",
         "styles/avatar.css",
         "styles/pixels.css"
+      ]
+    },
+    "avatar-stack": {
+      "files": [
+        "avatar-stack.tsx",
+        "styles/avatar-stack.css"
+      ],
+      "needs": [
+        "avatar",
+        "tooltip"
       ]
     },
     "award": {

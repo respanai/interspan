@@ -1171,6 +1171,8 @@ const uses = {
     await is("Down goes to the next day", tip, "Dec 25, 2026: 8");
     await p.keyboard.press("Enter");
     await is("Enter chooses its row", () => window.told.join(), "day 358");
+    const heads = () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri)$/.test(label)).join(" ");
+    await is("Each January is named by its year", heads, "2026 Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2027");
     const box = await plot(0).boundingBox();
     await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
     await is("A day still to come says nothing", tip, "");
@@ -1189,6 +1191,7 @@ const uses = {
     await p.keyboard.press("Home");
     const cell = () => { const d = document.querySelector(".interspan-chart-heat").getAttribute("d"); return Number(/h([\d.]+)/.exec(d)[1]) >= 10; };
     await is("On a phone the cells keep their size", cell, true);
+    await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
   },

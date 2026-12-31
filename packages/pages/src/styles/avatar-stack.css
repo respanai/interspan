@@ -1,0 +1,29 @@
+/* AvatarStack: small round faces, each over the edge of the one before. The covered edge is cut away with a line's gap, so
+   the faces part on any ground: a page, a bubble, a row under the pointer. */
+@layer interspan.components {
+.interspan-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.interspan-avatar-stack .interspan-avatar-mark {
+  width: var(--interspan-size-icon-large);
+  height: var(--interspan-size-icon-large);
+}
+.interspan-avatar-stack .interspan-avatar + .interspan-avatar {
+  margin-inline-start: calc(var(--interspan-space-4) * -1);
+}
+.interspan-avatar-stack .interspan-avatar:has(+ .interspan-avatar) .interspan-avatar-mark {
+  --interspan-avatar-stack-next: calc(150% - var(--interspan-space-4));
+  mask: radial-gradient(circle calc(var(--interspan-size-icon-large) / 2 + var(--interspan-size-line)) at var(--interspan-avatar-stack-next) 50%, transparent 98%, currentColor);
+}
+.interspan-avatar-stack .interspan-avatar:has(+ .interspan-avatar) .interspan-avatar-mark:dir(rtl) {
+  --interspan-avatar-stack-next: calc(var(--interspan-space-4) - 50%);
+}
+.interspan-avatar-stack-more {
+  margin-inline-start: var(--interspan-space-4);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+}

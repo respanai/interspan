@@ -87,6 +87,7 @@
 @import "./styles/artifact-frame.css";
 @import "./styles/comment.css";
 @import "./styles/avatar.css";
+@import "./styles/avatar-stack.css";
 @import "./styles/pixels.css";
 @import "./styles/award.css";
 @import "./styles/profile-banner.css";

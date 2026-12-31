@@ -2759,9 +2759,29 @@
           "target": "components/interspan/pixel-canvas.tsx"
         },
         {
+          "path": "packages/pages/src/pixel-brush.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-brush.ts"
+        },
+        {
           "path": "packages/pages/src/pixel-decorations.ts",
           "type": "registry:file",
           "target": "components/interspan/pixel-decorations.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-farm.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-farm.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-future.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-future.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-legend.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-legend.ts"
         },
         {
           "path": "packages/pages/src/pixel-grid.ts",
@@ -2787,6 +2807,30 @@
           "path": "packages/pages/src/styles/pixels.css",
           "type": "registry:file",
           "target": "components/interspan/styles/pixels.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-avatar-stack",
+      "type": "registry:component",
+      "title": "Interspan avatar-stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/avatar-stack.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/avatar-stack.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/avatar-stack.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/avatar-stack.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/avatar-stack.css"
         }
       ]
     },
