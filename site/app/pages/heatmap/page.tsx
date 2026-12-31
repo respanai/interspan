@@ -14,7 +14,7 @@ export default function Page() {
       <Section name="Days">
         <Example name="heatmap/basic" />
         <Text size="body">
-          The year up to the latest row. Give today a row even at 0. Where a year has no room, the latest weeks show. In a Section with <Code>wide</Code> all of it does.
+          The year up to the latest row, with January named by its year. Give today a row even at 0. Where a year has no room, the latest weeks show. In a Section with <Code>wide</Code> all of it does.
         </Text>
       </Section>
       <Section name="Hours of the week">
