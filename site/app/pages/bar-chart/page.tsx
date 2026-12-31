@@ -24,6 +24,7 @@ export default function Page() {
       </Section>
       <Section name="A value at the end of each bar">
         <Example name="barchart/values" />
+        <Example name="barchart/parts" />
       </Section>
       <Section name="Rows that lead somewhere">
         <Example name="barchart/links" />

@@ -2,12 +2,37 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.176.0 (2026-12-30)
+## 0.178.0 (2026-12-30)
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
 - Inspector: Tabs with `variant="line"` straight in it part it into views. The names stand on its text edge and their line runs side to side, as the sections' lines do.
 - Heading: on a phone in an app, small fields, selects, pickers and filled buttons in `tools` are as tall as a Segmented beside them, 44 px. They stayed at 32, as did a button with a Tooltip in a Row.
 - Page: `brand.mark` says where a logo's mark ends and its name starts. In a sidebar the mark centers over the rows' icons and the name starts where their words do. On a phone the name starts where the menu's words do.
+- The same in `@interspan/solid`.
+
+## 0.177.1 (2026-12-30)
+
+- MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
+- Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
+- Heading: on a phone, a plain icon that ends the actions stands on the page's edge with its tip too. It stood 14 px in.
+- The same in `@interspan/solid`.
+
+## 0.177.0 (2026-12-30)
+
+An app's menu on a phone keeps the sidebar's rhythm
+
+- Page and Header: in an app's menu every row and every group's name is one line. A name too long for it ends in an ellipsis.
+- Page and Header: rows and group names there stand 44 px apart, with 16 more between groups, whether or not a group has an add button. A page with `layout="screen"` had wider gaps than one with `layout="app"`.
+- Page, Header, Nav, Rows and Tiles: the name of something unread takes weight 600, `--interspan-font-weight-unread`. At 500 it was hard to tell from the names beside it.
+- Nav: a row with a badge and no icon is as tall as the rows beside it.
+- The same in `@interspan/solid`.
+
+## 0.176.0 (2026-12-30)
+
+Progress on awards of every tier, and names over lying bars
+
+- Award: `progress` works with a tier and on an honor: the level, and a square for each time the next one takes, in the tier's color. It takes the place of "×3", also without a tier, so what is earned once reads as one thing that grows.
+- BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
 - The same in `@interspan/solid`.
 
 ## 0.175.0 (2026-12-30)
