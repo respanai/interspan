@@ -2,12 +2,62 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.178.0 (2026-12-30)
+## 0.183.0 (2026-12-31)
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
 - Inspector: Tabs with `variant="line"` straight in it part it into views. The names stand on its text edge and their line runs side to side, as the sections' lines do.
 - Heading: on a phone in an app, small fields, selects, pickers and filled buttons in `tools` are as tall as a Segmented beside them, 44 px. They stayed at 32, as did a button with a Tooltip in a Row.
 - Page: `brand.mark` says where a logo's mark ends and its name starts. In a sidebar the mark centers over the rows' icons and the name starts where their words do. On a phone the name starts where the menu's words do.
+- The same in `@interspan/solid`.
+
+## 0.182.0 (2026-12-31)
+
+A month as a page
+
+- MonthCalendar: a month with everything on it written out, and what runs over several days as one bar. In an AppFrame it fills the window, and a full week grows instead of ending in "+3". On a phone an event shows its icon.
+- The same in `@interspan/solid`.
+
+## 0.181.0 (2026-12-31)
+
+An agent's logo on a tag and on a linked thread
+
+- WorkTag, and a WorkBoard item's `tags`: `logo` puts a provider's logo in place of the square, as the agent at work on an item.
+- ChatReference: `logo` puts it in place of the link mark.
+- The same in `@interspan/solid`.
+
+## 0.180.0 (2026-12-31)
+
+An app with no bar over its work on a phone
+
+- Page: `phoneHeader="title"`, for a page with `header="side"`. On a phone the main action, as its icon, and the menu stand at the end of the page title's line. The row holds at the window's top while the work scrolls, and the logo is at the head of the open menu.
+- There, a page's title is one line long. Its icons go before the two, its actions with words under it, and badges with no room step out whole.
+- The title is the page's own Heading, straight in the Page, as a workspace's toolbar, or anywhere in the page with `back`.
+- Left out, nothing changes.
+- The same in `@interspan/solid`.
+
+## 0.179.0 (2026-12-31)
+
+Awards on the reverse of the page, and logos in charts
+
+- Award: each picture stands on a square that is the reverse of the page, black in light mode and white in dark, as an honor's plate does. Small it is 22 px, large 66. Not earned yet, it is an outline.
+- BarChart, LineChart: a series takes `logo`, the provider's logo before its name, beside the chart and in the tooltip. It leaves the color alone, where `brand` sets it.
+- BarChart: lying down, `logo` names the key of the provider whose logo stands before each row's name.
+- Award: a large picture without its name takes only its own height. An unseen letter stood over it and pushed it 27 px down.
+- The same in `@interspan/solid`.
+
+## 0.178.1 (2026-12-31)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
+- The same in `@interspan/solid`.
+
+## 0.178.0 (2026-12-30)
+
+A limit says when it starts over, and whether it lasts until then
+
+- Meter: `note` is a line under the bar, such as when the limit starts over. The bar is then twice as high.
+- Meter: `pace` marks where an even use would stand by now and says what follows from it. `isOver` turns the bar and the words orange.
+- Meter: `format="percent"` with `max={1}` reads "42% used". It read "42% of 100%".
+- Rows: `meter` ends a row with a limit's name, percent and bar, in columns that line up down the list.
 - The same in `@interspan/solid`.
 
 ## 0.177.1 (2026-12-30)

@@ -40,6 +40,15 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section name="Phone header">
+        <Table
+          columns={[{ name: "phoneHeader", nowrap: true }, { name: "On a phone" }, { name: "For" }]}
+          rows={[
+            ["bar", "The logo, the main action and the menu over the page", "Sites, docs"],
+            ["title", "The main action’s icon and the menu at the end of the page title’s line, held there while the work scrolls", "Apps where every page has a Heading"],
+          ]}
+        />
+      </Section>
       <Section name="Footer">
         <Table
           columns={[{ name: "position", nowrap: true }, { name: "Where it stands" }, { name: "For" }]}

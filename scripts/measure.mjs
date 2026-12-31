@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "month-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -360,6 +360,12 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         undefined, { timeout: 5000 });
       // Parts measure themselves once the fonts are in; read the page after that.
       await p.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+      // A scrolling box takes its data-fits a moment later (scroll-state.ts). Give each that hides nothing time to take it; one that
+      // never does is still found below.
+      await p.waitForFunction(() => [...document.querySelectorAll('[data-axis="x"]')].every((e) => {
+        const past = e.scrollWidth - e.clientWidth, cs = getComputedStyle(e);
+        return past <= 0.5 || past - parseFloat(cs.paddingInlineEnd) > 2 || !/(auto|scroll)/.test(cs.overflowX);
+      }), undefined, { timeout: 3000 }).catch(() => {});
       const found = await p.evaluate((desktop) => {
         const out = [];
         const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length > 0;
@@ -775,6 +781,20 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await thread("Meeting notes").waitFor();
   await p.close();
 }
+// A bar covers its days, a week holds all of them at any width, and the open event is told.
+for (const width of [320, 1440]) {
+  const p = await b.newPage({ viewport: { width, height: 900 } });
+  await p.goto(base + "/pages/month-calendar/");
+  const at = "month-calendar " + width;
+  const month = p.locator(".interspan-month");
+  await month.getByRole("button", { name: "Search 2.0, December 10" }).press("Enter");
+  eq(at + " open", await month.locator('[aria-current="true"]').count(), 1);
+  eq(at + " bars", await month.getByRole("button", { name: /^Pat, / }).count(), 2);
+  const [day, bar] = await month.evaluate((el) => [".interspan-month-day", '[aria-label^="Winter break"]'].map((s) => el.querySelector(s).getBoundingClientRect().width));
+  eq(at + " bar over its days", Math.round(bar / day), 3);
+  eq(at + " viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
+  await p.close();
+}
 // The list and board share a selection. Docked boards scroll within their own bounds.
 for (const width of [320, 1440]) {
   const p = await b.newPage({ viewport: { width, height: 900 } });
@@ -914,7 +934,7 @@ for (const width of [1100, 1440, 1920]) {
         : end.left > text.right && Math.abs(end.right - body.getBoundingClientRect().right) < 0.5;
     });
   }));
-  eq("Rows examples", await rows.count(), 3);
+  eq("Rows examples", await rows.count(), 4);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
@@ -922,7 +942,7 @@ for (const width of [1100, 1440, 1920]) {
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
-  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 2);
+  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 3);
   eq("Unread sits right after the title", Number((await p.locator('.interspan-rows-head > .interspan-rows-title + .interspan-badge[data-tone="unread"]').count()) > 0), 1);
   const acting = p.locator(".interspan-rows li[data-actions]").first();
   // Measured inside the row, so a scroll on hover doesn't count as a shift.
@@ -942,7 +962,7 @@ for (const width of [1100, 1440, 1920]) {
   eq("Row actions move nothing", Number(restingBox === (await parts())), 1);
   await p.mouse.move(0, 0);
   await p.setViewportSize({ width: 320, height: 900 });
-  await p.locator(".interspan-rows[data-open][data-stacked]").waitFor();
+  await p.locator('.interspan-rows[data-open][data-stacked][aria-label="Briefs"]').waitFor();
   eq("Rows stacked end alignment", Number(await aligned()), 1);
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.locator(".interspan-rows[data-stacked]").first().waitFor({ state: "hidden" });
@@ -1167,14 +1187,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   const at = `${width} ${colorScheme} ChatWorkspace`;
   const errors = [];
   p.on("pageerror", (error) => errors.push(error.message));
-  // An award's picture is a whole multiple of its 16 pixels, and one square of its steps is filled each time it was earned.
+  // An award's picture stands on a square of 22 whole units, 16 of them the picture's pixels, and one square of its steps is filled each time it was earned.
   await p.goto(base + "/pages/award/");
   const awards = await p.evaluate(() => [...document.querySelectorAll('.interspan-award:not([data-tier="honor"])')].filter((el) => el.checkVisibility()).map((el) => {
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
   eq(at + " awards shown", awards.length, 51);
-  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
+  for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 66 : 22);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
     eq(`${at} award ${i} steps`, awards[i].steps, steps);
@@ -1239,13 +1259,14 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await p.goto(base + "/pages/profile-banner/");
   const banner = await p.locator(".interspan-profile-banner").first().evaluate((el) => {
     const scene = el.firstElementChild.getBoundingClientRect(), canvas = el.querySelector("canvas"), cells = canvas.getBoundingClientRect();
-    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top };
+    return { height: scene.height, cell: cells.width / canvas.width, rows: canvas.height, spare: cells.right - scene.right, over: scene.bottom - el.querySelector(".interspan-avatar-mark").getBoundingClientRect().top, clear: el.querySelector(".interspan-avatar-text").getBoundingClientRect().top - el.querySelector(".interspan-avatar-decoration").getBoundingClientRect().bottom };
   });
   eq(at + " banner height", banner.height, 180);
   eq(at + " banner cell", banner.cell, 2.5, 0.01);
   eq(at + " banner rows", banner.rows, 72);
   eq(at + " banner filled to its end", Number(banner.spare > -0.1 && banner.spare < 2.5), 1);
   eq(at + " picture over the banner", banner.over, 64);
+  eq(at + " name clear of what the picture wears", banner.clear, 12);
   // A decoration not earned cannot be picked, and the keys pass it by.
   await p.goto(base + "/pages/decoration-picker/");
   const picker = p.locator(".interspan-decorations").first();

@@ -53,6 +53,8 @@ export type { TimeFormat, TimeValue } from "./time-words";
 export { Refresh } from "./refresh";
 export { Mode, InMode } from "./mode";
 export { Prose } from "./prose";
+export { MonthCalendar } from "./month-calendar";
+export type { MonthCalendarProps, MonthEvent } from "./month";
 export { WorkBoard, WorkStatus, WorkTag } from "./work-board";
 export type { WorkBoardProps, WorkStatusProps, WorkTagProps, WorkItem, WorkGroup } from "./work";
 export { Rows, type RowItem } from "./rows";

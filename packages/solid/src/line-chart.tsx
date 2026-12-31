@@ -155,11 +155,11 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
           if (stacked) {
             const last = tops[n - 1] ?? [];
             const below = k ? (last[k - 1] ?? 0) : 0;
-            list.push({ key: s.key, label: s.name, at: yAt((below + (last[k] ?? 0)) / 2), tone: s.tone, shade: s.shade });
+            list.push({ key: s.key, label: s.name, logo: s.logo, at: yAt((below + (last[k] ?? 0)) / 2), tone: s.tone, shade: s.shade });
           } else {
             // A line that goes on as its forecast is named where that ends.
             const end = outlooks.find((o) => o.s === s)?.line.findLast((p) => p !== null)?.value ?? columnOf(s.key).findLast((v) => v !== null);
-            if (end !== undefined && end !== null) list.push({ key: s.key, label: s.name, at: yAt(end), tone: s.tone, shade: s.shade });
+            if (end !== undefined && end !== null) list.push({ key: s.key, label: s.name, logo: s.logo, at: yAt(end), tone: s.tone, shade: s.shade });
           }
         });
       }
@@ -174,7 +174,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
           if (lastRow) list.push({ label: s.name ? say("{name}, previous", { name: s.name }) : say("Previous"), at: yAt(valueAt(lastRow, previous) ?? 0), shade: s.shade });
         }
       // A hidden series waits at the foot of the names, to be shown again.
-      if (chart.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, at: 0, isHidden: true });
+      if (chart.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, logo: s.logo, at: 0, isHidden: true });
       for (const m of chart.marks ?? []) list.push({ label: m.label, at: yAt(m.value), tone: m.tone, mark: true });
       return spreadNames(list, H, chart.onHiddenChange ? Math.max(NAME_TARGET, plot.line()) : plot.line() * 0.8);
     })();
@@ -248,7 +248,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const title = isPartial ? say("{date}, so far", { date: v.xLabelOf(row, at) }) : v.xLabelOf(row, at);
     const x = v.xAt(v.xs[at] ?? 0);
     if (props.stacked) {
-      const parts: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
+      const parts: TipRow[] = [...v.series].reverse().map((s) => ({ name: s.name, logo: s.logo, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, field: true, isAimed: isAimed(s.key) }));
       const total = v.series.reduce((sum, s) => sum + (valueAt(row, s.key) ?? 0), 0);
       return { title, at: x, rows: v.series.length > 1 ? [...parts, { name: say("Total"), value: exact(total, v.format), total: true }] : parts };
     }
@@ -256,7 +256,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
     const ordered = v.series.length > 1 ? [...v.series].sort((a, b) => (valueOf(b) ?? -Infinity) - (valueOf(a) ?? -Infinity)) : v.series;
     const tipRows: TipRow[] = ordered.flatMap((s) => [
       // A row that is only expected has no value to say.
-      ...(valueAt(row, s.key) === null && valueOf(s) !== null ? [] : [{ name: s.name, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, isAimed: isAimed(s.key) }]),
+      ...(valueAt(row, s.key) === null && valueOf(s) !== null ? [] : [{ name: s.name, logo: s.logo, value: exact(valueAt(row, s.key), v.format), tone: s.tone, shade: s.shade, isAimed: isAimed(s.key) }]),
       ...forecastTip(s.name, { forecast: s.forecast ? valueAt(row, s.forecast) : null, low: s.range ? valueAt(row, s.range[0]) : null, high: s.range ? valueAt(row, s.range[1]) : null }, v.format).map((r) => ({
         ...r,
         tone: s.tone,

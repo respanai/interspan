@@ -721,7 +721,7 @@ export function Header(props: {
 
   return (
     <>
-      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined}>
+      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined} data-open={flag(open())}>
         <HomeMark brand={brand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div class="interspan-header-end">
           <Show when={props.links?.length}>
@@ -1002,6 +1002,7 @@ type PageShape =
       modeSwitch?: boolean;
       apps?: never;
       sidebarSearch?: never;
+      phoneHeader?: never;
       secondary?: never;
       card?: never;
       scope?: never;
@@ -1014,6 +1015,7 @@ type PageShape =
     modeSwitch?: never;
     apps?: never;
     sidebarSearch?: never;
+    phoneHeader?: never;
     secondary?: never;
     card?: never;
     scope?: never;
@@ -1032,6 +1034,11 @@ type PageShape =
       apps?: AppSwitch;
       /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
+      /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
+       * title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while
+       * the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or
+       * as a workspace's toolbar. */
+      phoneHeader?: "bar" | "title";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
       secondary?: SecondaryLink[];
       /** The workspace and project shown: one control over the search, or beside the logo in the header under the desktop
@@ -1053,6 +1060,7 @@ type PageShape =
       modeSwitch?: never;
       apps?: never;
       sidebarSearch?: never;
+      phoneHeader?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
       /** The workspace and project shown, beside the logo: one control, opening the workspaces and the projects of each. With it, `brand` is the mark alone. */
@@ -1109,6 +1117,7 @@ export function Page(props: PageShape & {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
   // side's room is the window less the header and the footer, whatever the footer holds.
   let page!: HTMLDivElement;
+  const [back, setBack] = createSignal<{ name: string; href: string } | null>(null);
   const isFootFixed = () => props.footer?.position === "fixed";
   createEffect(() => {
     const foot = page.querySelector<HTMLElement>(":scope > .interspan-page-foot");
@@ -1128,7 +1137,7 @@ export function Page(props: PageShape & {
   });
   createEffect(() => {
     if (props.layout !== "app") return;
-    const stop = observeAppScroll(page);
+    const stop = observeAppScroll(page, setBack);
     if (stop) onCleanup(stop);
   });
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
@@ -1151,6 +1160,7 @@ export function Page(props: PageShape & {
       class="interspan interspan-page"
       data-header={isSide() ? "side" : undefined}
       data-bar={flag(isUnderBar())}
+      data-phone-header={props.phoneHeader}
       data-mode={props.mode}
       data-frame={flag(!!props.nav && !isSide())}
       data-rail={props.rail?.width}
@@ -1199,7 +1209,9 @@ export function Page(props: PageShape & {
         scope={props.scope}
         account={props.account}
         attention={props.attention}
-      />
+      >
+        <Show when={props.layout === "app" && back()}>{(to) => <Anchor class="interspan-heading-back interspan-header-back" href={to().href} aria-label={to().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
+      </Header>
       <Show when={isUnderBar()}>
         <PageSidebar
           home={props.home}

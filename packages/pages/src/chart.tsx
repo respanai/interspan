@@ -2,7 +2,7 @@
 import { memo, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useSyncExternalStore } from "react";
 import { Anchor } from "./link";
 import { flag } from "./flag";
-import type { ProviderName } from "./provider-logo";
+import { ProviderLogo, type ProviderName } from "./provider-logo";
 
 // What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
 // A chart takes rows and reports clicks. It never fetches, filters or keeps time ranges: that is the app's.
@@ -24,9 +24,9 @@ export type AxisKey<R extends Row> = { [K in keyof R]-?: R[K] extends string | n
  * One series. `previous` names the key of the same measure a period earlier, drawn dashed behind it.
  * Its color comes from what it is. `tone`: an outcome (good, at risk, failed). `brand`: a provider's own color.
  * Otherwise one series is ink, and two or more (or one beside providers) are told apart by the series colors, the first being yours;
- * past five, the rest are gray.
+ * past five, the rest are gray. `logo`: the provider's logo before its name, where the series is one or runs on one. It leaves the color alone.
  */
-export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; previous?: NumberKey<R> };
+export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; logo?: ProviderName; previous?: NumberKey<R> };
 
 /**
  * A series of a LineChart. `forecast` names the key of what it is expected to be: a dashed line in its color, going on from
@@ -73,7 +73,7 @@ export type ChartProps<R extends Row, S = ChartSeries<R>> = {
   onHiddenChange?: (hidden: string[]) => void;
 };
 
-export type Series = { key: string; name: string; tone: ChartTone | undefined; previous: string | undefined; forecast?: string; range?: readonly [low: string, high: string]; shade: SeriesPaint };
+export type Series = { key: string; name: string; logo?: ProviderName; tone: ChartTone | undefined; previous: string | undefined; forecast?: string; range?: readonly [low: string, high: string]; shade: SeriesPaint };
 
 export function seriesOf<R extends Row>(y: ChartProps<R, LineSeries<R>>["y"]): Series[] {
   // A lone key has no name to show: its tooltip gives the value alone.
@@ -85,7 +85,7 @@ export function seriesOf<R extends Row>(y: ChartProps<R, LineSeries<R>>["y"]): S
   let slot = 0;
   return list.map((s, i) => {
     const shade: SeriesPaint = s.brand ?? (isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
-    return { key: s.key, name: s.name, tone: s.tone, previous: s.previous, forecast: s.forecast, range: s.range, shade };
+    return { key: s.key, name: s.name, logo: s.logo, tone: s.tone, previous: s.previous, forecast: s.forecast, range: s.range, shade };
   });
 }
 
@@ -219,7 +219,7 @@ export function useActive(count: number, { aim, onPick, onZoom, move }: Aiming) 
   return { active, series: at?.series, span, on };
 }
 
-export type Tick = { at: number; label: string; href?: string; isCurrent?: boolean };
+export type Tick = { at: number; label: string; logo?: ProviderName; href?: string; isCurrent?: boolean };
 
 /** The room an x label takes, centered on its point and moved in only as far as it would run past the plot (chart.css does
  * the same). Widths are counted at 8 a character (mono at the axis size). */
@@ -241,7 +241,10 @@ export function clearLabels(ticks: Tick[], width: number): Tick[] {
 }
 
 /** A name at the end of its line: a mark's, or a series' (`key`), which can be hidden. */
-export type ChartName = { label: string; at: number; tone?: ChartTone; shade?: SeriesPaint; mark?: boolean; key?: string; isHidden?: boolean };
+export type ChartName = { label: string; logo?: ProviderName; at: number; tone?: ChartTone; shade?: SeriesPaint; mark?: boolean; key?: string; isHidden?: boolean };
+
+/** A name on a chart, after its logo when it has one. */
+const nameWith = (logo: ProviderName | undefined, name: string) => (logo ? <><ProviderLogo name={logo} size="icon" colored decorative />{name}</> : name);
 
 /**
  * The frame every chart draws in: value labels beside the plot, x labels under it, names and marks at the end of their lines.
@@ -289,7 +292,7 @@ export function ChartFrame({ plotRef, ...props }: {
         {/* Every label again, unseen and with no height, sizes the column; the seen ones stand on their lines. */}
         <span className="interspan-chart-sizer" aria-hidden="true">
           {props.values.map((t, i) => (
-            <span key={i}>{t.label}</span>
+            <span key={i}>{nameWith(t.logo, t.label)}</span>
           ))}
         </span>
         {props.loading
@@ -297,11 +300,11 @@ export function ChartFrame({ plotRef, ...props }: {
           : props.values.map((t, i) => (
               t.href ? (
                 <Anchor key={`${t.at}-${i}`} className="interspan-chart-value" href={t.href} aria-current={t.isCurrent || undefined} title={t.label} style={{ bottom: `${t.at * 100}%` }}>
-                  {t.label}
+                  {nameWith(t.logo, t.label)}
                 </Anchor>
               ) : (
                 <span key={`${t.at}-${i}`} className="interspan-chart-value" data-current={flag(t.isCurrent)} data-pressed={flag(Boolean(props.onValue))} onClick={props.onValue && (() => props.onValue?.(i))} style={{ bottom: `${t.at * 100}%` }}>
-                  {t.label}
+                  {nameWith(t.logo, t.label)}
                 </span>
               )
             ))}
@@ -341,7 +344,7 @@ export function ChartFrame({ plotRef, ...props }: {
         <div className="interspan-chart-names" aria-hidden={props.onName ? undefined : "true"}>
           <span className="interspan-chart-sizer" aria-hidden="true">
             {names.map((n, i) => (
-              <span key={i}>{n.label}</span>
+              <span key={i}>{nameWith(n.logo, n.label)}</span>
             ))}
           </span>
           {props.loading
@@ -350,11 +353,11 @@ export function ChartFrame({ plotRef, ...props }: {
                 const key = n.key;
                 return key !== undefined && props.onName ? (
                   <button key={`${key}-button`} type="button" className="interspan-chart-name" aria-pressed={!n.isHidden} data-tone={n.tone} data-shade={n.shade} style={placeOf(n)} onClick={() => props.onName?.(key)}>
-                    {n.label}
+                    {nameWith(n.logo, n.label)}
                   </button>
                 ) : (
                   <span key={i} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={placeOf(n)}>
-                    {n.label}
+                    {nameWith(n.logo, n.label)}
                   </span>
                 );
               })}
@@ -394,11 +397,12 @@ export function spreadNames<T extends { at: number }>(names: T[], height: number
   return sorted;
 }
 
-export type TipRow = { name: string; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean };
+export type TipRow = { name: string; logo?: ProviderName; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean };
 
 /** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
 export function ChartTip(props: {
   title: string;
+  logo?: ProviderName;
   rows: TipRow[];
   /** Where the point is, 0 to 1 across the plot. */
   at: number;
@@ -427,7 +431,7 @@ export function ChartTip(props: {
       style={{ left: `${props.at * 100}%`, top: props.down === undefined ? undefined : `${props.down * 100}%` }}
       data-down={flag(props.down !== undefined)}
     >
-      <p className="interspan-chart-tip-title">{props.title}</p>
+      <p className="interspan-chart-tip-title">{nameWith(props.logo, props.title)}</p>
       {props.rows.length ? (
       <table>
         <tbody>
@@ -437,7 +441,7 @@ export function ChartTip(props: {
               {r.name ? (
                 <th scope="row">
                   {r.total ? null : <i className="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />}
-                  {r.name}
+                  {nameWith(r.logo, r.name)}
                 </th>
               ) : null}
               <td data-alone={flag(!r.name)}>{r.value}</td>
