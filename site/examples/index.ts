@@ -17,6 +17,7 @@ import award_basic from "./award/basic";
 import award_honors from "./award/honors";
 import award_inline from "./award/inline";
 import award_new from "./award/new";
+import award_once from "./award/once";
 import award_pictures from "./award/pictures";
 import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
@@ -26,6 +27,7 @@ import barchart_horizontal from "./barchart/horizontal";
 import barchart_line from "./barchart/line";
 import barchart_links from "./barchart/links";
 import barchart_negative from "./barchart/negative";
+import barchart_parts from "./barchart/parts";
 import barchart_stacked from "./barchart/stacked";
 import barchart_values from "./barchart/values";
 import brandmark_basic from "./brandmark/basic";
@@ -156,6 +158,7 @@ import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
+import meter_pace from "./meter/pace";
 import meter_share from "./meter/share";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
@@ -211,6 +214,7 @@ import rows_across from "./rows/across";
 import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
+import rows_limits from "./rows/limits";
 import rows_open from "./rows/open";
 import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
@@ -307,6 +311,7 @@ export const examples = {
   "award/honors": award_honors,
   "award/inline": award_inline,
   "award/new": award_new,
+  "award/once": award_once,
   "award/pictures": award_pictures,
   "award/tiers": award_tiers,
   "badge/basic": badge_basic,
@@ -316,6 +321,7 @@ export const examples = {
   "barchart/line": barchart_line,
   "barchart/links": barchart_links,
   "barchart/negative": barchart_negative,
+  "barchart/parts": barchart_parts,
   "barchart/stacked": barchart_stacked,
   "barchart/values": barchart_values,
   "brandmark/basic": brandmark_basic,
@@ -446,6 +452,7 @@ export const examples = {
   "messagerun/stamps": messagerun_stamps,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
+  "meter/pace": meter_pace,
   "meter/share": meter_share,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
@@ -501,6 +508,7 @@ export const examples = {
   "rows/actions": rows_actions,
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
+  "rows/limits": rows_limits,
   "rows/open": rows_open,
   "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,

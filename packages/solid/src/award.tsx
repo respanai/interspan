@@ -14,7 +14,7 @@ import { say } from "./words";
 export function Award(props: {
   /** What it is called, or who holds it. Read out where it is not shown. */
   name: string;
-  /** How many times it was earned, shown from 2 up. 0 is not yet. */
+  /** How many times it was earned, shown from 2 up without `progress`. 0 is not yet. */
   count: number;
   /** small in a line of words, large with its name. */
   size?: "small" | "large";
@@ -22,6 +22,8 @@ export function Award(props: {
   description?: string;
   /** Where the name leads: the person who holds it. */
   href?: string;
+  /** Large with its name: the level, and a square for each time the next one takes, in place of how many times. For what is earned once and then only grows. */
+  progress?: boolean;
 } & (
   | {
       /** The very few: a plate with its name on it at any size. */
@@ -29,7 +31,6 @@ export function Award(props: {
       /** The picture, one of the honors' own. */
       art: HonorArt;
       showName?: true;
-      progress?: never;
     }
   | {
       /** How hard it is to earn, which sets its color however often it was: common a dull brown, rare blue, epic purple over pink, legendary bands of pink, purple and teal. */
@@ -38,14 +39,11 @@ export function Award(props: {
       art: AwardArt;
       /** The name stands beside it. */
       showName?: boolean;
-      progress?: never;
     }
   | {
       tier?: never;
       art: AwardArt;
       showName?: boolean;
-      /** The level, and a square for each time the next one takes. */
-      progress?: boolean;
     }
 )) {
   const at = () => awardLevel(props.count);
@@ -69,17 +67,12 @@ export function Award(props: {
           </svg>
           <Show when={props.showName}>
             <span class="interspan-award-text">
-              <Title name={props.name} count={props.count} href={props.href} />
+              <Title name={props.name} count={props.progress ? 1 : props.count} href={props.href} />
               <Show when={props.description}>
                 <span class="interspan-award-description">{props.description}</span>
               </Show>
-              <Show when={props.progress && !props.tier}>
-                <span class="interspan-award-progress">
-                  {at().level ? say("Level {level}", { level: at().level }) : say("Not yet")}
-                  <span class="interspan-award-steps" role="img" aria-label={at().top ? say("Top level") : say("{filled} of {goal}", { filled: at().filled, goal: at().goal })}>
-                    <For each={Array.from({ length: at().goal }, (_, i) => i)}>{(i) => <span data-filled={flag(i < at().filled)} />}</For>
-                  </span>
-                </span>
+              <Show when={props.progress}>
+                <Progress count={props.count} />
               </Show>
             </span>
           </Show>
@@ -88,6 +81,19 @@ export function Award(props: {
     >
       {(honor) => <Honor {...honor()} />}
     </Show>
+  );
+}
+
+/** The level, and a square for each time the next one takes. */
+function Progress(props: { count: number }) {
+  const at = () => awardLevel(props.count);
+  return (
+    <span class="interspan-award-progress">
+      {at().level ? say("Level {level}", { level: at().level }) : say("Not yet")}
+      <span class="interspan-award-steps" role="img" aria-label={at().top ? say("Top level") : say("{filled} of {goal}", { filled: at().filled, goal: at().goal })}>
+        <For each={Array.from({ length: at().goal }, (_, i) => i)}>{(i) => <span data-filled={flag(i < at().filled)} />}</For>
+      </span>
+    </span>
   );
 }
 
@@ -106,17 +112,20 @@ function Title(props: { name: string; count: number; href?: string }) {
   );
 }
 
-function Honor(props: { name: string; art: HonorArt; count: number; size?: "small" | "large"; description?: string; href?: string }) {
+function Honor(props: { name: string; art: HonorArt; count: number; size?: "small" | "large"; description?: string; href?: string; progress?: boolean }) {
   return (
     <span class="interspan-award" data-size={props.size ?? "small"} data-tier="honor" data-level={props.count > 0 ? undefined : 0}>
       <span class="interspan-award-plate">
         <svg class="interspan-award-emblem" viewBox={`0 0 ${honorArt[props.art][0]!.length} 14`} shape-rendering="crispEdges" aria-hidden="true">
           <path d={honorPath(props.art)} />
         </svg>
-        <Title name={props.name} count={props.count} href={props.href} />
+        <Title name={props.name} count={props.progress ? 1 : props.count} href={props.href} />
       </span>
       <Show when={props.size === "large" && props.description}>
         <span class="interspan-award-description">{props.description}</span>
+      </Show>
+      <Show when={props.size === "large" && props.progress}>
+        <Progress count={props.count} />
       </Show>
     </span>
   );

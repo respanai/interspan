@@ -7,7 +7,7 @@ import { MonoTypeface, Pairing, Typeface } from "@/components/typeface";
 
 const SIZES: TextSize[] = ["display", "title", "heading", "lead", "reading", "body", "small", "label", "overline"];
 
-const LEAD = `Inter and Respan Mono. ${SIZES.length} sizes, two weights.`;
+const LEAD = `Inter and Respan Mono. ${SIZES.length} sizes, two weights, a third for unread.`;
 
 export const metadata = docMetadata("Type", LEAD, "/pages/type/");
 

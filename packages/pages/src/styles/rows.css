@@ -188,6 +188,40 @@
   max-inline-size: 100%;
   margin-inline-start: auto;
 }
+/* A limit at the end of a row: its name, the percent, a bar. The last two have one width each, so they line up down the list. */
+.interspan-rows-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-rows-meter-value {
+  flex: none;
+  min-inline-size: 5ch; /* 100% */
+  text-align: end;
+  color: var(--interspan-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-rows-meter-bar {
+  flex: none;
+  inline-size: var(--interspan-space-64);
+  block-size: var(--interspan-space-4);
+  /* Of the ink, so the bare track still shows on a chosen or pointed-at row. */
+  background: color-mix(in oklch, var(--interspan-color-text) 14%, transparent);
+}
+.interspan-rows-meter-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--interspan-color-bg-inverse);
+}
+.interspan-rows-meter[data-tone="warning"] .interspan-rows-meter-fill {
+  background: var(--interspan-color-warning);
+}
+.interspan-rows-meter[data-tone="error"] .interspan-rows-meter-fill {
+  background: var(--interspan-color-error);
+}
 .interspan-rows[data-stacked] .interspan-rows-text {
   flex-basis: 100%;
 }
@@ -204,7 +238,7 @@
 }
 .interspan-rows-body:has(> .interspan-rows-end > .interspan-badge[data-tone="unread"]) .interspan-rows-title,
 .interspan-rows-head:has(> .interspan-badge[data-tone="unread"]) .interspan-rows-title {
-  font-weight: var(--interspan-font-weight-strong);
+  font-weight: var(--interspan-font-weight-unread);
 }
 .interspan-rows-end > .interspan-badge {
   flex: 0 1 auto;
@@ -317,9 +351,11 @@
   margin-inline-end: var(--interspan-space-8);
   color: var(--interspan-color-text-secondary);
 }
-.interspan-rows-line[data-unread] > .interspan-rows-title,
 .interspan-rows [aria-expanded="true"] .interspan-rows-title {
   font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-rows-line[data-unread] > .interspan-rows-title {
+  font-weight: var(--interspan-font-weight-unread);
 }
 .interspan-rows-line[data-unread] .interspan-rows-topic {
   color: var(--interspan-color-text);

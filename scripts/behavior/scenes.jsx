@@ -61,6 +61,20 @@ const scenes = {
       <Text>Logs</Text>
     </Page>
   ),
+  // An app's menu on a phone: long names, with an icon, a badge or neither, and a group with a button and one without.
+  phoneMenu: () => {
+    const long = (name) => `${name} that goes on for much longer than any phone is wide`;
+    return <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" secondary={[{ name: "Docs", icon: <svg />, href: "#docs" }]}
+      nav={{ current: "/a", groups: [
+        { name: "Chats", onAction: nothing, items: [
+          { name: long("Unread"), href: "/a", icon: <svg />, badge: { label: "Unread", tone: "unread" }, actions: [{ name: "Archive", onSelect: nothing }] }, { name: "Read", href: "/b", icon: <svg /> }] },
+        { name: long("Project"), items: [{ name: long("Plain"), href: "/c" }, { name: long("Badge"), href: "/d", badge: { label: "New", tone: "neutral" } }, { name: long("Folder"), icon: <svg />, items: [{ name: "Inside", href: "/e" }] }] },
+        { name: long("Closed"), open: false, onOpenChange: nothing, items: [{ name: "Hidden", href: "/g" }] },
+        { name: "Open", open: true, onOpenChange: nothing, onAction: nothing, items: [{ name: "Last", href: "/f" }] },
+      ] }}>
+      <Text>Chats</Text>
+    </Page>;
+  },
   decorations: () => {
     const [worn, wear] = useValue("bolts");
     const count = usePolled();

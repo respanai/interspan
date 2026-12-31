@@ -317,6 +317,9 @@
   .interspan-comment-author,
   .interspan-comment-meta,
   .interspan-message-author,
+  .interspan-message-run-author:not(:has(> .interspan-message-run-mark)),
+  .interspan-message-run-source,
+  .interspan-message-run-tag,
   .interspan-message-meta,
   .interspan-stepper-unit,
   .interspan-table-paging-words,
@@ -331,7 +334,8 @@
   .interspan-work-tag > span,
   .interspan-rows:is([data-choose], [data-open]) .interspan-rows-title,
   .interspan-rows:is([data-choose], [data-open]) .interspan-rows-detail,
-  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail,
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-meter-value
 ):not(:empty) {
   padding-block: calc((1lh - 1cap) / 2);
   text-box: trim-both cap alphabetic;
