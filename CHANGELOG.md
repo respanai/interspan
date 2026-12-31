@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.186.0 (2026-12-31)
+
+Eleven new decorations
+
+- MonthCalendar: every month is six weeks of one height, whatever it holds, so nothing moves from one month to the next. Fewer events in a week have more lines each. What a day has no room for is behind its "+3", which opens the whole day.
+- YearCalendar: every small month has room for six weeks, so the rows of months are as tall in any year.
+- The month of a date Field, and of a Picker's custom span, is six weeks too: its panel and its arrows stay where they are.
+- Dialog: outside a page, its title and words take no margin from the browser, which stood them 15 px too far apart.
+- Heatmap: `parts` names the things a value adds up, by their keys on a row. The tooltip lists each, Messages to agents 12 and Commits 3, in place of the sum, and the table for screen readers has a column for each.
+- Avatar, ProfileBanner and DecorationPicker: `harvest`, `blossom`, `fireflies` and `snowfall` are a year on a farm, `neon`, `drones`, `orbit` and `code` look ahead, and `drip`, `arcade` and `dragon` are loud. Each has a scene, and colors of its own whatever its tier.
+- Table: rows always pass under the held column names and totals, also where a cell holds something with a `z-index` of its own. Its figures were drawn over the column names.
+- The same in `@interspan/solid`.
+
 ## 0.185.0 (2026-12-31)
 
 Faces in a stack
