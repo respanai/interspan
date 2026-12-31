@@ -6,8 +6,8 @@ import type { Clock } from "./chart-time";
 import { legendaryBand } from "./pixels";
 import { isTimeZone, sayDate, zoneNameAt } from "./words";
 
-/** How much happened on a day, written "2026-12-30". */
-export type HeatDay = { day: string; value: number };
+/** How much happened on a day, written "2026-12-30". `off`: why nothing was due on it, such as Out of office. */
+export type HeatDay = { day: string; value: number; off?: string };
 /** How much happened in an hour of a weekday: 0 is Sunday, as `getDay()` counts, and hours run from 0 to 23. */
 export type HeatHour = { weekday: number; hour: number; value: number };
 
@@ -19,7 +19,7 @@ type Shared<R> = {
   label: string;
   /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
-  /** What a value adds up, when it is more than one thing. The tooltip then lists each by name in place of the sum. */
+  /** What a value adds up, when it is more than one thing. The tooltip then lists those above 0 by name in place of the sum. */
   parts?: readonly HeatPart<R>[];
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
@@ -100,9 +100,16 @@ const partOf = (cell: HeatCell | undefined, key: string) => Number((cell?.row as
 /** The rows a screen reader's table lists, in order, each with all the numbers it came with. */
 export const heatRows = (cells: readonly HeatCell[]) => cells.filter((cell) => cell.row).map((cell) => ({ ...cell.row, ...cell }));
 
-/** What the tooltip says of a cell: its value alone, or each of its parts. */
-export const heatTip = (cell: HeatCell | undefined, parts: Named, format: ChartFormat) =>
-  parts?.map(({ key, name }) => ({ name, value: exact(partOf(cell, key), format), isPlain: true })) ?? [{ name: "", value: exact(cell?.value ?? 0, format) }];
+const offOf = (cell: HeatCell | undefined) => (cell?.day && (cell.row as HeatDay | undefined)?.off) || undefined;
+
+/** What the tooltip says of a cell: its value alone, or each of its parts above 0. A day off with nothing on it says no 0. */
+export function heatTip(cell: HeatCell | undefined, parts: Named, format: ChartFormat) {
+  const done = parts?.filter(({ key }) => partOf(cell, key)).map(({ key, name }) => ({ name, value: exact(partOf(cell, key), format), isPlain: true }));
+  if (done?.length) return done;
+  return offOf(cell) && !cell?.value ? [] : [{ name: "", value: exact(parts ? 0 : (cell?.value ?? 0), format) }];
+}
+/** Over the tooltip: the cell's name, and why the day was off. */
+export const heatTitle = (name: string, cell: HeatCell | undefined) => [name, offOf(cell)].filter(Boolean).join(" · ");
 
 const weekdayName = (weekday: number, form: "short" | "long") => sayDate(Date.UTC(2000, 0, 2 + weekday), { weekday: form, timeZone: "UTC" });
 const hourName = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
@@ -167,6 +174,14 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
     placeOf,
     lines,
     heads,
+    /** A stroke across each day off that had nothing on it. */
+    off: cells
+      .map((cell, i) => {
+        if (i < first || cell.step || !offOf(cell)) return "";
+        const { x, y } = placeOf(i);
+        return `M${x},${y + tall}L${x + size},${y}`;
+      })
+      .join(""),
     /** One path for each step, and three for the last: its bands. */
     paths: (() => {
       const paths = ["", "", "", ""];
