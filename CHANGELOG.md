@@ -2,6 +2,12 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.184.1 (2026-12-31)
+
+- Page: a primary action alone in the sidebar is as wide as the rows under it, with its icon and words over theirs.
+- Page: with `phoneHeader="title"`, a primary main action shows its icon in ink. It had the color for a dark fill it does not have there, so it could not be seen.
+- The same in `@interspan/solid`.
+
 ## 0.184.0 (2026-12-31)
 
 A month you can move things in, and a year
