@@ -186,6 +186,7 @@ export const WORDS = [
   "Terminal",
   "Terminal height. Drag to change.",
   "the period before",
+  "Theme",
   "Tick this to go on",
   "Times in {zone}",
   "Tip",

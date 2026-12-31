@@ -1322,6 +1322,17 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await picker.locator("input:checked").focus();
   await p.keyboard.press("ArrowDown");
   eq(at + " keys go from the last earned to none", await picker.locator("input").first().evaluate((el) => Number(el.checked)), 1);
+  // A theme picked is the page's at once: its color, its choice kept, and its scene in whole cells of 2 on its tile.
+  await p.goto(base + "/pages/theme-picker/");
+  const themes = p.locator(".interspan-themes").first(), ground = () => p.evaluate(() => getComputedStyle(document.body.querySelector(".interspan")).backgroundColor), plain = await ground();
+  for (const name of ["cat", "ribbon", "critters", "otter"]) {
+    await themes.locator(`input[value="${name}"]`).check();
+    const now = await p.evaluate(() => ({ theme: document.documentElement.dataset.theme, kept: localStorage.getItem("interspan-theme") }));
+    eq(`${at} theme ${name} on the page and kept`, Number(now.theme === name && now.kept === name && (await ground()) !== plain), 1);
+  }
+  eq(at + " theme cell", await themes.locator("canvas").first().evaluate((el) => el.getBoundingClientRect().height / el.height), 2, 0.01);
+  await themes.locator("input").first().check();
+  eq(at + " no theme is the plain page", Number((await ground()) === plain), 1);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);
