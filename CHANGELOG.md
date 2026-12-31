@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.179.0 (2026-12-30)
+## 0.179.0 (2026-12-31)
 
 Awards on the reverse of the page, and logos in charts
 
