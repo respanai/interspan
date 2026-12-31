@@ -91,6 +91,14 @@ const uses = {
       return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
     }, true);
   },
+  async scrollFade(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const fades = () => getComputedStyle(document.querySelector(".interspan-sidebar .interspan-nav")).maskImage !== "none";
+    await p.evaluate(() => { document.querySelector(".interspan-sidebar .interspan-nav").scrollTop = 200; });
+    await is("A list with more past its edge fades there", fades, true);
+    await p.evaluate(() => window.few());
+    await is("Scrolled, then short enough to fit, it does not", fades, false);
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");
