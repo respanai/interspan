@@ -11,6 +11,7 @@ export default function Page() {
     <Section name="People and agents"><Example name="avatar/basic" /></Section>
     <Section name="Round"><Example name="avatar/round" /></Section>
     <Section name="Stack"><Example name="avatar/stack" /></Section>
+    <Section name="What a person wears"><Example name="avatar/marks" /></Section>
     <Section name="Decorations"><Example name="avatar/decorations" /></Section>
     <Section name="Profile"><Example name="avatar/profile" /></Section>
     <Section name="Decorations on a profile"><Example name="avatar/profiles" /></Section>

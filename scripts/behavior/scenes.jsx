@@ -145,7 +145,8 @@ const scenes = {
     const [chosen, choose] = useValue("maya");
     const card = (id) => <a href={`#card-${id}`} onClick={(e) => e.preventDefault()}>{`About ${id}`}</a>;
     return <div style={{ padding: "160px 24px 0", width: "480px" }}>
-      <I.MessageRun role="user" author="Ada" authorPreview={card("ada")}><I.MessageRunItem>Hello</I.MessageRunItem></I.MessageRun>
+      <I.MessageRun role="user" author="Ada" authorHref="#ada" authorMarks={<I.Award name="MVP" art="medal" tier="epic" count={1} />} authorPreview={card("ada")}><I.MessageRunItem>Hello</I.MessageRunItem></I.MessageRun>
+      <p id="worn"><a href="#kim"><I.HoverCard title="About kim"><I.Avatar name="Kim" showName marks={<I.Award name="MVP" art="medal" tier="epic" count={1} />} /></I.HoverCard></a></p>
       <div id="choose"><I.Rows label="Team" value={chosen()} onChange={(value) => { tell("choose")(value); choose(() => value); }} items={[
         { value: "maya", title: "Maya", description: "Design", avatar: { name: "Maya", preview: card("maya") } },
         { value: "alex", title: "Alex", avatar: { name: "Alex", preview: card("alex") } }, { value: "sam", title: "Sam" }]} /></div>

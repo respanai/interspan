@@ -191,9 +191,26 @@ export function HoverCard(
   ),
 ) {
   const f = createFloating({ open: 300, close: 150 }, () => undefined, "top", undefined, () => props.onArrive?.());
+  let root: HTMLSpanElement | undefined;
+  // Inside a link the focus lands on the link, which stands for all that is in it.
+  onMount(() => {
+    const link = root?.closest<HTMLElement>("a[href]");
+    if (!link) return;
+    const onFocus = () => link.matches(":focus-visible") && f.arrive(true);
+    link.addEventListener("focus", onFocus);
+    link.addEventListener("blur", f.hide);
+    onCleanup(() => {
+      link.removeEventListener("focus", onFocus);
+      link.removeEventListener("blur", f.hide);
+    });
+  });
+  const mark = (el: HTMLSpanElement) => {
+    root = el;
+    f.anchorProps.ref(el);
+  };
   return (
     <>
-      <span class="interspan-floating-anchor" {...f.anchorProps}>
+      <span class="interspan-floating-anchor" {...f.anchorProps} ref={mark}>
         <NameWithoutTip.Provider value="opener">{props.children}</NameWithoutTip.Provider>
       </span>
       <Card floating={f}>

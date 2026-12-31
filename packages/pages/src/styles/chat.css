@@ -109,7 +109,7 @@
   min-inline-size: 0;
 }
 /* An honor's plate is taller than the line. It takes the line's room and no more, so the name stays beside its picture. */
-.interspan-message-run-who .interspan-award-plate {
+:is(.interspan-message-run-who, .interspan-avatar) .interspan-award-plate {
   margin-block: calc(var(--interspan-space-4) / -2);
 }
 /* A dot parts where it ran from the name, as far from one as from the other. */
@@ -129,10 +129,33 @@ a.interspan-message-run-author {
   text-decoration: none;
 }
 @media (hover: hover) {
-  a.interspan-message-run-author:hover {
+  a.interspan-message-run-author:hover:not(:has(> .interspan-message-run-name)),
+  a.interspan-message-run-author:hover > .interspan-message-run-name {
     text-decoration: underline;
   }
 }
+/* What a person wears belongs to their name, and leads where it leads. */
+.interspan-message-run-author:has(> .interspan-message-run-name) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-4) var(--interspan-space-12);
+  min-inline-size: 0;
+}
+/* The name reaches over the picture and the gap between them: one thing to point at and to press. */
+.interspan-message-run:not([data-hide-avatar], [data-role="assistant"]) :is(a, [tabindex]).interspan-message-run-author {
+  position: relative;
+}
+.interspan-message-run:not([data-hide-avatar], [data-role="assistant"]) :is(a, [tabindex]).interspan-message-run-author::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(50% - var(--interspan-space-24) / 2);
+  inset-inline: calc(-1 * (var(--interspan-space-24) + var(--interspan-space-12))) 0;
+}
+.interspan-message-run[data-variant="bubble"]:not([data-hide-avatar], [data-role="assistant"]) :is(a, [tabindex]).interspan-message-run-author::before {
+  inset-inline: 0 calc(-1 * (var(--interspan-space-24) + var(--interspan-space-12)));
+}
+.interspan-message-run[data-variant="bubble"] :is(.interspan-message-run-author, .interspan-message-run-author > .interspan-avatar-marks) { flex-direction: row-reverse; }
 .interspan-message-run-author:has(> .interspan-message-run-mark) {
   display: inline-flex;
   flex: none;
