@@ -1228,7 +1228,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 51);
+  eq(at + " awards shown", awards.length, 52);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1284,7 +1284,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 42);
+  eq(at + " decorations shown", worn.length, 44);
   for (const [i, art] of worn.entries()) {
     eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);

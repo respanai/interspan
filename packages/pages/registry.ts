@@ -106,7 +106,7 @@ export const registry = {
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
   "file-button": { files: ["file-button.tsx", "styles/file-button.css"], needs: ["button"] },
-  avatar: { files: ["avatar.tsx", "initials.ts", "decoration-art.ts", "pixel-canvas.tsx", "pixel-brush.ts", "pixel-decorations.ts", "pixel-farm.ts", "pixel-future.ts", "pixel-legend.ts", "pixel-grid.ts", "pixel-player.ts", "pixels.ts", "styles/avatar.css", "styles/pixels.css"] },
+  avatar: { files: ["avatar.tsx", "initials.ts", "decoration-art.ts", "pixel-canvas.tsx", "pixel-brush.ts", "pixel-decorations.ts", "pixel-farm.ts", "pixel-future.ts", "pixel-legend.ts", "pixel-rail.ts", "pixel-grid.ts", "pixel-player.ts", "pixels.ts", "styles/avatar.css", "styles/pixels.css"] },
   "avatar-stack": { files: ["avatar-stack.tsx", "styles/avatar-stack.css"], needs: ["avatar", "tooltip"] },
   award: { files: ["award.tsx", "award-art.ts", "honor-art.ts", "pixels.ts", "styles/award.css", "styles/pixels.css"], needs: ["link"] },
   "decoration-picker": { files: ["decoration-picker.tsx", "styles/decoration-picker.css"], needs: ["avatar", "profile-banner"] },
