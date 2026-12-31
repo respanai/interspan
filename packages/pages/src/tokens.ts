@@ -275,7 +275,7 @@ export const font = {
   code: { weight: 400, desktop: [12, 20], floor: 12, touch: 13, tracking: -0.04, use: "Code", family: "mono" },
 } as const;
 
-export const fontWeight = { regular: 400, strong: 500 } as const;
+export const fontWeight = { regular: 400, strong: 500, unread: 600 } as const;
 
 // Mono is a choice: Respan Mono, or Roboto Mono with data-mono="roboto" on <html>.
 // Both take the same width per character, so switching moves no column and no line break.

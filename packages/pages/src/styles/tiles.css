@@ -67,7 +67,7 @@
   font: inherit;
 }
 .interspan-tiles-head:has(> .interspan-badge[data-tone="unread"]) > .interspan-tiles-title {
-  font-weight: var(--interspan-font-weight-strong);
+  font-weight: var(--interspan-font-weight-unread);
 }
 .interspan-tiles-title {
   flex: 1;
