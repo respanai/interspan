@@ -67,6 +67,10 @@
   width: 0;
   white-space: nowrap;
 }
+/* The rows are a layer of their own, under held names and totals whatever z-index a cell's content has. */
+.interspan-table > tbody {
+  isolation: isolate;
+}
 /* Column names are trimmed at the top like any text, so the gap above a table is measured from their capitals. */
 /* On a narrow table a column name stays on one line and the table scrolls sideways; a wide one lays out by rule and may wrap them. */
 .interspan-table thead th {

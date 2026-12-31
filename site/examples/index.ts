@@ -115,6 +115,8 @@ import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import heatmap_basic from "./heatmap/basic";
 import heatmap_hours from "./heatmap/hours";
+import heatmap_off from "./heatmap/off";
+import heatmap_parts from "./heatmap/parts";
 import heatmap_select from "./heatmap/select";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
@@ -218,6 +220,7 @@ import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_limits from "./rows/limits";
+import rows_links from "./rows/links";
 import rows_open from "./rows/open";
 import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
@@ -267,6 +270,7 @@ import tabs_switch from "./tabs/switch";
 import terminalframe_basic from "./terminalframe/basic";
 import text_sizes from "./text/sizes";
 import text_tones from "./text/tones";
+import themepicker_basic from "./themepicker/basic";
 import tiles_badge from "./tiles/badge";
 import tiles_basic from "./tiles/basic";
 import tiles_posts from "./tiles/posts";
@@ -413,6 +417,8 @@ export const examples = {
   "heading/section": heading_section,
   "heatmap/basic": heatmap_basic,
   "heatmap/hours": heatmap_hours,
+  "heatmap/off": heatmap_off,
+  "heatmap/parts": heatmap_parts,
   "heatmap/select": heatmap_select,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
@@ -516,6 +522,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/limits": rows_limits,
+  "rows/links": rows_links,
   "rows/open": rows_open,
   "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,
@@ -565,6 +572,7 @@ export const examples = {
   "terminalframe/basic": terminalframe_basic,
   "text/sizes": text_sizes,
   "text/tones": text_tones,
+  "themepicker/basic": themepicker_basic,
   "tiles/badge": tiles_badge,
   "tiles/basic": tiles_basic,
   "tiles/posts": tiles_posts,

@@ -75,6 +75,7 @@ export default function Page() {
           ["by", "range: day, or hour for a time at each end (YYYY-MM-DDThh:mm)", "day"],
           ["zone", "range: the zone its times are read in, shown under them"],
           ["validate", "range: what is wrong with a custom span. It holds Apply"],
+          ["steady", "As wide closed as its longest choice, so nothing beside it moves. Its first row clears it, not a cross"],
           ["hideLabel", "Read out but not shown, where the choice says it alone"],
           ["variant", "secondary, or plain: no fill, for a choice made in a table’s row or a sidebar. one also takes field", "secondary"],
           ["name, placeholder, error, size, fill", "field: as in Select"],

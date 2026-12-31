@@ -1,9 +1,9 @@
 "use client";
-import { decorationArt, type AvatarDecoration } from "./decoration-art";
+import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialsOf } from "./initials";
 import { PixelCanvas } from "./pixel-canvas";
-import { DECORATION_CELLS, decorations } from "./pixel-decorations";
-import { pixelPaths } from "./pixels";
+import { DECORATION_CELLS } from "./pixel-brush";
+import { decorations } from "./pixel-decorations";
 
 export type AvatarKind = "person" | "agent" | "system";
 
@@ -48,7 +48,7 @@ export function Avatar(props: {
           <PixelCanvas className="interspan-avatar-decoration" picture={decorations[props.decoration.art]} tier={props.decoration.tier} cells={DECORATION_CELLS} />
         ) : (
           <svg className="interspan-avatar-decoration interspan-pixels" data-art={props.decoration.art} data-tier={props.decoration.tier} viewBox="0 0 16 16" shapeRendering="crispEdges">
-            {pixelPaths(decorationArt[props.decoration.art], props.decoration.tier).map(({ shade, band, d }) => <path key={d} data-shade={shade} data-band={band} d={d} />)}
+            {decorationPaths(props.decoration).map(({ shade, band, fill, d }) => <path key={d} fill={fill} data-shade={shade} data-band={band} d={d} />)}
           </svg>
         ))}
       </span>

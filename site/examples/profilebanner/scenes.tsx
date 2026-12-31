@@ -9,6 +9,22 @@ export default function ProfileBannerScenes() {
       <ProfileBanner decoration={{ art: "stars", tier: "rare" }} />
       <ProfileBanner decoration={{ art: "flame", tier: "rare" }} />
       <ProfileBanner decoration={{ art: "leaves", tier: "common" }} />
+      <ProfileBanner decoration={{ art: "harvest", tier: "common" }} />
+      <ProfileBanner decoration={{ art: "blossom", tier: "rare" }} />
+      <ProfileBanner decoration={{ art: "fireflies", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "snowfall", tier: "common" }} />
+      <ProfileBanner decoration={{ art: "neon", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "drones", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "orbit", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "code", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "drip", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "arcade", tier: "rare" }} />
+      <ProfileBanner decoration={{ art: "dragon", tier: "legendary" }} />
+      <ProfileBanner decoration={{ art: "train", tier: "epic" }} />
+      <ProfileBanner decoration={{ art: "cat", tier: "common" }} />
+      <ProfileBanner decoration={{ art: "ribbon", tier: "common" }} />
+      <ProfileBanner decoration={{ art: "critters", tier: "common" }} />
+      <ProfileBanner decoration={{ art: "otter", tier: "common" }} />
     </Stack>
   );
 }

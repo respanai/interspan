@@ -1,24 +1,14 @@
 import type { DecorationArt } from "./decoration-art";
-import { chance, flame, leaf, step, type Drawing, type Grid, type Ramp, type Rgb } from "./pixel-grid";
+import { DECORATION_CELLS, END, rim, sparkle, stamp, START } from "./pixel-brush";
+import { farmDecorations } from "./pixel-farm";
+import { futureDecorations } from "./pixel-future";
+import { legendDecorations } from "./pixel-legend";
+import { railDecorations } from "./pixel-rail";
+import { companionDecorations } from "./pixel-companions";
+import { chance, flame, leaf, step, type Drawing, type Ramp } from "./pixel-grid";
 
 // What hangs on an Avatar at the size of a profile: 48 by 48 cells, the face its middle 32. The small ones are in decoration-art.ts.
-
-export const DECORATION_CELLS = 48;
-const START = 8, END = 40;
-
-/** A place on the line round the face, by how far along it is: 32 cells to a side, from the top left with the clock. */
-function rim(at: number): [number, number] {
-  const k = ((at % 128) + 128) % 128;
-  const u = k % 32;
-  return k < 32 ? [START + u, START - 1] : k < 64 ? [END, START + u] : k < 96 ? [END - 1 - u, END] : [START - 1, END - 1 - u];
-}
-function stamp(grid: Grid, rows: string[], x0: number, y0: number, colorOf: (mark: string, x: number, y: number) => Rgb) {
-  rows.forEach((row, y) => [...row].forEach((mark, x) => mark !== "." && grid.set(x0 + x, y0 + y, colorOf(mark, x, y))));
-}
-function sparkle(grid: Grid, x: number, y: number, size: number, of: Ramp) {
-  grid.set(x, y, of[6]);
-  for (let far = 1; far <= size; far++) for (const [a, b] of [[far, 0], [-far, 0], [0, far], [0, -far]] as const) grid.set(x + a, y + b, step(of, 6 - far));
-}
+// Those here are in their tier's colors. The ones in colors of their own are in pixel-farm.ts, pixel-future.ts, pixel-legend.ts, pixel-rail.ts and pixel-companions.ts.
 
 const CROWN = [
   "..............dd..............",
@@ -183,4 +173,20 @@ export const decorations: Record<DecorationArt, { draw: Drawing; still: number }
   stars: { draw: banded(stars), still: 0 },
   flame: { draw: banded(fire), still: 24 },
   leaves: { draw: banded(leaves), still: 16 },
+  harvest: { draw: farmDecorations.harvest, still: 8 },
+  blossom: { draw: farmDecorations.blossom, still: 12 },
+  fireflies: { draw: farmDecorations.fireflies, still: 12 },
+  snowfall: { draw: farmDecorations.snowfall, still: 12 },
+  neon: { draw: futureDecorations.neon, still: 12 },
+  drones: { draw: futureDecorations.drones, still: 12 },
+  orbit: { draw: futureDecorations.orbit, still: 12 },
+  code: { draw: futureDecorations.code, still: 25 },
+  drip: { draw: legendDecorations.drip, still: 0 },
+  arcade: { draw: legendDecorations.arcade, still: 25 },
+  dragon: { draw: legendDecorations.dragon, still: 12 },
+  train: { draw: railDecorations.train, still: 6 },
+  cat: { draw: companionDecorations.cat, still: 12 },
+  ribbon: { draw: companionDecorations.ribbon, still: 12 },
+  critters: { draw: companionDecorations.critters, still: 12 },
+  otter: { draw: companionDecorations.otter, still: 12 },
 };

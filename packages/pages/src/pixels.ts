@@ -46,6 +46,19 @@ export function pixelPaths(rows: string[], tier?: AwardTier) {
   return all;
 }
 
+const painted = new Map<string[], { fill: string; d: string }[]>();
+/** A picture in colors of its own as one path a color. `colors` says which each letter is. */
+export function paintedPaths(rows: string[], colors: Record<string, string>) {
+  const known = painted.get(rows);
+  if (known) return known;
+  const made = Object.entries(colors).map(([key, fill]) => ({
+    fill,
+    d: rows.flatMap((row, y) => [...row.matchAll(new RegExp(`${key}+`, "g"))].map((run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`)).join(""),
+  }));
+  painted.set(rows, made);
+  return made;
+}
+
 /** How many times each level takes. */
 const LEVELS = [1, 5, 15];
 /** The level a count is at, 0 before the first, and the count that takes the next. At the top it is the top's own. */

@@ -552,6 +552,7 @@ const uses = {
   },
   async describedConfirm(p, is) {
     await is("A confirm says what it does", () => document.getElementById(document.querySelector("dialog").getAttribute("aria-describedby"))?.textContent, "Requests with it stop.");
+    await is("Outside a page its words keep no browser margin", () => [...document.querySelectorAll("dialog .interspan-text")].map((e) => getComputedStyle(e).margin).join(), "0px,0px");
   },
   async dialogInForm(p, is) {
     await p.getByRole("button", { name: "Open" }).click();
@@ -811,13 +812,13 @@ const uses = {
     await is("A search finds a row", () => document.querySelectorAll("dialog[open] .interspan-table-wrap tbody tr").length, 1);
     await p.locator("dialog[open] input[type=search]").fill("nothing");
     await is("Or says there is none", () => document.querySelector("dialog[open] .interspan-table-state").textContent, "No matches");
-    await p.locator("dialog[open] .interspan-chart-name", { hasText: "Calls" }).click();
+    await p.locator("dialog[open] .interspan-chart-key", { hasText: "Calls" }).click();
     await is("A series hidden on the chart leaves the table too", () => document.querySelectorAll("dialog[open] .interspan-table-wrap thead th").length, 2);
     await p.keyboard.press("Escape");
     await is("Closed, focus is back on the menu", () => document.activeElement.getAttribute("aria-label"), "Actions for Cost by route");
-    const shown = () => [...document.querySelectorAll("#cost button.interspan-chart-name")].map((e) => `${e.textContent} ${e.getAttribute("aria-pressed")}`).sort().join();
+    const shown = () => [...document.querySelectorAll("#cost button.interspan-chart-key")].map((e) => `${e.textContent} ${e.getAttribute("aria-pressed")}`).sort().join();
     await is("And it is hidden on the panel as well", shown, "Calls false,Cost true");
-    await p.locator("#cost > .interspan-chart button.interspan-chart-name", { hasText: "Calls" }).click();
+    await p.locator("#cost > .interspan-chart button.interspan-chart-key", { hasText: "Calls" }).click();
     await is("A press on its name there shows it again", shown, "Calls true,Cost true");
     const [file] = await Promise.all([p.waitForEvent("download"), pick("Download CSV")]);
     const text = await readFile(await file.path(), "utf8");
@@ -1186,6 +1187,15 @@ const uses = {
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
+    await plot(5).focus();
+    await p.keyboard.press("End");
+    await is("A value that adds up more than one thing lists each, with no swatch", () => { const tip = document.querySelector(".interspan-chart-tip"); return `${[...tip.querySelectorAll("tr")].map((row) => [...row.children].map((e) => e.textContent).join(" ")).join()} ${tip.querySelectorAll("i").length}`; }, "Messages 4,Commits 1 0");
+    await is("And so does its table", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-visually-hidden tr")].map((row) => [...row.children].map((e) => e.textContent).join("|")).join(" "), "|Messages|Commits Dec 30, 2026 · Away|–|– Dec 31, 2026 · Away|2|0 Jan 1, 2027|4|1");
+    await p.keyboard.press("ArrowUp");
+    await is("What there was none of is left out, and a day off says why", tip, "Dec 31, 2026 · Away: Messages2");
+    await p.keyboard.press("ArrowUp");
+    await is("A day off with nothing on it says no 0", tip, "Dec 30, 2026 · Away");
+    await is("And it alone is crossed out", () => [...document.querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
     await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
     await plot(0).focus();
     await p.keyboard.press("Home");

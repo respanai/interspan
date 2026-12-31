@@ -257,7 +257,7 @@
   inline-size: var(--interspan-space-64);
   block-size: var(--interspan-space-4);
   /* Of the ink, so the bare track still shows on a chosen or pointed-at row. */
-  background: color-mix(in oklch, var(--interspan-color-text) 14%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-text) 14%, transparent);
 }
 .interspan-rows-meter-fill {
   display: block;
@@ -493,7 +493,83 @@
 .interspan-rows[data-across][data-open] li:has(> button:focus-visible) .interspan-rows-actions {
   background: var(--interspan-color-bg-subtle-hover);
 }
+/* What belongs to a row stands under its words, on the row's fill, each a link of its own beside the row's button. The
+   actions keep to the first line, so they never lie over a link. */
+.interspan-rows[data-open] li[data-links] {
+  position: relative;
+  display: grid;
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-rows[data-open] li[data-links] > .interspan-rows-actions {
+  grid-row: 1 / 2;
+}
+.interspan-rows-links {
+  grid-column: -2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--interspan-space-16);
+  padding-block-end: var(--interspan-space-4);
+}
+.interspan-rows[data-open]:not([data-status]) .interspan-rows-links {
+  padding-inline: var(--interspan-space-8);
+}
+.interspan-rows[data-open]:not([data-status]) .interspan-rows-links[data-brands] {
+  padding-inline-start: calc(var(--interspan-space-8) + var(--interspan-space-24) + var(--interspan-space-12));
+}
+.interspan-rows[data-open] .interspan-rows-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-block-size: var(--interspan-space-24);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.interspan-rows-links svg {
+  flex: none;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+.interspan-rows[data-open] .interspan-rows-links [data-closed] {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-rows-links [data-closed] > span {
+  text-decoration: line-through;
+}
+@media (pointer: coarse) {
+  .interspan-rows[data-open] .interspan-rows-links :is(a, button) {
+    min-block-size: var(--interspan-size-target);
+    min-inline-size: var(--interspan-size-target);
+  }
+}
 @media (hover: hover) {
+  .interspan-rows[data-open] .interspan-rows-links :is(a, button):hover {
+    color: var(--interspan-color-text);
+  }
+  .interspan-rows[data-open] li[data-links]:is(:hover, :focus-within) {
+    background: var(--interspan-color-bg-subtle);
+  }
+}
+.interspan-rows[data-open] li[data-links]:has(> button[aria-current="true"]) {
+  background: var(--interspan-color-bg-subtle-hover);
+}
+@media (hover: hover) {
+  /* The row stays as it is while its menu is open, though the pointer and the keys are in the menu. */
+  .interspan-rows[data-open] li[data-actions]:has(.interspan-menu-opener[aria-expanded="true"]) .interspan-rows-actions {
+    visibility: visible;
+    background: var(--interspan-color-bg-subtle);
+  }
+  .interspan-rows[data-open] li[data-actions]:has(.interspan-menu-opener[aria-expanded="true"]) :is(.interspan-rows-end, .interspan-rows-note, .interspan-rows-trail) {
+    visibility: hidden;
+  }
+  .interspan-rows[data-open] li[data-actions]:has(.interspan-menu-opener[aria-expanded="true"]) {
+    background: var(--interspan-color-bg-subtle);
+  }
   .interspan-rows[data-open] li[data-actions]:is(:hover, :focus-within) .interspan-rows-actions {
     visibility: visible;
     background: var(--interspan-color-bg-subtle);

@@ -38,6 +38,32 @@ const control = ([k, c]: [string, (typeof t.control)[keyof typeof t.control]]) =
 const size = ([k, v]: [string, { value: number; fluid?: boolean; text?: boolean; css?: string }]) =>
   `--interspan-size-${k}: ${v.css ?? (v.fluid ? u(v.value) : v.text ? rem(v.value) : px(v.value))};`;
 
+/** What a theme writes over a mode: its grays and its fill. The roles beside them point at these already. `null` is the plain page. */
+const themed = (name: t.ThemeName | null, mode: "light" | "dark") => {
+  const theme = name && t.themes[name], plain = mode === "light" ? t.palette : t.paletteDark;
+  const grays = Object.keys(t.themes.cat.light) as t.PaletteName[];
+  return [
+    ...grays.map((k) => `--interspan-color-${k}: ${((theme && (theme[mode] as Partial<typeof plain>)[k]) || plain[k]).value};`),
+    `--interspan-color-bg-inverse: ${theme ? theme.fill[mode].value : "var(--interspan-color-gray-9)"};`,
+  ];
+};
+// On <html> a theme is the whole page's, in every part of it with a mode of its own too. On a tile of a ThemePicker
+// (data-swatch) it is that tile's alone, whatever the page's is.
+const themeCss = [...(Object.keys(t.themes) as t.ThemeName[]), null].map((name) => {
+  const root = `:root[data-theme="${name}"]`, tile = `[data-swatch="${name ?? "plain"}"]`;
+  const light = [...(name ? [root, `${root} .interspan[data-mode="light"]`] : []), tile];
+  const dark = [...(name ? [`${root}[data-mode="dark"]`, `${root}[data-mode="dark"] .interspan:not([data-mode])`, `${root} .interspan[data-mode="dark"]`] : []), `[data-mode="dark"] ${tile}`];
+  return `${light.join(",\n")} {
+${lines(themed(name, "light"))}
+}
+${dark.join(",\n")} {
+${lines(themed(name, "dark"))}
+}${name ? `
+${root}[data-mode="dark"] {
+  background: ${t.themeColor(name, "dark").bg.value};
+}` : ""}`;
+}).join("\n");
+
 const css = `/* Generated from tokens.ts by scripts/build-tokens.ts. Do not edit. */
 :root {
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
@@ -126,6 +152,8 @@ ${lines(Object.entries(t.colorDark).map(([k, v]) => `--interspan-color-${k}: ${v
 ${lines(Object.entries(t.color).map(([k, v]) => `--interspan-color-${k}: ${v.css ?? v.value};`))}
   color-scheme: light;
 }
+/* Themes, chosen by the reader (theme.tsx). */
+${themeCss}
 /* Under the desktop width the unit is fixed and so is the type. */
 @media (max-width: ${t.breakpoint.desktop - 1}px) {
   :root {
@@ -147,7 +175,11 @@ const luminance = (v: { l: number; c: number; h: number }) => {
   const [r, g, b] = t.toLinearRgb(v).map((x) => Math.min(1, Math.max(0, x)));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-for (const [mode, set] of [["light", t.color], ["dark", t.colorDark]] as const) {
+const sets = [
+  ["light", t.color], ["dark", t.colorDark],
+  ...(Object.keys(t.themes) as t.ThemeName[]).flatMap((name) => [[`${name} light`, t.themeColor(name, "light")], [`${name} dark`, t.themeColor(name, "dark")]] as const),
+] as const;
+for (const [mode, set] of sets) {
   for (const [name, v] of Object.entries(set)) {
     if (t.toLinearRgb(v).some((x) => x < -0.002 || x > 1.002)) problems.push(`${mode} ${name} ${v.value} is outside sRGB`);
   }

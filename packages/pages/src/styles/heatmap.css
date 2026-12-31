@@ -11,6 +11,7 @@
 }
 .interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-axis {
   grid-row: 1;
+  margin-block-start: 0;
 }
 /* Cells stop at 24, so a wide page never turns them into tiles. Hours go on in width alone: they end where the charts around them do. */
 .interspan-chart[data-kind="day"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
@@ -69,6 +70,12 @@
 }
 .interspan-chart-heat[data-band="2"] {
   fill: var(--interspan-color-teal);
+}
+/* A day off that had nothing on it is crossed out, so it never reads as an idle one. */
+.interspan-chart-off {
+  fill: none;
+  stroke: var(--interspan-color-text-tertiary);
+  stroke-width: var(--interspan-size-line);
 }
 /* The day still running, and the cell in focus: a ring that fills the gap around it. */
 .interspan-chart-today {

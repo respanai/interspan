@@ -55,12 +55,12 @@ const DAY = 86_400_000;
 const at = (day: string) => Date.parse(`${day}T00:00:00Z`);
 const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-/** The weeks that hold the month, Sunday to Saturday. In each, longer events stand over shorter ones and share a line where they can. */
+/** Six weeks, Sunday to Saturday, whatever the month needs, so that every month is as tall as the next. In each, longer events stand over shorter ones and share a line where they can. */
 export function monthWeeks<Icon>(month: string, events: MonthEvent<Icon>[]): MonthWeek<Icon>[] {
   const first = at(`${month}-01`);
   const weeks: MonthWeek<Icon>[] = [];
   const ordered = events.toSorted((a, b) => a.first.localeCompare(b.first) || b.last.localeCompare(a.last));
-  for (let from = first - new Date(first).getUTCDay() * DAY; weeks.length === 0 || dayOf(from).startsWith(month); from += 7 * DAY) {
+  for (let from = first - new Date(first).getUTCDay() * DAY; weeks.length < 6; from += 7 * DAY) {
     const days = [0, 1, 2, 3, 4, 5, 6].map((n) => dayOf(from + n * DAY));
     const start = dayOf(from);
     const end = dayOf(from + 6 * DAY);
@@ -78,6 +78,39 @@ export function monthWeeks<Icon>(month: string, events: MonthEvent<Icon>[]): Mon
   }
   return weeks;
 }
+
+/** The room a week has under its days' numbers, and the height of a line of words. */
+export type MonthRoom = { room: number; line: number };
+export type MonthMore<Icon> = { day: string; column: number; count: number; events: MonthEvent<Icon>[] };
+/** What an event takes over its words: its padding, and the gap to the next. In month-calendar.css too. */
+const AROUND = 6;
+
+/** What of a week its height has room for. Fewer events have more lines each. What is left over is counted on its day, never an event being moved or open. */
+export function fitWeek<Icon>({ days, bars, lines }: MonthWeek<Icon>, { room, line }: MonthRoom, held: string | undefined) {
+  const one = line + AROUND;
+  if (lines * one <= room) return { bars, lines, words: Math.min(3, Math.floor((room / Math.max(1, lines) - AROUND) / line)), more: [] };
+  const shown = Math.max(1, Math.floor((room - line) / one));
+  const kept = bars.find((bar) => bar.event.id === held && bar.line >= shown);
+  const seen = bars.filter((bar) => bar.line < shown && !(kept && bar.line === shown - 1 && bar.start <= kept.end && bar.end >= kept.start));
+  if (kept) seen.push({ ...kept, line: shown - 1 });
+  const more = days.flatMap((day, i): MonthMore<Icon>[] => {
+    const on = (bar: MonthBar<Icon>) => bar.start <= i + 1 && bar.end >= i + 1;
+    const all = bars.filter(on);
+    const count = all.length - seen.filter(on).length;
+    return count ? [{ day, column: i + 1, count, events: all.map((bar) => bar.event) }] : [];
+  });
+  return { bars: seen, lines: shown, words: 1, more };
+}
+
+/** The room in a week, all of which are as tall. The first row of its grid is the number's. */
+export function monthRoom(root: HTMLElement): MonthRoom | null {
+  const week = root.querySelector<HTMLElement>(".interspan-month-week");
+  if (!week) return null;
+  const { gridTemplateRows, lineHeight } = getComputedStyle(week);
+  return { room: week.clientHeight - Number.parseFloat(gridTemplateRows), line: Number.parseFloat(lineHeight) };
+}
+/** Before it is measured: the least a week has. */
+export const LEAST_ROOM: MonthRoom = { room: 72, line: 20 };
 
 const shift = (day: string, n: number) => dayOf(at(day) + n * DAY);
 const apart = (from: string, to: string) => (at(to) - at(from)) / DAY;
@@ -103,7 +136,8 @@ const put = async <Icon>(props: MonthCalendarProps<Icon>, draft: MonthDraft & { 
 
 /** A press of the mouse on a month: on an event it may become a move, on an event's end a stretch, and on a day a choice of days. A finger scrolls. */
 export function dragMonth<Icon>(root: HTMLElement, e: PointerEvent, props: MonthCalendarProps<Icon>, show: (draft: MonthDraft | null) => void) {
-  if (e.button !== 0 || e.pointerType === "touch" || !(e.target instanceof Element)) return;
+  // A day's own panel is drawn over the month, and is not in it.
+  if (e.button !== 0 || e.pointerType === "touch" || !(e.target instanceof Element) || !root.contains(e.target)) return;
   const dayAt = (x: number, y: number) =>
     document.elementsFromPoint(x, y).flatMap((el) => (el instanceof HTMLElement && root.contains(el) && el.dataset.day ? [el.dataset.day] : []))[0];
   const from = dayAt(e.clientX, e.clientY);

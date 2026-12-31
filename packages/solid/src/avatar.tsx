@@ -1,10 +1,10 @@
 import { For, Show } from "solid-js";
 
-import { decorationArt, type AvatarDecoration } from "./decoration-art";
+import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialsOf } from "./initials";
 import { PixelCanvas } from "./pixel-canvas";
-import { DECORATION_CELLS, decorations } from "./pixel-decorations";
-import { pixelPaths } from "./pixels";
+import { DECORATION_CELLS } from "./pixel-brush";
+import { decorations } from "./pixel-decorations";
 
 export type AvatarKind = "person" | "agent" | "system";
 
@@ -48,7 +48,7 @@ export function Avatar(props: {
               when={props.size === "profile"}
               fallback={
                 <svg class="interspan-avatar-decoration interspan-pixels" data-art={decoration().art} data-tier={decoration().tier} viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <For each={pixelPaths(decorationArt[decoration().art], decoration().tier)}>{({ shade, band, d }) => <path data-shade={shade} data-band={band} d={d} />}</For>
+                  <For each={decorationPaths(decoration())}>{({ shade, band, fill, d }) => <path fill={fill} data-shade={shade} data-band={band} d={d} />}</For>
                 </svg>
               }
             >
