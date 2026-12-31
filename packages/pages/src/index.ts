@@ -58,7 +58,7 @@ export type { MonthCalendarProps, MonthEvent, YearCalendarProps } from "./month"
 export { WorkBoard, WorkStatus, WorkTag } from "./work-board";
 export type { WorkBoardProps, WorkStatusProps, WorkTagProps, WorkItem, WorkGroup } from "./work";
 export { Rows, type RowItem } from "./rows";
-export type { RowChoice, RowOpen } from "./rows-choice";
+export type { RowChoice, RowLink, RowOpen } from "./rows-choice";
 export { Contents, type ContentsItem } from "./contents";
 export { Figures, type FigureItem } from "./figures";
 export { Sidenote } from "./sidenote";

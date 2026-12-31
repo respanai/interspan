@@ -115,6 +115,7 @@ import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import heatmap_basic from "./heatmap/basic";
 import heatmap_hours from "./heatmap/hours";
+import heatmap_off from "./heatmap/off";
 import heatmap_parts from "./heatmap/parts";
 import heatmap_select from "./heatmap/select";
 import hooks_copy from "./hooks/copy";
@@ -221,6 +222,7 @@ import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_limits from "./rows/limits";
+import rows_links from "./rows/links";
 import rows_open from "./rows/open";
 import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
@@ -416,6 +418,7 @@ export const examples = {
   "heading/section": heading_section,
   "heatmap/basic": heatmap_basic,
   "heatmap/hours": heatmap_hours,
+  "heatmap/off": heatmap_off,
   "heatmap/parts": heatmap_parts,
   "heatmap/select": heatmap_select,
   "hooks/copy": hooks_copy,
@@ -522,6 +525,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/limits": rows_limits,
+  "rows/links": rows_links,
   "rows/open": rows_open,
   "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,
