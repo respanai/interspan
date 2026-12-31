@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.183.2 (2026-12-31)
+
+A model's logo in the text's color, an agent's in its own
+
+- Charts, WorkTag and ChatReference: a `logo` of a model company, such as Anthropic, takes the color of the text. Claude Code, Codex and Antigravity keep their own.
+- The same in `@interspan/solid`.
+
 ## 0.183.1 (2026-12-31)
 
 - Award: a picture stands on the page again, small 16 px and large 64. Only an honor's plate is the reverse of the page.
