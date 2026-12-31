@@ -6,6 +6,7 @@
 // 5. a class name or style on a docs page (pages are built from components only)
 // 6. a rule that trims its text box and hides what spills up or down
 // 7. a :has() above an element with no class or attribute, which makes every such element on the page slow to change
+// 8. a :has() straight before ::first-letter, with a class or without, which makes every change on the page slow
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import * as t from "../packages/pages/src/tokens.ts";
@@ -79,6 +80,10 @@ for (const file of css) {
     for (const selector of partsOf(selectors, ",")) {
       const compounds = partsOf(selector, " \n>+~");
       const last = compounds.pop() ?? "";
+      if (/:has\([\s\S]*::first-(letter|line)/.test(last)) {
+        problems.push(`${file.replace(root, "")} a :has() before ::first-letter, half the page's styles again at every change: ${selector.replace(/\s+/g, " ").slice(0, 120)}`);
+        continue;
+      }
       if (!compounds.some((compound) => compound.includes(":has(")) || /[.#[]/.test(named(last))) continue;
       problems.push(`${file.replace(root, "")} a :has() above an element with no class or attribute, slow on a long page: ${selector.replace(/\s+/g, " ").slice(0, 120)}`);
     }
