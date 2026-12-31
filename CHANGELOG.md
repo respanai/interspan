@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.181.0 (2026-12-31)
+
+An agent's logo on a tag and on a linked thread
+
+- WorkTag, and a WorkBoard item's `tags`: `logo` puts a provider's logo in place of the square, as the agent at work on an item.
+- ChatReference: `logo` puts it in place of the link mark.
+- The same in `@interspan/solid`.
+
 ## 0.180.0 (2026-12-31)
 
 An app with no bar over its work on a phone

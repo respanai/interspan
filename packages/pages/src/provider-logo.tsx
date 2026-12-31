@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { GLOW_STOPS, PROVIDER_ART, type ProviderArt } from "./provider-art";
+import { GLOW_STOPS, PROVIDER_ART, type ProviderArt, type ProviderName } from "./provider-art";
 import { ProviderPicture } from "./provider-picture";
 
 /**
@@ -50,9 +50,9 @@ const LOGOS = {
   vercel: { title: "Vercel", viewBox: "-0.48 -0.48 12.959 12.959", paths: [
     "m6 1 5.9255 10H.0747z",
   ] },
-} as const;
+} as const satisfies Record<ProviderName, unknown>;
 
-export type ProviderName = keyof typeof LOGOS;
+export type { ProviderName };
 
 /**
  * A provider's logo, square, as tall as the box it sits in. Read out by name unless `decorative`, as beside its written name.
