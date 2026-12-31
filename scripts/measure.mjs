@@ -918,7 +918,7 @@ for (const width of [1100, 1440, 1920]) {
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
-    return badge?.textContent === "Unread" && badge.offsetWidth === badge.offsetHeight && title.fontWeight === title.getPropertyValue("--interspan-font-weight-strong").trim();
+    return badge?.textContent === "Unread" && badge.offsetWidth === badge.offsetHeight && title.fontWeight === title.getPropertyValue("--interspan-font-weight-unread").trim();
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
@@ -1559,7 +1559,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const result = {
       square: badge.offsetWidth === badge.offsetHeight && dot.width === dot.height && parseFloat(dot.width) > 0 && dot.borderRadius === "0px",
       blue: ["Top", "Right", "Bottom", "Left"].every((side) => dot[`border${side}Color`] === getComputedStyle(probe).color && dot[`border${side}Width`] === dot.borderTopWidth),
-      strong: getComputedStyle(link).fontWeight === getComputedStyle(badge).fontWeight,
+      strong: getComputedStyle(link).fontWeight === getComputedStyle(link).getPropertyValue("--interspan-font-weight-unread").trim(),
     };
     probe.remove();
     return result;

@@ -44,8 +44,8 @@ export const parts: { name: string; lead: string; rules: Rule[] }[] = [
         kept: ["--interspan-font-body", "--interspan-size-input-phone"],
       },
       {
-        rule: "Two weights. Hierarchy comes from size and space before weight.",
-        kept: ["--interspan-font-weight-regular", "--interspan-font-weight-strong"],
+        rule: "Two weights, and a third only for the name of what is unread. Hierarchy comes from size and space before weight.",
+        kept: ["--interspan-font-weight-regular", "--interspan-font-weight-strong", "--interspan-font-weight-unread"],
       },
       {
         rule: "A line of reading text stops at about seventy characters.",
