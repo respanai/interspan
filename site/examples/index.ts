@@ -219,6 +219,7 @@ import rows_actions from "./rows/actions";
 import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_limits from "./rows/limits";
+import rows_links from "./rows/links";
 import rows_open from "./rows/open";
 import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
@@ -518,6 +519,7 @@ export const examples = {
   "rows/basic": rows_basic,
   "rows/choose": rows_choose,
   "rows/limits": rows_limits,
+  "rows/links": rows_links,
   "rows/open": rows_open,
   "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,

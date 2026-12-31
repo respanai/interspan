@@ -44,6 +44,13 @@ export default function Page() {
           title, and <Code>icon</Code> gives a row a mark of the page&apos;s own.
         </Text>
       </Section>
+      <Section name="Menu and links">
+        <Example name="rows/links" />
+        <Text size="body">
+          A row’s <Code>menu</Code> holds everything that can be done to it, behind a mark that shows with its actions. Its{" "}
+          <Code>links</Code> are what belongs to it, on a line under its words, each a link of its own.
+        </Text>
+      </Section>
       <Section name="Across">
         <Example name="rows/across" />
         <Text size="body">
@@ -82,6 +89,8 @@ export default function Page() {
             ["brand", "Choose and open: a BrandMark’s name, leading the row, such as the channel it came from"],
             ["icon", "Choose and open: a mark of the page’s own in place of a brand"],
             ["actions", "Open: what acts on the row without opening it, each with label, icon and onSelect. The first is the one done most"],
+            ["menu", "Open: everything that can be done to the row, behind a mark after its actions, as a Menu’s items"],
+            ["links", "Open: what belongs to the row, on a line under its words, each with label, icon, isClosed, and href or onSelect"],
             ["topic", "Open, across: leads the description in ink, such as a subject"],
             ["note", "Open, across: a word in a column of its own before the trail. Hidden when the list folds"],
             ["expanded", "Open: whether the row’s own list is open under it"],
