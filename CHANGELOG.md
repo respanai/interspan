@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.183.1 (2026-12-31)
+## 0.182.1 (2026-12-31)
 
 - Award: a picture stands on the page again, small 16 px and large 64. Only an honor's plate is the reverse of the page.
 - The same in `@interspan/solid`.
