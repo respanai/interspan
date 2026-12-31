@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.183.2 (2026-12-31)
+
+- Table: a time that starts its cell still starts with a capital, but no longer makes the browser work out half the page's styles again at every change. On a busy page that was half of all style work.
+- The same in `@interspan/solid`.
+
 ## 0.183.1 (2026-12-31)
 
 - Award: a picture stands on the page again, small 16 px and large 64. Only an honor's plate is the reverse of the page.
