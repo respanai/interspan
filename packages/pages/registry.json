@@ -565,7 +565,8 @@
         "brand-mark",
         "avatar",
         "button",
-        "tooltip"
+        "tooltip",
+        "menu"
       ]
     },
     "figures": {
