@@ -1,4 +1,6 @@
+import { Show } from "solid-js";
 import { compact, type ChartFormat } from "./chart-format";
+import { flag } from "./flag";
 import { say } from "./words";
 
 /**
@@ -11,18 +13,29 @@ export function Meter(props: {
   value: number;
   /** The limit. */
   max: number;
-  /** What the numbers are, which says how they are written. */
+  /** What the numbers are, which says how they are written. A percent of 1 reads "42% used". */
   format?: ChartFormat;
+  /**
+   * For a limit that starts over: `at` is where an even use would stand by now, a mark on the bar, and `says` what follows
+   * from it, at the end of the line under the bar. `isOver` turns the bar and the words orange: used up before it starts over.
+   */
+  pace?: { at: number; says: string; isOver?: boolean };
+  /** The line under the bar: when the limit starts over. */
+  note?: string;
 }) {
   const format = () => props.format ?? "count";
   const share = () => (props.max > 0 ? props.value / props.max : props.value > 0 ? 1 : 0);
-  const tone = () => (share() >= 1 ? "error" : share() >= 0.8 ? "warning" : undefined);
+  const tone = () => (share() >= 1 ? "error" : share() >= 0.8 || props.pace?.isOver ? "warning" : undefined);
+  const value = () => compact(props.value, format());
+  const max = () => compact(props.max, format());
+  const isWhole = () => format() === "percent" && props.max === 1;
+  const mark = () => (props.pace && props.max > 0 ? Math.min(1, Math.max(0, props.pace.at / props.max)) : undefined);
   return (
     <div class="interspan-meter" data-tone={tone()}>
       <div class="interspan-meter-head">
         <span class="interspan-meter-label">{props.label}</span>
         <span class="interspan-meter-value">
-          {compact(props.value, format())} of {compact(props.max, format())}
+          {isWhole() ? say("{value} used", { value: value() }) : `${value()} of ${max()}`}
         </span>
       </div>
       <div
@@ -32,10 +45,27 @@ export function Meter(props: {
         aria-valuemin={0}
         aria-valuemax={props.max}
         aria-valuenow={Math.min(props.value, props.max)}
-        aria-valuetext={say("{value} of {max}", { value: compact(props.value, format()), max: compact(props.max, format()) })}
+        aria-valuetext={isWhole() ? say("{value} used", { value: value() }) : say("{value} of {max}", { value: value(), max: max() })}
       >
         <span class="interspan-meter-fill" style={{ "inline-size": `${Math.min(1, Math.max(0, share())) * 100}%` }} />
+        <Show when={mark() !== undefined}>
+          <span class="interspan-meter-mark" style={{ "inset-inline-start": `${(mark() ?? 0) * 100}%` }} />
+        </Show>
       </div>
+      <Show when={props.note || props.pace}>
+        <div class="interspan-meter-foot">
+          <Show when={props.note}>
+            <span>{props.note}</span>
+          </Show>
+          <Show when={props.pace}>
+            {(pace) => (
+              <span class="interspan-meter-pace" data-over={flag(pace().isOver)}>
+                {pace().says}
+              </span>
+            )}
+          </Show>
+        </div>
+      </Show>
     </div>
   );
 }

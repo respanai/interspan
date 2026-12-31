@@ -22,6 +22,7 @@
   block-size: var(--interspan-size-dot);
   background: color-mix(in oklch, var(--interspan-work-color) 85%, var(--interspan-color-text));
 }
+.interspan-work-tag:has(> .interspan-provider-logo)::before { display: none; }
 .interspan-work-tag:is([data-tone="purple"], [data-tone="violet"]) { --interspan-work-color: var(--interspan-color-purple); }
 .interspan-work-tag[data-tone="blue"] { --interspan-work-color: var(--interspan-color-blue); }
 .interspan-work-tag[data-tone="green"] { --interspan-work-color: var(--interspan-color-green); }

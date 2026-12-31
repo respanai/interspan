@@ -16,6 +16,7 @@ export default function Page() {
           ["title", "The link’s name."],
           ["kind", "Optional type, such as Thread or Artifact."],
           ["detail", "Optional context, such as a version or file size."],
+          ["logo", "A provider’s logo in place of the link mark, for the agent of a thread."],
         ]}
       /></Section>
     <Source name="chat-reference" />

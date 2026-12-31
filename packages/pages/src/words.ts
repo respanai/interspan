@@ -128,6 +128,7 @@ export const WORDS = [
   "Notifications",
   "{filled} of {goal}",
   "{value} of {max}",
+  "{value} used",
   "{range} of {total}",
   "{summary}, of {total}",
   "Older",

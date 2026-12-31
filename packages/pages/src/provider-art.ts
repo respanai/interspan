@@ -1,5 +1,8 @@
 /** Marks whose brand color is more than one color: the shape, what is painted in it, and what stands on it. */
 
+/** The providers ProviderLogo draws. */
+export type ProviderName = "claude-code" | "codex" | "antigravity" | "openai" | "anthropic" | "google" | "mistral" | "meta" | "deepseek" | "xai" | "vercel";
+
 /** Light over the shape: a color at its center that is gone at its edge. Opacity at the center, a third and two thirds out. */
 type Glow = { at: string; color: string; opacity: readonly [number, number, number] };
 

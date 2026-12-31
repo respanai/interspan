@@ -2,11 +2,71 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.177.0 (2026-12-30)
+## 0.182.0 (2026-12-31)
 
 A month as a page
 
 - MonthCalendar: a month with everything on it written out, and what runs over several days as one bar. In an AppFrame it fills the window, and a full week grows instead of ending in "+3". On a phone an event shows its icon.
+- The same in `@interspan/solid`.
+
+## 0.181.0 (2026-12-31)
+
+An agent's logo on a tag and on a linked thread
+
+- WorkTag, and a WorkBoard item's `tags`: `logo` puts a provider's logo in place of the square, as the agent at work on an item.
+- ChatReference: `logo` puts it in place of the link mark.
+- The same in `@interspan/solid`.
+
+## 0.180.0 (2026-12-31)
+
+An app with no bar over its work on a phone
+
+- Page: `phoneHeader="title"`, for a page with `header="side"`. On a phone the main action, as its icon, and the menu stand at the end of the page title's line. The row holds at the window's top while the work scrolls, and the logo is at the head of the open menu.
+- There, a page's title is one line long. Its icons go before the two, its actions with words under it, and badges with no room step out whole.
+- The title is the page's own Heading, straight in the Page, as a workspace's toolbar, or anywhere in the page with `back`.
+- Left out, nothing changes.
+- The same in `@interspan/solid`.
+
+## 0.179.0 (2026-12-31)
+
+Awards on the reverse of the page, and logos in charts
+
+- Award: each picture stands on a square that is the reverse of the page, black in light mode and white in dark, as an honor's plate does. Small it is 22 px, large 66. Not earned yet, it is an outline.
+- BarChart, LineChart: a series takes `logo`, the provider's logo before its name, beside the chart and in the tooltip. It leaves the color alone, where `brand` sets it.
+- BarChart: lying down, `logo` names the key of the provider whose logo stands before each row's name.
+- Award: a large picture without its name takes only its own height. An unseen letter stood over it and pushed it 27 px down.
+- The same in `@interspan/solid`.
+
+## 0.178.1 (2026-12-31)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
+- The same in `@interspan/solid`.
+
+## 0.178.0 (2026-12-30)
+
+A limit says when it starts over, and whether it lasts until then
+
+- Meter: `note` is a line under the bar, such as when the limit starts over. The bar is then twice as high.
+- Meter: `pace` marks where an even use would stand by now and says what follows from it. `isOver` turns the bar and the words orange.
+- Meter: `format="percent"` with `max={1}` reads "42% used". It read "42% of 100%".
+- Rows: `meter` ends a row with a limit's name, percent and bar, in columns that line up down the list.
+- The same in `@interspan/solid`.
+
+## 0.177.1 (2026-12-30)
+
+- MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
+- Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
+- Heading: on a phone, a plain icon that ends the actions stands on the page's edge with its tip too. It stood 14 px in.
+- The same in `@interspan/solid`.
+
+## 0.177.0 (2026-12-30)
+
+An app's menu on a phone keeps the sidebar's rhythm
+
+- Page and Header: in an app's menu every row and every group's name is one line. A name too long for it ends in an ellipsis.
+- Page and Header: rows and group names there stand 44 px apart, with 16 more between groups, whether or not a group has an add button. A page with `layout="screen"` had wider gaps than one with `layout="app"`.
+- Page, Header, Nav, Rows and Tiles: the name of something unread takes weight 600, `--interspan-font-weight-unread`. At 500 it was hard to tell from the names beside it.
+- Nav: a row with a badge and no icon is as tall as the rows beside it.
 - The same in `@interspan/solid`.
 
 ## 0.176.0 (2026-12-30)

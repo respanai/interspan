@@ -78,12 +78,15 @@
     animation: interspan-decoration-glint calc(4 * var(--interspan-duration-arrive)) step-end infinite;
   }
 }
-/* The head of a profile: 80, and what hangs on it in 48 cells across, the face the middle 32 of them. Its name leads and what is beside it goes under. */
+/* The head of a profile: 80, and what hangs on it in 48 cells across, the face the middle 32 of them. Its name leads and what
+   is beside it goes under. The name stands 12 clear of the furthest a decoration hangs, 20, worn or not, so putting one on
+   moves nothing. */
 .interspan-avatar[data-size="profile"] {
-  gap: var(--interspan-space-24);
+  --interspan-avatar-gap: calc(var(--interspan-space-40) / 2 + var(--interspan-space-12));
+  gap: var(--interspan-avatar-gap);
 }
 .interspan-avatar[data-size="profile"]::before {
-  margin-inline-end: calc(var(--interspan-space-24) * -1);
+  margin-inline-end: calc(var(--interspan-avatar-gap) * -1);
 }
 .interspan-avatar[data-size="profile"] .interspan-avatar-mark {
   width: calc(2 * var(--interspan-space-40));

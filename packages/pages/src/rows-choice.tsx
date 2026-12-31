@@ -28,6 +28,9 @@ type RowLine = {
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
+  /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
+   * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
+  meter?: { label: string; value: number; isOver?: boolean };
   /** A state beside the trail, in its meaning's color. Unread sits right after the title instead, by the words it marks. */
   badge?: { tone: BadgeTone; label: string };
 };
@@ -207,16 +210,32 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
           )}
           {description ? <span className="interspan-rows-detail">{description}</span> : null}
         </span>
-        {item.trail === undefined && !badge ? null : (
+        {item.trail === undefined && !item.meter && !badge ? null : (
           <span className="interspan-rows-end">
             {item.trail === undefined ? null : (
               <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
             )}
+            {item.meter ? <RowMeter {...item.meter} /> : null}
             {badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : null}
           </span>
         )}
       </span>
     </>
+  );
+}
+
+/** A limit at the end of a row. The numbers and the bars have one width, so they line up down the list. */
+function RowMeter(props: { label: string; value: number; isOver?: boolean }) {
+  const share = Math.min(1, Math.max(0, props.value));
+  const tone = share >= 1 ? "error" : share >= 0.8 || props.isOver ? "warning" : undefined;
+  return (
+    <span className="interspan-rows-meter" data-tone={tone}>
+      <span className="interspan-rows-trail">{props.label}</span>
+      <span className="interspan-rows-meter-value">{Math.round(share * 100)}%</span>
+      <span className="interspan-rows-meter-bar" aria-hidden="true">
+        <span className="interspan-rows-meter-fill" style={{ inlineSize: `${share * 100}%` }} />
+      </span>
+    </span>
   );
 }
 

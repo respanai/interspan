@@ -30,6 +30,16 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  // An app with no bar over its work on a phone: the action and the menu stand in the title's row.
+  phoneHeader: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={() => tell("new")()}>New chat</Button>}
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Recall on the very longest calls" back={{ name: "Plans", href: "#plans" }} description="What it is for."
+        actions={<><Button onClick={nothing}>Sync</Button><Button onClick={nothing}>New step</Button></>} />
+      {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
+    </Page>
+  ),
   // Groups whose names open and close them, held by the page.
   foldingGroups: () => {
     const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });
@@ -61,6 +71,20 @@ const scenes = {
       <Text>Logs</Text>
     </Page>
   ),
+  // An app's menu on a phone: long names, with an icon, a badge or neither, and a group with a button and one without.
+  phoneMenu: () => {
+    const long = (name) => `${name} that goes on for much longer than any phone is wide`;
+    return <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" secondary={[{ name: "Docs", icon: <svg />, href: "#docs" }]}
+      nav={{ current: "/a", groups: [
+        { name: "Chats", onAction: nothing, items: [
+          { name: long("Unread"), href: "/a", icon: <svg />, badge: { label: "Unread", tone: "unread" }, actions: [{ name: "Archive", onSelect: nothing }] }, { name: "Read", href: "/b", icon: <svg /> }] },
+        { name: long("Project"), items: [{ name: long("Plain"), href: "/c" }, { name: long("Badge"), href: "/d", badge: { label: "New", tone: "neutral" } }, { name: long("Folder"), icon: <svg />, items: [{ name: "Inside", href: "/e" }] }] },
+        { name: long("Closed"), open: false, onOpenChange: nothing, items: [{ name: "Hidden", href: "/g" }] },
+        { name: "Open", open: true, onOpenChange: nothing, onAction: nothing, items: [{ name: "Last", href: "/f" }] },
+      ] }}>
+      <Text>Chats</Text>
+    </Page>;
+  },
   decorations: () => {
     const [worn, wear] = useValue("bolts");
     const count = usePolled();
