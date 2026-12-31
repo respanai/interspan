@@ -70,6 +70,12 @@
 .interspan-chart-heat[data-band="2"] {
   fill: var(--interspan-color-teal);
 }
+/* A day off that had nothing on it is crossed out, so it never reads as an idle one. */
+.interspan-chart-off {
+  fill: none;
+  stroke: var(--interspan-color-text-tertiary);
+  stroke-width: var(--interspan-size-line);
+}
 /* The day still running, and the cell in focus: a ring that fills the gap around it. */
 .interspan-chart-today {
   fill: none;
