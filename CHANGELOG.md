@@ -12,6 +12,13 @@ A limit says when it starts over, and whether it lasts until then
 - Rows: `meter` ends a row with a limit's name, percent and bar, in columns that line up down the list.
 - The same in `@interspan/solid`.
 
+## 0.177.1 (2026-12-30)
+
+- MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
+- Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
+- Heading: on a phone, a plain icon that ends the actions stands on the page's edge with its tip too. It stood 14 px in.
+- The same in `@interspan/solid`.
+
 ## 0.177.0 (2026-12-30)
 
 An app's menu on a phone keeps the sidebar's rhythm
