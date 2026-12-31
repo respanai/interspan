@@ -994,6 +994,20 @@ const uses = {
       }, "0,0,0,0,100%,0");
     }
   },
+  // Views in an inspector's head: one line with the cross, names on the text edge and clear of the cross, and a view that can fill the panel.
+  async panelViews(p, is) {
+    await is("The title is read out, and names the panel", () => { const panel = document.querySelector(".interspan-inspector"), title = document.getElementById(panel.getAttribute("aria-labelledby")); return `${title.textContent} ${title.getBoundingClientRect().width}`; }, "Beside the chat 1");
+    await is("The names, the cross and the section stand on the panel's edges", () => {
+      const box = (find) => document.querySelector(find).getBoundingClientRect(), panel = box(".interspan-inspector"), list = box(".interspan-tabs-list"), close = box(".interspan-inspector-close"), tab = box(".interspan-tab"), head = box(".interspan-inspector-head");
+      return [tab.left - box(".interspan-inspector-section-name").left, Math.abs((tab.top + tab.bottom) / 2 - (close.top + close.bottom) / 2) <= 1, list.right <= close.left + 8, head.width - panel.width, box(".interspan-inspector-section").top - head.bottom].join();
+    }, "0,true,true,0,0");
+    await p.getByRole("tab", { name: "Threads", exact: true }).click();
+    await is("A view can fill the panel to its end", () => Math.round(document.querySelector(".interspan-inspector").getBoundingClientRect().bottom - document.querySelector("#fill").getBoundingClientRect().bottom), 0);
+    await p.getByRole("tab", { name: "Threads", exact: true }).press("End");
+    await is("The last name comes into view", () => { const tab = document.activeElement.getBoundingClientRect(); return `${document.activeElement.textContent} ${tab.right <= document.querySelector(".interspan-inspector-close").getBoundingClientRect().left + 8}`; }, "Activity true");
+    await p.getByRole("button", { name: "Close", exact: true }).click();
+    await is("The cross closes it", () => window.told, "closed");
+  },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });
