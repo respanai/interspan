@@ -552,6 +552,7 @@ const uses = {
   },
   async describedConfirm(p, is) {
     await is("A confirm says what it does", () => document.getElementById(document.querySelector("dialog").getAttribute("aria-describedby"))?.textContent, "Requests with it stop.");
+    await is("Outside a page its words keep no browser margin", () => [...document.querySelectorAll("dialog .interspan-text")].map((e) => getComputedStyle(e).margin).join(), "0px,0px");
   },
   async dialogInForm(p, is) {
     await p.getByRole("button", { name: "Open" }).click();
@@ -1186,6 +1187,10 @@ const uses = {
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
+    await plot(5).focus();
+    await p.keyboard.press("End");
+    await is("A value that adds up more than one thing lists each, with no swatch", () => { const tip = document.querySelector(".interspan-chart-tip"); return `${[...tip.querySelectorAll("tr")].map((row) => [...row.children].map((e) => e.textContent).join(" ")).join()} ${tip.querySelectorAll("i").length}`; }, "Messages 4,Commits 1 0");
+    await is("And so does its table", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-visually-hidden tr")].map((row) => [...row.children].map((e) => e.textContent).join("|")).join(" "), "|New year|Messages|Commits Jan 1, 2027|5|4|1");
     await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
     await plot(0).focus();
     await p.keyboard.press("Home");

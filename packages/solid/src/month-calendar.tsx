@@ -1,26 +1,38 @@
-import { createMemo, createSignal, For, Show, type JSX } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { flag } from "./flag";
 import { Keyed } from "./keyed";
-import { dragMonth, isChosen, isOver, monthDay, monthDays, monthEventName, monthNumber, monthWeeks, moveMonthKey, withDraft, yearMonths, type MonthCalendarProps, type MonthDraft, type YearCalendarProps } from "./month";
+import { dragMonth, fitWeek, isChosen, isOver, LEAST_ROOM, monthDay, monthDays, monthEventName, monthNumber, monthRoom, monthWeeks, moveMonthKey, withDraft, yearMonths, type MonthCalendarProps, type MonthDraft, type MonthEvent, type YearCalendarProps } from "./month";
+import { Popover } from "./popover";
 import { say } from "./words";
 
 /**
  * A month as a page: what happens on each day, written out in the day, and what runs over several days as one bar across them.
- * In an AppFrame with `fit` the weeks share the height of the window, and a full week grows, so nothing is ever cut to "+3".
+ * Every month is six weeks of one height, so nothing moves from one month to the next. In an AppFrame with `fit` they share the
+ * height of the window. What a day has no room for is behind its "+3".
  * What opens (an Inspector, a Dialog) and the way to another month are the page's. To pick a day, use a Field of type date.
  */
 export function MonthCalendar(props: MonthCalendarProps<JSX.Element>) {
   let root!: HTMLDivElement;
   const [draft, setDraft] = createSignal<MonthDraft | null>(null);
-  const weeks = createMemo(() => monthWeeks(props.month, withDraft(props.events, draft())));
+  const [room, setRoom] = createSignal(LEAST_ROOM, { equals: (a, b) => a.room === b.room && a.line === b.line });
+  onMount(() => {
+    const measure = () => setRoom((was) => monthRoom(root) ?? was);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    onCleanup(() => observer.disconnect());
+  });
+  const weeks = createMemo(() =>
+    monthWeeks(props.month, withDraft(props.events, draft())).map((week, place) => ({ place, days: week.days, ...fitWeek(week, room(), draft()?.id ?? props.selected) })),
+  );
   return (
     <div ref={root} class="interspan-month" role="group" aria-label={props.label} data-dragging={flag(!!draft())} onPointerDown={(e) => dragMonth(e.currentTarget, e, props, setDraft)}>
       <div class="interspan-month-names" aria-hidden="true">
         <For each={monthDays()}>{(name) => <span>{name}</span>}</For>
       </div>
-      <Keyed each={weeks()} by={(week) => week.days[0]!}>
+      <Keyed each={weeks()} by={(week) => String(week.place)}>
         {(week) => (
-          <div class="interspan-month-week" style={{ "--interspan-month-lines": Math.max(1, week().lines) }}>
+          <div class="interspan-month-week" style={{ "--interspan-month-lines": Math.max(1, week().lines), "--interspan-month-words": week().words }}>
             <For each={week().days}>
               {(day, i) => (
                 <div class="interspan-month-day" style={{ "grid-column": i() + 1 }} data-day={day} data-chosen={flag(isChosen(draft(), day))} data-outside={flag(!day.startsWith(props.month))} data-today={flag(day === props.today)}>
@@ -51,15 +63,7 @@ export function MonthCalendar(props: MonthCalendarProps<JSX.Element>) {
                   onClick={() => props.onOpen(bar().event.id)}
                   onKeyDown={(e) => moveMonthKey(e, root, bar().event, props, setDraft)}
                 >
-                  <Show when={bar().event.icon}>
-                    <span class="interspan-month-icon">{bar().event.icon}</span>
-                  </Show>
-                  <span class="interspan-month-words">
-                    <span class="interspan-month-title">{bar().event.title}</span>
-                    <Show when={bar().event.detail}>
-                      <span class="interspan-month-detail">{bar().event.detail}</span>
-                    </Show>
-                  </span>
+                  <MonthWords event={bar().event} />
                   <Show when={props.onMove && bar().event.drag === "ends"}>
                     <Show when={!bar().before}>
                       <span class="interspan-month-end" data-end="first" />
@@ -71,10 +75,54 @@ export function MonthCalendar(props: MonthCalendarProps<JSX.Element>) {
                 </button>
               )}
             </Keyed>
+            <Keyed each={week().more} by={(more) => more.day}>
+              {(more) => (
+                <div class="interspan-month-more" style={{ "grid-column": more().column, "grid-row": week().lines + 2 }}>
+                  <Popover variant="inline" label={`+${more().count}`} title={monthDay(more().day)} width="fit">
+                    {(close) => (
+                      <div class="interspan-month-all">
+                        <For each={more().events}>
+                          {(event) => (
+                            <button
+                              type="button"
+                              class="interspan-month-event"
+                              data-tone={event.tone ?? "neutral"}
+                              aria-label={monthEventName(event)}
+                              onClick={() => {
+                                close();
+                                props.onOpen(event.id);
+                              }}
+                            >
+                              <MonthWords event={event} />
+                            </button>
+                          )}
+                        </For>
+                      </div>
+                    )}
+                  </Popover>
+                </div>
+              )}
+            </Keyed>
           </div>
         )}
       </Keyed>
     </div>
+  );
+}
+
+function MonthWords(props: { event: MonthEvent<JSX.Element> }) {
+  return (
+    <>
+      <Show when={props.event.icon}>
+        <span class="interspan-month-icon">{props.event.icon}</span>
+      </Show>
+      <span class="interspan-month-words">
+        <span class="interspan-month-title">{props.event.title}</span>
+        <Show when={props.event.detail}>
+          <span class="interspan-month-detail">{props.event.detail}</span>
+        </Show>
+      </span>
+    </>
   );
 }
 

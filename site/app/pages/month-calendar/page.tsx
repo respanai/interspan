@@ -11,7 +11,7 @@ export default function Page() {
   return <Doc path="/pages/month-calendar/" name="MonthCalendar" lead={LEAD} wide>
     <Section name="A month"><Example name="monthcalendar/basic" /></Section>
     <Section name="Use">
-      <Text>Put it in an <Link href="/pages/app-frame/" variant="inline">AppFrame</Link> with <Code>fit</Code> to fill the window. The weeks share its height, and a full week grows. An <Link href="/pages/inspector/" variant="inline">Inspector</Link> beside it holds what is open.</Text>
+      <Text>Put it in an <Link href="/pages/app-frame/" variant="inline">AppFrame</Link> with <Code>fit</Code> to fill the window. Every month is six weeks of one height. Fewer events in a week have more lines each, and what a day has no room for is behind its <Code>+3</Code>. An <Link href="/pages/inspector/" variant="inline">Inspector</Link> beside it holds what is open.</Text>
       <Text>An event with <Code>drag</Code> is moved to another day by mouse, or with <Code>Alt</Code> and an arrow. It stands where it was put until the promise of <Code>onMove</Code> has settled, and goes back if that fails. Offer Undo in a <Link href="/pages/toast/" variant="inline">Toast</Link>. A finger scrolls, so keep the days in the event’s form too.</Text>
       <Text>For a whole year, use a <Link href="/pages/year-calendar/" variant="inline">YearCalendar</Link>.</Text>
       <Text>On a phone an event with an icon shows that alone. Give each one an icon there.</Text>
