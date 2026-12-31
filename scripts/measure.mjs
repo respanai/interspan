@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "month-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -793,6 +793,35 @@ for (const width of [320, 1440]) {
   const [day, bar] = await month.evaluate((el) => [".interspan-month-day", '[aria-label^="Winter break"]'].map((s) => el.querySelector(s).getBoundingClientRect().width));
   eq(at + " bar over its days", Math.round(bar / day), 3);
   eq(at + " viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
+  const days = (title) => month.locator("[data-event]", { hasText: title }).first().getAttribute("aria-label");
+  await month.getByRole("button", { name: /^Search 2.0, / }).press("Alt+ArrowDown");
+  eq(at + " moved a week by key", await days("Search 2.0"), "Search 2.0, December 17");
+  eq(at + " keeps the focus", await p.waitForFunction(() => document.activeElement?.dataset.event, null, { timeout: 5000 }).then((h) => h.jsonValue()), "search");
+  if (width > 1000) {
+    // By mouse: to another day, then an end alone, then given up with Escape. The click that ends a drag opens nothing.
+    const middle = async (day) => { const r = await month.locator(`[data-day="${day}"]`).boundingBox(); return [r.x + r.width / 2, r.y + 14]; };
+    const drag = async (from, to, key) => {
+      await p.mouse.move(...from); await p.mouse.down(); await p.mouse.move(...to, { steps: 6 });
+      if (key) await p.keyboard.press(key);
+      await p.mouse.up();
+    };
+    const box = async (title) => { const r = await month.locator("[data-event]", { hasText: title }).first().boundingBox(); return r; };
+    let r = await box("Search 2.0");
+    await drag([r.x + 40, r.y + 8], await middle("2026-12-22"));
+    eq(at + " moved by mouse", await days("Search 2.0"), "Search 2.0, December 22");
+    r = await box("Winter break");
+    await drag([r.x + 3, r.y + 8], await middle("2026-12-23"));
+    eq(at + " made longer", await days("Winter break"), "Winter break, December 23 – December 31");
+    r = await box("Search 2.0");
+    await drag([r.x + 40, r.y + 8], await middle("2026-12-02"), "Escape");
+    eq(at + " given up", await days("Search 2.0"), "Search 2.0, December 22");
+    eq(at + " drags open nothing", await month.locator('[aria-current="true"]').first().getAttribute("data-event"), "search");
+  }
+  await p.goto(base + "/pages/year-calendar/");
+  await p.locator(".interspan-year").getByRole("button", { name: "March, Offsite" }).click();
+  await p.getByText("Opened: 2026-03").waitFor();
+  eq(at + " year", await p.locator('.interspan-year-days > [data-tone="error"]').count(), 1);
+  eq(at + " year viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
   await p.close();
 }
 // The list and board share a selection. Docked boards scroll within their own bounds.

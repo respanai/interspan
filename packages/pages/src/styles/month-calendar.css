@@ -162,6 +162,98 @@
     background: var(--interspan-color-bg-subtle-hover);
   }
 }
+/* What is over steps back, and what went well or badly keeps its color. */
+.interspan-month-event[data-over]:not([aria-current]) {
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-month-day[data-chosen] {
+  background: var(--interspan-color-bg-selected);
+}
+/* An end is taken hold of just inside the bar. */
+.interspan-month-end {
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--interspan-space-8);
+  cursor: ew-resize;
+}
+.interspan-month-end[data-end="first"] {
+  inset-inline-start: 0;
+}
+.interspan-month-end[data-end="last"] {
+  inset-inline-end: 0;
+}
+.interspan-month[data-dragging],
+.interspan-month[data-dragging] * {
+  user-select: none;
+  cursor: grabbing;
+}
+/* A year: four months beside each other, and two on a phone. */
+.interspan-year {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(calc(var(--interspan-space-104) + var(--interspan-space-40)), (100% - 3 * var(--interspan-space-24)) / 4)), 1fr));
+  gap: var(--interspan-space-16) var(--interspan-space-24);
+  padding-block: var(--interspan-space-16);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-year-month {
+  display: grid;
+  align-content: start;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  padding: var(--interspan-space-8) 0;
+  border: 0;
+  border-radius: var(--interspan-radius-mark);
+  background: none;
+  color: var(--interspan-color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.interspan-year-name {
+  padding-inline-start: var(--interspan-space-8);
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-year-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: calc(var(--interspan-space-4) / 2);
+  color: var(--interspan-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.interspan-year-days > span {
+  display: grid;
+  place-items: center;
+  block-size: var(--interspan-space-24);
+}
+.interspan-year-days > [data-tone] {
+  background: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text);
+}
+.interspan-year-days > [data-tone="success"] {
+  background: color-mix(in oklch, var(--interspan-color-success) 18%, var(--interspan-color-bg));
+}
+.interspan-year-days > [data-tone="warning"] {
+  background: color-mix(in oklch, var(--interspan-color-warning) 20%, var(--interspan-color-bg));
+}
+.interspan-year-days > [data-tone="error"] {
+  background: color-mix(in oklch, var(--interspan-color-error) 18%, var(--interspan-color-bg));
+}
+.interspan-year-days > [data-today] {
+  background: var(--interspan-color-bg-inverse);
+  color: var(--interspan-color-text-inverse);
+  font-weight: var(--interspan-font-weight-strong);
+}
+.interspan-year-month:focus-visible {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+@media (hover: hover) {
+  .interspan-year-month:hover {
+    background: var(--interspan-color-bg-subtle);
+  }
+}
 /* Beside an inspector a day is narrow: the words take its whole width, under the icon. */
 @container month (max-width: 767px) {
   .interspan-month-event:not([data-long]) {
