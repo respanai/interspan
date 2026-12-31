@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.183.1 (2026-12-31)
+
+- Award: a picture stands on the page again, small 16 px and large 64. Only an honor's plate is the reverse of the page.
+- The same in `@interspan/solid`.
+
 ## 0.183.0 (2026-12-31)
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
