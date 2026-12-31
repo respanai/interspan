@@ -793,6 +793,10 @@ for (const width of [320, 1440]) {
   const [day, bar] = await month.evaluate((el) => [".interspan-month-day", '[aria-label^="Winter break"]'].map((s) => el.querySelector(s).getBoundingClientRect().width));
   eq(at + " bar over its days", Math.round(bar / day), 3);
   eq(at + " viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
+  const heights = (of) => p.evaluate((of) => [...document.querySelectorAll(of)].map((el) => el.getBoundingClientRect().height), of);
+  const weeks = await heights(".interspan-month-week");
+  eq(at + " weeks", weeks.length, 6);
+  eq(at + " weeks of one height", Math.max(...weeks), Math.min(...weeks));
   const days = (title) => month.locator("[data-event]", { hasText: title }).first().getAttribute("aria-label");
   await month.getByRole("button", { name: /^Search 2.0, / }).press("Alt+ArrowDown");
   eq(at + " moved a week by key", await days("Search 2.0"), "Search 2.0, December 17");
@@ -818,6 +822,8 @@ for (const width of [320, 1440]) {
     eq(at + " drags open nothing", await month.locator('[aria-current="true"]').first().getAttribute("data-event"), "search");
   }
   await p.goto(base + "/pages/year-calendar/");
+  const small = await heights(".interspan-year-month");
+  eq(at + " small months of one height", Math.max(...small), Math.min(...small));
   await p.locator(".interspan-year").getByRole("button", { name: "March, Offsite" }).click();
   await p.getByText("Opened: 2026-03").waitFor();
   eq(at + " year", await p.locator('.interspan-year-days > [data-tone="error"]').count(), 1);
@@ -1278,7 +1284,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 20);
+  eq(at + " decorations shown", worn.length, 42);
   for (const [i, art] of worn.entries()) {
     eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);

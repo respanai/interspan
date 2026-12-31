@@ -338,7 +338,7 @@ export function Dialog(props: DialogProps) {
   const card = (
     <dialog
       ref={ref}
-      className="interspan-dialog"
+      className="interspan interspan-dialog"
       tabIndex={-1}
       data-width={width}
       aria-labelledby={id}

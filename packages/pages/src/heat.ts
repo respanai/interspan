@@ -1,7 +1,7 @@
 // The cells of a heat map: a year of days, a column to a week, or a week of hours, a line to a weekday.
 // Plain functions, no framework, so every build shares them.
 
-import type { ChartFormat } from "./chart-format";
+import { exact, type ChartFormat } from "./chart-format";
 import type { Clock } from "./chart-time";
 import { legendaryBand } from "./pixels";
 import { isTimeZone, sayDate, zoneNameAt } from "./words";
@@ -11,36 +11,39 @@ export type HeatDay = { day: string; value: number };
 /** How much happened in an hour of a weekday: 0 is Sunday, as `getDay()` counts, and hours run from 0 to 23. */
 export type HeatHour = { weekday: number; hour: number; value: number };
 
-type Shared = {
+/** One of the things a value adds up: the key of its number on a row, and its name. */
+export type HeatPart<R> = { key: Extract<keyof R, string>; name: string };
+
+type Shared<R> = {
   /** What it counts, for screen readers and the data table behind it. */
   label: string;
   /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
+  /** What a value adds up, when it is more than one thing. The tooltip then lists each by name in place of the sum. */
+  parts?: readonly HeatPart<R>[];
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
   /** The time zone the rows are counted in. Left out, it is the TimeZone around it. An hour is read with its name, and a day where the TimeZone around it is another. */
   timeZone?: string;
 };
-export type HeatmapProps<D extends HeatDay, H extends HeatHour> = Shared &
-  (
-    | {
-        /** Days: a column to a week, the last year up to the latest row. */
-        by: "day";
-        /** A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing. */
-        data: readonly D[] | undefined;
-        /** The latest day is still running: it is outlined, and called so far. */
-        partial?: boolean;
-        /** A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing. */
-        onSelect?: (row: D) => void;
-      }
-    | {
-        /** Hours: a line to a weekday, a column to an hour. */
-        by: "hour";
-        data: readonly H[] | undefined;
-        partial?: never;
-        onSelect?: (row: H) => void;
-      }
-  );
+export type HeatmapProps<D extends HeatDay, H extends HeatHour> =
+  | (Shared<D> & {
+      /** Days: a column to a week, the last year up to the latest row. */
+      by: "day";
+      /** A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing. */
+      data: readonly D[] | undefined;
+      /** The latest day is still running: it is outlined, and called so far. */
+      partial?: boolean;
+      /** A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing. */
+      onSelect?: (row: D) => void;
+    })
+  | (Shared<H> & {
+      /** Hours: a line to a weekday, a column to an hour. */
+      by: "hour";
+      data: readonly H[] | undefined;
+      partial?: never;
+      onSelect?: (row: H) => void;
+    });
 
 const WEEKS = 53;
 const HOURS = 24;
@@ -91,8 +94,15 @@ export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour
   return cells;
 }
 
-/** The rows a screen reader's table lists, in order. */
-export const heatRows = (cells: readonly HeatCell[]) => cells.filter((cell) => cell.row);
+type Named = readonly { key: string; name: string }[] | undefined;
+const partOf = (cell: HeatCell | undefined, key: string) => Number((cell?.row as Record<string, unknown> | undefined)?.[key] ?? 0);
+
+/** The rows a screen reader's table lists, in order, each with all the numbers it came with. */
+export const heatRows = (cells: readonly HeatCell[]) => cells.filter((cell) => cell.row).map((cell) => ({ ...cell.row, ...cell }));
+
+/** What the tooltip says of a cell: its value alone, or each of its parts. */
+export const heatTip = (cell: HeatCell | undefined, parts: Named, format: ChartFormat) =>
+  parts?.map(({ key, name }) => ({ name, value: exact(partOf(cell, key), format), isPlain: true })) ?? [{ name: "", value: exact(cell?.value ?? 0, format) }];
 
 const weekdayName = (weekday: number, form: "short" | "long") => sayDate(Date.UTC(2000, 0, 2 + weekday), { weekday: form, timeZone: "UTC" });
 const hourName = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
@@ -133,14 +143,16 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
   const heads: { at: number; label: string }[] = [];
   if (width && count) {
     if (isDay) {
-      // A month is named over the week its first day is in, with 12 of air before it.
+      // A month is named over the week its first day is in, with 12 of air before it. January is its year, so two in one
+      // chart are never alike, and takes the place of a December too close to it.
       let free = 0;
       for (let i = first; i < count; i++) {
         const day = cells[i]?.day;
         if (!day?.endsWith("-01")) continue;
-        const label = sayDate(Date.parse(day), { month: "short", timeZone: "UTC" });
+        const isYear = day.endsWith("-01-01");
+        const label = sayDate(Date.parse(day), { ...(isYear ? { year: "numeric" } : { month: "short" }), timeZone: "UTC" });
         const from = Math.min(placeOf(i).x, width - label.length * 8);
-        if (from < free) continue;
+        if (from < free && !(isYear && heads.pop())) continue;
         heads.push({ at: placeOf(i).x / width, label });
         free = from + label.length * 8 + 12;
       }

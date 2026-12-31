@@ -71,7 +71,7 @@
 }
 /* A small one is still, and moves a pixel at a time while it is pointed at: some hop, some glint. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .interspan-avatar:hover .interspan-avatar-decoration:is([data-art="crown"], [data-art="flame"], [data-art="leaves"]) {
+  .interspan-avatar:hover .interspan-avatar-decoration:not([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) {
     animation: interspan-decoration-hop calc(4 * var(--interspan-duration-arrive)) step-end infinite;
   }
   .interspan-avatar:hover .interspan-avatar-decoration:is([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) [data-shade="body"] {

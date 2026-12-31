@@ -14,7 +14,7 @@ export default function Page() {
       <Section name="Days">
         <Example name="heatmap/basic" />
         <Text size="body">
-          The year up to the latest row. Give today a row even at 0. Where a year has no room, the latest weeks show. In a Section with <Code>wide</Code> all of it does.
+          The year up to the latest row, with January named by its year. Give today a row even at 0. Where a year has no room, the latest weeks show. In a Section with <Code>wide</Code> all of it does.
         </Text>
       </Section>
       <Section name="Hours of the week">
@@ -22,6 +22,9 @@ export default function Page() {
       </Section>
       <Section name="A day to open">
         <Example name="heatmap/select" />
+      </Section>
+      <Section name="More than one thing">
+        <Example name="heatmap/parts" />
       </Section>
       <Section name="Steps">
         <Text size="body">
@@ -36,6 +39,7 @@ export default function Page() {
             ["data", "By day: day, value. By hour: weekday from 0 for Sunday, hour from 0 to 23, value. One left out counts as 0. Left out while loading"],
             ["label", "What it counts, for screen readers"],
             ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
+            ["parts", "What a value adds up: key, name. The tooltip lists each in place of the sum"],
             ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
             ["timeZone", "Where the rows are counted, such as \"UTC\". An hour is read with its zone, and a day where the TimeZone around it is another", "The TimeZone around it"],
             ["partial", "By day: the latest day is still running. It is outlined, and called so far"],

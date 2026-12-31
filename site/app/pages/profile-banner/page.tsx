@@ -14,7 +14,7 @@ export default function Page() {
     <Section name="Props"><Props
         of="ProfileBanner"
         rows={[
-          ["decoration", "What they wear, the same as on their Avatar. art sets the scene, tier its colors."],
+          ["decoration", "What they wear, the same as on their Avatar. art sets the scene, tier the colors of those with none of their own."],
           ["children", "Who they are: an Avatar of size profile, which stands over the scene’s edge, then anything about them."],
         ]}
       /></Section>

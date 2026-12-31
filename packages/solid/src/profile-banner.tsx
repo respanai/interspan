@@ -10,14 +10,14 @@ import { scenes } from "./pixel-scene";
  * picture stands over the scene's lower edge. In a HoverCard it is the whole card, to its edges.
  */
 export function ProfileBanner(props: {
-  /** What they wear, as on their Avatar: its art sets the scene, its tier the colors. */
+  /** What they wear, as on their Avatar: its art sets the scene, and its tier the colors of those that have none of their own. */
   decoration: AvatarDecoration;
   /** Who they are: an Avatar of size profile, then anything about them. */
   children?: JSX.Element;
 }) {
   return (
     <div class="interspan-profile-banner">
-      <div class="interspan-profile-banner-scene" style={{ "background-color": `rgb(${palettes[props.decoration.tier].main[0].join(" ")})` }}>
+      <div class="interspan-profile-banner-scene" style={{ "background-color": `rgb(${(scenes[props.decoration.art].ground ?? palettes[props.decoration.tier].main[0]).join(" ")})` }}>
         <PixelCanvas class="interspan-profile-banner-pixels" picture={scenes[props.decoration.art]} tier={props.decoration.tier} />
       </div>
       <Show when={props.children}>

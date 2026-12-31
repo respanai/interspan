@@ -2,6 +2,34 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.186.0 (2026-12-31)
+
+Eleven new decorations
+
+- MonthCalendar: every month is six weeks of one height, whatever it holds, so nothing moves from one month to the next. Fewer events in a week have more lines each. What a day has no room for is behind its "+3", which opens the whole day.
+- YearCalendar: every small month has room for six weeks, so the rows of months are as tall in any year.
+- The month of a date Field, and of a Picker's custom span, is six weeks too: its panel and its arrows stay where they are.
+- Dialog: outside a page, its title and words take no margin from the browser, which stood them 15 px too far apart.
+- Heatmap: `parts` names the things a value adds up, by their keys on a row. The tooltip lists each, Messages to agents 12 and Commits 3, in place of the sum, and the table for screen readers has a column for each.
+- Avatar, ProfileBanner and DecorationPicker: `harvest`, `blossom`, `fireflies` and `snowfall` are a year on a farm, `neon`, `drones`, `orbit` and `code` look ahead, and `drip`, `arcade` and `dragon` are loud. Each has a scene, and colors of its own whatever its tier.
+- Table: rows always pass under the held column names and totals, also where a cell holds something with a `z-index` of its own. Its figures were drawn over the column names.
+- The same in `@interspan/solid`.
+
+## 0.185.0 (2026-12-31)
+
+Faces in a stack
+
+- Page: in an app, all that scrolls passes under the held title. The name and the button of a wide Section were drawn over it.
+- Charts: the tooltip shows over a held title, as every other tooltip does.
+- Inspector: `views` puts a tab for each view in the head, in the title's place and on one line with the cross. The title is read out, and the open view fills the panel.
+- Heatmap: with `by="hour"` the cells fill the width of its column. They stop growing in height at 24, so a wide page makes them wider, not taller. Before, the whole chart stopped at 576 px.
+- BrandMark: slack and discord, in the text's color like the other social marks.
+- DecorationPicker: the ones not earned yet stand in a group of their own, “To earn”, under those to pick. They were mixed in between.
+- ScrollArea, Page, Command and everything else that scrolls: content that was scrolled and then came to fit no longer keeps its fade over the first row.
+- AvatarStack: a few people as one small mark, each face over the edge of the one before. Five show, then a count, with every name in the tooltip.
+- Heatmap: with `by="day"` January is named by its year, 2027, so a year that spans two Januaries no longer names both Jan. Where December stands too close, as on a phone in the first days of January, the year takes its place.
+- The same in `@interspan/solid`.
+
 ## 0.184.1 (2026-12-31)
 
 - Page: a primary action alone in the sidebar is as wide as the rows under it, with its icon and words over theirs.
