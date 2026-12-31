@@ -1705,7 +1705,8 @@
         "https://interspan.respan.ai/r/brand-mark.json",
         "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/button.json",
-        "https://interspan.respan.ai/r/tooltip.json"
+        "https://interspan.respan.ai/r/tooltip.json",
+        "https://interspan.respan.ai/r/menu.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rows.css.",
       "files": [
@@ -2813,6 +2814,11 @@
           "path": "packages/pages/src/pixel-legend.ts",
           "type": "registry:file",
           "target": "components/interspan/pixel-legend.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-rail.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-rail.ts"
         },
         {
           "path": "packages/pages/src/pixel-grid.ts",

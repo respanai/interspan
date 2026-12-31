@@ -318,6 +318,19 @@ a.interspan-message-run-author {
     padding-inline: calc((var(--interspan-size-target) - var(--interspan-control-small-height)) / 2);
   }
 }
+/* Reactions share the line of the thread link, which holds the message's edge. */
+.interspan-message-run-reactions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  min-inline-size: 0;
+}
+.interspan-message-run .interspan-message-run-item > .interspan-message-run-foot:has(> .interspan-message-run-reactions) {
+  align-items: center;
+  column-gap: var(--interspan-space-8);
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-reactions { justify-content: flex-end; }
 .interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
 /* The link's words, not its padding, stand on the message's edge. */
 .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-thread:has(> .interspan-button) { margin-inline-start: calc(-1 * var(--interspan-space-4)); }
@@ -542,6 +555,21 @@ a.interspan-message-run-author {
   }
   .interspan-chat-workspace .interspan-app-frame[data-inspector] .interspan-app-frame-work {
     padding-inline-end: 0;
+  }
+  /* In an app the panel ends on the window's edge and foot, not a page's margin short of them. The bar keeps that margin,
+     so its actions stand where they do with the panel closed, and the work keeps its foot. */
+  .interspan-page[data-layout="screen"]:is([data-header="side"], [data-frame]):not([data-rail]) .interspan-chat-workspace > .interspan-agent-workspace:has(> .interspan-app-frame[data-inspector]) {
+    margin-inline-end: calc(var(--interspan-layout-margin) * -1);
+    margin-block-end: calc(var(--interspan-space-8) * -1);
+  }
+  .interspan-page[data-layout="screen"]:is([data-header="side"], [data-frame]):not([data-rail]) .interspan-chat-workspace .interspan-app-frame[data-inspector] {
+    padding-block-end: var(--interspan-space-8);
+  }
+  .interspan-page[data-layout="screen"]:is([data-header="side"], [data-frame]):not([data-rail]) .interspan-chat-workspace .interspan-app-frame[data-inspector] > .interspan-app-frame-bar {
+    padding-inline-end: var(--interspan-layout-margin);
+  }
+  .interspan-page[data-layout="screen"]:is([data-header="side"], [data-frame]):not([data-rail]) .interspan-chat-workspace .interspan-app-frame[data-inspector] .interspan-app-frame-side {
+    margin-block-end: calc(var(--interspan-space-8) * -1);
   }
 }
 @media (max-width: 1099px) {

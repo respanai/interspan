@@ -3,10 +3,11 @@ import { DECORATION_CELLS, END, rim, sparkle, stamp, START } from "./pixel-brush
 import { farmDecorations } from "./pixel-farm";
 import { futureDecorations } from "./pixel-future";
 import { legendDecorations } from "./pixel-legend";
+import { railDecorations } from "./pixel-rail";
 import { chance, flame, leaf, step, type Drawing, type Ramp } from "./pixel-grid";
 
 // What hangs on an Avatar at the size of a profile: 48 by 48 cells, the face its middle 32. The small ones are in decoration-art.ts.
-// Those here are in their tier's colors. The ones in colors of their own are in pixel-farm.ts, pixel-future.ts and pixel-legend.ts.
+// Those here are in their tier's colors. The ones in colors of their own are in pixel-farm.ts, pixel-future.ts, pixel-legend.ts and pixel-rail.ts.
 
 const CROWN = [
   "..............dd..............",
@@ -182,4 +183,5 @@ export const decorations: Record<DecorationArt, { draw: Drawing; still: number }
   drip: { draw: legendDecorations.drip, still: 0 },
   arcade: { draw: legendDecorations.arcade, still: 25 },
   dragon: { draw: legendDecorations.dragon, still: 12 },
+  train: { draw: railDecorations.train, still: 6 },
 };

@@ -99,6 +99,8 @@ export function MessageRun(props: MessageRunProps) {
 export type MessageRunItemProps = {
   /** Persistent thread entry, separate from hover actions. */
   thread?: JSX.Element;
+  /** MessageReactions people left. They stand on the footer's line, so a reaction moves nothing under the message. */
+  reactions?: JSX.Element;
   /** Quiet words after the name: a time, a cost. */
   meta?: JSX.Element;
   /** Its buttons. */
@@ -116,8 +118,9 @@ export function MessageRunItem(props: MessageRunItemProps) {
   return (
     <div class="interspan-message-run-item" data-floating-actions={props.floatingActions && props.actions ? "" : undefined}>
       <div class="interspan-message-run-body" data-plain={props.plain ? "true" : undefined}>{props.children}</div>
-      <Show when={props.meta || props.thread || inlineActions()}><div class="interspan-message-run-foot">
+      <Show when={props.meta || props.thread || props.reactions || inlineActions()}><div class="interspan-message-run-foot">
         <Show when={props.thread}><span class="interspan-message-run-thread">{props.thread}</span></Show>
+        <Show when={props.reactions}><span class="interspan-message-run-reactions">{props.reactions}</span></Show>
         <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
         <Show when={inlineActions()}><span class="interspan-message-run-actions">{props.actions}</span></Show>
       </div></Show>
