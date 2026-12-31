@@ -10,7 +10,7 @@ import { say } from "./words";
 export type DecorationChoice = AvatarDecoration & {
   /** What it is called. */
   name: string;
-  /** Not earned yet, it shows in gray and cannot be picked. */
+  /** Not earned yet, it stands after the others, in gray, and cannot be picked. */
   earned: boolean;
   /** What it is for, or what it takes to earn it. */
   description?: string;
@@ -18,8 +18,8 @@ export type DecorationChoice = AvatarDecoration & {
 
 /**
  * What someone wears on their face, picked on the face itself, over the banner it brings to their profile. One moves for a
- * moment as it is picked, and while it is pointed at. The ones not earned yet are there in gray, with what each takes.
- * None is always first. Arrow keys move the choice, as browsers do.
+ * moment as it is picked, and while it is pointed at. None is always first. The ones not earned yet stand in a group of
+ * their own under those to pick, in gray, with what each takes. Arrow keys move the choice, as browsers do.
  */
 export function DecorationPicker(props: {
   /** What it is, in a few words. */
@@ -39,6 +39,7 @@ export function DecorationPicker(props: {
 }) {
   const id = createUniqueId();
   let group!: HTMLFieldSetElement;
+  const toEarn = () => props.items.filter((item) => !item.earned);
   const Option = (option: { item?: DecorationChoice }) => (
     <label class="interspan-decoration-option">
       <input
@@ -67,7 +68,13 @@ export function DecorationPicker(props: {
     <fieldset ref={group} class="interspan-decorations" role="radiogroup">
       <legend>{props.label}</legend>
       <Option />
-      <Keyed each={props.items} by={(item) => item.art}>{(item) => <Option item={item()} />}</Keyed>
+      <Keyed each={props.items.filter((item) => item.earned)} by={(item) => item.art}>{(item) => <Option item={item()} />}</Keyed>
+      <Show when={toEarn().length > 0}>
+        <fieldset class="interspan-decorations">
+          <legend>{say("To earn")}</legend>
+          <Keyed each={toEarn()} by={(item) => item.art}>{(item) => <Option item={item()} />}</Keyed>
+        </fieldset>
+      </Show>
     </fieldset>
   );
 }

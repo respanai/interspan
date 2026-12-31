@@ -959,6 +959,16 @@
         "styles/pixels.css"
       ]
     },
+    "avatar-stack": {
+      "files": [
+        "avatar-stack.tsx",
+        "styles/avatar-stack.css"
+      ],
+      "needs": [
+        "avatar",
+        "tooltip"
+      ]
+    },
     "award": {
       "files": [
         "award.tsx",

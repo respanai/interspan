@@ -167,6 +167,10 @@
   overscroll-behavior: auto;
   mask-image: none;
 }
+/* A box that scrolled and then came to fit keeps the last step of its scroll's animation, so its first row stayed faded. */
+:is(.interspan-scroll, .interspan-command-list)[data-still] {
+  mask-image: none;
+}
 @keyframes interspan-scroll-before {
   0% {
     --interspan-scroll-before: 0;

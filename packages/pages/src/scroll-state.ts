@@ -5,7 +5,7 @@ import { measureNoMore, measureTogether } from "./layout-queue";
 /**
  * How far a box's content runs past it, less the box's own end padding: what is really hidden. Content that is longer only
  * by that padding hides nothing, so the box gets data-fits and does not scroll (scroll.css), and never moves by a hair.
- * It only reads: `mark` writes data-fits, once everything that is measured with it has been read (layout-queue.ts).
+ * It only reads: `mark` writes data-fits, and data-still on a box with nothing hidden (scroll.css: it has no fade), once everything that is measured with it has been read (layout-queue.ts).
  */
 export function measureOverflow(box: HTMLElement, axis: "x" | "y") {
   // A box that scrolls both ways is a canvas: it never trims a hair, so it is measured and left unmarked.
@@ -17,7 +17,14 @@ export function measureOverflow(box: HTMLElement, axis: "x" | "y") {
   // Two pixels of slack: a glyph's advance past the padding is side bearing, not ink.
   // Down the page, trimmed text (text-box) still counts its whole line box: the boxes themselves are what can be hidden.
   const hidden = past > 1 && (past - pad <= 2 || (axis === "y" && boxesFit(box))) ? 0 : past;
-  return { hidden, mark: () => void (marks && box.toggleAttribute("data-fits", past > 1 && hidden === 0)) };
+  return {
+    hidden,
+    mark: () => {
+      if (!marks) return;
+      box.toggleAttribute("data-fits", past > 1 && hidden === 0);
+      box.toggleAttribute("data-still", hidden <= 1);
+    },
+  };
 }
 
 /** Whether every box in it ends inside it, whatever the line boxes of trimmed text below them do. */

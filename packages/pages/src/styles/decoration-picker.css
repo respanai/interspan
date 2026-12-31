@@ -15,6 +15,11 @@
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
+/* What is still to earn: a group of its own across the whole width, as far from the choices as one field from the next. */
+.interspan-decorations > .interspan-decorations {
+  grid-column: 1 / -1;
+  margin-block-start: var(--interspan-space-12);
+}
 .interspan-decoration-option {
   position: relative;
   isolation: isolate;

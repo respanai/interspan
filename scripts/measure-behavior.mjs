@@ -91,6 +91,14 @@ const uses = {
       return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
     }, true);
   },
+  async scrollFade(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const fades = () => getComputedStyle(document.querySelector(".interspan-sidebar .interspan-nav")).maskImage !== "none";
+    await p.evaluate(() => { document.querySelector(".interspan-sidebar .interspan-nav").scrollTop = 200; });
+    await is("A list with more past its edge fades there", fades, true);
+    await p.evaluate(() => window.few());
+    await is("Scrolled, then short enough to fit, it does not", fades, false);
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");
@@ -173,6 +181,8 @@ const uses = {
     await is("An honor always says its name, and is an outline until it is earned", honors, "GOATEver earned,Top eng×2 earned,10x engineer earned,MonthFirst 0");
     await is("Its name leads to who holds it", () => document.querySelector(".interspan-award-plate a").getAttribute("href"), "#maya");
     await is("A tier says no level, and a badge without one does", () => [...document.querySelectorAll('.interspan-award:not([data-tier="honor"])')].map((e) => [e.dataset.tier, e.querySelectorAll(".interspan-award-steps").length].join(" ")).join(), "common 0, 1");
+    const toEarn = () => [...document.querySelectorAll(".interspan-decorations .interspan-decorations :is(legend, .interspan-decoration-name)")].map((e) => e.textContent).join() || "none";
+    await is("What is not earned stands in a group of its own", toEarn, "To earn,Crown");
     await crown.click({ force: true });
     await is("A decoration not earned cannot be picked", () => window.told.length, 0);
     await p.getByRole("radio", { name: "Leaves" }).click();
@@ -182,6 +192,7 @@ const uses = {
     await p.evaluate(() => window.poll());
     await crown.click();
     await is("Once earned it can be picked", held, "crown");
+    await is("And stands with the others, with no group left empty", toEarn, "none");
     await is("Once earned an honor has its colors", honors, "GOATEver earned,Top eng×2 earned,10x engineer earned,MonthFirst earned");
   },
   async moving(p, is) {
