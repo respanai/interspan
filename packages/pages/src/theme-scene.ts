@@ -8,7 +8,7 @@ import type { ThemeName } from "./tokens";
 export const SCENE_ROWS = 56;
 
 /** Shapes laid over each other on a sheet of their own, then put on the grid at once with one edge round them all. */
-class Sheet {
+export class Sheet {
   private cells = new Map<number, Rgb>();
   private key = (x: number, y: number) => (Math.floor(y) + 512) * 4096 + Math.floor(x) + 512;
   dot(x: number, y: number, color: Rgb) {
@@ -43,14 +43,14 @@ class Sheet {
   }
 }
 
-const white = rgbOf(0.98, 0.008, 80), ink = rgbOf(0.27, 0.03, 40), blush = rgbOf(0.8, 0.11, 15);
+export const white = rgbOf(0.98, 0.008, 80), ink = rgbOf(0.27, 0.03, 40), blush = rgbOf(0.8, 0.11, 15);
 /** Closed for a moment now and then. Each has its own time. */
-const isBlinking = (frame: number, own: number) => (frame + own * 17) % 47 < 2;
-const wave = (frame: number, slow: number, own = 0) => Math.sin(frame / slow + own);
+export const isBlinking = (frame: number, own: number) => (frame + own * 17) % 47 < 2;
+export const wave = (frame: number, slow: number, own = 0) => Math.sin(frame / slow + own);
 /** The row the ground starts on. */
 const floorOf = (grid: Grid) => grid.height - 8;
 
-const fur = {
+export const fur = {
   ginger: { body: rgbOf(0.76, 0.14, 62), dark: rgbOf(0.62, 0.15, 50), light: rgbOf(0.95, 0.035, 75), edge: rgbOf(0.38, 0.08, 45), eye: ink },
   night: { body: rgbOf(0.4, 0.025, 290), dark: rgbOf(0.33, 0.025, 290), light: rgbOf(0.5, 0.025, 290), edge: rgbOf(0.24, 0.02, 290), eye: rgbOf(0.86, 0.15, 100) },
   cream: { body: rgbOf(0.94, 0.025, 80), dark: rgbOf(0.68, 0.05, 55), light: white, edge: rgbOf(0.45, 0.04, 55), eye: rgbOf(0.6, 0.13, 235) },
@@ -60,7 +60,7 @@ const SMILE = ["..k..", "k.k.k", ".k.k."];
 const EAR = ["b.....", "bb....", "bpb...", "bppb..", "bpppbb", "bbbbbb"];
 
 /** A cat's head, 19 across, its middle at x and its chin at y. */
-function catHead(sheet: Sheet, x: number, y: number, of: Fur, isShut: boolean) {
+export function catHead(sheet: Sheet, x: number, y: number, of: Fur, isShut: boolean) {
   const marks = { b: of.body, p: blush };
   sheet.rows(x - 9, y - 16, EAR, marks).rows(x + 4, y - 16, EAR, marks, true);
   sheet.oval(x, y - 6, 9.4, 6.6, of.body).oval(x, y - 3, 4.4, 2.8, of.light);
@@ -152,12 +152,12 @@ const BOW = [
   "rrrrr.....rrrrr",
   ".rrr.......rrr.",
 ];
-const red = { r: rgbOf(0.6, 0.21, 20), l: rgbOf(0.78, 0.13, 15), d: rgbOf(0.46, 0.17, 20) };
+export const red = { r: rgbOf(0.6, 0.21, 20), l: rgbOf(0.78, 0.13, 15), d: rgbOf(0.46, 0.17, 20) };
 const bow = (sheet: Sheet, x: number, y: number) => sheet.rows(x - 7, y - 4, BOW, red);
-const pinks = [rgbOf(0.9, 0.055, 355), rgbOf(0.83, 0.095, 355), rgbOf(0.72, 0.14, 355)] as const;
-const rose = rgbOf(0.45, 0.13, 5);
+export const pinks = [rgbOf(0.9, 0.055, 355), rgbOf(0.83, 0.095, 355), rgbOf(0.72, 0.14, 355)] as const;
+export const rose = rgbOf(0.45, 0.13, 5);
 
-function strawberry(grid: Grid, x: number, frame: number, own: number) {
+export function strawberry(grid: Grid, x: number, frame: number, own: number) {
   const sheet = new Sheet(), hop = Math.round(Math.max(0, wave(frame, 4, own * 2)) * 2);
   sheet.oval(0, -9, 7.4, 5.6, red.r).oval(0, -6, 5.6, 5.6, red.r).oval(0, -2, 2.6, 2.6, red.r).oval(-4, -10, 1.4, 1.4, red.l);
   for (const [u, v] of [[0, -9], [4, -9], [-2, -6], [2, -5], [5, -6], [-4, -6], [0, -2]] as const) sheet.dot(u, v, rgbOf(0.92, 0.1, 95));
@@ -223,7 +223,7 @@ const ribbons: Drawing = (grid, frame) => {
   }
 };
 
-const critter = {
+export const critter = {
   sprout: { body: rgbOf(0.8, 0.13, 150), dark: rgbOf(0.64, 0.13, 152), light: rgbOf(0.95, 0.06, 130), edge: rgbOf(0.36, 0.07, 155) },
   ember: { body: rgbOf(0.74, 0.16, 48), dark: rgbOf(0.62, 0.18, 38), light: rgbOf(0.94, 0.07, 85), edge: rgbOf(0.38, 0.1, 35) },
   drop: { body: rgbOf(0.74, 0.11, 235), dark: rgbOf(0.6, 0.13, 245), light: rgbOf(0.95, 0.03, 225), edge: rgbOf(0.35, 0.08, 250) },
@@ -283,7 +283,7 @@ const critters: Drawing = (grid, frame) => {
   grass(grid, frame, 8, 5, [rgbOf(0.58, 0.13, 145), rgbOf(0.66, 0.15, 140), rgbOf(0.76, 0.16, 130)]);
 };
 
-const otterFur = { body: rgbOf(0.52, 0.065, 55), dark: rgbOf(0.42, 0.06, 50), light: rgbOf(0.84, 0.045, 75), edge: rgbOf(0.27, 0.04, 45) };
+export const otterFur = { body: rgbOf(0.52, 0.065, 55), dark: rgbOf(0.42, 0.06, 50), light: rgbOf(0.84, 0.045, 75), edge: rgbOf(0.27, 0.04, 45) };
 /** On its back in the water, its head at the start. Its paws are at x + 18, or with `holds` round a shell. */
 function otter(grid: Grid, x: number, y: number, frame: number, own: number, isFlipped: boolean, holds: boolean) {
   const sheet = new Sheet(), of = otterFur, side = isFlipped ? -1 : 1;
@@ -317,7 +317,7 @@ function otter(grid: Grid, x: number, y: number, frame: number, own: number, isF
   }
   sheet.put(grid, x, y, of.edge);
 }
-const sea = [rgbOf(0.52, 0.09, 230), rgbOf(0.6, 0.1, 225), rgbOf(0.7, 0.09, 218), rgbOf(0.88, 0.05, 210)] as const;
+export const sea = [rgbOf(0.52, 0.09, 230), rgbOf(0.6, 0.1, 225), rgbOf(0.7, 0.09, 218), rgbOf(0.88, 0.05, 210)] as const;
 function water(grid: Grid, frame: number, top: number, layer: number) {
   for (let x = 0; x < grid.width; x++) {
     const at = top + Math.round(Math.sin(x / 11 + frame / 11 + layer * 2) * 1.3 + Math.sin(x / 5 - frame / 15 + layer) * 0.7);

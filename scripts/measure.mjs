@@ -1331,7 +1331,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   // A theme picked is the page's at once: its color, its choice kept, and its scene in whole cells of 2 on its tile.
   await p.goto(base + "/pages/theme-picker/");
   const themes = p.locator(".interspan-themes").first(), ground = () => p.evaluate(() => getComputedStyle(document.body.querySelector(".interspan")).backgroundColor), plain = await ground();
-  for (const name of ["cat", "ribbon", "critters", "otter"]) {
+  eq(at + " themes to pick", await themes.locator("input:enabled").count(), 3);
+  for (const name of ["cat", "ribbon"]) {
     await themes.locator(`input[value="${name}"]`).check();
     const now = await p.evaluate(() => ({ theme: document.documentElement.dataset.theme, kept: localStorage.getItem("interspan-theme") }));
     eq(`${at} theme ${name} on the page and kept`, Number(now.theme === name && now.kept === name && (await ground()) !== plain), 1);

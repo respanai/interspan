@@ -6,8 +6,8 @@ export default function ThemePickerBasic() {
       items={[
         { theme: "cat", name: "Cat" },
         { theme: "ribbon", name: "Ribbon" },
-        { theme: "critters", name: "Critters" },
-        { theme: "otter", name: "Sea otter" },
+        { theme: "critters", name: "Critters", toEarn: "All challenges" },
+        { theme: "otter", name: "Sea otter", toEarn: "Longest run" },
       ]}
     />
   );
