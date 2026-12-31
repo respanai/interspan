@@ -501,6 +501,40 @@ const scenes = {
     const count = usePolled();
     return <Rows label="Threads" items={[0, 1, 2].map((i) => ({ id: `r${i}`, title: `Row ${i}`, trail: count(), onOpen: nothing }))} />;
   },
+  // How things stand, before their names: long and short tags, a row with none, a second line, an end.
+  rowStatus: () => (
+    <div style={{ padding: "24px" }}>
+      <Rows compact label="Sessions" items={[
+        { id: "a", status: { tone: "warning", label: "Needs attention" }, title: "Stopped by hand", description: "notes on the workstation", trail: "5 h ago", onOpen: nothing },
+        { id: "b", status: { tone: "neutral", label: "Idle" }, title: "Compare", trail: "5 h ago", onOpen: nothing },
+        { id: "c", title: "A name long enough to be cut on a phone and to leave no room for more", trail: "5 h ago", onOpen: nothing },
+      ]} />
+      <Rows label="Boxes" value="x" onChange={nothing} items={[{ value: "x", brand: "x", status: { tone: "success", label: "Online" }, title: "workstation" }, { value: "y", status: { tone: "error", label: "Offline" }, title: "laptop" }]} />
+    </div>
+  ),
+  toolHeights: () => (
+    <Page header="side" layout="app" home="/" brand={{ logo: <svg viewBox="0 0 120 20"><path d="M0 0H120V20H0Z" /></svg>, href: "/", label: "Mark" }}>
+      <Heading size="display" title="Chats" tools={<div>
+        <Segmented label="Status" value="all" onChange={nothing} options={[{ value: "all", label: "All" }, { value: "mine", label: "Mine" }]} />
+        <Picker kind="one" label="Seen by" hideLabel value="all" onChange={nothing} options={[{ value: "all", label: "Everyone" }]} />
+        <Field size="small" label="Search" hideLabel type="search" name="q" />
+        <Select size="small" label="Box" hideLabel name="box" options={[{ value: "a", label: "A" }]} />
+        <Button size="small" onClick={nothing}>Clear</Button>
+      </div>} />
+    </Page>
+  ),
+  sidebarMark: () => (
+    <Page header="side" layout="app" home="/" brand={{ logo: <svg viewBox="0 0 120 20"><path d="M0 0H27V20H0Z" /><path d="M40 0H120V20H40Z" /></svg>, href: "/", label: "Mark", mark: { width: 27 / 20, name: 40 / 20 } }} links={[{ name: "Inbox", href: "/inbox", icon: <svg viewBox="0 0 16 16"><path d="M0 0H16V16H0Z" /></svg> }]}>
+      <Text>Page</Text>
+    </Page>
+  ),
+  panelTabs: () => (
+    <div style={{ width: "340px", height: "400px" }}>
+      <I.Inspector title="Session" onClose={nothing}>
+        <Tabs label="Session" variant="line" tabs={[{ name: "Details", content: <I.InspectorSection name="Access"><Text>alice</Text></I.InspectorSection> }, { name: "Activity", content: <I.InspectorSection><Text>Renamed</Text></I.InspectorSection> }]} />
+      </I.Inspector>
+    </div>
+  ),
   rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");
