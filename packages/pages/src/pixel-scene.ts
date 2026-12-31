@@ -1,5 +1,8 @@
 import type { DecorationArt } from "./decoration-art";
-import { chance, dither, fill, flame, leaf, rgbOf, step, type Drawing, type Grid, type Ramp } from "./pixel-grid";
+import { farmScenes } from "./pixel-farm";
+import { futureScenes } from "./pixel-future";
+import { legendScenes } from "./pixel-legend";
+import { chance, dither, fill, flame, leaf, rgbOf, step, type Drawing, type Grid, type Ramp, type Rgb } from "./pixel-grid";
 
 // What a ProfileBanner shows: the scene of each decoration, at any size. Every one fills its ground first.
 
@@ -159,12 +162,23 @@ const falling: Drawing = (grid, frame, { main, dull }) => {
   }
 };
 
-/** Each scene, and the frame it stands still at. */
-export const scenes: Record<DecorationArt, { draw: Drawing; still: number }> = {
+/** Each scene, and the frame it stands still at. `ground` is the color under it until it is drawn, its tier's where there is none. */
+export const scenes: Record<DecorationArt, { draw: Drawing; still: number; ground?: Rgb }> = {
   crown: { draw: aurora, still: 10 },
   laurel: { draw: fireworks, still: 20 },
   bolts: { draw: storm, still: 2 },
   stars: { draw: warp, still: 0 },
   flame: { draw: fire, still: 20 },
   leaves: { draw: falling, still: 20 },
+  harvest: { draw: farmScenes.harvest, still: 20, ground: rgbOf(0.76, 0.09, 232) },
+  blossom: { draw: farmScenes.blossom, still: 20, ground: rgbOf(0.84, 0.07, 330) },
+  fireflies: { draw: farmScenes.fireflies, still: 20, ground: rgbOf(0.25, 0.06, 268) },
+  snowfall: { draw: farmScenes.snowfall, still: 20, ground: rgbOf(0.62, 0.1, 300) },
+  neon: { draw: futureScenes.neon, still: 20, ground: rgbOf(0.24, 0.13, 295) },
+  drones: { draw: futureScenes.drones, still: 20, ground: rgbOf(0.25, 0.1, 285) },
+  orbit: { draw: futureScenes.orbit, still: 20, ground: rgbOf(0.14, 0.05, 285) },
+  code: { draw: futureScenes.code, still: 24, ground: rgbOf(0.13, 0.03, 165) },
+  drip: { draw: legendScenes.drip, still: 20, ground: rgbOf(0.46, 0.19, 315) },
+  arcade: { draw: legendScenes.arcade, still: 20, ground: rgbOf(0.5, 0.2, 310) },
+  dragon: { draw: legendScenes.dragon, still: 20, ground: rgbOf(0.42, 0.16, 25) },
 };
