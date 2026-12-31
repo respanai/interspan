@@ -188,6 +188,52 @@
   background-position: var(--interspan-tabs-reach) 100%;
   background-size: calc(100% - var(--interspan-tabs-reach) * 2) var(--interspan-size-line);
 }
+/* Views in the head: the names stand where the title does, on its text edge, and the cross ends their line. The hairline
+   is the head's, from side to side; the names scroll sideways before they reach the cross. */
+.interspan-inspector[data-views] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.interspan-inspector[data-views] > :is(.interspan-inspector-head, .interspan-tabs) {
+  grid-area: 1 / 1;
+}
+.interspan-inspector[data-views] > .interspan-inspector-head {
+  z-index: 1;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  block-size: calc(var(--interspan-size-target) + var(--interspan-size-line));
+  padding-block: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.interspan-inspector[data-views] > .interspan-inspector-head > .interspan-inspector-controls {
+  align-self: center;
+  margin-block: 0;
+  pointer-events: auto;
+}
+.interspan-inspector[data-views] > .interspan-tabs > .interspan-tabs-list {
+  gap: var(--interspan-space-16);
+  margin-inline: 0 var(--interspan-size-target);
+  padding-inline: var(--interspan-space-16);
+  background: none;
+}
+.interspan-inspector[data-views] > .interspan-tabs > .interspan-scroll-frame {
+  flex: 1;
+  margin: 0;
+}
+.interspan-inspector[data-views] > .interspan-tabs .interspan-tab-panel {
+  block-size: 100%;
+  padding: 0;
+}
+.interspan-inspector[data-views] > .interspan-tabs .interspan-tab-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+.interspan-inspector[data-views] .interspan-tab-panel > .interspan-inspector-section {
+  flex: none;
+}
 .interspan-inspector-section-name {
   overflow-wrap: anywhere;
   font: var(--interspan-font-body);

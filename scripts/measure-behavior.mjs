@@ -77,6 +77,20 @@ const uses = {
     await phone.close();
     await is("The page's icons and the main action stand one target apart", (at) => at.slice(1).map((x, i) => Math.round(x - at[i])).join(), "44,44", at);
   },
+  async primaryAction(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    await is("A primary action is as wide as a row, its icon and words over theirs", () => {
+      const box = (selector) => document.querySelector(`.interspan-sidebar ${selector}`).getBoundingClientRect();
+      const button = box(".interspan-sidebar-actions > .interspan-button"), row = box(".interspan-nav a");
+      const icon = box(".interspan-sidebar-actions svg"), place = box(".interspan-nav a svg");
+      return [button.left - row.left, button.right - row.right, icon.left - place.left].map(Math.round).join();
+    }, "0,0,0");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("On a phone its icon is in ink, as the menu is", () => {
+      const ink = (selector) => getComputedStyle(document.querySelector(selector)).color;
+      return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
+    }, true);
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");
@@ -979,6 +993,20 @@ const uses = {
         return [left(".interspan-tab") - left(".interspan-inspector h2"), left(".interspan-inspector-section-name") - left(".interspan-inspector h2"), Math.round(row.left - panel.left), Math.round(panel.right - row.right), getComputedStyle(list).backgroundSize.split(" ")[0], Math.round(section.top - row.bottom)].join();
       }, "0,0,0,0,100%,0");
     }
+  },
+  // Views in an inspector's head: one line with the cross, names on the text edge and clear of the cross, and a view that can fill the panel.
+  async panelViews(p, is) {
+    await is("The title is read out, and names the panel", () => { const panel = document.querySelector(".interspan-inspector"), title = document.getElementById(panel.getAttribute("aria-labelledby")); return `${title.textContent} ${title.getBoundingClientRect().width}`; }, "Beside the chat 1");
+    await is("The names, the cross and the section stand on the panel's edges", () => {
+      const box = (find) => document.querySelector(find).getBoundingClientRect(), panel = box(".interspan-inspector"), list = box(".interspan-tabs-list"), close = box(".interspan-inspector-close"), tab = box(".interspan-tab"), head = box(".interspan-inspector-head");
+      return [tab.left - box(".interspan-inspector-section-name").left, Math.abs((tab.top + tab.bottom) / 2 - (close.top + close.bottom) / 2) <= 1, list.right <= close.left + 8, head.width - panel.width, box(".interspan-inspector-section").top - head.bottom].join();
+    }, "0,true,true,0,0");
+    await p.getByRole("tab", { name: "Threads", exact: true }).click();
+    await is("A view can fill the panel to its end", () => Math.round(document.querySelector(".interspan-inspector").getBoundingClientRect().bottom - document.querySelector("#fill").getBoundingClientRect().bottom), 0);
+    await p.getByRole("tab", { name: "Threads", exact: true }).press("End");
+    await is("The last name comes into view", () => { const tab = document.activeElement.getBoundingClientRect(); return `${document.activeElement.textContent} ${tab.right <= document.querySelector(".interspan-inspector-close").getBoundingClientRect().left + 8}`; }, "Activity true");
+    await p.getByRole("button", { name: "Close", exact: true }).click();
+    await is("The cross closes it", () => window.told, "closed");
   },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {

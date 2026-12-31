@@ -48,6 +48,15 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
+  // A primary action alone over the places: a filled row on a desk, an icon in ink on a phone.
+  primaryAction: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+      links={[{ name: "Inbox", icon: <svg viewBox="0 0 16 16" />, href: "/inbox" }]}
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" />
+    </Page>
+  ),
   // Groups whose names open and close them, held by the page.
   foldingGroups: () => {
     const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });
@@ -535,6 +544,18 @@ const scenes = {
       </I.Inspector>
     </div>
   ),
+  panelViews() {
+    const [view, set] = useValue("Details");
+    return (
+      <div style={{ width: "340px", height: "400px" }}>
+        <I.Inspector title="Beside the chat" onClose={() => (window.told = "closed")} views={{ label: "Chat", value: view(), onChange: set, tabs: [
+          { name: "Details", content: <I.InspectorSection name="Access"><Text>alice</Text></I.InspectorSection> },
+          { name: "Threads", content: <div id="fill" style={{ height: "100%" }}>Reply</div> },
+          ...["Pinned", "Saved", "Search", "Activity"].map((name) => ({ name, content: <Text>{name}</Text> })),
+        ] }} />
+      </div>
+    );
+  },
   rowNumbers: () => <Rows label="Creators" value="a" onChange={nothing} items={[{ value: "a", title: "Mara", trail: 1204 }, { value: "b", title: "Li", trail: 7 }]} />,
   movedNav() {
     const [at, set] = useValue("/a");
