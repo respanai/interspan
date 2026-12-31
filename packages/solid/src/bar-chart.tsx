@@ -11,7 +11,6 @@ import {
   fit,
   hiddenAfter,
   matchScale,
-  NAME_TARGET,
   seriesOf,
   spreadNames,
   stepOf,
@@ -21,6 +20,7 @@ import {
   valueScale,
   xKindOf,
   xNumber,
+  type ChartKey,
   type ChartName,
   type Series,
   type ChartFormat,
@@ -143,8 +143,8 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     // Two fifths of each band is gap, never under a pixel and a half, and no bar is over 40: a week of days is seven bars, not
     // seven blocks.
     const parted = Math.min(40, band - Math.max(1.5, band * 0.4));
-    // The hairline around a bar takes a pixel of it. Where that would leave less than one, the bars close up instead.
-    const isDense = n > 0 && parted < 2;
+    // The hairline around a bar takes a pixel of it. Where that would leave less than two, a stack reads as dashes, so the bars close up instead.
+    const isDense = n > 0 && parted < 3;
     const thickness = isDense ? Math.max(1, band) : parted;
     const bandStart = (i: number) => i * band + (band - thickness) / 2;
     const toPx = (v: number) => valueAtAxis(v) * reach;
@@ -196,23 +196,17 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       return data.flatMap((r, i) => (i % every === 0 ? [{ at: (i + 0.5) / n, label: xLabelOf(r, i) }] : []));
     })();
 
-    const names = (() => {
-      const list: ChartName[] = [];
-      if (all.length > 1 && n) {
-        // Every series drawn is named, over the bars that lie down and else at its place in the last bar, though its part there may be nothing.
-        const last = segments[n - 1]?.parts ?? [];
-        series.forEach((s, k) => {
-          const p = last[k];
-          if (p && s.name && segments.some((bar) => bar.parts[k]?.from !== bar.parts[k]?.to)) list.push({ key: s.key, label: s.name, logo: s.logo, at: valueAtAxis((p.from + p.to) / 2), tone: s.tone, shade: s.shade });
-        });
-      }
-      const end = linePoints.findLast((p) => p !== null);
-      if (line && end) list.push({ key: line.key, label: line.name, logo: line.logo, at: end.at, tone: line.tone, shade: line.shade });
-      // A hidden series waits at the foot of the names, to be shown again.
-      if (props.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, logo: s.logo, at: 0, isHidden: true });
-      if (!horizontal) for (const m of props.marks ?? []) list.push({ label: m.label, at: valueAtAxis(m.value), tone: m.tone, mark: true });
-      return horizontal ? list : spreadNames(list, H, props.onHiddenChange ? Math.max(NAME_TARGET, plot.line()) : plot.line() * 0.8);
-    })();
+    // What each color is, in the order the parts stack. A hidden series keeps its place, to be shown again.
+    const keys: ChartKey[] =
+      all.length > 1 && (n || props.data === undefined)
+        ? all.flatMap((s) => {
+            const isHidden = hidden.includes(s.key);
+            // A series with nothing in any bar has no color to look up.
+            if (!s.name || (isHidden ? !props.onHiddenChange : n && !data.some((r) => valueAt(r, s.key)))) return [];
+            return [{ key: s.key, label: s.name, logo: s.logo, isHidden, ...(isHidden ? {} : { tone: s.tone, shade: s.shade, field: s !== over }) }];
+          })
+        : [];
+    const names: ChartName[] = horizontal ? [] : spreadNames((props.marks ?? []).map((m) => ({ label: m.label, at: valueAtAxis(m.value), tone: m.tone })), H, plot.line() * 0.8);
 
     const rect = (i: number, from: number, to: number) => {
       const a = toPx(Math.min(from, to));
@@ -246,7 +240,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
     const settled = props.partial && n > 1 ? n - 1 : n;
     const linePaths = line ? { settled: linePath(0, settled), partial: settled < n ? linePath(n - 2, n) : null, lone: lonePoints(linePlaces) } : undefined;
 
-    return { isDense, seriesAt, all, line, linePoints, linePaths, endValues, currentAt, format, size, horizontal, data, series, segments, scale, valueAtAxis, band, xLabelOf, valueTicks, rowTicks, names, bars, grid, marks, zero: axisAt(0), W, H, n };
+    return { isDense, seriesAt, all, line, linePoints, linePaths, endValues, currentAt, format, size, horizontal, data, series, segments, scale, valueAtAxis, band, xLabelOf, valueTicks, rowTicks, keys, names, bars, grid, marks, zero: axisAt(0), W, H, n };
   });
 
   const { active, series: aimed, span, on } = createActive(() => rows().length, {
@@ -303,8 +297,9 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
       horizontal={view().horizontal ? { rows: Math.max(1, view().n) } : undefined}
       values={view().horizontal ? view().rowTicks : view().valueTicks}
       xLabels={props.values ? [] : view().horizontal ? view().valueTicks : clearLabels(view().rowTicks, view().W)}
+      keys={view().keys}
       names={view().names}
-      onName={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(view().all, props.hidden ?? NO_HIDDEN, key)))}
+      onKey={props.onHiddenChange && ((key) => props.onHiddenChange?.(hiddenAfter(view().all, props.hidden ?? NO_HIDDEN, key)))}
       endValues={view().endValues}
       onValue={view().horizontal && props.onSelect ? (i) => pick(i) : undefined}
       plotRef={(el) => {

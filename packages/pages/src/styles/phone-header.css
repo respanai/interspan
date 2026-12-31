@@ -133,6 +133,12 @@
     block-size: var(--interspan-space-24);
     overflow: clip;
   }
+  /* The first line is as tall as the room, so a few words stand on the title's middle as a badge does. */
+  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) .interspan-heading-badges::before {
+    content: "";
+    block-size: 100%;
+    margin-inline-end: calc(-1 * var(--interspan-space-8));
+  }
   /* Icons of the page's own go before the two. */
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-actions {
     grid-column: 3;

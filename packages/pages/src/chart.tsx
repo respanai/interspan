@@ -89,7 +89,8 @@ export function seriesOf<R extends Row>(y: ChartProps<R, LineSeries<R>>["y"]): S
   const isCategory = plain >= 2 || (plain === 1 && list.some((s) => s.brand));
   let slot = 0;
   return list.map((s, i) => {
-    const shade: SeriesPaint = s.brand ?? (isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
+    // Beside others, neutral is the gray of the rest. Alone it is ink, as any series is.
+    const shade: SeriesPaint = s.brand ?? (s.tone === "neutral" && list.length > 1 ? "s6" : isCategory && !s.tone ? (`s${Math.min(++slot, 6)}` as SeriesPaint) : (Math.min(i, 4) as SeriesPaint));
     return { key: s.key, name: s.name, logo: s.logo, tone: s.tone, previous: s.previous, forecast: s.forecast, range: s.range, shade };
   });
 }
@@ -245,14 +246,17 @@ export function clearLabels(ticks: Tick[], width: number): Tick[] {
   }
 }
 
-/** A name at the end of its line: a mark's, or a series' (`key`), which can be hidden. */
-export type ChartName = { label: string; logo?: ChartLogo; at: number; tone?: ChartTone; shade?: SeriesPaint; mark?: boolean; key?: string; isHidden?: boolean };
+/** A mark's name, at the end of its line. */
+export type ChartName = { label: string; at: number; tone?: ChartTone };
+/** A series in the row over the plot: its swatch as it is drawn, then its name. With a `key` it can be hidden. */
+export type ChartKey = { label: string; logo?: ChartLogo; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; key?: string; isHidden?: boolean };
 
 /** A name on a chart, after its logo or its person's picture when it has one. */
 const nameWith = (logo: ChartLogo | undefined, name: string) => (typeof logo === "object" ? <><Avatar name={name} src={logo.src} />{name}</> : logo ? <><ProviderLogo name={logo} size="icon" colored={isAgent(logo)} decorative />{name}</> : name);
 
 /**
- * The frame every chart draws in: value labels beside the plot, x labels under it, names and marks at the end of their lines.
+ * The frame every chart draws in: value labels beside the plot, x labels under it, what each color is over it, and marks named at the end of their lines.
+ * Nothing a series is called stands beside the plot, so its width is the same however long the names are.
  * The plot is measured; labels are placed in percent of it, so they sit on their lines at any size.
  */
 export function ChartFrame({ plotRef, ...props }: {
@@ -264,10 +268,12 @@ export function ChartFrame({ plotRef, ...props }: {
   values: Tick[];
   /** Under the plot, 0 to 1 from the left. */
   xLabels: Tick[];
-  /** Beside the plot's end, 0 to 1 from the bottom. */
+  /** Over the plot, in one row that wraps: what each color is. */
+  keys?: ChartKey[];
+  /** Presses on one of them, by its series' key. Left out, they are words. */
+  onKey?: (key: string) => void;
+  /** Beside the plot's end, 0 to 1 from the bottom: what the marks are called. */
   names?: ChartName[];
-  /** Presses on a name, by its series' key. Left out, names are words. */
-  onName?: (key: string) => void;
   /** Beside the plot's end, before the names: the labels of a second value axis. */
   endValues?: Tick[];
   /** Presses on a horizontal chart's name, by its row. */
@@ -289,10 +295,31 @@ export function ChartFrame({ plotRef, ...props }: {
   children: ReactNode;
 }) {
   const names = props.names ?? [];
-  // Lying down they stand in a line, else each at its value.
-  const placeOf = (n: ChartName) => (props.horizontal ? undefined : { bottom: `${n.at * 100}%` });
+  const keys = props.keys ?? [];
   return (
     <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} data-second={flag(Boolean(props.endValues))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || props.held || undefined} data-held={flag(Boolean(props.held))}>
+      {keys.length ? (
+        <div className="interspan-chart-keys" aria-hidden={props.onKey ? undefined : "true"}>
+          {keys.map((k) => {
+            const key = k.key;
+            const words = (
+              <>
+                <i className="interspan-chart-swatch" data-tone={k.tone} data-shade={k.shade} data-field={flag(k.field)} data-dashed={flag(k.dashed || k.isHidden)} />
+                {nameWith(k.logo, k.label)}
+              </>
+            );
+            return key !== undefined && props.onKey ? (
+              <button key={k.label} type="button" className="interspan-chart-key" aria-pressed={!k.isHidden} onClick={() => props.onKey?.(key)}>
+                {words}
+              </button>
+            ) : (
+              <span key={k.label} className="interspan-chart-key">
+                {words}
+              </span>
+            );
+          })}
+        </div>
+      ) : null}
       <div className="interspan-chart-values" aria-hidden={props.values.some((t) => t.href) ? undefined : "true"}>
         {/* Every label again, unseen and with no height, sizes the column; the seen ones stand on their lines. */}
         <span className="interspan-chart-sizer" aria-hidden="true">
@@ -346,26 +373,19 @@ export function ChartFrame({ plotRef, ...props }: {
         </div>
       ) : null}
       {names.length ? (
-        <div className="interspan-chart-names" aria-hidden={props.onName ? undefined : "true"}>
-          <span className="interspan-chart-sizer" aria-hidden="true">
+        <div className="interspan-chart-names" aria-hidden="true">
+          <span className="interspan-chart-sizer">
             {names.map((n, i) => (
-              <span key={i}>{nameWith(n.logo, n.label)}</span>
+              <span key={i}>{n.label}</span>
             ))}
           </span>
           {props.loading
             ? null
-            : names.map((n, i) => {
-                const key = n.key;
-                return key !== undefined && props.onName ? (
-                  <button key={`${key}-button`} type="button" className="interspan-chart-name" aria-pressed={!n.isHidden} data-tone={n.tone} data-shade={n.shade} style={placeOf(n)} onClick={() => props.onName?.(key)}>
-                    {nameWith(n.logo, n.label)}
-                  </button>
-                ) : (
-                  <span key={i} className="interspan-chart-name" data-tone={n.tone} data-shade={n.shade} data-mark={flag(n.mark)} style={placeOf(n)}>
-                    {nameWith(n.logo, n.label)}
-                  </span>
-                );
-              })}
+            : names.map((n, i) => (
+                <span key={i} className="interspan-chart-name" data-tone={n.tone} style={{ bottom: `${n.at * 100}%` }}>
+                  {n.label}
+                </span>
+              ))}
         </div>
       ) : null}
       <div className="interspan-chart-axis" aria-hidden="true">
@@ -381,9 +401,6 @@ export function ChartFrame({ plotRef, ...props }: {
     </figure>
   );
 }
-
-/** Names that are pressed stand this far apart, a target each. */
-export const NAME_TARGET = 24;
 
 /** Names placed at their line's end, pushed apart so none overlaps, and kept inside the plot. */
 export function spreadNames<T extends { at: number }>(names: T[], height: number, lineHeight: number): T[] {
