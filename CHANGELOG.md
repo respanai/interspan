@@ -2,11 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.183.2 (2026-12-31)
+## 0.183.3 (2026-12-31)
 
 A model's logo in the text's color, an agent's in its own
 
 - Charts, WorkTag and ChatReference: a `logo` of a model company, such as Anthropic, takes the color of the text. Claude Code, Codex and Antigravity keep their own.
+- The same in `@interspan/solid`.
+
+## 0.183.2 (2026-12-31)
+
+- Table: a time that starts its cell still starts with a capital, but no longer makes the browser work out half the page's styles again at every change. On a busy page that was half of all style work.
 - The same in `@interspan/solid`.
 
 ## 0.183.1 (2026-12-31)
