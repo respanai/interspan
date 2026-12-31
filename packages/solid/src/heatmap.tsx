@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
-import { ChartFrame, ChartTable, ChartTip, clockOf, createActive, createPlotSize, exact, seriesOf, tableSeries } from "./chart";
-import { heatCells, heatGrid, heatName, heatRows, type HeatCell, type HeatDay, type HeatHour, type HeatmapProps } from "./heat";
+import { ChartFrame, ChartTable, ChartTip, clockOf, createActive, createPlotSize, seriesOf, tableSeries } from "./chart";
+import { heatCells, heatGrid, heatName, heatRows, heatTip, type HeatCell, type HeatDay, type HeatHour, type HeatmapProps } from "./heat";
 import { useTimeZone } from "./time-zone";
 import { say } from "./words";
 
@@ -34,7 +34,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
     const cell = at === null ? undefined : cells()[at];
     if (at === null || !cell || at < grid().first || !box().width) return undefined;
     const isPartial = props.partial && at === cells().length - 1;
-    return { ...grid().placeOf(at), title: isPartial ? say("{date}, so far", { date: nameOf(cell) }) : nameOf(cell), rows: [{ name: "", value: exact(cell.value, format()) }] };
+    return { ...grid().placeOf(at), title: isPartial ? say("{date}, so far", { date: nameOf(cell) }) : nameOf(cell), rows: heatTip(cell, props.parts, format()) };
   });
 
   return (
@@ -50,7 +50,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
       loading={props.data === undefined}
       held={props.loading}
       tip={<Show when={aimed()}>{(a) => <ChartTip title={a().title} rows={a().rows} at={(a().x + grid().size / 2) / box().width} down={(a().y + grid().tall / 2) / box().height} />}</Show>}
-      table={<ChartTable label={props.label} rows={rows()} xLabel={nameOf} series={tableSeries(seriesOf<{ value: number }>("value"), props.label)} format={format()} />}
+      table={<ChartTable label={props.label} rows={rows()} xLabel={nameOf} series={tableSeries([...seriesOf<{ value: number }>("value"), ...seriesOf<Record<string, number>>(props.parts ?? [])], props.label)} format={format()} />}
       on={on}
       zooms={false}
     >
