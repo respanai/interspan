@@ -39,6 +39,35 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async phoneHeader(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    const middle = (selector) => p.locator(selector).evaluate((e) => { const b = e.getBoundingClientRect(); return Math.round(b.top + b.height / 2); });
+    const row = 32;
+    for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["action", ".interspan-header-actions > .interspan-button"], ["menu", ".interspan-header-menu"]]) {
+      const at = await middle(selector);
+      await is(`The ${name} stands on the row's middle`, ([at, row]) => Math.abs(at - row) <= 1, true, [at, row]);
+    }
+    await is("The title ends before the action, on one line", () => {
+      const title = document.querySelector(".interspan-heading-title").getBoundingClientRect(), action = document.querySelector(".interspan-header-actions > .interspan-button").getBoundingClientRect();
+      return title.right <= action.left && title.height < 40;
+    }, true);
+    await is("Actions with words stand under the words of the title", () => document.querySelector(".interspan-heading-actions").getBoundingClientRect().top >= document.querySelector(".interspan-heading-description").getBoundingClientRect().bottom, true);
+    await p.getByRole("button", { name: "New chat", exact: true }).click();
+    await is("The icon still says its words, and works", () => window.told.join(), "new");
+    const logo = () => document.querySelector(".interspan-header > .interspan-header-home").checkVisibility();
+    await is("There is no logo over the work", logo, false);
+    const shown = () => getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility;
+    await is("At the top the title is the page's own", shown, "hidden");
+    await p.evaluate(() => window.scrollTo(0, 600));
+    await p.waitForFunction(() => document.querySelector(".interspan-header").hasAttribute("data-scrolled"));
+    await is("Scrolled, the row holds the title", () => [getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility, document.querySelector(".interspan-header").dataset.title].join(), "visible,Recall on the very longest calls");
+    await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 64].join(); }, "true,true");
+    await p.getByRole("button", { name: "Menu" }).click();
+    await is("The open menu has the logo at its head", logo, true);
+    await p.keyboard.press("Escape");
+    await p.setViewportSize({ width: 800, height: 800 });
+    await is("From a tablet up the header is the bar", () => [document.querySelector(".interspan-header > .interspan-header-home").checkVisibility(), document.querySelector(".interspan-heading-title").getBoundingClientRect().height > 0].join(), "true,true");
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");

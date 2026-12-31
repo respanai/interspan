@@ -54,9 +54,10 @@ export function Heading(props: {
     if (focus) heading.focus({ preventScroll: true });
   };
   const badges = children(() => props.badges);
+  const tag = () => props.as ?? HEADINGS[levelUnder(level, LEVEL[size()])];
   const Title = () => (
     <Dynamic
-      component={props.as ?? HEADINGS[levelUnder(level, LEVEL[size()])]}
+      component={tag()}
       class="interspan-heading-title"
       id={props.id}
       ref={heading}
@@ -82,7 +83,7 @@ export function Heading(props: {
     </Dynamic>
   );
   return (
-    <div class="interspan-heading" data-size={size()} data-back={props.back ? "" : undefined}>
+    <div class="interspan-heading" data-size={size()} data-back={props.back ? "" : undefined} data-page-title={tag() === "h1" ? "" : undefined}>
       <Show when={props.back}>{(back) => <Anchor class="interspan-heading-back" href={back().href} aria-label={back().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
       <Show when={badges()} fallback={<Title />}>
         <div class="interspan-heading-name">
