@@ -513,7 +513,6 @@
     "theme": {
       "files": [
         "theme.tsx",
-        "theme-scene.ts",
         "styles/theme.css"
       ],
       "needs": [
@@ -972,6 +971,8 @@
         "pixel-future.ts",
         "pixel-legend.ts",
         "pixel-rail.ts",
+        "pixel-companions.ts",
+        "theme-scene.ts",
         "pixel-grid.ts",
         "pixel-player.ts",
         "pixels.ts",

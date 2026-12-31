@@ -7,7 +7,12 @@ import { themes, type ThemeName } from "./tokens";
 import { say } from "./words";
 
 /** One theme to pick, and what the app calls it. */
-export type ThemeChoice = { theme: ThemeName; name: string };
+export type ThemeChoice = {
+  theme: ThemeName;
+  name: string;
+  /** What it takes to earn it, for one not earned yet. It then stands after the others, in gray, and cannot be picked. */
+  toEarn?: string;
+};
 
 const read = (): ThemeName | null => {
   const name = document.documentElement.dataset.theme;
@@ -57,7 +62,7 @@ export function ThemeScene() {
 
 /**
  * The theme as a setting, beside ModeSetting in an app's Settings: other colors for the whole page, in light and in dark,
- * and a scene for a Page with `scene`. None is always first. An app keeps the choice here and nowhere else. Needs
+ * and a scene for a Page with `scene`. None is always first, and the ones not earned yet stand under those to pick. An app keeps the choice here and nowhere else. Needs
  * modeScript in <head>, so a page opens in its theme.
  */
 export function ThemePicker(props: {
@@ -66,20 +71,28 @@ export function ThemePicker(props: {
 }) {
   const group = createUniqueId();
   const current = createTheme();
-  const option = (theme: ThemeName | null, name: string) => (
+  const locked = () => props.items.filter((item) => item.toEarn !== undefined);
+  const option = (theme: ThemeName | null, name: string, toEarn?: string) => (
     <label class="interspan-theme-option">
-      <input type="radio" name={group} value={theme ?? ""} checked={current() === theme} onChange={() => chooseTheme(theme)} />
+      <input type="radio" name={group} value={theme ?? ""} checked={current() === theme} disabled={toEarn !== undefined} onChange={() => chooseTheme(theme)} />
       <PixelsOpen.Provider value={() => theme !== null && current() === theme}>
         <Scene theme={theme} swatch />
       </PixelsOpen.Provider>
       <span class="interspan-theme-name">{name}</span>
+      {toEarn ? <span class="interspan-theme-description">{toEarn}</span> : null}
     </label>
   );
   return (
     <fieldset class="interspan-themes" role="radiogroup">
       <legend>{say("Theme")}</legend>
       {option(null, say("None"))}
-      <For each={props.items}>{(item) => option(item.theme, item.name)}</For>
+      <For each={props.items.filter((item) => item.toEarn === undefined)}>{(item) => option(item.theme, item.name)}</For>
+      <Show when={locked().length > 0}>
+        <fieldset class="interspan-themes">
+          <legend>{say("To earn")}</legend>
+          <For each={locked()}>{(item) => option(item.theme, item.name, item.toEarn)}</For>
+        </fieldset>
+      </Show>
     </fieldset>
   );
 }

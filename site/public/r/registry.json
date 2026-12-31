@@ -1565,11 +1565,6 @@
           "target": "components/interspan/theme.tsx"
         },
         {
-          "path": "packages/pages/src/theme-scene.ts",
-          "type": "registry:file",
-          "target": "components/interspan/theme-scene.ts"
-        },
-        {
           "path": "packages/pages/src/styles/theme.css",
           "type": "registry:file",
           "target": "components/interspan/styles/theme.css"
@@ -2818,6 +2813,16 @@
           "path": "packages/pages/src/pixel-rail.ts",
           "type": "registry:file",
           "target": "components/interspan/pixel-rail.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-companions.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-companions.ts"
+        },
+        {
+          "path": "packages/pages/src/theme-scene.ts",
+          "type": "registry:file",
+          "target": "components/interspan/theme-scene.ts"
         },
         {
           "path": "packages/pages/src/pixel-grid.ts",

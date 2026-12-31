@@ -65,6 +65,11 @@
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
 }
+/* What is still to earn: a group of its own across the whole width, as in a DecorationPicker. */
+.interspan-themes > .interspan-themes {
+  grid-column: 1 / -1;
+  margin-block-start: var(--interspan-space-12);
+}
 .interspan-theme-option {
   position: relative;
   isolation: isolate;
@@ -77,6 +82,9 @@
 }
 .interspan-theme-option:has(:checked) {
   border-color: var(--interspan-color-text);
+}
+.interspan-theme-option:has(:disabled) {
+  cursor: default;
 }
 /* The whole tile is the radio: pressed, focused and read as one. */
 .interspan-theme-option > input {
@@ -93,7 +101,7 @@
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
 }
 @media (hover: hover) {
-  .interspan-theme-option:not(:has(:checked)):hover {
+  .interspan-theme-option:not(:has(:checked, :disabled)):hover {
     border-color: var(--interspan-color-border-strong);
   }
 }
@@ -108,5 +116,19 @@
   color: var(--interspan-color-text);
   overflow-wrap: anywhere;
   text-box: trim-both cap alphabetic;
+}
+/* Not earned yet, all of it is gray, as a decoration is. */
+.interspan-theme-option:has(:disabled) > .interspan-theme-scene {
+  filter: saturate(0);
+  opacity: 0.4;
+}
+.interspan-theme-option:has(:disabled) > .interspan-theme-name {
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-theme-description {
+  padding: 0 var(--interspan-space-12) var(--interspan-space-12);
+  font: var(--interspan-font-small);
+  letter-spacing: var(--interspan-tracking-small);
+  color: var(--interspan-color-text-tertiary);
 }
 }

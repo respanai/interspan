@@ -20,7 +20,7 @@ export default function Page() {
     </Section>
     <Section name="Props"><Props
         of="ThemePicker"
-        rows={[["items", "The themes offered, in order: theme, and name, what the app calls it. None is always first."]]}
+        rows={[["items", "The themes offered, in order: theme, and name, what the app calls it. toEarn, for one not earned yet, says what it takes, and it cannot be picked. None is always first."]]}
       /></Section>
     <Source name="theme" />
   </Doc>;
