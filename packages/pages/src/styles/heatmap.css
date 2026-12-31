@@ -12,14 +12,13 @@
 .interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-axis {
   grid-row: 1;
 }
-/* Cells stop at 24, so a wide page never turns them into tiles. */
+/* Cells stop at 24, so a wide page never turns them into tiles. Hours go on in width alone: they end where the charts around them do. */
 .interspan-chart[data-kind="day"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
   max-inline-size: calc(53 * var(--interspan-space-24));
 }
 .interspan-chart[data-kind="hour"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
-  max-inline-size: calc(24 * var(--interspan-space-24));
 }
 /* A cell is never under 12, its gap with it. Where a year of those is too wide, weeks are left out. */
 .interspan-chart[data-kind="day"] > .interspan-chart-plot {
@@ -28,6 +27,7 @@
 }
 .interspan-chart[data-kind="hour"] > .interspan-chart-plot {
   aspect-ratio: 24 / 7;
+  max-block-size: calc(7 * var(--interspan-space-24));
 }
 /* A month or an hour starts over its column. The last moves in from the end. */
 .interspan-chart:is([data-kind="day"], [data-kind="hour"]) .interspan-chart-tick {

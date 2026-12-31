@@ -108,7 +108,7 @@ export type HeatGrid = ReturnType<typeof heatGrid>;
 
 /**
  * Where the cells stand in a plot of a size chart.css sets. A year that fits fills the width. Where it doesn't, the cells keep
- * their least size and the oldest weeks are left out. Edges fall on whole pixels of the screen, so every cell is as large.
+ * their least size and the oldest weeks are left out. In a wide week of hours the cells are wider than tall. Edges fall on whole pixels of the screen, so every cell is as large.
  */
 export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: number, height: number) {
   const isDay = by === "day";
@@ -117,17 +117,19 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
   const columns = isWhole ? most : Math.max(1, Math.min(most, Math.floor((width + GAP) / ((height + GAP) / 7) + 0.01)));
   const dots = globalThis.devicePixelRatio || 1;
   const size = Math.max(1, Math.floor(((width + GAP) / columns - GAP) * dots + 0.01) / dots);
+  const tall = isDay || !height ? size : Math.min(size, Math.max(1, Math.floor(((height + GAP) / 7 - GAP) * dots + 0.01) / dots));
   const pitch = columns > 1 ? (width - size) / (columns - 1) : 0;
   const snap = (v: number) => Math.round(v * dots) / dots;
   const xOf = (column: number) => snap(column * pitch);
-  const yOf = (line: number) => snap(line * Math.min(pitch, (height - size) / 6));
+  const linePitch = Math.min(pitch, (height - tall) / 6);
+  const yOf = (line: number) => snap(line * linePitch);
   /** The first cell shown. */
   const first = isDay ? (WEEKS - columns) * 7 : 0;
   const count = cells.length;
   const placeOf = (i: number) => (isDay ? { x: xOf(Math.floor((i - first) / 7)), y: yOf(i % 7) } : { x: xOf(i % HOURS), y: yOf(Math.floor(i / HOURS)) });
-  const near = (v: number, end: number) => Math.min(end, Math.max(0, Math.floor((v + GAP / 2) / (pitch || 1))));
+  const near = (v: number, end: number, step: number) => Math.min(end, Math.max(0, Math.floor((v + GAP / 2) / (step || 1))));
 
-  const lines = [1, 3, 5].map((line) => ({ at: height ? 1 - (yOf(line) + size / 2) / height : 1 - (line + 0.5) / 7, label: weekdayName(line, "short") }));
+  const lines = [1, 3, 5].map((line) => ({ at: height ? 1 - (yOf(line) + tall / 2) / height : 1 - (line + 0.5) / 7, label: weekdayName(line, "short") }));
   const heads: { at: number; label: string }[] = [];
   if (width && count) {
     if (isDay) {
@@ -147,7 +149,9 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
 
   return {
     first,
+    /** How wide a cell is, and how tall. */
     size,
+    tall,
     placeOf,
     lines,
     heads,
@@ -155,19 +159,19 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
     paths: (() => {
       const paths = ["", "", "", ""];
       const bands = ["", "", ""];
-      const part = size / BITS;
+      const [across, down] = [size / BITS, tall / BITS];
       cells.forEach((cell, i) => {
         if (i < first) return;
         const { x, y } = placeOf(i);
-        if (cell.step < 4) paths[cell.step] += `M${x},${y}h${size}v${size}h${-size}z`;
-        else for (const bit of BAND_BITS) bands[bit.band] += `M${x + bit.x * part},${y + bit.y * part}h${bit.length * part}v${part}h${-bit.length * part}z`;
+        if (cell.step < 4) paths[cell.step] += `M${x},${y}h${size}v${tall}h${-size}z`;
+        else for (const bit of BAND_BITS) bands[bit.band] += `M${x + bit.x * across},${y + bit.y * down}h${bit.length * across}v${down}h${-bit.length * across}z`;
       });
       return [...paths.map((d, step) => ({ step, band: undefined, d })), ...bands.map((d, band) => ({ step: 4, band, d }))].filter((path) => path.d);
     })(),
     /** The cell under a point. None where no day has come yet. */
     cellAt(x: number, y: number): number | null {
-      const column = near(x, columns - 1);
-      const line = near(y, 6);
+      const column = near(x, columns - 1, pitch);
+      const line = near(y, 6, linePitch);
       const i = isDay ? first + column * 7 + line : line * HOURS + column;
       return i < count ? i : null;
     },
