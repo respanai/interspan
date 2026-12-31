@@ -52,11 +52,11 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
   const weeks = createMemo(() => {
     const month = first();
     const start = addDays(month, -toDate(month).getUTCDay());
+    // Always six, so the panel and its arrows stay where they are from month to month.
     const rows: string[][] = [];
     for (let day = start; rows.length < 6; ) {
       const week: string[] = [];
       for (let i = 0; i < 7; i++, day = addDays(day, 1)) week.push(day);
-      if ((week[0] ?? "").slice(0, 7) > month.slice(0, 7)) break;
       rows.push(week);
     }
     return rows;

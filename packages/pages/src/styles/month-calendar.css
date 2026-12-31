@@ -1,4 +1,4 @@
-/* MonthCalendar: a month as a page. Weeks share the height they are given and grow with what they hold. An event stands on
+/* MonthCalendar: a month as a page. Its six weeks share the height they are given, whatever they hold. An event stands on
    the quiet fill of a tag, and a tone tints it as it tints one. */
 @layer interspan.components {
 .interspan-month {
@@ -30,8 +30,11 @@
   padding-inline-start: var(--interspan-space-8);
 }
 .interspan-month-week {
-  flex: 1 0 auto;
-  grid-template-rows: var(--interspan-space-40) repeat(var(--interspan-month-lines), auto) minmax(var(--interspan-space-24), 1fr);
+  box-sizing: border-box;
+  flex: 1 0 var(--interspan-space-104);
+  min-block-size: 0;
+  overflow: clip;
+  grid-template-rows: calc(var(--interspan-space-24) + var(--interspan-space-8)) repeat(var(--interspan-month-lines), auto) minmax(0, 1fr);
   border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 .interspan-month-day {
@@ -78,8 +81,8 @@
   align-items: flex-start;
   gap: var(--interspan-space-8);
   min-inline-size: 0;
-  margin: 0 var(--interspan-space-4) var(--interspan-space-4);
-  padding: var(--interspan-space-4);
+  margin: 0 var(--interspan-space-4) calc(var(--interspan-space-4) / 2);
+  padding: calc(var(--interspan-space-4) / 2) var(--interspan-space-4);
   border: 0;
   border-radius: var(--interspan-radius-mark);
   background: var(--interspan-color-bg-subtle);
@@ -89,6 +92,23 @@
   text-align: start;
   cursor: pointer;
   transition: background-color var(--interspan-duration-fast);
+}
+/* What a day has no room for, and all it holds once that is pressed. */
+.interspan-month-more {
+  position: relative;
+  justify-self: start;
+  padding-inline-start: var(--interspan-space-8);
+}
+.interspan-month-more > .interspan-popover-inline::after {
+  inset-block: 0;
+}
+.interspan-month-all {
+  display: grid;
+  gap: var(--interspan-space-4);
+}
+.interspan-month-all > .interspan-month-event {
+  margin: 0;
+  padding: var(--interspan-space-4) var(--interspan-space-8);
 }
 /* What goes on in another week runs to the edge there. */
 .interspan-month-event[data-before] {
@@ -130,24 +150,31 @@
   inline-size: var(--interspan-space-16);
   block-size: var(--interspan-space-16);
 }
+/* As many lines as the week's height leaves each event. The title leaves one of them to what stands under it. */
 .interspan-month-words {
   display: grid;
+  align-content: start;
+  overflow: hidden;
+  max-block-size: calc(var(--interspan-month-words, 3) * 1lh);
   min-inline-size: 0;
 }
 .interspan-month-title,
 .interspan-month-detail {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: max(1, var(--interspan-month-words, 3) - 1);
   overflow-wrap: anywhere;
   hyphens: auto;
   hyphenate-limit-chars: 9 4 3;
+}
+.interspan-month-title:last-child {
+  -webkit-line-clamp: var(--interspan-month-words, 3);
 }
 .interspan-month-title {
   font-weight: var(--interspan-font-weight-strong);
 }
 .interspan-month-detail {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   color: var(--interspan-color-text-secondary);
 }
 .interspan-month :is(.interspan-month-day > button, .interspan-month-event):focus-visible {
@@ -187,7 +214,7 @@
   user-select: none;
   cursor: grabbing;
 }
-/* A year: four months beside each other, and two on a phone. */
+/* A year: four months beside each other, and two on a phone, each with room for six weeks. */
 .interspan-year {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(calc(var(--interspan-space-104) + var(--interspan-space-40)), (100% - 3 * var(--interspan-space-24)) / 4)), 1fr));
@@ -217,7 +244,7 @@
 }
 .interspan-year-days {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template: repeat(6, var(--interspan-space-24)) / repeat(7, minmax(0, 1fr));
   row-gap: calc(var(--interspan-space-4) / 2);
   color: var(--interspan-color-text-tertiary);
   font-variant-numeric: tabular-nums;
@@ -225,7 +252,6 @@
 .interspan-year-days > span {
   display: grid;
   place-items: center;
-  block-size: var(--interspan-space-24);
 }
 .interspan-year-days > [data-tone] {
   background: var(--interspan-color-bg-subtle-hover);
@@ -254,11 +280,10 @@
     background: var(--interspan-color-bg-subtle);
   }
 }
-/* Beside an inspector a day is narrow: the words take its whole width, under the icon. */
-@container month (max-width: 767px) {
-  .interspan-month-event:not([data-long]) {
-    flex-direction: column;
-    gap: 0;
+/* Beside an inspector a day is narrow: the words take all of it, and its color still tells how it went. */
+@container month (min-width: 480px) and (max-width: 767px) {
+  .interspan-month-event:not([data-long]) > .interspan-month-icon {
+    display: none;
   }
 }
 /* A seventh of a phone holds no words: what has an icon shows that alone, and opens to the rest. Three days have room for a title. */
@@ -268,17 +293,16 @@
     padding-inline-start: var(--interspan-space-4);
   }
   .interspan-month-event:not([data-long]) {
-    align-items: center;
+    justify-content: center;
     margin-inline: calc(var(--interspan-space-4) / 2);
     padding-inline: 0;
   }
-  .interspan-month-detail,
+  .interspan-month-more {
+    padding-inline-start: var(--interspan-space-4);
+  }
+  .interspan-month-week .interspan-month-detail,
   .interspan-month-event:not([data-long]) > .interspan-month-icon + .interspan-month-words {
     display: none;
-  }
-  .interspan-month-title {
-    overflow: hidden;
-    white-space: nowrap;
   }
 }
 }
