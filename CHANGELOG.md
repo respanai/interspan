@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.177.0 (2026-12-31)
+
+An app with no bar over its work on a phone
+
+- Page: `phoneHeader="title"`, for a page with `header="side"`. On a phone the main action, as its icon, and the menu stand at the end of the page title's line. The row holds at the window's top while the work scrolls, and the logo is at the head of the open menu.
+- There, a page's title is one line long. Its icons go before the two, its actions with words under it, and badges with no room step out whole.
+- The title is the page's own Heading, straight in the Page, as a workspace's toolbar, or anywhere in the page with `back`.
+- Left out, nothing changes.
+- The same in `@interspan/solid`.
+
 ## 0.176.0 (2026-12-30)
 
 Progress on awards of every tier, and names over lying bars
