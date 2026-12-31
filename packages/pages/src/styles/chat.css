@@ -658,34 +658,30 @@ a.interspan-message-run-author {
   }
   .interspan-chat-workspace .interspan-promptbox-preview { max-block-size: calc(var(--interspan-space-24) * 2); }
 }
-/* Keep the compact face inside its button so touch targets never overlap adjacent reactions. */
 /* A thread hangs from its message: a card with how many replies and the newest one, joined by a line to the picture of who
    began it. The line runs in the pictures' column, so it is only there where they are. */
-.interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread) {
+.interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread > .interspan-message-thread-last) {
   --interspan-thread-block: var(--interspan-space-64);
 }
-.interspan-message-run-item:has(> .interspan-message-run-foot .interspan-message-thread:not(:has(.interspan-message-thread-last))) {
-  --interspan-thread-block: var(--interspan-space-40);
-}
-.interspan-message-run .interspan-message-run-foot > .interspan-message-run-thread:has(> .interspan-message-thread) {
+.interspan-message-run .interspan-message-run-foot > .interspan-message-run-thread:has(.interspan-message-thread-last) {
   order: 1;
   flex: 1 0 100%;
   margin-block-start: var(--interspan-space-4);
 }
-.interspan-message-run[data-variant="bubble"] .interspan-message-run-thread:has(> .interspan-message-thread) { justify-content: flex-end; }
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-thread:has(.interspan-message-thread-last) { justify-content: flex-end; }
 .interspan-message-thread {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: var(--interspan-space-4);
   box-sizing: border-box;
-  block-size: var(--interspan-thread-block);
-  max-inline-size: min(100%, calc(var(--interspan-space-104) * 4));
+  min-block-size: var(--interspan-space-24);
   min-inline-size: 0;
-  padding: 0 var(--interspan-space-12);
+  padding: 0;
   border: 0;
   border-radius: var(--interspan-radius-surface);
-  background: var(--interspan-color-bg-subtle);
+  background: none;
   color: var(--interspan-color-text-secondary);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
@@ -693,8 +689,24 @@ a.interspan-message-run-author {
   cursor: pointer;
   transition: background var(--interspan-duration-fast);
 }
+.interspan-message-thread:has(> .interspan-message-thread-last) {
+  block-size: var(--interspan-thread-block);
+  max-inline-size: min(100%, calc(var(--interspan-space-104) * 4));
+  padding: 0 var(--interspan-space-12);
+  background: var(--interspan-color-bg-subtle);
+}
+/* Without a newest reply it is a quiet line on the footer, not a card. */
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-thread:has(> .interspan-message-thread):not(:has(.interspan-message-thread-last)) { margin-inline-start: var(--interspan-space-8); }
 @media (hover: hover) {
-  .interspan-message-thread:hover { background: var(--interspan-color-bg-subtle-hover); }
+  .interspan-message-thread:has(> .interspan-message-thread-last):hover { background: var(--interspan-color-bg-subtle-hover); }
+  .interspan-message-thread:hover > .interspan-message-thread-head { color: var(--interspan-color-text); }
+}
+@media (hover: none), (pointer: coarse) {
+  .interspan-message-thread:not(:has(> .interspan-message-thread-last))::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--interspan-space-24) - var(--interspan-size-target)) / 2) 0;
+  }
 }
 .interspan-message-thread > span {
   display: flex;
@@ -703,13 +715,14 @@ a.interspan-message-run-author {
   min-inline-size: 0;
 }
 .interspan-message-thread > .interspan-message-thread-head { align-items: baseline; }
-.interspan-message-thread strong, .interspan-message-thread-author {
-  flex: none;
+.interspan-message-thread strong { flex: none; font-weight: inherit; }
+.interspan-message-thread:has(> .interspan-message-thread-last) > .interspan-message-thread-head {
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-strong);
 }
 .interspan-message-thread-author {
-  font-weight: inherit;
+  flex: none;
+  color: var(--interspan-color-text);
   max-inline-size: 40%;
 }
 .interspan-message-thread :is(.interspan-message-thread-author, .interspan-message-thread-excerpt) {
@@ -725,7 +738,7 @@ a.interspan-message-run-author {
   color: var(--interspan-color-text-secondary);
 }
 .interspan-message-thread :is(.interspan-avatar, .interspan-message-run-meta) { flex: none; }
-.interspan-message-run:not([data-hide-avatar]) .interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread)::before {
+.interspan-message-run:not([data-hide-avatar]) .interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread > .interspan-message-thread-last)::before {
   content: "";
   position: absolute;
   inset-block: 0 calc(var(--interspan-thread-block) / 2);
@@ -737,12 +750,13 @@ a.interspan-message-run-author {
   border-end-start-radius: var(--interspan-radius-surface);
   pointer-events: none;
 }
-.interspan-message-run[data-variant="bubble"]:not([data-hide-avatar]) .interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread)::before {
+.interspan-message-run[data-variant="bubble"]:not([data-hide-avatar]) .interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread > .interspan-message-thread-last)::before {
   inset-inline: auto calc(var(--interspan-size-icon) / -2 - var(--interspan-space-12));
   border-width: 0 var(--interspan-size-line) var(--interspan-size-line) 0;
   border-radius: 0;
   border-end-end-radius: var(--interspan-radius-surface);
 }
+/* Keep the compact face inside its button so touch targets never overlap adjacent reactions. */
 .interspan-message-quote {
   display: flex;
   align-items: center;

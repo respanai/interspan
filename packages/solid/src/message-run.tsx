@@ -147,7 +147,7 @@ export type MessageThreadReply = {
 export type MessageThreadProps = {
   /** How many replies it has. */
   count: number;
-  /** The newest reply. */
+  /** The newest reply. Leave it out where nobody needs it, as on a resolved thread: a line then stands in for the card. */
   last?: MessageThreadReply;
   /** What to know before opening it, such as Resolved or Unread. */
   status?: MessageThreadStatus | MessageThreadStatus[];
