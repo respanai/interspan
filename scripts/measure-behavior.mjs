@@ -77,6 +77,20 @@ const uses = {
     await phone.close();
     await is("The page's icons and the main action stand one target apart", (at) => at.slice(1).map((x, i) => Math.round(x - at[i])).join(), "44,44", at);
   },
+  async primaryAction(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    await is("A primary action is as wide as a row, its icon and words over theirs", () => {
+      const box = (selector) => document.querySelector(`.interspan-sidebar ${selector}`).getBoundingClientRect();
+      const button = box(".interspan-sidebar-actions > .interspan-button"), row = box(".interspan-nav a");
+      const icon = box(".interspan-sidebar-actions svg"), place = box(".interspan-nav a svg");
+      return [button.left - row.left, button.right - row.right, icon.left - place.left].map(Math.round).join();
+    }, "0,0,0");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("On a phone its icon is in ink, as the menu is", () => {
+      const ink = (selector) => getComputedStyle(document.querySelector(selector)).color;
+      return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
+    }, true);
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");

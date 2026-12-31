@@ -48,6 +48,15 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
+  // A primary action alone over the places: a filled row on a desk, an icon in ink on a phone.
+  primaryAction: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+      links={[{ name: "Inbox", icon: <svg viewBox="0 0 16 16" />, href: "/inbox" }]}
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" />
+    </Page>
+  ),
   // Groups whose names open and close them, held by the page.
   foldingGroups: () => {
     const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });

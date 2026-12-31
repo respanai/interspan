@@ -72,6 +72,7 @@
     padding: 0;
     justify-content: center;
     background: none;
+    color: var(--interspan-color-text);
   }
   .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions > .interspan-button > .interspan-button-icon {
     margin: 0;

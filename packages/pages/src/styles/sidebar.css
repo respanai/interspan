@@ -349,10 +349,10 @@ button.interspan-scope[aria-expanded="true"] {
   margin-inline-start: calc(var(--interspan-control-padding) * -1);
 }
 /* A single action reads and presses like the search and navigation rows beside it. */
-.interspan-sidebar-actions:has(> .interspan-button:is([data-variant="plain"], [data-variant="secondary"]):not([data-icon-only]):only-child) {
+.interspan-sidebar-actions:has(> .interspan-button:is([data-variant="plain"], [data-variant="secondary"], [data-variant="primary"]):not([data-icon-only]):only-child) {
   padding-inline: 0;
 }
-.interspan-sidebar-actions > .interspan-button:is([data-variant="plain"], [data-variant="secondary"]):not([data-icon-only]):only-child {
+.interspan-sidebar-actions > .interspan-button:is([data-variant="plain"], [data-variant="secondary"], [data-variant="primary"]):not([data-icon-only]):only-child {
   margin-inline-start: 0;
   inline-size: 100%;
   padding-inline: var(--interspan-sidebar-inset);
