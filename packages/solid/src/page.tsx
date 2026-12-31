@@ -82,7 +82,14 @@ export type SidebarCard = {
 export type Account = { name: string; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
-export type Brand = { logo: JSX.Element; href: string; label: string; logoSize?: LogoSize };
+export type Brand = {
+  logo: JSX.Element;
+  href: string;
+  label: string;
+  logoSize?: LogoSize;
+  /** Where a logo's parts stand, in logo heights: how wide the mark at its start is, and how far in its name starts. In a sidebar whose rows have icons, the mark centers over them and the name starts where their words do. */
+  mark?: { width: number; name: number };
+};
 
 /** Who makes the site: their logo after the site's own name in the header, past a hairline, smaller and soft. `label` is read out. */
 export type Maker = { logo: JSX.Element; href: string; label: string };
@@ -195,7 +202,12 @@ function NavSection(props: { group: NavGroup; here: string | undefined; closeMen
 /** The brand, the site's name and who makes it: the header's start, and the sidebar's top. */
 function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker; apps?: AppSwitch; scope?: ProjectScope }) {
   return (
-    <div class="interspan-header-home" data-logo={props.brand.logoSize ?? "regular"}>
+    <div
+      class="interspan-header-home"
+      data-logo={props.brand.logoSize ?? "regular"}
+      data-mark={flag(props.brand.mark !== undefined)}
+      style={{ "--interspan-logo-mark": props.brand.mark?.width, "--interspan-logo-name": props.brand.mark?.name }}
+    >
       <Anchor href={props.brand.href} aria-label={props.brand.label}>
         {props.brand.logo}
       </Anchor>

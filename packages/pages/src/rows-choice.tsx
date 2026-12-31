@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { flag } from "./flag";
-import { Badge, type BadgeTone } from "./badge";
+import { Badge, type BadgeTone, type StatusTone } from "./badge";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
@@ -22,6 +22,9 @@ type RowLine = {
   /** A mark of the page's own instead of a brand or a person: what kind of thing the row is. Drawn at the icon size. */
   icon?: ReactNode;
   title: string;
+  /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
+   * start on one edge. An `across` list, which has columns of its own, shows it by the trail. */
+  status?: { tone: StatusTone; label: string };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
@@ -31,7 +34,7 @@ type RowLine = {
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
    * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
   meter?: { label: string; value: number; isOver?: boolean };
-  /** A state beside the trail, in its meaning's color. Unread sits right after the title instead, by the words it marks. */
+  /** A tag beside the trail. For how a thing stands use `status`. Unread sits right after the title instead, by the words it marks. */
   badge?: { tone: BadgeTone; label: string };
 };
 
@@ -147,6 +150,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   useStacked(list);
   const chosen = props.items.findIndex((item) => item.value === props.value);
   const hasBrands = props.items.some((item) => item.brand || item.avatar || item.icon);
+  const hasStatus = props.items.some((item) => item.status);
   // The chosen row stays in view, however it was chosen: a press, the keys, or the page.
   useEffect(() => {
     list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
@@ -165,7 +169,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     list.current?.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
-    <ul ref={list} className="interspan-rows" data-choose="" data-compact={flag(props.compact)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
+    <ul ref={list} className="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={flag(hasStatus)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
       {props.items.map((item, i) => {
         const isChosen = i === chosen;
         return (
@@ -177,7 +181,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
             onClick={(e) => e.currentTarget.contains(e.target as Node) && item.value !== props.value && choose(item.value)}
           >
-            <Line item={item} hasBrands={hasBrands} />
+            <Line item={item} hasBrands={hasBrands} hasStatus={hasStatus} />
             {item.avatar?.preview ? <PartCard over={PERSON}>{item.avatar.preview}</PartCard> : null}
           </li>
         );
@@ -186,7 +190,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   );
 }
 
-function Line(props: { item: RowLine; hasBrands: boolean }) {
+function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) {
   const { item } = props;
   const description = item.description ?? item.detail;
   const unread = item.badge?.tone === "unread" ? item.badge : undefined;
@@ -220,6 +224,8 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
           </span>
         )}
       </span>
+      {/* After the title, so a reader hears the name first. It stands before it. */}
+      {props.hasStatus ? <span className="interspan-rows-status">{item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}</span> : null}
     </>
   );
 }
@@ -257,6 +263,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span className="interspan-rows-note">{item.note}</span>
       <span className="interspan-rows-trail">
         {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+        {item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}
         {typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}
       </span>
     </span>
@@ -268,15 +275,16 @@ export function OpenRows(props: OpenRowsProps) {
   const list = useRef<HTMLUListElement>(null);
   useStacked(list);
   const hasBrands = props.items.some((item) => item.brand || item.avatar || item.icon);
+  const hasStatus = !props.across && props.items.some((item) => item.status);
   return (
-    <ul ref={list} className="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} aria-label={props.label}>
+    <ul ref={list} className="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} data-status={flag(hasStatus)} aria-label={props.label}>
       {props.items.map((item) =>
         item.actions?.length ? (
-          <ActingRow key={item.id} item={item} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands} />
+          <ActingRow key={item.id} item={item} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands} hasStatus={hasStatus} />
         ) : (
           <li key={item.id}>
             <button type="button" aria-expanded={item.expanded} aria-current={props.current === item.id ? "true" : undefined} onClick={item.onOpen}>
-              {props.across ? <AcrossLine item={item} /> : <Line item={item} hasBrands={hasBrands} />}
+              {props.across ? <AcrossLine item={item} /> : <Line item={item} hasBrands={hasBrands} hasStatus={hasStatus} />}
             </button>
             {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
           </li>
@@ -293,7 +301,7 @@ const THROUGH = 0.55;
 const toward = (row: HTMLElement) => (getComputedStyle(row).direction === "rtl" ? -1 : 1);
 
 /** A row with actions of its own. The row and each action are separate buttons, side by side, never one inside another. */
-function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean; hasBrands: boolean }) {
+function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean; hasBrands: boolean; hasStatus: boolean }) {
   const { item } = props;
   const row = useRef<HTMLLIElement>(null);
   const drag = useRef<{ x: number; y: number; at: number; open: number; moved: boolean; sideways?: boolean } | null>(null);
@@ -371,7 +379,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
           else item.onOpen();
         }}
       >
-        {props.isAcross ? <AcrossLine item={item} /> : <Line item={item} hasBrands={props.hasBrands} />}
+        {props.isAcross ? <AcrossLine item={item} /> : <Line item={item} hasBrands={props.hasBrands} hasStatus={props.hasStatus} />}
       </button>
       <span className="interspan-rows-actions">
         {item.actions?.map((action) => (
