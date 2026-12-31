@@ -10,7 +10,6 @@ import {
   exact,
   fit,
   hiddenAfter,
-  NAME_TARGET,
   niceStep,
   seriesOf,
   spreadNames,
@@ -21,6 +20,7 @@ import {
   valueScale,
   xKindOf,
   xNumber,
+  type ChartKey,
   type ChartName,
   type ChartProps,
   type LineSeries,
@@ -35,15 +35,15 @@ import { say } from "./words";
 import { useTimeZone } from "./time-zone";
 
 /**
- * Values over time, or along any ordered axis: one line per series. Two or more series are named at the end of their lines,
- * so there is no legend. A series' `previous` draws the same measure a period earlier, dashed; its `forecast`
+ * Values over time, or along any ordered axis: one line per series. Two or more series are named over the plot, each
+ * after its color. A series' `previous` draws the same measure a period earlier, dashed; its `forecast`
  * what is expected next, dashed in its own color, and its `range` a band from the least to the most.
  */
 export function LineChart<R extends object>(props: ChartProps<R, LineSeries<R>>) {
   return <Lines chart={props} stacked={false} />;
 }
 
-/** Parts of a whole over time: the series stacked, the top edge their total. Each part is named at the end of its band. */
+/** Parts of a whole over time: the series stacked, the top edge their total. Each part is named over the plot. */
 export function AreaChart<R extends object>(props: ChartProps<R>) {
   return <Lines chart={props} stacked />;
 }
@@ -148,36 +148,20 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
         return v === null ? null : ([px(xs[from + j] ?? 0), py(v)] as const);
       });
 
-    const names = (() => {
-      const list: ChartName[] = [];
-      if (all.length > 1 && n) {
-        series.forEach((s, k) => {
-          if (stacked) {
-            const last = tops[n - 1] ?? [];
-            const below = k ? (last[k - 1] ?? 0) : 0;
-            list.push({ key: s.key, label: s.name, logo: s.logo, at: yAt((below + (last[k] ?? 0)) / 2), tone: s.tone, shade: s.shade });
-          } else {
-            // A line that goes on as its forecast is named where that ends.
-            const end = outlooks.find((o) => o.s === s)?.line.findLast((p) => p !== null)?.value ?? columnOf(s.key).findLast((v) => v !== null);
-            if (end !== undefined && end !== null) list.push({ key: s.key, label: s.name, logo: s.logo, at: yAt(end), tone: s.tone, shade: s.shade });
-          }
-        });
+    // What each color is. A hidden series keeps its place, to be shown again.
+    const keys: ChartKey[] = all.flatMap((s) => {
+      const isHidden = hidden.includes(s.key);
+      const beside: ChartKey[] = [];
+      // A dashed line is named beside the one it goes with, so its meaning is never a guess.
+      if (!stacked && !isHidden) {
+        if (all.length === 1 && outlooks[0]?.line.some((p) => p !== null)) beside.push({ label: say("Forecast"), shade: s.shade, dashed: true });
+        const previous = s.previous;
+        if (previous && data.some((r) => valueAt(r, previous) !== null)) beside.push({ label: s.name ? say("{name}, previous", { name: s.name }) : say("Previous"), shade: s.shade, dashed: true });
       }
-      // A dashed line is named where it ends, as every line is, so its meaning never needs a legend.
-      if (!stacked && n)
-        for (const s of series) {
-          const expected = all.length === 1 ? outlooks[0]?.line.findLast((p) => p !== null) : undefined;
-          if (expected) list.push({ label: say("Forecast"), at: yAt(expected.value), shade: s.shade });
-          const previous = s.previous;
-          if (!previous) continue;
-          const lastRow = [...data].reverse().find((r) => valueAt(r, previous) !== null);
-          if (lastRow) list.push({ label: s.name ? say("{name}, previous", { name: s.name }) : say("Previous"), at: yAt(valueAt(lastRow, previous) ?? 0), shade: s.shade });
-        }
-      // A hidden series waits at the foot of the names, to be shown again.
-      if (chart.onHiddenChange) for (const s of all) if (hidden.includes(s.key)) list.push({ key: s.key, label: s.name, logo: s.logo, at: 0, isHidden: true });
-      for (const m of chart.marks ?? []) list.push({ label: m.label, at: yAt(m.value), tone: m.tone, mark: true });
-      return spreadNames(list, H, chart.onHiddenChange ? Math.max(NAME_TARGET, plot.line()) : plot.line() * 0.8);
-    })();
+      const isNamed = all.length > 1 && s.name && (isHidden ? chart.onHiddenChange : chart.data === undefined || data.some((r) => valueAt(r, s.key) !== null || (s.forecast && valueAt(r, s.forecast) !== null)));
+      return isNamed ? [{ key: s.key, label: s.name, logo: s.logo, isHidden, ...(isHidden ? {} : { tone: s.tone, shade: s.shade, field: stacked }) }, ...beside] : beside;
+    });
+    const names: ChartName[] = spreadNames((chart.marks ?? []).map((m) => ({ label: m.label, at: yAt(m.value), tone: m.tone })), H, plot.line() * 0.8);
 
     const areas = stacked
       ? series.map((s, k) => {
@@ -204,7 +188,7 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
         return v === null ? [] : [{ s, y: py(v) }];
       });
 
-    return { ranges, forecasts, drawnAt, running, format, size, data, all, series, xs, scale, fmt, yAt, xAt, px, py, xLabelOf, xLabels, names, areas, previous, lines, W, H, lo, hi, n };
+    return { ranges, forecasts, drawnAt, running, format, size, data, all, series, xs, scale, fmt, yAt, xAt, px, py, xLabelOf, xLabels, keys, names, areas, previous, lines, W, H, lo, hi, n };
   });
 
   // The row nearest along, and there the line nearest, or the part the pointer is in.
@@ -292,8 +276,9 @@ function Lines<R extends object>(props: { chart: ChartProps<R, LineSeries<R>>; s
       size={view().size}
       values={view().scale.ticks.map((t) => ({ at: view().yAt(t), label: view().fmt(t) }))}
       xLabels={clearLabels(view().xLabels, view().W)}
+      keys={view().keys}
       names={view().names}
-      onName={props.chart.onHiddenChange && ((key) => props.chart.onHiddenChange?.(hiddenAfter(view().all, props.chart.hidden ?? [], key)))}
+      onKey={props.chart.onHiddenChange && ((key) => props.chart.onHiddenChange?.(hiddenAfter(view().all, props.chart.hidden ?? [], key)))}
       plotRef={plot.ref}
       selectable={Boolean(props.chart.onSelect)}
       empty={props.chart.data !== undefined && view().n === 0}

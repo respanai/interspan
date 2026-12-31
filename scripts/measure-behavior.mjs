@@ -812,13 +812,13 @@ const uses = {
     await is("A search finds a row", () => document.querySelectorAll("dialog[open] .interspan-table-wrap tbody tr").length, 1);
     await p.locator("dialog[open] input[type=search]").fill("nothing");
     await is("Or says there is none", () => document.querySelector("dialog[open] .interspan-table-state").textContent, "No matches");
-    await p.locator("dialog[open] .interspan-chart-name", { hasText: "Calls" }).click();
+    await p.locator("dialog[open] .interspan-chart-key", { hasText: "Calls" }).click();
     await is("A series hidden on the chart leaves the table too", () => document.querySelectorAll("dialog[open] .interspan-table-wrap thead th").length, 2);
     await p.keyboard.press("Escape");
     await is("Closed, focus is back on the menu", () => document.activeElement.getAttribute("aria-label"), "Actions for Cost by route");
-    const shown = () => [...document.querySelectorAll("#cost button.interspan-chart-name")].map((e) => `${e.textContent} ${e.getAttribute("aria-pressed")}`).sort().join();
+    const shown = () => [...document.querySelectorAll("#cost button.interspan-chart-key")].map((e) => `${e.textContent} ${e.getAttribute("aria-pressed")}`).sort().join();
     await is("And it is hidden on the panel as well", shown, "Calls false,Cost true");
-    await p.locator("#cost > .interspan-chart button.interspan-chart-name", { hasText: "Calls" }).click();
+    await p.locator("#cost > .interspan-chart button.interspan-chart-key", { hasText: "Calls" }).click();
     await is("A press on its name there shows it again", shown, "Calls true,Cost true");
     const [file] = await Promise.all([p.waitForEvent("download"), pick("Download CSV")]);
     const text = await readFile(await file.path(), "utf8");
