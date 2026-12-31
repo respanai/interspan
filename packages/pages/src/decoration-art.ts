@@ -311,6 +311,24 @@ export const decorationArt = {
     "...ggggggggf....",
     ".....f.f.f......",
   ],
+  train: [
+    "................",
+    ".rrrrr.yyyy.kk..",
+    ".rwwwrkywwykggg.",
+    ".rrrrr.yyyy.kgl.",
+    ".sts.......stg..",
+    ".s.s.......s.s..",
+    ".sts.......sts..",
+    ".s.s.......s.s..",
+    ".sts.......sts..",
+    ".s.s.......s.s..",
+    ".sts.......sts..",
+    ".s.s.......s.s..",
+    ".sssssssssssss..",
+    ".st.t.t.t.t.ts..",
+    "..sssssssssss...",
+    "................",
+  ],
 };
 export type DecorationArt = keyof typeof decorationArt;
 
@@ -327,6 +345,7 @@ export const decorationColors: Partial<Record<DecorationArt, Record<string, stri
   drip: { p: "#f29ac6", w: "#e3f4fb", b: "#8dbcf2", v: "#7a55c7" },
   arcade: { r: "#e2336f", g: "#35b183", w: "#ffffff", k: "#1f1b2e", c: "#25b4cf", m: "#ee3fae", y: "#c07a12", Y: "#f9c13a" },
   dragon: { g: "#178a5f", G: "#58c796", y: "#f0bd45", h: "#f5d98a", f: "#ee7a2e", w: "#ffffff", k: "#14231c", r: "#cf3524" },
+  train: { s: "#8d8aa0", t: "#7a5638", r: "#d23a34", y: "#dfa312", g: "#2f8a68", k: "#2b2733", w: "#fbe6a3", l: "#ffd766" },
 };
 
 /** What someone earned and wears on their face: a picture and its tier. Some take the tier's color, as an Award does, and the rest have colors of their own. */

@@ -20,6 +20,7 @@ export default function ProfileBannerScenes() {
       <ProfileBanner decoration={{ art: "drip", tier: "epic" }} />
       <ProfileBanner decoration={{ art: "arcade", tier: "rare" }} />
       <ProfileBanner decoration={{ art: "dragon", tier: "legendary" }} />
+      <ProfileBanner decoration={{ art: "train", tier: "epic" }} />
     </Stack>
   );
 }

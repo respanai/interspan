@@ -21,6 +21,7 @@ const PAINTED = [
   { art: "drip", tier: "epic" },
   { art: "arcade", tier: "rare" },
   { art: "dragon", tier: "legendary" },
+  { art: "train", tier: "epic" },
 ] as const;
 
 export default function AvatarDecorations() {
