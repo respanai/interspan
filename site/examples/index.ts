@@ -115,6 +115,7 @@ import heading_page from "./heading/page";
 import heading_section from "./heading/section";
 import heatmap_basic from "./heatmap/basic";
 import heatmap_hours from "./heatmap/hours";
+import heatmap_parts from "./heatmap/parts";
 import heatmap_select from "./heatmap/select";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
@@ -413,6 +414,7 @@ export const examples = {
   "heading/section": heading_section,
   "heatmap/basic": heatmap_basic,
   "heatmap/hours": heatmap_hours,
+  "heatmap/parts": heatmap_parts,
   "heatmap/select": heatmap_select,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
