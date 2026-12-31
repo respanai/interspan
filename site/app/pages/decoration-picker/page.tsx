@@ -16,7 +16,7 @@ export default function Page() {
           ["name", "Whose picture it is. Its initials stand in without one."],
           ["src", "Their picture."],
           ["round", "A circle, where the app shows round ones."],
-          ["items", "What can be earned, in order: art, tier, name, earned and description. One not earned is gray and can’t be picked, so its description says what it takes."],
+          ["items", "What can be earned, in order: art, tier, name, earned and description. The ones not earned stand in a group of their own, gray, and can’t be picked, so their description says what each takes."],
           ["value", "The art worn, or null for none."],
           ["onChange", "Runs with the art picked, or null."],
         ]}

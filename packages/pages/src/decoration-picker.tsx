@@ -10,7 +10,7 @@ import { say } from "./words";
 export type DecorationChoice = AvatarDecoration & {
   /** What it is called. */
   name: string;
-  /** Not earned yet, it shows in gray and cannot be picked. */
+  /** Not earned yet, it stands after the others, in gray, and cannot be picked. */
   earned: boolean;
   /** What it is for, or what it takes to earn it. */
   description?: string;
@@ -18,8 +18,8 @@ export type DecorationChoice = AvatarDecoration & {
 
 /**
  * What someone wears on their face, picked on the face itself, over the banner it brings to their profile. One moves for a
- * moment as it is picked, and while it is pointed at. The ones not earned yet are there in gray, with what each takes.
- * None is always first. Arrow keys move the choice, as browsers do.
+ * moment as it is picked, and while it is pointed at. None is always first. The ones not earned yet stand in a group of
+ * their own under those to pick, in gray, with what each takes. Arrow keys move the choice, as browsers do.
  */
 export function DecorationPicker(props: {
   /** What it is, in a few words. */
@@ -38,6 +38,7 @@ export function DecorationPicker(props: {
   onChange: (value: DecorationArt | null) => void;
 }) {
   const group = useId();
+  const toEarn = props.items.filter((item) => !item.earned);
   const option = (item: DecorationChoice | null) => (
     <label key={item?.art ?? ""} className="interspan-decoration-option">
       <input
@@ -45,7 +46,7 @@ export function DecorationPicker(props: {
         name={group}
         value={item?.art ?? ""}
         checked={props.value === (item?.art ?? null)}
-        disabled={item?.earned === false}
+        disabled={item !== null && !item.earned}
         onChange={() => props.onChange(item?.art ?? null)}
       />
       <PixelsOpen.Provider value={item !== null && props.value === item.art}>
@@ -60,7 +61,13 @@ export function DecorationPicker(props: {
     <fieldset className="interspan-decorations" role="radiogroup">
       <legend>{props.label}</legend>
       {option(null)}
-      {props.items.map(option)}
+      {props.items.filter((item) => item.earned).map(option)}
+      {toEarn.length > 0 ? (
+        <fieldset className="interspan-decorations">
+          <legend>{say("To earn")}</legend>
+          {toEarn.map(option)}
+        </fieldset>
+      ) : null}
     </fieldset>
   );
 }
