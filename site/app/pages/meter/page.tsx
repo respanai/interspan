@@ -13,6 +13,9 @@ export default function Page() {
       <Section name="Three levels">
         <Example name="meter/basic" />
       </Section>
+      <Section name="A limit that starts over">
+        <Example name="meter/pace" />
+      </Section>
       <Section name="Part of a whole">
         <Example name="meter/share" />
       </Section>
@@ -27,7 +30,9 @@ export default function Page() {
               ["label", "What is measured"],
               ["value", "How much is used"],
               ["max", "The limit"],
-              ["format", 'count, money, percent, duration, or a currency: { money: "EUR" }', "count"],
+              ["format", 'count, money, percent, duration, or a currency: { money: "EUR" }. A percent of 1 reads “42% used”', "count"],
+              ["note", "The line under the bar: when the limit starts over"],
+              ["pace", "For a limit that starts over: at, where an even use would stand by now, a mark on the bar; says, what follows; isOver, used up too early, in orange"],
             ]}
           />
         </Part>

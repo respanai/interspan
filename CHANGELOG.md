@@ -2,7 +2,7 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.178.0 (2026-12-31)
+## 0.180.0 (2026-12-31)
 
 An app with no bar over its work on a phone
 
@@ -10,6 +10,28 @@ An app with no bar over its work on a phone
 - There, a page's title is one line long. Its icons go before the two, its actions with words under it, and badges with no room step out whole.
 - The title is the page's own Heading, straight in the Page, as a workspace's toolbar, or anywhere in the page with `back`.
 - Left out, nothing changes.
+- The same in `@interspan/solid`.
+
+## 0.178.1 (2026-12-31)
+
+- Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
+- The same in `@interspan/solid`.
+
+## 0.178.0 (2026-12-30)
+
+A limit says when it starts over, and whether it lasts until then
+
+- Meter: `note` is a line under the bar, such as when the limit starts over. The bar is then twice as high.
+- Meter: `pace` marks where an even use would stand by now and says what follows from it. `isOver` turns the bar and the words orange.
+- Meter: `format="percent"` with `max={1}` reads "42% used". It read "42% of 100%".
+- Rows: `meter` ends a row with a limit's name, percent and bar, in columns that line up down the list.
+- The same in `@interspan/solid`.
+
+## 0.177.1 (2026-12-30)
+
+- MessageRun: a name stands on one line with the initials in the picture beside it, and an agent's with its time. It stood up to a pixel off them.
+- Award: an honor's plate among words centers on their capitals. It hung a pixel under them, and pushed a sender's name off its picture.
+- Heading: on a phone, a plain icon that ends the actions stands on the page's edge with its tip too. It stood 14 px in.
 - The same in `@interspan/solid`.
 
 ## 0.177.0 (2026-12-30)
