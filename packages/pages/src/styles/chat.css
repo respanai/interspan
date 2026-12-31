@@ -758,21 +758,21 @@ a.interspan-message-run-author {
 .interspan-message-reaction[aria-pressed="true"] .interspan-message-reaction-face {
   color: var(--interspan-color-text);
   border-color: var(--interspan-color-blue);
-  background: color-mix(in oklch, var(--interspan-color-blue) 14%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-blue) 14%, transparent);
 }
 @media (hover: hover) {
   .interspan-message-reaction:enabled:hover .interspan-message-reaction-face {
     background: var(--interspan-color-bg-subtle-hover);
   }
   .interspan-message-reaction[aria-pressed="true"]:enabled:hover .interspan-message-reaction-face {
-    background: color-mix(in oklch, var(--interspan-color-blue) 22%, transparent);
+    background: color-mix(in oklab, var(--interspan-color-blue) 22%, transparent);
   }
 }
 .interspan-message-reaction:enabled:active .interspan-message-reaction-face {
   background: var(--interspan-color-bg-subtle-pressed);
 }
 .interspan-message-reaction[aria-pressed="true"]:enabled:active .interspan-message-reaction-face {
-  background: color-mix(in oklch, var(--interspan-color-blue) 30%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-blue) 30%, transparent);
 }
 @media (pointer: coarse) {
   .interspan-message-reaction {

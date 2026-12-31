@@ -2,6 +2,22 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.187.0 (2026-12-31)
+
+A train to earn, and digits that read
+
+- Heatmap: a day can say why nothing was due on it, `off: "Out of office"`. With nothing on it, its cell is crossed out, and the tooltip and the table for screen readers say why.
+- Heatmap: with `parts` the tooltip lists only what is above 0, and the table has no column for the sum.
+- WorkStatus and WorkBoard: the filled part of a started status is a true slice, so three quarters is 270° and a half is 180°. It was a dash along a circle and ended a little past its angle.
+- Rows: `menu` on a row that opens holds everything that can be done to it, behind a mark after its `actions`.
+- Rows: `links` are what belongs to a row, such as a task's pull requests, on a line under its words. Each is a link, or a button with `onSelect`; `isClosed` strikes it through.
+- ChatWorkspace: in an app's screen, an open inspector ends on the window's right edge and foot, and a Dock's panel on its right edge. They stopped a page's margin short. The bar's actions stay where they are, and the work gets the room.
+- MessageRunItem: `reactions` stand on the footer's line, beside the thread link. Under the message they left the height of the hidden toolbar empty above them.
+- Avatar, ProfileBanner and DecorationPicker: `train` runs on tracks round the face, and over a viaduct at dusk.
+- Award: `pull`, a pull request.
+- Award: `second` and `third` have a bold, upright digit.
+- The same in `@interspan/solid`.
+
 ## 0.186.0 (2026-12-31)
 
 Eleven new decorations

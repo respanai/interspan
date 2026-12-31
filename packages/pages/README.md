@@ -48,7 +48,7 @@ Defaults cover the common case: a Button is small and secondary, Text is body si
 | Group | Parts |
 | --- | --- |
 | Actions | Button, CallToAction, ContextMenu, Link, LinkCard, Menu, Refresh, SplitButton |
-| Forms | Checkbox, DecorationPicker, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, Toolbar, Writing |
+| Forms | Checkbox, DecorationPicker, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, ThemePicker, Toolbar, Writing |
 | Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
 | Text | Accordion, Amount, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Name, Prose, Quote, Sidenote, Steps, Text, Time |
 | Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, MonthCalendar, ProfileBanner, ProviderLogo, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkStatus, WorkTag, YearCalendar |

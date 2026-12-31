@@ -57,7 +57,7 @@
   max-width: calc(100% - var(--interspan-space-16) * 2);
   padding: var(--interspan-space-8);
   overflow-x: clip;
-  background: color-mix(in oklch, var(--interspan-color-black) 56%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-black) 56%, transparent);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   text-box: trim-both cap alphabetic;
@@ -71,7 +71,7 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  background: color-mix(in oklch, var(--interspan-color-black) 56%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-black) 56%, transparent);
   transition: opacity var(--interspan-duration-fast);
 }
 .interspan-video-bar[data-playing]:not(:has([data-dragging])) {
@@ -114,14 +114,14 @@
   position: relative;
   flex: 1;
   height: calc(var(--interspan-size-line) * 2);
-  background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-white) 24%, transparent);
   transition: height var(--interspan-duration-fast);
 }
 .interspan-video-scrubber:is(:hover, [data-dragging], :focus-visible) .interspan-video-track {
   height: var(--interspan-space-4);
 }
 .interspan-video-scrubber:focus-visible .interspan-video-track {
-  outline: var(--interspan-size-focus) solid color-mix(in oklch, var(--interspan-color-white) 64%, transparent);
+  outline: var(--interspan-size-focus) solid color-mix(in oklab, var(--interspan-color-white) 64%, transparent);
   outline-offset: var(--interspan-size-line);
 }
 .interspan-video-played {
@@ -142,7 +142,7 @@
   );
   translate: -50% 0;
   padding: var(--interspan-space-4);
-  background: color-mix(in oklch, var(--interspan-color-black) 56%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-black) 56%, transparent);
   font: var(--interspan-font-small);
   font-family: var(--interspan-font-family-mono);
   font-variant-numeric: tabular-nums;
@@ -194,19 +194,19 @@
 }
 @media (hover: hover) {
   .interspan-video-control:hover {
-    background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
+    background: color-mix(in oklab, var(--interspan-color-white) 24%, transparent);
   }
 }
 .interspan-video-control:active {
-  background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-white) 24%, transparent);
   transition: none;
 }
 .interspan-video-control:focus-visible {
-  outline: var(--interspan-size-focus) solid color-mix(in oklch, var(--interspan-color-white) 64%, transparent);
+  outline: var(--interspan-size-focus) solid color-mix(in oklab, var(--interspan-color-white) 64%, transparent);
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-video-control .interspan-kbd {
-  background: color-mix(in oklch, var(--interspan-color-white) 24%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-white) 24%, transparent);
   color: var(--interspan-color-white);
 }
 .interspan-video-glyph {
@@ -230,7 +230,7 @@
   direction: ltr;
 }
 .interspan-video-time-total {
-  color: color-mix(in oklch, var(--interspan-color-white) 64%, transparent);
+  color: color-mix(in oklab, var(--interspan-color-white) 64%, transparent);
 }
 .interspan-video-live {
   font-family: var(--interspan-font-family-sans);

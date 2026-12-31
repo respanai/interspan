@@ -270,7 +270,7 @@
   inline-size: var(--interspan-space-64);
   block-size: var(--interspan-space-4);
   /* Of the ink, so the bare track still shows on a chosen or pointed-at row. */
-  background: color-mix(in oklch, var(--interspan-color-text) 14%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-text) 14%, transparent);
 }
 .interspan-rows-meter-fill {
   display: block;

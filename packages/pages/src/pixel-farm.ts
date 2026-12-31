@@ -10,11 +10,11 @@ const snow: Ramp = [frost[1], frost[3], frost[4], frost[5], rgbOf(0.95, 0.015, 2
 const white = rgbOf(0.98, 0.01, 90), glow = rgbOf(0.9, 0.13, 88), warm = rgbOf(0.8, 0.16, 70), ink = rgbOf(0.2, 0.03, 40);
 
 /** A cloud is cut flat at its foot: drawn cell by cell, so what is behind stays. */
-function cloud(grid: Grid, x0: number, y0: number, size: number, light: Rgb, shade: Rgb) {
+export function cloud(grid: Grid, x0: number, y0: number, size: number, light: Rgb, shade: Rgb) {
   const inside = (x: number, y: number) => [[-1.5, 0.2, 0.55], [-0.7, -0.3, 0.8], [0.3, -0.5, 1], [1.2, 0, 0.7], [1.9, 0.3, 0.45]].some(([u = 0, v = 0, r = 0]) => (x / size - u) ** 2 + (y / size - v) ** 2 < r * r);
   for (let y = Math.floor(-1.6 * size); y <= size * 0.5; y++) for (let x = Math.floor(-2.2 * size); x <= 2.5 * size; x++) if (inside(x, y)) grid.set(x0 + x, y0 + y, y > size * 0.2 || !inside(x + 1, y + 2) ? shade : light);
 }
-const wrap = (at: number, width: number, spare: number) => (((at % (width + 2 * spare)) + width + 2 * spare) % (width + 2 * spare)) - spare;
+export const wrap = (at: number, width: number, spare: number) => (((at % (width + 2 * spare)) + width + 2 * spare) % (width + 2 * spare)) - spare;
 
 function sunflower(grid: Grid, x: number, y: number, size: number, turn: number) {
   for (let i = 0; i < 12; i++) {
