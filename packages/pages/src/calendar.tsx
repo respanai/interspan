@@ -51,11 +51,11 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
   const isKeying = useRef(props.autoFocus ?? false);
   const first = `${focus.slice(0, 7)}-01`;
   const start = addDays(first, -toDate(first).getUTCDay());
+  // Always six, so the panel and its arrows stay where they are from month to month.
   const weeks: string[][] = [];
   for (let day = start; weeks.length < 6; ) {
     const week: string[] = [];
     for (let i = 0; i < 7; i++, day = addDays(day, 1)) week.push(day);
-    if ((week[0] ?? "").slice(0, 7) > first.slice(0, 7)) break;
     weeks.push(week);
   }
   const now = today();

@@ -73,8 +73,16 @@
 .interspan-calendar-days :is(th, td) {
   padding: 0;
 }
-.interspan-calendar-days th {
+/* A week with no day of the month still takes its room. */
+.interspan-calendar-days :is(th, td) {
   height: var(--interspan-control-small-height);
+}
+@media (pointer: coarse) {
+  .interspan-calendar-days td {
+    height: var(--interspan-size-target);
+  }
+}
+.interspan-calendar-days th {
   font-weight: var(--interspan-font-weight-regular);
   color: var(--interspan-color-text-tertiary);
   text-align: center;
