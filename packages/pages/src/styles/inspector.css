@@ -372,6 +372,8 @@
   grid-template-columns: var(--interspan-space-104) minmax(0, 1fr);
   column-gap: var(--interspan-space-16);
   row-gap: var(--interspan-space-12);
+  /* A picture in a value is taller than its words: the name shares their line. */
+  align-items: baseline;
   font: var(--interspan-font-body);
   /* A name or value that wraps keeps its lines closer than the next row, so one fact never reads as two. */
   line-height: 1.3;

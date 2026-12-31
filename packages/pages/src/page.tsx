@@ -5,6 +5,7 @@ import { RenameInput } from "./rename-input";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
 import { useScrollState } from "./scroll-state";
+import { Avatar } from "./avatar";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
@@ -80,7 +81,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; items: MenuAction[] };
+export type Account = { name: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -491,7 +492,7 @@ function PageSidebar(props: {
       {props.card ? <CardRows card={props.card} /> : null}
       {props.account || props.social?.length ? (
         <div className="interspan-sidebar-foot">
-          {props.account ? <AccountMenu name={props.account.name} items={props.account.items} /> : null}
+          {props.account ? <AccountMenu name={props.account.name} avatar={props.account.avatar} items={props.account.items} /> : null}
           {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
         </div>
       ) : null}
@@ -684,6 +685,7 @@ export function Header(props: {
           {props.account ? (
             <div className="interspan-menu-account">
               <Text as="div" size="label" tone="tertiary">
+                {props.account.avatar ? <span className="interspan-nav-icon"><Avatar name={props.account.name} src={props.account.avatar.src} /></span> : null}
                 {props.account.name}
               </Text>
               <AccountRows items={props.account.items} />

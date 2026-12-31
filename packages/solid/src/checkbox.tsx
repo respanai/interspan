@@ -1,4 +1,4 @@
-import { createEffect, createUniqueId, Show, untrack } from "solid-js";
+import { createEffect, createUniqueId, Show, untrack, type JSX } from "solid-js";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { onFormReset } from "./own-value";
 import { validity } from "./validity";
@@ -11,6 +11,8 @@ export function Checkbox(
   props: {
     /** What it is, in a few words. Read out where it is not shown. */
     label: string;
+    /** A mark before the label, as a person's Avatar. */
+    icon?: JSX.Element;
     /** What a form sends it as. */
     name: string;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
@@ -81,6 +83,7 @@ export function Checkbox(
           aria-describedby={describedBy(props, error() ? errorId : props.hint ? hintId : undefined)}
           onBlur={() => props.onBlur?.()}
         />
+        <Show when={props.icon}><span class="interspan-choice-icon">{props.icon}</span></Show>
         <span class={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
       </label>
       <Show when={error()}>

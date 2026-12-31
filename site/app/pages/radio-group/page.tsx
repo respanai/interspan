@@ -29,7 +29,7 @@ export default function Page() {
         rows={[
           ["label", "What the choice is."],
           ["name", "The form field’s name."],
-          ["options", "value, label, description, disabled"],
+          ["options", "value, label, icon, description, disabled"],
           ["value, onChange", "The choice, owned by the page."],
           ["defaultValue", "The first choice, kept by the group."],
           ["size", "small, large", "small in an app, else large"],

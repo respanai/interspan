@@ -1,11 +1,14 @@
 import { Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
+import { Avatar } from "./avatar";
 import { Badge, type BadgeTone } from "./badge";
 import { say } from "./words";
 
 export type CommentReply = {
   id: string;
   author: string;
+  /** Their picture, before the name. Initials stand in where `src` is missing. */
+  avatar?: { src?: string };
   meta?: JSX.Element;
   body: JSX.Element;
 };
@@ -14,6 +17,8 @@ export type CommentReply = {
 export function Comment(props: {
   /** Who wrote it. */
   author: string;
+  /** Their picture, before the name. Initials stand in where `src` is missing. */
+  avatar?: { src?: string };
   /** Quiet words after the name: a time, a cost. */
   meta?: JSX.Element;
   /** A state after the name. */
@@ -29,6 +34,7 @@ export function Comment(props: {
   return (
     <article class="interspan-comment" aria-label={say("Comment by {author}", { author: props.author })}>
       <header class="interspan-comment-head">
+        <Show when={props.avatar}>{(avatar) => <Avatar name={props.author} src={avatar().src} />}</Show>
         <span class="interspan-comment-author">{props.author}</span>
         <Show when={props.meta}>
           <span class="interspan-comment-meta">{props.meta}</span>
@@ -47,6 +53,7 @@ export function Comment(props: {
             {(r) => (
               <div class="interspan-comment-reply">
                 <div class="interspan-comment-head">
+                  <Show when={r().avatar}>{(avatar) => <Avatar name={r().author} src={avatar().src} />}</Show>
                   <span class="interspan-comment-author">{r().author}</span>
                   <Show when={r().meta}>
                     <span class="interspan-comment-meta">{r().meta}</span>

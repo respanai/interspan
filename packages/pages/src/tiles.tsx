@@ -1,5 +1,7 @@
+import { Avatar } from "./avatar";
 import { Badge, type BadgeTone } from "./badge";
 import type { FigureRatio } from "./figure";
+import { flag } from "./flag";
 import { Image } from "./image";
 import { Anchor } from "./link";
 
@@ -10,6 +12,8 @@ export type TileItem = {
   title: string;
   /** What goes with the title: a client, a year, a category. */
   meta?: string;
+  /** Whose it is, by picture and name before the meta. */
+  by?: { name: string; src?: string };
   /** A tag that ends the title's line: a state, a kind. */
   badge?: { tone: BadgeTone; label: string };
 };
@@ -52,7 +56,12 @@ export function Tiles(props: {
               <span className="interspan-tiles-title">{item.title}</span>
               {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
             </span>
-            {item.meta ? <span className="interspan-tiles-meta">{item.meta}</span> : null}
+            {item.meta || item.by ? (
+              <span className="interspan-tiles-meta" data-by={flag(item.by !== undefined)}>
+                {item.by ? <Avatar name={item.by.name} src={item.by.src} showName /> : null}
+                {item.meta}
+              </span>
+            ) : null}
           </Anchor>
         </li>
       ))}

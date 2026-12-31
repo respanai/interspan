@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { EmojiPanel, type EmojiChoice, type EmojiGroup } from "./emoji-picker";
 import { floatingHost, usePlacement } from "./float";
+import { Avatar } from "./avatar";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
@@ -506,7 +507,7 @@ export function Menu(props: {
  * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
  * it at its foot.
  */
-export function AccountMenu(props: { name: string; items: MenuAction[] }) {
+export function AccountMenu(props: { name: string; avatar?: { src?: string }; items: MenuAction[] }) {
   const menu = useMenuState();
   return (
     <>
@@ -520,6 +521,7 @@ export function AccountMenu(props: { name: string; items: MenuAction[] }) {
         type="button"
         className="interspan-account"
       >
+        {props.avatar ? <span className="interspan-nav-icon"><Avatar name={props.name} src={props.avatar.src} /></span> : null}
         <span className="interspan-account-name">{props.name}</span>
         <span className="interspan-picker-arrow" aria-hidden="true" />
       </button>

@@ -426,9 +426,20 @@ button.interspan-chart-key[aria-pressed="false"] {
   stroke-width: var(--interspan-size-outline);
 }
 
-/* A provider's logo before a name, over the plot, down the side and in the tooltip. */
-.interspan-chart .interspan-provider-logo {
+/* A provider's logo or a person's picture before a name, over the plot, down the side and in the tooltip. */
+.interspan-chart :is(.interspan-provider-logo, .interspan-avatar) {
+  vertical-align: middle;
   margin-inline-end: var(--interspan-space-8);
+}
+/* A picture is smaller here, so those of two rows, one line apart, don't touch. */
+.interspan-chart .interspan-avatar .interspan-avatar-mark {
+  inline-size: calc(var(--interspan-size-icon) + var(--interspan-space-4));
+  block-size: calc(var(--interspan-size-icon) + var(--interspan-space-4));
+}
+/* Pictures down the side stand in one column, and the names after them. */
+.interspan-chart[data-horizontal] .interspan-chart-values:has(.interspan-avatar) .interspan-chart-value {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
 }
 
 /* The tooltip: a sheet beside the point, the time on top, each value exact. It never takes the pointer. */

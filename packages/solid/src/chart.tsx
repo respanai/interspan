@@ -2,6 +2,7 @@ import { createMemo, createEffect, createSignal, For, Index, onCleanup, onMount,
 import { Anchor } from "./link";
 import { flag } from "./flag";
 import { isAgent } from "./provider-art";
+import { Avatar } from "./avatar";
 import { ProviderLogo, type ProviderName } from "./provider-logo";
 
 // What every chart shares: the shape of its data, its numbers, its axes, its tooltip and its frame.
@@ -20,13 +21,16 @@ export type NumberKey<R extends Row> = { [K in keyof R]-?: R[K] extends number |
 /** The keys of a row whose values can stand on an axis: dates, ISO date strings, numbers or names. */
 export type AxisKey<R extends Row> = { [K in keyof R]-?: R[K] extends string | number | Date ? K : never }[keyof R] & string;
 
+/** What stands before a name on a chart: a provider's logo, or a person's picture, whose initials stand in where `src` is missing. */
+export type ChartLogo = ProviderName | { src?: string };
+
 /**
  * One series. `previous` names the key of the same measure a period earlier, drawn dashed behind it.
  * Its color comes from what it is. `tone`: an outcome (good, at risk, failed). `brand`: a provider's own color.
  * Otherwise one series is ink, and two or more (or one beside providers) are told apart by the series colors, the first being yours;
  * past five, the rest are gray. `logo`: the provider's logo before its name, where the series is one or runs on one: an agent's in its own colors, a company's in the text's. It leaves the series' color alone.
  */
-export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; logo?: ProviderName; previous?: NumberKey<R> };
+export type ChartSeries<R extends Row> = { key: NumberKey<R>; name: string; tone?: ChartTone; brand?: ProviderName; logo?: ChartLogo; previous?: NumberKey<R> };
 
 /**
  * A series of a LineChart. `forecast` names the key of what it is expected to be: a dashed line in its color, going on from
@@ -73,7 +77,7 @@ export type ChartProps<R extends Row, S = ChartSeries<R>> = {
   onHiddenChange?: (hidden: string[]) => void;
 };
 
-export type Series = { key: string; name: string; logo?: ProviderName; tone: ChartTone | undefined; previous: string | undefined; forecast?: string; range?: readonly [low: string, high: string]; shade: SeriesPaint };
+export type Series = { key: string; name: string; logo?: ChartLogo; tone: ChartTone | undefined; previous: string | undefined; forecast?: string; range?: readonly [low: string, high: string]; shade: SeriesPaint };
 
 export function seriesOf<R extends Row>(y: ChartProps<R, LineSeries<R>>["y"]): Series[] {
   // A lone key has no name to show: its tooltip gives the value alone.
@@ -229,7 +233,7 @@ export function createActive(count: Accessor<number>, { aim, onPick, onZoom, mov
   return { active, series: () => at()?.series, span, on };
 }
 
-export type Tick = { at: number; label: string; logo?: ProviderName; href?: string; isCurrent?: boolean };
+export type Tick = { at: number; label: string; logo?: ChartLogo; href?: string; isCurrent?: boolean };
 
 /** The room an x label takes, centered on its point and moved in only as far as it would run past the plot (chart.css does
  * the same). Widths are counted at 8 a character (mono at the axis size). */
@@ -253,10 +257,10 @@ export function clearLabels(ticks: Tick[], width: number): Tick[] {
 /** A mark's name, at the end of its line. */
 export type ChartName = { label: string; at: number; tone?: ChartTone };
 /** A series in the row over the plot: its swatch as it is drawn, then its name. With a `key` it can be hidden. */
-export type ChartKey = { label: string; logo?: ProviderName; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; key?: string; isHidden?: boolean };
+export type ChartKey = { label: string; logo?: ChartLogo; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; key?: string; isHidden?: boolean };
 
-/** A name on a chart, after its logo when it has one. */
-const nameWith = (logo: ProviderName | undefined, name: string) => <><Show when={logo}>{(known) => <ProviderLogo name={known()} size="icon" colored={isAgent(known())} decorative />}</Show>{name}</>;
+/** A name on a chart, after its logo or its person's picture when it has one. */
+const nameWith = (logo: ChartLogo | undefined, name: string) => <><Show when={logo}>{(known) => { const mark = known(); return typeof mark === "object" ? <Avatar name={name} src={mark.src} /> : <ProviderLogo name={mark} size="icon" colored={isAgent(mark)} decorative />; }}</Show>{name}</>;
 
 /**
  * The frame every chart draws in: value labels beside the plot, x labels under it, what each color is over it, and marks named at the end of their lines.
@@ -443,12 +447,12 @@ export function spreadNames<T extends { at: number }>(names: T[], height: number
   return sorted;
 }
 
-export type TipRow = { name: string; logo?: ProviderName; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean; /** Its name has no swatch: the chart has no color for it. */ isPlain?: boolean };
+export type TipRow = { name: string; logo?: ChartLogo; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean; /** Its name has no swatch: the chart has no color for it. */ isPlain?: boolean };
 
 /** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
 export function ChartTip(props: {
   title: string;
-  logo?: ProviderName;
+  logo?: ChartLogo;
   rows: TipRow[];
   /** Where the point is, 0 to 1 across the plot. */
   at: number;

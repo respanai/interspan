@@ -44,6 +44,8 @@ export type TableColumn = {
   name: string;
   /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
   hideName?: boolean;
+  /** A mark before the name: the person or the agent whose column it is. */
+  icon?: ReactNode;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
   tone?: "primary" | "secondary";
@@ -338,7 +340,8 @@ export function Table(props: {
     ) : (
       c.name
     );
-    return c.hint !== undefined ? <Tooltip content={c.hint}>{name}</Tooltip> : name;
+    const said = c.hint !== undefined ? <Tooltip content={c.hint}>{name}</Tooltip> : name;
+    return c.icon ? <span className="interspan-table-mark">{c.icon}{said}</span> : said;
   };
 
   const { paging } = props;

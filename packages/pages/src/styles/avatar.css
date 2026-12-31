@@ -71,13 +71,22 @@
 }
 /* A small one is still, and moves a pixel at a time while it is pointed at: some hop, some glint. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .interspan-avatar:hover .interspan-avatar-decoration:not([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) {
+  :is(.interspan-avatar:hover, .interspan-message-run:has(.interspan-message-run-author:hover) > .interspan-message-run-avatar) .interspan-avatar-decoration:not([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) {
     animation: interspan-decoration-hop calc(4 * var(--interspan-duration-arrive)) step-end infinite;
   }
-  .interspan-avatar:hover .interspan-avatar-decoration:is([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) [data-shade="body"] {
+  :is(.interspan-avatar:hover, .interspan-message-run:has(.interspan-message-run-author:hover) > .interspan-message-run-avatar) .interspan-avatar-decoration:is([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) [data-shade="body"] {
     animation: interspan-decoration-glint calc(4 * var(--interspan-duration-arrive)) step-end infinite;
   }
 }
+/* What a person wears after their name. The gaps are theirs too, so all of it is one thing to point at and to press. */
+.interspan-avatar-marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-4) var(--interspan-space-8);
+  min-inline-size: 0;
+}
+.interspan-avatar-marks:empty { display: none; }
 /* The head of a profile: 80, and what hangs on it in 48 cells across, the face the middle 32 of them. Its name leads and what
    is beside it goes under. The name stands 12 clear of the furthest a decoration hangs, 20, worn or not, so putting one on
    moves nothing. */

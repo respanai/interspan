@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialsOf } from "./initials";
 import { PixelCanvas } from "./pixel-canvas";
@@ -30,6 +31,8 @@ export function Avatar(props: {
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
   description?: string;
+  /** With the name: what follows it and is as much theirs, such as an Award or a Badge. One piece with the picture and the name, so a HoverCard or a link around them has no gaps. */
+  marks?: ReactNode;
   /** @deprecated Use `description`. */
   detail?: string;
 }) {
@@ -58,6 +61,7 @@ export function Avatar(props: {
           {description && <span className="interspan-avatar-detail">{description}</span>}
         </span>
       )}
+      {props.showName && props.marks ? <span className="interspan-avatar-marks">{props.marks}</span> : null}
     </span>
   );
 }

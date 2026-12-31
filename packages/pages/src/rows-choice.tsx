@@ -33,6 +33,8 @@ type RowLine = {
   description?: string;
   /** @deprecated Use `description`. */
   detail?: string;
+  /** Whose it is, by picture and name before the trail. */
+  by?: { name: string; src?: string };
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
@@ -224,8 +226,9 @@ function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) 
           )}
           {description ? <span className="interspan-rows-detail">{description}</span> : null}
         </span>
-        {item.trail === undefined && !item.meter && !badge ? null : (
+        {item.trail === undefined && !item.by && !item.meter && !badge ? null : (
           <span className="interspan-rows-end">
+            {item.by ? <Avatar {...item.by} showName /> : null}
             {item.trail === undefined ? null : (
               <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
             )}
@@ -274,6 +277,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span className="interspan-rows-trail">
         {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
         {item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}
+        {item.by ? <Avatar {...item.by} showName /> : null}
         {typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}
       </span>
     </span>

@@ -13,4 +13,4 @@ export type { GoodWhen } from "./change-of";
 export { Meter, Share } from "./meter";
 export { Progress, type ProgressPart } from "./progress";
 export { compact, exact, type ChartFormat, type ChartTone } from "./chart-format";
-export type { ChartSize, ChartSeries, ChartMark, ChartProps, SeriesPaint } from "./chart";
+export type { ChartSize, ChartLogo, ChartSeries, ChartMark, ChartProps, SeriesPaint } from "./chart";

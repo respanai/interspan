@@ -13,10 +13,11 @@ export default function Page() {
         of="Comment"
         rows={[
           ["author", "Who wrote it."],
+          ["avatar", "Their picture, { src }, before the name. Initials stand in without one."],
           ["meta", "When, or where."],
           ["badge", "Its state: a tone and a label."],
           ["quote", "The words it is about."],
-          ["replies", "Each an id, an author, a body and optional meta."],
+          ["replies", "Each an id, an author, a body and optional avatar and meta."],
           ["actions", "Buttons under the comment."],
         ]}
       /></Section>

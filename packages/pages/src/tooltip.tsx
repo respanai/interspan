@@ -197,6 +197,19 @@ export function HoverCard(
   ),
 ) {
   const card = useFloating({ open: 300, close: 150 }, undefined, "top", false, props.onArrive);
+  const { anchor, arrive, hide } = card;
+  // Inside a link the focus lands on the link, which stands for all that is in it.
+  useEffect(() => {
+    const link = anchor?.closest<HTMLElement>("a[href]");
+    if (!link) return;
+    const onFocus = () => link.matches(":focus-visible") && arrive(true);
+    link.addEventListener("focus", onFocus);
+    link.addEventListener("blur", hide);
+    return () => {
+      link.removeEventListener("focus", onFocus);
+      link.removeEventListener("blur", hide);
+    };
+  });
   return (
     <>
       <span className="interspan-floating-anchor" {...card.anchorProps}>

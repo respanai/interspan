@@ -27,6 +27,7 @@ export default function Page() {
           ["description", "What it is for, under the name."],
           ["progress", "Large with its name: the level, and a square for each time the next one takes, in place of how many times. For what is earned once and then only grows."],
           ["href", "Where the name leads: the person who holds it."],
+          ["avatar", "The picture of who holds it, { src }, before the name. Initials stand in without one."],
         ]}
       /></Section>
     <Section name="NewAwards props"><Props

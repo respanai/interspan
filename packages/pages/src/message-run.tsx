@@ -16,7 +16,9 @@ export type MessageRunProps = {
   authorIcon?: ReactNode;
   /** Where the name leads. */
   authorHref?: string;
-  /** More on who speaks, in a HoverCard over the picture and the name. */
+  /** After the name: what is as much theirs, such as an Award or a Badge. Part of the link the name is. */
+  authorMarks?: ReactNode;
+  /** More on who speaks, in a HoverCard over the picture, the name and the marks, as one. */
   authorPreview?: ReactNode;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
@@ -54,6 +56,7 @@ export function MessageRun(props: MessageRunProps) {
       {props.authorIcon}
     </span>
   ) : props.author;
+  const who = props.authorMarks ? <><span className="interspan-message-run-name">{speaker}</span><span className="interspan-avatar-marks">{props.authorMarks}</span></> : speaker;
   const kind = props.role === "user" ? "person" : props.role === "assistant" ? "agent" : "system";
   return (
     <article
@@ -74,8 +77,8 @@ export function MessageRun(props: MessageRunProps) {
               {!props.hideSender ? <>
                 <span className="interspan-message-run-identity">
                   {props.authorHref ? (
-                    <Anchor className="interspan-message-run-author" href={props.authorHref}>{speaker}</Anchor>
-                  ) : <span className="interspan-message-run-author" tabIndex={props.authorPreview ? 0 : undefined}>{speaker}</span>}
+                    <Anchor className="interspan-message-run-author" href={props.authorHref}>{who}</Anchor>
+                  ) : <span className="interspan-message-run-author" tabIndex={props.authorPreview ? 0 : undefined}>{who}</span>}
                   {props.tagIcon || props.tag ? (
                     <span className="interspan-message-run-label" title={props.tagTitle ?? props.tag}>
                       {props.tagIcon ? <span aria-hidden="true" className="interspan-message-run-mark">{props.tagIcon}</span> : null}

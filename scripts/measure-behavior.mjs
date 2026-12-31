@@ -276,16 +276,40 @@ const uses = {
     const over = async (selector, nth = 0) => { await p.locator(selector).nth(nth).hover(); await p.waitForTimeout(500); };
     const away = async () => { await p.mouse.move(0, 0); await p.waitForTimeout(500); };
     const left = () => document.querySelector(".interspan-hover-card").getBoundingClientRect().left;
-    await over(".interspan-message-run-avatar");
+    // The name reaches over the picture and the gaps, so these are pointed at by where they are.
+    const at = async (selector, side = 0) => {
+      const box = await p.locator(selector).first().boundingBox();
+      await p.mouse.move(side ? box.x + box.width + side : box.x + box.width / 2, box.y + box.height / 2);
+      await p.waitForTimeout(500);
+    };
+    await at(".interspan-message-run-avatar");
     await is("A picture opens the card", open, "About ada");
-    const at = await p.evaluate(left);
-    await over(".interspan-message-run-author");
+    const start = await p.evaluate(left);
+    await at(".interspan-message-run-avatar", 6);
+    await is("The gap beside the picture keeps it open", open, "About ada");
+    await over(".interspan-message-run-name");
     await is("The card stays as the pointer goes on to the name", open, "About ada");
-    await is("It does not move", left, at);
+    await over(".interspan-message-run-author .interspan-award");
+    await is("What is worn after the name keeps it open, and says no more itself", open, "About ada");
+    await is("It does not move", left, start);
     await over(".interspan-hover-card a");
     await is("The pointer can go onto it", open, "About ada");
     await over(".interspan-message-run-body");
     await is("The message under the name does not open it", open, "none");
+    await at("#worn .interspan-avatar-mark", 4);
+    await is("The gap between a picture and its name opens the card of both", open, "About kim");
+    await over("#worn .interspan-award");
+    await is("So does what is worn after the name", open, "About kim");
+    await away();
+    await p.keyboard.press("Tab");
+    await p.locator("#worn a").focus();
+    await p.waitForTimeout(200);
+    await is("A link with a card in it opens the card by keyboard", open, "About kim");
+    await p.locator("#worn a").blur();
+    await is("In a narrow column what is worn stays on the name's line", () => {
+      const [name, ...worn] = [...document.querySelectorAll("#table .interspan-avatar-name, #table .interspan-award")].map((e) => e.getBoundingClientRect());
+      return worn.length === 3 && worn.every((box) => box.left >= name.right && Math.abs(box.top + box.bottom - name.top - name.bottom) < 4);
+    }, true);
     await over("#choose .interspan-rows-title");
     await is("A row's title opens the card", open, "About maya");
     await over("#choose .interspan-rows-brand", 1);

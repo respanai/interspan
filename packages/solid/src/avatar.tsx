@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { For, Show, type JSX } from "solid-js";
 
 import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialsOf } from "./initials";
@@ -31,6 +31,8 @@ export function Avatar(props: {
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
   description?: string;
+  /** With the name: what follows it and is as much theirs, such as an Award or a Badge. One piece with the picture and the name, so a HoverCard or a link around them has no gaps. */
+  marks?: JSX.Element;
   /** @deprecated Use `description`. */
   detail?: string;
 }) {
@@ -64,6 +66,9 @@ export function Avatar(props: {
             <span class="interspan-avatar-detail">{props.description ?? props.detail}</span>
           </Show>
         </span>
+        <Show when={props.marks}>
+          <span class="interspan-avatar-marks">{props.marks}</span>
+        </Show>
       </Show>
     </span>
   );

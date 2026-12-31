@@ -15,7 +15,7 @@ const offSpeaker = () => {
   };
   return Math.max(...[...document.querySelectorAll("main .interspan-message-run")].flatMap((run) => {
     const mark = run.querySelector(":scope > .interspan-message-run-avatar .interspan-avatar-mark:not(:has(img))");
-    const name = run.querySelector(".interspan-message-run-author:not(:has(.interspan-message-run-mark))");
+    const name = run.querySelector(".interspan-message-run-name") ?? run.querySelector(".interspan-message-run-author:not(:has(.interspan-message-run-mark))");
     const time = run.querySelector(".interspan-message-run-head .interspan-message-run-meta");
     const isBeside = (other) => other && name && Math.abs(baseOf(other) - baseOf(name)) < 8;
     return [mark, time].filter(isBeside).map((other) => Math.abs(baseOf(other) - baseOf(name)));

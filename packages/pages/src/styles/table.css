@@ -107,7 +107,7 @@
 /* A person in a cell (an Avatar) is not trimmed to capitals: the row holds the whole mark and its words, wrapped or not,
    so they never run into the rules. One line keeps the height of a row of words, the mark as far from the rules as a
    capital's half-leading would be. */
-.interspan-table tbody :is(th, td):has(> .interspan-avatar, > .interspan-table-open > .interspan-avatar) {
+.interspan-table tbody :is(th, td):has(> .interspan-avatar, > .interspan-floating-anchor > .interspan-avatar, > .interspan-table-open > .interspan-avatar, > .interspan-table-open > .interspan-floating-anchor > .interspan-avatar) {
   text-box: none;
   line-height: 0;
   padding-block: calc(var(--interspan-space-16) - (var(--interspan-space-24) - 1cap) / 2);
@@ -168,6 +168,12 @@
 }
 .interspan-table-sort[data-direction="ascending"]::after {
   rotate: 180deg;
+}
+/* A person's picture or an agent's logo before a column's name. */
+.interspan-table-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
 }
 /* A name with a hint stands on a dotted line, so a reader knows there is more under it. */
 .interspan-table thead [data-hint]:not(.interspan-table-sort) {
@@ -356,7 +362,7 @@
   white-space: normal;
 }
 /* Under a person the last line stands as far from the rule as any row's words: the cell's own room is set for the mark. */
-.interspan-table tbody :is(th, td):has(> .interspan-avatar, > .interspan-table-open > .interspan-avatar) > .interspan-table-folded {
+.interspan-table tbody :is(th, td):has(> .interspan-avatar, > .interspan-floating-anchor > .interspan-avatar, > .interspan-table-open > .interspan-avatar, > .interspan-table-open > .interspan-floating-anchor > .interspan-avatar) > .interspan-table-folded {
   margin-block-end: calc((var(--interspan-space-24) - 1cap) / 2);
 }
 .interspan-table-folded {
@@ -430,6 +436,13 @@
 /* A person's name breaks between its words, never inside one, however little the column has. */
 .interspan-table .interspan-avatar-name {
   overflow-wrap: break-word;
+}
+/* What a person wears stays on the line of their name, so the column is as wide as the two. */
+@media (min-width: 640px) {
+  .interspan-table .interspan-avatar-marks {
+    flex: none;
+    inline-size: max-content;
+  }
 }
 /* A link in a cell is a line of words. A finger gets the target's height around it, reaching into the row's own room. */
 @media (pointer: coarse) {
