@@ -43,7 +43,7 @@ export default function Page() {
           rows={[
             ["children", "One message, attachment or tool call"],
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
-            ["floatingActions", "A toolbar over the message’s footer on hover or focus. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest."],
+            ["floatingActions", "A toolbar over the message’s top edge on hover or focus, at the end of the name’s line. It takes no room. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest."],
             ["thread", "The MessageThread that hangs from it"],
             ["meta", "A time, or other short context"],
             ["plain", "No bubble, for an attachment or a card"],

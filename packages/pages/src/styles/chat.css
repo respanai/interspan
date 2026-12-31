@@ -418,7 +418,31 @@ a.interspan-message-run-author {
     border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
     border-radius: var(--interspan-radius-surface);
     background: var(--interspan-color-bg-raised);
+    /* It stands over the message's top edge, on the empty end of the name's line, and takes no room. Every message then
+       ends with its words, and the gaps between them are one size. */
+    grid-area: auto;
+    position: absolute;
+    z-index: 1;
+    inset-block-end: calc(100% + var(--interspan-space-4));
+    inset-inline-end: 0;
+    inline-size: max-content;
   }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
+    grid-area: auto;
+    inset-inline: 0 auto;
+  }
+  /* The step between them still belongs to the message, so a pointer on its way to the strip never leaves it. */
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    block-size: var(--interspan-space-8);
+  }
+  .interspan-message-run-item[data-floating-actions],
+  .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) { grid-template-columns: minmax(0, 1fr); }
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions],
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) { grid-template-columns: minmax(0, 1fr); }
+  .interspan-message-run[data-variant] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot { grid-column: 1; }
   @container (max-width: 359px) {
     .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
   }
@@ -666,6 +690,12 @@ a.interspan-message-run-author {
   text-overflow: ellipsis;
 }
 .interspan-message-thread-excerpt { min-inline-size: 0; }
+/* On the card's ground the picture is a plain square, as it is beside a message. */
+.interspan-message-thread .interspan-avatar-mark {
+  border: 0;
+  background: var(--interspan-color-bg);
+  color: var(--interspan-color-text-secondary);
+}
 .interspan-message-thread :is(.interspan-avatar, .interspan-message-run-meta) { flex: none; }
 .interspan-message-run:not([data-hide-avatar]) .interspan-message-run-item:has(> .interspan-message-run-foot > .interspan-message-run-thread > .interspan-message-thread)::before {
   content: "";

@@ -104,7 +104,7 @@ export type MessageRunItemProps = {
   meta?: ReactNode;
   /** Its buttons. */
   actions?: ReactNode;
-  /** Reveal a raised toolbar beside this message’s footer on hover or keyboard focus. Touch keeps them in flow. */
+  /** Reveal a raised toolbar over this message’s top edge on hover or keyboard focus. Touch keeps them in flow. */
   floatingActions?: boolean;
   /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
