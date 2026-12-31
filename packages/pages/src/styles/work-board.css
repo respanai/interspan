@@ -10,17 +10,17 @@
   max-inline-size: 100%;
   padding-inline: var(--interspan-space-4);
   border-radius: var(--interspan-radius-mark);
-  background: color-mix(in oklch, var(--interspan-work-color) 12%, transparent);
+  background: color-mix(in oklab, var(--interspan-work-color) 12%, transparent);
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
-  color: color-mix(in oklch, var(--interspan-work-color) 22%, var(--interspan-color-text));
+  color: color-mix(in oklab, var(--interspan-work-color) 22%, var(--interspan-color-text));
 }
 .interspan-work-tag::before {
   content: "";
   flex: none;
   inline-size: var(--interspan-size-dot);
   block-size: var(--interspan-size-dot);
-  background: color-mix(in oklch, var(--interspan-work-color) 85%, var(--interspan-color-text));
+  background: color-mix(in oklab, var(--interspan-work-color) 85%, var(--interspan-color-text));
 }
 .interspan-work-tag:has(> .interspan-provider-logo)::before { display: none; }
 .interspan-work-tag:is([data-tone="purple"], [data-tone="violet"]) { --interspan-work-color: var(--interspan-color-purple); }

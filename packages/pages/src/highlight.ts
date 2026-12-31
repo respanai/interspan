@@ -43,7 +43,7 @@ function join(line: CodeToken[]): CodeToken[] {
   return out;
 }
 
-const mix = (ink: string, wash: string, share: number) => `color-mix(in oklch, ${ink} ${share}%, ${wash})`;
+const mix = (ink: string, wash: string, share: number) => `color-mix(in oklab, ${ink} ${share}%, ${wash})`;
 const palette = (wash: string, ink: string) => ({ wash, ink, muted: mix(ink, wash, 62), line: mix(ink, wash, 14) });
 const either = (light: string, dark: string) => (light === dark ? light : `light-dark(${light}, ${dark})`);
 

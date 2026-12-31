@@ -8,6 +8,7 @@ import type { ModeName } from "./tokens";
 import { Text } from "./text";
 import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
+import { ThemeScene } from "./theme";
 import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./menu";
 import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
 import { ScopePicker, type ProjectScope } from "./scope-picker";
@@ -1104,6 +1105,9 @@ export function Page(props: PageShape & {
   /** For an app. window (the default): its work runs to the window's margin. column: every page is one column, 1008 wide, so
    * charts, tables, settings and the title's button end on one edge. A page of named sections is a column either way. */
   width?: "window" | "column";
+  /** The reader's theme stands along the foot of the page, behind the work: for a page with little on it, such as an app's
+   * home. In no theme there is nothing. */
+  scene?: boolean;
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
@@ -1222,7 +1226,8 @@ export function Page(props: PageShape & {
         />
       </Show>
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}
-      <div class="interspan-page-body">
+      <div class="interspan-page-body" data-scene={flag(props.scene)}>
+        <Show when={props.scene}><ThemeScene /></Show>
         <Show when={!isSide() && props.nav}>{(nav) => <PageSide groups={nav().groups} current={nav().current} />}</Show>
         <main id="main" class="interspan-page-main" data-wide={props.nav && !isSide() ? undefined : ""}>
           {props.children}

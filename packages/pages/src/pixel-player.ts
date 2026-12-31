@@ -44,9 +44,9 @@ function watch(rest: () => void) {
   };
 }
 
-/** Tells when the pointer is on what a canvas belongs to: a choice in a picker, a banner's scene or picture, or an Avatar alone. */
+/** Tells when the pointer is on what a canvas belongs to: a choice in a picker, a theme's tile or scene, a banner's scene or picture, or an Avatar alone. */
 function watchPointer(canvas: HTMLCanvasElement, tell: (isOver: boolean) => void) {
-  const host = canvas.closest(".interspan-decoration-option") ?? canvas.closest(".interspan-profile-banner") ?? canvas.closest(".interspan-avatar");
+  const host = canvas.closest(".interspan-decoration-option") ?? canvas.closest(".interspan-profile-banner") ?? canvas.closest(".interspan-theme-option") ?? canvas.closest(".interspan-theme-scene") ?? canvas.closest(".interspan-avatar");
   if (!host) return () => {};
   const isBanner = host.matches(".interspan-profile-banner");
   // Words under a banner are for reading: only its scene and its picture play it.
@@ -65,15 +65,15 @@ function watchPointer(canvas: HTMLCanvasElement, tell: (isOver: boolean) => void
 }
 
 /**
- * Draws a picture on a canvas in the colors of what was earned. It plays while pointed at, and first by itself when `opens`. The canvas is `cells` square,
+ * Draws a picture on a canvas in the colors of what was earned, or with no tier in its own. It plays while pointed at, and first by itself when `opens`. The canvas is `cells` square,
  * or fills the box round it with cells of the size its stylesheet says (as its scroll margin, which is read in pixels).
  * Returns what ends it.
  */
-export function playPixels(canvas: HTMLCanvasElement, picture: { draw: Drawing; still: number }, options: { tier: AvatarDecoration["tier"]; opens: boolean; cells?: number }) {
+export function playPixels(canvas: HTMLCanvasElement, picture: { draw: Drawing; still: number }, options: { tier?: AvatarDecoration["tier"]; opens: boolean; cells?: number }) {
   const context = canvas.getContext("2d");
   const box = canvas.parentElement;
   if (!context || !box) return () => {};
-  const colors = palettes[options.tier];
+  const colors = palettes[options.tier ?? "common"];
   const known = places.get(canvas);
   const place = known?.picture === picture ? known : { picture, frame: picture.still };
   places.set(canvas, place);
