@@ -32,11 +32,11 @@ if (!out) {
   process.exit(2);
 }
 
-// Each version with the last commit that carries it, newest first, so a fix made without a new version is packed too.
+// Each version with the commit that brought it, newest first. What was merged after it waits for the next version.
 const carried = new Map();
 for (const sha of git("log", "--first-parent", "-200", "--format=%H").split("\n")) {
   const { version } = JSON.parse(git("show", `${sha}:packages/pages/package.json`));
-  if (!carried.has(version)) carried.set(version, sha);
+  carried.set(version, sha);
 }
 const [head] = carried.keys();
 const npm = await Promise.all(NAMES.map(onNpm));

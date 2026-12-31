@@ -3,19 +3,25 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The release workflow checks its version commit this way: what its token pushes starts nothing by itself.
+  workflow_dispatch:
 permissions:
   contents: read
+# A newer version commit takes the place of the one being checked. Every other run stands alone.
+concurrency:
+  group: check-${{ github.event_name == 'workflow_dispatch' && github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
   # Every commit is Andy's, with no co-author or tool trailers, and reads type(scope): subject. The pull request title
   # is checked too, since a squash merge takes it as the commit's subject.
   commits:
-    if: github.event_name == 'pull_request'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - run: node scripts/check-commits.mjs "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" "$TITLE"
+      - run: node scripts/check-commits.mjs "${{ github.event.pull_request.base.sha || 'origin/main' }}" "${{ github.event.pull_request.head.sha || github.sha }}" "$TITLE"
         env:
           TITLE: ${{ github.event.pull_request.title }}
   check:
