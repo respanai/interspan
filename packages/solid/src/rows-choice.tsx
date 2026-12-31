@@ -29,6 +29,8 @@ type RowLine = {
   description?: string;
   /** @deprecated Use `description`. */
   detail?: string;
+  /** Whose it is, by picture and name before the trail. */
+  by?: { name: string; src?: string };
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
@@ -219,8 +221,9 @@ function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) 
             <span class="interspan-rows-detail">{props.item.description ?? props.item.detail}</span>
           </Show>
         </span>
-        <Show when={props.item.trail !== undefined || props.item.meter || badge()}>
+        <Show when={props.item.trail !== undefined || props.item.by || props.item.meter || badge()}>
           <span class="interspan-rows-end">
+            <Show when={props.item.by}>{(by) => <Avatar {...by()} showName />}</Show>
             <Show when={props.item.trail !== undefined}>
               <span class="interspan-rows-trail">{typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}</span>
             </Show>
@@ -280,6 +283,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span class="interspan-rows-trail">
         <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
         <Show when={props.item.status}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
+        <Show when={props.item.by}>{(by) => <Avatar {...by()} showName />}</Show>
         {typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}
       </span>
     </span>

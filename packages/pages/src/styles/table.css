@@ -165,6 +165,12 @@
 .interspan-table-sort[data-direction="ascending"]::after {
   rotate: 180deg;
 }
+/* A person's picture or an agent's logo before a column's name. */
+.interspan-table-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
 /* A name with a hint stands on a dotted line, so a reader knows there is more under it. */
 .interspan-table thead [data-hint]:not(.interspan-table-sort) {
   margin: 0;

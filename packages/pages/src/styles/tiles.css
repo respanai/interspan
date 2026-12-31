@@ -83,6 +83,17 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
+/* A person leads the line, as quiet as the rest of it. */
+.interspan-tiles-meta[data-by] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8) var(--interspan-space-12);
+}
+.interspan-tiles-meta .interspan-avatar-name {
+  font-weight: inherit;
+  color: inherit;
+}
 /* Meta over the title: it comes first and the step falls between it and the title. */
 .interspan-tiles[data-order="meta-title"] .interspan-tiles-meta {
   order: -1;

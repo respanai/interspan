@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
+import { Avatar } from "./avatar";
 import { Badge, type BadgeTone } from "./badge";
 import { say } from "./words";
 
 export type CommentReply = {
   id: string;
   author: string;
+  /** Their picture, before the name. Initials stand in where `src` is missing. */
+  avatar?: { src?: string };
   meta?: ReactNode;
   body: ReactNode;
 };
@@ -13,6 +16,8 @@ export type CommentReply = {
 export function Comment(props: {
   /** Who wrote it. */
   author: string;
+  /** Their picture, before the name. Initials stand in where `src` is missing. */
+  avatar?: { src?: string };
   /** Quiet words after the name: a time, a cost. */
   meta?: ReactNode;
   /** A state after the name. */
@@ -28,6 +33,7 @@ export function Comment(props: {
   return (
     <article className="interspan-comment" aria-label={say("Comment by {author}", { author: props.author })}>
       <header className="interspan-comment-head">
+        {props.avatar && <Avatar name={props.author} src={props.avatar.src} />}
         <span className="interspan-comment-author">{props.author}</span>
         {props.meta && <span className="interspan-comment-meta">{props.meta}</span>}
         {props.badge && <Badge tone={props.badge.tone}>{props.badge.label}</Badge>}
@@ -39,6 +45,7 @@ export function Comment(props: {
           {props.replies.map((r) => (
             <div key={r.id} className="interspan-comment-reply">
               <div className="interspan-comment-head">
+                {r.avatar && <Avatar name={r.author} src={r.avatar.src} />}
                 <span className="interspan-comment-author">{r.author}</span>
                 {r.meta && <span className="interspan-comment-meta">{r.meta}</span>}
               </div>

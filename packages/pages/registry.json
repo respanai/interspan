@@ -260,6 +260,7 @@
         "styles/tiles.css"
       ],
       "needs": [
+        "avatar",
         "figure",
         "link",
         "badge"
@@ -360,7 +361,8 @@
         "link",
         "text",
         "kbd",
-        "emoji-picker"
+        "emoji-picker",
+        "avatar"
       ]
     },
     "popover": {
@@ -754,7 +756,8 @@
         "mode",
         "badge",
         "menu",
-        "picker"
+        "picker",
+        "avatar"
       ]
     },
     "chart": {
@@ -766,6 +769,7 @@
         "styles/chart.css"
       ],
       "needs": [
+        "avatar",
         "provider-logo",
         "link",
         "time-zone"
@@ -969,6 +973,7 @@
         "styles/pixels.css"
       ],
       "needs": [
+        "avatar",
         "link"
       ]
     },
@@ -1037,6 +1042,7 @@
         "styles/comment.css"
       ],
       "needs": [
+        "avatar",
         "badge"
       ]
     },

@@ -28,7 +28,7 @@ export type WorkItem = {
   identifier?: string;
   /** None, urgent, high, medium and low, in that order. */
   priority?: number;
-  assignee?: { name: string; src?: string; decoration?: AvatarDecoration } | null;
+  assignee?: { name: string; src?: string; decoration?: AvatarDecoration; /** The name stands beside the picture. */ showName?: boolean } | null;
   project?: string;
   meta?: string;
   tags?: readonly WorkTagProps[];

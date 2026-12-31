@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Avatar } from "./avatar";
 import { awardArt, type AwardArt } from "./award-art";
 import { flag } from "./flag";
 import { honorArt, honorPath, type HonorArt } from "./honor-art";
@@ -22,6 +23,8 @@ export function Award(props: {
   description?: string;
   /** Where the name leads: the person who holds it. */
   href?: string;
+  /** Large with its name: who holds it, by their picture before the name. Initials stand in where `src` is missing. */
+  avatar?: { src?: string };
   /** Large with its name: the level, and a square for each time the next one takes, in place of how many times. For what is earned once and then only grows. */
   progress?: boolean;
 } & (
@@ -66,7 +69,7 @@ export function Award(props: {
       </svg>
       {props.showName ? (
         <span className="interspan-award-text">
-          <Title name={props.name} count={props.progress ? 1 : props.count} href={props.href} />
+          <Title name={props.name} count={props.progress ? 1 : props.count} href={props.href} avatar={props.avatar} />
           {props.description ? <span className="interspan-award-description">{props.description}</span> : null}
           {props.progress ? <Progress count={props.count} /> : null}
         </span>
@@ -91,10 +94,11 @@ function Progress(props: { count: number }) {
 }
 
 /** The name, where it leads, and how many times from 2 up. */
-function Title(props: { name: string; count: number; href?: string }) {
+function Title(props: { name: string; count: number; href?: string; avatar?: { src?: string } }) {
   const name = <span className="interspan-award-name">{props.name}</span>;
   return (
     <span className="interspan-award-title">
+      {props.avatar ? <Avatar name={props.name} src={props.avatar.src} /> : null}
       {props.href ? <Anchor href={props.href}>{name}</Anchor> : name}
       {props.count > 1 ? <span className="interspan-award-count">×{props.count}</span> : null}
     </span>

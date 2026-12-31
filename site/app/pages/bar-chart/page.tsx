@@ -53,7 +53,7 @@ export default function Page() {
           ["horizontal", "Names down the side, a line for each bar"],
           ["values", "Lying down: each bar’s value at its end of the chart, in place of the axis"],
           ["href", "Lying down: the key of where a row leads. Its name is the link"],
-          ["logo", "Lying down: the key of the provider whose logo stands before a row’s name"],
+          ["logo", "Lying down: the key of the provider whose logo stands before a row’s name, or of a person’s picture, { src }"],
           ["current", "Lying down: the x of the row chosen, which stays marked"],
         ]}
       />

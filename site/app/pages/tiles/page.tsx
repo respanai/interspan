@@ -26,7 +26,7 @@ export default function Page() {
         <Props
         of="Tiles"
         rows={[
-          ["items", "href, src, title, meta, badge: { tone, label }"],
+          ["items", "href, src, title, meta, by: { name, src } for whose it is, badge: { tone, label }"],
           ["columns", "2, 3, 4"],
           ["ratio", "16:9, 3:2, 1:1"],
           ["order", "title-meta, meta-title", "title-meta"],

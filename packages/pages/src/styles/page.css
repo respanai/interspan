@@ -1072,6 +1072,11 @@
   margin-bottom: calc(var(--interspan-size-target) - 1cap);
   text-box: trim-both cap alphabetic;
 }
+.interspan-menu-account > .interspan-text:has(> .interspan-nav-icon) {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
 .interspan-menu .interspan-command-trigger {
   height: var(--interspan-size-target);
   margin-block: calc((1lh - var(--interspan-size-target)) / 2);

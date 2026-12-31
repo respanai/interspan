@@ -781,6 +781,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/figure.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/badge.json"
@@ -1089,7 +1090,8 @@
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/text.json",
         "https://interspan.respan.ai/r/kbd.json",
-        "https://interspan.respan.ai/r/emoji-picker.json"
+        "https://interspan.respan.ai/r/emoji-picker.json",
+        "https://interspan.respan.ai/r/avatar.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/menu.css.",
       "files": [
@@ -2185,7 +2187,8 @@
         "https://interspan.respan.ai/r/mode.json",
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/menu.json",
-        "https://interspan.respan.ai/r/picker.json"
+        "https://interspan.respan.ai/r/picker.json",
+        "https://interspan.respan.ai/r/avatar.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rename.css, @/components/interspan/styles/page.css, @/components/interspan/styles/sidebar.css, @/components/interspan/styles/phone-header.css.",
       "files": [
@@ -2253,6 +2256,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/provider-logo.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/time-zone.json"
@@ -2797,6 +2801,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/award.css, @/components/interspan/styles/pixels.css.",
@@ -3025,6 +3030,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/badge.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/comment.css.",

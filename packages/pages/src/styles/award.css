@@ -69,6 +69,13 @@
     text-decoration-color: currentColor;
   }
 }
+/* A person's picture stands before their name. */
+.interspan-award-title:has(> .interspan-avatar) {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  margin-block-end: var(--interspan-space-4);
+}
 .interspan-award-count {
   margin-inline-start: var(--interspan-space-4);
   color: var(--interspan-color-text-secondary);

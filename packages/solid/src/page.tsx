@@ -3,6 +3,7 @@ import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { holdPage } from "./hold";
 import { scrollState } from "./scroll-state";
+import { Avatar } from "./avatar";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
@@ -79,7 +80,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; items: MenuAction[] };
+export type Account = { name: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -434,7 +435,7 @@ function PageSidebar(props: {
       <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
       <Show when={props.account || props.social?.length}>
         <div class="interspan-sidebar-foot">
-          <Show when={props.account}>{(account) => <AccountMenu name={account().name} items={account().items} />}</Show>
+          <Show when={props.account}>{(account) => <AccountMenu name={account().name} avatar={account().avatar} items={account().items} />}</Show>
           <Show when={props.social?.length}>
             <SocialList class="interspan-header-social" items={props.social ?? []} />
           </Show>
@@ -803,6 +804,7 @@ export function Header(props: {
             {(account) => (
               <div class="interspan-menu-account">
                 <Text as="div" size="label" tone="tertiary">
+                  <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={account().name} src={avatar().src} /></span>}</Show>
                   {account().name}
                 </Text>
                 <AccountRows items={account().items} />

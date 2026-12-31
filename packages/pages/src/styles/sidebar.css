@@ -693,6 +693,9 @@ button.interspan-scope[aria-expanded="true"] {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.interspan-account > .interspan-nav-icon + .interspan-account-name {
+  margin-inline-end: auto;
+}
 /* On the rows' own edge, under the search mark and the counts. */
 .interspan-account > .interspan-picker-arrow {
   margin-inline-end: 0;

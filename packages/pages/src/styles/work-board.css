@@ -234,7 +234,10 @@
 .interspan-work-lanes .interspan-work-person { grid-area: person; justify-self: end; }
 .interspan-work-lanes .interspan-work-project { grid-area: project; }
 .interspan-work-lanes .interspan-work-meta { grid-area: meta; max-inline-size: var(--interspan-space-104); justify-self: end; }
-.interspan-work-lanes .interspan-work-open[draggable="true"] .interspan-work-person {
+/* With their name, a person stands at the card's foot, where there is room for both. */
+.interspan-work-lanes .interspan-work-open .interspan-work-person[data-named] { grid-area: meta; inline-size: auto; min-inline-size: 0; max-inline-size: var(--interspan-space-168); }
+.interspan-work-person[data-named] { inline-size: auto; color: var(--interspan-color-text-secondary); white-space: nowrap; }
+.interspan-work-lanes .interspan-work-open[draggable="true"] .interspan-work-person:not([data-named]) {
   margin-inline-end: calc(var(--work-hit) - var(--interspan-space-4));
 }
 .interspan-work-lanes .interspan-menu-opener {

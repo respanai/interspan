@@ -44,6 +44,8 @@ export type TableColumn = {
   name: string;
   /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
   hideName?: boolean;
+  /** A mark before the name: the person or the agent whose column it is. */
+  icon?: JSX.Element;
   /** end for numbers, so their digits line up. */
   align?: "start" | "end";
   tone?: "primary" | "secondary";
@@ -239,10 +241,15 @@ export function Table(props: {
       ) : (
         at(j).name
       );
+    const said = () => (
+      <Show when={at(j).hint} fallback={name()}>
+        {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
+      </Show>
+    );
     return (
       <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || say("Actions")}</span>}>
-        <Show when={at(j).hint} fallback={name()}>
-          {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
+        <Show when={at(j).icon} fallback={said()}>
+          <span class="interspan-table-mark">{at(j).icon}{said()}</span>
         </Show>
       </Show>
     );

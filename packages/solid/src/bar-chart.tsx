@@ -30,7 +30,7 @@ import {
   type Tick,
   type TipRow,
 } from "./chart";
-import type { ProviderName } from "./provider-logo";
+import type { ChartLogo } from "./chart";
 import { createPlot } from "./line-chart";
 import { say } from "./words";
 import { highest, lonePoints, pathOf } from "./chart-format";
@@ -42,8 +42,8 @@ export type BarChartLine<R extends object> = Omit<ChartSeries<R>, "previous"> & 
 /** The keys of a row whose values are addresses, or missing. */
 type LinkKey<R extends object> = { [K in keyof R]-?: R[K] extends string | null | undefined ? K : never }[keyof R] & string;
 
-/** The keys of a row whose values are providers, or missing. */
-type LogoKey<R extends object> = { [K in keyof R]-?: R[K] extends ProviderName | null | undefined ? K : never }[keyof R] & string;
+/** The keys of a row whose values are providers or people's pictures, or missing. */
+type LogoKey<R extends object> = { [K in keyof R]-?: R[K] extends ChartLogo | null | undefined ? K : never }[keyof R] & string;
 
 type Standing<R extends object> = {
   horizontal?: false;
@@ -60,7 +60,7 @@ type Lying<R extends object> = {
   line?: never;
   /** The key of where a row leads. Its name is a link, and a press on its bar follows it. */
   href?: LinkKey<R>;
-  /** The key of the provider whose logo stands before a row's name: whose model it is, or whose agent. */
+  /** The key of the provider whose logo stands before a row's name, whose model or agent it is, or of a person's picture: `{ src }`. */
   logo?: LogoKey<R>;
   /** The `x` of the row chosen, which stays marked. */
   current?: string | number | null;
@@ -82,7 +82,7 @@ export function BarChart<R extends object>(props: BarChartProps<R>) {
   const around = useTimeZone();
   let element: HTMLDivElement | undefined;
   const rows = () => props.data ?? [];
-  const logoOf = (row: R) => (props.logo && ((row as Record<string, unknown>)[props.logo] as ProviderName | null | undefined)) || undefined;
+  const logoOf = (row: R) => (props.logo && ((row as Record<string, unknown>)[props.logo] as ChartLogo | null | undefined)) || undefined;
   const hrefOf = (row: R) => (props.href && ((row as Record<string, unknown>)[props.href] as string | null | undefined)) || undefined;
   const pick = (i: number, key?: string) => {
     const row = rows()[i];

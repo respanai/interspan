@@ -101,6 +101,19 @@ div.interspan-choice > :is(.interspan-field-hint, .interspan-field-error) {
   line-height: 1.25;
   text-box: trim-both cap alphabetic;
 }
+/* A mark before the label. What it is taller than the words it gives back, so the lines keep their step. */
+.interspan-choice-option .interspan-choice-icon {
+  display: inline-flex;
+  align-self: center;
+  margin-block: calc((1cap - var(--interspan-space-24)) / 2);
+  margin-inline-end: var(--interspan-space-8);
+  text-box: none;
+}
+/* A picture is smaller here, so those of two choices, one line apart, don't touch. */
+.interspan-choice-icon .interspan-avatar-mark {
+  inline-size: calc(var(--interspan-size-icon) + var(--interspan-space-4));
+  block-size: calc(var(--interspan-size-icon) + var(--interspan-space-4));
+}
 /* What a choice means, under its label: a label's step under it, and a part's step over the next mark, so each choice
    reads as one with its words. The whole block is pressed. */
 .interspan-choice[data-described] .interspan-choice-option {

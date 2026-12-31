@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js";
+import { Avatar } from "./avatar";
 import { awardArt, type AwardArt } from "./award-art";
 import { flag } from "./flag";
 import { honorArt, honorPath, type HonorArt } from "./honor-art";
@@ -22,6 +23,8 @@ export function Award(props: {
   description?: string;
   /** Where the name leads: the person who holds it. */
   href?: string;
+  /** Large with its name: who holds it, by their picture before the name. Initials stand in where `src` is missing. */
+  avatar?: { src?: string };
   /** Large with its name: the level, and a square for each time the next one takes, in place of how many times. For what is earned once and then only grows. */
   progress?: boolean;
 } & (
@@ -67,7 +70,7 @@ export function Award(props: {
           </svg>
           <Show when={props.showName}>
             <span class="interspan-award-text">
-              <Title name={props.name} count={props.progress ? 1 : props.count} href={props.href} />
+              <Title name={props.name} count={props.progress ? 1 : props.count} href={props.href} avatar={props.avatar} />
               <Show when={props.description}>
                 <span class="interspan-award-description">{props.description}</span>
               </Show>
@@ -98,10 +101,11 @@ function Progress(props: { count: number }) {
 }
 
 /** The name, where it leads, and how many times from 2 up. */
-function Title(props: { name: string; count: number; href?: string }) {
+function Title(props: { name: string; count: number; href?: string; avatar?: { src?: string } }) {
   const name = () => <span class="interspan-award-name">{props.name}</span>;
   return (
     <span class="interspan-award-title">
+      <Show when={props.avatar}>{(avatar) => <Avatar name={props.name} src={avatar().src} />}</Show>
       <Show when={props.href} fallback={name()}>
         {(href) => <Anchor href={href()}>{name()}</Anchor>}
       </Show>

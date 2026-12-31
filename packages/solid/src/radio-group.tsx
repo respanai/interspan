@@ -1,11 +1,11 @@
-import { createSignal, createUniqueId, Show, untrack } from "solid-js";
+import { createSignal, createUniqueId, Show, untrack, type JSX } from "solid-js";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { onFormReset } from "./own-value";
 import { Keyed } from "./keyed";
 import { validity } from "./validity";
 
-/** `description` says what the choice means, under its label. `disabled` keeps one choice shown but not pressable. */
-export type RadioOption = { value: string; label: string; description?: string; disabled?: boolean };
+/** `description` says what the choice means, under its label. `disabled` keeps one choice shown but not pressable. `icon`: a mark before the label, as a person's Avatar. */
+export type RadioOption = { value: string; label: string; icon?: JSX.Element; description?: string; disabled?: boolean };
 
 /**
  * A label over a few choices, one of which is picked, and a place for one error. Each whole line is pressed.
@@ -102,6 +102,7 @@ export function RadioGroup(
                 show();
               }}
             />
+            <Show when={option().icon}><span class="interspan-choice-icon">{option().icon}</span></Show>
             <span id={wordsId(option(), "label")}>{option().label}</span>
             <Show when={option().description}>
               <span class="interspan-choice-description" id={wordsId(option(), "description")}>
