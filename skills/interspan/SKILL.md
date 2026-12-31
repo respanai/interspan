@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.177.0/interspan-solid-0.177.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.178.0/interspan-solid-0.178.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -173,7 +173,7 @@ Type, measure and alignment.
 - One size per level. Things a person reads as peers (a field’s words, a button’s, an option, a row of a table, a line in the same group) are one size, whatever component draws them. Labels and column names sit a step under them. Kept in: `--interspan-control-font`, `Section`, `Form`, `measure`.
 - A parent never reads smaller than what it holds: a section’s name is at least its items’ size, a page title at least a section’s. Only a number made to be the hero (a stat, a price) stands over its name, on purpose. Kept in: `Section`, `Heading`, `measure`.
 - On a phone, body text is the input’s size (16), so a field never reads larger than the words, options and rows around it, and the browser never zooms into it. An app has three sizes there: 22 for the title, 16 for a section’s name and what is typed, 13 for everything else, its tables and buttons too. Kept in: `--interspan-font-body`, `--interspan-size-input-phone`.
-- Two weights. Hierarchy comes from size and space before weight. Kept in: `--interspan-font-weight-regular`, `--interspan-font-weight-strong`.
+- Two weights, and a third only for the name of what is unread. Hierarchy comes from size and space before weight. Kept in: `--interspan-font-weight-regular`, `--interspan-font-weight-strong`, `--interspan-font-weight-unread`.
 - A line of reading text stops at about seventy characters. Kept in: `--interspan-size-measure`.
 - Edges align by the letters, not by the boxes around them. Kept in: `text-box: trim-both cap alphabetic`, `measure`.
 - Numbers in a column take equal widths and align at the end. Kept in: `align: "end"`.
