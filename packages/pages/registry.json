@@ -536,6 +536,9 @@
         "month-calendar.tsx",
         "month.ts",
         "styles/month-calendar.css"
+      ],
+      "needs": [
+        "popover"
       ]
     },
     "work-board": {

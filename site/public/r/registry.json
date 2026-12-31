@@ -1612,7 +1612,8 @@
       "title": "Interspan month-calendar",
       "dependencies": [],
       "registryDependencies": [
-        "https://interspan.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/popover.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/month-calendar.css.",
       "files": [

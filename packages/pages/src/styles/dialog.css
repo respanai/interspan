@@ -12,7 +12,7 @@
   background: var(--interspan-color-bg-raised);
   --interspan-ground: var(--interspan-color-bg-raised);
   color: var(--interspan-color-text);
-  /* A dialog can stand outside the page's own root (a sign-in card), so its words bring their font. */
+  /* A dialog can stand outside the page's own root (a sign-in card), so it is a root itself, and its words bring their font. */
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   /* Fields and quiet buttons sit on the raised card, so their fill is the raised one: in dark it is a step up, or they vanish into it. */
