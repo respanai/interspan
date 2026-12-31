@@ -896,7 +896,7 @@ const uses = {
     await is("A logo's name starts where the sidebar's words do", () => {
       const row = document.querySelector(".interspan-sidebar .interspan-nav a"), range = document.createRange();
       range.selectNodeContents(row.querySelector("span:last-child"));
-      const words = range.getBoundingClientRect().left + parseFloat(getComputedStyle(row).fontSize) / 16;
+      const words = range.getBoundingClientRect().left + parseFloat(getComputedStyle(row).fontSize) / 12;
       return Math.abs(document.querySelectorAll(".interspan-sidebar .interspan-header-home path")[1].getBoundingClientRect().left - words) < 0.1;
     }, true);
   },

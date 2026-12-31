@@ -118,15 +118,15 @@
   gap: var(--interspan-space-12);
 }
 /* Over rows with icons, a logo's mark stands on their middle and its name starts where their words do, so the two set
-   its height. A capital's stem starts a sixteenth of its size into the letter. */
+   its height. A capital's stem starts a twelfth of its size into the letter. */
 .interspan-sidebar:has(.interspan-nav-icon) .interspan-header-home[data-mark] {
-  --interspan-header-logo: calc((var(--interspan-size-icon) / 2 + var(--interspan-space-8) + var(--interspan-text-label) / 16) / (var(--interspan-logo-name) - var(--interspan-logo-mark) / 2));
+  --interspan-header-logo: calc((var(--interspan-size-icon) / 2 + var(--interspan-space-8) + var(--interspan-text-label) / 12) / (var(--interspan-logo-name) - var(--interspan-logo-mark) / 2));
   margin-inline-start: calc((var(--interspan-size-icon) - var(--interspan-header-logo) * var(--interspan-logo-mark)) / 2);
 }
 /* On a phone the logo starts on the page's edge, as the menu's icons do, and its name where the menu's words do. */
 @media (max-width: 1099px) {
   .interspan-page[data-header="side"]:has(.interspan-menu .interspan-nav-icon) > .interspan-header .interspan-header-home[data-mark] {
-    --interspan-header-logo: calc((var(--interspan-size-icon) + var(--interspan-space-8) + var(--interspan-text-body) / 16) / var(--interspan-logo-name));
+    --interspan-header-logo: calc((var(--interspan-size-icon) + var(--interspan-space-8) + var(--interspan-text-body) / 12) / var(--interspan-logo-name));
   }
 }
 .interspan-sidebar-tools {
