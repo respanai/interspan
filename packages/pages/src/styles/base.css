@@ -334,7 +334,8 @@
   .interspan-work-tag > span,
   .interspan-rows:is([data-choose], [data-open]) .interspan-rows-title,
   .interspan-rows:is([data-choose], [data-open]) .interspan-rows-detail,
-  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail,
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-meter-value
 ):not(:empty) {
   padding-block: calc((1lh - 1cap) / 2);
   text-box: trim-both cap alphabetic;
