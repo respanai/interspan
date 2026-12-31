@@ -10,6 +10,7 @@ export default function Page() {
   return <Doc path="/pages/avatar/" name="Avatar" lead={LEAD}>
     <Section name="People and agents"><Example name="avatar/basic" /></Section>
     <Section name="Round"><Example name="avatar/round" /></Section>
+    <Section name="Stack"><Example name="avatar/stack" /></Section>
     <Section name="Decorations"><Example name="avatar/decorations" /></Section>
     <Section name="Profile"><Example name="avatar/profile" /></Section>
     <Section name="Decorations on a profile"><Example name="avatar/profiles" /></Section>
@@ -25,6 +26,12 @@ export default function Page() {
           ["showName", "Sets the name beside the mark."],
           ["description", "More on it, beside the name: a role, a handle."],
           ["detail", "The older name of description"],
+        ]}
+      /><Props
+        of="AvatarStack"
+        rows={[
+          ["people", "Who, in order: { name, src, kind } each. Five show, then a count."],
+          ["label", "What they have in common, before their names in the tooltip and read out: Read by."],
         ]}
       /></Section>
     <Source name="avatar" />

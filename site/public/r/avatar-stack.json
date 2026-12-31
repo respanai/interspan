@@ -1,0 +1,26 @@
+{
+  "name": "interspan-avatar-stack",
+  "type": "registry:component",
+  "title": "Interspan avatar-stack",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json",
+    "https://interspan.respan.ai/r/avatar.json",
+    "https://interspan.respan.ai/r/tooltip.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/avatar-stack.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/avatar-stack.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/avatar-stack.tsx",
+      "content": "\"use client\";\nimport { Avatar, type AvatarKind } from \"./avatar\";\nimport { initialsOf } from \"./initials\";\nimport { Tooltip } from \"./tooltip\";\n\nexport type AvatarStackPerson = { name: string; src?: string; kind?: AvatarKind };\n\nconst SHOWN = 5;\n/** One letter: a second would run under the next face. */\nconst letterOf = (name: string) => [...initialsOf(name)].slice(0, 1).join(\"\");\n\n/** A few people as one small mark, each round face over the edge of the one before: who has read a message, who is in a room. Five show, and a count stands for the rest. Every name is in the tooltip. */\nexport function AvatarStack(props: {\n  /** Who, in the order they stand. */\n  people: AvatarStackPerson[];\n  /** What they have in common, before their names in the tooltip and read out: \"Read by\". */\n  label: string;\n}) {\n  const { people } = props;\n  const words = `${props.label} ${people.map((person) => person.name).join(\", \")}`;\n  return people.length ? (\n    <Tooltip content={words}>\n      <span className=\"interspan-avatar-stack\" role=\"img\" aria-label={words} tabIndex={0}>\n        {people.slice(0, SHOWN).map((person, i) => <Avatar key={i} name={letterOf(person.name)} src={person.src} kind={person.kind} round />)}\n        {people.length > SHOWN && <span className=\"interspan-avatar-stack-more\">+{people.length - SHOWN}</span>}\n      </span>\n    </Tooltip>\n  ) : null;\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/avatar-stack.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/avatar-stack.css",
+      "content": "/* AvatarStack: small round faces, each over the edge of the one before. The covered edge is cut away with a line's gap, so\n   the faces part on any ground: a page, a bubble, a row under the pointer. */\n@layer interspan.components {\n.interspan-avatar-stack {\n  display: inline-flex;\n  align-items: center;\n  vertical-align: middle;\n}\n.interspan-avatar-stack .interspan-avatar-mark {\n  width: var(--interspan-size-icon-large);\n  height: var(--interspan-size-icon-large);\n}\n.interspan-avatar-stack .interspan-avatar + .interspan-avatar {\n  margin-inline-start: calc(var(--interspan-space-4) * -1);\n}\n.interspan-avatar-stack .interspan-avatar:has(+ .interspan-avatar) .interspan-avatar-mark {\n  --interspan-avatar-stack-next: calc(150% - var(--interspan-space-4));\n  mask: radial-gradient(circle calc(var(--interspan-size-icon-large) / 2 + var(--interspan-size-line)) at var(--interspan-avatar-stack-next) 50%, transparent 98%, currentColor);\n}\n.interspan-avatar-stack .interspan-avatar:has(+ .interspan-avatar) .interspan-avatar-mark:dir(rtl) {\n  --interspan-avatar-stack-next: calc(var(--interspan-space-4) - 50%);\n}\n.interspan-avatar-stack-more {\n  margin-inline-start: var(--interspan-space-4);\n  font: var(--interspan-font-label);\n  letter-spacing: var(--interspan-tracking-label);\n  color: var(--interspan-color-text-tertiary);\n}\n}\n"
+    }
+  ]
+}
