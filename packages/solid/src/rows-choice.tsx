@@ -1,6 +1,5 @@
 import { createEffect, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
-import { compact } from "./chart-format";
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { Avatar } from "./avatar";
@@ -237,7 +236,7 @@ function RowMeter(props: { label: string; value: number; isOver?: boolean }) {
   return (
     <span class="interspan-rows-meter" data-tone={tone()}>
       <span class="interspan-rows-trail">{props.label}</span>
-      <span class="interspan-rows-meter-value">{compact(share(), "percent")}</span>
+      <span class="interspan-rows-meter-value">{Math.round(share() * 100)}%</span>
       <span class="interspan-rows-meter-bar" aria-hidden="true">
         <span class="interspan-rows-meter-fill" style={{ "inline-size": `${share() * 100}%` }} />
       </span>

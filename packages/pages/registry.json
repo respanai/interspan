@@ -546,7 +546,6 @@
       "files": [
         "rows.tsx",
         "rows-choice.tsx",
-        "chart-format.ts",
         "styles/rows.css"
       ],
       "needs": [

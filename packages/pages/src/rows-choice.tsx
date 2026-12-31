@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
-import { compact } from "./chart-format";
 import { flag } from "./flag";
 import { Badge, type BadgeTone } from "./badge";
 import { Avatar } from "./avatar";
@@ -232,7 +231,7 @@ function RowMeter(props: { label: string; value: number; isOver?: boolean }) {
   return (
     <span className="interspan-rows-meter" data-tone={tone}>
       <span className="interspan-rows-trail">{props.label}</span>
-      <span className="interspan-rows-meter-value">{compact(share, "percent")}</span>
+      <span className="interspan-rows-meter-value">{Math.round(share * 100)}%</span>
       <span className="interspan-rows-meter-bar" aria-hidden="true">
         <span className="interspan-rows-meter-fill" style={{ inlineSize: `${share * 100}%` }} />
       </span>
