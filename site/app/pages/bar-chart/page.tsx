@@ -39,7 +39,7 @@ export default function Page() {
           ["data", "Rows, in order along x. Left out while loading"],
           ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
           ["x", "A key: dates, ISO date strings, numbers or names"],
-          ["y", "A key, or series: key, name, tone, brand, previous"],
+          ["y", "A key, or series: key, name, tone, brand, logo, previous"],
           ["label", "What the chart is, for screen readers"],
           ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
           ["size", "small, large", "large"],
@@ -53,6 +53,7 @@ export default function Page() {
           ["horizontal", "Names down the side, a line for each bar"],
           ["values", "Lying down: each bar’s value at its end of the chart, in place of the axis"],
           ["href", "Lying down: the key of where a row leads. Its name is the link"],
+          ["logo", "Lying down: the key of the provider whose logo stands before a row’s name"],
           ["current", "Lying down: the x of the row chosen, which stays marked"],
         ]}
       />
