@@ -30,6 +30,30 @@ const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1
 panelRows[0].route = "=SUM(A1)";
 
 const scenes = {
+  // Groups whose names open and close them, held by the page.
+  foldingGroups: () => {
+    const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });
+    const [here, go] = useValue("/general");
+    window.go = go;
+    const fold = (name) => ({ name, open: open()[name], onOpenChange: (to) => { tell(name)(to); setOpen({ ...open(), [name]: to }); } });
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side"
+        nav={{ current: here(), groups: [
+          { ...fold("Channels"), onAction: () => tell("add")(), actionLabel: "New channel", items: [
+            { name: "general", href: "/general" },
+            { name: "design", href: "/design", badge: { label: "3", tone: "unread" }, actions: [{ name: "Mute", onSelect: nothing }] },
+            { name: "random", href: "/random", actions: [{ name: "Mute", onSelect: nothing }] },
+            { name: "beta", href: "/beta", badge: { label: "Beta", tone: "neutral" } },
+            { name: "Archive", items: [{ name: "2025", href: "/2025" }] },
+          ] },
+          { ...fold("DMs"), items: [{ name: "Maya", href: "/maya" }] },
+          { ...fold("Boxes"), items: [] },
+          { name: "Work", href: "/work", items: [{ name: "Logs", href: "/logs" }] },
+        ] }}>
+        <Text>general</Text>
+      </Page>
+    );
+  },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}
@@ -50,6 +74,19 @@ const scenes = {
       <I.Award tier="honor" art="honorTen" name="10x engineer" count={1} />
       <I.Award tier="honor" art="honorOne" name="Month" count={count()} size="large" description="First" />
     </Stack>;
+  },
+  // Pixel pictures that move: in sight, past the end of the window, and small.
+  moving: () => {
+    const [art, wear] = useValue("crown");
+    return <div style={{ padding: "24px", width: "600px" }}>
+      <Button variant="secondary" onClick={() => wear(() => "leaves")}>Wear</Button>
+      <I.ProfileBanner decoration={{ art: art(), tier: "epic" }}><I.Avatar name="Maya" size="profile" showName decoration={{ art: art(), tier: "epic" }} /></I.ProfileBanner>
+      <I.Avatar name="Alex" size="large" decoration={{ art: "crown", tier: "epic" }} />
+      <I.DecorationPicker label="Decoration" name="Maya" value="bolts" onChange={nothing} items={[
+        { art: "bolts", tier: "rare", name: "Bolts", earned: true }, { art: "leaves", tier: "common", name: "Leaves", earned: true }, { art: "stars", tier: "rare", name: "Stars", earned: false }]} />
+      <div style={{ height: "2000px" }} />
+      <div id="far"><I.ProfileBanner decoration={{ art: "stars", tier: "rare" }} /></div>
+    </div>;
   },
   // What is known about a person, over their picture and name in parts that draw both.
   people: () => {
@@ -455,7 +492,7 @@ const scenes = {
     </Page>
   ),
   sidebarMark: () => (
-    <Page header="side" layout="app" home="/" brand={{ logo: <svg viewBox="0 0 120 20"><path d="M0 0H27V20H0Z" /><path d="M40 0H120V20H40Z" /></svg>, href: "/", label: "Mark", markWidth: 27 / 20 }} links={[{ name: "Inbox", href: "/inbox", icon: <svg viewBox="0 0 16 16"><path d="M0 0H16V16H0Z" /></svg> }]}>
+    <Page header="side" layout="app" home="/" brand={{ logo: <svg viewBox="0 0 120 20"><path d="M0 0H27V20H0Z" /><path d="M40 0H120V20H40Z" /></svg>, href: "/", label: "Mark", mark: { width: 27 / 20, name: 40 / 20 } }} links={[{ name: "Inbox", href: "/inbox", icon: <svg viewBox="0 0 16 16"><path d="M0 0H16V16H0Z" /></svg> }]}>
       <Text>Page</Text>
     </Page>
   ),
@@ -524,6 +561,21 @@ const scenes = {
   rowActions: () => {
     const items = ["One", "Two", "Three"].map((title) => ({ id: title, title, topic: "Topic", description: "First words", trail: "9:02 AM", onOpen: () => tell("open")(title), actions: ["Archive", "Star"].map((label) => ({ label, icon: <svg />, onSelect: () => tell(label)(title) })) }));
     return <div style={{ padding: "24px" }}><Rows across label="Mail" items={items} /><div dir="rtl"><Rows across label="Mail, right to left" items={items} /></div></div>;
+  },
+  /** Lists of people, icons, brands and all of them, one under another, and one whose ends go under its words. */
+  stackedLists: () => {
+    // Drawn anew for each row: in Solid one drawing can stand in one place only.
+    const mark = (kind) => (kind === "icon" ? <svg /> : kind === "brand" ? "youtube" : { name: "Ada" });
+    const list = (kinds, more) => <Rows label={kinds.join()} items={kinds.map((kind) => ({ id: kind, title: kind, description: "Detail", [kind]: mark(kind), onOpen: nothing, ...more }))} />;
+    return (
+      <div style={{ padding: "24px", width: "320px" }}>
+        {list(["avatar"])}
+        {list(["icon"])}
+        {list(["brand"])}
+        {list(["avatar", "icon", "brand"])}
+        {list(["avatar", "icon", "brand"], { description: "Words as long as the row is wide, or nearly", trail: "7 nights" })}
+      </div>
+    );
   },
   // Its styles read what the page is off attributes the components set, so each must be there in both.
   told: () => (

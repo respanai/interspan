@@ -513,7 +513,7 @@ export function Table(props: {
         {(paging) => (
           <div class="interspan-table-paging">
             <span class="interspan-table-paging-range">
-              {paging().range}
+              <span class="interspan-table-paging-words">{paging().range}</span>
               <Show when={paging().size}>
                 {(size) => (
                   <Picker

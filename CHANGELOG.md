@@ -2,12 +2,66 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.174.0 (2026-12-30)
+## 0.176.0 (2026-12-30)
 
 - Rows: `status` says how a thing stands as a small tag before its title, so the two are read together. The tags of a list share one column, so its titles start on one edge. `badge` still ends a line.
 - Inspector: Tabs with `variant="line"` straight in it part it into views. The names stand on its text edge and their line runs side to side, as the sections' lines do.
 - Heading: on a phone in an app, small fields, selects, pickers and filled buttons in `tools` are as tall as a Segmented beside them, 44 px. They stayed at 32, as did a button with a Tooltip in a Row.
-- Page: `brand.markWidth` centers a logo's mark over the icons of the sidebar's rows.
+- Page: `brand.mark` says where a logo's mark ends and its name starts. In a sidebar the mark centers over the rows' icons and the name starts where their words do. On a phone the name starts where the menu's words do.
+- The same in `@interspan/solid`.
+
+## 0.175.0 (2026-12-30)
+
+Status marks as issue trackers draw them
+
+- WorkBoard: Done, Canceled, Duplicate and Triage are filled discs with their sign cut out, Backlog is evenly dashed, and Duplicate no longer looks like To do. Every mark takes its `color` exactly, where open circles were mixed with the text color.
+- WorkBoard: `progress` on a group says how full the mark of a started one is, so In progress and In review differ. Half without it, as before.
+- WorkStatus: the same mark on its own, for a row, a menu or a panel.
+- The same in `@interspan/solid`.
+
+## 0.174.0 (2026-12-30)
+
+Sidebar groups that fold
+
+- Page, Header and Nav: a group in `nav.groups` takes `open` and `onOpenChange`. Its name becomes the button that opens and closes it, with a folder's arrow, and the page keeps which. The add button stays.
+- Closed, a group still shows the page you are on and the pages whose badge is unread, warning or error.
+- A group that folds takes no `href`: its name does one thing.
+- The same in `@interspan/solid`.
+
+## 0.173.2 (2026-12-30)
+
+- MessageRun: what stands after the name, such as an honor or a time, is 12 px from it on both sides of a conversation. It was 8.
+- The same in `@interspan/solid`.
+
+## 0.173.1 (2026-12-30)
+
+Words beside each other stand on one line
+
+- Words set in a plain line stood up to a pixel off the words of a button beside them, since a box is not centered on its letters. They are now centered on their capitals in Segmented, Badge, Avatar, Kbd, Command, Menu, Picker, ScopePicker, Rows, WorkBoard, Message, Comment, Stepper, and a Table's paging. Heights and widths stay as they were.
+- Avatar and Kbd: the initials and the key are a step smaller than the words beside them, and now share their baseline.
+- Award: a picture alone among words centers on their capitals. It hung a pixel low.
+- WorkBoard: on the board, a card's first line is as tall with nobody on it, so its menu stays on the middle of its ID, on a phone too.
+- The same in `@interspan/solid`.
+
+## 0.173.0 (2026-12-30)
+
+Decorations that move, and a banner for the head of a profile
+
+- Avatar: at `size="profile"` a decoration is drawn finer and moves, for five seconds and then while it is pointed at: 48 cells round the face where a small one has 16. Its tier still sets its colors, `legendary` in bands of pink, purple and teal.
+- Avatar: smaller, a decoration keeps its picture and stands still. It moves a pixel at a time while it is pointed at.
+- ProfileBanner: the head of a person's page or card, with the scene of what they wear: northern lights, fireworks, a storm, stars rushing past, fire or falling leaves. An Avatar of size profile stands over its edge. In a HoverCard it is the whole card, to its edges.
+- ProfileBanner moves for five seconds as it comes into view, then while its scene or picture is pointed at.
+- Twelve frames a second, and only what is on screen in a tab in front is drawn. Asked for less motion, each stands still.
+- DecorationPicker: each choice shows its banner. One moves for five seconds as it is picked, and while it is pointed at.
+- The same in `@interspan/solid`.
+
+## 0.172.1 (2026-12-30)
+
+Titles on one line across lists
+
+- Rows to choose from and rows that open something: the room before a title is 24 px in every list with marks, as it was only beside a picture. Lists of people, channels and files stacked on a page start their titles on one line. Titles after an icon or a brand move 8 px.
+- Rows: icons and brands start on the page's edge, as pictures do. Beside pictures an icon stood 4 px in, and a brand was drawn larger than in a list of its own.
+- Rows: when a row's end goes under its words, a picture is centered on the words. It stood 4 px low.
 - The same in `@interspan/solid`.
 
 ## 0.172.0 (2026-12-30)

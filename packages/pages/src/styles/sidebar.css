@@ -117,9 +117,17 @@
 .interspan-sidebar .interspan-header-home {
   gap: var(--interspan-space-12);
 }
-/* A logo's mark is wider or narrower than an icon. Over rows with icons its middle stands on theirs. */
+/* Over rows with icons, a logo's mark stands on their middle and its name starts where their words do, so the two set
+   its height. A capital's stem starts a sixteenth of its size into the letter. */
 .interspan-sidebar:has(.interspan-nav-icon) .interspan-header-home[data-mark] {
+  --interspan-header-logo: calc((var(--interspan-size-icon) / 2 + var(--interspan-space-8) + var(--interspan-text-label) / 16) / (var(--interspan-logo-name) - var(--interspan-logo-mark) / 2));
   margin-inline-start: calc((var(--interspan-size-icon) - var(--interspan-header-logo) * var(--interspan-logo-mark)) / 2);
+}
+/* On a phone the logo starts on the page's edge, as the menu's icons do, and its name where the menu's words do. */
+@media (max-width: 1099px) {
+  .interspan-page[data-header="side"]:has(.interspan-menu .interspan-nav-icon) > .interspan-header .interspan-header-home[data-mark] {
+    --interspan-header-logo: calc((var(--interspan-size-icon) + var(--interspan-space-8) + var(--interspan-text-body) / 16) / var(--interspan-logo-name));
+  }
 }
 .interspan-sidebar-tools {
   display: flex;
@@ -431,9 +439,6 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar .interspan-nav-icon + .interspan-apps-name {
   margin-inline-end: auto;
 }
-.interspan-sidebar .interspan-command-trigger-label {
-  text-box: none;
-}
 /* An app may keep search beside the brand. Keep the full target and accessible name.
    A Command without an icon still shows its label. */
 .interspan-sidebar-brand {
@@ -543,7 +548,8 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar .interspan-nav-name .interspan-text {
   color: var(--interspan-color-text-tertiary);
 }
-.interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a)) {
+.interspan-sidebar .interspan-nav-name .interspan-text:not(:has(a, .interspan-nav-fold)),
+.interspan-sidebar .interspan-nav-fold > span:first-child {
   min-inline-size: 0;
   overflow-x: clip;
   text-overflow: ellipsis;
@@ -569,6 +575,18 @@ button.interspan-scope[aria-expanded="true"] {
   .interspan-sidebar .interspan-nav .interspan-nav-name a:hover {
     color: var(--interspan-color-text);
   }
+}
+/* On touch a name that opens its group is as tall as the rows. */
+@media (pointer: coarse) {
+  .interspan-sidebar .interspan-nav-name:has(.interspan-nav-fold) {
+    block-size: var(--interspan-sidebar-row);
+  }
+  .interspan-sidebar .interspan-nav-fold::after {
+    inset-block: calc((100% - var(--interspan-sidebar-row)) / 2);
+  }
+}
+.interspan-sidebar .interspan-nav-fold:focus-visible {
+  outline-offset: var(--interspan-space-4);
 }
 /* The workspace's card: what it has and has spent, a link to where that is read in full, then under a hairline the way to
    the other app. Its words stand on the rows' edge, so the card itself takes the rows' own box. */

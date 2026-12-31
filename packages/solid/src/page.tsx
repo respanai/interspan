@@ -23,20 +23,27 @@ import { say } from "./words";
 export type NavItem =
   | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
   | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
-/** A named group of the contents. With `href` its name is a link too, to the group's own page. */
+/** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
+ * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
+ * pages that wait for you: a badge with the tone unread, warning or error. */
 export type NavGroup = {
   name: string;
-  href?: string;
   items: NavItem[];
   /** Show an add button beside the heading, including in the mobile menu. */
   onAction?: () => void;
   actionLabel?: string;
-};
+} & ({ href?: string; open?: never; onOpenChange?: never } | { open: boolean; onOpenChange: (open: boolean) => void; href?: never });
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
 
 const pagesOf = (items: NavItem[]): string[] =>
   items.flatMap((i) => [...(i.href === undefined ? [] : [i.href]), ...(i.items ? pagesOf(i.items) : [])]);
+
+/** Whether a page stays in view while its group is closed: it is the one you are on, or something in it waits for you. */
+const isKept = (item: NavItem, here: string | undefined): boolean =>
+  ["unread", "warning", "error"].includes(item.badge?.tone ?? "") ||
+  (here !== undefined && pagesOf([item]).includes(here)) ||
+  (item.href === undefined && item.items.some((i) => isKept(i, here)));
 
 /** Which page in the contents is this one: its own address, else the deepest page whose address it sits under
  * (/docs/gateway/ for /docs/gateway/limits/), so a page left out of the contents still marks where it belongs. */
@@ -80,8 +87,8 @@ export type Brand = {
   href: string;
   label: string;
   logoSize?: LogoSize;
-  /** The width of the mark at a logo's start, in logo heights. In a sidebar whose rows have icons, the mark centers over them. */
-  markWidth?: number;
+  /** Where a logo's parts stand, in logo heights: how wide the mark at its start is, and how far in its name starts. In a sidebar whose rows have icons, the mark centers over them and the name starts where their words do. */
+  mark?: { width: number; name: number };
 };
 
 /** Who makes the site: their logo after the site's own name in the header, past a hairline, smaller and soft. `label` is read out. */
@@ -140,14 +147,24 @@ function NavList(props: { items: HeaderLink[] }) {
 
 /** The contents as a tree: pages, and folders that open and close. A folder holding this page starts open. */
 /** A group's name over its items: quiet, and a link to the group's own page when it has one. */
-function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
+function NavName(props: { group: NavGroup; list: string; isAlone: boolean; closeMenu?: () => void }) {
   // A group with no name and nothing to add is its rows alone, with no empty line over them.
   return (
     <Show when={props.group.name || props.group.onAction}>
-    <div class="interspan-nav-name">
+    <div class="interspan-nav-name" data-alone={flag(props.isAlone)}>
       <Text as="div" size="label" tone="secondary">
-        <Show when={props.group.href} fallback={props.group.name}>
-          {(href) => <Anchor href={href()}>{props.group.name}</Anchor>}
+        <Show
+          when={props.group.open !== undefined}
+          fallback={
+            <Show when={props.group.href} fallback={props.group.name}>
+              {(href) => <Anchor href={href()}>{props.group.name}</Anchor>}
+            </Show>
+          }
+        >
+          <button type="button" class="interspan-nav-fold" aria-expanded={!!props.group.open} aria-controls={props.list} onClick={() => props.group.onOpenChange?.(!props.group.open)}>
+            <span>{props.group.name}</span>
+            <span class="interspan-nav-folder-arrow" aria-hidden="true" />
+          </button>
         </Show>
       </Text>
       {props.group.onAction ? (
@@ -169,14 +186,27 @@ function NavName(props: { group: NavGroup; closeMenu?: () => void }) {
   );
 }
 
+/** A group: its name over its pages. Closed, the pages not kept in view are hidden, never taken out, so a folder in it stays
+ * as it was left. */
+function NavSection(props: { group: NavGroup; here: string | undefined; closeMenu?: () => void }) {
+  const list = createUniqueId();
+  const isClosed = () => props.group.open === false;
+  return (
+    <div>
+      <NavName group={props.group} list={list} isAlone={isClosed() && !props.group.items.some((i) => isKept(i, props.here))} closeMenu={props.closeMenu} />
+      <NavTree id={list} items={props.group.items} here={props.here} isClosed={isClosed()} />
+    </div>
+  );
+}
+
 /** The brand, the site's name and who makes it: the header's start, and the sidebar's top. */
 function HomeMark(props: { brand: Brand; home: string; name?: string; maker?: Maker; apps?: AppSwitch; scope?: ProjectScope }) {
   return (
     <div
       class="interspan-header-home"
       data-logo={props.brand.logoSize ?? "regular"}
-      data-mark={flag(props.brand.markWidth !== undefined)}
-      style={{ "--interspan-logo-mark": props.brand.markWidth }}
+      data-mark={flag(props.brand.mark !== undefined)}
+      style={{ "--interspan-logo-mark": props.brand.mark?.width, "--interspan-logo-name": props.brand.mark?.name }}
     >
       <Anchor href={props.brand.href} aria-label={props.brand.label}>
         {props.brand.logo}
@@ -394,10 +424,7 @@ function PageSidebar(props: {
         </Show>
         <Keyed each={props.nav?.groups} by={(g) => g.name}>
           {(g) => (
-            <div>
-              <NavName group={g()} />
-              <NavTree items={g().items} here={here()} />
-            </div>
+            <NavSection group={g()} here={here()} />
           )}
         </Keyed>
       </nav>
@@ -417,13 +444,14 @@ function PageSidebar(props: {
   );
 }
 
-function NavTree(props: { items: NavItem[]; here: string | undefined }) {
+function NavTree(props: { id?: string; items: NavItem[]; here: string | undefined; isClosed?: boolean }) {
+  const isHidden = (i: NavItem) => !!props.isClosed && !isKept(i, props.here);
   return (
-    <ul>
+    <ul id={props.id} hidden={props.isClosed && props.items.every(isHidden)}>
       <Keyed each={props.items} by={(i) => i.name}>
         {(i) => (
-          <Show when={i().href !== undefined} fallback={<NavFolder name={i().name} icon={i().icon} badge={i().badge} items={i().items ?? []} here={props.here} />}>
-            <NavPage item={i() as Extract<NavItem, { href: string }>} here={props.here} />
+          <Show when={i().href !== undefined} fallback={<NavFolder name={i().name} icon={i().icon} badge={i().badge} items={i().items ?? []} here={props.here} isHidden={isHidden(i())} />}>
+            <NavPage item={i() as Extract<NavItem, { href: string }>} here={props.here} isHidden={isHidden(i())} />
           </Show>
         )}
       </Keyed>
@@ -439,7 +467,7 @@ function navContext(event: { currentTarget: HTMLAnchorElement; preventDefault: (
   if (button.getAttribute("aria-expanded") !== "true") button.click();
 }
 
-function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined }) {
+function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string | undefined; isHidden: boolean }) {
   const isOpen = () => props.item.items !== undefined && props.here !== undefined && pagesOf([props.item]).includes(props.here);
   let row!: HTMLLIElement;
   const [editing, setEditing] = createSignal(false);
@@ -508,7 +536,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
     </>
   );
   return (
-    <li ref={row} data-actions={actions().length ? "" : undefined}>
+    <li ref={row} hidden={props.isHidden} data-actions={actions().length ? "" : undefined}>
       <Show when={editing() && props.item.rename} fallback={link()}>
         {(options) => (
           <>
@@ -533,14 +561,14 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
   );
 }
 
-function NavFolder(props: { name: string; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items: NavItem[]; here: string | undefined }) {
+function NavFolder(props: { name: string; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items: NavItem[]; here: string | undefined; isHidden: boolean }) {
   const holdsHere = createMemo(() => props.here !== undefined && pagesOf(props.items).includes(props.here));
   const [isOpen, setIsOpen] = createSignal(untrack(holdsHere));
   // It opens when the page inside it is reached some other way, a search or a link. Closed by hand, it stays closed.
   createEffect(on(holdsHere, (holds) => holds && setIsOpen(true), { defer: true }));
   const id = createUniqueId();
   return (
-    <li class="interspan-nav-folder" data-open={flag(isOpen())} data-holds={flag(holdsHere())} data-icon={flag(!!props.icon)}>
+    <li class="interspan-nav-folder" hidden={props.isHidden} data-open={flag(isOpen())} data-holds={flag(holdsHere())} data-icon={flag(!!props.icon)}>
       <button type="button" data-icon={flag(!!props.icon)} data-badge={props.badge ? "" : undefined} aria-expanded={isOpen()} aria-controls={id} onClick={() => setIsOpen(!isOpen())}>
         <Show when={props.icon}>
           <span class="interspan-nav-icon" aria-hidden="true">{props.icon}</span>
@@ -672,7 +700,7 @@ export function Header(props: {
       // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
       const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
       behind.forEach((el) => el.setAttribute("inert", ""));
-      menu.querySelector<HTMLElement>("a[href], button:not(.interspan-nav-name *), input")?.focus({ preventScroll: true });
+      menu.querySelector<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")?.focus({ preventScroll: true });
       // The page you are on is in view when the menu opens.
       const here = Array.from(menu.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
       if (here && here.getBoundingClientRect().bottom > menu.getBoundingClientRect().bottom) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
@@ -760,10 +788,7 @@ export function Header(props: {
             </Show>
             <Keyed each={props.nav?.groups} by={(g) => g.name}>
               {(g) => (
-                <div>
-                  <NavName group={g()} closeMenu={() => close(false)} />
-                  <NavTree items={g().items} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} />
-                </div>
+                <NavSection group={g()} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} closeMenu={() => close(false)} />
               )}
             </Keyed>
           </nav>
@@ -808,10 +833,7 @@ export function Nav(props: {
     <nav class="interspan-nav" aria-label={say("Contents")}>
       <Keyed each={props.groups} by={(g) => g.name}>
         {(g) => (
-          <div>
-            <NavName group={g()} />
-            <NavTree items={g().items} here={here()} />
-          </div>
+          <NavSection group={g()} here={here()} />
         )}
       </Keyed>
     </nav>

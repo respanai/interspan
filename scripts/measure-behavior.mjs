@@ -39,6 +39,45 @@ async function bundle(framework) {
 
 /** What is done in each scene, and what it comes to. */
 const uses = {
+  async foldingGroups(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const places = p.locator(".interspan-sidebar");
+    const channels = places.getByRole("button", { name: "Channels", exact: true });
+    const rows = () => [...document.querySelectorAll(":is(.interspan-sidebar, .interspan-menu[data-open]) :is(li > a, .interspan-nav-folder > button)")].filter((e) => e.checkVisibility()).map((e) => e.textContent).join();
+    await is("A group starts as the page says", rows, "general,design3,random,betaBeta,Archive,Logs");
+    await places.getByRole("button", { name: "Archive" }).click();
+    const add = () => Math.round(document.querySelector('.interspan-sidebar [aria-label="New channel"]').getBoundingClientRect().top);
+    const top = await p.evaluate(add);
+    await channels.click();
+    await is("Closed, it keeps the page you are on and what is unread", rows, "general,design3,Logs");
+    await is("Its name says it is closed", () => document.querySelector(".interspan-sidebar .interspan-nav-fold").getAttribute("aria-expanded"), "false");
+    await is("The add button holds still", add, top);
+    await places.getByRole("button", { name: "New channel" }).click();
+    await is("and adds without opening it", () => window.told.join(), "Channels false,add");
+    await p.evaluate(() => window.go("/random"));
+    await is("The page you go to is the one kept", rows, "design3,random,Logs");
+    await p.evaluate(() => window.go("/2025"));
+    await is("A folder that holds the page you are on is kept", rows, "design3,Archive,2025,Logs");
+    await p.evaluate(() => window.go("/general"));
+    await channels.press("Enter");
+    await is("Opened by key, a folder in it is as it was left", rows, "general,design3,random,betaBeta,Archive,2025,Logs");
+    await is("Names closed with nothing kept stand as far apart as groups do", () => {
+      const [, dms, boxes] = [...document.querySelectorAll(".interspan-sidebar .interspan-nav-name")].map((e) => e.getBoundingClientRect());
+      return Math.round(boxes.top - dms.bottom);
+    }, 16);
+    await is("A name's words start where the rows' words do", () => {
+      const left = (e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.round(range.getBoundingClientRect().left); };
+      return left(document.querySelector(".interspan-sidebar .interspan-nav-fold > span")) - left(document.querySelector(".interspan-sidebar li > a"));
+    }, 0);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.getByRole("button", { name: "Menu" }).click();
+    const menu = p.locator(".interspan-menu");
+    await menu.getByRole("button", { name: "Channels", exact: true }).click();
+    await is("In the menu it closes the same way and the menu stays", rows, "general,design3,Logs");
+    await menu.getByRole("button", { name: "DMs" }).click();
+    await is("and opens", rows, "general,design3,Maya,Logs");
+    await is("Each name is a finger high", () => Math.min(...[...document.querySelectorAll(".interspan-menu .interspan-nav-fold")].map((e) => Math.round(parseFloat(getComputedStyle(e, "::after").height)))), 44);
+  },
   async sidebarActions(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const inSidebar = p.locator(".interspan-sidebar");
@@ -77,6 +116,44 @@ const uses = {
     await crown.click();
     await is("Once earned it can be picked", held, "crown");
     await is("Once earned an honor has its colors", honors, "GOATEver earned,Top eng×2 earned,10x engineer earned,MonthFirst earned");
+  },
+  async moving(p, is) {
+    // Which pictures changed in a moment, by their place on the page.
+    const moved = async () => {
+      const read = () => p.evaluate(() => [...document.querySelectorAll("canvas")].map((el) => el.toDataURL()));
+      const before = await read();
+      await p.waitForTimeout(400);
+      const after = await read();
+      return after.flatMap((one, i) => (one === before[i] ? [] : [i])).join();
+    };
+    const say = async (what, want) => { const got = await moved(); await is(what, `"${got}"`, want); };
+    await say("A banner and its picture move, and in a picker the one picked; what is past the window does not", "0,1,2,3");
+    await p.waitForTimeout(5000);
+    await say("After five seconds all rest", "");
+    await p.evaluate(() => document.querySelector("#far").scrollIntoView());
+    await p.waitForTimeout(100);
+    await say("The last one plays once it is scrolled to", "8");
+    await p.evaluate(() => scrollTo(0, 0));
+    await p.locator(".interspan-avatar-name").first().hover();
+    await say("Words under a banner do not play it", "");
+    await p.locator(".interspan-profile-banner-scene").first().hover();
+    await say("Its scene plays it and its picture", "0,1");
+    await p.getByRole("radio", { name: "Leaves" }).hover({ force: true });
+    await say("A choice pointed at moves, and what was left rests", "4,5");
+    await p.getByRole("radio", { name: "Stars" }).hover({ force: true });
+    await say("One not earned does not", "");
+    await is("A small one stands still", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "none");
+    await p.locator(".interspan-avatar[data-size=large]").hover();
+    await is("And hops while it is pointed at", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "interspan-decoration-hop");
+    await p.locator(".interspan-profile-banner-scene").first().hover();
+    const crown = await p.evaluate(() => document.querySelector("canvas").toDataURL());
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.waitForTimeout(100);
+    await say("Asked for less motion, all stand still", "");
+    await is("A small one too", () => getComputedStyle(document.querySelector("svg.interspan-avatar-decoration")).animationName, "none");
+    await p.getByRole("button", { name: "Wear" }).click();
+    await p.waitForTimeout(100);
+    await is("Another is drawn as soon as it is worn", (was) => document.querySelector("canvas").toDataURL() !== was, true, crown);
   },
   async stillMouse(p, is) {
     // Newer versions of Chrome say 0 for how far a page's first move went.
@@ -173,6 +250,16 @@ const uses = {
     await p.keyboard.press("ArrowDown");
     await p.waitForTimeout(400);
     await is("A row without one shows none", open, "none");
+  },
+  async stackedLists(p, is) {
+    const starts = (selector) => new Set([...document.querySelectorAll(selector)].map((e) => Math.round(e.getBoundingClientRect().left))).size;
+    await is("Titles of stacked lists start on one line, whatever marks they have", starts, 1, ".interspan-rows-title");
+    await is("Their marks start on one line too", starts, 1, ".interspan-rows-brand > *");
+    await is("The last list puts its ends under its words", () => document.querySelectorAll(".interspan-rows[data-stacked]").length, 1);
+    await is("Every mark is centered on its words", () => [...document.querySelectorAll(".interspan-rows li")].every((li) => {
+      const middle = (part) => { const r = li.querySelector(part).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+      return Math.abs(middle(".interspan-rows-brand > *") - middle(".interspan-rows-text")) <= 1;
+    }), true);
   },
   async tabLinks(p, is) {
     const isWhole = () => {
@@ -800,9 +887,17 @@ const uses = {
   },
   // A wide mark and the icons under it share a middle, and the logo takes the room it did.
   async sidebarMark(p, is) {
+    await p.setViewportSize({ width: 1280, height: 900 });
+    await is("The sidebar shows", () => document.querySelector(".interspan-sidebar .interspan-nav-icon").getBoundingClientRect().width > 0, true);
     await is("A logo's mark centers over the sidebar's icons", () => {
       const middle = (find) => { const box = document.querySelector(find).getBoundingClientRect(); return box.left + box.width / 2; };
       return Math.abs(middle(".interspan-sidebar .interspan-header-home path") - middle(".interspan-sidebar .interspan-nav-icon")) < 0.1;
+    }, true);
+    await is("A logo's name starts where the sidebar's words do", () => {
+      const row = document.querySelector(".interspan-sidebar .interspan-nav a"), range = document.createRange();
+      range.selectNodeContents(row.querySelector("span:last-child"));
+      const words = range.getBoundingClientRect().left + parseFloat(getComputedStyle(row).fontSize) / 16;
+      return Math.abs(document.querySelectorAll(".interspan-sidebar .interspan-header-home path")[1].getBoundingClientRect().left - words) < 0.1;
     }, true);
   },
   // Tabs in an inspector: names on the title's edge, their line from side to side, the sections with the room they always have.

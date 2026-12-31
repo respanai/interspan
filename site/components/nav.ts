@@ -81,6 +81,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
       { name: "Avatar", also: "person agent initials picture image group decoration frame" },
+      { name: "ProfileBanner", also: "cover header scene pixel animated profile person card" },
       { name: "Award", also: "badge achievement medal trophy earned profile" },
       { name: "EmptyState", also: "blank first run zero 404 not found error" },
       { name: "AppFrame", also: "app frame toolbar canvas status bar workspace editor timeline board screen shell" },
@@ -90,6 +91,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Video", also: "player video frame scrubber playback controls toolbar rotate speed live" },
       { name: "Figures", also: "stats metrics kpi numbers" },
       { name: "WorkBoard", also: "kanban list issues cards workflow status worktag priority labels" },
+      { name: "WorkStatus", also: "issue state icon progress triage backlog done" },
       { name: "WorkTag", also: "label chip issue color" },
       { name: "Rows", also: "posts releases list" },
       { name: "Figure", also: "image picture video caption" },

@@ -305,3 +305,42 @@
   }
 }
 }
+
+/* A line of words is centered beside others by its box, and a box is not centered on its letters: there is more room over the
+   capitals than under them, so words beside a button's or an icon stood up to a pixel off. These lines are trimmed to
+   their capitals and given the same height back, as much over as under. Nothing moves but the letters, and what an
+   ellipsis cuts keeps its descenders. Words that stand beside others in a row belong in this list. */
+@layer interspan.components {
+@supports (text-box: trim-both cap alphabetic) {
+:is(
+  .interspan-badge:not([data-tone="unread"]),
+  .interspan-avatar-name,
+  .interspan-avatar-detail,
+  .interspan-command-title,
+  .interspan-command-detail,
+  .interspan-command-does,
+  .interspan-command-trail:not(:has(> .interspan-kbd)),
+  .interspan-comment-author,
+  .interspan-comment-meta,
+  .interspan-message-author,
+  .interspan-message-meta,
+  .interspan-stepper-unit,
+  .interspan-table-paging-words,
+  .interspan-picker-name,
+  .interspan-picker-note,
+  .interspan-picker-count,
+  .interspan-work-name,
+  .interspan-work-count,
+  .interspan-work-id,
+  .interspan-work-project,
+  .interspan-work-meta,
+  .interspan-work-tag > span,
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-title,
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-detail,
+  .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail
+):not(:empty) {
+  padding-block: calc((1lh - 1cap) / 2);
+  text-box: trim-both cap alphabetic;
+}
+}
+}

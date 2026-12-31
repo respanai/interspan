@@ -52,6 +52,14 @@
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-text-secondary);
 }
+/* A step smaller than the name beside it, so its line stands lower by half of what the name's capitals have over its own,
+   and the two share a baseline. */
+@supports (text-box: trim-both cap alphabetic) {
+  .interspan-message-tag {
+    padding-block: calc((1lh - 1cap) / 2 + 1cap / 24) calc((1lh - 1cap) / 2 - 1cap / 24);
+    text-box: trim-both cap alphabetic;
+  }
+}
 .interspan-message[data-role="assistant"] .interspan-message-tag {
   background: var(--interspan-color-bg-subtle);
   color: var(--interspan-color-text);

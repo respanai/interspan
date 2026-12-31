@@ -148,21 +148,19 @@
   padding-block-end: calc(var(--interspan-space-4) - var(--interspan-size-focus));
 }
 /* A brand's mark leads the row, in the quiet ink of the line under the title. Every row keeps its room, so titles start
-   on one edge whether a row has a mark or not. */
+   on one edge whether a row has a mark or not. The room is a picture's in every list, so lists of people, channels and
+   files stacked on a page start their titles on one line. A smaller mark stands at its start, on the page's edge. */
 .interspan-rows-brand {
   flex: none;
   display: flex;
-  inline-size: var(--interspan-space-16);
-  block-size: var(--interspan-space-16);
-  color: var(--interspan-color-text-secondary);
-}
-.interspan-rows:has(.interspan-rows-brand > .interspan-avatar) .interspan-rows-brand {
+  align-items: center;
   inline-size: var(--interspan-space-24);
   block-size: var(--interspan-space-24);
+  color: var(--interspan-color-text-secondary);
 }
 .interspan-rows-brand > .interspan-brand-mark {
-  inline-size: 100%;
-  block-size: 100%;
+  inline-size: var(--interspan-space-16);
+  block-size: var(--interspan-space-16);
 }
 /* How a thing stands leads its row, on the title's line. The list measures one column for all its tags, and gives them
    the same room as the next list when they are short and the page is wide, so titles start on one edge down the page. */
@@ -250,7 +248,7 @@
   align-items: flex-start;
 }
 .interspan-rows[data-stacked] .interspan-rows-brand {
-  margin-block-start: calc((var(--interspan-rows-words, var(--interspan-space-16)) - var(--interspan-space-16)) / 2);
+  margin-block-start: calc((var(--interspan-rows-words, var(--interspan-space-24)) - var(--interspan-space-24)) / 2);
 }
 .interspan-rows-body:has(> .interspan-rows-end > .interspan-badge[data-tone="unread"]) .interspan-rows-title,
 .interspan-rows-head:has(> .interspan-badge[data-tone="unread"]) .interspan-rows-title {
@@ -263,7 +261,8 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-/* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. */
+/* Cut with an ellipsis, so the words keep their whole line: a trimmed line would lose its descenders to the cut. The lines
+   themselves center on their capitals (base.css). */
 .interspan-rows:is([data-choose], [data-open]) span {
   text-box: none;
 }
@@ -314,11 +313,7 @@
 .interspan-rows-head > .interspan-badge {
   flex: none;
 }
-/* A mark of the page's own draws at the icon size, centered in the brand's room. */
-.interspan-rows-brand[data-icon] {
-  align-items: center;
-  justify-content: center;
-}
+/* A mark of the page's own draws at the icon size. */
 .interspan-rows-brand[data-icon] > svg {
   inline-size: var(--interspan-size-icon);
   block-size: var(--interspan-size-icon);
