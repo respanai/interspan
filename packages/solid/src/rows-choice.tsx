@@ -28,6 +28,9 @@ type RowLine = {
   detail?: string;
   /** What ends the line: a count or a word, quiet and in tabular figures. */
   trail?: string | number;
+  /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
+   * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
+  meter?: { label: string; value: number; isOver?: boolean };
   /** A state beside the trail, in its meaning's color. Unread sits right after the title instead, by the words it marks. */
   badge?: { tone: BadgeTone; label: string };
 };
@@ -212,16 +215,32 @@ function Line(props: { item: RowLine; hasBrands: boolean }) {
             <span class="interspan-rows-detail">{props.item.description ?? props.item.detail}</span>
           </Show>
         </span>
-        <Show when={props.item.trail !== undefined || badge()}>
+        <Show when={props.item.trail !== undefined || props.item.meter || badge()}>
           <span class="interspan-rows-end">
             <Show when={props.item.trail !== undefined}>
               <span class="interspan-rows-trail">{typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}</span>
             </Show>
+            <Show when={props.item.meter}>{(meter) => <RowMeter {...meter()} />}</Show>
             <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
           </span>
         </Show>
       </span>
     </>
+  );
+}
+
+/** A limit at the end of a row. The numbers and the bars have one width, so they line up down the list. */
+function RowMeter(props: { label: string; value: number; isOver?: boolean }) {
+  const share = () => Math.min(1, Math.max(0, props.value));
+  const tone = () => (share() >= 1 ? "error" : share() >= 0.8 || props.isOver ? "warning" : undefined);
+  return (
+    <span class="interspan-rows-meter" data-tone={tone()}>
+      <span class="interspan-rows-trail">{props.label}</span>
+      <span class="interspan-rows-meter-value">{Math.round(share() * 100)}%</span>
+      <span class="interspan-rows-meter-bar" aria-hidden="true">
+        <span class="interspan-rows-meter-fill" style={{ "inline-size": `${share() * 100}%` }} />
+      </span>
+    </span>
   );
 }
 
