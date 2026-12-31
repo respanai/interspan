@@ -20,7 +20,7 @@
 }
 :is(:root[data-mode="dark"], .interspan[data-mode="dark"]) .interspan-dialog {
   --interspan-color-bg-subtle-hover: var(--interspan-color-gray-4);
-  --interspan-color-bg-subtle-pressed: color-mix(in oklch, var(--interspan-color-gray-4) 60%, var(--interspan-color-gray-5));
+  --interspan-color-bg-subtle-pressed: color-mix(in oklab, var(--interspan-color-gray-4) 60%, var(--interspan-color-gray-5));
 }
 /* The card holds focus only when it has nothing to press: it never rings. */
 .interspan-dialog:focus-visible {

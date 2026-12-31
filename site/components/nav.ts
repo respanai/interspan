@@ -37,6 +37,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "FileButton", also: "upload file input" },
       { name: "EmojiPicker", also: "emoji smiley reaction" },
       { name: "DecorationPicker", also: "avatar frame decoration badge cosmetic profile" },
+      { name: "ThemePicker", also: "theme skin color cat otter pixel" },
       { name: "Dropzone", also: "upload drag drop file loading" },
     ],
   },

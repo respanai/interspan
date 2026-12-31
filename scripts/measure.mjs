@@ -969,7 +969,13 @@ for (const width of [1100, 1440, 1920]) {
         : end.left > text.right && Math.abs(end.right - body.getBoundingClientRect().right) < 0.5;
     });
   }));
-  eq("Rows examples", await rows.count(), 4);
+  eq("Rows examples", await rows.count(), 5);
+  const line = await p.locator('.interspan-rows[aria-label="Tasks"] li[data-links]').first().evaluate((row) => {
+    const at = (name) => row.querySelector(name).getBoundingClientRect();
+    return { start: at(".interspan-rows-links").left + parseFloat(getComputedStyle(row.querySelector(".interspan-rows-links")).paddingLeft) - at(".interspan-rows-title").left, over: at(".interspan-rows-links").top - at(".interspan-rows-actions").bottom };
+  });
+  eq("A row's links start under its title", line.start, 0);
+  eq("A row's actions stay off its links", Number(line.over >= 0), 1);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
@@ -977,7 +983,7 @@ for (const width of [1100, 1440, 1920]) {
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
-  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 3);
+  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 4);
   eq("Unread sits right after the title", Number((await p.locator('.interspan-rows-head > .interspan-rows-title + .interspan-badge[data-tone="unread"]').count()) > 0), 1);
   const acting = p.locator(".interspan-rows li[data-actions]").first();
   // Measured inside the row, so a scroll on hover doesn't count as a shift.
@@ -1228,7 +1234,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 51);
+  eq(at + " awards shown", awards.length, 52);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1284,7 +1290,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     el.style.display = "";
     return { width: art.width, size: mark.parentElement.dataset.size, off, same: Number(same) };
   }));
-  eq(at + " decorations shown", worn.length, 42);
+  eq(at + " decorations shown", worn.length, 52);
   for (const [i, art] of worn.entries()) {
     eq(`${at} decoration ${i} width`, art.width, { small: 32, large: 48, profile: 120 }[art.size]);
     eq(`${at} decoration ${i} off the middle`, art.off, 0);
@@ -1322,6 +1328,18 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   await picker.locator("input:checked").focus();
   await p.keyboard.press("ArrowDown");
   eq(at + " keys go from the last earned to none", await picker.locator("input").first().evaluate((el) => Number(el.checked)), 1);
+  // A theme picked is the page's at once: its color, its choice kept, and its scene in whole cells of 2 on its tile.
+  await p.goto(base + "/pages/theme-picker/");
+  const themes = p.locator(".interspan-themes").first(), ground = () => p.evaluate(() => getComputedStyle(document.body.querySelector(".interspan")).backgroundColor), plain = await ground();
+  eq(at + " themes to pick", await themes.locator("input:enabled").count(), 3);
+  for (const name of ["cat", "ribbon"]) {
+    await themes.locator(`input[value="${name}"]`).check();
+    const now = await p.evaluate(() => ({ theme: document.documentElement.dataset.theme, kept: localStorage.getItem("interspan-theme") }));
+    eq(`${at} theme ${name} on the page and kept`, Number(now.theme === name && now.kept === name && (await ground()) !== plain), 1);
+  }
+  eq(at + " theme cell", await themes.locator("canvas").first().evaluate((el) => el.getBoundingClientRect().height / el.height), 2, 0.01);
+  await themes.locator("input").first().check();
+  eq(at + " no theme is the plain page", Number((await ground()) === plain), 1);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);

@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: center;
   border: var(--interspan-size-outline) dashed var(--interspan-color-text);
-  background: color-mix(in oklch, var(--interspan-color-bg) 88%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-bg) 88%, transparent);
   font: var(--interspan-font-body);
   letter-spacing: var(--interspan-tracking-body);
   color: var(--interspan-color-text);

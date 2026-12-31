@@ -1190,7 +1190,12 @@ const uses = {
     await plot(5).focus();
     await p.keyboard.press("End");
     await is("A value that adds up more than one thing lists each, with no swatch", () => { const tip = document.querySelector(".interspan-chart-tip"); return `${[...tip.querySelectorAll("tr")].map((row) => [...row.children].map((e) => e.textContent).join(" ")).join()} ${tip.querySelectorAll("i").length}`; }, "Messages 4,Commits 1 0");
-    await is("And so does its table", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-visually-hidden tr")].map((row) => [...row.children].map((e) => e.textContent).join("|")).join(" "), "|New year|Messages|Commits Jan 1, 2027|5|4|1");
+    await is("And so does its table", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-visually-hidden tr")].map((row) => [...row.children].map((e) => e.textContent).join("|")).join(" "), "|Messages|Commits Dec 30, 2026 · Away|–|– Dec 31, 2026 · Away|2|0 Jan 1, 2027|4|1");
+    await p.keyboard.press("ArrowUp");
+    await is("What there was none of is left out, and a day off says why", tip, "Dec 31, 2026 · Away: Messages2");
+    await p.keyboard.press("ArrowUp");
+    await is("A day off with nothing on it says no 0", tip, "Dec 30, 2026 · Away");
+    await is("And it alone is crossed out", () => [...document.querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
     await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
     await plot(0).focus();
     await p.keyboard.press("Home");
