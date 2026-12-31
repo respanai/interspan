@@ -620,6 +620,7 @@
       ],
       "needs": [
         "avatar",
+        "badge",
         "message",
         "link",
         "tooltip"

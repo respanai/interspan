@@ -46,7 +46,8 @@ export function cutControls() {
 export async function measureCuts(browser, base, eq) {
   const page = await browser.newPage();
   try {
-    await page.goto(base + "/blocks/dashboard/view/");
+    // Once React runs: before that it would clear away what is put into the page here.
+    await page.goto(base + "/blocks/dashboard/view/", { waitUntil: "networkidle" });
     for (const width of [1440, 768, 390]) {
       await page.setViewportSize({ width, height: 900 });
       for (const size of ["display", "title", "heading"]) {

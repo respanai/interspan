@@ -84,6 +84,11 @@ type Shared = {
   onNext?: () => void;
   /** Its details are on their way. What it holds goes faint and keeps its place; with nothing yet, the body is blank. */
   loading?: boolean;
+  /** Icon buttons for the whole thing, beside the cross: resolve it, go to where it began. Two or three `Button`s with a `label`.
+   * With them the title keeps to one line. */
+  tools?: JSX.Element;
+  /** It was opened from a list in the same panel: a chevron before the title goes back there. */
+  onBack?: () => void;
   /** What can be done with it, the main one first. They stay in view under the sections. */
   actions?: JSX.Element;
   /** InspectorSection, one per kind of detail. */
@@ -141,12 +146,20 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
   };
   return (
     <>
-      <header class="interspan-inspector-head">
+      <header class="interspan-inspector-head" data-back={flag(Boolean(props.onBack))} data-tools={flag(Boolean(props.tools))}>
+        <Show when={props.onBack}>
+          <button class="interspan-inspector-control" data-mark="back" type="button" aria-label={say("Back")} onClick={() => props.onBack?.()} />
+        </Show>
         <Text as="h2" size="heading" id={props.id}>
-          {props.title}
+          <Show when={props.tools} fallback={props.title}>
+            <span title={props.title}>{props.title}</span>
+          </Show>
         </Text>
-        <Show when={hasSteps() || props.onClose}>
+        <Show when={props.tools || hasSteps() || props.onClose}>
           <div class="interspan-inspector-controls">
+            <Show when={props.tools}>
+              <div class="interspan-inspector-tools">{props.tools}</div>
+            </Show>
             <Show when={hasSteps()}>
               <button class="interspan-inspector-control" data-mark="previous" type="button" aria-label={say("Previous")} disabled={!props.onPrevious} onClick={(e) => step(e, props.onPrevious)} />
               <button class="interspan-inspector-control" data-mark="next" type="button" aria-label={say("Next")} disabled={!props.onNext} onClick={(e) => step(e, props.onNext)} />
@@ -234,6 +247,8 @@ function OverInspector(props: Over) {
   const onNext = hold(() => props.onNext);
   const loading = hold(() => props.loading);
   const actions = nodes(() => props.actions);
+  const tools = nodes(() => props.tools);
+  const onBack = hold(() => props.onBack);
   const body = nodes(() => props.children);
   let isAsking = false;
   const ask = () => {
@@ -298,6 +313,8 @@ function OverInspector(props: Over) {
           onNext={onNext()}
           loading={loading()}
           actions={actions()}
+          tools={tools()}
+          onBack={onBack()}
           onClose={ask}
         >
           {body()}

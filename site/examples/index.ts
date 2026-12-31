@@ -124,6 +124,7 @@ import inspector_beside from "./inspector/beside";
 import inspector_column from "./inspector/column";
 import inspector_docked from "./inspector/docked";
 import inspector_sheet from "./inspector/sheet";
+import inspector_tools from "./inspector/tools";
 import inspector_views from "./inspector/views";
 import layout_beside from "./layout/beside";
 import layout_controls from "./layout/controls";
@@ -160,6 +161,7 @@ import messagerun_honors from "./messagerun/honors";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
+import messagerun_thread from "./messagerun/thread";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
 import meter_pace from "./meter/pace";
@@ -426,6 +428,7 @@ export const examples = {
   "inspector/column": inspector_column,
   "inspector/docked": inspector_docked,
   "inspector/sheet": inspector_sheet,
+  "inspector/tools": inspector_tools,
   "inspector/views": inspector_views,
   "layout/beside": layout_beside,
   "layout/controls": layout_controls,
@@ -462,6 +465,7 @@ export const examples = {
   "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,
+  "messagerun/thread": messagerun_thread,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
   "meter/pace": meter_pace,
