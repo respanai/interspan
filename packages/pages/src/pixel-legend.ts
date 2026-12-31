@@ -173,11 +173,11 @@ const dragon: Drawing = (grid, frame) => {
 const sea: Drawing = (grid, frame) => {
   const { width, height } = grid;
   sky(grid, [rgbOf(0.27, 0.1, 20), rgbOf(0.42, 0.16, 25), rgbOf(0.6, 0.19, 32), rgbOf(0.78, 0.15, 60), rgbOf(0.9, 0.1, 88)], height * 0.9);
-  const x0 = width * (width > 200 ? 0.56 : 0.6), y0 = height * 0.42;
+  const x0 = width * (width > 200 ? 0.56 : 0.72), y0 = height * 0.42;
   disc(grid, x0, y0, height * 0.34, rgbOf(0.93, 0.08, 90)); disc(grid, x0, y0, height * 0.31, rgbOf(0.97, 0.04, 95));
   ground(grid, (x) => height * 0.8 - Math.max(0, height * 0.4 - Math.abs(((x + 30) % 130) - 65) * 0.8) - Math.sin(x * 0.5) * 0.7, (x, y, down) => (down < 4 + Math.sin(x) * 1.5 ? rgbOf(0.86, 0.08, 50) : rgbOf(0.46, 0.14, 15)));
   // Its body goes up and down through the sky behind its head.
-  const head = [width * (width > 200 ? 0.42 : 0.38) + Math.sin(frame / 16) * 2, height * 0.2 + Math.sin(frame / 10) * 2] as const;
+  const head = [width * (width > 200 ? 0.42 : 0.5) + Math.sin(frame / 16) * 2, height * 0.2 + Math.sin(frame / 10) * 2] as const;
   const long = Math.min(width * 0.62, 190);
   const line = (at: number) => { const back = 1 - at; return [head[0] + 15 + back * long, head[1] + 9 + Math.sin(back * long * 0.075 - frame / 9) * height * 0.2 * Math.min(1, back * 4) + back * height * 0.16, Math.min(4.4, 0.8 + at * 7)] as const; };
   dragonBody(grid, line, Math.floor(long * 1.9), -frame, jade, amber);
