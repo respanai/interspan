@@ -386,6 +386,10 @@
   .interspan-dock:has(> .interspan-dock-panel) {
     grid-template-columns: minmax(0, 1fr) var(--interspan-size-inspector);
   }
+  /* In an app the panel ends on the window's edge, as a ChatWorkspace's does. */
+  .interspan-page[data-layout="screen"]:is([data-header="side"], [data-frame]):not([data-rail]) .interspan-dock:has(> .interspan-dock-panel) {
+    margin-inline-end: calc(var(--interspan-layout-margin) * -1);
+  }
 }
 @media (max-width: 1099px) {
   .interspan-dock-panel {
