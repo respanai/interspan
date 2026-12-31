@@ -67,8 +67,8 @@ jobs:
             done
           done
           echo "No merged default-branch pull request for this check run."
-  # Puts a version commit that passed Check on main, then releases it. main's own protection still decides: it takes only a
-  # commit whose checks passed, and only straight on top of what it has.
+  # Merges the version's pull request once Check passed, then releases it. main's own protection still decides: it takes
+  # only a commit whose checks passed. A rebase keeps the commit's author, where a squash would name the bot that opened it.
   version:
     if: >-
       github.event_name == 'workflow_run' &&
@@ -80,18 +80,18 @@ jobs:
     permissions:
       contents: write
       actions: write
+      pull-requests: write
     steps:
-      - name: Put the version on main and release it
+      - name: Merge the version and release it
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          status=$(gh api "repos/$GH_REPO/compare/$BASE_BRANCH...$HEAD_SHA" --jq .status)
-          if [ "$status" != ahead ]; then
-            echo "$BASE_BRANCH moved on ($status). The release that merge started makes a new version commit."
-            exit 0
+          if ! gh pr merge release/next --rebase --match-head-commit "$HEAD_SHA"; then
+            # A version written by hand got there first. Anything else is real.
+            if [ "$(gh pr view release/next --json mergeable --jq .mergeable)" != CONFLICTING ]; then exit 1; fi
+            echo "$BASE_BRANCH has another version by now. The release makes a new one."
           fi
-          gh api -X PATCH "repos/$GH_REPO/git/refs/heads/$BASE_BRANCH" -f sha="$HEAD_SHA" -F force=false --silent
           gh workflow run release.yml --ref "$BASE_BRANCH"
