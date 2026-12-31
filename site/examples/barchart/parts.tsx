@@ -14,8 +14,8 @@ export default function BarChartParts() {
       data={teams}
       x="team"
       y={[
-        { key: "claude", name: "Claude Code" },
-        { key: "codex", name: "Codex" },
+        { key: "claude", name: "Claude Code", logo: "claude-code" },
+        { key: "codex", name: "Codex", logo: "codex" },
         { key: "other", name: "Other" },
       ]}
       horizontal

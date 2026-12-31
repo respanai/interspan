@@ -12,6 +12,16 @@ An app with no bar over its work on a phone
 - Left out, nothing changes.
 - The same in `@interspan/solid`.
 
+## 0.179.0 (2026-12-31)
+
+Awards on the reverse of the page, and logos in charts
+
+- Award: each picture stands on a square that is the reverse of the page, black in light mode and white in dark, as an honor's plate does. Small it is 22 px, large 66. Not earned yet, it is an outline.
+- BarChart, LineChart: a series takes `logo`, the provider's logo before its name, beside the chart and in the tooltip. It leaves the color alone, where `brand` sets it.
+- BarChart: lying down, `logo` names the key of the provider whose logo stands before each row's name.
+- Award: a large picture without its name takes only its own height. An unseen letter stood over it and pushed it 27 px down.
+- The same in `@interspan/solid`.
+
 ## 0.178.1 (2026-12-31)
 
 - Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
