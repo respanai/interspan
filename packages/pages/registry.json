@@ -664,6 +664,7 @@
       "needs": [
         "badge",
         "scroll-area",
+        "tabs",
         "text",
         "layout"
       ]

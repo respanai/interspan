@@ -56,7 +56,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
             title={props.partial && at === last ? say("{date}, so far", { date: nameOf(at) }) : nameOf(at)}
             rows={[{ name: "", value: exact(cells[at]?.value ?? 0, format) }]}
             at={(place.x + grid.size / 2) / width}
-            down={(place.y + grid.size / 2) / height}
+            down={(place.y + grid.tall / 2) / height}
           />
         ) : null
       }
@@ -69,8 +69,8 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
           {grid.paths.map((path) => (
             <path key={`${path.step}${path.band ?? ""}`} className="interspan-chart-heat" data-step={path.step} data-band={path.band} d={path.d} />
           ))}
-          {today ? <rect className="interspan-chart-today" x={today.x + 0.5} y={today.y + 0.5} width={grid.size - 1} height={grid.size - 1} /> : null}
-          {place ? <rect className="interspan-chart-ring" x={place.x - 1} y={place.y - 1} width={grid.size + 2} height={grid.size + 2} /> : null}
+          {today ? <rect className="interspan-chart-today" x={today.x + 0.5} y={today.y + 0.5} width={grid.size - 1} height={grid.tall - 1} /> : null}
+          {place ? <rect className="interspan-chart-ring" x={place.x - 1} y={place.y - 1} width={grid.size + 2} height={grid.tall + 2} /> : null}
         </svg>
       ) : null}
     </ChartFrame>

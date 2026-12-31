@@ -1954,6 +1954,7 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/scroll-area.json",
+        "https://interspan.respan.ai/r/tabs.json",
         "https://interspan.respan.ai/r/text.json",
         "https://interspan.respan.ai/r/layout.json"
       ],
