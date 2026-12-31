@@ -102,7 +102,8 @@
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"] {
     position: sticky;
     top: calc(var(--interspan-size-header) + var(--interspan-page-top));
-    z-index: 1;
+    /* Over all that scrolls, held rows and column names too (StickyRow, Table), and under what opens over the page. */
+    z-index: 8;
     padding-block-end: var(--interspan-space-16);
     margin-block-end: calc(var(--interspan-space-16) * -1);
     background: var(--interspan-color-bg);
@@ -147,11 +148,7 @@
 .interspan-page[data-layout="app"] .interspan-page-main {
   isolation: isolate;
 }
-/* Held rows pass under the title when what holds them ends, and while one stands there the work fades under it, not under
-   the header or the title (StickyRow). */
-.interspan-page[data-rows] .interspan-page-main > .interspan-heading[data-size="display"] {
-  z-index: 8;
-}
+/* While a held row stands under the title the work fades under that row, not under the header or the title (StickyRow). */
 .interspan-page[data-rows="stuck"] > .interspan-header::after,
 .interspan-page[data-rows="stuck"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
   visibility: hidden;
