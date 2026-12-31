@@ -435,11 +435,7 @@ export function spreadNames<T extends { at: number }>(names: T[], height: number
   return sorted;
 }
 
-<<<<<<< HEAD
-export type TipRow = { name: string; logo?: ChartLogo; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean };
-=======
-export type TipRow = { name: string; logo?: ProviderName; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean; /** Its name has no swatch: the chart has no color for it. */ isPlain?: boolean };
->>>>>>> origin/main
+export type TipRow = { name: string; logo?: ChartLogo; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean; /** Its name has no swatch: the chart has no color for it. */ isPlain?: boolean };
 
 /** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
 export function ChartTip(props: {
