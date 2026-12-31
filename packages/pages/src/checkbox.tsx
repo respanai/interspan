@@ -1,5 +1,5 @@
 "use client";
-import { useId, type Ref } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { giveRef } from "./own-value";
 import { useValidity } from "./validity";
@@ -12,6 +12,8 @@ export function Checkbox(
   props: {
     /** What it is, in a few words. Read out where it is not shown. */
     label: string;
+    /** A mark before the label, as a person's Avatar. */
+    icon?: ReactNode;
     /** What a form sends it as. */
     name: string;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
@@ -73,6 +75,7 @@ export function Checkbox(
           aria-describedby={describedBy(props, error ? errorId : props.hint ? hintId : undefined)}
           onBlur={() => props.onBlur?.()}
         />
+        {props.icon ? <span className="interspan-choice-icon">{props.icon}</span> : null}
         <span className={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
       </label>
       {error ? (

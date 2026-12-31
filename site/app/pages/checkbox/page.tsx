@@ -25,6 +25,7 @@ export default function Page() {
         of="Checkbox"
         rows={[
           ["label", "What ticking it means."],
+          ["icon", "A mark before the label: a person’s Avatar, where a list picks people"],
           ["name", "The form field’s name."],
           ["size", "small, large", "small in an app, else large"],
           ["checked, onChange", "Ticked or not, owned by the page."],
