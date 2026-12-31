@@ -2795,6 +2795,30 @@
       ]
     },
     {
+      "name": "interspan-avatar-stack",
+      "type": "registry:component",
+      "title": "Interspan avatar-stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/avatar-stack.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/avatar-stack.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/avatar-stack.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/avatar-stack.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/avatar-stack.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-award",
       "type": "registry:component",
       "title": "Interspan award",
