@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.184.0 (2026-12-31)
+
+A month you can move things in, and a year
+
+- MonthCalendar: with `onMove`, an event with `drag` moves to another day by mouse, or with Alt and an arrow. With `drag: "ends"` it is also made longer or shorter at its ends. Escape gives a drag up.
+- MonthCalendar: a mouse drawn over several days adds on all of them. `onAdd` gets the first and the last day.
+- MonthCalendar: what is over is quieter, and the first of a month carries its name.
+- YearCalendar: twelve small months, with the days that hold something marked. A press opens the month.
+- The same in `@interspan/solid`.
+
 ## 0.183.4 (2026-12-31)
 
 A model's logo in the text's color, an agent's in its own

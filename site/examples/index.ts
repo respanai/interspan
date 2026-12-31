@@ -292,6 +292,7 @@ import workboard_basic from "./workboard/basic";
 import workstatus_basic from "./workstatus/basic";
 import worktag_basic from "./worktag/basic";
 import writing_post from "./writing/post";
+import yearcalendar_basic from "./yearcalendar/basic";
 
 export const examples = {
   "accordion/basic": accordion_basic,
@@ -587,6 +588,7 @@ export const examples = {
   "workstatus/basic": workstatus_basic,
   "worktag/basic": worktag_basic,
   "writing/post": writing_post,
+  "yearcalendar/basic": yearcalendar_basic,
 };
 
 export type ExampleName = keyof typeof examples;
