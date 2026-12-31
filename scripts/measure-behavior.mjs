@@ -68,6 +68,15 @@ const uses = {
     await p.setViewportSize({ width: 800, height: 800 });
     await is("From a tablet up the header is the bar", () => [document.querySelector(".interspan-header > .interspan-header-home").checkVisibility(), document.querySelector(".interspan-heading-title").getBoundingClientRect().height > 0].join(), "true,true");
   },
+  async phoneHeaderIcons(p, is) {
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("phoneHeaderIcons"));
+    await phone.waitForTimeout(250);
+    const at = await phone.evaluate(() => [...document.querySelectorAll(".interspan-heading-actions .interspan-button svg, .interspan-header-actions svg")].map((e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b));
+    await phone.close();
+    await is("The page's icons and the main action stand one target apart", (at) => at.slice(1).map((x, i) => Math.round(x - at[i])).join(), "44,44", at);
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");
