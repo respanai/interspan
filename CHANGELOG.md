@@ -7,6 +7,14 @@ Semantic versions. Before 1.0, a minor can break.
 - Avatar: at `size="profile"` the name stands 12 px clear of the furthest a decoration hangs, under it in a ProfileBanner and beside it elsewhere. A laurel nearly touched it.
 - The same in `@interspan/solid`.
 
+## 0.176.0 (2026-12-30)
+
+Progress on awards of every tier, and names over lying bars
+
+- Award: `progress` works with a tier and on an honor: the level, and a square for each time the next one takes, in the tier's color. It takes the place of "×3", also without a tier, so what is earned once reads as one thing that grows.
+- BarChart: lying down with two or more series, their names stand in a line over the bars, in the order of the parts. They were left out, so the colors said nothing. `onHiddenChange` works on them too.
+- The same in `@interspan/solid`.
+
 ## 0.175.0 (2026-12-30)
 
 Status marks as issue trackers draw them
