@@ -552,6 +552,7 @@ const uses = {
   },
   async describedConfirm(p, is) {
     await is("A confirm says what it does", () => document.getElementById(document.querySelector("dialog").getAttribute("aria-describedby"))?.textContent, "Requests with it stop.");
+    await is("Outside a page its words keep no browser margin", () => [...document.querySelectorAll("dialog .interspan-text")].map((e) => getComputedStyle(e).margin).join(), "0px,0px");
   },
   async dialogInForm(p, is) {
     await p.getByRole("button", { name: "Open" }).click();

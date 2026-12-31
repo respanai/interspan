@@ -325,7 +325,7 @@ export function Dialog(props: DialogProps) {
   return (
     <dialog
       ref={dialog}
-      class="interspan-dialog"
+      class="interspan interspan-dialog"
       tabIndex={-1}
       data-width={width()}
       aria-labelledby={id}
