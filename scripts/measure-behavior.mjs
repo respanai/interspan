@@ -306,6 +306,10 @@ const uses = {
     await p.waitForTimeout(200);
     await is("A link with a card in it opens the card by keyboard", open, "About kim");
     await p.locator("#worn a").blur();
+    await is("In a narrow column what is worn stays on the name's line", () => {
+      const [name, ...worn] = [...document.querySelectorAll("#table .interspan-avatar-name, #table .interspan-award")].map((e) => e.getBoundingClientRect());
+      return worn.length === 3 && worn.every((box) => box.left >= name.right && Math.abs(box.top + box.bottom - name.top - name.bottom) < 4);
+    }, true);
     await over("#choose .interspan-rows-title");
     await is("A row's title opens the card", open, "About maya");
     await over("#choose .interspan-rows-brand", 1);
