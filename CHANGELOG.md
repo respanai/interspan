@@ -2,6 +2,11 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.182.1 (2026-12-31)
+
+- Page: with `phoneHeader="title"`, the page's own icons, the main action and the menu stand evenly in the title's row. A last icon with a tooltip stood 14 px off its middle, and the main action's icon 4 px.
+- The same in `@interspan/solid`.
+
 ## 0.182.0 (2026-12-31)
 
 A month as a page
