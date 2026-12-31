@@ -5,6 +5,8 @@
 export const WORDS = [
   "{age} ago",
   "{count} pixels",
+  "{count} replies",
+  "1 reply",
   "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms.",
   "{label}. Arrow keys move along it.",
   "Account",
@@ -23,6 +25,7 @@ export const WORDS = [
   "Apps",
   "At least",
   "At most",
+  "Back",
   "Breadcrumb",
   "Built with",
   "by",

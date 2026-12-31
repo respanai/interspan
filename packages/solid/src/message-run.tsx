@@ -1,6 +1,7 @@
-import { Show, type JSX } from "solid-js";
+import { For, Show, type JSX } from "solid-js";
 import { Anchor } from "./link";
 import { Avatar } from "./avatar";
+import { Badge, type BadgeTone } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { PartCard } from "./tooltip";
@@ -97,7 +98,7 @@ export function MessageRun(props: MessageRunProps) {
 }
 
 export type MessageRunItemProps = {
-  /** Persistent thread entry, separate from hover actions. */
+  /** The thread that hangs from it, a MessageThread. It stays in view, apart from the hover actions. */
   thread?: JSX.Element;
   /** Quiet words after the name: a time, a cost. */
   meta?: JSX.Element;
@@ -123,6 +124,55 @@ export function MessageRunItem(props: MessageRunItemProps) {
       </div></Show>
       <Show when={props.floatingActions && props.actions}><span class="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span></Show>
     </div>
+  );
+}
+
+/** A word on the thread, and its color by meaning. */
+export type MessageThreadStatus = { label: string; tone: BadgeTone };
+
+export type MessageThreadReply = {
+  /** Who wrote it. */
+  author: string;
+  /** Their picture. Initials stand in for it. */
+  avatarSrc?: string;
+  /** Its first words, cut to one line. */
+  excerpt: string;
+  /** How long ago: 2h ago. */
+  meta?: JSX.Element;
+};
+
+export type MessageThreadProps = {
+  /** How many replies it has. */
+  count: number;
+  /** The newest reply. */
+  last?: MessageThreadReply;
+  /** What to know before opening it, such as Resolved or Unread. */
+  status?: MessageThreadStatus | MessageThreadStatus[];
+  /** Runs on a press, so the page can open the thread. */
+  onOpen: () => void;
+};
+
+/** The thread that hangs from a message: how many replies, and the newest one. A line joins it to the picture of who began it.
+ * It goes in a MessageRunItem's `thread`. */
+export function MessageThread(props: MessageThreadProps) {
+  const states = () => (props.status ? [props.status].flat() : []);
+  return (
+    <button type="button" class="interspan-message-thread" onClick={() => props.onOpen()}>
+      <span class="interspan-message-thread-head">
+        <strong>{props.count === 1 ? say("1 reply") : say("{count} replies", { count: props.count })}</strong>
+        <For each={states()}>{(state) => <Badge tone={state.tone}>{state.label}</Badge>}</For>
+      </span>
+      <Show when={props.last}>
+        {(last) => (
+          <span class="interspan-message-thread-last">
+            <Avatar name={last().author} src={last().avatarSrc} />
+            <span class="interspan-message-thread-author">{last().author}</span>
+            <span class="interspan-message-thread-excerpt" title={last().excerpt}>{last().excerpt}</span>
+            <Show when={last().meta}><span class="interspan-message-run-meta">{last().meta}</span></Show>
+          </span>
+        )}
+      </Show>
+    </button>
   );
 }
 

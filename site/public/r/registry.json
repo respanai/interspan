@@ -1821,6 +1821,7 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/message.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/tooltip.json"

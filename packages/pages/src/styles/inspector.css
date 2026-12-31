@@ -111,6 +111,29 @@
 .interspan-inspector-control:focus-visible {
   outline-offset: calc(var(--interspan-space-8) * -1);
 }
+.interspan-inspector-control[data-mark="back"]::after {
+  rotate: 90deg;
+}
+/* Back stands before the title, and what the whole thing can do before the cross. The title then keeps to one line. */
+.interspan-inspector-head[data-back] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.interspan-inspector-head > [data-mark="back"] {
+  --interspan-inspector-control: var(--interspan-size-target);
+  margin-block: calc(0.5cap - var(--interspan-size-target) / 2) calc(var(--interspan-size-target) / -2);
+  margin-inline: calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2) calc((var(--interspan-size-box) - var(--interspan-size-target)) / 2 - var(--interspan-space-8));
+  font: var(--interspan-font-heading);
+}
+.interspan-inspector-head[data-tools] h2 {
+  overflow: clip visible;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.interspan-inspector-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+}
 /* The state, once, then the line under the title: when, where, who. */
 .interspan-inspector-meta {
   grid-column: 1 / -1;

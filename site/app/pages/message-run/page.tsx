@@ -13,6 +13,7 @@ export default function Page() {
     <Section name="When it was"><Text>A phone has no room for a time on each message. Say it in the middle once a day begins or the talk picks up again.</Text><Example name="messagerun/stamps" /></Section>
     <Section name="Who it is"><Example name="messagerun/preview" /></Section>
     <Section name="Honors"><Example name="messagerun/honors" /></Section>
+    <Section name="A thread"><Example name="messagerun/thread" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
     <Section name="Props"><Props
@@ -43,10 +44,22 @@ export default function Page() {
             ["children", "One message, attachment or tool call"],
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
             ["floatingActions", "A toolbar over the message’s footer on hover or focus. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest."],
+            ["thread", "The MessageThread that hangs from it"],
             ["meta", "A time, or other short context"],
             ["plain", "No bubble, for an attachment or a card"],
           ]}
         />
+        <Part name="MessageThread">
+          <Props
+            of="MessageThread"
+            rows={[
+              ["count", "How many replies it has"],
+              ["last", "The newest reply: author, avatarSrc, excerpt and meta, a time"],
+              ["status", "Resolved, Unread, or both: label and tone"],
+              ["onOpen", "Opens the thread"],
+            ]}
+          />
+        </Part>
         <Part name="MessageQuote">
           <Props
             of="MessageQuote"
