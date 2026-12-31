@@ -20,7 +20,8 @@ export function rgbOf(l: number, c: number, h: number): Rgb {
     byte(-0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S),
   ];
 }
-const ramp = (h: number, c: number): Ramp => [
+/** Seven steps of a hue, as strong as `c`. */
+export const ramp = (h: number, c: number): Ramp => [
   rgbOf(0.2, c * 0.35, h), rgbOf(0.3, c * 0.55, h), rgbOf(0.42, c * 0.8, h), rgbOf(0.56, c, h),
   rgbOf(0.7, c * 0.85, h), rgbOf(0.86, c * 0.45, h), rgbOf(0.96, c * 0.12, h),
 ];
@@ -76,7 +77,7 @@ export function chance(a: number, b = 0, c = 0) {
 }
 
 /** Smooth noise from 0 to 1. */
-function noise(x: number, y: number, seed: number) {
+export function noise(x: number, y: number, seed: number) {
   const a = Math.floor(x), b = Math.floor(y);
   const ease = (k: number) => k * k * (3 - 2 * k);
   const between = (p: number, q: number, k: number) => p + (q - p) * k;
