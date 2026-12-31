@@ -1186,6 +1186,10 @@ const uses = {
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
+    await plot(5).focus();
+    await p.keyboard.press("End");
+    await is("A value that adds up more than one thing lists each, with no swatch", () => { const tip = document.querySelector(".interspan-chart-tip"); return `${[...tip.querySelectorAll("tr")].map((row) => [...row.children].map((e) => e.textContent).join(" ")).join()} ${tip.querySelectorAll("i").length}`; }, "Messages 4,Commits 1 0");
+    await is("And so does its table", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-visually-hidden tr")].map((row) => [...row.children].map((e) => e.textContent).join("|")).join(" "), "|New year|Messages|Commits Jan 1, 2027|5|4|1");
     await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
     await plot(0).focus();
     await p.keyboard.press("Home");
