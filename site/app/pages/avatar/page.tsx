@@ -22,7 +22,7 @@ export default function Page() {
           ["kind", "person, agent or system. Agents wear inverse ink."],
           ["size", "small in a line of text, large beside a name and its description, profile at the head of a person’s page or card."],
           ["round", "A circle, for a face among round ones."],
-          ["decoration", "Something earned, hung over the edge: { art, tier }. art is laurel, crown, flame, leaves, bolts or stars; tier is an Award’s. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer."],
+          ["decoration", "Something earned, hung over the edge: { art, tier }. art is laurel, crown, flame, leaves, bolts or stars in the colors of its tier, an Award’s, or harvest, blossom, fireflies, snowfall, neon, drones, orbit, code, drip, arcade or dragon in colors of its own. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer."],
           ["showName", "Sets the name beside the mark."],
           ["description", "More on it, beside the name: a role, a handle."],
           ["detail", "The older name of description"],

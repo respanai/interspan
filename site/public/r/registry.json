@@ -2761,9 +2761,29 @@
           "target": "components/interspan/pixel-canvas.tsx"
         },
         {
+          "path": "packages/pages/src/pixel-brush.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-brush.ts"
+        },
+        {
           "path": "packages/pages/src/pixel-decorations.ts",
           "type": "registry:file",
           "target": "components/interspan/pixel-decorations.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-farm.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-farm.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-future.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-future.ts"
+        },
+        {
+          "path": "packages/pages/src/pixel-legend.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-legend.ts"
         },
         {
           "path": "packages/pages/src/pixel-grid.ts",

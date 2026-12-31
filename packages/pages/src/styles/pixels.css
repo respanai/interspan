@@ -1,10 +1,11 @@
 /* Pixels: a picture in three flat shades of a color, for an Award and what hangs on an Avatar. The color is its tier's, or
-   its level's when it has none. Not earned yet, it is one gray shape. A picture of many colors names each path's band. */
+   its level's when it has none. Not earned yet, it is one gray shape. A picture of many colors names each path's
+   band, and one in colors of its own fills its paths itself. */
 @layer interspan.components {
 .interspan-pixels {
   --interspan-pixels-body: var(--interspan-color-border-raised);
 }
-.interspan-pixels path {
+.interspan-pixels path:where(:not([fill])) {
   fill: var(--interspan-pixels-body);
 }
 .interspan-pixels:is([data-level="1"], [data-tier="rare"]) {

@@ -398,7 +398,7 @@ export function spreadNames<T extends { at: number }>(names: T[], height: number
   return sorted;
 }
 
-export type TipRow = { name: string; logo?: ProviderName; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean };
+export type TipRow = { name: string; logo?: ProviderName; value: string; tone?: ChartTone; shade?: SeriesPaint; field?: boolean; dashed?: boolean; total?: boolean; isAimed?: boolean; /** Its name has no swatch: the chart has no color for it. */ isPlain?: boolean };
 
 /** The tooltip: the x value, then each series' exact value. It sits beside the point, flipping to stay in the plot. */
 export function ChartTip(props: {
@@ -441,7 +441,7 @@ export function ChartTip(props: {
             <tr key={i} data-total={flag(r.total)} data-aimed={flag(r.isAimed)}>
               {r.name ? (
                 <th scope="row">
-                  {r.total ? null : <i className="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />}
+                  {r.total || r.isPlain ? null : <i className="interspan-chart-swatch" data-tone={r.tone} data-shade={r.shade} data-field={flag(r.field)} data-dashed={flag(r.dashed)} />}
                   {nameWith(r.logo, r.name)}
                 </th>
               ) : null}

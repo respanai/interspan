@@ -1,7 +1,7 @@
 "use client";
 import { useMemo } from "react";
-import { ChartFrame, ChartTable, ChartTip, clockOf, exact, seriesOf, tableSeries, useActive, usePlotSize } from "./chart";
-import { heatCells, heatGrid, heatName, heatRows, type HeatDay, type HeatHour, type HeatmapProps } from "./heat";
+import { ChartFrame, ChartTable, ChartTip, clockOf, seriesOf, tableSeries, useActive, usePlotSize } from "./chart";
+import { heatCells, heatGrid, heatName, heatRows, heatTip, type HeatDay, type HeatHour, type HeatmapProps } from "./heat";
 import { useTimeZone } from "./time-zone";
 import { say } from "./words";
 
@@ -10,7 +10,7 @@ import { say } from "./words";
  * pink to bands of all three, which only the best twentieth take. Where a year has no room, the latest weeks show.
  */
 export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapProps<D, H>) {
-  const { by, data } = props;
+  const { by, data, parts } = props;
   const format = props.format ?? "count";
   const around = useTimeZone();
   const clock = clockOf(props.timeZone, around);
@@ -54,13 +54,13 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
         at !== null && place && width ? (
           <ChartTip
             title={props.partial && at === last ? say("{date}, so far", { date: nameOf(at) }) : nameOf(at)}
-            rows={[{ name: "", value: exact(cells[at]?.value ?? 0, format) }]}
+            rows={heatTip(cells[at], parts, format)}
             at={(place.x + grid.size / 2) / width}
             down={(place.y + grid.tall / 2) / height}
           />
         ) : null
       }
-      table={<ChartTable label={props.label} rows={rows} xLabel={(cell) => heatName(cell, clock, props.timeZone ?? around)} x={`${by} ${props.timeZone ?? ""} ${around ?? ""}`} series={tableSeries(seriesOf<{ value: number }>("value"), props.label)} format={format} />}
+      table={<ChartTable label={props.label} rows={rows} xLabel={(cell) => heatName(cell, clock, props.timeZone ?? around)} x={`${by} ${props.timeZone ?? ""} ${around ?? ""}`} series={tableSeries([...seriesOf<{ value: number }>("value"), ...seriesOf<Record<string, number>>(parts ?? [])], props.label)} format={format} />}
       on={on}
       zooms={false}
     >
