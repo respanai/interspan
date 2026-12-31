@@ -49,7 +49,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
       empty={props.data !== undefined && !cells().length}
       loading={props.data === undefined}
       held={props.loading}
-      tip={<Show when={aimed()}>{(a) => <ChartTip title={a().title} rows={a().rows} at={(a().x + grid().size / 2) / box().width} down={(a().y + grid().size / 2) / box().height} />}</Show>}
+      tip={<Show when={aimed()}>{(a) => <ChartTip title={a().title} rows={a().rows} at={(a().x + grid().size / 2) / box().width} down={(a().y + grid().tall / 2) / box().height} />}</Show>}
       table={<ChartTable label={props.label} rows={rows()} xLabel={nameOf} series={tableSeries(seriesOf<{ value: number }>("value"), props.label)} format={format()} />}
       on={on}
       zooms={false}
@@ -57,8 +57,8 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
       <Show when={box().width && box().height && cells().length}>
         <svg class="interspan-chart-svg" width={box().width} height={box().height} viewBox={`0 0 ${box().width} ${box().height}`} aria-hidden="true">
           <For each={grid().paths}>{(path) => <path class="interspan-chart-heat" data-step={path.step} data-band={path.band} d={path.d} />}</For>
-          <Show when={today()}>{(t) => <rect class="interspan-chart-today" x={t().x + 0.5} y={t().y + 0.5} width={grid().size - 1} height={grid().size - 1} />}</Show>
-          <Show when={aimed()}>{(a) => <rect class="interspan-chart-ring" x={a().x - 1} y={a().y - 1} width={grid().size + 2} height={grid().size + 2} />}</Show>
+          <Show when={today()}>{(t) => <rect class="interspan-chart-today" x={t().x + 0.5} y={t().y + 0.5} width={grid().size - 1} height={grid().tall - 1} />}</Show>
+          <Show when={aimed()}>{(a) => <rect class="interspan-chart-ring" x={a().x - 1} y={a().y - 1} width={grid().size + 2} height={grid().tall + 2} />}</Show>
         </svg>
       </Show>
     </ChartFrame>
