@@ -982,7 +982,7 @@ for (const width of [1100, 1440, 1920]) {
   }), 0);
   eq("A part's line turns at the middle of its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-rail)').evaluateAll((rows) => Math.max(...rows.map((row) => {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
-    return Math.abs(row.querySelector("[data-turn]").getBoundingClientRect().bottom - (title.top + title.height / 2));
+    return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));

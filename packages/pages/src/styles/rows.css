@@ -86,6 +86,7 @@
    long for the row ends in an ellipsis, and so does its second line. */
 .interspan-rows:is([data-choose], [data-open]) {
   --interspan-rows-row: var(--interspan-control-small-height);
+  --interspan-rows-edge: var(--interspan-space-8);
   margin-inline: calc(var(--interspan-space-8) * -1);
   border-bottom: 0;
 }
@@ -134,6 +135,7 @@
    margins so the words and the trailing states still align to both edges.
    A direct child of ScrollArea already has room for the normal overhang. */
 :where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:is([data-choose], [data-open]):not(.interspan-scroll > *) {
+  --interspan-rows-edge: calc(var(--interspan-space-8) * 0);
   margin-inline: 0;
 }
 :where(.interspan-page[data-layout="screen"], .interspan-app-frame-work) .interspan-rows:not(.interspan-scroll > *) :is(li[role="option"], li > button) {
@@ -547,50 +549,64 @@
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-/* A part of the row before it steps in, with all that is its own. */
-:is(.interspan-rows-body, .interspan-rows-links)[data-level="1"] {
-  margin-inline-start: var(--interspan-space-16);
+/* What leads a part of the row before it steps in, by a mark and a small gap. Beside tags a mark takes only its own width then,
+   so the tags and the titles of the list keep one edge and give up little. */
+.interspan-rows [data-level] {
+  --interspan-rows-step: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  position: relative;
+  margin-inline-start: var(--interspan-rows-step);
 }
-:is(.interspan-rows-body, .interspan-rows-links)[data-level="2"] {
-  margin-inline-start: calc(var(--interspan-space-16) * 2);
+.interspan-rows [data-level="2"] {
+  margin-inline-start: calc(var(--interspan-rows-step) * 2);
 }
-:is(.interspan-rows-body, .interspan-rows-links)[data-level="3"] {
-  margin-inline-start: calc(var(--interspan-space-16) * 3);
+.interspan-rows [data-level="3"] {
+  margin-inline-start: calc(var(--interspan-rows-step) * 3);
 }
-/* A thin line runs from the row down the start of its words and turns to each part, at the middle of the part's title. It
-   stands where the words of the row begin, so it adds no edge. */
+.interspan-rows[data-status] .interspan-rows-brand[data-level] {
+  inline-size: auto;
+}
+/* A thin line runs down from the middle of the row's mark and turns to each part, at the middle of what leads it. */
 .interspan-rows[data-choose] li,
-.interspan-rows[data-open] li > button,
-.interspan-rows-links {
+.interspan-rows[data-open] li > button {
   position: relative;
 }
 .interspan-rows-rail {
-  --interspan-rows-back: 1;
   position: absolute;
   /* Over the seam between two rows, which shows where a row ends at a part of a pixel. */
   inset-block-start: calc(var(--interspan-size-line) * -1);
+  inset-inline-start: calc(var(--interspan-rows-edge) + var(--interspan-space-8) + (var(--interspan-rows-column, 1) - 1) * (var(--interspan-space-16) + var(--interspan-space-4)));
   block-size: calc(var(--interspan-space-4) + 0.5lh);
-  margin-inline-start: calc(var(--interspan-space-16) * var(--interspan-rows-back) * -1);
   border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border-strong);
   pointer-events: none;
 }
-.interspan-rows-rail[data-back="2"] {
-  --interspan-rows-back: 2;
+.interspan-rows-rail[data-column="2"] {
+  --interspan-rows-column: 2;
 }
-.interspan-rows-rail[data-back="3"] {
-  --interspan-rows-back: 3;
+.interspan-rows-rail[data-column="3"] {
+  --interspan-rows-column: 3;
 }
-.interspan-rows-rail[data-runs] {
+.interspan-rows-rail:is([data-rail="runs"], [data-rail="starts"]) {
   inset-block-end: 0;
   block-size: auto;
 }
-.interspan-rows-rail[data-turn] {
-  inset-block-start: auto;
-  align-self: flex-start;
+.interspan-rows-rail[data-rail="starts"]:not([data-beside]) {
+  inset-block-start: calc(var(--interspan-space-24) + var(--interspan-space-8));
+}
+.interspan-rows-rail[data-beside] {
+  grid-row: 2 / 3;
+}
+.interspan-rows-turn {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--interspan-space-12) * -1);
   inline-size: var(--interspan-space-8);
-  block-size: 0.5lh;
+  block-size: 50%;
   box-sizing: border-box;
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border-strong);
   border-block-end: var(--interspan-size-line) solid var(--interspan-color-border-strong);
+}
+.interspan-rows-body > .interspan-rows-turn {
+  block-size: 0.5lh;
 }
 .interspan-rows-links svg {
   flex: none;
