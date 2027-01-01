@@ -351,7 +351,7 @@
 .interspan-rows:is([data-choose], [data-open]) :is([aria-selected="true"], [aria-current="true"]) .interspan-rows-trail {
   color: var(--interspan-color-text-secondary);
 }
-/* Unread sits right after the title it marks, so the eye finds both at once; the title takes the rest and ends in an ellipsis. */
+/* A tag and unread sit right after the title they mark, so the eye finds both at once; the title takes the rest and ends in an ellipsis. */
 .interspan-rows-head {
   display: flex;
   align-items: center;

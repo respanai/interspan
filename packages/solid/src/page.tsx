@@ -702,7 +702,7 @@ export function Header(props: {
       // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
       const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
       behind.forEach((el) => el.setAttribute("inert", ""));
-      menu.querySelector<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")?.focus({ preventScroll: true });
+      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")).find((el) => el.getClientRects().length)?.focus({ preventScroll: true });
       // The page you are on is in view when the menu opens.
       const here = Array.from(menu.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
       if (here && here.getBoundingClientRect().bottom > menu.getBoundingClientRect().bottom) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
@@ -1035,7 +1035,7 @@ type PageShape =
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
        * of the others, which open in place. At the top of the menu under the desktop width. */
       apps?: AppSwitch;
-      /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
+      /** Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
        * title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while
@@ -1167,6 +1167,7 @@ export function Page(props: PageShape & {
       data-header={isSide() ? "side" : undefined}
       data-bar={flag(isUnderBar())}
       data-phone-header={props.phoneHeader}
+      data-sidebar-search={props.sidebarSearch}
       data-mode={props.mode}
       data-frame={flag(!!props.nav && !isSide())}
       data-rail={props.rail?.width}

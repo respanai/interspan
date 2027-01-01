@@ -57,6 +57,16 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
+  // The search beside the logo: in the sidebar on a desk, in the open menu's top line on a phone.
+  phoneSearch: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" sidebarSearch="brand"
+      search={<Command icon={<svg viewBox="0 0 16 16" />} placeholder="Jump to…" items={[{ group: "Pages", title: "Logs", href: "#logs" }]} />}
+      actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+      links={[{ name: "Inbox", icon: <svg viewBox="0 0 16 16" />, href: "#inbox" }]}
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}>
+      <Heading title="Work" />
+    </Page>
+  ),
   // More places than the window holds, until most of them go.
   scrollFade: () => {
     const [many, setMany] = useValue(true);

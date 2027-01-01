@@ -43,7 +43,10 @@ type RowLine = {
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
    * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
   meter?: { label: string; value: number; isOver?: boolean };
-  /** A tag beside the trail. For how a thing stands use `status`. Unread sits right after the title instead, by the words it marks. */
+  /** A tag right after the title, for what to know of it before opening it: Out of office, Private. An `across` list, which has
+   * columns of its own, shows it by the trail. */
+  tag?: { tone: StatusTone; label: string };
+  /** A tag beside the trail. For how a thing stands use `status`. Unread sits by the title instead, after the tag. */
   badge?: { tone: BadgeTone; label: string };
 };
 
@@ -126,7 +129,9 @@ function useStacked(list: RefObject<HTMLUListElement | null>) {
       const needs = Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body")).some((body) => {
         const end = body.querySelector<HTMLElement>(".interspan-rows-end");
         if (!end) return false;
-        const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), width));
+        const tag = body.querySelector<HTMLElement>('.interspan-rows-head > .interspan-badge:not([data-tone="unread"])');
+        const beside = tag ? tag.offsetWidth + (parseFloat(getComputedStyle(tag.parentElement!).columnGap) || 0) : 0;
+        const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), (el) => width(el) + (el.matches(".interspan-rows-title") ? beside : 0)));
         const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
         const line = body.getBoundingClientRect().width + 0.5;
         const room = line - gap - end.getBoundingClientRect().width;
@@ -242,10 +247,11 @@ function Line(props: { item: RowLine; rails: boolean[]; hasBrands: boolean; hasS
       <span className="interspan-rows-body" data-level={item.level}>
         <Rails rails={props.rails} />
         <span className="interspan-rows-text">
-          {unread ? (
+          {unread || item.tag ? (
             <span className="interspan-rows-head">
               <span className="interspan-rows-title">{item.title}</span>
-              <Badge tone="unread">{unread.label}</Badge>
+              {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
+              {unread ? <Badge tone="unread">{unread.label}</Badge> : null}
             </span>
           ) : (
             <span className="interspan-rows-title">{item.title}</span>
@@ -301,6 +307,7 @@ function AcrossLine(props: { item: RowOpen }) {
       </span>
       <span className="interspan-rows-note">{item.note}</span>
       <span className="interspan-rows-trail">
+        {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
         {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
         {item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}
         {item.by ? <Avatar {...item.by} showName /> : null}

@@ -34,6 +34,9 @@ export default function Page() {
       </Section>
       <Section name="People">
         <Example name="rows/people" />
+        <Text size="body">
+          A <Code>tag</Code> stands right after the name, for what to know of someone before writing to them.
+        </Text>
       </Section>
       <Section name="Actions">
         <Example name="rows/actions" />
