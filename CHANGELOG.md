@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.191.0 (2027-01-01)
+
+A tag beside a row's title
+
+- Rows: `tag` stands right after an item's title, such as Out of office after a name. It leaves `badge` free for unread, so both can show.
+- The same in `@interspan/solid`.
+- Page: with `sidebarSearch="brand"` and `phoneHeader="title"`, the open menu on a phone has the search as an icon in its top line, beside the main action, and no search row. It takes a Command with an icon.
+
 ## 0.190.0 (2027-01-01)
 
 A way to what waits out of sight

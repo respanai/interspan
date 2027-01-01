@@ -40,7 +40,10 @@ type RowLine = {
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
    * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
   meter?: { label: string; value: number; isOver?: boolean };
-  /** A tag beside the trail. For how a thing stands use `status`. Unread sits right after the title instead, by the words it marks. */
+  /** A tag right after the title, for what to know of it before opening it: Out of office, Private. An `across` list, which has
+   * columns of its own, shows it by the trail. */
+  tag?: { tone: StatusTone; label: string };
+  /** A tag beside the trail. For how a thing stands use `status`. Unread sits by the title instead, after the tag. */
   badge?: { tone: BadgeTone; label: string };
 };
 
@@ -121,7 +124,9 @@ function stacked(list: () => HTMLUListElement) {
       const needs = Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body")).some((body) => {
         const end = body.querySelector<HTMLElement>(".interspan-rows-end");
         if (!end) return false;
-        const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), width));
+        const tag = body.querySelector<HTMLElement>('.interspan-rows-head > .interspan-badge:not([data-tone="unread"])');
+        const beside = tag ? tag.offsetWidth + (parseFloat(getComputedStyle(tag.parentElement!).columnGap) || 0) : 0;
+        const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), (el) => width(el) + (el.matches(".interspan-rows-title") ? beside : 0)));
         const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
         const line = body.getBoundingClientRect().width + 0.5;
         const room = line - gap - end.getBoundingClientRect().width;
@@ -219,13 +224,12 @@ function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) 
       </Show>
       <span class="interspan-rows-body">
         <span class="interspan-rows-text">
-          <Show when={unread()} fallback={<span class="interspan-rows-title">{props.item.title}</span>}>
-            {(mark) => (
-              <span class="interspan-rows-head">
-                <span class="interspan-rows-title">{props.item.title}</span>
-                <Badge tone="unread">{mark().label}</Badge>
-              </span>
-            )}
+          <Show when={unread() || props.item.tag} fallback={<span class="interspan-rows-title">{props.item.title}</span>}>
+            <span class="interspan-rows-head">
+              <span class="interspan-rows-title">{props.item.title}</span>
+              <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
+              <Show when={unread()}>{(mark) => <Badge tone="unread">{mark().label}</Badge>}</Show>
+            </span>
           </Show>
           <Show when={props.item.description ?? props.item.detail}>
             <span class="interspan-rows-detail">{props.item.description ?? props.item.detail}</span>
@@ -291,6 +295,7 @@ function AcrossLine(props: { item: RowOpen }) {
       </span>
       <span class="interspan-rows-note">{props.item.note}</span>
       <span class="interspan-rows-trail">
+        <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
         <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
         <Show when={props.item.status}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
         <Show when={props.item.by}>{(by) => <Avatar {...by()} showName />}</Show>
