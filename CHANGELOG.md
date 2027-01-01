@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.190.0 (2027-01-01)
+
+A way to what waits out of sight
+
+- Table: on a phone, a pressed, chosen or open row with a column `under` the rest is filled as one piece. Each cell drew its own patch, as tall as its words, and the column under them had none.
+- AgentWorkspace and ChatWorkspace: `unseen` stands over the top of the work with words and an arrow, and leads to something off screen, such as an unread thread.
+- The same in `@interspan/solid`.
+
 ## 0.189.0 (2026-12-31)
 
 A person's picture wherever their name stands
