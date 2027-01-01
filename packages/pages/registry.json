@@ -628,6 +628,13 @@
         "tooltip"
       ]
     },
+    "message-media": {
+      "files": [
+        "message-media.tsx",
+        "video-time.ts",
+        "styles/message-media.css"
+      ]
+    },
     "chat-reference": {
       "files": [
         "chat-reference.tsx",

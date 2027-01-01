@@ -115,6 +115,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "TerminalFrame", also: "console shell" },
       { name: "ChatWorkspace", also: "chat conversation messages composer" },
       { name: "MessageRun", also: "chat speaker grouped messages bubble avatar" },
+      { name: "MessageMedia", also: "chat photos pictures images video gallery collage attachments imessage" },
       { name: "ChatReference", also: "chat thread artifact file attachment link" },
       { name: "AgentWorkspace", also: "agent workspace chat transcript composer fixed prompt screen phone" },
       { name: "Message", also: "chat bubble turn thinking edit actions assistant user" },

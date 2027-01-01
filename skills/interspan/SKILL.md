@@ -141,6 +141,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Comment](https://interspan.respan.ai/pages/comment.md): A comment on a document or a change, with what it quotes, its replies and its actions.
 - [DiffBlock](https://interspan.respan.ai/pages/diff-block.md): A file’s change, from unified diff text.
 - [Message](https://interspan.respan.ai/pages/message.md): One turn of a conversation with an agent: who, when, and what they said.
+- [MessageMedia](https://interspan.respan.ai/pages/message-media.md): Pictures and videos in a message, and the ones about to be sent.
 - [MessageRun](https://interspan.respan.ai/pages/message-run.md): Messages in a row from one speaker, named once.
 - [PromptBar](https://interspan.respan.ai/pages/prompt-bar.md): Holds the composer at the foot of a thread, over a hairline.
 - [PromptBox](https://interspan.respan.ai/pages/prompt-box.md): Where a message to an agent is written. It grows with the words.
