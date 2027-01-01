@@ -31,6 +31,7 @@ export default function Page() {
           ["inspector", "An Inspector using AppFrame’s panel behavior. Focus moves inside when opened and returns to its opener when closed. On a phone it fills the screen until closed"],
           ["canvasRef", "React ref object, or a ref callback in Solid, receiving the scrolling viewport"],
           ["onLatest", "Brings the reader back to the newest work. Give it only while they have scrolled away: a mark stands over the end of the work, and nothing moves for it"],
+          ["unseen", "What waits out of sight, such as an unread thread: its words, whether it is above or below, and what opens it. Give it only while that is off screen: it stands over the top of the work and moves nothing"],
           ["fit", "content: work grows and scrolls. screen: children can fill the available work height, for a terminal or preview", "content"],
         ]}
       />

@@ -19,7 +19,7 @@
 }
 /* The title and its actions hold the page's edges, where every other page has them, so nothing in the bar moves when a
    panel or a terminal opens. Only what is read keeps the reading column. */
-.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
+.interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-unseen, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
   inline-size: 100%;
   max-inline-size: var(--interspan-size-measure-reading);
   margin-inline: auto;
@@ -32,7 +32,7 @@
    the dock is open. Keep the composer on that same edge. */
 @media (hover: hover) and (pointer: fine) {
   .interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"])
-    :is(.interspan-agent-workspace-content, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
+    :is(.interspan-agent-workspace-content, .interspan-agent-workspace-unseen, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
     max-inline-size: min(var(--interspan-size-measure-reading), 100% - var(--interspan-space-16));
   }
   .interspan-chat-workspace .interspan-app-frame-canvas > .interspan-scroll-thumb[data-axis="y"] {

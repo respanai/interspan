@@ -60,6 +60,16 @@
   justify-content: flex-end;
   block-size: 0;
 }
+/* Over the top of the work, just under where it fades out. It takes no height either. */
+.interspan-agent-workspace-unseen {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: var(--interspan-space-24);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  block-size: 0;
+}
 /* What scrolls under the title fades out as at every scroll edge. The foot stays whole: the mark to the newest work stands there. */
 @supports (animation-timeline: scroll()) {
   .interspan-agent-workspace .interspan-app-frame-canvas > .interspan-scroll {
