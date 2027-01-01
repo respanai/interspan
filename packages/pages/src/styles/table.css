@@ -739,6 +739,27 @@ button.interspan-table-arrow::before {
 .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
   inset-inline-start: 100%;
 }
+/* Where a column stands under the rest, a row's cells are each as tall as their own words, and its room is the row's. So the
+   row draws the fill, once, out to the same edges, and the line above it again over that, where the other rows have theirs. */
+@media (max-width: 639px) {
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) {
+    position: relative;
+  }
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current])::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--interspan-size-line) * -1) 0;
+    inset-inline: calc(var(--interspan-table-edge) * -1);
+    background:
+      linear-gradient(var(--interspan-color-border) 0 0) top / calc(100% - 2 * var(--interspan-table-edge)) var(--interspan-size-line) no-repeat,
+      var(--interspan-table-fill, none);
+  }
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td,
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before,
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
+    background: none;
+  }
+}
 /* What a row unfolds to hold, across the table and under its words. No line parts it from its row, and it stays in view
    while a table too wide for the window swipes. */
 .interspan-table > tbody > tr[data-detail] > td {

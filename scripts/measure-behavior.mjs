@@ -946,6 +946,19 @@ const uses = {
       await is(`What crosses the table is as wide as it at ${width}`, () => { const wide = document.querySelector("table").getBoundingClientRect().width; return [...document.querySelectorAll(innerWidth < 640 ? "[data-under]:not(table, :empty), [colspan]" : "[colspan]")].filter((e) => Math.abs(e.getBoundingClientRect().width - wide) > 1).length; }, 0);
     }
   },
+  // A row held down is one piece out to the window's edges, whatever the height of its cells.
+  async underPress(p, is) {
+    await p.setViewportSize({ width: 390, height: 900 });
+    const words = await p.locator("tbody tr").first().locator("td").last().boundingBox();
+    await p.mouse.move(words.x + words.width - 20, words.y + words.height / 2);
+    await p.mouse.down();
+    await is("A pressed row is filled whole on a phone", () => {
+      const row = document.querySelector("tbody tr"), fill = getComputedStyle(row, "::before"), wrap = document.querySelector(".interspan-table-wrap"), line = parseFloat(getComputedStyle(row).borderTopWidth);
+      return [Math.abs(parseFloat(fill.height) - row.offsetHeight) <= line, Math.abs(parseFloat(fill.width) - wrap.clientWidth) <= 1, fill.backgroundColor !== "rgba(0, 0, 0, 0)"].join();
+    }, "true,true,true");
+    await is("And its cells draw nothing of their own", () => [...document.querySelectorAll("tbody tr:first-child td")].filter((cell) => getComputedStyle(cell).backgroundColor !== "rgba(0, 0, 0, 0)").length, 0);
+    await p.mouse.up();
+  },
   async underCodes(p, is) {
     await p.setViewportSize({ width: 390, height: 900 });
     await is("A long code wraps, so the table fits the phone", () => { const wrap = document.querySelector(".interspan-table-wrap"); return wrap.scrollWidth - wrap.clientWidth; }, 0);
