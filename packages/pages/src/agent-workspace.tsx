@@ -21,6 +21,9 @@ export type AgentWorkspaceProps = {
   /** Brings the reader back to the newest work. Give it only while they have scrolled away: a mark stands over the end of
    * the work until they return, and nothing moves for it. */
   onLatest?: () => void;
+  /** What waits out of sight, such as an unread thread further up: words with an arrow to where it is, over the top of the
+   * work. Give it only while that is off screen. It covers the work and moves nothing. */
+  unseen?: { label: string; where: "above" | "below"; onOpen: () => void };
   /** content scrolls naturally; screen lets a terminal or preview fill the available work height. */
   fit?: AgentWorkspaceFit;
   children: ReactNode;
@@ -29,6 +32,11 @@ export type AgentWorkspaceProps = {
 const LATEST = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
     <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" />
+  </svg>
+);
+const ABOVE = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M8 14V3M3.5 7.5 8 3l4.5 4.5" />
   </svg>
 );
 
@@ -74,6 +82,11 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
           </div>
         ) : undefined}
       >
+        {props.unseen ? (
+          <div className="interspan-agent-workspace-unseen">
+            <Button size="small" variant="primary" leftIcon={props.unseen.where === "above" ? ABOVE : LATEST} onClick={props.unseen.onOpen}>{props.unseen.label}</Button>
+          </div>
+        ) : null}
         <div className="interspan-agent-workspace-content">{props.children}</div>
         {props.onLatest || isOnLatest ? (
           <div className="interspan-agent-workspace-latest">
