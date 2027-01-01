@@ -61,7 +61,7 @@ export function MessageMedia(props: MessageMediaProps) {
             onClick={() => props.onOpen(index)}
           >
             {item.kind === "video" ? (
-              <video src={`${item.src}#t=0.001`} preload="metadata" muted playsInline tabIndex={-1} aria-hidden="true" onError={lose} />
+              <video src={`${item.src}#t=0.001`} preload="metadata" muted playsInline tabIndex={-1} aria-hidden="true" />
             ) : (
               <img src={item.src} alt={item.name} loading="lazy" decoding="async" ref={(el) => void (isBroken(el) && lose())} onError={lose} />
             )}

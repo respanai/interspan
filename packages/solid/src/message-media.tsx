@@ -65,7 +65,7 @@ export function MessageMedia(props: MessageMediaProps) {
                   onClick={() => props.onOpen(index())}
                 >
                   <Show when={item().kind === "video"} fallback={<img src={item().src} alt={item().name} loading="lazy" decoding="async" onError={lose} />}>
-                    <video src={`${item().src}#t=0.001`} preload="metadata" muted playsinline tabIndex={-1} aria-hidden="true" onError={lose} />
+                    <video src={`${item().src}#t=0.001`} preload="metadata" muted playsinline tabIndex={-1} aria-hidden="true" />
                   </Show>
                   <Show when={rest()} fallback={<Show when={item().kind === "video"}><VideoMark duration={item().duration} /></Show>}>
                     <span class="interspan-message-media-rest" aria-hidden="true">+{rest()}</span>
