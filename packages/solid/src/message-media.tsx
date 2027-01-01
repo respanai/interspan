@@ -1,7 +1,6 @@
 import { createEffect, createSignal, Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
 import { flag } from "./flag";
-import { formatVideoTime } from "./video-time";
 import { say } from "./words";
 
 export type MessageMediaItem = {
@@ -80,11 +79,14 @@ export function MessageMedia(props: MessageMediaProps) {
   );
 }
 
+/** 1:04. A tile needs no tenths. */
+const lengthOf = (duration: number) => { const s = Math.max(1, Math.round(duration)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
 function VideoMark(props: { duration?: number }) {
   return (
     <>
       <span class="interspan-message-media-play" aria-hidden="true" />
-      {props.duration ? <span class="interspan-message-media-time">{formatVideoTime(props.duration)}</span> : null}
+      {props.duration ? <span class="interspan-message-media-time">{lengthOf(props.duration)}</span> : null}
     </>
   );
 }
