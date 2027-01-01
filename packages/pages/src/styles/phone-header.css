@@ -65,6 +65,34 @@
   .interspan-page[data-phone-header="title"] > .interspan-header[data-open] > .interspan-header-home {
     display: flex;
   }
+  /* A search that stands beside the logo in the sidebar stands there in the open menu too, as an icon, and gives up its row. */
+  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header[data-open] .interspan-command-trigger:has(> .interspan-command-trigger-icon) {
+    display: inline-flex;
+    flex: none;
+    justify-content: center;
+    inline-size: var(--interspan-size-target);
+    block-size: var(--interspan-size-target);
+    color: var(--interspan-color-text);
+  }
+  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header .interspan-command-trigger-icon {
+    display: flex;
+    inline-size: var(--interspan-size-icon);
+    block-size: var(--interspan-size-icon);
+  }
+  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header .interspan-command-trigger-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header .interspan-command-trigger-icon + .interspan-command-trigger-label {
+    position: absolute;
+    inline-size: var(--interspan-size-line);
+    block-size: var(--interspan-size-line);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-menu > .interspan-menu-phone:has(> .interspan-command-trigger > .interspan-command-trigger-icon) {
+    display: none;
+  }
   /* The main action is its icon alone, as quiet as the menu beside it. Its words are still read out. */
   .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions > .interspan-button:has(> .interspan-button-icon) {
     inline-size: var(--interspan-size-target);

@@ -91,6 +91,22 @@ const uses = {
       return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
     }, true);
   },
+  async phoneSearch(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    const search = p.getByRole("button", { name: "Search" });
+    await is("Over the work there is no search", (n) => n, 0, await search.count());
+    await p.getByRole("button", { name: "Menu" }).click();
+    await is("The open menu has one search", (n) => n, 1, await search.count());
+    await is("It stands in the top line, one target before the main action", () => {
+      const box = (selector) => document.querySelector(`.interspan-header ${selector}`).getBoundingClientRect();
+      const from = box(".interspan-command-trigger"), to = box(".interspan-header-actions > .interspan-button");
+      return [from.width, from.height, to.left - from.left, to.top - from.top].map(Math.round).join();
+    }, "44,44,44,0");
+    await is("The first place has the keyboard", () => document.activeElement.textContent, "Inbox");
+    await search.click();
+    await p.getByRole("option", { name: "Logs" }).click();
+    await is("A choice closes the menu", () => document.querySelector(".interspan-menu").hasAttribute("data-open"), false);
+  },
   async scrollFade(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const fades = () => getComputedStyle(document.querySelector(".interspan-sidebar .interspan-nav")).maskImage !== "none";
