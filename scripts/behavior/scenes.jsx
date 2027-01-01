@@ -208,6 +208,7 @@ const scenes = {
     </div>
   ),
   // The same with a code too long for a phone beside a short one.
+  underPress: () => <Table label="People" columns={[{ name: "Name", wide: true }, { name: "Role", fold: true }, { name: "Streak", narrow: true }, { name: "Access", under: true }]} rows={["Aman", "Andy"].map((name) => ({ id: name, cells: [name, "Engineering", "4", "Member"], onOpen: () => {} }))} />,
   underCodes: () => <Table label="Props" columns={[{ name: "Prop", nowrap: true }, { name: "What it does", under: true }, { name: "Default", narrow: true }]} rows={[[<I.Code>links, search, actions, nav, apps, secondary, language</I.Code>, "As on Page", "small in an app, else large"], [<I.Code>size</I.Code>, "Its height", "None"]]} />,
   // What folds under a person, a name with an owner and plain words: pictures, a badge, words.
   foldedTable: () => {
