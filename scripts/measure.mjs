@@ -976,6 +976,14 @@ for (const width of [1100, 1440, 1920]) {
   });
   eq("A row's links start under its title", line.start, 0);
   eq("A row's actions stay off its links", Number(line.over >= 0), 1);
+  eq("A part's links start under its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-links[data-level])').evaluate((row) => {
+    const at = (name) => row.querySelector(name).getBoundingClientRect();
+    return at(".interspan-rows-links").left + parseFloat(getComputedStyle(row.querySelector(".interspan-rows-links")).paddingLeft) - at(".interspan-rows-title").left;
+  }), 0);
+  eq("A part's line turns at the middle of its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-rail)').evaluateAll((rows) => Math.max(...rows.map((row) => {
+    const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
+    return Math.abs(row.querySelector("[data-turn]").getBoundingClientRect().bottom - (title.top + title.height / 2));
+  }))), 0, 1);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
