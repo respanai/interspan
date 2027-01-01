@@ -985,6 +985,10 @@ for (const width of [1100, 1440, 1920]) {
   eq("Rows narrow end alignment", Number(await aligned()), 1);
   eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 4);
   eq("Unread sits right after the title", Number((await p.locator('.interspan-rows-head > .interspan-rows-title + .interspan-badge[data-tone="unread"]').count()) > 0), 1);
+  eq("A tag stands 8 after its row's title", await p.getByRole("option", { name: /Alex Chen/ }).evaluate((row) => {
+    const title = row.querySelector(".interspan-rows-title");
+    return title.nextElementSibling.getBoundingClientRect().left - title.getBoundingClientRect().right;
+  }), 8);
   const acting = p.locator(".interspan-rows li[data-actions]").first();
   // Measured inside the row, so a scroll on hover doesn't count as a shift.
   const parts = () => acting.evaluate((li) => {
