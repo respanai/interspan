@@ -1560,6 +1560,11 @@ const uses = {
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
   },
+  async heatStandard(p, is) {
+    const steps = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .interspan-chart-heat`)].map((e) => `${e.dataset.step}${e.dataset.band ? "" : ":" + (e.getAttribute("d").split("M").length - 1)}`).filter((step) => !step.startsWith("0")).join(" "), id);
+    await is("Against a standard, someone's own best day is no more than it is", (it) => it, "1:5 2:1", await steps("low"));
+    await is("A step begins at each third of the standard, and the bands at all of it", (it) => it, "1:1 2:2 3:2 4 4 4", await steps("high"));
+  },
   async heatYears(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
     await phone.goto(p.url());

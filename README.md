@@ -111,7 +111,7 @@ A new component has the fewest props it can, takes no `className` or `style`, is
 
 Semantic versions, one for the whole package. Before 1.0, a minor can break. Notes live in [CHANGELOG.md](CHANGELOG.md).
 
-A pull request says what it changes in a file of its own in [.changes](.changes/README.md) and leaves the version and the changelog alone. Once it is merged, the release workflow gives everything waiting there the next version in a pull request of its own, which merges itself once its checks pass, and publishes it. What is merged meanwhile waits for the version after.
+A pull request says what it changes in a file of its own in [.changes](.changes/README.md) and leaves the version and the changelog alone. Once it is merged, the release workflow gives everything waiting there the next version in a commit of its own, puts that on main once its checks pass, and publishes it. A merge in the meantime joins the same version.
 
 ## Commits
 
