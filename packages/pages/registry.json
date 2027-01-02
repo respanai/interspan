@@ -785,6 +785,7 @@
         "page.tsx",
         "scope-picker.tsx",
         "scope-rows.ts",
+        "menu-swipe.ts",
         "page-scroll.ts",
         "keyboard.ts",
         "sticky-row-place.ts",
@@ -954,6 +955,20 @@
       ],
       "needs": [
         "link"
+      ]
+    },
+    "page-actions": {
+      "files": [
+        "page-actions.tsx",
+        "styles/page-actions.css"
+      ],
+      "needs": [
+        "button",
+        "field",
+        "heading",
+        "menu",
+        "picker",
+        "segmented"
       ]
     },
     "video": {

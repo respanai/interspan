@@ -191,6 +191,7 @@ import page_footer from "./page/footer";
 import page_header from "./page/header";
 import page_logo from "./page/logo";
 import page_navigation from "./page/navigation";
+import pageactions_basic from "./pageactions/basic";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
@@ -504,6 +505,7 @@ export const examples = {
   "page/header": page_header,
   "page/logo": page_logo,
   "page/navigation": page_navigation,
+  "pageactions/basic": pageactions_basic,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "picker/basic": picker_basic,

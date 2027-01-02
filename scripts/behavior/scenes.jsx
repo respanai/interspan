@@ -40,7 +40,40 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
-  // The page's own icons before those two, the last with a tooltip.
+  // What a finger meets on its way across the page: rows that swipe and a part that scrolls sideways.
+  menuSwipe: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" />
+      <Rows label="Chats" items={[{ id: "one", title: "One", onOpen: tell("open"), actions: [{ label: "Archive", icon: <svg viewBox="0 0 16 16" />, onSelect: tell("archive") }] }]} />
+      <div id="wide" style={{ "overflow-x": "auto", overflowX: "auto" }}><div style={{ width: "1000px", height: "40px" }} /></div>
+      {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
+    </Page>
+  ),
+  // Everything a page can do beside its title: words on a desktop, icons on a phone.
+  pageActions: () => {
+    const all = [{ value: "all", label: "Everyone" }, { value: "me", label: "Me" }];
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+        <Heading title="Work" actions={<I.PageActions
+          views={{ label: "Shown", value: "all", options: all, onChange: tell("view") }}
+          filters={[{ label: "Owner", value: "me", options: all, onChange: tell("owner") }, { label: "Box", value: "all", options: all, onChange: tell("box") }]}
+          search={{ label: "Search work", placeholder: "Search", value: "", onChange: tell("query") }}
+          actions={[{ name: "Upload", onSelect: tell("upload") }, { name: "New plan", primary: true, onSelect: tell("new") }]} />} />
+        <Text>Rows</Text>
+      </Page>
+    );
+  },
+  // Something waits in the menu, and its button says so.
+  menuMark: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" attention="2 need attention"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" />
+    </Page>
+  ),
+  // The page's own icons before the main action, the last with a tooltip.
   phoneHeaderIcons: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}

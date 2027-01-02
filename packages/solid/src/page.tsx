@@ -15,6 +15,7 @@ import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./me
 import { AfterName, Badge, Method, type BadgeTone, type HttpMethod, type NameTag } from "./badge";
 import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
+import { showCurrent, swipeMenu } from "./menu-swipe";
 import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
@@ -659,6 +660,8 @@ export function Header(props: {
   /** What in the contents waits for this person, in words: "2 need attention". While the contents are in the menu, its
    * button wears an orange mark and reads the words out. */
   attention?: string;
+  /** Where the menu's button stands in the row, and the side its menu comes in from, also under a finger drawn across the page. end is the default; an app whose places are at its start takes start. */
+  menuSide?: "start" | "end";
   children?: JSX.Element;
 }) {
   const id = createUniqueId();
@@ -669,6 +672,9 @@ export function Header(props: {
   holdPage(open);
   // Read once per change: each read of a brand written inline makes its logo again.
   const brand = createMemo(() => props.brand);
+  // The open menu has a logo of its own: an element stands in one place.
+  const isAtStart = () => props.menuSide === "start";
+  const menuBrand = createMemo(() => (isAtStart() ? props.brand : brand()));
   // Whether there is anything for a menu, read without building what is passed: an element is made only where it is shown.
   const hasMenu = () => Boolean(props.nav || props.links?.length || props.social?.length || "search" in props || "actions" in props || props.apps || props.secondary?.length || props.card || props.account);
   const menuLinks = () => [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
@@ -732,10 +738,8 @@ export function Header(props: {
       // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
       const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
       behind.forEach((el) => el.setAttribute("inert", ""));
-      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")).find((el) => el.getClientRects().length)?.focus({ preventScroll: true });
-      // The page you are on is in view when the menu opens.
-      const here = Array.from(menu.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
-      if (here && here.getBoundingClientRect().bottom > menu.getBoundingClientRect().bottom) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
+      Array.from(menu.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input")).find((el) => el.getClientRects().length && !el.closest(".interspan-menu-brand"))?.focus({ preventScroll: true });
+      showCurrent(menu);
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) close(true);
       };
@@ -751,9 +755,36 @@ export function Header(props: {
     }),
   );
 
+  // A menu at the start also follows a finger drawn across the page.
+  let swipe: ReturnType<typeof swipeMenu> | undefined;
+  onMount(() => {
+    if (!isAtStart() || !sheet || !button) return;
+    swipe = swipeMenu(sheet, button, setOpen);
+    onCleanup(() => swipe?.stop());
+  });
+  createEffect(on(open, () => swipe?.settle()));
+
+  const menuButton = () => (
+    <Show when={hasMenu()}>
+      <button
+        ref={button}
+        class="interspan-header-menu"
+        type="button"
+        aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
+        aria-expanded={open()}
+        aria-controls={id}
+        onClick={() => (open() ? close(true) : setOpen(true))}
+      >
+        <Show when={props.attention}>
+          <span class="interspan-header-attention" />
+        </Show>
+      </button>
+    </Show>
+  );
   return (
     <>
-      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined} data-open={flag(open())}>
+      <header ref={bar} onClick={closeForLink} class="interspan-header" data-menu={hasMenu() ? (props.nav ? "nav" : "phone") : undefined} data-menu-side={props.menuSide} data-open={flag(open())}>
+        <Show when={isAtStart()}>{menuButton()}</Show>
         <HomeMark brand={brand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div class="interspan-header-end">
           <Show when={props.links?.length}>
@@ -782,21 +813,7 @@ export function Header(props: {
           <Show when={"actions" in props}>
             <div class="interspan-header-actions">{props.actions}</div>
           </Show>
-          <Show when={hasMenu()}>
-            <button
-              ref={button}
-              class="interspan-header-menu"
-              type="button"
-              aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
-              aria-expanded={open()}
-              aria-controls={id}
-              onClick={() => (open() ? close(true) : setOpen(true))}
-            >
-              <Show when={props.attention}>
-                <span class="interspan-header-attention" />
-              </Show>
-            </button>
-          </Show>
+          <Show when={!isAtStart()}>{menuButton()}</Show>
         </div>
       </header>
       <Show when={hasMenu()}>
@@ -806,8 +823,12 @@ export function Header(props: {
           class="interspan-menu"
           data-open={open() ? "" : undefined}
           data-for={props.nav ? "nav" : "phone"}
+          data-side={props.menuSide}
           onClick={closeForLink}
         >
+          <Show when={isAtStart()}>
+            <div class="interspan-menu-brand"><HomeMark brand={menuBrand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} /></div>
+          </Show>
           <Show when={props.apps}>{(apps) => <AppRows apps={apps()} />}</Show>
           <Show when={"search" in props}>
             <div class="interspan-menu-phone">{props.search}</div>
@@ -1069,8 +1090,9 @@ type PageShape =
       /** Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
-       * title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while
-       * the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or
+       * title, for an app: the menu's button stands before the title and the main action, as its icon, at the line's end, and
+       * both hold there while the work scrolls; the logo is in the open menu. From a tablet down the menu comes in from the start, by its
+       * button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or
        * as a workspace's toolbar. */
       phoneHeader?: "bar" | "title";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
@@ -1248,6 +1270,7 @@ export function Page(props: PageShape & {
         scope={props.scope}
         account={props.account}
         attention={props.attention}
+        menuSide={props.phoneHeader === "title" ? "start" : undefined}
       >
         <Show when={props.layout === "app" && back()}>{(to) => <Anchor class="interspan-heading-back interspan-header-back" href={to().href} aria-label={to().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
       </Header>

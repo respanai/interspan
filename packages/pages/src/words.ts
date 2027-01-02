@@ -42,6 +42,7 @@ export const WORDS = [
   "Clear {label}",
   "Clear all",
   "Close",
+  "Close search",
   "Code",
   "Comment by {author}",
   "Comparison",

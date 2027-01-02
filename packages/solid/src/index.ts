@@ -81,6 +81,7 @@ export { Writing } from "./writing";
 export { FileGrid, type FileItem } from "./file-grid";
 export { Dropzone } from "./dropzone";
 export { FileButton } from "./file-button";
+export { PageActions, type PageAction, type PageFilter, type PageSearch, type PageViews } from "./page-actions";
 export { Heading, type HeadingFact, type HeadingSize } from "./heading";
 export { Form } from "./form";
 export { Stepper } from "./stepper";
