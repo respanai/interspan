@@ -42,7 +42,8 @@ export type TableState = { kind: "empty"; message: string } | { kind: "error"; m
 export type TableColumn = {
   /** Empty for a column of actions: it is read out as Actions. */
   name: string;
-  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
+  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". With an
+   * icon, the icon stands for it, and a pointer or the keyboard on it brings the name up. */
   hideName?: boolean;
   /** A mark before the name: the person or the agent whose column it is. */
   icon?: ReactNode;
@@ -321,29 +322,32 @@ export function Table(props: {
 
   const nameOf = (c: TableColumn, j: number) => {
     if (!c.name) return <span className="interspan-visually-hidden">{say("Actions")}</span>;
-    if (props.header === false || c.hideName) return <span className="interspan-visually-hidden">{c.name}</span>;
+    const isMark = c.hideName === true && c.icon !== undefined;
+    if (props.header === false || (c.hideName && !isMark)) return <span className="interspan-visually-hidden">{c.name}</span>;
+    const hint = c.hint ?? (isMark ? c.name : undefined);
+    const words = isMark ? <>{c.icon}<span className="interspan-visually-hidden">{c.name}</span></> : c.name;
     const onSort = c.sortable ? props.onSort : undefined;
     const direction = props.sort?.column === j ? props.sort.direction : undefined;
     const name = onSort ? (
       <button
         type="button"
         className="interspan-table-sort"
-        data-hint={flag(c.hint !== undefined)}
+        data-hint={flag(hint !== undefined)}
         data-direction={direction}
         onClick={() => onSort(nextSort(c, j, direction))}
       >
-        {c.name}
+        {words}
       </button>
-    ) : c.hint !== undefined ? (
+    ) : hint !== undefined ? (
       // Focusable, so the hint opens from the keyboard too.
       <button type="button" data-hint="">
-        {c.name}
+        {words}
       </button>
     ) : (
-      c.name
+      words
     );
-    const said = c.hint !== undefined ? <Tooltip content={c.hint}>{name}</Tooltip> : name;
-    return c.icon ? <span className="interspan-table-mark">{c.icon}{said}</span> : said;
+    const said = hint !== undefined ? <Tooltip content={hint}>{name}</Tooltip> : name;
+    return c.icon ? <span className="interspan-table-mark">{isMark ? null : c.icon}{said}</span> : said;
   };
 
   const { paging } = props;

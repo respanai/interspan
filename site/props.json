@@ -4639,6 +4639,11 @@
    "required": true,
    "doc": "Lines removed.",
    "type": ""
+  },
+  "total": {
+   "required": false,
+   "doc": "Both together first, in a column of its own.",
+   "type": "boolean"
   }
  },
  "AgentWorkspace": {
