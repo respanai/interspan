@@ -137,10 +137,35 @@ a.interspan-message-run-author {
 /* What a person wears belongs to their name, and leads where it leads. */
 .interspan-message-run-author:has(> .interspan-message-run-name) {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--interspan-space-4) var(--interspan-space-12);
+  gap: var(--interspan-space-12);
   min-inline-size: 0;
+}
+/* A person's line is one line at any width: their name, what they wear and the time. Where it is short the name is cut, then a plate. */
+.interspan-message-run-who:has(.interspan-avatar-marks):not(:has(> .interspan-message-run-source)) {
+  flex-wrap: nowrap;
+}
+.interspan-message-run-who:has(.interspan-avatar-marks) > .interspan-message-run-meta {
+  flex: none;
+}
+.interspan-message-run-author > .interspan-message-run-name {
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.interspan-message-run-author > .interspan-avatar-marks {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  max-inline-size: 100%;
+}
+.interspan-message-run-author > .interspan-avatar-marks:has(.interspan-award-plate) {
+  flex-shrink: 1;
+}
+.interspan-message-run-author > .interspan-avatar-marks :has(.interspan-award-plate) {
+  min-inline-size: 0;
+}
+.interspan-message-run-author > .interspan-avatar-marks .interspan-row {
+  flex-wrap: nowrap;
 }
 /* The name reaches over the picture and the gap between them: one thing to point at and to press. */
 .interspan-message-run:not([data-hide-avatar], [data-role="assistant"]) :is(a, [tabindex]).interspan-message-run-author {

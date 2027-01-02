@@ -4100,6 +4100,11 @@
    "required": false,
    "doc": "The name stands beside it.",
    "type": "boolean"
+  },
+  "showCount": {
+   "required": false,
+   "doc": "The picture alone: how many right after it, as one thing that never parts over two lines. A streak's flame and its days.",
+   "type": "boolean"
   }
  },
  "NewAwards": {
