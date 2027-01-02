@@ -33,6 +33,9 @@
   .interspan-choice-option input[type="checkbox"]:indeterminate::after {
     background: ButtonText;
   }
+  .interspan-table > tbody > tr > td::before {
+    display: none;
+  }
   .interspan-table > tbody > tr:is([data-selected], [data-current]) > td:first-child {
     box-shadow: none;
     outline: var(--interspan-size-line) solid Highlight;

@@ -21,6 +21,8 @@ type Shared<R> = {
   format?: ChartFormat;
   /** What a value adds up, when it is more than one thing. The tooltip then lists those above 0 by name in place of the sum. */
   parts?: readonly HeatPart<R>[];
+  /** What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each step below begins at half of the one over it. Left out, a chart's cells are ranked among themselves. */
+  standard?: number;
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
   /** The time zone the rows are counted in. Left out, it is the TimeZone around it. An hour is read with its name, and a day where the TimeZone around it is another. */
@@ -54,21 +56,21 @@ const DAY = 86_400_000;
 /** Between cells, and the ring around the one in focus. */
 const GAP = 2;
 
-/** One cell. Its step is 0 for none, 1 to 3, and 4 for the few best. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. */
+/** One cell. Its step is 0 for none, 1 to 4, and 5 for the few best or those up to the standard. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. */
 export type HeatCell = { row?: HeatDay | HeatHour; value: number; step: number; day?: string; weekday: number; hour: number; isOut?: boolean; isLatest?: boolean };
 
 /**
- * The most a step from 1 to 3 holds. Half the cells with anything in them are the first step, up to three quarters the second,
- * all but the best twentieth the third. They go by rank, so one huge day leaves the rest as they were. Of a few cells the
- * best alone stands over the third, and cells all alike are all the first.
+ * The most a step from 1 to 4 holds. Each quarter of the cells with anything in them is a step, and of the last one the best
+ * twentieth stand over it. They go by rank, so one huge day leaves the rest as they were. Of a few cells the
+ * best alone stands over the fourth, and cells all alike are all the first.
  */
 function limitsOf(values: number[]): number[] {
   const ranked = values.filter((v) => v > 0).sort((a, b) => a - b);
-  return [0.5, 0.75, 0.95].map((part) => ranked[Math.max(0, Math.min(Math.ceil(ranked.length * part) - 1, ranked.length - 2))] ?? 0);
+  return [0.25, 0.5, 0.75, 0.95].map((part) => ranked[Math.max(0, Math.min(Math.ceil(ranked.length * part) - 1, ranked.length - 2))] ?? 0);
 }
 
 /** Every cell in order: day after day from a Sunday 52 weeks back or the one a year starts after, or hour after hour from Sunday's first. */
-export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour)[], year?: number): HeatCell[] {
+export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour)[], year?: number, standard?: number): HeatCell[] {
   const cells: HeatCell[] = [];
   if (!rows.length) return cells;
   if (by === "day") {
@@ -96,7 +98,8 @@ export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour
       if (cell) Object.assign(cell, { row, value: row.value });
     }
   }
-  const limits = limitsOf(cells.map((cell) => cell.value));
+  // Against a standard, each step is twice the one before, so light days differ too. Parts that add up to it may fall a rounding short.
+  const limits = standard === undefined ? limitsOf(cells.map((cell) => cell.value)) : [8, 4, 2, 1].map((part) => standard / part - standard * 1e-9);
   for (const cell of cells) if (cell.value > 0) cell.step = 1 + limits.filter((most) => cell.value > most).length;
   return cells;
 }
@@ -208,20 +211,20 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
       .join(""),
     /** One path for each step, and three for the last: its bands. */
     paths: (() => {
-      const paths = ["", "", "", ""];
+      const paths = ["", "", "", "", ""];
       const bands = ["", "", ""];
       const [across, down] = [size / BITS, tall / BITS];
       cells.forEach((cell, i) => {
         if (i < start) return;
         const { x, y } = placeOf(i);
-        if (cell.step < 4) paths[cell.step] += `M${x},${y}h${size}v${tall}h${-size}z`;
+        if (cell.step < 5) paths[cell.step] += `M${x},${y}h${size}v${tall}h${-size}z`;
         else for (const bit of BAND_BITS) bands[bit.band] += `M${x + bit.x * across},${y + bit.y * down}h${bit.length * across}v${down}h${-bit.length * across}z`;
       });
       for (let i = count; i < whole; i++) {
         const { x, y } = placeOf(i);
         paths[0] += `M${x},${y}h${size}v${tall}h${-size}z`;
       }
-      return [...paths.map((d, step) => ({ step, band: undefined, d })), ...bands.map((d, band) => ({ step: 4, band, d }))].filter((path) => path.d);
+      return [...paths.map((d, step) => ({ step, band: undefined, d })), ...bands.map((d, band) => ({ step: 5, band, d }))].filter((path) => path.d);
     })(),
     /** The cell under a point of the grid. None where no day has come yet, or before the year. */
     cellAt(x: number, y: number): number | null {

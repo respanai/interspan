@@ -214,6 +214,11 @@
    "required": false,
    "doc": "What it is, in a few words. Read out where it is not shown.",
    "type": ""
+  },
+  "tone": {
+   "required": false,
+   "doc": "unread: where what you have not seen starts. The word and the lines take the unread mark's color.",
+   "type": "unread"
   }
  },
  "VisuallyHidden": {
@@ -717,6 +722,18 @@
   "priority": {
    "required": false,
    "doc": "How many of the first load at once.",
+   "type": ""
+  }
+ },
+ "OrgChart": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a few words. Read out where it is not shown.",
+   "type": ""
+  },
+  "people": {
+   "required": true,
+   "doc": "Who reports to nobody: most often one person.",
    "type": ""
   }
  },
@@ -1277,8 +1294,8 @@
   },
   "longPress": {
    "required": false,
-   "doc": "For a message's `actions`. On touch the button steps out of sight, and a finger that rests on the message opens the menu as a sheet from the window's foot. A screen reader still finds the button. Rows and a sidebar's rows do this on their own.",
-   "type": "boolean"
+   "doc": "For a message's `actions`. On touch the button steps out of sight, and a finger that rests on the message opens the menu as a sheet from the window's foot. A screen reader still finds the button. Rows and a sidebar's rows do this on their own. As words it is the name of what the menu acts on, over the actions: the sheet may cover the thing itself.",
+   "type": ""
   },
   "aria-describedby": {
    "required": false,
@@ -1290,6 +1307,11 @@
   "label": {
    "required": true,
    "doc": "What it is, in a few words. Read out where it is not shown.",
+   "type": ""
+  },
+  "title": {
+   "required": false,
+   "doc": "The name of what it acts on, over the actions where a long press opens them: the sheet may cover the thing itself.",
    "type": ""
   },
   "items": {
@@ -1479,7 +1501,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral, unread"
+   "type": "error, warning, success, unread, attention, neutral"
   },
   "mono": {
    "required": false,
@@ -1490,6 +1512,11 @@
    "required": false,
    "doc": "How it stands, drawn before the words.",
    "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"
+  },
+  "color": {
+   "required": false,
+   "doc": "A color from the data source, for the mark, in place of the tone's, with the fill tinted to match: one a person chose for this state elsewhere. Only three or six hex digits with a leading # are accepted.",
+   "type": ""
   },
   "children": {
    "required": true,
@@ -1526,6 +1553,11 @@
    "required": true,
    "doc": "What it means, which picks its color.",
    "type": "error, warning, success, attention, neutral"
+  },
+  "color": {
+   "required": false,
+   "doc": "A color from the data source, in place of the tone's: one a person chose for this state elsewhere. Only three or six hex digits with a leading # are accepted.",
+   "type": ""
   },
   "label": {
    "required": true,
@@ -3379,6 +3411,33 @@
    "type": ""
   }
  },
+ "PageActions": {
+  "views": {
+   "required": false,
+   "doc": "",
+   "type": ""
+  },
+  "filters": {
+   "required": false,
+   "doc": "",
+   "type": ""
+  },
+  "search": {
+   "required": false,
+   "doc": "",
+   "type": ""
+  },
+  "actions": {
+   "required": false,
+   "doc": "Most used last, where the line ends.",
+   "type": ""
+  },
+  "more": {
+   "required": false,
+   "doc": "What is used less, in a menu at the end.",
+   "type": ""
+  }
+ },
  "Heading": {
   "size": {
    "required": false,
@@ -3879,6 +3938,11 @@
    "doc": "Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer.",
    "type": ""
   },
+  "presence": {
+   "required": false,
+   "doc": "Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring.",
+   "type": "active, away, offline"
+  },
   "showName": {
    "required": false,
    "doc": "The name stands beside it.",
@@ -3944,6 +4008,11 @@
    "required": false,
    "doc": "What is picked: the decoration on the face, the banner behind it, or both as one when left out. Use one picker for each to let people mix them.",
    "type": "face, banner"
+  },
+  "other": {
+   "required": false,
+   "doc": "What they wear on the other part, shown on every tile, so each choice is seen with what it joins.",
+   "type": ""
   },
   "name": {
    "required": true,
@@ -4167,6 +4236,11 @@
   "showName": {
    "required": false,
    "doc": "The name stands beside it.",
+   "type": "boolean"
+  },
+  "showCount": {
+   "required": false,
+   "doc": "The picture alone: how many right after it, as one thing that never parts over two lines. A streak's flame and its days.",
    "type": "boolean"
   }
  },
@@ -4588,6 +4662,11 @@
   "dimmed": {
    "required": false,
    "doc": "Steps back, as a message that was replaced.",
+   "type": "boolean"
+  },
+  "mentioned": {
+   "required": false,
+   "doc": "It names the reader: a blue wash with a rule at its start, from edge to edge of the column. Give a message that does a run of its own.",
    "type": "boolean"
   },
   "variant": {
@@ -5062,6 +5141,11 @@
   "parts": {
    "required": false,
    "doc": "What a value adds up, when it is more than one thing. The tooltip then lists those above 0 by name in place of the sum.",
+   "type": ""
+  },
+  "standard": {
+   "required": false,
+   "doc": "What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each step below begins at half of the one over it. Left out, a chart's cells are ranked among themselves.",
    "type": ""
   },
   "loading": {

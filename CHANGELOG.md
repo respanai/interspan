@@ -2,6 +2,73 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.210.0 (2027-01-02)
+
+A long press marks the row it is for, and names it
+
+- Page: the row a long press opened a sheet for is filled at its own height, also with pages under it, and a group's name too.
+- Page: `links` take `actions`, opened when a finger rests on the row.
+- Menu, Rows, Table, Page: the sheet of a long press starts with the name of what it acts on. `longPress` takes it as words, ContextMenu as `title`.
+- Menu: the picked option of a choice no longer looks pressed when a sheet opens.
+- ContextMenu, Table: a thumb that trembles still opens the sheet, and the phone no longer selects words or lifts a link under it.
+- MessageRun: the whole line of a message answers a long press, from edge to edge, with its name, its picture and the space under it, and is filled while its sheet is open.
+- The same in `@interspan/solid`.
+
+## 0.209.0 (2027-01-02)
+
+Unread rows are found, wherever they are in the list
+
+- Table: the fill of a row that is pressed, under a pointer, chosen or open lies over the line above it and the one below, out to both edges. The line below stuck out under it before, and was shorter than it.
+- Toaster: below 640 pixels, toasts rise above an AppFrame's foot, so the controls or the prompt there stay in view and in reach.
+- Page: while unread rows are out of sight in the sidebar or the phone's menu, a small button at that edge says how many ("3 unread") and goes to the nearest. It lies over the rows and moves none.
+- Page: `strong` on a page in the contents sets its name in bold ink without a badge, for one whose icon already says that it waits for you.
+- Separator: `tone="unread"` draws the line and its words in the unread mark's color, for where new messages start.
+- Table: a column's `icon` stands level with the other names, keeps its size in a narrow column, and the sort's arrow goes before it.
+- Stat: a DiffStat in its `note` has a line of its own, from the number's edge.
+- The same in `@interspan/solid`.
+
+## 0.208.0 (2027-01-02)
+
+A frame and a background seen together while picking
+
+- MessageRun: `mentioned` gives a message that names the reader a blue wash with a rule at its start, from edge to edge of the column. Two in a row are one.
+- Avatar, Rows and Page's account take `presence`: active, away or offline, as a dot on the picture's corner.
+- A page in a sidebar takes `trail`: a word or two at the row's end, such as how long ago.
+- DecorationPicker: with `other`, a picker of one part shows what the person wears on the other on every tile, so a frame is judged on their background and a background behind their frame.
+- The same in `@interspan/solid`.
+- `StatusMark`, `Badge`, and the status and badge of `Rows` take a `color` from the data source, such as the one chosen for a status in Linear.
+- `circle-loading` turns half as fast, as a list can hold many.
+
+## 0.207.0 (2027-01-02)
+
+A team as a chart
+
+- Page: the header's paper and its fade reach the window's edges, and the held title's reach a gutter past the column, so what hangs out of the column passes under them: an Avatar's decoration showed beside the bar while a profile scrolled.
+- PageActions: a page's views, filters, search and buttons in a Heading's `actions`, in one order on every page. On a phone they are icons on the title's line, and the search opens a field under it.
+- OrgChart: who reports to whom, joined by lines. Side by side where there is room, one list with each level set in on a phone.
+- The same in `@interspan/solid`.
+- Heatmap: `standard`, one number for what a strong cell holds. Each step begins at half of the next, and from it on a cell takes the bands. Without it a chart's cells are still ranked among themselves.
+- Heatmap: one more color, blue between teal and purple, so a chart of light days still shows which were lighter.
+
+## 0.206.0 (2027-01-02)
+
+A streak keeps its number
+
+- Page: on a phone the prompt and the messages over it rise and fall with the keyboard as one piece, and the title holds still. An iPhone used to slide the whole page up and put it back once the keyboard stood, and to leave the box in the air until the keyboard was gone.
+- Page: a finger that pulls the messages down onto the box puts the keyboard away.
+- Award: `showCount` puts how many right after the picture, as one thing that never parts over two lines. A streak's flame and its days.
+- MessageRun: a person's name, what they wear and the time stay on one line at any width. Where it is short the name is cut, then an honor's plate.
+- ProfileHeader: on a phone, in an app whose menu stands at the start of the title's row, `back` stands after the menu's button. It lay under it and could not be pressed.
+- The same in `@interspan/solid`.
+- Table: on a phone, the last row of a table with a column under the rest draws one line at its foot, not one under each of its cells.
+
+## 0.205.0 (2027-01-02)
+
+A new version that is hard to miss
+
+- Page: `update` is a blue button with a rocket that lifts off as it comes and under a pointer. In the sidebar it stands over the account; on a phone it is in the title's row, as its word and the rocket, or the rocket alone where the title needs the room.
+- The same in `@interspan/solid`.
+
 ## 0.204.0 (2027-01-02)
 
 A person's page starts with them

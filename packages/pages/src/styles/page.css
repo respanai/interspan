@@ -120,12 +120,14 @@
     padding-block-end: var(--interspan-space-16);
     margin-block-end: calc(var(--interspan-space-16) * -1);
     background: var(--interspan-color-bg);
+    /* Its paper reaches a gutter past the column, over what hangs out of it: an Avatar's decoration, a row's tint. */
+    border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-gutter);
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before,
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
     content: "";
     position: absolute;
-    inset-inline: 0;
+    inset-inline: calc(var(--interspan-layout-gutter) * -1);
     pointer-events: none;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before {
@@ -585,6 +587,14 @@
   flex: none;
   min-block-size: var(--interspan-size-header);
   background: var(--interspan-color-bg);
+}
+/* A page's header: its paper and its fade reach the window's edges, over what hangs out of the column, such as an Avatar's
+   decoration or a row's tint. */
+.interspan-page > .interspan-header {
+  border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-margin);
+}
+.interspan-page > .interspan-header::after {
+  inset-inline: calc(var(--interspan-layout-margin) * -1);
 }
 /* Safari has clip without its margin, and cuts what hangs past the row: the menu's mark of what waits, and half of a target. */
 @supports not (overflow-clip-margin: var(--interspan-layout-margin)) {
@@ -1174,9 +1184,10 @@
    the same step as between links: one value, so the name can never sit closer to its links than they sit to each other. */
 .interspan-nav {
   --interspan-nav-step: var(--interspan-space-24);
+  --nav-gap: var(--interspan-space-64);
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-64);
+  gap: var(--nav-gap);
 }
 .interspan-nav ul {
   display: flex;
@@ -1230,7 +1241,7 @@
   --menu-section: calc(var(--interspan-size-target) + var(--interspan-space-16) - 1cap);
 }
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-menu .interspan-nav {
-  gap: var(--menu-section);
+  --nav-gap: var(--menu-section);
 }
 .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-menu > :is(.interspan-sidebar-links, .interspan-menu-account) {
   margin-block-start: calc(var(--menu-section) - var(--interspan-space-40));
@@ -1834,10 +1845,26 @@
 .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] { display: flex; align-items: center; gap: var(--interspan-space-8); }
 .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow, .interspan-after-name) { min-inline-size: 0; text-box: trim-both cap alphabetic; }
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-badge] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow, .interspan-after-name) { flex: 1; min-inline-size: 0; overflow-x: clip; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
+.interspan-nav a[data-strong],
 .interspan-nav :is(a, .interspan-nav-folder > button):has(> .interspan-nav-badge > .interspan-badge[data-tone="unread"]) {
   color: var(--interspan-color-text);
   font-weight: var(--interspan-font-weight-unread);
 }
+/* Unread rows out of sight: a button over the list's edge, clear of its fade. It takes no height, and gives back the gap it
+   stands in, so no row moves as it comes and goes. */
+.interspan-nav-unseen {
+  position: sticky;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  block-size: 0;
+  pointer-events: none;
+}
+.interspan-nav-unseen > * { flex: none; pointer-events: auto; }
+.interspan-nav-unseen[data-where="above"] { inset-block-start: var(--nav-unseen-above); align-items: flex-start; margin-block-end: calc(var(--nav-gap) * -1); }
+.interspan-nav-unseen[data-where="below"] { inset-block-end: var(--nav-unseen-below); align-items: flex-end; margin-block-start: calc(var(--nav-gap) * -1); }
+.interspan-sidebar .interspan-nav { --nav-unseen-above: var(--interspan-space-24); --nav-unseen-below: var(--interspan-space-24); }
+.interspan-menu .interspan-nav { --nav-unseen-above: calc(var(--interspan-space-8) * -1); --nav-unseen-below: calc(var(--interspan-space-40) * -1); }
 /* With a tag the name takes only its own room, so the tag stands right after it and only the badge goes to the end. */
 .interspan-nav a[data-tag] { display: flex; align-items: center; gap: var(--interspan-space-8); }
 .interspan-nav a[data-tag] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-after-name) { flex: 0 1 auto; min-inline-size: 0; text-box: trim-both cap alphabetic; }
@@ -1848,5 +1875,5 @@
 .interspan-nav-badge > .interspan-badge[data-tone="unread"] { margin-inline: calc((var(--interspan-size-icon) - var(--interspan-size-square)) / 2); }
 .interspan-nav-folder > button > .interspan-nav-badge { order: 1; }
 /* How much is new: quieter than the name it follows, before the mark, so the marks of all rows stay in one column. */
-.interspan-nav-count { color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
+.interspan-nav-count { white-space: nowrap; color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
 }

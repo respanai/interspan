@@ -70,6 +70,22 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
+  // Everything a page can do beside its title: words on a desktop, icons on a phone.
+  pageActions: () => {
+    const all = [{ value: "all", label: "Everyone" }, { value: "me", label: "Me" }];
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+        <Heading title="Work" actions={<I.PageActions
+          views={{ label: "Shown", value: "all", options: all, onChange: tell("view") }}
+          filters={[{ label: "Owner", value: "me", options: all, onChange: tell("owner") }, { label: "Box", value: "all", options: all, onChange: tell("box") }]}
+          search={{ label: "Search work", placeholder: "Search", value: "", onChange: tell("query") }}
+          actions={[{ name: "Upload", onSelect: tell("upload") }, { name: "New plan", primary: true, onSelect: tell("new") }]} />} />
+        <Text>Rows</Text>
+      </Page>
+    );
+  },
   // Something waits in the menu, and its button says so.
   menuMark: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" attention="2 need attention"
@@ -116,6 +132,21 @@ const scenes = {
       <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side"
         nav={{ groups: [{ name: "Work", items: Array.from({ length: many() ? 60 : 3 }, (_, i) => ({ name: `Place ${i}`, href: `/${i}` })) }], current: "/none" }}>
         <Heading title="Work" />
+      </Page>
+    );
+  },
+  // A list longer than the window, with unread rows at both ends and in the middle.
+  unreadAway: () => {
+    const [read, setRead] = useValue(false);
+    window.read = () => setRead(true);
+    const unread = { label: "Unread", tone: "unread" };
+    const at = (i) => ({ name: `Place ${i}`, href: `#${i}`, ...(!read() && [1, 30, 50, 55].includes(i) ? { badge: unread } : {}), ...(i === 2 ? { strong: true } : {}) });
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" menuSide="start"
+        actions={<Button variant="secondary" onClick={nothing}>New chat</Button>}
+        nav={{ groups: [{ name: "First", items: Array.from({ length: 30 }, (_, i) => at(i)) }, { name: "Second", items: Array.from({ length: 30 }, (_, i) => at(i + 30)) }], current: "/none" }}>
+        <Heading title="Work" />
+        <I.Separator label="14 new messages" tone="unread" />
       </Page>
     );
   },
@@ -218,6 +249,8 @@ const scenes = {
         { art: "crown", tier: "legendary", name: "Crown", earned: count() > 0, description: "First" }]} />
       <div id="face"><I.DecorationPicker label="Frame" hideLabel part="face" name="Maya" value={undefined} onChange={tell("face")} items={[{ art: "bolts", tier: "rare", name: "Frame bolts", earned: true }]} /></div>
       <div id="banner"><I.DecorationPicker label="Background" hideLabel part="banner" name="Maya" value="bolts" onChange={nothing} items={[{ art: "bolts", tier: "rare", name: "Background bolts", earned: true }]} /></div>
+      <div id="face-on"><I.DecorationPicker label="Frame" hideLabel part="face" other={{ art: "leaves", tier: "common" }} name="Maya" value={null} onChange={nothing} items={[{ art: "bolts", tier: "rare", name: "On theirs", earned: true }]} /></div>
+      <div id="banner-behind"><I.DecorationPicker label="Background" hideLabel part="banner" other={{ art: "leaves", tier: "common" }} name="Maya" value="bolts" onChange={nothing} items={[{ art: "bolts", tier: "rare", name: "Behind theirs", earned: true }]} /></div>
       <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }, { art: "honorGoat", tier: "honor", name: "GOAT", count: 1, description: "Ever" }]} />
       <I.Award tier="honor" art="honorCrown" name="Top eng" count={2} href="#maya" />
       <I.Award tier="honor" art="honorTen" name="10x engineer" count={1} />
@@ -276,6 +309,13 @@ const scenes = {
     </div>;
   },
   // Two years of days, and one of them at a time.
+  heatStandard: () => {
+    const week = (best) => [0, best / 10, best / 8, best / 4, best * 0.4, best / 2, best].map((value, i) => ({ day: `2026-11-0${i + 1}`, value }));
+    return <div id="heat" style={{ width: "900px" }}>
+      <div id="low"><Heatmap label="Low" by="day" data={week(1)} standard={4} /></div>
+      <div id="high"><Heatmap label="High" by="day" data={week(4)} standard={4} /></div>
+    </div>;
+  },
   heatYears: () => {
     const [year, setYear] = useValue(2026);
     window.showYear = (next) => setYear(() => next);

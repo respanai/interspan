@@ -1,9 +1,10 @@
 # Releases every version on main that npm does not have yet, oldest first: a GitHub release with the packed packages, then
 # npm. The version comes from packages/pages/package.json and the notes from its section in CHANGELOG.md. The docs send
 # SolidJS readers to the release's interspan-solid tarball while that package is not on npm.
-# Pull requests leave their notes in .changes. "version" gives what waits there the next version, in a pull request from
-# release/next, and has Check run on it. When that passes, auto-merge.yml merges it and starts this again. What is merged
-# meanwhile waits for the version after it, so merges that follow fast on each other never hold a release up.
+# Pull requests leave their notes in .changes. "version" gives what waits there the next version, in a commit on
+# release/next, which Check runs on. When that passes, Check itself puts the commit on main and starts this again. It is
+# pushed with RELEASE_TOKEN, a personal token that can write to this repository alone. Checks on what the workflow's own
+# token pushes never count as required ones, and the organization allows neither deploy keys nor pull requests by Actions.
 # No build tool ever runs beside a credential: "build" runs the repository's code with a read-only token, "publish" only
 # uploads the finished tarballs, and "version" runs one script of main's that needs nothing installed.
 name: release
@@ -19,9 +20,8 @@ jobs:
   version:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      actions: write
-      pull-requests: write
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,21 +48,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          VERSION: ${{ steps.write.outputs.version }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
-          # A version being checked is left alone. Starting it over at each merge would keep it from ever being done.
+          if [ -z "$RELEASE_TOKEN" ]; then echo "::warning::There is no RELEASE_TOKEN, so the version waits for a pull request opened by hand"; exit 0; fi
+          # A commit can only go straight on top of main. One that is being checked on top of this same main stands, and one
+          # from before the last merge can't land any more, so a new one takes its place.
           if sha=$(gh api "repos/$GH_REPO/git/ref/heads/release/next" --jq .object.sha 2>/dev/null); then
-            running=$(gh api "repos/$GH_REPO/actions/workflows/check.yml/runs?event=workflow_dispatch&head_sha=$sha" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
-            if [ "$running" -gt 0 ]; then echo "$sha is being checked"; exit 0; fi
+            parent=$(gh api "repos/$GH_REPO/commits/$sha" --jq '.parents[0].sha')
+            running=$(gh api "repos/$GH_REPO/actions/workflows/check.yml/runs?event=push&head_sha=$sha" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            if [ "$parent" = "$(git rev-parse HEAD^)" ] && [ "$running" -gt 0 ]; then echo "$sha is being checked"; exit 0; fi
           fi
+          export GH_TOKEN="$RELEASE_TOKEN"
           gh auth setup-git
           git push --force "https://github.com/$GH_REPO.git" HEAD:refs/heads/release/next
-          title="chore(release): $VERSION"
-          number=$(gh pr list --head release/next --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$number" ]; then gh pr edit "$number" --title "$title"
-          else gh pr create --head release/next --base "$BASE_BRANCH" --title "$title" --body "The version for what waits in \`.changes\`. It merges itself once Check passes."; fi
-          gh workflow run check.yml --ref release/next
   build:
     runs-on: ubuntu-latest
     permissions:

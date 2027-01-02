@@ -2,20 +2,21 @@ name: Check
 on:
   pull_request:
   push:
-    branches: [main]
-  # The release workflow checks its version commit this way: what its token pushes starts nothing by itself.
+    # The release workflow pushes its version commit to release/next.
+    branches: [main, release/next]
+  # "land" has main checked this way: what its token puts there starts nothing by itself.
   workflow_dispatch:
 permissions:
   contents: read
 # A newer version commit takes the place of the one being checked. Every other run stands alone.
 concurrency:
-  group: check-${{ github.event_name == 'workflow_dispatch' && github.ref || github.run_id }}
+  group: check-${{ (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/release/next') && github.ref || github.run_id }}
   cancel-in-progress: true
 jobs:
   # Every commit is Andy's, with no co-author or tool trailers, and reads type(scope): subject. The pull request title
   # is checked too, since a squash merge takes it as the commit's subject.
   commits:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' || github.ref == 'refs/heads/release/next'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,11 +33,52 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # A version commit changes numbers and notes on top of a main whose pull requests were all measured. Leaving the browser
+      # out lets it land before the next merge. "land" has main measured right after.
+      - name: See if only the version changed
+        id: only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/release/next'
+        run: |
+          git fetch -q --depth=2 origin "$GITHUB_SHA"
+          others=$(git diff --name-only HEAD^ HEAD | grep -vE '^(\.changes/[^/]+\.md|CHANGELOG\.md|package-lock\.json|packages/(pages|react|solid)/package\.json|packages/pages/registry\.json|skills/interspan/SKILL\.md)$' || true)
+          if [ -z "$others" ]; then echo "version=true" >> "$GITHUB_OUTPUT"; else echo "$others"; fi
       - run: npm ci
       - run: npm run lint:react
       - run: npm run build
       - run: npm run typecheck
       # tokens.css is generated. A change to tokens.ts must be committed with it.
       - run: git diff --exit-code packages/pages/src/tokens.css
-      - run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
-      - run: npm run measure
+      - if: steps.only.outputs.version != 'true'
+        run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
+      - if: steps.only.outputs.version != 'true'
+        run: npm run measure
+  # Puts a version commit that passed on main, then releases it. main's own protection still decides: it takes only a commit
+  # whose checks passed, and only straight on top of what it has. Checks count there
+  # only when a push or a pull request started them, never from a run that was dispatched.
+  land:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/next'
+    needs: [commits, check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Put the version on main and release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # GitHub can take a while to count checks that have just passed, and refuses the commit until then.
+          for try in $(seq 12); do
+            if gh api -X PATCH "repos/$GH_REPO/git/refs/heads/$BASE_BRANCH" -f sha="$GITHUB_SHA" -F force=false --silent; then
+              gh workflow run check.yml --ref "$BASE_BRANCH"; break
+            fi
+            # Anything but a merge that got there first is real.
+            if [ "$(gh api "repos/$GH_REPO/compare/$BASE_BRANCH...$GITHUB_SHA" --jq .status)" != ahead ]; then
+              echo "$BASE_BRANCH moved on. The release makes a new version commit on top of it."; break
+            fi
+            if [ "$try" = 12 ]; then exit 1; fi
+            sleep 10
+          done
+          gh workflow run release.yml --ref "$BASE_BRANCH"

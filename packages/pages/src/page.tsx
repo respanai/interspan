@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
 import { watchKeyboard } from "./keyboard";
 import { useScrollState } from "./scroll-state";
-import { Avatar } from "./avatar";
+import { Avatar, type Presence } from "./avatar";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
@@ -20,15 +20,17 @@ import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
 import { showCurrent, swipeMenu } from "./menu-swipe";
 import { observeAppScroll } from "./page-scroll";
+import { NONE_AWAY, showUnread, watchUnread, type UnreadAway } from "./unread-rows";
 import { say } from "./words";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them, or always with `open`, as a channel's
  * threads. An `icon` (16, drawn in currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. A `tag` stands
- * right after the name and says what to know of whose page it is, as OOO; a `badge` ends the row. */
+ * right after the name and says what to know of whose page it is, as OOO; `trail`, a word or two such as how long ago, and a `badge` end the row. An unread badge sets
+ * the name in bold ink; `strong` does so without one, for a page whose icon already says that it waits for you. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; tag?: NameTag; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
-  | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never };
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; tag?: NameTag; trail?: string; badge?: { label: string; tone: BadgeTone }; strong?: true; items?: NavItem[]; open?: true }
+  | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never; trail?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
  * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
  * pages that wait for you: a badge with the tone unread, warning or error. */
@@ -62,8 +64,9 @@ function hereIn(groups: NavGroup[], current: string) {
 }
 
 /** One of the site's main places, on the right of the header. `unread` is how much is new there: in a sidebar or a menu the
- * name stands out as an unread row's does, and the count and the unread mark end the row. At 0 it is a row like the others. */
-export type HeaderLink = { name: string; href: string; icon?: ReactNode; current?: boolean; unread?: number };
+ * name stands out as an unread row's does, and the count and the unread mark end the row. At 0 it is a row like the others.
+ * `actions` open there when a finger rests on the row. With a pointer a right click stays the browser's, as on any link. */
+export type HeaderLink = { name: string; href: string; icon?: ReactNode; current?: boolean; unread?: number; actions?: MenuItem[] };
 
 /** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
 export type LogoSize = "regular" | "large";
@@ -88,7 +91,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; /** Their own page, such as their profile: the picture and name lead there, and in a phone's menu they are its first row. */ href?: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
+export type Account = { name: string; /** Their own page, such as their profile: the picture and name lead there, and in a phone's menu they are its first row. */ href?: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string; /** Whether they are here now, as on an Avatar. */ presence?: Presence }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -148,6 +151,7 @@ function NavList(props: { items: HeaderLink[] }) {
               </span>
             ) : null}
           </Anchor>
+          {i.actions?.length ? <NavActions name={i.name} items={i.actions} isTouchOnly /> : null}
         </li>
       ))}
     </ul>
@@ -200,6 +204,33 @@ function NavName(props: { group: NavGroup; list: string; isAlone: boolean; close
 
 /** A group: its name over its pages. Closed, the pages not kept in view are hidden, never taken out, so a folder in it stays
  * as it was left. */
+/** How many unread rows of a list are out of sight. */
+function useUnreadAway(list: RefObject<HTMLElement | null>) {
+  const [away, setAway] = useState<UnreadAway>(NONE_AWAY);
+  useEffect(() => (list.current ? watchUnread(list.current, setAway) : undefined), [list]);
+  return away;
+}
+
+/** Says that unread rows wait over or under what the list shows, and goes to the nearest. It lies over the rows and moves none. */
+function UnreadAt(props: { where: keyof UnreadAway; list: RefObject<HTMLElement | null>; away: UnreadAway }) {
+  const { where, list } = props;
+  const count = props.away[where];
+  return (
+    <div className="interspan-nav-unseen" data-where={where}>
+      {count ? (
+        <Button
+          size="small"
+          variant="primary"
+          leftIcon={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={where === "above" ? "M8 14V3M3.5 7.5 8 3l4.5 4.5" : "M8 2v11M3.5 8.5 8 13l4.5-4.5"} /></svg>}
+          onClick={(event) => list.current && showUnread(list.current, where, event.detail === 0)}
+        >
+          {say("{count} unread", { count })}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
 function NavSection(props: { group: NavGroup; here: string | undefined; closeMenu?: () => void }) {
   const { group, here } = props;
   const list = useId();
@@ -230,10 +261,10 @@ function NavTree(props: { id?: string; items: NavItem[]; here: string | undefine
 }
 
 /** The menu of a row or of a group, beside its name. */
-function NavActions(props: { name: string; items: MenuItem[] }) {
+function NavActions(props: { name: string; items: MenuItem[]; isTouchOnly?: boolean }) {
   return (
-    <span className="interspan-nav-actions">
-      <Menu longPress label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
+    <span className="interspan-nav-actions" data-touch-only={flag(props.isTouchOnly)}>
+      <Menu longPress={props.name} label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
         <svg viewBox="0 0 16 16" fill="currentColor">
           <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
         </svg>
@@ -297,15 +328,21 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           }}
           data-icon={flag(!!i.icon)}
           data-method={i.method ? "" : undefined}
-          data-badge={i.badge ? "" : undefined}
+          data-badge={i.badge || i.trail ? "" : undefined}
           data-tag={i.tag ? "" : undefined}
+          data-strong={flag(!!i.strong)}
           data-holds={holdsHere && i.href !== props.here ? "" : undefined}
         >
           {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
-          {i.method || i.icon || i.tag || i.badge ? <span>{i.name}</span> : i.name}
+          {i.method || i.icon || i.tag || i.trail || i.badge ? <span>{i.name}</span> : i.name}
           <AfterName tag={i.tag} />
           {i.method ? <Method method={i.method} /> : null}
-          {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}
+          {i.badge || i.trail ? (
+            <span className="interspan-nav-badge">
+              {i.trail ? <span className="interspan-nav-count">{i.trail}</span> : null}
+              {i.badge ? <Badge tone={i.badge.tone}>{i.badge.label}</Badge> : null}
+            </span>
+          ) : null}
         </Anchor>
         {actions?.length ? <NavActions name={i.name} items={actions} /> : null}
       </>}
@@ -501,6 +538,7 @@ function PageSidebar(props: {
   const here = props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined;
   const places = useRef<HTMLElement>(null);
   useScrollState(places);
+  const away = useUnreadAway(places);
   const brand = props.brand ? <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} apps={props.apps} /> : null;
   const atBrand = props.sidebarSearch === "brand" && !!props.search;
   return (
@@ -514,10 +552,12 @@ function PageSidebar(props: {
         </div>
       ) : null}
       <nav ref={places} className="interspan-nav interspan-scroll" data-axis="y" aria-label={say("Site")}>
+        <UnreadAt where="above" list={places} away={away} />
         {props.links?.length ? <NavList items={props.links} /> : null}
         {props.nav?.groups.map((g) => (
           <NavSection key={g.name} group={g} here={here} />
         ))}
+        <UnreadAt where="below" list={places} away={away} />
       </nav>
       {props.secondary?.length ? <SecondaryRows items={props.secondary} current={props.nav?.current} /> : null}
       {props.card ? <CardRows card={props.card} /> : null}
@@ -575,6 +615,8 @@ export function Header(props: {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
+  const menuPlaces = useRef<HTMLElement>(null);
+  const menuAway = useUnreadAway(menuPlaces);
   const [open, setOpen] = useState(false);
   useHoldPage(open);
   const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.secondary?.length || props.card || props.update || props.account);
@@ -723,7 +765,8 @@ export function Header(props: {
           {isAtStart ? <div className="interspan-menu-brand"><HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} scope={props.scope} /></div> : null}
           {props.apps ? <AppRows apps={props.apps} /> : null}
           {props.search && !isAtStart ? <div className="interspan-menu-phone">{props.search}</div> : null}
-          <nav className="interspan-nav" aria-label={say("Menu")}>
+          <nav ref={menuPlaces} className="interspan-nav" aria-label={say("Menu")}>
+            <UnreadAt where="above" list={menuPlaces} away={menuAway} />
             {menuLinks.length ? (
               <div className="interspan-menu-phone">
                 <NavList items={menuLinks} />
@@ -732,6 +775,7 @@ export function Header(props: {
             {props.nav?.groups.map((g) => (
               <NavSection key={g.name} group={g} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} closeMenu={() => close(false)} />
             ))}
+            <UnreadAt where="below" list={menuPlaces} away={menuAway} />
           </nav>
           {props.actions ? <div className="interspan-menu-phone interspan-menu-actions">{props.actions}</div> : null}
           {props.secondary?.length ? <SecondaryRows items={props.secondary} current={props.nav?.current} closeMenu={() => close(true)} /> : null}
@@ -741,7 +785,7 @@ export function Header(props: {
             <div className="interspan-menu-account">
               {props.account.href ? null : (
                 <Text as="div" size="label" tone="tertiary">
-                  {props.account.avatar ? <span className="interspan-nav-icon"><Avatar name={props.account.name} src={props.account.avatar.src} /></span> : null}
+                  {props.account.avatar ? <span className="interspan-nav-icon" aria-hidden="true"><Avatar name={props.account.name} {...props.account.avatar} /></span> : null}
                   {props.account.name}
                   <AfterName tag={props.account.tag} />
                 </Text>
@@ -760,7 +804,7 @@ export function Header(props: {
               {props.search || props.account?.href ? (
                 <div className="interspan-menu-tools">
                   {props.search}
-                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} src={props.account.avatar?.src} /></Anchor> : null}
+                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} {...props.account.avatar} /></Anchor> : null}
                 </div>
               ) : null}
             </div>
@@ -781,7 +825,7 @@ function AccountRows(props: { account: Account }) {
         {account.href ? (
           <li className="interspan-menu-me">
             <Anchor href={account.href} data-icon={flag(!!account.avatar)} data-tag={account.tag ? "" : undefined}>
-              {account.avatar ? <span className="interspan-nav-icon"><Avatar name={account.name} src={account.avatar.src} /></span> : null}
+              {account.avatar ? <span className="interspan-nav-icon" aria-hidden="true"><Avatar name={account.name} {...account.avatar} /></span> : null}
               <span>{account.name}</span>
               <AfterName tag={account.tag} />
             </Anchor>

@@ -11,6 +11,7 @@ import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
 import avatar_decorations from "./avatar/decorations";
 import avatar_marks from "./avatar/marks";
+import avatar_presence from "./avatar/presence";
 import avatar_profile from "./avatar/profile";
 import avatar_profiles from "./avatar/profiles";
 import avatar_round from "./avatar/round";
@@ -21,6 +22,7 @@ import award_inline from "./award/inline";
 import award_new from "./award/new";
 import award_once from "./award/once";
 import award_pictures from "./award/pictures";
+import award_streak from "./award/streak";
 import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
 import badge_mark from "./badge/mark";
@@ -166,6 +168,7 @@ import messagemedia_video from "./messagemedia/video";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_honors from "./messagerun/honors";
 import messagerun_long_press from "./messagerun/long-press";
+import messagerun_mentioned from "./messagerun/mentioned";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_quote from "./messagerun/quote";
 import messagerun_reactions from "./messagerun/reactions";
@@ -187,11 +190,13 @@ import name_sentence from "./name/sentence";
 import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
+import orgchart_basic from "./orgchart/basic";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
 import page_header from "./page/header";
 import page_logo from "./page/logo";
 import page_navigation from "./page/navigation";
+import pageactions_basic from "./pageactions/basic";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
@@ -331,6 +336,7 @@ export const examples = {
   "avatar/basic": avatar_basic,
   "avatar/decorations": avatar_decorations,
   "avatar/marks": avatar_marks,
+  "avatar/presence": avatar_presence,
   "avatar/profile": avatar_profile,
   "avatar/profiles": avatar_profiles,
   "avatar/round": avatar_round,
@@ -341,6 +347,7 @@ export const examples = {
   "award/new": award_new,
   "award/once": award_once,
   "award/pictures": award_pictures,
+  "award/streak": award_streak,
   "award/tiers": award_tiers,
   "badge/basic": badge_basic,
   "badge/mark": badge_mark,
@@ -486,6 +493,7 @@ export const examples = {
   "messagerun/basic": messagerun_basic,
   "messagerun/honors": messagerun_honors,
   "messagerun/long-press": messagerun_long_press,
+  "messagerun/mentioned": messagerun_mentioned,
   "messagerun/preview": messagerun_preview,
   "messagerun/quote": messagerun_quote,
   "messagerun/reactions": messagerun_reactions,
@@ -507,11 +515,13 @@ export const examples = {
   "onetimecode/basic": onetimecode_basic,
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
+  "orgchart/basic": orgchart_basic,
   "page/actions": page_actions,
   "page/footer": page_footer,
   "page/header": page_header,
   "page/logo": page_logo,
   "page/navigation": page_navigation,
+  "pageactions/basic": pageactions_basic,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "picker/basic": picker_basic,

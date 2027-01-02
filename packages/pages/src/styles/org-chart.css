@@ -1,0 +1,105 @@
+/* OrgChart: people under who they report to. Every line leaves the middle of a picture and ends at the edge of another.
+   Narrow, each level is set in under the one before. Wide, those under the top stand side by side. */
+@layer interspan.components {
+.interspan-org-chart {
+  --interspan-org-mark: var(--interspan-control-small-height);
+  /* A picture stands beside the middle of two lines, also where there are more, and on a whole pixel, as the lines to it do. */
+  --interspan-org-top: round(down, calc(1.5 * var(--interspan-text-label) - var(--interspan-org-mark) / 2), var(--interspan-size-line));
+  --interspan-org-middle: calc(var(--interspan-org-top) + var(--interspan-org-mark) / 2);
+  --interspan-org-gap: var(--interspan-space-16);
+  --interspan-org-line: var(--interspan-size-line) solid var(--interspan-color-text-quaternary);
+  /* What hangs on a picture shows past it, and the region would cut it off. */
+  margin: calc(-1 * var(--interspan-space-8));
+  container-type: inline-size;
+}
+.interspan-org-chart .interspan-scroll { padding: var(--interspan-space-8); }
+.interspan-org-chart ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-org-gap);
+  list-style: none;
+}
+.interspan-org-chart li,
+.interspan-org-chart-person {
+  position: relative;
+  min-inline-size: 0;
+}
+.interspan-org-chart .interspan-avatar {
+  align-items: flex-start;
+  vertical-align: top;
+}
+.interspan-org-chart .interspan-avatar-mark { margin-block-start: var(--interspan-org-top); }
+.interspan-org-chart .interspan-avatar-text { flex-direction: column; }
+.interspan-org-chart-person > a {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.interspan-org-chart .interspan-avatar-name {
+  text-decoration: underline transparent var(--interspan-size-line);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--interspan-duration-fast);
+}
+@media (hover: hover) {
+  .interspan-org-chart-person > a:hover .interspan-avatar-name { text-decoration-color: currentColor; }
+}
+@media (hover: none) {
+  .interspan-org-chart-person > a:active { opacity: var(--interspan-opacity-pressed); }
+}
+.interspan-org-chart li > ul {
+  padding-block-start: var(--interspan-org-gap);
+  padding-inline-start: calc(var(--interspan-org-mark) / 2 + var(--interspan-space-16));
+}
+.interspan-org-chart li > ul > li::before,
+.interspan-org-chart li > ul > li::after,
+.interspan-org-chart-person:not(:only-child)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+/* Down from whoever leads, past as many lines as their role takes. */
+.interspan-org-chart-person:not(:only-child)::after {
+  inset-block: calc(var(--interspan-org-middle) + var(--interspan-org-mark) / 2) calc(-1 * var(--interspan-org-gap));
+  inset-inline-start: calc(var(--interspan-org-mark) / 2);
+  border-inline-start: var(--interspan-org-line);
+}
+/* Across to each of theirs, and on down to the next. */
+.interspan-org-chart li > ul > li::before {
+  inset-block-start: 0;
+  inset-inline-start: calc(-1 * var(--interspan-space-16));
+  inline-size: var(--interspan-space-16);
+  block-size: var(--interspan-org-middle);
+  border-inline-start: var(--interspan-org-line);
+  border-block-end: var(--interspan-org-line);
+}
+.interspan-org-chart li > ul > li:not(:last-child)::after {
+  inset-block: var(--interspan-org-middle) calc(-1 * var(--interspan-org-gap));
+  inset-inline-start: calc(-1 * var(--interspan-space-16));
+  border-inline-start: var(--interspan-org-line);
+}
+@container (min-width: 900px) {
+  .interspan-org-chart .interspan-scroll > ul > li > ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(calc(var(--interspan-space-104) + var(--interspan-space-40) + var(--interspan-space-16)), 1fr);
+    column-gap: var(--interspan-space-24);
+    padding-inline-start: 0;
+  }
+  /* One line over the row, and down from it to each. */
+  .interspan-org-chart .interspan-scroll > ul > li > ul > li { padding-block-start: var(--interspan-org-gap); }
+  .interspan-org-chart .interspan-scroll > ul > li > ul > li::before {
+    inset-inline-start: calc(var(--interspan-org-mark) / 2);
+    inline-size: 0;
+    block-size: calc(var(--interspan-org-gap) + var(--interspan-org-top));
+    border-block-end: 0;
+  }
+  .interspan-org-chart .interspan-scroll > ul > li > ul > li:not(:last-child)::after {
+    inset-block: 0 auto;
+    inset-inline: calc(var(--interspan-org-mark) / 2) calc(-1 * (var(--interspan-space-24) + var(--interspan-org-mark) / 2));
+    border-inline-start: 0;
+    border-block-start: var(--interspan-org-line);
+  }
+}
+}

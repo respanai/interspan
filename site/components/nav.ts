@@ -44,6 +44,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
   {
     name: "Navigation",
     items: [
+      { name: "PageActions", also: "title header buttons filters search toolbar actions" },
       { name: "Page", also: "header footer navbar navigation sidebar side nav layout shell app responsive mobile phone skip link" },
       { name: "Breadcrumb", also: "path trail" },
       { name: "Contents", also: "table of contents toc" },
@@ -96,6 +97,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "WorkBoard", also: "kanban list issues cards workflow status worktag priority labels" },
       { name: "MonthCalendar", also: "calendar month events schedule holidays launches time off agenda drag move" },
       { name: "YearCalendar", also: "calendar year overview months events" },
+      { name: "OrgChart", also: "organization team hierarchy reports manager tree people" },
       { name: "WorkStatus", also: "issue state icon progress triage backlog done" },
       { name: "WorkTag", also: "label chip issue color" },
       { name: "Rows", also: "posts releases list" },

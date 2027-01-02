@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "recap", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "org-chart", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "page-actions", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "recap", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -945,6 +945,15 @@ for (const width of [320, 1440]) {
   await sheet.getByRole("menuitemcheckbox", { name: "Thumbs up" }).tap();
   await message.getByRole("button", { name: "Thumbs up, 1, You" }).waitFor();
   eq("long press: picking closes the sheet", await sheet.count(), 0);
+  // The whole line of a message is its own: also under its picture, and beside its words. It is filled while its sheet stands.
+  const run = p.locator(".interspan-message-run[data-long-press-area]").first(), whole = await run.boundingBox(), last = await run.locator(".interspan-message-run-item:has([data-long-press])").first().boundingBox();
+  await rest([whole.x + 4, last.y + last.height - 4]);
+  await sheet.waitFor();
+  eq("long press: the message under the finger is filled", await run.evaluate((el) => Number(el.hasAttribute("data-pressed"))), 1);
+  eq("long press: a sheet's first action is not lit", await sheet.locator(".interspan-menu-item").first().evaluate((el) => Number(getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)")), 1);
+  await p.keyboard.press("Escape");
+  await sheet.waitFor({ state: "detached" });
+  eq("long press: and no longer once it has gone", await run.evaluate((el) => Number(el.hasAttribute("data-pressed"))), 0);
   // Rows do it on their own: no button in view, and the row stays unopened.
   await p.goto(base + "/pages/rows/");
   await p.evaluate(() => document.fonts.ready);
@@ -955,6 +964,7 @@ for (const width of [320, 1440]) {
   await sheet.waitFor();
   await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   eq("long press: a row's sheet stands on the foot", await sheet.evaluate((el) => el.getBoundingClientRect().bottom), 844);
+  eq("long press: a row's sheet says what it is for", Number(!!(await sheet.locator(".interspan-menu-title").innerText()).trim()), 1);
   // What wraps its own thing does too. A finger that lifts as the sheet comes up under it picks nothing there.
   await p.goto(base + "/pages/context-menu/");
   await p.evaluate(() => document.fonts.ready);
@@ -1340,7 +1350,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 52);
+  eq(at + " awards shown", awards.length, 55);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1479,6 +1489,18 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " the last tile counts the rest", Number(media.rest), 2);
   eq(at + " no bubble without words", media.empty, 0);
   eq(at + " pictures stay in the column", media.over, 0);
+  // An org chart: a picture stands on the middle its lines are drawn to, each level is set in by half a picture and 16, and a row's pictures share a top.
+  await p.goto(base + "/pages/org-chart/");
+  await p.evaluate(() => document.fonts.ready);
+  const chart = await p.evaluate(() => {
+    const root = [...document.querySelectorAll(".interspan-org-chart")].find((el) => el.checkVisibility()), mark = (li) => li.querySelector(".interspan-avatar-mark").getBoundingClientRect();
+    const line = getComputedStyle(root.querySelector(".interspan-scroll li li li"), "::before"), leaf = root.querySelector(".interspan-scroll li li li"), lead = leaf.parentElement.closest("li"), row = [...lead.parentElement.children];
+    return { middle: mark(leaf).top + mark(leaf).height / 2 - leaf.getBoundingClientRect().top - parseFloat(line.height), indent: mark(leaf).left - mark(lead).left - mark(lead).width / 2, tops: new Set(row.map((li) => Math.round(mark(li).top))).size, over: root.querySelector(".interspan-scroll").scrollWidth - root.querySelector(".interspan-scroll").clientWidth, row: row.length, room: root.clientWidth };
+  });
+  eq(at + " org chart line to the picture's middle", chart.middle, 0);
+  eq(at + " org chart indent", chart.indent, 16);
+  eq(at + " org chart row", chart.tops, chart.room >= 900 ? 1 : chart.row);
+  eq(at + " org chart fits", chart.over, 0);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);
@@ -1488,6 +1510,24 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const plate = meta.querySelector(".interspan-award-plate"), name = (el.querySelector(".interspan-message-run-name") ?? el).getBoundingClientRect(), box = (plate ?? meta).getBoundingClientRect();
     return [{ gap: Math.max(box.left - name.right, name.left - box.right), off: plate ? Math.abs(box.top + box.height / 2 - name.top - name.height / 2) : 0, isUnder: box.top >= name.bottom }];
   }));
+  // A person's line stays one line however short it is: the name, what they wear with a streak's days beside its flame, and the time.
+  await p.goto(base + "/pages/award/");
+  await p.evaluate(() => document.fonts.ready);
+  eq(at + " a person's line never parts", await p.evaluate(() => {
+    const run = [...document.querySelectorAll(".interspan-message-run")].find((el) => el.checkVisibility() && el.querySelector(".interspan-award-beside")), apart = [];
+    const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
+    for (let width = 400; width >= 232; width -= 12.3) {
+      run.style.inlineSize = `${width}px`;
+      const parts = [...run.querySelectorAll(".interspan-message-run-name, .interspan-avatar-marks .interspan-award-art, .interspan-award-beside, .interspan-message-run-meta")];
+      if (parts.some((el) => Math.abs(middle(el) - middle(parts[0])) > 1.5) || run.scrollWidth > run.clientWidth + 1) apart.push(Math.round(width));
+    }
+    // A hair too short, as fractions of a pixel make it in some windows.
+    const streak = run.querySelector(".interspan-award:has(> .interspan-award-beside)");
+    streak.style.inlineSize = `${streak.getBoundingClientRect().width - 0.5}px`;
+    if (Math.abs(middle(streak.querySelector(".interspan-award-beside")) - middle(streak.querySelector("svg"))) > 1.5) apart.push("a hair");
+    return apart.join(", ");
+  }), "");
+  await p.goto(base + "/pages/message-run/");
   // What a message answers is one line over its run, outside the bubble, and ends within the column however long its words are.
   const quotes = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run > .interspan-message-quote")].map((el) => {
     const box = el.getBoundingClientRect(), run = el.parentElement.getBoundingClientRect();
@@ -1499,7 +1539,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(at + " a quote stands close over its message", quote.over, 4);
     eq(at + " a quote stays in the column", quote.out, 0);
   }
-  eq(at + " words after a speaker's name", after.length, 8);
+  eq(at + " words after a speaker's name", after.length, 10);
   for (const [i, { gap, off, isUnder }] of after.entries()) {
     // On a phone a long plate goes to a line of its own.
     if (isUnder && width < 640) continue;

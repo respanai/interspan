@@ -22,14 +22,17 @@
   .interspan-page[data-phone-header="title"] > .interspan-header {
     margin-block-end: calc(var(--interspan-size-header) * -1);
     background: none;
+    border-image-source: none; /* Not border-image: some minifiers write its none as nothing at all. */
     pointer-events: none;
   }
+  /* Its paper reaches the window's edges, over what hangs out of the column. */
   .interspan-page[data-phone-header="title"] > .interspan-header::before {
+    --interspan-header-start: var(--interspan-page-lead);
     content: attr(data-title) / "";
     position: absolute;
-    inset: 0;
+    inset: 0 calc(var(--interspan-layout-margin) * -1);
     z-index: -1;
-    padding-inline: var(--interspan-page-lead) calc(var(--interspan-page-tools) + var(--interspan-space-8));
+    padding-inline: calc(var(--interspan-layout-margin) + var(--interspan-header-start)) calc(var(--interspan-layout-margin) + var(--interspan-page-tools) + var(--interspan-space-8));
     font: var(--interspan-font-title);
     line-height: var(--interspan-size-header);
     letter-spacing: var(--interspan-tracking-title);
@@ -55,7 +58,7 @@
     align-items: center;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header[data-scrolled]:has(.interspan-header-back)::before {
-    padding-inline-start: calc(var(--interspan-page-lead-back) + var(--interspan-size-icon) + var(--interspan-space-12));
+    --interspan-header-start: calc(var(--interspan-page-lead-back) + var(--interspan-size-icon) + var(--interspan-space-12));
   }
   .interspan-page[data-phone-header="title"] > .interspan-header > .interspan-header-home {
     display: none;
@@ -86,6 +89,13 @@
     inset-block-start: 0;
     padding-block-start: 0;
     border-block-start: 0;
+    scroll-padding-block-start: var(--interspan-size-header);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-nav {
+    --nav-unseen-above: calc(var(--interspan-size-header) + var(--interspan-space-16));
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu:has(> .interspan-menu-foot) > .interspan-nav {
+    --nav-unseen-below: calc(var(--interspan-size-target) + var(--interspan-space-24) + var(--interspan-menu-foot));
   }
   .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-brand {
     position: sticky;
@@ -246,7 +256,11 @@
     flex-wrap: wrap;
     align-content: start;
     min-inline-size: 0;
+    box-sizing: content-box;
     block-size: var(--interspan-space-24);
+    /* Room for what hangs over a picture's foot, such as whether someone is here. */
+    padding-block-end: var(--interspan-space-4);
+    margin-block-end: calc(-1 * var(--interspan-space-4));
     overflow: clip;
   }
   /* The first line is as tall as the room, so a few words stand on the title's middle as a badge does. */
@@ -296,6 +310,10 @@
   }
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]):has(> .interspan-heading-description) > :is(.interspan-heading-facts, .interspan-heading-actions:has(:is(.interspan-button-label, .interspan-segmented, .interspan-file-button, .interspan-field, .interspan-select, .interspan-control-column, .interspan-text):not([popover] *))) {
     margin-block-start: var(--interspan-space-16);
+  }
+  /* PageActions keep their icons on the line and the rest under it, so the title runs up to the icons. */
+  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]):has(> .interspan-heading-actions > .interspan-page-actions) > :is(.interspan-heading-title, .interspan-heading-name) {
+    margin-inline-end: var(--interspan-space-8);
   }
   .interspan-page[data-phone-header="title"] .interspan-page-main > .interspan-heading[data-page-title] {
     order: -1;
