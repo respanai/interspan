@@ -89,7 +89,7 @@ export default function Page() {
             ["lead", "A date or a number, before the title"],
             ["trail", "A category or a place at the end; a count when choosing"],
             ["description", "Choose and open: a second line under the title"],
-            ["status", "Choose and open: how it stands, a small tag before the title, with tone and label. With mark, a StatusMark’s name, it is that mark alone"],
+            ["status", "Choose and open: how it stands, a small tag before the title, with tone and label. With mark, a StatusMark’s name, it is that mark alone. color takes the place of the tone’s"],
             ["meter", "Choose and open: how much of a limit is used, from 0 to 1, as a percent and a bar at the end, with label and isOver"],
             ["by", "Choose and open: whose it is, with name and src, before the trail"],
             ["people", "Choose and open: who is in it, as faces alone in the place of by: label for what they have in common, and list with name, src and role (owner, editor or viewer), whose it is first"],

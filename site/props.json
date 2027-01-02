@@ -1503,6 +1503,11 @@
    "doc": "How it stands, drawn before the words.",
    "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"
   },
+  "color": {
+   "required": false,
+   "doc": "A color from the data source, for the mark, in place of the tone's, with the fill tinted to match: one a person chose for this state elsewhere. Only three or six hex digits with a leading # are accepted.",
+   "type": ""
+  },
   "children": {
    "required": true,
    "doc": "",
@@ -1538,6 +1543,11 @@
    "required": true,
    "doc": "What it means, which picks its color.",
    "type": "error, warning, success, attention, neutral"
+  },
+  "color": {
+   "required": false,
+   "doc": "A color from the data source, in place of the tone's: one a person chose for this state elsewhere. Only three or six hex digits with a leading # are accepted.",
+   "type": ""
   },
   "label": {
    "required": true,

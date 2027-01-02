@@ -7,9 +7,9 @@
   block-size: var(--interspan-size-icon);
   vertical-align: calc((1cap - var(--interspan-size-icon)) / 2);
 }
-/* It turns with less motion asked for too: it is the only sign of work. */
+/* It turns with less motion asked for too: it is the only sign of work. Slowly, as many turn in one list. */
 .interspan-status-icon[data-icon="circle-loading"] {
-  animation: interspan-status-icon-spin calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-follow) infinite;
+  animation: interspan-status-icon-spin calc(var(--interspan-duration-spin) * 4) var(--interspan-ease-follow) infinite;
 }
 @keyframes interspan-status-icon-spin {
   to {

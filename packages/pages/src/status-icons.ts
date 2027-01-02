@@ -13,6 +13,12 @@ export type StatusIconName =
   | "circle-x"
   | "circle-arrows";
 
+/** The color a source of data gives a status, such as one a person chose in Linear, in place of the tone's. Hex alone, as
+ * it comes from outside. */
+export const statusColor = (value?: string) => (isHex(value) ? { "--interspan-status-mark-color": value } : undefined);
+/** Three or six hex digits with a leading #. */
+export const isHex = (value?: string) => !!value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value);
+
 /** A slice from the top, inside the ring. A path, not a dash along a circle: a dash's length is only near its angle, so
  * three quarters ended past 270°. */
 export const statusShare = (progress: number) => {
