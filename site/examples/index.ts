@@ -150,8 +150,8 @@ import linechart_series from "./linechart/series";
 import linechart_zone from "./linechart/zone";
 import linechart_zoom from "./linechart/zoom";
 import link_data from "./link/data";
-import link_icon from "./link/icon";
 import link_provider from "./link/provider";
+import link_tag from "./link/tag";
 import link_variants from "./link/variants";
 import linkcard_basic from "./linkcard/basic";
 import linkcard_names from "./linkcard/names";
@@ -476,8 +476,8 @@ export const examples = {
   "linechart/zone": linechart_zone,
   "linechart/zoom": linechart_zoom,
   "link/data": link_data,
-  "link/icon": link_icon,
   "link/provider": link_provider,
+  "link/tag": link_tag,
   "link/variants": link_variants,
   "linkcard/basic": linkcard_basic,
   "linkcard/names": linkcard_names,
