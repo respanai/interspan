@@ -47,10 +47,11 @@
     margin-inline: var(--interspan-bar-start) var(--interspan-bar-end);
     padding-inline: var(--interspan-space-16) var(--interspan-layout-margin);
     background: var(--interspan-color-bg-subtle);
+    border-image-source: none;
   }
   /* The work fades under the bar, never the sidebar's first row. */
   .interspan-page[data-bar] > .interspan-header::after {
-    inset-inline-start: var(--interspan-size-sidebar);
+    inset-inline: var(--interspan-size-sidebar) 0;
   }
   .interspan-page[data-bar] > .interspan-header .interspan-header-home {
     --interspan-header-logo: calc(var(--interspan-bar-unit) * 1.87);

@@ -107,12 +107,14 @@
     padding-block-end: var(--interspan-space-16);
     margin-block-end: calc(var(--interspan-space-16) * -1);
     background: var(--interspan-color-bg);
+    /* Its paper reaches a gutter past the column, over what hangs out of it: an Avatar's decoration, a row's tint. */
+    border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-gutter);
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before,
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
     content: "";
     position: absolute;
-    inset-inline: 0;
+    inset-inline: calc(var(--interspan-layout-gutter) * -1);
     pointer-events: none;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before {
@@ -264,7 +266,7 @@
     content: "";
     position: absolute;
     top: 100%;
-    inset-inline: 0;
+    inset-inline: calc(var(--interspan-layout-margin) * -1);
     height: var(--interspan-space-12);
     pointer-events: none;
     background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
@@ -572,6 +574,8 @@
   flex: none;
   min-block-size: var(--interspan-size-header);
   background: var(--interspan-color-bg);
+  /* Its paper reaches the window's edges, over what hangs out of the column: an Avatar's decoration, a row's tint. */
+  border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-margin);
 }
 /* The logo, a hairline, then the site's name: each its own link. The logo is the one large thing; the name is body size in ink.
    Logo, hairline and name share one center line, the middle of the logo's capitals. */
