@@ -135,6 +135,21 @@ const scenes = {
       </Page>
     );
   },
+  // A list longer than the window, with unread rows at both ends and in the middle.
+  unreadAway: () => {
+    const [read, setRead] = useValue(false);
+    window.read = () => setRead(true);
+    const unread = { label: "Unread", tone: "unread" };
+    const at = (i) => ({ name: `Place ${i}`, href: `#${i}`, ...(!read() && [1, 30, 50, 55].includes(i) ? { badge: unread } : {}), ...(i === 2 ? { strong: true } : {}) });
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" menuSide="start"
+        actions={<Button variant="secondary" onClick={nothing}>New chat</Button>}
+        nav={{ groups: [{ name: "First", items: Array.from({ length: 30 }, (_, i) => at(i)) }, { name: "Second", items: Array.from({ length: 30 }, (_, i) => at(i + 30)) }], current: "/none" }}>
+        <Heading title="Work" />
+        <I.Separator label="14 new messages" tone="unread" />
+      </Page>
+    );
+  },
   // Groups whose names open and close them, held by the page.
   foldingGroups: () => {
     const [open, setOpen] = useValue({ Channels: true, DMs: false, Boxes: false });

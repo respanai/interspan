@@ -1,7 +1,7 @@
 // Shared by React, Solid and the copyable registry item.
 import type { AvatarDecoration } from "./decoration-art";
 import type { ProviderName } from "./provider-art";
-import type { StatusIconName } from "./status-icons";
+import { isHex, type StatusIconName } from "./status-icons";
 import { say } from "./words";
 import { priorities } from "./priorities";
 export type WorkTagProps = {
@@ -66,7 +66,7 @@ export type WorkBoardProps = {
 };
 
 export const workColor = (value?: string) =>
-  value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? { "--interspan-work-color": value } : undefined;
+  isHex(value) ? { "--interspan-work-color": value } : undefined;
 
 /** The icon of each kind of status. `started` is a circle filled as far as it is. */
 export const workIcons: Readonly<Record<string, StatusIconName>> = {

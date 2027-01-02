@@ -99,6 +99,15 @@
 .interspan-table > tbody {
   isolation: isolate;
 }
+/* A pinned column's name and total lie over what swipes under them, but under the rows where they are not held, so a filled
+   first or last row lies over their lines too. Safari gives a tbody no z-index, and there the names are under it by coming first. */
+.interspan-table-frame[data-pin]:not([data-fill]) > .interspan-table-wrap > .interspan-table > :is(thead, tbody, tfoot) {
+  position: relative;
+  isolation: isolate;
+}
+.interspan-table-frame[data-pin]:not([data-fill]) > .interspan-table-wrap > .interspan-table > tbody {
+  z-index: 1;
+}
 /* Column names are trimmed at the top like any text, so the gap above a table is measured from their capitals. */
 /* On a narrow table a column name stays on one line and the table scrolls sideways; a wide one lays out by rule and may wrap them. */
 .interspan-table thead th {
@@ -590,9 +599,19 @@
   padding-inline-start: var(--interspan-space-24);
   background: linear-gradient(to left, var(--interspan-table-under) calc(100% - var(--interspan-space-24)), transparent);
 }
-/* Under the thin part a filled row stays filled. */
+/* Under the thin part a filled row stays filled, and its pinned cell lies over the others. The fill there is the ground's, so
+   only what lies over the two lines is drawn again. */
 .interspan-table-frame[data-pin] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) {
   background: var(--interspan-table-fill, none);
+}
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) > :first-child:not(:last-child, [data-state]),
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) > :last-child:not(:first-child, [data-state]) {
+  z-index: 2;
+}
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > :first-child:not(:last-child, [data-state])::before,
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > :last-child:not(:first-child, [data-state])::before {
+  border-block: calc(2 * var(--interspan-size-line)) solid var(--interspan-table-fill, transparent);
+  background: none;
 }
 /* The names are trimmed to their capitals, so a taller letter passing under a pinned one reaches over the cell. */
 .interspan-table-frame[data-pin] > .interspan-table-wrap > .interspan-table > thead > tr > :is(:first-child, :last-child) {
@@ -750,7 +769,8 @@ button.interspan-table-arrow::before {
   cursor: pointer;
 }
 /* A row that opens or unfolds takes the quiet fill under a pointer, one that is chosen keeps it, and the one that is open
-   or held down takes the next. The fill hangs past the first and last words, into the room the wrap keeps. */
+   or held down takes the next. The fill hangs past the first and last words, into the room the wrap keeps, and is one plain
+   shape: it lies over the line above it and the one below, whichever row draws them, so neither shows in it or beside it. */
 .interspan-table > tbody > tr[data-press] {
   cursor: pointer;
 }
@@ -774,42 +794,52 @@ button.interspan-table-arrow::before {
 }
 .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td {
   position: relative;
+  border-color: var(--interspan-table-fill, var(--interspan-color-border));
   background: var(--interspan-table-fill, none);
 }
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before,
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
+/* Over the next row, which draws the line below. */
+.interspan-table > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) > td {
+  z-index: 1;
+}
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td::before {
   content: "";
   position: absolute;
-  /* Over the line above it too, so two filled rows meet out there. */
-  inset-block: calc(var(--interspan-size-line) * -1) 0;
-  inline-size: var(--interspan-table-edge);
+  z-index: -1;
+  inset-block: calc(var(--interspan-size-line) * -1);
+  /* A line past its end, under the next cell: Safari can leave a seam between two. */
+  inset-inline: 0 calc(var(--interspan-size-line) * -1);
   background: var(--interspan-table-fill, none);
 }
 .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before {
-  inset-inline-end: 100%;
+  inset-inline-start: calc(var(--interspan-table-edge) * -1);
 }
-.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
-  inset-inline-start: 100%;
+.interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::before {
+  inset-inline-end: calc(var(--interspan-table-edge) * -1);
+}
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr > td:last-child:not(:first-child)::before {
+  inset-inline-start: calc(var(--interspan-size-line) * -1);
 }
 /* Where a column stands under the rest, a row's cells are each as tall as their own words, and its room is the row's. So the
-   row draws the fill, once, out to the same edges, and the line above it again over that, where the other rows have theirs. */
+   row draws the fill, once, out to the same edges and over the same lines. */
 @media (max-width: 639px) {
   .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) {
     position: relative;
   }
+  .interspan-table[data-under] > tbody > tr:is([data-selected], [data-current], [data-press]:is(:hover, :active)) {
+    z-index: 1;
+  }
   .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current])::before {
     content: "";
     position: absolute;
-    inset-block: calc(var(--interspan-size-line) * -1) 0;
+    inset-block: calc(var(--interspan-size-line) * -1);
     inset-inline: calc(var(--interspan-table-edge) * -1);
-    background:
-      linear-gradient(var(--interspan-color-border) 0 0) top / calc(100% - 2 * var(--interspan-table-edge)) var(--interspan-size-line) no-repeat,
-      var(--interspan-table-fill, none);
+    background: var(--interspan-table-fill, none);
   }
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td,
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::before,
-  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td {
     background: none;
+  }
+  .interspan-table[data-under] > tbody > tr:is([data-press], [data-selected], [data-current]) > td::before {
+    content: none;
   }
 }
 /* What a row unfolds to hold, across the table and under its words. No line parts it from its row, and it stays in view

@@ -214,6 +214,11 @@
    "required": false,
    "doc": "What it is, in a few words. Read out where it is not shown.",
    "type": ""
+  },
+  "tone": {
+   "required": false,
+   "doc": "unread: where what you have not seen starts. The word and the lines take the unread mark's color.",
+   "type": "unread"
   }
  },
  "VisuallyHidden": {
@@ -1491,7 +1496,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral, unread"
+   "type": "error, warning, success, unread, attention, neutral"
   },
   "mono": {
    "required": false,
@@ -1502,6 +1507,11 @@
    "required": false,
    "doc": "How it stands, drawn before the words.",
    "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"
+  },
+  "color": {
+   "required": false,
+   "doc": "A color from the data source, for the mark, in place of the tone's, with the fill tinted to match: one a person chose for this state elsewhere. Only three or six hex digits with a leading # are accepted.",
+   "type": ""
   },
   "children": {
    "required": true,
@@ -1538,6 +1548,11 @@
    "required": true,
    "doc": "What it means, which picks its color.",
    "type": "error, warning, success, attention, neutral"
+  },
+  "color": {
+   "required": false,
+   "doc": "A color from the data source, in place of the tone's: one a person chose for this state elsewhere. Only three or six hex digits with a leading # are accepted.",
+   "type": ""
   },
   "label": {
    "required": true,
@@ -1620,6 +1635,11 @@
   "title": {
    "required": true,
    "doc": "The selected thing's name. Left empty only while it loads.",
+   "type": ""
+  },
+  "issue": {
+   "required": false,
+   "doc": "The issue it is about, before the title: how urgent it is and its key.",
    "type": ""
   },
   "description": {

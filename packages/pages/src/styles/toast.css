@@ -161,7 +161,7 @@
   .interspan-toaster-list {
     width: 100vw;
     padding-inline: var(--interspan-space-16);
-    padding-block-end: max(var(--interspan-space-16), env(safe-area-inset-bottom));
+    padding-block-end: max(var(--interspan-space-16), env(safe-area-inset-bottom), var(--interspan-toaster-foot, var(--interspan-space-16)));
   }
 }
 }

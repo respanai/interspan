@@ -38,6 +38,7 @@ export default function Page() {
             ["tone", "neutral, success, attention, warning, error, unread"],
             ["mono", "For codes and versions"],
             ["mark", "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows: how it stands, drawn before the words"],
+            ["color", "A color from the data source for the mark, in place of the tone’s"],
           ]}
         />
         <Text size="body">
@@ -58,6 +59,7 @@ export default function Page() {
           rows={[
             ["mark", "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"],
             ["tone", "neutral, success, attention, warning, error"],
+            ["color", "A color from the data source, in place of the tone’s"],
             ["label", "The state, read out and shown when the pointer rests on it"],
           ]}
         />

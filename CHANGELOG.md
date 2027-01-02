@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.208.0 (2027-01-02)
+
+A frame and a background seen together while picking
+
+- MessageRun: `mentioned` gives a message that names the reader a blue wash with a rule at its start, from edge to edge of the column. Two in a row are one.
+- Avatar, Rows and Page's account take `presence`: active, away or offline, as a dot on the picture's corner.
+- A page in a sidebar takes `trail`: a word or two at the row's end, such as how long ago.
+- DecorationPicker: with `other`, a picker of one part shows what the person wears on the other on every tile, so a frame is judged on their background and a background behind their frame.
+- The same in `@interspan/solid`.
+- `StatusMark`, `Badge`, and the status and badge of `Rows` take a `color` from the data source, such as the one chosen for a status in Linear.
+- `circle-loading` turns half as fast, as a list can hold many.
+
 ## 0.207.0 (2027-01-02)
 
 A team as a chart

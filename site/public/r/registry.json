@@ -2112,6 +2112,7 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/badge.json",
+        "https://interspan.respan.ai/r/issue-key.json",
         "https://interspan.respan.ai/r/scroll-area.json",
         "https://interspan.respan.ai/r/tabs.json",
         "https://interspan.respan.ai/r/text.json",
@@ -2395,6 +2396,11 @@
           "path": "packages/pages/src/menu-swipe.ts",
           "type": "registry:file",
           "target": "components/interspan/menu-swipe.ts"
+        },
+        {
+          "path": "packages/pages/src/unread-rows.ts",
+          "type": "registry:file",
+          "target": "components/interspan/unread-rows.ts"
         },
         {
           "path": "packages/pages/src/page-scroll.ts",

@@ -273,6 +273,42 @@ const uses = {
     await p.evaluate(() => window.few());
     await is("Scrolled, then short enough to fit, it does not", fades, false);
   },
+  async unreadAway(p, is) {
+    const said = () => [...document.querySelectorAll(".interspan-nav-unseen")].filter((e) => e.checkVisibility()).map((e) => `${e.dataset.where}: ${e.textContent || "none"}`).join();
+    const tops = () => [...document.querySelectorAll(".interspan-nav li > a")].filter((e) => e.checkVisibility()).map((e) => Math.round(e.getBoundingClientRect().top + (e.closest(".interspan-menu") ?? e.closest(".interspan-nav")).scrollTop)).join();
+    for (const [what, width, side] of [["sidebar", 1300, ".interspan-sidebar .interspan-nav"], ["phone's menu", 390, ".interspan-menu"]]) {
+      await p.setViewportSize({ width, height: 800 });
+      if (width === 390) await p.locator(".interspan-header-menu").click();
+      const seen = (i) => `(() => { const box = document.querySelector("${side}"), row = box.querySelector('a[href="#${i}"]').getBoundingClientRect(), style = getComputedStyle(box), room = box.getBoundingClientRect(); return row.top >= room.top + (parseFloat(style.scrollPaddingTop) || 0) && row.bottom <= room.bottom - (parseFloat(style.scrollPaddingBottom) || 0); })()`;
+      await p.locator(side).evaluate((e) => { e.scrollTop = 0; });
+      await is(`In the ${what}, unread rows under what shows are counted`, said, "above: none,below: 3 unread");
+      const before = await p.evaluate(tops);
+      await p.locator(`${side} .interspan-nav-unseen button`).click();
+      await p.waitForTimeout(600);
+      await is("A press brings the nearest one into view", seen(30), true);
+      await is("and the rest stay counted, on both sides", said, "above: 1 unread,below: 2 unread");
+      await is("The buttons move no row", tops, before);
+      await is("They stand inside the list, clear of its ends", (side) => {
+        const room = document.querySelector(side).getBoundingClientRect();
+        const [above, below] = [...document.querySelectorAll(`${side} .interspan-nav-unseen button`)].map((e) => e.getBoundingClientRect());
+        const foot = document.querySelector(`${side} .interspan-menu-foot .interspan-button`)?.getBoundingClientRect().top ?? room.bottom;
+        const head = document.querySelector(`${side} .interspan-menu-brand`)?.getBoundingClientRect().bottom ?? room.top;
+        return [above.top - head, foot - below.bottom].map(Math.round).join();
+      }, width === 390 ? "16,24" : "24,24", side);
+      await p.locator(`${side} .interspan-nav-unseen[data-where="above"] button`).focus();
+      await p.keyboard.press("Enter");
+      await p.waitForTimeout(600);
+      await is("From the keyboard, focus goes to the row", () => document.activeElement.getAttribute("href"), "#1");
+    }
+    await is("A strong name is as bold as an unread one, with no mark", () => ["#1", "#2", "#3"].map((href) => { const e = document.querySelector(`.interspan-menu a[href="${href}"]`); return `${getComputedStyle(e).fontWeight} ${!!e.querySelector(".interspan-badge")}`; }).join(), "600 true,600 false,400 false");
+    await p.evaluate(() => window.read());
+    await is("Once all is read there is no button", said, "above: none,below: none");
+    await is("An unread separator has the unread mark's color, line and word", () => {
+      const e = document.querySelector(".interspan-separator");
+      const blue = getComputedStyle(e).color;
+      return blue === getComputedStyle(e, "::before").borderTopColor && blue !== getComputedStyle(document.body).color;
+    }, true);
+  },
   async foldingGroups(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const places = p.locator(".interspan-sidebar");
@@ -1284,6 +1320,10 @@ const uses = {
       const row = document.querySelector("tbody tr"), fill = getComputedStyle(row, "::before"), wrap = document.querySelector(".interspan-table-wrap"), line = parseFloat(getComputedStyle(row).borderTopWidth);
       return [Math.abs(parseFloat(fill.height) - row.offsetHeight) <= line, Math.abs(parseFloat(fill.width) - wrap.clientWidth) <= 1, fill.backgroundColor !== "rgba(0, 0, 0, 0)"].join();
     }, "true,true,true");
+    await is("It lies over the line above it and the one below", () => {
+      const row = document.querySelector("tbody tr"), fill = getComputedStyle(row, "::before");
+      return [fill.top, fill.bottom, getComputedStyle(row).zIndex].join();
+    }, "-1px,-1px,1");
     await is("And its cells draw nothing of their own", () => [...document.querySelectorAll("tbody tr:first-child td")].filter((cell) => getComputedStyle(cell).backgroundColor !== "rgba(0, 0, 0, 0)").length, 0);
     await p.mouse.up();
   },

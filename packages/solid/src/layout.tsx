@@ -214,10 +214,12 @@ export function Section(
 export function Separator(props: {
   /** What it is, in a few words. Read out where it is not shown. */
   label?: string;
+  /** unread: where what you have not seen starts. The word and the lines take the unread mark's color. */
+  tone?: "unread";
 }) {
   return (
-    <Show when={props.label} fallback={<hr class="interspan-separator" />}>
-      <div class="interspan-separator" role="separator" data-label="">
+    <Show when={props.label} fallback={<hr class="interspan-separator" data-tone={props.tone} />}>
+      <div class="interspan-separator" role="separator" data-label="" data-tone={props.tone}>
         {props.label}
       </div>
     </Show>

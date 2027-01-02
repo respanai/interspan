@@ -1,5 +1,5 @@
 {
-  "version": "0.207.0",
+  "version": "0.208.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -731,6 +731,7 @@
       ],
       "needs": [
         "badge",
+        "issue-key",
         "scroll-area",
         "tabs",
         "text",
@@ -812,6 +813,7 @@
         "scope-picker.tsx",
         "scope-rows.ts",
         "menu-swipe.ts",
+        "unread-rows.ts",
         "page-scroll.ts",
         "keyboard.ts",
         "sticky-row-place.ts",
@@ -1211,5 +1213,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.207.0/interspan-solid-0.207.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.208.0/interspan-solid-0.208.0.tgz"
 }
