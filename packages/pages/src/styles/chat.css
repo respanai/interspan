@@ -455,6 +455,41 @@ a.interspan-message-run-author {
   column-gap: var(--interspan-space-8);
 }
 .interspan-message-run[data-variant="bubble"] .interspan-message-run-reactions { justify-content: flex-end; }
+/* A reaction moves nothing. The line under a message is as tall without one, and where there is no such line, they stand in the gap to
+   the next message, which has the room: under plain words or a card of replies, and over the lower edge of a bubble. */
+.interspan-message-run-item[data-floating-actions] {
+  --interspan-message-line: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  --interspan-message-room: var(--interspan-space-12);
+  --interspan-message-hang: calc(var(--interspan-message-line) + var(--interspan-space-4));
+}
+.interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot { min-block-size: max(1lh, var(--interspan-message-line)); }
+.interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot:not(:has(> :not(.interspan-message-run-reactions))) { min-block-size: 0; }
+.interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot:not(:has(> :not(.interspan-message-run-reactions:empty))) { display: none; }
+.interspan-message-run-items > :not(:last-child) .interspan-message-run-item[data-floating-actions],
+.interspan-message-run-items > .interspan-message-run-item[data-floating-actions]:not(:last-child) { --interspan-message-room: var(--interspan-space-24); }
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:not(:has(> .interspan-message-run-foot > .interspan-message-run-thread)) {
+  --interspan-message-room: calc(var(--interspan-space-4) * 0);
+  --interspan-message-hang: calc(var(--interspan-message-line) - var(--interspan-space-4));
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-items > :not(:last-child) .interspan-message-run-item[data-floating-actions]:not(:has(> .interspan-message-run-foot > .interspan-message-run-thread)),
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-items > .interspan-message-run-item[data-floating-actions]:not(:last-child, :has(> .interspan-message-run-foot > .interspan-message-run-thread)) { --interspan-message-room: var(--interspan-space-12); }
+.interspan-message-run-item[data-floating-actions]:not(:has(> .interspan-message-run-foot > :is(.interspan-message-run-meta, .interspan-message-run-thread))),
+.interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot > .interspan-message-run-thread .interspan-message-thread-last):not(:has(> .interspan-message-run-foot > .interspan-message-run-meta)) {
+  margin-block-end: var(--interspan-message-room);
+}
+.interspan-message-run-item[data-floating-actions]:not(:has(> .interspan-message-run-foot > :is(.interspan-message-run-meta, .interspan-message-run-thread))):has(> .interspan-message-run-foot > .interspan-message-run-reactions:not(:empty)),
+.interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot > .interspan-message-run-thread .interspan-message-thread-last):has(> .interspan-message-run-foot > .interspan-message-run-reactions:not(:empty)):not(:has(> .interspan-message-run-foot > .interspan-message-run-meta)) {
+  margin-block-end: calc(var(--interspan-message-room) - var(--interspan-message-hang));
+}
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot:has(> .interspan-message-run-reactions:only-child) {
+  position: relative;
+  margin-block-start: calc(var(--interspan-space-8) * -1);
+  padding-inline-end: var(--interspan-space-8);
+}
+.interspan-message-run-foot:not(:has(> .interspan-message-run-meta)):has(.interspan-message-thread-last) > .interspan-message-run-reactions {
+  order: 2;
+  flex: 1 0 100%;
+}
 .interspan-message-run-thread > .interspan-button { padding-inline: var(--interspan-space-4); }
 /* The link's words, not its padding, stand on the message's edge. */
 .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-thread:has(> .interspan-button) { margin-inline-start: calc(-1 * var(--interspan-space-4)); }
@@ -555,25 +590,31 @@ a.interspan-message-run-author {
     border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
     border-radius: var(--interspan-radius-surface);
     background: var(--interspan-color-bg-raised);
-    /* It stands over the message's top edge, on the empty end of the name's line, and takes no room. Every message then
-       ends with its words, and the gaps between them are one size. */
+    /* They stand on the message's own line, past the end of the column, and take no room (message-hover.ts). */
     grid-area: auto;
     position: absolute;
     z-index: 1;
-    inset-block-end: calc(100% + var(--interspan-space-4));
-    inset-inline-end: 0;
+    inset-block-start: var(--interspan-message-bar-top, 0);
+    inset-inline: auto;
+    left: var(--interspan-message-bar-left, 0);
     inline-size: max-content;
   }
   .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
     grid-area: auto;
-    inset-inline: 0 auto;
+    flex-direction: row;
   }
-  /* The step between them still belongs to the message, so a pointer on its way to the strip never leaves it. */
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions::after {
+  /* The line under the pointer is the message's, from edge to edge of what it scrolls in, so a pointer on its way to them never leaves it. */
+  .interspan-message-run:has(.interspan-message-run-item[data-floating-actions]) {
+    position: relative;
+    isolation: isolate;
+  }
+  .interspan-message-run[data-hovered]::after {
     content: "";
     position: absolute;
-    inset: 100% 0 auto;
-    block-size: var(--interspan-space-8);
+    z-index: -1;
+    inset: var(--interspan-message-filled);
+    margin-block: calc(var(--interspan-space-8) * -1);
+    background: color-mix(in oklab, var(--interspan-color-text) 4%, transparent);
   }
   .interspan-message-run-item[data-floating-actions],
   .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) { grid-template-columns: minmax(0, 1fr); }
@@ -583,8 +624,8 @@ a.interspan-message-run-author {
   @container (max-width: 359px) {
     .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions .interspan-emoji-quick { display: none; }
   }
-  .interspan-message-run-item[data-floating-actions]:hover > .interspan-message-run-actions,
-  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions:is(:focus-within, :has([aria-expanded="true"])) {
+  .interspan-message-run-item[data-shown] > .interspan-message-run-actions,
+  .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions:has(:focus-visible, [aria-expanded="true"]) {
     opacity: 1;
     pointer-events: auto;
   }
@@ -612,6 +653,7 @@ a.interspan-message-run-author {
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-body { grid-area: 1 / 1; align-self: start; }
   /* Plain messages in a row have no box to part them, and each keeps a finger's room for its mark. */
   .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-items:has(.interspan-message-run-item[data-floating-actions]) { gap: var(--interspan-space-24); }
+  .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-item[data-floating-actions] { --interspan-message-room: var(--interspan-space-12); }
   .interspan-message-run-item[data-floating-actions] > .interspan-message-run-actions {
     grid-area: 1 / 2;
     align-self: start;
@@ -906,6 +948,10 @@ a.interspan-message-run-author {
   border-radius: 0;
   border-end-end-radius: var(--interspan-radius-surface);
 }
+/* Reactions under the card are no part of it. */
+.interspan-message-run:not([data-hide-avatar]) .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot > .interspan-message-run-thread .interspan-message-thread-last):has(> .interspan-message-run-foot > .interspan-message-run-reactions:not(:empty)):not(:has(> .interspan-message-run-foot > .interspan-message-run-meta))::before {
+  inset-block-end: calc(var(--interspan-thread-block) / 2 + var(--interspan-message-hang));
+}
 /* What a message answers: one quiet line over it. Hit area grows on touch without making the line taller. */
 .interspan-message-quote {
   position: relative;
@@ -1040,6 +1086,7 @@ a.interspan-message-run-author {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--interspan-color-text-secondary);
@@ -1050,8 +1097,9 @@ a.interspan-message-run-author {
 .interspan-message-reaction:disabled { cursor: default; }
 .interspan-message-reaction-face {
   display: inline-flex;
+  box-sizing: border-box;
   align-items: center;
-  block-size: var(--interspan-space-24);
+  block-size: var(--interspan-message-line, calc(var(--interspan-space-16) + var(--interspan-space-4)));
   padding-inline: var(--interspan-space-4);
   background: var(--interspan-color-bg-subtle);
   border: var(--interspan-size-line) solid var(--interspan-color-border);
@@ -1076,26 +1124,32 @@ a.interspan-message-run-author {
 .interspan-message-reaction[aria-pressed="true"] .interspan-message-reaction-face {
   color: var(--interspan-color-text);
   border-color: var(--interspan-color-blue);
-  background: color-mix(in oklab, var(--interspan-color-blue) 14%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-blue) 14%, var(--interspan-color-bg));
 }
 @media (hover: hover) {
   .interspan-message-reaction:enabled:hover .interspan-message-reaction-face {
     background: var(--interspan-color-bg-subtle-hover);
   }
   .interspan-message-reaction[aria-pressed="true"]:enabled:hover .interspan-message-reaction-face {
-    background: color-mix(in oklab, var(--interspan-color-blue) 22%, transparent);
+    background: color-mix(in oklab, var(--interspan-color-blue) 22%, var(--interspan-color-bg));
   }
 }
 .interspan-message-reaction:enabled:active .interspan-message-reaction-face {
   background: var(--interspan-color-bg-subtle-pressed);
 }
 .interspan-message-reaction[aria-pressed="true"]:enabled:active .interspan-message-reaction-face {
-  background: color-mix(in oklab, var(--interspan-color-blue) 30%, transparent);
+  background: color-mix(in oklab, var(--interspan-color-blue) 30%, var(--interspan-color-bg));
 }
+/* A finger's room reaches past the line without making it taller. */
 @media (pointer: coarse) {
   .interspan-message-reaction {
+    position: relative;
     min-inline-size: var(--interspan-size-target);
-    min-block-size: var(--interspan-size-target);
+  }
+  .interspan-message-reaction::after {
+    content: "";
+    position: absolute;
+    inset: calc((100% - var(--interspan-size-target)) / 2) 0;
   }
 }
 }

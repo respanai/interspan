@@ -1963,6 +1963,21 @@
           "target": "components/interspan/message-run.tsx"
         },
         {
+          "path": "packages/pages/src/message-watch.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message-watch.tsx"
+        },
+        {
+          "path": "packages/pages/src/message-hover.ts",
+          "type": "registry:file",
+          "target": "components/interspan/message-hover.ts"
+        },
+        {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
+        },
+        {
           "path": "packages/pages/src/styles/chat.css",
           "type": "registry:file",
           "target": "components/interspan/styles/chat.css"

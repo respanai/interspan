@@ -5,6 +5,7 @@ import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { flag } from "./flag";
+import { MessageWatch } from "./message-watch";
 import { PartCard } from "./tooltip";
 import { say } from "./words";
 
@@ -116,7 +117,8 @@ export type MessageRunItemProps = {
   meta?: JSX.Element;
   /** Its buttons. */
   actions?: JSX.Element;
-  /** Reveal a raised toolbar over this message’s top edge on hover or keyboard focus. Touch keeps them in flow. */
+  /** Under a pointer the message's whole line fills, and its buttons show on that line, past the end of the column: the same place for every
+   * message, over no words. Keyboard focus shows them too. Touch keeps them in flow. */
   floatingActions?: boolean;
   /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
@@ -139,7 +141,7 @@ export function MessageRunItem(props: MessageRunItemProps) {
         <Show when={props.meta}><span class="interspan-message-run-meta">{props.meta}</span></Show>
         <Show when={inlineActions()}><span class="interspan-message-run-actions">{props.actions}</span></Show>
       </div></Show>
-      <Show when={props.floatingActions && props.actions}><span class="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span></Show>
+      <Show when={props.floatingActions && props.actions}><span class="interspan-message-run-actions" role="group" aria-label={say("Message actions")}>{props.actions}</span><MessageWatch /></Show>
     </div>
   );
 }

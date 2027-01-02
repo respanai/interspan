@@ -77,7 +77,7 @@ export const registry = {
   contents: { files: ["contents.tsx", "tab-stops.ts", "styles/contents.css"] },
   steps: { files: ["steps.tsx", "styles/steps.css"] },
   "chat-workspace": { files: ["chat-workspace.tsx", "styles/chat.css"], needs: ["agent-workspace"] },
-  "message-run": { files: ["message-run.tsx", "styles/chat.css"], needs: ["avatar", "badge", "message", "link", "tooltip"] },
+  "message-run": { files: ["message-run.tsx", "message-watch.tsx", "message-hover.ts", "long-press.ts", "styles/chat.css"], needs: ["avatar", "badge", "message", "link", "tooltip"] },
   "message-media": { files: ["message-media.tsx", "video-time.ts", "styles/message-media.css"] },
   "chat-reference": { files: ["chat-reference.tsx", "styles/chat.css"], needs: ["link", "provider-logo", "issue-key"] },
   "agent-workspace": { files: ["agent-workspace.tsx", "styles/agent-workspace.css"], needs: ["app-frame", "button"] },

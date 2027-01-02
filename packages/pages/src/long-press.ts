@@ -52,25 +52,30 @@ export function spendClick() {
 
 /** The message of a run that stands at this height: the whole line is its own, also the space under the picture and beside the words. What
  * is over the first one, the name and the picture, is the first one's. */
-function messageAt(run: Element, y: number): Element | undefined {
+export function messageAt(run: Element, y: number): Element | undefined {
   const items = [...run.querySelectorAll(ITEM)].filter((item) => item.closest(RUN) === run);
   return items.findLast((item, at) => at === 0 || item.getBoundingClientRect().top <= y);
 }
 
-/** Fills the line of the message that `button` belongs to, from edge to edge of what it scrolls in. */
-function markMessage(button: Element): () => void {
-  const item = button.closest(ITEM), run = button.closest<HTMLElement>(RUN);
-  if (!item || !run) return () => {};
-  let view = run.parentElement;
+/** What `el` scrolls in, if not the page. */
+export function scrollsIn(el: Element): Element | null {
+  let view = el.parentElement;
   while (view && !/auto|scroll/.test(getComputedStyle(view).overflowY)) view = view.parentElement;
-  const box = run.getBoundingClientRect(), own = item.getBoundingClientRect(), left = view ? view.getBoundingClientRect().left + view.clientLeft : 0;
-  const right = left + (view ?? document.documentElement).clientWidth, isFirst = messageAt(run, box.top) === item;
-  const inset = [isFirst ? 0 : own.top - box.top, box.right - right, box.bottom - own.bottom, left - box.left];
-  run.style.setProperty("--interspan-message-pressed", inset.map((by) => `${by}px`).join(" "));
-  run.toggleAttribute("data-pressed", true);
+  return view === document.body || view === document.documentElement ? null : view;
+}
+
+/** Fills the line of a message, from edge to edge of what it scrolls in: with `data-pressed` for a finger, `data-hovered` under a pointer. */
+export function fillMessage(item: Element, as: "data-pressed" | "data-hovered"): () => void {
+  const run = item.closest<HTMLElement>(RUN);
+  if (!run) return () => {};
+  const view = scrollsIn(run), box = run.getBoundingClientRect(), own = item.getBoundingClientRect();
+  const left = view ? view.getBoundingClientRect().left + view.clientLeft : 0, right = left + (view ?? document.documentElement).clientWidth;
+  const inset = [messageAt(run, box.top) === item ? 0 : own.top - box.top, box.right - right, box.bottom - own.bottom, left - box.left];
+  run.style.setProperty("--interspan-message-filled", inset.map((by) => `${by}px`).join(" "));
+  run.toggleAttribute(as, true);
   return () => {
-    run.style.removeProperty("--interspan-message-pressed");
-    run.removeAttribute("data-pressed");
+    run.removeAttribute(as);
+    if (!run.matches("[data-pressed], [data-hovered]")) run.style.removeProperty("--interspan-message-filled");
   };
 }
 
@@ -144,10 +149,10 @@ export function onLongPress(button: HTMLElement, open: () => void): () => void {
 /** Shows `sheet` over the page, for what `from` belongs to, and lets a finger drag it down and away. */
 export function raiseSheet(sheet: HTMLElement, close: () => void, from?: Element | null): () => void {
   if (typeof sheet.showPopover === "function" && !sheet.matches(":popover-open")) sheet.showPopover();
-  const unmark = from ? markMessage(from) : undefined;
+  const item = from?.closest(ITEM), unfill = item ? fillMessage(item, "data-pressed") : undefined;
   const drop = dragSheet(sheet, ".interspan-picker-list", close);
   return () => {
-    unmark?.();
+    unfill?.();
     drop();
   };
 }

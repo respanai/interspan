@@ -660,6 +660,9 @@
     "message-run": {
       "files": [
         "message-run.tsx",
+        "message-watch.tsx",
+        "message-hover.ts",
+        "long-press.ts",
         "styles/chat.css"
       ],
       "needs": [
