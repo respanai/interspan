@@ -1,0 +1,185 @@
+/* ProfileHeader: a player's card at the head of a person's page. The picture is four of its decoration's cells to eight
+   pixels wide, three on a phone, so its pixels and the scene's are whole and of one size. */
+@layer interspan.components {
+.interspan-profile-header {
+  --interspan-profile-cell: var(--interspan-space-4);
+  --interspan-profile-face: calc(32 * var(--interspan-profile-cell));
+  position: relative;
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+.interspan-profile-header > .interspan-heading-back {
+  inline-size: fit-content;
+  margin-block-end: var(--interspan-space-16);
+}
+.interspan-profile-header > .interspan-profile-banner {
+  --interspan-pixel: calc(var(--interspan-profile-cell) / 2);
+  --interspan-banner-rows: 80;
+}
+.interspan-profile-header-who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--interspan-space-40);
+  align-items: start;
+}
+/* The picture stands a step in from the scene's start and over its edge, a half in it. What is beside it starts under the scene. */
+.interspan-profile-header[data-scene] > .interspan-profile-header-who {
+  padding-inline-start: var(--interspan-space-24);
+}
+.interspan-profile-header .interspan-avatar[data-size="profile"] .interspan-avatar-mark {
+  inline-size: var(--interspan-profile-face);
+  block-size: var(--interspan-profile-face);
+}
+.interspan-profile-header .interspan-avatar[data-size="profile"] .interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(var(--interspan-profile-face) * 3 / 2);
+}
+.interspan-profile-header[data-scene] .interspan-avatar {
+  position: relative;
+  margin-block-start: calc(var(--interspan-profile-face) / -2);
+}
+.interspan-profile-header-text {
+  display: grid;
+  gap: var(--interspan-space-16);
+  min-inline-size: 0;
+}
+.interspan-profile-header[data-scene] :is(.interspan-profile-header-text, .interspan-profile-header-actions) {
+  margin-block-start: var(--interspan-space-24);
+}
+.interspan-profile-header-name,
+.interspan-profile-header-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-12);
+}
+.interspan-profile-header-name {
+  margin-block-end: var(--interspan-space-8);
+}
+.interspan-profile-header h1 {
+  margin: 0;
+  font: var(--interspan-font-display);
+  letter-spacing: var(--interspan-tracking-display);
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
+  overflow-wrap: anywhere;
+}
+.interspan-profile-header-facts {
+  display: grid;
+  gap: var(--interspan-space-12);
+}
+.interspan-profile-header-facts > p {
+  margin: 0;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+.interspan-profile-header-actions {
+  display: flex;
+  gap: var(--interspan-space-8);
+}
+.interspan-profile-header-about {
+  margin-block-start: var(--interspan-space-24);
+}
+/* Their numbers, a hairline over and under, each on a column of its own. */
+.interspan-profile-header-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: var(--interspan-space-40) 0 0;
+  border-block: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-profile-header-stats > div {
+  display: grid;
+  align-content: start;
+  gap: var(--interspan-space-12);
+  padding: var(--interspan-space-16) var(--interspan-space-16) var(--interspan-space-16) 0;
+}
+.interspan-profile-header-stats > div + div {
+  border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  padding-inline-start: var(--interspan-space-16);
+}
+.interspan-profile-header-stats dt {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-profile-header-stats dd {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  margin: 0;
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+  color: var(--interspan-color-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-profile-header-stats small {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-profile-header-stats > div > .interspan-profile-header-part {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: var(--interspan-size-outline);
+}
+.interspan-profile-header-part > i {
+  block-size: var(--interspan-size-meter);
+  background: var(--interspan-color-border);
+}
+.interspan-profile-header-part > i[data-on] {
+  background: var(--interspan-color-bg-inverse);
+}
+/* Where the words have no room beside the picture they go under it, the buttons beside it, and the numbers two to a line. */
+@container (max-width: 559px) {
+  .interspan-profile-header-who,
+  .interspan-profile-header[data-scene] > .interspan-profile-header-who {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--interspan-space-24) var(--interspan-space-16);
+    padding-inline-start: 0;
+  }
+  .interspan-profile-header[data-scene] .interspan-avatar {
+    margin-inline-start: var(--interspan-space-16);
+  }
+  .interspan-profile-header-text {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .interspan-profile-header-actions {
+    grid-area: 1 / 2;
+    align-self: end;
+    justify-self: end;
+  }
+  .interspan-profile-header[data-scene] :is(.interspan-profile-header-text, .interspan-profile-header-actions) {
+    margin-block-start: 0;
+  }
+  .interspan-profile-header-stats {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .interspan-profile-header-stats > div:nth-child(odd) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .interspan-profile-header-stats > div:nth-child(n + 3) {
+    border-block-start: var(--interspan-size-line) solid var(--interspan-color-border);
+  }
+}
+@media (max-width: 639px) {
+  .interspan-profile-header {
+    --interspan-profile-cell: calc(var(--interspan-space-12) / 4);
+  }
+  /* In an app whose header stands in the title's row, the way back does too. */
+  .interspan-page[data-phone-header="title"] .interspan-profile-header > .interspan-heading-back {
+    position: absolute;
+    inset-block-start: calc(var(--interspan-size-header) * -1);
+    inset-inline-start: 0;
+    block-size: var(--interspan-size-header);
+    margin: 0;
+  }
+}
+}

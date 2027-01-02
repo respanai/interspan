@@ -8,7 +8,7 @@ import { PACKAGES } from "./packages";
 
 const stylesOf = (name: RegistryName) => (registry[name] as RegistryItem).files.filter((f) => f.endsWith(".css") && f !== "fonts.css");
 
-const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"]);
+const CHART_ITEMS = new Set<string>(["chart", "line-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"]);
 const exportOf = (name: string) => (name === "line-chart" ? "LineChart, AreaChart" : name.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase()));
 
 /** The sections Source draws. */
