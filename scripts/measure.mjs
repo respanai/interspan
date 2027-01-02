@@ -458,7 +458,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           }
         }
         // Clear room under text: from the descenders of a line to the capitals of the next text below it in the same column.
-        const texts = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && shown(e) && !e.closest("pre, code, table, svg, .interspan-header, [role=tooltip], [popover]"));
+        const texts = [...document.querySelectorAll("body *")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && shown(e) && !e.closest("pre, code, table, svg, .interspan-header, .interspan-visually-hidden, [role=tooltip], [popover]"));
         for (const e of texts) {
           let n = e;
           let next = null;
