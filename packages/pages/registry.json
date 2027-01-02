@@ -589,6 +589,7 @@
         "status-icon",
         "brand-mark",
         "avatar",
+        "avatar-stack",
         "button",
         "tooltip",
         "menu"

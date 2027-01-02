@@ -9,6 +9,20 @@ const SHOWN = 5;
 /** One letter: a second would run under the next face. */
 const letterOf = (name: string) => [...initialsOf(name)].slice(0, 1).join("");
 
+type StackProps = { people: AvatarStackPerson[]; label: string };
+const wordsOf = (props: StackProps) => `${props.label} ${props.people.map((person) => person.name).join(", ")}`;
+
+/** The faces alone. In a row that is one button they take no focus of their own, and their names show as its title. */
+export function AvatarFaces(props: StackProps & { isAlone?: boolean }) {
+  const { people } = props, words = wordsOf(props);
+  return (
+    <span className="interspan-avatar-stack" role="img" aria-label={words} title={props.isAlone ? undefined : words} tabIndex={props.isAlone ? 0 : undefined}>
+      {people.slice(0, SHOWN).map((person, i) => <Avatar key={i} name={letterOf(person.name)} src={person.src} kind={person.kind} round />)}
+      {people.length > SHOWN && <span className="interspan-avatar-stack-more">+{people.length - SHOWN}</span>}
+    </span>
+  );
+}
+
 /** A few people as one small mark, each round face over the edge of the one before: who has read a message, who is in a room. Five show, and a count stands for the rest. Every name is in the tooltip. */
 export function AvatarStack(props: {
   /** Who, in the order they stand. */
@@ -16,14 +30,5 @@ export function AvatarStack(props: {
   /** What they have in common, before their names in the tooltip and read out: "Read by". */
   label: string;
 }) {
-  const { people } = props;
-  const words = `${props.label} ${people.map((person) => person.name).join(", ")}`;
-  return people.length ? (
-    <Tooltip content={words}>
-      <span className="interspan-avatar-stack" role="img" aria-label={words} tabIndex={0}>
-        {people.slice(0, SHOWN).map((person, i) => <Avatar key={i} name={letterOf(person.name)} src={person.src} kind={person.kind} round />)}
-        {people.length > SHOWN && <span className="interspan-avatar-stack-more">+{people.length - SHOWN}</span>}
-      </span>
-    </Tooltip>
-  ) : null;
+  return props.people.length ? <Tooltip content={wordsOf(props)}><AvatarFaces {...props} isAlone /></Tooltip> : null;
 }

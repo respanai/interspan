@@ -9,7 +9,7 @@ const pull = (
 );
 
 const TASKS = [
-  { id: "1", title: "Speed up the tests", description: "Asked Leo to review 640", trail: "2h", links: [{ label: "#641 failing", icon: pull, href: "#641", tone: "error" as const }, { label: "#640", icon: pull, href: "#640" }, { label: "#613", icon: pull, href: "#613", isClosed: true }] },
+  { id: "1", title: "Speed up the tests", description: "Asked Leo to review 640", people: { label: "In this task:", list: [{ name: "Maya Patel" }, { name: "Alex Chen" }, { name: "Leo Park" }] }, trail: "2h", links: [{ label: "#641 failing", icon: pull, href: "#641", tone: "error" as const }, { label: "#640", icon: pull, href: "#640" }, { label: "#613", icon: pull, href: "#613", isClosed: true }] },
   { id: "3", title: "Time each suite", level: 1 as const, trail: "2h", links: [{ label: "#638", name: "#638 merged", icon: pull, href: "#638", tone: "success" as const }] },
   { id: "4", title: "Split the slow one", level: 1 as const, trail: "1h", links: [] },
   { id: "2", title: "Write the release notes", description: "The draft is ready to read", trail: "5h", links: [] },
