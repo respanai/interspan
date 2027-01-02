@@ -573,27 +573,48 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
 /**
  * Who is signed in, as a row: their name or email, cut with an ellipsis when long, and one arrow that says it opens a menu
  * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
- * it at its foot.
+ * it at its foot. With `href` the picture and name are a link to their own page, and the arrow alone opens the menu.
  */
-export function AccountMenu(props: { name: string; avatar?: { src?: string }; tag?: NameTag; items: MenuAction[] }) {
+export function AccountMenu(props: { name: string; href?: string; avatar?: { src?: string }; tag?: NameTag; items: MenuAction[] }) {
   const menu = createMenuState();
+  const who = () => (
+    <>
+      <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.name} src={avatar().src} /></span>}</Show>
+      <span class="interspan-account-name">{props.name}</span>
+      <AfterName tag={props.tag} />
+    </>
+  );
   return (
     <>
-      <button
-        {...menu.openerProps}
-        disabled={props.items.length === 0}
-        ref={(el) => {
-          menu.setOpener(el);
-          menu.setAnchor(el);
-        }}
-        type="button"
-        class="interspan-account"
+      <Show
+        when={props.href}
+        fallback={
+          <button
+            {...menu.openerProps}
+            disabled={props.items.length === 0}
+            ref={(el) => {
+              menu.setOpener(el);
+              menu.setAnchor(el);
+            }}
+            type="button"
+            class="interspan-account"
+          >
+            {who()}
+            <span class="interspan-picker-arrow" aria-hidden="true" />
+          </button>
+        }
       >
-        <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.name} src={avatar().src} /></span>}</Show>
-        <span class="interspan-account-name">{props.name}</span>
-        <AfterName tag={props.tag} />
-        <span class="interspan-picker-arrow" aria-hidden="true" />
-      </button>
+        {(href) => (
+          <div ref={(el) => menu.setAnchor(el)} class="interspan-account-row">
+            <Anchor href={href()} class="interspan-account" onClick={() => menu.close(false)}>{who()}</Anchor>
+            <Show when={props.items.length}>
+              <button {...menu.openerProps} ref={(el) => menu.setOpener(el)} type="button" class="interspan-account-more" aria-label={say("Account")}>
+                <span class="interspan-picker-arrow" aria-hidden="true" />
+              </button>
+            </Show>
+          </div>
+        )}
+      </Show>
       <Show when={menu.isOpen()}>
         <MenuList state={menu} items={props.items} label={say("Account")} side="top" />
       </Show>
