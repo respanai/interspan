@@ -287,7 +287,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
             <span class="interspan-rows-head">
               <span class="interspan-rows-title">{props.item.title}</span>
               <Show when={props.item.kind}>{(kind) => <span class="interspan-rows-kind" role="img" aria-label={kind().label} title={kind().label}>{kind().icon}</span>}</Show>
-              <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone} color={tag().color}>{tag().label}</Badge>}</Show>
+              <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
               <Show when={unread()}>{(mark) => <Badge tone="unread">{mark().label}</Badge>}</Show>
             </span>
           </Show>
@@ -365,7 +365,7 @@ function AcrossLine(props: { item: RowOpen }) {
       </span>
       <span class="interspan-rows-note">{props.item.note}</span>
       <span class="interspan-rows-trail">
-        <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone} color={tag().color}>{tag().label}</Badge>}</Show>
+        <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
         <Show when={badge()}>{(shown) => <Badge tone={shown().tone} color={shown().color}>{shown().label}</Badge>}</Show>
         <Show when={props.item.status}>{(status) => <RowStatus {...status()} />}</Show>
         <Show when={props.item.by}>{(by) => <Avatar name={by().name} src={by().src} showName marks={<AfterName tag={by().tag} />} />}</Show>

@@ -276,7 +276,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
             <span className="interspan-rows-head">
               <span className="interspan-rows-title">{item.title}</span>
               {item.kind ? <span className="interspan-rows-kind" role="img" aria-label={item.kind.label} title={item.kind.label}>{item.kind.icon}</span> : null}
-              {item.tag ? <Badge tone={item.tag.tone} color={item.tag.color}>{item.tag.label}</Badge> : null}
+              {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
               {unread ? <Badge tone="unread">{unread.label}</Badge> : null}
             </span>
           ) : (
@@ -340,7 +340,7 @@ function AcrossLine(props: { item: RowOpen }) {
       </span>
       <span className="interspan-rows-note">{item.note}</span>
       <span className="interspan-rows-trail">
-        {item.tag ? <Badge tone={item.tag.tone} color={item.tag.color}>{item.tag.label}</Badge> : null}
+        {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
         {item.badge && !unread ? <Badge tone={item.badge.tone} color={item.badge.color}>{item.badge.label}</Badge> : null}
         {item.status ? <RowStatus {...item.status} /> : null}
         {item.by ? <Avatar name={item.by.name} src={item.by.src} showName marks={<AfterName tag={item.by.tag} />} /> : null}
