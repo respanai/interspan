@@ -74,6 +74,8 @@
     overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
+    padding-block: var(--interspan-size-ink);
+    margin-block: calc(var(--interspan-size-ink) * -1);
   }
 }
 @media (hover: hover) {

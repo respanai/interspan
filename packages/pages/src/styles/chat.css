@@ -947,6 +947,8 @@ a.interspan-message-run-author {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-message-thread-excerpt { min-inline-size: 0; }
 /* On the card's ground the picture is a plain square, as it is beside a message. */
@@ -1023,6 +1025,8 @@ a.interspan-message-run-author {
   text-overflow: ellipsis;
   color: var(--interspan-color-text-secondary);
   font-weight: var(--interspan-font-weight-strong);
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-message-quote-open > .interspan-message-quote-excerpt {
   flex: 0 1 auto;
@@ -1030,6 +1034,8 @@ a.interspan-message-run-author {
   overflow: hidden;
   text-overflow: ellipsis;
   margin-inline-start: var(--interspan-space-4);
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 @media (hover: hover) {
   .interspan-message-quote-open:hover,

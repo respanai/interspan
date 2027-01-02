@@ -52,6 +52,9 @@ jobs:
         run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
       - if: steps.only.outputs.version != 'true'
         run: npm run measure
+      # What Safari leaves undrawn shows in its own engine only.
+      - if: steps.only.outputs.version != 'true'
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends webkit2gtk-driver xvfb imagemagick && npm run measure:safari
   # Puts a version commit that passed on main, then releases it. main's own protection still decides: it takes only a commit
   # whose checks passed, and only straight on top of what it has. Checks count there
   # only when a push or a pull request started them, never from a run that was dispatched.

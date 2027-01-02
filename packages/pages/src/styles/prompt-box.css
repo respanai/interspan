@@ -152,11 +152,6 @@
   max-inline-size: 100%;
   flex-shrink: 1;
 }
-.interspan-promptbox-trailing > .interspan-button .interspan-button-label {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 /* An expanded button target must never intercept an adjacent picker or action.
    On touch, let the leading controls wrap individually beside the send group. */
 .interspan-promptbox-bar .interspan-button::after { inset: 0; }

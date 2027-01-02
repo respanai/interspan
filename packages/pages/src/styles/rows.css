@@ -411,6 +411,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-box: none;
 }
 .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail {
   flex: 0 1 auto;
@@ -543,6 +544,7 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);
+  text-box: none;
 }
 .interspan-rows[data-across][data-open] li > button {
   padding-block: var(--interspan-space-8);

@@ -69,6 +69,8 @@
   white-space: nowrap;
   color: var(--interspan-color-text-secondary);
   text-box: trim-both cap alphabetic;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 /* What stands beside the plot brings its own gap, so a plot with nothing at its end runs to the column's edge. */
 .interspan-chart-values:not([data-end]) {
@@ -102,6 +104,8 @@
   max-inline-size: 100%;
   overflow-x: clip;
   text-overflow: ellipsis;
+  /* Centered on its bar by its own height, so the same room over and under moves nothing. */
+  padding-block: var(--interspan-size-ink);
 }
 .interspan-chart-plot {
   position: relative;
@@ -204,7 +208,7 @@ button.interspan-chart-key::after {
 }
 /* A name that hides its series. Hidden, it keeps its place, its square empty and struck through. */
 button.interspan-chart-key {
-  padding: 0;
+  padding-inline: 0;
   border: 0;
   background: none;
   font: inherit;

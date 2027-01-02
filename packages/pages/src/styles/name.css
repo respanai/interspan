@@ -43,6 +43,7 @@
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-box: none;
 }
 .interspan-name[data-wrap] .interspan-name-words {
   overflow-x: visible;

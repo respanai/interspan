@@ -43,6 +43,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    text-box: none;
     background: var(--interspan-color-bg);
     visibility: hidden;
   }
@@ -253,8 +254,8 @@
     display: block;
     font: var(--interspan-font-heading);
     letter-spacing: var(--interspan-tracking-heading);
-    padding-block: 0;
-    margin-block: 0;
+    padding-block: var(--interspan-size-ink);
+    margin-block: calc(var(--interspan-size-ink) * -1);
     white-space: nowrap;
     overflow: clip visible;
     text-overflow: ellipsis;

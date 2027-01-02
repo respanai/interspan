@@ -28,6 +28,8 @@
 /* A name is a grid, so its words are what is trimmed to their capitals. */
 .interspan-summary-head .interspan-name-words {
   text-box: trim-both cap alphabetic;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-summary-head > .interspan-name {
   font: var(--interspan-font-body);

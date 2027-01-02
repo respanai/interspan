@@ -94,7 +94,7 @@
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-block: var(--interspan-space-4);
+  padding-block: max(var(--interspan-space-4), var(--interspan-size-ink));
 }
 .interspan-button-label {
   text-box: trim-both cap alphabetic;
@@ -359,6 +359,7 @@
   text-decoration-thickness: var(--interspan-size-line);
   text-underline-offset: var(--interspan-space-4);
   cursor: pointer;
+  text-box: none;
 }
 @media (hover: hover) {
   .interspan-copy-text:hover {

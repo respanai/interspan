@@ -132,6 +132,8 @@
   overflow: clip visible;
   white-space: nowrap;
   text-overflow: ellipsis;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-inspector-tools {
   display: flex;

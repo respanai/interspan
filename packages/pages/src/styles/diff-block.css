@@ -35,6 +35,7 @@
   letter-spacing: var(--interspan-tracking-code);
   white-space: nowrap;
   text-overflow: ellipsis;
+  text-box: none;
 }
 .interspan-diff-actions {
   display: inline-flex;

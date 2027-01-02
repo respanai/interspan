@@ -122,6 +122,7 @@
   --interspan-size-square: round(var(--interspan-unit), 2px);
   --interspan-size-dot: 6px;
   --interspan-size-meter: 4px;
+  --interspan-size-ink: 0.25em;
   --interspan-size-scrollbar: 2px;
   --interspan-size-scrollbar-hover: 4px;
   --interspan-gap-item: var(--interspan-space-8);
