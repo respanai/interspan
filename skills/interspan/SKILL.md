@@ -126,6 +126,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.
 - [ProfileHeader](https://interspan.respan.ai/pages/profile-header.md): A person’s page starts with them, as a player’s card does.
 - [ProviderLogo](https://interspan.respan.ai/pages/provider-logo.md): A model provider’s logo, as tall as the capitals beside it.
+- [Recap](https://interspan.respan.ai/pages/recap.md): How a day, a week or a month went, on one card that is read in seconds.
 - [Rows](https://interspan.respan.ai/pages/rows.md): A list of things, one per line: links to open, or rows to choose from beside their detail.
 - [ScrollArea](https://interspan.respan.ai/pages/scroll-area.md): A region that scrolls on its own and fades where there is more.
 - [SidePanel](https://interspan.respan.ai/pages/side-panel.md): A chat, or other help, that stays beside every page of an app.

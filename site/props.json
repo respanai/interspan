@@ -4163,6 +4163,74 @@
    "type": ""
   }
  },
+ "Recap": {
+  "label": {
+   "required": true,
+   "doc": "What it is about: \"Friday, Jan 1\".",
+   "type": ""
+  },
+  "title": {
+   "required": true,
+   "doc": "The one thing worth saying, as a sentence: \"You merged 5 pull requests, your most in two weeks.\"",
+   "type": ""
+  },
+  "scene": {
+   "required": true,
+   "doc": "Its art sets the scene, and its tier the colors of those that have none of their own. The better the news, the higher the tier.",
+   "type": ""
+  },
+  "by": {
+   "required": false,
+   "doc": "Whose it is, before the label: an Avatar.",
+   "type": ""
+  },
+  "children": {
+   "required": false,
+   "doc": "RecapParts, one under another.",
+   "type": ""
+  }
+ },
+ "RecapFigures": {
+  "against": {
+   "required": false,
+   "doc": "Whom they are set against, before each of their numbers: \"Typical\". Left out, there are no bars.",
+   "type": ""
+  },
+  "items": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  }
+ },
+ "RecapList": {
+  "label": {
+   "required": true,
+   "doc": "Read out for the list.",
+   "type": ""
+  },
+  "items": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  }
+ },
+ "RecapPart": {
+  "name": {
+   "required": false,
+   "doc": "What it is, in a few words. Left out where the part says so itself.",
+   "type": ""
+  },
+  "aside": {
+   "required": false,
+   "doc": "What belongs to the name, at the end of its line: a count, a Picker.",
+   "type": ""
+  },
+  "children": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  }
+ },
  "Award": {
   "name": {
    "required": true,

@@ -120,6 +120,7 @@ export const registry = {
   "decoration-picker": { files: ["decoration-picker.tsx", "styles/decoration-picker.css"], needs: ["avatar", "profile-banner"] },
   "profile-banner": { files: ["profile-banner.tsx", "pixel-scene.ts", "styles/profile-banner.css"], needs: ["avatar"] },
   "profile-header": { files: ["profile-header.tsx", "styles/profile-header.css"], needs: ["avatar", "heading", "link", "profile-banner"] },
+  recap: { files: ["recap.tsx", "chart-format.ts", "styles/recap.css"], needs: ["profile-banner", "heading", "badge", "award", "picker"] },
   "empty-state": { files: ["empty-state.tsx", "styles/empty-state.css"] },
   message: { files: ["message.tsx", "styles/message.css"], needs: ["avatar"] },
   "tool-chain": { files: ["tool-chain.tsx", "styles/tool-chain.css"] },

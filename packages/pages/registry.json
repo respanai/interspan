@@ -1136,6 +1136,20 @@
         "profile-banner"
       ]
     },
+    "recap": {
+      "files": [
+        "recap.tsx",
+        "chart-format.ts",
+        "styles/recap.css"
+      ],
+      "needs": [
+        "profile-banner",
+        "heading",
+        "badge",
+        "award",
+        "picker"
+      ]
+    },
     "empty-state": {
       "files": [
         "empty-state.tsx",
