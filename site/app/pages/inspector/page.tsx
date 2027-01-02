@@ -40,6 +40,7 @@ export default function Page() {
           ["open", "Given, it is a sheet over the page, and this says whether it is open", "None"],
           ["onClose", "The cross and Escape; on a sheet, a press on the page too. Left out, it stands open in a column"],
           ["beside", "On a sheet: from 1100 px the page stays in use beside it, so a press on another row shows that row", "false"],
+          ["foot", "On a sheet with a few facts: on a phone it comes up from the window’s foot, as tall as what it holds", "false"],
           ["onPrevious, onNext", "The thing before and after it in its list. The one left out is held. On a sheet, Up and Down do the same"],
           ["loading", "What it holds goes faint until the next is in. With nothing yet, the body is blank"],
           ["actions", "Buttons in view under the sections, the main one first"],

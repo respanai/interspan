@@ -77,7 +77,7 @@ export default function Page() {
             ["brand.mark", "{ width, name }: how wide the mark at the logo’s start is and how far in its name starts, in logo heights. In a sidebar whose rows have icons, the mark centers over them and the name starts where their words do."],
             ["home", "Where the name leads"],
             ["name", "The site’s name beside the logo"],
-            ["links", "The site’s main places. An icon shows before the name in a sidebar or a menu."],
+            ["links", "The site’s main places. An icon shows before the name in a sidebar or a menu, and `unread`, a count of what is new, after it."],
             ["maker", "Who makes the site: logo, href and label, after a hairline"],
             ["social", "Icon links at the end of the header, such as GitHub"],
             ["search", "A Command"],

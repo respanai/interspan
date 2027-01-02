@@ -153,6 +153,7 @@ const scenes = {
   phoneMenu: () => {
     const long = (name) => `${name} that goes on for much longer than any phone is wide`;
     return <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" secondary={[{ name: "Docs", icon: <svg />, href: "#docs" }]}
+      links={[{ name: "Inbox", href: "/inbox", icon: <svg />, unread: 120 }, { name: "People", href: "/people", icon: <svg />, unread: 0 }]}
       nav={{ current: "/a", groups: [
         { name: "Chats", onAction: nothing, items: [
           { name: long("Unread"), href: "/a", icon: <svg />, badge: { label: "Unread", tone: "unread" }, actions: [{ name: "Archive", onSelect: nothing }] }, { name: "Read", href: "/b", icon: <svg /> }] },

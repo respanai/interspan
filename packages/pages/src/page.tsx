@@ -60,8 +60,9 @@ function hereIn(groups: NavGroup[], current: string) {
   return pages.filter((h) => h !== "/" && current.startsWith(h)).sort((a, b) => b.length - a.length)[0];
 }
 
-/** One of the site's main places, on the right of the header. */
-export type HeaderLink = { name: string; href: string; icon?: ReactNode; current?: boolean };
+/** One of the site's main places, on the right of the header. `unread` is how much is new there: in a sidebar or a menu the
+ * name stands out as an unread row's does, and the count and the unread mark end the row. At 0 it is a row like the others. */
+export type HeaderLink = { name: string; href: string; icon?: ReactNode; current?: boolean; unread?: number };
 
 /** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
 export type LogoSize = "regular" | "large";
@@ -136,9 +137,15 @@ function NavList(props: { items: HeaderLink[] }) {
     <ul>
       {props.items.map((i) => (
         <li key={i.href}>
-          <Anchor href={i.href} aria-current={i.current ? "page" : undefined} data-icon={flag(!!i.icon)}>
+          <Anchor href={i.href} aria-current={i.current ? "page" : undefined} data-icon={flag(!!i.icon)} data-badge={flag(!!i.unread)}>
             {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
-            {i.icon ? <span>{i.name}</span> : i.name}
+            {i.icon || i.unread ? <span>{i.name}</span> : i.name}
+            {i.unread ? (
+              <span className="interspan-nav-badge">
+                <span className="interspan-nav-count">{i.unread > 99 ? "99+" : i.unread}</span>
+                <Badge tone="unread">{say("Unread")}</Badge>
+              </span>
+            ) : null}
           </Anchor>
         </li>
       ))}

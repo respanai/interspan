@@ -10,7 +10,7 @@
   letter-spacing: var(--interspan-tracking-label);
 }
 /* In an AppFrame the month takes the whole canvas, down to its foot. */
-.interspan-app-frame-work:has(> .interspan-month) {
+.interspan-app-frame-work:has(> :is(.interspan-month, .interspan-year-turned)) {
   box-sizing: border-box;
   min-block-size: 100%;
   align-content: stretch;
@@ -286,23 +286,134 @@
     display: none;
   }
 }
-/* A seventh of a phone holds no words: what has an icon shows that alone, and opens to the rest. Three days have room for a title. */
+/* A seventh of a phone: small words, cut where the day ends rather than with dots that would take a letter. No lines
+   between the days, which would take more, and the numbers stand in the middle. */
 @container month (max-width: 479px) {
+  .interspan-month-names {
+    padding-block: var(--interspan-space-8);
+  }
   .interspan-month-names > span,
   .interspan-month-day {
-    padding-inline-start: var(--interspan-space-4);
+    padding-inline-start: 0;
+    text-align: center;
   }
-  .interspan-month-event:not([data-long]) {
-    justify-content: center;
-    margin-inline: calc(var(--interspan-space-4) / 2);
-    padding-inline: 0;
+  .interspan-month-day {
+    font-size: var(--interspan-text-body);
+    line-height: var(--interspan-space-24);
+    padding-block-start: var(--interspan-space-4);
   }
-  .interspan-month-more {
-    padding-inline-start: var(--interspan-space-4);
+  .interspan-month-day + .interspan-month-day {
+    border: 0;
   }
-  .interspan-month-week .interspan-month-detail,
-  .interspan-month-event:not([data-long]) > .interspan-month-icon + .interspan-month-words {
+  .interspan-month-day[data-today] > time {
+    margin: 0;
+  }
+  .interspan-month-week {
+    font: var(--interspan-font-small);
+    line-height: 1.3;
+  }
+  .interspan-month-event {
+    align-self: start;
+    gap: calc(var(--interspan-space-4) / 2);
+    margin-inline: calc(var(--interspan-space-4) / 4);
+    padding-inline: calc(var(--interspan-space-4) / 2);
+  }
+  .interspan-month-event:not([data-long]) > .interspan-month-icon:not(:has(> .interspan-avatar)) {
     display: none;
   }
+  .interspan-month-week .interspan-month-icon,
+  .interspan-month-week .interspan-month-icon .interspan-avatar-mark {
+    min-inline-size: 0;
+    inline-size: 1lh;
+    block-size: 1lh;
+  }
+  .interspan-month-week .interspan-month-icon .interspan-avatar-mark {
+    font-size: calc(var(--interspan-text-small) * 0.7);
+  }
+  .interspan-month-week .interspan-month-title {
+    -webkit-line-clamp: var(--interspan-month-words, 3);
+  }
+  .interspan-month-week[data-words="1"] .interspan-month-title {
+    display: block;
+    white-space: nowrap;
+  }
+  .interspan-month-more {
+    justify-self: center;
+    padding: 0;
+    pointer-events: none;
+    color: var(--interspan-color-text-secondary);
+  }
+  .interspan-month-week .interspan-month-detail {
+    display: none;
+  }
+}
+/* On a phone a finger turns the months, which stand over each other as tall as the room they have. */
+.interspan-month[data-phone],
+.interspan-year-turned {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.interspan-year-turned {
+  display: flex;
+  flex-direction: column;
+}
+.interspan-month-pages {
+  flex: 1 0 calc(var(--interspan-space-104) * 6);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+.interspan-app-frame[data-fit="window"] .interspan-month-pages {
+  flex: 1 1 0;
+  min-block-size: 0;
+}
+.interspan-month-pages::-webkit-scrollbar {
+  display: none;
+}
+.interspan-month-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: clip;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.interspan-month-page > .interspan-month-week {
+  flex: 1 1 0;
+}
+/* What a resting finger has taken hold of. */
+.interspan-month-event[data-held] {
+  outline: var(--interspan-size-outline) solid var(--interspan-color-text);
+  outline-offset: calc(var(--interspan-size-outline) * -1);
+}
+/* A whole year on a phone: three months beside each other, as many lines as share its height. */
+.interspan-month-page > .interspan-year {
+  flex: 1;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: var(--interspan-space-8) var(--interspan-space-16);
+  padding-block: var(--interspan-space-8);
+}
+.interspan-month-page .interspan-year-month {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  gap: var(--interspan-space-4);
+  padding: 0;
+}
+.interspan-month-page .interspan-year-name {
+  padding: 0;
+  font-size: var(--interspan-text-body);
+}
+.interspan-month-page .interspan-year-month[aria-current] > .interspan-year-name {
+  font-weight: var(--interspan-font-weight-unread);
+}
+.interspan-month-page .interspan-year-days {
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  row-gap: calc(var(--interspan-space-4) / 4);
+  font-size: calc(var(--interspan-text-small) * 0.8);
+  line-height: 1;
 }
 }

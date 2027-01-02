@@ -279,13 +279,18 @@ const uses = {
       const line = parseFloat(getComputedStyle(document.querySelector(".interspan-menu")).lineHeight);
       const rows = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length);
       return `${rows.length} rows, ${rows.filter((e) => e.getBoundingClientRect().height > line || e.getBoundingClientRect().right > innerWidth).length} off`;
-    }, "11 rows, 0 off");
+    }, "13 rows, 0 off");
     await is("Rows stand 44 apart, a group's name with them, and 16 more stands between groups", () => {
       const middle = (e) => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; };
       const all = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length).map(middle);
       return all.slice(1).map((y, i) => Math.round(y - all[i])).join();
-    }, "44,44,60,44,44,44,60,60,44,60");
+    }, "44,60,44,44,60,44,44,44,60,60,44,60");
     await is("An unread name is bold, a read one is not", () => [...document.querySelectorAll('.interspan-menu a:is([href="/a"], [href="/b"])')].map((e) => getComputedStyle(e).fontWeight).join(), "600,400");
+    await is("A main place says how much is new, with its mark in the rows' column, and none at 0", () => {
+      const [inbox, people, chat] = ["/inbox", "/people", "/a"].map((href) => document.querySelector(`.interspan-menu a[href="${href}"]`));
+      const mark = (e) => Math.round(e.querySelector(".interspan-badge").getBoundingClientRect().right);
+      return [inbox.textContent, getComputedStyle(inbox).fontWeight, mark(inbox) === mark(chat), people.textContent, getComputedStyle(people).fontWeight].join();
+    }, "Inbox99+Unread,600,true,People,400");
   },
   async decorations(p, is) {
     const held = () => document.querySelector(".interspan-decorations input:checked").value;

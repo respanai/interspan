@@ -348,10 +348,11 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
   const menu = useMenuState();
   const [opened, setOpened] = useState<{ at: RightClicked; point: { x: number; y: number }; isSheet: boolean } | null>(null);
   const press = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const wasLong = useRef(false);
   useEffect(() => () => clearTimeout(press.current), []);
 
   const openAt = (wrap: HTMLElement, found: RightClicked, at: { x: number; y: number } | "focus", isSheet = false) => {
+    // The finger is still down, and lifts over the sheet that came up under it. That picks nothing.
+    if (isSheet) spendClick();
     const box = found.over.getBoundingClientRect();
     const focused = wrap.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
     const from = (focused ?? found.over).getBoundingClientRect();
@@ -379,7 +380,6 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
       openAt(e.currentTarget, found, "focus");
     },
     onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
-      wasLong.current = false;
       if (e.pointerType !== "touch") return;
       const found = find(e.target as Element);
       if (!found) return;
@@ -387,7 +387,6 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
       const at = { x: e.clientX, y: e.clientY };
       clearTimeout(press.current);
       press.current = setTimeout(() => {
-        wasLong.current = true;
         openAt(wrap, found, at, true);
       }, LONG_PRESS);
     },
@@ -396,13 +395,6 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
     },
     onPointerUp: () => clearTimeout(press.current),
     onPointerCancel: () => clearTimeout(press.current),
-    // Letting go after a long press is not a press on what is under the finger.
-    onClickCapture: (e: MouseEvent<HTMLElement>) => {
-      if (!wasLong.current) return;
-      wasLong.current = false;
-      e.preventDefault();
-      e.stopPropagation();
-    },
   };
   const list =
     menu.isOpen && opened ? <MenuList key={`${opened.point.x} ${opened.point.y}`} state={menu} items={opened.at.items} label={opened.at.label} point={opened.point} isSheet={opened.isSheet} /> : null;

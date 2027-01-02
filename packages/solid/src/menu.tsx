@@ -366,10 +366,11 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
   const menu = createMenuState();
   const [opened, setOpened] = createSignal<{ at: RightClicked; point: { x: number; y: number }; isSheet: boolean }>();
   let press: ReturnType<typeof setTimeout> | undefined;
-  let wasLong = false;
   onCleanup(() => clearTimeout(press));
 
   const openAt = (wrap: HTMLElement, found: RightClicked, at: { x: number; y: number } | "focus", isSheet = false) => {
+    // The finger is still down, and lifts over the sheet that came up under it. That picks nothing.
+    if (isSheet) spendClick();
     const box = found.over.getBoundingClientRect();
     const focused = wrap.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
     const from = (focused ?? found.over).getBoundingClientRect();
@@ -398,7 +399,6 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
       openAt(e.currentTarget, found, "focus");
     },
     onPointerDown: (e: On<PointerEvent>) => {
-      wasLong = false;
       if (e.pointerType !== "touch") return;
       const found = find(e.target as Element);
       if (!found) return;
@@ -406,7 +406,6 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
       const at = { x: e.clientX, y: e.clientY };
       clearTimeout(press);
       press = setTimeout(() => {
-        wasLong = true;
         openAt(wrap, found, at, true);
       }, LONG_PRESS);
     },
@@ -415,16 +414,6 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
     },
     onPointerUp: () => clearTimeout(press),
     onPointerCancel: () => clearTimeout(press),
-    // Letting go after a long press is not a press on what is under the finger.
-    "on:click": {
-      capture: true,
-      handleEvent: (e: MouseEvent) => {
-        if (!wasLong) return;
-        wasLong = false;
-        e.preventDefault();
-        e.stopPropagation();
-      },
-    },
   };
   const List = () => (
     <Show when={menu.isOpen() && opened()} keyed>
