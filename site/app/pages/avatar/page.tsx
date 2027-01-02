@@ -31,7 +31,7 @@ export default function Page() {
       /><Props
         of="AvatarStack"
         rows={[
-          ["people", "Who, in order: { name, src, kind } each. Five show, then a count."],
+          ["people", "Who, in order: { name, src, kind, role } each. Five show, then a count. role is owner, editor or viewer, each with a ring of its own."],
           ["label", "What they have in common, before their names in the tooltip and read out: Read by."],
         ]}
       /></Section>
