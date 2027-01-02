@@ -433,8 +433,32 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar-actions > .interspan-button:only-child .interspan-button-icon[data-side="right"] > .interspan-kbd {
   flex: none;
 }
-.interspan-sidebar-actions > .interspan-button[data-variant="secondary"] .interspan-kbd {
+/* Its key is a letter at the row's end, with no cap of its own: a box in a box would outweigh the words. */
+.interspan-sidebar-actions > .interspan-button:only-child .interspan-kbd {
   background: transparent;
+  color: var(--interspan-color-text-tertiary);
+}
+/* The one primary action of a sidebar leads by standing up from the wash, a step lighter inside a line, in both modes. Ink would
+   outweigh the page it opens. */
+.interspan-sidebar-actions > .interspan-button[data-variant="primary"]:not([data-icon-only]):only-child {
+  --interspan-raised-line: var(--interspan-color-border-raised);
+  background-color: var(--interspan-color-bg-raised);
+  color: var(--interspan-color-text);
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-raised-line);
+}
+:is(:root[data-mode="dark"], .interspan[data-mode="dark"]) .interspan-sidebar-actions > .interspan-button[data-variant="primary"]:not([data-icon-only]):only-child {
+  background-color: var(--interspan-color-bg-subtle-hover);
+}
+@media (hover: hover) {
+  .interspan-sidebar-actions > .interspan-button[data-variant="primary"]:not([data-icon-only]):only-child:hover {
+    --interspan-raised-line: var(--interspan-color-border-strong);
+  }
+}
+.interspan-sidebar-actions > .interspan-button[data-variant="primary"]:not([data-icon-only]):only-child:not(:disabled):active {
+  background-color: var(--interspan-color-bg-subtle-pressed);
+}
+.interspan-sidebar-actions > .interspan-button[data-variant="primary"]:not([data-icon-only]):only-child:focus-visible {
+  outline-color: var(--interspan-color-text);
 }
 .interspan-sidebar .interspan-nav {
   --interspan-nav-step: calc(var(--interspan-space-4) * 0);
