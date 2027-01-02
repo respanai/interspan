@@ -1214,7 +1214,7 @@ type PageShape =
       scope?: ProjectScope;
       /** The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width. */
       card?: SidebarCard;
-      /** A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room. */
+      /** A new version of the app waits: one blue button with a pickaxe that breaks a block, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the picture alone where the title needs the room. */
       update?: PageUpdate;
       /** Who is signed in and what the account does (Settings, Sign out), the last row of the sidebar, its menu opening above. */
       account?: Account;

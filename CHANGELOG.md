@@ -2,6 +2,16 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.225.0 (2027-01-02)
+
+A person on an org chart opens their card
+
+- OrgChart: a person in a PressCard, without an `href`, is one thing to press: the picture, the name and the role. The name is underlined under the pointer and while the card is open.
+- Avatar: with a `place`, a line under the name is under all of it.
+- PressCard: after Escape, the keyboard is back on what opened the card.
+- PromptBox, Menu, Picker, Popover, EmojiPicker: with a phone's keyboard up, a press on a button, in a menu or beside an open one leaves the keyboard where it is. It used to go, and the box with its buttons dropped from under the finger.
+- The same in `@interspan/solid`.
+
 ## 0.224.0 (2027-01-02)
 
 A sidebar that closes by its edge

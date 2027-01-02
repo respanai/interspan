@@ -2,7 +2,7 @@
 // Days, months and hours are counted where the reader is, or in the time zone the chart is given.
 // Plain functions, no framework, so every build shares them.
 
-import { isTimeZone, localeOf, sayDate, zoneNameAt } from "./words";
+import { isTimeZone, localeOf, sayDate, weekdayOf, zoneNameAt } from "./words";
 
 type Row = object;
 export type XKind = "time" | "number" | "name";
@@ -70,7 +70,7 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
     const n: Record<string, number> = {};
     for (const part of WALL.formatToParts(t)) if (part.type !== "literal") n[part.type] = Number(part.value);
     const { year = 1970, month = 1, day = 1, hour = 0, minute = 0, second = 0 } = n;
-    return { year, month: month - 1, day, hour, minute, second, weekday: (new Date(Date.UTC(year, month - 1, day)).getUTCDay() + 6) % 7 };
+    return { year, month: month - 1, day, hour, minute, second, weekday: weekdayOf(Date.UTC(year, month - 1, day)) };
   };
   /** Midnight of a day, as a time. Days and months past the end of theirs run on into the next. */
   const midnight = (year: number, month: number, day: number) => {

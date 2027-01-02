@@ -323,6 +323,7 @@ const scenes = {
       <RadarChart label="Loading" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => ({ name: p.name, value: undefined }))} />
     </div>;
   },
+  datePicker: () => <div id="day"><Field label="Day" type="date" name="day" defaultValue="2026-11-12" /></div>,
   // Two years of days, and one of them at a time.
   heatStandard: () => {
     const week = (best) => [0, best / 10, best / 8, best / 4, best * 0.4, best / 2, best].map((value, i) => ({ day: `2026-11-0${i + 1}`, value }));
