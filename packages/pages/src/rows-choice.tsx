@@ -36,7 +36,7 @@ type RowLine = {
   /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
    * start on one edge. With `mark` it is that mark alone, and the label is read out: for a list whose groups or second lines
    * say how each stands. An `across` list, which has columns of its own, shows it by the trail. */
-  status?: { tone: StatusTone; label: string; mark?: StatusIconName };
+  status?: { tone: StatusTone; label: string; mark?: StatusIconName; /** In place of the tone's, from the data source. */ color?: string };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
@@ -60,7 +60,7 @@ type RowLine = {
    * columns of its own, shows it by the trail. */
   tag?: NameTag;
   /** A tag beside the trail. For how a thing stands use `status`. Unread sits by the title instead, after the tag. */
-  badge?: { tone: BadgeTone; label: string };
+  badge?: { tone: BadgeTone; label: string; /** In place of the tone's, from the data source. */ color?: string };
 };
 
 export type RowChoice = RowLine & { value: string };
@@ -228,7 +228,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
 const statusColumn = (items: RowLine[]) => (items.every((item) => !item.status || item.status.mark) ? "marks" : "");
 
 function RowStatus(props: NonNullable<RowLine["status"]>) {
-  return props.mark ? <StatusMark mark={props.mark} tone={props.tone} label={props.label} /> : <Badge tone={props.tone}>{props.label}</Badge>;
+  return props.mark ? <StatusMark mark={props.mark} tone={props.tone} color={props.color} label={props.label} /> : <Badge tone={props.tone} color={props.color}>{props.label}</Badge>;
 }
 
 /** The line in one column of a row: it runs past it, ends at it, or starts under its mark. */
@@ -300,7 +300,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
               <span className="interspan-rows-trail">{typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}</span>
             )}
             {item.meter ? <RowMeter {...item.meter} /> : null}
-            {badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : null}
+            {badge ? <Badge tone={badge.tone} color={badge.color}>{badge.label}</Badge> : null}
           </span>
         )}
       </span>
@@ -343,7 +343,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span className="interspan-rows-note">{item.note}</span>
       <span className="interspan-rows-trail">
         {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
-        {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+        {item.badge && !unread ? <Badge tone={item.badge.tone} color={item.badge.color}>{item.badge.label}</Badge> : null}
         {item.status ? <RowStatus {...item.status} /> : null}
         {item.by ? <Avatar name={item.by.name} src={item.by.src} showName marks={<AfterName tag={item.by.tag} />} /> : null}
         {item.people?.list.length ? <AvatarFaces people={item.people.list} label={item.people.label} /> : null}

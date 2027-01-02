@@ -28,6 +28,10 @@ export function keepToastsOnTop(host: HTMLElement) {
   const place = () => {
     const parent = openDialog() ?? document.body;
     if (host.parentElement !== parent) parent.append(host);
+    // What a screen keeps at the window's foot, such as its controls or its prompt, stays in reach below them on a phone.
+    const foot = parent === document.body ? document.querySelector(".interspan-app-frame-status")?.getBoundingClientRect() : undefined;
+    const stands = foot && foot.height > 0 && foot.top < innerHeight && foot.bottom > innerHeight - foot.height;
+    host.style.setProperty("--interspan-toaster-foot", `${stands ? innerHeight - foot.top : 0}px`);
     if (typeof host.showPopover === "function" && !host.matches(":popover-open")) host.showPopover();
   };
   place();
