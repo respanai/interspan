@@ -66,6 +66,7 @@ export const palette = {
   "honor-1": { ...BANDS.dark.pink, use: "An honor's edge" },
   "honor-2": { ...BANDS.dark.purple, use: "An honor's edge" },
   "honor-3": { ...BANDS.dark.teal, use: "An honor's edge" },
+  update: oklch(0.56, 0.19, 268, "A new version waits: the button that brings it, under white words in both modes"),
   "honor-ground": oklch(0.145, 0, HUE, "An honor's plate"),
   "honor-ink": oklch(1, 0, HUE, "The picture and the name on it"),
 };
@@ -100,6 +101,7 @@ export const paletteDark: Record<PaletteName, Color> = {
   "honor-1": BANDS.light.pink,
   "honor-2": BANDS.light.purple,
   "honor-3": BANDS.light.teal,
+  update: oklch(0.56, 0.19, 268, "A new version waits: the button that brings it, under white words in both modes"),
   "honor-ground": oklch(1, 0, HUE),
   "honor-ink": oklch(0.145, 0, HUE),
 };
@@ -244,6 +246,7 @@ export const readable = [
   ["text-inverse", "bg-inverse"],
   ["text-inverse", "error"],
   ["white", "black"],
+  ["white", "update"],
   ["honor-ink", "honor-ground"],
   ["error", "bg"],
   ["success", "bg"],

@@ -10,6 +10,7 @@ import { Avatar } from "./avatar";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
+import { UpdateButton, type PageUpdate } from "./update-button";
 import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
 import { ThemeScene } from "./theme";
@@ -492,6 +493,8 @@ function PageSidebar(props: {
   apps?: AppSwitch;
   secondary?: SecondaryLink[];
   card?: SidebarCard;
+  /** A new version of the app waits. */
+  update?: PageUpdate;
   scope?: ProjectScope;
   account?: Account;
 }) {
@@ -518,6 +521,7 @@ function PageSidebar(props: {
       </nav>
       {props.secondary?.length ? <SecondaryRows items={props.secondary} current={props.nav?.current} /> : null}
       {props.card ? <CardRows card={props.card} /> : null}
+      {props.update ? <UpdateButton update={props.update} place="row" /> : null}
       {props.account || props.social?.length ? (
         <div className="interspan-sidebar-foot">
           {props.account ? <AccountMenu name={props.account.name} href={props.account.href} avatar={props.account.avatar} tag={props.account.tag} items={props.account.items} /> : null}
@@ -557,6 +561,8 @@ export function Header(props: {
   scope?: ProjectScope;
   /** The workspace in brief, in the menu before the account. */
   card?: SidebarCard;
+  /** A new version of the app waits. */
+  update?: PageUpdate;
   /** Who is signed in, at the foot of the menu, with what the account does. */
   account?: Account;
   /** What in the contents waits for this person, in words: "2 need attention". While the contents are in the menu, its
@@ -571,7 +577,7 @@ export function Header(props: {
   const sheet = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   useHoldPage(open);
-  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.secondary?.length || props.card || props.account);
+  const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.secondary?.length || props.card || props.update || props.account);
   const menuLinks = [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
   const isAtStart = props.menuSide === "start";
   const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
@@ -699,6 +705,7 @@ export function Header(props: {
             </div>
           ) : null}
           {props.children}
+          {props.update ? <UpdateButton update={props.update} place="header" /> : null}
           {props.actions ? <div className="interspan-header-actions">{props.actions}</div> : null}
           {isAtStart ? null : menuButton}
         </div>
@@ -729,6 +736,7 @@ export function Header(props: {
           {props.actions ? <div className="interspan-menu-phone interspan-menu-actions">{props.actions}</div> : null}
           {props.secondary?.length ? <SecondaryRows items={props.secondary} current={props.nav?.current} closeMenu={() => close(true)} /> : null}
           {props.card ? <CardRows card={props.card} /> : null}
+          {props.update ? <UpdateButton update={props.update} place="row" /> : null}
           {props.account ? (
             <div className="interspan-menu-account">
               {props.account.href ? null : (
@@ -968,6 +976,7 @@ type PageShape =
       phoneHeader?: never;
       secondary?: never;
       card?: never;
+      update?: never;
       scope?: never;
       account?: never;
     }
@@ -981,6 +990,7 @@ type PageShape =
     phoneHeader?: never;
     secondary?: never;
     card?: never;
+    update?: never;
     scope?: never;
     account?: never;
   }
@@ -1010,6 +1020,8 @@ type PageShape =
       scope?: ProjectScope;
       /** The workspace in brief above the account: its balance or spend, and the way to the other app. In the menu under the desktop width. */
       card?: SidebarCard;
+      /** A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room. */
+      update?: PageUpdate;
       /** Who is signed in and what the account does (Settings, Sign out), the last row of the sidebar, its menu opening above. */
       account?: Account;
     }
@@ -1027,6 +1039,7 @@ type PageShape =
       phoneHeader?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
+      update?: never;
       /** The workspace and project shown, beside the logo: one control, opening the workspaces and the projects of each. With it, `brand` is the mark alone. */
       scope?: ProjectScope;
       account?: Account;
@@ -1141,6 +1154,7 @@ export function Page(props: PageShape & {
           apps={props.apps}
           secondary={props.secondary}
           card={props.card}
+          update={props.update}
           scope={props.scope}
           account={props.account}
         />
@@ -1159,6 +1173,7 @@ export function Page(props: PageShape & {
         apps={props.apps}
         secondary={props.secondary}
         card={props.card}
+        update={props.update}
         scope={props.scope}
         account={props.account}
         attention={props.attention}

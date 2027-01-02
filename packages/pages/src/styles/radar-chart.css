@@ -1,0 +1,174 @@
+/* RadarChart: a hexagon with a name and a number at each corner. The box is two halves beside the drawing, so a name at a
+   side corner stands level with it at any size, and nothing is measured by script. */
+@layer interspan.components {
+.interspan-radar {
+  --interspan-radar-color: var(--interspan-color-series-1);
+  container-type: inline-size;
+  margin: 0;
+}
+.interspan-radar-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr 1fr auto;
+  gap: var(--interspan-space-12);
+}
+/* As wide as leaves room for the names beside it, up to the height of a large chart. */
+.interspan-radar-svg {
+  grid-area: 2 / 2 / 4 / 3;
+  block-size: min(var(--interspan-size-chart-large), 64cqi);
+  aspect-ratio: 173.2 / 200;
+  overflow: visible;
+}
+.interspan-radar-grid,
+.interspan-radar-middle,
+.interspan-radar-edge,
+.interspan-radar-point {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.interspan-radar-grid {
+  stroke: var(--interspan-color-border);
+  stroke-width: var(--interspan-size-line);
+}
+.interspan-radar-grid[data-edge] {
+  stroke: var(--interspan-color-text-quaternary);
+}
+.interspan-radar-middle {
+  stroke: var(--interspan-color-text-tertiary);
+  stroke-width: var(--interspan-size-line);
+  stroke-dasharray: 3 3;
+}
+.interspan-radar-field {
+  fill: color-mix(in oklab, var(--interspan-radar-color) 16%, transparent);
+}
+.interspan-radar-edge {
+  stroke: var(--interspan-radar-color);
+  stroke-width: var(--interspan-size-outline);
+  stroke-linejoin: round;
+}
+/* A point has no length, so its stroke is all there is of it: the same size however large the drawing. */
+.interspan-radar-point {
+  stroke: var(--interspan-radar-color);
+  stroke-width: var(--interspan-size-dot);
+  stroke-linecap: square;
+}
+.interspan-radar-point[data-chosen] {
+  stroke-width: var(--interspan-space-12);
+}
+.interspan-radar-part {
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+/* From the top clockwise. Those at the end read toward the drawing, as those at the start do. */
+.interspan-radar-part:nth-of-type(1) {
+  grid-area: 1 / 1 / 2 / 4;
+  justify-self: center;
+  text-align: center;
+}
+.interspan-radar-part:nth-of-type(2) {
+  grid-area: 2 / 3;
+}
+.interspan-radar-part:nth-of-type(3) {
+  grid-area: 3 / 3;
+}
+.interspan-radar-part:nth-of-type(4) {
+  grid-area: 4 / 1 / 5 / 4;
+  justify-self: center;
+  text-align: center;
+}
+.interspan-radar-part:nth-of-type(5) {
+  grid-area: 3 / 1;
+}
+.interspan-radar-part:nth-of-type(6) {
+  grid-area: 2 / 1;
+}
+.interspan-radar-part:nth-of-type(n + 2):nth-of-type(-n + 3) {
+  justify-self: start;
+  text-align: start;
+}
+.interspan-radar-part:nth-of-type(n + 5) {
+  justify-self: end;
+  text-align: end;
+}
+.interspan-radar-name {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-radar-value {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  color: var(--interspan-color-text);
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-radar-value[data-muted] {
+  color: var(--interspan-color-text-tertiary);
+}
+button.interspan-radar-part {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* A finger's width around each, which takes no room. */
+button.interspan-radar-part::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-space-8) * -1);
+}
+button.interspan-radar-part:focus-visible {
+  outline: none;
+}
+button.interspan-radar-part:focus-visible::before {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: calc(var(--interspan-size-focus) * -1);
+}
+/* The chosen one is in ink, the rest a step softer, as Figures are. */
+button.interspan-radar-part > :is(.interspan-radar-name, .interspan-radar-value) {
+  transition: color var(--interspan-duration-fast);
+}
+button.interspan-radar-part[aria-pressed="true"] > .interspan-radar-name {
+  color: var(--interspan-color-text);
+  text-decoration: underline;
+  text-underline-offset: var(--interspan-space-4);
+}
+@media (hover: hover) {
+  button.interspan-radar-part:hover > .interspan-radar-name {
+    color: var(--interspan-color-text);
+  }
+}
+.interspan-radar-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--interspan-space-12) var(--interspan-space-16);
+  margin-block-start: var(--interspan-space-24);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-radar-key {
+  text-box: trim-both cap alphabetic;
+}
+.interspan-radar-key::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1cap;
+  block-size: 1cap;
+  margin-inline-end: var(--interspan-space-8);
+  background: var(--interspan-radar-color);
+}
+.interspan-radar-key[data-middle]::before {
+  background: none;
+  box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-text-quaternary);
+}
+}

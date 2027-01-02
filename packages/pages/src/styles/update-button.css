@@ -1,0 +1,92 @@
+/* UpdateButton: a new version waits (Page update). The one filled blue on a page, with a rocket in pixels at its end. */
+.interspan-update {
+  --interspan-pixel: calc(var(--interspan-size-icon) / 8);
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  /* The rocket's room, at the end. */
+  padding-inline: 0 calc(var(--interspan-pixel) * 16);
+  border: 0;
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-update);
+  color: var(--interspan-color-white);
+  font: var(--interspan-font-label);
+  font-weight: var(--interspan-font-weight-strong);
+  letter-spacing: var(--interspan-tracking-label);
+  white-space: nowrap;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-update:active {
+  background: color-mix(in oklab, var(--interspan-color-update) 84%, var(--interspan-color-black));
+}
+@media (hover: hover) {
+  .interspan-update:hover:not(:active) {
+    background: color-mix(in oklab, var(--interspan-color-update) 92%, var(--interspan-color-black));
+  }
+}
+/* The scroll margin is the size of a cell for the script, which reads it resolved, in pixels. */
+.interspan-update-pixels {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  block-size: 100%;
+  max-inline-size: none;
+  scroll-margin: var(--interspan-pixel);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+/* No star passes behind the words, where it would read as an accent. */
+.interspan-update-name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  padding-inline: var(--interspan-space-8) var(--interspan-space-4);
+  background: inherit;
+  overflow-x: clip;
+}
+/* Over the account, as wide as the rows, its words starting where theirs do. */
+.interspan-update[data-place="row"] {
+  block-size: var(--interspan-size-target);
+  margin-block-start: var(--interspan-space-16);
+  overflow: hidden;
+}
+.interspan-sidebar > .interspan-update {
+  margin-inline: var(--interspan-space-8);
+}
+/* In the header its finger's area is a target tall. */
+.interspan-update[data-place="header"] {
+  block-size: var(--interspan-control-small-height);
+}
+.interspan-update[data-place="header"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: min(0%, calc((100% - var(--interspan-size-target)) / 2));
+}
+/* Beside a header's own buttons, as tall as they are. */
+@media (pointer: coarse) and (min-width: 640px) {
+  .interspan-update[data-place="header"] {
+    block-size: var(--interspan-size-target);
+  }
+}
+.interspan-update[data-tight] {
+  inline-size: var(--interspan-control-small-height);
+  padding: 0;
+}
+.interspan-update[data-tight] > .interspan-update-name {
+  display: none;
+}
+/* The open menu has the whole of it. */
+.interspan-header[data-open] .interspan-update {
+  display: none;
+}
