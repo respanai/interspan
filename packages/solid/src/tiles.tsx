@@ -6,6 +6,7 @@ import type { FigureRatio } from "./figure";
 import { flag } from "./flag";
 import { Image } from "./image";
 import { Anchor } from "./link";
+import { ContextMenu, type MenuItem } from "./menu";
 
 export type TileItem = {
   href: string;
@@ -18,6 +19,8 @@ export type TileItem = {
   by?: { name: string; src?: string; tag?: NameTag };
   /** A tag that ends the title's line: a state, a kind. */
   badge?: { tone: BadgeTone; label: string };
+  /** What can be done with it besides opening it: a right click opens these, and a long press under a finger. */
+  menu?: MenuItem[];
 };
 
 /** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
@@ -51,21 +54,23 @@ export function Tiles(props: {
       <Keyed each={props.items} by={(item) => item.href}>
         {(item, i) => (
           <li>
-            <Anchor href={item().href}>
-              <span class="interspan-tiles-image">
-                <Image src={item().src} alt="" sizes={SIZES[props.columns]} priority={i() < (props.priority ?? 0)} />
-              </span>
-              <span class="interspan-tiles-head">
-                <span class="interspan-tiles-title">{item().title}</span>
-                <Show when={item().badge}>{(badge) => <Badge tone={badge().tone}>{badge().label}</Badge>}</Show>
-              </span>
-              <Show when={item().meta || item().by}>
-                <span class="interspan-tiles-meta" data-by={flag(item().by !== undefined)}>
-                  <Show when={item().by}>{(by) => <Avatar name={by().name} src={by().src} showName marks={<AfterName tag={by().tag} />} />}</Show>
-                  {item().meta}
+            <ContextMenu label={`Actions for ${item().title}`} title={item().title} items={item().menu ?? []}>
+              <Anchor href={item().href}>
+                <span class="interspan-tiles-image">
+                  <Image src={item().src} alt="" sizes={SIZES[props.columns]} priority={i() < (props.priority ?? 0)} />
                 </span>
-              </Show>
-            </Anchor>
+                <span class="interspan-tiles-head">
+                  <span class="interspan-tiles-title">{item().title}</span>
+                  <Show when={item().badge}>{(badge) => <Badge tone={badge().tone}>{badge().label}</Badge>}</Show>
+                </span>
+                <Show when={item().meta || item().by}>
+                  <span class="interspan-tiles-meta" data-by={flag(item().by !== undefined)}>
+                    <Show when={item().by}>{(by) => <Avatar name={by().name} src={by().src} showName marks={<AfterName tag={by().tag} />} />}</Show>
+                    {item().meta}
+                  </span>
+                </Show>
+              </Anchor>
+            </ContextMenu>
           </li>
         )}
       </Keyed>

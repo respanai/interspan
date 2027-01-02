@@ -10,7 +10,7 @@ import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
 import { moveFocus } from "./keyboard";
-import { hasSlipped, isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick, WRITTEN_IN } from "./long-press";
+import { fillTouched, hasSlipped, isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick, WRITTEN_IN } from "./long-press";
 import { CopyLabel, useCopy } from "./copy-button";
 import { spendPress } from "./press";
 import { readingKey } from "./tab-stops";
@@ -353,7 +353,12 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
   const [opened, setOpened] = useState<{ at: RightClicked; point: { x: number; y: number }; isSheet: boolean } | null>(null);
   const press = useRef<ReturnType<typeof setTimeout>>(undefined);
   const finger = useRef<{ x: number; y: number }>(undefined);
-  useEffect(() => () => clearTimeout(press.current), []);
+  const unfill = useRef<() => void>(undefined);
+  const leave = () => {
+    clearTimeout(press.current);
+    unfill.current?.();
+  };
+  useEffect(() => leave, []);
 
   const openAt = (wrap: HTMLElement, found: RightClicked, at: { x: number; y: number } | "focus", isSheet = false) => {
     // The finger is still down, and lifts over the sheet that came up under it. That picks nothing.
@@ -385,7 +390,7 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
       openAt(e.currentTarget, found, "focus");
     },
     onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
-      clearTimeout(press.current);
+      leave();
       finger.current = undefined;
       if (e.pointerType !== "touch" || !e.isPrimary || (e.target as Element).closest(WRITTEN_IN)) return;
       const found = find(e.target as Element);
@@ -393,17 +398,18 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
       const wrap = e.currentTarget;
       const at = { x: e.clientX, y: e.clientY };
       finger.current = at;
+      unfill.current = fillTouched(found.over);
       press.current = setTimeout(() => {
         openAt(wrap, found, at, true);
       }, LONG_PRESS);
     },
     onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
-      if (finger.current && hasSlipped(finger.current, e)) clearTimeout(press.current);
+      if (finger.current && hasSlipped(finger.current, e)) leave();
     },
     // A resting finger also lifts a link or a picture, to be dropped elsewhere.
     onDragStart: (e: DragEvent<HTMLElement>) => finger.current && e.preventDefault(),
-    onPointerUp: () => clearTimeout(press.current),
-    onPointerCancel: () => clearTimeout(press.current),
+    onPointerUp: leave,
+    onPointerCancel: leave,
   };
   const list =
     menu.isOpen && opened ? <MenuList key={`${opened.point.x} ${opened.point.y}`} state={menu} items={opened.at.items} label={opened.at.label} point={opened.point} isSheet={opened.isSheet} title={opened.at.title} /> : null;
