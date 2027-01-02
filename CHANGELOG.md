@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.211.0 (2027-01-02)
+
+An inline link shows what it leads to
+
+- Link: `icon` stands before the words of an inline link, such as a file's mark or a person's Avatar. It keeps to the first word's line and has no underline.
+- The same in `@interspan/solid`.
+
 ## 0.210.0 (2027-01-02)
 
 A long press marks the row it is for, and names it
