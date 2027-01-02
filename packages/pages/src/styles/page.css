@@ -1209,8 +1209,14 @@
 .interspan-nav-actions > .interspan-button[data-size="small"] {
   color: var(--interspan-color-text-secondary);
 }
+/* A group's menu stands at the end of its name, before its add button, and gives the name its height where there is none. */
+.interspan-nav-name > .interspan-nav-actions {
+  block-size: auto;
+  margin-inline: auto 0;
+}
 @media (hover: hover) and (pointer: fine) {
   :is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-space-24); }
+  .interspan-nav-name:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions,
   .interspan-nav li[data-actions]:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions {
     opacity: 0;
   }

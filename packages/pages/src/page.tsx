@@ -34,6 +34,8 @@ export type NavGroup = {
   /** Show an add button beside the heading, including in the mobile menu. */
   onAction?: () => void;
   actionLabel?: string;
+  /** What can be done with the group itself: a menu beside its name, also on right click. */
+  actions?: MenuItem[];
 } & ({ href?: string; open?: never; onOpenChange?: never } | { open: boolean; onOpenChange: (open: boolean) => void; href?: never });
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
@@ -146,8 +148,14 @@ function NavName(props: { group: NavGroup; list: string; isAlone: boolean; close
   const { group } = props;
   // A group with no name and nothing to add is its rows alone, with no empty line over them.
   if (!group.name && !group.onAction) return null;
+  const hasActions = !!group.actions?.length;
   return (
-    <div className="interspan-nav-name" data-alone={flag(props.isAlone)}>
+    <div
+      className="interspan-nav-name"
+      data-alone={flag(props.isAlone)}
+      onContextMenu={hasActions ? navContext : undefined}
+      onKeyDown={hasActions ? (event) => { if (isMenuKey(event)) navContext(event); } : undefined}
+    >
       <Text as="div" size="label" tone="secondary">
         {group.open !== undefined ? (
           <button type="button" className="interspan-nav-fold" aria-expanded={group.open} aria-controls={props.list} onClick={() => group.onOpenChange(!group.open)}>
@@ -160,6 +168,7 @@ function NavName(props: { group: NavGroup; list: string; isAlone: boolean; close
           group.name
         )}
       </Text>
+      {hasActions ? <NavActions name={group.name} items={group.actions!} /> : null}
       {group.onAction ? (
         <Button
           size="small"
@@ -209,9 +218,24 @@ function NavTree(props: { id?: string; items: NavItem[]; here: string | undefine
   );
 }
 
+/** The menu of a row or of a group, beside its name. */
+function NavActions(props: { name: string; items: MenuItem[] }) {
+  return (
+    <span className="interspan-nav-actions">
+      <Menu label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
+        </svg>
+      } />
+    </span>
+  );
+}
+
+const isMenuKey = (event: { key: string; shiftKey: boolean }) => event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+
 // Context-click and keyboard commands use the same menu as the touch button.
-function navContext(event: { currentTarget: HTMLAnchorElement; preventDefault: () => void }) {
-  const button = event.currentTarget.nextElementSibling?.querySelector<HTMLButtonElement>(".interspan-menu-opener");
+function navContext(event: { currentTarget: HTMLElement; preventDefault: () => void }) {
+  const button = event.currentTarget.closest(".interspan-nav-name, li")?.querySelector<HTMLButtonElement>(":scope > .interspan-nav-actions .interspan-menu-opener");
   if (!button) return;
   event.preventDefault();
   if (button.getAttribute("aria-expanded") !== "true") button.click();
@@ -248,7 +272,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           aria-current={i.href === props.here ? "page" : undefined}
           onContextMenu={actions?.length ? navContext : undefined}
           onKeyDown={event => {
-            if (actions?.length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+            if (actions?.length && isMenuKey(event)) {
               navContext(event);
             } else if (event.key === "F2" && start) {
               event.preventDefault();
@@ -270,15 +294,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           {i.method ? <Method method={i.method} /> : null}
           {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}
         </Anchor>
-        {actions?.length ? (
-          <span className="interspan-nav-actions">
-            <Menu label={say("Actions for {name}", { name: i.name })} items={actions} icon={
-              <svg viewBox="0 0 16 16" fill="currentColor">
-                <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
-              </svg>
-            } />
-          </span>
-        ) : null}
+        {actions?.length ? <NavActions name={i.name} items={actions} /> : null}
       </>}
       {isOpen && i.items ? (
         <div className="interspan-nav-sub" data-icon={flag(!!i.icon)}>
