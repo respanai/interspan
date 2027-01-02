@@ -1028,6 +1028,44 @@ const uses = {
     await p.getByRole("button", { name: "Cat" }).click();
     await is("All the others open from its end", () => [window.told.at(-1), document.activeElement.textContent].join(), "c true,Actions");
   },
+  async whoReacted(p, is) {
+    const seen = () => { const sheet = document.querySelector(".interspan-inspector-sheet"); return [window.told.join(), sheet.open ? sheet.querySelector('[aria-selected="true"]').textContent : "closed", document.querySelectorAll("[role=menu]").length].join(); };
+    await p.getByRole("button", { name: /^Ant/ }).click();
+    await is("A press on a reaction gives your own, and opens nothing", seen, "ant true,closed,0");
+    await p.getByRole("button", { name: /^Ant/ }).click({ button: "right" });
+    await is("A right click opens who reacted", seen, "ant true,show Ant,aAnt4,0");
+    await p.keyboard.press("Escape");
+    await p.getByRole("button", { name: /^Bee/ }).click();
+    await is("Where you can't react, a press opens it", seen, "ant true,show Ant,show Bee,bBee1,0");
+
+    const phone = await (await p.context().browser().newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true })).newPage();
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("whoReacted"));
+    const cdp = await phone.context().newCDPSession(phone);
+    const rest = async (on, ms) => {
+      const box = await on.boundingBox();
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
+      await phone.waitForTimeout(ms);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await phone.waitForTimeout(450);
+    };
+    await rest(phone.getByRole("button", { name: /^Ant/ }), 700);
+    await is("A finger that rests on a reaction opens who reacted, not the message's menu, and gives nothing", (it) => it, "show Ant,aAnt4,0", await phone.evaluate(seen));
+    await is("and selects no words", (it) => it, "", await phone.evaluate(() => getSelection().toString()));
+    const top = () => phone.evaluate(() => { const sheet = document.querySelector(".interspan-inspector-sheet").getBoundingClientRect(); return [Math.round(sheet.top), Math.round(innerHeight - sheet.bottom), sheet.top > 400].join(); });
+    const before = await top();
+    await is("It stands on the window's foot, as tall as it needs", (it) => it, "0,true", before.split(",").slice(1).join());
+    await phone.getByRole("tab", { name: /^Bee/ }).tap();
+    await is("A view with fewer people leaves the sheet as tall", (it) => it, before, await top());
+    await phone.touchscreen.tap(200, 100);
+    await phone.waitForTimeout(450);
+    await is("A tap beside it closes it", (it) => it, "show Ant,closed,0", await phone.evaluate(seen));
+    await rest(phone.getByRole("button", { name: /^Ant/ }), 60);
+    await is("A short tap still gives your own", (it) => it, "show Ant,ant true,closed,0", await phone.evaluate(seen));
+    await rest(phone.locator(".interspan-message-run-body"), 700);
+    await is("The message's own menu opens beside the reactions", (it) => it, "show Ant,ant true,closed,1", await phone.evaluate(seen));
+    await phone.context().close();
+  },
   async emptyMenu(p, is) {
     const button = p.getByRole("button", { name: "Actions" });
     await button.press("Enter").catch(() => {});

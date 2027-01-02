@@ -7,9 +7,11 @@ import { readingKey } from "./tab-stops";
 import { zoomAt } from "./zoom";
 import { ScrollArea } from "./scroll-area";
 
-/** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
+/** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change.
+ * `icon` stands in place of the name, which is then read out: an emoji, a logo. */
 export type TabItem = {
   name: string;
+  icon?: JSX.Element;
   count?: number;
   /** As a function, `() => <Field />`, it is drawn once and kept when the list is given again with new data. */
   content: JSX.Element | (() => JSX.Element);
@@ -99,6 +101,7 @@ export function Tabs(props: TabsProps) {
       observer.observe(list);
       list.querySelectorAll(':scope > [role="tab"]').forEach((tab) => observer.observe(tab));
       onCleanup(() => observer.disconnect());
+      onCleanup(keepInView(list));
     }),
   );
   const choose = (i: number) => {
@@ -138,9 +141,13 @@ export function Tabs(props: TabsProps) {
               aria-selected={i() === open()}
               aria-controls={`${id}-panel-${i()}`}
               tabIndex={i() === open() ? 0 : -1}
+              title={tab().icon ? tab().name : undefined}
               onClick={() => choose(i())}
             >
-              {tab().name}
+              <Show when={tab().icon} fallback={tab().name}>
+                <span class="interspan-tab-icon" aria-hidden="true">{tab().icon}</span>
+                <span class="interspan-visually-hidden">{tab().name}</span>
+              </Show>
               <TabCount count={tab().count} />
             </button>
           )}

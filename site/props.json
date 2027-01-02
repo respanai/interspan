@@ -2994,7 +2994,7 @@
   "logo": {
    "required": false,
    "doc": "Whose it is, by its logo in place of the square: the agent at work on an item.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   }
  },
  "Rows": {
@@ -3265,7 +3265,7 @@
   "name": {
    "required": false,
    "doc": "One of the set.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   },
   "colored": {
    "required": false,
@@ -5005,6 +5005,11 @@
    "required": true,
    "doc": "Runs with whether you reacted.",
    "type": ""
+  },
+  "onShowPeople": {
+   "required": false,
+   "doc": "Opens who reacted, such as an Inspector with a view for each emoji. It runs when a finger rests on the reaction, on a right click and on the menu key. With `disabled` a press runs it too, as there is nothing else to do.",
+   "type": ""
   }
  },
  "MessageMedia": {
@@ -5060,7 +5065,7 @@
   "logo": {
    "required": false,
    "doc": "Whose it is, by its logo in place of the link mark: the agent of a thread.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   }
  },
  "LineChart": {
@@ -5489,7 +5494,7 @@
   "brand": {
    "required": false,
    "doc": "Drawn in this provider's own color.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   },
   "label": {
    "required": false,

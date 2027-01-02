@@ -342,7 +342,7 @@
   .interspan-inspector-sheet :is(.interspan-inspector-head, .interspan-inspector-section, .interspan-inspector-actions) {
     padding-inline: var(--interspan-space-24);
   }
-  .interspan-inspector-sheet .interspan-inspector-body > .interspan-tabs > .interspan-tabs-list {
+  .interspan-inspector-sheet :is(.interspan-inspector-body, .interspan-inspector[data-views]) > .interspan-tabs > .interspan-tabs-list {
     padding-inline: var(--interspan-space-24);
   }
 }
@@ -379,6 +379,31 @@
   }
   .interspan-inspector-sheet[data-foot] :is(.interspan-inspector-head, .interspan-inspector-section, .interspan-inspector-actions) {
     padding-inline: var(--interspan-layout-margin);
+  }
+  /* Views: the names under the mark, the cross at their end. The sheet is as tall as its tallest view, so going from one to the next
+     leaves the names where the finger is. */
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector[data-views] {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector[data-views] > :is(.interspan-inspector-head, .interspan-tabs) {
+    grid-area: 2 / 1;
+  }
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector[data-views] > .interspan-tabs > .interspan-tabs-list {
+    padding-inline: var(--interspan-layout-margin);
+  }
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector[data-views] > .interspan-tabs > .interspan-scroll-frame > .interspan-scroll {
+    display: grid;
+    align-items: start;
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector[data-views] .interspan-tab-panel {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+  }
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector[data-views] .interspan-tab-panel[hidden] {
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
   }
   /* Nothing to say of it yet: one line over what can be done. */
   .interspan-inspector-sheet[data-foot] .interspan-scroll-frame:has(.interspan-inspector-body:empty) + .interspan-inspector-actions {

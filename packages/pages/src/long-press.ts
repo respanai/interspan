@@ -5,7 +5,9 @@ export const isTouch = () => matchMedia("(hover: none), (pointer: coarse)").matc
 /** What a menu's button belongs to. */
 const ITEM = ".interspan-message-run-item";
 const RUN = ".interspan-message-run";
-const AREA = ".interspan-message-run, .interspan-nav-name, .interspan-nav li, .interspan-rows li";
+/** A reaction under a message answers by itself. */
+const REACTION = ".interspan-message-reaction";
+const AREA = `${REACTION}, .interspan-message-run, .interspan-nav-name, .interspan-nav li, .interspan-rows li`;
 /** Those that open one. The page's own answers to a resting finger are off in them (menu.css). */
 const areas = new WeakSet<Element>();
 
@@ -83,7 +85,7 @@ export function fillMessage(item: Element, as: "data-pressed" | "data-hovered"):
 export function onLongPress(button: HTMLElement, open: () => void): () => void {
   const area = button.closest<HTMLElement>(AREA);
   if (!area) return () => {};
-  const item = button.closest(ITEM);
+  const item = area.matches(RUN) ? button.closest(ITEM) : null;
   areas.add(area);
   area.toggleAttribute("data-long-press-area", true);
   // A row can hold rows: the nearest answers.
