@@ -720,6 +720,18 @@
    "type": ""
   }
  },
+ "OrgChart": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a few words. Read out where it is not shown.",
+   "type": ""
+  },
+  "people": {
+   "required": true,
+   "doc": "Who reports to nobody: most often one person.",
+   "type": ""
+  }
+ },
  "ImageProvider": {
   "component": {
    "required": true,

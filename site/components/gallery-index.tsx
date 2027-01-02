@@ -15,7 +15,7 @@ const PICK: Record<string, ExampleName> = {
 const NATURAL = new Set(["FileButton", "Button", "Link", "Checkbox", "Switch", "RadioGroup", "Segmented", "OneTimeCode", "Breadcrumb", "Command", "Dialog", "Tooltip", "LinkRow", "Pager", "Avatar", "BrandMark", "ProviderLogo", "ModeSwitch", "WorkTag"]);
 
 /** These are laid out for a line of text, so they are set on one and scaled down, as a picture of the real thing. */
-const WIDE = new Set(["FileGrid", "Dropzone", "Writing", "Page", "Steps", "Sidenote", "Clauses", "Figures", "Rows", "Tiles"]);
+const WIDE = new Set(["FileGrid", "Dropzone", "Writing", "Page", "Steps", "Sidenote", "Clauses", "Figures", "Rows", "Tiles", "OrgChart"]);
 
 const exampleOf = (name: string) => PICK[name] ?? (`${name.toLowerCase()}/basic` as ExampleName);
 

@@ -808,6 +808,31 @@
       ]
     },
     {
+      "name": "interspan-org-chart",
+      "type": "registry:component",
+      "title": "Interspan org-chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/scroll-area.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/org-chart.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/org-chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/org-chart.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/org-chart.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/org-chart.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-calendar",
       "type": "registry:component",
       "title": "Interspan calendar",
