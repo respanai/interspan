@@ -36,12 +36,14 @@
 }
 .interspan-bracket li {
   position: relative;
+  --interspan-bracket-trim: 0%;
+  --interspan-bracket-middle: calc(50% + var(--interspan-bracket-trim) / 2);
   grid-column: var(--interspan-bracket-line-column);
   grid-row: var(--interspan-bracket-line-row);
   display: flex;
   align-items: center;
   min-inline-size: 0;
-  padding-block: var(--interspan-space-12);
+  padding-block: calc(var(--interspan-space-12) + var(--interspan-bracket-trim)) var(--interspan-space-12);
   list-style: none;
   /* The rows of one lie over the matches of another: only what shows can be pressed. */
   pointer-events: none;
@@ -119,7 +121,7 @@
 .interspan-bracket-special { margin-inline-start: auto; }
 .interspan-bracket-champion {
   position: absolute;
-  inset-block-end: calc(50% + var(--interspan-bracket-side) + var(--interspan-space-24));
+  inset-block-end: calc(100% - var(--interspan-bracket-middle) + var(--interspan-bracket-side) + var(--interspan-space-24));
   inset-inline: 0;
   display: flex;
   justify-content: center;
@@ -155,15 +157,15 @@ button.interspan-bracket-side:active { background: var(--interspan-color-bg-subt
   border-inline-end: var(--interspan-bracket-line);
 }
 .interspan-bracket li:nth-child(odd)::after {
-  inset-block: 50% 0;
+  inset-block: var(--interspan-bracket-middle) 0;
   border-block-start: var(--interspan-bracket-line);
 }
 .interspan-bracket li:nth-child(even)::after {
-  inset-block: 0 calc(50% - var(--interspan-size-line));
+  inset-block: 0 calc(100% - var(--interspan-bracket-middle) - var(--interspan-size-line));
   border-block-end: var(--interspan-bracket-line);
 }
 .interspan-bracket li::before {
-  inset-block-start: 50%;
+  inset-block-start: var(--interspan-bracket-middle);
   inset-inline-end: 100%;
   border-block-start: var(--interspan-bracket-line);
 }
@@ -184,6 +186,15 @@ button.interspan-bracket-side:active { background: var(--interspan-color-bg-subt
     grid-auto-columns: minmax(0, 1fr);
   }
   [data-champion] .interspan-bracket-rounds { --interspan-bracket-rows: calc(max(2, var(--interspan-bracket-first)) / 2); }
+  /* With few matches, whoever won makes the upper half high. The lower one ends after the last match, which has room for three. */
+  [data-champion]:is([data-rounds="2"], [data-rounds="3"]) .interspan-bracket-rounds {
+    --interspan-bracket-row: calc((2 * var(--interspan-space-168) + 2 * var(--interspan-space-64)) / var(--interspan-bracket-rows));
+    --interspan-bracket-spare: calc(var(--interspan-bracket-row) / 2 - 1.5 * var(--interspan-bracket-side) - var(--interspan-space-12));
+    grid-auto-rows: calc(var(--interspan-bracket-row) - var(--interspan-bracket-spare));
+  }
+  [data-champion][data-rounds="3"] .interspan-bracket-rounds { grid-template-rows: auto var(--interspan-bracket-row); }
+  [data-champion][data-rounds="2"] li,
+  [data-champion][data-rounds="3"] li:not([data-round="0"]:nth-child(odd)) { --interspan-bracket-trim: var(--interspan-bracket-spare); }
   /* Whoever won starts on the line of the first matches. */
   [data-rounds="4"] .interspan-bracket-champion { inset-block: calc((100% / var(--interspan-bracket-rows) - 2 * var(--interspan-bracket-side)) / 2) auto; }
   /* The semifinals stand between the two matches before them, a step further in. */
@@ -210,7 +221,7 @@ button.interspan-bracket-side:active { background: var(--interspan-color-bg-subt
   [data-rounds="2"] li[data-round="0"]::after,
   [data-rounds="3"] li[data-round="1"]::after,
   [data-rounds="4"] li[data-round="2"]::after {
-    inset-block: 50% auto;
+    inset-block: var(--interspan-bracket-middle) auto;
     inline-size: var(--interspan-bracket-gap);
     border-block-start: var(--interspan-bracket-line);
     border-block-end: none;

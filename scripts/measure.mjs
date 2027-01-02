@@ -1619,6 +1619,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     return box.height > 0 && box.top >= head.bottom && box.bottom <= final.top;
   }));
   eq(at + " bracket has room for whoever won", crowned.length > 0 && crowned.every(Boolean), true);
+  const meets = await p.evaluate(() => Math.max(...[...document.querySelectorAll(".interspan-bracket[data-champion]")].filter((el) => el.checkVisibility()).flatMap((root) => {
+    const rounds = [...root.querySelectorAll(".interspan-bracket-round")].map((r) => [...r.querySelectorAll(".interspan-bracket-match")].map((el) => { const box = el.getBoundingClientRect(); return (box.top + box.bottom) / 2; }));
+    return rounds.slice(1).flatMap((round, i) => round.map((middle, k) => Math.abs(middle - (rounds[i][2 * k] + rounds[i][2 * k + 1]) / 2)));
+  })));
+  eq(at + " bracket under whoever won on the middle", meets, 0);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);
