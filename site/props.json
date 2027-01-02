@@ -720,6 +720,18 @@
    "type": ""
   }
  },
+ "OrgChart": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a few words. Read out where it is not shown.",
+   "type": ""
+  },
+  "people": {
+   "required": true,
+   "doc": "Who reports to nobody: most often one person.",
+   "type": ""
+  }
+ },
  "ImageProvider": {
   "component": {
    "required": true,
@@ -3911,6 +3923,11 @@
    "doc": "Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer.",
    "type": ""
   },
+  "presence": {
+   "required": false,
+   "doc": "Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring.",
+   "type": "active, away, offline"
+  },
   "showName": {
    "required": false,
    "doc": "The name stands beside it.",
@@ -3976,6 +3993,11 @@
    "required": false,
    "doc": "What is picked: the decoration on the face, the banner behind it, or both as one when left out. Use one picker for each to let people mix them.",
    "type": "face, banner"
+  },
+  "other": {
+   "required": false,
+   "doc": "What they wear on the other part, shown on every tile, so each choice is seen with what it joins.",
+   "type": ""
   },
   "name": {
    "required": true,
@@ -4557,6 +4579,11 @@
   "dimmed": {
    "required": false,
    "doc": "Steps back, as a message that was replaced.",
+   "type": "boolean"
+  },
+  "mentioned": {
+   "required": false,
+   "doc": "It names the reader: a blue wash with a rule at its start, from edge to edge of the column. Give a message that does a run of its own.",
    "type": "boolean"
   },
   "variant": {

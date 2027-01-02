@@ -5,8 +5,13 @@ import { initialsOf } from "./initials";
 import { PixelCanvas } from "./pixel-canvas";
 import { DECORATION_CELLS } from "./pixel-brush";
 import { decorations } from "./pixel-decorations";
+import { say } from "./words";
 
 export type AvatarKind = "person" | "agent" | "system";
+/** Whether a person is here: doing something now, gone quiet, or not here at all. */
+export type Presence = "active" | "away" | "offline";
+/** The word read out for each. */
+const presenceWord = (presence: Presence) => say(presence === "active" ? "Active" : presence === "away" ? "Away" : "Offline");
 
 // The load or error event can precede hydration. Check the mounted image too.
 function syncPhoto(image: HTMLImageElement | null) {
@@ -27,6 +32,8 @@ export function Avatar(props: {
   round?: boolean;
   /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer. */
   decoration?: AvatarDecoration;
+  /** Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring. */
+  presence?: Presence;
   /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
@@ -41,22 +48,25 @@ export function Avatar(props: {
   const description = props.description ?? props.detail;
   // With more under the name, what follows the name stays on its line.
   const isNamed = Boolean(props.marks && (description || size === "profile"));
+  const mark = (
+    <span className="interspan-avatar-mark" aria-hidden="true">
+      {initialsOf(props.name)}
+      {props.src && (
+        <img key={props.src} ref={syncPhoto} src={props.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />
+      )}
+      {props.decoration && (size === "profile" ? (
+        <PixelCanvas className="interspan-avatar-decoration" picture={decorations[props.decoration.art]} tier={props.decoration.tier} cells={DECORATION_CELLS} />
+      ) : (
+        <svg className="interspan-avatar-decoration interspan-pixels" data-art={props.decoration.art} data-tier={props.decoration.tier} viewBox="0 0 16 16" shapeRendering="crispEdges">
+          {decorationPaths(props.decoration).map(({ shade, band, fill, d }) => <path key={d} fill={fill} data-shade={shade} data-band={band} d={d} />)}
+        </svg>
+      ))}
+    </span>
+  );
   return (
     <span className="interspan-avatar" data-kind={kind} data-size={size} data-round={props.round ? "" : undefined}>
-      <span className="interspan-avatar-mark" aria-hidden="true">
-        {initialsOf(props.name)}
-        {props.src && (
-          <img key={props.src} ref={syncPhoto} src={props.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
-            onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />
-        )}
-        {props.decoration && (size === "profile" ? (
-          <PixelCanvas className="interspan-avatar-decoration" picture={decorations[props.decoration.art]} tier={props.decoration.tier} cells={DECORATION_CELLS} />
-        ) : (
-          <svg className="interspan-avatar-decoration interspan-pixels" data-art={props.decoration.art} data-tier={props.decoration.tier} viewBox="0 0 16 16" shapeRendering="crispEdges">
-            {decorationPaths(props.decoration).map(({ shade, band, fill, d }) => <path key={d} fill={fill} data-shade={shade} data-band={band} d={d} />)}
-          </svg>
-        ))}
-      </span>
+      {props.presence ? <span className="interspan-avatar-seat">{mark}<span className="interspan-avatar-presence" data-presence={props.presence} /></span> : mark}
       {props.showName && (
         <span className="interspan-avatar-text">
           {isNamed ? (
@@ -66,6 +76,7 @@ export function Avatar(props: {
         </span>
       )}
       {props.showName && props.marks && !isNamed ? <span className="interspan-avatar-marks">{props.marks}</span> : null}
+      {props.presence && <span className="interspan-visually-hidden" role="img" aria-label={presenceWord(props.presence)} />}
     </span>
   );
 }

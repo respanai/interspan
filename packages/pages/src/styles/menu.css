@@ -175,6 +175,7 @@
     position: absolute;
     z-index: -1;
     inset: calc(var(--interspan-space-12) * -1) calc(var(--interspan-layout-margin) * -1);
+    pointer-events: auto; /* Also where the wash of a message that names you is drawn with it. */
   }
   .interspan-message-run[data-pressed]::after {
     content: "";

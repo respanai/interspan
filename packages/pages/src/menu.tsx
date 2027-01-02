@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { EmojiPanel, type EmojiChoice, type EmojiGroup } from "./emoji-picker";
 import { floatingHost, usePlacement } from "./float";
-import { Avatar } from "./avatar";
+import { Avatar, type Presence } from "./avatar";
 import { AfterName, type NameTag } from "./badge";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
@@ -526,11 +526,11 @@ export function Menu(props: {
  * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
  * it at its foot. With `href` the picture and name are a link to their own page, and the arrow alone opens the menu.
  */
-export function AccountMenu(props: { name: string; href?: string; avatar?: { src?: string }; tag?: NameTag; items: MenuAction[] }) {
+export function AccountMenu(props: { name: string; href?: string; avatar?: { src?: string; presence?: Presence }; tag?: NameTag; items: MenuAction[] }) {
   const menu = useMenuState();
   const who = (
     <>
-      {props.avatar ? <span className="interspan-nav-icon"><Avatar name={props.name} src={props.avatar.src} /></span> : null}
+      {props.avatar ? <span className="interspan-nav-icon" aria-hidden="true"><Avatar name={props.name} {...props.avatar} /></span> : null}
       <span className="interspan-account-name">{props.name}</span>
       <AfterName tag={props.tag} />
     </>
