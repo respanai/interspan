@@ -16,6 +16,7 @@ export { Callout, type CalloutTone } from "./callout";
 export { Compare } from "./compare";
 export { Figure, type FigureRatio } from "./figure";
 export { Tiles, type TileItem, type TileOrder } from "./tiles";
+export { OrgChart, type OrgPerson } from "./org-chart";
 export { ImageProvider, type ImageProps } from "./image";
 export { Field } from "./field";
 export { Select, type SelectOption } from "./select";
