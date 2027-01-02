@@ -428,14 +428,9 @@
   }
  },
  "Mention": {
-  "icon": {
-   "required": false,
-   "doc": "Before the name: a small Avatar or a mark. Not read out.",
-   "type": ""
-  },
   "you": {
    "required": false,
-   "doc": "It names the reader, alone or in a group: in blue, so it is found among the others.",
+   "doc": "It names the reader, alone or in a group: filled, so it is found among the others.",
    "type": "boolean"
   },
   "children": {
