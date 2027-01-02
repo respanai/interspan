@@ -67,7 +67,6 @@ export function Avatar(props: {
   return (
     <span className="interspan-avatar" data-kind={kind} data-size={size} data-round={props.round ? "" : undefined}>
       {props.presence ? <span className="interspan-avatar-seat">{mark}<span className="interspan-avatar-presence" data-presence={props.presence} /></span> : mark}
-      {props.presence && <span className="interspan-visually-hidden" role="img" aria-label={presenceWord(props.presence)} />}
       {props.showName && (
         <span className="interspan-avatar-text">
           {isNamed ? (
@@ -77,6 +76,7 @@ export function Avatar(props: {
         </span>
       )}
       {props.showName && props.marks && !isNamed ? <span className="interspan-avatar-marks">{props.marks}</span> : null}
+      {props.presence && <span className="interspan-visually-hidden" role="img" aria-label={presenceWord(props.presence)} />}
     </span>
   );
 }

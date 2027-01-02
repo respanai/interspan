@@ -73,7 +73,6 @@ export function Avatar(props: {
       <Show when={props.presence} fallback={mark()}>
         {(presence) => <span class="interspan-avatar-seat">{mark()}<span class="interspan-avatar-presence" data-presence={presence()} /></span>}
       </Show>
-      <Show when={props.presence}>{(presence) => <span class="interspan-visually-hidden" role="img" aria-label={presenceWord(presence())} />}</Show>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">
           <Show when={isNamed()} fallback={<span class="interspan-avatar-name">{props.name}</span>}>
@@ -87,6 +86,7 @@ export function Avatar(props: {
           <span class="interspan-avatar-marks">{props.marks}</span>
         </Show>
       </Show>
+      <Show when={props.presence}>{(presence) => <span class="interspan-visually-hidden" role="img" aria-label={presenceWord(presence())} />}</Show>
     </span>
   );
 }
