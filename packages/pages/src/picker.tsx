@@ -13,6 +13,7 @@ import { useFormReset, useOwnValue, type OwnValue } from "./own-value";
 import { isComposing, spendPress } from "./press";
 import { useValidity } from "./validity";
 import { pickEnd, spanParts, spanWords } from "./picker-span";
+import { AfterName, type NameTag } from "./badge";
 import { say } from "./words";
 import { drawnAround, drawnOnScroll, NONE_DRAWN, placeKeeper, widest } from "./picker-window";
 
@@ -21,6 +22,8 @@ export type PickerOption = {
   value: string;
   label: string;
   icon?: ReactNode;
+  /** Right after the label, for a person: what to know of them, as OOO. */
+  tag?: NameTag;
   /** A quiet second line, as an owner's email or an id. Search finds it too. */
   note?: string;
   /** The name over this option and those after it with the same one: Recent, Starred. */
@@ -225,7 +228,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
 
   const nameOf = (value: string) => options.find((o) => o.value === value)?.label ?? value;
   let shown: string;
-  let shownIcon: ReactNode = null;
+  let shownIcon: ReactNode = null, shownTag: NameTag | undefined;
   const isField = props.variant === "field";
   // A field whose list has an option for nothing, "No project", shows that option.
   const isUnfiltered = props.kind === "one" && one === "" && all === undefined && !(isField && options.some((o) => o.value === ""));
@@ -233,10 +236,14 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   else if (isUnfiltered) shown = isField ? (props.placeholder ?? say("Choose")) : props.label;
   else if (props.kind === "one") {
     shown = nameOf(one);
-    shownIcon = options.find((o) => o.value === one)?.icon ?? null;
+    const picked = options.find((o) => o.value === one);
+    shownIcon = picked?.icon ?? null;
+    shownTag = picked?.tag;
   } else if (props.kind === "many") {
     shown = manyWords(props.value.map(nameOf), props.noun);
-    if (props.value.length === 1) shownIcon = options.find((o) => o.value === props.value[0])?.icon ?? null;
+    const picked = props.value.length === 1 ? options.find((o) => o.value === props.value[0]) : undefined;
+    shownIcon = picked?.icon ?? null;
+    shownTag = picked?.tag;
   }
   else shown = "from" in props.value ? spanWords(props.value.from, props.value.to) : nameOf(props.value.preset);
 
@@ -245,7 +252,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
 
   // Steady, every choice is there unseen, and the widest sets the width.
   const before = props.hideLabel || (props.kind === "many" && props.noun !== undefined) ? "" : `${props.label} `;
-  const widths = props.steady ? options.map((o) => before + o.label) : [];
+  const widths = props.steady ? options.map((o) => before + o.label + (o.tag ? ` ${o.tag.label}  ` : "")) : [];
   if (all !== undefined) widths.push(all);
   if (props.kind === "many" && props.noun !== undefined) widths.push(`${options.length} ${props.noun}`);
 
@@ -451,11 +458,14 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
         ) : null}
         {row.note ? (
           <span className="interspan-picker-words">
-            <span className="interspan-picker-name">{row.label}</span>
+            <span className="interspan-picker-tagged"><span className="interspan-picker-name">{row.label}</span><AfterName tag={row.tag} /></span>
             <span className="interspan-picker-note">{row.note}</span>
           </span>
         ) : (
-          <span className="interspan-picker-name">{row.label}</span>
+          <>
+            <span className="interspan-picker-name">{row.label}</span>
+            <AfterName tag={row.tag} />
+          </>
         )}
       </span>
       {row.count === undefined ? null : <span className="interspan-picker-count">{countWords(row.count)}</span>}
@@ -481,6 +491,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
         {hasLabel ? <span className="interspan-picker-label">{props.label} </span> : null}
         {shown}
       </span>
+      <AfterName tag={shownTag} />
     </>
   );
   const button = (
@@ -527,6 +538,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
                 </span>
               ) : null}
               <span>{shown}</span>
+              <AfterName tag={shownTag} />
             </span>
           </button>
           <span hidden>

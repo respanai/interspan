@@ -25,6 +25,8 @@ export function Heading(props: {
   title: string;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
+  /** Right after the title, for a person: what to know of them, as a Badge that says OOO. The title is cut before it is. */
+  tag?: ReactNode;
   /** What it is or stands at, on the title's line: a Badge, a star. */
   badges?: ReactNode;
   /** One or two plain sentences. */
@@ -77,10 +79,11 @@ export function Heading(props: {
   return (
     <div className="interspan-heading" data-size={size} data-back={props.back ? "" : undefined} data-page-title={Tag === "h1" ? "" : undefined}>
       {props.back ? <Anchor className="interspan-heading-back" href={props.back.href} aria-label={props.back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
-      {props.badges ? (
+      {props.tag || props.badges ? (
         <div className="interspan-heading-name">
           {title}
-          <div className="interspan-heading-badges">{props.badges}</div>
+          {props.tag ? <span className="interspan-after-name">{props.tag}</span> : null}
+          {props.badges ? <div className="interspan-heading-badges">{props.badges}</div> : null}
         </div>
       ) : (
         title

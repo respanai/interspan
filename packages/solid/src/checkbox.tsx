@@ -1,4 +1,5 @@
 import { createEffect, createUniqueId, Show, untrack, type JSX } from "solid-js";
+import { AfterName, type NameTag } from "./badge";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { onFormReset } from "./own-value";
 import { validity } from "./validity";
@@ -13,6 +14,8 @@ export function Checkbox(
     label: string;
     /** A mark before the label, as a person's Avatar. */
     icon?: JSX.Element;
+    /** Right after the label, for a person: what to know of them, as OOO. */
+    tag?: NameTag;
     /** What a form sends it as. */
     name: string;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
@@ -85,6 +88,7 @@ export function Checkbox(
         />
         <Show when={props.icon}><span class="interspan-choice-icon">{props.icon}</span></Show>
         <span class={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
+        <AfterName tag={props.tag} />
       </label>
       <Show when={error()}>
         <p class="interspan-field-error" id={errorId} role="alert">

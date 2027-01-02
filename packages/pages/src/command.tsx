@@ -8,6 +8,7 @@ import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
+import { AfterName, type NameTag } from "./badge";
 import { say } from "./words";
 import { safeHref } from "./link-opening";
 
@@ -17,6 +18,8 @@ export type CommandItem = {
   title: string;
   /** A mark before the title, as a provider's logo. */
   icon?: ReactNode;
+  /** Right after the title, for a person: what to know of them, as OOO. */
+  tag?: NameTag;
   /** What tells it from another of the same name, soft after the title: an owner, an email. */
   detail?: string;
   /** What ends the line: a value, a kind. */
@@ -272,6 +275,7 @@ export function Command(props: CommandProps) {
           <span className="interspan-command-title">
             <Title hit={hit} />
           </span>
+          <AfterName tag={hit.item.tag} />
           {hit.item.detail ? <span className="interspan-command-detail">{hit.item.detail}</span> : null}
         </span>
         {hit.item.trail && !hit.item.keys ? <span className="interspan-command-trail">{hit.item.trail}</span> : null}

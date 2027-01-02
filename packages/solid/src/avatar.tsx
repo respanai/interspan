@@ -61,12 +61,14 @@ export function Avatar(props: {
       </span>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">
-          <span class="interspan-avatar-name">{props.name}</span>
+          <Show when={props.size === "profile" && props.marks} fallback={<span class="interspan-avatar-name">{props.name}</span>}>
+            <span class="interspan-avatar-named"><span class="interspan-avatar-name">{props.name}</span><span class="interspan-avatar-marks">{props.marks}</span></span>
+          </Show>
           <Show when={props.description ?? props.detail}>
             <span class="interspan-avatar-detail">{props.description ?? props.detail}</span>
           </Show>
         </span>
-        <Show when={props.marks}>
+        <Show when={props.size !== "profile" && props.marks}>
           <span class="interspan-avatar-marks">{props.marks}</span>
         </Show>
       </Show>

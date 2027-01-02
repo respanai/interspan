@@ -113,6 +113,12 @@
   align-items: flex-start;
   gap: var(--interspan-space-4);
 }
+.interspan-avatar-named {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+}
 .interspan-avatar[data-size="profile"] .interspan-avatar-name {
   font: var(--interspan-font-heading);
   letter-spacing: var(--interspan-tracking-heading);
