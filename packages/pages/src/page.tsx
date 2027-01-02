@@ -17,6 +17,7 @@ import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./me
 import { AfterName, Badge, Method, type BadgeTone, type HttpMethod, type NameTag } from "./badge";
 import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
+import { showCurrent, swipeMenu } from "./menu-swipe";
 import { observeAppScroll } from "./page-scroll";
 import { say } from "./words";
 
@@ -566,6 +567,8 @@ export function Header(props: {
   /** What in the contents waits for this person, in words: "2 need attention". While the contents are in the menu, its
    * button wears an orange mark and reads the words out. */
   attention?: string;
+  /** Where the menu's button stands in the row, and the side its menu comes in from, also under a finger drawn across the page. end is the default; an app whose places are at its start takes start. */
+  menuSide?: "start" | "end";
   children?: ReactNode;
 }) {
   const id = useId();
@@ -575,6 +578,7 @@ export function Header(props: {
   useHoldPage(open);
   const hasMenu = Boolean(props.nav || props.links?.length || props.social?.length || props.search || props.actions || props.apps || props.secondary?.length || props.card || props.account);
   const menuLinks = [...(props.links ?? []), ...(props.social ?? []).map((s) => ({ name: s.name, href: s.href }))];
+  const isAtStart = props.menuSide === "start";
   const query = props.nav ? UNDER_DESKTOP : UNDER_PHONE;
 
   const close = (returnFocus: boolean) => {
@@ -586,6 +590,11 @@ export function Header(props: {
   const closeForLink = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]:not([data-keep-nav-open])')) close(false);
+  };
+
+  // The main action at the menu's foot leads somewhere else, unless it opens a list of its own.
+  const closeForMain = (e: MouseEvent) => {
+    if (e.target instanceof Element && e.target.closest("button:not([aria-haspopup])")) close(false);
   };
 
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
@@ -634,10 +643,8 @@ export function Header(props: {
     // Everything but the header and the menu is out of reach while it is open, so focus stays in what is in view.
     const behind = page ? Array.from(page.children).filter((el) => !el.matches(".interspan-header, .interspan-menu")) : [];
     behind.forEach((el) => el.setAttribute("inert", ""));
-    Array.from(sheet.current?.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input") ?? []).find((el) => el.getClientRects().length)?.focus({ preventScroll: true });
-    // The page you are on is in view when the menu opens.
-    const here = Array.from(sheet.current?.querySelectorAll<HTMLElement>('[aria-current="page"]') ?? []).pop();
-    if (here && sheet.current && here.getBoundingClientRect().bottom > sheet.current.getBoundingClientRect().bottom) sheet.current.scrollTop = here.offsetTop - sheet.current.clientHeight / 2;
+    Array.from(sheet.current?.querySelectorAll<HTMLElement>("a[href], button:not(.interspan-nav-name .interspan-button), input") ?? []).find((el) => el.getClientRects().length && !el.closest(".interspan-menu-brand"))?.focus({ preventScroll: true });
+    if (sheet.current) showCurrent(sheet.current);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) close(true);
     };
@@ -652,9 +659,32 @@ export function Header(props: {
     };
   }, [open, query]);
 
+  // A menu at the start also follows a finger drawn across the page.
+  const swipe = useRef<ReturnType<typeof swipeMenu>>(undefined);
+  useEffect(() => {
+    if (!isAtStart || !hasMenu || !sheet.current || !button.current) return;
+    swipe.current = swipeMenu(sheet.current, button.current, setOpen);
+    return () => swipe.current?.stop();
+  }, [isAtStart, hasMenu]);
+  useLayoutEffect(() => swipe.current?.settle(), [open]);
+
+  const menuButton = hasMenu ? (
+    <button
+      ref={button}
+      className="interspan-header-menu"
+      type="button"
+      aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
+      aria-expanded={open}
+      aria-controls={id}
+      onClick={() => (open ? close(true) : setOpen(true))}
+    >
+      {props.attention ? <span className="interspan-header-attention" /> : null}
+    </button>
+  ) : null;
   return (
     <>
-      <header ref={bar} onClick={closeForLink} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined} data-open={flag(open)}>
+      <header ref={bar} onClick={closeForLink} className="interspan-header" data-menu={hasMenu ? (props.nav ? "nav" : "phone") : undefined} data-menu-side={props.menuSide} data-open={flag(open)}>
+        {isAtStart ? menuButton : null}
         <HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} scope={props.scope} />
         <div className="interspan-header-end">
           {props.links?.length ? (
@@ -675,19 +705,7 @@ export function Header(props: {
           ) : null}
           {props.children}
           {props.actions ? <div className="interspan-header-actions">{props.actions}</div> : null}
-          {hasMenu ? (
-            <button
-              ref={button}
-              className="interspan-header-menu"
-              type="button"
-              aria-label={props.attention ? say("Menu, {attention}", { attention: props.attention }) : say("Menu")}
-              aria-expanded={open}
-              aria-controls={id}
-              onClick={() => (open ? close(true) : setOpen(true))}
-            >
-              {props.attention ? <span className="interspan-header-attention" /> : null}
-            </button>
-          ) : null}
+          {isAtStart ? null : menuButton}
         </div>
       </header>
       {hasMenu ? (
@@ -697,10 +715,12 @@ export function Header(props: {
           className="interspan-menu"
           data-open={open ? "" : undefined}
           data-for={props.nav ? "nav" : "phone"}
+          data-side={props.menuSide}
           onClick={closeForLink}
         >
+          {isAtStart ? <div className="interspan-menu-brand"><HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} scope={props.scope} /></div> : null}
           {props.apps ? <AppRows apps={props.apps} /> : null}
-          {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}
+          {props.search && !isAtStart ? <div className="interspan-menu-phone">{props.search}</div> : null}
           <nav className="interspan-nav" aria-label={say("Menu")}>
             {menuLinks.length ? (
               <div className="interspan-menu-phone">
@@ -731,6 +751,17 @@ export function Header(props: {
               <ModeSwitch />
             </div>
           ) : null}
+          {isAtStart && (props.actions || props.search || props.account?.href) ? (
+            <div className="interspan-menu-foot">
+              {props.actions ? <div className="interspan-menu-main" onClick={closeForMain}>{props.actions}</div> : null}
+              {props.search || props.account?.href ? (
+                <div className="interspan-menu-tools">
+                  {props.search}
+                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} src={props.account.avatar?.src} /></Anchor> : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </>
@@ -745,7 +776,7 @@ function AccountRows(props: { account: Account }) {
     <nav className="interspan-nav" aria-label={say("Account")}>
       <ul>
         {account.href ? (
-          <li>
+          <li className="interspan-menu-me">
             <Anchor href={account.href} data-icon={flag(!!account.avatar)} data-tag={account.tag ? "" : undefined}>
               {account.avatar ? <span className="interspan-nav-icon"><Avatar name={account.name} {...account.avatar} /></span> : null}
               <span>{account.name}</span>
@@ -969,11 +1000,12 @@ type PageShape =
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
        * of the others, which open in place. At the top of the menu under the desktop width. */
       apps?: AppSwitch;
-      /** Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row. */
+      /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
-       * title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while
-       * the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or
+       * title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has
+       * the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its
+       * button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or
        * as a workspace's toolbar. */
       phoneHeader?: "bar" | "title";
       /** Rows that leave the work for a moment (Docs, Support), at the sidebar's foot above the account. One off the site ends in ↗; one with `onSelect` is a button. */
@@ -1135,6 +1167,7 @@ export function Page(props: PageShape & {
         scope={props.scope}
         account={props.account}
         attention={props.attention}
+        menuSide={props.phoneHeader === "title" ? "start" : undefined}
       >
         {back && props.layout === "app" ? <Anchor className="interspan-heading-back interspan-header-back" href={back.href} aria-label={back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
       </Header>

@@ -3,6 +3,7 @@ import { farmScenes } from "./pixel-farm";
 import { futureScenes } from "./pixel-future";
 import { legendScenes } from "./pixel-legend";
 import { companionScenes } from "./pixel-companions";
+import { dayScenes } from "./pixel-day";
 import { railScenes } from "./pixel-rail";
 import { chance, dither, fill, flame, leaf, rgbOf, step, type Drawing, type Grid, type Ramp, type Rgb } from "./pixel-grid";
 
@@ -184,6 +185,7 @@ export const scenes: Record<DecorationArt, { draw: Drawing; still: number; groun
   arcade: { draw: legendScenes.arcade, still: 20, ground: rgbOf(0.5, 0.2, 310) },
   dragon: { draw: legendScenes.dragon, still: 20, ground: rgbOf(0.42, 0.16, 25) },
   train: { draw: railScenes.train, still: 20, ground: rgbOf(0.46, 0.14, 310) },
+  daylight: { draw: dayScenes.daylight, still: 20, ground: rgbOf(0.8, 0.09, 45) },
   cat: { draw: companionScenes.cat, still: 20, ground: rgbOf(0.88, 0.05, 74) },
   ribbon: { draw: companionScenes.ribbon, still: 20, ground: rgbOf(0.87, 0.065, 358) },
   critters: { draw: companionScenes.critters, still: 20, ground: rgbOf(0.78, 0.09, 230) },
