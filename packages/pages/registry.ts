@@ -39,7 +39,7 @@ export const registry = {
   callout: { files: ["callout.tsx", "styles/callout.css"] },
   compare: { files: ["compare.tsx", "styles/compare.css"] },
   figure: { files: ["figure.tsx", "styles/figure.css"] },
-  tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["avatar", "figure", "link", "badge"] },
+  tiles: { files: ["tiles.tsx", "image.tsx", "styles/tiles.css"], needs: ["avatar", "figure", "link", "badge", "menu"] },
   "org-chart": { files: ["org-chart.tsx", "styles/org-chart.css"], needs: ["avatar", "link", "scroll-area"] },
   calendar: { files: ["calendar.tsx", "tab-stops.ts", "styles/calendar.css"] },
   field: { files: ["field.tsx", "textarea.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "date-input.tsx", "tab-stops.ts", "styles/field.css"], needs: ["calendar", "picker"] },

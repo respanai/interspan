@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.226.0 (2027-01-02)
+
+Weeks start on Monday
+
+- Page `update`: a pixel pickaxe breaks a block for its gem, in place of the rocket.
+- Heatmap: Monday is the top row of a year and of a week's hours. An hour's `weekday` is still 0 for Sunday, as `getDay()` counts.
+- Field with `type="date"` and the date range of Picker: a month's weeks run Monday to Sunday, and Home and End go there.
+- The same in `@interspan/solid`.
+
 ## 0.225.0 (2027-01-02)
 
 A person on an org chart opens their card
