@@ -10,6 +10,21 @@ const SHOWN = 5;
 /** One letter: a second would run under the next face. */
 const letterOf = (name: string) => [...initialsOf(name)].slice(0, 1).join("");
 
+type StackProps = { people: AvatarStackPerson[]; label: string };
+const wordsOf = (props: StackProps) => `${props.label} ${props.people.map((person) => person.name).join(", ")}`;
+
+/** The faces alone. In a row that is one button they take no focus of their own, and their names show as its title. */
+export function AvatarFaces(props: StackProps & { isAlone?: boolean }) {
+  return (
+    <span class="interspan-avatar-stack" role="img" aria-label={wordsOf(props)} title={props.isAlone ? undefined : wordsOf(props)} tabIndex={props.isAlone ? 0 : undefined}>
+      <For each={props.people.slice(0, SHOWN)}>{(person) => <Avatar name={letterOf(person.name)} src={person.src} kind={person.kind} round />}</For>
+      <Show when={props.people.length > SHOWN}>
+        <span class="interspan-avatar-stack-more">+{props.people.length - SHOWN}</span>
+      </Show>
+    </span>
+  );
+}
+
 /** A few people as one small mark, each round face over the edge of the one before: who has read a message, who is in a room. Five show, and a count stands for the rest. Every name is in the tooltip. */
 export function AvatarStack(props: {
   /** Who, in the order they stand. */
@@ -17,16 +32,10 @@ export function AvatarStack(props: {
   /** What they have in common, before their names in the tooltip and read out: "Read by". */
   label: string;
 }) {
-  const words = () => `${props.label} ${props.people.map((person) => person.name).join(", ")}`;
   return (
     <Show when={props.people.length}>
-      <Tooltip content={words()}>
-        <span class="interspan-avatar-stack" role="img" aria-label={words()} tabIndex={0}>
-          <For each={props.people.slice(0, SHOWN)}>{(person) => <Avatar name={letterOf(person.name)} src={person.src} kind={person.kind} round />}</For>
-          <Show when={props.people.length > SHOWN}>
-            <span class="interspan-avatar-stack-more">+{props.people.length - SHOWN}</span>
-          </Show>
-        </span>
+      <Tooltip content={wordsOf(props)}>
+        <AvatarFaces people={props.people} label={props.label} isAlone />
       </Tooltip>
     </Show>
   );
