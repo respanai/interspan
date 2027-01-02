@@ -22,6 +22,9 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section name="Icon">
+        <Example name="link/icon" />
+      </Section>
       <Section name="Data attributes">
         <Example name="link/data" />
       </Section>
@@ -34,6 +37,7 @@ export default function Page() {
         rows={[
           ["href", "Where it goes."],
           ["variant", "inline, standalone, subtle"],
+          ["icon", "Before the words of an inline link: what it leads to, a mark or a small Avatar. Not read out."],
           ["download", "Saves the file instead of opening it. A string names the file. Always a plain a."],
           ["newTab", "true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.", "Off the site: new tab"],
           ["prefetch", "Passed to the LinkProvider component, for one Next.js Link’s prefetch.", "The component’s own"],

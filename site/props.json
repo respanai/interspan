@@ -401,6 +401,11 @@
    "doc": "How it looks. See the note over the component.",
    "type": "inline, standalone, subtle"
   },
+  "icon": {
+   "required": false,
+   "doc": "Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out.",
+   "type": ""
+  },
   "children": {
    "required": true,
    "doc": "",
