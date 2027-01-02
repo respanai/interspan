@@ -954,6 +954,19 @@ for (const width of [320, 1440]) {
   await sheet.waitFor();
   await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   eq("long press: a row's sheet stands on the foot", await sheet.evaluate((el) => el.getBoundingClientRect().bottom), 844);
+  // What wraps its own thing does too. A finger that lifts as the sheet comes up under it picks nothing there.
+  await p.goto(base + "/pages/context-menu/");
+  await p.evaluate(() => document.fonts.ready);
+  const card = p.getByRole("link", { name: "Weekly digest" }).first(), there = p.url();
+  await p.evaluate(() => scrollTo(0, 0));
+  const low = await card.boundingBox();
+  await p.setViewportSize({ width: 390, height: Math.ceil(low.y + low.height + 8) });
+  await touch("touchStart", await at(card));
+  await sheet.waitFor();
+  await touch("touchEnd");
+  await p.waitForTimeout(400);
+  eq("long press: lifting over a sheet picks nothing", await sheet.count(), 1);
+  eq("long press: nor does it follow the link under the finger", Number(p.url() === there), 1);
   await ctx.close();
 }
 // Opening a panel never moves the title or the control that opened it.
@@ -1363,6 +1376,17 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     eq(`${it} ground`, honor.ground, colorScheme === "dark" ? 255 : 10);
     eq(`${it} ink`, honor.ink, colorScheme === "dark" ? 10 : 255);
   }
+  // What a person wears stands on their name's line, or under the name where the two don't fit, and what is under the name stands below both.
+  await p.goto(base + "/pages/table/");
+  const named = await p.evaluate(() => {
+    const el = [...document.querySelectorAll(".interspan-table .interspan-avatar-named")].find((el) => el.checkVisibility());
+    const middle = (part) => { const box = part.getBoundingClientRect(); return box.y + box.height / 2; };
+    const name = el.querySelector(".interspan-avatar-name"), marks = el.querySelector(".interspan-avatar-marks");
+    const wraps = marks.getBoundingClientRect().y >= name.getBoundingClientRect().bottom - 1;
+    return { off: wraps ? marks.getBoundingClientRect().x - name.getBoundingClientRect().x : middle(marks) - middle(name), under: el.nextElementSibling.getBoundingClientRect().y >= el.getBoundingClientRect().bottom - 1, width: innerWidth };
+  });
+  eq(at + " marks off their name", named.off, 0);
+  if (named.width < 640) eq(at + " description under the marks", Number(named.under), 1);
   // What hangs on a face takes no room, sits on its middle and keeps its pixels whole.
   await p.goto(base + "/pages/avatar/");
   const worn = await p.evaluate(() => [...document.querySelectorAll(".interspan-avatar-decoration")].filter((el) => el.checkVisibility()).map((el) => {

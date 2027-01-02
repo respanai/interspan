@@ -2,7 +2,7 @@
 // Days, months and hours are counted where the reader is, or in the time zone the chart is given.
 // Plain functions, no framework, so every build shares them.
 
-import { isTimeZone, localeOf, zoneNameAt } from "./words";
+import { isTimeZone, localeOf, sayDate, zoneNameAt } from "./words";
 
 type Row = object;
 export type XKind = "time" | "number" | "name";
@@ -61,7 +61,8 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
   const MONTH_LONG = dateFormat({ month: "long", year: "numeric" });
   const MONTH = dateFormat({ month: "short" });
   const FULL_DATE = dateFormat({ month: "short", day: "numeric", year: "numeric" });
-  const TIME = dateFormat({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  // As every other time is said: 2:00 PM, or 14:00 in a language that counts to 24. Under an axis a whole hour is 2 PM.
+  const timeIn = (t: number, hasMinutes: boolean) => sayDate(t, { hour: "numeric", minute: hasMinutes ? "2-digit" : undefined, timeZone });
   // Read as numbers and never shown, so it stays in digits every language can count with.
   const WALL = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23", timeZone });
 
@@ -120,13 +121,13 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
   };
   /** A time under the axis. Midnight in an hourly axis shows the day, January in a monthly one the year. */
   const shortTime = (t: number, interval: number, spansYears: boolean) => {
-    if (interval < DAY) return (isMidnight(t) ? MONTH_DAY : TIME).format(t);
+    if (interval < DAY) return isMidnight(t) ? MONTH_DAY.format(t) : timeIn(t, wall(t).minute > 0);
     if (interval >= 28 * DAY) return (spansYears || wall(t).month === 0 ? MONTH_YEAR : MONTH).format(t);
     return MONTH_DAY.format(t);
   };
 
   const longTime = (t: number, step: number) => {
-    if (step < DAY) return `${MONTH_DAY.format(t)}, ${TIME.format(t)}`;
+    if (step < DAY) return `${MONTH_DAY.format(t)}, ${timeIn(t, true)}`;
     return (step >= 28 * DAY ? MONTH_LONG : FULL_DATE).format(t);
   };
 
@@ -137,9 +138,9 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
       return m ? midnight(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : Date.parse(v);
     },
     yearOf: (t: number) => wall(t).year,
-    /** A time in a tooltip, at the grain of the data: Dec 12, 14:00 / Dec 12, 2026 / December 2026. */
+    /** A time in a tooltip, at the grain of the data: Dec 12, 2:00 PM / Dec 12, 2026 / December 2026. */
     longTime,
-    /** The same with the zone it is counted in: Dec 12, 14:00 UTC. A day has it only where the page around counts in another. */
+    /** The same with the zone it is counted in: Dec 12, 2:00 PM UTC. A day has it only where the page around counts in another. */
     zonedTime(t: number, step: number) {
       if (timeZone === undefined) return longTime(t, step);
       const zone = zoneNameAt(timeZone, t);

@@ -112,13 +112,14 @@ export function heatTip(cell: HeatCell | undefined, parts: Named, format: ChartF
 export const heatTitle = (name: string, cell: HeatCell | undefined) => [name, offOf(cell)].filter(Boolean).join(" · ");
 
 const weekdayName = (weekday: number, form: "short" | "long") => sayDate(Date.UTC(2000, 0, 2 + weekday), { weekday: form, timeZone: "UTC" });
-const hourName = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
+/** As the other charts say an hour: 2:00 PM, and 2 PM over the plot. */
+const hourName = (hour: number, hasMinutes: boolean) => sayDate(Date.UTC(2000, 0, 2, hour), { hour: "numeric", minute: hasMinutes ? "2-digit" : undefined, timeZone: "UTC" });
 
-/** What a cell is called: Dec 30, 2026, or Monday, 14:00 PST. */
+/** What a cell is called: Dec 30, 2026, or Monday, 2:00 PM PST. */
 export function heatName(cell: HeatCell, clock: Clock, timeZone: string | undefined): string {
   if (cell.day) return clock.zonedTime(clock.timeOf(cell.day), DAY);
   const zone = timeZone && isTimeZone(timeZone) ? ` ${zoneNameAt(timeZone, Date.now())}` : "";
-  return `${weekdayName(cell.weekday, "long")}, ${hourName(cell.hour)}${zone}`;
+  return `${weekdayName(cell.weekday, "long")}, ${hourName(cell.hour, true)}${zone}`;
 }
 
 export type HeatGrid = ReturnType<typeof heatGrid>;
@@ -163,7 +164,7 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
         heads.push({ at: placeOf(i).x / width, label });
         free = from + label.length * 8 + 12;
       }
-    } else for (const hour of [0, 6, 12, 18]) heads.push({ at: xOf(hour) / width, label: hourName(hour) });
+    } else for (const hour of [0, 6, 12, 18]) heads.push({ at: xOf(hour) / width, label: hourName(hour, false) });
   }
 
   return {
