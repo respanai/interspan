@@ -908,7 +908,6 @@ const scenes = {
       </div>
     );
   },
-<<<<<<< HEAD
   /** Limits whose names are of every length, in a row too narrow for them, and a row without one. */
   stackedLimits: () => (
     <div style={{ padding: "24px", width: "240px" }}>
@@ -918,7 +917,6 @@ const scenes = {
       />
     </div>
   ),
-=======
   // A calendar that scrolls on without an end, with the title and Today of its page.
   endlessCalendar() {
     const [at, setAt] = useValue({ month: "2027-01", returns: 0 });
@@ -937,7 +935,6 @@ const scenes = {
       </Page>
     );
   },
->>>>>>> origin/main
   // Its styles read what the page is off attributes the components set, so each must be there in both.
   told: () => (
     <Page
