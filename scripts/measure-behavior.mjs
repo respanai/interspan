@@ -1417,6 +1417,14 @@ const uses = {
     await is("A long swipe does the first, and opens nothing", same, "open One,Archive One", await phone.evaluate(() => window.told.join()));
     await phone.close();
   },
+  async pageFades(p, is) {
+    const title = () => getComputedStyle(document.querySelector(".interspan-page")).opacity + " " + (document.querySelector("h1").getBoundingClientRect().height > 0);
+    await is("A page that waits is laid out and not shown", title, "0 true");
+    await p.evaluate(() => window.next());
+    await is("Then all of it is", title, "1 true");
+    await p.evaluate(() => { addEventListener("animationstart", (e) => window.told.push(`${e.target.id || e.target.className} ${e.animationName}`)); window.next(); });
+    await is("What a screen waited for fades in, and its title stays", () => window.told.join(), "late interspan-page-fade");
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },
