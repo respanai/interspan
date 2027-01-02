@@ -4,10 +4,12 @@
 /** Every word Interspan writes itself. {braces} hold what the component fills in. */
 export const WORDS = [
   "{age} ago",
+  "{count} comments",
   "{count} pixels",
   "{count} replies",
   "editor",
   "owner",
+  "1 comment",
   "1 reply",
   "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms.",
   "{label}. Arrow keys move along it.",
@@ -38,6 +40,7 @@ export const WORDS = [
   "Categories",
   "Check the format",
   "Choose",
+  "Comments",
   "Choose {date} or earlier",
   "Choose {date} or later",
   "Choose a file",
