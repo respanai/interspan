@@ -64,7 +64,7 @@ type RowLine = {
    * columns of its own, shows it by the trail. */
   tag?: NameTag;
   /** A tag beside the trail. For how a thing stands use `status`. Unread sits by the title instead, after the tag. */
-  badge?: { tone: BadgeTone; label: string; /** In place of the tone's, from the data source. */ color?: string };
+  badge?: { tone: BadgeTone; label: string; /** How it stands, drawn before the words. */ mark?: StatusIconName; /** In place of the tone's, from the data source. */ color?: string };
 };
 
 export type RowChoice = RowLine & { value: string };
@@ -319,7 +319,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
               <span class="interspan-rows-trail">{typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}</span>
             </Show>
             <Show when={props.item.meter}>{(meter) => <RowMeter {...meter()} />}</Show>
-            <Show when={badge()}>{(shown) => <Badge tone={shown().tone} color={shown().color}>{shown().label}</Badge>}</Show>
+            <Show when={badge()}>{(shown) => <Badge tone={shown().tone} mark={shown().mark} color={shown().color}>{shown().label}</Badge>}</Show>
           </span>
         </Show>
       </span>
@@ -374,7 +374,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span class="interspan-rows-note">{props.item.note}</span>
       <span class="interspan-rows-trail">
         <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
-        <Show when={badge()}>{(shown) => <Badge tone={shown().tone} color={shown().color}>{shown().label}</Badge>}</Show>
+        <Show when={badge()}>{(shown) => <Badge tone={shown().tone} mark={shown().mark} color={shown().color}>{shown().label}</Badge>}</Show>
         <Show when={props.item.status}>{(status) => <RowStatus {...status()} />}</Show>
         <Show when={props.item.by}>{(by) => <Avatar name={by().name} src={by().src} showName marks={<AfterName tag={by().tag} />} />}</Show>
         <Show when={props.item.people?.list.length ? props.item.people : undefined}>{(people) => <AvatarFaces people={people().list} label={people().label} />}</Show>

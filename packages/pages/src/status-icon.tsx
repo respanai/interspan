@@ -6,8 +6,8 @@ export function StatusDrawing(props: { name: StatusIconName; progress?: number }
   const fill = icon.fill ?? (props.name === "circle" && props.progress !== undefined ? statusShare(props.progress) : undefined);
   return (
     <>
-      {icon.hasRing ? <circle cx="8" cy="8" r="6.25" /> : null}
-      {icon.line ? <path d={icon.line} /> : null}
+      {icon.hasRing ? <circle cx="8" cy="8" r="6.25" fill={icon.isFilled ? "currentColor" : undefined} /> : null}
+      {icon.line ? <path d={icon.line} stroke={icon.isFilled ? "var(--interspan-color-bg)" : undefined} /> : null}
       {fill ? <path d={fill} fill="currentColor" stroke="none" /> : null}
     </>
   );

@@ -64,7 +64,8 @@ export default function Page() {
               ["count", "How many replies it has"],
               ["of", "replies, or comments on a message to an agent"],
               ["last", "The newest reply: author, avatarSrc, excerpt and meta, a time"],
-              ["status", "Resolved, Unread, or both: label and tone"],
+              ["status", "Resolved, Unread, or both: label, tone and mark"],
+              ["quiet", "Nothing in it waits for anyone, as in a resolved thread: it steps back"],
               ["onOpen", "Opens the thread"],
             ]}
           />

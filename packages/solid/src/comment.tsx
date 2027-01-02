@@ -2,6 +2,7 @@ import { Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
 import { Avatar } from "./avatar";
 import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
+import type { StatusIconName } from "./status-icons";
 import { say } from "./words";
 
 export type CommentReply = {
@@ -26,7 +27,7 @@ export function Comment(props: {
   /** Quiet words after the name: a time, a cost. */
   meta?: JSX.Element;
   /** A state after the name. */
-  badge?: { tone: BadgeTone; label: string };
+  badge?: { tone: BadgeTone; label: string; /** How it stands, drawn before the words. */ mark?: StatusIconName };
   /** The words it is about. */
   quote?: string;
   /** The answers under it. */
@@ -45,7 +46,7 @@ export function Comment(props: {
           <span class="interspan-comment-meta">{props.meta}</span>
         </Show>
         <Show when={props.badge}>
-          {(b) => <Badge tone={b().tone}>{b().label}</Badge>}
+          {(b) => <Badge tone={b().tone} mark={b().mark}>{b().label}</Badge>}
         </Show>
       </header>
       <Show when={props.quote}>

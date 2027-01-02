@@ -6,6 +6,7 @@ import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { MessageComments, type MessageCommentsPlace } from "./message-comments";
 import { flag } from "./flag";
+import type { StatusIconName } from "./status-icons";
 import { MessageWatch } from "./message-watch";
 import { PartPressCard } from "./press-card";
 import { say } from "./words";
@@ -152,7 +153,7 @@ export function MessageRunItem(props: MessageRunItemProps) {
 }
 
 /** A word on the thread, and its color by meaning. */
-export type MessageThreadStatus = { label: string; tone: BadgeTone };
+export type MessageThreadStatus = { label: string; tone: BadgeTone; /** How it stands, drawn before the words. */ mark?: StatusIconName };
 
 export type MessageThreadReply = {
   /** Who wrote it. */
@@ -176,6 +177,8 @@ export type MessageThreadProps = {
   last?: MessageThreadReply;
   /** What to know before opening it, such as Resolved or Unread. */
   status?: MessageThreadStatus | MessageThreadStatus[];
+  /** Nothing in it waits for anyone, as in a resolved thread: it steps back behind the ones that go on. */
+  quiet?: boolean;
   /** Runs on a press, so the page can open the thread. */
   onOpen: () => void;
 };
@@ -186,10 +189,10 @@ export function MessageThread(props: MessageThreadProps) {
   const { count, last } = props;
   const states = props.status ? [props.status].flat() : [];
   return (
-    <button type="button" className="interspan-message-thread" onClick={props.onOpen}>
+    <button type="button" className="interspan-message-thread" data-quiet={flag(props.quiet)} onClick={props.onOpen}>
       <span className="interspan-message-thread-head">
         <strong>{props.of === "comments" ? count === 1 ? say("1 comment") : say("{count} comments", { count }) : count === 1 ? say("1 reply") : say("{count} replies", { count })}</strong>
-        {states.map((state) => <Badge key={state.label} tone={state.tone}>{state.label}</Badge>)}
+        {states.map((state) => <Badge key={state.label} tone={state.tone} mark={state.mark}>{state.label}</Badge>)}
       </span>
       {last ? (
         <span className="interspan-message-thread-last">

@@ -35,7 +35,8 @@ export default function Page() {
         rows={[
           ["title", "The selected thing’s name"],
           ["issue", "The issue it is about, before the title: its key and how urgent it is"],
-          ["status", "Its state, label and tone, or a list of the few that hold at once"],
+          ["mark", "How it stands, as a mark alone before the title: mark, tone and label"],
+          ["status", "Its state, label, tone and mark, or a list of the few that hold at once"],
           ["description", "One line under the title: when, where, who, an id to copy"],
           ["views", "One panel for several things about the work: a tab for each stands in the head, in the title’s place, and the title is only read out", "None"],
           ["open", "Given, it is a sheet over the page, and this says whether it is open", "None"],

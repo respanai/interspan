@@ -4,6 +4,7 @@ import { Avatar } from "./avatar";
 import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
 import type { FigureRatio } from "./figure";
 import { flag } from "./flag";
+import type { StatusIconName } from "./status-icons";
 import { Image } from "./image";
 import { Anchor } from "./link";
 import { ContextMenu, type MenuItem } from "./menu";
@@ -18,7 +19,7 @@ export type TileItem = {
   /** Whose it is, by picture and name before the meta. */
   by?: { name: string; src?: string; tag?: NameTag };
   /** A tag that ends the title's line: a state, a kind. */
-  badge?: { tone: BadgeTone; label: string };
+  badge?: { tone: BadgeTone; label: string; /** How it stands, drawn before the words. */ mark?: StatusIconName };
   /** What can be done with it besides opening it: a right click opens these, and a long press under a finger. */
   menu?: MenuItem[];
 };
@@ -61,7 +62,7 @@ export function Tiles(props: {
                 </span>
                 <span class="interspan-tiles-head">
                   <span class="interspan-tiles-title">{item().title}</span>
-                  <Show when={item().badge}>{(badge) => <Badge tone={badge().tone}>{badge().label}</Badge>}</Show>
+                  <Show when={item().badge}>{(badge) => <Badge tone={badge().tone} mark={badge().mark}>{badge().label}</Badge>}</Show>
                 </span>
                 <Show when={item().meta || item().by}>
                   <span class="interspan-tiles-meta" data-by={flag(item().by !== undefined)}>

@@ -10,7 +10,7 @@ export default function MessageRunThread() {
         </MessageRunItem>
       </MessageRun>
       <MessageRun role="user" variant="bubble" author="You" identity="Sam Ortiz">
-        <MessageRunItem thread={<MessageThread count={1} status={{ label: "Resolved", tone: "success" }} onOpen={() => {}} />}>
+        <MessageRunItem thread={<MessageThread quiet count={1} status={{ label: "Resolved", tone: "success", mark: "circle-check-filled" }} last={{ author: "Ada Kim", excerpt: "Yes, it is out now." }} onOpen={() => {}} />}>
           Can we ship it today?
         </MessageRunItem>
       </MessageRun>
