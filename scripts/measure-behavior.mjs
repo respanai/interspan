@@ -234,7 +234,7 @@ const uses = {
   },
   async updateButtonTight(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
-    await is("Beside a long title it is the rocket alone", () => {
+    await is("Beside a long title it is the picture alone", () => {
       const b = document.querySelector(".interspan-header .interspan-update"), title = document.querySelector(".interspan-heading-title").getBoundingClientRect();
       return [b.querySelector("span").checkVisibility(), b.offsetWidth === b.offsetHeight, title.right <= b.getBoundingClientRect().left].join();
     }, "false,true,true");

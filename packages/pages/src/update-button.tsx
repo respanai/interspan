@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
 import { PixelCanvas } from "./pixel-canvas";
-import { updateRocket } from "./pixel-rocket";
+import { updatePickaxe } from "./pixel-pickaxe";
 import { fitUpdate } from "./update-fit";
 
 /** A new version of the app waits. */
@@ -20,7 +20,7 @@ export function UpdateButton(props: { update: PageUpdate; place: "row" | "header
   useLayoutEffect(() => (isInHeader && button.current ? fitUpdate(button.current) : undefined), [isInHeader, props.update.short]);
   return (
     <button ref={button} type="button" className="interspan-update" data-place={props.place} aria-label={isInHeader ? props.update.name : undefined} onClick={() => props.update.onSelect()}>
-      <PixelCanvas className="interspan-update-pixels" picture={updateRocket} />
+      <PixelCanvas className="interspan-update-pixels" picture={updatePickaxe} />
       <span className="interspan-update-name">{isInHeader ? props.update.short : props.update.name}</span>
     </button>
   );
