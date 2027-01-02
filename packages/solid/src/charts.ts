@@ -4,6 +4,8 @@ export { BarChart } from "./bar-chart";
 export { Heatmap } from "./heatmap";
 export type { HeatDay, HeatHour, HeatmapProps } from "./heat";
 export { ChartPanel, type ChartPanelProps, type ChartPanelState, type PanelChart } from "./chart-panel";
+export { RadarChart } from "./radar-chart";
+export type { RadarChartProps, RadarPart, RadarParts } from "./radar";
 export { Sparkline } from "./sparkline";
 export { Stat } from "./stat";
 export { TopLists, type TopItem, type TopListsProps } from "./top-lists";

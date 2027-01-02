@@ -46,6 +46,7 @@ export { Accordion, type AccordionItem, type AccordionVariant } from "./accordio
 export { Dialog, type DialogProps, type DialogWidth } from "./dialog";
 export { FieldError } from "./field-error";
 export { Page, PageProgress, Header, Nav, Footer, type AppSwitch, type Account, type SecondaryLink, type SidebarCard, type PageLayout, type Brand, type Maker, type LogoSize, type NavGroup, type NavItem, type LinkGroup, type HeaderLink, type SocialLink, type FooterSocial, type FooterProps, type PageFooter } from "./page";
+export { type PageUpdate } from "./update-button";
 export { Tooltip, HoverCard } from "./tooltip";
 export { Amount } from "./amount";
 export { Name, type NameProps } from "./name";
@@ -96,6 +97,7 @@ export { AvatarStack, type AvatarStackPerson } from "./avatar-stack";
 export { ThemePicker, chooseTheme, createTheme, type ThemeChoice } from "./theme";
 export { DecorationPicker, type DecorationChoice } from "./decoration-picker";
 export { ProfileBanner } from "./profile-banner";
+export { ProfileHeader, type ProfileStat } from "./profile-header";
 export type { AvatarDecoration, DecorationArt } from "./decoration-art";
 export { Award, NewAwards } from "./award";
 export type { NewAward } from "./award";

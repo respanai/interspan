@@ -7,14 +7,27 @@
   vertical-align: middle;
 }
 /* A picture alone among words centers on their capitals: an unseen letter gives it their line. */
-.interspan-award:not([data-size="large"]):has(> .interspan-award-art:only-child) {
+.interspan-award:not([data-size="large"]):has(> .interspan-award-art:only-child, > .interspan-award-beside) {
+  gap: 0;
   align-items: center;
   vertical-align: baseline;
 }
-.interspan-award:not([data-size="large"]):has(> .interspan-award-art:only-child)::before {
+.interspan-award:not([data-size="large"]):has(> .interspan-award-art:only-child, > .interspan-award-beside)::before {
   content: "\200b";
   inline-size: 0;
-  margin-inline-end: calc(var(--interspan-space-8) * -1);
+  text-box: trim-both cap alphabetic;
+}
+/* How many, right after the picture: 4 apart, its figures centered on it. Neither gives way, so a line that is a hair too short never parts them. */
+.interspan-award:has(> .interspan-award-beside) {
+  flex: none;
+}
+.interspan-award-beside {
+  margin-inline-start: var(--interspan-space-4);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
 .interspan-award[data-size="large"] {

@@ -14,6 +14,7 @@ export default function Page() {
     <Section name="Earned once, then progress"><Example name="award/once" /></Section>
     <Section name="Pictures"><Example name="award/pictures" /></Section>
     <Section name="After a name"><Example name="award/inline" /></Section>
+    <Section name="A streak"><Example name="award/streak" /></Section>
     <Section name="Just earned"><Example name="award/new" /></Section>
     <Section name="Props"><Props
         of="Award"
@@ -24,6 +25,7 @@ export default function Page() {
           ["tier", "How hard it is to earn, which sets its color in place of the level: common a dull brown, rare blue, epic purple over pink, legendary bands of pink, purple and teal. honor is for the very few: a plate, the reverse of the page, with its name on it at any size."],
           ["size", "small in a line of words, large with its name."],
           ["showName", "Sets the name under the picture. An honor always says it."],
+          ["showCount", "The picture alone: how many right after it, as one thing that never parts over two lines. A streak's flame and its days."],
           ["description", "What it is for, under the name."],
           ["progress", "Large with its name: the level, and a square for each time the next one takes, in place of how many times. For what is earned once and then only grows."],
           ["href", "Where the name leads: the person who holds it."],

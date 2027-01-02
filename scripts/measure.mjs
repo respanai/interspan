@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -190,7 +190,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
-  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
+  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
     await p.goto(base + path);
     const demo = path.startsWith("/demos/") || blockViews.includes(path);
     const bad = await p.evaluate((demo) =>
@@ -353,7 +353,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   const p = await ctx.newPage();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await p.setViewportSize({ width, height });
-    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
+    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
       await p.goto(base + path);
       // On slow CPUs fonts can settle before React mounts the scrollbar.
       // Wait for the measurement hook to attach, independently of whether
@@ -1340,7 +1340,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const steps = el.querySelectorAll(".interspan-award-steps > span");
     return { size: el.dataset.size, level: el.dataset.level, width: el.querySelector(".interspan-award-art").getBoundingClientRect().width, steps: steps.length, filled: [...steps].filter((step) => "filled" in step.dataset).length };
   }));
-  eq(at + " awards shown", awards.length, 52);
+  eq(at + " awards shown", awards.length, 55);
   for (const award of awards) eq(`${at} ${award.size} award picture`, award.width, award.size === "large" ? 64 : 16);
   for (const [i, [level, filled, steps]] of [[1, 2, 5], [2, 12, 15], [3, 15, 15], [0, 0, 5]].entries()) {
     eq(`${at} award ${i} level`, Number(awards[i].level), level);
@@ -1488,6 +1488,24 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const plate = meta.querySelector(".interspan-award-plate"), name = (el.querySelector(".interspan-message-run-name") ?? el).getBoundingClientRect(), box = (plate ?? meta).getBoundingClientRect();
     return [{ gap: Math.max(box.left - name.right, name.left - box.right), off: plate ? Math.abs(box.top + box.height / 2 - name.top - name.height / 2) : 0, isUnder: box.top >= name.bottom }];
   }));
+  // A person's line stays one line however short it is: the name, what they wear with a streak's days beside its flame, and the time.
+  await p.goto(base + "/pages/award/");
+  await p.evaluate(() => document.fonts.ready);
+  eq(at + " a person's line never parts", await p.evaluate(() => {
+    const run = [...document.querySelectorAll(".interspan-message-run")].find((el) => el.checkVisibility() && el.querySelector(".interspan-award-beside")), apart = [];
+    const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
+    for (let width = 400; width >= 232; width -= 12.3) {
+      run.style.inlineSize = `${width}px`;
+      const parts = [...run.querySelectorAll(".interspan-message-run-name, .interspan-avatar-marks .interspan-award-art, .interspan-award-beside, .interspan-message-run-meta")];
+      if (parts.some((el) => Math.abs(middle(el) - middle(parts[0])) > 1.5) || run.scrollWidth > run.clientWidth + 1) apart.push(Math.round(width));
+    }
+    // A hair too short, as fractions of a pixel make it in some windows.
+    const streak = run.querySelector(".interspan-award:has(> .interspan-award-beside)");
+    streak.style.inlineSize = `${streak.getBoundingClientRect().width - 0.5}px`;
+    if (Math.abs(middle(streak.querySelector(".interspan-award-beside")) - middle(streak.querySelector("svg"))) > 1.5) apart.push("a hair");
+    return apart.join(", ");
+  }), "");
+  await p.goto(base + "/pages/message-run/");
   // What a message answers is one line over its run, outside the bubble, and ends within the column however long its words are.
   const quotes = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run > .interspan-message-quote")].map((el) => {
     const box = el.getBoundingClientRect(), run = el.parentElement.getBoundingClientRect();

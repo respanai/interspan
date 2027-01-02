@@ -8,7 +8,12 @@
     /* The room the menu's mark takes before the title, and before its way back, whose own target starts where the menu's ends. */
     --interspan-page-lead: calc(var(--interspan-size-mark) + var(--interspan-space-12));
     --interspan-page-lead-back: calc((var(--interspan-size-target) + var(--interspan-size-mark)) / 2);
-    --interspan-page-tools: 0%;
+    /* The room the update button takes at the line's end, when there is one (update-fit.ts). */
+    --interspan-page-tools: var(--interspan-page-update, 0%);
+  }
+  /* The update button ends the line, so the page's last icon keeps its whole target before it (page-actions.css). */
+  .interspan-page[data-phone-header="title"]:has(> .interspan-header .interspan-update) {
+    --interspan-page-hang: 0%;
   }
   /* The main action and the search stand at the open menu's foot. */
   .interspan-page[data-phone-header="title"] > .interspan-header :is(.interspan-header-actions, .interspan-command-trigger) {
