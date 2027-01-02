@@ -572,6 +572,10 @@ a.interspan-message-run-author {
   .interspan-message-run[data-variant] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-actions > [data-long-press]) > :is(.interspan-message-run-body, .interspan-message-run-foot) {
     grid-column: 1;
   }
+  /* A bubble never reaches the other side: where it starts says whose it is. */
+  .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-actions > [data-long-press]) {
+    padding-inline-start: var(--interspan-space-40);
+  }
   .interspan-message-run[data-variant="plain"] .interspan-message-run-items:has(> * .interspan-message-run-actions > [data-long-press], > .interspan-message-run-item > .interspan-message-run-actions > [data-long-press]) {
     gap: var(--interspan-space-16);
   }

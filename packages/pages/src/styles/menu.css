@@ -183,6 +183,7 @@
 /* A finger has picked nothing yet, so no row starts lit. Keys light theirs. */
 :root:not([data-input="keyboard"]) .interspan-picker-panel[data-sheet] :is(.interspan-menu-item, .interspan-menu-reactions > button):not(:active, [aria-checked="true"]):focus-visible {
   background: none;
+  outline: none;
 }
 .interspan-picker-panel[data-sheet] .interspan-menu-heading {
   padding-inline: var(--interspan-layout-margin);

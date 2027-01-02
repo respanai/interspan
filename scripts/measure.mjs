@@ -914,6 +914,7 @@ for (const width of [320, 1440]) {
   await sheet.waitFor();
   eq("long press: the link under it stays unpressed", Number(p.url() === before), 1);
   await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  eq("long press: letting go leaves focus in the sheet", await sheet.evaluate((el) => Number(el.contains(document.activeElement))), 1);
   const box = await sheet.boundingBox();
   eq("long press: the sheet stands on the foot", box.y + box.height, 844);
   eq("long press: the sheet is as wide as the window", box.width, 390);

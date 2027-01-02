@@ -28,14 +28,19 @@ export function spendClick() {
   const stop = () => {
     removeEventListener("click", spend, true);
     removeEventListener("pointermove", hold, true);
+    removeEventListener("mousedown", hold, true);
     removeEventListener("pointerdown", stop, true);
     removeEventListener("pointerup", end, true);
     removeEventListener("pointercancel", end, true);
   };
-  // Nor does it drag what it rested on.
-  const hold = (e: Event) => e.stopImmediatePropagation();
+  // Nor does it drag what it rested on, or take focus from what opened under the finger.
+  const hold = (e: Event) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
   addEventListener("click", spend, true);
   addEventListener("pointermove", hold, true);
+  addEventListener("mousedown", hold, true);
   addEventListener("pointerdown", stop, true);
   addEventListener("pointerup", end, true);
   addEventListener("pointercancel", end, true);
