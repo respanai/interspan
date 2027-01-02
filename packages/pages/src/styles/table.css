@@ -21,9 +21,37 @@
   padding-inline: var(--interspan-table-edge);
   margin-inline: calc(var(--interspan-table-edge) * -1);
 }
+/* A table wider than its room fades out on a side for as long as there is more of it there. ScrollThumb tells which sides, so it holds in every browser. A pinned side has a fade of
+   its own, beside the pinned column. */
+.interspan-table-frame > .interspan-table-wrap {
+  --interspan-table-sides: linear-gradient(
+    to right,
+    transparent,
+    black var(--interspan-table-before),
+    black calc(100% - var(--interspan-table-after)),
+    transparent
+  );
+  mask-image: var(--interspan-table-sides);
+  animation: none;
+  transition-property: --interspan-table-before, --interspan-table-after;
+  transition-duration: var(--interspan-duration-fast);
+}
+.interspan-table-frame:not([data-pin="first"]) > .interspan-table-wrap[data-more-before] {
+  --interspan-table-before: var(--interspan-space-40);
+}
+.interspan-table-frame:not([data-pin="last"]) > .interspan-table-wrap[data-more-after] {
+  --interspan-table-after: var(--interspan-space-40);
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-table-frame > .interspan-table-wrap {
+    transition: none;
+  }
+}
+/* Every cell draws its own line. In a collapsed table the lines are the table's, and a pinned cell's ground covers part of
+   its own wherever a line falls between two of the screen's pixels, so it looked thinner than the rest. */
 .interspan-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
   border-spacing: 0;
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
@@ -112,8 +140,13 @@
   line-height: 0;
   padding-block: calc(var(--interspan-space-16) - (var(--interspan-space-24) - 1cap) / 2);
 }
-.interspan-table > tbody > tr:last-child > :is(th, td) {
+.interspan-table > thead > tr > th,
+.interspan-table > tbody:last-child > tr:last-child > :is(th, td) {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+/* The names and the totals own the line between them and the rows, so it stays with them where they are held in view. */
+.interspan-table > thead + tbody > tr:first-child > :is(th, td) {
+  border-top: 0;
 }
 .interspan-table [data-align="end"] {
   text-align: end;
@@ -460,7 +493,6 @@
   .interspan-table-wrap {
     --interspan-table-edge: var(--interspan-layout-margin);
   }
-  /* A table wider than the window swipes sideways and fades at the edge it continues past (ScrollArea's rules). */
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-space-12);
   }
@@ -533,39 +565,59 @@
     overflow: hidden;
   }
 }
-/* A pinned column stays at the window's edge while the rest swipes under it, on the ground it sits on, which also covers
-   the wrap's room past it, so nothing shows through on either side. The ground is the page's background, or the surface's
-   around it (a Dialog's), or --interspan-ground where a host page lays the table on a background of its own. */
-:where(.interspan-table-frame[data-pin="first"]) .interspan-table :is(th, td:not([data-state])):first-child {
+/* A pinned column stays at the window's edge while the rest swipes under it, on the ground it sits on: the page's
+   background, or the surface's around it (a Dialog's), or --interspan-ground where a host page lays the table on a
+   background of its own, or the row's fill. The ground is whole behind the column's words and thins over the 24 beside them,
+   where nothing stands until the table is swiped, so the rest fades out as it passes under. It is the cell's own background,
+   which never covers the cell's line. */
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > * > tr > :first-child:not(:last-child, [data-state]),
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > * > tr > :last-child:not(:first-child, [data-state]) {
+  --interspan-table-under: var(--interspan-table-fill, var(--interspan-ground, var(--interspan-color-bg)));
   position: sticky;
   z-index: 1;
+}
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > * > tr > :first-child:not(:last-child, [data-state]) {
   inset-inline-start: 0;
-  background: var(--interspan-ground, var(--interspan-color-bg));
-}
-:where(.interspan-table-frame[data-pin="last"]) .interspan-table :is(th, td:not([data-state])):last-child {
-  position: sticky;
-  z-index: 1;
-  inset-inline-end: 0;
-  background: var(--interspan-ground, var(--interspan-color-bg));
-}
-/* A pinned name stands clear of the figures passing beside it. */
-.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td:not([data-state])):first-child {
   padding-inline-end: var(--interspan-space-12);
+  background: linear-gradient(
+    to right,
+    var(--interspan-table-under) calc(100% - var(--interspan-space-12)),
+    color-mix(in srgb, var(--interspan-table-under), transparent)
+  );
 }
-/* The ground reaches over the wrap's room past the pinned column (a cell's shadow is not drawn in a collapsed table). */
-.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td:not([data-state])):first-child::after,
-.interspan-table-frame[data-pin="last"] .interspan-table :is(th, td:not([data-state])):last-child::after {
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > * > tr > :last-child:not(:first-child, [data-state]) {
+  inset-inline-end: 0;
+  padding-inline-start: var(--interspan-space-24);
+  background: linear-gradient(to left, var(--interspan-table-under) calc(100% - var(--interspan-space-24)), transparent);
+}
+/* Under the thin part a filled row stays filled. */
+.interspan-table-frame[data-pin] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) {
+  background: var(--interspan-table-fill, none);
+}
+/* The names are trimmed to their capitals, so a taller letter passing under a pinned one reaches over the cell. */
+.interspan-table-frame[data-pin] > .interspan-table-wrap > .interspan-table > thead > tr > :is(:first-child, :last-child) {
+  box-shadow: 0 calc(var(--interspan-space-4) * -1) 0 var(--interspan-table-under, transparent);
+}
+/* On its other side the ground covers the wrap's room, the lines there too, so nothing shows through. Beside a first column
+   it holds the second half of the fade, clear of the other cells' lines. */
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > * > tr > :first-child:not(:last-child, [data-state])::after,
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > * > tr > :last-child:not(:first-child, [data-state])::after {
   content: "";
   position: absolute;
-  inset-block: 0;
-  inline-size: var(--interspan-table-edge);
-  background: var(--interspan-ground, var(--interspan-color-bg));
+  z-index: -1;
+  inset-block: calc(var(--interspan-size-line) * -1);
+  inline-size: auto;
+  background: linear-gradient(var(--interspan-table-under) 0 0) 0 0 / var(--interspan-table-edge) 100% no-repeat;
 }
-.interspan-table-frame[data-pin="first"] .interspan-table :is(th, td):first-child::after {
-  inset-inline-end: 100%;
+.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > * > tr > :first-child:not(:last-child, [data-state])::after {
+  inset-inline: calc(var(--interspan-table-edge) * -1) calc(var(--interspan-space-12) * -1);
+  background:
+    linear-gradient(var(--interspan-table-under) 0 0) 0 0 / var(--interspan-table-edge) 100% no-repeat,
+    linear-gradient(to right, color-mix(in srgb, var(--interspan-table-under), transparent), transparent) 100% 50% / var(--interspan-space-12)
+      calc(100% - 4 * var(--interspan-size-line)) no-repeat;
 }
-.interspan-table-frame[data-pin="last"] .interspan-table :is(th, td):last-child::after {
-  inset-inline-start: 100%;
+.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > * > tr > :last-child:not(:first-child, [data-state])::after {
+  inset-inline: 100% calc(var(--interspan-table-edge) * -1);
 }
 /* Opening a named section with no column names, the table rises by a row's top space, so its first row's words share
    the name's cap line, as any part's first words do. */
@@ -809,6 +861,7 @@ button.interspan-table-arrow::before {
 }
 /* The totals: the rows' own line and room, a step stronger. */
 .interspan-table > tfoot > tr > td {
+  border-top: var(--interspan-size-line) solid var(--interspan-color-border);
   text-box: trim-both cap alphabetic;
   font-weight: var(--interspan-font-weight-strong);
 }
@@ -855,8 +908,7 @@ button.interspan-table-arrow::before {
 .interspan-table-frame > .interspan-table-wrap > .interspan-table > thead > tr > th[data-rest]:nth-child(n) {
   width: auto;
 }
-/* fill: the frame takes the room it is given and the rows scroll inside it, under the column names and over the totals.
-   A line drawn on the names' own ground stays with them, in place of the first row's, which scrolls away. */
+/* fill: the frame takes the room it is given and the rows scroll inside it, under the column names and over the totals. */
 .interspan-table-frame[data-fill] {
   display: flex;
   flex-direction: column;
@@ -876,14 +928,13 @@ button.interspan-table-arrow::before {
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > * {
   position: sticky;
   z-index: 2;
-  background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 100% / 100% var(--interspan-size-line) var(--interspan-ground, var(--interspan-color-bg));
+  background: var(--interspan-ground, var(--interspan-color-bg));
 }
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead > tr > * {
   inset-block-start: 0;
 }
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tfoot > tr > * {
   inset-block-end: 0;
-  background-position: 0 0;
 }
 /* A pinned column's name and total stay both ways, over the rows that pass under them and the names that pass beside them. */
 .interspan-table-frame[data-fill][data-pin="first"] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :first-child,
@@ -925,7 +976,7 @@ button.interspan-table-arrow::before {
   }
 }
 /* On a desk an app's own table keeps its column names in view under the page's title while its rows scroll by, unless it is
-   too wide for its room and swipes. The first row's line is drawn on the names, so it stays with them. */
+   too wide for its room and swipes. */
 @media (min-width: 1100px) {
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-table-frame:not([data-fill], [data-pin]) > .interspan-table-wrap:not(:has(+ .interspan-scroll-thumb[data-scrolls])) {
     overflow: clip;
@@ -936,7 +987,7 @@ button.interspan-table-arrow::before {
     position: sticky;
     z-index: 2;
     inset-block-start: calc(var(--interspan-app-scroll-top, 0%) + var(--interspan-app-scroll-room, 0%));
-    background: linear-gradient(var(--interspan-color-border), var(--interspan-color-border)) no-repeat 0 100% / 100% var(--interspan-size-line) var(--interspan-color-bg);
+    background: var(--interspan-color-bg);
   }
 }
 /* Rows fade as they pass under the names and over the totals, as at every scroll edge; with no totals they fade at the foot. */
@@ -953,44 +1004,26 @@ button.interspan-table-arrow::before {
     animation-timeline: scroll(nearest block);
   }
   .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead > tr > *::before {
-    inset-block-start: 100%;
+    inset-block-start: calc(100% + var(--interspan-size-line));
     background: linear-gradient(to bottom, var(--interspan-ground, var(--interspan-color-bg)), transparent);
     animation-range: 0 var(--interspan-space-24);
   }
   .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tfoot > tr > *::before {
-    inset-block-end: 100%;
+    inset-block-end: calc(100% + var(--interspan-size-line));
     background: linear-gradient(to top, var(--interspan-ground, var(--interspan-color-bg)), transparent);
     animation-direction: reverse;
     animation-range: calc(100% - var(--interspan-space-24)) 100%;
   }
-  /* Columns past the end fade out by the last word's edge, short of the room the wrap keeps, unless the last one is pinned. */
   .interspan-table-frame[data-fill] > .interspan-table-wrap {
-    mask-image: linear-gradient(to bottom, black calc(100% - var(--interspan-scroll-after)), transparent),
-      linear-gradient(
-        to right,
-        black calc(100% - min(var(--interspan-table-after), var(--interspan-table-edge)) - var(--interspan-table-after)),
-        transparent calc(100% - min(var(--interspan-table-after), var(--interspan-table-edge)))
-      );
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--interspan-scroll-after)), transparent), var(--interspan-table-sides);
     mask-composite: intersect;
-    animation: interspan-scroll-after both, interspan-table-after both;
-    animation-timeline: scroll(self block), scroll(self inline);
+    animation: interspan-scroll-after both;
+    animation-timeline: scroll(self block);
     animation-range: calc(100% - var(--interspan-space-24)) 100%;
   }
   .interspan-table-frame[data-fill] > .interspan-table-wrap:has(> .interspan-table > tfoot) {
-    animation-name: none, interspan-table-after;
-  }
-  .interspan-table-frame[data-fill][data-pin="last"] > .interspan-table-wrap {
-    animation-name: interspan-scroll-after, none;
-  }
-  .interspan-table-frame[data-fill][data-pin="last"] > .interspan-table-wrap:has(> .interspan-table > tfoot) {
     animation-name: none;
   }
-}
-.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > thead + tbody > tr:first-child > * {
-  border-top: 0;
-}
-.interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > tbody:not(:last-child) > tr:last-child > * {
-  border-bottom: 0;
 }
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :is(:first-child, :last-child)::after {
   content: "";
@@ -1005,26 +1038,13 @@ button.interspan-table-arrow::before {
 .interspan-table-frame[data-fill] > .interspan-table-wrap > .interspan-table > :is(thead, tfoot) > tr > :last-child::after {
   inset-inline-start: 100%;
 }
-/* A pinned column keeps its ground under a row's fill. */
-.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child,
-.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child {
-  position: sticky;
-  background: var(--interspan-table-fill, var(--interspan-ground, var(--interspan-color-bg)));
-}
-.interspan-table-frame[data-pin="first"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:first-child::after,
-.interspan-table-frame[data-pin="last"] > .interspan-table-wrap > .interspan-table > tbody > tr:is([data-press], [data-selected], [data-current]) > td:last-child::after {
-  background: var(--interspan-table-fill, var(--interspan-ground, var(--interspan-color-bg)));
-}
-@keyframes interspan-table-after {
-  from {
-    --interspan-table-after: var(--interspan-space-24);
-  }
-  to {
-    --interspan-table-after: 0;
-  }
-}
 }
 @property --interspan-table-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --interspan-table-before {
   syntax: "<length>";
   inherits: false;
   initial-value: 0;

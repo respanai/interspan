@@ -154,6 +154,29 @@ const uses = {
     await is("and opens", rows, "general,design3,Maya,Logs");
     await is("Each name is a finger high", () => Math.min(...[...document.querySelectorAll(".interspan-menu .interspan-nav-fold")].map((e) => Math.round(parseFloat(getComputedStyle(e, "::after").height)))), 44);
   },
+  async openItems(p, is) {
+    const rows = () => [...document.querySelectorAll(":is(.interspan-sidebar, .interspan-menu[data-open]) li > a")].filter((e) => e.checkVisibility()).map((e) => e.textContent).join();
+    const sides = () => {
+      const list = [...document.querySelectorAll(":is(.interspan-sidebar, .interspan-menu[data-open]) .interspan-nav-sub > ul")].find((e) => e.checkVisibility());
+      const page = list.closest("li").querySelector("a"), box = list.getBoundingClientRect(), line = getComputedStyle(list, "::before"), icon = page.querySelector(".interspan-nav-icon").getBoundingClientRect();
+      const words = (e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.round(range.getBoundingClientRect().left); };
+      return [words(list.querySelector("li:not([hidden]) > a")) - words(page.querySelector("span:not(.interspan-nav-icon)")), Math.round(box.left + parseFloat(line.left) + parseFloat(line.width) / 2 - icon.left - icon.width / 2)].join();
+    };
+    await p.setViewportSize({ width: 1300, height: 800 });
+    await is("Open pages show from everywhere, others while you are on theirs", rows, "general,Same name,Same nameUnread,design,Read,random,other,Inside");
+    await is("They start on their page's name, the line on its icon's middle", sides, "0,0");
+    await is("A page whose pages are open is not marked as holding you", () => document.querySelectorAll(".interspan-sidebar [data-holds]").length, 0);
+    await p.evaluate(() => window.go("/general/1"));
+    await is("until you are on one of them", () => [...document.querySelectorAll(".interspan-sidebar [data-holds]")].map((e) => e.textContent).join(), "general");
+    await p.locator(".interspan-sidebar").getByRole("button", { name: "Channels" }).click();
+    await is("Closed, the group keeps the one you are on and the unread one", rows, "general,Same name,Same nameUnread");
+    await p.evaluate(() => window.go("/random"));
+    await is("and only the unread one from elsewhere", rows, "general,Same nameUnread,random");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.getByRole("button", { name: "Menu" }).click();
+    await is("The menu keeps the same", rows, "general,Same nameUnread,random");
+    await is("on the same edges", sides, "0,0");
+  },
   async sidebarActions(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     const inSidebar = p.locator(".interspan-sidebar");
@@ -689,7 +712,7 @@ const uses = {
     await is("New data keeps what was typed in a tab", () => document.querySelector("[name=note]").value + document.activeElement.name, "typednote");
   },
   async wrappedNames(p, is) {
-    // Each row's height, how far its words stand past it, and how far its figure is from their first line.
+    // Each row's height inside its lines, how far its words stand past it, and how far its figure is from their first line.
     const measure = () => [...document.querySelectorAll("tbody tr")].map((row) => {
       const linesOf = (node) => {
         const range = document.createRange();
@@ -697,7 +720,7 @@ const uses = {
         return [...range.getClientRects()];
       };
       const box = row.getBoundingClientRect(), words = linesOf(row.querySelector(".interspan-avatar-name") ?? row.querySelector(".interspan-table-open"));
-      return { height: Math.round(box.height), over: Math.round(Math.max(0, box.top - words[0].top, words.at(-1).bottom - box.bottom)), drop: Math.round(linesOf(row.cells[1])[0].top - words[0].top), lines: words.length };
+      return { height: row.cells[0].clientHeight, over: Math.round(Math.max(0, box.top - words[0].top, words.at(-1).bottom - box.bottom)), drop: Math.round(linesOf(row.cells[1])[0].top - words[0].top), lines: words.length };
     });
     await p.evaluate((text) => (window.measure = new Function(`return (${text})()`)), String(measure));
     await is("A wrapped name stays in its row, opened by a link or a press", () => window.measure().map((row) => row.lines > 1 && row.over === 0).join(), "true,true,true,true");

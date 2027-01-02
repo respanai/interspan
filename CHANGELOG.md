@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.198.0 (2027-01-02)
+
+Threads under a channel in the sidebar
+
+- Rows: `people` shows who is in a row as faces alone, before the trail: whose it is first, then the rest, five and a count. Their names show on hover and are read out.
+- Nav: a page’s `items` stay in view from every page with `open`. In a closed group only the unread ones and the page you are on stay.
+- Nav: in the menu, pages under a page with an icon start on its name, with the sidebar’s hairline beside them.
+- The same in `@interspan/solid`.
+
 ## 0.197.0 (2027-01-02)
 
 One edge for every title

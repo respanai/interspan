@@ -126,7 +126,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           return { size: appDefault ? "small" : holder.dataset.size ?? "large", phoneRow: !!el.closest(".interspan-sized") || appDefault, height: r(el).height };
         }),
         tabs: [...document.querySelectorAll(".interspan-tab")].filter((el) => el.getClientRects().length).map((el) => r(el).height),
-        rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth) || parseFloat(cs(el.parentElement).borderTopWidth)),
+        rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => {
+          // The line over the first row is the column names' own.
+          const names = el.parentElement.matches(":first-child") ? el.closest("table").tHead?.rows[0]?.cells[0] : undefined;
+          return parseFloat(cs(el).borderTopWidth) || parseFloat(cs(el.parentElement).borderTopWidth) || (names ? parseFloat(cs(names).borderBottomWidth) : 0);
+        }),
       };
     });
     eq(`${at} sideways overflow${m.overflow ? ` (${m.past.join(", ") || "nothing named"})` : ""}`, m.overflow, 0);
@@ -1452,7 +1456,18 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
     const plate = meta.querySelector(".interspan-award-plate"), name = (el.querySelector(".interspan-message-run-name") ?? el).getBoundingClientRect(), box = (plate ?? meta).getBoundingClientRect();
     return [{ gap: Math.max(box.left - name.right, name.left - box.right), off: plate ? Math.abs(box.top + box.height / 2 - name.top - name.height / 2) : 0, isUnder: box.top >= name.bottom }];
   }));
-  eq(at + " words after a speaker's name", after.length, 7);
+  // What a message answers is one line over its run, outside the bubble, and ends within the column however long its words are.
+  const quotes = await p.evaluate(() => [...document.querySelectorAll(".interspan-message-run > .interspan-message-quote")].map((el) => {
+    const box = el.getBoundingClientRect(), run = el.parentElement.getBoundingClientRect();
+    return { height: box.height, over: el.parentElement.querySelector(".interspan-message-run-main").getBoundingClientRect().top - box.bottom, out: Math.max(0, run.left - box.left, box.right - run.right) };
+  }));
+  eq(at + " quotes over a message", quotes.length, 2);
+  for (const quote of quotes) {
+    eq(at + " a quote is one line", quote.height, 24);
+    eq(at + " a quote stands close over its message", quote.over, 4);
+    eq(at + " a quote stays in the column", quote.out, 0);
+  }
+  eq(at + " words after a speaker's name", after.length, 8);
   for (const [i, { gap, off, isUnder }] of after.entries()) {
     // On a phone a long plate goes to a line of its own.
     if (isUnder && width < 640) continue;
