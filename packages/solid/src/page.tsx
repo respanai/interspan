@@ -1155,6 +1155,9 @@ export function Page(props: PageShape & {
   /** The reader's theme stands along the foot of the page, behind the work: for a page with little on it, such as an app's
    * home. In no theme there is nothing. */
   scene?: boolean;
+  /** While what the page opens with is on its way: all of it is laid out but not shown, then fades in whole instead of part
+   * by part. For the first load alone, and never for long: show the page as it is after a second. PageProgress stands outside it. */
+  waiting?: boolean;
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
@@ -1218,7 +1221,7 @@ export function Page(props: PageShape & {
       data-frame={flag(!!props.nav && !isSide())}
       data-rail={props.rail?.width}
       data-footer={props.footer?.position}
-      data-layout={props.layout ?? "document"} data-width={props.width}
+      data-layout={props.layout ?? "document"} data-width={props.width} data-waiting={flag(props.waiting)}
       data-interspan-fluid={flag(props.fluid || props.layout === "door")}
     >
       <Show when={isSide()}>

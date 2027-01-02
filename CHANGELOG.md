@@ -4,19 +4,25 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## 0.204.0 (2027-01-02)
 
-Six strengths as one shape
+A heat map of any year, and one a thumb can scroll past
 
 - ProfileHeader: the head of a person's page as a player's card: scene, large picture, name with titles, facts, links and actions, and a line of numbers. It is the page's title.
 - RadarChart: six parts of someone or something on one scale, with what is typical as the hexagon in the middle. A name can be pressed to choose it, and what is not measured is no corner.
+- ChatWorkspace, AgentWorkspace: on a phone, focus on a tab past the edge slid the title and the tabs 8px to the left. Now only the row of tabs moves.
 - The same in `@interspan/solid`.
+- Heatmap: `year` shows a calendar year in place of the last one.
+- Heatmap: a year with no room scrolls sideways to its first months, in place of leaving them out.
+- On a phone a drag across a Heatmap only scrolls, and a tap shows a cell's numbers until the next touch. It no longer calls `onSelect`, which a mouse and Enter still do.
+- Charts: a long press no longer marks their words.
 
 ## 0.203.0 (2027-01-02)
 
 Your picture and name open your own page
 
 - Page `account` takes `href`: the picture and name at the sidebar's foot lead there, and the arrow beside them opens the menu. In a phone's menu they are the account's first row, in place of a name that did nothing.
-- ChatWorkspace, AgentWorkspace: on a phone, focus on a tab past the edge slid the title and the tabs 8px to the left. Now only the row of tabs moves.
 - The same in `@interspan/solid`.
+- Page: with layout="screen" the work fades in when a screen opens and when what it waited for arrives, as it did with layout="app".
+- Page: `waiting` keeps a first load out of sight until it is whole, then shows it at once.
 - `Command` items take a `status`: how each one stands, as a mark before its icon, the same mark `Rows` lead with.
 - `Heading` takes an `avatar` before the title, for a page about a person.
 
