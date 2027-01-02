@@ -1875,5 +1875,5 @@
 .interspan-nav-badge > .interspan-badge[data-tone="unread"] { margin-inline: calc((var(--interspan-size-icon) - var(--interspan-size-square)) / 2); }
 .interspan-nav-folder > button > .interspan-nav-badge { order: 1; }
 /* How much is new: quieter than the name it follows, before the mark, so the marks of all rows stay in one column. */
-.interspan-nav-count { color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
+.interspan-nav-count { white-space: nowrap; color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
 }
