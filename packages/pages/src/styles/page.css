@@ -1209,8 +1209,9 @@
 .interspan-nav-actions > .interspan-button[data-size="small"] {
   color: var(--interspan-color-text-secondary);
 }
-/* A group's menu stands at the end of its name, before its add button. */
+/* A group's menu stands at the end of its name, before its add button, and gives the name its height where there is none. */
 .interspan-nav-name > .interspan-nav-actions {
+  block-size: auto;
   margin-inline: auto 0;
 }
 @media (hover: hover) and (pointer: fine) {
