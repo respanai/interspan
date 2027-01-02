@@ -427,6 +427,23 @@
    "type": "boolean"
   }
  },
+ "Mention": {
+  "icon": {
+   "required": false,
+   "doc": "Before the name: a small Avatar or a mark. Not read out.",
+   "type": ""
+  },
+  "you": {
+   "required": false,
+   "doc": "It names the reader, alone or in a group: in blue, so it is found among the others.",
+   "type": "boolean"
+  },
+  "children": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  }
+ },
  "LinkProvider": {
   "component": {
    "required": true,
@@ -4554,6 +4571,11 @@
    "doc": "What waits out of sight, such as an unread thread further up: words with an arrow to where it is, over the top of the work. Give it only while that is off screen. It covers the work and moves nothing.",
    "type": ""
   },
+  "comments": {
+   "required": false,
+   "doc": "What people say about its messages stands in a column beside them, each MessageRunItem's `comments` at the height of its message. Give it while there are any. The reading column moves aside only as far as it must, and where there is no room for both, comments stand under their message.",
+   "type": "boolean"
+  },
   "fit": {
    "required": false,
    "doc": "content scrolls naturally; screen lets a terminal or preview fill the available work height.",
@@ -4605,6 +4627,11 @@
    "required": false,
    "doc": "What waits out of sight, such as an unread thread further up: words with an arrow to where it is, over the top of the work. Give it only while that is off screen. It covers the work and moves nothing.",
    "type": ""
+  },
+  "comments": {
+   "required": false,
+   "doc": "What people say about its messages stands in a column beside them, each MessageRunItem's `comments` at the height of its message. Give it while there are any. The reading column moves aside only as far as it must, and where there is no room for both, comments stand under their message.",
+   "type": "boolean"
   },
   "fit": {
    "required": false,
@@ -4765,6 +4792,11 @@
    "doc": "Its pictures and videos, a MessageMedia. They stand over the words, outside the bubble.",
    "type": ""
   },
+  "comments": {
+   "required": false,
+   "doc": "What people say about it, apart from the conversation. In a workspace with `comments` it stands beside the message, and under it where there is no room. The function hears which, so a long talk can fold under a message.",
+   "type": ""
+  },
   "children": {
    "required": false,
    "doc": "",
@@ -4783,6 +4815,11 @@
    "required": true,
    "doc": "How many replies it has.",
    "type": ""
+  },
+  "of": {
+   "required": false,
+   "doc": "What they are called. Comments are what people say about a message, where the conversation itself is with an agent.",
+   "type": "replies, comments"
   },
   "last": {
    "required": false,

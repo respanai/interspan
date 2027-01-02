@@ -59,6 +59,7 @@ import chartpanel_states from "./chartpanel/states";
 import chartpanel_zoom from "./chartpanel/zoom";
 import chatreference_basic from "./chatreference/basic";
 import chatworkspace_basic from "./chatworkspace/basic";
+import chatworkspace_comments from "./chatworkspace/comments";
 import checkbox_basic from "./checkbox/basic";
 import checkbox_disabled from "./checkbox/disabled";
 import checkbox_error from "./checkbox/error";
@@ -150,6 +151,7 @@ import linechart_series from "./linechart/series";
 import linechart_zone from "./linechart/zone";
 import linechart_zoom from "./linechart/zoom";
 import link_data from "./link/data";
+import link_mention from "./link/mention";
 import link_provider from "./link/provider";
 import link_tag from "./link/tag";
 import link_variants from "./link/variants";
@@ -388,6 +390,7 @@ export const examples = {
   "chartpanel/zoom": chartpanel_zoom,
   "chatreference/basic": chatreference_basic,
   "chatworkspace/basic": chatworkspace_basic,
+  "chatworkspace/comments": chatworkspace_comments,
   "checkbox/basic": checkbox_basic,
   "checkbox/disabled": checkbox_disabled,
   "checkbox/error": checkbox_error,
@@ -479,6 +482,7 @@ export const examples = {
   "linechart/zone": linechart_zone,
   "linechart/zoom": linechart_zoom,
   "link/data": link_data,
+  "link/mention": link_mention,
   "link/provider": link_provider,
   "link/tag": link_tag,
   "link/variants": link_variants,

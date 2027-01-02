@@ -1,6 +1,7 @@
 import { children, createEffect, createSignal, Show, untrack, type JSX } from "solid-js";
 import { AppFrame } from "./app-frame";
 import { Button } from "./button";
+import { CommentsRoom } from "./message-comments";
 import { say } from "./words";
 
 export type AgentWorkspaceFit = "content" | "screen";
@@ -23,6 +24,10 @@ export type AgentWorkspaceProps = {
   /** What waits out of sight, such as an unread thread further up: words with an arrow to where it is, over the top of the
    * work. Give it only while that is off screen. It covers the work and moves nothing. */
   unseen?: { label: string; where: "above" | "below"; onOpen: () => void };
+  /** What people say about its messages stands in a column beside them, each MessageRunItem's `comments` at the height of its
+   * message. Give it while there are any. The reading column moves aside only as far as it must, and where there is no room for
+   * both, comments stand under their message. */
+  comments?: boolean;
   /** content scrolls naturally; screen lets a terminal or preview fill the available work height. */
   fit?: AgentWorkspaceFit;
   children: JSX.Element;
@@ -76,7 +81,7 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
             </div>
           )}
         </Show>
-        <div class="interspan-agent-workspace-content">{props.children}</div>
+        <CommentsRoom on={props.comments ?? false}>{(column) => <div class="interspan-agent-workspace-content">{props.children}{column}</div>}</CommentsRoom>
         <Show when={props.onLatest || isOnLatest()}>
           <div class="interspan-agent-workspace-latest">
             <Button

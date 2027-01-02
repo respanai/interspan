@@ -1957,6 +1957,7 @@
         "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/message.json",
+        "https://interspan.respan.ai/r/message-comments.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/tooltip.json"
       ],
@@ -1971,6 +1972,33 @@
           "path": "packages/pages/src/styles/chat.css",
           "type": "registry:file",
           "target": "components/interspan/styles/chat.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-message-comments",
+      "type": "registry:component",
+      "title": "Interspan message-comments",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/message-comments.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/message-comments.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message-comments.tsx"
+        },
+        {
+          "path": "packages/pages/src/comments-place.ts",
+          "type": "registry:file",
+          "target": "components/interspan/comments-place.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/message-comments.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/message-comments.css"
         }
       ]
     },
@@ -2034,7 +2062,8 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/app-frame.json",
-        "https://interspan.respan.ai/r/button.json"
+        "https://interspan.respan.ai/r/button.json",
+        "https://interspan.respan.ai/r/message-comments.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/agent-workspace.css.",
       "files": [
