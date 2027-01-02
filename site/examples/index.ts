@@ -38,6 +38,8 @@ import barchart_parts from "./barchart/parts";
 import barchart_stacked from "./barchart/stacked";
 import barchart_values from "./barchart/values";
 import bracket_basic from "./bracket/basic";
+import bracket_fill_in from "./bracket/fill-in";
+import bracket_picks from "./bracket/picks";
 import bracket_three from "./bracket/three";
 import brandmark_basic from "./brandmark/basic";
 import breadcrumb_basic from "./breadcrumb/basic";
@@ -386,6 +388,8 @@ export const examples = {
   "barchart/stacked": barchart_stacked,
   "barchart/values": barchart_values,
   "bracket/basic": bracket_basic,
+  "bracket/fill-in": bracket_fill_in,
+  "bracket/picks": bracket_picks,
   "bracket/three": bracket_three,
   "brandmark/basic": brandmark_basic,
   "breadcrumb/basic": breadcrumb_basic,
