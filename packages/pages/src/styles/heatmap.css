@@ -1,6 +1,15 @@
-/* A heat map, in the frame of a chart: weekdays beside the cells, months or hours over them. The box follows the width, so
-   nothing moves once the cells are drawn: a year of weeks, or a day of hours, by seven. One week is a line. */
+/* A heat map, in the frame of a chart: weekdays beside the cells, months or hours over them. The box is known before the
+   cells are, so nothing moves once they are drawn: a year of weeks, or a day of hours, by seven. One week is a line. */
 @layer interspan.components {
+/* Every square on a page is as large, whatever it stands for and however wide its own box: as large as a year's are where it
+   fills the page beside its weekdays. Never under 12 with its gap, where a year scrolls, nor over 24, so a wide page never turns them into tiles. */
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) {
+  --interspan-heat-pitch: clamp(var(--interspan-space-12), (100cqi - var(--interspan-space-24) - var(--interspan-space-8) + var(--interspan-size-outline)) / 53, var(--interspan-space-24));
+}
+/* A framed page's column is no container. Its charts all stand in one column of text, so each one's own width says the same. */
+.interspan-page[data-frame] .interspan-chart:is([data-kind="day"], [data-kind="hour"]) {
+  container-type: inline-size;
+}
 .interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) {
   grid-template-rows: auto auto;
   row-gap: var(--interspan-space-8);
@@ -30,13 +39,13 @@
   position: relative;
   max-inline-size: none;
 }
-/* Cells stop at 24, so a wide page never turns them into tiles. Hours go on in width alone: they end where the charts around them do. */
 .interspan-chart[data-kind="day"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
-  max-inline-size: calc(53 * var(--interspan-space-24));
+  max-inline-size: calc(53 * var(--interspan-heat-pitch));
 }
 .interspan-chart[data-kind="hour"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
+  max-inline-size: calc(24 * var(--interspan-heat-pitch) - var(--interspan-size-outline));
 }
 /* One week is a line of seven, wider than tall. No weekday stands beside it, so it starts where its surroundings do. */
 .interspan-chart[data-kind="week"] > .interspan-chart-values {
@@ -49,14 +58,8 @@
 .interspan-chart[data-kind="week"] > .interspan-chart-plot {
   block-size: var(--interspan-space-24);
 }
-/* A cell is never under 12, its gap with it. Where a year of those is too wide, it scrolls. */
-.interspan-chart[data-kind="day"] > .interspan-chart-plot {
-  aspect-ratio: 53 / 7;
-  min-block-size: calc(7 * var(--interspan-space-12) - var(--interspan-size-outline));
-}
-.interspan-chart[data-kind="hour"] > .interspan-chart-plot {
-  aspect-ratio: 24 / 7;
-  max-block-size: calc(7 * var(--interspan-space-24));
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-plot {
+  block-size: calc(7 * var(--interspan-heat-pitch) - var(--interspan-size-outline));
 }
 /* A month or an hour starts over its column. The last moves in from the end. */
 .interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) .interspan-chart-tick {
