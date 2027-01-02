@@ -22,14 +22,17 @@
   .interspan-page[data-phone-header="title"] > .interspan-header {
     margin-block-end: calc(var(--interspan-size-header) * -1);
     background: none;
+    border-image-source: none; /* Not border-image: some minifiers write its none as nothing at all. */
     pointer-events: none;
   }
+  /* Its paper reaches the window's edges, over what hangs out of the column. */
   .interspan-page[data-phone-header="title"] > .interspan-header::before {
+    --interspan-header-start: var(--interspan-page-lead);
     content: attr(data-title) / "";
     position: absolute;
-    inset: 0;
+    inset: 0 calc(var(--interspan-layout-margin) * -1);
     z-index: -1;
-    padding-inline: var(--interspan-page-lead) calc(var(--interspan-page-tools) + var(--interspan-space-8));
+    padding-inline: calc(var(--interspan-layout-margin) + var(--interspan-header-start)) calc(var(--interspan-layout-margin) + var(--interspan-page-tools) + var(--interspan-space-8));
     font: var(--interspan-font-title);
     line-height: var(--interspan-size-header);
     letter-spacing: var(--interspan-tracking-title);
@@ -55,7 +58,7 @@
     align-items: center;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header[data-scrolled]:has(.interspan-header-back)::before {
-    padding-inline-start: calc(var(--interspan-page-lead-back) + var(--interspan-size-icon) + var(--interspan-space-12));
+    --interspan-header-start: calc(var(--interspan-page-lead-back) + var(--interspan-size-icon) + var(--interspan-space-12));
   }
   .interspan-page[data-phone-header="title"] > .interspan-header > .interspan-header-home {
     display: none;
