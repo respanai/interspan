@@ -43,12 +43,12 @@
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--interspan-duration-fast);
 }
+/* The picture, the name and the role are one thing to press, whether it leads to a page or opens a PressCard. */
 @media (hover: hover) {
-  .interspan-org-chart-person > a:hover .interspan-avatar-name { text-decoration-color: currentColor; }
+  .interspan-org-chart-person :is(a, [data-press-card]):hover .interspan-avatar-name { text-decoration-color: currentColor; }
 }
-@media (hover: none) {
-  .interspan-org-chart-person > a:active { opacity: var(--interspan-opacity-pressed); }
-}
+.interspan-org-chart-person [data-press-card][aria-expanded="true"] .interspan-avatar-name { text-decoration-color: currentColor; }
+.interspan-org-chart-person :is(a, [data-press-card]):active { opacity: var(--interspan-opacity-pressed); }
 .interspan-org-chart li > ul {
   padding-block-start: var(--interspan-org-gap);
   padding-inline-start: calc(var(--interspan-org-mark) / 2 + var(--interspan-space-16));

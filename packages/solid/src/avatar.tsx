@@ -2,6 +2,8 @@ import { For, Show, type JSX } from "solid-js";
 
 import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialOf, initialsOf } from "./initials";
+import { CountryFlag } from "./country-flag";
+import type { FlagCountry } from "./flags";
 import { PixelCanvas } from "./pixel-canvas";
 import { DECORATION_CELLS } from "./pixel-brush";
 import { decorations } from "./pixel-decorations";
@@ -34,6 +36,8 @@ export function Avatar(props: {
   decoration?: AvatarDecoration;
   /** Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring. */
   presence?: Presence;
+  /** With the name: where they are, as a CountryFlag after it. `label` is the place, read out. */
+  place?: { country: FlagCountry; label: string };
   /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
@@ -45,6 +49,13 @@ export function Avatar(props: {
 }) {
   // With more under the name, what follows the name stays on its line.
   const isNamed = () => Boolean(props.marks && (props.description || props.detail || props.size === "profile"));
+  // The flag stays with the last word, so it is never alone on a line.
+  const lastWord = () => props.name.lastIndexOf(" ") + 1;
+  const name = () => (
+    <Show when={props.place} fallback={props.name}>
+      {(place) => <>{props.name.slice(0, lastWord())}<span class="interspan-avatar-place">{props.name.slice(lastWord())}<CountryFlag {...place()} /></span></>}
+    </Show>
+  );
   const mark = () => (
     <span class="interspan-avatar-mark" aria-hidden="true">
       {props.size === "icon" ? initialOf(props.name) : initialsOf(props.name)}
@@ -75,8 +86,8 @@ export function Avatar(props: {
       </Show>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">
-          <Show when={isNamed()} fallback={<span class="interspan-avatar-name">{props.name}</span>}>
-            <span class="interspan-avatar-named"><span class="interspan-avatar-name">{props.name}</span><span class="interspan-avatar-marks">{props.marks}</span></span>
+          <Show when={isNamed()} fallback={<span class="interspan-avatar-name">{name()}</span>}>
+            <span class="interspan-avatar-named"><span class="interspan-avatar-name">{name()}</span><span class="interspan-avatar-marks">{props.marks}</span></span>
           </Show>
           <Show when={props.description ?? props.detail}>
             <span class="interspan-avatar-detail">{props.description ?? props.detail}</span>

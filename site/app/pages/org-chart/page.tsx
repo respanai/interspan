@@ -11,8 +11,9 @@ export default function Page() {
   return <Doc path="/pages/org-chart/" name="OrgChart" lead={LEAD} wide>
     <Section name="A team"><Example name="orgchart/basic" /></Section>
     <Section name="Who leads together"><Example name="orgchart/together" /></Section>
+    <Section name="With a card"><Example name="orgchart/card" /></Section>
     <Section name="Use">
-      <Text>Each <Code>person</Code> is a large <Link href="/pages/avatar/" variant="inline">Avatar</Link> with the name and the role. The lines meet its picture. In a narrow place, such as a phone, the chart is one list with each level set in.</Text>
+      <Text>Each <Code>person</Code> is a large <Link href="/pages/avatar/" variant="inline">Avatar</Link> with the name and the role. The lines meet its picture. All of it is one thing to press: an <Code>href</Code> opens their page, and a <Link href="/pages/profile-card/" variant="inline">PressCard</Link> around it, without an <Code>href</Code>, opens their card. In a narrow place, such as a phone, the chart is one list with each level set in.</Text>
     </Section>
     <Section name="Props">
       <Props

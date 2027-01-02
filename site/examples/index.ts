@@ -12,6 +12,7 @@ import avatar_basic from "./avatar/basic";
 import avatar_decorations from "./avatar/decorations";
 import avatar_icon from "./avatar/icon";
 import avatar_marks from "./avatar/marks";
+import avatar_place from "./avatar/place";
 import avatar_presence from "./avatar/presence";
 import avatar_profile from "./avatar/profile";
 import avatar_profiles from "./avatar/profiles";
@@ -85,6 +86,7 @@ import contents_basic from "./contents/basic";
 import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
 import contextmenu_basic from "./contextmenu/basic";
+import countryflag_basic from "./countryflag/basic";
 import decorationpicker_basic from "./decorationpicker/basic";
 import decorationpicker_parts from "./decorationpicker/parts";
 import dialog_basic from "./dialog/basic";
@@ -125,6 +127,7 @@ import heatmap_hours from "./heatmap/hours";
 import heatmap_off from "./heatmap/off";
 import heatmap_parts from "./heatmap/parts";
 import heatmap_select from "./heatmap/select";
+import heatmap_week from "./heatmap/week";
 import heatmap_year from "./heatmap/year";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
@@ -198,6 +201,7 @@ import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
 import orgchart_basic from "./orgchart/basic";
+import orgchart_card from "./orgchart/card";
 import orgchart_together from "./orgchart/together";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
@@ -348,6 +352,7 @@ export const examples = {
   "avatar/decorations": avatar_decorations,
   "avatar/icon": avatar_icon,
   "avatar/marks": avatar_marks,
+  "avatar/place": avatar_place,
   "avatar/presence": avatar_presence,
   "avatar/profile": avatar_profile,
   "avatar/profiles": avatar_profiles,
@@ -421,6 +426,7 @@ export const examples = {
   "contents/columns": contents_columns,
   "contents/rail": contents_rail,
   "contextmenu/basic": contextmenu_basic,
+  "countryflag/basic": countryflag_basic,
   "decorationpicker/basic": decorationpicker_basic,
   "decorationpicker/parts": decorationpicker_parts,
   "dialog/basic": dialog_basic,
@@ -461,6 +467,7 @@ export const examples = {
   "heatmap/off": heatmap_off,
   "heatmap/parts": heatmap_parts,
   "heatmap/select": heatmap_select,
+  "heatmap/week": heatmap_week,
   "heatmap/year": heatmap_year,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
@@ -534,6 +541,7 @@ export const examples = {
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
   "orgchart/basic": orgchart_basic,
+  "orgchart/card": orgchart_card,
   "orgchart/together": orgchart_together,
   "page/actions": page_actions,
   "page/footer": page_footer,
