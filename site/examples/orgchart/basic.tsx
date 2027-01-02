@@ -3,7 +3,7 @@ import { Avatar, OrgChart, type OrgPerson } from "interspan/pages";
 const one = (name: string, role: string, reports?: OrgPerson[]): OrgPerson => ({
   id: name,
   person: <Avatar name={name} size="large" showName description={role} />,
-  href: "#",
+  href: `#${name.split(" ")[0]!.toLowerCase()}`,
   reports,
 });
 

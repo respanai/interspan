@@ -3391,6 +3391,33 @@
    "type": ""
   }
  },
+ "PageActions": {
+  "views": {
+   "required": false,
+   "doc": "",
+   "type": ""
+  },
+  "filters": {
+   "required": false,
+   "doc": "",
+   "type": ""
+  },
+  "search": {
+   "required": false,
+   "doc": "",
+   "type": ""
+  },
+  "actions": {
+   "required": false,
+   "doc": "Most used last, where the line ends.",
+   "type": ""
+  },
+  "more": {
+   "required": false,
+   "doc": "What is used less, in a menu at the end.",
+   "type": ""
+  }
+ },
  "Heading": {
   "size": {
    "required": false,
@@ -5015,7 +5042,7 @@
   },
   "standard": {
    "required": false,
-   "doc": "What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each third below it is a step. Left out, a chart's cells are ranked among themselves.",
+   "doc": "What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each step below begins at half of the one over it. Left out, a chart's cells are ranked among themselves.",
    "type": ""
   },
   "loading": {

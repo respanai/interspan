@@ -70,6 +70,22 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
+  // Everything a page can do beside its title: words on a desktop, icons on a phone.
+  pageActions: () => {
+    const all = [{ value: "all", label: "Everyone" }, { value: "me", label: "Me" }];
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+        <Heading title="Work" actions={<I.PageActions
+          views={{ label: "Shown", value: "all", options: all, onChange: tell("view") }}
+          filters={[{ label: "Owner", value: "me", options: all, onChange: tell("owner") }, { label: "Box", value: "all", options: all, onChange: tell("box") }]}
+          search={{ label: "Search work", placeholder: "Search", value: "", onChange: tell("query") }}
+          actions={[{ name: "Upload", onSelect: tell("upload") }, { name: "New plan", primary: true, onSelect: tell("new") }]} />} />
+        <Text>Rows</Text>
+      </Page>
+    );
+  },
   // Something waits in the menu, and its button says so.
   menuMark: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" attention="2 need attention"
@@ -277,10 +293,10 @@ const scenes = {
   },
   // Two years of days, and one of them at a time.
   heatStandard: () => {
-    const week = (best) => [0, best / 4, best / 3, best / 2, (best * 2) / 3, best * 0.9, best].map((value, i) => ({ day: `2026-11-0${i + 1}`, value }));
+    const week = (best) => [0, best / 10, best / 8, best / 4, best * 0.4, best / 2, best].map((value, i) => ({ day: `2026-11-0${i + 1}`, value }));
     return <div id="heat" style={{ width: "900px" }}>
-      <div id="low"><Heatmap label="Low" by="day" data={week(1)} standard={3} /></div>
-      <div id="high"><Heatmap label="High" by="day" data={week(3)} standard={3} /></div>
+      <div id="low"><Heatmap label="Low" by="day" data={week(1)} standard={4} /></div>
+      <div id="high"><Heatmap label="High" by="day" data={week(4)} standard={4} /></div>
     </div>;
   },
   heatYears: () => {

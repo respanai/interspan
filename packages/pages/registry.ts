@@ -106,6 +106,7 @@ export const registry = {
   meter: { files: ["meter.tsx"], needs: ["chart"] },
   progress: { files: ["progress.tsx"], needs: ["chart"] },
   heading: { files: ["heading.tsx", "heading-level.ts", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/heading.css"], needs: ["link"] },
+  "page-actions": { files: ["page-actions.tsx", "styles/page-actions.css"], needs: ["button", "field", "heading", "menu", "picker", "segmented"] },
   video: { files: ["video.tsx", "video-time.ts", "styles/video.css"], needs: ["kbd"] },
   writing: { files: ["writing.tsx", "textarea.tsx", "styles/writing.css"] },
   "file-grid": { files: ["file-grid.tsx", "image.tsx", "styles/file-grid.css"] },

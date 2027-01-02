@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.206.0 (2027-01-02)
+
+A streak keeps its number
+
+- Page: on a phone the prompt and the messages over it rise and fall with the keyboard as one piece, and the title holds still. An iPhone used to slide the whole page up and put it back once the keyboard stood, and to leave the box in the air until the keyboard was gone.
+- Page: a finger that pulls the messages down onto the box puts the keyboard away.
+- Award: `showCount` puts how many right after the picture, as one thing that never parts over two lines. A streak's flame and its days.
+- MessageRun: a person's name, what they wear and the time stay on one line at any width. Where it is short the name is cut, then an honor's plate.
+- ProfileHeader: on a phone, in an app whose menu stands at the start of the title's row, `back` stands after the menu's button. It lay under it and could not be pressed.
+- The same in `@interspan/solid`.
+- Table: on a phone, the last row of a table with a column under the rest draws one line at its foot, not one under each of its cells.
+
 ## 0.205.0 (2027-01-02)
 
 A new version that is hard to miss
