@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.217.0 (2027-01-02)
+
+A part of a page can show whose it is
+
+- A wide Section and Heading take an `icon` before the name: a BrandMark, as tall as the letters.
+- BrandMark has Linear, Gmail, Google Calendar and Claude, the last three in their own colors.
+- ChatWorkspace: the conversation runs down to the message box and fades out there, where it was cut off over an empty strip. At its end the last message stands clear of the fade.
+- The same in `@interspan/solid`.
+
 ## 0.216.0 (2027-01-02)
 
 Blue tags

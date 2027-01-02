@@ -1194,6 +1194,11 @@
           "target": "components/interspan/popover.tsx"
         },
         {
+          "path": "packages/pages/src/popover-panel.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/popover-panel.tsx"
+        },
+        {
           "path": "packages/pages/src/tab-stops.ts",
           "type": "registry:file",
           "target": "components/interspan/tab-stops.ts"
@@ -1959,7 +1964,7 @@
         "https://interspan.respan.ai/r/message.json",
         "https://interspan.respan.ai/r/message-comments.json",
         "https://interspan.respan.ai/r/link.json",
-        "https://interspan.respan.ai/r/tooltip.json"
+        "https://interspan.respan.ai/r/press-card.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
       "files": [
@@ -3289,6 +3294,55 @@
           "path": "packages/pages/src/styles/profile-banner.css",
           "type": "registry:file",
           "target": "components/interspan/styles/profile-banner.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-press-card",
+      "type": "registry:component",
+      "title": "Interspan press-card",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/popover.json",
+        "https://interspan.respan.ai/r/tooltip.json"
+      ],
+      "docs": "Import once, in the root layout: .",
+      "files": [
+        {
+          "path": "packages/pages/src/press-card.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/press-card.tsx"
+        },
+        {
+          "path": "packages/pages/src/press-over.ts",
+          "type": "registry:file",
+          "target": "components/interspan/press-over.ts"
+        }
+      ]
+    },
+    {
+      "name": "interspan-profile-card",
+      "type": "registry:component",
+      "title": "Interspan profile-card",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/press-card.json",
+        "https://interspan.respan.ai/r/profile-banner.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/profile-card.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/profile-card.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/profile-card.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/profile-card.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/profile-card.css"
         }
       ]
     },

@@ -221,6 +221,8 @@ import popover_inline from "./popover/inline";
 import profilebanner_basic from "./profilebanner/basic";
 import profilebanner_card from "./profilebanner/card";
 import profilebanner_scenes from "./profilebanner/scenes";
+import profilecard_basic from "./profilecard/basic";
+import profilecard_press from "./profilecard/press";
 import profileheader_basic from "./profileheader/basic";
 import profileheader_plain from "./profileheader/plain";
 import progress_basic from "./progress/basic";
@@ -553,6 +555,8 @@ export const examples = {
   "profilebanner/basic": profilebanner_basic,
   "profilebanner/card": profilebanner_card,
   "profilebanner/scenes": profilebanner_scenes,
+  "profilecard/basic": profilecard_basic,
+  "profilecard/press": profilecard_press,
   "profileheader/basic": profileheader_basic,
   "profileheader/plain": profileheader_plain,
   "progress/basic": progress_basic,

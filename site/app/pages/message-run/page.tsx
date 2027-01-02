@@ -36,7 +36,7 @@ export default function Page() {
           ["authorHref", "Where the speaker’s name leads"],
           ["avatarSrc", "The speaker’s picture"],
           ["avatarDecoration", "Something earned, hung over the picture’s edge: { art, tier }, as on an Avatar"],
-          ["authorPreview", "More on who speaks, such as what they earned, in a HoverCard over the picture and the name"],
+          ["authorPreview", "More on who speaks, a ProfileCard. It opens on a press on the picture, the name or the marks. authorHref then opens in a new tab only"],
           ["mentioned", "It names the reader: a blue wash with a rule at its start"],
           ["dimmed", "Sets it back, for a message that is not sent yet"],
           ["children", "MessageRunItems, one for each message"],

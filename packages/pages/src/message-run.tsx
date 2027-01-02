@@ -7,7 +7,7 @@ import type { MessageRole } from "./message";
 import { MessageComments, type MessageCommentsPlace } from "./message-comments";
 import { flag } from "./flag";
 import { MessageWatch } from "./message-watch";
-import { PartCard } from "./tooltip";
+import { PartPressCard } from "./press-card";
 import { say } from "./words";
 
 export type MessageRunProps = {
@@ -21,7 +21,7 @@ export type MessageRunProps = {
   authorHref?: string;
   /** After the name: what is as much theirs, such as an Award or a Badge. Part of the link the name is. */
   authorMarks?: ReactNode;
-  /** More on who speaks, in a HoverCard over the picture, the name and the marks, as one. */
+  /** More on who speaks, such as a ProfileCard. It opens on a press on the picture, the name or the marks, in place of `authorHref`, which then opens in a new tab only. */
   authorPreview?: ReactNode;
   /** Stable person or agent name for the avatar, independent of the display label. */
   identity?: string;
@@ -87,7 +87,7 @@ export function MessageRun(props: MessageRunProps) {
                 <span className="interspan-message-run-identity">
                   {props.authorHref ? (
                     <Anchor className="interspan-message-run-author" href={props.authorHref}>{who}</Anchor>
-                  ) : <span className="interspan-message-run-author" tabIndex={props.authorPreview ? 0 : undefined}>{who}</span>}
+                  ) : <span className="interspan-message-run-author">{who}</span>}
                   {props.tagIcon || props.tag ? (
                     <span className="interspan-message-run-label" title={props.tagTitle ?? props.tag}>
                       {props.tagIcon ? <span aria-hidden="true" className="interspan-message-run-mark">{props.tagIcon}</span> : null}
@@ -104,7 +104,7 @@ export function MessageRun(props: MessageRunProps) {
         ) : null}
         <div className="interspan-message-run-items">{props.children}</div>
       </div>
-      {props.authorPreview && !props.hideSender ? <PartCard over=".interspan-message-run-avatar, .interspan-message-run-author" focus=".interspan-message-run-author">{props.authorPreview}</PartCard> : null}
+      {props.authorPreview && !props.hideSender ? <PartPressCard label={props.author} over=".interspan-message-run-avatar, .interspan-message-run-author" focus=".interspan-message-run-author">{props.authorPreview}</PartPressCard> : null}
     </article>
   );
 }
