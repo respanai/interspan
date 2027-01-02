@@ -439,6 +439,8 @@ const uses = {
     const parts = (id) => `${["input:checked", ".interspan-profile-banner", ".interspan-avatar-decoration"].map((part) => document.querySelectorAll(`#${id} ${part}`).length).join()} ${document.querySelector(`#${id} legend`).className}`;
     await is("A picker of the face has no banner, and no tile is picked for a mix", `(${parts})("face")`, "0,0,1 interspan-visually-hidden");
     await is("A picker of the banner leaves the face bare", `(${parts})("banner")`, "1,1,0 interspan-visually-hidden");
+    await is("With the other part, every face stands on the background they have", `(${parts})("face-on")`, "1,2,1 interspan-visually-hidden");
+    await is("And every background is behind the frame they have", `(${parts})("banner-behind")`, "1,1,2 interspan-visually-hidden");
     await p.evaluate(() => window.poll());
     await crown.click();
     await is("Once earned it can be picked", held, "crown");

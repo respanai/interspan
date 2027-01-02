@@ -28,6 +28,8 @@ export function DecorationPicker(props: {
   hideLabel?: boolean;
   /** What is picked: the decoration on the face, the banner behind it, or both as one when left out. Use one picker for each to let people mix them. */
   part?: "face" | "banner";
+  /** What they wear on the other part, shown on every tile, so each choice is seen with what it joins. */
+  other?: AvatarDecoration;
   /** Whose face it is. */
   name: string;
   /** Their picture. */
@@ -59,8 +61,8 @@ export function DecorationPicker(props: {
         }}
       />
       <PixelsOpen.Provider value={() => option.item !== undefined && props.value === option.item.art}>
-        <Show when={props.part !== "face" && option.item}>{(item) => <ProfileBanner decoration={item()} />}</Show>
-        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={props.part === "banner" ? undefined : option.item} />
+        <Show when={props.part === "face" ? props.other : option.item}>{(item) => <ProfileBanner decoration={item()} />}</Show>
+        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={props.part === "banner" ? props.other : option.item} />
       </PixelsOpen.Provider>
       <span class="interspan-decoration-name">{option.item ? option.item.name : say("None")}</span>
       <Show when={option.item?.description}>

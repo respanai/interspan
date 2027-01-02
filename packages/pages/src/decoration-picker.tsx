@@ -28,6 +28,8 @@ export function DecorationPicker(props: {
   hideLabel?: boolean;
   /** What is picked: the decoration on the face, the banner behind it, or both as one when left out. Use one picker for each to let people mix them. */
   part?: "face" | "banner";
+  /** What they wear on the other part, shown on every tile, so each choice is seen with what it joins. */
+  other?: AvatarDecoration;
   /** Whose face it is. */
   name: string;
   /** Their picture. */
@@ -43,8 +45,9 @@ export function DecorationPicker(props: {
 }) {
   const group = useId();
   const toEarn = props.items.filter((item) => !item.earned);
-  const option = (item: DecorationChoice | null) => (
-    <label key={item?.art ?? ""} className="interspan-decoration-option">
+  const option = (item: DecorationChoice | null) => {
+    const banner = props.part === "face" ? props.other : item;
+    return <label key={item?.art ?? ""} className="interspan-decoration-option">
       <input
         type="radio"
         name={group}
@@ -54,13 +57,13 @@ export function DecorationPicker(props: {
         onChange={() => props.onChange(item?.art ?? null)}
       />
       <PixelsOpen.Provider value={item !== null && props.value === item.art}>
-        {item && props.part !== "face" ? <ProfileBanner decoration={item} /> : null}
-        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={props.part === "banner" ? undefined : item ?? undefined} />
+        {banner ? <ProfileBanner decoration={banner} /> : null}
+        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={props.part === "banner" ? props.other : item ?? undefined} />
       </PixelsOpen.Provider>
       <span className="interspan-decoration-name">{item ? item.name : say("None")}</span>
       {item?.description ? <span className="interspan-decoration-description">{item.description}</span> : null}
-    </label>
-  );
+    </label>;
+  };
   return (
     <fieldset className="interspan-decorations" data-part={props.part} role="radiogroup">
       <legend className={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</legend>

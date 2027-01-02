@@ -234,6 +234,8 @@ const scenes = {
         { art: "crown", tier: "legendary", name: "Crown", earned: count() > 0, description: "First" }]} />
       <div id="face"><I.DecorationPicker label="Frame" hideLabel part="face" name="Maya" value={undefined} onChange={tell("face")} items={[{ art: "bolts", tier: "rare", name: "Frame bolts", earned: true }]} /></div>
       <div id="banner"><I.DecorationPicker label="Background" hideLabel part="banner" name="Maya" value="bolts" onChange={nothing} items={[{ art: "bolts", tier: "rare", name: "Background bolts", earned: true }]} /></div>
+      <div id="face-on"><I.DecorationPicker label="Frame" hideLabel part="face" other={{ art: "leaves", tier: "common" }} name="Maya" value={null} onChange={nothing} items={[{ art: "bolts", tier: "rare", name: "On theirs", earned: true }]} /></div>
+      <div id="banner-behind"><I.DecorationPicker label="Background" hideLabel part="banner" other={{ art: "leaves", tier: "common" }} name="Maya" value="bolts" onChange={nothing} items={[{ art: "bolts", tier: "rare", name: "Behind theirs", earned: true }]} /></div>
       <I.NewAwards label="New" items={[{ art: "mug", name: "Early", count: 6, tier: "common", description: "Before nine" }, { art: "flag", name: "Goal", count: 5, was: 4 }, { art: "honorGoat", tier: "honor", name: "GOAT", count: 1, description: "Ever" }]} />
       <I.Award tier="honor" art="honorCrown" name="Top eng" count={2} href="#maya" />
       <I.Award tier="honor" art="honorTen" name="10x engineer" count={1} />

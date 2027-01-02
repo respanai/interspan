@@ -249,7 +249,11 @@
     flex-wrap: wrap;
     align-content: start;
     min-inline-size: 0;
+    box-sizing: content-box;
     block-size: var(--interspan-space-24);
+    /* Room for what hangs over a picture's foot, such as whether someone is here. */
+    padding-block-end: var(--interspan-space-4);
+    margin-block-end: calc(-1 * var(--interspan-space-4));
     overflow: clip;
   }
   /* The first line is as tall as the room, so a few words stand on the title's middle as a badge does. */
