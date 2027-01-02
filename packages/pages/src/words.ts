@@ -326,3 +326,8 @@ export function isTimeZone(name: string): boolean {
   zones.set(name, is);
   return is;
 }
+
+/** Which day of its week a moment in UTC is, from Monday as 0. Every week starts on Monday: what draws or counts one asks here. */
+export const weekdayOf = (at: number) => (new Date(at).getUTCDay() + 6) % 7;
+/** Monday to Sunday. Jan 3, 2000 was a Monday. */
+export const sayWeekdays = (form: "narrow" | "short" | "long") => [3, 4, 5, 6, 7, 8, 9].map((date) => sayDate(Date.UTC(2000, 0, date), { weekday: form, timeZone: "UTC" }));
