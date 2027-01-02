@@ -5003,7 +5003,7 @@
   },
   "standard": {
    "required": false,
-   "doc": "What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each third below it is a step. Left out, a chart's cells are ranked among themselves.",
+   "doc": "What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each step below begins at half of the one over it. Left out, a chart's cells are ranked among themselves.",
    "type": ""
   },
   "loading": {
