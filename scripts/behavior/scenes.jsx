@@ -454,7 +454,7 @@ const scenes = {
   keyboard: () => {
     const [open, setOpen] = useValue(false);
     window.openThread = () => setOpen(true);
-    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
+    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} leading={<Menu label="Add" icon={<svg viewBox="0 0 16 16" />} items={[{ name: "File", onSelect: tell("file") }, { name: "Link", onSelect: nothing }]} />} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
     return (
       <Page layout="screen" header="side" home="#" brand={{ logo: "App", href: "#", label: "App" }} nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}
         panel={<I.SidePanel open={open()} onClose={() => setOpen(false)} title="Thread" foot={box("Reply")}><Text>First</Text></I.SidePanel>}>

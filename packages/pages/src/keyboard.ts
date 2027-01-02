@@ -1,3 +1,4 @@
+import { isTouch } from "./long-press";
 import { zoomAt } from "./zoom";
 
 /** Less than this is no keyboard: a browser can leave a few pixels behind when one goes. */
@@ -41,6 +42,19 @@ export function watchKeyboard(): () => void {
 type Screen = { field: HTMLElement; foot: HTMLElement; scroller: HTMLElement; clip: HTMLElement | null };
 
 const isWords = (el: unknown): el is HTMLElement => el instanceof HTMLElement && el.matches(WORDS);
+/** What is pressed for what it does, and not to write in it. */
+const PRESSED = 'button, label, summary, [role="button"], [role^="menuitem"], [role="option"], [role="tab"], input:is([type="radio"], [type="checkbox"])';
+/** What opens over a page beside what opened it. */
+const FLOATS = ".interspan-picker-panel, .interspan-popover";
+
+/** Whether someone writes with a phone's keyboard. It goes with the field's focus, and all that stands on it drops from under the finger. */
+export const isTyping = () => isTouch() && isWords(document.activeElement);
+
+/** Gives an element the focus, for a list that opens or closes. While someone types on a phone the field keeps it. */
+export function moveFocus(el: HTMLElement | null | undefined) {
+  if (!isTyping() || isWords(el)) el?.focus({ preventScroll: true });
+}
+
 const scrolls = (el: Element) => /auto|scroll/.test(getComputedStyle(el).overflowY);
 
 function screenOf(field: HTMLElement): Screen | null {
@@ -308,6 +322,15 @@ function watch() {
     if (field instanceof HTMLTextAreaElement && field.selectionEnd === 0) field.setSelectionRange(field.value.length, field.value.length);
   };
 
+  // A press takes the focus on mousedown, on an iPhone too, and a finger that scrolls sends none. One on a button leaves it
+  // where it is, and so does one that only closes what is open.
+  let isOverFloat = false;
+  const onPointerDown = () => (isOverFloat = document.querySelector(FLOATS) !== null);
+  const onMouseDown = (e: MouseEvent) => {
+    if (!isTyping() || !(e.target instanceof Element) || e.target.closest(WORDS)) return;
+    if (isOverFloat || e.target.closest(PRESSED)) e.preventDefault();
+  };
+
   go(covered(), true);
   const listening = new AbortController();
   const { signal } = listening;
@@ -315,6 +338,9 @@ function watch() {
   view.addEventListener("scroll", onPan, { signal });
   window.addEventListener("resize", onResize, { signal });
   document.addEventListener("focusin", onFocus, { signal });
+  // On the window, before what is open hears of the press and goes.
+  window.addEventListener("pointerdown", onPointerDown, { signal, capture: true });
+  document.addEventListener("mousedown", onMouseDown, { signal });
   document.addEventListener("focusout", onBlur, { signal });
   if (isIPhone) {
     for (const name of ["touchend", "click"]) window.addEventListener(name, onPress, { signal, capture: true, passive: true });
