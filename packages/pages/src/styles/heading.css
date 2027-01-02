@@ -46,6 +46,7 @@
   flex: 0 1 auto;
   min-inline-size: 0;
 }
+.interspan-heading-name:has(> .interspan-after-name) { flex-wrap: nowrap; }
 /* They take only the room the capitals beside them do, so a title keeps one place with a badge or without. */
 .interspan-heading-badges {
   flex: none;

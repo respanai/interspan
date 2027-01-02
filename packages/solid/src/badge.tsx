@@ -26,6 +26,12 @@ export function Badge(props: {
 
 export type StatusTone = Exclude<BadgeTone, "unread">;
 
+/** What to know of someone wherever their name stands, such as OOO: a tag right after the name, never at the end of its line. */
+export type NameTag = { tone: StatusTone; label: string };
+
+/** A NameTag as it stands after a name. It keeps its width when the name is cut, and makes no line taller. */
+export const AfterName = (props: { tag?: NameTag }) => <Show when={props.tag}>{(tag) => <span class="interspan-after-name"><Badge tone={tag().tone}>{tag().label}</Badge></span>}</Show>;
+
 /** How a thing stands, in running text or a column of a table: a square in the color of what it means, then the words. A
  * color only for what someone should see: error for what failed or is blocked, warning for what needs a look, success for a
  * good outcome worth marking. neutral is the normal state, and steps back. In a page's title use a Badge. */
