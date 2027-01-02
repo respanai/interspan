@@ -1,6 +1,5 @@
 import { createEffect, createSignal, onCleanup, Show, type JSX } from "solid-js";
 import { flag } from "./flag";
-import { isTouch } from "./long-press";
 
 export type PromptBoxVariant = "default" | "hero" | "line";
 
@@ -126,11 +125,6 @@ export function PromptBox(props: PromptBoxProps) {
         data-variant={variant()}
         data-disabled={props.disabled ? "true" : undefined}
         data-keyboard-focus={flag(isKeyboardFocus())}
-        onMouseDown={(e) => {
-          // A button pressed by a finger leaves the field its focus, so a phone's keyboard stays up and the box where it is.
-          // On mousedown: this is what iOS takes the focus on, and a finger that scrolls sends none.
-          if (document.activeElement === textarea && e.target instanceof Element && e.target.closest("button") && isTouch()) e.preventDefault();
-        }}
         onClick={(e) => {
           // The frame and gaps between tools belong to the input. Leave slotted controls and native caret placement alone.
           if (props.disabled || e.defaultPrevented || !(e.target instanceof Element) || !e.currentTarget.contains(e.target)) return;

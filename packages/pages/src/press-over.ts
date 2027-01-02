@@ -29,7 +29,8 @@ export function dressOpener(anchor: Element, isOpen: boolean, label: string, par
   const pressed = parts ? Array.from(anchor.querySelectorAll(parts.over)) : [opener];
   for (const el of pressed) el.setAttribute("data-press-card", "");
   return () => {
-    for (const name of Object.keys(marks)) opener.removeAttribute(name);
+    // It is dressed again after each change, and what has the focus would lose it without its tabindex in between.
+    for (const name of Object.keys(marks)) if (name !== "tabindex" || opener !== document.activeElement) opener.removeAttribute(name);
     for (const el of pressed) el.removeAttribute("data-press-card");
   };
 }

@@ -23,6 +23,12 @@ export default function Page() {
           January to December, with the days to come drawn bare. The last year stays the first choice, so a new year never opens on an empty chart.
         </Text>
       </Section>
+      <Section name="One week">
+        <Example name="heatmap/week" />
+        <Text size="body">
+          The week of the latest row, Monday to Sunday, where a year has no room. The days to come are drawn bare. Give it a <Code>standard</Code>: seven days say little against each other.
+        </Text>
+      </Section>
       <Section name="Hours of the week">
         <Example name="heatmap/hours" />
       </Section>
@@ -48,8 +54,8 @@ export default function Page() {
         <Props
           of="Heatmap"
           rows={[
-            ["by", "day: a column for each week. hour: a line for each weekday"],
-            ["data", "By day: day, value, and off, why nothing was due on it, such as Out of office. By hour: weekday from 0 for Sunday, hour from 0 to 23, value. One left out counts as 0. Left out while loading"],
+            ["by", "day: a column for each week. week: the days of the latest one. hour: a line for each weekday"],
+            ["data", "By day or week: day, value, and off, why nothing was due on it, such as Out of office. By hour: weekday from 0 for Sunday, hour from 0 to 23, value. One left out counts as 0. Left out while loading"],
             ["label", "What it counts, for screen readers"],
             ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
             ["parts", "What a value adds up: key, name. The tooltip lists those above 0 in place of the sum"],
@@ -57,7 +63,7 @@ export default function Page() {
             ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
             ["timeZone", "Where the rows are counted, such as \"UTC\". An hour is read with its zone, and a day where the TimeZone around it is another", "The TimeZone around it"],
             ["year", "By day: a calendar year, such as 2026, in place of the last year. data can hold more than one"],
-            ["partial", "By day: the latest day is still running. It is outlined, and called so far"],
+            ["partial", "By day or week: the latest day is still running. It is outlined, and called so far"],
             ["onSelect", "A cell clicked, or Enter on the one in focus. Given its row. A finger only shows its numbers"],
           ]}
         />

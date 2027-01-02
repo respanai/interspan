@@ -2,6 +2,30 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.224.0 (2027-01-02)
+
+A sidebar that closes by its edge
+
+- Page: `sidebar`, `{ open, onOpenChange }`, for header side. From 1100 px a handle stands at the sidebar's edge and closes it, then opens it again from the window's edge. Under a pointer it turns into an arrow, and nothing on the page moves.
+- The same in `@interspan/solid`.
+
+## 0.223.0 (2027-01-02)
+
+One week as a line of days
+
+- CountryFlag: a country's flag, all drawn in one set with a hairline around them, so they look the same on every device. China, India and the United States.
+- Avatar: `place` puts one after the name.
+- Heatmap: `by="week"` draws the week of the latest row, Monday to Sunday in one line, for a place with no room for a year.
+- The same in `@interspan/solid`.
+
+## 0.222.0 (2027-01-02)
+
+A sidebar's main action is calmer
+
+- Page: the one primary action of a sidebar stands a step lighter than the sidebar inside a line, in place of a full fill of ink. Its key is a plain letter with no cap.
+- Page with `phoneHeader="title"`: the action at the foot of the open menu has the same look in place of blue, and takes the width the search and the picture leave.
+- The same in `@interspan/solid`.
+
 ## 0.221.1 (2027-01-02)
 
 On a phone a swipe sideways opens and closes the menu, and nothing else

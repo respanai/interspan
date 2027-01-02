@@ -217,6 +217,18 @@ const scenes = {
       <Text>Work</Text>
     </Page>;
   },
+  // A sidebar its handle closes and opens, and a key of the app's own.
+  sidebarHandle: () => {
+    const [open, setOpen] = useValue(true);
+    window.setOpen = setOpen;
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        sidebar={{ open: open(), onOpenChange: (to) => { tell(to ? "open" : "close")(); setOpen(to); } }}
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}>
+        <Heading title="Work" />
+      </Page>
+    );
+  },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}
@@ -298,6 +310,7 @@ const scenes = {
       <Heatmap label="Hours" by="hour" data={[{ weekday: 1, hour: 14, value: 2 }, { weekday: 3, hour: 9, value: 1 }]} timeZone="UTC" onSelect={(row) => tell("hour")(row.hour)} />
       <Heatmap label="Loading" by="day" data={undefined} />
       <Heatmap label="Empty" by="day" data={[]} />
+      <Heatmap label="Week" by="week" data={[{ day: "2026-12-27", value: 9 }, { day: "2026-12-28", value: 4 }, { day: "2026-12-30", value: 1 }, { day: "2026-12-31", value: 0, off: "Away" }]} standard={4} partial onSelect={(row) => tell("week")(row.day)} />
       <Heatmap label="New year" by="day" data={[{ day: "2026-12-30", value: 0, off: "Away" }, { day: "2026-12-31", value: 2, messages: 2, commits: 0, off: "Away" }, { day: "2027-01-01", value: 5, messages: 4, commits: 1 }]} parts={[{ key: "messages", name: "Messages" }, { key: "commits", name: "Commits" }]} partial />
     </div>;
   },
@@ -453,7 +466,7 @@ const scenes = {
   keyboard: () => {
     const [open, setOpen] = useValue(false);
     window.openThread = () => setOpen(true);
-    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
+    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} leading={<Menu label="Add" icon={<svg viewBox="0 0 16 16" />} items={[{ name: "File", onSelect: tell("file") }, { name: "Link", onSelect: nothing }]} />} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
     return (
       <Page layout="screen" header="side" home="#" brand={{ logo: "App", href: "#", label: "App" }} nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}
         panel={<I.SidePanel open={open()} onClose={() => setOpen(false)} title="Thread" foot={box("Reply")}><Text>First</Text></I.SidePanel>}>

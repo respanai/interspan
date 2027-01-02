@@ -2,6 +2,8 @@
 import type { ReactNode } from "react";
 import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialOf, initialsOf } from "./initials";
+import { CountryFlag } from "./country-flag";
+import type { FlagCountry } from "./flags";
 import { PixelCanvas } from "./pixel-canvas";
 import { DECORATION_CELLS } from "./pixel-brush";
 import { decorations } from "./pixel-decorations";
@@ -34,6 +36,8 @@ export function Avatar(props: {
   decoration?: AvatarDecoration;
   /** Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring. */
   presence?: Presence;
+  /** With the name: where they are, as a CountryFlag after it. `label` is the place, read out. */
+  place?: { country: FlagCountry; label: string };
   /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
@@ -48,6 +52,9 @@ export function Avatar(props: {
   const description = props.description ?? props.detail;
   // With more under the name, what follows the name stays on its line.
   const isNamed = Boolean(props.marks && (description || size === "profile"));
+  // The flag stays with the last word, so it is never alone on a line.
+  const lastWord = props.name.lastIndexOf(" ") + 1;
+  const name = props.place ? <>{props.name.slice(0, lastWord)}<span className="interspan-avatar-place">{props.name.slice(lastWord)}<CountryFlag {...props.place} /></span></> : props.name;
   const mark = (
     <span className="interspan-avatar-mark" aria-hidden="true">
       {props.size === "icon" ? initialOf(props.name) : initialsOf(props.name)}
@@ -70,8 +77,8 @@ export function Avatar(props: {
       {props.showName && (
         <span className="interspan-avatar-text">
           {isNamed ? (
-            <span className="interspan-avatar-named"><span className="interspan-avatar-name">{props.name}</span><span className="interspan-avatar-marks">{props.marks}</span></span>
-          ) : <span className="interspan-avatar-name">{props.name}</span>}
+            <span className="interspan-avatar-named"><span className="interspan-avatar-name">{name}</span><span className="interspan-avatar-marks">{props.marks}</span></span>
+          ) : <span className="interspan-avatar-name">{name}</span>}
           {description && <span className="interspan-avatar-detail">{description}</span>}
         </span>
       )}

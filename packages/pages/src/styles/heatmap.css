@@ -1,20 +1,20 @@
 /* A heat map, in the frame of a chart: weekdays beside the cells, months or hours over them. The box follows the width, so
-   nothing moves once the cells are drawn: a year of weeks, or a day of hours, by seven. */
+   nothing moves once the cells are drawn: a year of weeks, or a day of hours, by seven. One week is a line. */
 @layer interspan.components {
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) {
   grid-template-rows: auto auto;
   row-gap: var(--interspan-space-8);
   block-size: auto;
 }
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > :is(.interspan-chart-plot, .interspan-chart-values) {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) > :is(.interspan-chart-plot, .interspan-chart-values) {
   grid-row: 2;
 }
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-axis {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) > .interspan-chart-axis {
   grid-row: 1;
   margin-block-start: 0;
 }
 /* A finger only taps a cell, so a drag either way is the page's. */
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-plot {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) > .interspan-chart-plot {
   touch-action: manipulation;
 }
 /* A year with no room scrolls sideways under its months. The box reaches past the cells by the ring around one. */
@@ -38,6 +38,17 @@
 .interspan-chart[data-kind="hour"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
 }
+/* One week is a line of seven, wider than tall. No weekday stands beside it, so it starts where its surroundings do. */
+.interspan-chart[data-kind="week"] > .interspan-chart-values {
+  display: none;
+}
+.interspan-chart[data-kind="week"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
+  inline-size: 100%;
+  max-inline-size: calc(7 * var(--interspan-space-40));
+}
+.interspan-chart[data-kind="week"] > .interspan-chart-plot {
+  block-size: var(--interspan-space-24);
+}
 /* A cell is never under 12, its gap with it. Where a year of those is too wide, it scrolls. */
 .interspan-chart[data-kind="day"] > .interspan-chart-plot {
   aspect-ratio: 53 / 7;
@@ -48,10 +59,10 @@
   max-block-size: calc(7 * var(--interspan-space-24));
 }
 /* A month or an hour starts over its column. The last moves in from the end. */
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) .interspan-chart-tick {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) .interspan-chart-tick {
   translate: min(0%, (1 - var(--interspan-chart-at)) * 100cqi - 100%) 0;
 }
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) :is(.interspan-chart-tick, .interspan-chart-value, .interspan-chart-values > .interspan-chart-sizer) {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) :is(.interspan-chart-tick, .interspan-chart-value, .interspan-chart-values > .interspan-chart-sizer) {
   font-family: var(--interspan-font-family-sans);
   letter-spacing: var(--interspan-tracking-label);
 }
@@ -60,7 +71,7 @@
   letter-spacing: var(--interspan-tracking-code);
 }
 /* What a cell says stands over it, so the days around it stay in view. */
-.interspan-chart:is([data-kind="day"], [data-kind="hour"]) .interspan-chart-tip[data-down] {
+.interspan-chart:is([data-kind="day"], [data-kind="week"], [data-kind="hour"]) .interspan-chart-tip[data-down] {
   translate: -50% calc(-100% - var(--interspan-space-16));
 }
 
