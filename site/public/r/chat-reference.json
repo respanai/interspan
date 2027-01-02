@@ -6,7 +6,8 @@
   "registryDependencies": [
     "https://interspan.respan.ai/r/base.json",
     "https://interspan.respan.ai/r/link.json",
-    "https://interspan.respan.ai/r/provider-logo.json"
+    "https://interspan.respan.ai/r/provider-logo.json",
+    "https://interspan.respan.ai/r/issue-key.json"
   ],
   "docs": "Import once, in the root layout: @/components/interspan/styles/chat.css.",
   "files": [
@@ -14,7 +15,7 @@
       "path": "packages/pages/src/chat-reference.tsx",
       "type": "registry:file",
       "target": "components/interspan/chat-reference.tsx",
-      "content": "import { Anchor } from \"./link\";\nimport { isAgent } from \"./provider-art\";\nimport { ProviderLogo, type ProviderName } from \"./provider-logo\";\n\nexport type ChatReferenceProps = {\n  href: string;\n  title: string;\n  /** What it is, in a word: Artifact, Thread, File. */\n  kind?: string;\n  /** A second line, for what the words leave open. */\n  detail?: string;\n  /** Whose it is, by its logo in place of the link mark: the agent of a thread. */\n  logo?: ProviderName;\n};\n\n/** A linked artifact, thread or file within a conversation. One quiet row, with no surrounding card or rule. */\nexport function ChatReference(props: ChatReferenceProps) {\n  return <Anchor href={props.href} className=\"interspan-chat-reference\">\n    <span className=\"interspan-chat-reference-title\">\n      {props.logo ? <ProviderLogo name={props.logo} colored={isAgent(props.logo)} decorative />\n        : <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\"><path d=\"m5.5 10.5 5-5M6 5l1.5-1.5a3 3 0 0 1 4.25 4.25L10 9.5M6 6.5 4.25 8.25a3 3 0 0 0 4.25 4.25L10 11\" /></svg>}\n      {props.title}\n    </span>\n    {props.kind ? <span className=\"interspan-chat-reference-detail\">{props.kind}</span> : null}\n    {props.detail ? <span className=\"interspan-chat-reference-detail\">{props.detail}</span> : null}\n  </Anchor>;\n}\n"
+      "content": "import { BeforeTitle, type Issue } from \"./issue-key\";\nimport { Anchor } from \"./link\";\nimport { isAgent } from \"./provider-art\";\nimport { ProviderLogo, type ProviderName } from \"./provider-logo\";\n\nexport type ChatReferenceProps = {\n  href: string;\n  title: string;\n  /** The issue it is about, before the title: how urgent it is and its key. */\n  issue?: Issue;\n  /** What it is, in a word: Artifact, Thread, File. */\n  kind?: string;\n  /** A second line, for what the words leave open. */\n  detail?: string;\n  /** Whose it is, by its logo in place of the link mark: the agent of a thread. */\n  logo?: ProviderName;\n};\n\n/** A linked artifact, thread or file within a conversation. One quiet row, with no surrounding card or rule. */\nexport function ChatReference(props: ChatReferenceProps) {\n  return <Anchor href={props.href} className=\"interspan-chat-reference\">\n    <span className=\"interspan-chat-reference-title\">\n      {props.logo ? <ProviderLogo name={props.logo} colored={isAgent(props.logo)} decorative />\n        : <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\"><path d=\"m5.5 10.5 5-5M6 5l1.5-1.5a3 3 0 0 1 4.25 4.25L10 9.5M6 6.5 4.25 8.25a3 3 0 0 0 4.25 4.25L10 11\" /></svg>}\n      {props.issue ? <span><BeforeTitle issue={props.issue} />{props.title}</span> : props.title}\n    </span>\n    {props.kind ? <span className=\"interspan-chat-reference-detail\">{props.kind}</span> : null}\n    {props.detail ? <span className=\"interspan-chat-reference-detail\">{props.detail}</span> : null}\n  </Anchor>;\n}\n"
     },
     {
       "path": "packages/pages/src/styles/chat.css",

@@ -41,4 +41,4 @@ export function IssueKey(props: {
 }
 
 /** What stands before a title that has an issue. */
-export const BeforeTitle = (props: { issue?: Issue }) => props.issue ? <><IssueKey issueKey={props.issue.key} priority={props.issue.priority} />{" "}</> : null;
+export const BeforeTitle = (props: { issue?: Issue }) => props.issue ? <><span className="interspan-issue-lead"><IssueKey issueKey={props.issue.key} priority={props.issue.priority} /></span>{" "}</> : null;

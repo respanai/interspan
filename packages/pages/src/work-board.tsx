@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { flag } from "./flag";
 import { Avatar } from "./avatar";
 import { Button } from "./button";
-import { PriorityDrawing } from "./issue-key";
+import { IssueKey, PriorityDrawing } from "./issue-key";
 import { Menu } from "./menu";
 import { isAgent } from "./provider-art";
 import { ProviderLogo } from "./provider-logo";
@@ -44,7 +44,7 @@ function Card({ item, group, board }: { item: WorkItem; group: WorkGroup; board:
       onClick={() => board.onOpen(item.id)} onKeyDown={e => workKey(e.currentTarget, e)}
       draggable={movable} onDragStart={e => startWorkDrag(e.currentTarget, e.dataTransfer)} onDragEnd={e => endWorkDrag(e.currentTarget)}>
       <Priority value={item.priority} />
-      <span className="interspan-work-id">{item.identifier}</span>
+      <span className="interspan-work-id">{item.identifier ? <IssueKey issueKey={item.identifier} /> : null}</span>
       <WorkStatus state={group.state} progress={group.progress} color={group.color} />
       <span className="interspan-work-title">{item.title}</span>
       {!!item.tags?.length && <span className="interspan-work-tags">

@@ -3,7 +3,7 @@ import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { Avatar } from "./avatar";
 import { Button } from "./button";
-import { PriorityDrawing } from "./issue-key";
+import { IssueKey, PriorityDrawing } from "./issue-key";
 import { Menu } from "./menu";
 import { isAgent } from "./provider-art";
 import { ProviderLogo } from "./provider-logo";
@@ -44,7 +44,7 @@ function Card(props: { item: WorkItem; group: WorkGroup; board: WorkBoardProps }
       onClick={() => props.board.onOpen(props.item.id)} onKeyDown={e => workKey(e.currentTarget, e)}
       draggable={movable()} onDragStart={e => startWorkDrag(e.currentTarget, e.dataTransfer)} onDragEnd={e => endWorkDrag(e.currentTarget)}>
       <Priority value={props.item.priority} />
-      <span class="interspan-work-id">{props.item.identifier}</span>
+      <span class="interspan-work-id"><Show when={props.item.identifier}>{(key) => <IssueKey issueKey={key()} />}</Show></span>
       <WorkStatus state={props.group.state} progress={props.group.progress} color={props.group.color} />
       <span class="interspan-work-title">{props.item.title}</span>
       {!!props.item.tags?.length && <span class="interspan-work-tags">

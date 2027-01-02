@@ -4794,6 +4794,11 @@
    "doc": "",
    "type": ""
   },
+  "issue": {
+   "required": false,
+   "doc": "The issue it is about, before the title: how urgent it is and its key.",
+   "type": ""
+  },
   "kind": {
    "required": false,
    "doc": "What it is, in a word: Artifact, Thread, File.",

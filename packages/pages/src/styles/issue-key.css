@@ -2,14 +2,19 @@
    the key is drawn in mono at the size around it. The mark centers on the capitals and takes no height of its own. */
 @layer interspan.components {
 .interspan-issue-key {
-  display: inline-block;
-  margin-inline-end: var(--interspan-space-4);
   font-family: var(--interspan-font-family-mono);
   font-weight: var(--interspan-font-weight-regular);
   line-height: 1;
   letter-spacing: var(--interspan-tracking-code);
   color: var(--interspan-color-text-secondary);
   white-space: nowrap;
+}
+.interspan-issue-lead {
+  margin-inline-end: var(--interspan-space-4);
+}
+/* In a sentence the key is the link. */
+.interspan-link > .interspan-issue-key {
+  color: inherit;
 }
 .interspan-issue-priority {
   display: inline-flex;
