@@ -223,6 +223,8 @@ import radiogroup_basic from "./radiogroup/basic";
 import radiogroup_described from "./radiogroup/described";
 import radiogroup_error from "./radiogroup/error";
 import radiogroup_small from "./radiogroup/small";
+import recap_basic from "./recap/basic";
+import recap_figures from "./recap/figures";
 import refresh_basic from "./refresh/basic";
 import refresh_states from "./refresh/states";
 import rows_across from "./rows/across";
@@ -536,6 +538,8 @@ export const examples = {
   "radiogroup/described": radiogroup_described,
   "radiogroup/error": radiogroup_error,
   "radiogroup/small": radiogroup_small,
+  "recap/basic": recap_basic,
+  "recap/figures": recap_figures,
   "refresh/basic": refresh_basic,
   "refresh/states": refresh_states,
   "rows/across": rows_across,

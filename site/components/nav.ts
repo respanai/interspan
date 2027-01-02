@@ -82,6 +82,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
     items: [
       { name: "ScrollArea", also: "scroll overflow fade" },
       { name: "Avatar", also: "person agent initials picture image group stack facepile decoration frame" },
+      { name: "Recap", also: "report card summary daily weekly monthly wrapped digest versus compare" },
       { name: "ProfileBanner", also: "cover header scene pixel animated profile person card" },
       { name: "Award", also: "badge achievement medal trophy earned profile" },
       { name: "EmptyState", also: "blank first run zero 404 not found error" },

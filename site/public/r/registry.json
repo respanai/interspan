@@ -3062,6 +3062,38 @@
       ]
     },
     {
+      "name": "interspan-recap",
+      "type": "registry:component",
+      "title": "Interspan recap",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/profile-banner.json",
+        "https://interspan.respan.ai/r/heading.json",
+        "https://interspan.respan.ai/r/badge.json",
+        "https://interspan.respan.ai/r/award.json",
+        "https://interspan.respan.ai/r/picker.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/recap.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/recap.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/recap.tsx"
+        },
+        {
+          "path": "packages/pages/src/chart-format.ts",
+          "type": "registry:file",
+          "target": "components/interspan/chart-format.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/recap.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/recap.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-empty-state",
       "type": "registry:component",
       "title": "Interspan empty-state",

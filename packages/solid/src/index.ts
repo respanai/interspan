@@ -96,6 +96,7 @@ export { AvatarStack, type AvatarStackPerson } from "./avatar-stack";
 export { ThemePicker, chooseTheme, createTheme, type ThemeChoice } from "./theme";
 export { DecorationPicker, type DecorationChoice } from "./decoration-picker";
 export { ProfileBanner } from "./profile-banner";
+export { Recap, RecapFigures, RecapList, RecapPart, type RecapFigure, type RecapItem } from "./recap";
 export type { AvatarDecoration, DecorationArt } from "./decoration-art";
 export { Award, NewAwards } from "./award";
 export type { NewAward } from "./award";
