@@ -11,3 +11,6 @@ export function initialsOf(name: string): string {
   if (one && two) return (first(one, 1) + first(two, 1)).toUpperCase();
   return first(clean, 2).toUpperCase() || "?";
 }
+
+/** One letter, where there is no room for two. */
+export const initialOf = (name: string): string => first(initialsOf(name), 1);
