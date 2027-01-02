@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.215.0 (2027-01-02)
+
+Comments beside a conversation
+
+- ChatWorkspace and AgentWorkspace: `comments` keeps a column for what people say about messages, each at the height of its message. Without room they stand under it.
+- MessageRunItem: `comments`, a function that hears where they stand.
+- MessageThread: `of="comments"`.
+- The same in `@interspan/solid`.
+
 ## 0.214.0 (2027-01-02)
 
 Mentions as tags
