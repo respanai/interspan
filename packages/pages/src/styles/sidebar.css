@@ -375,7 +375,7 @@ button.interspan-scope[aria-expanded="true"] {
   --interspan-nav-step: calc(var(--interspan-space-4) * 0);
   flex: 1 1 auto;
   min-block-size: 0;
-  gap: var(--interspan-space-16);
+  --nav-gap: var(--interspan-space-16);
   margin-block-start: var(--interspan-space-16);
   padding-inline: var(--interspan-sidebar-inset);
 }

@@ -199,14 +199,16 @@ export function Section(
 export function Separator(props: {
   /** What it is, in a few words. Read out where it is not shown. */
   label?: string;
+  /** unread: where what you have not seen starts. The word and the lines take the unread mark's color. */
+  tone?: "unread";
 }) {
   if (props.label)
     return (
-      <div className="interspan-separator" role="separator" data-label="">
+      <div className="interspan-separator" role="separator" data-label="" data-tone={props.tone}>
         {props.label}
       </div>
     );
-  return <hr className="interspan-separator" />;
+  return <hr className="interspan-separator" data-tone={props.tone} />;
 }
 
 /** Words for a screen reader that the eye does not need. */

@@ -20,14 +20,16 @@ import { showCurrent, swipeMenu } from "./menu-swipe";
 import { observeAppScroll } from "./page-scroll";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
+import { NONE_AWAY, showUnread, watchUnread, type UnreadAway } from "./unread-rows";
 import { say } from "./words";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them, or always with `open`, as a channel's
  * threads. An `icon` (16, drawn in currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. A `tag` stands
- * right after the name and says what to know of whose page it is, as OOO; `trail`, a word or two such as how long ago, and a `badge` end the row. */
+ * right after the name and says what to know of whose page it is, as OOO; `trail`, a word or two such as how long ago, and a `badge` end the row. An unread badge sets
+ * the name in bold ink; `strong` does so without one, for a page whose icon already says that it waits for you. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; tag?: NameTag; trail?: string; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; tag?: NameTag; trail?: string; badge?: { label: string; tone: BadgeTone }; strong?: true; items?: NavItem[]; open?: true }
   | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never; trail?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
  * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
@@ -211,6 +213,38 @@ function NavName(props: { group: NavGroup; list: string; isAlone: boolean; close
 
 /** A group: its name over its pages. Closed, the pages not kept in view are hidden, never taken out, so a folder in it stays
  * as it was left. */
+/** How many unread rows of a list are out of sight. */
+function unreadAway(list: () => HTMLElement | undefined) {
+  const [away, setAway] = createSignal<UnreadAway>(NONE_AWAY);
+  onMount(() => {
+    const el = list();
+    if (el) onCleanup(watchUnread(el, setAway));
+  });
+  return away;
+}
+
+/** Says that unread rows wait over or under what the list shows, and goes to the nearest. It lies over the rows and moves none. */
+function UnreadAt(props: { where: keyof UnreadAway; list: () => HTMLElement | undefined; away: UnreadAway }) {
+  const count = () => props.away[props.where];
+  return (
+    <div class="interspan-nav-unseen" data-where={props.where}>
+      <Show when={count()}>
+        <Button
+          size="small"
+          variant="primary"
+          leftIcon={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d={props.where === "above" ? "M8 14V3M3.5 7.5 8 3l4.5 4.5" : "M8 2v11M3.5 8.5 8 13l4.5-4.5"} /></svg>}
+          onClick={(event) => {
+            const list = props.list();
+            if (list) showUnread(list, props.where, event.detail === 0);
+          }}
+        >
+          {say("{count} unread", { count: count() })}
+        </Button>
+      </Show>
+    </div>
+  );
+}
+
 function NavSection(props: { group: NavGroup; here: string | undefined; closeMenu?: () => void }) {
   const list = createUniqueId();
   const isClosed = () => props.group.open === false;
@@ -439,6 +473,7 @@ function PageSidebar(props: {
   const here = () => (props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined);
   let places!: HTMLElement;
   scrollState(() => places);
+  const away = unreadAway(() => places);
   const brand = () => <Show when={props.brand}>{(own) => <HomeMark brand={own()} home={props.home} name={props.name} maker={props.maker} apps={props.apps} />}</Show>;
   const atBrand = () => props.sidebarSearch === "brand" && "search" in props;
   return (
@@ -456,6 +491,7 @@ function PageSidebar(props: {
         </div>
       </Show>
       <nav ref={places} class="interspan-nav interspan-scroll" data-axis="y" aria-label={say("Site")}>
+        <UnreadAt where="above" list={() => places} away={away()} />
         <Show when={props.links?.length}>
           <NavList items={props.links ?? []} />
         </Show>
@@ -464,6 +500,7 @@ function PageSidebar(props: {
             <NavSection group={g()} here={here()} />
           )}
         </Keyed>
+        <UnreadAt where="below" list={() => places} away={away()} />
       </nav>
       <Show when={props.secondary?.length}>
         <SecondaryRows items={props.secondary ?? []} current={props.nav?.current} />
@@ -569,6 +606,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         data-method={props.item.method ? "" : undefined}
         data-badge={props.item.badge || props.item.trail ? "" : undefined}
         data-tag={props.item.tag ? "" : undefined}
+        data-strong={flag(!!props.item.strong)}
         data-holds={holdsHere() && props.item.href !== props.here ? "" : undefined}
       >
         {icon()}
@@ -690,6 +728,8 @@ export function Header(props: {
   const id = createUniqueId();
   let button: HTMLButtonElement | undefined;
   let sheet: HTMLDivElement | undefined;
+  let menuPlaces: HTMLElement | undefined;
+  const menuAway = unreadAway(() => menuPlaces);
   let bar!: HTMLElement;
   const [open, setOpen] = createSignal(false);
   holdPage(open);
@@ -862,7 +902,8 @@ export function Header(props: {
           <Show when={!isAtStart() && "search" in props}>
             <div class="interspan-menu-phone">{props.search}</div>
           </Show>
-          <nav class="interspan-nav" aria-label={say("Menu")}>
+          <nav ref={menuPlaces} class="interspan-nav" aria-label={say("Menu")}>
+            <UnreadAt where="above" list={() => menuPlaces} away={menuAway()} />
             <Show when={menuLinks().length}>
               <div class="interspan-menu-phone">
                 <NavList items={menuLinks()} />
@@ -873,6 +914,7 @@ export function Header(props: {
                 <NavSection group={g()} here={props.nav ? hereIn(props.nav.groups, props.nav.current) : undefined} closeMenu={() => close(false)} />
               )}
             </Keyed>
+            <UnreadAt where="below" list={() => menuPlaces} away={menuAway()} />
           </nav>
           <Show when={"actions" in props}>
             <div class="interspan-menu-phone interspan-menu-actions">{props.actions}</div>

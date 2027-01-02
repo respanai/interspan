@@ -125,6 +125,7 @@ export default function Page() {
             of="Separator"
             rows={[
               ["label", "A word between two hairlines, such as “or” between two ways to sign in"],
+              ["tone", "unread: where what you have not seen starts, such as “14 new messages”. Blue, as the unread mark."],
             ]}
           />
         </Part>

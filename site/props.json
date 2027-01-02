@@ -214,6 +214,11 @@
    "required": false,
    "doc": "What it is, in a few words. Read out where it is not shown.",
    "type": ""
+  },
+  "tone": {
+   "required": false,
+   "doc": "unread: where what you have not seen starts. The word and the lines take the unread mark's color.",
+   "type": "unread"
   }
  },
  "VisuallyHidden": {
@@ -1491,7 +1496,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral, unread"
+   "type": "error, warning, success, unread, attention, neutral"
   },
   "mono": {
    "required": false,
