@@ -266,7 +266,8 @@
         "avatar",
         "figure",
         "link",
-        "badge"
+        "badge",
+        "menu"
       ]
     },
     "org-chart": {

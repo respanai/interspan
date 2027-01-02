@@ -409,6 +409,16 @@ a.interspan-message-run-author {
   border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-blue);
   background: color-mix(in oklab, var(--interspan-color-blue) 10%, transparent);
 }
+/* The line of the message under a pointer, under a finger or with its sheet open: one fill, from edge to edge (long-press.ts). */
+.interspan-message-run:is([data-hovered], [data-pressed])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--interspan-message-filled);
+  margin-block: calc(var(--interspan-space-8) * -1);
+  background: color-mix(in oklab, var(--interspan-color-text) 4%, transparent);
+  pointer-events: none;
+}
 /* With a long press the wash is also what the finger rests on (menu.css). */
 .interspan-message-run[data-mentioned]:not([data-long-press-area])::before {
   pointer-events: none;
@@ -631,14 +641,6 @@ a.interspan-message-run-author {
   .interspan-message-run:has(.interspan-message-run-item[data-floating-actions]) {
     position: relative;
     isolation: isolate;
-  }
-  .interspan-message-run[data-hovered]::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: var(--interspan-message-filled);
-    margin-block: calc(var(--interspan-space-8) * -1);
-    background: color-mix(in oklab, var(--interspan-color-text) 4%, transparent);
   }
   .interspan-message-run-item[data-floating-actions],
   .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-foot) { grid-template-columns: minmax(0, 1fr); }

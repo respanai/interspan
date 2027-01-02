@@ -146,25 +146,6 @@
     -webkit-user-select: text;
     user-select: text;
   }
-  /* The row the sheet is for, and nothing of what stands under it: as high as a finger's row, whatever its words are trimmed to. */
-  :is(.interspan-nav li, .interspan-nav-name):has(> .interspan-nav-actions > [data-long-press][aria-expanded="true"]) {
-    position: relative;
-    isolation: isolate;
-  }
-  :is(.interspan-nav li, .interspan-nav-name):has(> .interspan-nav-actions > [data-long-press][aria-expanded="true"])::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: var(--interspan-sidebar-row, 100%);
-    background: var(--interspan-color-bg-selected);
-  }
-  .interspan-menu :is(.interspan-nav li, .interspan-nav-name):has(> .interspan-nav-actions > [data-long-press][aria-expanded="true"])::before {
-    inset-block-start: calc((1cap - var(--interspan-size-target)) / 2);
-    inset-inline: calc(var(--interspan-space-8) * -1);
-    block-size: var(--interspan-size-target);
-  }
   /* A message's whole line answers a finger, also under the picture, in the page's margin and halfway to the next one. */
   .interspan-message-run[data-long-press-area] {
     position: relative;
@@ -176,20 +157,13 @@
     z-index: -1;
     inset: calc(var(--interspan-space-12) * -1) calc(var(--interspan-layout-margin) * -1);
   }
-  .interspan-message-run[data-pressed]::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: var(--interspan-message-filled);
-    margin-block: calc(var(--interspan-space-8) * -1);
-    background: var(--interspan-color-bg-selected);
-    pointer-events: none;
+  /* What a finger rests on, and what the open sheet is for, is filled as under a pointer. */
+  [data-sheet-open] > :first-child,
+  .interspan-floating-anchor > [data-touched] {
+    background: var(--interspan-color-bg-subtle);
   }
-  [data-sheet-open] > :first-child {
-    background: var(--interspan-color-bg-selected);
-  }
-  .interspan-rows li:has(> .interspan-rows-actions > [data-long-press][aria-expanded="true"]) {
-    --interspan-rows-rest: var(--interspan-color-bg-selected);
+  .interspan-rows li:is([data-touched], :has(> .interspan-rows-actions > [data-long-press][aria-expanded="true"])) {
+    --interspan-rows-rest: var(--interspan-color-bg-subtle);
   }
 }
 /* A place of the site keeps its row's own right click where there is a pointer. */

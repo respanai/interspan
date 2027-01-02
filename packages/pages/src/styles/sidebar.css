@@ -589,7 +589,6 @@ button.interspan-scope[aria-expanded="true"] {
   color: var(--interspan-color-text);
 }
 .interspan-sidebar .interspan-nav a[aria-current="page"] {
-  background: var(--interspan-color-bg-subtle-hover);
   color: var(--interspan-color-text);
 }
 @media (hover: hover) {
@@ -627,6 +626,7 @@ button.interspan-scope[aria-expanded="true"] {
   content: "";
   position: absolute;
   inset-block: 0;
+  z-index: 1;
   inset-inline-start: calc(var(--interspan-sidebar-inset) + (var(--interspan-size-icon) - var(--interspan-size-line)) / 2);
   inline-size: var(--interspan-size-line);
   background: var(--interspan-color-border);
