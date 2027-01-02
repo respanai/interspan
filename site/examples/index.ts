@@ -166,6 +166,7 @@ import messagerun_basic from "./messagerun/basic";
 import messagerun_honors from "./messagerun/honors";
 import messagerun_long_press from "./messagerun/long-press";
 import messagerun_preview from "./messagerun/preview";
+import messagerun_quote from "./messagerun/quote";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
 import messagerun_thread from "./messagerun/thread";
@@ -478,6 +479,7 @@ export const examples = {
   "messagerun/honors": messagerun_honors,
   "messagerun/long-press": messagerun_long_press,
   "messagerun/preview": messagerun_preview,
+  "messagerun/quote": messagerun_quote,
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,
   "messagerun/thread": messagerun_thread,

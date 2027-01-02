@@ -1,5 +1,5 @@
 "use client";
-import { EmojiPicker, MessageQuote, MessageReaction, MessageRunItem, Stack } from "interspan/pages";
+import { EmojiPicker, MessageReaction, MessageRunItem, Stack } from "interspan/pages";
 import { useState } from "react";
 
 const quick = [{ emoji: "👍", name: "Thumbs up" }, { emoji: "❤️", name: "Heart" }, { emoji: "😂", name: "Laugh" }];
@@ -12,7 +12,6 @@ const choices = [...quick, ...groups.flatMap(group => group.items)];
 export default function Reactions() {
   const [selected, change] = useState<string[]>(["❤️"]);
   return <Stack gap={8}>
-    <MessageQuote author="Pat" excerpt="Can we simplify the review?" onOpen={() => document.querySelector(".interspan-message-run")?.scrollIntoView({ block: "center" })} />
     <MessageRunItem floatingActions actions={<EmojiPicker label="Add reaction" icon={<span>+</span>} groups={groups} selected={selected}
       quick={quick} onSelect={emoji => change([...selected, emoji])} />}
       reactions={choices.filter(({ emoji }) => emoji === "👍" || selected.includes(emoji)).map(({ emoji, name }) =>
