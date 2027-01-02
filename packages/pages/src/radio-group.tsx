@@ -1,10 +1,11 @@
 "use client";
 import { useId, type ReactNode } from "react";
+import { AfterName, type NameTag } from "./badge";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { useValidity } from "./validity";
 
-/** `description` says what the choice means, under its label. `disabled` keeps one choice shown but not pressable. `icon`: a mark before the label, as a person's Avatar. */
-export type RadioOption = { value: string; label: string; icon?: ReactNode; description?: string; disabled?: boolean };
+/** `description` says what the choice means, under its label. `disabled` keeps one choice shown but not pressable. `tag`: what to know of a person, right after the label. `icon`: a mark before the label, as a person's Avatar. */
+export type RadioOption = { value: string; label: string; icon?: ReactNode; tag?: NameTag; description?: string; disabled?: boolean };
 
 /**
  * A label over a few choices, one of which is picked, and a place for one error. Each whole line is pressed.
@@ -87,6 +88,7 @@ export function RadioGroup(
           />
           {option.icon ? <span className="interspan-choice-icon">{option.icon}</span> : null}
           <span id={wordsId(option, "label")}>{option.label}</span>
+          <AfterName tag={option.tag} />
           {option.description ? (
             <span className="interspan-choice-description" id={wordsId(option, "description")}>
               {option.description}

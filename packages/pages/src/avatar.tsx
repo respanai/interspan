@@ -57,11 +57,13 @@ export function Avatar(props: {
       </span>
       {props.showName && (
         <span className="interspan-avatar-text">
-          <span className="interspan-avatar-name">{props.name}</span>
+          {size === "profile" && props.marks ? (
+            <span className="interspan-avatar-named"><span className="interspan-avatar-name">{props.name}</span><span className="interspan-avatar-marks">{props.marks}</span></span>
+          ) : <span className="interspan-avatar-name">{props.name}</span>}
           {description && <span className="interspan-avatar-detail">{description}</span>}
         </span>
       )}
-      {props.showName && props.marks ? <span className="interspan-avatar-marks">{props.marks}</span> : null}
+      {props.showName && props.marks && size !== "profile" ? <span className="interspan-avatar-marks">{props.marks}</span> : null}
     </span>
   );
 }

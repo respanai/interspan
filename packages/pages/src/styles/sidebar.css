@@ -510,7 +510,7 @@ button.interspan-scope[aria-expanded="true"] {
 .interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button):is([data-icon], [data-badge]) {
   display: flex;
 }
-.interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge) {
+.interspan-sidebar .interspan-nav :is(a, li > button, .interspan-nav-folder > button)[data-icon] > span:not(.interspan-nav-icon, .interspan-nav-folder-arrow, .interspan-nav-badge, .interspan-after-name) {
   min-inline-size: 0;
   overflow-x: clip;
   white-space: nowrap;
@@ -694,6 +694,12 @@ button.interspan-scope[aria-expanded="true"] {
   text-overflow: ellipsis;
 }
 .interspan-account > .interspan-nav-icon + .interspan-account-name {
+  margin-inline-end: auto;
+}
+.interspan-account > .interspan-nav-icon + .interspan-account-name:has(+ .interspan-after-name) {
+  margin-inline-end: 0;
+}
+.interspan-account > .interspan-after-name {
   margin-inline-end: auto;
 }
 /* On the rows' own edge, under the search mark and the counts. */

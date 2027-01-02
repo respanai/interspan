@@ -18,6 +18,12 @@
   white-space: nowrap;
   vertical-align: baseline;
 }
+/* What to know of someone, right after their name. The name is cut before the tag is, and no line is taller for it. */
+.interspan-after-name {
+  display: inline-flex;
+  flex: none;
+  margin-block: -1lh;
+}
 /* An icon in a tag stands on the words' line, a capital and a half tall. */
 .interspan-badge > svg {
   display: inline-block;
