@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.204.0 (2027-01-02)
+
+Six strengths as one shape
+
+- ProfileHeader: the head of a person's page as a player's card: scene, large picture, name with titles, facts, links and actions, and a line of numbers. It is the page's title.
+- RadarChart: six parts of someone or something on one scale, with what is typical as the hexagon in the middle. A name can be pressed to choose it, and what is not measured is no corner.
+- The same in `@interspan/solid`.
+
 ## 0.203.0 (2027-01-02)
 
 Your picture and name open your own page
