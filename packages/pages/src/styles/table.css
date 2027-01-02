@@ -206,7 +206,23 @@
 .interspan-table-mark {
   display: inline-flex;
   align-items: center;
+  block-size: 1cap;
   gap: var(--interspan-space-8);
+}
+/* A drawing has no line of its own. An unseen letter gives the mark the words', so a column with one stands level with the rest. */
+.interspan-table-mark::before {
+  content: "\200b";
+  inline-size: 0;
+  margin-inline-end: calc(var(--interspan-space-8) * -1);
+  text-box: trim-both cap alphabetic;
+}
+/* A column too narrow for both wraps or cuts its name. The mark keeps its size. */
+.interspan-table-mark > :is(svg, .interspan-provider-logo, .interspan-avatar) {
+  flex: none;
+}
+/* The mark has the place beside the name, so the sort's goes before it. */
+.interspan-table th[data-align="end"] .interspan-table-mark > .interspan-table-sort::after {
+  inset-inline-end: calc(100% + var(--interspan-size-icon) + var(--interspan-space-8));
 }
 /* A name with a hint stands on a dotted line, so a reader knows there is more under it. */
 .interspan-table thead [data-hint]:not(.interspan-table-sort) {
