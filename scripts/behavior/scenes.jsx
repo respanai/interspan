@@ -40,7 +40,24 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
-  // The page's own icons before those two, the last with a tooltip.
+  // What a finger meets on its way across the page: rows that swipe and a part that scrolls sideways.
+  menuSwipe: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" />
+      <Rows label="Chats" items={[{ id: "one", title: "One", onOpen: tell("open"), actions: [{ label: "Archive", icon: <svg viewBox="0 0 16 16" />, onSelect: tell("archive") }] }]} />
+      <div id="wide" style={{ "overflow-x": "auto", overflowX: "auto" }}><div style={{ width: "1000px", height: "40px" }} /></div>
+      {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
+    </Page>
+  ),
+  // Something waits in the menu, and its button says so.
+  menuMark: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" attention="2 need attention"
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+      <Heading title="Work" />
+    </Page>
+  ),
+  // The page's own icons at the end of its title's row, the last with a tooltip.
   phoneHeaderIcons: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
@@ -48,7 +65,7 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
-  // A primary action alone over the places: a filled row on a desk, an icon in ink on a phone.
+  // A primary action alone over the places: a filled row on a desk, at the foot of the open menu on a phone.
   primaryAction: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
@@ -57,13 +74,14 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
-  // The search beside the logo: in the sidebar on a desk, in the open menu's top line on a phone.
+  // The search: beside the logo in the sidebar on a desk, at the foot of the open menu on a phone.
   phoneSearch: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" sidebarSearch="brand"
       search={<Command icon={<svg viewBox="0 0 16 16" />} placeholder="Jump to…" items={[{ group: "Pages", title: "Logs", href: "#logs" }]} />}
       actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
       links={[{ name: "Inbox", icon: <svg viewBox="0 0 16 16" />, href: "#inbox" }]}
-      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}>
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}
+      account={{ name: "ada", href: "#ada", avatar: {}, items: [{ name: "Settings", href: "#settings" }] }}>
       <Heading title="Work" />
     </Page>
   ),
