@@ -2273,6 +2273,11 @@
           "target": "components/interspan/page-scroll.ts"
         },
         {
+          "path": "packages/pages/src/keyboard.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keyboard.ts"
+        },
+        {
           "path": "packages/pages/src/sticky-row-place.ts",
           "type": "registry:file",
           "target": "components/interspan/sticky-row-place.ts"

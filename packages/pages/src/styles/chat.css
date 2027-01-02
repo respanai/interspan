@@ -667,7 +667,8 @@ a.interspan-message-run-author {
 }
 @media (max-width: 1099px) {
   .interspan-chat-workspace .interspan-app-frame-side {
-    inset: 0;
+    inset: var(--interspan-window-top, 0) 0 auto;
+    block-size: var(--interspan-window-height, 100dvh);
     inline-size: auto;
     border: 0;
   }

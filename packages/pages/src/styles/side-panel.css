@@ -7,7 +7,7 @@
 .interspan-side-panel[data-open] {
   position: fixed;
   z-index: 11;
-  inset-block: 0;
+  inset-block: var(--interspan-window-top, 0) auto;
   inset-inline: auto 0;
   box-sizing: border-box;
   display: grid;
@@ -15,7 +15,7 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
   /* The page keeps room to work in, however wide the panel was set. */
   inline-size: min(var(--interspan-panel-room), 100vw);
-  block-size: 100dvh;
+  block-size: var(--interspan-window-height, 100dvh);
   max-inline-size: none;
   max-block-size: none;
   margin: 0;

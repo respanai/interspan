@@ -2,6 +2,7 @@ import { children, createEffect, createMemo, createSignal, createUniqueId, on, o
 import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { holdPage } from "./hold";
+import { watchKeyboard } from "./keyboard";
 import { scrollState } from "./scroll-state";
 import { Avatar } from "./avatar";
 import { Anchor, Link } from "./link";
@@ -1165,6 +1166,7 @@ export function Page(props: PageShape & {
     const stop = observeAppScroll(page, setBack);
     if (stop) onCleanup(stop);
   });
+  onMount(() => onCleanup(watchKeyboard()));
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   onMount(() => {
     const html = document.documentElement;
