@@ -2894,6 +2894,11 @@
           "target": "components/interspan/pixel-rail.ts"
         },
         {
+          "path": "packages/pages/src/pixel-day.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixel-day.ts"
+        },
+        {
           "path": "packages/pages/src/pixel-companions.ts",
           "type": "registry:file",
           "target": "components/interspan/pixel-companions.ts"

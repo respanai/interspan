@@ -22,6 +22,7 @@ const PAINTED = [
   { art: "arcade", tier: "rare" },
   { art: "dragon", tier: "legendary" },
   { art: "train", tier: "epic" },
+  { art: "daylight", tier: "epic" },
   { art: "cat", tier: "common" },
   { art: "ribbon", tier: "common" },
   { art: "critters", tier: "common" },

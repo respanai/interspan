@@ -65,6 +65,22 @@ export const honorArt = {
     ".xxxxxxxxxxxx.",
     "..............",
   ],
+  honorCup: [
+    "..xxxxxxxxxx..",
+    "xxxxxxxxxxxxxx",
+    "x.xxxx..xxxx.x",
+    "x.xxxx..xxxx.x",
+    "x.xx......xx.x",
+    "x.xxx....xxx.x",
+    "xxxxx.xx.xxxxx",
+    "..xxxxxxxxxx..",
+    "...xxxxxxxx...",
+    ".....xxxx.....",
+    "......xx......",
+    "......xx......",
+    "....xxxxxx....",
+    "...xxxxxxxx...",
+  ],
 };
 export type HonorArt = keyof typeof honorArt;
 
