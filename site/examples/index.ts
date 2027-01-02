@@ -209,6 +209,8 @@ import popover_inline from "./popover/inline";
 import profilebanner_basic from "./profilebanner/basic";
 import profilebanner_card from "./profilebanner/card";
 import profilebanner_scenes from "./profilebanner/scenes";
+import profileheader_basic from "./profileheader/basic";
+import profileheader_plain from "./profileheader/plain";
 import progress_basic from "./progress/basic";
 import promptbar_basic from "./promptbar/basic";
 import promptbox_basic from "./promptbox/basic";
@@ -220,6 +222,8 @@ import providerlogo_all from "./providerlogo/all";
 import providerlogo_inline from "./providerlogo/inline";
 import providerlogo_pictures from "./providerlogo/pictures";
 import quote_basic from "./quote/basic";
+import radarchart_basic from "./radarchart/basic";
+import radarchart_choose from "./radarchart/choose";
 import radiogroup_basic from "./radiogroup/basic";
 import radiogroup_described from "./radiogroup/described";
 import radiogroup_error from "./radiogroup/error";
@@ -523,6 +527,8 @@ export const examples = {
   "profilebanner/basic": profilebanner_basic,
   "profilebanner/card": profilebanner_card,
   "profilebanner/scenes": profilebanner_scenes,
+  "profileheader/basic": profileheader_basic,
+  "profileheader/plain": profileheader_plain,
   "progress/basic": progress_basic,
   "promptbar/basic": promptbar_basic,
   "promptbox/basic": promptbox_basic,
@@ -534,6 +540,8 @@ export const examples = {
   "providerlogo/inline": providerlogo_inline,
   "providerlogo/pictures": providerlogo_pictures,
   "quote/basic": quote_basic,
+  "radarchart/basic": radarchart_basic,
+  "radarchart/choose": radarchart_choose,
   "radiogroup/basic": radiogroup_basic,
   "radiogroup/described": radiogroup_described,
   "radiogroup/error": radiogroup_error,

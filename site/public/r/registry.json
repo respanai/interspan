@@ -2478,6 +2478,33 @@
       ]
     },
     {
+      "name": "interspan-radar-chart",
+      "type": "registry:component",
+      "title": "Interspan radar-chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/radar-chart.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/radar-chart.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/radar-chart.tsx"
+        },
+        {
+          "path": "packages/pages/src/radar.ts",
+          "type": "registry:file",
+          "target": "components/interspan/radar.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/radar-chart.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/radar-chart.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-chart-panel",
       "type": "registry:component",
       "title": "Interspan chart-panel",
@@ -3068,6 +3095,32 @@
           "path": "packages/pages/src/styles/profile-banner.css",
           "type": "registry:file",
           "target": "components/interspan/styles/profile-banner.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-profile-header",
+      "type": "registry:component",
+      "title": "Interspan profile-header",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/heading.json",
+        "https://interspan.respan.ai/r/link.json",
+        "https://interspan.respan.ai/r/profile-banner.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/profile-header.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/profile-header.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/profile-header.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/profile-header.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/profile-header.css"
         }
       ]
     },

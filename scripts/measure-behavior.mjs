@@ -71,6 +71,24 @@ const uses = {
     await p.setViewportSize({ width: 800, height: 800 });
     await is("From a tablet up the header is the bar", () => [document.querySelector(".interspan-header > .interspan-header-home").checkVisibility(), document.querySelector(".interspan-heading-title").getBoundingClientRect().height > 0].join(), "true,true");
   },
+  async profileHeader(p, is) {
+    const width = (selector) => p.locator(selector).first().evaluate((e) => e.getBoundingClientRect().width), face = ".interspan-profile-header .interspan-avatar-mark";
+    await p.setViewportSize({ width: 1440, height: 800 });
+    await is("The picture is four pixels to a cell", (w) => w, 128, await width(face));
+    await is("The words stand beside the picture, under the scene", () => { const at = (s) => document.querySelector(`.interspan-profile-header ${s}`).getBoundingClientRect(); return at("h1").left > at(".interspan-avatar-mark").right && at("h1").top > at(".interspan-profile-banner").bottom; }, true);
+    await is("Only whole squares count", () => document.querySelectorAll(".interspan-profile-header-part > [data-on]").length, 7);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("On a phone it is three", (w) => w, 96, await width(face));
+    await is("and the words go under it", () => { const at = (s) => document.querySelector(`.interspan-profile-header ${s}`).getBoundingClientRect(); return at("h1").top > at(".interspan-avatar-mark").bottom && at(".interspan-button").bottom <= at(".interspan-avatar-mark").bottom + 1; }, true);
+    const title = () => document.querySelector(".interspan-header").dataset.title;
+    await is("The name is not said twice at the top", title, "");
+    await p.evaluate(() => window.scrollTo(0, 100));
+    await p.waitForTimeout(100);
+    await is("nor while it is still in view", title, "");
+    await p.evaluate(() => window.scrollTo(0, 600));
+    await p.waitForFunction(() => document.querySelector(".interspan-header").dataset.title);
+    await is("Past it, the row holds the name", title, "Maya Patel");
+  },
   async menuSwipe(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
     await phone.goto(p.url());
@@ -237,6 +255,41 @@ const uses = {
     await is("and opens", rows, "general,design3,Maya,Logs");
     await is("Each name is a finger high", () => Math.min(...[...document.querySelectorAll(".interspan-menu .interspan-nav-fold")].map((e) => Math.round(parseFloat(getComputedStyle(e, "::after").height)))), 44);
   },
+  async rowEnds(p, is) {
+    /** Where each mark, menu, add button and tag ends from the column's middle, when it is not on it, in all three windows. */
+    const off = (side) => {
+      const middle = (e) => { const { left, right } = e.getBoundingClientRect(); return (left + right) / 2; };
+      const shown = (selector) => [...document.querySelectorAll(selector)].filter((e) => e.closest(side) && e.checkVisibility());
+      const column = middle(shown(".interspan-nav-name .interspan-button:not(.interspan-nav-actions *) svg")[0]);
+      const named = (e) => e.closest("a, button").getAttribute("aria-label") ?? e.closest("a, button").textContent;
+      const button = matchMedia("(hover: hover)").matches ? shown(".interspan-nav-actions:last-child svg, li > .interspan-nav-actions svg") : [];
+      const middles = [...shown('.interspan-nav-badge > [data-tone="unread"]'), ...button].filter((e) => Math.abs(middle(e) - column) > 0.5);
+      const ends = shown('.interspan-nav-badge > :not([data-tone="unread"], .interspan-nav-count)').filter((e) => Math.abs(e.getBoundingClientRect().right - column - 8) > 0.5);
+      return [shown(".interspan-nav-badge").length, ...[...middles, ...ends].map(named)].join();
+    };
+    const browser = p.context().browser();
+    for (const [what, side, options] of [
+      ["with a mouse", ".interspan-sidebar", { viewport: { width: 1300, height: 900 } }],
+      ["on a tablet", ".interspan-sidebar", { viewport: { width: 1180, height: 900 }, hasTouch: true, isMobile: true }],
+      ["in a phone's menu", ".interspan-menu", { viewport: { width: 390, height: 900 }, hasTouch: true, isMobile: true }],
+      ["in a narrow window's menu", ".interspan-menu", { viewport: { width: 390, height: 900 } }],
+    ]) {
+      const page = await browser.newPage(options);
+      await page.goto(p.url());
+      await page.evaluate(() => window.show("rowEnds"));
+      if (side === ".interspan-menu") await page.getByRole("button", { name: "Menu", exact: true }).click();
+      for (const folder of await page.locator(`${side} .interspan-nav-folder > button`).all()) await folder.click();
+      await is(`All rows end in one column ${what}`, (it) => it, "15", await page.evaluate(off, side));
+      if (what === "with a mouse") {
+        const row = (name) => page.locator(side).getByRole("link", { name }).first();
+        const turns = () => page.evaluate(() => [...document.querySelectorAll(".interspan-sidebar li[data-actions]")].slice(0, 2).map((li) => [li.querySelector(":scope > a > .interspan-nav-badge"), li.querySelector(":scope > .interspan-nav-actions")].map((e) => getComputedStyle(e).opacity).join("")).join());
+        await row("channel thread unread, menu").hover();
+        await page.waitForTimeout(300);
+        await is("A row's mark and its menu take turns, and a row inside does not turn the one over it", (it) => it, "10,01", await turns());
+      }
+      await page.close();
+    }
+  },
   async openItems(p, is) {
     const rows = () => [...document.querySelectorAll(":is(.interspan-sidebar, .interspan-menu[data-open]) li > a")].filter((e) => e.checkVisibility()).map((e) => e.textContent).join();
     const sides = () => {
@@ -289,6 +342,16 @@ const uses = {
       const rows = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length);
       return `${rows.length} rows, ${rows.filter((e) => e.getBoundingClientRect().height > line || e.getBoundingClientRect().right > innerWidth).length} off`;
     }, "13 rows, 0 off");
+    await is("No name is clipped through its letters: each box holds the whole line", () => {
+      const clipped = [...document.querySelectorAll(".interspan-menu .interspan-nav *")].filter((e) => e.checkVisibility() && getComputedStyle(e).overflowX === "clip" && [...e.childNodes].some((n) => n.nodeType === 3) && !e.matches(".interspan-badge"));
+      const cut = clipped.filter((e) => {
+        const words = document.createRange(), box = e.getBoundingClientRect();
+        words.selectNodeContents(e);
+        const ink = words.getBoundingClientRect();
+        return ink.top < box.top - 0.5 || ink.bottom > box.bottom + 0.5;
+      });
+      return [clipped.length > 10, ...cut.map((e) => e.textContent)].join();
+    }, "true");
     await is("Rows stand 44 apart, a group's name with them, and 16 more stands between groups", () => {
       const middle = (e) => { const { top, bottom } = e.getBoundingClientRect(); return (top + bottom) / 2; };
       const all = [...document.querySelectorAll(".interspan-menu .interspan-nav :is(a, li > button), .interspan-menu .interspan-nav-name")].filter((e) => e.getClientRects().length).map(middle);
@@ -1358,6 +1421,16 @@ const uses = {
     await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
     await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
   },
+  async radar(p, is) {
+    const d = ([i, part]) => document.querySelectorAll(".interspan-radar")[i].querySelector(`.interspan-radar-${part}`)?.getAttribute("d");
+    await is("A value is as far out as it is large, and none is past the edge", d, "M86.6 0L129.9 75L86.6 100L86.6 200L34.6 130L52 80Z", [0, "field"]);
+    await is("What is not measured is no corner, and no edge runs to it", d, "M86.6 0L129.9 75M86.6 200L34.6 130M34.6 130L52 80M52 80L86.6 0", [1, "edge"]);
+    await is("It reads as not counted", () => document.querySelectorAll(".interspan-radar")[1].querySelectorAll(".interspan-radar-value")[2].textContent, "—Not counted");
+    await is("A chart that loads is as tall as one that is drawn", () => new Set([...document.querySelectorAll(".interspan-radar")].map((e) => e.offsetHeight)).size, 1);
+    await is("A name at a side stands level with its corner", () => { const box = (e) => e.getBoundingClientRect(), svg = box(document.querySelector(".interspan-radar-svg")), part = box(document.querySelectorAll(".interspan-radar-part")[1]); return Math.abs(svg.top + svg.height / 4 - (part.top + part.bottom) / 2) < 8; }, true);
+    await p.getByRole("button", { name: "C" }).click();
+    await is("A name pressed is the one chosen", () => [...document.querySelectorAll('.interspan-radar-part[aria-pressed="true"]')].map((e) => e.textContent).join(), "C0");
+  },
   async heat(p, is) {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
     const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
@@ -1576,7 +1649,7 @@ const uses = {
   },
 };
 
-export async function measureBehavior(browser, eq) {
+export async function measureBehavior(browser, eq, only = Object.keys(uses)) {
   const code = {};
   for (const framework of ["react", "solid"]) code[framework] = await bundle(framework);
   const style = await readFile(at("../packages/react/dist/style.css"), "utf8");
@@ -1585,11 +1658,11 @@ export async function measureBehavior(browser, eq) {
     const isScript = path in code;
     if (!isScript && path !== "style.css" && !path.endsWith("-page")) return response.writeHead(404).end();
     response.setHeader("content-type", isScript ? "text/javascript" : path === "style.css" ? "text/css" : "text/html; charset=utf-8");
-    response.end(isScript ? code[path] : path === "style.css" ? style : `<!doctype html><html lang="en"><link rel="stylesheet" href="/style.css"><body class="interspan" style="margin:0"><div id="root"></div><script src="/${path.replace("-page", "")}"></script>`);
+    response.end(isScript ? code[path] : path === "style.css" ? style : `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><body class="interspan" style="margin:0"><div id="root"></div><script src="/${path.replace("-page", "")}"></script>`);
   });
   await new Promise((listening) => server.listen(0, listening));
   const base = `http://localhost:${server.address().port}`;
-  const jobs = Object.keys(code).flatMap((framework) => Object.keys(uses).map((name) => [framework, name]));
+  const jobs = Object.keys(code).flatMap((framework) => only.map((name) => [framework, name]));
   const work = async () => {
     for (let job = jobs.shift(); job; job = jobs.shift()) {
       const [framework, name] = job;

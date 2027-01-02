@@ -49,10 +49,10 @@ Defaults cover the common case: a Button is small and secondary, Text is body si
 | Forms | Checkbox, DecorationPicker, Dropzone, EmojiPicker, Field, FileButton, Filters, Form, OneTimeCode, Picker, RadioGroup, Segmented, Select, Slider, Stepper, Switch, ThemePicker, Toolbar, Writing |
 | Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
 | Text | Accordion, Amount, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Name, Prose, Quote, Sidenote, Steps, Text, Time |
-| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, MonthCalendar, ProfileBanner, ProviderLogo, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkStatus, WorkTag, YearCalendar |
+| Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, MonthCalendar, ProfileBanner, ProfileHeader, ProviderLogo, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkStatus, WorkTag, YearCalendar |
 | Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageMedia, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
 | Overlays | Dialog, Popover, Toast, Tooltip |
-| Charts | AreaChart, BarChart, ChartPanel, Heatmap, LineChart, Meter, Progress, Sparkline, Stat, Summary, TopLists, from `@interspan/solid/charts` |
+| Charts | AreaChart, BarChart, ChartPanel, Heatmap, LineChart, Meter, Progress, RadarChart, Sparkline, Stat, Summary, TopLists, from `@interspan/solid/charts` |
 | Code colors | `highlight` from `@interspan/solid/highlight`, with `shiki` |
 | Diagrams | `drawDiagram` from `@interspan/solid/diagram`, with `mermaid` |
 

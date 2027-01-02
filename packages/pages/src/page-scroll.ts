@@ -23,13 +23,19 @@ export function observeAppScroll(page: HTMLElement, onBack: (back: { name: strin
   };
   // A header in the title's row shows the title once the work has scrolled under it (phone-header.css).
   const hasTitle = page.dataset.phoneHeader === "title";
-  const scrolled = () => header.toggleAttribute("data-scrolled", window.scrollY > 0);
+  // The name on a ProfileHeader is read there until it has gone under the header.
+  const scrolled = () => {
+    header.toggleAttribute("data-scrolled", window.scrollY > 0);
+    const person = main.querySelector(".interspan-profile-header h1");
+    if (person) header.dataset.title = person.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom ? (person.textContent ?? "") : "";
+  };
   let wasBack = "";
   const name = () => {
-    const title = main.querySelector(".interspan-heading[data-page-title]");
+    const title = main.querySelector(".interspan-heading[data-page-title], .interspan-profile-header");
     const back = title?.querySelector(":scope > .interspan-heading-back");
     const next = { name: back?.getAttribute("aria-label") ?? "", href: back?.getAttribute("href") ?? "" };
     header.dataset.title = title?.querySelector(".interspan-heading-title")?.textContent ?? "";
+    scrolled();
     if (wasBack === next.name + next.href) return;
     wasBack = next.name + next.href;
     onBack(back ? next : null);
