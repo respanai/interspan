@@ -1,4 +1,4 @@
-import { Avatar, Link, Text } from "interspan/pages";
+import { Avatar, BrandMark, Link, Text } from "interspan/pages";
 
 export default function Example() {
   return (
@@ -19,7 +19,11 @@ export default function Example() {
       <Link variant="tag" href="/pages/avatar/" icon={<Avatar name="Carol Reed" size="small" />}>
         Carol
       </Link>{" "}
-      about them.
+      about them. The fix is{" "}
+      <Link variant="tag" tone="success" href="https://github.com/" icon={<BrandMark name="github" decorative />}>
+        #365 merged
+      </Link>
+      .
     </Text>
   );
 }

@@ -1,7 +1,7 @@
 export { Text, type TextSize, type TextTone } from "./text";
 export { Stack, Row, Controls, Dock, Beside, Narrow, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
-export { Link, Mention, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
+export { Link, Mention, LinkProvider, Anchor, type LinkTone, type LinkVariant, type AnchorProps } from "./link";
 export type { LinkOpening } from "./link-opening";
 export type { DataProps, FieldPassThroughProps, PassThroughProps } from "./flag";
 export { Table, type TableColumn, type TableGroup, type TablePaging, type TableRow, type TableSelection, type TableSort, type TableState } from "./table";
