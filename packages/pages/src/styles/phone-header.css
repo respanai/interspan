@@ -1,13 +1,23 @@
 /* Page phoneHeader: where an app's header stands on a phone. Last, over what the page, heading and chat sheets say. */
 /* The header in the title's row (Page phoneHeader="title"): on a phone an app has no bar over its work. The page's title
-   starts at the window's top, and the main action and the menu stand at the end of its line, both as icons. They hold
-   there while the work scrolls: the header lies over the title's row, clear until then, and shows the title in the place
-   it left (page-scroll.ts). The logo comes back at the head of the open menu. */
+   starts at the window's top, with the menu's button before it and the main action, as its icon, at the end of its line. They
+   hold there while the work scrolls: the header lies over the title's row, clear until then, and shows the title in the place
+   it left (page-scroll.ts). The open menu is as tall as the window, with the logo at its head. */
 @media (max-width: 639px) {
   .interspan-page[data-phone-header="title"] {
     --interspan-page-top: 0%;
-    /* The room two icons take at the line's end: two targets, less what the menu's hangs past the edge. */
-    --interspan-page-tools: calc(var(--interspan-size-target) * 2 - (var(--interspan-size-target) - var(--interspan-size-mark)) / 2);
+    /* The room the menu's mark takes before the title, and before its way back, whose own target starts where the menu's ends. */
+    --interspan-page-lead: calc(var(--interspan-size-mark) + var(--interspan-space-12));
+    --interspan-page-lead-back: calc((var(--interspan-size-target) + var(--interspan-size-mark)) / 2);
+    --interspan-page-tools: 0%;
+  }
+  /* The room the action takes at the line's end: a target, less what it hangs past the edge so its icon ends there. */
+  .interspan-page[data-phone-header="title"]:has(> .interspan-header .interspan-header-actions) {
+    --interspan-page-hang: calc((var(--interspan-size-target) - var(--interspan-size-icon)) / 2);
+    --interspan-page-tools: calc(var(--interspan-size-target) - var(--interspan-page-hang));
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions:has(> .interspan-button > .interspan-button-icon) {
+    margin-inline-end: calc(var(--interspan-page-hang) * -1);
   }
   .interspan-page[data-phone-header="title"] > .interspan-header {
     margin-block-end: calc(var(--interspan-size-header) * -1);
@@ -19,7 +29,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    padding-inline-end: calc(var(--interspan-page-tools) + var(--interspan-space-8));
+    padding-inline: var(--interspan-page-lead) calc(var(--interspan-page-tools) + var(--interspan-space-8));
     font: var(--interspan-font-title);
     line-height: var(--interspan-size-header);
     letter-spacing: var(--interspan-tracking-title);
@@ -41,29 +51,61 @@
     display: flex;
     position: absolute;
     inset-block: 0;
-    inset-inline-start: 0;
+    inset-inline-start: var(--interspan-page-lead-back);
     align-items: center;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header[data-scrolled]:has(.interspan-header-back)::before {
-    padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-12));
+    padding-inline-start: calc(var(--interspan-page-lead-back) + var(--interspan-size-icon) + var(--interspan-space-12));
   }
   .interspan-page[data-phone-header="title"] > .interspan-header > .interspan-header-home {
     display: none;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header > .interspan-header-end {
-    margin-inline-start: auto;
     gap: 0;
     pointer-events: auto;
   }
+  .interspan-page[data-phone-header="title"] > .interspan-header > .interspan-header-menu {
+    pointer-events: auto;
+  }
   .interspan-page[data-phone-header="title"] > .interspan-header[data-open] {
-    background: var(--interspan-color-bg);
+    z-index: 3;
     pointer-events: auto;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header[data-open]::before {
     display: none;
   }
-  .interspan-page[data-phone-header="title"] > .interspan-header[data-open] > .interspan-header-home {
+  /* The cross and the search belong to the menu: they show once it stands, not over its logo as it comes or goes. */
+  .interspan-page[data-phone-header="title"] > .interspan-header[data-open] :is(.interspan-header-menu, .interspan-command-trigger) {
+    animation: interspan-menu-stands var(--interspan-duration-arrive);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-header[data-open][data-menu-drawn] :is(.interspan-header-menu, .interspan-command-trigger) {
+    opacity: 0;
+  }
+  /* The menu starts at the window's top, so it covers the title's row as it comes. Its first line holds the logo over the list. */
+  .interspan-page[data-phone-header="title"] > .interspan-menu {
+    inset-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-brand {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    order: -1;
     display: flex;
+    flex: none;
+    align-items: center;
+    block-size: var(--interspan-size-header);
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+    margin-block-end: calc(var(--interspan-space-24) - var(--interspan-space-40));
+    padding-inline-start: calc(var(--interspan-layout-margin) + var(--interspan-page-lead));
+    border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+    box-sizing: border-box;
+    background: var(--interspan-color-bg);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu::before {
+    inset-block-start: var(--interspan-size-header);
+    margin-block: calc(var(--interspan-space-24) * -1) calc(var(--interspan-space-40) * -1);
   }
   /* A search that stands beside the logo in the sidebar stands there in the open menu too, as an icon, and gives up its row. */
   .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header[data-open] .interspan-command-trigger:has(> .interspan-command-trigger-icon) {
@@ -130,13 +172,14 @@
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-back {
     grid-column: 1;
     align-self: center;
-    margin-inline-end: var(--interspan-space-12);
+    margin-inline: var(--interspan-page-lead-back) var(--interspan-space-12);
   }
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > :is(.interspan-heading-title, .interspan-heading-name) {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
     margin-block: 0;
+    margin-inline-start: var(--interspan-page-lead);
     margin-inline-end: calc(var(--interspan-page-tools) + var(--interspan-space-8));
     font: var(--interspan-font-title);
     letter-spacing: var(--interspan-tracking-title);
@@ -148,6 +191,9 @@
     white-space: nowrap;
     overflow: clip visible;
     text-overflow: ellipsis;
+  }
+  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-back ~ :is(.interspan-heading-title, .interspan-heading-name) {
+    margin-inline-start: 0;
   }
   /* The name comes first: badges take the room it leaves, and those that find none step out whole. */
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-name {
@@ -167,7 +213,7 @@
     block-size: 100%;
     margin-inline-end: calc(-1 * var(--interspan-space-8));
   }
-  /* Icons of the page's own go before the two. */
+  /* Icons of the page's own go before it. */
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-actions {
     grid-column: 3;
     grid-row: 1;
@@ -217,5 +263,11 @@
   }
   .interspan-page[data-phone-header="title"][data-layout="screen"] .interspan-page-main > .interspan-callout {
     margin-block-start: var(--interspan-size-header);
+  }
+}
+@keyframes interspan-menu-stands {
+  0%,
+  75% {
+    opacity: 0;
   }
 }
