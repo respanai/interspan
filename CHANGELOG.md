@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.205.0 (2027-01-02)
+
+A new version that is hard to miss
+
+- Heatmap: `standard`, one number for what a strong cell holds. Each third of it is a step, and from it on a cell takes the bands. Without it a chart's cells are still ranked among themselves.
+- Page: `update` is a blue button with a rocket that lifts off as it comes and under a pointer. In the sidebar it stands over the account; on a phone it is in the title's row, as its word and the rocket, or the rocket alone where the title needs the room.
+- The same in `@interspan/solid`.
+
 ## 0.204.0 (2027-01-02)
 
 A person's page starts with them
