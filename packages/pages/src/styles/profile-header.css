@@ -173,11 +173,11 @@
   .interspan-profile-header {
     --interspan-profile-cell: calc(var(--interspan-space-12) / 4);
   }
-  /* In an app whose header stands in the title's row, the way back does too. */
+  /* In an app whose header stands in the title's row, the way back does too, after the menu's button. */
   .interspan-page[data-phone-header="title"] .interspan-profile-header > .interspan-heading-back {
     position: absolute;
     inset-block-start: calc(var(--interspan-size-header) * -1);
-    inset-inline-start: 0;
+    inset-inline-start: var(--interspan-page-lead-back);
     block-size: var(--interspan-size-header);
     margin: 0;
   }
