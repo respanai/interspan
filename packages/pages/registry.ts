@@ -81,7 +81,7 @@ export const registry = {
   "message-comments": { files: ["message-comments.tsx", "comments-place.ts", "styles/message-comments.css"] },
   "message-media": { files: ["message-media.tsx", "video-time.ts", "styles/message-media.css"] },
   "chat-reference": { files: ["chat-reference.tsx", "styles/chat.css"], needs: ["link", "provider-logo", "issue-key"] },
-  "agent-workspace": { files: ["agent-workspace.tsx", "styles/agent-workspace.css"], needs: ["app-frame", "button", "message-comments"] },
+  "agent-workspace": { files: ["agent-workspace.tsx", "keyboard.ts", "long-press.ts", "styles/agent-workspace.css"], needs: ["app-frame", "button", "message-comments"] },
   "app-frame": { files: ["app-frame.tsx", "styles/app-frame.css"], needs: ["scroll-area"] },
   "side-panel": { files: ["side-panel.tsx", "side-panel-place.ts", "tab-stops.ts", "styles/side-panel.css"], needs: ["button", "scroll-area", "text", "page"] },
   inspector: { files: ["inspector.tsx", "dialog-place.ts", "long-press.ts", "sheet-beside.ts", "styles/inspector.css"], needs: ["badge", "issue-key", "scroll-area", "tabs", "text", "layout"] },

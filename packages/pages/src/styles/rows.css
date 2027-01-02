@@ -420,7 +420,7 @@
 @media (max-width: 639px) {
   .interspan-rows[data-open]:not([data-across]) .interspan-rows-head > .interspan-badge[data-tone="unread"] {
     position: absolute;
-    inset-inline-start: calc(var(--interspan-rows-edge) - var(--interspan-space-16));
+    inset-inline-start: calc(var(--interspan-rows-edge) - (var(--interspan-layout-margin) + var(--interspan-size-square)) / 2);
   }
   /* A status stands on the title's line and unread with it. An icon and a face center on the row, so unread does too. */
   .interspan-rows[data-open]:not([data-across], [data-status]) .interspan-rows-head > .interspan-badge[data-tone="unread"] {

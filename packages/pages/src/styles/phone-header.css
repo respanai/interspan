@@ -5,6 +5,9 @@
 @media (max-width: 639px) {
   .interspan-page[data-phone-header="title"] {
     --interspan-page-top: 0%;
+    /* One bar on a phone: as high as the head of an inspector that fills the window (inspector.css), with its type and margins. What opens over a page and leaves it moves nothing. */
+    --interspan-size-header: calc(var(--interspan-size-target) + var(--interspan-size-line));
+    --interspan-layout-margin: var(--interspan-space-16);
     /* The room the menu's mark takes before the title, and before its way back, whose own target starts where the menu's ends. */
     --interspan-page-lead: calc(var(--interspan-size-mark) + var(--interspan-space-12));
     --interspan-page-lead-back: calc((var(--interspan-size-target) + var(--interspan-size-mark)) / 2);
@@ -33,9 +36,9 @@
     inset: 0 calc(var(--interspan-layout-margin) * -1);
     z-index: -1;
     padding-inline: calc(var(--interspan-layout-margin) + var(--interspan-header-start)) calc(var(--interspan-layout-margin) + var(--interspan-page-tools) + var(--interspan-space-8));
-    font: var(--interspan-font-title);
+    font: var(--interspan-font-heading);
     line-height: var(--interspan-size-header);
-    letter-spacing: var(--interspan-tracking-title);
+    letter-spacing: var(--interspan-tracking-heading);
     color: var(--interspan-color-text);
     white-space: nowrap;
     overflow: hidden;
@@ -243,11 +246,13 @@
     margin-block: 0;
     margin-inline-start: var(--interspan-page-lead);
     margin-inline-end: calc(var(--interspan-page-tools) + var(--interspan-space-8));
-    font: var(--interspan-font-title);
-    letter-spacing: var(--interspan-tracking-title);
+    font: var(--interspan-font-heading);
+    letter-spacing: var(--interspan-tracking-heading);
   }
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) .interspan-heading-title {
     display: block;
+    font: var(--interspan-font-heading);
+    letter-spacing: var(--interspan-tracking-heading);
     padding-block: 0;
     margin-block: 0;
     white-space: nowrap;
@@ -295,6 +300,15 @@
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-actions .interspan-button[data-icon-only] {
     justify-content: center;
   }
+  /* The last icon, not its target, ends on the page's edge, as those of PageActions do (page-actions.css). */
+  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-actions:has(> .interspan-button[data-icon-only]:last-child) {
+    margin-inline-end: calc(var(--interspan-page-tools) - var(--interspan-page-hang, var(--interspan-space-8)));
+  }
+  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-actions > .interspan-button[data-icon-only]:last-child {
+    --page-actions-cut: calc((var(--interspan-size-target) - var(--interspan-size-icon)) / 2 - var(--interspan-space-8));
+    inline-size: calc(var(--interspan-size-target) - var(--page-actions-cut));
+    padding-inline: var(--page-actions-cut) 0;
+  }
   /* Actions with words take the row under the title. */
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-actions:has(:is(.interspan-button-label, .interspan-segmented, .interspan-file-button, .interspan-field, .interspan-select, .interspan-control-column, .interspan-text):not([popover] *)) {
     grid-column: 1 / -1;
@@ -310,7 +324,7 @@
     display: none;
   }
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-description {
-    margin-block-start: calc(var(--interspan-space-12) * -1);
+    margin-block-start: calc(var(--interspan-space-4) * -1);
   }
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-tools {
     margin-block-start: var(--interspan-space-16);
