@@ -325,6 +325,18 @@
       },
       "$description": "An honor's edge"
     },
+    "update": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.56,
+          0.19,
+          268
+        ],
+        "hex": "#4668e2"
+      },
+      "$description": "A new version waits: the button that brings it, under white words in both modes"
+    },
     "honor-ground": {
       "$value": {
         "colorSpace": "oklch",
@@ -1045,6 +1057,17 @@
           195
         ],
         "hex": "#0f9293"
+      }
+    },
+    "update": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.56,
+          0.19,
+          268
+        ],
+        "hex": "#4668e2"
       }
     },
     "honor-ground": {

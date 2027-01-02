@@ -8,7 +8,7 @@ import type { AwardTier } from "./pixels";
 export const PixelsOpen = createContext(true);
 
 /** A pixel picture that moves (pixel-player.ts). It says nothing, so a screen reader passes it by. */
-export function PixelCanvas(props: { className: string; picture: { draw: Drawing; still: number }; tier?: AwardTier; cells?: number }) {
+export function PixelCanvas(props: { className: string; picture: { draw: Drawing; still: number; loop?: number }; tier?: AwardTier; cells?: number }) {
   const { picture, tier, cells } = props;
   const opens = useContext(PixelsOpen);
   const canvas = useRef<HTMLCanvasElement>(null);

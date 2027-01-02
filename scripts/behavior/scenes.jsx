@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { BarChart, ChartPanel, Heatmap, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -29,6 +29,16 @@ const asSafari = () => {
 const panelRows = Array.from({ length: 120 }, (_, i) => ({ route: `route-${i + 1}`, cost: (i * 37) % 120, calls: i === 3 ? null : i + 0.25 }));
 panelRows[0].route = "=SUM(A1)";
 
+const update = (title) => (
+  <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+    actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+    links={[{ name: "Inbox", href: "/inbox" }]}
+    update={{ name: "Reload to update", short: "Update", onSelect: tell("update") }}
+    account={{ name: "Ada", items: [{ name: "Settings", href: "/settings" }] }}>
+    <Heading title={title} />
+    <Text>Text</Text>
+  </Page>
+);
 const scenes = {
   // An app with no bar over its work on a phone: the action and the menu stand in the title's row.
   phoneHeader: () => (
@@ -37,6 +47,16 @@ const scenes = {
       nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
       <Heading title="Recall on the very longest calls" back={{ name: "Plans", href: "#plans" }} description="What it is for."
         actions={<><Button onClick={nothing}>Sync</Button><Button onClick={nothing}>New step</Button></>} />
+      {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
+    </Page>
+  ),
+  // A person's page: its title is the name on their card.
+  profileHeader: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+      nav={{ groups: [{ name: "Work", items: [{ name: "People", href: "/people" }] }], current: "/people" }}>
+      <I.ProfileHeader name="Maya Patel" back={{ name: "People", href: "#people" }} scene={{ art: "crown", tier: "epic" }} decoration={{ art: "crown", tier: "epic" }}
+        facts={["Platform", "San Francisco"]} actions={<Button size="small" onClick={nothing}>Ask</Button>} stats={[{ name: "Level", value: 12, note: "60 XP to 13", part: 0.75 }, { name: "Streak", value: 41 }]} />
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
@@ -65,6 +85,9 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
+  // A new version waits, on a page with a short title and on one with a long one.
+  updateButton: () => update("Work"),
+  updateButtonTight: () => update("Recall on the very longest calls"),
   // A primary action alone over the places: a filled row on a desk, at the foot of the open menu on a phone.
   primaryAction: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
@@ -142,6 +165,26 @@ const scenes = {
         <Text>general</Text>
       </Page>
     );
+  },
+  // Every kind of row that ends in something, for the one column they end in.
+  rowEnds: () => {
+    const icon = () => <svg viewBox="0 0 16 16" />, unread = { label: "Unread", tone: "unread" }, away = { label: "OOO", tone: "warning" }, actions = [{ name: "Mute", onSelect: nothing }];
+    const rows = (kind) => [
+      { name: `${kind} unread`, href: `/${kind}/1`, icon: icon(), badge: unread },
+      { name: `${kind} unread, menu`, href: `/${kind}/2`, icon: icon(), badge: unread, actions, open: true, items: [
+        { name: `${kind} thread unread`, href: `/${kind}/3`, badge: unread }, { name: `${kind} thread unread, menu`, href: `/${kind}/4`, badge: unread, actions }] },
+      { name: `${kind} tag`, href: `/${kind}/5`, icon: icon(), badge: away }, { name: `${kind} tag, menu`, href: `/${kind}/6`, icon: icon(), badge: away, actions },
+      { name: `${kind} face`, href: `/${kind}/7`, icon: <I.Avatar name="Maya" size="small" kind="person" />, badge: unread },
+      { name: `${kind} folder`, icon: icon(), badge: unread, items: [{ name: `${kind} inside`, href: `/${kind}/8`, badge: unread, actions }] },
+    ];
+    return <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" search={<I.Command items={[]} />} actions={<I.Button icon={icon()} iconRight={<I.Kbd>N</I.Kbd>}>New chat</I.Button>}
+      links={[{ name: "Inbox", href: "/inbox", icon: icon(), unread: 3 }, { name: "People", href: "/people", icon: icon() }]}
+      nav={{ current: "/none", groups: [
+        { name: "Channels", open: true, onOpenChange: nothing, onAction: nothing, actions, items: rows("channel") },
+        { name: "People", items: rows("person").filter((r) => !r.actions) },
+      ] }}>
+      <Text>Work</Text>
+    </Page>;
   },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
@@ -221,6 +264,15 @@ const scenes = {
       <Heatmap label="Loading" by="day" data={undefined} />
       <Heatmap label="Empty" by="day" data={[]} />
       <Heatmap label="New year" by="day" data={[{ day: "2026-12-30", value: 0, off: "Away" }, { day: "2026-12-31", value: 2, messages: 2, commits: 0, off: "Away" }, { day: "2027-01-01", value: 5, messages: 4, commits: 1 }]} parts={[{ key: "messages", name: "Messages" }, { key: "commits", name: "Commits" }]} partial />
+    </div>;
+  },
+  radar: () => {
+    const [chosen, choose] = useValue("B");
+    const parts = [["A", 100], ["B", 50], ["C", 0], ["D", 140], ["E", 60], ["F", 40]].map(([name, value]) => ({ name, value }));
+    return <div id="radar" style={{ width: "342px" }}>
+      <RadarChart label="All" names={{ own: "You", middle: "Typical" }} data={parts} value={chosen()} onChange={(name) => choose(() => name)} />
+      <RadarChart label="Open" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => (p.name === "C" ? { ...p, value: null } : p))} />
+      <RadarChart label="Loading" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => ({ name: p.name, value: undefined }))} />
     </div>;
   },
   // Two years of days, and one of them at a time.
