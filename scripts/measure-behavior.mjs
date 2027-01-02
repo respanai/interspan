@@ -1676,6 +1676,7 @@ const uses = {
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
     const week = () => { const f = document.querySelectorAll("figure")[5]; return [...f.querySelectorAll(".interspan-chart-heat")].map((e) => `${e.dataset.step}${e.dataset.band ?? ""}:${[...e.getAttribute("d").matchAll(/M/g)].length}`).filter((step) => !step.startsWith("5")).join(" ") + ` ${[...f.querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).join("")} ${f.querySelector(".interspan-chart-plot").offsetHeight}`; };
+    await is("A week starts where its chart does", () => { const f = document.querySelectorAll("figure")[5], plot = f.querySelector(".interspan-chart-plot"), left = (e) => e.getBoundingClientRect().left; return left(plot) - left(plot.closest(".interspan-chart")); }, 0);
     await is("A week is seven days in a line from Monday, the ones to come bare", week, "0:5 3:1 MonTueWedThuFriSatSun 24");
     await plot(5).focus();
     await p.keyboard.press("Home");

@@ -38,7 +38,10 @@
 .interspan-chart[data-kind="hour"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
 }
-/* One week is a line of seven, wider than tall. */
+/* One week is a line of seven, wider than tall. No weekday stands beside it, so it starts where its surroundings do. */
+.interspan-chart[data-kind="week"] > .interspan-chart-values {
+  display: none;
+}
 .interspan-chart[data-kind="week"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
   max-inline-size: calc(7 * var(--interspan-space-40));
