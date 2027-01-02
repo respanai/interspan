@@ -1,3 +1,4 @@
+import { Avatar } from "./avatar";
 import { compact, type ChartFormat } from "./chart-format";
 import { flag } from "./flag";
 import { say } from "./words";
@@ -85,5 +86,89 @@ export function Share(props: {
         <span className="interspan-share-fill" style={{ inlineSize: `${part * 100}%` }} />
       </span>
     </span>
+  );
+}
+
+/** One thing measured of two people, each from 0 to 100. null: not measured. Left out while loading. */
+export type VersusRow = { name: string; own: number | null | undefined; other: number | null | undefined };
+/** One of the two: their name, and their picture. */
+export type VersusSide = { name: string; src?: string };
+
+/**
+ * Two people side by side, one line for each thing measured: their numbers at the ends, and bars that grow from the middle.
+ * The higher number is in ink. Beside a RadarChart with `against`, in the same colors.
+ */
+export function Versus(props: {
+  /** What is compared, for screen readers. */
+  label: string;
+  /** Who stands at the start, in blue. */
+  own: VersusSide;
+  /** Who stands at the end, in ink. */
+  other: VersusSide;
+  /** A line each, in order. */
+  rows: readonly VersusRow[];
+}) {
+  const { own, other } = props;
+  const words = (n: number | null | undefined) => (typeof n === "number" ? String(Math.round(n)) : say("Not counted"));
+  const number = (n: number | null | undefined, against: number | null | undefined) => (
+    <span className="interspan-versus-value" data-behind={flag(typeof n !== "number" || (typeof against === "number" && Math.round(n) < Math.round(against)))}>
+      {typeof n === "number" ? Math.round(n) : n === null ? "—" : "\u00a0"}
+    </span>
+  );
+  const bar = (n: number | null | undefined) => (
+    <span className="interspan-versus-track">
+      <span className="interspan-versus-fill" style={{ inlineSize: `${Math.min(100, Math.max(0, n ?? 0))}%` }} />
+    </span>
+  );
+  return (
+    <figure className="interspan-versus" aria-label={props.label}>
+      <figcaption className="interspan-versus-heads">
+        <Avatar {...own} showName />
+        <Avatar {...other} showName />
+      </figcaption>
+      <ul className="interspan-versus-rows">
+        {props.rows.map((row) => (
+          <li key={row.name}>
+            <span className="interspan-visually-hidden">{`${row.name}: ${own.name} ${words(row.own)}, ${other.name} ${words(row.other)}`}</span>
+            <span className="interspan-versus-row" aria-hidden="true">
+              {number(row.own, row.other)}
+              <span className="interspan-meter-label">{row.name}</span>
+              {number(row.other, row.own)}
+              {bar(row.own)}
+              {bar(row.other)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+/** Where something stands from 0 to 100, how far its next level is, and what takes it there. The step is the blue part of the bar. */
+export function NextLevel(props: {
+  /** What it is, in a word or two. */
+  label: string;
+  /** Where it stands. */
+  value: number;
+  /** The next level. */
+  next: number;
+  /** What takes it there, in a few words, with the amount now and then. */
+  how: string;
+}) {
+  const at = (n: number) => `${Math.min(100, Math.max(0, n))}%`;
+  return (
+    <div className="interspan-next-level">
+      <div className="interspan-meter-head">
+        <span className="interspan-meter-label">{props.label}</span>
+        <span className="interspan-versus-value">
+          {Math.round(props.value)} → <span className="interspan-next-level-to">{Math.round(props.next)}</span>
+        </span>
+      </div>
+      <div className="interspan-versus-track" aria-hidden="true">
+        <span className="interspan-next-level-step" style={{ inlineSize: at(props.next) }} />
+        <span className="interspan-next-level-fill" style={{ inlineSize: at(props.value) }} />
+      </div>
+      <p className="interspan-next-level-how">{props.how}</p>
+    </div>
   );
 }

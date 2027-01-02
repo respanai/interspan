@@ -5508,7 +5508,12 @@
   },
   "names": {
    "required": true,
-   "doc": "Whose shape it is, and what the dashed hexagon halfway out stands for.",
+   "doc": "Whose shape it is, and what the dashed hexagon halfway out stands for. With `against`, `middle` is whose shape that is.",
+   "type": ""
+  },
+  "against": {
+   "required": false,
+   "doc": "Someone else's six, in the same order: their shape is a line in ink, in place of the dashed hexagon. The numbers at the corners stay those of `data`.",
    "type": ""
   },
   "value": {
@@ -5754,6 +5759,28 @@
    "type": ""
   }
  },
+ "NextLevel": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a word or two.",
+   "type": ""
+  },
+  "value": {
+   "required": true,
+   "doc": "Where it stands.",
+   "type": ""
+  },
+  "next": {
+   "required": true,
+   "doc": "The next level.",
+   "type": ""
+  },
+  "how": {
+   "required": true,
+   "doc": "What takes it there, in a few words, with the amount now and then.",
+   "type": ""
+  }
+ },
  "Share": {
   "value": {
    "required": true,
@@ -5769,6 +5796,28 @@
    "required": false,
    "doc": "The whole is a goal: it can go past 100%.",
    "type": "boolean"
+  }
+ },
+ "Versus": {
+  "label": {
+   "required": true,
+   "doc": "What is compared, for screen readers.",
+   "type": ""
+  },
+  "own": {
+   "required": true,
+   "doc": "Who stands at the start, in blue.",
+   "type": ""
+  },
+  "other": {
+   "required": true,
+   "doc": "Who stands at the end, in ink.",
+   "type": ""
+  },
+  "rows": {
+   "required": true,
+   "doc": "A line each, in order.",
+   "type": ""
   }
  },
  "Progress": {
