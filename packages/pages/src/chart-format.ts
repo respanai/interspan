@@ -147,7 +147,7 @@ export function tickFormatter(scale: Scale, format: ChartFormat): (v: number) =>
   }
   if (format === "duration") {
     const top = Math.max(Math.abs(scale.lo), Math.abs(scale.hi));
-    const [div, suffix] = top >= 2 * MINUTE ? [MINUTE, "m"] : top >= 2000 ? [1000, " s"] : [1, " ms"];
+    const [div, suffix] = top >= 2 * HOUR && scale.step % HOUR === 0 ? [HOUR, "h"] : top >= 2 * MINUTE ? [MINUTE, "m"] : top >= 2000 ? [1000, " s"] : [1, " ms"];
     const d = decimalsFor(scale.step / div);
     return (v) => (v === 0 ? "0" : `${(v / div).toFixed(d)}${suffix}`);
   }

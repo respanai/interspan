@@ -13,6 +13,7 @@ export const WORDS = [
   "1 reply",
   "{label}. Arrow keys move along it, with Shift choose a range, and Enter zooms.",
   "{label}. Arrow keys move along it.",
+  "{label}. Arrow keys move the picture.",
   "Account",
   "Actions",
   "Actions for {name}",
@@ -235,6 +236,7 @@ export const WORDS = [
   "Width of {name}",
   "Workspaces",
   "{count}y",
+  "Zoom",
 ] as const;
 
 export type Word = (typeof WORDS)[number];

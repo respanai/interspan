@@ -2,6 +2,26 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.213.0 (2027-01-02)
+
+A day, a week or a month on one card
+
+- Link: `variant="tag"` is the name of one thing inside a sentence, such as a chat or a file: on a quiet fill, on one line, cut when it is long. `icon` stands before the name, here in place of on an inline link.
+- PictureCrop: the part of a picture that shows, such as a profile picture's. Drag it in its frame, and zoom with the slider, a wheel or two fingers. `onChange` gives the square to draw.
+- Recap: a pixel scene, one headline and a few parts, as wide as a phone.
+- RecapFigures: big numbers, each over a bar with a tick where the other one stands. RecapList: what was made, each with its mark in the color of how it stands.
+- A chart of durations that steps by whole hours counts in hours, 28h in place of 1680m.
+- The same in `@interspan/solid`.
+
+## 0.212.0 (2027-01-02)
+
+An issue's key before a title
+
+- IssueKey: how urgent an issue is, as bars, then its key in mono.
+- Rows, Command, ChatReference, Heading, Inspector and a page's nav: `issue` stands before the title. A rename leaves it out.
+- WorkBoard draws an issue's key in mono.
+- The same in `@interspan/solid`.
+
 ## 0.211.1 (2027-01-02)
 
 A panel with tabs scrolls again

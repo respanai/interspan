@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "org-chart", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "page-actions", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "org-chart", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "page-actions", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "recap", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -1080,6 +1080,10 @@ for (const width of [1100, 1440, 1920]) {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
     return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
+  eq("Faces start on one line down the page", await p.locator(".interspan-rows-end > .interspan-avatar-stack").evaluateAll((stacks) => {
+    const starts = stacks.map((stack) => stack.getBoundingClientRect().left);
+    return starts.length < 2 ? NaN : Math.max(...starts) - Math.min(...starts);
+  }), 0);
   eq("A mark stands level with its title", await p.locator('.interspan-rows[data-status="marks"] li:has(.interspan-rows-kind)').evaluateAll((rows) => Math.max(...rows.map((row) => {
     const [mark, title] = [".interspan-rows-status svg", ".interspan-rows-title"].map((name) => row.querySelector(name)).map((el) => { const at = el.getBoundingClientRect(); return at.top + at.height / 2; });
     return Math.abs(mark - title);

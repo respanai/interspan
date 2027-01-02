@@ -892,6 +892,30 @@ const uses = {
     await p.getByRole("slider").press("ArrowRight");
     await is("Controls show what the page holds, not what it refused", () => [...document.querySelectorAll("input:not([type=radio]), select")].map((e) => (e.type === "checkbox" ? e.checked : e.value)).join() + document.querySelector("[type=radio]:checked").value, "false,false,two,2two");
   },
+  async pictureCrop(p, is) {
+    await p.waitForFunction(() => window.square);
+    await is("A picture starts with its middle", () => window.square, "100,0,200");
+    const frame = p.getByRole("application");
+    const box = await frame.boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await p.mouse.move(x, y);
+    await p.mouse.down();
+    await p.mouse.move(x + box.width / 4, y + 40, { steps: 5 });
+    await is("A drag takes the picture along, and never off its edge", () => window.square, "50,0,200");
+    await p.mouse.move(x + box.width * 2, y, { steps: 5 });
+    await is("A drag goes on outside the frame", () => window.square, "0,0,200");
+    await p.mouse.up();
+    await p.mouse.move(x, y);
+    await is("It stays once let go", () => window.square, "0,0,200");
+    await p.getByRole("slider").press("End");
+    await is("Zoom keeps the middle", () => window.square, "80,80,40");
+    await frame.press("ArrowLeft");
+    await frame.press("Shift+ArrowUp");
+    await is("Arrow keys move the picture", () => window.square, "81,88,40");
+    await p.mouse.wheel(0, 2000);
+    await is("A wheel zooms", () => window.square.split(",")[2], "200");
+    await is("The slider follows", () => document.querySelector("[type=range]").value, "1");
+  },
   async ownControls(p, is) {
     await p.getByRole("switch").click();
     await p.getByRole("slider").press("ArrowRight");

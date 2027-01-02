@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.211.1/interspan-solid-0.211.1.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.213.0/interspan-solid-0.213.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -64,6 +64,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Form](https://interspan.respan.ai/pages/form.md): Fields, the buttons for them and a line under, set out so no page picks a gap.
 - [OneTimeCode](https://interspan.respan.ai/pages/one-time-code.md): One box per character.
 - [Picker](https://interspan.respan.ai/pages/picker.md): What a toolbar picks with: one look for one choice, many, or a span of days.
+- [PictureCrop](https://interspan.respan.ai/pages/picture-crop.md): The part of a picture that shows, set by dragging.
 - [RadioGroup](https://interspan.respan.ai/pages/radio-group.md): A label over a few choices, one of which is picked.
 - [Segmented](https://interspan.respan.ai/pages/segmented.md): A tool’s few modes side by side, one chosen.
 - [Select](https://interspan.respan.ai/pages/select.md): A label, one choice from a list and a place for one error, in a form. A toolbar uses Picker.
@@ -125,6 +126,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.
 - [ProfileHeader](https://interspan.respan.ai/pages/profile-header.md): A person’s page starts with them, as a player’s card does.
 - [ProviderLogo](https://interspan.respan.ai/pages/provider-logo.md): A model provider’s logo, as tall as the capitals beside it.
+- [Recap](https://interspan.respan.ai/pages/recap.md): How a day, a week or a month went, on one card that is read in seconds.
 - [Rows](https://interspan.respan.ai/pages/rows.md): A list of things, one per line: links to open, or rows to choose from beside their detail.
 - [ScrollArea](https://interspan.respan.ai/pages/scroll-area.md): A region that scrolls on its own and fades where there is more.
 - [SidePanel](https://interspan.respan.ai/pages/side-panel.md): A chat, or other help, that stays beside every page of an app.

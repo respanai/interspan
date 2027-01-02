@@ -84,6 +84,7 @@
 @import "./styles/writing.css";
 @import "./styles/file-grid.css";
 @import "./styles/dropzone.css";
+@import "./styles/picture-crop.css";
 @import "./styles/file-button.css";
 @import "./styles/heading.css";
 @import "./styles/page-actions.css";
@@ -100,6 +101,7 @@
 @import "./styles/award.css";
 @import "./styles/profile-banner.css";
 @import "./styles/profile-header.css";
+@import "./styles/recap.css";
 @import "./styles/decoration-picker.css";
 @import "./styles/empty-state.css";
 @import "./styles/prompt-box.css";

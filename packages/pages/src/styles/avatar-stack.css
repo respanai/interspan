@@ -23,17 +23,9 @@
 .interspan-avatar-stack-face {
   display: inline-flex;
 }
-/* Whose it is, whole and apart from the rest. */
+/* Whose it is, whole and apart from the rest, in a quiet ring: the gray of the words beside it. */
 .interspan-avatar-stack-face[data-role="owner"] .interspan-avatar-mark {
-  border-color: var(--interspan-color-text);
-}
-/* Its ring is twice as wide and lies over the picture, so the letters stay where the others have theirs. */
-.interspan-avatar-stack-face[data-role="owner"] .interspan-avatar-mark::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--interspan-size-line) * -1);
-  border: calc(var(--interspan-size-line) * 2) solid var(--interspan-color-text);
-  border-radius: 50%;
+  border-color: var(--interspan-color-text-tertiary);
 }
 .interspan-avatar-stack-face[data-role="owner"] + .interspan-avatar-stack-face {
   margin-inline-start: var(--interspan-space-4);

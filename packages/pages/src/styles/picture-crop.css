@@ -1,0 +1,38 @@
+/* PictureCrop: a picture dragged in a square frame with an Avatar's edge and corners, and its zoom under it, as wide. */
+@layer interspan.components {
+.interspan-picture-crop {
+  display: grid;
+  row-gap: var(--interspan-space-16);
+  width: calc(var(--interspan-space-168) + var(--interspan-space-64));
+  max-width: 100%;
+}
+.interspan-picture-crop-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--interspan-radius);
+  background: var(--interspan-color-bg-subtle);
+  cursor: grab;
+  /* A finger on it moves the picture and not the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.interspan-picture-crop-frame:active {
+  cursor: grabbing;
+}
+.interspan-picture-crop-frame:focus-visible {
+  outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);
+  outline-offset: var(--interspan-size-focus);
+}
+.interspan-picture-crop-frame > img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+/* Not laid yet: nothing shows until its size is known. */
+.interspan-picture-crop-frame > img:not([style]) {
+  visibility: hidden;
+}
+}
