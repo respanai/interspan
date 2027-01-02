@@ -1,6 +1,6 @@
 import { createEffect, onCleanup } from "solid-js";
 import { PixelCanvas } from "./pixel-canvas";
-import { updateRocket } from "./pixel-rocket";
+import { updatePickaxe } from "./pixel-pickaxe";
 import { fitUpdate } from "./update-fit";
 
 /** A new version of the app waits. */
@@ -22,7 +22,7 @@ export function UpdateButton(props: { update: PageUpdate; place: "row" | "header
   });
   return (
     <button ref={button} type="button" class="interspan-update" data-place={props.place} aria-label={isInHeader() ? props.update.name : undefined} onClick={() => props.update.onSelect()}>
-      <PixelCanvas class="interspan-update-pixels" picture={updateRocket} />
+      <PixelCanvas class="interspan-update-pixels" picture={updatePickaxe} />
       <span class="interspan-update-name">{isInHeader() ? props.update.short : props.update.name}</span>
     </button>
   );

@@ -2342,7 +2342,7 @@
   },
   "update": {
    "required": false,
-   "doc": "A new version of the app waits: one blue button with a rocket, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the rocket alone where the title needs the room.",
+   "doc": "A new version of the app waits: one blue button with a pickaxe that breaks a block, over the account in the sidebar and the menu, and in the header under the desktop width. With phoneHeader title it stands at the end of the title's row, as the picture alone where the title needs the room.",
    "type": ""
   },
   "scope": {

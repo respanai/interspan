@@ -2462,9 +2462,9 @@
           "target": "components/interspan/update-fit.ts"
         },
         {
-          "path": "packages/pages/src/pixel-rocket.ts",
+          "path": "packages/pages/src/pixel-pickaxe.ts",
           "type": "registry:file",
-          "target": "components/interspan/pixel-rocket.ts"
+          "target": "components/interspan/pixel-pickaxe.ts"
         },
         {
           "path": "packages/pages/src/pixel-brush.ts",
