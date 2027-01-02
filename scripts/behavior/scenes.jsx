@@ -298,6 +298,7 @@ const scenes = {
       <Heatmap label="Hours" by="hour" data={[{ weekday: 1, hour: 14, value: 2 }, { weekday: 3, hour: 9, value: 1 }]} timeZone="UTC" onSelect={(row) => tell("hour")(row.hour)} />
       <Heatmap label="Loading" by="day" data={undefined} />
       <Heatmap label="Empty" by="day" data={[]} />
+      <Heatmap label="Week" by="week" data={[{ day: "2026-12-27", value: 9 }, { day: "2026-12-28", value: 4 }, { day: "2026-12-30", value: 1 }, { day: "2026-12-31", value: 0, off: "Away" }]} standard={4} partial onSelect={(row) => tell("week")(row.day)} />
       <Heatmap label="New year" by="day" data={[{ day: "2026-12-30", value: 0, off: "Away" }, { day: "2026-12-31", value: 2, messages: 2, commits: 0, off: "Away" }, { day: "2027-01-01", value: 5, messages: 4, commits: 1 }]} parts={[{ key: "messages", name: "Messages" }, { key: "commits", name: "Commits" }]} partial />
     </div>;
   },
