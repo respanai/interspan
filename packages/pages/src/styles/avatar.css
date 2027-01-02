@@ -126,6 +126,14 @@
   background: linear-gradient(to right, currentColor 50%, transparent 50%);
   color: var(--interspan-color-warning);
 }
+/* The last word of the name and the flag after it, which wrap as one. */
+.interspan-avatar-place {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(0.75 * var(--interspan-space-8));
+  max-inline-size: 100%;
+}
+.interspan-avatar-place > .interspan-country-flag { translate: 0 calc(-1 * round(calc((1cap - 11 * var(--interspan-size-line)) / 2), var(--interspan-size-line))); }
 /* What a person wears after their name. The gaps are theirs too, so all of it is one thing to point at and to press. */
 .interspan-avatar-marks {
   display: inline-flex;

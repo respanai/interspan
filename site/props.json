@@ -3290,6 +3290,18 @@
    "type": "boolean"
   }
  },
+ "CountryFlag": {
+  "country": {
+   "required": true,
+   "doc": "",
+   "type": "cn, in, us"
+  },
+  "label": {
+   "required": true,
+   "doc": "The place, read out and under the pointer: a city or the country.",
+   "type": ""
+  }
+ },
  "LinkRow": {
   "label": {
    "required": true,
@@ -4013,6 +4025,11 @@
    "required": false,
    "doc": "Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring.",
    "type": "active, away, offline"
+  },
+  "place": {
+   "required": false,
+   "doc": "With the name: where they are, as a CountryFlag after it. `label` is the place, read out.",
+   "type": ""
   },
   "showName": {
    "required": false,

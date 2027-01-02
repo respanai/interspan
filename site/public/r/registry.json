@@ -3076,12 +3076,45 @@
       ]
     },
     {
+      "name": "interspan-country-flag",
+      "type": "registry:component",
+      "title": "Interspan country-flag",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/country-flag.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/country-flag.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/country-flag.tsx"
+        },
+        {
+          "path": "packages/pages/src/flags.ts",
+          "type": "registry:file",
+          "target": "components/interspan/flags.ts"
+        },
+        {
+          "path": "packages/pages/src/pixels.ts",
+          "type": "registry:file",
+          "target": "components/interspan/pixels.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/country-flag.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/country-flag.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-avatar",
       "type": "registry:component",
       "title": "Interspan avatar",
       "dependencies": [],
       "registryDependencies": [
-        "https://interspan.respan.ai/r/base.json"
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/country-flag.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/avatar.css, @/components/interspan/styles/pixels.css.",
       "files": [
