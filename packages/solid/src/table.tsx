@@ -42,7 +42,8 @@ export type TableState = { kind: "empty"; message: string } | { kind: "error"; m
 export type TableColumn = {
   /** Empty for a column of actions: it is read out as Actions. */
   name: string;
-  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". */
+  /** The name is read out but not shown, over a column of buttons or marks that says what it is itself: "Actions". With an
+   * icon, the icon stands for it, and a pointer or the keyboard on it brings the name up. */
   hideName?: boolean;
   /** A mark before the name: the person or the agent whose column it is. */
   icon?: JSX.Element;
@@ -222,34 +223,37 @@ export function Table(props: {
     return s?.kind === "error" ? s.retry : undefined;
   };
   const nameOf = (j: number) => {
+    const isMark = () => at(j).hideName === true && at(j).icon !== undefined;
+    const hint = () => at(j).hint ?? (isMark() ? at(j).name : undefined);
+    const words = () => <Show when={isMark()} fallback={at(j).name}>{at(j).icon}<span class="interspan-visually-hidden">{at(j).name}</span></Show>;
     const name = () =>
       isSortable(at(j)) ? (
         <button
           type="button"
           class="interspan-table-sort"
-          data-hint={flag(at(j).hint !== undefined)}
+          data-hint={flag(hint() !== undefined)}
           data-direction={directionOf(j)}
           onClick={() => props.onSort?.(nextSort(at(j), j, directionOf(j)))}
         >
-          {at(j).name}
+          {words()}
         </button>
-      ) : at(j).hint !== undefined ? (
+      ) : hint() !== undefined ? (
         // Focusable, so the hint opens from the keyboard too.
         <button type="button" data-hint="">
-          {at(j).name}
+          {words()}
         </button>
       ) : (
-        at(j).name
+        words()
       );
     const said = () => (
-      <Show when={at(j).hint} fallback={name()}>
-        {(hint) => <Tooltip content={hint()}>{name()}</Tooltip>}
+      <Show when={hint()} fallback={name()}>
+        {(said) => <Tooltip content={said()}>{name()}</Tooltip>}
       </Show>
     );
     return (
-      <Show when={at(j).name && !at(j).hideName && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || say("Actions")}</span>}>
+      <Show when={at(j).name && (!at(j).hideName || isMark()) && props.header !== false} fallback={<span class="interspan-visually-hidden">{at(j).name || say("Actions")}</span>}>
         <Show when={at(j).icon} fallback={said()}>
-          <span class="interspan-table-mark">{at(j).icon}{said()}</span>
+          <span class="interspan-table-mark">{isMark() ? null : at(j).icon}{said()}</span>
         </Show>
       </Show>
     );

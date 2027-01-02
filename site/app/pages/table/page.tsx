@@ -92,7 +92,7 @@ export default function Page() {
           name="Column"
           rows={[
             ["name", "Shown over the column. Empty for a column of actions, read out as Actions", "Required"],
-            ["hideName", "Read out but not shown, over buttons or marks that say what they are", "false"],
+            ["hideName", "Read out but not shown, over buttons or marks that say what they are. With an icon, the icon stands for it, and its tooltip says the name", "false"],
             ["icon", "A mark before the name: the person or the agent whose column it is"],
             ["align", "start, end. end lines up the digits of numbers", "start"],
             ["tone", "primary, secondary", "primary"],

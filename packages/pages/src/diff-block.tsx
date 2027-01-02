@@ -33,19 +33,24 @@ const SQUARES = 5;
 /**
  * How many lines a change added and removed, for a row of commits, files or repos: green with a plus, red with a minus,
  * then five squares split by their share. A change under five lines gets a square a line; what is left stays gray.
+ * Each part has room for its longest number, so in a list they all start or end on one line down the rows. Let `total` write
+ * the sum: a number put before it pushes every row's parts elsewhere.
  */
 export function DiffStat(props: {
   /** Lines added. */
   added: number;
   /** Lines removed. */
   removed: number;
+  /** Both together first, in a column of its own. */
+  total?: boolean;
 }) {
   const share = (n: number) => Math.floor((n * SQUARES) / Math.max(props.added + props.removed, SQUARES));
   const green = share(props.added);
   const red = share(props.removed);
   return (
-    <span className="interspan-diff-stat">
+    <span className="interspan-diff-stat" data-total={flag(props.total)}>
       <span className="interspan-visually-hidden">{statWords(props.added, props.removed)}</span>
+      {props.total ? <span>{compact(props.added + props.removed, "count")}</span> : null}
       <span className="interspan-diff-stat-add" aria-hidden="true">{`+${compact(props.added, "count")}`}</span>
       <span className="interspan-diff-stat-del" aria-hidden="true">{`\u2212${compact(props.removed, "count")}`}</span>
       <span className="interspan-diff-stat-squares" aria-hidden="true">

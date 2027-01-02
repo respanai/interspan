@@ -66,6 +66,9 @@ export type PromptBoxProps = {
   leading?: JSX.Element;
   /** Bottom-right actions (steer, stop, primary send). */
   trailing?: JSX.Element;
+  /** What stands in place of the box while nobody can write here: why, and the way to write again. The box keeps its height and its
+   * words under it, so nothing moves when it is back. */
+  closed?: JSX.Element;
   /** Why the message did not go and what to do, in place of the hint, so the composer never moves for it. */
   error?: string;
   /** Quiet keyboard hint below the frame; hidden automatically on coarse pointers. */
@@ -118,8 +121,10 @@ export function PromptBox(props: PromptBoxProps) {
   });
 
   return (
-    <div class="interspan-promptbox-wrap" data-variant={variant()} data-fill={flag(props.fill)}>
-      {props.popover}
+    <div class="interspan-promptbox-wrap" data-variant={variant()} data-fill={flag(props.fill)} data-closed={flag(!!props.closed)}>
+      <Show when={props.closed} fallback={props.popover}>
+        <div class="interspan-promptbox-closed">{props.closed}</div>
+      </Show>
       <div
         class="interspan-promptbox"
         data-variant={variant()}

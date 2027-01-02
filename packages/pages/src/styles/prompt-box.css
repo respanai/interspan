@@ -211,6 +211,15 @@
     display: none;
   }
 }
+/* Nobody can write here: a line on the middle of the box's own place, which the box keeps without showing. */
+.interspan-promptbox-wrap[data-closed] > :not(.interspan-promptbox-closed) { visibility: hidden; }
+.interspan-promptbox-closed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  color: var(--interspan-color-text-secondary);
+}
 /* The controls beside the words, on their last line, as a messenger has them. Files, a preview and a context strip keep the whole width. */
 .interspan-promptbox[data-variant="line"] {
   display: grid;
