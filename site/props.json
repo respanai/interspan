@@ -3968,6 +3968,68 @@
    "type": ""
   }
  },
+ "ProfileHeader": {
+  "name": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  },
+  "src": {
+   "required": false,
+   "doc": "Their picture. Initials stand in where it is missing.",
+   "type": ""
+  },
+  "decoration": {
+   "required": false,
+   "doc": "What hangs on the picture.",
+   "type": ""
+  },
+  "scene": {
+   "required": false,
+   "doc": "The scene over them. Left out, there is none.",
+   "type": ""
+  },
+  "tag": {
+   "required": false,
+   "doc": "Right after the name: what to know before writing to them, as a Badge that says OOO.",
+   "type": ""
+  },
+  "titles": {
+   "required": false,
+   "doc": "What they are called for now: an Award or more.",
+   "type": ""
+  },
+  "facts": {
+   "required": false,
+   "doc": "What they do and where they are, a line each.",
+   "type": ""
+  },
+  "about": {
+   "required": false,
+   "doc": "Their own words.",
+   "type": ""
+  },
+  "links": {
+   "required": false,
+   "doc": "Ways to reach them, under that: a Row of Buttons.",
+   "type": ""
+  },
+  "actions": {
+   "required": false,
+   "doc": "Buttons for what the page is for. One primary at most, and what is seldom used in a Menu at the end.",
+   "type": ""
+  },
+  "stats": {
+   "required": false,
+   "doc": "Up to four.",
+   "type": ""
+  },
+  "back": {
+   "required": false,
+   "doc": "Where the page was opened from: an arrow over all of it.",
+   "type": ""
+  }
+ },
  "Award": {
   "name": {
    "required": true,
@@ -5024,6 +5086,33 @@
   "note": {
    "required": false,
    "doc": "A few words beside the change: \"in 30 days\".",
+   "type": ""
+  }
+ },
+ "RadarChart": {
+  "data": {
+   "required": true,
+   "doc": "The six, from the top clockwise. Alike ones side by side make a shape that can be recognized.",
+   "type": ""
+  },
+  "label": {
+   "required": true,
+   "doc": "What the chart is, for screen readers.",
+   "type": ""
+  },
+  "names": {
+   "required": true,
+   "doc": "Whose shape it is, and what the dashed hexagon halfway out stands for.",
+   "type": ""
+  },
+  "value": {
+   "required": false,
+   "doc": "The name of the one chosen.",
+   "type": ""
+  },
+  "onChange": {
+   "required": false,
+   "doc": "Given, each name is a button.",
    "type": ""
   }
  },

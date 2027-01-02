@@ -1,5 +1,5 @@
 {
-  "version": "0.202.0",
+  "version": "0.203.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -849,6 +849,13 @@
         "chart"
       ]
     },
+    "radar-chart": {
+      "files": [
+        "radar-chart.tsx",
+        "radar.ts",
+        "styles/radar-chart.css"
+      ]
+    },
     "chart-panel": {
       "files": [
         "chart-panel.tsx",
@@ -1060,6 +1067,18 @@
         "avatar"
       ]
     },
+    "profile-header": {
+      "files": [
+        "profile-header.tsx",
+        "styles/profile-header.css"
+      ],
+      "needs": [
+        "avatar",
+        "heading",
+        "link",
+        "profile-banner"
+      ]
+    },
     "empty-state": {
       "files": [
         "empty-state.tsx",
@@ -1147,5 +1166,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.202.0/interspan-solid-0.202.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.203.0/interspan-solid-0.203.0.tgz"
 }

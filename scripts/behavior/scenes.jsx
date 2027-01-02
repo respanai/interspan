@@ -2,7 +2,7 @@
 // another component. Written once and built for React and Solid. scripts/measure-behavior.mjs uses each with a real
 // pointer and keyboard, and says what must be true.
 import * as I from "interspan-under-test";
-import { BarChart, ChartPanel, Heatmap, LineChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
+import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
 const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
@@ -37,6 +37,16 @@ const scenes = {
       nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
       <Heading title="Recall on the very longest calls" back={{ name: "Plans", href: "#plans" }} description="What it is for."
         actions={<><Button onClick={nothing}>Sync</Button><Button onClick={nothing}>New step</Button></>} />
+      {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
+    </Page>
+  ),
+  // A person's page: its title is the name on their card.
+  profileHeader: () => (
+    <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+      actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+      nav={{ groups: [{ name: "Work", items: [{ name: "People", href: "/people" }] }], current: "/people" }}>
+      <I.ProfileHeader name="Maya Patel" back={{ name: "People", href: "#people" }} scene={{ art: "crown", tier: "epic" }} decoration={{ art: "crown", tier: "epic" }}
+        facts={["Platform", "San Francisco"]} actions={<Button size="small" onClick={nothing}>Ask</Button>} stats={[{ name: "Level", value: 12, note: "60 XP to 13", part: 0.75 }, { name: "Streak", value: 41 }]} />
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
@@ -203,6 +213,15 @@ const scenes = {
       <Heatmap label="Loading" by="day" data={undefined} />
       <Heatmap label="Empty" by="day" data={[]} />
       <Heatmap label="New year" by="day" data={[{ day: "2026-12-30", value: 0, off: "Away" }, { day: "2026-12-31", value: 2, messages: 2, commits: 0, off: "Away" }, { day: "2027-01-01", value: 5, messages: 4, commits: 1 }]} parts={[{ key: "messages", name: "Messages" }, { key: "commits", name: "Commits" }]} partial />
+    </div>;
+  },
+  radar: () => {
+    const [chosen, choose] = useValue("B");
+    const parts = [["A", 100], ["B", 50], ["C", 0], ["D", 140], ["E", 60], ["F", 40]].map(([name, value]) => ({ name, value }));
+    return <div id="radar" style={{ width: "342px" }}>
+      <RadarChart label="All" names={{ own: "You", middle: "Typical" }} data={parts} value={chosen()} onChange={(name) => choose(() => name)} />
+      <RadarChart label="Open" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => (p.name === "C" ? { ...p, value: null } : p))} />
+      <RadarChart label="Loading" names={{ own: "You", middle: "Typical" }} data={parts.map((p) => ({ name: p.name, value: undefined }))} />
     </div>;
   },
   // Something lies over the page, and goes away under a mouse that stands still.
