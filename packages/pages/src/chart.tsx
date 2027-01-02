@@ -275,7 +275,7 @@ const nameWith = (logo: ChartLogo | undefined, name: string) => (typeof logo ===
  */
 export function ChartFrame({ plotRef, ...props }: {
   /** What it draws. A heat map is of days or of hours. */
-  kind: "line" | "bar" | "day" | "week" | "hour";
+  kind: "line" | "bar" | "day" | "week" | "hour" | "presence";
   label: string;
   size: ChartSize;
   /** Beside the plot: labels and where they stand, 0 at the bottom and 1 at the top. The value axis, or a horizontal chart's names. */
@@ -294,6 +294,8 @@ export function ChartFrame({ plotRef, ...props }: {
   onValue?: (index: number) => void;
   /** A horizontal chart: names beside the plot, values under it, and a line of height for each row. */
   horizontal?: { rows: number };
+  /** A presence map: how many weeks of lines it has. */
+  weeks?: number;
   plotRef: React.Ref<HTMLDivElement>;
   selectable: boolean;
   tip: ReactNode;
@@ -311,7 +313,7 @@ export function ChartFrame({ plotRef, ...props }: {
   const names = props.names ?? [];
   const keys = props.keys ?? [];
   return (
-    <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} data-second={flag(Boolean(props.endValues))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || props.held || undefined} data-held={flag(Boolean(props.held))}>
+    <figure className="interspan-chart" data-size={props.size} data-kind={props.kind} data-horizontal={flag(Boolean(props.horizontal))} data-second={flag(Boolean(props.endValues))} style={props.horizontal ? ({ "--interspan-chart-rows": props.horizontal.rows } as CSSProperties) : props.weeks ? ({ "--interspan-chart-weeks": props.weeks } as CSSProperties) : undefined} aria-label={props.label} aria-busy={props.loading || props.held || undefined} data-held={flag(Boolean(props.held))}>
       {keys.length ? (
         <div className="interspan-chart-keys" aria-hidden={props.onKey ? undefined : "true"}>
           {keys.map((k) => {

@@ -8,8 +8,9 @@ import { ScrollArea } from "./scroll-area";
 import { keepInView } from "./keep-in-view";
 import { keysOf } from "./keys";
 
-/** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change. */
-export type TabItem = { name: string; count?: number; content: ReactNode };
+/** `count`: how many things the tab holds, muted after its name. It is not part of the name, so it can change.
+ * `icon` stands in place of the name, which is then read out: an emoji, a logo. */
+export type TabItem = { name: string; icon?: ReactNode; count?: number; content: ReactNode };
 
 const MOVE: Record<string, (at: number, count: number) => number> = {
   ArrowRight: (at, count) => (at + 1) % count,
@@ -92,7 +93,11 @@ export function Tabs(props: TabsProps) {
     const observer = new ResizeObserver(measure);
     observer.observe(list);
     list.querySelectorAll(':scope > [role="tab"]').forEach((tab) => observer.observe(tab));
-    return () => observer.disconnect();
+    const stop = keepInView(list);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
   }, [open]);
   const choose = (i: number) => {
     const name = props.tabs[i]?.name;
@@ -127,9 +132,15 @@ export function Tabs(props: TabsProps) {
             aria-selected={i === open}
             aria-controls={`${id}-panel-${i}`}
             tabIndex={i === open ? 0 : -1}
+            title={tab.icon ? tab.name : undefined}
             onClick={() => choose(i)}
           >
-            {tab.name}
+            {tab.icon ? (
+              <>
+                <span className="interspan-tab-icon" aria-hidden="true">{tab.icon}</span>
+                <span className="interspan-visually-hidden">{tab.name}</span>
+              </>
+            ) : tab.name}
             <TabCount count={tab.count} />
           </button>
         ))}

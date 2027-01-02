@@ -30,6 +30,7 @@ export default function Page() {
           ["defaultValue", "The name of the tab open at first.", "The first"],
           ["value", "The open tab’s name, when the page holds it. Give onChange with it."],
           ["onChange", "Runs with the name of the tab chosen."],
+          ["tabs[].icon", "Stands in place of the name, which is then read out: an emoji, a logo"],
           ["tabs[].count", "How many things the tab holds, muted after its name"],
           ["onValueChange", "The older name of onChange"],
         ]}

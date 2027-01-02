@@ -17,6 +17,7 @@ export default function Page() {
     <Section name="A reply"><Text>The quote stands over the name, so a message with one starts a run of its own. While the reply is written, the same quote is the first line of the PromptBox.</Text><Example name="messagerun/quote" /></Section>
     <Section name="A mention"><Text>A message that names the reader, or everyone they are among, is found at a glance. Give it a run of its own.</Text><Example name="messagerun/mentioned" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
+    <Section name="Who reacted"><Text>Rest a finger on a reaction, or right-click it. A short press still gives or takes back your own.</Text><Example name="messagerun/who-reacted" /></Section>
     <Section name="Long press"><Text>On touch, give the message one Menu with longPress. Its button steps out of sight, and a finger that rests on the message opens the menu from the window’s foot. Put Copy text in it: a resting finger no longer selects words.</Text><Example name="messagerun/long-press" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
     <Section name="Props"><Props
@@ -91,7 +92,8 @@ export default function Page() {
             of="MessageReaction"
             rows={[
               ["emoji", "The emoji"],
-              ["disabled", "Cannot be pressed"],
+              ["disabled", "Your own can’t be given or taken back"],
+              ["onShowPeople", "Opens who reacted: on a resting finger, a right click or the menu key, and with disabled on a press"],
               ["onChange", "Runs with whether it is now yours"],
             ]}
           />

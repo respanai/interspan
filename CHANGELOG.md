@@ -2,6 +2,25 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.230.0 (2027-01-02)
+
+When someone is at work
+
+- Rows: where a limit stands under the title, its bar comes first, so all bars start on the titles' edge. A row without a limit is as high as the others.
+- MessageReaction: `onShowPeople` opens who reacted, on a resting finger, a right click or the menu key. A short press still gives or takes back your own. With `disabled`, a press opens it too.
+- Inspector: `views` on a sheet. With `foot`, every view has the height of the tallest, so the names stay under the finger.
+- Tabs: a tab can have an `icon` in place of its name, and the open tab is scrolled into view.
+- PresenceMap, from `interspan/charts`: a line for each day, midnight to midnight, with when someone was active or away to the minute.
+- The same in `@interspan/solid`.
+
+## 0.229.1 (2027-01-02)
+
+Messages in a panel don't slide sideways
+
+- MessageRun: on a phone the area that answers a long press ends with the margin beside the message, so a panel with a narrower margin than the page's no longer slides sideways.
+- Table: in a message on a phone it ends where its bubble or its panel does.
+- The same in `@interspan/solid`.
+
 ## 0.229.0 (2027-01-02)
 
 One top bar and one margin on a phone

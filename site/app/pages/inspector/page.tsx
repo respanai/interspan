@@ -38,7 +38,7 @@ export default function Page() {
           ["mark", "How it stands, as a mark alone before the title: mark, tone and label"],
           ["status", "Its state, label, tone and mark, or a list of the few that hold at once"],
           ["description", "One line under the title: when, where, who, an id to copy"],
-          ["views", "One panel for several things about the work: a tab for each stands in the head, in the title’s place, and the title is only read out", "None"],
+          ["views", "One panel for several things about the work: a tab for each stands in the head, in the title’s place, and the title is only read out. On a sheet with foot, every view has the height of the tallest", "None"],
           ["open", "Given, it is a sheet over the page, and this says whether it is open", "None"],
           ["onClose", "The cross and Escape; on a sheet, a press on the page too. Left out, it stands open in a column"],
           ["beside", "On a sheet: from 1100 px the page stays in use beside it, so a press on another row shows that row", "false"],
