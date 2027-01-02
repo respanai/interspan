@@ -954,6 +954,19 @@ for (const width of [320, 1440]) {
   await sheet.waitFor();
   await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   eq("long press: a row's sheet stands on the foot", await sheet.evaluate((el) => el.getBoundingClientRect().bottom), 844);
+  // What wraps its own thing does too. A finger that lifts as the sheet comes up under it picks nothing there.
+  await p.goto(base + "/pages/context-menu/");
+  await p.evaluate(() => document.fonts.ready);
+  const card = p.getByRole("link", { name: "Weekly digest" }).first(), there = p.url();
+  await p.evaluate(() => scrollTo(0, 0));
+  const low = await card.boundingBox();
+  await p.setViewportSize({ width: 390, height: Math.ceil(low.y + low.height + 8) });
+  await touch("touchStart", await at(card));
+  await sheet.waitFor();
+  await touch("touchEnd");
+  await p.waitForTimeout(400);
+  eq("long press: lifting over a sheet picks nothing", await sheet.count(), 1);
+  eq("long press: nor does it follow the link under the finger", Number(p.url() === there), 1);
   await ctx.close();
 }
 // Opening a panel never moves the title or the control that opened it.
