@@ -26,6 +26,9 @@ type RowLine = {
   /** A mark of the page's own instead of a brand or a person: what kind of thing the row is. Drawn at the icon size. */
   icon?: ReactNode;
   title: string;
+  /** How far it stands under the row before it, from 1 to 3, when it is a part of that one. What leads the row
+   * steps in, its mark when it has one, and a thin line leads to it. In a list with statuses the titles keep their one edge. */
+  level?: 1 | 2 | 3;
   /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
    * start on one edge. An `across` list, which has columns of its own, shows it by the trail. */
   status?: { tone: StatusTone; label: string };
@@ -50,8 +53,9 @@ type RowLine = {
 export type RowChoice = RowLine & { value: string };
 
 /** One thing that belongs to an open row, on the line under it: where it leads, or with `onSelect` something done here, such as
- * showing the rest. `isClosed` strikes it through: it ended without being done. */
-export type RowLink = { label: string; icon?: ReactNode; isClosed?: boolean } & ({ href: string; onSelect?: never } | { href?: never; onSelect: () => void });
+ * showing the rest. `isClosed` strikes it through: it ended without being done. `tone` colors its mark and its words by how it
+ * stands, where neutral steps back. `name` is read out instead of the label, when only the mark says how it stands. */
+export type RowLink = { label: string; icon?: ReactNode; isClosed?: boolean; tone?: StatusTone; name?: string } & ({ href: string; onSelect?: never } | { href?: never; onSelect: () => void });
 
 /** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others.
  * `topic` leads the description in ink: a message's subject before its first words.
@@ -198,7 +202,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
             tabIndex={isChosen || (chosen === -1 && i === 0) ? 0 : -1}
             onClick={(e) => e.currentTarget.contains(e.target as Node) && item.value !== props.value && choose(item.value)}
           >
-            <Line item={item} hasBrands={hasBrands} hasStatus={hasStatus} />
+            <Line item={item} rails={railsOf(props.items, i, hasBrands || hasStatus)} hasBrands={hasBrands} hasStatus={hasStatus} />
             {item.avatar?.preview ? <PartCard over={PERSON}>{item.avatar.preview}</PartCard> : null}
           </li>
         );
@@ -207,19 +211,48 @@ export function ChoiceRows(props: ChoiceRowsProps) {
   );
 }
 
-function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) {
+/** The line in one column of a row: it runs past it, ends at it, or starts under its mark. */
+type Rail = "runs" | "ends" | "starts" | undefined;
+
+/** The lines of a row, one for each column it stands in from, and one more when its own parts follow it. */
+const railsOf = (items: RowLine[], at: number, hasMark: boolean): Rail[] => {
+  const level = items[at]?.level ?? 0;
+  const rails = Array.from({ length: level }, (_, column): Rail => {
+    const next = items.slice(at + 1).find((item) => (item.level ?? 0) <= column + 1);
+    return next?.level === column + 1 ? "runs" : column === level - 1 ? "ends" : undefined;
+  });
+  return hasMark && (items[at + 1]?.level ?? 0) > level ? [...rails, "starts"] : rails;
+};
+
+/** Beside the links a line only passes. */
+function Rails(props: { rails: Rail[]; beside?: "links" }) {
+  return props.rails.map((rail, column) =>
+    rail && !(props.beside && rail === "ends") ? (
+      <span key={column} className="interspan-rows-rail" data-column={column + 1} data-rail={rail} data-beside={props.beside} aria-hidden="true" />
+    ) : null,
+  );
+}
+
+/** Where the line turns to a part, in what leads its row. */
+const Turn = (props: { level?: number }) => (props.level ? <span className="interspan-rows-turn" aria-hidden="true" /> : null);
+
+function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStatus: boolean }) {
   const { item } = props;
   const description = item.description ?? item.detail;
   const unread = item.badge?.tone === "unread" ? item.badge : undefined;
   const badge = unread ? undefined : item.badge;
+  const lead = props.hasBrands ? "brand" : props.hasStatus ? "status" : "body";
   return (
     <>
+      <Rails rails={props.rails} />
       {props.hasBrands ? (
-        <span className="interspan-rows-brand" data-icon={flag(!item.avatar && !item.brand && item.icon !== undefined)}>
+        <span className="interspan-rows-brand" data-icon={flag(!item.avatar && !item.brand && item.icon !== undefined)} data-level={lead === "brand" ? item.level : undefined}>
+          <Turn level={lead === "brand" ? item.level : undefined} />
           {item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : item.icon}
         </span>
       ) : null}
-      <span className="interspan-rows-body">
+      <span className="interspan-rows-body" data-level={lead === "body" ? item.level : undefined}>
+        <Turn level={lead === "body" ? item.level : undefined} />
         <span className="interspan-rows-text">
           {unread || item.tag ? (
             <span className="interspan-rows-head">
@@ -244,7 +277,7 @@ function Line(props: { item: RowLine; hasBrands: boolean; hasStatus: boolean }) 
         )}
       </span>
       {/* After the title, so a reader hears the name first. It stands before it. */}
-      {props.hasStatus ? <span className="interspan-rows-status">{item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}</span> : null}
+      {props.hasStatus ? <span className="interspan-rows-status" data-level={lead === "status" ? item.level : undefined}><Turn level={lead === "status" ? item.level : undefined} />{item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}</span> : null}
     </>
   );
 }
@@ -299,16 +332,16 @@ export function OpenRows(props: OpenRowsProps) {
   const hasStatus = !props.across && props.items.some((item) => item.status);
   return (
     <ul ref={list} className="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} data-status={flag(hasStatus)} aria-label={props.label}>
-      {props.items.map((item) =>
+      {props.items.map((item, i) =>
         item.actions?.length || item.menu?.length ? (
-          <ActingRow key={item.id} item={item} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands} hasStatus={hasStatus} />
+          <ActingRow key={item.id} item={item} rails={railsOf(props.items, i, hasBrands || hasStatus)} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands} hasStatus={hasStatus} />
         ) : (
           <li key={item.id} data-links={flag(!!item.links?.length)}>
             <button type="button" aria-expanded={item.expanded} aria-current={props.current === item.id ? "true" : undefined} onClick={item.onOpen}>
-              {props.across ? <AcrossLine item={item} /> : <Line item={item} hasBrands={hasBrands} hasStatus={hasStatus} />}
+              {props.across ? <AcrossLine item={item} /> : <Line item={item} rails={railsOf(props.items, i, hasBrands || hasStatus)} hasBrands={hasBrands} hasStatus={hasStatus} />}
             </button>
             {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
-            <RowLinks links={item.links} hasBrands={hasBrands} />
+            <RowLinks links={item.links} level={item.level} rails={railsOf(props.items, i, hasBrands || hasStatus)} hasBrands={hasBrands} hasStatus={hasStatus} />
           </li>
         ),
       )}
@@ -319,24 +352,27 @@ export function OpenRows(props: OpenRowsProps) {
 const MORE = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M3 8h.01M8 8h.01M13 8h.01" /></svg>;
 
 /** What belongs to a row, under its words. Beside the row's button, never in it, so each is a link of its own. */
-function RowLinks(props: { links?: RowLink[]; hasBrands: boolean }) {
+function RowLinks(props: { links?: RowLink[]; rails: Rail[]; level?: number; hasBrands: boolean; hasStatus: boolean }) {
   if (!props.links?.length) return null;
   return (
-    <span className="interspan-rows-links" data-brands={flag(props.hasBrands)}>
-      {props.links.map((link) => {
-        const content = (
-          <>
-            {link.icon}
-            <span>{link.label}</span>
-          </>
-        );
-        return link.href !== undefined ? (
-          <Anchor key={link.label} {...opening({ href: link.href })} href={link.href} data-closed={flag(link.isClosed)}>{content}</Anchor>
-        ) : (
-          <button key={link.label} type="button" data-closed={flag(link.isClosed)} onClick={link.onSelect}>{content}</button>
-        );
-      })}
-    </span>
+    <>
+      <Rails rails={props.rails} beside="links" />
+      <span className="interspan-rows-links" data-brands={flag(props.hasBrands)} data-level={props.hasStatus ? undefined : props.level}>
+        {props.links.map((link) => {
+          const content = (
+            <>
+              {link.icon}
+              <span>{link.label}</span>
+            </>
+          );
+          return link.href !== undefined ? (
+            <Anchor key={link.label} {...opening({ href: link.href })} href={link.href} data-closed={flag(link.isClosed)} data-tone={link.tone} aria-label={link.name}>{content}</Anchor>
+          ) : (
+            <button key={link.label} type="button" data-closed={flag(link.isClosed)} data-tone={link.tone} aria-label={link.name} onClick={link.onSelect}>{content}</button>
+          );
+        })}
+      </span>
+    </>
   );
 }
 
@@ -347,7 +383,7 @@ const THROUGH = 0.55;
 const toward = (row: HTMLElement) => (getComputedStyle(row).direction === "rtl" ? -1 : 1);
 
 /** A row with actions of its own. The row and each action are separate buttons, side by side, never one inside another. */
-function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean; hasBrands: boolean; hasStatus: boolean }) {
+function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; isAcross: boolean; hasBrands: boolean; hasStatus: boolean }) {
   const { item } = props;
   const row = useRef<HTMLLIElement>(null);
   const drag = useRef<{ x: number; y: number; at: number; open: number; moved: boolean; sideways?: boolean } | null>(null);
@@ -426,7 +462,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
           else item.onOpen();
         }}
       >
-        {props.isAcross ? <AcrossLine item={item} /> : <Line item={item} hasBrands={props.hasBrands} hasStatus={props.hasStatus} />}
+        {props.isAcross ? <AcrossLine item={item} /> : <Line item={item} rails={props.rails} hasBrands={props.hasBrands} hasStatus={props.hasStatus} />}
       </button>
       <span className="interspan-rows-actions">
         {item.actions?.map((action) => (
@@ -444,7 +480,7 @@ function ActingRow(props: { item: RowOpen; isCurrent: boolean; isAcross: boolean
         {item.menu?.length ? <Menu icon={MORE} label={say("More")} align="end" items={item.menu} /> : null}
       </span>
       {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
-      <RowLinks links={item.links} hasBrands={props.hasBrands} />
+      <RowLinks links={item.links} level={item.level} rails={props.rails} hasBrands={props.hasBrands} hasStatus={props.hasStatus} />
     </li>
   );
 }
