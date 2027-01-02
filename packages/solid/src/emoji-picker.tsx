@@ -3,6 +3,7 @@ import { Keyed } from "./keyed";
 import { Portal } from "solid-js/web";
 import { Button } from "./button";
 import { createPlacement, floatingHost } from "./float";
+import { moveFocus } from "./keyboard";
 import { say } from "./words";
 import { readingKey } from "./tab-stops";
 import { spendPress } from "./press";
@@ -34,7 +35,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   const close = (restore: boolean) => {
     const opener = anchor();
     setAnchor(undefined);
-    if (restore) opener?.focus({ preventScroll: true });
+    if (restore) moveFocus(opener);
   };
   const choose = (emoji: string) => {
     if (!props.selected?.includes(emoji)) props.onSelect(emoji);
@@ -97,7 +98,7 @@ export function EmojiPanel(props: Omit<EmojiPickerProps, "icon" | "onOpen"> & { 
     document.removeEventListener("focusin", outside, true);
   });
   createEffect(() => {
-    if (matchMedia("(pointer: coarse)").matches) panel()?.focus({ preventScroll: true });
+    if (matchMedia("(pointer: coarse)").matches) moveFocus(panel());
     else panel()?.querySelector("input")?.focus({ preventScroll: true });
   });
   const query = createMemo(() => search().trim().toLowerCase());

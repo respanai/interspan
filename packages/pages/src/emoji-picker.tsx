@@ -3,6 +3,7 @@ import { useEffect, useId, useState, type ReactNode, type KeyboardEvent } from "
 import { createPortal } from "react-dom";
 import { Button } from "./button";
 import { floatingHost, usePlacement } from "./float";
+import { moveFocus } from "./keyboard";
 import { say } from "./words";
 import { readingKey } from "./tab-stops";
 import { spendPress } from "./press";
@@ -33,7 +34,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
   const close = (restore: boolean) => {
     setAnchor(null);
-    if (restore) anchor?.focus({ preventScroll: true });
+    if (restore) moveFocus(anchor);
   };
   const choose = (emoji: string) => {
     if (!props.selected?.includes(emoji)) props.onSelect(emoji);
@@ -76,7 +77,7 @@ export function EmojiPanel(props: Omit<EmojiPickerProps, "icon" | "onOpen"> & { 
     };
   });
   useEffect(() => {
-    if (matchMedia("(pointer: coarse)").matches) panel.current?.focus({ preventScroll: true });
+    if (matchMedia("(pointer: coarse)").matches) moveFocus(panel.current);
     else panel.current?.querySelector("input")?.focus({ preventScroll: true });
   }, [panel]);
   const query = search.trim().toLowerCase();
