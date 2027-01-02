@@ -1,6 +1,6 @@
 import { For, Show, type JSX } from "solid-js";
 import { Anchor } from "./link";
-import { Avatar } from "./avatar";
+import { Avatar, type AvatarKind } from "./avatar";
 import { Badge, type BadgeTone } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
@@ -47,6 +47,8 @@ export type MessageRunProps = {
   dimmed?: boolean;
   /** plain is an open conversation; bubble is the same message mirrored to the end, its body on a quiet wash. */
   variant?: "plain" | "bubble";
+  /** What it answers, a MessageQuote. It stands over the name on one line, joined to the picture. A message with a quote starts a run of its own. */
+  quote?: JSX.Element;
   children: JSX.Element;
 };
 
@@ -68,6 +70,7 @@ export function MessageRun(props: MessageRunProps) {
       data-hide-avatar={props.hideAvatar || props.hideSender ? "" : undefined}
       aria-label={props.hideSender ? props.author : undefined}
     >
+      {props.quote}
       {!props.hideSender && !props.hideAvatar ? (
         <span class="interspan-message-run-avatar"><Avatar src={props.avatarSrc} decoration={props.avatarDecoration} name={props.identity ?? props.author} kind={kind()} size="small" /></span>
       ) : null}
@@ -195,6 +198,10 @@ export function MessageStamp(props: { children: JSX.Element }) {
 export type MessageQuoteProps = {
   /** Who wrote it. */
   author: string;
+  /** Their picture. Initials stand in for it. */
+  avatarSrc?: string;
+  /** A person, an agent or the system. */
+  kind?: AvatarKind;
   /** The first words of the message. */
   excerpt: string;
   /** Runs on a press, so the page can go to the message. */
@@ -203,15 +210,14 @@ export type MessageQuoteProps = {
   cancel?: JSX.Element;
 };
 
-/** Keep the target and its excerpt together in the composer and the sent message. */
+/** What a message answers, on one line: who, and their first words. It goes in a MessageRun's `quote`, and with `cancel` in a PromptBox's. */
 export function MessageQuote(props: MessageQuoteProps) {
   return (
     <div class="interspan-message-quote" data-draft={props.cancel ? "" : undefined}>
       <button type="button" class="interspan-message-quote-open" onClick={props.onOpen} title={props.excerpt}>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 3 2 7l4 4M2 7h7a5 5 0 0 1 5 5v1" />
-        </svg>
-        <span class="interspan-message-quote-author">{props.cancel ? `${say("Replying to")} ` : ""}<strong>{props.author}</strong></span>
+        <Show when={props.cancel}><span>{say("Replying to")}</span></Show>
+        <Avatar name={props.author} src={props.avatarSrc} kind={props.kind} />
+        <strong class="interspan-message-quote-author">{props.author}</strong>
         <span class="interspan-message-quote-excerpt">{props.excerpt}</span>
       </button>
       {props.cancel}

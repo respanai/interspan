@@ -33,6 +33,7 @@ export default function Page() {
             ["onSubmit", "Runs on Enter. Shift Enter adds a line."],
             ["leading", "Controls at the foot’s start: attach, a model Picker"],
             ["trailing", "Controls at the foot’s end: Send, Stop"],
+            ["quote", "What it answers, a MessageQuote with cancel, as the first line of the box"],
             ["attachments", "Files over the words"],
             ["context", "One quiet line over the controls"],
             ["error", "Why the message did not go, in place of the hint"],
