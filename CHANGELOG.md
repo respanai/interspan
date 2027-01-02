@@ -2,21 +2,28 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
-## 0.207.0 (2027-01-02)
+## 0.208.0 (2027-01-02)
 
 A frame and a background seen together while picking
 
-- Page: the header's paper and its fade reach the window's edges, and the held title's reach a gutter past the column, so what hangs out of the column passes under them: an Avatar's decoration showed beside the bar while a profile scrolled.
-- PageActions: a page's views, filters, search and buttons in a Heading's `actions`, in one order on every page. On a phone they are icons on the title's line, and the search opens a field under it.
-- OrgChart: who reports to whom, joined by lines. Side by side where there is room, one list with each level set in on a phone.
+- MessageRun: `mentioned` gives a message that names the reader a blue wash with a rule at its start, from edge to edge of the column. Two in a row are one.
 - Avatar, Rows and Page's account take `presence`: active, away or offline, as a dot on the picture's corner.
 - A page in a sidebar takes `trail`: a word or two at the row's end, such as how long ago.
 - DecorationPicker: with `other`, a picker of one part shows what the person wears on the other on every tile, so a frame is judged on their background and a background behind their frame.
 - The same in `@interspan/solid`.
-- Heatmap: `standard`, one number for what a strong cell holds. Each step begins at half of the next, and from it on a cell takes the bands. Without it a chart's cells are still ranked among themselves.
-- Heatmap: one more color, blue between teal and purple, so a chart of light days still shows which were lighter.
 - `StatusMark`, `Badge`, and the status and badge of `Rows` take a `color` from the data source, such as the one chosen for a status in Linear.
 - `circle-loading` turns half as fast, as a list can hold many.
+
+## 0.207.0 (2027-01-02)
+
+A team as a chart
+
+- Page: the header's paper and its fade reach the window's edges, and the held title's reach a gutter past the column, so what hangs out of the column passes under them: an Avatar's decoration showed beside the bar while a profile scrolled.
+- PageActions: a page's views, filters, search and buttons in a Heading's `actions`, in one order on every page. On a phone they are icons on the title's line, and the search opens a field under it.
+- OrgChart: who reports to whom, joined by lines. Side by side where there is room, one list with each level set in on a phone.
+- The same in `@interspan/solid`.
+- Heatmap: `standard`, one number for what a strong cell holds. Each step begins at half of the next, and from it on a cell takes the bands. Without it a chart's cells are still ranked among themselves.
+- Heatmap: one more color, blue between teal and purple, so a chart of light days still shows which were lighter.
 
 ## 0.206.0 (2027-01-02)
 

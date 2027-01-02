@@ -45,6 +45,8 @@ export type MessageRunProps = {
   actions?: ReactNode;
   /** Steps back, as a message that was replaced. */
   dimmed?: boolean;
+  /** It names the reader: a blue wash with a rule at its start, from edge to edge of the column. Give a message that does a run of its own. */
+  mentioned?: boolean;
   /** plain is an open conversation; bubble is the same message mirrored to the end, its body on a quiet wash. */
   variant?: "plain" | "bubble";
   /** What it answers, a MessageQuote. It stands over the name on one line, joined to the picture. A message with a quote starts a run of its own. */
@@ -67,6 +69,7 @@ export function MessageRun(props: MessageRunProps) {
       data-role={props.role}
       data-variant={props.variant ?? "plain"}
       data-dimmed={props.dimmed ? "true" : undefined}
+      data-mentioned={flag(props.mentioned)}
       data-hide-avatar={props.hideAvatar || props.hideSender ? "" : undefined}
       aria-label={props.hideSender ? props.author : undefined}
     >
