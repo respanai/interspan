@@ -326,6 +326,23 @@
 .interspan-rows[data-stacked] .interspan-rows-end {
   margin-inline-start: 0;
 }
+/* Under the words a limit leads with its bar, then the percent, so every bar starts on the titles' edge whatever its limit is called. */
+.interspan-rows[data-stacked] .interspan-rows-meter {
+  order: -1;
+}
+.interspan-rows[data-stacked] .interspan-rows-meter-bar {
+  order: -2;
+}
+.interspan-rows[data-stacked] .interspan-rows-meter-value {
+  order: -1;
+}
+/* A row with no limit keeps the line of one, so the list keeps one rhythm. */
+.interspan-rows[data-stacked]:has(.interspan-rows-meter) .interspan-rows-body:not(:has(> .interspan-rows-end))::after {
+  content: "\200b";
+  flex-basis: 100%;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
 /* A stacked row stands from its top, and its mark centers on the title and detail it names, as it does on one line. */
 .interspan-rows[data-stacked][data-choose] li,
 .interspan-rows[data-stacked][data-open] li > button {
