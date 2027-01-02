@@ -3091,9 +3091,9 @@
           "target": "components/interspan/country-flag.tsx"
         },
         {
-          "path": "packages/pages/src/flag-art.ts",
+          "path": "packages/pages/src/flags.ts",
           "type": "registry:file",
-          "target": "components/interspan/flag-art.ts"
+          "target": "components/interspan/flags.ts"
         },
         {
           "path": "packages/pages/src/pixels.ts",

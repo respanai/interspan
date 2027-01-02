@@ -115,7 +115,7 @@ export const registry = {
   dropzone: { files: ["dropzone.tsx", "styles/dropzone.css"] },
   "picture-crop": { files: ["picture-crop.tsx", "picture-square.ts", "styles/picture-crop.css"], needs: ["slider"] },
   "file-button": { files: ["file-button.tsx", "styles/file-button.css"], needs: ["button"] },
-  "country-flag": { files: ["country-flag.tsx", "flag-art.ts", "pixels.ts", "styles/country-flag.css"] },
+  "country-flag": { files: ["country-flag.tsx", "flags.ts", "pixels.ts", "styles/country-flag.css"] },
   avatar: { files: ["avatar.tsx", "initials.ts", "decoration-art.ts", "pixel-canvas.tsx", "pixel-brush.ts", "pixel-decorations.ts", "pixel-farm.ts", "pixel-future.ts", "pixel-legend.ts", "pixel-rail.ts", "pixel-day.ts", "pixel-companions.ts", "theme-scene.ts", "pixel-grid.ts", "pixel-player.ts", "pixels.ts", "styles/avatar.css", "styles/pixels.css"], needs: ["country-flag"] },
   "avatar-stack": { files: ["avatar-stack.tsx", "styles/avatar-stack.css"], needs: ["avatar", "tooltip"] },
   award: { files: ["award.tsx", "award-art.ts", "honor-art.ts", "pixels.ts", "styles/award.css", "styles/pixels.css"], needs: ["avatar", "link"] },

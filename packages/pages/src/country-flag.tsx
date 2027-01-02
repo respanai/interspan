@@ -1,4 +1,4 @@
-import { flagPaths, type FlagCountry } from "./flag-art";
+import { flagPaths, type FlagCountry } from "./flags";
 
 /**
  * A country's flag, for where someone or something is. All are drawn in one set, pixel by pixel, with a hairline around

@@ -1075,7 +1075,7 @@
     "country-flag": {
       "files": [
         "country-flag.tsx",
-        "flag-art.ts",
+        "flags.ts",
         "pixels.ts",
         "styles/country-flag.css"
       ]

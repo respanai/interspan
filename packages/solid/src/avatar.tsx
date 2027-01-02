@@ -3,7 +3,7 @@ import { For, Show, type JSX } from "solid-js";
 import { decorationPaths, type AvatarDecoration } from "./decoration-art";
 import { initialOf, initialsOf } from "./initials";
 import { CountryFlag } from "./country-flag";
-import type { FlagCountry } from "./flag-art";
+import type { FlagCountry } from "./flags";
 import { PixelCanvas } from "./pixel-canvas";
 import { DECORATION_CELLS } from "./pixel-brush";
 import { decorations } from "./pixel-decorations";

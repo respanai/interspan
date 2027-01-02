@@ -80,7 +80,7 @@ export { LinkCard } from "./link-card";
 export { ProviderLogo, type ProviderName } from "./provider-logo";
 export { BrandMark, type BrandName } from "./brand-mark";
 export { CountryFlag } from "./country-flag";
-export type { FlagCountry } from "./flag-art";
+export type { FlagCountry } from "./flags";
 export { LinkRow, type LinkRowItem } from "./link-row";
 export { Writing } from "./writing";
 export { FileGrid, type FileItem } from "./file-grid";
