@@ -4,6 +4,7 @@ import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { EmojiPanel, type EmojiChoice, type EmojiGroup } from "./emoji-picker";
 import { createPlacement, floatingHost } from "./float";
 import { Avatar } from "./avatar";
+import { AfterName, type NameTag } from "./badge";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
@@ -574,7 +575,7 @@ export function AppMenu(props: { items: { name: string; href: string }[]; curren
  * of what the account can do (Settings, Sign out). The menu opens above the row, as wide as it, as an app's sidebar keeps
  * it at its foot.
  */
-export function AccountMenu(props: { name: string; avatar?: { src?: string }; items: MenuAction[] }) {
+export function AccountMenu(props: { name: string; avatar?: { src?: string }; tag?: NameTag; items: MenuAction[] }) {
   const menu = createMenuState();
   return (
     <>
@@ -590,6 +591,7 @@ export function AccountMenu(props: { name: string; avatar?: { src?: string }; it
       >
         <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.name} src={avatar().src} /></span>}</Show>
         <span class="interspan-account-name">{props.name}</span>
+        <AfterName tag={props.tag} />
         <span class="interspan-picker-arrow" aria-hidden="true" />
       </button>
       <Show when={menu.isOpen()}>

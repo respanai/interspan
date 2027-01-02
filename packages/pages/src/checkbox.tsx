@@ -1,5 +1,6 @@
 "use client";
 import { useId, type ReactNode, type Ref } from "react";
+import { AfterName, type NameTag } from "./badge";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { giveRef } from "./own-value";
 import { useValidity } from "./validity";
@@ -14,6 +15,8 @@ export function Checkbox(
     label: string;
     /** A mark before the label, as a person's Avatar. */
     icon?: ReactNode;
+    /** Right after the label, for a person: what to know of them, as OOO. */
+    tag?: NameTag;
     /** What a form sends it as. */
     name: string;
     /** Left out, the page decides: small in an app or screen Page, large elsewhere. large for a form; small for a row of small controls, a small button high with label-size words. */
@@ -77,6 +80,7 @@ export function Checkbox(
         />
         {props.icon ? <span className="interspan-choice-icon">{props.icon}</span> : null}
         <span className={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</span>
+        <AfterName tag={props.tag} />
       </label>
       {error ? (
         <p className="interspan-field-error" id={errorId} role="alert">
