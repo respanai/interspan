@@ -50,11 +50,14 @@ export function Link(props: {
   href: string;
   /** How it looks. See the note over the component. */
   variant: LinkVariant;
+  /** Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out. */
+  icon?: ReactNode;
   children: ReactNode;
 } & LinkOpening & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
     <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} href={props.href}>
+      {props.icon && props.variant === "inline" ? <span className="interspan-link-icon" aria-hidden="true">{props.icon}</span> : null}
       {props.children}
       {props.variant === "standalone" || (external && props.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>

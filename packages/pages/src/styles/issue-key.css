@@ -1,0 +1,39 @@
+/* IssueKey: how urgent an issue is and its key, in the line of the title after it. The words step back, so the title leads, and
+   the key is drawn in mono at the size around it. The mark centers on the capitals and takes no height of its own. */
+@layer interspan.components {
+.interspan-issue-key {
+  font-family: var(--interspan-font-family-mono);
+  font-weight: var(--interspan-font-weight-regular);
+  line-height: 1;
+  letter-spacing: var(--interspan-tracking-code);
+  color: var(--interspan-color-text-secondary);
+  white-space: nowrap;
+}
+.interspan-issue-lead {
+  margin-inline-end: var(--interspan-space-4);
+}
+/* In a sentence the key is the link. */
+.interspan-link > .interspan-issue-key {
+  color: inherit;
+}
+.interspan-issue-priority {
+  display: inline-flex;
+  align-items: center;
+  block-size: 1cap;
+  margin-inline-end: var(--interspan-space-4);
+}
+/* An unseen letter gives the mark the words' line. */
+.interspan-issue-priority::before {
+  content: "\200b";
+  inline-size: 0;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-issue-priority > svg {
+  flex: none;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+}
+.interspan-issue-priority[data-priority="1"] {
+  color: var(--interspan-color-warning);
+}
+}

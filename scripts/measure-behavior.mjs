@@ -1790,6 +1790,19 @@ const uses = {
     await p.evaluate(() => { addEventListener("animationstart", (e) => window.told.push(`${e.target.id || e.target.className} ${e.animationName}`)); window.next(); });
     await is("What a screen waited for fades in, and its title stays", () => window.told.join(), "late interspan-page-fade");
   },
+  async panelViews(p, is) {
+    const names = () => document.querySelector(".interspan-tabs-list").getBoundingClientRect().top;
+    const top = await p.evaluate(names);
+    await p.getByRole("button", { name: "Change 2", exact: true }).hover();
+    await p.mouse.wheel(0, 5000);
+    await is("A wheel over a button brings a panel's last part whole into view", () => {
+      const last = [...document.querySelectorAll(".interspan-inspector-section")].filter((e) => e.checkVisibility()).at(-1).getBoundingClientRect();
+      return Math.abs(last.bottom - document.querySelector(".interspan-inspector").getBoundingClientRect().bottom) <= 1;
+    }, true);
+    await is("The panel's tabs stay in place", names, top);
+    await p.getByRole("tab", { name: "Pinned", exact: true }).click();
+    await is("A tab whose parts fit has nothing to scroll", () => document.querySelector(".interspan-inspector .interspan-scroll").hasAttribute("data-scrolls"), false);
+  },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);
   },

@@ -1,4 +1,4 @@
-import { createContext, splitProps, useContext, type Component, type JSX } from "solid-js";
+import { createContext, Show, splitProps, useContext, type Component, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { passThrough, type PassThroughProps } from "./flag";
 import { opening, safeHref, type LinkOpening } from "./link-opening";
@@ -47,9 +47,11 @@ export function Link(props: {
   href: string;
   /** How it looks. See the note over the component. */
   variant: LinkVariant;
+  /** Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out. */
+  icon?: JSX.Element;
   children: JSX.Element;
 } & LinkOpening & PassThroughProps) {
-  const [own] = splitProps(props, ["href", "variant", "children"]);
+  const [own] = splitProps(props, ["href", "variant", "icon", "children"]);
   const external = () => /^https?:\/\//.test(own.href);
   return (
     <Anchor
@@ -59,6 +61,7 @@ export function Link(props: {
       {...opening({ href: own.href, download: props.download, prefetch: props.prefetch, newTab: props.newTab })}
       href={own.href}
     >
+      <Show when={own.variant === "inline" && own.icon}>{(icon) => <span class="interspan-link-icon" aria-hidden="true">{icon()}</span>}</Show>
       {own.children}
       {own.variant === "standalone" || (external() && own.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>

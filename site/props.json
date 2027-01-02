@@ -401,6 +401,11 @@
    "doc": "How it looks. See the note over the component.",
    "type": "inline, standalone, subtle"
   },
+  "icon": {
+   "required": false,
+   "doc": "Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out.",
+   "type": ""
+  },
   "children": {
    "required": true,
    "doc": "",
@@ -1565,6 +1570,18 @@
    "type": ""
   }
  },
+ "IssueKey": {
+  "issueKey": {
+   "required": true,
+   "doc": "As the tracker writes it: \"ENG-12\".",
+   "type": ""
+  },
+  "priority": {
+   "required": false,
+   "doc": "1 urgent, 2 high, 3 medium, 4 low, 0 none. Left out, no mark shows.",
+   "type": ""
+  }
+ },
  "StatusIcon": {
   "name": {
    "required": true,
@@ -1628,6 +1645,11 @@
   "title": {
    "required": true,
    "doc": "The selected thing's name. Left empty only while it loads.",
+   "type": ""
+  },
+  "issue": {
+   "required": false,
+   "doc": "The issue it is about, before the title: how urgent it is and its key.",
    "type": ""
   },
   "description": {
@@ -3454,6 +3476,11 @@
    "doc": "",
    "type": ""
   },
+  "issue": {
+   "required": false,
+   "doc": "The issue it is about, before the title: how urgent it is and its key. Not part of what is renamed.",
+   "type": ""
+  },
   "avatar": {
    "required": false,
    "doc": "Before the title, for a page about a person: their Avatar, so that picture and name are one.",
@@ -4863,6 +4890,11 @@
   "title": {
    "required": true,
    "doc": "",
+   "type": ""
+  },
+  "issue": {
+   "required": false,
+   "doc": "The issue it is about, before the title: how urgent it is and its key.",
    "type": ""
   },
   "kind": {
