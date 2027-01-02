@@ -4,7 +4,7 @@
 import { exact, type ChartFormat } from "./chart-format";
 import type { Clock } from "./chart-time";
 import { legendaryBand } from "./pixels";
-import { isTimeZone, sayDate, sayWeekdays, weekdayOf, zoneNameAt } from "./words";
+import { isTimeZone, NAMED_DAYS, sayDate, sayWeekdays, weekdayOf, zoneNameAt } from "./words";
 
 /** How much happened on a day, written "2026-12-30". `off`: why nothing was due on it, such as Out of office. */
 export type HeatDay = { day: string; value: number; off?: string };
@@ -177,7 +177,7 @@ export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, 
   const placeOf = (i: number) => (isDay ? { x: xOf(Math.floor(i / 7)), y: yOf(i % 7) } : { x: xOf(i % most), y: yOf(Math.floor(i / most)) });
   const near = (v: number, end: number, step: number) => Math.min(end, Math.max(0, Math.floor((v + GAP / 2) / (step || 1))));
 
-  const lines = (isWeek ? [] : [0, 2, 4]).map((line) => ({ at: height ? 1 - (yOf(line) + tall / 2) / height : 1 - (line + 0.5) / 7, label: sayWeekdays("short")[line]! }));
+  const lines = (isWeek ? [] : NAMED_DAYS).map((line) => ({ at: height ? 1 - (yOf(line) + tall / 2) / height : 1 - (line + 0.5) / 7, label: sayWeekdays("short")[line]! }));
   /** The months, weekdays or hours over a plot scrolled by `left`. */
   const headsAt = (left: number) => {
     const heads: { at: number; label: string }[] = [];

@@ -2053,7 +2053,7 @@ const uses = {
     await is("Down goes to the next day", tip, "Dec 25, 2026: 8");
     await p.keyboard.press("Enter");
     await is("Enter chooses its row", () => window.told.join(), "day 358");
-    const heads = () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri)$/.test(label)).join(" ");
+    const heads = () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri|Sun)$/.test(label)).join(" ");
     await is("Each January is named by its year", heads, "2026 Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2027");
     const box = await plot(0).boundingBox();
     await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
@@ -2088,6 +2088,7 @@ const uses = {
     await p.keyboard.press("ArrowUp");
     await is("A day off with nothing on it says no 0", tip, "Dec 30, 2026 · Away");
     await is("And it alone is crossed out", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
+    await is("Every other weekday is named, the first and the last with them", () => [0, 2].map((i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-values .interspan-chart-tick, .interspan-chart-value")].map((e) => e.textContent).join(" ")).join(), "Mon Wed Fri Sun,Mon Wed Fri Sun");
     const maps = () => [0, 2].map((i) => {
       const figure = document.querySelectorAll("figure")[i], [, w, h] = figure.querySelector(".interspan-chart-heat").getAttribute("d").match(/h([\d.]+)v([\d.]+)/).map(Number);
       return { w, h, right: Math.round(figure.querySelector(".interspan-chart-plot").getBoundingClientRect().right) };
@@ -2135,7 +2136,7 @@ const uses = {
     await phone.evaluate(() => window.show("heatYears"));
     const same = (it) => it;
     const plot = phone.locator(".interspan-chart-plot");
-    const heads = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri)$/.test(label)).join(" "));
+    const heads = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri|Sun)$/.test(label)).join(" "));
     const tip = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join());
     const squares = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-heat:not([data-band])")].reduce((sum, e) => sum + e.getAttribute("d").split("M").length - 1, 0));
     const narrow = await heads();
