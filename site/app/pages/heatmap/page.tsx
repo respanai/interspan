@@ -43,6 +43,9 @@ export default function Page() {
         <Text size="body">
           Charts people compare share a <Code>standard</Code> in place of it: at 4, a cell under 0.5 is teal, from 0.5 blue, from 1 purple, from 2 pink, and from 4 it takes the bands, whoever’s chart it is on.
         </Text>
+        <Text size="body">
+          Charts people compare share a <Code>standard</Code> in place of it: at 3, a cell under 1 is teal, from 1 purple, from 2 pink, and from 3 it takes the bands, whoever’s chart it is on.
+        </Text>
       </Section>
       <Section name="Props">
         <Props
@@ -53,7 +56,11 @@ export default function Page() {
             ["label", "What it counts, for screen readers"],
             ["format", "count, money, percent, duration, or a currency: { money: \"EUR\" }", "count"],
             ["parts", "What a value adds up: key, name. The tooltip lists those above 0 in place of the sum"],
+<<<<<<< HEAD
             ["standard", "What a strong cell holds, one number for every chart people compare. Each step begins at half of the next, and from it on a cell takes the bands", "Cells are ranked among themselves"],
+=======
+            ["standard", "What a strong cell holds, one number for every chart people compare. Each third of it is a step, and from it on a cell takes the bands", "Cells are ranked among themselves"],
+>>>>>>> origin/main
             ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
             ["timeZone", "Where the rows are counted, such as \"UTC\". An hour is read with its zone, and a day where the TimeZone around it is another", "The TimeZone around it"],
             ["year", "By day: a calendar year, such as 2026, in place of the last year. data can hold more than one"],

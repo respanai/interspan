@@ -21,7 +21,11 @@ type Shared<R> = {
   format?: ChartFormat;
   /** What a value adds up, when it is more than one thing. The tooltip then lists those above 0 by name in place of the sum. */
   parts?: readonly HeatPart<R>[];
+<<<<<<< HEAD
   /** What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each step below begins at half of the one over it. Left out, a chart's cells are ranked among themselves. */
+=======
+  /** What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each third below it is a step. Left out, a chart's cells are ranked among themselves. */
+>>>>>>> origin/main
   standard?: number;
   /** Other rows are on their way. The ones shown go faint and keep their place. */
   loading?: boolean;
@@ -56,7 +60,11 @@ const DAY = 86_400_000;
 /** Between cells, and the ring around the one in focus. */
 const GAP = 2;
 
+<<<<<<< HEAD
 /** One cell. Its step is 0 for none, 1 to 4, and 5 for the few best or those up to the standard. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. */
+=======
+/** One cell. Its step is 0 for none, 1 to 3, and 4 for the few best or those up to the standard. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. */
+>>>>>>> origin/main
 export type HeatCell = { row?: HeatDay | HeatHour; value: number; step: number; day?: string; weekday: number; hour: number; isOut?: boolean; isLatest?: boolean };
 
 /**
@@ -98,8 +106,13 @@ export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour
       if (cell) Object.assign(cell, { row, value: row.value });
     }
   }
+<<<<<<< HEAD
   // Against a standard, each step is twice the one before, so light days differ too. Parts that add up to it may fall a rounding short.
   const limits = standard === undefined ? limitsOf(cells.map((cell) => cell.value)) : [8, 4, 2, 1].map((part) => standard / part - standard * 1e-9);
+=======
+  // Against a standard, a step begins at its third. Parts that add up to it may fall a rounding short.
+  const limits = standard === undefined ? limitsOf(cells.map((cell) => cell.value)) : [1, 2, 3].map((third) => (standard * third) / 3 - standard * 1e-9);
+>>>>>>> origin/main
   for (const cell of cells) if (cell.value > 0) cell.step = 1 + limits.filter((most) => cell.value > most).length;
   return cells;
 }

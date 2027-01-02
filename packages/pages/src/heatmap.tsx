@@ -6,8 +6,13 @@ import { useTimeZone } from "./time-zone";
 import { say } from "./words";
 
 /**
+<<<<<<< HEAD
  * How much happened when, a square for each day of the last year or each hour of the week. From none through teal, blue, purple and
  * pink to bands of three, which only the best twentieth take, or the cells up to `standard`. Where a year has no room, it opens at the latest weeks and
+=======
+ * How much happened when, a square for each day of the last year or each hour of the week. From none through teal, purple and
+ * pink to bands of all three, which only the best twentieth take, or the cells up to `standard`. Where a year has no room, it opens at the latest weeks and
+>>>>>>> origin/main
  * scrolls sideways to the rest. A finger's drag only scrolls, and a tap shows a cell's numbers.
  */
 export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapProps<D, H>) {
