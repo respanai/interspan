@@ -410,6 +410,8 @@
   order: -1;
   flex: none;
   display: flex;
+  /* As near to its title as a link's icon to its words. */
+  margin-inline-end: calc(var(--interspan-space-4) - var(--interspan-space-8));
   color: var(--interspan-color-text-secondary);
 }
 .interspan-rows-kind > * {

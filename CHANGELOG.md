@@ -8,7 +8,7 @@ One edge for every title
 
 - Badge, Status, StatusMark, Rows and Callout: the tone `attention`, in blue, for what waits on the person. `warning` stays for what changes or is out of reach.
 - Page: the mark on a phone's menu button, for what waits in the menu, is blue too.
-- Rows: `kind` puts a small mark right before the title, for what a row is, such as the agent of a chat, so the status can lead. It is read after the title.
+- Rows: `kind` puts a small mark right before the title, for what a row is, such as the agent of a chat, so the status can lead. It is read after the title, and stands 4 from it, as a link's icon from its words.
 - Rows on a phone: unread stands in the page's edge, in one column down every list, no longer after each title.
 - StatusIcon: the icons of every status, named after what they show: `circle-half`, `circle-check`, `circle-alert` and the rest.
 - StatusMark, Badge and Rows: `mark` takes those names now, `circle-half` where it was `waiting`.
