@@ -209,6 +209,7 @@ import picker_icons from "./picker/icons";
 import picker_load from "./picker/load";
 import picker_range from "./picker/range";
 import picker_search from "./picker/search";
+import picturecrop_basic from "./picturecrop/basic";
 import popover_basic from "./popover/basic";
 import popover_dialog from "./popover/dialog";
 import popover_inline from "./popover/inline";
@@ -533,6 +534,7 @@ export const examples = {
   "picker/load": picker_load,
   "picker/range": picker_range,
   "picker/search": picker_search,
+  "picturecrop/basic": picturecrop_basic,
   "popover/basic": popover_basic,
   "popover/dialog": popover_dialog,
   "popover/inline": popover_inline,

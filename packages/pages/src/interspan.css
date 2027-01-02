@@ -82,6 +82,7 @@
 @import "./styles/writing.css";
 @import "./styles/file-grid.css";
 @import "./styles/dropzone.css";
+@import "./styles/picture-crop.css";
 @import "./styles/file-button.css";
 @import "./styles/heading.css";
 @import "./styles/page-actions.css";

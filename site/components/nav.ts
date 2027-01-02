@@ -39,6 +39,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "DecorationPicker", also: "avatar frame decoration badge cosmetic profile" },
       { name: "ThemePicker", also: "theme skin color cat otter pixel" },
       { name: "Dropzone", also: "upload drag drop file loading" },
+      { name: "PictureCrop", also: "crop photo image avatar profile drag zoom pinch" },
     ],
   },
   {

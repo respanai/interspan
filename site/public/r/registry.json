@@ -2937,6 +2937,34 @@
       ]
     },
     {
+      "name": "interspan-picture-crop",
+      "type": "registry:component",
+      "title": "Interspan picture-crop",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/slider.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/picture-crop.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/picture-crop.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/picture-crop.tsx"
+        },
+        {
+          "path": "packages/pages/src/picture-square.ts",
+          "type": "registry:file",
+          "target": "components/interspan/picture-square.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/picture-crop.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/picture-crop.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-file-button",
       "type": "registry:component",
       "title": "Interspan file-button",
