@@ -2315,6 +2315,11 @@
    "doc": "Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row.",
    "type": "row, brand"
   },
+  "sidebar": {
+   "required": false,
+   "doc": "From the desktop width a handle stands at the sidebar's edge and closes it, then opens it again from the window's edge. Without it the sidebar is always open.",
+   "type": ""
+  },
   "phoneHeader": {
    "required": false,
    "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",

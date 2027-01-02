@@ -217,6 +217,18 @@ const scenes = {
       <Text>Work</Text>
     </Page>;
   },
+  // A sidebar its handle closes and opens, and a key of the app's own.
+  sidebarHandle: () => {
+    const [open, setOpen] = useValue(true);
+    window.setOpen = setOpen;
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        sidebar={{ open: open(), onOpenChange: (to) => { tell(to ? "open" : "close")(); setOpen(to); } }}
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}>
+        <Heading title="Work" />
+      </Page>
+    );
+  },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}
