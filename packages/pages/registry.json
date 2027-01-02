@@ -1092,6 +1092,7 @@
       "files": [
         "prompt-box.tsx",
         "textarea.tsx",
+        "long-press.ts",
         "styles/prompt-box.css"
       ]
     },

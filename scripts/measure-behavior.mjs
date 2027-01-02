@@ -973,6 +973,13 @@ const uses = {
     await is("A panel fills the window", () => { const b = document.querySelector(".interspan-side-panel").getBoundingClientRect(); return `${b.top} ${b.bottom}`; }, "0 800");
     await keyboard(460, 200);
     await is("And only the room over the keyboard", () => { const b = document.querySelector(".interspan-side-panel").getBoundingClientRect(); return `${b.top} ${b.bottom}`; }, "200 660");
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("keyboard"));
+    await phone.getByLabel("Message", { exact: true }).tap();
+    await phone.getByRole("button", { name: "Send" }).first().tap();
+    await is("Send by touch keeps the keyboard", (read) => read, "send Message", await phone.evaluate(() => `${window.told.join()} ${document.activeElement.getAttribute("aria-label")}`));
+    await phone.close();
   },
   // On a phone every row, the names and the totals stand on the same columns, whatever each one says.
   async underTable(p, is) {
