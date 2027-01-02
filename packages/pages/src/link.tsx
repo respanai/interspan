@@ -4,6 +4,8 @@ import { createContext, createElement, useContext, type AnchorHTMLAttributes, ty
 import { opening, type LinkOpening } from "./link-opening";
 
 export type LinkVariant = "inline" | "tag" | "standalone" | "subtle";
+/** The tones of a Badge, without its blue, which a tag has by itself. */
+export type LinkTone = "neutral" | "success" | "warning" | "error";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (Next.js Link takes it); a plain <a> never gets it. */
@@ -60,11 +62,13 @@ export function Link(props: {
   variant: LinkVariant;
   /** Before the name in a tag: a mark or a small Avatar. Not read out. */
   icon?: ReactNode;
+  /** How what a tag names stands, such as a pull request that is merged. Left out, the tag is blue. Say it in the words too. */
+  tone?: LinkTone;
   children: ReactNode;
 } & LinkOpening & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
-    <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} href={props.href}>
+    <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} data-tone={props.variant === "tag" ? props.tone : undefined} href={props.href}>
       {props.variant === "tag" ? <TagWords icon={props.icon}>{props.children}</TagWords> : props.children}
       {props.variant === "standalone" || (external && props.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>

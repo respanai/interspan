@@ -411,6 +411,11 @@
    "doc": "Before the name in a tag: a mark or a small Avatar. Not read out.",
    "type": ""
   },
+  "tone": {
+   "required": false,
+   "doc": "How what a tag names stands, such as a pull request that is merged. Left out, the tag is blue. Say it in the words too.",
+   "type": "error, warning, success, neutral"
+  },
   "children": {
    "required": true,
    "doc": "",
@@ -1523,7 +1528,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, unread, attention, neutral"
+   "type": "error, warning, success, unread, neutral, attention"
   },
   "mono": {
    "required": false,
@@ -1557,7 +1562,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral"
+   "type": "error, warning, success, neutral, attention"
   },
   "children": {
    "required": true,
@@ -1574,7 +1579,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral"
+   "type": "error, warning, success, neutral, attention"
   },
   "color": {
    "required": false,
@@ -3277,7 +3282,7 @@
   "name": {
    "required": true,
    "doc": "One of the set.",
-   "type": "x, google, gmail, google-calendar, claude, github, linkedin, youtube, reddit, instagram, slack, discord, linear"
+   "type": "x, google, gmail, google-calendar, claude, github, linkedin, youtube, reddit, instagram, slack, discord, linear, notion, figma"
   },
   "decorative": {
    "required": false,
