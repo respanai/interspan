@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.235.0 (2027-01-02)
+
+Heatmaps with squares of one size
+
+- Heatmap: every one on a page has squares of the same size, a year of days and a week of hours alike. Before, each one's own width decided. Hours no longer grow wider than tall: in a wide box they end where their squares do.
+- The same in `@interspan/solid`.
+
 ## 0.234.0 (2027-01-02)
 
 A knockout, drawn

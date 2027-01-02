@@ -2088,14 +2088,22 @@ const uses = {
     await p.keyboard.press("ArrowUp");
     await is("A day off with nothing on it says no 0", tip, "Dec 30, 2026 · Away");
     await is("And it alone is crossed out", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
-    const squares = () => [0, 2].map((i) => document.querySelectorAll("figure")[i].querySelector(".interspan-chart-heat").getAttribute("d").match(/h[\d.]+v[\d.]+/)[0]);
+    const maps = () => [0, 2].map((i) => {
+      const figure = document.querySelectorAll("figure")[i], [, w, h] = figure.querySelector(".interspan-chart-heat").getAttribute("d").match(/h([\d.]+)v([\d.]+)/).map(Number);
+      return { w, h, right: Math.round(figure.querySelector(".interspan-chart-plot").getBoundingClientRect().right) };
+    });
     for (const wide of [1400, 900, 342]) {
       await p.locator("#heat").evaluate((el, wide) => (el.style.width = `${wide}px`), wide);
-      // The hours in half of the page, as in a Grid.
-      await p.locator("figure").nth(2).evaluate((el, wide) => (el.style.width = wide > 600 ? "50%" : ""), wide);
       await p.waitForTimeout(100);
-      const [day, hour] = await p.evaluate(squares);
-      await is(`Days and hours have squares of one size on a page of ${wide}`, (it) => it, true, day === hour && /^h([\d.]+)v\1$/.test(day));
+      const [day, hour] = await p.evaluate(maps);
+      await is(`Hours are as wide as a year and as tall as its squares on a page of ${wide}`, (it) => it, true, day.w === day.h && hour.h === day.h && hour.w >= day.w && (wide < 600 || hour.w > 2 * day.w) && hour.right === day.right);
+      if (wide < 600) continue;
+      // The hours in half of the page, as in a Grid.
+      await p.locator("figure").nth(2).evaluate((el) => (el.style.width = "50%"));
+      await p.waitForTimeout(100);
+      const [, half] = await p.evaluate(maps);
+      await is(`In half of a page of ${wide} they are as tall`, (it) => it, true, half.h === day.h && half.w >= half.h);
+      await p.locator("figure").nth(2).evaluate((el) => (el.style.width = ""));
     }
     await plot(0).focus();
     await p.keyboard.press("Home");

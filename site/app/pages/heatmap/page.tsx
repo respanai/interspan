@@ -31,7 +31,7 @@ export default function Page() {
       </Section>
       <Section name="Hours of the week">
         <Example name="heatmap/hours" />
-        <Text size="body">Its squares are as large as a year’s on the same page.</Text>
+        <Text size="body">It is as wide as a year on the same page, and its lines are as tall.</Text>
       </Section>
       <Section name="A day to open">
         <Example name="heatmap/select" />
