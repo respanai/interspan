@@ -681,6 +681,7 @@ const scenes = {
         {list(["icon"])}
         {list(["brand"])}
         {list(["avatar", "icon", "brand"])}
+        {list(["status"], { status: { mark: "circle-half", tone: "attention", label: "Waiting on you" } })}
         {list(["avatar", "icon", "brand"], { description: "Words as long as the row is wide, or nearly", trail: "7 nights" })}
       </div>
     );

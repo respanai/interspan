@@ -87,6 +87,8 @@
 .interspan-rows:is([data-choose], [data-open]) {
   --interspan-rows-row: var(--interspan-control-small-height);
   --interspan-rows-edge: var(--interspan-space-8);
+  /* What leads a row stands centered in one column, whatever its size, so titles start on one edge in every list. */
+  --interspan-rows-lead: var(--interspan-size-icon-large);
   margin-inline: calc(var(--interspan-space-8) * -1);
   border-bottom: 0;
 }
@@ -150,19 +152,29 @@
   padding-block-end: calc(var(--interspan-space-4) - var(--interspan-size-focus));
 }
 /* A brand's mark leads the row, in the quiet ink of the line under the title. Every row keeps its room, so titles start
-   on one edge whether a row has a mark or not. The room is a picture's in every list, so lists of people, channels and
-   files stacked on a page start their titles on one line. A smaller mark stands at its start, on the page's edge. */
+   on one edge whether a row has a mark or not. A face fills the column and a smaller mark stands in its middle, so lists
+   of people, channels, files and statuses stacked on a page share both lines. */
 .interspan-rows-brand {
   flex: none;
   display: flex;
   align-items: center;
-  inline-size: var(--interspan-space-24);
+  justify-content: center;
+  inline-size: var(--interspan-rows-lead);
   block-size: var(--interspan-space-24);
+  margin-inline-end: calc(var(--interspan-space-4) * -1);
   color: var(--interspan-color-text-secondary);
 }
 .interspan-rows-brand > .interspan-brand-mark {
   inline-size: var(--interspan-space-16);
   block-size: var(--interspan-space-16);
+}
+.interspan-rows-brand .interspan-avatar-mark {
+  inline-size: var(--interspan-rows-lead);
+  block-size: var(--interspan-rows-lead);
+}
+/* What hangs on a face keeps its share of it: 32 on 24. */
+.interspan-rows-brand .interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(var(--interspan-rows-lead) * 4 / 3);
 }
 /* How a thing stands leads its row, on the title's line. The list measures one column for all its tags, and gives them
    the same room as the next list when they are short and the page is wide, so titles start on one edge down the page. */
@@ -174,9 +186,15 @@
 .interspan-rows[data-status]:has(.interspan-rows-brand) {
   grid-template-columns: max-content minmax(min(calc(var(--interspan-space-104) + var(--interspan-space-8)), 15%), max-content) minmax(0, 1fr);
 }
-/* Marks alone take their own width, and stand as far from the titles as an icon does. */
+/* Marks alone take the column an icon does, and stand as far from the titles. */
 .interspan-rows[data-status="marks"] {
   grid-template-columns: max-content minmax(0, 1fr);
+}
+.interspan-rows[data-status="marks"] .interspan-rows-status {
+  display: flex;
+  justify-content: center;
+  inline-size: var(--interspan-rows-lead);
+  margin-inline-end: calc(var(--interspan-space-4) * -1);
 }
 .interspan-rows[data-status="marks"]:has(.interspan-rows-brand) {
   grid-template-columns: max-content max-content minmax(0, 1fr);
@@ -387,8 +405,9 @@
     margin-block: auto;
   }
 }
-/* What a row is, as small as a tag beside its title. */
+/* What a row is, as small as a tag. It is read after the title and stands before it, on the edge of the lines under it. */
 .interspan-rows-kind {
+  order: -1;
   flex: none;
   display: flex;
   color: var(--interspan-color-text-secondary);
@@ -565,7 +584,7 @@
   padding-inline: var(--interspan-space-8);
 }
 .interspan-rows[data-open]:not([data-status]) .interspan-rows-links[data-brands] {
-  padding-inline-start: calc(var(--interspan-space-8) + var(--interspan-space-24) + var(--interspan-space-12));
+  padding-inline-start: calc(var(--interspan-space-8) + var(--interspan-rows-lead) + var(--interspan-space-8));
 }
 .interspan-rows[data-open] .interspan-rows-links :is(a, button) {
   display: inline-flex;
@@ -597,6 +616,22 @@
 .interspan-rows[data-status] .interspan-rows-brand[data-level] {
   inline-size: auto;
 }
+/* After a mark the title steps in with it, and the rows that stand in from nothing keep the page's edge. */
+.interspan-rows[data-status="marks"] li {
+  --interspan-rows-step: calc(var(--interspan-space-16) + var(--interspan-space-4));
+}
+.interspan-rows[data-status="marks"] li:has([data-level="2"]) {
+  --interspan-rows-in: 2;
+}
+.interspan-rows[data-status="marks"] li:has([data-level="3"]) {
+  --interspan-rows-in: 3;
+}
+.interspan-rows[data-status="marks"] :is(.interspan-rows-brand, .interspan-rows-status)[data-level] {
+  margin-inline-end: calc(var(--interspan-rows-step) * var(--interspan-rows-in, 1) * -1 - var(--interspan-space-4));
+}
+.interspan-rows[data-status="marks"] li:has([data-level]) :is(.interspan-rows-status, .interspan-rows-body, .interspan-rows-links):not([data-level]) {
+  margin-inline-start: calc(var(--interspan-rows-step) * var(--interspan-rows-in, 1));
+}
 /* A thin line runs down from the middle of the row's mark and turns to each part, at the middle of what leads it. */
 .interspan-rows[data-choose] li,
 .interspan-rows[data-open] li > button {
@@ -606,7 +641,7 @@
   position: absolute;
   /* Over the seam between two rows, which shows where a row ends at a part of a pixel. */
   inset-block-start: calc(var(--interspan-size-line) * -1);
-  inset-inline-start: calc(var(--interspan-rows-edge) + var(--interspan-space-8) + (var(--interspan-rows-column, 1) - 1) * (var(--interspan-space-16) + var(--interspan-space-4)));
+  inset-inline-start: calc(var(--interspan-rows-edge) + var(--interspan-rows-lead) / 2 + (var(--interspan-rows-column, 1) - 1) * (var(--interspan-space-16) + var(--interspan-space-4)));
   block-size: calc(var(--interspan-space-4) + 0.5lh);
   border-inline-start: var(--interspan-size-line) solid var(--interspan-color-border-strong);
   pointer-events: none;
@@ -630,7 +665,7 @@
 .interspan-rows-turn {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: calc(var(--interspan-space-12) * -1);
+  inset-inline-start: calc(var(--interspan-rows-lead) / -2);
   inline-size: var(--interspan-space-8);
   block-size: 50%;
   box-sizing: border-box;
