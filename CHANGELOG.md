@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.219.0 (2027-01-02)
+
+Those who lead together share the first row
+
+- OrgChart: several `people` stand in one row, each with their own people under them, and a quiet line to the right joins one to the next. On a phone each starts at the edge.
+- The same in `@interspan/solid`.
+
 ## 0.218.0 (2027-01-02)
 
 Who a person is opens on a press, in a smaller card

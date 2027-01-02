@@ -42,6 +42,7 @@ export default function Page() {
           ["href", "Where it goes."],
           ["variant", "inline, tag, standalone, subtle"],
           ["icon", "Before the name in a tag: a mark or a small Avatar. Not read out."],
+          ["tone", "How what a tag names stands: neutral, success, warning, error. Left out, it is blue."],
           ["download", "Saves the file instead of opening it. A string names the file. Always a plain a."],
           ["newTab", "true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.", "Off the site: new tab"],
           ["prefetch", "Passed to the LinkProvider component, for one Next.js Link’s prefetch.", "The component’s own"],
