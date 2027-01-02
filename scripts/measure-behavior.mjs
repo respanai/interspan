@@ -286,7 +286,7 @@ const uses = {
       await p.locator(`${side} .interspan-nav-unseen button`).click();
       await p.waitForTimeout(600);
       await is("A press brings the nearest one into view", seen(30), true);
-      await is("and the rest stay counted, on both sides", said, "above: 1 new,below: 2 new");
+      await is("and the rest stay counted, on both sides, without the site's own places", said, "above: 1 new,below: 2 new");
       await is("The buttons move no row", tops, before);
       await is("They stand inside the list, clear of its ends", (side) => {
         const room = document.querySelector(side).getBoundingClientRect();

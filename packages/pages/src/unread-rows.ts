@@ -5,7 +5,8 @@ import { zoomAt } from "./zoom";
 export type UnreadAway = { above: number; below: number };
 export const NONE_AWAY: UnreadAway = { above: 0, below: 0 };
 
-const ROWS = ":is(a, button):has(> .interspan-nav-badge > .interspan-badge[data-tone='unread'])";
+/** Not the site's main places: theirs is a count of its own, at a place that is known, and would hold the button there for good. */
+const ROWS = ":is(a, button):not([data-places] *):has(> .interspan-nav-badge > .interspan-badge[data-tone='unread'])";
 
 /** The box the list scrolls in: itself in a sidebar, the whole menu in a menu. */
 const scrollerOf = (list: HTMLElement) => list.closest<HTMLElement>(".interspan-menu") ?? list;
