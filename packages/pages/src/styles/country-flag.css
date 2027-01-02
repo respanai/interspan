@@ -1,0 +1,12 @@
+/* Country flag: 13 by 9 whole pixels and a hairline, the one around an Avatar. Its middle is on a capital's. */
+@layer interspan.components {
+.interspan-country-flag {
+  display: inline-block;
+  flex: none;
+  box-sizing: content-box;
+  inline-size: calc(13 * var(--interspan-size-line));
+  block-size: calc(9 * var(--interspan-size-line));
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  vertical-align: round(calc((1cap - 11 * var(--interspan-size-line)) / 2), var(--interspan-size-line));
+}
+}
