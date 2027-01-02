@@ -1056,7 +1056,7 @@
   }
 }
 .interspan-menu .interspan-nav :is(a, .interspan-nav-folder > button, li > button)::after {
-  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset-block: calc((100% - var(--interspan-size-target)) / 2);
   inset-inline: 0;
 }
 .interspan-menu .interspan-nav-fold::after {
@@ -1128,24 +1128,33 @@
   justify-content: space-between;
   gap: var(--interspan-space-8);
   block-size: auto;
+  padding-inline-end: 0;
 }
 .interspan-menu .interspan-nav-name { overflow-wrap: anywhere; }
 .interspan-menu .interspan-nav-name:has(.interspan-button) {
   margin-bottom: calc(var(--interspan-nav-step) / 2);
-  padding-inline-end: var(--interspan-space-4);
 }
 .interspan-nav-name:has(.interspan-button) > .interspan-text {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
-.interspan-sidebar .interspan-nav-name:has(.interspan-button) {
-  padding-inline-end: var(--interspan-space-4);
-}
 /* Closed with nothing kept in view, a name keeps no room for rows. */
 .interspan-nav .interspan-nav-name[data-alone] {
   margin-bottom: 0;
 }
-:is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-size-target); }
+/* Every row ends in one column, an icon wide: a group's buttons, a row's menu and its unread mark share its middle, and words
+   such as a tag end on its edge. --nav-end is that middle, from the row's end. No kind of row has an end of its own. */
+.interspan-nav {
+  --nav-action: var(--interspan-size-target);
+  --nav-end: calc(var(--interspan-space-4) + var(--nav-action) / 2);
+}
+.interspan-sidebar .interspan-nav { --nav-end: calc(var(--interspan-sidebar-inset) + var(--interspan-size-icon) / 2); }
+.interspan-menu .interspan-nav { --nav-end: calc(var(--interspan-size-icon) / 2); }
+.interspan-nav .interspan-nav-name .interspan-button:not(.interspan-nav-actions *),
+.interspan-nav .interspan-nav-name > .interspan-nav-actions:last-child,
+.interspan-nav li > .interspan-nav-actions {
+  margin-inline-end: calc(var(--nav-end) - var(--nav-action) / 2);
+}
 :is(.interspan-sidebar, .interspan-menu) :is(.interspan-nav-name, .interspan-nav-actions) .interspan-button[data-size="small"] {
   --interspan-control-height: var(--nav-action);
 }
@@ -1178,7 +1187,7 @@
 .interspan-page:is([data-layout="app"], [data-layout="screen"])
   .interspan-menu
   :is(
-    .interspan-nav-name > .interspan-text,
+    .interspan-nav-name > .interspan-text:not(:has(> :is(a, .interspan-nav-fold))),
     .interspan-nav-fold > span:first-child,
     .interspan-nav :is(a, li > button, .interspan-nav-folder > button):not([data-icon], [data-badge]),
     .interspan-nav :is(a, li > button, .interspan-nav-folder > button) > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-nav-folder-arrow, .interspan-after-name)
@@ -1187,6 +1196,10 @@
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* What clips a name holds all of its ink: a box trimmed to the capitals leaves the tail of a p outside, and Safari can
+     leave it undrawn when the row moves. The line takes a capital's height in the list all the same. */
+  padding-block: calc((1lh - 1cap) / 2);
+  margin-block: calc((1cap - 1lh) / 2);
 }
 /* Keep the menu beside the link, never inside it. Match the link's original
    height in both a dense sidebar and the mobile menu's full touch rows. */
@@ -1202,21 +1215,16 @@
 .interspan-nav-actions {
   grid-area: 1 / 1;
 }
-/* A row with no menu leaves the same room after its mark, so all marks stand in one column. */
-.interspan-nav:has(li[data-actions]) ul > li > a[data-badge],
-.interspan-nav ul > li[data-actions] > a,
-.interspan-sidebar .interspan-nav li[data-actions] > a {
-  padding-inline-end: calc(var(--nav-action, var(--interspan-size-target)) + var(--interspan-space-8));
+.interspan-nav li[data-actions] > a {
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
-/* No button stands there where a resting finger opens the menu. */
-@media (hover: none), (pointer: coarse) {
-  .interspan-nav:has(li[data-actions]) ul > li > a[data-badge],
-  .interspan-nav ul > li[data-actions] > a,
-  .interspan-sidebar .interspan-nav li[data-actions] > a {
-    padding-inline-end: var(--interspan-space-8);
+/* A name ends before its row's menu. A badge keeps that room itself, and under a resting finger no button stands there. */
+@media (hover: hover) and (pointer: fine) {
+  .interspan-nav ul > li[data-actions] > a:not([data-badge]),
+  .interspan-sidebar .interspan-nav li[data-actions] > a:not([data-badge]) {
+    padding-inline-end: calc(var(--nav-end) + var(--nav-action) / 2 + var(--interspan-space-4));
   }
 }
 .interspan-nav-actions {
@@ -1226,7 +1234,6 @@
   display: flex;
   align-items: center;
   block-size: 0;
-  margin-inline-end: var(--interspan-space-4);
   transition: opacity var(--interspan-duration-fast);
 }
 .interspan-nav-actions > .interspan-button[data-size="small"] {
@@ -1235,12 +1242,16 @@
 /* A group's menu stands at the end of its name, before its add button, and gives the name its height where there is none. */
 .interspan-nav-name > .interspan-nav-actions {
   block-size: auto;
-  margin-inline: auto 0;
+  margin-inline-start: auto;
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.interspan-sidebar, .interspan-menu) .interspan-nav { --nav-action: var(--interspan-space-24); }
   .interspan-nav-name:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions,
-  .interspan-nav li[data-actions]:not(:hover, :focus-within, :has(> .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions {
+  .interspan-nav li[data-actions]:not(:has(> :is(a, .interspan-nav-actions):is(:hover, :focus-within), > .interspan-nav-actions [aria-expanded="true"])) > .interspan-nav-actions {
+    opacity: 0;
+  }
+  /* A row's badge and its menu take turns in the column. */
+  .interspan-nav li[data-actions]:has(> :is(a, .interspan-nav-actions):is(:hover, :focus-within), > .interspan-nav-actions [aria-expanded="true"]) > a > .interspan-nav-badge {
     opacity: 0;
   }
 }
@@ -1767,7 +1778,10 @@
 .interspan-nav a[data-tag] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-after-name) { flex: 0 1 auto; min-inline-size: 0; text-box: trim-both cap alphabetic; }
 .interspan-sidebar .interspan-nav :is(a, .interspan-nav-folder > button)[data-tag] > span:not(.interspan-nav-icon, .interspan-nav-badge, .interspan-after-name) { flex: 0 1 auto; overflow-x: clip; white-space: nowrap; text-overflow: ellipsis; text-box: none; }
 /* The badge takes no height of its own, so a row with one is as tall as a row without. */
-.interspan-nav-badge { display: inline-flex; align-items: center; gap: var(--interspan-space-8); flex: none; margin-block: -1lh; margin-inline-start: auto; }
+.interspan-nav-badge { display: inline-flex; align-items: center; gap: var(--interspan-space-8); flex: none; margin-block: -1lh; margin-inline-start: auto; transition: opacity var(--interspan-duration-fast); }
+/* The mark stands in the middle of the column. A folder's arrow comes before it. */
+.interspan-nav-badge > .interspan-badge[data-tone="unread"] { margin-inline: calc((var(--interspan-size-icon) - var(--interspan-size-square)) / 2); }
+.interspan-nav-folder > button > .interspan-nav-badge { order: 1; }
 /* How much is new: quieter than the name it follows, before the mark, so the marks of all rows stay in one column. */
 .interspan-nav-count { color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
 }

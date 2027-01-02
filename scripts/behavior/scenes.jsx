@@ -135,6 +135,26 @@ const scenes = {
       </Page>
     );
   },
+  // Every kind of row that ends in something, for the one column they end in.
+  rowEnds: () => {
+    const icon = () => <svg viewBox="0 0 16 16" />, unread = { label: "Unread", tone: "unread" }, away = { label: "OOO", tone: "warning" }, actions = [{ name: "Mute", onSelect: nothing }];
+    const rows = (kind) => [
+      { name: `${kind} unread`, href: `/${kind}/1`, icon: icon(), badge: unread },
+      { name: `${kind} unread, menu`, href: `/${kind}/2`, icon: icon(), badge: unread, actions, open: true, items: [
+        { name: `${kind} thread unread`, href: `/${kind}/3`, badge: unread }, { name: `${kind} thread unread, menu`, href: `/${kind}/4`, badge: unread, actions }] },
+      { name: `${kind} tag`, href: `/${kind}/5`, icon: icon(), badge: away }, { name: `${kind} tag, menu`, href: `/${kind}/6`, icon: icon(), badge: away, actions },
+      { name: `${kind} face`, href: `/${kind}/7`, icon: <I.Avatar name="Maya" size="small" kind="person" />, badge: unread },
+      { name: `${kind} folder`, icon: icon(), badge: unread, items: [{ name: `${kind} inside`, href: `/${kind}/8`, badge: unread, actions }] },
+    ];
+    return <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" search={<I.Command items={[]} />} actions={<I.Button icon={icon()} iconRight={<I.Kbd>N</I.Kbd>}>New chat</I.Button>}
+      links={[{ name: "Inbox", href: "/inbox", icon: icon(), unread: 3 }, { name: "People", href: "/people", icon: icon() }]}
+      nav={{ current: "/none", groups: [
+        { name: "Channels", open: true, onOpenChange: nothing, onAction: nothing, actions, items: rows("channel") },
+        { name: "People", items: rows("person").filter((r) => !r.actions) },
+      ] }}>
+      <Text>Work</Text>
+    </Page>;
+  },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}

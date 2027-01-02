@@ -4,10 +4,13 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## 0.204.0 (2027-01-02)
 
-A heat map of any year, and one a thumb can scroll past
+A person's page starts with them
 
 - ProfileHeader: the head of a person's page as a player's card: scene, large picture, name with titles, facts, links and actions, and a line of numbers. It is the page's title.
 - RadarChart: six parts of someone or something on one scale, with what is typical as the hexagon in the middle. A name can be pressed to choose it, and what is not measured is no corner.
+- Page: in a sidebar and in a menu, a group's buttons, a row's menu, its unread mark and a folder's share one middle, on every screen and with a mouse or a finger. Words such as a tag end on that column's edge.
+- With a mouse, a row's badge and its menu take turns there. A row inside another no longer shows the menu of the one over it.
+- A name in a phone's menu keeps the tail of its p, g and y in Safari when the rows over it fold.
 - ChatWorkspace, AgentWorkspace: on a phone, focus on a tab past the edge slid the title and the tabs 8px to the left. Now only the row of tabs moves.
 - The same in `@interspan/solid`.
 - Heatmap: `year` shows a calendar year in place of the last one.

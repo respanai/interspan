@@ -358,8 +358,14 @@ button.interspan-scope[aria-expanded="true"] {
   padding-inline: var(--interspan-sidebar-inset);
   justify-content: flex-start;
 }
+/* Its key stands in the middle of the column the rows end in. */
 .interspan-sidebar-actions > .interspan-button:only-child .interspan-button-icon[data-side="right"]:has(> .interspan-kbd) {
+  justify-content: center;
+  inline-size: var(--interspan-size-icon);
   margin-inline-start: auto;
+}
+.interspan-sidebar-actions > .interspan-button:only-child .interspan-button-icon[data-side="right"] > .interspan-kbd {
+  flex: none;
 }
 .interspan-sidebar-actions > .interspan-button[data-variant="secondary"] .interspan-kbd {
   background: transparent;
