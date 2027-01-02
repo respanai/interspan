@@ -34,6 +34,8 @@ export function Avatar(props: {
   decoration?: AvatarDecoration;
   /** Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring. */
   presence?: Presence;
+  /** Where they are, as a small flag on the picture's corner: the flag's emoji, and the place read out. It takes no room. */
+  place?: { flag: string; name: string };
   /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
@@ -62,6 +64,7 @@ export function Avatar(props: {
           {decorationPaths(props.decoration).map(({ shade, band, fill, d }) => <path key={d} fill={fill} data-shade={shade} data-band={band} d={d} />)}
         </svg>
       ))}
+      {props.place && <span className="interspan-avatar-place">{props.place.flag}</span>}
     </span>
   );
   return (
@@ -77,6 +80,7 @@ export function Avatar(props: {
       )}
       {props.showName && props.marks && !isNamed ? <span className="interspan-avatar-marks">{props.marks}</span> : null}
       {props.presence && <span className="interspan-visually-hidden" role="img" aria-label={presenceWord(props.presence)} />}
+      {props.place && <span className="interspan-visually-hidden" role="img" aria-label={props.place.name} />}
     </span>
   );
 }

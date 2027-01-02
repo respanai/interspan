@@ -4009,6 +4009,11 @@
    "doc": "Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring.",
    "type": "active, away, offline"
   },
+  "place": {
+   "required": false,
+   "doc": "Where they are, as a small flag on the picture's corner: the flag's emoji, and the place read out. It takes no room.",
+   "type": ""
+  },
   "showName": {
    "required": false,
    "doc": "The name stands beside it.",

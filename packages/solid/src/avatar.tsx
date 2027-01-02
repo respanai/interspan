@@ -34,6 +34,8 @@ export function Avatar(props: {
   decoration?: AvatarDecoration;
   /** Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring. */
   presence?: Presence;
+  /** Where they are, as a small flag on the picture's corner: the flag's emoji, and the place read out. It takes no room. */
+  place?: { flag: string; name: string };
   /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
@@ -66,6 +68,7 @@ export function Avatar(props: {
           </Show>
         )}
       </Show>
+      <Show when={props.place}>{(place) => <span class="interspan-avatar-place">{place().flag}</span>}</Show>
     </span>
   );
   return (
@@ -87,6 +90,7 @@ export function Avatar(props: {
         </Show>
       </Show>
       <Show when={props.presence}>{(presence) => <span class="interspan-visually-hidden" role="img" aria-label={presenceWord(presence())} />}</Show>
+      <Show when={props.place}>{(place) => <span class="interspan-visually-hidden" role="img" aria-label={place().name} />}</Show>
     </span>
   );
 }

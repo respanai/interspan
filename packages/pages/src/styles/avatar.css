@@ -118,6 +118,18 @@
   background: linear-gradient(to right, currentColor 50%, transparent 50%);
   color: var(--interspan-color-warning);
 }
+/* A flag on the corner, a little over the edge. Where the dot has that corner, it goes to the one above. */
+.interspan-avatar-place {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--interspan-space-4));
+  inset-inline-end: calc(-1 * var(--interspan-size-stroke));
+  font-size: calc(0.75 * var(--interspan-size-icon));
+  line-height: 1;
+  letter-spacing: 0;
+  text-box: normal;
+  pointer-events: none;
+}
+.interspan-avatar-seat .interspan-avatar-place { inset-block: calc(-1 * var(--interspan-space-4)) auto; }
 /* What a person wears after their name. The gaps are theirs too, so all of it is one thing to point at and to press. */
 .interspan-avatar-marks {
   display: inline-flex;
