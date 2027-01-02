@@ -354,6 +354,7 @@ const scenes = {
     return <div id="presence" style={{ width: "342px" }}>
       <PresenceMap label="Ada" first="2026-10-26" last="2026-11-04" data={data} timeZone="America/Los_Angeles" />
       <PresenceMap label="Loading" first="2026-10-26" last="2026-11-04" data={undefined} timeZone="America/Los_Angeles" />
+      <Heatmap by="hour" label="Hours" data={[]} timeZone="America/Los_Angeles" />
     </div>;
   },
   radar: () => {

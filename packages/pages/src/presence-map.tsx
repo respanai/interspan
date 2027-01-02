@@ -1,7 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import { ChartFrame, ChartTable, ChartTip, clockOf, seriesOf, tableSeries, useActive, usePlotSize } from "./chart";
-import { presenceDay, presenceDays, presenceGrid, presenceParts, presencePieces, presenceRows, presenceTip, presenceWeeks, type PresenceMapProps } from "./presence-lines";
+import { presenceDay, presenceDays, presenceGrid, presenceParts, presencePieces, presenceRoom, presenceRows, presenceTip, presenceWeeks, type PresenceMapProps } from "./presence-lines";
 import { useTimeZone } from "./time-zone";
 
 /**
@@ -37,7 +37,7 @@ export function PresenceMap(props: PresenceMapProps) {
       label={label}
       size="large"
       weeks={presenceWeeks(days)}
-      values={[]}
+      values={presenceRoom()}
       xLabels={[]}
       plotRef={plotRef}
       selectable={false}

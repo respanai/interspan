@@ -1997,7 +1997,8 @@ const uses = {
     const tip = () => document.querySelector(".interspan-chart-tip")?.textContent ?? "";
     const at = async (hour, line) => { await p.mouse.move(box.x + (hour / 24) * box.width, box.y + line * 12 + Math.floor(line / 7) * 6 + 5); };
     await is("A day has a line, and none to come has one", () => document.querySelector(".interspan-presence-day").getAttribute("d").split("M").length - 1, 10);
-    await is("A chart that loads is as tall as one that is drawn", () => new Set([...document.querySelectorAll(".interspan-chart-plot")].map((e) => e.offsetHeight)).size, 1);
+    await is("A chart that loads is as tall as one that is drawn", () => new Set([...document.querySelectorAll('[data-kind="presence"] .interspan-chart-plot')].map((e) => e.offsetHeight)).size, 1);
+    await is("Midnight stands where a Heatmap's does, and nothing is written before it", () => [new Set([...document.querySelectorAll(".interspan-chart-plot")].map((e) => e.getBoundingClientRect().left)).size, document.querySelector(".interspan-chart-values").innerText.trim()].join(), "1,");
     await is("What runs past midnight is on both days", () => document.querySelector('[data-presence="active"]').getAttribute("d").split("M").length - 1, 5);
     await is("However short, a stretch is a pixel wide", () => Math.min(...document.querySelector('[data-presence="active"]').getAttribute("d").match(/(?<=h)[\d.]+/g).map(Number)) >= 1, true);
     await at(11, 1);

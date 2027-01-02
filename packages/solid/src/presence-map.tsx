@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { ChartFrame, ChartTable, ChartTip, clockOf, createActive, createPlotSize, seriesOf, tableSeries } from "./chart";
-import { presenceDay, presenceDays, presenceGrid, presenceParts, presencePieces, presenceRows, presenceTip, presenceWeeks, type PresenceMapProps } from "./presence-lines";
+import { presenceDay, presenceDays, presenceGrid, presenceParts, presencePieces, presenceRoom, presenceRows, presenceTip, presenceWeeks, type PresenceMapProps } from "./presence-lines";
 import { useTimeZone } from "./time-zone";
 
 /**
@@ -39,7 +39,7 @@ export function PresenceMap(props: PresenceMapProps) {
       label={props.label}
       size="large"
       weeks={presenceWeeks(days())}
-      values={[]}
+      values={presenceRoom()}
       xLabels={[]}
       plotRef={plotRef}
       selectable={false}
