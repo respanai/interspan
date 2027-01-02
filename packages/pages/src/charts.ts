@@ -3,6 +3,8 @@ export { LineChart, AreaChart } from "./line-chart";
 export { BarChart } from "./bar-chart";
 export { Heatmap } from "./heatmap";
 export type { HeatDay, HeatHour, HeatmapProps } from "./heat";
+export { PresenceMap } from "./presence-map";
+export type { PresenceMapProps, PresenceSpan } from "./presence-lines";
 export { ChartPanel, type ChartPanelProps, type ChartPanelState, type PanelChart } from "./chart-panel";
 export { RadarChart } from "./radar-chart";
 export type { RadarChartProps, RadarPart, RadarParts } from "./radar";

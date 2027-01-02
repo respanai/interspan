@@ -171,6 +171,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Heatmap](https://interspan.respan.ai/pages/heatmap.md): How much happened, day by day or hour by hour.
 - [LineChart](https://interspan.respan.ai/pages/line-chart.md): Values over time, one line per series.
 - [Meter](https://interspan.respan.ai/pages/meter.md): How much of a limit is used.
+- [PresenceMap](https://interspan.respan.ai/pages/presence-map.md): When someone is at work, to the minute.
 - [Progress](https://interspan.respan.ai/pages/progress.md): How far a body of work has come, part by part.
 - [RadarChart](https://interspan.respan.ai/pages/radar-chart.md): Six strengths as one shape, against what is typical.
 - [Sparkline](https://interspan.respan.ai/pages/sparkline.md): A trend in the space of a word.

@@ -52,7 +52,7 @@ Defaults cover the common case: a Button is small and secondary, Text is body si
 | Data and media | AppFrame, Avatar, Award, BrandMark, CountryFlag, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, IssueKey, MonthCalendar, OrgChart, ProfileBanner, ProfileCard, ProfileHeader, ProviderLogo, Recap, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkStatus, WorkTag, YearCalendar |
 | Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageMedia, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
 | Overlays | Dialog, Popover, Toast, Tooltip |
-| Charts | AreaChart, BarChart, ChartPanel, Heatmap, LineChart, Meter, Progress, RadarChart, Sparkline, Stat, Summary, TopLists, from `@interspan/react/charts` |
+| Charts | AreaChart, BarChart, ChartPanel, Heatmap, LineChart, Meter, PresenceMap, Progress, RadarChart, Sparkline, Stat, Summary, TopLists, from `@interspan/react/charts` |
 | Code colors | `highlight` from `@interspan/react/highlight`, with `shiki` |
 | Diagrams | `drawDiagram` from `@interspan/react/diagram`, with `mermaid` |
 

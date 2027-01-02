@@ -5386,6 +5386,33 @@
    "type": ""
   }
  },
+ "PresenceMap": {
+  "data": {
+   "required": true,
+   "doc": "When someone was there, in order, no two at once. It may run past midnight. Left out while loading: the chart keeps its box and shows nothing.",
+   "type": ""
+  },
+  "first": {
+   "required": true,
+   "doc": "The first day and the last, written \"2026-12-28\". The first is a Monday.",
+   "type": ""
+  },
+  "last": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  },
+  "label": {
+   "required": true,
+   "doc": "What it shows, for screen readers and the data table behind it.",
+   "type": ""
+  },
+  "timeZone": {
+   "required": false,
+   "doc": "The time zone the days are counted in. Left out, it is the TimeZone around it, or where the reader is. Times are read with its name.",
+   "type": ""
+  }
+ },
  "ChartPanel": {
   "id": {
    "required": false,
