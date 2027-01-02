@@ -232,6 +232,19 @@ export async function measureOverlays(browser, base, eq) {
     await toasts.last().getByRole("button", { name: "Close" }).click();
     await has("Closing a toast leaves the dialog", p.locator("dialog[open]"), 1);
 
+    // On a phone a toast stands above what the screen keeps at the window's foot.
+    await visit("/pages/toast/");
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.evaluate(() => {
+      const foot = document.createElement("div");
+      foot.className = "interspan-app-frame-status";
+      foot.style.cssText = "position:fixed;inset:auto 0 0;block-size:60px";
+      document.body.append(foot);
+    });
+    await stage.getByRole("button", { name: "Note", exact: true }).press("Enter");
+    eq("A toast clears the foot on a phone", await toasts.last().evaluate(el => Number(el.getBoundingClientRect().bottom <= innerHeight - 60)), 1);
+    await p.setViewportSize(window0);
+
     // Menu: a tick stays open, a right click opens at the pointer, Shift F10 under what has focus.
     await visit("/pages/menu/");
     await stage.getByRole("button", { name: "View" }).press("Enter");
