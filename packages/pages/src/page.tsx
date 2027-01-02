@@ -746,7 +746,7 @@ export function Header(props: {
             <div className="interspan-menu-account">
               {props.account.href ? null : (
                 <Text as="div" size="label" tone="tertiary">
-                  {props.account.avatar ? <span className="interspan-nav-icon"><Avatar name={props.account.name} {...props.account.avatar} /></span> : null}
+                  {props.account.avatar ? <span className="interspan-nav-icon" aria-hidden="true"><Avatar name={props.account.name} {...props.account.avatar} /></span> : null}
                   {props.account.name}
                   <AfterName tag={props.account.tag} />
                 </Text>
@@ -765,7 +765,7 @@ export function Header(props: {
               {props.search || props.account?.href ? (
                 <div className="interspan-menu-tools">
                   {props.search}
-                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} src={props.account.avatar?.src} /></Anchor> : null}
+                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} {...props.account.avatar} /></Anchor> : null}
                 </div>
               ) : null}
             </div>
@@ -786,7 +786,7 @@ function AccountRows(props: { account: Account }) {
         {account.href ? (
           <li className="interspan-menu-me">
             <Anchor href={account.href} data-icon={flag(!!account.avatar)} data-tag={account.tag ? "" : undefined}>
-              {account.avatar ? <span className="interspan-nav-icon"><Avatar name={account.name} {...account.avatar} /></span> : null}
+              {account.avatar ? <span className="interspan-nav-icon" aria-hidden="true"><Avatar name={account.name} {...account.avatar} /></span> : null}
               <span>{account.name}</span>
               <AfterName tag={account.tag} />
             </Anchor>

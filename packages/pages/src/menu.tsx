@@ -520,7 +520,7 @@ export function AccountMenu(props: { name: string; href?: string; avatar?: { src
   const menu = useMenuState();
   const who = (
     <>
-      {props.avatar ? <span className="interspan-nav-icon"><Avatar name={props.name} {...props.avatar} /></span> : null}
+      {props.avatar ? <span className="interspan-nav-icon" aria-hidden="true"><Avatar name={props.name} {...props.avatar} /></span> : null}
       <span className="interspan-account-name">{props.name}</span>
       <AfterName tag={props.tag} />
     </>

@@ -579,7 +579,7 @@ export function AccountMenu(props: { name: string; href?: string; avatar?: { src
   const menu = createMenuState();
   const who = () => (
     <>
-      <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.name} {...avatar()} /></span>}</Show>
+      <Show when={props.avatar}>{(avatar) => <span class="interspan-nav-icon" aria-hidden="true"><Avatar name={props.name} {...avatar()} /></span>}</Show>
       <span class="interspan-account-name">{props.name}</span>
       <AfterName tag={props.tag} />
     </>

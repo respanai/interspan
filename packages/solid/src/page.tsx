@@ -304,7 +304,7 @@ function AccountRows(props: { account: Account }) {
           {(href) => (
             <li class="interspan-menu-me">
               <Anchor href={href()} data-icon={flag(!!props.account.avatar)} data-tag={props.account.tag ? "" : undefined}>
-                <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.account.name} {...avatar()} /></span>}</Show>
+                <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon" aria-hidden="true"><Avatar name={props.account.name} {...avatar()} /></span>}</Show>
                 <span>{props.account.name}</span>
                 <AfterName tag={props.account.tag} />
               </Anchor>
@@ -887,7 +887,7 @@ export function Header(props: {
               <div class="interspan-menu-account">
                 <Show when={!account().href}>
                   <Text as="div" size="label" tone="tertiary">
-                    <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={account().name} {...avatar()} /></span>}</Show>
+                    <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon" aria-hidden="true"><Avatar name={account().name} {...avatar()} /></span>}</Show>
                     {account().name}
                     <AfterName tag={account().tag} />
                   </Text>
@@ -910,7 +910,7 @@ export function Header(props: {
                 <div class="interspan-menu-tools">
                   {props.search}
                   <Show when={props.account?.href}>
-                    {(href) => <Anchor class="interspan-menu-self" href={href()} aria-label={props.account?.name}><Avatar name={props.account?.name ?? ""} src={props.account?.avatar?.src} /></Anchor>}
+                    {(href) => <Anchor class="interspan-menu-self" href={href()} aria-label={props.account?.name}><Avatar name={props.account?.name ?? ""} {...props.account?.avatar} /></Anchor>}
                   </Show>
                 </div>
               </Show>
