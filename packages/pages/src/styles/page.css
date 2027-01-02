@@ -1345,6 +1345,52 @@
   position: absolute;
   inset: calc(var(--interspan-space-8) * -1);
 }
+/* One fill for every row of a sidebar and of its menu on a phone: under a pointer, under a finger and while its menu is open. It is
+   the whole row, from the edge of the rows at the top to the end, also for a row that stands in, so all fills share their edges.
+   A share of the words' color, so that it shows on the sidebar's ground and on the menu's paper alike. */
+:is(.interspan-sidebar, .interspan-menu) .interspan-nav :is(li, .interspan-nav-name:has(> .interspan-nav-actions)) {
+  position: relative;
+  isolation: isolate;
+  --nav-lit: color-mix(in oklab, var(--interspan-color-text) 4%, transparent);
+  --nav-at: var(--nav-in, calc(var(--interspan-space-8) * 0));
+}
+:where(.interspan-sidebar, .interspan-menu) .interspan-nav :where(li, .interspan-nav-name) {
+  --interspan-row-fill: none;
+}
+:is(.interspan-sidebar, .interspan-menu) .interspan-nav :is(li, .interspan-nav-name:has(> .interspan-nav-actions))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline: calc(var(--nav-at) * -1) 0;
+  block-size: var(--interspan-sidebar-row);
+  background: var(--interspan-row-fill);
+}
+.interspan-sidebar .interspan-nav .interspan-nav-name:has(> .interspan-nav-actions)::before {
+  block-size: 100%;
+}
+.interspan-menu .interspan-nav :is(li, .interspan-nav-name:has(> .interspan-nav-actions))::before {
+  inset-block-start: calc((1cap - var(--interspan-size-target)) / 2);
+  inset-inline: calc((var(--interspan-space-8) + var(--nav-at)) * -1) calc(var(--interspan-space-8) * -1);
+  block-size: var(--interspan-size-target);
+}
+:is(.interspan-sidebar, .interspan-menu) .interspan-nav :is(.interspan-nav-sub, .interspan-nav-folder > div) > ul {
+  --nav-in: calc(var(--nav-at) + var(--interspan-space-12));
+}
+:is(.interspan-sidebar, .interspan-menu) .interspan-nav :is(.interspan-nav-sub[data-icon], .interspan-nav-folder[data-icon] > div) > ul {
+  --nav-in: calc(var(--nav-at) + var(--interspan-size-icon) + var(--interspan-space-8));
+}
+@media (hover: hover) {
+  :where(.interspan-sidebar, .interspan-menu) .interspan-nav :where(:is(li, .interspan-nav-name):has(> :is(a, button, .interspan-nav-actions, .interspan-text):hover)) {
+    --interspan-row-fill: var(--nav-lit);
+  }
+}
+:where(.interspan-sidebar, .interspan-menu) .interspan-nav :where(:is(li, .interspan-nav-name):is([data-touched], :has(> .interspan-nav-actions > [aria-expanded="true"]))) {
+  --interspan-row-fill: var(--nav-lit);
+}
+:where(.interspan-sidebar) .interspan-nav :where(li:has(> a[aria-current="page"])) {
+  --interspan-row-fill: var(--interspan-color-bg-subtle-hover);
+}
 /* An endpoint's method sits at the end of its line, on the name's first line, so the names keep one edge. */
 .interspan-nav a[data-method] {
   display: flex;
@@ -1405,6 +1451,7 @@
   position: absolute;
   inset-block: calc((1cap - var(--interspan-size-target)) / 2);
   inset-inline-start: calc((var(--interspan-size-icon) - var(--interspan-size-line)) / 2);
+  z-index: 1;
   inline-size: var(--interspan-size-line);
   background: var(--interspan-color-border);
 }

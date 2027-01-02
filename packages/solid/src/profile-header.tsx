@@ -1,4 +1,4 @@
-import { For, Show, type JSX } from "solid-js";
+import { type ComponentProps, For, Show, type JSX } from "solid-js";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration } from "./decoration-art";
 import { Anchor } from "./link";
@@ -19,6 +19,8 @@ export function ProfileHeader(props: {
   src?: string;
   /** What hangs on the picture. */
   decoration?: AvatarDecoration;
+  /** Whether they are here, as a dot on the picture. A line of `facts` says it in words. */
+  presence?: ComponentProps<typeof Avatar>["presence"];
   /** The scene over them. Left out, there is none. */
   scene?: AvatarDecoration;
   /** Right after the name: what to know before writing to them, as a Badge that says OOO. */
@@ -43,7 +45,7 @@ export function ProfileHeader(props: {
       <Show when={props.back}>{(back) => <Anchor class="interspan-heading-back" href={back().href} aria-label={back().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
       <Show when={props.scene}>{(scene) => <ProfileBanner decoration={scene()} />}</Show>
       <div class="interspan-profile-header-who">
-        <Avatar name={props.name} src={props.src} size="profile" decoration={props.decoration} />
+        <Avatar name={props.name} src={props.src} size="profile" decoration={props.decoration} presence={props.presence} />
         <div class="interspan-profile-header-text">
           <div class="interspan-profile-header-name">
             <h1>{props.name}</h1>

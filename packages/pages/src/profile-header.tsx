@@ -1,5 +1,5 @@
 "use client";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration } from "./decoration-art";
 import { Anchor } from "./link";
@@ -20,6 +20,8 @@ export function ProfileHeader(props: {
   src?: string;
   /** What hangs on the picture. */
   decoration?: AvatarDecoration;
+  /** Whether they are here, as a dot on the picture. A line of `facts` says it in words. */
+  presence?: ComponentProps<typeof Avatar>["presence"];
   /** The scene over them. Left out, there is none. */
   scene?: AvatarDecoration;
   /** Right after the name: what to know before writing to them, as a Badge that says OOO. */
@@ -45,7 +47,7 @@ export function ProfileHeader(props: {
       {props.back ? <Anchor className="interspan-heading-back" href={props.back.href} aria-label={props.back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
       {scene ? <ProfileBanner decoration={scene} /> : null}
       <div className="interspan-profile-header-who">
-        <Avatar name={name} src={props.src} size="profile" decoration={props.decoration} />
+        <Avatar name={name} src={props.src} size="profile" decoration={props.decoration} presence={props.presence} />
         <div className="interspan-profile-header-text">
           <div className="interspan-profile-header-name">
             <h1>{name}</h1>

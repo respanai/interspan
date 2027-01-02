@@ -787,7 +787,8 @@
         "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/figure.json",
         "https://interspan.respan.ai/r/link.json",
-        "https://interspan.respan.ai/r/badge.json"
+        "https://interspan.respan.ai/r/badge.json",
+        "https://interspan.respan.ai/r/menu.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/tiles.css.",
       "files": [

@@ -103,6 +103,13 @@
 .interspan-tiles[data-order="meta-title"] .interspan-tiles-image {
   order: -2;
 }
+/* Under a finger, and until the menu that a long press opened closes, a tile looks as it does under a pointer. */
+.interspan-tiles .interspan-floating-anchor > a:is([data-touched], [data-sheet-open] > :first-child) {
+  background: none;
+}
+.interspan-tiles :is(a[data-touched], [data-sheet-open] > a) .interspan-tiles-title {
+  text-decoration-color: currentColor;
+}
 @media (hover: hover) {
   .interspan-tiles a:hover .interspan-tiles-title {
     text-decoration-color: currentColor;
