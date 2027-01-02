@@ -1039,6 +1039,16 @@
         "styles/dropzone.css"
       ]
     },
+    "picture-crop": {
+      "files": [
+        "picture-crop.tsx",
+        "picture-square.ts",
+        "styles/picture-crop.css"
+      ],
+      "needs": [
+        "slider"
+      ]
+    },
     "file-button": {
       "files": [
         "file-button.tsx",
