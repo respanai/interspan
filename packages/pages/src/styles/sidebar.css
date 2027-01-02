@@ -5,7 +5,8 @@
    ink, and the pointer only inks a row, so a row under the pointer never reads as the current one. A name too long for
    the row ends in an ellipsis. Under the desktop width the page shows its header and menu instead. */
 @layer interspan.components {
-.interspan-sidebar {
+.interspan-sidebar,
+.interspan-sidebar-handle {
   display: none;
 }
 @media (min-width: 1100px) {
@@ -29,6 +30,70 @@
     background: var(--interspan-color-bg-subtle);
     font: var(--interspan-font-label);
     letter-spacing: var(--interspan-tracking-label);
+  }
+  .interspan-page[data-sidebar="closed"] {
+    padding-inline-start: var(--interspan-layout-margin);
+  }
+  .interspan-page[data-sidebar="closed"] > .interspan-sidebar {
+    display: none;
+  }
+  /* The handle stands halfway down the margin's start, against the sidebar or, closed, the window. It is a bar of two
+     halves; under a pointer they lean into an arrow that points where the sidebar goes. */
+  .interspan-page > .interspan-sidebar-handle {
+    position: fixed;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: var(--interspan-size-sidebar);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--interspan-space-24);
+    block-size: var(--interspan-space-64);
+    margin-block: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--interspan-color-text-tertiary);
+    cursor: pointer;
+  }
+  .interspan-page[data-sidebar="closed"] > .interspan-sidebar-handle {
+    inset-inline-start: 0;
+  }
+  .interspan-sidebar-handle::before,
+  .interspan-sidebar-handle::after {
+    content: "";
+    inline-size: calc(var(--interspan-size-line) * 2);
+    block-size: var(--interspan-space-12);
+    background: currentColor;
+  }
+  /* Each half leans about the end the two share, so the arrow has one point. */
+  .interspan-sidebar-handle::before {
+    transform: rotate(var(--interspan-handle-lean, 0deg));
+    transform-origin: center bottom;
+  }
+  .interspan-sidebar-handle::after {
+    transform: rotate(calc(var(--interspan-handle-lean, 0deg) * -1));
+    transform-origin: center top;
+  }
+  .interspan-sidebar-handle:focus-visible {
+    --interspan-handle-lean: calc(20deg * var(--interspan-handle-way, 1));
+    color: var(--interspan-color-text);
+  }
+  .interspan-page[data-sidebar="closed"] > .interspan-sidebar-handle:focus-visible {
+    --interspan-handle-lean: calc(-20deg * var(--interspan-handle-way, 1));
+  }
+  @media (hover: hover) {
+    .interspan-sidebar-handle:hover {
+      --interspan-handle-lean: calc(20deg * var(--interspan-handle-way, 1));
+      color: var(--interspan-color-text);
+    }
+    .interspan-page[data-sidebar="closed"] > .interspan-sidebar-handle:hover {
+      --interspan-handle-lean: calc(-20deg * var(--interspan-handle-way, 1));
+    }
+  }
+  .interspan-sidebar-handle:dir(rtl) {
+    --interspan-handle-way: -1;
   }
   /* Under the site's bar (header="both"): the bar crosses the window over the sidebar, with
      its logo. The two share one ground, so together they frame the work. Its actions

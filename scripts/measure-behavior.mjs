@@ -210,6 +210,27 @@ const uses = {
     await phone.close();
     await is("The page's icons stand one target apart, with no room left for an action", (at) => at.map((x, i) => Math.round(x - (at[i - 1] ?? 0))).slice(1).join(), "44", at);
   },
+  async sidebarHandle(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const at = () => { const b = document.querySelector(".interspan-sidebar-handle").getBoundingClientRect(), side = document.querySelector(".interspan-sidebar").getBoundingClientRect(), main = document.querySelector(".interspan-page-main").getBoundingClientRect(); return [b.left === side.right, b.right <= main.left, b.top + b.height / 2].join(); };
+    await is("The handle stands against the sidebar, clear of the work, halfway down", at, "true,true,400");
+    await is("It is its bar alone, with nothing of a browser's button", () => { const s = getComputedStyle(document.querySelector(".interspan-sidebar-handle")); return [s.backgroundColor, s.borderTopWidth].join(" "); }, "rgba(0, 0, 0, 0) 0px");
+    const close = p.getByRole("button", { name: "Close sidebar", exact: true }), open = p.getByRole("button", { name: "Open sidebar", exact: true });
+    const main = () => document.querySelector(".interspan-page-main").getBoundingClientRect().left;
+    const before = await p.evaluate(main);
+    await close.hover();
+    await is("Under a pointer nothing on the page moves", ([now, before]) => now === before, true, [await p.evaluate(main), before]);
+    await close.click();
+    await is("A press closes the sidebar, and the handle stands at the window's edge", () => [window.told.join(), document.querySelector(".interspan-sidebar").checkVisibility(), document.querySelector(".interspan-sidebar-handle").getBoundingClientRect().left].join(), "close,false,0");
+    await is("The work takes the room", ([now, before]) => now < before, true, [await p.evaluate(main), before]);
+    await p.keyboard.press("Enter");
+    await is("It keeps the keyboard, which opens it again", () => [window.told.join(), document.querySelector(".interspan-sidebar").checkVisibility()].join(), "close,open,true");
+    await p.locator(".interspan-sidebar").getByRole("link", { name: "Logs", exact: true }).focus();
+    await p.evaluate(() => window.setOpen(false));
+    await is("Closed from within, the keyboard goes to the handle", () => document.activeElement.className, "interspan-sidebar-handle");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("There is none on a phone", (n) => n, 0, await open.count());
+  },
   async updateButton(p, is) {
     const button = p.getByRole("button", { name: "Reload to update", exact: true });
     await p.setViewportSize({ width: 1300, height: 800 });
