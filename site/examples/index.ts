@@ -196,6 +196,7 @@ import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
 import orgchart_basic from "./orgchart/basic";
+import orgchart_together from "./orgchart/together";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
 import page_header from "./page/header";
@@ -527,6 +528,7 @@ export const examples = {
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
   "orgchart/basic": orgchart_basic,
+  "orgchart/together": orgchart_together,
   "page/actions": page_actions,
   "page/footer": page_footer,
   "page/header": page_header,

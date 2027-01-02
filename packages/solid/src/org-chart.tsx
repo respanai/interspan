@@ -14,13 +14,14 @@ export type OrgPerson = {
 };
 
 /**
- * Who reports to whom. Whoever reports to the top stands in a row with their own people under them, joined by lines. In a
- * narrow place, such as a phone, it is one list with each level set in.
+ * Who reports to whom. Whoever reports to the top stands in a row with their own people under them, joined by lines. Several
+ * at the top share the first row, joined by a quieter line. In a narrow place, such as a phone, it is one list with each
+ * level set in.
  */
 export function OrgChart(props: {
   /** What it is, in a few words. Read out where it is not shown. */
   label: string;
-  /** Who reports to nobody: most often one person. */
+  /** Who stands at the top, in order: one person, or those who lead together. */
   people: OrgPerson[];
 }) {
   return (
