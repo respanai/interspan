@@ -37,6 +37,8 @@ import barchart_negative from "./barchart/negative";
 import barchart_parts from "./barchart/parts";
 import barchart_stacked from "./barchart/stacked";
 import barchart_values from "./barchart/values";
+import bracket_basic from "./bracket/basic";
+import bracket_three from "./bracket/three";
 import brandmark_basic from "./brandmark/basic";
 import breadcrumb_basic from "./breadcrumb/basic";
 import button_copy from "./button/copy";
@@ -382,6 +384,8 @@ export const examples = {
   "barchart/parts": barchart_parts,
   "barchart/stacked": barchart_stacked,
   "barchart/values": barchart_values,
+  "bracket/basic": bracket_basic,
+  "bracket/three": bracket_three,
   "brandmark/basic": brandmark_basic,
   "breadcrumb/basic": breadcrumb_basic,
   "button/copy": button_copy,

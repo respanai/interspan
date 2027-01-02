@@ -281,6 +281,16 @@
         "scroll-area"
       ]
     },
+    "bracket": {
+      "files": [
+        "bracket.tsx",
+        "styles/bracket.css"
+      ],
+      "needs": [
+        "layout",
+        "scroll-area"
+      ]
+    },
     "calendar": {
       "files": [
         "calendar.tsx",

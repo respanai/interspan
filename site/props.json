@@ -764,6 +764,23 @@
    "type": ""
   }
  },
+ "Bracket": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a few words. Read out where it is not shown.",
+   "type": ""
+  },
+  "rounds": {
+   "required": true,
+   "doc": "From the first round to the final. The first has one, two, four or eight matches, and is drawn.",
+   "type": ""
+  },
+  "own": {
+   "required": false,
+   "doc": "The id of the reader, whose way through is drawn in blue.",
+   "type": ""
+  }
+ },
  "ImageProvider": {
   "component": {
    "required": true,
