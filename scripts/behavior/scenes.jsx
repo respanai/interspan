@@ -70,6 +70,18 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
+  // A list, a detail opened from it, and a panel over the detail: what a swipe goes back from.
+  swipeBack: () => {
+    const [at, set] = useValue("list"), [panel, show] = useValue("");
+    const go = (to) => { history.pushState({}, "", `?at=${to}`); set(to); };
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+        {at() === "list" ? <Heading title="Work" /> : <div onClick={(e) => { if (e.target.closest(".interspan-heading-back")) { e.preventDefault(); go("list"); } }}><Heading as="h1" title="One" back={{ name: "Work", href: "?at=list" }} actions={<Button onClick={() => show("list")}>Details</Button>} /></div>}
+        {at() === "list" ? <Rows label="Chats" items={Array.from({ length: 60 }, (_, i) => ({ id: `row-${i}`, title: `Row ${i + 1}`, onOpen: () => go("one") }))} /> : <I.Dock panel={panel() ? <I.Inspector title={panel() === "list" ? "Threads" : "Thread"} onClose={() => show("")} onBack={panel() === "thread" ? () => show("list") : undefined}><I.InspectorSection name="Facts"><Button onClick={() => show("thread")}>Open thread</Button></I.InspectorSection></I.Inspector> : undefined}><Text>The detail</Text></I.Dock>}
+      </Page>
+    );
+  },
   // Every kind of row that a long press answers on, and a pointer fills.
   rowFills: () => {
     const icon = () => <svg viewBox="0 0 16 16"><path d="M2 2h12v12H2z" /></svg>, menu = [{ name: "Mute", onSelect: nothing }], row = (name, more) => ({ name, href: `#${name}`, icon: icon(), actions: menu, ...more });

@@ -8,9 +8,8 @@
     /* One bar on a phone: as high as the head of an inspector that fills the window (inspector.css), with its type and margins. What opens over a page and leaves it moves nothing. */
     --interspan-size-header: calc(var(--interspan-size-target) + var(--interspan-size-line));
     --interspan-layout-margin: var(--interspan-space-16);
-    /* The room the menu's mark takes before the title, and before its way back, whose own target starts where the menu's ends. */
+    /* The room the menu's mark takes before the title. */
     --interspan-page-lead: calc(var(--interspan-size-mark) + var(--interspan-space-12));
-    --interspan-page-lead-back: calc((var(--interspan-size-target) + var(--interspan-size-mark)) / 2);
     /* The room the update button takes at the line's end, when there is one (update-fit.ts). */
     --interspan-page-tools: var(--interspan-page-update, 0%);
   }
@@ -49,19 +48,32 @@
   .interspan-page[data-phone-header="title"] > .interspan-header[data-scrolled]::before {
     visibility: visible;
   }
-  /* The title's way back holds with it. */
-  .interspan-header-back {
-    display: none;
-  }
-  .interspan-page[data-phone-header="title"] > .interspan-header[data-scrolled]:not([data-open]) .interspan-header-back {
-    display: flex;
+  /* No arrow goes back on a phone: a finger drawn across the page does (swipe-back.ts). Who can't swipe still has it read out, and a
+     keyboard finds it, over the title while it has focus. An app's own control inside data-way-back does the same. */
+  .interspan-page[data-phone-header="title"] :is(.interspan-heading-back, [data-way-back], .interspan-inspector-head > [data-mark="back"]) {
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: var(--interspan-page-lead-back);
-    align-items: center;
+    z-index: 2;
+    margin: 0;
+    background: var(--interspan-color-bg);
   }
-  .interspan-page[data-phone-header="title"] > .interspan-header[data-scrolled]:has(.interspan-header-back)::before {
-    --interspan-header-start: calc(var(--interspan-page-lead-back) + var(--interspan-size-icon) + var(--interspan-space-12));
+  .interspan-page[data-phone-header="title"] :is(.interspan-heading-back, [data-way-back], .interspan-inspector-head > [data-mark="back"]):not(:focus-visible, :has(:focus-visible)) {
+    inline-size: var(--interspan-size-line);
+    block-size: var(--interspan-size-line);
+    min-block-size: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .interspan-page[data-phone-header="title"] .interspan-heading[data-back] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .interspan-page[data-phone-header="title"] .interspan-heading[data-back] > :is(.interspan-heading-title, .interspan-heading-name, .interspan-heading-description, .interspan-heading-facts, .interspan-heading-tools) {
+    grid-column-start: 1;
+  }
+  .interspan-page[data-phone-header="title"] .interspan-heading[data-back] > .interspan-heading-actions {
+    grid-column: 2;
+  }
+  .interspan-page[data-phone-header="title"] .interspan-inspector-head[data-back] {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header > .interspan-header-home {
     display: none;
@@ -234,11 +246,6 @@
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > * {
     grid-column: 1 / -1;
   }
-  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-back {
-    grid-column: 1;
-    align-self: center;
-    margin-inline: var(--interspan-page-lead-back) var(--interspan-space-12);
-  }
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > :is(.interspan-heading-title, .interspan-heading-name) {
     grid-column: 2;
     grid-row: 1;
@@ -258,9 +265,6 @@
     white-space: nowrap;
     overflow: clip visible;
     text-overflow: ellipsis;
-  }
-  .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-back ~ :is(.interspan-heading-title, .interspan-heading-name) {
-    margin-inline-start: 0;
   }
   /* The name comes first: badges take the room it leaves, and those that find none step out whole. */
   .interspan-page[data-phone-header="title"] :is(.interspan-page-main > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-app-frame-bar > .interspan-heading[data-page-title][data-page-title][data-page-title], .interspan-page-main .interspan-heading[data-page-title][data-page-title][data-page-title][data-back]) > .interspan-heading-name {
