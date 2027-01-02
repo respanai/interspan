@@ -621,6 +621,11 @@ const uses = {
     await p.keyboard.press("Space");
     await p.waitForTimeout(100);
     await is("The space bar opens it", () => document.querySelector(".interspan-profile-card-name").textContent, "Bo");
+    await p.keyboard.press("Escape");
+    await p.waitForTimeout(100);
+    await is("And Escape leaves the keyboard on it", () => document.activeElement.className, "interspan-avatar");
+    await p.keyboard.press("Space");
+    await p.waitForTimeout(100);
     await is("It is one width, and its mark stands on the name's line", () => { const x = (s) => document.querySelector(`.interspan-profile-card ${s}`).getBoundingClientRect().left; return [document.querySelector(".interspan-profile-card").offsetWidth, Math.round(x(".interspan-button[data-icon-only] svg") - x("strong"))].join(); }, "288,0");
     await p.evaluate(() => document.addEventListener("click", (e) => { document.body.dataset.heard = e.target.closest("a")?.hash; }, { once: true }));
     await press(".interspan-profile-card-actions a");
