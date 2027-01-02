@@ -219,6 +219,7 @@
         "styles/command.css"
       ],
       "needs": [
+        "issue-key",
         "kbd",
         "code",
         "badge",
@@ -580,6 +581,13 @@
         "popover"
       ]
     },
+    "issue-key": {
+      "files": [
+        "issue-key.tsx",
+        "priorities.ts",
+        "styles/issue-key.css"
+      ]
+    },
     "work-board": {
       "files": [
         "work-board.tsx",
@@ -587,6 +595,7 @@
         "styles/work-board.css"
       ],
       "needs": [
+        "issue-key",
         "avatar",
         "status-icon",
         "button",
@@ -602,6 +611,7 @@
         "styles/rows.css"
       ],
       "needs": [
+        "issue-key",
         "link",
         "badge",
         "status-icon",
@@ -674,7 +684,8 @@
       ],
       "needs": [
         "link",
-        "provider-logo"
+        "provider-logo",
+        "issue-key"
       ]
     },
     "agent-workspace": {
@@ -720,6 +731,7 @@
       ],
       "needs": [
         "badge",
+        "issue-key",
         "scroll-area",
         "tabs",
         "text",
@@ -814,6 +826,7 @@
         "styles/phone-header.css"
       ],
       "needs": [
+        "issue-key",
         "text",
         "link",
         "mode",
@@ -978,6 +991,7 @@
         "styles/heading.css"
       ],
       "needs": [
+        "issue-key",
         "link"
       ]
     },

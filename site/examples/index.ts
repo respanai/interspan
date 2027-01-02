@@ -132,6 +132,8 @@ import inspector_docked from "./inspector/docked";
 import inspector_sheet from "./inspector/sheet";
 import inspector_tools from "./inspector/tools";
 import inspector_views from "./inspector/views";
+import issuekey_basic from "./issuekey/basic";
+import issuekey_rows from "./issuekey/rows";
 import layout_beside from "./layout/beside";
 import layout_controls from "./layout/controls";
 import layout_grid from "./layout/grid";
@@ -456,6 +458,8 @@ export const examples = {
   "inspector/sheet": inspector_sheet,
   "inspector/tools": inspector_tools,
   "inspector/views": inspector_views,
+  "issuekey/basic": issuekey_basic,
+  "issuekey/rows": issuekey_rows,
   "layout/beside": layout_beside,
   "layout/controls": layout_controls,
   "layout/grid": layout_grid,

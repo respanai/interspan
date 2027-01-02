@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
+import { BeforeTitle, type Issue } from "./issue-key";
 import { flag } from "./flag";
 import { AfterName, Badge, StatusMark, type BadgeTone, type NameTag, type StatusTone } from "./badge";
 import type { StatusIconName } from "./status-icons";
@@ -30,6 +31,8 @@ type RowLine = {
   /** A mark of the page's own instead of a brand or a person: what kind of thing the row is. Drawn at the icon size. */
   icon?: ReactNode;
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. */
+  issue?: Issue;
   /** How far it stands under the row before it, from 1 to 3, when it is a part of that one. What leads the row
    * steps in, its mark when it has one, and a thin line leads to it. In a list with statuses the titles keep their one edge. */
   level?: 1 | 2 | 3;
@@ -276,13 +279,13 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
         <span className="interspan-rows-text">
           {unread || item.tag || item.kind ? (
             <span className="interspan-rows-head">
-              <span className="interspan-rows-title">{item.title}</span>
+              <span className="interspan-rows-title"><BeforeTitle issue={item.issue} />{item.title}</span>
               {item.kind ? <span className="interspan-rows-kind" role="img" aria-label={item.kind.label} title={item.kind.label}>{item.kind.icon}</span> : null}
               {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
               {unread ? <Badge tone="unread">{unread.label}</Badge> : null}
             </span>
           ) : (
-            <span className="interspan-rows-title">{item.title}</span>
+            <span className="interspan-rows-title"><BeforeTitle issue={item.issue} />{item.title}</span>
           )}
           {item.author ? (
             <span className="interspan-rows-detail" data-author="">
@@ -335,7 +338,7 @@ function AcrossLine(props: { item: RowOpen }) {
         {item.avatar ? <Avatar {...item.avatar} /> : item.brand ? <BrandMark name={item.brand} /> : item.icon}
         {unread ? <Badge tone="unread">{unread.label}</Badge> : null}
       </span>
-      <span className="interspan-rows-title">{item.title}</span>
+      <span className="interspan-rows-title"><BeforeTitle issue={item.issue} />{item.title}</span>
       <span className="interspan-rows-detail">
         {item.topic ? <span className="interspan-rows-topic">{item.topic}</span> : null}
         {item.description ?? item.detail}

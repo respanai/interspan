@@ -119,6 +119,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Figures](https://interspan.respan.ai/pages/figures.md): A row of key numbers, each with its label.
 - [FileGrid](https://interspan.respan.ai/pages/file-grid.md): Folders and files to browse.
 - [Inspector](https://interspan.respan.ai/pages/inspector.md): One selected thing, in detail, beside the work or over it.
+- [IssueKey](https://interspan.respan.ai/pages/issue-key.md): An issue’s key before its title, with how urgent it is.
 - [MonthCalendar](https://interspan.respan.ai/pages/month-calendar.md): A month as a page, with everything on it written out: time off, launches, holidays, goals.
 - [OrgChart](https://interspan.respan.ai/pages/org-chart.md): Who reports to whom, joined by lines.
 - [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.
