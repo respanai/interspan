@@ -141,7 +141,7 @@
   padding-block: calc(var(--interspan-space-16) - (var(--interspan-space-24) - 1cap) / 2);
 }
 .interspan-table > thead > tr > th,
-.interspan-table > tbody:last-child > tr:last-child > :is(th, td) {
+.interspan-table > tbody:where(:last-child) > tr:where(:last-child) > :is(th, td) {
   border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
 }
 /* The names and the totals own the line between them and the rows, so it stays with them where they are held in view. */
@@ -516,7 +516,7 @@
     padding-block: var(--interspan-space-16);
     border-top: var(--interspan-size-line) solid var(--interspan-color-border);
   }
-  table.interspan-table[data-under] > tbody > tr:last-child {
+  table.interspan-table[data-under] > tbody:last-child > tr:last-child {
     border-bottom: var(--interspan-size-line) solid var(--interspan-color-border);
   }
   table.interspan-table[data-under] > thead > tr {

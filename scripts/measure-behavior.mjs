@@ -1107,6 +1107,7 @@ const uses = {
     for (const [width, want] of [[1000, "1,1,1,1,1,1"], [390, "1,1,1,1,1"], [320, "1,1,1,1,1"]]) {
       await p.setViewportSize({ width, height: 900 });
       await is(`Each column of a table is one line at ${width}`, columns, want);
+      if (width < 640) await is(`A row draws its lines once at ${width}, the last one too`, () => [...document.querySelectorAll("table[data-under] :is(tbody, tfoot) > tr > *")].filter((cell) => { const { borderTopWidth, borderBottomWidth } = getComputedStyle(cell); return parseFloat(borderTopWidth) || parseFloat(borderBottomWidth); }).length, 0);
       await is(`What crosses the table is as wide as it at ${width}`, () => { const wide = document.querySelector("table").getBoundingClientRect().width; return [...document.querySelectorAll(innerWidth < 640 ? "[data-under]:not(table, :empty), [colspan]" : "[colspan]")].filter((e) => Math.abs(e.getBoundingClientRect().width - wide) > 1).length; }, 0);
     }
   },
