@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.205.0 (2027-01-02)
+
+What a page can do, beside its title
+
+- PageActions: a page's views, filters, search and buttons in a Heading's `actions`, in one order on every page. On a phone they are icons on the title's line, and the search opens a field under it.
+- The same in `@interspan/solid`.
+
 ## 0.204.0 (2027-01-02)
 
 A person's page starts with them
