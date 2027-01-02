@@ -4049,7 +4049,7 @@
   "art": {
    "required": true,
    "doc": "The picture, one of the honors' own.",
-   "type": "honorGoat, honorTen, honorCrown, honorOne"
+   "type": "honorGoat, honorTen, honorCrown, honorOne, honorCup, honorStar"
   },
   "showName": {
    "required": false,
