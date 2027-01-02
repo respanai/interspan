@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /** neutral for a plain tag. The others carry their meaning: error for what fails or destroys, warning for what changes,
- * success for a good outcome, unread for new activity. */
-export type BadgeTone = "neutral" | "success" | "warning" | "error" | "unread";
+ * attention for what waits on you, success for a good outcome, unread for new activity. */
+export type BadgeTone = "neutral" | "success" | "attention" | "warning" | "error" | "unread";
 
 /** What a status mark shows, as a ring that fills: idle is dotted, working turns, waiting is half full, review is three
  * quarters full, done holds a tick. failed holds an exclamation mark, and off is crossed out. */

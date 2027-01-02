@@ -13,7 +13,7 @@ export default function ChatDemo() {
     actions={<Button size="small" variant="secondary" href="/pages/message-run/" leftIcon={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3 2h10v12H3zM5 6l2 2 4-4m-6 7h6" /></svg>}>Message runs</Button>}
     links={[{ name: "Conversations", href: "/demos/chat/", icon: <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 2 4 14m8-12-2 12M2 6h12M2 10h12" /></svg> }]}
     nav={{ current: "/demos/chat/", groups: [
-      { name: "Needs you", items: [{ name: "Review the empty state", href: "#review", badge: { label: "Needs you", tone: "warning" } }] },
+      { name: "Needs you", items: [{ name: "Review the empty state", href: "#review", badge: { label: "Needs you", tone: "attention" } }] },
       { name: "Threads", items: [{ name: "Search on a phone", href: "#search" }, { name: "Results layout", href: "#results" }] },
       { name: "Channels", items: [{ name: "#design", href: "/demos/chat/" }, { name: "#engineering", href: "#engineering", badge: { label: "Unread", tone: "unread" } }] },
     ] }}

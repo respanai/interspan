@@ -841,7 +841,7 @@
   position: absolute;
   left: calc(50% + (var(--interspan-size-mark) - var(--interspan-size-square)) / 2);
   top: calc(50% - var(--interspan-space-12) - var(--interspan-size-square) / 2);
-  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-warning);
+  border: calc(var(--interspan-size-square) / 2) solid var(--interspan-color-blue);
 }
 .interspan-header-menu[aria-expanded="true"] > .interspan-header-attention {
   display: none;

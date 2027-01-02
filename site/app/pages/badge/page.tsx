@@ -35,7 +35,7 @@ export default function Page() {
         <Props
           of="Badge"
           rows={[
-            ["tone", "neutral, success, warning, error, unread"],
+            ["tone", "neutral, success, attention, warning, error, unread"],
             ["mono", "For codes and versions"],
             ["mark", "idle, working, waiting, review, done, failed, off: how it stands, drawn before the words"],
           ]}
@@ -46,7 +46,7 @@ export default function Page() {
         <Props
           of="Status"
           rows={[
-            ["tone", "neutral, success, warning, error"],
+            ["tone", "neutral, success, attention, warning, error"],
             ["children", "The state, in a word or two"],
           ]}
         />
@@ -57,7 +57,7 @@ export default function Page() {
           of="StatusMark"
           rows={[
             ["mark", "idle, working, waiting, review, done, failed, off"],
-            ["tone", "neutral, success, warning, error"],
+            ["tone", "neutral, success, attention, warning, error"],
             ["label", "The state, read out and shown when the pointer rests on it"],
           ]}
         />

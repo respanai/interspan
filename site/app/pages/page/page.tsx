@@ -132,7 +132,7 @@ export default function Page() {
             ["groups[].name, items", "A name over its pages. An item with items is a folder; the one holding this page starts open.", "Required"],
             ["groups[].onAction, actionLabel", "A button beside the group’s name, such as New"],
             ["groups[].actions", "A menu for the group itself, such as Rename and Delete. Opened with the ellipsis, right click or Shift F10."],
-            ["groups[].open, onOpenChange", "The group’s name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and pages with an unread, warning or error badge. Not with href."],
+            ["groups[].open, onOpenChange", "The group’s name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and pages with an unread, attention, warning or error badge. Not with href."],
             ["items[].name, href", "The page", "Required"],
             ["items[].method", "An endpoint’s method, after its name in its own color"],
             ["items[].badge", "label and tone: a status beside the name"],
