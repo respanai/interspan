@@ -290,7 +290,8 @@ export function Table(props: {
         data-long-press-area={flag(!!row()?.menu)}
         data-press={flag(opens() || isFolding(row()))}
         data-selected={flag(isChosen())}
-        data-current={flag(row()?.current || right.over()?.dataset.key === own.line.key)}
+        data-current={flag(row()?.current)}
+        data-pointed={flag(right.over()?.dataset.key === own.line.key)}
         data-open={flag(isRowOpen())}
         style={{ "--interspan-table-depth": depth() || undefined }}
       >

@@ -155,7 +155,8 @@ const Row = memo(function Row(own: RowProps) {
       data-long-press-area={flag(!!row?.menu)}
       data-press={flag(opens || isFolding(row))}
       data-selected={flag(isChosen)}
-      data-current={flag(row?.current || own.isPointed)}
+      data-current={flag(row?.current)}
+      data-pointed={flag(own.isPointed)}
       data-open={flag(line.isOpen)}
       style={line.depth ? ({ "--interspan-table-depth": line.depth } as CSSProperties) : undefined}
     >
