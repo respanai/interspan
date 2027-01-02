@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.233.0 (2027-01-02)
+
+A swipe goes back
+
+- MessageThread: `quiet` lets a thread that waits for nobody step back, and a `status` takes a `mark`. So do the `status` of Inspector and the `badge` of Rows, Tiles and Comment.
+- Inspector: `mark` shows how a thing stands before its title, and the head keeps its height.
+- PromptBox: `closed` stands in place of the box while nobody can write there, at its height.
+- A new status icon, `circle-check-filled`.
+- Page with `phoneHeader="title"`: on a phone a swipe toward the end goes back from a page whose Heading has `back`, over the page it goes to, and closes a panel. Everywhere else it still opens the menu.
+- No arrow shows there on a phone, in a Heading, a ProfileHeader or an Inspector. It is still read out, and a keyboard shows it.
+- `data-way-back` around a control of your own does the same, with the address it leads to as its value.
+- The same in `@interspan/solid`.
+
 ## 0.232.0 (2027-01-02)
 
 Changed lines that line up
