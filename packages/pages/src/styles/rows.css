@@ -364,6 +364,18 @@
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-secondary);
 }
+/* Who wrote it leads the line, whole; the rest of it is what is cut. */
+.interspan-rows-detail[data-author] {
+  display: flex;
+  align-items: baseline;
+  gap: var(--interspan-space-8);
+}
+.interspan-rows-detail[data-author] > span:last-child:not(.interspan-after-name) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .interspan-rows:is([data-choose], [data-open]) .interspan-rows-trail {
   flex: 0 1 auto;
   min-inline-size: 0;

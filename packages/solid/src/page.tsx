@@ -12,7 +12,7 @@ import { Button } from "./button";
 import { ModeSwitch } from "./mode-switch";
 import { ThemeScene } from "./theme";
 import { AccountMenu, AppMenu, Menu, type MenuAction, type MenuItem } from "./menu";
-import { Badge, Method, type BadgeTone, type HttpMethod } from "./badge";
+import { AfterName, Badge, Method, type BadgeTone, type HttpMethod, type NameTag } from "./badge";
 import { ScopePicker, type ProjectScope } from "./scope-picker";
 import { zoomAt } from "./zoom";
 import { observeAppScroll } from "./page-scroll";
@@ -22,10 +22,11 @@ import { say } from "./words";
 
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them. An `icon` (16, drawn in
- * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. */
+ * currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. A `tag` stands
+ * right after the name and says what to know of whose page it is, as OOO; a `badge` ends the row. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
-  | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never };
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; tag?: NameTag; badge?: { label: string; tone: BadgeTone }; items?: NavItem[] }
+  | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
  * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
  * pages that wait for you: a badge with the tone unread, warning or error. */
@@ -84,7 +85,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; items: MenuAction[] };
+export type Account = { name: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -447,7 +448,7 @@ function PageSidebar(props: {
       <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
       <Show when={props.account || props.social?.length}>
         <div class="interspan-sidebar-foot">
-          <Show when={props.account}>{(account) => <AccountMenu name={account().name} avatar={account().avatar} items={account().items} />}</Show>
+          <Show when={props.account}>{(account) => <AccountMenu name={account().name} avatar={account().avatar} tag={account().tag} items={account().items} />}</Show>
           <Show when={props.social?.length}>
             <SocialList class="interspan-header-social" items={props.social ?? []} />
           </Show>
@@ -543,13 +544,15 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         data-icon={flag(!!props.item.icon)}
         data-method={props.item.method ? "" : undefined}
         data-badge={props.item.badge ? "" : undefined}
+        data-tag={props.item.tag ? "" : undefined}
         data-holds={isOpen() && props.item.href !== props.here ? "" : undefined}
       >
         {icon()}
-        <Show when={props.item.method || props.item.icon || props.item.badge} fallback={props.item.name}>
+        <Show when={props.item.method || props.item.icon || props.item.tag || props.item.badge} fallback={props.item.name}>
           <span>{props.item.name}</span>
         </Show>
         <Show when={props.item.method}>{(method) => <Method method={method()} />}</Show>
+        <AfterName tag={props.item.tag} />
         <Show when={props.item.badge}>{(badge) => <span class="interspan-nav-badge"><Badge tone={badge().tone}>{badge().label}</Badge></span>}</Show>
       </Anchor>
       <Show when={actions().length}>
@@ -827,6 +830,7 @@ export function Header(props: {
                 <Text as="div" size="label" tone="tertiary">
                   <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={account().name} src={avatar().src} /></span>}</Show>
                   {account().name}
+                  <AfterName tag={account().tag} />
                 </Text>
                 <AccountRows items={account().items} />
               </div>

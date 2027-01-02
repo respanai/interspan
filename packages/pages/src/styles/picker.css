@@ -195,6 +195,12 @@
   display: grid;
   min-width: 0;
 }
+.interspan-picker-tagged {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-width: 0;
+}
 .interspan-picker-note {
   color: var(--interspan-color-text-secondary);
 }
@@ -266,7 +272,7 @@
   gap: var(--interspan-space-8);
   min-width: 0;
 }
-.interspan-picker-chosen > span:last-child {
+.interspan-picker-chosen > span:not(.interspan-picker-icon, .interspan-after-name) {
   overflow: clip;
   overflow-clip-margin: var(--interspan-space-4);
   text-overflow: ellipsis;

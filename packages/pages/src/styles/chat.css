@@ -885,7 +885,8 @@ a.interspan-message-run-author {
     padding-block: var(--interspan-space-4);
   }
   .interspan-message-quote-author { max-inline-size: none; }
-  .interspan-message-quote-excerpt { grid-column: 2; }
+  .interspan-message-quote-open:has(> .interspan-after-name) { grid-template-columns: auto auto minmax(0, 1fr); }
+  .interspan-message-quote-excerpt { grid-column: 2 / -1; }
 }
 .interspan-message-reaction {
   display: inline-flex;

@@ -1,7 +1,7 @@
 // What an open Picker lists, worked out from its options, what was typed and what a search found.
 import { say } from "./words";
 
-type Option<Icon> = { value: string; label: string; icon?: Icon; note?: string; group?: string; count?: number };
+type Option<Icon> = { value: string; label: string; icon?: Icon; tag?: { tone: "neutral" | "success" | "attention" | "warning" | "error"; label: string }; note?: string; group?: string; count?: number };
 export type PickerRow<Icon> = Omit<Option<Icon>, "value"> & {
   key: string;
   isSelected: boolean;

@@ -1,7 +1,7 @@
 import { For, Show, type JSX } from "solid-js";
 import { Anchor } from "./link";
 import { Avatar } from "./avatar";
-import { Badge, type BadgeTone } from "./badge";
+import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { flag } from "./flag";
@@ -146,6 +146,8 @@ export type MessageThreadReply = {
   author: string;
   /** Their picture. Initials stand in for it. */
   avatarSrc?: string;
+  /** Right after the name: what to know of them, as OOO. */
+  tag?: NameTag;
   /** Its first words, cut to one line. */
   excerpt: string;
   /** How long ago: 2h ago. */
@@ -178,6 +180,7 @@ export function MessageThread(props: MessageThreadProps) {
           <span class="interspan-message-thread-last">
             <Avatar name={last().author} src={last().avatarSrc} />
             <span class="interspan-message-thread-author">{last().author}</span>
+            <AfterName tag={last().tag} />
             <span class="interspan-message-thread-excerpt" title={last().excerpt}>{last().excerpt}</span>
             <Show when={last().meta}><span class="interspan-message-run-meta">{last().meta}</span></Show>
           </span>
@@ -195,6 +198,8 @@ export function MessageStamp(props: { children: JSX.Element }) {
 export type MessageQuoteProps = {
   /** Who wrote it. */
   author: string;
+  /** Right after the name: what to know of them, as OOO. */
+  tag?: NameTag;
   /** The first words of the message. */
   excerpt: string;
   /** Runs on a press, so the page can go to the message. */
@@ -212,6 +217,7 @@ export function MessageQuote(props: MessageQuoteProps) {
           <path d="M6 3 2 7l4 4M2 7h7a5 5 0 0 1 5 5v1" />
         </svg>
         <span class="interspan-message-quote-author">{props.cancel ? `${say("Replying to")} ` : ""}<strong>{props.author}</strong></span>
+        <AfterName tag={props.tag} />
         <span class="interspan-message-quote-excerpt">{props.excerpt}</span>
       </button>
       {props.cancel}
