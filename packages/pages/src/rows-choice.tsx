@@ -8,6 +8,7 @@ import { AvatarFaces, type AvatarStackPerson } from "./avatar-stack";
 import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
 import { PartCard } from "./tooltip";
+import { leaveFaces, lineUpFaces } from "./rows-line";
 import { Button } from "./button";
 import { Menu, type MenuItem } from "./menu";
 import { Anchor } from "./link";
@@ -138,6 +139,7 @@ function useStacked(list: RefObject<HTMLUListElement | null>) {
       return range.getBoundingClientRect().width;
     };
     const measure = () => {
+      lineUpFaces(ul, measure);
       const wordsSelector = ul.hasAttribute("data-compact") ? ".interspan-rows-title" : ".interspan-rows-title, .interspan-rows-detail";
       const needs = Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body")).some((body) => {
         const end = body.querySelector<HTMLElement>(".interspan-rows-end");
@@ -168,6 +170,7 @@ function useStacked(list: RefObject<HTMLUListElement | null>) {
     return () => {
       observer.disconnect();
       observed.disconnect();
+      leaveFaces(ul);
     };
   }, [list]);
 }

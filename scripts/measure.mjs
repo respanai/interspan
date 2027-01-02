@@ -1070,6 +1070,10 @@ for (const width of [1100, 1440, 1920]) {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
     return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
+  eq("Faces start on one line down the page", await p.locator(".interspan-rows-end > .interspan-avatar-stack").evaluateAll((stacks) => {
+    const starts = stacks.map((stack) => stack.getBoundingClientRect().left);
+    return starts.length < 2 ? NaN : Math.max(...starts) - Math.min(...starts);
+  }), 0);
   eq("A mark stands level with its title", await p.locator('.interspan-rows[data-status="marks"] li:has(.interspan-rows-kind)').evaluateAll((rows) => Math.max(...rows.map((row) => {
     const [mark, title] = [".interspan-rows-status svg", ".interspan-rows-title"].map((name) => row.querySelector(name)).map((el) => { const at = el.getBoundingClientRect(); return at.top + at.height / 2; });
     return Math.abs(mark - title);
