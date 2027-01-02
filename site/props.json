@@ -3981,8 +3981,8 @@
   },
   "size": {
    "required": false,
-   "doc": "small in a line of words, large beside a name, profile at the head of a person's page or card. \"medium\" is the old name of large, kept for now.",
-   "type": "small, large, profile, medium"
+   "doc": "icon in a column of icons, as large as they are and with one letter; small in a line of words, large beside a name, profile at the head of a person's page or card. \"medium\" is the old name of large, kept for now.",
+   "type": "small, large, icon, profile, medium"
   },
   "round": {
    "required": false,
