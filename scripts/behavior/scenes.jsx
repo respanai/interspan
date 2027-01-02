@@ -817,6 +817,16 @@ const scenes = {
       </Page>
     );
   },
+  // More facts than a panel with tabs is tall, and a tab whose facts fit.
+  panelViews() {
+    const [view, set] = useValue("Details");
+    const facts = (count) => Array.from({ length: count }, (_, i) => <I.InspectorSection name={`Part ${i + 1}`}><Button size="small" onClick={nothing}>{`Change ${i + 1}`}</Button></I.InspectorSection>);
+    return (
+      <div style={{ height: "400px", width: "384px" }}>
+        <I.Inspector title="Chat" onClose={nothing} views={{ label: "Chat", value: view(), onChange: set, tabs: [{ name: "Details", content: <>{facts(8)}</> }, { name: "Pinned", content: <>{facts(1)}</> }] }} />
+      </div>
+    );
+  },
   longId() {
     const id = "org_9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f_production";
     return <div style={{ width: "320px" }}><Stack><Checkbox label={id} name="c" /><Stat label={id} value={1} /><Stepper label={id} value={1} onChange={nothing} /><I.Message role="user" author={id}><Text>Hi</Text></I.Message></Stack></div>;
