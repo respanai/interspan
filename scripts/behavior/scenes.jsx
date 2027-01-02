@@ -369,6 +369,18 @@ const scenes = {
       </Page>
     );
   },
+  // An app's screen: its first load comes at once, and what it waits for later fades in under the title.
+  pageFades: () => {
+    const [step, setStep] = useValue(0);
+    window.next = () => setStep((n) => n + 1);
+    return (
+      <Page layout="screen" waiting={step() < 1} header="side" home="#" brand={{ logo: "App", href: "#", label: "App" }} nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}>
+        <I.ChatWorkspace label="Inbox" toolbar={<Heading title="Inbox" />}>
+          {step() > 1 ? <div id="late">Rows</div> : null}
+        </I.ChatWorkspace>
+      </Page>
+    );
+  },
   // A chat beside the page: it goes on while closed, follows what is new, and stands over a dialog that opened it.
   sidePanel: () => {
     const [open, setOpen] = useValue(false);
