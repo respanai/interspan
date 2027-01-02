@@ -64,6 +64,9 @@
     padding-inline: var(--interspan-layout-margin);
     margin-inline: calc(var(--interspan-layout-margin) * -1);
   }
+  .interspan-chat-workspace > .interspan-agent-workspace > .interspan-app-frame {
+    box-sizing: content-box;
+  }
   .interspan-chat-workspace .interspan-app-frame-canvas {
     margin-inline: calc(var(--interspan-layout-margin) * -1);
   }
