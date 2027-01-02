@@ -182,6 +182,7 @@
   overflow-wrap: anywhere;
   hyphens: auto;
   hyphenate-limit-chars: 9 4 3;
+  text-box: none;
 }
 .interspan-month-title:last-child {
   -webkit-line-clamp: var(--interspan-month-words, 3);

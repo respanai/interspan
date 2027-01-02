@@ -273,10 +273,11 @@
   min-width: 0;
 }
 .interspan-picker-chosen > span:not(.interspan-picker-icon, .interspan-after-name) {
-  overflow: clip;
-  overflow-clip-margin: var(--interspan-space-4);
+  overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 /* One highlight for the pointer and the keys: the row Enter would pick. What is picked shows only by its tick, so the two
    never look alike. */

@@ -216,6 +216,8 @@
 .interspan-award-plate .interspan-award-name {
   overflow: hidden;
   text-overflow: ellipsis;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-award-plate .interspan-award-count {
   margin-inline-start: 1ch;

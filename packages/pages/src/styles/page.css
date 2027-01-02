@@ -672,6 +672,8 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   transition: color var(--interspan-duration-fast);
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-app-menu[aria-expanded="true"] > .interspan-picker-arrow {
   rotate: 180deg;

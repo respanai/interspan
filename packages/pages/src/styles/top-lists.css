@@ -38,7 +38,14 @@
   align-items: baseline;
   column-gap: var(--interspan-space-16);
 }
+/* A line is as tall as its capitals, and the words stand in its middle with room for their tails. Margins can't take that
+   room back here: in columns a row grows to what stands in it. */
+.interspan-top-list .interspan-name:not([data-wrap]) {
+  align-content: center;
+  block-size: 1cap;
+}
 .interspan-top-list .interspan-name-words {
+  padding-block: var(--interspan-size-ink);
   text-box: trim-both cap alphabetic;
 }
 .interspan-top-list-value {

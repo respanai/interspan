@@ -142,6 +142,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  text-box: none;
 }
 .interspan-work[data-view="list"] .interspan-work-project { flex: 0 0 min(16%, var(--interspan-space-168)); }
 .interspan-work[data-view="list"] .interspan-work-meta { flex: 0 0 var(--interspan-space-64); text-align: end; }
@@ -227,6 +228,7 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-box: none;
 }
 .interspan-work-lanes .interspan-work-id { grid-area: id; }
 .interspan-work-lanes .interspan-work-priority { grid-area: priority; }

@@ -13,6 +13,7 @@
     "dev": "npm run tokens && npm run registry && npm run examples && npm run dev -w site",
     "build": "npm run tokens && npm run lint && npm run registry && node scripts/check-add-cli.mjs && npm run examples && npm run package && npm run build -w site && npm run skill",
     "measure": "node scripts/measure.mjs",
+    "measure:safari": "node scripts/measure-safari.mjs",
     "check": "npm run lint:react && npm run build && npm run typecheck && npm run measure",
     "registry": "node scripts/build-registry.ts",
     "examples": "node scripts/build-props.ts && node scripts/build-examples.ts && node scripts/build-readmes.ts",

@@ -200,6 +200,7 @@ button.interspan-attachment-face:not([data-kind="file"]) { cursor: zoom-in; }
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  text-box: none;
 }
 .interspan-attachment-detail { color: var(--interspan-color-text-tertiary); }
 .interspan-attachment-remove {

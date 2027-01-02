@@ -217,6 +217,8 @@
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-picker-panel[data-sheet] .interspan-menu-item {
   min-block-size: var(--interspan-size-target);

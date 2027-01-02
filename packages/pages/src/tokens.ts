@@ -380,6 +380,7 @@ export const size = {
   square: { value: 8, css: "round(var(--interspan-unit), 2px)", fluid: true, use: "A mark that is a square: unread, a status, what waits in a menu. Two whole borders on a box of nothing, so it stays square at any zoom" },
   dot: { value: 6, use: "A point marked on a line: the latest value, or the one under the pointer" },
   meter: { value: 4, use: "Thickness of a meter's bar" },
+  ink: { value: 4, css: "0.25em", use: "Room under and over words that are cut with an ellipsis, for the tail of a p. The margins take it back, so no line is taller" },
   scrollbar: { value: 2, use: "Thickness of a scrollbar, drawn over the content so it takes no room" },
   "scrollbar-hover": { value: 4, use: "Thickness of a scrollbar under the pointer or being dragged; it changes at once, never grows" },
 } as const;

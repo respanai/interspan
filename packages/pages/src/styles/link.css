@@ -64,6 +64,8 @@
   min-inline-size: 0;
   overflow-x: clip;
   text-overflow: ellipsis;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-link:is([data-variant="standalone"], [data-variant="subtle"]) {
   position: relative;

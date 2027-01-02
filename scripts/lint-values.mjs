@@ -5,6 +5,7 @@
 // 4. motion outside the rules: something that grows or shrinks, a transition on everything, an easing that is not a token
 // 5. a class name or style on a docs page (pages are built from components only)
 // 6. a rule that trims its text box and hides what spills up or down
+// 6b. a rule that cuts words with an ellipsis and does not say how their tails are kept
 // 7. a :has() above an element with no class or attribute, which makes every such element on the page slow to change
 // 8. a :has() straight before ::first-letter, with a class or without, which makes every change on the page slow
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -64,6 +65,21 @@ const partsOf = (selector, separators) => {
   }
   return parts.map((part) => part.trim()).filter(Boolean);
 };
+// A rule that cuts words with an ellipsis says how the tails of its letters are kept, since the trim that leaves them outside
+// its box can come from any other rule: room for the ink that its margins take back, its own padding, or a whole line box. The
+// lines in base.css that are centered on their capitals have that room from there.
+const centered = partsOf(readFileSync(join(root, "packages/pages/src/styles/base.css"), "utf8").split("@supports (text-box: trim-both cap alphabetic) {\n:is(")[1].split("\n):not(:empty)")[0], ",");
+const lastClass = (selector) => (selector.replace(/:not\([^()]*\)/g, "").match(/\.interspan-[\w-]+/g) ?? []).pop();
+/** Whether this selector, or the last class in it, is one of those lines. */
+const isCentered = (selector) => centered.some((line) => line === selector || (!/[>\s]\w+$/.test(line) && lastClass(line) === lastClass(selector)));
+for (const file of styles) {
+  const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector, body] of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/text-overflow\s*:\s*ellipsis|line-clamp\s*:/.test(body) || !/overflow(-x)?\s*:\s*(hidden|clip)/.test(body)) continue;
+    if (/text-box\s*:\s*none|padding(-block)?\s*:\s*(?!0)/.test(body)) continue;
+    if (!partsOf(selector.replace(/^[\s\S]*:is\(([^()]*)\)\s*$/, "$1"), ",").every(isCentered)) problems.push(`${file.replace(root, "")} cuts words with an ellipsis and not how their tails are kept (--interspan-size-ink): ${selector.trim().replace(/\s+/g, " ").slice(0, 120)}`);
+  }
+}
 /** What a compound asks an element to be, without what :not() and :has() say. */
 const named = (compound) => {
   let out = compound;

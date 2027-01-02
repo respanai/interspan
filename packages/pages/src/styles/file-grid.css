@@ -105,6 +105,8 @@
   color: var(--interspan-color-text);
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-file-grid-meta {
   font: var(--interspan-font-small);

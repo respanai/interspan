@@ -233,6 +233,8 @@ button.interspan-scope {
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-scope-project {
   color: var(--interspan-color-text);
@@ -558,6 +560,8 @@ button.interspan-scope[aria-expanded="true"] {
   overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-sidebar-brand .interspan-command-trigger {
   position: relative;
@@ -650,6 +654,8 @@ button.interspan-scope[aria-expanded="true"] {
   overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-sidebar .interspan-nav .interspan-nav-name a {
   display: block;
@@ -823,6 +829,8 @@ a.interspan-account {
   overflow-x: clip;
   white-space: nowrap;
   text-overflow: ellipsis;
+  padding-block: var(--interspan-size-ink);
+  margin-block: calc(var(--interspan-size-ink) * -1);
 }
 .interspan-account > .interspan-nav-icon + .interspan-account-name {
   margin-inline-end: auto;

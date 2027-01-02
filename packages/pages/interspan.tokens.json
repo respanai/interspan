@@ -2047,6 +2047,13 @@
       },
       "$description": "Thickness of a meter's bar"
     },
+    "ink": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Room under and over words that are cut with an ellipsis, for the tail of a p. The margins take it back, so no line is taller"
+    },
     "scrollbar": {
       "$value": {
         "value": 2,

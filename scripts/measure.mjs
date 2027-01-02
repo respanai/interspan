@@ -7,6 +7,7 @@ import { measureOverlays } from "./measure-overlays.mjs";
 import { measureGlyphs } from "./measure-glyphs.mjs";
 import { measureRows } from "./measure-rows.mjs";
 import { measureSurfaces } from "./measure-surfaces.mjs";
+import { measureLetters } from "./measure-letters.mjs";
 import { measureLines } from "./measure-lines.mjs";
 import { createServer } from "node:http";
 import { execSync } from "node:child_process";
@@ -2088,6 +2089,7 @@ await measureBehavior(b, (what, got, want) => eq(got === want ? what : `${what},
 await measureSurfaces(b, base, eq);
 await measureGlyphs(b, base, eq);
 await measureLines(b, base, eq);
+await measureLetters(b, base, eq, [...pages.filter((path) => path.startsWith("/pages/")), ...blockViews], t.font);
 await measureTargets(b, base, eq);
 await measureCuts(b, base, eq);
 await b.close();

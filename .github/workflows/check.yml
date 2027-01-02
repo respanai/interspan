@@ -26,7 +26,8 @@ jobs:
         env:
           TITLE: ${{ github.event.pull_request.title }}
   check:
-    runs-on: ubuntu-latest
+    # Not the latest: measure:safari needs WebKitGTK's driver and ImageMagick's commands as this one names them.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -52,6 +53,9 @@ jobs:
         run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
       - if: steps.only.outputs.version != 'true'
         run: npm run measure
+      # What Safari leaves undrawn shows in its own engine only.
+      - if: steps.only.outputs.version != 'true'
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends webkit2gtk-driver xvfb imagemagick && npm run measure:safari
   # Puts a version commit that passed on main, then releases it. main's own protection still decides: it takes only a commit
   # whose checks passed, and only straight on top of what it has. Checks count there
   # only when a push or a pull request started them, never from a run that was dispatched.
