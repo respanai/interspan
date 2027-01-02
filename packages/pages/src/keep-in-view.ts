@@ -1,14 +1,14 @@
 import { zoomAt } from "./zoom";
 
 /**
- * Scrolls a row of links, never the page, until the open one shows whole, and again when the row or a name in it changes
+ * Scrolls a row of links or tabs, never the page, until the open one shows whole, and again when the row or a name in it changes
  * size: a row can be drawn before it is shown, or before its font is there. Once the reader has scrolled the row it is
  * theirs. Returns what stops it.
  */
 export function keepInView(row: HTMLElement): () => void {
   let left = row.scrollLeft;
   const show = () => {
-    const open = row.querySelector('[aria-current="page"]');
+    const open = row.querySelector('[aria-current="page"], [aria-selected="true"]');
     if (!open || row.scrollLeft !== left) return;
     const room = row.getBoundingClientRect();
     const box = open.getBoundingClientRect();

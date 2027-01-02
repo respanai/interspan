@@ -98,6 +98,7 @@ export const registry = {
   "line-chart": { files: ["line-chart.tsx"], needs: ["chart"] },
   "bar-chart": { files: ["bar-chart.tsx"], needs: ["chart", "line-chart"] },
   heatmap: { files: ["heatmap.tsx", "heat.ts", "pixels.ts", "styles/heatmap.css"], needs: ["chart"] },
+  "presence-map": { files: ["presence-map.tsx", "presence-lines.ts", "styles/presence-map.css"], needs: ["chart"] },
   "radar-chart": { files: ["radar-chart.tsx", "radar.ts", "styles/radar-chart.css"] },
   "chart-panel": { files: ["chart-panel.tsx", "chart-rows.ts", "heading-level.ts", "styles/chart-panel.css"], needs: ["bar-chart", "button", "dialog", "field", "line-chart", "menu", "picker", "stat", "table", "toolbar", "tooltip"] },
   sparkline: { files: ["sparkline.tsx", "float.ts"], needs: ["chart"] },

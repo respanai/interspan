@@ -123,8 +123,10 @@ type Viewed = {
 };
 
 /** A sheet from the side, over the page. */
-type Over = Shared & {
-  views?: never;
+type Over = (
+  | (Shared & { views?: never })
+  | ({ [K in keyof Omit<Shared, "title">]?: never } & Pick<Viewed, "title" | "views">)
+) & {
   /** Given, the inspector is a sheet over the page, and this says whether it is open. */
   open: boolean;
   /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
@@ -190,7 +192,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
 }
 
 /** The names in the head, with the cross at their end, over the open view. */
-function Views(props: Viewed & { id: string }) {
+function Views(props: Pick<Viewed, "title" | "views" | "onClose"> & { id: string }) {
   return (
     <>
       <header className="interspan-inspector-head">
@@ -301,8 +303,8 @@ function OverInspector(props: Over) {
       }}
       onKeyDown={(e) => stepSheet(e.nativeEvent, e.currentTarget, props.onPrevious, props.onNext)}
     >
-      <div className="interspan-inspector">
-        <Parts {...shown} id={id} onClose={ask} />
+      <div className="interspan-inspector" data-views={flag(shown.views !== undefined)}>
+        {shown.views ? <Views title={shown.title} views={shown.views} id={id} onClose={ask} /> : <Parts {...shown} id={id} onClose={ask} />}
       </div>
     </dialog>
   );
@@ -314,7 +316,8 @@ function OverInspector(props: Over) {
  * The title, its line and the actions stay put; the sections scroll between them in their own box.
  * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
  * On a sheet, Up and Down go to the thing before and after.
- * With `views` it is one panel for several things about the work, such as a chat's details and its threads, a tab for each.
+ * With `views` it is one panel for several things about the work, such as a chat's details and its threads, a tab for each. On a
+ * sheet they are lists of one kind, such as who reacted with each emoji.
  */
 export function Inspector(props: InspectorProps) {
   return props.open === undefined ? <BesideInspector {...props} /> : <OverInspector {...props} />;
