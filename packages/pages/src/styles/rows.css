@@ -621,9 +621,12 @@
 .interspan-rows[data-status] .interspan-rows-brand[data-level] {
   inline-size: auto;
 }
-/* After a mark the title steps in with it, and the rows that stand in from nothing keep the page's edge. */
+/* After a mark the title steps in with it, and the rows that stand in from nothing keep the page's edge. A part's mark stands
+   right under what its row's title starts with, the icon of a kind or of a link, and its own title under its row's title. So
+   a part brings one new line down the page, not three: `shift` is what its mark has to go past the step for that. */
 .interspan-rows[data-status="marks"] li {
   --interspan-rows-step: calc(var(--interspan-space-16) + var(--interspan-space-4));
+  --interspan-rows-shift: calc((var(--interspan-rows-lead) + var(--interspan-size-icon)) / 2 + var(--interspan-space-8) - var(--interspan-rows-step));
 }
 .interspan-rows[data-status="marks"] li:has([data-level="2"]) {
   --interspan-rows-in: 2;
@@ -632,7 +635,7 @@
   --interspan-rows-in: 3;
 }
 .interspan-rows[data-status="marks"] :is(.interspan-rows-brand, .interspan-rows-status)[data-level] {
-  margin-inline-end: calc(var(--interspan-rows-step) * var(--interspan-rows-in, 1) * -1 - var(--interspan-space-4));
+  margin-inline: calc(var(--interspan-rows-step) * var(--interspan-rows-in, 1) + var(--interspan-rows-shift)) calc(var(--interspan-rows-step) * var(--interspan-rows-in, 1) * -1 - var(--interspan-rows-shift) - var(--interspan-space-4));
 }
 .interspan-rows[data-status="marks"] li:has([data-level]) :is(.interspan-rows-status, .interspan-rows-body, .interspan-rows-links):not([data-level]) {
   margin-inline-start: calc(var(--interspan-rows-step) * var(--interspan-rows-in, 1));
@@ -657,6 +660,9 @@
 .interspan-rows-rail[data-column="3"] {
   --interspan-rows-column: 3;
 }
+.interspan-rows[data-status="marks"] .interspan-rows-rail:is([data-column="2"], [data-column="3"]) {
+  margin-inline-start: var(--interspan-rows-shift);
+}
 .interspan-rows-rail:is([data-rail="runs"], [data-rail="starts"]) {
   inset-block-end: 0;
   block-size: auto;
@@ -679,6 +685,11 @@
 }
 .interspan-rows-body > .interspan-rows-turn {
   block-size: 0.5lh;
+}
+/* The first part's mark stands further from the line than the ones in it do from theirs. */
+.interspan-rows[data-status="marks"] [data-level="1"] > .interspan-rows-turn {
+  inset-inline-start: calc(var(--interspan-rows-lead) / -2 - var(--interspan-rows-shift));
+  inline-size: calc(var(--interspan-space-8) + var(--interspan-rows-shift));
 }
 .interspan-rows-links svg {
   flex: none;

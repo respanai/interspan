@@ -1056,6 +1056,10 @@ for (const width of [1100, 1440, 1920]) {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
     return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
+  eq("A part's mark stands under its row's kind, and its own kind under its row's title", await p.locator('.interspan-rows[data-status="marks"] li:has([data-level])').evaluate((part) => {
+    const box = (row, name) => row.querySelector(name).getBoundingClientRect(), middle = (at) => at.left + at.width / 2, over = part.previousElementSibling;
+    return Math.max(Math.abs(middle(box(part, ".interspan-rows-status svg")) - middle(box(over, ".interspan-rows-kind svg"))), Math.abs(box(part, ".interspan-rows-kind svg").left - box(over, ".interspan-rows-title").left));
+  }), 0);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
