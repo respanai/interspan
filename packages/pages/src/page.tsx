@@ -87,7 +87,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
+export type Account = { name: string; /** Their own page, such as their profile: the picture and name lead there, and in a phone's menu they are its first row. */ href?: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -520,7 +520,7 @@ function PageSidebar(props: {
       {props.card ? <CardRows card={props.card} /> : null}
       {props.account || props.social?.length ? (
         <div className="interspan-sidebar-foot">
-          {props.account ? <AccountMenu name={props.account.name} avatar={props.account.avatar} tag={props.account.tag} items={props.account.items} /> : null}
+          {props.account ? <AccountMenu name={props.account.name} href={props.account.href} avatar={props.account.avatar} tag={props.account.tag} items={props.account.items} /> : null}
           {props.social?.length ? <SocialList className="interspan-header-social" items={props.social} /> : null}
         </div>
       ) : null}
@@ -726,12 +726,14 @@ export function Header(props: {
           {props.card ? <CardRows card={props.card} /> : null}
           {props.account ? (
             <div className="interspan-menu-account">
-              <Text as="div" size="label" tone="tertiary">
-                {props.account.avatar ? <span className="interspan-nav-icon"><Avatar name={props.account.name} src={props.account.avatar.src} /></span> : null}
-                {props.account.name}
-                <AfterName tag={props.account.tag} />
-              </Text>
-              <AccountRows items={props.account.items} />
+              {props.account.href ? null : (
+                <Text as="div" size="label" tone="tertiary">
+                  {props.account.avatar ? <span className="interspan-nav-icon"><Avatar name={props.account.name} src={props.account.avatar.src} /></span> : null}
+                  {props.account.name}
+                  <AfterName tag={props.account.tag} />
+                </Text>
+              )}
+              <AccountRows account={props.account} />
             </div>
           ) : null}
           {props.modeSwitch ? (
@@ -745,12 +747,23 @@ export function Header(props: {
   );
 }
 
-/** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. */
-function AccountRows(props: { items: MenuAction[] }) {
+/** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. With
+ * an `href`, whose account it is comes first, as the link to their own page. */
+function AccountRows(props: { account: Account }) {
+  const { account } = props;
   return (
     <nav className="interspan-nav" aria-label={say("Account")}>
       <ul>
-        {props.items.map((i) => {
+        {account.href ? (
+          <li>
+            <Anchor href={account.href} data-icon={flag(!!account.avatar)} data-tag={account.tag ? "" : undefined}>
+              {account.avatar ? <span className="interspan-nav-icon"><Avatar name={account.name} src={account.avatar.src} /></span> : null}
+              <span>{account.name}</span>
+              <AfterName tag={account.tag} />
+            </Anchor>
+          </li>
+        ) : null}
+        {account.items.map((i) => {
           const words = (
             <>
               {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
