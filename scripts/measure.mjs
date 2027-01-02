@@ -1052,7 +1052,7 @@ for (const width of [1100, 1440, 1920]) {
     const at = (name) => row.querySelector(name).getBoundingClientRect();
     return at(".interspan-rows-links").left + parseFloat(getComputedStyle(row.querySelector(".interspan-rows-links")).paddingLeft) - at(".interspan-rows-title").left;
   }), 0);
-  eq("A part's line turns at the middle of its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-rail)').evaluateAll((rows) => Math.max(...rows.map((row) => {
+  eq("A part's line turns at the middle of its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-turn)').evaluateAll((rows) => Math.max(...rows.map((row) => {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
     return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
