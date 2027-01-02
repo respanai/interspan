@@ -352,6 +352,7 @@
     "menu": {
       "files": [
         "menu.tsx",
+        "long-press.ts",
         "tab-stops.ts",
         "styles/menu.css"
       ],

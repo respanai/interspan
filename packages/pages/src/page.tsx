@@ -222,7 +222,7 @@ function NavTree(props: { id?: string; items: NavItem[]; here: string | undefine
 function NavActions(props: { name: string; items: MenuItem[] }) {
   return (
     <span className="interspan-nav-actions">
-      <Menu label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
+      <Menu longPress label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
         <svg viewBox="0 0 16 16" fill="currentColor">
           <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
         </svg>

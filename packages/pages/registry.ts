@@ -47,7 +47,7 @@ export const registry = {
   picker: { files: ["picker.tsx", "tab-stops.ts", "clearable.tsx", "picker-rows.ts", "picker-window.ts", "picker-span.ts", "option-loader.ts", "float.ts", "field-error.ts", "styles/picker.css"], needs: ["button", "calendar", "field"] },
   checkbox: { files: ["checkbox.tsx", "field-error.ts", "validity.ts", "validity-words.ts", "styles/choice.css"], needs: ["field"] },
   badge: { files: ["badge.tsx", "styles/badge.css"] },
-  menu: { files: ["menu.tsx", "tab-stops.ts", "styles/menu.css"], needs: ["picker", "button", "link", "text", "kbd", "emoji-picker", "avatar"] },
+  menu: { files: ["menu.tsx", "long-press.ts", "tab-stops.ts", "styles/menu.css"], needs: ["picker", "button", "link", "text", "kbd", "emoji-picker", "avatar"] },
   popover: { files: ["popover.tsx", "tab-stops.ts", "styles/popover.css"], needs: ["picker", "button"] },
   filters: { files: ["filters.tsx", "filter-fields.ts", "tab-stops.ts", "styles/filters.css"], needs: ["picker", "popover", "form", "field", "select", "button", "layout"] },
   toolbar: { files: ["toolbar.tsx", "styles/toolbar.css"], needs: ["layout"] },

@@ -555,6 +555,27 @@ a.interspan-message-run-author {
   }
   .interspan-message-run[data-variant="bubble"] .interspan-message-run-item[data-floating-actions] > .interspan-message-run-foot { grid-column: 1 / -1; }
 }
+/* A message whose menu a long press opens has the whole width: the button is only there for a screen reader. */
+@media (hover: none), (pointer: coarse) {
+  .interspan-message-run-item > .interspan-message-run-actions:has(> [data-long-press]) {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: var(--interspan-size-line);
+    block-size: var(--interspan-size-line);
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .interspan-message-run[data-variant] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-actions > [data-long-press]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interspan-message-run[data-variant] .interspan-message-run-item[data-floating-actions]:has(> .interspan-message-run-actions > [data-long-press]) > :is(.interspan-message-run-body, .interspan-message-run-foot) {
+    grid-column: 1;
+  }
+  .interspan-message-run[data-variant="plain"] .interspan-message-run-items:has(> * .interspan-message-run-actions > [data-long-press], > .interspan-message-run-item > .interspan-message-run-actions > [data-long-press]) {
+    gap: var(--interspan-space-16);
+  }
+}
 /* When what is under it was sent: in the middle, as far from the messages above as from those below. */
 .interspan-message-stamp {
   color: var(--interspan-color-text-tertiary);

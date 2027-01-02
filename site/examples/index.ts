@@ -163,6 +163,7 @@ import messagemedia_basic from "./messagemedia/basic";
 import messagemedia_video from "./messagemedia/video";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_honors from "./messagerun/honors";
+import messagerun_long_press from "./messagerun/long-press";
 import messagerun_preview from "./messagerun/preview";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
@@ -472,6 +473,7 @@ export const examples = {
   "messagemedia/video": messagemedia_video,
   "messagerun/basic": messagerun_basic,
   "messagerun/honors": messagerun_honors,
+  "messagerun/long-press": messagerun_long_press,
   "messagerun/preview": messagerun_preview,
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,

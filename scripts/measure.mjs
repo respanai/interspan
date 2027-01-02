@@ -886,6 +886,71 @@ for (const width of [320, 1440]) {
   eq("menu button says what waits", await p.getByRole("button", { name: "Menu, 1 needs you", exact: true }).count(), 1);
   await p.close();
 }
+// A finger that rests on a message opens its menu from the window's foot. A tap and a drag stay what they are.
+{
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const p = await ctx.newPage();
+  await p.goto(base + "/pages/message-run/");
+  await p.evaluate(() => document.fonts.ready);
+  const message = p.locator(".interspan-message-run-item:has([data-long-press])"), words = message.locator(".interspan-message-run-body"), sheet = p.locator("[data-sheet]");
+  await message.scrollIntoViewIfNeeded();
+  const cdp = await ctx.newCDPSession(p);
+  const touch = (type, ...points) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points.map(([x, y]) => ({ x, y })) });
+  const at = async (locator) => { const box = await locator.boundingBox(); return [box.x + box.width / 2, box.y + box.height / 2]; };
+  const rest = async (from, by = 0, ms = 700) => {
+    await touch("touchStart", from);
+    if (by) await touch("touchMove", [from[0], from[1] + by]);
+    await p.waitForTimeout(ms);
+    await touch("touchEnd");
+  };
+  eq("long press: the message has the whole width", (await words.boundingBox()).width, (await message.boundingBox()).width);
+  await rest(await at(words), 0, 100);
+  eq("long press: a tap opens nothing", await sheet.count(), 0);
+  await rest(await at(words), 40);
+  eq("long press: a drag opens nothing", await sheet.count(), 0);
+  const link = message.getByRole("link", { name: "review" }), before = p.url();
+  await link.scrollIntoViewIfNeeded();
+  await rest(await at(link));
+  await sheet.waitFor();
+  eq("long press: the link under it stays unpressed", Number(p.url() === before), 1);
+  await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  const box = await sheet.boundingBox();
+  eq("long press: the sheet stands on the foot", box.y + box.height, 844);
+  eq("long press: the sheet is as wide as the window", box.width, 390);
+  eq("long press: a row is a finger high", await sheet.getByRole("menuitem", { name: "Copy text" }).evaluate((el) => el.getBoundingClientRect().height), t.size.target.value);
+  // Dragged a little it comes back, and dragged on it leaves.
+  const head = [195, box.y + 6];
+  await touch("touchStart", head);
+  await touch("touchMove", [195, head[1] + 30]);
+  await touch("touchEnd");
+  eq("long press: a short drag leaves the sheet", (await sheet.boundingBox()).y, box.y);
+  await touch("touchStart", head);
+  await touch("touchMove", [195, head[1] + 40]);
+  await touch("touchMove", [195, head[1] + 120]);
+  await touch("touchEnd");
+  await sheet.waitFor({ state: "detached" });
+  // A tap beside it closes it and presses nothing.
+  await rest(await at(words));
+  await sheet.waitFor();
+  await p.touchscreen.tap(...(await at(link)));
+  await sheet.waitFor({ state: "detached" });
+  eq("long press: a tap beside the sheet only closes it", Number(p.url() === before), 1);
+  await rest(await at(words));
+  await sheet.getByRole("menuitemcheckbox", { name: "Thumbs up" }).tap();
+  await message.getByRole("button", { name: "Thumbs up, 1, You" }).waitFor();
+  eq("long press: picking closes the sheet", await sheet.count(), 0);
+  // Rows do it on their own: no button in view, and the row stays unopened.
+  await p.goto(base + "/pages/rows/");
+  await p.evaluate(() => document.fonts.ready);
+  const row = p.locator(".interspan-rows li:has([data-long-press])").first();
+  await row.scrollIntoViewIfNeeded();
+  eq("long press: a row's button is out of view", await row.locator("[data-long-press]").evaluate((el) => el.offsetWidth), 1);
+  await rest(await at(row.locator(":scope > button")));
+  await sheet.waitFor();
+  await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  eq("long press: a row's sheet stands on the foot", await sheet.evaluate((el) => el.getBoundingClientRect().bottom), 844);
+  await ctx.close();
+}
 // Opening a panel never moves the title or the control that opened it.
 for (const width of [1100, 1440, 1920]) {
   const p = await b.newPage({ viewport: { width, height: 900 } });

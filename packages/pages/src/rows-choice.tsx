@@ -64,7 +64,7 @@ export type RowLink = { label: string; icon?: ReactNode; isClosed?: boolean; ton
  * `actions` act on the row without opening it, as Archive on a message: with a pointer they show over the row's end while
  * it is pointed at or holds focus, in the end's own room, so nothing moves; on touch a swipe toward the start shows them,
  * and a swipe across most of the row does the first. The first is the one done most.
- * `menu` holds everything that can be done to the row, behind a mark after them. `links` are what belongs to it, such as the
+ * `menu` holds everything that can be done to the row, behind a mark after them; on touch a finger that rests on the row opens it. `links` are what belongs to it, such as the
  * pull requests of a task, on a line of their own under its words. */
 export type RowOpen = RowLine & { id: string; topic?: string; note?: string; expanded?: boolean; onOpen: () => void; actions?: { label: string; icon: ReactNode; onSelect: () => void }[]; menu?: MenuItem[]; links?: RowLink[] };
 
@@ -406,7 +406,7 @@ function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; is
   }, []);
   const onPointerDown = (e: PointerEvent<HTMLLIElement>) => {
     swiped.current = false;
-    if (e.pointerType !== "touch") return;
+    if (e.pointerType !== "touch" || !item.actions?.length) return;
     const open = row.current?.hasAttribute("data-swiped") ? -actionsWidth() : 0;
     drag.current = { x: e.clientX, y: e.clientY, at: open, open, moved: false };
   };
@@ -477,7 +477,7 @@ function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; is
             }}
           />
         ))}
-        {item.menu?.length ? <Menu icon={MORE} label={say("More")} align="end" items={item.menu} /> : null}
+        {item.menu?.length ? <Menu longPress icon={MORE} label={say("More")} align="end" items={item.menu} /> : null}
       </span>
       {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
       <RowLinks links={item.links} level={item.level} rails={props.rails} hasBrands={props.hasBrands} hasStatus={props.hasStatus} />

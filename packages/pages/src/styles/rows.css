@@ -691,7 +691,7 @@
   .interspan-rows[data-open] li[data-actions] > button {
     position: relative;
     z-index: 1;
-    background: var(--interspan-color-bg);
+    background: var(--interspan-rows-rest, var(--interspan-color-bg));
     transform: translateX(var(--interspan-rows-swipe, 0%));
     transition: transform var(--interspan-duration-leave) var(--interspan-ease-leave), background-color var(--interspan-duration-fast);
   }
