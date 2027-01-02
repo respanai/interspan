@@ -33,7 +33,7 @@ export default function Page() {
           ["status", "One quiet line under the canvas, over a hairline"],
           ["inspector", "An Inspector over the canvas’s right while something is chosen. The canvas keeps its width, so nothing under it moves"],
           ["canvasRef", "The canvas, to scroll it from code"],
-          ["fit", "The work draws itself for any width, as a list does. Without it the canvas keeps a working width under 1100 px and scrolls sideways"],
+          ["fit", "The work draws itself for any width, as a list does. Without it the canvas keeps a working width under 1100 px and scrolls sideways. window: on a phone too it is as tall as the window, with its status line at the foot"],
           ["children", "The work. It is as wide as the canvas, or its own least width when wider. Sticky at left 0 pins a name column"],
         ]}
       />

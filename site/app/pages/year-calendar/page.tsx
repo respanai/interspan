@@ -22,6 +22,7 @@ export default function Page() {
           ["today", "Today where the reader is, yyyy-mm-dd: its number is filled"],
           ["events", "The same as a MonthCalendar’s"],
           ["onOpen", "Opens a month. Gets it as yyyy-mm"],
+          ["onYear", "On a phone, lets a finger turn to the year before or after. Gets the year, yyyy"],
         ]}
       />
     </Section>

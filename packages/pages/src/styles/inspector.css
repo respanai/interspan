@@ -355,6 +355,44 @@
   .interspan-inspector-sheet {
     border: 0;
   }
+  /* A few facts: from the window's foot, as tall as they are, as a long press's menu comes. */
+  .interspan-inspector-sheet[data-foot] {
+    margin-block-start: auto;
+    max-width: none;
+    height: fit-content;
+    max-height: 80dvh;
+    border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+    translate: 0 100%;
+  }
+  .interspan-inspector-sheet[data-foot][open] {
+    translate: 0;
+  }
+  @starting-style {
+    .interspan-inspector-sheet[data-foot][open] {
+      translate: 0 100%;
+    }
+  }
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    block-size: auto;
+    max-block-size: 80dvh;
+  }
+  .interspan-inspector-sheet[data-foot] :is(.interspan-inspector-head, .interspan-inspector-section, .interspan-inspector-actions) {
+    padding-inline: var(--interspan-layout-margin);
+  }
+  /* Nothing to say of it yet: one line over what can be done. */
+  .interspan-inspector-sheet[data-foot] .interspan-scroll-frame:has(.interspan-inspector-body:empty) + .interspan-inspector-actions {
+    border-block-start: 0;
+  }
+  /* What a finger drags it away by. */
+  .interspan-inspector-sheet[data-foot] > .interspan-inspector::before {
+    content: "";
+    justify-self: center;
+    inline-size: var(--interspan-space-40);
+    block-size: var(--interspan-space-4);
+    margin-block-start: var(--interspan-space-8);
+    background: var(--interspan-color-border-strong);
+  }
   .interspan-inspector-sheet .interspan-inspector-actions {
     padding-block-end: calc(var(--interspan-space-16) + env(safe-area-inset-bottom));
   }

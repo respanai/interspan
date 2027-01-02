@@ -556,6 +556,7 @@
       "files": [
         "month-calendar.tsx",
         "month.ts",
+        "long-press.ts",
         "styles/month-calendar.css"
       ],
       "needs": [
@@ -695,6 +696,7 @@
       "files": [
         "inspector.tsx",
         "dialog-place.ts",
+        "long-press.ts",
         "sheet-beside.ts",
         "styles/inspector.css"
       ],

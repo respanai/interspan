@@ -1685,6 +1685,11 @@
           "target": "components/interspan/month.ts"
         },
         {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
+        },
+        {
           "path": "packages/pages/src/styles/month-calendar.css",
           "type": "registry:file",
           "target": "components/interspan/styles/month-calendar.css"
@@ -2060,6 +2065,11 @@
           "path": "packages/pages/src/dialog-place.ts",
           "type": "registry:file",
           "target": "components/interspan/dialog-place.ts"
+        },
+        {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
         },
         {
           "path": "packages/pages/src/sheet-beside.ts",
