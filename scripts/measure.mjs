@@ -909,6 +909,17 @@ for (const width of [320, 1440]) {
     await p.waitForTimeout(ms);
     await touch("touchEnd");
   };
+  // A reaction's room for a finger ends at the words over it.
+  eq("touch: the words over a reaction are the message's", await message.evaluate((item) => {
+    const from = [...document.querySelectorAll(".interspan-message-reaction")].find((el) => el.checkVisibility());
+    const foot = Object.assign(document.createElement("div"), { className: "interspan-message-run-foot", innerHTML: `<span class="interspan-message-run-reactions">${from.outerHTML}</span>` });
+    const old = item.querySelector(":scope > .interspan-message-run-foot");
+    if (old) old.replaceWith(foot); else item.append(foot);
+    const body = item.querySelector(".interspan-message-run-body").getBoundingClientRect(), chip = foot.querySelector("button"), at = chip.getBoundingClientRect();
+    const hits = [body.bottom - 1, body.bottom - 7, at.top + at.height / 2].map((y) => chip.contains(document.elementFromPoint(at.left + 10, y)));
+    if (old) foot.replaceWith(old); else foot.remove();
+    return String(hits);
+  }), "false,false,true");
   eq("long press: the message has the whole width", (await words.boundingBox()).width, (await message.boundingBox()).width);
   await rest(await at(words), 0, 100);
   eq("long press: a tap opens nothing", await sheet.count(), 0);
