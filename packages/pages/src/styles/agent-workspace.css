@@ -6,7 +6,7 @@
   flex-direction: column;
   min-inline-size: 0;
   min-block-size: 0;
-  overflow: hidden;
+  overflow: clip; /* Hidden could still be slid, by focus or a script. */
 }
 /* On a phone its bar's controls overhang the title, as they do on a page, so both edges that clip start that much higher. */
 @media (max-width: 639px) {
@@ -18,6 +18,9 @@
   /* That room is not the toolbar's, so its share of the height is counted without it. */
   .interspan-chat-workspace .interspan-app-frame-bar {
     box-sizing: content-box;
+    /* What reaches past the column, as the room around tabs does, lies in the bar: focus on a later tab slides only the tabs. */
+    padding-inline-end: var(--interspan-space-8);
+    margin-inline-end: calc(var(--interspan-space-8) * -1);
   }
 }
 .interspan-agent-workspace > .interspan-app-frame {
