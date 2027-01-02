@@ -3,7 +3,7 @@ import { docMetadata } from "@/components/meta";
 import { Props } from "@/components/props";
 import { Source } from "@/components/source";
 
-const LEAD = "The mark of a site people sign in with or follow you on.";
+const LEAD = "The mark of a site people sign in with, connect or follow you on.";
 
 export const metadata = docMetadata("BrandMark", LEAD, "/pages/brand-mark/");
 
@@ -17,7 +17,7 @@ export default function Page() {
         <Props
           of="BrandMark"
           rows={[
-            ["name", "google in its own four colors; github, x, linkedin, youtube, reddit, instagram in the text’s color"],
+            ["name", "google, gmail, google-calendar and claude in their own colors; github, x, linkedin, youtube, reddit, instagram, slack, discord and linear in the text’s color"],
             ["decorative", "Not read out, for a mark beside its written name"],
           ]}
         />

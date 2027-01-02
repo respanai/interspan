@@ -7,6 +7,8 @@ export type WideSectionProps = {
   id?: string;
   /** The words over it. */
   name: string;
+  /** Before the name, for a service the part is about: its BrandMark. */
+  icon?: JSX.Element;
   /** How many it holds, after the name: 5, "50+". */
   count?: number | string;
   /** What it stands at, after the name: a Badge. */
@@ -34,6 +36,7 @@ export function WideSection(props: WideSectionProps) {
           size="heading"
           as={HEADINGS[level]}
           id={id()}
+          icon={props.icon}
           title={props.name}
           badges={
             <Show when={isCounted() || badge()}>
