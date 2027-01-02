@@ -73,12 +73,15 @@
   fill: color-mix(in oklab, var(--interspan-color-teal) 37%, var(--interspan-color-bg));
 }
 .interspan-chart-heat[data-step="2"] {
-  fill: color-mix(in oklab, var(--interspan-color-purple) 56%, var(--interspan-color-bg));
+  fill: color-mix(in oklab, var(--interspan-color-blue) 48%, var(--interspan-color-bg));
 }
 .interspan-chart-heat[data-step="3"] {
+  fill: color-mix(in oklab, var(--interspan-color-purple) 68%, var(--interspan-color-bg));
+}
+.interspan-chart-heat[data-step="4"] {
   fill: color-mix(in oklab, var(--interspan-color-pink) 85%, var(--interspan-color-bg));
 }
-/* The best few take bands of all three, in full color. */
+/* The best few take bands of pink, purple and teal, in full color. */
 .interspan-chart-heat[data-band="0"] {
   fill: var(--interspan-color-pink);
 }
