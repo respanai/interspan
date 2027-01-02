@@ -43,6 +43,12 @@
   /* A table's room for its rings, and its swipe to a phone's edge, end with the work: they never let the canvas slide sideways. */
   overflow-x: clip;
 }
+/* Under 1100 the inspector covers the work, so nothing lies to its side: a finger never drags or bounces it sideways. */
+@media (max-width: 1099px) {
+  .interspan-agent-workspace .interspan-app-frame-canvas > .interspan-scroll {
+    overflow-x: hidden;
+  }
+}
 .interspan-agent-workspace-content {
   display: flex;
   flex-direction: column;

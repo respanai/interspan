@@ -678,6 +678,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   p.on("pageerror", (error) => pageErrors.push(error.message));
   await p.goto(base + "/demos/agent-workspace/");
   await p.evaluate(() => document.fonts.ready);
+  // That nothing overflows is not enough: a canvas that may scroll sideways leaves it to the browser whether a finger moves it.
+  eq(`${at} canvas held sideways`, Number(await p.locator("[data-interspan-canvas]").evaluate((el) => getComputedStyle(el).overflowX === "hidden")), Number(width < 1100));
   const sizes = () => p.evaluate(() => {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
     const canvas = document.querySelector("[data-interspan-canvas]");
