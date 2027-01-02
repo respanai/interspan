@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.211.1 (2027-01-02)
+
+A panel with tabs scrolls again
+
+- Inspector with `views`, and any ScrollArea whose child is as tall as the area: content past that child scrolls. It was taken for content that fits, so it was cut off.
+- The same in `@interspan/solid`.
+
 ## 0.211.0 (2027-01-02)
 
 An inline link shows what it leads to
