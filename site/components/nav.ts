@@ -107,6 +107,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Figure", also: "image picture video caption" },
       { name: "Tiles", also: "cards gallery grid card image" },
       { name: "ProviderLogo", also: "openai anthropic google llm vendor icon brand" },
+      { name: "CountryFlag", also: "country location place city emoji" },
       { name: "BrandMark", also: "github slack logo icon company brand" },
       { name: "Diagram", also: "mermaid flowchart sequence graph" },
       { name: "FileGrid", also: "media library files folders" },

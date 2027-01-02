@@ -98,6 +98,7 @@ export default function Page() {
             ["update", "With header side. A new version waits: name (Reload to update), short (Update) and onSelect. One blue button with a rocket, over the account and, under 1100 px, in the header."],
             ["account", "With header side or both. Who is signed in: name, their picture (avatar), items as Menu takes them, and href for their own page, which the picture and name then open"],
             ["attention", "What in the contents waits for this person, in words: “2 need attention”. On a phone the menu button wears a mark and reads it out."],
+            ["sidebar", "With header side. open and onOpenChange: from 1100 px a handle at the sidebar’s edge closes it and opens it again. Without it the sidebar is always open."],
             ["sidebarSearch", "With header both. The search stands in the sidebar in place of the header."],
           ]}
         />

@@ -104,6 +104,9 @@ export type Brand = {
   mark?: { width: number; name: number };
 };
 
+/** Whether an app's sidebar is open, and what to do when its handle is pressed. The app keeps which. */
+export type SidebarState = { open: boolean; onOpenChange: (open: boolean) => void };
+
 /** Who makes the site: their logo after the site's own name in the header, past a hairline, smaller and soft. `label` is read out. */
 export type Maker = { logo: ReactNode; href: string; label: string };
 
@@ -510,6 +513,18 @@ function CardRows(props: { card: SidebarCard }) {
       ) : null}
     </div>
   );
+}
+
+/** The handle at the sidebar's edge: a short bar that turns into an arrow under a pointer, and closes or opens the sidebar.
+ * It stands in the page's margin, over no row and no work, and stays where a hand left it when the sidebar goes. */
+function SidebarHandle(props: { sidebar: SidebarState }) {
+  const { open, onOpenChange } = props.sidebar;
+  const handle = useRef<HTMLButtonElement>(null);
+  // Closed from within, by a menu or a key, the keyboard goes to the way back.
+  useLayoutEffect(() => {
+    if (!open && handle.current?.parentElement?.querySelector(":scope > .interspan-sidebar")?.contains(document.activeElement)) handle.current.focus({ preventScroll: true });
+  }, [open]);
+  return <button ref={handle} type="button" className="interspan-sidebar-handle" aria-label={open ? say("Close sidebar") : say("Open sidebar")} onClick={() => onOpenChange(!open)} />;
 }
 
 /** An app's sidebar (Page header="side"), as the best app sidebars hold it: the logo and the app switch on one line, the
@@ -1018,6 +1033,7 @@ type PageShape =
       modeSwitch?: boolean;
       apps?: never;
       sidebarSearch?: never;
+      sidebar?: never;
       phoneHeader?: never;
       secondary?: never;
       card?: never;
@@ -1032,6 +1048,7 @@ type PageShape =
     modeSwitch?: never;
     apps?: never;
     sidebarSearch?: never;
+    sidebar?: never;
     phoneHeader?: never;
     secondary?: never;
     card?: never;
@@ -1052,6 +1069,8 @@ type PageShape =
       apps?: AppSwitch;
       /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
+      /** From the desktop width a handle stands at the sidebar's edge and closes it, then opens it again from the window's edge. Without it the sidebar is always open. */
+      sidebar?: SidebarState;
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
        * title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has
        * the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its
@@ -1081,6 +1100,7 @@ type PageShape =
       modeSwitch?: never;
       apps?: never;
       sidebarSearch?: never;
+      sidebar?: never;
       phoneHeader?: never;
       secondary?: SecondaryLink[];
       card?: SidebarCard;
@@ -1178,7 +1198,7 @@ export function Page(props: PageShape & {
   const isUnderBar = props.header === "both";
   const isSide = props.header === "side" || isUnderBar;
   return (
-    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-phone-header={props.phoneHeader} data-sidebar-search={props.sidebarSearch} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-waiting={flag(props.waiting)} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
+    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-phone-header={props.phoneHeader} data-sidebar-search={props.sidebarSearch} data-sidebar={props.sidebar && !props.sidebar.open ? "closed" : undefined} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-waiting={flag(props.waiting)} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
       {isSide ? (
         <a className="interspan-page-skip" href="#main" onClick={skipToMain}>
           {say("Skip to content")}
@@ -1204,6 +1224,7 @@ export function Page(props: PageShape & {
           account={props.account}
         />
       ) : null}
+      {props.sidebar ? <SidebarHandle sidebar={props.sidebar} /> : null}
       <Header
         brand={props.brand}
         home={props.home}
