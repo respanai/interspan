@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { Badge, type BadgeTone } from "./badge";
+import { BeforeTitle, type Issue } from "./issue-key";
 import { useHoldPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
 import { Tabs, type TabsProps } from "./tabs";
@@ -73,6 +74,8 @@ export type InspectorStatus = { label: string; tone: BadgeTone };
 type Shared = {
   /** The selected thing's name. Left empty only while it loads. */
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. */
+  issue?: Issue;
   /** One line under the title: when, where, who, an id to copy. Never a sentence. */
   description?: ReactNode;
   /** @deprecated Use `description`. */
@@ -151,7 +154,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
       <header className="interspan-inspector-head" data-back={flag(Boolean(props.onBack))} data-tools={flag(Boolean(props.tools))}>
                 {props.onBack ? <button className="interspan-inspector-control" data-mark="back" type="button" aria-label={say("Back")} onClick={props.onBack} /> : null}
         <Text as="h2" size="heading" id={props.id}>
-          {props.tools ? <span title={props.title}>{props.title}</span> : props.title}
+          {props.tools ? <span title={props.title}><BeforeTitle issue={props.issue} />{props.title}</span> : <><BeforeTitle issue={props.issue} />{props.title}</>}
         </Text>
         {props.tools || hasSteps || props.onClose ? (
           <div className="interspan-inspector-controls">
