@@ -146,8 +146,8 @@ export function heatName(cell: HeatCell, clock: Clock, timeZone: string | undefi
 export type HeatGrid = ReturnType<typeof heatGrid>;
 
 /**
- * Where the cells stand in a plot of a size heatmap.css sets. Its height says how large a square is, the same for every chart on a page. A year or a week of hours that
- * fits fills the width. One that doesn't keeps its squares, and the grid is wider than its plot, which scrolls to the rest. Of a calendar `year` the days to come are drawn too. One week is a line of cells wider than tall.
+ * Where the cells stand in a plot of a size heatmap.css sets. Its height says how tall a cell is, the same for every chart on a page. A day is a square, an hour as wide as the plot allows. A grid that
+ * fits fills the width. One that doesn't keeps its squares, and is wider than its plot, which scrolls to the rest. Of a calendar `year` the days to come are drawn too. One week is a line of cells wider than tall.
  * Edges fall on whole pixels of the screen, so every cell is as large.
  */
 export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, height: number, year?: number) {
@@ -161,8 +161,8 @@ export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, 
   const most = isDay ? weeks : isWeek ? 7 : HOURS;
   const dots = globalThis.devicePixelRatio || 1;
   const sizeIn = (v: number, parts: number) => Math.max(1, Math.floor(((v + GAP) / parts - GAP) * dots + 0.01) / dots);
-  const size = isWeek || !height ? sizeIn(width, most) : sizeIn(height, 7);
-  const tall = isWeek && height ? height : size;
+  const tall = !height ? sizeIn(width, most) : isWeek ? height : sizeIn(height, 7);
+  const size = isDay ? tall : isWeek ? sizeIn(width, most) : Math.max(tall, sizeIn(width, most));
   /** All fit at once, where the gaps lose no more than a quarter. */
   const isWhole = isWeek || !height || width >= most * (size + GAP * 0.75);
   const pitch = isWhole ? (width - size) / (most - 1) : (height - size) / 6;

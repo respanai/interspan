@@ -1601,6 +1601,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   // A bracket: a match stands on the middle of the two that lead to it, the lines meet there, and only the rounds scroll.
   await p.goto(base + "/pages/bracket/");
   await p.evaluate(() => document.fonts.ready);
+  // It scrolls once React runs, which a slow machine gets to after the page has loaded. If it never does, the check below says so.
+  await p.waitForFunction(() => { const scroll = [...document.querySelectorAll(".interspan-bracket")].find((el) => el.checkVisibility()).querySelector(".interspan-scroll"); return scroll.scrollWidth === scroll.clientWidth || scroll.scrollLeft > 0; }, null, { timeout: 5000 }).catch(() => {});
   const knockout = await p.evaluate(() => {
     const root = [...document.querySelectorAll(".interspan-bracket")].find((el) => el.checkVisibility()), rounds = [...root.querySelectorAll(".interspan-bracket-round")].map((r) => [...r.querySelectorAll("li")]), middle = (li) => { const b = li.firstElementChild.getBoundingClientRect(); return (b.top + b.bottom) / 2; };
     const off = rounds.slice(1).flatMap((round, i) => round.map((li, k) => Math.abs(middle(li) - (middle(rounds[i][2 * k]) + middle(rounds[i][2 * k + 1])) / 2)));
