@@ -1157,7 +1157,7 @@ const uses = {
       const view = window.visualViewport;
       for (const [name, value] of Object.entries({ height, offsetTop: top, pageTop: top, scale })) Object.defineProperty(view, name, { configurable: true, value });
       view.dispatchEvent(new Event("resize"));
-    }, [height, top, scale]);
+    }, [height, top, scale]).then(() => p.waitForTimeout(100));
     const box = (label) => { const at = (e) => Math.round(e.getBoundingClientRect().bottom); return at(document.querySelector(`[aria-label="${label}"]`).closest(".interspan-promptbox")); };
     const title = () => Math.round(document.querySelector(".interspan-heading-title").getBoundingClientRect().top);
     const [low, high] = [await p.evaluate(box, "Message"), await p.evaluate(title)];
@@ -1183,6 +1183,47 @@ const uses = {
     await phone.getByRole("button", { name: "Send" }).first().tap();
     await is("Send by touch keeps the keyboard", (read) => read, "send Message", await phone.evaluate(() => `${window.told.join()} ${document.activeElement.getAttribute("aria-label")}`));
     await phone.close();
+    // An iPhone says nothing until its keyboard stands or is gone, so the box goes ahead. In every frame box and words are one piece, and the title holds still.
+    const iphone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Safari" });
+    await iphone.goto(p.url());
+    await iphone.evaluate(() => {
+      window.show("keyboard");
+      const top = (selector) => document.querySelector(selector).getBoundingClientRect().top;
+      window.keyboard = (height) => {
+        Object.defineProperty(visualViewport, "height", { configurable: true, value: height });
+        visualViewport.dispatchEvent(new Event("resize"));
+      };
+      // What the browser sees of the field when it has the focus, to slide the page or leave it.
+      addEventListener("focusin", (e) => (window.looked = e.target.getBoundingClientRect().bottom < 460));
+      window.ride = async (act, height) => {
+        const scroller = document.querySelector("[data-interspan-canvas]");
+        scroller.scrollTop = 1e4;
+        act?.();
+        const seen = [];
+        const until = performance.now() + 600;
+        window.setTimeout(() => window.keyboard(height), 320);
+        while (performance.now() < until) {
+          seen.push([".interspan-promptbox", "[data-interspan-canvas] div", ".interspan-heading-title"].map(top));
+          await new Promise(requestAnimationFrame);
+        }
+        const spread = (all) => Math.round(Math.max(...all) - Math.min(...all));
+        const boxes = seen.map(([box]) => box);
+        const ways = new Set(boxes.slice(1).map((box, i) => Math.sign(Math.round(box - boxes[i]))).filter(Boolean));
+        return `${Math.round(boxes.at(-1) - boxes[0])} apart ${spread(seen.map(([box, words]) => box - words))} title ${spread(seen.map((at) => at[2]))} ways ${ways.size} steps ${new Set(boxes.map(Math.round)).size > 4}`;
+      };
+    });
+    const same = (it) => it;
+    let riding = iphone.evaluate(() => window.ride(null, 460));
+    await iphone.getByLabel("Message", { exact: true }).tap();
+    await is("On an iPhone box and words rise as one piece", same, "-340 apart 0 title 0 ways 1 steps true", await riding);
+    await is("And the browser has no reason to slide the page", same, true, await iphone.evaluate(() => window.looked));
+    await is("They come down as one, before it says so", same, "340 apart 0 title 0 ways 1 steps true", await iphone.evaluate(() => window.ride(() => document.activeElement.blur(), 800)));
+    riding = iphone.evaluate(() => window.ride(null, 800));
+    await iphone.getByLabel("Message", { exact: true }).tap();
+    await riding;
+    await iphone.waitForTimeout(700);
+    await is("With keys on a desk the box goes back down", same, low, await iphone.evaluate(box, "Message"));
+    await iphone.close();
   },
   // On a phone every row, the names and the totals stand on the same columns, whatever each one says.
   async underTable(p, is) {
