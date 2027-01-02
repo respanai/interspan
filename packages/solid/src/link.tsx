@@ -38,6 +38,13 @@ export function Anchor(props: AnchorProps) {
   return <Dynamic component={isPlain() || !Provided ? "a" : Provided} {...plain} prefetch={isPlain() ? undefined : props.prefetch} href={href()} />;
 }
 
+const TagWords = (props: { icon?: JSX.Element; children: JSX.Element }) => (
+  <>
+    <Show when={props.icon}>{(icon) => <span class="interspan-link-icon" aria-hidden="true">{icon()}</span>}</Show>
+    <span class="interspan-link-words">{props.children}</span>
+  </>
+);
+
 /**
  * inline: inside a sentence, on a hairline underline.
  * tag: inside a sentence, the name of one thing on a quiet fill, such as a chat or a file. One line, cut when it is long.
@@ -62,9 +69,23 @@ export function Link(props: {
       {...opening({ href: own.href, download: props.download, prefetch: props.prefetch, newTab: props.newTab })}
       href={own.href}
     >
-      <Show when={own.variant === "tag" && own.icon}>{(icon) => <span class="interspan-link-icon" aria-hidden="true">{icon()}</span>}</Show>
-      <Show when={own.variant === "tag"} fallback={own.children}><span class="interspan-link-words">{own.children}</span></Show>
+      <Show when={own.variant === "tag"} fallback={own.children}><TagWords icon={own.icon}>{own.children}</TagWords></Show>
       {own.variant === "standalone" || (external() && own.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>
+  );
+}
+
+/** Someone or a group named in a sentence, in the look of a link that is a tag. It leads nowhere by itself: what stands around it opens more about them. */
+export function Mention(props: {
+  /** Before the name: a small Avatar or a mark. Not read out. */
+  icon?: JSX.Element;
+  /** It names the reader, alone or in a group: in blue, so it is found among the others. */
+  you?: boolean;
+  children: JSX.Element;
+}) {
+  return (
+    <span class="interspan-mention" data-you={props.you ? "" : undefined}>
+      <TagWords icon={props.icon}>{props.children}</TagWords>
+    </span>
   );
 }

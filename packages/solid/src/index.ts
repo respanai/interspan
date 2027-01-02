@@ -1,7 +1,7 @@
 export { Text, type TextSize, type TextTone } from "./text";
 export { Stack, Row, Controls, Dock, Beside, Narrow, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
-export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
+export { Link, Mention, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { LinkOpening } from "./link-opening";
 export type { DataProps, FieldPassThroughProps, PassThroughProps } from "./flag";
 export { Table, type TableColumn, type TableGroup, type TablePaging, type TableRow, type TableSelection, type TableSort, type TableState } from "./table";
@@ -116,6 +116,7 @@ export { PromptBox, type PromptBoxVariant, type PromptBoxTextareaProps, type Pro
 export { DiffBlock, DiffStat, type DiffMaxHeight, type DiffBlockProps } from "./diff-block";
 export { AgentWorkspace, type AgentWorkspaceFit, type AgentWorkspaceProps } from "./agent-workspace";
 export { ChatWorkspace, type ChatWorkspaceProps } from "./chat-workspace";
+export type { MessageCommentsPlace } from "./message-comments";
 export { MessageRun, MessageRunItem, MessageStamp, MessageThread, type MessageThreadProps, type MessageThreadReply, type MessageThreadStatus, MessageQuote, type MessageQuoteProps, MessageReaction, type MessageRunProps, type MessageRunItemProps, type MessageReactionProps } from "./message-run";
 export { MessageMedia, Attachments, type MessageMediaItem, type MessageMediaProps, type Attachment, type AttachmentsProps } from "./message-media";
 export { ChatReference, type ChatReferenceProps } from "./chat-reference";

@@ -225,7 +225,7 @@ function UnreadAt(props: { where: keyof UnreadAway; list: RefObject<HTMLElement 
           leftIcon={<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={where === "above" ? "M8 14V3M3.5 7.5 8 3l4.5 4.5" : "M8 2v11M3.5 8.5 8 13l4.5-4.5"} /></svg>}
           onClick={(event) => list.current && showUnread(list.current, where, event.detail === 0)}
         >
-          {say("{count} unread", { count })}
+          {say("{count} new", { count })}
         </Button>
       ) : null}
     </div>

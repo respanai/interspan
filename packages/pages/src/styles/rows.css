@@ -275,6 +275,13 @@
 .interspan-rows-end > .interspan-avatar-stack {
   flex: none;
 }
+/* Faces start on one line down the page (rows-line.ts), and what stands after them keeps to the row's end. */
+.interspan-rows-end:has(> .interspan-avatar-stack) {
+  min-inline-size: var(--interspan-rows-people, 0);
+}
+.interspan-rows:not([data-stacked]) .interspan-rows-end > .interspan-avatar-stack {
+  margin-inline-end: auto;
+}
 .interspan-rows-line > .interspan-rows-trail > :is(.interspan-avatar, .interspan-avatar-stack) {
   margin-inline-end: var(--interspan-space-12);
   vertical-align: middle;

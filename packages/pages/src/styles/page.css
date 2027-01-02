@@ -1861,6 +1861,12 @@
   pointer-events: none;
 }
 .interspan-nav-unseen > * { flex: none; pointer-events: auto; }
+/* It is filled with the unread mark's blue, so it is found from the corner of the eye. */
+.interspan-nav-unseen > .interspan-button[data-size] { background: var(--interspan-color-blue); color: var(--interspan-color-text-inverse); font-weight: var(--interspan-font-weight-strong); }
+.interspan-nav-unseen > .interspan-button[data-size]:active { background: color-mix(in oklab, var(--interspan-color-blue) 84%, var(--interspan-color-black)); }
+@media (hover: hover) {
+  .interspan-nav-unseen > .interspan-button[data-size]:hover:not(:active) { background: color-mix(in oklab, var(--interspan-color-blue) 92%, var(--interspan-color-black)); }
+}
 .interspan-nav-unseen[data-where="above"] { inset-block-start: var(--nav-unseen-above); align-items: flex-start; margin-block-end: calc(var(--nav-gap) * -1); }
 .interspan-nav-unseen[data-where="below"] { inset-block-end: var(--nav-unseen-below); align-items: flex-end; margin-block-start: calc(var(--nav-gap) * -1); }
 .interspan-sidebar .interspan-nav { --nav-unseen-above: var(--interspan-space-24); --nav-unseen-below: var(--interspan-space-24); }

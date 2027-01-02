@@ -281,12 +281,12 @@ const uses = {
       if (width === 390) await p.locator(".interspan-header-menu").click();
       const seen = (i) => `(() => { const box = document.querySelector("${side}"), row = box.querySelector('a[href="#${i}"]').getBoundingClientRect(), style = getComputedStyle(box), room = box.getBoundingClientRect(); return row.top >= room.top + (parseFloat(style.scrollPaddingTop) || 0) && row.bottom <= room.bottom - (parseFloat(style.scrollPaddingBottom) || 0); })()`;
       await p.locator(side).evaluate((e) => { e.scrollTop = 0; });
-      await is(`In the ${what}, unread rows under what shows are counted`, said, "above: none,below: 3 unread");
+      await is(`In the ${what}, unread rows under what shows are counted`, said, "above: none,below: 3 new");
       const before = await p.evaluate(tops);
       await p.locator(`${side} .interspan-nav-unseen button`).click();
       await p.waitForTimeout(600);
       await is("A press brings the nearest one into view", seen(30), true);
-      await is("and the rest stay counted, on both sides", said, "above: 1 unread,below: 2 unread");
+      await is("and the rest stay counted, on both sides", said, "above: 1 new,below: 2 new");
       await is("The buttons move no row", tops, before);
       await is("They stand inside the list, clear of its ends", (side) => {
         const room = document.querySelector(side).getBoundingClientRect();
@@ -301,8 +301,12 @@ const uses = {
       await is("From the keyboard, focus goes to the row", () => document.activeElement.getAttribute("href"), "#1");
     }
     await is("A strong name is as bold as an unread one, with no mark", () => ["#1", "#2", "#3"].map((href) => { const e = document.querySelector(`.interspan-menu a[href="${href}"]`); return `${getComputedStyle(e).fontWeight} ${!!e.querySelector(".interspan-badge")}`; }).join(), "600 true,600 false,400 false");
-    await p.evaluate(() => window.read());
+    await p.evaluate(() => window.read(() => true));
     await is("Once all is read there is no button", said, "above: none,below: none");
+    await p.evaluate(() => window.read(() => false));
+    await is("and it is back the moment something new comes", said, "above: none,below: 3 new");
+    await p.mouse.move(0, 0);
+    await is("The button has the unread mark's blue", () => getComputedStyle(document.querySelector(".interspan-menu .interspan-nav-unseen button")).backgroundColor === getComputedStyle(document.querySelector(".interspan-separator")).color, true);
     await is("An unread separator has the unread mark's color, line and word", () => {
       const e = document.querySelector(".interspan-separator");
       const blue = getComputedStyle(e).color;

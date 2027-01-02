@@ -50,6 +50,7 @@ export default function Page() {
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
             ["floatingActions", "A toolbar over the message’s top edge on hover or focus, at the end of the name’s line. It takes no room. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest, or with longPress none."],
             ["thread", "The MessageThread that hangs from it"],
+            ["comments", "What people say about it: a function that hears whether they stand beside the message or under it. See ChatWorkspace."],
             ["reactions", "MessageReactions, on the footer’s line"],
             ["meta", "A time, or other short context"],
             ["media", "Its pictures and videos, a MessageMedia, over the words and outside the bubble"],
@@ -61,6 +62,7 @@ export default function Page() {
             of="MessageThread"
             rows={[
               ["count", "How many replies it has"],
+              ["of", "replies, or comments on a message to an agent"],
               ["last", "The newest reply: author, avatarSrc, excerpt and meta, a time"],
               ["status", "Resolved, Unread, or both: label and tone"],
               ["onOpen", "Opens the thread"],

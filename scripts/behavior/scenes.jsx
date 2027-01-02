@@ -138,7 +138,7 @@ const scenes = {
   // A list longer than the window, with unread rows at both ends and in the middle.
   unreadAway: () => {
     const [read, setRead] = useValue(false);
-    window.read = () => setRead(true);
+    window.read = setRead;
     const unread = { label: "Unread", tone: "unread" };
     const at = (i) => ({ name: `Place ${i}`, href: `#${i}`, ...(!read() && [1, 30, 50, 55].includes(i) ? { badge: unread } : {}), ...(i === 2 ? { strong: true } : {}) });
     return (

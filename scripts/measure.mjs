@@ -1080,6 +1080,10 @@ for (const width of [1100, 1440, 1920]) {
     const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
     return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
   }))), 0, 1);
+  eq("Faces start on one line down the page", await p.locator(".interspan-rows-end > .interspan-avatar-stack").evaluateAll((stacks) => {
+    const starts = stacks.map((stack) => stack.getBoundingClientRect().left);
+    return starts.length < 2 ? NaN : Math.max(...starts) - Math.min(...starts);
+  }), 0);
   eq("A mark stands level with its title", await p.locator('.interspan-rows[data-status="marks"] li:has(.interspan-rows-kind)').evaluateAll((rows) => Math.max(...rows.map((row) => {
     const [mark, title] = [".interspan-rows-status svg", ".interspan-rows-title"].map((name) => row.querySelector(name)).map((el) => { const at = el.getBoundingClientRect(); return at.top + at.height / 2; });
     return Math.abs(mark - title);
@@ -1448,6 +1452,28 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " banner filled to its end", Number(banner.spare > -0.1 && banner.spare < 2.5), 1);
   eq(at + " picture over the banner", banner.over, 64);
   eq(at + " name clear of what the picture wears", banner.clear, 12);
+  // Comments start level with their message in a column of 312, 40 after the conversation, and never on each other. Without room they stand under it.
+  await p.goto(base + "/pages/chat-workspace/");
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(100);
+  const said = await p.locator(".interspan-chat-workspace", { has: p.locator(".interspan-message-comments") }).first().evaluate((el) => {
+    const box = (part) => part.getBoundingClientRect(), all = [...el.querySelectorAll(".interspan-message-comments")], [first, next] = all.map(box);
+    const run = box(el.querySelector('.interspan-message-run[data-role="assistant"]')), words = box(el.querySelector(".interspan-agent-workspace-content")), foot = box(el.querySelector(".interspan-agent-workspace-foot")), canvas = el.querySelector("[data-interspan-canvas]");
+    return { place: all.map((one) => one.dataset.place).join(), room: canvas.clientWidth, level: first.top - run.top, width: first.width, off: first.left - words.right, gap: next.top - first.bottom, past: first.right - box(canvas).right, prompt: foot.left - words.left, start: first.left - words.left, under: first.top - run.top };
+  });
+  const hasColumn = said.room >= 880;
+  eq(at + " comments beside or under", Number(said.place === (hasColumn ? "beside,beside" : "under,under")), 1);
+  eq(at + " prompt under the conversation with comments", said.prompt, 0);
+  if (hasColumn) {
+    eq(at + " comments level with their message", said.level, 0);
+    eq(at + " comments width", said.width, 312);
+    eq(at + " comments after the conversation", said.off, 40);
+    eq(at + " comments in the window", Number(said.past <= 0), 1);
+    eq(at + " comments apart", Number(said.gap >= 24), 1);
+  } else {
+    eq(at + " comments at the message's edge", said.start, 0);
+    eq(at + " comments under their message", Number(said.under > 0), 1);
+  }
   // A decoration not earned cannot be picked, and the keys pass it by.
   await p.goto(base + "/pages/decoration-picker/");
   const picker = p.locator(".interspan-decorations").first();
