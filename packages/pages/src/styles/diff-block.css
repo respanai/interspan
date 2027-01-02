@@ -65,6 +65,13 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.interspan-diff-stat[data-total] {
+  grid-template-columns: repeat(3, minmax(6ch, auto)) auto;
+}
+/* Under a row's name on a phone its parts start on their lines, the first on the name's edge. */
+.interspan-table-folded .interspan-diff-stat {
+  text-align: start;
+}
 /* Under a number it has a line of its own, or its counts read on from the change. No column to keep, so it starts on the number's edge. */
 .interspan-stat-foot > span:has(> .interspan-diff-stat) {
   flex-basis: 100%;

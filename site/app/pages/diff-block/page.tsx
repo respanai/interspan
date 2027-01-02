@@ -20,7 +20,7 @@ export default function Page() {
           ["maxHeight", "compact scrolls a long diff, full shows all of it."],
         ]}
       /></Part>
-      <Part name="DiffStat"><Props of="DiffStat" rows={[["added", "Lines added"], ["removed", "Lines removed"]]} /></Part>
+      <Part name="DiffStat"><Props of="DiffStat" rows={[["added", "Lines added"], ["removed", "Lines removed"], ["total", "Both together first, in a column of its own", "false"]]} /></Part>
     </Section>
     <Source name="diff-block" />
   </Doc>;
