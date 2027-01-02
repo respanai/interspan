@@ -32,7 +32,7 @@ export function AppFrame({ canvasRef: outerRef, ...props }: {
   /** The canvas itself, to scroll it from code (back to now). */
   canvasRef?: RefObject<HTMLDivElement | null>;
   /** The work draws itself for any width, as a list or a timeline with a phone's form. Without it the canvas keeps a working width under 1100 and scrolls sideways.
-   * window: on a phone too the screen is as tall as the window and its status line holds at the foot, for work that fills what it is given. */
+   * window: under 1100 too the screen is as tall as the window and its status line holds at the foot, for work that fills what it is given. */
   fit?: boolean | "window";
   children: ReactNode;
 }) {

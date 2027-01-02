@@ -152,6 +152,16 @@
     inset-inline-end: 0;
     inline-size: min(var(--interspan-size-inspector), 100%);
   }
+  /* One screen here too: the work takes what the bars leave, and the status line stands at the window's foot, by the thumb. */
+  .interspan-app-frame[data-fit="window"] {
+    block-size: calc(var(--interspan-window-height, 100dvh) - var(--interspan-size-header) - var(--interspan-page-top, 0vh));
+    margin-block-end: calc(var(--interspan-page-end) * -1);
+  }
+  .interspan-app-frame[data-fit="window"] > .interspan-app-frame-body {
+    flex: 1;
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
 }
 @media (max-width: 639px) {
   .interspan-app-frame-side {
@@ -160,22 +170,12 @@
     inline-size: auto;
     border: 0;
   }
-  /* One screen on a phone too: the work takes what the bars leave, and the status line stands at the window's foot, by the thumb. */
-  .interspan-app-frame[data-fit="window"] {
-    block-size: calc(var(--interspan-window-height, 100dvh) - var(--interspan-size-header));
-    margin-block-end: calc(var(--interspan-page-end) * -1);
-  }
   .interspan-page[data-phone-header="title"] .interspan-app-frame[data-fit="window"] {
     block-size: var(--interspan-window-height, 100dvh);
   }
   .interspan-app-frame[data-fit="window"] > .interspan-app-frame-bar {
     border: 0;
     padding-block-end: 0;
-  }
-  .interspan-app-frame[data-fit="window"] > .interspan-app-frame-body {
-    flex: 1;
-    min-block-size: 0;
-    grid-template-rows: minmax(0, 1fr) auto;
   }
   .interspan-app-frame[data-fit="window"] > .interspan-app-frame-body > .interspan-app-frame-status {
     flex-wrap: nowrap;

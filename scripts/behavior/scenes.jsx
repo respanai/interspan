@@ -5,7 +5,7 @@ import * as I from "interspan-under-test";
 import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
-const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Row, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
 
 /** What the page was told, in order. */
 window.told = [];
@@ -889,6 +889,24 @@ const scenes = {
         {list(["status"], { status: { mark: "circle-half", tone: "attention", label: "Waiting on you" } })}
         {list(["avatar", "icon", "brand"], { description: "Words as long as the row is wide, or nearly", trail: "7 nights" })}
       </div>
+    );
+  },
+  // A calendar that scrolls on without an end, with the title and Today of its page.
+  endlessCalendar() {
+    const [at, setAt] = useValue({ month: "2027-01", returns: 0 });
+    const [isYear, setYear] = useValue(false);
+    const see = (month) => (tell("see")(month), setAt((was) => ({ ...was, month })));
+    const events = [{ id: "trip", title: "Trip", first: "2027-01-28", last: "2027-02-03", drag: "ends" }, { id: "demo", title: "Demo", first: "2027-02-17", last: "2027-02-17", tone: "success", drag: "day" }];
+    window.calendar = { year: setYear, today: () => setAt((was) => ({ month: "2027-01", returns: was.returns + 1 })) };
+    const title = () => (isYear() ? at().month.slice(0, 4) : at().month);
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" nav={{ groups: [{ name: "Work", items: [{ name: "Calendar", href: "/calendar" }] }], current: "/calendar" }}>
+        <I.AppFrame fit="window" label="Calendar" toolbar={<Heading size="title" as="h1" title={title()} />} status={<Row><Button onClick={() => window.calendar.today()}>Today</Button></Row>}>
+          {isYear()
+            ? <I.YearCalendar label="Calendar" year={title()} returns={at().returns} today="2027-01-02" events={events} onOpen={(month) => (setAt((was) => ({ ...was, month })), setYear(false))} onYear={(year) => see(year + at().month.slice(4))} />
+            : <I.MonthCalendar label="Calendar" month={at().month} returns={at().returns} today="2027-01-02" events={events} onOpen={tell("open")} onDay={tell("day")} onAdd={(first, last) => tell("add")(`${first} ${last}`)} onMove={(id, first, last) => tell("move")(`${id} ${first} ${last}`)} onMonth={see} />}
+        </I.AppFrame>
+      </Page>
     );
   },
   // Its styles read what the page is off attributes the components set, so each must be there in both.

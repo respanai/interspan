@@ -1758,6 +1758,11 @@
           "target": "components/interspan/month.ts"
         },
         {
+          "path": "packages/pages/src/endless.ts",
+          "type": "registry:file",
+          "target": "components/interspan/endless.ts"
+        },
+        {
           "path": "packages/pages/src/long-press.ts",
           "type": "registry:file",
           "target": "components/interspan/long-press.ts"
