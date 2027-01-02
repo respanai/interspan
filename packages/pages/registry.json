@@ -396,6 +396,7 @@
     "popover": {
       "files": [
         "popover.tsx",
+        "popover-panel.tsx",
         "tab-stops.ts",
         "styles/popover.css"
       ],
@@ -669,7 +670,7 @@
         "message",
         "message-comments",
         "link",
-        "tooltip"
+        "press-card"
       ]
     },
     "message-comments": {
@@ -1132,6 +1133,27 @@
       ],
       "needs": [
         "avatar"
+      ]
+    },
+    "press-card": {
+      "files": [
+        "press-card.tsx",
+        "press-over.ts"
+      ],
+      "needs": [
+        "popover",
+        "tooltip"
+      ]
+    },
+    "profile-card": {
+      "files": [
+        "profile-card.tsx",
+        "styles/profile-card.css"
+      ],
+      "needs": [
+        "avatar",
+        "press-card",
+        "profile-banner"
       ]
     },
     "profile-header": {

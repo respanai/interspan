@@ -1,0 +1,76 @@
+/* ProfileCard: a person in little. 288 wide, so what is in it is 256: the picture is 80, its decoration in cells of 2.5 as on a page,
+   and the scene is 40 of those cells high. */
+@layer interspan.components {
+.interspan-profile-card {
+  inline-size: calc(var(--interspan-space-40) * 7 + var(--interspan-space-8));
+  max-inline-size: 100%;
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-profile-card > .interspan-profile-banner {
+  --interspan-banner-rows: 40;
+}
+.interspan-profile-card-body {
+  display: grid;
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-16);
+}
+.interspan-profile-card-body > * {
+  min-inline-size: 0;
+}
+/* The picture stands half over the scene, and what leads on beside it, under the scene. What it wears hangs 20 past it, and the name stands clear of that. */
+.interspan-profile-card-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--interspan-space-16);
+  padding-block-end: var(--interspan-space-8);
+}
+.interspan-profile-card[data-scene] .interspan-profile-card-head {
+  margin-block-start: calc((var(--interspan-space-40) + var(--interspan-space-16)) * -1);
+}
+.interspan-profile-card .interspan-avatar {
+  position: relative;
+  flex: none;
+}
+.interspan-profile-card .interspan-avatar::before {
+  content: none;
+}
+.interspan-profile-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  /* A mark alone is set in from its button's edge. The mark, not the edge, stands on the card's lines. */
+  margin: calc(var(--interspan-space-8) * -1);
+}
+.interspan-profile-card-who {
+  display: grid;
+  gap: var(--interspan-space-12);
+}
+.interspan-profile-card-who > p {
+  margin: 0;
+  color: var(--interspan-color-text-secondary);
+  text-box: trim-both cap alphabetic;
+  overflow-wrap: anywhere;
+}
+.interspan-profile-card-who > .interspan-profile-card-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--interspan-space-8);
+}
+.interspan-profile-card-name > strong {
+  font: var(--interspan-font-heading);
+  letter-spacing: var(--interspan-tracking-heading);
+  color: var(--interspan-color-text);
+  text-box: trim-both cap alphabetic;
+}
+.interspan-profile-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--interspan-space-8);
+}
+/* It is the whole card, to its edges. */
+.interspan-hover-card:has(> .interspan-profile-card) {
+  padding: 0;
+}
+}

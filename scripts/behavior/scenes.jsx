@@ -276,6 +276,8 @@ const scenes = {
     const card = (id) => <a href={`#card-${id}`} onClick={(e) => e.preventDefault()}>{`About ${id}`}</a>;
     return <div style={{ padding: "160px 24px 0", width: "480px" }}>
       <I.MessageRun role="user" author="Ada" authorHref="#ada" authorMarks={<I.Award name="MVP" art="medal" tier="epic" count={1} />} authorPreview={card("ada")}><I.MessageRunItem>Hello</I.MessageRunItem></I.MessageRun>
+      <p id="press"><I.PressCard label="Bo" card={<I.ProfileCard name="Bo" facts={["Design"]} scene={{ art: "crown", tier: "epic" }} actions={<Button size="small" href="#bo">Profile</Button>} links={<Button size="small" variant="plain" label="Chat" icon={<svg />} href="#chat" />} />}><I.Avatar name="Bo" showName /></I.PressCard></p>
+      <p id="taken"><a href="#row"><I.PressCard label="Cy" card="About cy"><I.Avatar name="Cy" showName /></I.PressCard></a></p>
       <p id="worn"><a href="#kim"><I.HoverCard title="About kim"><I.Avatar name="Kim" showName marks={<I.Award name="MVP" art="medal" tier="epic" count={1} />} /></I.HoverCard></a></p>
       <div id="table"><I.Table label="Team" columns={["Name", "Role", "Note"]} rows={[[<I.HoverCard title="About lee"><I.Avatar name="Lee" showName marks={["MVP", "On time", "Early"].map((name) => <I.Award name={name} art="medal" tier="epic" count={1} />)} /></I.HoverCard>, "Engineering and design", "A long line of words that asks for all of the room there is"]]} /></div>
       <div id="choose"><I.Rows label="Team" value={chosen()} onChange={(value) => { tell("choose")(value); choose(() => value); }} items={[

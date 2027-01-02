@@ -1,5 +1,9 @@
 /* Popover: the Picker's raised surface holding a few fields or a short list. Its button is the Picker's too. */
 @layer interspan.components {
+/* What a PressCard opens from. */
+[data-press-card] {
+  cursor: pointer;
+}
 .interspan-popover:focus-visible {
   outline: none;
 }

@@ -124,6 +124,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [MonthCalendar](https://interspan.respan.ai/pages/month-calendar.md): A month as a page, with everything on it written out: time off, launches, holidays, goals.
 - [OrgChart](https://interspan.respan.ai/pages/org-chart.md): Who reports to whom, joined by lines.
 - [ProfileBanner](https://interspan.respan.ai/pages/profile-banner.md): The head of a person’s page or card: the scene of what they earned. It moves for five seconds, then under a pointer.
+- [ProfileCard](https://interspan.respan.ai/pages/profile-card.md): A person in little, opened by a press on their name or picture.
 - [ProfileHeader](https://interspan.respan.ai/pages/profile-header.md): A person’s page starts with them, as a player’s card does.
 - [ProviderLogo](https://interspan.respan.ai/pages/provider-logo.md): A model provider’s logo, as tall as the capitals beside it.
 - [Recap](https://interspan.respan.ai/pages/recap.md): How a day, a week or a month went, on one card that is read in seconds.
