@@ -1037,7 +1037,7 @@ for (const width of [1100, 1440, 1920]) {
         : end.left > text.right && Math.abs(end.right - body.getBoundingClientRect().right) < 0.5;
     });
   }));
-  eq("Rows examples", await rows.count(), 5);
+  eq("Rows examples", await rows.count(), 6);
   const line = await p.locator('.interspan-rows[aria-label="Tasks"] li[data-links]').first().evaluate((row) => {
     const at = (name) => row.querySelector(name).getBoundingClientRect();
     return { start: at(".interspan-rows-links").left + parseFloat(getComputedStyle(row.querySelector(".interspan-rows-links")).paddingLeft) - at(".interspan-rows-title").left, over: at(".interspan-rows-links").top - at(".interspan-rows-actions").bottom };
@@ -1059,7 +1059,7 @@ for (const width of [1100, 1440, 1920]) {
   });
   eq("Rows emphasize the unread title", Number(unread), 1);
   eq("Rows narrow end alignment", Number(await aligned()), 1);
-  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 4);
+  eq("Compact Rows keep the status beside the title", await p.locator(".interspan-rows[data-open][data-compact]:not([data-stacked])").count(), 5);
   eq("Unread sits right after the title", Number((await p.locator('.interspan-rows-head > .interspan-rows-title + .interspan-badge[data-tone="unread"]').count()) > 0), 1);
   eq("A tag stands 8 after its row's title", await p.getByRole("option", { name: /Alex Chen/ }).evaluate((row) => {
     const title = row.querySelector(".interspan-rows-title");
