@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { flag } from "./flag";
-import { Badge, type BadgeTone, type StatusTone } from "./badge";
+import { Badge, StatusMark, type BadgeTone, type StatusMarkName, type StatusTone } from "./badge";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
@@ -30,8 +30,9 @@ type RowLine = {
    * steps in, its mark when it has one, and a thin line leads to it. In a list with statuses the titles keep their one edge. */
   level?: 1 | 2 | 3;
   /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
-   * start on one edge. An `across` list, which has columns of its own, shows it by the trail. */
-  status?: { tone: StatusTone; label: string };
+   * start on one edge. With `mark` it is that mark alone, and the label is read out: for a list whose groups or second lines
+   * say how each stands. An `across` list, which has columns of its own, shows it by the trail. */
+  status?: { tone: StatusTone; label: string; mark?: StatusMarkName };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
@@ -190,7 +191,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     list.current?.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
-    <ul ref={list} className="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={flag(hasStatus)} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
+    <ul ref={list} className="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={hasStatus ? statusColumn(props.items) : undefined} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
       {props.items.map((item, i) => {
         const isChosen = i === chosen;
         return (
@@ -209,6 +210,13 @@ export function ChoiceRows(props: ChoiceRowsProps) {
       })}
     </ul>
   );
+}
+
+/** A list of marks alone needs no room for words before its titles. */
+const statusColumn = (items: RowLine[]) => (items.every((item) => !item.status || item.status.mark) ? "marks" : "");
+
+function RowStatus(props: NonNullable<RowLine["status"]>) {
+  return props.mark ? <StatusMark mark={props.mark} tone={props.tone} label={props.label} /> : <Badge tone={props.tone}>{props.label}</Badge>;
 }
 
 /** The line in one column of a row: it runs past it, ends at it, or starts under its mark. */
@@ -277,7 +285,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
         )}
       </span>
       {/* After the title, so a reader hears the name first. It stands before it. */}
-      {props.hasStatus ? <span className="interspan-rows-status" data-level={lead === "status" ? item.level : undefined}><Turn level={lead === "status" ? item.level : undefined} />{item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}</span> : null}
+      {props.hasStatus ? <span className="interspan-rows-status" data-level={lead === "status" ? item.level : undefined}><Turn level={lead === "status" ? item.level : undefined} />{item.status ? <RowStatus {...item.status} /> : null}</span> : null}
     </>
   );
 }
@@ -316,7 +324,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span className="interspan-rows-trail">
         {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
         {item.badge && !unread ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
-        {item.status ? <Badge tone={item.status.tone}>{item.status.label}</Badge> : null}
+        {item.status ? <RowStatus {...item.status} /> : null}
         {item.by ? <Avatar {...item.by} showName /> : null}
         {typeof item.trail === "number" ? item.trail.toLocaleString("en-US") : item.trail}
       </span>
@@ -331,7 +339,7 @@ export function OpenRows(props: OpenRowsProps) {
   const hasBrands = props.items.some((item) => item.brand || item.avatar || item.icon);
   const hasStatus = !props.across && props.items.some((item) => item.status);
   return (
-    <ul ref={list} className="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} data-status={flag(hasStatus)} aria-label={props.label}>
+    <ul ref={list} className="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} data-status={hasStatus ? statusColumn(props.items) : undefined} aria-label={props.label}>
       {props.items.map((item, i) =>
         item.actions?.length || item.menu?.length ? (
           <ActingRow key={item.id} item={item} rails={railsOf(props.items, i, hasBrands || hasStatus)} isAcross={props.across === true} isCurrent={props.current === item.id} hasBrands={hasBrands} hasStatus={hasStatus} />

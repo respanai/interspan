@@ -29,6 +29,10 @@ export default function Page() {
           <Code>status</Code> leads each name with a small tag, so how it stands is read together with what it is.
         </Text>
       </Section>
+      <Section name="Status marks">
+        <Example name="rows/marks" />
+        <p>Give each <Code>status</Code> a <Code>mark</Code> where the list&apos;s groups or second lines say how each stands.</p>
+      </Section>
       <Section name="Limits">
         <Example name="rows/limits" />
       </Section>
@@ -85,7 +89,7 @@ export default function Page() {
             ["lead", "A date or a number, before the title"],
             ["trail", "A category or a place at the end; a count when choosing"],
             ["description", "Choose and open: a second line under the title"],
-            ["status", "Choose and open: how it stands, a small tag before the title, with tone and label"],
+            ["status", "Choose and open: how it stands, a small tag before the title, with tone and label. With mark, a StatusMark’s name, it is that mark alone"],
             ["meter", "Choose and open: how much of a limit is used, from 0 to 1, as a percent and a bar at the end, with label and isOver"],
             ["by", "Choose and open: whose it is, with name and src, before the trail"],
             ["badge", "Choose and open: a mark at the end, such as Unread, with tone and label"],

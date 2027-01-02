@@ -17,6 +17,8 @@ export default function Page() {
       </Section>
       <Section name="Status">
         <Example name="badge/status" />
+        <Example name="badge/mark" />
+        <p>A <Code>mark</Code> draws how something stands. Where many stand in a column, as in Rows and a sidebar, <Code>StatusMark</Code> is the mark alone.</p>
       </Section>
       <Section name="Method colors">
         <Table
@@ -35,6 +37,7 @@ export default function Page() {
           rows={[
             ["tone", "neutral, success, warning, error, unread"],
             ["mono", "For codes and versions"],
+            ["mark", "idle, working, waiting, review, done, failed, off: how it stands, drawn before the words"],
           ]}
         />
         <Text size="body">
@@ -45,6 +48,17 @@ export default function Page() {
           rows={[
             ["tone", "neutral, success, warning, error"],
             ["children", "The state, in a word or two"],
+          ]}
+        />
+        <Text size="body">
+          <Code copy>StatusMark</Code> is a mark without its words.
+        </Text>
+        <Props
+          of="StatusMark"
+          rows={[
+            ["mark", "idle, working, waiting, review, done, failed, off"],
+            ["tone", "neutral, success, warning, error"],
+            ["label", "The state, read out and shown when the pointer rests on it"],
           ]}
         />
         <Text size="body">

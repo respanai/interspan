@@ -1,7 +1,7 @@
 import { createEffect, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { Keyed } from "./keyed";
 import { flag } from "./flag";
-import { Badge, type BadgeTone, type StatusTone } from "./badge";
+import { Badge, StatusMark, type BadgeTone, type StatusMarkName, type StatusTone } from "./badge";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
@@ -30,8 +30,9 @@ type RowLine = {
    * steps in, its mark when it has one, and a thin line leads to it. In a list with statuses the titles keep their one edge. */
   level?: 1 | 2 | 3;
   /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
-   * start on one edge. An `across` list, which has columns of its own, shows it by the trail. */
-  status?: { tone: StatusTone; label: string };
+   * start on one edge. With `mark` it is that mark alone, and the label is read out: for a list whose groups or second lines
+   * say how each stands. An `across` list, which has columns of its own, shows it by the trail. */
+  status?: { tone: StatusTone; label: string; mark?: StatusMarkName };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
@@ -192,7 +193,7 @@ export function ChoiceRows(props: ChoiceRowsProps) {
     list.querySelectorAll<HTMLElement>('[role="option"]')[next]?.focus();
   };
   return (
-    <ul ref={list} class="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={flag(hasStatus())} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
+    <ul ref={list} class="interspan-rows" data-choose="" data-compact={flag(props.compact)} data-status={hasStatus() ? statusColumn(props.items) : undefined} role="listbox" aria-label={props.label} onKeyDown={onKeyDown}>
       <Keyed each={props.items} by={(item) => item.value}>
         {(item, i) => (
           <li
@@ -208,6 +209,17 @@ export function ChoiceRows(props: ChoiceRowsProps) {
         )}
       </Keyed>
     </ul>
+  );
+}
+
+/** A list of marks alone needs no room for words before its titles. */
+const statusColumn = (items: RowLine[]) => (items.every((item) => !item.status || item.status.mark) ? "marks" : "");
+
+function RowStatus(props: NonNullable<RowLine["status"]>) {
+  return (
+    <Show when={props.mark} fallback={<Badge tone={props.tone}>{props.label}</Badge>}>
+      {(mark) => <StatusMark mark={mark()} tone={props.tone} label={props.label} />}
+    </Show>
   );
 }
 
@@ -287,7 +299,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
       <Show when={props.hasStatus}>
         <span class="interspan-rows-status" data-level={lead() === "status" ? props.item.level : undefined}>
           <Turn level={lead() === "status" ? props.item.level : undefined} />
-          <Show when={props.item.status}>{(status) => <Badge tone={status().tone}>{status().label}</Badge>}</Show>
+          <Show when={props.item.status}>{(status) => <RowStatus {...status()} />}</Show>
         </span>
       </Show>
     </>
@@ -335,7 +347,7 @@ function AcrossLine(props: { item: RowOpen }) {
       <span class="interspan-rows-trail">
         <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
         <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
-        <Show when={props.item.status}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
+        <Show when={props.item.status}>{(status) => <RowStatus {...status()} />}</Show>
         <Show when={props.item.by}>{(by) => <Avatar {...by()} showName />}</Show>
         {typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}
       </span>
@@ -350,7 +362,7 @@ export function OpenRows(props: OpenRowsProps) {
   const hasBrands = () => props.items.some((item) => item.brand || item.avatar || item.icon);
   const hasStatus = () => !props.across && props.items.some((item) => item.status);
   return (
-    <ul ref={list} class="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} data-status={flag(hasStatus())} aria-label={props.label}>
+    <ul ref={list} class="interspan-rows" data-open="" data-across={flag(props.across)} data-compact={flag(props.compact)} data-status={hasStatus() ? statusColumn(props.items) : undefined} aria-label={props.label}>
       <Keyed each={props.items} by={(item) => item.id}>
         {(item, i) => (
           <Show

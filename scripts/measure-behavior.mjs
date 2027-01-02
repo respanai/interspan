@@ -1012,7 +1012,7 @@ const uses = {
       const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2; };
       return [
         new Set(titles.map((el) => Math.round(el.getBoundingClientRect().left))).size,
-        [...list.querySelectorAll(".interspan-rows-status > .interspan-badge")].map((tag) => {
+        [...list.querySelectorAll(".interspan-rows-status > :is(.interspan-badge, .interspan-status-mark-box)")].map((tag) => {
           const title = tag.closest("li").querySelector(".interspan-rows-title");
           return tag.getBoundingClientRect().right < title.getBoundingClientRect().left && Math.abs(middle(tag) - middle(title)) <= 2.5;
         }).join(),
@@ -1022,8 +1022,12 @@ const uses = {
     }).join("; ");
     for (const width of [1000, 390, 320]) {
       await p.setViewportSize({ width, height: 900 });
-      await is(`Tags lead their titles, which share an edge, in the middle of their rows, at ${width}`, seen, "1 true,true true false; 1 true,true true false");
+      await is(`Tags lead their titles, which share an edge, in the middle of their rows, at ${width}`, seen, "1 true,true true false; 1 true,true true false; 1 true,true true false");
     }
+    await is("A mark says how it stands, and gives its titles the room of a tag", () => {
+      const start = (name) => document.querySelector(`[aria-label="${name}"] .interspan-rows-title`).getBoundingClientRect().left;
+      return [document.querySelector('[aria-label="Marks"] [role="img"]').getAttribute("aria-label"), start("Marks") < start("Sessions") - 40].join();
+    }, "Needs attention,true");
   },
   // The filters under a title are one height at every width, whatever size each was given.
   async toolHeights(p, is) {
