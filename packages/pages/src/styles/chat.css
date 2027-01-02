@@ -723,7 +723,7 @@ a.interspan-message-run-author {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .interspan-chat-workspace .interspan-promptbox > :is(.interspan-promptbox-attachments, .interspan-promptbox-context, .interspan-promptbox-bar) {
+  .interspan-chat-workspace .interspan-promptbox > :is(.interspan-message-quote, .interspan-promptbox-attachments, .interspan-promptbox-context, .interspan-promptbox-bar) {
     grid-column: 1 / -1;
   }
   .interspan-chat-workspace .interspan-promptbox-preview { max-block-size: calc(var(--interspan-space-24) * 2); }
@@ -826,67 +826,136 @@ a.interspan-message-run-author {
   border-radius: 0;
   border-end-end-radius: var(--interspan-radius-surface);
 }
-/* Keep the compact face inside its button so touch targets never overlap adjacent reactions. */
+/* What a message answers: one quiet line over it. Hit area grows on touch without making the line taller. */
 .interspan-message-quote {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.interspan-message-quote-open {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--interspan-space-4);
+  flex: 0 1 auto;
   min-inline-size: 0;
-  inline-size: 100%;
-  container: quote / inline-size;
-}
-.interspan-message-quote[data-draft] {
-  padding-inline: var(--interspan-space-8) var(--interspan-space-4);
-  background: var(--interspan-color-bg-subtle-hover);
-  border-inline-start: var(--interspan-size-focus) solid var(--interspan-color-blue);
-}
-.interspan-message-quote-open {
-  display: flex;
-  align-items: center;
-  gap: var(--interspan-space-8);
-  flex: 1;
-  min-inline-size: 0;
-  min-block-size: var(--interspan-control-small-height);
-  color: var(--interspan-color-text-secondary);
+  min-block-size: var(--interspan-space-24);
   padding: 0;
   border: 0;
+  border-radius: var(--interspan-radius);
   background: none;
+  color: var(--interspan-color-text-tertiary);
   font: var(--interspan-font-label);
-  cursor: pointer;
-  text-align: start;
-}
-/* Dismiss and jump are separate actions. Keep the expanded target out of the quote. */
-.interspan-message-quote[data-draft] .interspan-button::after { inset: 0; }
-.interspan-message-quote-open > svg { flex: none; }
-.interspan-message-quote-open > span {
-  overflow: hidden;
+  letter-spacing: var(--interspan-tracking-label);
   white-space: nowrap;
-  text-overflow: ellipsis;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--interspan-duration-fast);
 }
-.interspan-message-quote-author { flex: none; max-inline-size: 55%; }
-.interspan-message-quote-author strong {
-  color: var(--interspan-color-text);
+.interspan-message-quote-open > * { flex: none; }
+/* A step smaller than the picture of who speaks, and no wider than a line of these words is tall. */
+.interspan-message-quote .interspan-avatar-mark {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  border: 0;
+  background: var(--interspan-color-bg-subtle-hover);
+  color: var(--interspan-color-text-secondary);
+  font-size: calc(var(--interspan-size-icon) * 0.56);
+  letter-spacing: 0;
+}
+.interspan-message-quote-author {
+  overflow: hidden;
+  max-inline-size: 40%;
+  text-overflow: ellipsis;
+  color: var(--interspan-color-text-secondary);
   font-weight: var(--interspan-font-weight-strong);
 }
-@media (hover: hover) {
-  .interspan-message-quote-open:hover .interspan-message-quote-author strong { text-decoration: underline; }
+.interspan-message-quote-open > .interspan-message-quote-excerpt {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-inline-start: var(--interspan-space-4);
 }
+@media (hover: hover) {
+  .interspan-message-quote-open:hover,
+  .interspan-message-quote-open:hover .interspan-message-quote-author { color: var(--interspan-color-text); }
+}
+@media (hover: none), (pointer: coarse) {
+  .interspan-message-quote-open::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--interspan-space-24) - var(--interspan-size-target)) / 2) 0;
+  }
+}
+/* Over a run, in the words' column. A line comes up from the picture and turns to it, so the two read as one. */
+.interspan-message-run > .interspan-message-quote {
+  --interspan-quote-reach: calc(var(--interspan-size-icon) / 2 + var(--interspan-space-12));
+  grid-area: 1 / 2;
+  margin-block-end: var(--interspan-space-4);
+}
+.interspan-message-run:has(> .interspan-message-quote) > :is(.interspan-message-run-avatar, .interspan-message-run-main) { grid-row: 2; }
+.interspan-message-run > .interspan-message-quote::before {
+  content: "";
+  position: absolute;
+  inset-block: 50% 0;
+  inset-inline-start: calc(-1 * var(--interspan-quote-reach));
+  inline-size: calc(var(--interspan-quote-reach) - var(--interspan-space-4));
+  border: solid var(--interspan-color-border-strong);
+  border-width: var(--interspan-size-line) 0 0 var(--interspan-size-line);
+  border-start-start-radius: var(--interspan-radius-surface);
+  pointer-events: none;
+}
+.interspan-message-run[data-variant="bubble"] > .interspan-message-quote {
+  grid-column: 1;
+  justify-self: end;
+}
+.interspan-message-run[data-variant="bubble"] > .interspan-message-quote::before {
+  inset-inline: auto calc(-1 * var(--interspan-quote-reach));
+  border-width: var(--interspan-size-line) var(--interspan-size-line) 0 0;
+  border-radius: 0;
+  border-start-end-radius: var(--interspan-radius-surface);
+}
+/* With no picture the line comes up from the message itself. */
+.interspan-message-run[data-hide-avatar] > .interspan-message-quote {
+  --interspan-quote-reach: var(--interspan-space-16);
+  grid-column: 1;
+  padding-inline-start: var(--interspan-space-24);
+}
+.interspan-message-run[data-hide-avatar] > .interspan-message-quote::before {
+  inset-inline-start: var(--interspan-space-8);
+}
+.interspan-message-run[data-variant="bubble"][data-hide-avatar] > .interspan-message-quote {
+  max-inline-size: calc(100% - var(--interspan-space-40));
+  padding-inline: 0 var(--interspan-space-24);
+}
+.interspan-message-run[data-variant="bubble"][data-hide-avatar] > .interspan-message-quote::before {
+  inset-inline: auto var(--interspan-space-8);
+}
+/* While it is written: the box's first line, edge to edge, its words on the edge of those typed under it. */
+.interspan-message-quote[data-draft] {
+  gap: var(--interspan-space-8);
+  padding-inline: var(--interspan-space-16) var(--interspan-space-8);
+  border-block-end: var(--interspan-size-line) solid var(--interspan-color-border);
+  background: var(--interspan-color-bg-subtle);
+}
+.interspan-message-quote[data-draft] .interspan-message-quote-open {
+  flex: 1;
+  min-block-size: var(--interspan-space-40);
+}
+.interspan-message-quote[data-draft] .interspan-message-quote-open > span:first-child { margin-inline-end: var(--interspan-space-4); }
+/* Dismiss and jump are separate actions. Keep each target out of the other. */
+.interspan-message-quote[data-draft] :is(.interspan-button, .interspan-message-quote-open)::after { inset: 0; }
 @media (pointer: coarse) {
-  .interspan-message-quote-open { min-block-size: var(--interspan-size-target); }
+  .interspan-message-quote[data-draft] { padding-inline-end: 0; }
+  .interspan-message-quote[data-draft] .interspan-message-quote-open { min-block-size: var(--interspan-size-target); }
   .interspan-message-quote[data-draft] .interspan-button[data-icon-only] {
     --interspan-control-height: var(--interspan-size-target);
   }
 }
-@container quote (max-width: 360px) {
-  .interspan-message-quote-open {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    row-gap: 0;
-    padding-block: var(--interspan-space-4);
-  }
-  .interspan-message-quote-author { max-inline-size: none; }
-  .interspan-message-quote-excerpt { grid-column: 2; }
-}
+/* Keep the compact face inside its button so touch targets never overlap adjacent reactions. */
 .interspan-message-reaction {
   display: inline-flex;
   align-items: center;

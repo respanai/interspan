@@ -14,6 +14,7 @@ export default function Page() {
     <Section name="Who it is"><Example name="messagerun/preview" /></Section>
     <Section name="Honors"><Example name="messagerun/honors" /></Section>
     <Section name="A thread"><Example name="messagerun/thread" /></Section>
+    <Section name="A reply"><Text>The quote stands over the name, so a message with one starts a run of its own. While the reply is written, the same quote is the first line of the PromptBox.</Text><Example name="messagerun/quote" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
     <Section name="Long press"><Text>On touch, give the message one Menu with longPress. Its button steps out of sight, and a finger that rests on the message opens the menu from the window’s foot. Put Copy text in it: a resting finger no longer selects words.</Text><Example name="messagerun/long-press" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
@@ -27,6 +28,7 @@ export default function Page() {
           ["variant", "Use plain for incoming conversation and bubble for the signed-in person’s messages: the same parts, mirrored to the end of the line, with a filled body."],
           ["hideAvatar", "Remove the avatar column. The author and optional link stay visible."],
           ["hideSender", "Hide the avatar, author and tag. Assistive technology can still read the author."],
+          ["quote", "What it answers, a MessageQuote, over the name and joined to the picture"],
           ["meta", "A timestamp, an Award or other short context."],
           ["tag", "Agent or model label. No colored pill."],
           ["actions", "Controls appear on hover and keyboard focus. On touch screens they stay visible. An icon menu gains a fill on interaction."],
@@ -68,7 +70,10 @@ export default function Page() {
             of="MessageQuote"
             rows={[
               ["author", "Who wrote it"],
-              ["excerpt", "Its first words"],
+              ["avatarSrc", "Their picture"],
+              ["kind", "person, agent or system"],
+              ["excerpt", "Its first words, cut to one line"],
+              ["cancel", "A button that ends the reply, in a PromptBox"],
               ["onOpen", "Goes to the original"],
             ]}
           />
