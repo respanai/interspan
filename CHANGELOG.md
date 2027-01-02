@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.237.1 (2027-01-02)
+
+Sunday has its name on a heatmap
+
+- Heatmap: Sunday is named beside its line, with Monday, Wednesday and Friday.
+- The same in `@interspan/solid`.
+
 ## 0.237.0 (2027-01-02)
 
 A bracket in two halves, to pick in
