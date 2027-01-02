@@ -47,6 +47,14 @@
   min-inline-size: 0;
 }
 .interspan-heading-name:has(> .interspan-after-name) { flex-wrap: nowrap; }
+/* A person's picture stands before their name, and the name is cut or broken beside it, never under it. */
+.interspan-heading-name[data-avatar] {
+  flex-wrap: nowrap;
+  column-gap: var(--interspan-space-16);
+}
+.interspan-heading:has(> .interspan-heading-name[data-avatar]) > :is(.interspan-heading-actions, .interspan-heading-back) {
+  align-self: center;
+}
 /* They take only the room the capitals beside them do, so a title keeps one place with a badge or without. */
 .interspan-heading-badges {
   flex: none;

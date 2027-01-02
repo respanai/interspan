@@ -65,7 +65,7 @@ export type RowChoice = RowLine & { value: string };
 
 /** One thing that belongs to an open row, on the line under it: where it leads, or with `onSelect` something done here, such as
  * showing the rest. `isClosed` strikes it through: it ended without being done. `tone` colors its mark and its words by how it
- * stands, where neutral steps back. `name` is read out instead of the label, when only the mark says how it stands. */
+ * stands, where neutral steps back. `name` is read out instead of the label and shows on hover, when only the mark says how it stands. */
 export type RowLink = { label: string; icon?: JSX.Element; isClosed?: boolean; tone?: StatusTone; name?: string } & ({ href: string; onSelect?: never } | { href?: never; onSelect: () => void });
 
 /** A row that opens something in place when pressed: a dialog, a panel. `id` keeps it apart from the others.
@@ -419,9 +419,9 @@ function RowLinks(props: { links?: RowLink[]; rails: Rail[]; level?: number; has
         <For each={props.links}>
           {(link) =>
             link.href !== undefined ? (
-              <Anchor {...opening({ href: link.href })} href={link.href} data-closed={flag(link.isClosed)} data-tone={link.tone} aria-label={link.name}>{link.icon}<span>{link.label}</span></Anchor>
+              <Anchor {...opening({ href: link.href })} href={link.href} data-closed={flag(link.isClosed)} data-tone={link.tone} aria-label={link.name} title={link.name}>{link.icon}<span>{link.label}</span></Anchor>
             ) : (
-              <button type="button" data-closed={flag(link.isClosed)} data-tone={link.tone} aria-label={link.name} onClick={() => link.onSelect()}>{link.icon}<span>{link.label}</span></button>
+              <button type="button" data-closed={flag(link.isClosed)} data-tone={link.tone} aria-label={link.name} title={link.name} onClick={() => link.onSelect()}>{link.icon}<span>{link.label}</span></button>
             )
           }
         </For>

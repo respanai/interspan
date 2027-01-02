@@ -21,7 +21,7 @@ export default function Page() {
         <Props
         of="Command"
         rows={[
-          ["items", "group, title, icon, detail, trail or keys, keywords, and one of href, copy or run."],
+          ["items", "group, title, icon, status, detail, trail or keys, keywords, and one of href, copy or run."],
           ["sources", "name and load, for what is looked up while typing. Each shows as it answers and can fail on its own."],
           ["start", "The groups listed before anything is typed.", "The first"],
           ["placeholder", "What the field asks for."],
