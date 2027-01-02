@@ -8,9 +8,11 @@ const RESTED = 400;
 /** The share of its width the menu is drawn for letting go to take it the rest of the way, and the speed (px per ms) that does it sooner. */
 const SHARE = 0.35;
 const FLICK = 0.4;
-/** What a finger draws on sideways itself, or that lies over the page. A row that stands open is closed first, and one that swipes
+/** What a finger draws on sideways itself. A row that stands open is closed first, and one that swipes
  * both ways (data-swipes="both") keeps both. */
-const OWN = "input[type='range'], [role='slider'], [role='application'], dialog, [popover], [role='dialog'], [data-swiped], [data-swipes='both']";
+const OWN = "input[type='range'], [role='slider'], [role='application'], [data-swiped], [data-swipes='both']";
+/** What lies over the page. The menu never comes in under it. */
+const OVER = "dialog, [popover], [role='dialog']";
 
 /** The page you are on is in view when the menu opens. */
 export function showCurrent(sheet: HTMLElement) {
@@ -19,9 +21,13 @@ export function showCurrent(sheet: HTMLElement) {
 }
 
 /** Whether something between the finger and the page takes the drag: it scrolls that way still, or keeps every drag. */
-function isTaken(from: Element, page: Element, side: number) {
+function isTaken(from: Element, page: Element, across: number) {
   for (let el: Element | null = from; el && el !== page; el = el.parentElement) {
-    if (el.scrollWidth > el.clientWidth && el.scrollLeft * side > 0 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    const room = el.scrollWidth - el.clientWidth;
+    if (room > 0 && (el instanceof HTMLInputElement || /auto|scroll/.test(getComputedStyle(el).overflowX))) {
+      const before = getComputedStyle(el).direction === "rtl" ? room + el.scrollLeft : el.scrollLeft;
+      if (across > 0 ? before > 0 : before < room - 1) return true;
+    }
     if (getComputedStyle(el).touchAction === "none") return true;
   }
   return false;
@@ -29,13 +35,14 @@ function isTaken(from: Element, page: Element, side: number) {
 
 /**
  * Lets a finger draw `sheet`, a page's menu at the start of the window, in from anywhere on the page and out again. `turn` opens or
- * closes it. Call `settle` once it has: until then the menu stands where the finger left it. Nothing happens while `opener`, its
- * button, is out of view.
+ * closes it. Call `settle` once it has: until then the menu stands where the finger left it. Any other drag sideways that nothing
+ * takes holds the page still: an open menu and what lies over the page don't move, and a browser that lets the page say so doesn't
+ * go back or forward. Nothing happens while `opener`, its button, is out of view.
  */
 export function swipeMenu(sheet: HTMLElement, opener: HTMLElement, turn: (open: boolean) => void): { settle: () => void; stop: () => void } {
   const page = sheet.parentElement;
   if (!page?.matches(".interspan-page")) return { settle: () => {}, stop: () => {} };
-  let from: { x: number; y: number; at: number; side: number; isOpen: boolean } | undefined;
+  let from: { x: number; y: number; at: number; side: number; isOpen: boolean; isOver: boolean; isStill?: boolean } | undefined;
   const header = opener.closest(".interspan-header");
   let width = 0;
   let drawn: number | undefined;
@@ -52,22 +59,25 @@ export function swipeMenu(sheet: HTMLElement, opener: HTMLElement, turn: (open: 
     const touch = e.touches[0];
     if (e.touches.length !== 1 || !touch || !(e.target instanceof Element) || e.target.closest(OWN) || !opener.getClientRects().length) return;
     const isOpen = sheet.hasAttribute("data-open");
-    // Something else lies over the page and holds it still.
-    if (!isOpen && document.documentElement.hasAttribute("data-interspan-hold")) return;
-    from = { x: touch.clientX, y: touch.clientY, at: e.timeStamp, side: getComputedStyle(page).direction === "rtl" ? -1 : 1, isOpen };
+    const isOver = !isOpen && (!!e.target.closest(OVER) || document.documentElement.hasAttribute("data-interspan-hold"));
+    from = { x: touch.clientX, y: touch.clientY, at: e.timeStamp, side: getComputedStyle(page).direction === "rtl" ? -1 : 1, isOpen, isOver };
     last = { x: touch.clientX, at: e.timeStamp, speed: 0 };
   };
   const move = (e: TouchEvent) => {
     const touch = e.touches[0];
     if (!from || !touch) return;
+    if (from.isStill) return void (e.cancelable && e.preventDefault());
     const by = (touch.clientX - from.x) * from.side;
     if (drawn === undefined) {
       const down = Math.abs(touch.clientY - from.y);
       if (Math.abs(by) < SLOP && down < SLOP) return;
-      const isMine = from.isOpen ? by < 0 : by > 0;
-      if (!isMine || Math.abs(by) < down * 1.5 || e.timeStamp - from.at > RESTED || e.defaultPrevented || !e.cancelable || isTaken(e.target as Element, page, from.isOpen ? -from.side : from.side)) {
+      if (Math.abs(by) < down * 1.5 || e.timeStamp - from.at > RESTED || e.defaultPrevented || !e.cancelable || isTaken(e.target as Element, page, by * from.side)) {
         from = undefined;
         return;
+      }
+      if (from.isOver || from.isOpen === by > 0) {
+        from.isStill = true;
+        return e.preventDefault();
       }
       sheet.setAttribute("data-drawn", "");
       header?.setAttribute("data-menu-drawn", "");

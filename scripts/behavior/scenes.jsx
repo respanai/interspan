@@ -160,10 +160,10 @@ const scenes = {
     const [read, setRead] = useValue(false);
     window.read = setRead;
     const unread = { label: "Unread", tone: "unread" };
-    const at = (i) => ({ name: `Place ${i}`, href: `#${i}`, ...(!read() && [1, 30, 50, 55].includes(i) ? { badge: unread } : {}), ...(i === 2 ? { strong: true } : {}) });
+    const at = (i) => ({ name: `Place ${i}`, href: `#${i}`, ...(!read() && [1, 30, 50, 55].includes(i) ? { badge: unread, trail: "2 h" } : {}), ...(i === 2 ? { strong: true } : {}) });
     return (
       <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" menuSide="start"
-        actions={<Button variant="secondary" onClick={nothing}>New chat</Button>}
+        actions={<Button variant="secondary" onClick={nothing}>New chat</Button>} links={[{ name: "Inbox", href: "/inbox", unread: 4 }]}
         nav={{ groups: [{ name: "First", items: Array.from({ length: 30 }, (_, i) => at(i)) }, { name: "Second", items: Array.from({ length: 30 }, (_, i) => at(i + 30)) }], current: "/none" }}>
         <Heading title="Work" />
         <I.Separator label="14 new messages" tone="unread" />
