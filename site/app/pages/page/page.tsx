@@ -45,7 +45,7 @@ export default function Page() {
           columns={[{ name: "phoneHeader", nowrap: true }, { name: "On a phone" }, { name: "For" }]}
           rows={[
             ["bar", "The logo, the main action and the menu over the page", "Sites, docs"],
-            ["title", "The menu before the page’s title, held there while the work scrolls. The open menu keeps the main action and the search at its foot while the places scroll. A swipe toward the end opens the menu from anywhere on the page, and one back closes it.", "Apps where every page has a Heading"],
+            ["title", "The menu before the page’s title, held there while the work scrolls. The open menu keeps the main action and the search at its foot while the places scroll. A swipe toward the end opens the menu from anywhere on the page, and one back closes it. On a page whose Heading has a way back no arrow shows: the same swipe goes there, and in a panel it closes the panel. A control of your own does this inside data-way-back.", "Apps where every page has a Heading"],
           ]}
         />
       </Section>

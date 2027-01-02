@@ -2527,6 +2527,11 @@
           "target": "components/interspan/menu-swipe.ts"
         },
         {
+          "path": "packages/pages/src/swipe-back.ts",
+          "type": "registry:file",
+          "target": "components/interspan/swipe-back.ts"
+        },
+        {
           "path": "packages/pages/src/unread-rows.ts",
           "type": "registry:file",
           "target": "components/interspan/unread-rows.ts"

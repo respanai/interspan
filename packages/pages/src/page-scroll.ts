@@ -3,8 +3,7 @@ import { zoomAt } from "./zoom";
 
 // The app title can wrap and its filters can change height. Reserve the space
 // the sticky bars actually cover for native Tab, Shift+Tab and anchor scrolling.
-// `onBack` hears where the title's way back leads, for a header that stands in the title's row.
-export function observeAppScroll(page: HTMLElement, onBack: (back: { name: string; href: string } | null) => void) {
+export function observeAppScroll(page: HTMLElement) {
   const main = page.querySelector<HTMLElement>(":scope > .interspan-page-body > .interspan-page-main");
   const header = page.querySelector<HTMLElement>(":scope > .interspan-header");
   if (!main || !header) return;
@@ -29,16 +28,10 @@ export function observeAppScroll(page: HTMLElement, onBack: (back: { name: strin
     const person = main.querySelector(".interspan-profile-header h1");
     if (person) header.dataset.title = person.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom ? (person.textContent ?? "") : "";
   };
-  let wasBack = "";
   const name = () => {
     const title = main.querySelector(".interspan-heading[data-page-title], .interspan-profile-header");
-    const back = title?.querySelector(":scope > .interspan-heading-back");
-    const next = { name: back?.getAttribute("aria-label") ?? "", href: back?.getAttribute("href") ?? "" };
     header.dataset.title = title?.querySelector(".interspan-heading-title")?.textContent ?? "";
     scrolled();
-    if (wasBack === next.name + next.href) return;
-    wasBack = next.name + next.href;
-    onBack(back ? next : null);
   };
   const resize = new ResizeObserver(measure);
   resize.observe(header);

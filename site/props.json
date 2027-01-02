@@ -1555,7 +1555,7 @@
   "mark": {
    "required": false,
    "doc": "How it stands, drawn before the words.",
-   "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"
+   "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-check-filled, circle-alert, circle-slash, circle-x, circle-arrows"
   },
   "color": {
    "required": false,
@@ -1591,7 +1591,7 @@
   "mark": {
    "required": true,
    "doc": "What it shows.",
-   "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"
+   "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-check-filled, circle-alert, circle-slash, circle-x, circle-arrows"
   },
   "tone": {
    "required": true,
@@ -1625,7 +1625,7 @@
   "name": {
    "required": true,
    "doc": "What it shows.",
-   "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"
+   "type": "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-check-filled, circle-alert, circle-slash, circle-x, circle-arrows"
   },
   "progress": {
    "required": false,
@@ -1689,6 +1689,11 @@
   "issue": {
    "required": false,
    "doc": "The issue it is about, before the title: how urgent it is and its key.",
+   "type": ""
+  },
+  "mark": {
+   "required": false,
+   "doc": "How it stands, as a mark alone before the title, where its words stand elsewhere in the panel: the head keeps its height when it changes.",
    "type": ""
   },
   "description": {
@@ -3611,7 +3616,7 @@
   },
   "back": {
    "required": false,
-   "doc": "Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to.",
+   "doc": "Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to. On a phone whose header stands in the title's row a swipe goes there instead, and the arrow is only read out.",
    "type": ""
   },
   "id": {
@@ -4608,6 +4613,11 @@
    "doc": "Bottom-right actions (steer, stop, primary send).",
    "type": ""
   },
+  "closed": {
+   "required": false,
+   "doc": "What stands in place of the box while nobody can write here: why, and the way to write again. The box keeps its height and its words under it, so nothing moves when it is back.",
+   "type": ""
+  },
   "error": {
    "required": false,
    "doc": "Why the message did not go and what to do, in place of the hint, so the composer never moves for it.",
@@ -4963,6 +4973,11 @@
    "required": false,
    "doc": "What to know before opening it, such as Resolved or Unread.",
    "type": ""
+  },
+  "quiet": {
+   "required": false,
+   "doc": "Nothing in it waits for anyone, as in a resolved thread: it steps back behind the ones that go on.",
+   "type": "boolean"
   },
   "onOpen": {
    "required": true,

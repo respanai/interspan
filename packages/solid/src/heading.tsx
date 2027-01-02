@@ -46,7 +46,8 @@ export function Heading(props: {
    * pickers alone stand on the title's line from a tablet up, before the actions. There the
    * title and its tools hold at the window's top while the work scrolls. */
   tools?: JSX.Element;
-  /** Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to. */
+  /** Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to. On a phone
+   * whose header stands in the title's row a swipe goes there instead, and the arrow is only read out. */
   back?: { name: string; href: string };
   id?: string;
 }) {

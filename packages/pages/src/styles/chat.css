@@ -949,6 +949,12 @@ a.interspan-message-run-author {
   text-overflow: ellipsis;
 }
 .interspan-message-thread-excerpt { min-inline-size: 0; }
+/* A quiet thread steps back: no ground, and its words in the second color. Its place and its line stay. */
+.interspan-message-thread[data-quiet] { background: none; }
+.interspan-message-thread[data-quiet] :is(.interspan-message-thread-head, .interspan-message-thread-author) {
+  color: inherit;
+  font-weight: inherit;
+}
 /* On the card's ground the picture is a plain square, as it is beside a message. */
 .interspan-message-thread .interspan-avatar-mark {
   border: 0;
