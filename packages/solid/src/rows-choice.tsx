@@ -45,7 +45,7 @@ type RowLine = {
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
    * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
   meter?: { label: string; value: number; isOver?: boolean };
-  /** What it is or what does it, as a small mark right after the title, before the tag: the agent of a chat, the network of a post.
+  /** What it is or what does it, as a small mark before the title, read after it: the agent of a chat, the network of a post.
    * For a list that leads with `status`. The label is read out, and shows when the pointer rests on it. */
   kind?: { icon: JSX.Element; label: string };
   /** A tag right after the title, for what to know of it before opening it: Out of office, Private. An `across` list, which has

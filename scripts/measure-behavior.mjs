@@ -375,9 +375,9 @@ const uses = {
   async stackedLists(p, is) {
     const starts = (selector) => new Set([...document.querySelectorAll(selector)].map((e) => Math.round(e.getBoundingClientRect().left))).size;
     await is("Titles of stacked lists start on one line, whatever marks they have", starts, 1, ".interspan-rows-title");
-    await is("Their marks start on one line too", starts, 1, ".interspan-rows-brand > *");
+    await is("Their marks share a middle, a status too", () => { const at = [...document.querySelectorAll(":is(.interspan-rows-brand, .interspan-rows-status) > *")].map((e) => { const box = e.getBoundingClientRect(); return box.left + box.width / 2; }); return Math.max(...at) - Math.min(...at) < 0.5; }, true);
     await is("The last list puts its ends under its words", () => document.querySelectorAll(".interspan-rows[data-stacked]").length, 1);
-    await is("Every mark is centered on its words", () => [...document.querySelectorAll(".interspan-rows li")].every((li) => {
+    await is("Every mark is centered on its words", () => [...document.querySelectorAll(".interspan-rows li:has(.interspan-rows-brand)")].every((li) => {
       const middle = (part) => { const r = li.querySelector(part).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
       return Math.abs(middle(".interspan-rows-brand > *") - middle(".interspan-rows-text")) <= 1;
     }), true);
