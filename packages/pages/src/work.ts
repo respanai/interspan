@@ -2,7 +2,8 @@
 import type { AvatarDecoration } from "./decoration-art";
 import type { ProviderName } from "./provider-art";
 import { isHex, type StatusIconName } from "./status-icons";
-import { say, type Word } from "./words";
+import { say } from "./words";
+import { priorities } from "./priorities";
 export type WorkTagProps = {
   /** What it is, in a few words. Read out where it is not shown. */
   label: string;
@@ -75,8 +76,6 @@ export const workIcons: Readonly<Record<string, StatusIconName>> = {
   canceled: "circle-x",
   duplicate: "circle-x",
 };
-
-export const priorities: Word[] = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];
 
 export function workLabel(item: WorkItem) {
   return [item.identifier, item.title, item.priority === undefined ? undefined : say(priorities[item.priority] ?? "No priority"),

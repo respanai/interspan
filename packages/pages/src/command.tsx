@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { BeforeTitle, type Issue } from "./issue-key";
 import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { useHoldPage } from "./hold";
@@ -17,6 +18,8 @@ import { safeHref } from "./link-opening";
 export type CommandItem = {
   group: string;
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. Put the key in `keywords` to find it by. */
+  issue?: Issue;
   /** A mark before the title, as a provider's logo. */
   icon?: ReactNode;
   /** Right after the title, for a person: what to know of them, as OOO. */
@@ -277,7 +280,7 @@ export function Command(props: CommandProps) {
             </span>
           ) : null}
           <span className="interspan-command-title">
-            <Title hit={hit} />
+            <BeforeTitle issue={hit.item.issue} /><Title hit={hit} />
           </span>
           <AfterName tag={hit.item.tag} />
           {hit.item.detail ? <span className="interspan-command-detail">{hit.item.detail}</span> : null}

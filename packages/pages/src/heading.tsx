@@ -1,5 +1,6 @@
 "use client";
 import { useContext, useRef, useState, type ReactNode } from "react";
+import { BeforeTitle, type Issue } from "./issue-key";
 import type { RenameOptions } from "./rename";
 import { HeadingLevel, HEADINGS, levelUnder, type HeadingTag } from "./heading-level";
 import { Anchor } from "./link";
@@ -23,6 +24,8 @@ export function Heading(props: {
   /** The level it is read out at, where the size alone would say the wrong one: h1 for the title-size name of an app's screen. */
   as?: HeadingTag;
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. Not part of what is renamed. */
+  issue?: Issue;
   /** Before the title, for a page about a person: their Avatar, so that picture and name are one. */
   avatar?: ReactNode;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
@@ -75,7 +78,7 @@ export function Heading(props: {
       {rename?.editing ? <>
         <span aria-hidden="true" className="interspan-rename-sizer">{props.title}</span>
         <RenameInput value={props.title} options={rename} onClose={finish} onError={setError} />
-      </> : props.title}
+      </> : <><BeforeTitle issue={props.issue} />{props.title}</>}
     </Tag>
   );
   return (
