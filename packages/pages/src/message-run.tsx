@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Anchor } from "./link";
 import { Avatar, type AvatarKind } from "./avatar";
-import { Badge, type BadgeTone } from "./badge";
+import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
 import { flag } from "./flag";
@@ -149,6 +149,8 @@ export type MessageThreadReply = {
   author: string;
   /** Their picture. Initials stand in for it. */
   avatarSrc?: string;
+  /** Right after the name: what to know of them, as OOO. */
+  tag?: NameTag;
   /** Its first words, cut to one line. */
   excerpt: string;
   /** How long ago: 2h ago. */
@@ -181,6 +183,7 @@ export function MessageThread(props: MessageThreadProps) {
         <span className="interspan-message-thread-last">
           <Avatar name={last.author} src={last.avatarSrc} />
           <span className="interspan-message-thread-author">{last.author}</span>
+          <AfterName tag={last.tag} />
           <span className="interspan-message-thread-excerpt" title={last.excerpt}>{last.excerpt}</span>
           {last.meta ? <span className="interspan-message-run-meta">{last.meta}</span> : null}
         </span>
@@ -197,6 +200,8 @@ export function MessageStamp(props: { children: ReactNode }) {
 export type MessageQuoteProps = {
   /** Who wrote it. */
   author: string;
+  /** Right after the name: what to know of them, as OOO. */
+  tag?: NameTag;
   /** Their picture. Initials stand in for it. */
   avatarSrc?: string;
   /** A person, an agent or the system. */
@@ -217,6 +222,7 @@ export function MessageQuote(props: MessageQuoteProps) {
         {props.cancel ? <span>{say("Replying to")}</span> : null}
         <Avatar name={props.author} src={props.avatarSrc} kind={props.kind} />
         <strong className="interspan-message-quote-author">{props.author}</strong>
+        <AfterName tag={props.tag} />
         <span className="interspan-message-quote-excerpt">{props.excerpt}</span>
       </button>
       {props.cancel}
