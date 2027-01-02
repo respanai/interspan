@@ -1165,7 +1165,6 @@ export function Page(props: PageShape & {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
   // side's room is the window less the header and the footer, whatever the footer holds.
   const page = useRef<HTMLDivElement>(null);
-  const [back, setBack] = useState<{ name: string; href: string } | null>(null);
   const hasNav = !!props.nav;
   const isFootFixed = props.footer?.position === "fixed";
   useEffect(() => {
@@ -1186,7 +1185,7 @@ export function Page(props: PageShape & {
     };
   }, [isFootFixed]);
   useEffect(() => {
-    if (page.current && props.layout === "app") return observeAppScroll(page.current, setBack);
+    if (page.current && props.layout === "app") return observeAppScroll(page.current);
   }, [props.layout, props.phoneHeader]);
   useEffect(watchKeyboard, []);
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
@@ -1245,7 +1244,6 @@ export function Page(props: PageShape & {
         attention={props.attention}
         menuSide={props.phoneHeader === "title" ? "start" : undefined}
       >
-        {back && props.layout === "app" ? <Anchor className="interspan-heading-back interspan-header-back" href={back.href} aria-label={back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
       </Header>
       {isUnderBar ? <PageSidebar home={props.home} nav={props.nav} secondary={props.secondary} card={props.card} account={props.account} /> : null}
       {/* The side comes first, as it reads on screen, so Tab meets the menu before the document; the skip link jumps it. */}

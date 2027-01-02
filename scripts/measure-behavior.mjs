@@ -43,14 +43,18 @@ const uses = {
     await p.setViewportSize({ width: 390, height: 800 });
     const middle = (selector) => p.locator(selector).evaluate((e) => { const b = e.getBoundingClientRect(); return Math.round(b.top + b.height / 2); });
     const row = 23;
-    for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["menu", ".interspan-header-menu"]]) {
+    for (const [name, selector] of [["title", ".interspan-heading-title"], ["menu", ".interspan-header-menu"]]) {
       const at = await middle(selector);
       await is(`The ${name} stands on the row's middle`, ([at, row]) => Math.abs(at - row) <= 1, true, [at, row]);
     }
-    await is("The menu stands before the way back, and that before the title", () => {
-      const left = (selector) => document.querySelector(selector).getBoundingClientRect().left;
-      return left(".interspan-header-menu") < left(".interspan-page-main .interspan-heading-back") && left(".interspan-page-main .interspan-heading-back") < left(".interspan-heading-title");
-    }, true);
+    await is("The menu stands right before the title", () => Math.round(document.querySelector(".interspan-heading-title").getBoundingClientRect().left - document.querySelector(".interspan-page-main").getBoundingClientRect().left), 24);
+    const arrow = () => { const box = document.querySelector(".interspan-heading-back").getBoundingClientRect(); return box.width > 10; };
+    await is("No arrow goes back on a phone", arrow, false);
+    await is("It is still read out", (n) => n, 1, await p.getByRole("link", { name: "Plans" }).count());
+    await p.keyboard.press("Tab");
+    await p.locator(".interspan-heading-back").first().focus();
+    await is("and a keyboard shows it", arrow, true);
+    await p.evaluate(() => document.activeElement.blur());
     await is("The title is one line, and ends on the margin at the latest", () => {
       const title = document.querySelector(".interspan-heading-title").getBoundingClientRect(), menu = document.querySelector(".interspan-page-main").getBoundingClientRect();
       return title.right <= menu.right && title.height < 40;
@@ -69,7 +73,6 @@ const uses = {
       const header = document.querySelector(".interspan-header"), box = header.getBoundingClientRect(), reaches = (part) => { const s = getComputedStyle(header, part); return parseFloat(s.left) === -box.left && parseFloat(s.right) === -box.left; };
       return [box.left > 0, reaches("::before"), reaches("::after"), document.documentElement.scrollWidth <= window.innerWidth].join();
     }, "true,true,true,true");
-    await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 45].join(); }, "true,true");
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has the logo at its head", logo, true);
     await p.keyboard.press("Escape");
@@ -276,6 +279,62 @@ const uses = {
     await phone.evaluate(() => { const wide = document.querySelector("#wide"); wide.removeAttribute("role"); wide.scrollLeft = 0; });
     await swipe(100, wide.y + 10, 200);
     await is("At its start it lets the swipe through", same, "true true", await isOpen());
+    await phone.close();
+  },
+  async swipeBack(p, is) {
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("swipeBack"));
+    await phone.waitForSelector(".interspan-rows li");
+    const cdp = await phone.context().newCDPSession(phone);
+    const touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: x === undefined ? [] : [{ x, y }] });
+    const draw = async (x, y, across) => {
+      await touch("touchStart", x, y);
+      for (let i = 1; i <= 8; i++) {
+        await touch("touchMove", x + (across * i) / 8, y);
+        await phone.waitForTimeout(16);
+      }
+      await phone.waitForTimeout(120);
+    };
+    const letGo = async () => { await touch("touchEnd"); await phone.waitForTimeout(700); };
+    const same = (it) => it;
+    const now = () => phone.evaluate(() => [document.querySelector(".interspan-page-main:not([data-under]) .interspan-heading-title").textContent, document.querySelector(".interspan-inspector-head h2")?.textContent ?? "", document.querySelector(".interspan-menu").hasAttribute("data-open"), document.querySelectorAll("[data-under], [data-going-back], [data-drawn]").length].join());
+    const left = (selector) => phone.evaluate((selector) => Math.round(document.querySelector(selector).getBoundingClientRect().left), selector);
+    await phone.evaluate(() => { history.replaceState({}, "", "?at=list"); window.scrollTo(0, 500); });
+    const stood = await phone.evaluate(() => Math.round([...document.querySelectorAll(".interspan-rows li")][20].getBoundingClientRect().top));
+    await phone.getByText("Row 21", { exact: true }).click();
+    await is("A row opens its detail", same, "One,,false,0", await now());
+    await phone.evaluate(() => window.scrollTo(0, 0));
+    const edge = await left(".interspan-page-main");
+    await draw(100, 500, 200);
+    await is("The detail follows the finger", same, edge + 200, await left(".interspan-page-main:not([data-under])"));
+    await is("The menu's button holds", same, true, (await left(".interspan-header-menu")) < 20);
+    await is("Under it stands the list, where it was left", same, `${stood}`, await phone.evaluate(() => `${Math.round([...document.querySelectorAll("[data-under] .interspan-rows li")][20]?.getBoundingClientRect().top)}`));
+    await is("and nothing is wider than the phone", same, 390, await phone.evaluate(() => document.documentElement.scrollWidth));
+    await letGo();
+    await is("Let go, the list is there and the menu stays shut", same, "Work,,false,0", await now());
+    await draw(100, 500, 200);
+    await letGo();
+    await is("On the list the same swipe opens the menu", same, "Work,,true,0", await now());
+    await draw(300, 500, -250);
+    await letGo();
+    await phone.getByText("Row 2", { exact: true }).click();
+    await draw(100, 500, 60);
+    await letGo();
+    await is("A short swipe leaves the detail", same, `One,,false,0,${edge}`, `${await now()},${await left(".interspan-page-main")}`);
+    await phone.getByRole("button", { name: "Details" }).click();
+    await phone.getByRole("button", { name: "Open thread" }).click();
+    await is("A panel shows no arrow either", same, true, await phone.evaluate(() => document.querySelector(".interspan-inspector-head > [data-mark=back]").getBoundingClientRect().width < 2));
+    await draw(100, 500, 200);
+    await letGo();
+    await is("In a panel a swipe goes to what the panel showed before", same, "One,Threads,false,0", await now());
+    await draw(100, 500, 200);
+    await is("then takes the panel away", same, 200, await left(".interspan-dock-panel"));
+    await letGo();
+    await is("and the detail is there", same, "One,,false,0", await now());
+    await draw(100, 500, 200);
+    await letGo();
+    await is("The next goes back to the list", same, "Work,,false,0", await now());
     await phone.close();
   },
   async pageActions(p, is) {

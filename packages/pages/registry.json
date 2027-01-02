@@ -838,6 +838,7 @@
         "scope-picker.tsx",
         "scope-rows.ts",
         "menu-swipe.ts",
+        "swipe-back.ts",
         "unread-rows.ts",
         "page-scroll.ts",
         "keyboard.ts",

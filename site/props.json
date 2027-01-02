@@ -3599,7 +3599,7 @@
   },
   "back": {
    "required": false,
-   "doc": "Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to.",
+   "doc": "Where a screen in an app was opened from, such as its list: an arrow before the title. `name` is what it goes to. On a phone whose header stands in the title's row a swipe goes there instead, and the arrow is only read out.",
    "type": ""
   },
   "id": {
