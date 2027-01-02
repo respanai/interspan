@@ -44,6 +44,37 @@
     left: calc(var(--interspan-thumb-size) - var(--interspan-space-8));
   }
 }
+/* A message's wash hangs out of the column with its bar, so what clips the work starts as far to the left, and on a phone at
+   both of the screen's edges. The words stay in the column. */
+.interspan-chat-workspace > .interspan-agent-workspace {
+  padding-inline-start: var(--interspan-space-16);
+  margin-inline-start: calc(var(--interspan-space-16) * -1);
+}
+.interspan-chat-workspace .interspan-app-frame-canvas {
+  margin-inline-start: calc(var(--interspan-space-16) * -1);
+}
+.interspan-chat-workspace .interspan-app-frame-work {
+  min-inline-size: calc(100cqi - var(--interspan-space-16));
+  inline-size: calc(100cqi - var(--interspan-space-16));
+  padding-inline-start: var(--interspan-space-16);
+}
+@media (max-width: 639px) {
+  .interspan-chat-workspace > .interspan-agent-workspace {
+    padding-inline: var(--interspan-layout-margin);
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+  }
+  .interspan-chat-workspace .interspan-app-frame-canvas {
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+  }
+  .interspan-chat-workspace .interspan-app-frame-work {
+    min-inline-size: calc(100cqi - var(--interspan-layout-margin) * 2);
+    inline-size: calc(100cqi - var(--interspan-layout-margin) * 2);
+    padding-inline: var(--interspan-layout-margin);
+  }
+  .interspan-chat-workspace .interspan-agent-workspace-content {
+    --interspan-message-bleed: var(--interspan-layout-margin);
+  }
+}
 .interspan-chat-workspace .interspan-agent-workspace-prompt > .interspan-promptbox-wrap {
   max-inline-size: none;
 }
@@ -333,6 +364,23 @@ a.interspan-message-run-author {
 }
 .interspan-message-run[data-hide-avatar] {
   grid-template-columns: minmax(0, 1fr);
+}
+/* It names the reader. The wash goes past the column by 16, or a phone's gutter, so there it meets the screen's edges, and
+   half a Stack's gap up and down, so two in a row are one. It is under the words and takes no room. */
+.interspan-message-run[data-mentioned] {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+.interspan-message-run[data-mentioned]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--interspan-space-12)) calc(-1 * var(--interspan-message-bleed, var(--interspan-space-16)));
+  border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-blue);
+  background: color-mix(in oklab, var(--interspan-color-blue) 10%, transparent);
+  pointer-events: none;
 }
 .interspan-message-run[data-variant="bubble"] > .interspan-message-run-avatar {
   grid-column: 2;
