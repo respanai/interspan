@@ -96,6 +96,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "WorkBoard", also: "kanban list issues cards workflow status worktag priority labels" },
       { name: "MonthCalendar", also: "calendar month events schedule holidays launches time off agenda drag move" },
       { name: "YearCalendar", also: "calendar year overview months events" },
+      { name: "IssueKey", also: "issue id identifier priority linear ticket mono" },
       { name: "WorkStatus", also: "issue state icon progress triage backlog done" },
       { name: "WorkTag", also: "label chip issue color" },
       { name: "Rows", also: "posts releases list" },

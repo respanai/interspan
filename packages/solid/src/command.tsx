@@ -1,3 +1,4 @@
+import { BeforeTitle, type Issue } from "./issue-key";
 import { createOnPage } from "./on-page";
 import { batch, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { Anchor } from "./link";
@@ -17,6 +18,8 @@ import { safeHref } from "./link-opening";
 export type CommandItem = {
   group: string;
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. Put the key in `keywords` to find it by. */
+  issue?: Issue;
   /** A mark before the title, as a provider's logo. */
   icon?: JSX.Element;
   /** Right after the title, for a person: what to know of them, as OOO. */
@@ -275,7 +278,7 @@ export function Command(props: CommandProps) {
             </span>
           </Show>
           <span class="interspan-command-title">
-            <Title hit={row.hit} />
+            <BeforeTitle issue={row.hit.item.issue} /><Title hit={row.hit} />
           </span>
           <AfterName tag={row.hit.item.tag} />
           <Show when={row.hit.item.detail}>

@@ -3,13 +3,15 @@ import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { Avatar } from "./avatar";
 import { Button } from "./button";
+import { PriorityDrawing } from "./issue-key";
 import { Menu } from "./menu";
 import { isAgent } from "./provider-art";
 import { ProviderLogo } from "./provider-logo";
 import { ScrollArea } from "./scroll-area";
-import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workIcons, workLabel,
+import { endWorkDrag, startWorkDrag, workColor, workDrop, workKey, workIcons, workLabel,
   type WorkBoardProps, type WorkGroup, type WorkItem, type WorkStatusProps, type WorkTagProps } from "./work";
 import { StatusDrawing } from "./status-icon";
+import { priorities } from "./priorities";
 import { say } from "./words";
 
 /** A workspace label. The color is data, the type and contrast come from the theme. */
@@ -29,14 +31,7 @@ export function WorkStatus(props: WorkStatusProps) {
 
 function Priority(props: { value?: number }) {
   return <span class="interspan-work-priority" title={say(priorities[props.value ?? 0] ?? "No priority")} data-priority={props.value} aria-hidden="true">
-    <svg viewBox="0 0 16 16" fill="currentColor">
-      {props.value === 1 ? <path fill-rule="evenodd" d="M1 1h14v14H1zM7 3h2v6H7zm0 8h2v2H7z" /> :
-        props.value ? <>
-          <path d="M2 9h3v5H2z" />
-          <path d="M6.5 6h3v8h-3z" opacity={(props.value ?? 0) <= 3 ? 1 : 0.25} />
-          <path d="M11 2h3v12h-3z" opacity={(props.value ?? 0) <= 2 ? 1 : 0.25} />
-        </> : <path d="M2 7h3v2H2zm4.5 0h3v2h-3zm4.5 0h3v2h-3z" />}
-    </svg>
+    <PriorityDrawing value={props.value} />
   </span>;
 }
 

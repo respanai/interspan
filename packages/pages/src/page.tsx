@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { BeforeTitle, type Issue } from "./issue-key";
 import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
 import { flag } from "./flag";
@@ -25,9 +26,9 @@ import { say } from "./words";
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them, or always with `open`, as a channel's
  * threads. An `icon` (16, drawn in currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. A `tag` stands
- * right after the name and says what to know of whose page it is, as OOO; a `badge` ends the row. */
+ * right after the name and says what to know of whose page it is, as OOO; an `issue` stands before it, how urgent it is and its key; a `badge` ends the row. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; tag?: NameTag; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: ReactNode; issue?: Issue; tag?: NameTag; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
   | { name: string; items: NavItem[]; icon?: ReactNode; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
  * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
@@ -302,7 +303,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
           data-holds={holdsHere && i.href !== props.here ? "" : undefined}
         >
           {i.icon ? <span className="interspan-nav-icon" aria-hidden="true">{i.icon}</span> : null}
-          {i.method || i.icon || i.tag || i.badge ? <span>{i.name}</span> : i.name}
+          {i.method || i.icon || i.tag || i.badge || i.issue ? <span><BeforeTitle issue={i.issue} />{i.name}</span> : i.name}
           <AfterName tag={i.tag} />
           {i.method ? <Method method={i.method} /> : null}
           {i.badge ? <span className="interspan-nav-badge"><Badge tone={i.badge.tone}>{i.badge.label}</Badge></span> : null}

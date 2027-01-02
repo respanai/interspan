@@ -1,4 +1,5 @@
 import { createEffect, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { BeforeTitle, type Issue } from "./issue-key";
 import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { AfterName, Badge, StatusMark, type BadgeTone, type NameTag, type StatusTone } from "./badge";
@@ -28,6 +29,8 @@ type RowLine = {
   /** A mark of the page's own instead of a brand or a person: what kind of thing the row is. Drawn at the icon size. */
   icon?: JSX.Element;
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. */
+  issue?: Issue;
   /** How far it stands under the row before it, from 1 to 3, when it is a part of that one. What leads the row
    * steps in, its mark when it has one, and a thin line leads to it. In a list with statuses the titles keep their one edge. */
   level?: 1 | 2 | 3;
@@ -283,9 +286,9 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
       <span class="interspan-rows-body" data-level={lead() === "body" ? props.item.level : undefined}>
         <Turn level={lead() === "body" ? props.item.level : undefined} />
         <span class="interspan-rows-text">
-          <Show when={unread() || props.item.tag || props.item.kind} fallback={<span class="interspan-rows-title">{props.item.title}</span>}>
+          <Show when={unread() || props.item.tag || props.item.kind} fallback={<span class="interspan-rows-title"><BeforeTitle issue={props.item.issue} />{props.item.title}</span>}>
             <span class="interspan-rows-head">
-              <span class="interspan-rows-title">{props.item.title}</span>
+              <span class="interspan-rows-title"><BeforeTitle issue={props.item.issue} />{props.item.title}</span>
               <Show when={props.item.kind}>{(kind) => <span class="interspan-rows-kind" role="img" aria-label={kind().label} title={kind().label}>{kind().icon}</span>}</Show>
               <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
               <Show when={unread()}>{(mark) => <Badge tone="unread">{mark().label}</Badge>}</Show>
@@ -356,7 +359,7 @@ function AcrossLine(props: { item: RowOpen }) {
         </Show>
         <Show when={unread()}>{(mark) => <Badge tone="unread">{mark().label}</Badge>}</Show>
       </span>
-      <span class="interspan-rows-title">{props.item.title}</span>
+      <span class="interspan-rows-title"><BeforeTitle issue={props.item.issue} />{props.item.title}</span>
       <span class="interspan-rows-detail">
         <Show when={props.item.topic}>
           <span class="interspan-rows-topic">{props.item.topic}</span>

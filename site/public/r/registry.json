@@ -632,6 +632,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/issue-key.json",
         "https://interspan.respan.ai/r/kbd.json",
         "https://interspan.respan.ai/r/code.json",
         "https://interspan.respan.ai/r/badge.json",
@@ -1703,12 +1704,40 @@
       ]
     },
     {
+      "name": "interspan-issue-key",
+      "type": "registry:component",
+      "title": "Interspan issue-key",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/issue-key.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/issue-key.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/issue-key.tsx"
+        },
+        {
+          "path": "packages/pages/src/priorities.ts",
+          "type": "registry:file",
+          "target": "components/interspan/priorities.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/issue-key.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/issue-key.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-work-board",
       "type": "registry:component",
       "title": "Interspan work-board",
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/issue-key.json",
         "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/status-icon.json",
         "https://interspan.respan.ai/r/button.json",
@@ -1742,6 +1771,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/issue-key.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/status-icon.json",
@@ -2288,6 +2318,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/issue-key.json",
         "https://interspan.respan.ai/r/text.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/mode.json",
@@ -2738,6 +2769,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/issue-key.json",
         "https://interspan.respan.ai/r/link.json"
       ],
       "docs": "Import once, in the root layout: @/components/interspan/styles/rename.css, @/components/interspan/styles/heading.css.",

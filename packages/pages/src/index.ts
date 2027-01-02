@@ -31,6 +31,7 @@ export { StickyRow } from "./sticky-row";
 export { Filters, type FilterComparison, type FilterField, type FilterRange, type FilterValue, type FilterValues } from "./filters";
 export { Toaster, toast, type ToastOptions, type ToastTone } from "./toast";
 export { Badge, Method, Status, StatusMark, type BadgeTone, type HttpMethod, type NameTag, type StatusTone } from "./badge";
+export { IssueKey, type Issue } from "./issue-key";
 export { StatusIcon } from "./status-icon";
 export type { StatusIconName } from "./status-icons";
 export { SidePanel, type SidePanelProps } from "./side-panel";
