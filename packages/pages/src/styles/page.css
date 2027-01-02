@@ -74,11 +74,24 @@
   color: var(--interspan-color-text-tertiary);
 }
 /* Opening another place in an app, its work fades in under the title, which is there from the click. Only an opacity, so
-   nothing moves and a sheet or dialog kept in the page has its own way in. */
+   nothing moves and a sheet or dialog kept in the page has its own way in. On a screen the title stands in the frame's
+   bar, so there the work in the canvas fades in: when the screen opens, and again when what it waited for arrives. */
 @media (prefers-reduced-motion: no-preference) {
-  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]) {
+  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-page-main > :not(.interspan-heading, .interspan-app-frame, :has(.interspan-app-frame), dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-app-frame-work > :not(.interspan-agent-workspace-content, dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-agent-workspace-content > :not(dialog, [popover]) {
     animation: interspan-page-fade var(--interspan-duration-arrive) var(--interspan-ease-arrive) backwards;
   }
+  .interspan-page {
+    transition: opacity var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+  }
+}
+/* What a page opens with is on its way (waiting): everything has its place already and shows at once, when it is whole. Only
+   unseen, not hidden, so a field that takes the focus as the page opens gets it. */
+.interspan-page[data-waiting] {
+  pointer-events: none;
+  opacity: 0;
 }
 /* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
    under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
@@ -583,6 +596,12 @@
 .interspan-page > .interspan-header::after {
   inset-inline: calc(var(--interspan-layout-margin) * -1);
 }
+/* Safari has clip without its margin, and cuts what hangs past the row: the menu's mark of what waits, and half of a target. */
+@supports not (overflow-clip-margin: var(--interspan-layout-margin)) {
+  .interspan-header {
+    overflow: visible;
+  }
+}
 /* The logo, a hairline, then the site's name: each its own link. The logo is the one large thing; the name is body size in ink.
    Logo, hairline and name share one center line, the middle of the logo's capitals. */
 .interspan-header-home {
@@ -912,6 +931,14 @@
   align-self: center;
 }
 
+/* A menu at the start: its button leads the row, its mark on the margin, and the rest keeps to the end. */
+.interspan-header[data-menu-side="start"] > .interspan-header-menu {
+  margin-inline: calc((var(--interspan-size-mark) - var(--interspan-size-target)) / 2);
+}
+.interspan-header[data-menu-side="start"] > .interspan-header-end {
+  margin-inline-start: auto;
+}
+
 /* The menu: paper from under the header to the bottom of the window, scrolling on its own. The page behind holds still. */
 .interspan-menu {
   position: fixed;
@@ -965,7 +992,58 @@
     display: flex;
   }
 }
+/* At the start it comes in from that side and leaves by it. While a finger draws it (menu-swipe.ts) it stands where the finger
+   has it, with a hairline at its edge. */
+.interspan-menu[data-side="start"] {
+  --interspan-menu-away: -100%;
+  opacity: 1;
+  translate: var(--interspan-menu-away) 0;
+  outline: var(--interspan-size-line) solid var(--interspan-color-border);
+  pointer-events: none;
+  transition:
+    translate var(--interspan-duration-arrive) var(--interspan-ease-arrive),
+    display var(--interspan-duration-arrive) allow-discrete;
+}
+.interspan-menu[data-side="start"]:dir(rtl) {
+  --interspan-menu-away: 100%;
+}
+.interspan-menu[data-side="start"][data-open] {
+  translate: 0;
+  pointer-events: auto;
+}
+@starting-style {
+  .interspan-menu[data-side="start"][data-open] {
+    opacity: 1;
+    translate: var(--interspan-menu-away) 0;
+  }
+}
+.interspan-menu[data-side="start"][data-drawn] {
+  display: flex;
+  translate: var(--interspan-menu-drawn) 0;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-menu[data-side="start"] {
+    transition: none;
+  }
+}
+/* Its own logo is for a header that leaves it to the menu (phone-header.css). */
+.interspan-menu-brand {
+  display: none;
+}
 .interspan-menu-phone {
+  display: none;
+}
+/* The main action and the search at the foot of a menu at the start: on a phone under no bar (phone-header.css), and where a
+   crowded row let the search go. */
+.interspan-menu-foot {
+  display: none;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot:has(.interspan-command-trigger) {
+  display: flex;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot > .interspan-menu-main,
+.interspan-menu[data-crowded] .interspan-menu-self {
   display: none;
 }
 @media (max-width: 639px) {

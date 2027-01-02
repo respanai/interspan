@@ -13,6 +13,23 @@
   grid-row: 1;
   margin-block-start: 0;
 }
+/* A finger only taps a cell, so a drag either way is the page's. */
+.interspan-chart:is([data-kind="day"], [data-kind="hour"]) > .interspan-chart-plot {
+  touch-action: manipulation;
+}
+/* A year with no room scrolls sideways under its months. The box reaches past the cells by the ring around one. */
+.interspan-chart-scroller {
+  position: absolute;
+  inset: calc(-1 * var(--interspan-size-outline));
+  padding: var(--interspan-size-outline);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.interspan-chart-scroller > .interspan-chart-svg {
+  position: relative;
+  max-inline-size: none;
+}
 /* Cells stop at 24, so a wide page never turns them into tiles. Hours go on in width alone: they end where the charts around them do. */
 .interspan-chart[data-kind="day"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
@@ -21,7 +38,7 @@
 .interspan-chart[data-kind="hour"] > :is(.interspan-chart-plot, .interspan-chart-axis) {
   inline-size: 100%;
 }
-/* A cell is never under 12, its gap with it. Where a year of those is too wide, weeks are left out. */
+/* A cell is never under 12, its gap with it. Where a year of those is too wide, it scrolls. */
 .interspan-chart[data-kind="day"] > .interspan-chart-plot {
   aspect-ratio: 53 / 7;
   min-block-size: calc(7 * var(--interspan-space-12) - var(--interspan-size-outline));
