@@ -1,15 +1,23 @@
-/* A presence map, in the frame of a chart with nothing beside it: a line for each day, as wide as its surroundings. Its box
-   follows from its weeks alone, so nothing moves once it is drawn. */
+/* A presence map, in the frame of a chart: a line for each day, as wide as a year of a Heatmap. Its box follows from its
+   weeks alone, so nothing moves once it is drawn. */
 @layer interspan.components {
 .interspan-chart[data-kind="presence"] {
-  display: block;
+  grid-template-rows: auto auto;
   block-size: auto;
 }
-.interspan-chart[data-kind="presence"] > :is(.interspan-chart-values, .interspan-chart-axis) {
+/* The room of a Heatmap's weekdays stays free, so an hour stands under the same hour of a Heatmap above it. */
+.interspan-chart[data-kind="presence"] .interspan-chart-sizer {
+  font-family: var(--interspan-font-family-sans);
+  letter-spacing: var(--interspan-tracking-label);
+}
+.interspan-chart[data-kind="presence"] :is(.interspan-chart-value, .interspan-chart-axis) {
   display: none;
 }
 /* Seven lines of 12 for each week, their gap with them, and 8 between two weeks. */
 .interspan-chart[data-kind="presence"] > .interspan-chart-plot {
+  inline-size: 100%;
+  /* Where a year of a Heatmap stops growing. */
+  max-inline-size: calc(53 * var(--interspan-space-24));
   block-size: calc(var(--interspan-chart-weeks) * (7 * var(--interspan-space-12) + var(--interspan-space-8) - var(--interspan-size-outline)) - var(--interspan-space-8));
   /* A finger only taps a stretch, so a drag either way is the page's. */
   touch-action: manipulation;

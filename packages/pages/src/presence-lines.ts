@@ -2,7 +2,7 @@
 
 import type { Clock } from "./chart-time";
 import type { ChartTone } from "./chart-format";
-import { isTimeZone, say, sayDate, zoneNameAt } from "./words";
+import { isTimeZone, say, sayDate, sayWeekdays, zoneNameAt } from "./words";
 
 /** A stretch of time someone was there, in ms. Away: a page was open, and nothing was done. */
 export type PresenceSpan = { start: number; end: number; presence: "active" | "away" };
@@ -29,6 +29,9 @@ const NEAR = 4;
 
 /** The part of a span on one day: its line, and the minutes of the day it runs from and to, as a clock on the wall counts them. */
 export type PresencePiece = { line: number; from: number; to: number; span: PresenceSpan };
+
+/** What a Heatmap writes beside its lines. Here it only takes the same room, so that both start at one edge. */
+export const presenceRoom = () => [0, 2, 4].map((line) => ({ at: 0, label: sayWeekdays("short")[line]! }));
 
 /** Every day from the first to the last. */
 export function presenceDays(first: string, last: string): string[] {
