@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.201.0 (2027-01-02)
+
+A calendar for a thumb
+
+- MonthCalendar on a phone: titles in the days instead of icons, one letter per weekday and no lines between the days.
+- MonthCalendar: `onMonth` lets a finger turn to the month before or after on a phone, and `onDay` opens the day that was tapped.
+- MonthCalendar: a finger that rests on an event moves it, and one that rests on a day adds there.
+- YearCalendar: `onYear` does the same for years, and shows all twelve months at once on a phone.
+- AppFrame: `fit="window"` keeps the screen as tall as a phone's window, with its status line at the foot.
+- Inspector: `foot` brings it up from the foot of a phone's window, as tall as what it holds. A drag down closes it.
+- Charts by the hour and the Heatmap's week of hours say 2:00 PM in place of 14:00, and 2 PM on an axis, as Time and Picker do. A language that counts to 24 keeps 14:00.
+- The same in `@interspan/solid`.
+
 ## 0.200.0 (2027-01-02)
 
 What to know of someone, always right after their name
