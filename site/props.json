@@ -2241,12 +2241,12 @@
   },
   "sidebarSearch": {
    "required": false,
-   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row.",
+   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row.",
    "type": "row, brand"
   },
   "phoneHeader": {
    "required": false,
-   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the main action, as its icon, and the menu stand at the end of the title's line and hold there while the work scrolls, and the logo is in the open menu. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
+   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
    "type": "title, bar"
   },
   "secondary": {
@@ -2445,6 +2445,11 @@
    "required": false,
    "doc": "What in the contents waits for this person, in words: \"2 need attention\". While the contents are in the menu, its button wears an orange mark and reads the words out.",
    "type": ""
+  },
+  "menuSide": {
+   "required": false,
+   "doc": "Where the menu's button stands in the row, and the side its menu comes in from, also under a finger drawn across the page. end is the default; an app whose places are at its start takes start.",
+   "type": "start, end"
   },
   "children": {
    "required": false,
@@ -4079,7 +4084,7 @@
   "art": {
    "required": true,
    "doc": "The picture, one of the honors' own.",
-   "type": "honorGoat, honorTen, honorCrown, honorOne"
+   "type": "honorGoat, honorTen, honorCrown, honorOne, honorCup, honorStar"
   },
   "showName": {
    "required": false,

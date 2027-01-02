@@ -12,6 +12,14 @@ A person's page starts with them
 - With a mouse, a row's badge and its menu take turns there. A row inside another no longer shows the menu of the one over it.
 - A name in a phone's menu keeps the tail of its p, g and y in Safari when the rows over it fold.
 - ChatWorkspace, AgentWorkspace: on a phone, focus on a tab past the edge slid the title and the tabs 8px to the left. Now only the row of tabs moves.
+- Avatar, ProfileBanner and DecorationPicker: the decoration `daylight`. Sun and moon take turns over the hills round a face, and a sunrise over a valley is its background.
+- Award: the honor pictures `honorCup`, a cup with a star, and `honorStar`, a star with wings.
+- Page `phoneHeader="title"`: the menu's button stands before the page's title, and before the logo on a tablet.
+- A swipe toward the end, from anywhere on the page, draws the menu in under the finger, and a swipe back closes it. What scrolls sideways or is swiped itself keeps its own; `data-swipes="both"` says so of a row that swipes both ways.
+- The menu comes in from the start, as tall as the window on a phone, with the logo at its head.
+- Header: `menuSide` puts the menu's button, and the side its menu comes from, at the start.
+- Header: Safari no longer cuts the mark on the menu's button that says something waits.
+- Page phoneHeader="title": on a phone the main action leaves the title's row for the foot of the open menu, in blue, where it holds while the places scroll under it. The search stands across from it, with the picture of an account that has an `href`, which leads there. A press on the action closes the menu.
 - The same in `@interspan/solid`.
 - Heatmap: `year` shows a calendar year in place of the last one.
 - Heatmap: a year with no room scrolls sideways to its first months, in place of leaving them out.

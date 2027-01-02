@@ -3,6 +3,7 @@ import { DECORATION_CELLS, END, rim, sparkle, stamp, START } from "./pixel-brush
 import { farmDecorations } from "./pixel-farm";
 import { futureDecorations } from "./pixel-future";
 import { legendDecorations } from "./pixel-legend";
+import { dayDecorations } from "./pixel-day";
 import { railDecorations } from "./pixel-rail";
 import { companionDecorations } from "./pixel-companions";
 import { chance, flame, leaf, step, type Drawing, type Ramp } from "./pixel-grid";
@@ -185,6 +186,7 @@ export const decorations: Record<DecorationArt, { draw: Drawing; still: number }
   arcade: { draw: legendDecorations.arcade, still: 25 },
   dragon: { draw: legendDecorations.dragon, still: 12 },
   train: { draw: railDecorations.train, still: 6 },
+  daylight: { draw: dayDecorations.daylight, still: 40 },
   cat: { draw: companionDecorations.cat, still: 12 },
   ribbon: { draw: companionDecorations.ribbon, still: 12 },
   critters: { draw: companionDecorations.critters, still: 12 },
