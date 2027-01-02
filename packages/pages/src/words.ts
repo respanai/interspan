@@ -220,7 +220,7 @@ export const WORDS = [
   "Type to search",
   "Unassigned",
   "Unread",
-  "{count} unread",
+  "{count} new",
   "Up to {max}",
   "Updated {age}",
   "Updated {age}, out of date",

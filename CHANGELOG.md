@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.213.1 (2027-01-02)
+
+A quieter owner, and faces on one line
+
+- `AvatarStack` and the `people` of `Rows` give the owner one thin gray ring in place of the thick one. The owner still stands apart.
+- In `Rows`, faces start on one line down the whole page, however long the words after them are.
+
 ## 0.213.0 (2027-01-02)
 
 A day, a week or a month on one card
