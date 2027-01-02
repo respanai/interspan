@@ -3989,6 +3989,11 @@
    "doc": "What is picked: the decoration on the face, the banner behind it, or both as one when left out. Use one picker for each to let people mix them.",
    "type": "face, banner"
   },
+  "other": {
+   "required": false,
+   "doc": "What they wear on the other part, shown on every tile, so each choice is seen with what it joins.",
+   "type": ""
+  },
   "name": {
    "required": true,
    "doc": "Whose face it is.",

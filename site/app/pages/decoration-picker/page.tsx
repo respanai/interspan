@@ -16,6 +16,7 @@ export default function Page() {
           ["label", "What it is, over the choices."],
           ["hideLabel", "Reads the label out without showing it, where a tab or a title already says it."],
           ["part", "face picks what hangs on the picture, banner what is behind it. Left out, one choice is both."],
+          ["other", "What they wear on the other part: every tile shows it too, so each choice is seen with what it joins."],
           ["name", "Whose picture it is. Its initials stand in without one."],
           ["src", "Their picture."],
           ["round", "A circle, where the app shows round ones."],
