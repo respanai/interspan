@@ -107,3 +107,6 @@ export function keepFocus(sheet: HTMLElement | null) {
     if (sheet?.isConnected && (at === document.body || (at instanceof HTMLButtonElement && at.disabled && sheet.contains(at)))) sheet.focus({ preventScroll: true });
   });
 }
+
+/** What scrolls in a sheet from the window's foot: a drag moves that first. */
+export const FOOT_LIST = ".interspan-scroll";
