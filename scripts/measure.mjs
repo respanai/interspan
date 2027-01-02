@@ -1093,6 +1093,39 @@ for (const width of [1100, 1440, 1920]) {
   eq("every message has its actions at one place", new Set(places.map(at => Math.round(at.left))).size, 1);
   eq("that place is past the column, on the message's own line", Number(places.length > 3 && places.every(at => at.left >= 0 && at.own)), 1);
   await p.close();
+  // Under a finger a reaction's room is larger than it looks, and still a press on words is on the words.
+  const phone = await b.newPage({ viewport: { width: 390, height: 900 }, hasTouch: true, isMobile: true });
+  await phone.goto(base + "/pages/message-run/");
+  const pressed = await phone.evaluate(() => {
+    const run = document.querySelector(".interspan-message-run:has([data-floating-actions])"), canvas = document.createElement("div");
+    const reaction = document.querySelector(".interspan-message-reaction").outerHTML;
+    canvas.style.cssText = "position: fixed; inset: 0; z-index: 9; padding: 80px 24px; background: white";
+    for (const variant of ["plain", "bubble"]) {
+      const copy = run.cloneNode(true), items = copy.querySelector(".interspan-message-run-items") ?? copy, item = copy.querySelector(".interspan-message-run-item[data-floating-actions]");
+      copy.dataset.variant = variant;
+      item.querySelector(":scope > .interspan-message-run-foot")?.remove();
+      item.querySelector(".interspan-message-run-body").textContent = "Short";
+      const next = item.cloneNode(true);
+      item.insertAdjacentHTML("beforeend", `<div class="interspan-message-run-foot"><span class="interspan-message-run-reactions">${reaction}</span></div>`);
+      item.after(next);
+      canvas.append(copy);
+    }
+    document.body.append(canvas);
+    const at = (x, y) => document.elementFromPoint(x, y);
+    const words = [...canvas.querySelectorAll(".interspan-message-run-body")].filter((body) => {
+      const own = body.getBoundingClientRect(), face = body.parentElement.querySelector(".interspan-message-reaction-face")?.getBoundingClientRect();
+      for (let y = own.top + 1; y < Math.min(own.bottom, face?.top ?? own.bottom) - 1; y++) if (!body.contains(at(own.left + 12, y))) return false;
+      return true;
+    });
+    const faces = [...canvas.querySelectorAll(".interspan-message-reaction")].filter((button) => {
+      const face = button.querySelector(".interspan-message-reaction-face").getBoundingClientRect();
+      return [face.top + 1, face.bottom - 1].every((y) => button.contains(at(face.left + face.width / 2, y)));
+    });
+    return { words: words.length, faces: faces.length };
+  });
+  eq("a press on words is never one on a reaction", pressed.words, 4);
+  eq("a reaction takes a press all over", pressed.faces, 2);
+  await phone.close();
 }
 // A narrow list must be able to unstack without remounting. A compact list may truncate the
 // detail as long as the title still fits. Both choices and buttons end at the same edge.
