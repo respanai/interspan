@@ -547,8 +547,8 @@ const scenes = {
       ]} />
       <Rows label="Boxes" value="x" onChange={nothing} items={[{ value: "x", brand: "x", status: { tone: "success", label: "Online" }, title: "workstation" }, { value: "y", status: { tone: "error", label: "Offline" }, title: "laptop" }]} />
       <Rows compact label="Marks" items={[
-        { id: "a", status: { mark: "waiting", tone: "warning", label: "Needs attention" }, title: "Stopped by hand", description: "notes on the workstation", trail: "5 h ago", onOpen: nothing },
-        { id: "b", status: { mark: "working", tone: "neutral", label: "Working" }, title: "Run the tests", trail: "now", onOpen: nothing },
+        { id: "a", status: { mark: "circle-half", tone: "warning", label: "Needs attention" }, title: "Stopped by hand", description: "notes on the workstation", trail: "5 h ago", onOpen: nothing },
+        { id: "b", status: { mark: "circle-loading", tone: "neutral", label: "Working" }, title: "Run the tests", trail: "now", onOpen: nothing },
         { id: "c", title: "No state", trail: "1 h ago", onOpen: nothing },
       ]} />
     </div>

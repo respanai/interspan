@@ -1,0 +1,30 @@
+{
+  "name": "interspan-status-icon",
+  "type": "registry:component",
+  "title": "Interspan status-icon",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/status-icon.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/status-icon.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/status-icon.tsx",
+      "content": "import { statusIcons, statusShare, type StatusIconName } from \"./status-icons\";\n\n/** The lines of an icon, for the svg around them: an issue's status colors its own. */\nexport function StatusDrawing(props: { name: StatusIconName; progress?: number }) {\n  const icon = statusIcons[props.name];\n  const fill = icon.fill ?? (props.name === \"circle\" && props.progress !== undefined ? statusShare(props.progress) : undefined);\n  return (\n    <>\n      {icon.hasRing ? <circle cx=\"8\" cy=\"8\" r=\"6.25\" /> : null}\n      {icon.line ? <path d={icon.line} /> : null}\n      {fill ? <path d={fill} fill=\"currentColor\" stroke=\"none\" /> : null}\n    </>\n  );\n}\n\n/** A status icon on its own, in the color of the text around it: for a menu, a tab, a heading. Decorative, so name the\n * status beside it. With no words near, use a StatusMark. */\nexport function StatusIcon(props: {\n  /** What it shows. */\n  name: StatusIconName;\n  /** Fills a `circle` from the top, from 0 to 1: how far something is. */\n  progress?: number;\n}) {\n  return (\n    <svg className=\"interspan-status-icon\" data-icon={props.name} viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n      <StatusDrawing name={props.name} progress={props.progress} />\n    </svg>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/status-icons.ts",
+      "type": "registry:file",
+      "target": "components/interspan/status-icons.ts",
+      "content": "// Shared by React, Solid and the copyable registry item.\n/** The one set of status icons, each named after what it shows, so it can stand for any state: a chat's, an issue's, a\n * job's. Outlines of 1.5 on 16 by 16, as the other icons. `circle-loading` turns. */\nexport type StatusIconName =\n  | \"circle\"\n  | \"circle-dotted\"\n  | \"circle-loading\"\n  | \"circle-half\"\n  | \"circle-three-quarters\"\n  | \"circle-check\"\n  | \"circle-alert\"\n  | \"circle-slash\"\n  | \"circle-x\"\n  | \"circle-arrows\";\n\n/** A slice from the top, inside the ring. A path, not a dash along a circle: a dash's length is only near its angle, so\n * three quarters ended past 270°. */\nexport const statusShare = (progress: number) => {\n  const share = Math.min(1, Math.max(0, progress)), angle = share * 2 * Math.PI;\n  if (share === 0) return undefined;\n  if (share === 1) return \"M8 4.5a3.5 3.5 0 0 1 0 7 3.5 3.5 0 0 1 0-7z\";\n  const at = (value: number) => Number((8 + 3.5 * value).toFixed(4));\n  return `M8 8V4.5A3.5 3.5 0 ${share > 0.5 ? 1 : 0} 1 ${at(Math.sin(angle))} ${at(-Math.cos(angle))}z`;\n};\n\nexport const statusIcons: Record<StatusIconName, { hasRing: boolean; fill?: string; line?: string }> = {\n  circle: { hasRing: true },\n  \"circle-dotted\": { hasRing: false, line: \"M8 1.75h.01M12.42 3.58h.01M14.25 8h.01M12.42 12.42h.01M8 14.25h.01M3.58 12.42h.01M1.75 8h.01M3.58 3.58h.01\" },\n  \"circle-loading\": { hasRing: false, line: \"M13.41 4.88A6.25 6.25 0 1 1 8 1.75\" },\n  \"circle-half\": { hasRing: true, fill: statusShare(0.5) },\n  \"circle-three-quarters\": { hasRing: true, fill: statusShare(0.75) },\n  \"circle-check\": { hasRing: true, line: \"m5.25 8.25 2 2 3.5-4\" },\n  \"circle-alert\": { hasRing: true, line: \"M8 4.9v3.6M8 11h.01\" },\n  \"circle-slash\": { hasRing: true, line: \"m3.75 12.25 8.5-8.5\" },\n  \"circle-x\": { hasRing: true, line: \"m5.75 5.75 4.5 4.5M10.25 5.75l-4.5 4.5\" },\n  \"circle-arrows\": { hasRing: true, line: \"M5 8h6M6.5 6.25 4.75 8l1.75 1.75M9.5 6.25 11.25 8 9.5 9.75\" },\n};\n"
+    },
+    {
+      "path": "packages/pages/src/styles/status-icon.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/status-icon.css",
+      "content": "/* One size and weight for every status icon, on the line of the text around it. */\n@layer interspan.components {\n.interspan-status-icon {\n  display: inline-block;\n  flex: none;\n  inline-size: var(--interspan-size-icon);\n  block-size: var(--interspan-size-icon);\n  vertical-align: calc((1cap - var(--interspan-size-icon)) / 2);\n}\n/* It turns with less motion asked for too: it is the only sign of work. */\n.interspan-status-icon[data-icon=\"circle-loading\"] {\n  animation: interspan-status-icon-spin calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-follow) infinite;\n}\n@keyframes interspan-status-icon-spin {\n  to {\n    rotate: 1turn;\n  }\n}\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/* One size and weight for every status icon, on the line of the text around it. */
+@layer interspan.components {
+.interspan-status-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  vertical-align: calc((1cap - var(--interspan-size-icon)) / 2);
+}
+/* It turns with less motion asked for too: it is the only sign of work. */
+.interspan-status-icon[data-icon="circle-loading"] {
+  animation: interspan-status-icon-spin calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-follow) infinite;
+}
+@keyframes interspan-status-icon-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+}
