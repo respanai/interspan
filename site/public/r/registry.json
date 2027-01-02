@@ -1057,20 +1057,15 @@
       ]
     },
     {
-      "name": "interspan-badge",
+      "name": "interspan-status-icon",
       "type": "registry:component",
-      "title": "Interspan badge",
+      "title": "Interspan status-icon",
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json"
       ],
-      "docs": "Import once, in the root layout: @/components/interspan/styles/badge.css.",
+      "docs": "Import once, in the root layout: @/components/interspan/styles/status-icon.css.",
       "files": [
-        {
-          "path": "packages/pages/src/badge.tsx",
-          "type": "registry:file",
-          "target": "components/interspan/badge.tsx"
-        },
         {
           "path": "packages/pages/src/status-icon.tsx",
           "type": "registry:file",
@@ -1080,6 +1075,29 @@
           "path": "packages/pages/src/status-icons.ts",
           "type": "registry:file",
           "target": "components/interspan/status-icons.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/status-icon.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/status-icon.css"
+        }
+      ]
+    },
+    {
+      "name": "interspan-badge",
+      "type": "registry:component",
+      "title": "Interspan badge",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/status-icon.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/badge.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/badge.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/badge.tsx"
         },
         {
           "path": "packages/pages/src/styles/badge.css",
@@ -1681,7 +1699,7 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/avatar.json",
-        "https://interspan.respan.ai/r/badge.json",
+        "https://interspan.respan.ai/r/status-icon.json",
         "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/menu.json",
         "https://interspan.respan.ai/r/provider-logo.json",
@@ -1715,6 +1733,7 @@
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/link.json",
         "https://interspan.respan.ai/r/badge.json",
+        "https://interspan.respan.ai/r/status-icon.json",
         "https://interspan.respan.ai/r/brand-mark.json",
         "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/button.json",

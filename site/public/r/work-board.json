@@ -6,7 +6,7 @@
   "registryDependencies": [
     "https://interspan.respan.ai/r/base.json",
     "https://interspan.respan.ai/r/avatar.json",
-    "https://interspan.respan.ai/r/badge.json",
+    "https://interspan.respan.ai/r/status-icon.json",
     "https://interspan.respan.ai/r/button.json",
     "https://interspan.respan.ai/r/menu.json",
     "https://interspan.respan.ai/r/provider-logo.json",

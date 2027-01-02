@@ -343,12 +343,20 @@
         "field"
       ]
     },
+    "status-icon": {
+      "files": [
+        "status-icon.tsx",
+        "status-icons.ts",
+        "styles/status-icon.css"
+      ]
+    },
     "badge": {
       "files": [
         "badge.tsx",
-        "status-icon.tsx",
-        "status-icons.ts",
         "styles/badge.css"
+      ],
+      "needs": [
+        "status-icon"
       ]
     },
     "menu": {
@@ -562,7 +570,7 @@
       ],
       "needs": [
         "avatar",
-        "badge",
+        "status-icon",
         "button",
         "menu",
         "provider-logo",
@@ -578,6 +586,7 @@
       "needs": [
         "link",
         "badge",
+        "status-icon",
         "brand-mark",
         "avatar",
         "button",
