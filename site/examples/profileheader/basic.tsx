@@ -6,6 +6,7 @@ export default function ProfileHeaderBasic() {
       name="Maya Patel"
       scene={{ art: "crown", tier: "epic" }}
       decoration={{ art: "crown", tier: "epic" }}
+      presence="active"
       tag={<Badge tone="warning">OOO until Jan 5</Badge>}
       titles={<Award art="honorTen" name="10x engineer" tier="honor" count={1} />}
       facts={["Engineering, Platform", "San Francisco, 11:14 AM"]}
