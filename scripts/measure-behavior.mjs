@@ -43,7 +43,7 @@ const uses = {
     await p.setViewportSize({ width: 390, height: 800 });
     const middle = (selector) => p.locator(selector).evaluate((e) => { const b = e.getBoundingClientRect(); return Math.round(b.top + b.height / 2); });
     const row = 32;
-    for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["action", ".interspan-header-actions > .interspan-button"], ["menu", ".interspan-header-menu"]]) {
+    for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["menu", ".interspan-header-menu"]]) {
       const at = await middle(selector);
       await is(`The ${name} stands on the row's middle`, ([at, row]) => Math.abs(at - row) <= 1, true, [at, row]);
     }
@@ -51,13 +51,12 @@ const uses = {
       const left = (selector) => document.querySelector(selector).getBoundingClientRect().left;
       return left(".interspan-header-menu") < left(".interspan-page-main .interspan-heading-back") && left(".interspan-page-main .interspan-heading-back") < left(".interspan-heading-title");
     }, true);
-    await is("The title ends before the action, on one line", () => {
-      const title = document.querySelector(".interspan-heading-title").getBoundingClientRect(), action = document.querySelector(".interspan-header-actions > .interspan-button").getBoundingClientRect();
-      return title.right <= action.left && title.height < 40;
+    await is("The title is one line, and ends on the margin at the latest", () => {
+      const title = document.querySelector(".interspan-heading-title").getBoundingClientRect(), menu = document.querySelector(".interspan-page-main").getBoundingClientRect();
+      return title.right <= menu.right && title.height < 40;
     }, true);
     await is("Actions with words stand under the words of the title", () => document.querySelector(".interspan-heading-actions").getBoundingClientRect().top >= document.querySelector(".interspan-heading-description").getBoundingClientRect().bottom, true);
-    await p.getByRole("button", { name: "New chat", exact: true }).click();
-    await is("The icon still says its words, and works", () => window.told.join(), "new");
+    await is("Over the work there is no main action", (n) => n, 0, await p.getByRole("button", { name: "New chat", exact: true }).count());
     const logo = () => [...document.querySelectorAll(":is(.interspan-header, .interspan-menu-brand) > .interspan-header-home")].some((e) => e.checkVisibility());
     await is("There is no logo over the work", logo, false);
     const shown = () => getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility;
@@ -139,7 +138,7 @@ const uses = {
     await is("On a desktop everything stands on the title's line", line, true);
     await p.setViewportSize({ width: 390, height: 800 });
     await p.waitForSelector(".interspan-page-actions-icons");
-    await is("On a phone its icons do, before the page's own action", () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), icons = [...document.querySelectorAll(".interspan-page-actions-icons .interspan-button, .interspan-header-actions > .interspan-button")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return [icons.length, icons.every((b, i) => b.left >= (i ? icons[i - 1].right : t.right) - 1 && Math.abs((b.top + b.bottom - t.top - t.bottom) / 2) < 2)].join(); }, "4,true");
+    await is("On a phone its icons do", () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), icons = [...document.querySelectorAll(".interspan-page-actions-icons .interspan-button")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return [icons.length, icons.every((b, i) => b.left >= (i ? icons[i - 1].right : t.right) - 1 && Math.abs((b.top + b.bottom - t.top - t.bottom) / 2) < 2)].join(); }, "3,true");
     await is("and nothing is wider than the phone", () => document.documentElement.scrollWidth, 390);
     await is("A filter that is set marks its icon", () => document.querySelector(".interspan-page-actions-filter").dataset.set, "");
     await p.getByRole("button", { name: "Filters" }).click();
@@ -168,9 +167,9 @@ const uses = {
     await phone.goto(p.url());
     await phone.evaluate(() => window.show("phoneHeaderIcons"));
     await phone.waitForTimeout(250);
-    const at = await phone.evaluate(() => [...document.querySelectorAll(".interspan-heading-actions .interspan-button svg, .interspan-header-actions svg")].map((e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b));
+    const at = await phone.evaluate(() => [...document.querySelectorAll(".interspan-heading-actions .interspan-button svg")].map((e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b));
     await phone.close();
-    await is("The page's icons and the main action stand one target apart", (at) => at.slice(1).map((x, i) => Math.round(x - at[i])).join(), "44,44", at);
+    await is("The page's icons stand one target apart, with no room left for an action", (at) => at.map((x, i) => Math.round(x - (at[i - 1] ?? 0))).slice(1).join(), "44", at);
   },
   async primaryAction(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
@@ -181,10 +180,18 @@ const uses = {
       return [button.left - row.left, button.right - row.right, icon.left - place.left].map(Math.round).join();
     }, "0,0,0");
     await p.setViewportSize({ width: 390, height: 800 });
-    await is("On a phone its icon is in ink, as the menu is", () => {
-      const ink = (selector) => getComputedStyle(document.querySelector(selector)).color;
-      return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
-    }, true);
+    await p.getByRole("button", { name: "Menu" }).click();
+    const action = p.getByRole("button", { name: "New chat", exact: true });
+    await is("On a phone the open menu has one", (n) => n, 1, await action.count());
+    await p.waitForFunction(() => document.querySelector(".interspan-menu").getAnimations().length === 0);
+    const foot = () => { const b = document.querySelector(".interspan-menu-main > .interspan-button").getBoundingClientRect(); return [b.left, b.height, innerHeight - b.bottom].map(Math.round).join(); };
+    await is("at its foot, on the margin, a target high", foot, "24,44,16");
+    await p.evaluate(() => { const list = document.querySelector(".interspan-menu .interspan-nav ul:last-of-type"); for (let i = 0; i < 40; i++) list.append(list.lastElementChild.cloneNode(true)); });
+    await is("where it holds while the places scroll", foot, "24,44,16");
+    await p.evaluate(() => { const menu = document.querySelector(".interspan-menu"); menu.scrollTop = menu.scrollHeight; });
+    await is("and the last place scrolls clear of it", () => [...document.querySelectorAll(".interspan-menu .interspan-nav a")].pop().getBoundingClientRect().bottom < document.querySelector(".interspan-menu-main > .interspan-button").getBoundingClientRect().top, true);
+    await action.click();
+    await is("It closes the menu as it works", () => document.querySelector(".interspan-menu").hasAttribute("data-open"), false);
   },
   async phoneSearch(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
@@ -192,11 +199,13 @@ const uses = {
     await is("Over the work there is no search", (n) => n, 0, await search.count());
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has one search", (n) => n, 1, await search.count());
-    await is("It stands in the top line, one target before the main action", () => {
-      const box = (selector) => document.querySelector(`.interspan-header ${selector}`).getBoundingClientRect();
-      const from = box(".interspan-command-trigger"), to = box(".interspan-header-actions > .interspan-button");
-      return [from.width, from.height, to.left - from.left, to.top - from.top].map(Math.round).join();
-    }, "44,44,44,0");
+    await p.waitForFunction(() => document.querySelector(".interspan-menu").getAnimations().length === 0);
+    await is("It stands at the menu's foot, across from the main action and as high", () => {
+      const box = (selector) => document.querySelector(`.interspan-menu-foot ${selector}`).getBoundingClientRect();
+      const search = box(".interspan-command-trigger"), action = box(".interspan-button");
+      return [search.width, search.height, innerWidth - box(".interspan-menu-self").right - action.left, search.top - action.top].map(Math.round).join();
+    }, "44,44,0,0");
+    await is("with the account's picture, the one way to their page", (n) => n, 1, await p.getByRole("link", { name: "ada", exact: true }).count());
     await is("The first place has the keyboard", () => document.activeElement.textContent, "Inbox");
     await search.click();
     await p.getByRole("option", { name: "Logs" }).click();
@@ -1418,9 +1427,67 @@ const uses = {
     await p.keyboard.press("Home");
     const cell = () => { const d = document.querySelector(".interspan-chart-heat").getAttribute("d"); return Number(/h([\d.]+)/.exec(d)[1]) >= 10; };
     await is("On a phone the cells keep their size", cell, true);
+    await is("Home scrolls to the first day", () => document.querySelector(".interspan-chart-scroller").scrollLeft, 0);
     await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
+  async heatYears(p, is) {
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("heatYears"));
+    const same = (it) => it;
+    const plot = phone.locator(".interspan-chart-plot");
+    const heads = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri)$/.test(label)).join(" "));
+    const tip = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join());
+    const squares = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-heat:not([data-band])")].reduce((sum, e) => sum + e.getAttribute("d").split("M").length - 1, 0));
+    const narrow = await heads();
+    await is("On a phone a finished year ends with its December", same, true, narrow.endsWith("Dec") && !narrow.includes("20"));
+    await plot.focus();
+    await phone.keyboard.press("End");
+    await is("The last day of a finished year is not still running", same, "Dec 31, 2026: 4", await tip());
+    await phone.evaluate(() => window.showYear(2027));
+    await phone.waitForTimeout(250);
+    await is("A new year starts with its January, and the months to come have their room", same, true, (await heads()).startsWith("2027 Feb Mar"));
+    // The best day is drawn in bands, so it is not among the squares.
+    await is("A year has all its days", same, 365, await squares() + 1);
+    await phone.keyboard.press("Home");
+    await is("Home goes to January 1", same, "Jan 1, 2027: 5", await tip());
+    await phone.keyboard.press("End");
+    await is("The day still running is called so far", same, "Jan 2, 2027, so far: 6", await tip());
+    await phone.evaluate(() => { document.activeElement.blur(); document.querySelector("#heat").style.width = "1000px"; });
+    await phone.waitForTimeout(250);
+    await phone.evaluate(() => { window.showYear(2026); document.querySelector("#heat").style.width = "342px"; });
+    await phone.waitForTimeout(250);
+    const box = await plot.boundingBox();
+    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const cdp = await phone.context().newCDPSession(phone);
+    const drag = async (dx, dy) => {
+      const touch = (type, points) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points });
+      await touch("touchStart", [at]);
+      const seen = [await tip()];
+      for (let i = 1; i <= 8; i++) {
+        await touch("touchMove", [{ x: at.x + (dx * i) / 8, y: at.y + (dy * i) / 8 }]);
+        seen.push(await tip());
+      }
+      await touch("touchEnd", []);
+      await phone.waitForTimeout(400);
+      return [...seen, await tip()].join("");
+    };
+    await is("A finger dragged across marks nothing", same, "", await drag(150, 0));
+    await is("And scrolls to earlier months, with their names over them", same, true, (await heads()) !== narrow && await phone.evaluate(() => { const e = document.querySelector(".interspan-chart-scroller"); return e.scrollLeft < e.scrollWidth - e.clientWidth - 50; }));
+    for (let i = 0; i < 4; i++) await drag(150, 0);
+    await is("To the first of the year", same, true, (await heads()).startsWith("2026 Feb"));
+    await is("Nor one that scrolls", same, "", await drag(0, -60));
+    await is("And the page has scrolled", same, true, await phone.evaluate(() => scrollY > 20));
+    await phone.evaluate(() => scrollTo(0, 0));
+    await phone.touchscreen.tap(at.x, at.y);
+    await phone.waitForTimeout(250);
+    await is("A tap shows the day, and it stays", same, true, /^(Jan|Feb|Mar|Apr) \d+, 2026: \d$/.test(await tip()));
+    await is("But chooses nothing", same, "", await phone.evaluate(() => window.told.join()));
+    await is("The next touch puts it away", same, "", await drag(0, -60));
+    await is("No words are marked by a finger", same, "none", await phone.evaluate(() => getComputedStyle(document.querySelector(".interspan-chart-tick")).userSelect));
+    await phone.close();
   },
   async topLists(p, is) {
     const places = () => [...document.querySelectorAll(".interspan-top-list")].map((e) => Math.round(e.getBoundingClientRect().left - document.querySelector("#lists").getBoundingClientRect().left)).join();
@@ -1516,6 +1583,14 @@ const uses = {
     await swipe(0, -280);
     await is("A long swipe does the first, and opens nothing", same, "open One,Archive One", await phone.evaluate(() => window.told.join()));
     await phone.close();
+  },
+  async pageFades(p, is) {
+    const title = () => getComputedStyle(document.querySelector(".interspan-page")).opacity + " " + (document.querySelector("h1").getBoundingClientRect().height > 0);
+    await is("A page that waits is laid out and not shown", title, "0 true");
+    await p.evaluate(() => window.next());
+    await is("Then all of it is", title, "1 true");
+    await p.evaluate(() => { addEventListener("animationstart", (e) => window.told.push(`${e.target.id || e.target.className} ${e.animationName}`)); window.next(); });
+    await is("What a screen waited for fades in, and its title stays", () => window.told.join(), "late interspan-page-fade");
   },
   async longId(_, is) {
     await is("A long ID stays in its column", () => [...document.querySelectorAll("#root *")].filter((e) => !e.className.includes?.("hidden") && e.getBoundingClientRect().right > 321).length, 0);

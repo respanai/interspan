@@ -121,6 +121,7 @@ import heatmap_hours from "./heatmap/hours";
 import heatmap_off from "./heatmap/off";
 import heatmap_parts from "./heatmap/parts";
 import heatmap_select from "./heatmap/select";
+import heatmap_year from "./heatmap/year";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
 import inspector_beside from "./inspector/beside";
@@ -435,6 +436,7 @@ export const examples = {
   "heatmap/off": heatmap_off,
   "heatmap/parts": heatmap_parts,
   "heatmap/select": heatmap_select,
+  "heatmap/year": heatmap_year,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
   "inspector/beside": inspector_beside,

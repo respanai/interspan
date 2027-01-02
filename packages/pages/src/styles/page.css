@@ -74,11 +74,24 @@
   color: var(--interspan-color-text-tertiary);
 }
 /* Opening another place in an app, its work fades in under the title, which is there from the click. Only an opacity, so
-   nothing moves and a sheet or dialog kept in the page has its own way in. */
+   nothing moves and a sheet or dialog kept in the page has its own way in. On a screen the title stands in the frame's
+   bar, so there the work in the canvas fades in: when the screen opens, and again when what it waited for arrives. */
 @media (prefers-reduced-motion: no-preference) {
-  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]) {
+  .interspan-page[data-layout="app"] .interspan-page-main > :not(.interspan-heading, dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-page-main > :not(.interspan-heading, .interspan-app-frame, :has(.interspan-app-frame), dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-app-frame-work > :not(.interspan-agent-workspace-content, dialog, [popover]),
+  .interspan-page[data-layout="screen"] .interspan-agent-workspace-content > :not(dialog, [popover]) {
     animation: interspan-page-fade var(--interspan-duration-arrive) var(--interspan-ease-arrive) backwards;
   }
+  .interspan-page {
+    transition: opacity var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+  }
+}
+/* What a page opens with is on its way (waiting): everything has its place already and shows at once, when it is whole. Only
+   unseen, not hidden, so a field that takes the focus as the page opens gets it. */
+.interspan-page[data-waiting] {
+  pointer-events: none;
+  opacity: 0;
 }
 /* An app holds its top. The page's title, with its words, actions and tools, stays where it stands while the work scrolls
    under it, from a tablet up: it sticks at the very place it rests, so it never moves, and paper fills the page's top
@@ -1009,6 +1022,18 @@
   display: none;
 }
 .interspan-menu-phone {
+  display: none;
+}
+/* The main action and the search at the foot of a menu at the start: on a phone under no bar (phone-header.css), and where a
+   crowded row let the search go. */
+.interspan-menu-foot {
+  display: none;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot:has(.interspan-command-trigger) {
+  display: flex;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot > .interspan-menu-main,
+.interspan-menu[data-crowded] .interspan-menu-self {
   display: none;
 }
 @media (max-width: 639px) {

@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.203.0 (2027-01-02)
+
+Your picture and name open your own page
+
+- Page `account` takes `href`: the picture and name at the sidebar's foot lead there, and the arrow beside them opens the menu. In a phone's menu they are the account's first row, in place of a name that did nothing.
+- The same in `@interspan/solid`.
+- Page: with layout="screen" the work fades in when a screen opens and when what it waited for arrives, as it did with layout="app".
+- Page: `waiting` keeps a first load out of sight until it is whole, then shows it at once.
+- `Command` items take a `status`: how each one stands, as a mark before its icon, the same mark `Rows` lead with.
+- `Heading` takes an `avatar` before the title, for a page about a person.
+
 ## 0.202.0 (2027-01-02)
 
 A main place says how much is new there

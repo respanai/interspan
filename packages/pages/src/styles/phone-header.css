@@ -1,8 +1,7 @@
 /* Page phoneHeader: where an app's header stands on a phone. Last, over what the page, heading and chat sheets say. */
 /* The header in the title's row (Page phoneHeader="title"): on a phone an app has no bar over its work. The page's title
-   starts at the window's top, with the menu's button before it and the main action, as its icon, at the end of its line. They
-   hold there while the work scrolls: the header lies over the title's row, clear until then, and shows the title in the place
-   it left (page-scroll.ts). The open menu is as tall as the window, with the logo at its head. */
+   starts at the window's top, with the menu's button before it. They hold there while the work scrolls: the header lies over
+   the title's row, clear until then, and shows the title in the place it left (page-scroll.ts). The open menu is as tall as the window, with the logo at its head and the main action at its foot. */
 @media (max-width: 639px) {
   .interspan-page[data-phone-header="title"] {
     --interspan-page-top: 0%;
@@ -11,13 +10,9 @@
     --interspan-page-lead-back: calc((var(--interspan-size-target) + var(--interspan-size-mark)) / 2);
     --interspan-page-tools: 0%;
   }
-  /* The room the action takes at the line's end: a target, less what it hangs past the edge so its icon ends there. */
-  .interspan-page[data-phone-header="title"]:has(> .interspan-header .interspan-header-actions) {
-    --interspan-page-hang: calc((var(--interspan-size-target) - var(--interspan-size-icon)) / 2);
-    --interspan-page-tools: calc(var(--interspan-size-target) - var(--interspan-page-hang));
-  }
-  .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions:has(> .interspan-button > .interspan-button-icon) {
-    margin-inline-end: calc(var(--interspan-page-hang) * -1);
+  /* The main action and the search stand at the open menu's foot. */
+  .interspan-page[data-phone-header="title"] > .interspan-header :is(.interspan-header-actions, .interspan-command-trigger) {
+    display: none;
   }
   .interspan-page[data-phone-header="title"] > .interspan-header {
     margin-block-end: calc(var(--interspan-size-header) * -1);
@@ -74,11 +69,11 @@
   .interspan-page[data-phone-header="title"] > .interspan-header[data-open]::before {
     display: none;
   }
-  /* The cross and the search belong to the menu: they show once it stands, not over its logo as it comes or goes. */
-  .interspan-page[data-phone-header="title"] > .interspan-header[data-open] :is(.interspan-header-menu, .interspan-command-trigger) {
+  /* The cross belongs to the menu: it shows once it stands, not over its logo as it comes or goes. */
+  .interspan-page[data-phone-header="title"] > .interspan-header[data-open] .interspan-header-menu {
     animation: interspan-menu-stands var(--interspan-duration-arrive);
   }
-  .interspan-page[data-phone-header="title"] > .interspan-header[data-open][data-menu-drawn] :is(.interspan-header-menu, .interspan-command-trigger) {
+  .interspan-page[data-phone-header="title"] > .interspan-header[data-open][data-menu-drawn] .interspan-header-menu {
     opacity: 0;
   }
   /* The menu starts at the window's top, so it covers the title's row as it comes. Its first line holds the logo over the list. */
@@ -107,47 +102,89 @@
     inset-block-start: var(--interspan-size-header);
     margin-block: calc(var(--interspan-space-24) * -1) calc(var(--interspan-space-40) * -1);
   }
-  /* A search that stands beside the logo in the sidebar stands there in the open menu too, as an icon, and gives up its row. */
-  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header[data-open] .interspan-command-trigger:has(> .interspan-command-trigger-icon) {
-    display: inline-flex;
+  /* The menu's foot holds while the places scroll out of sight under it. Its two ends stand on the margins, clear of the line
+     a phone draws at the window's foot. */
+  .interspan-page[data-phone-header="title"] > .interspan-menu {
+    --interspan-menu-foot: max(var(--interspan-space-16), env(safe-area-inset-bottom));
+    scroll-padding-block-end: calc(var(--interspan-size-target) + var(--interspan-space-24) + var(--interspan-menu-foot));
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu:has(> .interspan-menu-foot) {
+    padding-block-end: 0;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-foot {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    display: flex;
     flex: none;
-    justify-content: center;
-    inline-size: var(--interspan-size-target);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--interspan-space-16);
+    margin-block-start: auto;
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+    padding: var(--interspan-space-24) var(--interspan-layout-margin) var(--interspan-menu-foot);
+    background: linear-gradient(to top, var(--interspan-color-bg) calc(var(--interspan-menu-foot) + var(--interspan-size-target) / 2), transparent);
+    pointer-events: none;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-foot > * {
+    pointer-events: auto;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-foot > .interspan-menu-main {
+    display: flex;
+    min-inline-size: 0;
+  }
+  /* One action, the same a bar keeps: the first secondary, or the primary. The others are rows of the menu. */
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > :not([data-variant="primary"], [data-variant="bracket"], [data-variant="secondary"]),
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main:has(> [data-variant="secondary"]) > :is([data-variant="primary"], [data-variant="bracket"]),
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > [data-variant="secondary"]:not(:nth-child(1 of [data-variant="secondary"])),
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > :is([data-variant="primary"], [data-variant="bracket"]) ~ :is([data-variant="primary"], [data-variant="bracket"]),
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main .interspan-button-icon[data-side="right"]:has(> .interspan-kbd) {
+    display: none;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > .interspan-button[data-size] {
     block-size: var(--interspan-size-target);
+    padding-inline: var(--interspan-space-16);
+    background: var(--interspan-color-blue);
+    color: var(--interspan-color-text-inverse);
+    font: var(--interspan-font-body);
+    font-weight: var(--interspan-font-weight-strong);
+    letter-spacing: var(--interspan-tracking-body);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-foot > .interspan-menu-tools {
+    display: flex;
+    flex: none;
+    background: var(--interspan-color-bg-subtle);
+    border-radius: var(--interspan-radius);
+  }
+  /* Whose account it is stands there too, as their picture, in place of their row in the menu. */
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-me {
+    display: none;
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-self {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: var(--interspan-size-target);
+    inline-size: var(--interspan-size-target);
+    text-decoration: none;
+  }
+  /* The search is its icon. Its word is still read out. */
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-tools > .interspan-command-trigger {
+    block-size: var(--interspan-size-target);
+    min-inline-size: var(--interspan-size-target);
+    margin: 0;
+    justify-content: center;
     color: var(--interspan-color-text);
   }
-  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header .interspan-command-trigger-icon {
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-tools > .interspan-command-trigger:not(:has(> .interspan-command-trigger-icon)) {
+    padding-inline: var(--interspan-space-16);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-tools .interspan-command-trigger-icon {
     display: flex;
     inline-size: var(--interspan-size-icon);
     block-size: var(--interspan-size-icon);
   }
-  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header .interspan-command-trigger-icon > svg {
-    inline-size: 100%;
-    block-size: 100%;
-  }
-  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-header .interspan-command-trigger-icon + .interspan-command-trigger-label {
-    position: absolute;
-    inline-size: var(--interspan-size-line);
-    block-size: var(--interspan-size-line);
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .interspan-page[data-phone-header="title"][data-sidebar-search="brand"] > .interspan-menu > .interspan-menu-phone:has(> .interspan-command-trigger > .interspan-command-trigger-icon) {
-    display: none;
-  }
-  /* The main action is its icon alone, as quiet as the menu beside it. Its words are still read out. */
-  .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions > .interspan-button:has(> .interspan-button-icon) {
-    inline-size: var(--interspan-size-target);
-    block-size: var(--interspan-size-target);
-    padding: 0;
-    justify-content: center;
-    background: none;
-    color: var(--interspan-color-text);
-  }
-  .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions > .interspan-button > .interspan-button-icon {
-    margin: 0;
-  }
-  .interspan-page[data-phone-header="title"] > .interspan-header .interspan-header-actions > .interspan-button:has(> .interspan-button-icon) > :is(.interspan-button-label, .interspan-button-icon[data-side="right"]) {
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-tools .interspan-command-trigger-icon + .interspan-command-trigger-label {
     position: absolute;
     inline-size: var(--interspan-size-line);
     block-size: var(--interspan-size-line);

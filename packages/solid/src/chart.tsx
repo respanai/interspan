@@ -141,6 +141,8 @@ type Aiming = {
   onZoom?: (from: number, to: number) => void;
   /** Where a key goes from the row in focus, where rows stand in more than one line. Left out, the arrows go one row on or back. */
   move?: (key: string, now: number | null) => number | undefined;
+  /** A finger only taps: that shows what is there and picks nothing, and a drag is left to the page. Left out, a finger moves along the rows. */
+  taps?: boolean;
 };
 
 /** The row a key moves to, from the one in focus. */
@@ -158,11 +160,12 @@ const moved = (key: string, n: number, now: number | null): number | undefined =
  * Which row is in focus, under the pointer or moved to with the arrow keys, and the span of rows being chosen to zoom into.
  * `on` is what the plot listens to.
  */
-export function createActive(count: Accessor<number>, { aim, onPick, onZoom, move }: Omit<Aiming, "onZoom"> & { onZoom: Accessor<Aiming["onZoom"]> }) {
+export function createActive(count: Accessor<number>, { aim, onPick, onZoom, move, taps }: Omit<Aiming, "onZoom"> & { onZoom: Accessor<Aiming["onZoom"]> }) {
   const [chosen, setChosen] = createSignal<Aim | null>(null);
   const [anchor, setAnchor] = createSignal<number | null>(null);
   // A drag ends in a click, which picks nothing.
   let isDragged = false;
+  let isFinger = false;
   // Fewer rows than before: a row that is gone is not in focus.
   const at = () => {
     const aimed = chosen();
@@ -181,12 +184,14 @@ export function createActive(count: Accessor<number>, { aim, onPick, onZoom, mov
     setChosen(null);
   };
   type OnPlot = PointerEvent & { currentTarget: HTMLDivElement };
-  const read = (e: OnPlot) => {
+  const read = (e: MouseEvent & { currentTarget: HTMLDivElement }) => {
     const box = e.currentTarget.getBoundingClientRect();
     return count() ? aim(e.clientX - box.left, e.clientY - box.top) : null;
   };
   const on = {
     onPointerDown: (e: OnPlot) => {
+      isFinger = Boolean(taps) && e.pointerType === "touch";
+      if (isFinger) return;
       const to = read(e);
       setChosen(to);
       isDragged = false;
@@ -195,6 +200,7 @@ export function createActive(count: Accessor<number>, { aim, onPick, onZoom, mov
       setAnchor(to.row);
     },
     onPointerMove: (e: OnPlot) => {
+      if (taps && e.pointerType === "touch") return;
       const to = read(e);
       setChosen(to);
       if (anchor() !== null && e.buttons && to?.row !== anchor()) isDragged = true;
@@ -205,8 +211,16 @@ export function createActive(count: Accessor<number>, { aim, onPick, onZoom, mov
       zoom(rows);
     },
     onPointerCancel: () => setAnchor(null),
-    onPointerLeave: () => setChosen(null),
-    onClick: () => {
+    onPointerLeave: (e: OnPlot) => {
+      if (!taps || e.pointerType !== "touch") setChosen(null);
+    },
+    onClick: (e: MouseEvent & { currentTarget: HTMLDivElement }) => {
+      if (isFinger) {
+        setChosen(read(e));
+        // The next touch anywhere, a scroll too, puts it away.
+        document.addEventListener("pointerdown", () => setChosen(null), { once: true, capture: true });
+        return;
+      }
       const aimed = at();
       if (aimed && !isDragged) onPick(aimed.row, aimed.series);
     },

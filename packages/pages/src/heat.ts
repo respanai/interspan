@@ -32,15 +32,18 @@ export type HeatmapProps<D extends HeatDay, H extends HeatHour> =
       by: "day";
       /** A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing. */
       data: readonly D[] | undefined;
+      /** A calendar year, January to December, in place of the last year. `data` can hold more than one. */
+      year?: number;
       /** The latest day is still running: it is outlined, and called so far. */
       partial?: boolean;
-      /** A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing. */
+      /** A cell clicked, or Enter on the one in focus. A cell with no row chooses nothing, and a finger only shows its numbers. */
       onSelect?: (row: D) => void;
     })
   | (Shared<H> & {
       /** Hours: a line to a weekday, a column to an hour. */
       by: "hour";
       data: readonly H[] | undefined;
+      year?: never;
       partial?: never;
       onSelect?: (row: H) => void;
     });
@@ -51,8 +54,8 @@ const DAY = 86_400_000;
 /** Between cells, and the ring around the one in focus. */
 const GAP = 2;
 
-/** One cell. Its step is 0 for none, 1 to 3, and 4 for the few best. */
-export type HeatCell = { row?: HeatDay | HeatHour; value: number; step: number; day?: string; weekday: number; hour: number };
+/** One cell. Its step is 0 for none, 1 to 3, and 4 for the few best. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. */
+export type HeatCell = { row?: HeatDay | HeatHour; value: number; step: number; day?: string; weekday: number; hour: number; isOut?: boolean; isLatest?: boolean };
 
 /**
  * The most a step from 1 to 3 holds. Half the cells with anything in them are the first step, up to three quarters the second,
@@ -64,8 +67,8 @@ function limitsOf(values: number[]): number[] {
   return [0.5, 0.75, 0.95].map((part) => ranked[Math.max(0, Math.min(Math.ceil(ranked.length * part) - 1, ranked.length - 2))] ?? 0);
 }
 
-/** Every cell in order: day after day from a Sunday 52 weeks back, or hour after hour from Sunday's first. */
-export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour)[]): HeatCell[] {
+/** Every cell in order: day after day from a Sunday 52 weeks back or the one a year starts after, or hour after hour from Sunday's first. */
+export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour)[], year?: number): HeatCell[] {
   const cells: HeatCell[] = [];
   if (!rows.length) return cells;
   if (by === "day") {
@@ -75,12 +78,16 @@ export function heatCells(by: "day" | "hour", rows: readonly (HeatDay | HeatHour
       if (!Number.isNaN(at)) known.set(at, row);
     }
     if (!known.size) return cells;
-    let last = -Infinity;
-    for (const at of known.keys()) last = Math.max(last, at);
-    const first = last - (new Date(last).getUTCDay() + (WEEKS - 1) * 7) * DAY;
+    let latest = -Infinity;
+    for (const at of known.keys()) latest = Math.max(latest, at);
+    const start = year === undefined ? -Infinity : Date.UTC(year, 0, 1);
+    const last = year === undefined ? latest : Math.min(latest, Date.UTC(year, 11, 31));
+    if (last < start) return cells;
+    const first = year === undefined ? last - (new Date(last).getUTCDay() + (WEEKS - 1) * 7) * DAY : start - new Date(start).getUTCDay() * DAY;
     for (let at = first; at <= last; at += DAY) {
-      const row = known.get(at);
-      cells.push({ row, value: row?.value ?? 0, step: 0, day: new Date(at).toISOString().slice(0, 10), weekday: new Date(at).getUTCDay(), hour: 0 });
+      const isOut = at < start;
+      const row = isOut ? undefined : known.get(at);
+      cells.push({ row, value: row?.value ?? 0, step: 0, day: new Date(at).toISOString().slice(0, 10), weekday: new Date(at).getUTCDay(), hour: 0, isOut, isLatest: at === latest });
     }
   } else {
     for (let i = 0; i < 7 * HOURS; i++) cells.push({ value: 0, step: 0, weekday: Math.floor(i / HOURS), hour: i % HOURS });
@@ -126,12 +133,18 @@ export type HeatGrid = ReturnType<typeof heatGrid>;
 
 /**
  * Where the cells stand in a plot of a size chart.css sets. A year that fits fills the width. Where it doesn't, the cells keep
- * their least size and the oldest weeks are left out. In a wide week of hours the cells are wider than tall. Edges fall on whole pixels of the screen, so every cell is as large.
+ * their least size, and the grid is wider than its plot, which scrolls to the rest. Of a calendar `year` the days to come are drawn too. In a wide week of hours the cells are wider than tall. Edges fall on whole pixels of the screen, so every cell is as large.
  */
-export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: number, height: number) {
+export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: number, height: number, year?: number) {
   const isDay = by === "day";
-  const most = isDay ? WEEKS : HOURS;
+  const count = cells.length;
+  const firstDay = Date.parse(cells[0]?.day ?? "");
+  /** Every cell drawn: up to the latest, or to the end of the year. */
+  const whole = year === undefined || !count ? count : (Date.UTC(year, 11, 31) - firstDay) / DAY + 1;
+  const weeks = Math.max(WEEKS, Math.ceil(whole / 7));
+  const most = isDay ? weeks : HOURS;
   const isWhole = !isDay || !height || width / height > WEEKS / 7 - 0.05;
+  /** How many fit at once. */
   const columns = isWhole ? most : Math.max(1, Math.min(most, Math.floor((width + GAP) / ((height + GAP) / 7) + 0.01)));
   const dots = globalThis.devicePixelRatio || 1;
   const size = Math.max(1, Math.floor(((width + GAP) / columns - GAP) * dots + 0.01) / dots);
@@ -141,44 +154,54 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
   const xOf = (column: number) => snap(column * pitch);
   const linePitch = Math.min(pitch, (height - tall) / 6);
   const yOf = (line: number) => snap(line * linePitch);
-  /** The first cell shown. */
-  const first = isDay ? (WEEKS - columns) * 7 : 0;
-  const count = cells.length;
-  const placeOf = (i: number) => (isDay ? { x: xOf(Math.floor((i - first) / 7)), y: yOf(i % 7) } : { x: xOf(i % HOURS), y: yOf(Math.floor(i / HOURS)) });
+  /** All of the grid, as wide as the plot or wider. */
+  const full = Math.max(width, snap((most - 1) * pitch) + size);
+  /** The first cell of the year. */
+  const start = Math.max(0, cells.findIndex((cell) => !cell.isOut));
+  const placeOf = (i: number) => (isDay ? { x: xOf(Math.floor(i / 7)), y: yOf(i % 7) } : { x: xOf(i % HOURS), y: yOf(Math.floor(i / HOURS)) });
   const near = (v: number, end: number, step: number) => Math.min(end, Math.max(0, Math.floor((v + GAP / 2) / (step || 1))));
 
   const lines = [1, 3, 5].map((line) => ({ at: height ? 1 - (yOf(line) + tall / 2) / height : 1 - (line + 0.5) / 7, label: weekdayName(line, "short") }));
-  const heads: { at: number; label: string }[] = [];
-  if (width && count) {
+  /** The months or hours over a plot scrolled by `left`. */
+  const headsAt = (left: number) => {
+    const heads: { at: number; label: string }[] = [];
+    if (!width || !count) return heads;
     if (isDay) {
       // A month is named over the week its first day is in, with 12 of air before it. January is its year, so two in one
       // chart are never alike, and takes the place of a December too close to it.
       let free = 0;
-      for (let i = first; i < count; i++) {
-        const day = cells[i]?.day;
-        if (!day?.endsWith("-01")) continue;
+      for (let i = start; i < whole; i++) {
+        const x = placeOf(i).x - left;
+        if (x < -1 || x > width - size + 1) continue;
+        const day = new Date(firstDay + i * DAY).toISOString().slice(0, 10);
+        if (!day.endsWith("-01")) continue;
         const isYear = day.endsWith("-01-01");
         const label = sayDate(Date.parse(day), { ...(isYear ? { year: "numeric" } : { month: "short" }), timeZone: "UTC" });
-        const from = Math.min(placeOf(i).x, width - label.length * 8);
+        const from = Math.min(x, width - label.length * 8);
         if (from < free && !(isYear && heads.pop())) continue;
-        heads.push({ at: placeOf(i).x / width, label });
+        heads.push({ at: x / width, label });
         free = from + label.length * 8 + 12;
       }
     } else for (const hour of [0, 6, 12, 18]) heads.push({ at: xOf(hour) / width, label: hourName(hour, false) });
-  }
+    return heads;
+  };
 
   return {
-    first,
+    full,
+    /** How far it is scrolled at first: to the latest day at the end, or not at all where a year has only begun. */
+    rest: Math.max(0, Math.min(full, placeOf(Math.max(0, count - 1)).x + size) - width),
+    /** How far to scroll so that a cell stands in the plot, from where it is. */
+    reveal: (i: number, left: number) => Math.max(placeOf(i).x + size - width, Math.min(left, placeOf(i).x)),
     /** How wide a cell is, and how tall. */
     size,
     tall,
     placeOf,
     lines,
-    heads,
+    headsAt,
     /** A stroke across each day off that had nothing on it. */
     off: cells
       .map((cell, i) => {
-        if (i < first || cell.step || !offOf(cell)) return "";
+        if (cell.step || !offOf(cell)) return "";
         const { x, y } = placeOf(i);
         return `M${x},${y + tall}L${x + size},${y}`;
       })
@@ -189,29 +212,33 @@ export function heatGrid(by: "day" | "hour", cells: readonly HeatCell[], width: 
       const bands = ["", "", ""];
       const [across, down] = [size / BITS, tall / BITS];
       cells.forEach((cell, i) => {
-        if (i < first) return;
+        if (i < start) return;
         const { x, y } = placeOf(i);
         if (cell.step < 4) paths[cell.step] += `M${x},${y}h${size}v${tall}h${-size}z`;
         else for (const bit of BAND_BITS) bands[bit.band] += `M${x + bit.x * across},${y + bit.y * down}h${bit.length * across}v${down}h${-bit.length * across}z`;
       });
+      for (let i = count; i < whole; i++) {
+        const { x, y } = placeOf(i);
+        paths[0] += `M${x},${y}h${size}v${tall}h${-size}z`;
+      }
       return [...paths.map((d, step) => ({ step, band: undefined, d })), ...bands.map((d, band) => ({ step: 4, band, d }))].filter((path) => path.d);
     })(),
-    /** The cell under a point. None where no day has come yet. */
+    /** The cell under a point of the grid. None where no day has come yet, or before the year. */
     cellAt(x: number, y: number): number | null {
-      const column = near(x, columns - 1, pitch);
+      const column = near(x, most - 1, pitch);
       const line = near(y, 6, linePitch);
-      const i = isDay ? first + column * 7 + line : line * HOURS + column;
-      return i < count ? i : null;
+      const i = isDay ? column * 7 + line : line * HOURS + column;
+      return i >= start && i < count ? i : null;
     },
     /** The cell a key moves to: across to the next week or hour, down to the next day. At an edge it stays. */
     move(key: string, now: number | null): number | undefined {
       const [across, down] = isDay ? [7, 1] : [1, HOURS];
-      if (key === "Home") return first;
+      if (key === "Home") return start;
       if (key === "End") return count - 1;
       const by = { ArrowRight: across, ArrowLeft: -across, ArrowDown: down, ArrowUp: -down }[key];
       if (!by) return undefined;
-      if (now === null || now < first) return by > 0 ? first : count - 1;
-      return now + by >= first && now + by < count ? now + by : now;
+      if (now === null || now < start) return by > 0 ? start : count - 1;
+      return now + by >= start && now + by < count ? now + by : now;
     },
   };
 }

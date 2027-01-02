@@ -45,7 +45,7 @@ export default function Page() {
           columns={[{ name: "phoneHeader", nowrap: true }, { name: "On a phone" }, { name: "For" }]}
           rows={[
             ["bar", "The logo, the main action and the menu over the page", "Sites, docs"],
-            ["title", "The menu before the page’s title and the main action’s icon at the end of its line, held there while the work scrolls. A swipe toward the end opens the menu from anywhere on the page, and one back closes it. sidebarSearch brand puts the search beside the action in the open menu", "Apps where every page has a Heading"],
+            ["title", "The menu before the page’s title, held there while the work scrolls. The open menu keeps the main action and the search at its foot while the places scroll. A swipe toward the end opens the menu from anywhere on the page, and one back closes it.", "Apps where every page has a Heading"],
           ]}
         />
       </Section>

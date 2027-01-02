@@ -73,7 +73,7 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
-  // The page's own icons before the main action, the last with a tooltip.
+  // The page's own icons at the end of its title's row, the last with a tooltip.
   phoneHeaderIcons: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
@@ -81,7 +81,7 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
-  // A primary action alone over the places: a filled row on a desk, an icon in ink on a phone.
+  // A primary action alone over the places: a filled row on a desk, at the foot of the open menu on a phone.
   primaryAction: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
@@ -90,13 +90,14 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
-  // The search beside the logo: in the sidebar on a desk, in the open menu's top line on a phone.
+  // The search: beside the logo in the sidebar on a desk, at the foot of the open menu on a phone.
   phoneSearch: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" sidebarSearch="brand"
       search={<Command icon={<svg viewBox="0 0 16 16" />} placeholder="Jump to…" items={[{ group: "Pages", title: "Logs", href: "#logs" }]} />}
       actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
       links={[{ name: "Inbox", icon: <svg viewBox="0 0 16 16" />, href: "#inbox" }]}
-      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}>
+      nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "#logs" }] }], current: "#logs" }}
+      account={{ name: "ada", href: "#ada", avatar: {}, items: [{ name: "Settings", href: "#settings" }] }}>
       <Heading title="Work" />
     </Page>
   ),
@@ -238,6 +239,16 @@ const scenes = {
       <Heatmap label="New year" by="day" data={[{ day: "2026-12-30", value: 0, off: "Away" }, { day: "2026-12-31", value: 2, messages: 2, commits: 0, off: "Away" }, { day: "2027-01-01", value: 5, messages: 4, commits: 1 }]} parts={[{ key: "messages", name: "Messages" }, { key: "commits", name: "Commits" }]} partial />
     </div>;
   },
+  // Two years of days, and one of them at a time.
+  heatYears: () => {
+    const [year, setYear] = useValue(2026);
+    window.showYear = (next) => setYear(() => next);
+    const days = Array.from({ length: 367 }, (_, i) => ({ day: new Date(Date.parse("2026-01-01") + i * 864e5).toISOString().slice(0, 10), value: i % 10 }));
+    return <div id="heat" style={{ width: "342px" }}>
+      <Heatmap label="Days" by="day" data={days} year={year()} partial onSelect={(row) => tell("day")(row.day)} />
+      <div style={{ height: "4000px" }} />
+    </div>;
+  },
   // Something lies over the page, and goes away under a mouse that stands still.
   stillMouse: () => {
     const [isCovered, cover] = useValue(true);
@@ -370,6 +381,18 @@ const scenes = {
         panel={<I.SidePanel open={open()} onClose={() => setOpen(false)} title="Thread" foot={box("Reply")}><Text>First</Text></I.SidePanel>}>
         <I.ChatWorkspace label="Chat" toolbar={<Heading title="General" />} prompt={box("Message")}>
           <div style={{ height: "2000px" }}>Messages</div>
+        </I.ChatWorkspace>
+      </Page>
+    );
+  },
+  // An app's screen: its first load comes at once, and what it waits for later fades in under the title.
+  pageFades: () => {
+    const [step, setStep] = useValue(0);
+    window.next = () => setStep((n) => n + 1);
+    return (
+      <Page layout="screen" waiting={step() < 1} header="side" home="#" brand={{ logo: "App", href: "#", label: "App" }} nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}>
+        <I.ChatWorkspace label="Inbox" toolbar={<Heading title="Inbox" />}>
+          {step() > 1 ? <div id="late">Rows</div> : null}
         </I.ChatWorkspace>
       </Page>
     );

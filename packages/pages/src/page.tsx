@@ -587,6 +587,11 @@ export function Header(props: {
     if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]:not([data-keep-nav-open])')) close(false);
   };
 
+  // The main action at the menu's foot leads somewhere else, unless it opens a list of its own.
+  const closeForMain = (e: MouseEvent) => {
+    if (e.target instanceof Element && e.target.closest("button:not([aria-haspopup])")) close(false);
+  };
+
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
   // the menu instead of running past the window's edge. The width the full row needs is kept from when it was shown, so
   // the header turns back only once that much room is there.
@@ -710,7 +715,7 @@ export function Header(props: {
         >
           {isAtStart ? <div className="interspan-menu-brand"><HomeMark brand={props.brand} home={props.home} name={props.name} maker={props.maker} scope={props.scope} /></div> : null}
           {props.apps ? <AppRows apps={props.apps} /> : null}
-          {props.search ? <div className="interspan-menu-phone">{props.search}</div> : null}
+          {props.search && !isAtStart ? <div className="interspan-menu-phone">{props.search}</div> : null}
           <nav className="interspan-nav" aria-label={say("Menu")}>
             {menuLinks.length ? (
               <div className="interspan-menu-phone">
@@ -741,6 +746,17 @@ export function Header(props: {
               <ModeSwitch />
             </div>
           ) : null}
+          {isAtStart && (props.actions || props.search || props.account?.href) ? (
+            <div className="interspan-menu-foot">
+              {props.actions ? <div className="interspan-menu-main" onClick={closeForMain}>{props.actions}</div> : null}
+              {props.search || props.account?.href ? (
+                <div className="interspan-menu-tools">
+                  {props.search}
+                  {props.account?.href ? <Anchor className="interspan-menu-self" href={props.account.href} aria-label={props.account.name}><Avatar name={props.account.name} src={props.account.avatar?.src} /></Anchor> : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </>
@@ -755,7 +771,7 @@ function AccountRows(props: { account: Account }) {
     <nav className="interspan-nav" aria-label={say("Account")}>
       <ul>
         {account.href ? (
-          <li>
+          <li className="interspan-menu-me">
             <Anchor href={account.href} data-icon={flag(!!account.avatar)} data-tag={account.tag ? "" : undefined}>
               {account.avatar ? <span className="interspan-nav-icon"><Avatar name={account.name} src={account.avatar.src} /></span> : null}
               <span>{account.name}</span>
@@ -979,11 +995,11 @@ type PageShape =
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
        * of the others, which open in place. At the top of the menu under the desktop width. */
       apps?: AppSwitch;
-      /** Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row. */
+      /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
-       * title, for an app: the menu's button stands before the title and the main action, as its icon, at the line's end, and
-       * both hold there while the work scrolls; the logo is in the open menu. From a tablet down the menu comes in from the start, by its
+       * title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has
+       * the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its
        * button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or
        * as a workspace's toolbar. */
       phoneHeader?: "bar" | "title";
@@ -1055,6 +1071,9 @@ export function Page(props: PageShape & {
   /** The reader's theme stands along the foot of the page, behind the work: for a page with little on it, such as an app's
    * home. In no theme there is nothing. */
   scene?: boolean;
+  /** While what the page opens with is on its way: all of it is laid out but not shown, then fades in whole instead of part
+   * by part. For the first load alone, and never for long: show the page as it is after a second. PageProgress stands outside it. */
+  waiting?: boolean;
   /** For a marketing page: on a desktop every size grows with the window, as the lab does, so a wide screen reads at a
    * laptop's proportion. Leave it out for an app or docs, where a part is the same size on every screen. */
   fluid?: boolean;
@@ -1101,7 +1120,7 @@ export function Page(props: PageShape & {
   const isUnderBar = props.header === "both";
   const isSide = props.header === "side" || isUnderBar;
   return (
-    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-phone-header={props.phoneHeader} data-sidebar-search={props.sidebarSearch} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
+    <div ref={page} className="interspan interspan-page" data-header={isSide ? "side" : undefined} data-bar={flag(isUnderBar)} data-phone-header={props.phoneHeader} data-sidebar-search={props.sidebarSearch} data-mode={props.mode} data-frame={flag(hasNav && !isSide)} data-rail={props.rail?.width} data-footer={props.footer?.position} data-layout={props.layout ?? "document"} data-width={props.width} data-waiting={flag(props.waiting)} data-interspan-fluid={flag(props.fluid || props.layout === "door")}>
       {isSide ? (
         <a className="interspan-page-skip" href="#main" onClick={skipToMain}>
           {say("Skip to content")}

@@ -2241,12 +2241,12 @@
   },
   "sidebarSearch": {
    "required": false,
-   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row.",
+   "doc": "Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row.",
    "type": "row, brand"
   },
   "phoneHeader": {
    "required": false,
-   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and the main action, as its icon, at the line's end, and both hold there while the work scrolls; the logo is in the open menu. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
+   "doc": "Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or as a workspace's toolbar.",
    "type": "title, bar"
   },
   "secondary": {
@@ -2337,6 +2337,11 @@
   "scene": {
    "required": false,
    "doc": "The reader's theme stands along the foot of the page, behind the work: for a page with little on it, such as an app's home. In no theme there is nothing.",
+   "type": "boolean"
+  },
+  "waiting": {
+   "required": false,
+   "doc": "While what the page opens with is on its way: all of it is laid out but not shown, then fades in whole instead of part by part. For the first load alone, and never for long: show the page as it is after a second. PageProgress stands outside it.",
    "type": "boolean"
   },
   "fluid": {
@@ -4966,6 +4971,11 @@
    "doc": "A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing.",
    "type": ""
   },
+  "year": {
+   "required": false,
+   "doc": "A calendar year, January to December, in place of the last year. `data` can hold more than one.",
+   "type": ""
+  },
   "partial": {
    "required": false,
    "doc": "The latest day is still running: it is outlined, and called so far.",
@@ -4973,7 +4983,7 @@
   },
   "onSelect": {
    "required": false,
-   "doc": "A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing.",
+   "doc": "A cell clicked, or Enter on the one in focus. A cell with no row chooses nothing, and a finger only shows its numbers.",
    "type": ""
   }
  },
