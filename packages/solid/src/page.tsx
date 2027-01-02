@@ -34,6 +34,8 @@ export type NavGroup = {
   /** Show an add button beside the heading, including in the mobile menu. */
   onAction?: () => void;
   actionLabel?: string;
+  /** What can be done with the group itself: a menu beside its name, also on right click. */
+  actions?: MenuItem[];
 } & ({ href?: string; open?: never; onOpenChange?: never } | { open: boolean; onOpenChange: (open: boolean) => void; href?: never });
 /** A named group of plain links, such as a footer column. */
 export type LinkGroup = { name: string; items: { name: string; href: string }[] };
@@ -153,7 +155,12 @@ function NavName(props: { group: NavGroup; list: string; isAlone: boolean; close
   // A group with no name and nothing to add is its rows alone, with no empty line over them.
   return (
     <Show when={props.group.name || props.group.onAction}>
-    <div class="interspan-nav-name" data-alone={flag(props.isAlone)}>
+    <div
+      class="interspan-nav-name"
+      data-alone={flag(props.isAlone)}
+      onContextMenu={(event) => { if (props.group.actions?.length) navContext(event); }}
+      onKeyDown={(event) => { if (props.group.actions?.length && isMenuKey(event)) navContext(event); }}
+    >
       <Text as="div" size="label" tone="secondary">
         <Show
           when={props.group.open !== undefined}
@@ -169,6 +176,9 @@ function NavName(props: { group: NavGroup; list: string; isAlone: boolean; close
           </button>
         </Show>
       </Text>
+      <Show when={props.group.actions?.length}>
+        <NavActions name={props.group.name} items={props.group.actions!} />
+      </Show>
       {props.group.onAction ? (
         <Button
           size="small"
@@ -461,9 +471,24 @@ function NavTree(props: { id?: string; items: NavItem[]; here: string | undefine
   );
 }
 
+/** The menu of a row or of a group, beside its name. */
+function NavActions(props: { name: string; items: MenuItem[] }) {
+  return (
+    <span class="interspan-nav-actions">
+      <Menu label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
+        </svg>
+      } />
+    </span>
+  );
+}
+
+const isMenuKey = (event: { key: string; shiftKey: boolean }) => event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+
 // Context-click and keyboard commands use the same menu as the touch button.
-function navContext(event: { currentTarget: HTMLAnchorElement; preventDefault: () => void }) {
-  const button = event.currentTarget.nextElementSibling?.querySelector<HTMLButtonElement>(".interspan-menu-opener");
+function navContext(event: { currentTarget: HTMLElement; preventDefault: () => void }) {
+  const button = event.currentTarget.closest(".interspan-nav-name, li")?.querySelector<HTMLButtonElement>(":scope > .interspan-nav-actions .interspan-menu-opener");
   if (!button) return;
   event.preventDefault();
   if (button.getAttribute("aria-expanded") !== "true") button.click();
@@ -502,7 +527,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         aria-current={props.item.href === props.here ? "page" : undefined}
         onContextMenu={actions().length ? navContext : undefined}
         onKeyDown={event => {
-          if (actions().length && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+          if (actions().length && isMenuKey(event)) {
             navContext(event);
           } else if (event.key === "F2" && canRename()) {
             event.preventDefault();
@@ -527,13 +552,7 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         <Show when={props.item.badge}>{(badge) => <span class="interspan-nav-badge"><Badge tone={badge().tone}>{badge().label}</Badge></span>}</Show>
       </Anchor>
       <Show when={actions().length}>
-        <span class="interspan-nav-actions">
-          <Menu label={say("Actions for {name}", { name: props.item.name })} items={actions()} icon={
-            <svg viewBox="0 0 16 16" fill="currentColor">
-              <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
-            </svg>
-          } />
-        </span>
+        <NavActions name={props.item.name} items={actions()} />
       </Show>
     </>
   );
