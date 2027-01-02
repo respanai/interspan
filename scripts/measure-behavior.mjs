@@ -61,9 +61,14 @@ const uses = {
     await is("There is no logo over the work", logo, false);
     const shown = () => getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility;
     await is("At the top the title is the page's own", shown, "hidden");
+    await is("and no paper lies over it", () => getComputedStyle(document.querySelector(".interspan-header")).borderImageSource, "none");
     await p.evaluate(() => window.scrollTo(0, 600));
     await p.waitForFunction(() => document.querySelector(".interspan-header").hasAttribute("data-scrolled"));
     await is("Scrolled, the row holds the title", () => [getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility, document.querySelector(".interspan-header").dataset.title].join(), "visible,Recall on the very longest calls");
+    await is("Its paper and its fade reach the window's edges, over what hangs out of the column", () => {
+      const header = document.querySelector(".interspan-header"), box = header.getBoundingClientRect(), reaches = (part) => { const s = getComputedStyle(header, part); return parseFloat(s.left) === -box.left && parseFloat(s.right) === -box.left; };
+      return [box.left > 0, reaches("::before"), reaches("::after"), document.documentElement.scrollWidth <= window.innerWidth].join();
+    }, "true,true,true,true");
     await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 64].join(); }, "true,true");
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has the logo at its head", logo, true);
@@ -190,6 +195,35 @@ const uses = {
     const at = await phone.evaluate(() => [...document.querySelectorAll(".interspan-heading-actions .interspan-button svg")].map((e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b));
     await phone.close();
     await is("The page's icons stand one target apart, with no room left for an action", (at) => at.map((x, i) => Math.round(x - (at[i - 1] ?? 0))).slice(1).join(), "44", at);
+  },
+  async updateButton(p, is) {
+    const button = p.getByRole("button", { name: "Reload to update", exact: true });
+    await p.setViewportSize({ width: 1300, height: 800 });
+    await is("There is one on a desk", (n) => n, 1, await button.count());
+    await is("It is as wide as a row, over the account", () => {
+      const box = (selector) => document.querySelector(`.interspan-sidebar ${selector}`).getBoundingClientRect();
+      const b = box(".interspan-update"), row = box(".interspan-nav a");
+      return [b.left - row.left, b.right - row.right, b.bottom < box(".interspan-sidebar-foot").top].join();
+    }, "0,0,true");
+    await button.click();
+    await is("A press brings the version", () => window.told.join(), "update");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("There is one on a phone", (n) => n, 1, await button.count());
+    await is("It says its word, and stands after the title, at the row's end", () => {
+      const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+      const b = box(".interspan-header .interspan-update"), title = box(".interspan-heading-title"), row = box(".interspan-page-main");
+      return [document.querySelector(".interspan-header .interspan-update-name").checkVisibility(), title.right <= b.left, Math.abs(b.right - row.right) <= 1, Math.abs(b.top + b.height / 2 - 32) <= 1].join();
+    }, "true,true,true,true");
+    await is("The page's icons end before it, targets and all", () => getComputedStyle(document.querySelector(".interspan-page")).getPropertyValue("--interspan-page-hang").trim(), "0%");
+    await p.getByRole("button", { name: "Menu" }).click();
+    await is("The open menu has one too", (n) => n, 1, await button.count());
+  },
+  async updateButtonTight(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("Beside a long title it is the rocket alone", () => {
+      const b = document.querySelector(".interspan-header .interspan-update"), title = document.querySelector(".interspan-heading-title").getBoundingClientRect();
+      return [b.querySelector("span").checkVisibility(), b.offsetWidth === b.offsetHeight, title.right <= b.getBoundingClientRect().left].join();
+    }, "false,true,true");
   },
   async primaryAction(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
@@ -1151,7 +1185,7 @@ const uses = {
       const view = window.visualViewport;
       for (const [name, value] of Object.entries({ height, offsetTop: top, pageTop: top, scale })) Object.defineProperty(view, name, { configurable: true, value });
       view.dispatchEvent(new Event("resize"));
-    }, [height, top, scale]);
+    }, [height, top, scale]).then(() => p.waitForTimeout(100));
     const box = (label) => { const at = (e) => Math.round(e.getBoundingClientRect().bottom); return at(document.querySelector(`[aria-label="${label}"]`).closest(".interspan-promptbox")); };
     const title = () => Math.round(document.querySelector(".interspan-heading-title").getBoundingClientRect().top);
     const [low, high] = [await p.evaluate(box, "Message"), await p.evaluate(title)];
@@ -1177,6 +1211,47 @@ const uses = {
     await phone.getByRole("button", { name: "Send" }).first().tap();
     await is("Send by touch keeps the keyboard", (read) => read, "send Message", await phone.evaluate(() => `${window.told.join()} ${document.activeElement.getAttribute("aria-label")}`));
     await phone.close();
+    // An iPhone says nothing until its keyboard stands or is gone, so the box goes ahead. In every frame box and words are one piece, and the title holds still.
+    const iphone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Safari" });
+    await iphone.goto(p.url());
+    await iphone.evaluate(() => {
+      window.show("keyboard");
+      const top = (selector) => document.querySelector(selector).getBoundingClientRect().top;
+      window.keyboard = (height) => {
+        Object.defineProperty(visualViewport, "height", { configurable: true, value: height });
+        visualViewport.dispatchEvent(new Event("resize"));
+      };
+      // What the browser sees of the field when it has the focus, to slide the page or leave it.
+      addEventListener("focusin", (e) => (window.looked = e.target.getBoundingClientRect().bottom < 460));
+      window.ride = async (act, height) => {
+        const scroller = document.querySelector("[data-interspan-canvas]");
+        scroller.scrollTop = 1e4;
+        act?.();
+        const seen = [];
+        const until = performance.now() + 600;
+        window.setTimeout(() => window.keyboard(height), 320);
+        while (performance.now() < until) {
+          seen.push([".interspan-promptbox", "[data-interspan-canvas] div", ".interspan-heading-title"].map(top));
+          await new Promise(requestAnimationFrame);
+        }
+        const spread = (all) => Math.round(Math.max(...all) - Math.min(...all));
+        const boxes = seen.map(([box]) => box);
+        const ways = new Set(boxes.slice(1).map((box, i) => Math.sign(Math.round(box - boxes[i]))).filter(Boolean));
+        return `${Math.round(boxes.at(-1) - boxes[0])} apart ${spread(seen.map(([box, words]) => box - words))} title ${spread(seen.map((at) => at[2]))} ways ${ways.size} steps ${new Set(boxes.map(Math.round)).size > 4}`;
+      };
+    });
+    const same = (it) => it;
+    let riding = iphone.evaluate(() => window.ride(null, 460));
+    await iphone.getByLabel("Message", { exact: true }).tap();
+    await is("On an iPhone box and words rise as one piece", same, "-340 apart 0 title 0 ways 1 steps true", await riding);
+    await is("And the browser has no reason to slide the page", same, true, await iphone.evaluate(() => window.looked));
+    await is("They come down as one, before it says so", same, "340 apart 0 title 0 ways 1 steps true", await iphone.evaluate(() => window.ride(() => document.activeElement.blur(), 800)));
+    riding = iphone.evaluate(() => window.ride(null, 800));
+    await iphone.getByLabel("Message", { exact: true }).tap();
+    await riding;
+    await iphone.waitForTimeout(700);
+    await is("With keys on a desk the box goes back down", same, low, await iphone.evaluate(box, "Message"));
+    await iphone.close();
   },
   // On a phone every row, the names and the totals stand on the same columns, whatever each one says.
   async underTable(p, is) {
@@ -1193,6 +1268,7 @@ const uses = {
     for (const [width, want] of [[1000, "1,1,1,1,1,1"], [390, "1,1,1,1,1"], [320, "1,1,1,1,1"]]) {
       await p.setViewportSize({ width, height: 900 });
       await is(`Each column of a table is one line at ${width}`, columns, want);
+      if (width < 640) await is(`A row draws its lines once at ${width}, the last one too`, () => [...document.querySelectorAll("table[data-under] :is(tbody, tfoot) > tr > *")].filter((cell) => { const { borderTopWidth, borderBottomWidth } = getComputedStyle(cell); return parseFloat(borderTopWidth) || parseFloat(borderBottomWidth); }).length, 0);
       await is(`What crosses the table is as wide as it at ${width}`, () => { const wide = document.querySelector("table").getBoundingClientRect().width; return [...document.querySelectorAll(innerWidth < 640 ? "[data-under]:not(table, :empty), [colspan]" : "[colspan]")].filter((e) => Math.abs(e.getBoundingClientRect().width - wide) > 1).length; }, 0);
     }
   },

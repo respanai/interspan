@@ -27,6 +27,7 @@
   --interspan-color-honor-1: oklch(0.75 0.14 355);
   --interspan-color-honor-2: oklch(0.72 0.14 305);
   --interspan-color-honor-3: oklch(0.75 0.11 195);
+  --interspan-color-update: oklch(0.56 0.19 268);
   --interspan-color-honor-ground: oklch(0.145 0 90);
   --interspan-color-honor-ink: oklch(1 0 90);
   --interspan-color-bg: var(--interspan-color-gray-1);
@@ -246,6 +247,7 @@
   --interspan-color-honor-1: oklch(0.62 0.16 355);
   --interspan-color-honor-2: oklch(0.56 0.15 305);
   --interspan-color-honor-3: oklch(0.6 0.1 195);
+  --interspan-color-update: oklch(0.56 0.19 268);
   --interspan-color-honor-ground: oklch(1 0 90);
   --interspan-color-honor-ink: oklch(0.145 0 90);
   --interspan-color-bg: var(--interspan-color-gray-1);
@@ -335,6 +337,7 @@
   --interspan-color-honor-1: oklch(0.75 0.14 355);
   --interspan-color-honor-2: oklch(0.72 0.14 305);
   --interspan-color-honor-3: oklch(0.75 0.11 195);
+  --interspan-color-update: oklch(0.56 0.19 268);
   --interspan-color-honor-ground: oklch(0.145 0 90);
   --interspan-color-honor-ink: oklch(1 0 90);
   --interspan-color-bg: var(--interspan-color-gray-1);

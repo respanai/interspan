@@ -95,6 +95,7 @@ export default function Page() {
             ["scope", "With header side or both. The workspace and project shown, as one control. See The scope"],
             ["card", "With header side or both. The workspace in brief above the account: an href, up to two figures and the other app"],
             ["secondary", "With header side or both. Rows above the account: name, icon, and href for a page (Docs, Support) or onSelect for a step done here (Retry connection)"],
+            ["update", "With header side. A new version waits: name (Reload to update), short (Update) and onSelect. One blue button with a rocket, over the account and, under 1100 px, in the header."],
             ["account", "With header side or both. Who is signed in: name, their picture (avatar), items as Menu takes them, and href for their own page, which the picture and name then open"],
             ["attention", "What in the contents waits for this person, in words: “2 need attention”. On a phone the menu button wears a mark and reads it out."],
             ["sidebarSearch", "With header both. The search stands in the sidebar in place of the header."],

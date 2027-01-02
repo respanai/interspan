@@ -34,6 +34,7 @@ export function Award(props: {
       /** The picture, one of the honors' own. */
       art: HonorArt;
       showName?: true;
+      showCount?: never;
     }
   | {
       /** How hard it is to earn, which sets its color however often it was: common a dull brown, rare blue, epic purple over pink, legendary bands of pink, purple and teal. */
@@ -42,11 +43,14 @@ export function Award(props: {
       art: AwardArt;
       /** The name stands beside it. */
       showName?: boolean;
+      /** The picture alone: how many right after it, as one thing that never parts over two lines. A streak's flame and its days. */
+      showCount?: boolean;
     }
   | {
       tier?: never;
       art: AwardArt;
       showName?: boolean;
+      showCount?: boolean;
     }
 )) {
   const at = () => awardLevel(props.count);
@@ -78,6 +82,9 @@ export function Award(props: {
                 <Progress count={props.count} />
               </Show>
             </span>
+          </Show>
+          <Show when={props.showCount && !props.showName}>
+            <span class="interspan-award-beside" aria-hidden="true">{props.count}</span>
           </Show>
         </span>
       }

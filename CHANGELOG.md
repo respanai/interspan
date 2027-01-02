@@ -4,9 +4,9 @@ Semantic versions. Before 1.0, a minor can break.
 
 ## 0.205.0 (2027-01-02)
 
-What a page can do, beside its title
+A new version that is hard to miss
 
-- PageActions: a page's views, filters, search and buttons in a Heading's `actions`, in one order on every page. On a phone they are icons on the title's line, and the search opens a field under it.
+- Page: `update` is a blue button with a rocket that lifts off as it comes and under a pointer. In the sidebar it stands over the account; on a phone it is in the title's row, as its word and the rocket, or the rocket alone where the title needs the room.
 - The same in `@interspan/solid`.
 
 ## 0.204.0 (2027-01-02)
