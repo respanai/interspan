@@ -138,7 +138,7 @@ export default function Page() {
             ["items[].name, href", "The page", "Required"],
             ["items[].items, open", "Pages under a page, shown while you are on it or one of them. open keeps them in view from everywhere, such as a channel’s threads; a closed group leaves the unread ones."],
             ["items[].method", "An endpoint’s method, after its name in its own color"],
-            ["items[].badge", "label and tone: a status beside the name. unread sets the name in bold ink. While unread rows are out of sight, a button at that edge of the sidebar or menu says how many and goes to the nearest."],
+            ["items[].badge", "label and tone: a status beside the name. unread sets the name in bold ink. While unread rows are out of sight, a button at that edge of the sidebar or menu says how many and goes to the nearest. links[].unread is not counted there."],
             ["items[].strong", "The name in bold ink without a badge, for a page whose icon already says that it waits for you"],
             ["items[].actions", "A menu, opened with the ellipsis, right click or Shift F10"],
             ["items[].rename", "Edits the name in place: label names the field, onSave gets the trimmed text. Throw an Error to keep the draft and show its message."],

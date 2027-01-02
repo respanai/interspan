@@ -142,7 +142,7 @@ function SocialList(props: { className: string; items: SocialLink[] }) {
 /** A list of links in the Nav's own style. The page you are on is in ink. */
 function NavList(props: { items: HeaderLink[] }) {
   return (
-    <ul>
+    <ul data-places="">
       {props.items.map((i) => (
         <li key={i.href}>
           <Anchor href={i.href} aria-current={i.current ? "page" : undefined} data-icon={flag(!!i.icon)} data-badge={flag(!!i.unread)}>

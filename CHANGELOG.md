@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.221.0 (2027-01-02)
+
+A person's picture as one of the icons
+
+- Avatar: `size="icon"` is as large as an icon, with one letter, so a column of marks that has a person in it keeps one edge.
+- The same in `@interspan/solid`.
+
 ## 0.220.0 (2027-01-02)
 
 Tags that say how a thing stands, and two more marks

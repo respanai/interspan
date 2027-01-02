@@ -146,7 +146,7 @@ function SocialList(props: { class: string; items: SocialLink[] }) {
 /** A list of links in the Nav's own style. The page you are on is in ink. */
 function NavList(props: { items: HeaderLink[] }) {
   return (
-    <ul>
+    <ul data-places="">
       <Keyed each={props.items} by={(i) => i.name}>
         {(i) => (
           <li>
