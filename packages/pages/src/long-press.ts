@@ -109,12 +109,17 @@ export function onLongPress(button: HTMLElement, open: () => void): () => void {
   };
 }
 
-/** Shows `sheet` over the page and lets a finger drag it down and away. Its list scrolls first, and the page behind never moves. */
+/** Shows `sheet` over the page and lets a finger drag it down and away. */
 export function raiseSheet(sheet: HTMLElement, close: () => void): () => void {
   if (typeof sheet.showPopover === "function" && !sheet.matches(":popover-open")) sheet.showPopover();
+  return dragSheet(sheet, ".interspan-picker-list", close);
+}
+
+/** Lets a finger drag a sheet at the window's foot down and away. What `scrolls` in it scrolls first, and the page behind never moves. */
+export function dragSheet(sheet: HTMLElement, scrolls: string, close: () => void): () => void {
   let from: number | undefined;
   let by = 0;
-  const list = () => sheet.querySelector(".interspan-picker-list");
+  const list = () => sheet.querySelector(scrolls);
   const start = (e: TouchEvent) => {
     from = e.touches.length === 1 && !list()?.scrollTop ? e.touches[0]?.clientY : undefined;
     by = 0;
