@@ -58,5 +58,6 @@ for (const entry of entries) {
     components[entry.endsWith("docs/index.ts") ? `docs/${exported.name}` : exported.name] = props;
   }
 }
-writeFileSync(join(root, "site/props.json"), `${JSON.stringify(components)}\n`);
+// One line per value, so that pull requests on different components merge without a conflict.
+writeFileSync(join(root, "site/props.json"), `${JSON.stringify(components, null, 1)}\n`);
 console.log(`props: ${Object.keys(components).length} components written to site/props.json`);
