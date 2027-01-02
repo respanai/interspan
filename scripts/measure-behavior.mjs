@@ -99,7 +99,7 @@ const uses = {
     const same = (it) => it, kinds = [
       ["a link", true, 'a[href="#Inbox"]'], ["a group's name", true, ".interspan-nav-name .interspan-text"], ["a place", true, 'a[href="#general"]'], ["a place with a count", true, 'a[href="#random"]'],
       ["a page under it", true, 'a[href="#thread"]'], ["one under that", true, 'a[href="#subthread"]'],
-      ["a row", false, ".interspan-rows li > button"], ["a table's row", false, "tbody td"], ["a card with a right click", false, "#card"],
+      ["a row", false, ".interspan-rows li > button"], ["a table's row", false, "tbody td"], ["a card with a right click", false, "#card"], ["a tile", false, ".interspan-tiles a"],
       ["the first message", false, ".interspan-message-run-item"], ["the next message", false, ".interspan-message-run-item + .interspan-message-run-item"],
     ];
     const open = async (hasTouch) => {
@@ -1461,6 +1461,21 @@ const uses = {
     await is("On an iPhone box and words rise as one piece", same, "-340 apart 0 title 0 ways 1 steps true", await riding);
     await is("And the browser has no reason to slide the page", same, true, await iphone.evaluate(() => window.looked));
     await is("The words fade over the box all the way", same, true, await iphone.evaluate(() => window.fades));
+    // The menu beside the field opens and closes, and the finger finds every button where it was.
+    const stands = () => iphone.evaluate(() => ["Add", "Send"].map((label) => Math.round(document.querySelector(`.interspan-promptbox [aria-label="${label}"]`).getBoundingClientRect().top)).join());
+    const before = await stands();
+    const add = iphone.getByRole("button", { name: "Add", exact: true }).first();
+    for (const [what, press] of [
+      ["A menu opens over the keyboard", () => add.tap()],
+      ["What is picked in it", () => iphone.getByRole("menuitem", { name: "File" }).tap()],
+      ["A press beside it", async () => { await add.tap(); await iphone.touchscreen.tap(200, 200); }],
+      ["A press on its button again", async () => { await add.tap(); await add.tap(); }],
+    ]) {
+      await press();
+      await iphone.waitForTimeout(350);
+      await is(`${what} moves no button, and typing goes on`, same, `${before} Message`, `${await stands()} ${await iphone.evaluate(() => document.activeElement.getAttribute("aria-label"))}`);
+    }
+    await is("The menu did what it says and is gone", same, "file 0", `${await iphone.evaluate(() => window.told.join())} ${await iphone.getByRole("menu").count()}`);
     await is("They come down as one, before it says so", same, "340 apart 0 title 0 ways 1 steps true", await iphone.evaluate(() => window.ride(() => document.activeElement.blur(), 800)));
     riding = iphone.evaluate(() => window.ride(null, 800));
     await iphone.getByLabel("Message", { exact: true }).tap();

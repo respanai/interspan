@@ -82,6 +82,7 @@ const scenes = {
         <Heading title="Work" />
         <Rows label="Chats" items={[{ id: "one", title: "Row one", description: "First words", trail: "9:02 AM", onOpen: nothing, actions: [{ label: "Archive", icon: icon(), onSelect: nothing }], menu }]} />
         <Table label="People" columns={[{ name: "Name" }, { name: "Role" }]} rows={[{ id: "a", cells: ["Ada", "Editor"], onOpen: nothing, menu }]} />
+        <I.Tiles columns={3} ratio="16:9" items={[{ href: "#tile", src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", title: "Tile", menu }]} />
         <I.ContextMenu label="Card" items={menu}><div id="card" style={{ padding: "16px" }}>Card</div></I.ContextMenu>
         <I.MessageRun role="user" author="Bo">
           <I.MessageRunItem floatingActions actions={<Menu longPress label="Actions" icon={icon()} items={menu} />}>First message</I.MessageRunItem>
@@ -486,7 +487,7 @@ const scenes = {
   keyboard: () => {
     const [open, setOpen] = useValue(false);
     window.openThread = () => setOpen(true);
-    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
+    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} leading={<Menu label="Add" icon={<svg viewBox="0 0 16 16" />} items={[{ name: "File", onSelect: tell("file") }, { name: "Link", onSelect: nothing }]} />} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
     return (
       <Page layout="screen" header="side" home="#" brand={{ logo: "App", href: "#", label: "App" }} nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}
         panel={<I.SidePanel open={open()} onClose={() => setOpen(false)} title="Thread" foot={box("Reply")}><Text>First</Text></I.SidePanel>}>

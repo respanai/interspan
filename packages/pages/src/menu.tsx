@@ -9,6 +9,7 @@ import { AfterName, type NameTag } from "./badge";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
+import { moveFocus } from "./keyboard";
 import { fillTouched, hasSlipped, isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick, WRITTEN_IN } from "./long-press";
 import { CopyLabel, useCopy } from "./copy-button";
 import { spendPress } from "./press";
@@ -150,7 +151,7 @@ function useMenuState() {
   };
   const close = (isReturningFocus: boolean) => {
     setIsOpen(false);
-    if (isReturningFocus) opener?.focus({ preventScroll: true });
+    if (isReturningFocus) moveFocus(opener);
   };
   const openerProps = {
     "aria-haspopup": "menu" as const,
@@ -194,9 +195,11 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
   useEffect(() => {
     const row = panel.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]')[active];
-    row?.focus({ preventScroll: true });
+    // A sheet stands where the keyboard would be, so it takes the focus and the keyboard goes.
+    if (isSheet) row?.focus({ preventScroll: true });
+    else moveFocus(row);
     row?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [active, panel]);
+  }, [active, panel, isSheet]);
   // A press anywhere else closes it. For a right click's menu that is a press on what it opened over, too.
   useEffect(() => {
     const onPress = (e: PointerEvent) => {
@@ -513,11 +516,11 @@ export function Menu(props: {
           label={say("More reactions")} groups={reactions.groups} quick={reactions.quick} selected={reactions.selected} anchor={menu.anchor} id={emojiId} mode={host.mode}
           close={(restore) => {
             setReacting(false);
-            if (restore) menu.anchor?.focus({ preventScroll: true });
+            if (restore) moveFocus(menu.anchor);
           }}
           onSelect={(emoji) => {
             setReacting(false);
-            menu.anchor?.focus({ preventScroll: true });
+            moveFocus(menu.anchor);
             if (!reactions.selected.includes(emoji)) reactions.onChange(emoji, true);
           }}
         />,

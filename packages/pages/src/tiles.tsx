@@ -4,6 +4,7 @@ import type { FigureRatio } from "./figure";
 import { flag } from "./flag";
 import { Image } from "./image";
 import { Anchor } from "./link";
+import { ContextMenu, type MenuItem } from "./menu";
 
 export type TileItem = {
   href: string;
@@ -16,6 +17,8 @@ export type TileItem = {
   by?: { name: string; src?: string; tag?: NameTag };
   /** A tag that ends the title's line: a state, a kind. */
   badge?: { tone: BadgeTone; label: string };
+  /** What can be done with it besides opening it: a right click opens these, and a long press under a finger. */
+  menu?: MenuItem[];
 };
 
 /** title-meta: the meta under the title, for work. meta-title: the meta over it, for posts under a category or date. */
@@ -48,21 +51,23 @@ export function Tiles(props: {
     <ul className="interspan-tiles" data-columns={props.columns} data-ratio={props.ratio} data-order={props.order ?? "title-meta"}>
       {props.items.map((item, i) => (
         <li key={item.href}>
-          <Anchor href={item.href}>
-            <span className="interspan-tiles-image">
-              <Image src={item.src} alt="" sizes={SIZES[props.columns]} priority={i < (props.priority ?? 0)} />
-            </span>
-            <span className="interspan-tiles-head">
-              <span className="interspan-tiles-title">{item.title}</span>
-              {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
-            </span>
-            {item.meta || item.by ? (
-              <span className="interspan-tiles-meta" data-by={flag(item.by !== undefined)}>
-                {item.by ? <Avatar name={item.by.name} src={item.by.src} showName marks={<AfterName tag={item.by.tag} />} /> : null}
-                {item.meta}
+          <ContextMenu label={`Actions for ${item.title}`} title={item.title} items={item.menu ?? []}>
+            <Anchor href={item.href}>
+              <span className="interspan-tiles-image">
+                <Image src={item.src} alt="" sizes={SIZES[props.columns]} priority={i < (props.priority ?? 0)} />
               </span>
-            ) : null}
-          </Anchor>
+              <span className="interspan-tiles-head">
+                <span className="interspan-tiles-title">{item.title}</span>
+                {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+              </span>
+              {item.meta || item.by ? (
+                <span className="interspan-tiles-meta" data-by={flag(item.by !== undefined)}>
+                  {item.by ? <Avatar name={item.by.name} src={item.by.src} showName marks={<AfterName tag={item.by.tag} />} /> : null}
+                  {item.meta}
+                </span>
+              ) : null}
+            </Anchor>
+          </ContextMenu>
         </li>
       ))}
     </ul>

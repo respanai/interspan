@@ -266,7 +266,8 @@
         "avatar",
         "figure",
         "link",
-        "badge"
+        "badge",
+        "menu"
       ]
     },
     "org-chart": {
@@ -318,6 +319,8 @@
     "emoji-picker": {
       "files": [
         "emoji-picker.tsx",
+        "keyboard.ts",
+        "long-press.ts",
         "tab-stops.ts",
         "styles/emoji-picker.css"
       ],
@@ -329,6 +332,8 @@
     "picker": {
       "files": [
         "picker.tsx",
+        "keyboard.ts",
+        "long-press.ts",
         "tab-stops.ts",
         "clearable.tsx",
         "picker-rows.ts",
@@ -378,6 +383,7 @@
     "menu": {
       "files": [
         "menu.tsx",
+        "keyboard.ts",
         "long-press.ts",
         "tab-stops.ts",
         "styles/menu.css"
@@ -396,6 +402,8 @@
     "popover": {
       "files": [
         "popover.tsx",
+        "keyboard.ts",
+        "long-press.ts",
         "popover-panel.tsx",
         "tab-stops.ts",
         "styles/popover.css"
@@ -1249,7 +1257,6 @@
       "files": [
         "prompt-box.tsx",
         "textarea.tsx",
-        "long-press.ts",
         "styles/prompt-box.css"
       ]
     },
