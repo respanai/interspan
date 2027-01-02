@@ -138,6 +138,11 @@ function makeClock(timeZone: string | undefined, around: string | undefined, loc
       return m ? midnight(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : Date.parse(v);
     },
     yearOf: (t: number) => wall(t).year,
+    /** The minute of its day, as the clock on the wall has it: 90.5 at half past one and 30 seconds. */
+    minuteOf(t: number) {
+      const { hour, minute, second } = wall(t);
+      return hour * 60 + minute + second / 60;
+    },
     /** A time in a tooltip, at the grain of the data: Dec 12, 2:00 PM / Dec 12, 2026 / December 2026. */
     longTime,
     /** The same with the zone it is counted in: Dec 12, 2:00 PM UTC. A day has it only where the page around counts in another. */

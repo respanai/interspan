@@ -283,7 +283,7 @@ const nameWith = (logo: ChartLogo | undefined, name: string) => <><Show when={lo
  */
 export function ChartFrame(props: {
   /** What it draws. A heat map is of days or of hours. */
-  kind: "line" | "bar" | "day" | "week" | "hour";
+  kind: "line" | "bar" | "day" | "week" | "hour" | "presence";
   label: string;
   size: ChartSize;
   /** Beside the plot: labels and where they stand, 0 at the bottom and 1 at the top. The value axis, or a horizontal chart's names. */
@@ -302,6 +302,8 @@ export function ChartFrame(props: {
   onValue?: (index: number) => void;
   /** A horizontal chart: names beside the plot, values under it, and a line of height for each row. */
   horizontal?: { rows: number };
+  /** A presence map: how many weeks of lines it has. */
+  weeks?: number;
   plotRef: (el: HTMLDivElement) => void;
   selectable: boolean;
   tip: JSX.Element;
@@ -325,7 +327,7 @@ export function ChartFrame(props: {
       data-kind={props.kind}
       data-horizontal={flag(Boolean(props.horizontal))}
       data-second={flag(Boolean(props.endValues))}
-      style={props.horizontal ? { "--interspan-chart-rows": String(props.horizontal.rows) } : undefined}
+      style={props.horizontal ? { "--interspan-chart-rows": String(props.horizontal.rows) } : props.weeks ? { "--interspan-chart-weeks": String(props.weeks) } : undefined}
       aria-label={props.label}
       aria-busy={props.loading || props.held || undefined}
       data-held={flag(Boolean(props.held))}

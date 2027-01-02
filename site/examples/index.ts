@@ -224,6 +224,7 @@ import picturecrop_basic from "./picturecrop/basic";
 import popover_basic from "./popover/basic";
 import popover_dialog from "./popover/dialog";
 import popover_inline from "./popover/inline";
+import presencemap_basic from "./presencemap/basic";
 import profilebanner_basic from "./profilebanner/basic";
 import profilebanner_card from "./profilebanner/card";
 import profilebanner_scenes from "./profilebanner/scenes";
@@ -564,6 +565,7 @@ export const examples = {
   "popover/basic": popover_basic,
   "popover/dialog": popover_dialog,
   "popover/inline": popover_inline,
+  "presencemap/basic": presencemap_basic,
   "profilebanner/basic": profilebanner_basic,
   "profilebanner/card": profilebanner_card,
   "profilebanner/scenes": profilebanner_scenes,

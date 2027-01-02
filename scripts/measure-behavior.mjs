@@ -1672,6 +1672,28 @@ const uses = {
     await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
     await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
   },
+  async presenceMap(p, is) {
+    const plot = p.locator(".interspan-chart-plot").first(), box = await plot.boundingBox();
+    const tip = () => document.querySelector(".interspan-chart-tip")?.textContent ?? "";
+    const at = async (hour, line) => { await p.mouse.move(box.x + (hour / 24) * box.width, box.y + line * 12 + Math.floor(line / 7) * 6 + 5); };
+    await is("A day has a line, and none to come has one", () => document.querySelector(".interspan-presence-day").getAttribute("d").split("M").length - 1, 10);
+    await is("A chart that loads is as tall as one that is drawn", () => new Set([...document.querySelectorAll(".interspan-chart-plot")].map((e) => e.offsetHeight)).size, 1);
+    await is("What runs past midnight is on both days", () => document.querySelector('[data-presence="active"]').getAttribute("d").split("M").length - 1, 5);
+    await is("However short, a stretch is a pixel wide", () => Math.min(...document.querySelector('[data-presence="active"]').getAttribute("d").match(/(?<=h)[\d.]+/g).map(Number)) >= 1, true);
+    await at(11, 1);
+    await is("A stretch says its times and where they are counted", tip, "Tue, Oct 27Active10:55 AM – 11:05 AM PDT");
+    await at(0.2, 2);
+    await is("One from the day before says all of it", tip, "Wed, Oct 28Active11:30 PM – 12:30 AM PDT");
+    await at(15, 1);
+    await is("Empty time says nothing", tip, "");
+    await plot.focus();
+    await p.keyboard.press("Home");
+    await p.keyboard.press("ArrowRight");
+    await is("The arrow keys go from one to the next", tip, "Tue, Oct 27Away11:05 AM – 12:00 PM PDT");
+    await p.keyboard.press("ArrowDown");
+    await is("And to the nearest on another day", tip, "Wed, Oct 28Active11:30 PM – 12:30 AM PDT");
+    await is("A table has how long each day was", () => document.querySelector("figure > .interspan-visually-hidden table").rows[2].textContent, "Tue, Oct 2740m55m");
+  },
   async radar(p, is) {
     const d = ([i, part]) => document.querySelectorAll(".interspan-radar")[i].querySelector(`.interspan-radar-${part}`)?.getAttribute("d");
     await is("A value is as far out as it is large, and none is past the edge", d, "M86.6 0L129.9 75L86.6 100L86.6 200L34.6 130L52 80Z", [0, "field"]);

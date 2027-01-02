@@ -901,6 +901,16 @@
         "chart"
       ]
     },
+    "presence-map": {
+      "files": [
+        "presence-map.tsx",
+        "presence-lines.ts",
+        "styles/presence-map.css"
+      ],
+      "needs": [
+        "chart"
+      ]
+    },
     "radar-chart": {
       "files": [
         "radar-chart.tsx",
