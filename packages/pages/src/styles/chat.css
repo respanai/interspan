@@ -44,6 +44,26 @@
     left: calc(var(--interspan-thumb-size) - var(--interspan-space-8));
   }
 }
+/* On a phone the work reaches the window's edges, so a message's whole line answers a finger and fills. What is in it keeps the column. */
+@media (max-width: 639px) {
+  .interspan-chat-workspace .interspan-agent-workspace {
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+    padding-inline: var(--interspan-layout-margin);
+  }
+  .interspan-chat-workspace .interspan-app-frame {
+    box-sizing: content-box;
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+    padding-inline: var(--interspan-layout-margin);
+  }
+  .interspan-chat-workspace .interspan-app-frame-canvas {
+    margin-inline: calc(var(--interspan-layout-margin) * -1);
+  }
+  .interspan-chat-workspace .interspan-app-frame-work {
+    min-inline-size: calc(100cqi - var(--interspan-layout-margin) * 2);
+    inline-size: calc(100cqi - var(--interspan-layout-margin) * 2);
+    padding-inline: var(--interspan-layout-margin);
+  }
+}
 .interspan-chat-workspace .interspan-agent-workspace-prompt > .interspan-promptbox-wrap {
   max-inline-size: none;
 }

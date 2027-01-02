@@ -1277,8 +1277,8 @@
   },
   "longPress": {
    "required": false,
-   "doc": "For a message's `actions`. On touch the button steps out of sight, and a finger that rests on the message opens the menu as a sheet from the window's foot. A screen reader still finds the button. Rows and a sidebar's rows do this on their own.",
-   "type": "boolean"
+   "doc": "For a message's `actions`. On touch the button steps out of sight, and a finger that rests on the message opens the menu as a sheet from the window's foot. A screen reader still finds the button. Rows and a sidebar's rows do this on their own. As words it is the name of what the menu acts on, over the actions: the sheet may cover the thing itself.",
+   "type": ""
   },
   "aria-describedby": {
    "required": false,
@@ -1290,6 +1290,11 @@
   "label": {
    "required": true,
    "doc": "What it is, in a few words. Read out where it is not shown.",
+   "type": ""
+  },
+  "title": {
+   "required": false,
+   "doc": "The name of what it acts on, over the actions where a long press opens them: the sheet may cover the thing itself.",
    "type": ""
   },
   "items": {

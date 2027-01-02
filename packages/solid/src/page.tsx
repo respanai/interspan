@@ -62,8 +62,9 @@ function hereIn(groups: NavGroup[], current: string) {
 }
 
 /** One of the site's main places, on the right of the header. `unread` is how much is new there: in a sidebar or a menu the
- * name stands out as an unread row's does, and the count and the unread mark end the row. At 0 it is a row like the others. */
-export type HeaderLink = { name: string; href: string; icon?: JSX.Element; current?: boolean; unread?: number };
+ * name stands out as an unread row's does, and the count and the unread mark end the row. At 0 it is a row like the others.
+ * `actions` open there when a finger rests on the row. With a pointer a right click stays the browser's, as on any link. */
+export type HeaderLink = { name: string; href: string; icon?: JSX.Element; current?: boolean; unread?: number; actions?: MenuItem[] };
 
 /** regular is 15 high, large 20, for a wordmark such as one drawn 96 by 20. */
 export type LogoSize = "regular" | "large";
@@ -153,6 +154,7 @@ function NavList(props: { items: HeaderLink[] }) {
                 </span>
               </Show>
             </Anchor>
+            <Show when={i().actions?.length}><NavActions name={i().name} items={i().actions!} isTouchOnly /></Show>
           </li>
         )}
       </Keyed>
@@ -498,10 +500,10 @@ function NavTree(props: { id?: string; items: NavItem[]; here: string | undefine
 }
 
 /** The menu of a row or of a group, beside its name. */
-function NavActions(props: { name: string; items: MenuItem[] }) {
+function NavActions(props: { name: string; items: MenuItem[]; isTouchOnly?: boolean }) {
   return (
-    <span class="interspan-nav-actions">
-      <Menu longPress label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
+    <span class="interspan-nav-actions" data-touch-only={flag(props.isTouchOnly)}>
+      <Menu longPress={props.name} label={say("Actions for {name}", { name: props.name })} items={props.items} icon={
         <svg viewBox="0 0 16 16" fill="currentColor">
           <circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" />
         </svg>
