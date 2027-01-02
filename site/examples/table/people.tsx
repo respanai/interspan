@@ -1,5 +1,5 @@
 "use client";
-import { Avatar, Menu, Table } from "interspan/pages";
+import { Avatar, Badge, Menu, Table } from "interspan/pages";
 
 const more = (
   <svg viewBox="0 0 16 16" fill="currentColor">
@@ -27,9 +27,9 @@ export default function TablePeople() {
     <Table
       columns={[{ name: "Member" }, { name: "Role" }, { name: "Last active", align: "end" }, { name: "", narrow: true, align: "end" }]}
       rows={[
-        [<Avatar key="a" name="Alex Chen" showName detail="alex@tide.dev" />, "Owner", "Today", menu("Alex Chen")],
-        [<Avatar key="m" name="Maya Patel" showName detail="maya.patel@tidewater-research.dev" />, "Member", "Yesterday", menu("Maya Patel")],
-        [<Avatar key="s" name="Labeling agent" kind="agent" showName detail="Runs every hour" />, "Agent", "5 min ago", menu("Labeling agent")],
+        [<Avatar key="a" name="Alex Chen" showName description="alex@tide.dev" marks={<Badge tone="warning">OOO</Badge>} />, "Owner", "Today", menu("Alex Chen")],
+        [<Avatar key="m" name="Maya Patel" showName description="maya.patel@tidewater-research.dev" />, "Member", "Yesterday", menu("Maya Patel")],
+        [<Avatar key="s" name="Labeling agent" kind="agent" showName description="Runs every hour" />, "Agent", "5 min ago", menu("Labeling agent")],
       ]}
     />
   );

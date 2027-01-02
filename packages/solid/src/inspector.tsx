@@ -2,7 +2,8 @@ import { createOnPage } from "./on-page";
 import { children, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { flag } from "./flag";
 import { Keyed } from "./keyed";
-import { hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
+import { dragSheet } from "./long-press";
+import { FOOT_LIST, hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
 import { Badge, type BadgeTone } from "./badge";
 import { holdPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
@@ -129,6 +130,8 @@ type Over = Shared & {
   /** Read through a list: from 1100 the page beside the sheet stays in use, with no veil, so a press on another row shows
    * that row. A press on the page then doesn't close it. Under 1100 it lies over the page as it does without. */
   beside?: boolean;
+  /** For a few facts: on a phone it comes up from the window's foot, as tall as what it holds, and a finger drags it away. */
+  foot?: boolean;
 };
 
 export type InspectorProps = Beside | Viewed | Over;
@@ -278,11 +281,15 @@ function OverInspector(props: Over) {
     }
     if (!isOpen() && sheet.open) sheet.close();
   });
+  onMount(() => {
+    if (props.foot) onCleanup(dragSheet(sheet, FOOT_LIST, ask));
+  });
   return (
     <dialog
       ref={sheet}
       class="interspan-inspector-sheet"
       data-beside={flag(isBeside())}
+      data-foot={flag(props.foot)}
       tabIndex={-1}
       aria-labelledby={id}
       onClose={(e) => {

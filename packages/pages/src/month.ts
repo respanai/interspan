@@ -1,4 +1,5 @@
 // What a month's grid is made of, in plain functions the React and the Solid build share. A day is yyyy-mm-dd, worked out in UTC.
+import { LONG_PRESS } from "./long-press";
 import { sayDate } from "./words";
 
 export type MonthEvent<Icon> = {
@@ -28,10 +29,14 @@ export type MonthCalendarProps<Icon> = {
   /** The id of the event that is open beside the month. */
   selected?: string;
   onOpen: (id: string) => void;
-  /** Lets a day be pressed, and a mouse be drawn over several, to add something on them. */
+  /** Lets a day be pressed, and a mouse be drawn over several, to add something on them. A finger rests on a day first. */
   onAdd?: (first: string, last: string) => void;
-  /** Lets an event with `drag` be moved, by mouse or with Alt and an arrow. It stays where it was put until what this returns has settled. */
+  /** Lets an event with `drag` be moved, by mouse, by a finger that rests on it first, or with Alt and an arrow. It stays where it was put until what this returns has settled. */
   onMove?: (id: string, first: string, last: string) => unknown;
+  /** On a phone, opens a day: a tap anywhere on it, what stands there included, which is too small for a finger. */
+  onDay?: (day: string) => void;
+  /** On a phone, lets a finger turn to the month before or after, which follow under it. Gets the month to show, yyyy-mm. */
+  onMonth?: (month: string) => void;
 };
 
 export type YearCalendarProps<Icon> = {
@@ -45,6 +50,8 @@ export type YearCalendarProps<Icon> = {
   events: MonthEvent<Icon>[];
   /** Opens a month, yyyy-mm. */
   onOpen: (month: string) => void;
+  /** On a phone, lets a finger turn to the year before or after. Gets the year to show, yyyy. */
+  onYear?: (year: string) => void;
 };
 
 /** An event in one week: its columns, 1 to 7, the line it stands on, and whether it goes on in the week before or after. */
@@ -134,19 +141,48 @@ const put = async <Icon>(props: MonthCalendarProps<Icon>, draft: MonthDraft & { 
   }
 };
 
-/** A press of the mouse on a month: on an event it may become a move, on an event's end a stretch, and on a day a choice of days. A finger scrolls. */
+/** The day under a point of the window. */
+export const monthDayAt = (root: HTMLElement, x: number, y: number) =>
+  document.elementsFromPoint(x, y).flatMap((el) => (el instanceof HTMLElement && root.contains(el) && el.dataset.day ? [el.dataset.day] : []))[0];
+
+/** How far a resting finger may slip. */
+const SLIP = 10;
+
+/** A press on a month: on an event it may become a move, on an event's end a stretch, and on a day a choice of days. A finger turns the
+ * month, and does the same as a mouse once it has rested. */
 export function dragMonth<Icon>(root: HTMLElement, e: PointerEvent, props: MonthCalendarProps<Icon>, show: (draft: MonthDraft | null) => void) {
   // A day's own panel is drawn over the month, and is not in it.
-  if (e.button !== 0 || e.pointerType === "touch" || !(e.target instanceof Element) || !root.contains(e.target)) return;
-  const dayAt = (x: number, y: number) =>
-    document.elementsFromPoint(x, y).flatMap((el) => (el instanceof HTMLElement && root.contains(el) && el.dataset.day ? [el.dataset.day] : []))[0];
+  if (e.button !== 0 || !e.isPrimary || !(e.target instanceof Element) || !root.contains(e.target)) return;
+  const isFinger = e.pointerType === "touch";
+  const dayAt = (x: number, y: number) => monthDayAt(root, x, y);
   const from = dayAt(e.clientX, e.clientY);
   const pressed = e.target.closest<HTMLElement>("[data-event]");
   const event = pressed && props.events.find((one) => one.id === pressed.dataset.event);
-  const end = e.target.closest<HTMLElement>("[data-end]")?.dataset.end;
+  // The ends of a bar are too narrow for a finger, which moves the whole.
+  const end = isFinger ? undefined : e.target.closest<HTMLElement>("[data-end]")?.dataset.end;
   if (!from || (pressed ? !event?.drag || !props.onMove : !props.onAdd)) return;
   let draft: MonthDraft | null = null;
+  let isResting = false;
+  const rest = setTimeout(() => {
+    if (!isFinger) return;
+    isResting = true;
+    draft = event ? { id: event.id, first: event.first, last: event.last } : { first: from, last: from };
+    show(draft);
+  }, LONG_PRESS);
+  // What is taken to another week is drawn anew there, and the finger's events still go to what it came down on.
+  const held = e.target;
+  const still = (touch: Event) => {
+    if (isResting && touch.cancelable) touch.preventDefault();
+  };
+  // Android makes a right click of a resting finger.
+  const noMenu = (menu: Event) => {
+    if (isFinger) menu.preventDefault();
+  };
   const follow = (now: PointerEvent) => {
+    if (isFinger && !isResting) {
+      if (Math.hypot(now.clientX - e.clientX, now.clientY - e.clientY) > SLIP) stop();
+      return;
+    }
     const to = dayAt(now.clientX, now.clientY);
     if (!to || (!draft && to === from)) return;
     if (!event) draft = to < from ? { first: to, last: from } : { first: from, last: to };
@@ -156,6 +192,9 @@ export function dragMonth<Icon>(root: HTMLElement, e: PointerEvent, props: Month
     show(draft);
   };
   const stop = () => {
+    clearTimeout(rest);
+    held.removeEventListener("touchmove", still);
+    root.removeEventListener("contextmenu", noMenu);
     removeEventListener("pointermove", follow);
     removeEventListener("pointerup", drop);
     removeEventListener("pointercancel", leave);
@@ -179,8 +218,14 @@ export function dragMonth<Icon>(root: HTMLElement, e: PointerEvent, props: Month
       click.preventDefault();
       click.stopPropagation();
     };
+    const end = () => {
+      removeEventListener("click", eat, true);
+      removeEventListener("pointerdown", end, true);
+    };
     addEventListener("click", eat, true);
-    setTimeout(() => removeEventListener("click", eat, true));
+    // A finger's comes later, if at all. The next press is its own.
+    addEventListener("pointerdown", end, true);
+    setTimeout(end, isFinger ? 300 : 0);
   };
   const drop = () => {
     stop();
@@ -193,10 +238,21 @@ export function dragMonth<Icon>(root: HTMLElement, e: PointerEvent, props: Month
       if (!event) props.onAdd?.(first, last);
     }
   };
+  held.addEventListener("touchmove", still, { passive: false });
+  root.addEventListener("contextmenu", noMenu);
   addEventListener("pointermove", follow);
   addEventListener("pointerup", drop);
   addEventListener("pointercancel", leave);
   addEventListener("keydown", escape, true);
+}
+
+/** Once a finger holds something the month under it stays where it is. A browser asks only who listened before the finger came down. */
+export function holdMonth(root: HTMLElement): () => void {
+  const still = (e: TouchEvent) => {
+    if (root.hasAttribute("data-dragging") && e.cancelable) e.preventDefault();
+  };
+  root.addEventListener("touchmove", still, { passive: false });
+  return () => root.removeEventListener("touchmove", still);
 }
 
 /** Alt and an arrow move the event a day or a week. With Shift, its last day alone. */
@@ -210,7 +266,7 @@ export function moveMonthKey<Icon>(e: KeyboardEvent, root: HTMLElement | null, e
   const first = e.shiftKey ? event.first : shift(event.first, days);
   if (last < first) return;
   // In another week it is another button, which takes the focus over.
-  const focus = () => [...(root?.querySelectorAll<HTMLElement>("[data-event]") ?? [])].find((el) => el.dataset.event === event.id)?.focus();
+  const focus = () => [...(root?.querySelectorAll<HTMLElement>("[data-event]") ?? [])].find((el) => el.dataset.event === event.id && !el.closest("[inert]"))?.focus();
   void put(props, { id: event.id, first, last }, show).then(() => requestAnimationFrame(focus));
 }
 
@@ -240,8 +296,57 @@ export function yearMonths<Icon>(year: string, events: MonthEvent<Icon>[]): Year
 
 /** The day's number, and on the first of a month its name too. */
 export const monthNumber = (day: string) => (day.endsWith("-01") ? sayDate(at(day), { month: "short", day: "numeric", timeZone: "UTC" }) : String(Number(day.slice(8))));
-/** Sunday to Saturday. Jan 2, 2000 was a Sunday. */
-export const monthDays = () => [2, 3, 4, 5, 6, 7, 8].map((date) => sayDate(Date.UTC(2000, 0, date), { weekday: "short", timeZone: "UTC" }));
+/** Sunday to Saturday, as one letter on a phone. Jan 2, 2000 was a Sunday. */
+export const monthDays = (isPhone = false) => [2, 3, 4, 5, 6, 7, 8].map((date) => sayDate(Date.UTC(2000, 0, date), { weekday: isPhone ? "narrow" : "short", timeZone: "UTC" }));
 export const monthDay = (day: string) => sayDate(at(day), { month: "long", day: "numeric", timeZone: "UTC" });
 export const monthEventName = <Icon>({ title, detail, first, last }: MonthEvent<Icon>) =>
   [title, detail, first === last ? monthDay(first) : `${monthDay(first)} – ${monthDay(last)}`].filter(Boolean).join(", ");
+
+const PHONE = "(max-width: 639px)";
+export const isPhone = () => matchMedia(PHONE).matches;
+export function watchPhone(tell: () => void) {
+  const query = matchMedia(PHONE);
+  query.addEventListener("change", tell);
+  return () => query.removeEventListener("change", tell);
+}
+/** The month before or after. */
+export const besideMonth = (month: string, by: number) => new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)) - 1 + by, 1)).toISOString().slice(0, 7);
+export const besideYear = (year: string, by: number) => String(Number(year) + by);
+
+/** How long a scroll is still before it counts as settled: not every browser says when it is. */
+const SETTLED = 80;
+/** The middle of three pages back in view, at once. */
+export const centerPage = (el: HTMLElement) => el.scrollTo({ top: el.clientHeight, behavior: "instant" });
+/** Three pages over each other, the middle one in view. The browser scrolls and snaps; once it rests on another, `turn` makes that the middle one. */
+export function turnPages(el: HTMLElement, turn: (by: number) => void): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let isHeld = false;
+  const settle = () => {
+    const by = Math.round(el.scrollTop / Math.max(1, el.clientHeight)) - 1;
+    if (!isHeld && by) turn(by);
+  };
+  const wait = () => {
+    clearTimeout(timer);
+    timer = setTimeout(settle, SETTLED);
+  };
+  const hold = () => (isHeld = true);
+  const free = (e: TouchEvent) => {
+    isHeld = e.touches.length > 0;
+    wait();
+  };
+  // A phone's bars come and go, and the page in view stays the middle one.
+  const observer = new ResizeObserver(() => centerPage(el));
+  observer.observe(el);
+  el.addEventListener("scroll", wait, { passive: true });
+  el.addEventListener("touchstart", hold, { passive: true });
+  el.addEventListener("touchend", free);
+  el.addEventListener("touchcancel", free);
+  return () => {
+    clearTimeout(timer);
+    observer.disconnect();
+    el.removeEventListener("scroll", wait);
+    el.removeEventListener("touchstart", hold);
+    el.removeEventListener("touchend", free);
+    el.removeEventListener("touchcancel", free);
+  };
+}
