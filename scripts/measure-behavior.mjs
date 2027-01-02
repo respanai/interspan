@@ -168,6 +168,35 @@ const uses = {
     await phone.close();
     await is("The page's icons stand one target apart, with no room left for an action", (at) => at.map((x, i) => Math.round(x - (at[i - 1] ?? 0))).slice(1).join(), "44", at);
   },
+  async updateButton(p, is) {
+    const button = p.getByRole("button", { name: "Reload to update", exact: true });
+    await p.setViewportSize({ width: 1300, height: 800 });
+    await is("There is one on a desk", (n) => n, 1, await button.count());
+    await is("It is as wide as a row, over the account", () => {
+      const box = (selector) => document.querySelector(`.interspan-sidebar ${selector}`).getBoundingClientRect();
+      const b = box(".interspan-update"), row = box(".interspan-nav a");
+      return [b.left - row.left, b.right - row.right, b.bottom < box(".interspan-sidebar-foot").top].join();
+    }, "0,0,true");
+    await button.click();
+    await is("A press brings the version", () => window.told.join(), "update");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("There is one on a phone", (n) => n, 1, await button.count());
+    await is("It says its word, and stands after the title, at the row's end", () => {
+      const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+      const b = box(".interspan-header .interspan-update"), title = box(".interspan-heading-title"), row = box(".interspan-page-main");
+      return [document.querySelector(".interspan-header .interspan-update-name").checkVisibility(), title.right <= b.left, Math.abs(b.right - row.right) <= 1, Math.abs(b.top + b.height / 2 - 32) <= 1].join();
+    }, "true,true,true,true");
+    await is("The page's icons end before it, targets and all", () => getComputedStyle(document.querySelector(".interspan-page")).getPropertyValue("--interspan-page-hang").trim(), "0%");
+    await p.getByRole("button", { name: "Menu" }).click();
+    await is("The open menu has one too", (n) => n, 1, await button.count());
+  },
+  async updateButtonTight(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("Beside a long title it is the rocket alone", () => {
+      const b = document.querySelector(".interspan-header .interspan-update"), title = document.querySelector(".interspan-heading-title").getBoundingClientRect();
+      return [b.querySelector("span").checkVisibility(), b.offsetWidth === b.offsetHeight, title.right <= b.getBoundingClientRect().left].join();
+    }, "false,true,true");
+  },
   async primaryAction(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
     await is("A primary action is as wide as a row, its icon and words over theirs", () => {

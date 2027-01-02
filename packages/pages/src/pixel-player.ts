@@ -44,9 +44,9 @@ function watch(rest: () => void) {
   };
 }
 
-/** Tells when the pointer is on what a canvas belongs to: a choice in a picker, a theme's tile or scene, a banner's scene or picture, or an Avatar alone. */
+/** Tells when the pointer is on what a canvas belongs to: a choice in a picker, a theme's tile or scene, a banner's scene or picture, an Avatar alone, or an update button. */
 function watchPointer(canvas: HTMLCanvasElement, tell: (isOver: boolean) => void) {
-  const host = canvas.closest(".interspan-decoration-option") ?? canvas.closest(".interspan-profile-banner") ?? canvas.closest(".interspan-theme-option") ?? canvas.closest(".interspan-theme-scene") ?? canvas.closest(".interspan-avatar");
+  const host = canvas.closest(".interspan-decoration-option") ?? canvas.closest(".interspan-profile-banner") ?? canvas.closest(".interspan-theme-option") ?? canvas.closest(".interspan-theme-scene") ?? canvas.closest(".interspan-avatar") ?? canvas.closest(".interspan-update");
   if (!host) return () => {};
   const isBanner = host.matches(".interspan-profile-banner");
   // Words under a banner are for reading: only its scene and its picture play it.
@@ -69,7 +69,7 @@ function watchPointer(canvas: HTMLCanvasElement, tell: (isOver: boolean) => void
  * or fills the box round it with cells of the size its stylesheet says (as its scroll margin, which is read in pixels).
  * Returns what ends it.
  */
-export function playPixels(canvas: HTMLCanvasElement, picture: { draw: Drawing; still: number }, options: { tier?: AvatarDecoration["tier"]; opens: boolean; cells?: number }) {
+export function playPixels(canvas: HTMLCanvasElement, picture: { draw: Drawing; still: number; loop?: number }, options: { tier?: AvatarDecoration["tier"]; opens: boolean; cells?: number }) {
   const context = canvas.getContext("2d");
   const box = canvas.parentElement;
   if (!context || !box) return () => {};
@@ -109,14 +109,16 @@ export function playPixels(canvas: HTMLCanvasElement, picture: { draw: Drawing; 
 
   let left = options.opens ? OPENING : 0;
   let isSeen = false, isOver = false;
+  // A picture with a `loop` goes on to the loop's end, so it never rests halfway.
+  const isWhole = () => !picture.loop || place.frame % picture.loop === 0 || still?.matches === true;
   const next = () => {
     place.frame++;
     draw();
     if (left > 0) left--;
-    if (left === 0 && !isOver) play();
+    if (left === 0 && !isOver && isWhole()) play();
   };
   const play = () => {
-    if (isSeen && (isOver || left > 0)) playing.add(next);
+    if (isSeen && (isOver || left > 0 || !isWhole())) playing.add(next);
     else playing.delete(next);
     settle();
   };

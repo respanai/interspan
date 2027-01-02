@@ -783,6 +783,10 @@
     "page": {
       "files": [
         "page.tsx",
+        "update-button.tsx",
+        "update-fit.ts",
+        "pixel-rocket.ts",
+        "pixel-brush.ts",
         "scope-picker.tsx",
         "scope-rows.ts",
         "menu-swipe.ts",
@@ -794,6 +798,7 @@
         "styles/rename.css",
         "styles/page.css",
         "styles/sidebar.css",
+        "styles/update-button.css",
         "styles/phone-header.css"
       ],
       "needs": [
