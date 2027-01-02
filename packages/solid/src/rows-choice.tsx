@@ -34,7 +34,7 @@ type RowLine = {
   /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
    * start on one edge. With `mark` it is that mark alone, and the label is read out: for a list whose groups or second lines
    * say how each stands. An `across` list, which has columns of its own, shows it by the trail. */
-  status?: { tone: StatusTone; label: string; mark?: StatusIconName };
+  status?: { tone: StatusTone; label: string; mark?: StatusIconName; /** In place of the tone's, from the data source. */ color?: string };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
@@ -58,7 +58,7 @@ type RowLine = {
    * columns of its own, shows it by the trail. */
   tag?: NameTag;
   /** A tag beside the trail. For how a thing stands use `status`. Unread sits by the title instead, after the tag. */
-  badge?: { tone: BadgeTone; label: string };
+  badge?: { tone: BadgeTone; label: string; /** In place of the tone's, from the data source. */ color?: string };
 };
 
 export type RowChoice = RowLine & { value: string };
@@ -227,8 +227,8 @@ const statusColumn = (items: RowLine[]) => (items.every((item) => !item.status |
 
 function RowStatus(props: NonNullable<RowLine["status"]>) {
   return (
-    <Show when={props.mark} fallback={<Badge tone={props.tone}>{props.label}</Badge>}>
-      {(mark) => <StatusMark mark={mark()} tone={props.tone} label={props.label} />}
+    <Show when={props.mark} fallback={<Badge tone={props.tone} color={props.color}>{props.label}</Badge>}>
+      {(mark) => <StatusMark mark={mark()} tone={props.tone} color={props.color} label={props.label} />}
     </Show>
   );
 }
@@ -287,7 +287,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
             <span class="interspan-rows-head">
               <span class="interspan-rows-title">{props.item.title}</span>
               <Show when={props.item.kind}>{(kind) => <span class="interspan-rows-kind" role="img" aria-label={kind().label} title={kind().label}>{kind().icon}</span>}</Show>
-              <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
+              <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone} color={tag().color}>{tag().label}</Badge>}</Show>
               <Show when={unread()}>{(mark) => <Badge tone="unread">{mark().label}</Badge>}</Show>
             </span>
           </Show>
@@ -311,7 +311,7 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
               <span class="interspan-rows-trail">{typeof props.item.trail === "number" ? props.item.trail.toLocaleString("en-US") : props.item.trail}</span>
             </Show>
             <Show when={props.item.meter}>{(meter) => <RowMeter {...meter()} />}</Show>
-            <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
+            <Show when={badge()}>{(shown) => <Badge tone={shown().tone} color={shown().color}>{shown().label}</Badge>}</Show>
           </span>
         </Show>
       </span>
@@ -365,8 +365,8 @@ function AcrossLine(props: { item: RowOpen }) {
       </span>
       <span class="interspan-rows-note">{props.item.note}</span>
       <span class="interspan-rows-trail">
-        <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone}>{tag().label}</Badge>}</Show>
-        <Show when={badge()}>{(shown) => <Badge tone={shown().tone}>{shown().label}</Badge>}</Show>
+        <Show when={props.item.tag}>{(tag) => <Badge tone={tag().tone} color={tag().color}>{tag().label}</Badge>}</Show>
+        <Show when={badge()}>{(shown) => <Badge tone={shown().tone} color={shown().color}>{shown().label}</Badge>}</Show>
         <Show when={props.item.status}>{(status) => <RowStatus {...status()} />}</Show>
         <Show when={props.item.by}>{(by) => <Avatar name={by().name} src={by().src} showName marks={<AfterName tag={by().tag} />} />}</Show>
         <Show when={props.item.people?.list.length ? props.item.people : undefined}>{(people) => <AvatarFaces people={people().list} label={people().label} />}</Show>

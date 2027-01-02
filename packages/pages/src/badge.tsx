@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { StatusIcon } from "./status-icon";
-import type { StatusIconName } from "./status-icons";
+import { statusColor, type StatusIconName } from "./status-icons";
 
 /** neutral for a plain tag. The others carry their meaning: error for what fails or destroys, warning for what changes,
  * attention for what waits on you, success for a good outcome, unread for new activity. */
@@ -14,10 +14,13 @@ export function Badge(props: {
   mono?: boolean;
   /** How it stands, drawn before the words. */
   mark?: StatusIconName;
+  /** A color from the data source, for the mark, in place of the tone's, with the fill tinted to match: one a person chose for this state elsewhere. Only three or six hex
+   * digits with a leading # are accepted. */
+  color?: string;
   children: ReactNode;
 }) {
   return (
-    <span className="interspan-badge" data-tone={props.tone} data-mono={props.mono ? "" : undefined}>
+    <span className="interspan-badge" data-tone={props.tone} data-mono={props.mono ? "" : undefined} data-color={statusColor(props.color) ? "" : undefined} style={statusColor(props.color) as CSSProperties}>
       {props.mark ? <StatusIcon name={props.mark} /> : null}
       {props.tone === "unread" ? <span className="interspan-visually-hidden">{props.children}</span> : props.children}
     </span>
@@ -54,11 +57,14 @@ export function StatusMark(props: {
   mark: StatusIconName;
   /** What it means, which picks its color. */
   tone: StatusTone;
+  /** A color from the data source, in place of the tone's: one a person chose for this state elsewhere. Only three or six hex
+   * digits with a leading # are accepted. */
+  color?: string;
   /** The state in a word or two. */
   label: string;
 }) {
   return (
-    <span className="interspan-status-mark-box" data-tone={props.tone} role="img" aria-label={props.label} title={props.label}>
+    <span className="interspan-status-mark-box" data-tone={props.tone} style={statusColor(props.color) as CSSProperties} role="img" aria-label={props.label} title={props.label}>
       <StatusIcon name={props.mark} />
     </span>
   );
