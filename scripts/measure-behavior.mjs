@@ -94,6 +94,89 @@ const uses = {
     await p.waitForFunction(() => document.querySelector(".interspan-header").dataset.title);
     await is("Past it, the row holds the name", title, "Maya Patel");
   },
+  // What a finger fills is what a pointer fills: the same box in the same color, from the first touch until the menu closes.
+  async rowFills(p, is) {
+    const same = (it) => it, kinds = [
+      ["a link", true, 'a[href="#Inbox"]'], ["a group's name", true, ".interspan-nav-name .interspan-text"], ["a place", true, 'a[href="#general"]'], ["a place with a count", true, 'a[href="#random"]'],
+      ["a page under it", true, 'a[href="#thread"]'], ["one under that", true, 'a[href="#subthread"]'],
+      ["a row", false, ".interspan-rows li > button"], ["a table's row", false, "tbody td"], ["a card with a right click", false, "#card"],
+      ["the first message", false, ".interspan-message-run-item"], ["the next message", false, ".interspan-message-run-item + .interspan-message-run-item"],
+    ];
+    const open = async (hasTouch) => {
+      const page = await p.context().browser().newPage({ viewport: { width: 390, height: 1000 }, hasTouch, isMobile: hasTouch });
+      await page.goto(p.url());
+      await page.evaluate(() => window.show("rowFills"));
+      // The veil and the sheet stand over the row: out of the way, so that what is left is the row.
+      await page.addStyleTag({ content: "*, ::before, ::after { transition: none !important; animation: none !important } [data-sheet], [data-sheet]::backdrop, .interspan-message-run-actions { opacity: 0 !important }" });
+      return page;
+    };
+    /** Where two pictures differ, from the top of what was filled, and the color in the first spot of it, which no word reaches. */
+    const filled = (page, from, before, after) => page.evaluate(async ([from, ...shots]) => {
+      const [a, b] = await Promise.all(shots.map(async (shot) => {
+        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob()), canvas = new OffscreenCanvas(image.width, image.height).getContext("2d");
+        canvas.drawImage(image, 0, 0);
+        return canvas.getImageData(0, 0, image.width, image.height);
+      }));
+      let [left, top, right, bottom] = [Infinity, Infinity, -1, -1];
+      for (let i = 0; i < a.data.length; i += 4) {
+        if (a.data[i] === b.data[i] && a.data[i + 1] === b.data[i + 1] && a.data[i + 2] === b.data[i + 2]) continue;
+        const x = (i / 4) % a.width, y = Math.floor(i / 4 / a.width);
+        [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+      }
+      if (right < 0) return "nothing";
+      const at = ((top + 1) * a.width + left + 1) * 4;
+      return `${left},${top - from} ${right - left + 1}x${bottom - top + 1} rgb ${[...b.data.slice(at, at + 3)].join(" ")}`;
+    }, [from, before.toString("base64"), after.toString("base64")]);
+    const laptop = await open(false), phone = await open(true), cdp = await phone.context().newCDPSession(phone);
+    const touch = (type, ...touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    for (const page of [laptop, phone]) await page.getByRole("button", { name: "Menu", exact: true }).click();
+    for (const [name, isInMenu, selector] of kinds) {
+      if (!isInMenu && await phone.locator(".interspan-menu[data-open]").count()) for (const page of [laptop, phone]) {
+        await page.keyboard.press("Escape");
+        await page.evaluate(() => document.activeElement.blur());
+      }
+      const over = (page) => page.locator(`${isInMenu ? ".interspan-menu" : ".interspan-page-main"} ${selector}`).first();
+      const middle = async (page) => { const box = await over(page).boundingBox(); return { x: box.x + 40, y: box.y + box.height / 2, top: Math.round(box.y) }; };
+      await laptop.mouse.move(389, 999);
+      let rest = await laptop.screenshot();
+      const pointer = await middle(laptop);
+      await laptop.mouse.move(pointer.x, pointer.y);
+      await laptop.waitForTimeout(50);
+      let hovered = await filled(laptop, pointer.top, rest, await laptop.screenshot());
+      // A card fills under a pointer only where it says so itself.
+      const isPlain = selector === "#card";
+      await is(`A pointer fills ${name}`, same, isPlain, hovered === "nothing");
+      rest = await phone.screenshot();
+      const finger = await middle(phone);
+      await touch("touchStart", { x: finger.x, y: finger.y });
+      await phone.waitForTimeout(200);
+      const touched = await filled(phone, finger.top, rest, await phone.screenshot());
+      if (isPlain) hovered = touched;
+      await is(`A finger fills ${name}`, same, true, touched !== "nothing");
+      await is(`as a pointer does ${name}`, same, hovered, touched);
+      await phone.locator("[data-sheet]").waitFor();
+      await touch("touchEnd");
+      await phone.waitForTimeout(100);
+      await is(`and ${name} stays so while its menu is open`, same, hovered, await filled(phone, finger.top, rest, await phone.screenshot()));
+      await phone.touchscreen.tap(195, 4);
+      await phone.locator("[data-sheet]").waitFor({ state: "detached" });
+      await phone.evaluate(() => document.activeElement.blur());
+      await is(`and not after that, ${name}`, same, "nothing", await filled(phone, finger.top, rest, await phone.screenshot()));
+    }
+    // The sidebar has a ground of its own, and the fill shows on that too, from edge to edge.
+    await laptop.setViewportSize({ width: 1280, height: 1000 });
+    await laptop.mouse.move(900, 999);
+    const rest = await laptop.screenshot(), edges = [];
+    for (const name of ["general", "thread", "subthread"]) {
+      await laptop.locator(`.interspan-sidebar a[href="#${name}"]`).hover();
+      await laptop.waitForTimeout(50);
+      const box = await filled(laptop, 0, rest, await laptop.screenshot());
+      edges.push(box.replace(/,-?\d+ /, " "));
+    }
+    await is("In a sidebar too, and every row's fill has the same edges", same, [edges[0], edges[0], edges[0], false].join(), [...edges, edges[0] === "nothing"].join());
+    await laptop.close();
+    await phone.close();
+  },
   async menuSwipe(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true });
     await phone.goto(p.url());

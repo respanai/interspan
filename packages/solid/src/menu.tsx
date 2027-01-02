@@ -8,7 +8,7 @@ import { AfterName, type NameTag } from "./badge";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
-import { hasSlipped, isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick, WRITTEN_IN } from "./long-press";
+import { fillTouched, hasSlipped, isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick, WRITTEN_IN } from "./long-press";
 import { CopyLabel, createCopy } from "./copy-button";
 import { spendPress } from "./press";
 import { readingKey } from "./tab-stops";
@@ -370,7 +370,12 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
   const [opened, setOpened] = createSignal<{ at: RightClicked; point: { x: number; y: number }; isSheet: boolean }>();
   let press: ReturnType<typeof setTimeout> | undefined;
   let finger: { x: number; y: number } | undefined;
-  onCleanup(() => clearTimeout(press));
+  let unfill: (() => void) | undefined;
+  const leave = () => {
+    clearTimeout(press);
+    unfill?.();
+  };
+  onCleanup(leave);
 
   const openAt = (wrap: HTMLElement, found: RightClicked, at: { x: number; y: number } | "focus", isSheet = false) => {
     // The finger is still down, and lifts over the sheet that came up under it. That picks nothing.
@@ -403,7 +408,7 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
       openAt(e.currentTarget, found, "focus");
     },
     onPointerDown: (e: On<PointerEvent>) => {
-      clearTimeout(press);
+      leave();
       finger = undefined;
       if (e.pointerType !== "touch" || !e.isPrimary || (e.target as Element).closest(WRITTEN_IN)) return;
       const found = find(e.target as Element);
@@ -411,17 +416,18 @@ export function createRightClick(find: (target: Element) => RightClicked | null)
       const wrap = e.currentTarget;
       const at = { x: e.clientX, y: e.clientY };
       finger = at;
+      unfill = fillTouched(found.over);
       press = setTimeout(() => {
         openAt(wrap, found, at, true);
       }, LONG_PRESS);
     },
     onPointerMove: (e: PointerEvent) => {
-      if (finger && hasSlipped(finger, e)) clearTimeout(press);
+      if (finger && hasSlipped(finger, e)) leave();
     },
     // A resting finger also lifts a link or a picture, to be dropped elsewhere.
     onDragStart: (e: DragEvent) => { if (finger) e.preventDefault(); },
-    onPointerUp: () => clearTimeout(press),
-    onPointerCancel: () => clearTimeout(press),
+    onPointerUp: leave,
+    onPointerCancel: leave,
   };
   const List = () => (
     <Show when={menu.isOpen() && opened()} keyed>
