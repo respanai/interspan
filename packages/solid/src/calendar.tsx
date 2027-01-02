@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { flag } from "./flag";
-import { say, sayDate } from "./words";
+import { say, sayDate, sayWeekdays, weekdayOf } from "./words";
 import { readingKey } from "./tab-stops";
 
 // Days are yyyy-mm-dd strings, worked out in UTC, so a day never shifts with the time zone it is read in.
@@ -31,12 +31,11 @@ const monthName = (day: string) => sayDate(toDate(day), { month: "long", year: "
 const fullDay = (day: string) => sayDate(toDate(day), { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 /** A day as people write it: Dec 1, 2026. */
 export const formatDay = (day: string) => sayDate(toDate(day), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-/** Sunday to Saturday: each day's letter and its name. Jan 2, 2000 was a Sunday. */
-const weekdays = () =>
-  [2, 3, 4, 5, 6, 7, 8].map((date) => {
-    const day = Date.UTC(2000, 0, date);
-    return [sayDate(day, { weekday: "narrow", timeZone: "UTC" }), sayDate(day, { weekday: "long", timeZone: "UTC" })] as const;
-  });
+/** Monday to Sunday: each day's letter and its name. */
+const weekdays = () => {
+  const names = sayWeekdays("long");
+  return sayWeekdays("narrow").map((letter, i) => [letter, names[i]!] as const);
+};
 
 /**
  * A month of days to pick from. One day, or the two ends of a span with the days between them filled.
@@ -51,7 +50,7 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
   const first = () => `${focus().slice(0, 7)}-01`;
   const weeks = createMemo(() => {
     const month = first();
-    const start = addDays(month, -toDate(month).getUTCDay());
+    const start = addDays(month, -weekdayOf(+toDate(month)));
     // Always six, so the panel and its arrows stay where they are from month to month.
     const rows: string[][] = [];
     for (let day = start; rows.length < 6; ) {
@@ -84,7 +83,7 @@ export function Calendar(props: { from: string; to: string; min?: string; max?: 
   };
   const onKeyDown = (e: KeyboardEvent) => {
     const at = focus();
-    const weekday = toDate(at).getUTCDay();
+    const weekday = weekdayOf(+toDate(at));
     const key = readingKey(e);
     const to =
       key === "ArrowLeft"

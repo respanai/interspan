@@ -1671,9 +1671,9 @@ const uses = {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
     const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
     const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
-    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×111 2×73 3×72 4×72", 0);
+    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×39 1×111 2×73 3×72 4×72", 0);
     await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
-    await is("Days all alike are all the first step", steps, "0×367 1×2", 1);
+    await is("Days all alike are all the first step", steps, "0×366 1×2", 1);
     await is("A chart that loads is as tall as one that is drawn", () => [3, 4].map((i) => document.querySelectorAll(".interspan-chart-plot")[i].offsetHeight - document.querySelector(".interspan-chart-plot").offsetHeight).join(), "0,0");
     await plot(0).focus();
     await p.keyboard.press("End");
@@ -1691,13 +1691,12 @@ const uses = {
     const box = await plot(0).boundingBox();
     await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
     await is("A day still to come says nothing", tip, "");
-    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 4.5 / 7);
+    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 3.5 / 7);
     await is("A press chooses the day under it", () => window.told.at(-1), "day 364");
     await plot(2).focus();
     await p.keyboard.press("Home");
-    await p.keyboard.press("ArrowDown");
     for (let i = 0; i < 14; i++) await p.keyboard.press("ArrowRight");
-    await is("An hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
+    await is("A week of hours starts on Monday, and an hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
@@ -1731,6 +1730,16 @@ const uses = {
     await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
+  async datePicker(p, is) {
+    await p.getByRole("combobox").click();
+    await is("A month starts its weeks on Monday", () => [...document.querySelectorAll(".interspan-calendar-days th")].map((e) => e.abbr.slice(0, 3)).join(" "), "Mon Tue Wed Thu Fri Sat Sun");
+    await is("A month that begins on a Sunday has it at its first row's end", () => [...document.querySelector(".interspan-calendar-days tbody tr").cells].map((e) => e.textContent || "-").join(" "), "- - - - - - 1");
+    await p.locator('[data-day="2026-11-12"]').focus();
+    await p.keyboard.press("Home");
+    await is("Home goes to the week's Monday", () => document.activeElement.dataset.day, "2026-11-09");
+    await p.keyboard.press("End");
+    await is("End goes to its Sunday", () => document.activeElement.dataset.day, "2026-11-15");
   },
   async heatStandard(p, is) {
     const steps = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .interspan-chart-heat`)].map((e) => `${e.dataset.step}${e.dataset.band ? "" : ":" + (e.getAttribute("d").split("M").length - 1)}`).filter((step) => !step.startsWith("0")).join(" "), id);

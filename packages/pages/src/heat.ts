@@ -4,7 +4,7 @@
 import { exact, type ChartFormat } from "./chart-format";
 import type { Clock } from "./chart-time";
 import { legendaryBand } from "./pixels";
-import { isTimeZone, sayDate, zoneNameAt } from "./words";
+import { isTimeZone, sayDate, sayWeekdays, weekdayOf, zoneNameAt } from "./words";
 
 /** How much happened on a day, written "2026-12-30". `off`: why nothing was due on it, such as Out of office. */
 export type HeatDay = { day: string; value: number; off?: string };
@@ -67,7 +67,7 @@ const DAY = 86_400_000;
 /** Between cells, and the ring around the one in focus. */
 const GAP = 2;
 
-/** One cell. Its step is 0 for none, 1 to 4, and 5 for the few best or those up to the standard. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. */
+/** One cell. Its step is 0 for none, 1 to 4, and 5 for the few best or those up to the standard. `isOut`: before the year shown, so it stays bare. `isLatest`: of the latest row. `weekday` counts from Monday as 0, as the lines do. */
 export type HeatCell = { row?: HeatDay | HeatHour; value: number; step: number; day?: string; weekday: number; hour: number; isOut?: boolean; isLatest?: boolean };
 
 /**
@@ -80,7 +80,7 @@ function limitsOf(values: number[]): number[] {
   return [0.25, 0.5, 0.75, 0.95].map((part) => ranked[Math.max(0, Math.min(Math.ceil(ranked.length * part) - 1, ranked.length - 2))] ?? 0);
 }
 
-/** Every cell in order: day after day from a Sunday 52 weeks back, the one a year starts after or the latest Monday, or hour after hour from Sunday's first. */
+/** Every cell in order: day after day from a Monday: 52 weeks back, the one a year starts after or the latest. Or hour after hour from Monday's first. */
 export function heatCells(by: HeatBy, rows: readonly (HeatDay | HeatHour)[], year?: number, standard?: number): HeatCell[] {
   const cells: HeatCell[] = [];
   if (!rows.length) return cells;
@@ -96,16 +96,17 @@ export function heatCells(by: HeatBy, rows: readonly (HeatDay | HeatHour)[], yea
     const start = year === undefined ? -Infinity : Date.UTC(year, 0, 1);
     const last = year === undefined ? latest : Math.min(latest, Date.UTC(year, 11, 31));
     if (last < start) return cells;
-    const first = by === "week" ? last - ((new Date(last).getUTCDay() + 6) % 7) * DAY : year === undefined ? last - (new Date(last).getUTCDay() + (WEEKS - 1) * 7) * DAY : start - new Date(start).getUTCDay() * DAY;
+    const from = by === "week" || year === undefined ? last : start;
+    const first = from - (weekdayOf(from) + (by === "day" && year === undefined ? (WEEKS - 1) * 7 : 0)) * DAY;
     for (let at = first; at <= last; at += DAY) {
       const isOut = at < start;
       const row = isOut ? undefined : known.get(at);
-      cells.push({ row, value: row?.value ?? 0, step: 0, day: new Date(at).toISOString().slice(0, 10), weekday: new Date(at).getUTCDay(), hour: 0, isOut, isLatest: at === latest });
+      cells.push({ row, value: row?.value ?? 0, step: 0, day: new Date(at).toISOString().slice(0, 10), weekday: weekdayOf(at), hour: 0, isOut, isLatest: at === latest });
     }
   } else {
     for (let i = 0; i < 7 * HOURS; i++) cells.push({ value: 0, step: 0, weekday: Math.floor(i / HOURS), hour: i % HOURS });
     for (const row of rows as readonly HeatHour[]) {
-      const cell = cells[row.weekday * HOURS + row.hour];
+      const cell = cells[((row.weekday + 6) % 7) * HOURS + row.hour];
       if (cell) Object.assign(cell, { row, value: row.value });
     }
   }
@@ -132,7 +133,6 @@ export function heatTip(cell: HeatCell | undefined, parts: Named, format: ChartF
 /** Over the tooltip: the cell's name, and why the day was off. */
 export const heatTitle = (name: string, cell: HeatCell | undefined) => [name, offOf(cell)].filter(Boolean).join(" · ");
 
-const weekdayName = (weekday: number, form: "short" | "long") => sayDate(Date.UTC(2000, 0, 2 + weekday), { weekday: form, timeZone: "UTC" });
 /** As the other charts say an hour: 2:00 PM, and 2 PM over the plot. */
 const hourName = (hour: number, hasMinutes: boolean) => sayDate(Date.UTC(2000, 0, 2, hour), { hour: "numeric", minute: hasMinutes ? "2-digit" : undefined, timeZone: "UTC" });
 
@@ -140,7 +140,7 @@ const hourName = (hour: number, hasMinutes: boolean) => sayDate(Date.UTC(2000, 0
 export function heatName(cell: HeatCell, clock: Clock, timeZone: string | undefined): string {
   if (cell.day) return clock.zonedTime(clock.timeOf(cell.day), DAY);
   const zone = timeZone && isTimeZone(timeZone) ? ` ${zoneNameAt(timeZone, Date.now())}` : "";
-  return `${weekdayName(cell.weekday, "long")}, ${hourName(cell.hour, true)}${zone}`;
+  return `${sayWeekdays("long")[cell.weekday]}, ${hourName(cell.hour, true)}${zone}`;
 }
 
 export type HeatGrid = ReturnType<typeof heatGrid>;
@@ -176,7 +176,7 @@ export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, 
   const placeOf = (i: number) => (isDay ? { x: xOf(Math.floor(i / 7)), y: yOf(i % 7) } : { x: xOf(i % most), y: yOf(Math.floor(i / most)) });
   const near = (v: number, end: number, step: number) => Math.min(end, Math.max(0, Math.floor((v + GAP / 2) / (step || 1))));
 
-  const lines = (isWeek ? [] : [1, 3, 5]).map((line) => ({ at: height ? 1 - (yOf(line) + tall / 2) / height : 1 - (line + 0.5) / 7, label: weekdayName(line, "short") }));
+  const lines = (isWeek ? [] : [0, 2, 4]).map((line) => ({ at: height ? 1 - (yOf(line) + tall / 2) / height : 1 - (line + 0.5) / 7, label: sayWeekdays("short")[line]! }));
   /** The months, weekdays or hours over a plot scrolled by `left`. */
   const headsAt = (left: number) => {
     const heads: { at: number; label: string }[] = [];
@@ -197,7 +197,7 @@ export function heatGrid(by: HeatBy, cells: readonly HeatCell[], width: number, 
         heads.push({ at: x / width, label });
         free = from + label.length * 8 + 12;
       }
-    } else if (isWeek) for (let day = 0; day < 7; day++) heads.push({ at: xOf(day) / width, label: weekdayName((day + 1) % 7, "short") });
+    } else if (isWeek) heads.push(...sayWeekdays("short").map((label, day) => ({ at: xOf(day) / width, label })));
     else for (const hour of [0, 6, 12, 18]) heads.push({ at: xOf(hour) / width, label: hourName(hour, false) });
     return heads;
   };
