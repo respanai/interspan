@@ -4,11 +4,12 @@ import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { holdPage } from "./hold";
 import { Kbd } from "./kbd";
+import { AfterName, StatusMark, type NameTag, type StatusTone } from "./badge";
+import type { StatusIconName } from "./status-icons";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
-import { AfterName, type NameTag } from "./badge";
 import { say } from "./words";
 import { safeHref } from "./link-opening";
 
@@ -20,6 +21,8 @@ export type CommandItem = {
   icon?: JSX.Element;
   /** Right after the title, for a person: what to know of them, as OOO. */
   tag?: NameTag;
+  /** How it stands, as a mark before the icon. Its label is read out and found by. */
+  status?: { label: string; tone: StatusTone; mark: StatusIconName };
   /** What tells it from another of the same name, soft after the title: an owner, an email. */
   detail?: string;
   /** What ends the line: a value, a kind. */
@@ -139,6 +142,7 @@ export function Command(props: CommandProps) {
     return commandGroups(props.items, loaded().flatMap((one) => one.options ?? []), query(), props.start).map((g) => ({
       name: g.name,
       hasIcons: g.hits.some((hit) => hit.item.icon),
+      hasStatus: g.hits.some((hit) => hit.item.status),
       hits: g.hits.map((hit) => ({ hit, index: index++ })),
     }));
   });
@@ -246,7 +250,7 @@ export function Command(props: CommandProps) {
     }
   };
 
-  const Row = (row: { hit: Hit<CommandItem>; index: number; hasIcons: boolean }) => {
+  const Row = (row: { hit: Hit<CommandItem>; index: number; hasIcons: boolean; hasStatus: boolean }) => {
     const value = row.hit.item.copy;
     const does = row.hit.item.copy !== undefined ? say("Copy") : row.hit.item.run ? say("Run") : say("Open");
     const isCopied = () => value !== undefined && copied() === value;
@@ -260,6 +264,11 @@ export function Command(props: CommandProps) {
     const Content = () => (
       <>
         <span class="interspan-command-words">
+          <Show when={row.hasStatus}>
+            <span class="interspan-command-icon">
+              <Show when={row.hit.item.status}>{(status) => <StatusMark {...status()} />}</Show>
+            </span>
+          </Show>
           <Show when={row.hasIcons}>
             <span class="interspan-command-icon" aria-hidden="true">
               {row.hit.item.icon}
@@ -370,7 +379,7 @@ export function Command(props: CommandProps) {
                 <div class="interspan-command-group-name" aria-hidden="true">
                   {g.name}
                 </div>
-                <For each={g.hits}>{(row) => <Row hit={row.hit} index={row.index} hasIcons={g.hasIcons} />}</For>
+                <For each={g.hits}>{(row) => <Row hit={row.hit} index={row.index} hasIcons={g.hasIcons} hasStatus={g.hasStatus} />}</For>
               </div>
             )}
           </For>

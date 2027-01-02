@@ -23,6 +23,8 @@ export function Heading(props: {
   /** The level it is read out at, where the size alone would say the wrong one: h1 for the title-size name of an app's screen. */
   as?: HeadingTag;
   title: string;
+  /** Before the title, for a page about a person: their Avatar, so that picture and name are one. */
+  avatar?: ReactNode;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
   /** Right after the title, for a person: what to know of them, as a Badge that says OOO. The title is cut before it is. */
@@ -79,8 +81,9 @@ export function Heading(props: {
   return (
     <div className="interspan-heading" data-size={size} data-back={props.back ? "" : undefined} data-page-title={Tag === "h1" ? "" : undefined}>
       {props.back ? <Anchor className="interspan-heading-back" href={props.back.href} aria-label={props.back.name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor> : null}
-      {props.tag || props.badges ? (
-        <div className="interspan-heading-name">
+      {props.avatar || props.tag || props.badges ? (
+        <div className="interspan-heading-name" data-avatar={props.avatar ? "" : undefined}>
+          {props.avatar}
           {title}
           {props.tag ? <span className="interspan-after-name">{props.tag}</span> : null}
           {props.badges ? <div className="interspan-heading-badges">{props.badges}</div> : null}

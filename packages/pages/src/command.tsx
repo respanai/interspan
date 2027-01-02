@@ -4,11 +4,12 @@ import { Anchor } from "./link";
 import { commandGroups, commandKey, type Hit } from "./command-match";
 import { useHoldPage } from "./hold";
 import { Kbd } from "./kbd";
+import { AfterName, StatusMark, type NameTag, type StatusTone } from "./badge";
+import type { StatusIconName } from "./status-icons";
 import { optionLoader, type Loaded } from "./option-loader";
 import { copyText } from "./copy-button";
 import { isComposing } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
-import { AfterName, type NameTag } from "./badge";
 import { say } from "./words";
 import { safeHref } from "./link-opening";
 
@@ -20,6 +21,8 @@ export type CommandItem = {
   icon?: ReactNode;
   /** Right after the title, for a person: what to know of them, as OOO. */
   tag?: NameTag;
+  /** How it stands, as a mark before the icon. Its label is read out and found by. */
+  status?: { label: string; tone: StatusTone; mark: StatusIconName };
   /** What tells it from another of the same name, soft after the title: an owner, an email. */
   detail?: string;
   /** What ends the line: a value, a kind. */
@@ -250,7 +253,7 @@ export function Command(props: CommandProps) {
   };
 
   let index = -1;
-  const row = (hit: Hit<CommandItem>, hasIcons: boolean): ReactNode => {
+  const row = (hit: Hit<CommandItem>, has: { icon: boolean; status: boolean }): ReactNode => {
     index += 1;
     const i = index;
     const value = hit.item.copy;
@@ -267,7 +270,8 @@ export function Command(props: CommandProps) {
     const content = (
       <>
         <span className="interspan-command-words">
-          {hasIcons ? (
+          {has.status ? <span className="interspan-command-icon">{hit.item.status ? <StatusMark {...hit.item.status} /> : null}</span> : null}
+          {has.icon ? (
             <span className="interspan-command-icon" aria-hidden="true">
               {hit.item.icon}
             </span>
@@ -366,7 +370,7 @@ export function Command(props: CommandProps) {
                 <div className="interspan-command-group-name" aria-hidden="true">
                   {g.name}
                 </div>
-                {g.hits.map((hit) => row(hit, g.hits.some((one) => one.item.icon)))}
+                {g.hits.map((hit) => row(hit, { icon: g.hits.some((one) => one.item.icon), status: g.hits.some((one) => one.item.status) }))}
               </div>
             ))}
           {failed.length ? (

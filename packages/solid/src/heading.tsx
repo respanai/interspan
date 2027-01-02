@@ -23,6 +23,8 @@ export function Heading(props: {
   /** The level it is read out at, where the size alone would say the wrong one: h1 for the title-size name of an app's screen. */
   as?: HeadingTag;
   title: string;
+  /** Before the title, for a page about a person: their Avatar, so that picture and name are one. */
+  avatar?: JSX.Element;
   /** Double click to edit in place. The same state can open it from an action or shortcut. */
   rename?: RenameOptions & { editing: boolean; onEditingChange: (editing: boolean) => void };
   /** Right after the title, for a person: what to know of them, as a Badge that says OOO. The title is cut before it is. */
@@ -55,7 +57,7 @@ export function Heading(props: {
     props.rename?.onEditingChange(false);
     if (focus) heading.focus({ preventScroll: true });
   };
-  const badges = children(() => props.badges), nameTag = children(() => props.tag);
+  const avatar = children(() => props.avatar), badges = children(() => props.badges), nameTag = children(() => props.tag);
   const tag = () => props.as ?? HEADINGS[levelUnder(level, LEVEL[size()])];
   const Title = () => (
     <Dynamic
@@ -87,8 +89,9 @@ export function Heading(props: {
   return (
     <div class="interspan-heading" data-size={size()} data-back={props.back ? "" : undefined} data-page-title={tag() === "h1" ? "" : undefined}>
       <Show when={props.back}>{(back) => <Anchor class="interspan-heading-back" href={back().href} aria-label={back().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
-      <Show when={nameTag() || badges()} fallback={<Title />}>
-        <div class="interspan-heading-name">
+      <Show when={avatar() || nameTag() || badges()} fallback={<Title />}>
+        <div class="interspan-heading-name" data-avatar={avatar() ? "" : undefined}>
+          {avatar()}
           <Title />
           <Show when={nameTag()}><span class="interspan-after-name">{nameTag()}</span></Show>
           <Show when={badges()}><div class="interspan-heading-badges">{badges()}</div></Show>
