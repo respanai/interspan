@@ -1,7 +1,7 @@
 export { Text, type TextSize, type TextTone } from "./text";
 export { Stack, Row, Controls, Dock, Beside, Narrow, Grid, Cell, Section, Separator, VisuallyHidden, type GridColumn } from "./layout";
 export { Button, type ButtonSize, type ButtonVariant } from "./button";
-export { Link, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
+export { Link, Mention, LinkProvider, Anchor, type LinkVariant, type AnchorProps } from "./link";
 export type { LinkOpening } from "./link-opening";
 export type { DataProps, FieldPassThroughProps, PassThroughProps } from "./flag";
 export { Table, type TableColumn, type TableGroup, type TablePaging, type TableRow, type TableSelection, type TableSort, type TableState } from "./table";
@@ -83,6 +83,7 @@ export { LinkRow, type LinkRowItem } from "./link-row";
 export { Writing } from "./writing";
 export { FileGrid, type FileItem } from "./file-grid";
 export { Dropzone } from "./dropzone";
+export { PictureCrop, type PictureSquare } from "./picture-crop";
 export { FileButton } from "./file-button";
 export { PageActions, type PageAction, type PageFilter, type PageSearch, type PageViews } from "./page-actions";
 export { Heading, type HeadingFact, type HeadingSize } from "./heading";
@@ -101,6 +102,7 @@ export { ThemePicker, chooseTheme, createTheme, type ThemeChoice } from "./theme
 export { DecorationPicker, type DecorationChoice } from "./decoration-picker";
 export { ProfileBanner } from "./profile-banner";
 export { ProfileHeader, type ProfileStat } from "./profile-header";
+export { Recap, RecapFigures, RecapList, RecapPart, type RecapFigure, type RecapItem } from "./recap";
 export type { AvatarDecoration, DecorationArt } from "./decoration-art";
 export { Award, NewAwards } from "./award";
 export type { NewAward } from "./award";

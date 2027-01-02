@@ -17,13 +17,17 @@ export default function Page() {
           columns={[{ name: "Variant", nowrap: true }, { name: "Use" }, { name: "Under a pointer" }]}
           rows={[
             ["inline", "A link inside a sentence.", "Its underline takes the text color."],
+            ["tag", "The name of one thing inside a sentence: a chat, a file, a person.", "Its fill gets stronger."],
             ["standalone", "The action of a section, on its own line.", "An underline appears."],
             ["subtle", "Navigation: bars, footers, lists.", "Secondary text turns to text."],
           ]}
         />
       </Section>
-      <Section name="Icon">
-        <Example name="link/icon" />
+      <Section name="Tag">
+        <Example name="link/tag" />
+      </Section>
+      <Section name="Mention">
+        <Example name="link/mention" />
       </Section>
       <Section name="Data attributes">
         <Example name="link/data" />
@@ -36,13 +40,20 @@ export default function Page() {
         of="Link"
         rows={[
           ["href", "Where it goes."],
-          ["variant", "inline, standalone, subtle"],
-          ["icon", "Before the words of an inline link: what it leads to, a mark or a small Avatar. Not read out."],
+          ["variant", "inline, tag, standalone, subtle"],
+          ["icon", "Before the name in a tag: a mark or a small Avatar. Not read out."],
           ["download", "Saves the file instead of opening it. A string names the file. Always a plain a."],
           ["newTab", "true opens a page of this site in a new tab. false opens a link off the site in place, such as a switch to another app of yours.", "Off the site: new tab"],
           ["prefetch", "Passed to the LinkProvider component, for one Next.js Link’s prefetch.", "The component’s own"],
           ["data-*", "Passed on as given, for analytics."],
           ["aria-*", "label, describedby, controls, expanded, haspopup, current."],
+        ]}
+      />
+        <Props
+        of="Mention"
+        rows={[
+          ["icon", "Before the name: a small Avatar or a mark. Not read out."],
+          ["you", "It names the reader, alone or in a group: in blue."],
         ]}
       />
         <Props

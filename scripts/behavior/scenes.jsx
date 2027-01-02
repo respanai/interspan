@@ -5,7 +5,7 @@ import * as I from "interspan-under-test";
 import { BarChart, ChartPanel, Heatmap, LineChart, RadarChart, Sparkline, Stat, Summary, TopLists } from "interspan-under-test/charts";
 import { mount, once, useValue } from "framework";
 
-const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
+const { Button, Checkbox, Command, Dialog, Field, FieldError, Heading, Menu, Nav, OneTimeCode, Page, Picker, PictureCrop, Popover, RadioGroup, Rows, Segmented, Select, Slider, Stack, Steps, Stepper, Switch, Table, Tabs, Text } = I;
 
 /** What the page was told, in order. */
 window.told = [];
@@ -138,7 +138,7 @@ const scenes = {
   // A list longer than the window, with unread rows at both ends and in the middle.
   unreadAway: () => {
     const [read, setRead] = useValue(false);
-    window.read = () => setRead(true);
+    window.read = setRead;
     const unread = { label: "Unread", tone: "unread" };
     const at = (i) => ({ name: `Place ${i}`, href: `#${i}`, ...(!read() && [1, 30, 50, 55].includes(i) ? { badge: unread } : {}), ...(i === 2 ? { strong: true } : {}) });
     return (
@@ -586,6 +586,8 @@ const scenes = {
     return <Table label="Keys" columns={[{ name: "Name" }, { name: "" }]} rows={[{ id: "a", onOpen: () => tell("row")(), cells: ["Production", <span><Open onClick={() => set(true)} /><Dialog title="Delete key" open={isOpen()} onClose={() => set(false)} actions={<Button variant="primary">Delete</Button>}><Text>Requests with it stop.</Text></Dialog></span>] }]} />;
   },
   refusedControls: () => <Stack><Switch label="Live" checked={false} onChange={nothing} /><Checkbox label="Invoices" name="c" checked={false} onChange={nothing} /><RadioGroup label="Plan" name="r" options={three} value="two" onChange={nothing} /><Select label="Team" name="s" options={three} value="two" onChange={nothing} /><Slider label="Zoom" min={0} max={5} value={2} onChange={nothing} /></Stack>,
+  // Twice as wide as it is high, so at first it can only go sideways.
+  pictureCrop: () => <PictureCrop label="Picture" src={`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="gray"/></svg>')}`} onChange={(square) => { window.square = [square.x, square.y, square.side].map(Math.round).join(); }} />,
   ownControls: () => <Stack><Switch label="Live" onChange={nothing} /><Slider label="Zoom" min={0} max={5} defaultValue={2} /><Segmented label="Mode" options={three} /><Stepper label="Seats" defaultValue={3} /></Stack>,
   unlistedSelect: () => <form><Select label="Model" name="model" options={three} value="retired" onChange={nothing} /></form>,
   resetForm: () => <form><Field label="Expires" name="day" type="date" /><OneTimeCode label="Code" name="code" /><Button type="reset" variant="secondary">Reset</Button></form>,

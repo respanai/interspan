@@ -1,5 +1,5 @@
 {
-  "version": "0.212.0",
+  "version": "0.213.1",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -608,6 +608,7 @@
       "files": [
         "rows.tsx",
         "rows-choice.tsx",
+        "rows-line.ts",
         "styles/rows.css"
       ],
       "needs": [
@@ -1042,6 +1043,16 @@
         "styles/dropzone.css"
       ]
     },
+    "picture-crop": {
+      "files": [
+        "picture-crop.tsx",
+        "picture-square.ts",
+        "styles/picture-crop.css"
+      ],
+      "needs": [
+        "slider"
+      ]
+    },
     "file-button": {
       "files": [
         "file-button.tsx",
@@ -1127,6 +1138,20 @@
         "heading",
         "link",
         "profile-banner"
+      ]
+    },
+    "recap": {
+      "files": [
+        "recap.tsx",
+        "chart-format.ts",
+        "styles/recap.css"
+      ],
+      "needs": [
+        "profile-banner",
+        "heading",
+        "badge",
+        "award",
+        "picker"
       ]
     },
     "empty-state": {
@@ -1216,5 +1241,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.212.0/interspan-solid-0.212.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.213.1/interspan-solid-0.213.1.tgz"
 }

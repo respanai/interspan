@@ -1,0 +1,245 @@
+/* Recap: a card as wide as a phone, in the middle of a wider page. Its scene runs to its edges, and its parts stand on one
+   inset, set off by hairlines. */
+@layer interspan.components {
+.interspan-recap {
+  --interspan-pixel: calc(var(--interspan-space-40) / 16);
+  inline-size: 100%;
+  max-inline-size: calc(var(--interspan-space-40) * 12);
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--interspan-color-bg-raised);
+  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+  border-radius: var(--interspan-radius-surface);
+}
+/* In a dialog, the dialog is the card. */
+.interspan-dialog .interspan-recap {
+  max-inline-size: none;
+  background: none;
+  border: 0;
+}
+.interspan-dialog .interspan-recap-head {
+  padding-inline: 0;
+}
+.interspan-dialog .interspan-recap-part {
+  margin-inline: 0;
+}
+.interspan-recap-scene {
+  block-size: calc(64 * var(--interspan-pixel));
+  overflow: hidden;
+}
+/* The scroll margin is the size of a cell for the script, which reads it resolved, in pixels. */
+.interspan-recap-pixels {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  scroll-margin: var(--interspan-pixel);
+  image-rendering: pixelated;
+}
+.interspan-recap-head {
+  display: grid;
+  gap: var(--interspan-space-16);
+  padding: var(--interspan-space-24);
+}
+.interspan-recap-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--interspan-space-8);
+}
+.interspan-recap-label {
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-recap-title {
+  margin: 0;
+  font: var(--interspan-font-title);
+  letter-spacing: var(--interspan-tracking-title);
+  color: var(--interspan-color-text);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.interspan-recap-part {
+  /* Holds a chart's hidden table, which would else lengthen whatever scrolls around the card. */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--interspan-space-24);
+  margin-inline: var(--interspan-space-24);
+  padding-block: var(--interspan-space-24);
+  border-block-start: var(--interspan-size-line) solid var(--interspan-color-border-raised);
+}
+/* What a part counts is blue, as its bars are. What it is set against stays gray. */
+.interspan-recap .interspan-chart [data-shade="0"][data-shade] {
+  --interspan-chart-color: var(--interspan-color-series-1);
+}
+/* RecapFigures: two to a row. Each row's names, numbers, bars and notes share their lines. */
+.interspan-recap-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--interspan-space-24);
+  margin: 0;
+}
+.interspan-recap-figures > div {
+  display: grid;
+  align-content: start;
+  gap: var(--interspan-space-12);
+}
+.interspan-recap-figures dt {
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-recap-figures dt > svg {
+  flex: none;
+  color: var(--interspan-recap-tone, currentColor);
+}
+.interspan-recap-figures dd {
+  display: grid;
+  gap: var(--interspan-space-12);
+  margin: 0;
+}
+.interspan-recap-value {
+  font: var(--interspan-font-display);
+  letter-spacing: var(--interspan-tracking-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.interspan-recap-track {
+  position: relative;
+  block-size: calc(2 * var(--interspan-size-meter));
+  background: var(--interspan-color-border);
+}
+.interspan-recap-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--interspan-color-series-1);
+}
+/* Where the other one stands: a tick across the bar, cut out of it by an edge in the card's color. */
+.interspan-recap-mark {
+  position: absolute;
+  inset-block: calc(-1 * var(--interspan-space-4));
+  inline-size: var(--interspan-size-outline);
+  margin-inline-start: calc(-1 * var(--interspan-size-outline));
+  background: var(--interspan-color-text);
+  box-shadow: 0 0 0 var(--interspan-size-outline) var(--interspan-color-bg-raised);
+}
+.interspan-recap-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--interspan-space-4) var(--interspan-space-8);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-recap-value + .interspan-recap-note {
+  margin-block-start: var(--interspan-space-4);
+}
+.interspan-recap-note:empty {
+  display: none;
+}
+.interspan-recap-diff {
+  display: inline-flex;
+  gap: var(--interspan-space-8);
+}
+.interspan-recap-diff > * {
+  text-decoration: none;
+}
+.interspan-recap-diff > ins {
+  color: var(--interspan-color-success);
+}
+.interspan-recap-diff > del {
+  color: var(--interspan-color-error);
+}
+/* What was earned stands beside its words, however wide the page is. */
+.interspan-recap .interspan-award[data-size="large"] {
+  flex-direction: row;
+  align-items: center;
+}
+/* A Picker at the end of a part's name ends at the part's edge, as the lines under it do. */
+.interspan-recap-part .interspan-heading-actions .interspan-picker[data-variant="plain"] {
+  padding-inline-end: 0;
+}
+/* Reactions are in the open on a phone too: no message's menu stands in for them here. */
+.interspan-recap .interspan-emoji-quick {
+  display: flex;
+}
+@media (pointer: coarse) {
+  .interspan-recap .interspan-emoji-quick button {
+    min-inline-size: var(--interspan-size-target);
+    block-size: var(--interspan-size-target);
+  }
+}
+/* RecapList: marks on one line, titles on the next. A row's touch area reaches into the gaps around it. */
+.interspan-recap-list {
+  display: grid;
+  margin: calc(-1 * var(--interspan-space-8)) 0;
+  padding: 0;
+  list-style: none;
+}
+.interspan-recap-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--interspan-space-12);
+  padding-block: var(--interspan-space-8);
+  min-block-size: var(--interspan-size-target);
+  font: var(--interspan-font-label);
+  letter-spacing: var(--interspan-tracking-label);
+  color: var(--interspan-color-text);
+  text-decoration: none;
+}
+.interspan-recap-list-mark {
+  display: inline-flex;
+  align-items: center;
+  block-size: 1lh;
+  color: var(--interspan-recap-tone, var(--interspan-color-text-secondary));
+}
+.interspan-recap-list-words {
+  display: grid;
+}
+.interspan-recap-list-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.interspan-recap-list-detail {
+  display: flex;
+  gap: var(--interspan-space-8);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-recap-list-detail > b {
+  font-weight: inherit;
+  color: var(--interspan-recap-tone, inherit);
+}
+.interspan-recap [data-tone="success"] {
+  --interspan-recap-tone: var(--interspan-color-success);
+}
+.interspan-recap [data-tone="warning"] {
+  --interspan-recap-tone: var(--interspan-color-warning);
+}
+.interspan-recap [data-tone="error"] {
+  --interspan-recap-tone: var(--interspan-color-error);
+}
+.interspan-recap [data-tone="neutral"] {
+  --interspan-recap-tone: var(--interspan-color-text-tertiary);
+}
+.interspan-recap-list a:focus-visible .interspan-recap-list-title {
+  text-decoration: underline;
+}
+@media (hover: hover) {
+  .interspan-recap-list a:hover .interspan-recap-list-title {
+    text-decoration: underline;
+  }
+}
+}

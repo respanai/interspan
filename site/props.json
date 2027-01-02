@@ -399,11 +399,11 @@
   "variant": {
    "required": true,
    "doc": "How it looks. See the note over the component.",
-   "type": "inline, standalone, subtle"
+   "type": "inline, tag, standalone, subtle"
   },
   "icon": {
    "required": false,
-   "doc": "Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out.",
+   "doc": "Before the name in a tag: a mark or a small Avatar. Not read out.",
    "type": ""
   },
   "children": {
@@ -425,6 +425,23 @@
    "required": false,
    "doc": "Where it opens. Left out, a link off the site opens a new tab and a page of this site opens in place. true opens a page of this site in a new tab; false opens a link off the site in place, as a switch to another app of your own does.",
    "type": "boolean"
+  }
+ },
+ "Mention": {
+  "icon": {
+   "required": false,
+   "doc": "Before the name: a small Avatar or a mark. Not read out.",
+   "type": ""
+  },
+  "you": {
+   "required": false,
+   "doc": "It names the reader, alone or in a group: in blue, so it is found among the others.",
+   "type": "boolean"
+  },
+  "children": {
+   "required": true,
+   "doc": "",
+   "type": ""
   }
  },
  "LinkProvider": {
@@ -3381,6 +3398,23 @@
    "type": ""
   }
  },
+ "PictureCrop": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a few words. Read out.",
+   "type": ""
+  },
+  "src": {
+   "required": true,
+   "doc": "The picture.",
+   "type": ""
+  },
+  "onChange": {
+   "required": true,
+   "doc": "Runs with the square that shows, in the picture's own pixels.",
+   "type": ""
+  }
+ },
  "FileButton": {
   "size": {
    "required": false,
@@ -4143,6 +4177,74 @@
   "back": {
    "required": false,
    "doc": "Where the page was opened from: an arrow over all of it.",
+   "type": ""
+  }
+ },
+ "Recap": {
+  "label": {
+   "required": true,
+   "doc": "What it is about: \"Friday, Jan 1\".",
+   "type": ""
+  },
+  "title": {
+   "required": true,
+   "doc": "The one thing worth saying, as a sentence: \"You merged 5 pull requests, your most in two weeks.\"",
+   "type": ""
+  },
+  "scene": {
+   "required": true,
+   "doc": "Its art sets the scene, and its tier the colors of those that have none of their own. The better the news, the higher the tier.",
+   "type": ""
+  },
+  "by": {
+   "required": false,
+   "doc": "Whose it is, before the label: an Avatar.",
+   "type": ""
+  },
+  "children": {
+   "required": false,
+   "doc": "RecapParts, one under another.",
+   "type": ""
+  }
+ },
+ "RecapFigures": {
+  "against": {
+   "required": false,
+   "doc": "Whom they are set against, before each of their numbers: \"Typical\". Left out, there are no bars.",
+   "type": ""
+  },
+  "items": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  }
+ },
+ "RecapList": {
+  "label": {
+   "required": true,
+   "doc": "Read out for the list.",
+   "type": ""
+  },
+  "items": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  }
+ },
+ "RecapPart": {
+  "name": {
+   "required": false,
+   "doc": "What it is, in a few words. Left out where the part says so itself.",
+   "type": ""
+  },
+  "aside": {
+   "required": false,
+   "doc": "What belongs to the name, at the end of its line: a count, a Picker.",
+   "type": ""
+  },
+  "children": {
+   "required": true,
+   "doc": "",
    "type": ""
   }
  },

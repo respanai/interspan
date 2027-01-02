@@ -281,12 +281,12 @@ const uses = {
       if (width === 390) await p.locator(".interspan-header-menu").click();
       const seen = (i) => `(() => { const box = document.querySelector("${side}"), row = box.querySelector('a[href="#${i}"]').getBoundingClientRect(), style = getComputedStyle(box), room = box.getBoundingClientRect(); return row.top >= room.top + (parseFloat(style.scrollPaddingTop) || 0) && row.bottom <= room.bottom - (parseFloat(style.scrollPaddingBottom) || 0); })()`;
       await p.locator(side).evaluate((e) => { e.scrollTop = 0; });
-      await is(`In the ${what}, unread rows under what shows are counted`, said, "above: none,below: 3 unread");
+      await is(`In the ${what}, unread rows under what shows are counted`, said, "above: none,below: 3 new");
       const before = await p.evaluate(tops);
       await p.locator(`${side} .interspan-nav-unseen button`).click();
       await p.waitForTimeout(600);
       await is("A press brings the nearest one into view", seen(30), true);
-      await is("and the rest stay counted, on both sides", said, "above: 1 unread,below: 2 unread");
+      await is("and the rest stay counted, on both sides", said, "above: 1 new,below: 2 new");
       await is("The buttons move no row", tops, before);
       await is("They stand inside the list, clear of its ends", (side) => {
         const room = document.querySelector(side).getBoundingClientRect();
@@ -301,8 +301,12 @@ const uses = {
       await is("From the keyboard, focus goes to the row", () => document.activeElement.getAttribute("href"), "#1");
     }
     await is("A strong name is as bold as an unread one, with no mark", () => ["#1", "#2", "#3"].map((href) => { const e = document.querySelector(`.interspan-menu a[href="${href}"]`); return `${getComputedStyle(e).fontWeight} ${!!e.querySelector(".interspan-badge")}`; }).join(), "600 true,600 false,400 false");
-    await p.evaluate(() => window.read());
+    await p.evaluate(() => window.read(() => true));
     await is("Once all is read there is no button", said, "above: none,below: none");
+    await p.evaluate(() => window.read(() => false));
+    await is("and it is back the moment something new comes", said, "above: none,below: 3 new");
+    await p.mouse.move(0, 0);
+    await is("The button has the unread mark's blue", () => getComputedStyle(document.querySelector(".interspan-menu .interspan-nav-unseen button")).backgroundColor === getComputedStyle(document.querySelector(".interspan-separator")).color, true);
     await is("An unread separator has the unread mark's color, line and word", () => {
       const e = document.querySelector(".interspan-separator");
       const blue = getComputedStyle(e).color;
@@ -891,6 +895,30 @@ const uses = {
     await p.locator("select").selectOption("three");
     await p.getByRole("slider").press("ArrowRight");
     await is("Controls show what the page holds, not what it refused", () => [...document.querySelectorAll("input:not([type=radio]), select")].map((e) => (e.type === "checkbox" ? e.checked : e.value)).join() + document.querySelector("[type=radio]:checked").value, "false,false,two,2two");
+  },
+  async pictureCrop(p, is) {
+    await p.waitForFunction(() => window.square);
+    await is("A picture starts with its middle", () => window.square, "100,0,200");
+    const frame = p.getByRole("application");
+    const box = await frame.boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await p.mouse.move(x, y);
+    await p.mouse.down();
+    await p.mouse.move(x + box.width / 4, y + 40, { steps: 5 });
+    await is("A drag takes the picture along, and never off its edge", () => window.square, "50,0,200");
+    await p.mouse.move(x + box.width * 2, y, { steps: 5 });
+    await is("A drag goes on outside the frame", () => window.square, "0,0,200");
+    await p.mouse.up();
+    await p.mouse.move(x, y);
+    await is("It stays once let go", () => window.square, "0,0,200");
+    await p.getByRole("slider").press("End");
+    await is("Zoom keeps the middle", () => window.square, "80,80,40");
+    await frame.press("ArrowLeft");
+    await frame.press("Shift+ArrowUp");
+    await is("Arrow keys move the picture", () => window.square, "81,88,40");
+    await p.mouse.wheel(0, 2000);
+    await is("A wheel zooms", () => window.square.split(",")[2], "200");
+    await is("The slider follows", () => document.querySelector("[type=range]").value, "1");
   },
   async ownControls(p, is) {
     await p.getByRole("switch").click();

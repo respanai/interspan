@@ -5,7 +5,7 @@ export default function Example() {
     <Text>
       The numbers are in{" "}
       <Link
-        variant="inline"
+        variant="tag"
         href="/pages/link/"
         icon={
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -16,7 +16,7 @@ export default function Example() {
         Build report
       </Link>
       , ask{" "}
-      <Link variant="inline" href="/pages/avatar/" icon={<Avatar name="Carol Reed" size="small" />}>
+      <Link variant="tag" href="/pages/avatar/" icon={<Avatar name="Carol Reed" size="small" />}>
         Carol
       </Link>{" "}
       about them.

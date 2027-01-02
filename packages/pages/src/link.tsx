@@ -3,7 +3,7 @@ import { passThrough, type PassThroughProps } from "./flag";
 import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode, type Ref } from "react";
 import { opening, type LinkOpening } from "./link-opening";
 
-export type LinkVariant = "inline" | "standalone" | "subtle";
+export type LinkVariant = "inline" | "tag" | "standalone" | "subtle";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (Next.js Link takes it); a plain <a> never gets it. */
@@ -41,8 +41,16 @@ export function Anchor(props: AnchorProps) {
   return createElement(Provided, props);
 }
 
+const TagWords = (props: { icon?: ReactNode; children: ReactNode }) => (
+  <>
+    {props.icon ? <span className="interspan-link-icon" aria-hidden="true">{props.icon}</span> : null}
+    <span className="interspan-link-words">{props.children}</span>
+  </>
+);
+
 /**
  * inline: inside a sentence, on a hairline underline.
+ * tag: inside a sentence, the name of one thing on a quiet fill, such as a chat or a file. One line, cut when it is long.
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
@@ -50,16 +58,30 @@ export function Link(props: {
   href: string;
   /** How it looks. See the note over the component. */
   variant: LinkVariant;
-  /** Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out. */
+  /** Before the name in a tag: a mark or a small Avatar. Not read out. */
   icon?: ReactNode;
   children: ReactNode;
 } & LinkOpening & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
     <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} href={props.href}>
-      {props.icon && props.variant === "inline" ? <span className="interspan-link-icon" aria-hidden="true">{props.icon}</span> : null}
-      {props.children}
+      {props.variant === "tag" ? <TagWords icon={props.icon}>{props.children}</TagWords> : props.children}
       {props.variant === "standalone" || (external && props.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>
+  );
+}
+
+/** Someone or a group named in a sentence, in the look of a link that is a tag. It leads nowhere by itself: what stands around it opens more about them. */
+export function Mention(props: {
+  /** Before the name: a small Avatar or a mark. Not read out. */
+  icon?: ReactNode;
+  /** It names the reader, alone or in a group: in blue, so it is found among the others. */
+  you?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <span className="interspan-mention" data-you={props.you ? "" : undefined}>
+      <TagWords icon={props.icon}>{props.children}</TagWords>
+    </span>
   );
 }
