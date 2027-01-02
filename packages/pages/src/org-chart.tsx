@@ -7,7 +7,7 @@ export type OrgPerson = {
   id: string;
   /** Who it is: a large Avatar with the name and the role under it. */
   person: ReactNode;
-  /** Opens their page. */
+  /** Opens their page. Leave it out where `person` is in a PressCard, which then opens on the whole of it. */
   href?: string;
   /** Who reports to them, in order. */
   reports?: OrgPerson[];

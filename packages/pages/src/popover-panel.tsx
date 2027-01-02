@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { floatingHost, usePlacement } from "./float";
+import { moveFocus } from "./keyboard";
 import { isSpent, spendPress } from "./press";
 import { ScrollThumb } from "./scroll-thumb";
 import { firstStop, tabStops } from "./tab-stops";
@@ -38,7 +39,7 @@ export function PopoverPanel(props: {
     if (!el) return;
     if (!el.contains(document.activeElement)) {
       const start = isCard ? el : firstStop(el);
-      start.focus({ preventScroll: true });
+      moveFocus(start);
       // What is already filled in is chosen whole, so typing replaces it.
       if (start instanceof HTMLInputElement) start.select();
     }

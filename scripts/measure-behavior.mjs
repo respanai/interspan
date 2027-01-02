@@ -210,6 +210,27 @@ const uses = {
     await phone.close();
     await is("The page's icons stand one target apart, with no room left for an action", (at) => at.map((x, i) => Math.round(x - (at[i - 1] ?? 0))).slice(1).join(), "44", at);
   },
+  async sidebarHandle(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const at = () => { const b = document.querySelector(".interspan-sidebar-handle").getBoundingClientRect(), side = document.querySelector(".interspan-sidebar").getBoundingClientRect(), main = document.querySelector(".interspan-page-main").getBoundingClientRect(); return [b.left === side.right, b.right <= main.left, b.top + b.height / 2].join(); };
+    await is("The handle stands against the sidebar, clear of the work, halfway down", at, "true,true,400");
+    await is("It is its bar alone, with nothing of a browser's button", () => { const s = getComputedStyle(document.querySelector(".interspan-sidebar-handle")); return [s.backgroundColor, s.borderTopWidth].join(" "); }, "rgba(0, 0, 0, 0) 0px");
+    const close = p.getByRole("button", { name: "Close sidebar", exact: true }), open = p.getByRole("button", { name: "Open sidebar", exact: true });
+    const main = () => document.querySelector(".interspan-page-main").getBoundingClientRect().left;
+    const before = await p.evaluate(main);
+    await close.hover();
+    await is("Under a pointer nothing on the page moves", ([now, before]) => now === before, true, [await p.evaluate(main), before]);
+    await close.click();
+    await is("A press closes the sidebar, and the handle stands at the window's edge", () => [window.told.join(), document.querySelector(".interspan-sidebar").checkVisibility(), document.querySelector(".interspan-sidebar-handle").getBoundingClientRect().left].join(), "close,false,0");
+    await is("The work takes the room", ([now, before]) => now < before, true, [await p.evaluate(main), before]);
+    await p.keyboard.press("Enter");
+    await is("It keeps the keyboard, which opens it again", () => [window.told.join(), document.querySelector(".interspan-sidebar").checkVisibility()].join(), "close,open,true");
+    await p.locator(".interspan-sidebar").getByRole("link", { name: "Logs", exact: true }).focus();
+    await p.evaluate(() => window.setOpen(false));
+    await is("Closed from within, the keyboard goes to the handle", () => document.activeElement.className, "interspan-sidebar-handle");
+    await p.setViewportSize({ width: 390, height: 800 });
+    await is("There is none on a phone", (n) => n, 0, await open.count());
+  },
   async updateButton(p, is) {
     const button = p.getByRole("button", { name: "Reload to update", exact: true });
     await p.setViewportSize({ width: 1300, height: 800 });
@@ -234,7 +255,7 @@ const uses = {
   },
   async updateButtonTight(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
-    await is("Beside a long title it is the rocket alone", () => {
+    await is("Beside a long title it is the picture alone", () => {
       const b = document.querySelector(".interspan-header .interspan-update"), title = document.querySelector(".interspan-heading-title").getBoundingClientRect();
       return [b.querySelector("span").checkVisibility(), b.offsetWidth === b.offsetHeight, title.right <= b.getBoundingClientRect().left].join();
     }, "false,true,true");
@@ -621,6 +642,11 @@ const uses = {
     await p.keyboard.press("Space");
     await p.waitForTimeout(100);
     await is("The space bar opens it", () => document.querySelector(".interspan-profile-card-name").textContent, "Bo");
+    await p.keyboard.press("Escape");
+    await p.waitForTimeout(100);
+    await is("And Escape leaves the keyboard on it", () => document.activeElement.className, "interspan-avatar");
+    await p.keyboard.press("Space");
+    await p.waitForTimeout(100);
     await is("It is one width, and its mark stands on the name's line", () => { const x = (s) => document.querySelector(`.interspan-profile-card ${s}`).getBoundingClientRect().left; return [document.querySelector(".interspan-profile-card").offsetWidth, Math.round(x(".interspan-button[data-icon-only] svg") - x("strong"))].join(); }, "288,0");
     await p.evaluate(() => document.addEventListener("click", (e) => { document.body.dataset.heard = e.target.closest("a")?.hash; }, { once: true }));
     await press(".interspan-profile-card-actions a");
@@ -1360,6 +1386,21 @@ const uses = {
     await is("On an iPhone box and words rise as one piece", same, "-340 apart 0 title 0 ways 1 steps true", await riding);
     await is("And the browser has no reason to slide the page", same, true, await iphone.evaluate(() => window.looked));
     await is("The words fade over the box all the way", same, true, await iphone.evaluate(() => window.fades));
+    // The menu beside the field opens and closes, and the finger finds every button where it was.
+    const stands = () => iphone.evaluate(() => ["Add", "Send"].map((label) => Math.round(document.querySelector(`.interspan-promptbox [aria-label="${label}"]`).getBoundingClientRect().top)).join());
+    const before = await stands();
+    const add = iphone.getByRole("button", { name: "Add", exact: true }).first();
+    for (const [what, press] of [
+      ["A menu opens over the keyboard", () => add.tap()],
+      ["What is picked in it", () => iphone.getByRole("menuitem", { name: "File" }).tap()],
+      ["A press beside it", async () => { await add.tap(); await iphone.touchscreen.tap(200, 200); }],
+      ["A press on its button again", async () => { await add.tap(); await add.tap(); }],
+    ]) {
+      await press();
+      await iphone.waitForTimeout(350);
+      await is(`${what} moves no button, and typing goes on`, same, `${before} Message`, `${await stands()} ${await iphone.evaluate(() => document.activeElement.getAttribute("aria-label"))}`);
+    }
+    await is("The menu did what it says and is gone", same, "file 0", `${await iphone.evaluate(() => window.told.join())} ${await iphone.getByRole("menu").count()}`);
     await is("They come down as one, before it says so", same, "340 apart 0 title 0 ways 1 steps true", await iphone.evaluate(() => window.ride(() => document.activeElement.blur(), 800)));
     riding = iphone.evaluate(() => window.ride(null, 800));
     await iphone.getByLabel("Message", { exact: true }).tap();
@@ -1653,9 +1694,9 @@ const uses = {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
     const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
     const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
-    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×111 2×73 3×72 4×72", 0);
+    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×39 1×111 2×73 3×72 4×72", 0);
     await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
-    await is("Days all alike are all the first step", steps, "0×367 1×2", 1);
+    await is("Days all alike are all the first step", steps, "0×366 1×2", 1);
     await is("A chart that loads is as tall as one that is drawn", () => [3, 4].map((i) => document.querySelectorAll(".interspan-chart-plot")[i].offsetHeight - document.querySelector(".interspan-chart-plot").offsetHeight).join(), "0,0");
     await plot(0).focus();
     await p.keyboard.press("End");
@@ -1673,17 +1714,28 @@ const uses = {
     const box = await plot(0).boundingBox();
     await p.mouse.move(box.x + box.width - 5, box.y + box.height - 8);
     await is("A day still to come says nothing", tip, "");
-    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 4.5 / 7);
+    await p.mouse.click(box.x + box.width - 5, box.y + box.height * 3.5 / 7);
     await is("A press chooses the day under it", () => window.told.at(-1), "day 364");
     await plot(2).focus();
     await p.keyboard.press("Home");
-    await p.keyboard.press("ArrowDown");
     for (let i = 0; i < 14; i++) await p.keyboard.press("ArrowRight");
-    await is("An hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
+    await is("A week of hours starts on Monday, and an hour is read with its weekday and zone", tip, "Monday, 2:00 PM UTC: 2");
     await p.keyboard.press("ArrowRight");
     await p.keyboard.press("Enter");
     await is("An hour with no row is 0 and chooses nothing", () => window.told.length, 2);
+    const week = () => { const f = document.querySelectorAll("figure")[5]; return [...f.querySelectorAll(".interspan-chart-heat")].map((e) => `${e.dataset.step}${e.dataset.band ?? ""}:${[...e.getAttribute("d").matchAll(/M/g)].length}`).filter((step) => !step.startsWith("5")).join(" ") + ` ${[...f.querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).join("")} ${f.querySelector(".interspan-chart-plot").offsetHeight}`; };
+    await is("A week starts where its chart does", () => { const f = document.querySelectorAll("figure")[5], plot = f.querySelector(".interspan-chart-plot"), left = (e) => e.getBoundingClientRect().left; return left(plot) - left(plot.closest(".interspan-chart")); }, 0);
+    await is("A week is seven days in a line from Monday, the ones to come bare", week, "0:5 3:1 MonTueWedThuFriSatSun 24");
     await plot(5).focus();
+    await p.keyboard.press("Home");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowRight");
+    await is("Right goes to the next day of a week", tip, "Dec 30, 2026: 1");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowDown");
+    await is("It ends at the day still running", tip, "Dec 31, 2026, so far · Away");
+    await plot(6).focus();
     await p.keyboard.press("End");
     await is("A value that adds up more than one thing lists each, with no swatch", () => { const tip = document.querySelector(".interspan-chart-tip"); return `${[...tip.querySelectorAll("tr")].map((row) => [...row.children].map((e) => e.textContent).join(" ")).join()} ${tip.querySelectorAll("i").length}`; }, "Messages 4,Commits 1 0");
     await is("And so does its table", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-visually-hidden tr")].map((row) => [...row.children].map((e) => e.textContent).join("|")).join(" "), "|Messages|Commits Dec 30, 2026 · Away|–|– Dec 31, 2026 · Away|2|0 Jan 1, 2027|4|1");
@@ -1691,7 +1743,7 @@ const uses = {
     await is("What there was none of is left out, and a day off says why", tip, "Dec 31, 2026 · Away: Messages2");
     await p.keyboard.press("ArrowUp");
     await is("A day off with nothing on it says no 0", tip, "Dec 30, 2026 · Away");
-    await is("And it alone is crossed out", () => [...document.querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
+    await is("And it alone is crossed out", () => [...[...document.querySelectorAll("figure")].at(-1).querySelectorAll(".interspan-chart-off")].map((e) => e.getAttribute("d").split("M").length - 1).join(), "1");
     await p.locator("#heat").evaluate((el) => (el.style.width = "342px"));
     await plot(0).focus();
     await p.keyboard.press("Home");
@@ -1701,6 +1753,16 @@ const uses = {
     await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
+  async datePicker(p, is) {
+    await p.getByRole("combobox").click();
+    await is("A month starts its weeks on Monday", () => [...document.querySelectorAll(".interspan-calendar-days th")].map((e) => e.abbr.slice(0, 3)).join(" "), "Mon Tue Wed Thu Fri Sat Sun");
+    await is("A month that begins on a Sunday has it at its first row's end", () => [...document.querySelector(".interspan-calendar-days tbody tr").cells].map((e) => e.textContent || "-").join(" "), "- - - - - - 1");
+    await p.locator('[data-day="2026-11-12"]').focus();
+    await p.keyboard.press("Home");
+    await is("Home goes to the week's Monday", () => document.activeElement.dataset.day, "2026-11-09");
+    await p.keyboard.press("End");
+    await is("End goes to its Sunday", () => document.activeElement.dataset.day, "2026-11-15");
   },
   async heatStandard(p, is) {
     const steps = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .interspan-chart-heat`)].map((e) => `${e.dataset.step}${e.dataset.band ? "" : ":" + (e.getAttribute("d").split("M").length - 1)}`).filter((step) => !step.startsWith("0")).join(" "), id);

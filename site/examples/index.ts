@@ -127,6 +127,7 @@ import heatmap_hours from "./heatmap/hours";
 import heatmap_off from "./heatmap/off";
 import heatmap_parts from "./heatmap/parts";
 import heatmap_select from "./heatmap/select";
+import heatmap_week from "./heatmap/week";
 import heatmap_year from "./heatmap/year";
 import hooks_copy from "./hooks/copy";
 import hooks_mode from "./hooks/mode";
@@ -200,6 +201,7 @@ import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
 import orgchart_basic from "./orgchart/basic";
+import orgchart_card from "./orgchart/card";
 import orgchart_together from "./orgchart/together";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
@@ -465,6 +467,7 @@ export const examples = {
   "heatmap/off": heatmap_off,
   "heatmap/parts": heatmap_parts,
   "heatmap/select": heatmap_select,
+  "heatmap/week": heatmap_week,
   "heatmap/year": heatmap_year,
   "hooks/copy": hooks_copy,
   "hooks/mode": hooks_mode,
@@ -538,6 +541,7 @@ export const examples = {
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
   "orgchart/basic": orgchart_basic,
+  "orgchart/card": orgchart_card,
   "orgchart/together": orgchart_together,
   "page/actions": page_actions,
   "page/footer": page_footer,

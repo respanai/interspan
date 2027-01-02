@@ -1,5 +1,5 @@
 // Keeps a phone's title whole beside the update button (update-button.tsx), where the header stands in the title's row
-// (phone-header.css). The button says its word only while the title has room for all of its own; else it is the rocket alone.
+// (phone-header.css). The button says its word only while the title has room for all of its own; else it is the picture alone.
 // The room it takes goes to the page as --interspan-page-update, so the title and the page's icons end before it.
 export function fitUpdate(button: HTMLElement) {
   const page = button.closest<HTMLElement>('.interspan-page[data-phone-header="title"]');

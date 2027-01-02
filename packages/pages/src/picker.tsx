@@ -6,6 +6,7 @@ import { Clearable } from "./clearable";
 import { ScrollThumb } from "./scroll-thumb";
 import { describedBy, flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { floatingHost, usePlacement } from "./float";
+import { moveFocus } from "./keyboard";
 import { isTabOut } from "./tab-stops";
 import { optionLoader, type Loaded } from "./option-loader";
 import { countWords, manyWords, pickerParts, pickerRows, type PickerRow } from "./picker-rows";
@@ -273,7 +274,7 @@ export function Picker(props: Common & (One | Many | Range) & ControlPassThrough
   const close = (isReturningFocus: boolean) => {
     loader.stop();
     setIsOpen(false);
-    if (isReturningFocus) trigger?.focus({ preventScroll: true });
+    if (isReturningFocus) moveFocus(trigger);
   };
 
   // The month is drawn at the end of the page but belongs after the list: Tab goes on into it, and out of it to what follows

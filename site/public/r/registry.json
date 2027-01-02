@@ -970,6 +970,16 @@
           "target": "components/interspan/emoji-picker.tsx"
         },
         {
+          "path": "packages/pages/src/keyboard.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keyboard.ts"
+        },
+        {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
+        },
+        {
           "path": "packages/pages/src/tab-stops.ts",
           "type": "registry:file",
           "target": "components/interspan/tab-stops.ts"
@@ -999,6 +1009,16 @@
           "path": "packages/pages/src/picker.tsx",
           "type": "registry:file",
           "target": "components/interspan/picker.tsx"
+        },
+        {
+          "path": "packages/pages/src/keyboard.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keyboard.ts"
+        },
+        {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
         },
         {
           "path": "packages/pages/src/tab-stops.ts",
@@ -1160,6 +1180,11 @@
           "target": "components/interspan/menu.tsx"
         },
         {
+          "path": "packages/pages/src/keyboard.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keyboard.ts"
+        },
+        {
           "path": "packages/pages/src/long-press.ts",
           "type": "registry:file",
           "target": "components/interspan/long-press.ts"
@@ -1192,6 +1217,16 @@
           "path": "packages/pages/src/popover.tsx",
           "type": "registry:file",
           "target": "components/interspan/popover.tsx"
+        },
+        {
+          "path": "packages/pages/src/keyboard.ts",
+          "type": "registry:file",
+          "target": "components/interspan/keyboard.ts"
+        },
+        {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
         },
         {
           "path": "packages/pages/src/popover-panel.tsx",
@@ -2427,9 +2462,9 @@
           "target": "components/interspan/update-fit.ts"
         },
         {
-          "path": "packages/pages/src/pixel-rocket.ts",
+          "path": "packages/pages/src/pixel-pickaxe.ts",
           "type": "registry:file",
-          "target": "components/interspan/pixel-rocket.ts"
+          "target": "components/interspan/pixel-pickaxe.ts"
         },
         {
           "path": "packages/pages/src/pixel-brush.ts",
@@ -3613,11 +3648,6 @@
           "path": "packages/pages/src/textarea.tsx",
           "type": "registry:file",
           "target": "components/interspan/textarea.tsx"
-        },
-        {
-          "path": "packages/pages/src/long-press.ts",
-          "type": "registry:file",
-          "target": "components/interspan/long-press.ts"
         },
         {
           "path": "packages/pages/src/styles/prompt-box.css",
