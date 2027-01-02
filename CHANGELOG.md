@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.193.0 (2027-01-02)
+
+A frame and a banner picked apart
+
+- DecorationPicker: `part` picks only what hangs on the face, or only the banner behind it. Left out, one choice is both, as before. A `value` of undefined picks no tile, for someone who wears a mix.
+- DecorationPicker and ThemePicker: `hideLabel`, where a tab or a title already says it. ThemePicker takes a `label`.
+- The same in `@interspan/solid`.
+
 ## 0.192.0 (2027-01-02)
 
 Pictures in a chat as a messenger shows them
