@@ -3918,6 +3918,11 @@
    "doc": "Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer.",
    "type": ""
   },
+  "presence": {
+   "required": false,
+   "doc": "Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring.",
+   "type": "active, away, offline"
+  },
   "showName": {
    "required": false,
    "doc": "The name stands beside it.",
