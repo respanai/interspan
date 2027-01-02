@@ -266,7 +266,7 @@
     content: "";
     position: absolute;
     top: 100%;
-    inset-inline: calc(var(--interspan-layout-margin) * -1);
+    inset-inline: 0;
     height: var(--interspan-space-12);
     pointer-events: none;
     background: linear-gradient(to bottom, var(--interspan-color-bg), transparent);
@@ -574,8 +574,14 @@
   flex: none;
   min-block-size: var(--interspan-size-header);
   background: var(--interspan-color-bg);
-  /* Its paper reaches the window's edges, over what hangs out of the column: an Avatar's decoration, a row's tint. */
+}
+/* A page's header: its paper and its fade reach the window's edges, over what hangs out of the column, such as an Avatar's
+   decoration or a row's tint. */
+.interspan-page > .interspan-header {
   border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-margin);
+}
+.interspan-page > .interspan-header::after {
+  inset-inline: calc(var(--interspan-layout-margin) * -1);
 }
 /* The logo, a hairline, then the site's name: each its own link. The logo is the one large thing; the name is body size in ink.
    Logo, hairline and name share one center line, the middle of the logo's capitals. */
