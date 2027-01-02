@@ -174,6 +174,13 @@
 .interspan-rows[data-status]:has(.interspan-rows-brand) {
   grid-template-columns: max-content minmax(min(calc(var(--interspan-space-104) + var(--interspan-space-8)), 15%), max-content) minmax(0, 1fr);
 }
+/* Marks alone take their own width, and stand as far from the titles as an icon does. */
+.interspan-rows[data-status="marks"] {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.interspan-rows[data-status="marks"]:has(.interspan-rows-brand) {
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+}
 .interspan-rows[data-status] li,
 .interspan-rows[data-status][data-open] li > button {
   display: grid;

@@ -23,6 +23,7 @@ import award_once from "./award/once";
 import award_pictures from "./award/pictures";
 import award_tiers from "./award/tiers";
 import badge_basic from "./badge/basic";
+import badge_mark from "./badge/mark";
 import badge_status from "./badge/status";
 import barchart_basic from "./barchart/basic";
 import barchart_horizontal from "./barchart/horizontal";
@@ -229,6 +230,7 @@ import rows_basic from "./rows/basic";
 import rows_choose from "./rows/choose";
 import rows_limits from "./rows/limits";
 import rows_links from "./rows/links";
+import rows_marks from "./rows/marks";
 import rows_open from "./rows/open";
 import rows_people from "./rows/people";
 import scrollarea_basic from "./scrollarea/basic";
@@ -333,6 +335,7 @@ export const examples = {
   "award/pictures": award_pictures,
   "award/tiers": award_tiers,
   "badge/basic": badge_basic,
+  "badge/mark": badge_mark,
   "badge/status": badge_status,
   "barchart/basic": barchart_basic,
   "barchart/horizontal": barchart_horizontal,
@@ -539,6 +542,7 @@ export const examples = {
   "rows/choose": rows_choose,
   "rows/limits": rows_limits,
   "rows/links": rows_links,
+  "rows/marks": rows_marks,
   "rows/open": rows_open,
   "rows/people": rows_people,
   "scrollarea/basic": scrollarea_basic,
