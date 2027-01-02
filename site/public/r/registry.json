@@ -1741,6 +1741,7 @@
         "https://interspan.respan.ai/r/status-icon.json",
         "https://interspan.respan.ai/r/brand-mark.json",
         "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/avatar-stack.json",
         "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/tooltip.json",
         "https://interspan.respan.ai/r/menu.json"

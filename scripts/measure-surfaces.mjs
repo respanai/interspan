@@ -119,5 +119,30 @@ export async function measureSurfaces(b, base, eq) {
     }, pin);
     eq(`a filled table's ${pin} column pinned: names or totals under the rows (${covered.join(", ")})`, covered.length, 0);
   }
+  // A table too wide for its room fades on each side that holds more, and on none once it fits. A pinned side has its own.
+  const sides = (min, at, pin) => fill.evaluate(async (frame, [min, at, pin]) => {
+    if (pin) frame.dataset.pin = pin;
+    else delete frame.dataset.pin;
+    const wrap = frame.querySelector(".interspan-table-wrap");
+    wrap.style.transition = "none";
+    wrap.querySelector("table").style.minWidth = min;
+    wrap.scrollTo({ left: at, behavior: "instant" });
+    for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+    const style = getComputedStyle(wrap);
+    return ["before", "after"].map((side) => (parseFloat(style.getPropertyValue(`--interspan-table-${side}`)) > 0 ? 1 : 0)).join("");
+  }, [min, at, pin]);
+  for (const [what, min, at, pin, want] of [
+    ["at its start", "1600px", 0, "", "01"],
+    ["midway", "1600px", 200, "", "11"],
+    ["at its end", "1600px", 9999, "", "10"],
+    ["midway, its first column pinned", "1600px", 200, "first", "01"],
+    ["midway, its last column pinned", "1600px", 200, "last", "10"],
+    ["that fits", "", 0, "", "00"],
+  ]) {
+    const got = await sides(min, at, pin);
+    eq(`a wide table ${what} fades before and after: ${got}, not ${want}`, Number(got === want), 1);
+  }
+  // A collapsed table's lines are covered in part by a pinned cell's ground, where a line falls between two of the screen's pixels.
+  eq("tables whose cells don't draw their own lines", await p.evaluate(() => [...document.querySelectorAll(".interspan-table")].filter((e) => getComputedStyle(e).borderCollapse !== "separate").length), 0);
   await p.close();
 }

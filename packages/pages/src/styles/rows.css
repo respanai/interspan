@@ -272,7 +272,10 @@
   font-weight: inherit;
   color: inherit;
 }
-.interspan-rows-line > .interspan-rows-trail > .interspan-avatar {
+.interspan-rows-end > .interspan-avatar-stack {
+  flex: none;
+}
+.interspan-rows-line > .interspan-rows-trail > :is(.interspan-avatar, .interspan-avatar-stack) {
   margin-inline-end: var(--interspan-space-12);
   vertical-align: middle;
 }

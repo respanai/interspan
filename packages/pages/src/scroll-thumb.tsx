@@ -46,6 +46,12 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
     };
     // Where the browser cannot tie the bar to the scroll, this places it; where it can, the timeline wins.
     const placeAt = (scrolled: number) => bar.style.setProperty("--interspan-thumb-at", `${scrolled * travel}px`);
+    // Which sides hold more, for a fade there (table.css).
+    const tellMore = (scrolled: number, hidden: number) => {
+      if (!isX) return;
+      box.toggleAttribute("data-more-before", hidden > 1 && scrolled * hidden > 1);
+      box.toggleAttribute("data-more-after", hidden > 1 && (1 - scrolled) * hidden > 1);
+    };
     const measure = () => {
       const { hidden, mark } = measureOverflow(box, isX ? "x" : "y");
       const scrolls = hidden > 1;
@@ -62,7 +68,12 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
         }
         bar.toggleAttribute("data-scrolls", scrolls);
       };
-      if (!scrolls) return setStop;
+      if (!scrolls) {
+        return () => {
+          setStop();
+          tellMore(0, 0);
+        };
+      }
       const css = getComputedStyle(bar);
       const end = parseFloat(css.getPropertyValue("--interspan-thumb-end")) || 0;
       const client = isX ? box.clientWidth : box.clientHeight;
@@ -85,11 +96,14 @@ export function ScrollThumb(props: { axis: "x" | "y" }) {
         bar.style.setProperty("--interspan-thumb-width", `${rect.width / zoom}px`);
         bar.style.setProperty("--interspan-thumb-height", `${rect.height / zoom}px`);
         placeAt(scrolled);
+        tellMore(scrolled, hidden);
       };
     };
     const place = () => measureTogether(measure);
     const onScroll = () => {
-      placeAt(readScrolled());
+      const scrolled = readScrolled();
+      placeAt(scrolled);
+      tellMore(scrolled, box.scrollWidth - box.clientWidth);
       bar.setAttribute("data-active", "");
       window.clearTimeout(linger);
       linger = window.setTimeout(() => bar.removeAttribute("data-active"), LINGER);
