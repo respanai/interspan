@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.194.0 (2027-01-02)
+
+A menu on a sidebar group
+
+- Page and Nav: a group takes `actions`, a menu beside its name for what is done with the group itself. It also opens on right click and with Shift F10.
+- The same in `@interspan/solid`.
+
 ## 0.193.0 (2027-01-02)
 
 A frame and a banner picked apart
