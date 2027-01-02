@@ -1177,5 +1177,9 @@ a.interspan-message-run-author {
     position: absolute;
     inset: calc((100% - var(--interspan-size-target)) / 2) 0;
   }
+  /* That room ends at words, of its own message and of the next: a finger that rests on them means the message. */
+  .interspan-message-run { isolation: isolate; }
+  .interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-body,
+  .interspan-message-run-body > * { z-index: 1; }
 }
 }
