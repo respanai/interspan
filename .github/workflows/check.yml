@@ -32,11 +32,47 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # A version commit changes numbers and notes on top of a main whose pull requests were all measured. Leaving the browser
+      # out lets it land before the next merge. "land" has main measured right after.
+      - name: See if only the version changed
+        id: only
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release/next'
+        run: |
+          git fetch -q --depth=2 origin "$GITHUB_SHA"
+          others=$(git diff --name-only HEAD^ HEAD | grep -vE '^(\.changes/[^/]+\.md|CHANGELOG\.md|package-lock\.json|packages/(pages|react|solid)/package\.json|packages/pages/registry\.json|skills/interspan/SKILL\.md)$' || true)
+          if [ -z "$others" ]; then echo "version=true" >> "$GITHUB_OUTPUT"; else echo "$others"; fi
       - run: npm ci
       - run: npm run lint:react
       - run: npm run build
       - run: npm run typecheck
       # tokens.css is generated. A change to tokens.ts must be committed with it.
       - run: git diff --exit-code packages/pages/src/tokens.css
-      - run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
-      - run: npm run measure
+      - if: steps.only.outputs.version != 'true'
+        run: npm install --no-save playwright@1.66.1 && npx playwright install --with-deps chromium
+      - if: steps.only.outputs.version != 'true'
+        run: npm run measure
+  # Puts a version commit that passed on main, then releases it. main's own protection still decides: it takes only a commit
+  # whose checks passed, and only straight on top of what it has. This is a job here because GitHub starts no workflow_run
+  # for a run that Actions itself dispatched.
+  land:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release/next'
+    needs: [commits, check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Put the version on main and release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if gh api -X PATCH "repos/$GH_REPO/git/refs/heads/$BASE_BRANCH" -f sha="$GITHUB_SHA" -F force=false --silent; then
+            gh workflow run check.yml --ref "$BASE_BRANCH"
+          else
+            # Anything but a merge that got there first is real.
+            if [ "$(gh api "repos/$GH_REPO/compare/$BASE_BRANCH...$GITHUB_SHA" --jq .status)" = ahead ]; then exit 1; fi
+            echo "$BASE_BRANCH moved on. The release makes a new version commit on top of it."
+          fi
+          gh workflow run release.yml --ref "$BASE_BRANCH"
