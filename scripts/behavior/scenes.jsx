@@ -303,6 +303,20 @@ const scenes = {
       <Table label="Runs" columns={[{ name: "Run" }, { name: "Started" }, ...["Spend", "Requests", "Errors", "Latency"].map((name) => ({ name, align: "end" }))]} rows={[["Transcription", <I.Time value="2025-10-22T13:00:00Z" format="moment" />, "$1,204.50", "48,210", "12", "412 ms"]]} />
     </Dialog>
   ),
+  // A chat written in on a phone, with a thread over it.
+  keyboard: () => {
+    const [open, setOpen] = useValue(false);
+    window.openThread = () => setOpen(true);
+    const box = (label) => <I.PromptBox label={label} value="" onChange={nothing} onSubmit={nothing} trailing={<Button label="Send" icon={<svg viewBox="0 0 16 16" />} onClick={() => tell("send")()} />} />;
+    return (
+      <Page layout="screen" header="side" home="#" brand={{ logo: "App", href: "#", label: "App" }} nav={{ current: "#a", groups: [{ name: "Work", items: [{ name: "A", href: "#a" }] }] }}
+        panel={<I.SidePanel open={open()} onClose={() => setOpen(false)} title="Thread" foot={box("Reply")}><Text>First</Text></I.SidePanel>}>
+        <I.ChatWorkspace label="Chat" toolbar={<Heading title="General" />} prompt={box("Message")}>
+          <div style={{ height: "2000px" }}>Messages</div>
+        </I.ChatWorkspace>
+      </Page>
+    );
+  },
   // A chat beside the page: it goes on while closed, follows what is new, and stands over a dialog that opened it.
   sidePanel: () => {
     const [open, setOpen] = useValue(false);

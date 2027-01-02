@@ -268,10 +268,10 @@
    comes a short way from its side and fades in, and leaves faster than it came. On a phone it takes the whole window. */
 .interspan-inspector-sheet {
   box-sizing: border-box;
-  margin: 0 0 0 auto;
+  margin: var(--interspan-window-top, 0) 0 0 auto;
   width: 100%;
   max-width: calc(var(--interspan-space-168) * 3);
-  height: 100dvh;
+  height: var(--interspan-window-height, 100dvh);
   max-height: none;
   padding: 0;
   border: 0;

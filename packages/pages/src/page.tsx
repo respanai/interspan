@@ -4,6 +4,7 @@ import type { RenameOptions } from "./rename";
 import { RenameInput } from "./rename-input";
 import { flag } from "./flag";
 import { useHoldPage } from "./hold";
+import { watchKeyboard } from "./keyboard";
 import { useScrollState } from "./scroll-state";
 import { Avatar } from "./avatar";
 import { Anchor, Link } from "./link";
@@ -1050,6 +1051,7 @@ export function Page(props: PageShape & {
   useEffect(() => {
     if (page.current && props.layout === "app") return observeAppScroll(page.current, setBack);
   }, [props.layout, props.phoneHeader]);
+  useEffect(watchKeyboard, []);
   // The window's paper and margin belong to Interspan only while a Page is mounted (base.css).
   useEffect(() => {
     const html = document.documentElement;

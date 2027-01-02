@@ -777,6 +777,7 @@
         "scope-picker.tsx",
         "scope-rows.ts",
         "page-scroll.ts",
+        "keyboard.ts",
         "sticky-row-place.ts",
         "rename.ts",
         "rename-input.tsx",
@@ -1103,6 +1104,7 @@
       "files": [
         "prompt-box.tsx",
         "textarea.tsx",
+        "long-press.ts",
         "styles/prompt-box.css"
       ]
     },
