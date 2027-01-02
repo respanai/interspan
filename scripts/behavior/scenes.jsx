@@ -102,6 +102,29 @@ const scenes = {
       </Page>
     );
   },
+  // Pages that stay in view under a page, on a line, from everywhere.
+  openItems: () => {
+    const [open, setOpen] = useValue(true);
+    const [here, go] = useValue("/other");
+    window.go = go;
+    const icon = () => <svg viewBox="0 0 16 16" />;
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side"
+        nav={{ current: here(), groups: [
+          { name: "Channels", open: open(), onOpenChange: setOpen, items: [
+            { name: "general", href: "/general", icon: icon(), actions: [{ name: "Mute", onSelect: nothing }], open: true, items: [
+              { name: "Same name", href: "/general/1" },
+              { name: "Same name", href: "/general/2", badge: { label: "Unread", tone: "unread" } },
+            ] },
+            { name: "design", href: "/design", icon: icon(), open: true, items: [{ name: "Read", href: "/design/1" }] },
+            { name: "random", href: "/random", icon: icon(), open: true, items: [] },
+            { name: "other", href: "/other", icon: icon(), items: [{ name: "Inside", href: "/other/1" }] },
+          ] },
+        ] }}>
+        <Text>general</Text>
+      </Page>
+    );
+  },
   // Steps done here among the pages at a sidebar's foot, and in the header's menu.
   sidebarActions: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}
