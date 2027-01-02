@@ -26,7 +26,7 @@ export function Sparkline(props: {
   label?: string;
   /** What the numbers are, which says how they are written. */
   format?: ChartFormat;
-  /** What each value is, in order: "Dec 3", "14:00". Shown in the tip above the value. */
+  /** What each value is, in order: "Dec 3", "2:00 PM". Shown in the tip above the value. */
   points?: readonly string[];
 }) {
   const [active, setActive] = useState<number | null>(null);
