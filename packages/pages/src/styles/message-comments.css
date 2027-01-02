@@ -1,0 +1,40 @@
+/* What people say about a message, beside it or under it. */
+@layer interspan.components {
+/* Comments stand at the end of the conversation, each beside its message. The reading column stays in the middle while the room
+   on both sides is wide enough for them, and moves aside only as far as it must. */
+.interspan-message-comments-column { display: none; }
+.interspan-message-comments-column[data-on] {
+  position: absolute;
+  display: block;
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + var(--interspan-space-40));
+  inline-size: var(--interspan-comments-inline);
+}
+.interspan-agent-workspace:has(.interspan-message-comments-column[data-on]) {
+  --interspan-comments-inline: calc(var(--interspan-space-104) * 3);
+  --interspan-comments-room: calc(var(--interspan-comments-inline) + var(--interspan-space-40) + var(--interspan-space-16));
+}
+.interspan-agent-workspace:has(.interspan-message-comments-column[data-on]) .interspan-agent-workspace-content { position: relative; }
+.interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"]):has(.interspan-message-comments-column[data-on])
+  :is(.interspan-agent-workspace-content, .interspan-agent-workspace-unseen, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
+  --interspan-comments-reading: min(var(--interspan-size-measure-reading), 100% - var(--interspan-comments-room));
+  max-inline-size: var(--interspan-comments-reading);
+  margin-inline: min((100% - var(--interspan-comments-reading)) / 2, 100% - var(--interspan-comments-reading) - var(--interspan-comments-room)) auto;
+}
+.interspan-message-comments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-inline-size: 0;
+  --interspan-thread-block: var(--interspan-space-64);
+}
+.interspan-message-comments[data-place="beside"] { position: absolute; inset-inline: 0; }
+.interspan-message-comments[data-away] { visibility: hidden; }
+/* Under the message a line holds them together, so they read as about it and not as the next message. A closed thread is a card already. */
+.interspan-message-comments[data-place="under"] { margin-block-start: var(--interspan-space-8); }
+.interspan-message-comments[data-place="under"]:not(:has(> .interspan-message-thread:only-child)) {
+  padding-inline-start: var(--interspan-space-16);
+  border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-border);
+}
+.interspan-message-run-item[data-floating-actions] > .interspan-message-comments { grid-column: 1 / -1; }
+}

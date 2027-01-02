@@ -10,6 +10,7 @@ export const metadata = docMetadata("ChatWorkspace", LEAD, "/pages/chat-workspac
 export default function Page() {
   return <Doc path="/pages/chat-workspace/" name="ChatWorkspace" lead={LEAD} wide>
     <Section name="Conversation"><Example name="chatworkspace/basic" /></Section>
+    <Section name="Comments"><Example name="chatworkspace/comments" /></Section>
     <Section name="A whole screen"><Table columns={[{ name: "Part" }, { name: "Use" }]} rows={[
       [<Code key="page">{'<Page layout="screen">'}</Code>, "Fills the window on a phone as well as a desktop. History scrolls while the prompt stays visible."],
       [<Code key="messages">MessageRun</Code>, "Group consecutive messages from one speaker under one identity. Use MessageRunItem for each body or attachment."],
@@ -25,6 +26,7 @@ export default function Page() {
           ["prompt", "A PromptBox held below history, aligned to its reading column. Its error takes the hint’s place, so a failed send moves nothing."],
           ["status", "Optional quiet context below the prompt."],
           ["inspector", "Optional Inspector. Opening moves focus inside; closing returns it to the opener."],
+          ["comments", "Keeps a column beside the conversation for what people say about its messages (MessageRunItem’s comments). Narrower, they stand under their message."],
           ["fit", "AgentWorkspace content or screen sizing. Leave at content for chat."],
         ]}
       /></Section>

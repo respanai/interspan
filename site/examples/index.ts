@@ -59,6 +59,7 @@ import chartpanel_states from "./chartpanel/states";
 import chartpanel_zoom from "./chartpanel/zoom";
 import chatreference_basic from "./chatreference/basic";
 import chatworkspace_basic from "./chatworkspace/basic";
+import chatworkspace_comments from "./chatworkspace/comments";
 import checkbox_basic from "./checkbox/basic";
 import checkbox_disabled from "./checkbox/disabled";
 import checkbox_error from "./checkbox/error";
@@ -385,6 +386,7 @@ export const examples = {
   "chartpanel/zoom": chartpanel_zoom,
   "chatreference/basic": chatreference_basic,
   "chatworkspace/basic": chatworkspace_basic,
+  "chatworkspace/comments": chatworkspace_comments,
   "checkbox/basic": checkbox_basic,
   "checkbox/disabled": checkbox_disabled,
   "checkbox/error": checkbox_error,

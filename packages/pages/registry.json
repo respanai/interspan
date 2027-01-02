@@ -666,8 +666,16 @@
         "avatar",
         "badge",
         "message",
+        "message-comments",
         "link",
         "tooltip"
+      ]
+    },
+    "message-comments": {
+      "files": [
+        "message-comments.tsx",
+        "comments-place.ts",
+        "styles/message-comments.css"
       ]
     },
     "message-media": {
@@ -695,7 +703,8 @@
       ],
       "needs": [
         "app-frame",
-        "button"
+        "button",
+        "message-comments"
       ]
     },
     "app-frame": {
