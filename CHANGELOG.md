@@ -2,6 +2,21 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.199.0 (2027-01-02)
+
+What to know of someone, always right after their name
+
+- Table: a table wider than its room fades out on each side that holds more, over 40 pixels and in every browser, and on neither once it fits. Nothing to turn on.
+- Table: beside a pinned column the other columns fade out as they pass under it, where they were cut.
+- Table: the lines of a pinned column are as thick as the rest at every screen density and zoom.
+- The same in `@interspan/solid`.
+- `tag` on a page in the contents, a Command item, the account, a Picker option, a Checkbox, a RadioGroup option, a Comment and its replies, a MessageQuote and a MessageThread's last reply: a small tag such as OOO right after the name. The name is cut before the tag is, and no line gets taller.
+- The `by` of Rows and Tiles takes the same `tag`.
+- Rows: `author` names who wrote a thing at the start of the second line, with the tag after the name.
+- Heading: `tag` stands right after the title and stays when a phone cuts the title, where `badges` step out.
+- Avatar: at size profile the `marks` stand beside the name, no longer after the line under it.
+- NameTag: the type they share. The same in `@interspan/solid`.
+
 ## 0.198.0 (2027-01-02)
 
 Threads under a channel in the sidebar
