@@ -9,8 +9,8 @@ const MODELS: CommandItem[] = [
   { group: "Models", title: "GPT-5.5", detail: "gpt-5.5", href: "#gpt", icon: <ProviderLogo name="openai" decorative size="icon" /> },
 ];
 const PROJECTS: CommandItem[] = [
-  { group: "Projects", title: "Support bot", detail: "maya@acme.dev", trail: "a41f", href: "#support" },
-  { group: "Projects", title: "Search", detail: "alex@acme.dev", trail: "09c2", href: "#search" },
+  { group: "Projects", title: "Support bot", status: { label: "Working", tone: "neutral", mark: "circle-loading" }, detail: "maya@acme.dev", trail: "a41f", href: "#support" },
+  { group: "Projects", title: "Search", status: { label: "Needs attention", tone: "attention", mark: "circle-half" }, detail: "alex@acme.dev", trail: "09c2", href: "#search" },
 ];
 
 /** Stands in for a server. */

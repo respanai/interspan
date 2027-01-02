@@ -2,6 +2,19 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.202.0 (2027-01-02)
+
+A main place says how much is new there
+
+- Avatar: with a `description`, `marks` stand on the name's line with the description under them, as in a table's row on a phone. Before they stood beside both lines.
+- AvatarStack and the `people` of Rows: a person takes a `role`. The owner has a strong ring and stands apart, an editor the plain one, a viewer is faint with a dashed one. The role is said after the name.
+- Rows after marks: a part's mark stands right under the icon its row's title starts with, and its own title under its row's title, so a part brings one new line down the page.
+- Rows: a status mark stands level with its title also where `kind` is a bare icon. It stood 2 to 3 low.
+- Rows: the `name` of a link shows on hover too, and two links may carry the same label when their names differ.
+- Page, Header: a link in `links` takes `unread`, a count. In a sidebar or a menu its name is bold, and the count and the unread mark end the row, in the column of the other rows' marks.
+- The same in `@interspan/solid`.
+- ContextMenu and Table: a finger that lifts after a long press no longer picks what the sheet has under it. The same in `@interspan/solid`.
+
 ## 0.201.0 (2027-01-02)
 
 A calendar for a thumb

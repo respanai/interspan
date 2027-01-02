@@ -10,15 +10,47 @@
   width: var(--interspan-size-icon-large);
   height: var(--interspan-size-icon-large);
 }
-.interspan-avatar-stack .interspan-avatar + .interspan-avatar {
+.interspan-avatar-stack-face + .interspan-avatar-stack-face {
   margin-inline-start: calc(var(--interspan-space-4) * -1);
 }
-.interspan-avatar-stack .interspan-avatar:has(+ .interspan-avatar) .interspan-avatar-mark {
+.interspan-avatar-stack-face:not([data-role="owner"]):has(+ .interspan-avatar-stack-face) .interspan-avatar-mark {
   --interspan-avatar-stack-next: calc(150% - var(--interspan-space-4));
   mask: radial-gradient(circle calc(var(--interspan-size-icon-large) / 2 + var(--interspan-size-line)) at var(--interspan-avatar-stack-next) 50%, transparent 98%, currentColor);
 }
-.interspan-avatar-stack .interspan-avatar:has(+ .interspan-avatar) .interspan-avatar-mark:dir(rtl) {
+.interspan-avatar-stack-face:not([data-role="owner"]):has(+ .interspan-avatar-stack-face) .interspan-avatar-mark:dir(rtl) {
   --interspan-avatar-stack-next: calc(var(--interspan-space-4) - 50%);
+}
+.interspan-avatar-stack-face {
+  display: inline-flex;
+}
+/* Whose it is, whole and apart from the rest. */
+.interspan-avatar-stack-face[data-role="owner"] .interspan-avatar-mark {
+  border-color: var(--interspan-color-text);
+}
+/* Its ring is twice as wide and lies over the picture, so the letters stay where the others have theirs. */
+.interspan-avatar-stack-face[data-role="owner"] .interspan-avatar-mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--interspan-size-line) * -1);
+  border: calc(var(--interspan-size-line) * 2) solid var(--interspan-color-text);
+  border-radius: 50%;
+}
+.interspan-avatar-stack-face[data-role="owner"] + .interspan-avatar-stack-face {
+  margin-inline-start: var(--interspan-space-4);
+}
+/* Who only looks on. */
+.interspan-avatar-stack-face[data-role="viewer"] .interspan-avatar-mark {
+  border-style: dashed;
+  border-color: var(--interspan-color-text-tertiary);
+  background: none;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-avatar-stack-face[data-role="viewer"] .interspan-avatar-mark > img {
+  opacity: 0.5;
+}
+/* The letters would show through. Their color stays, as the cut edge is drawn with it. */
+.interspan-avatar-stack-face[data-role="viewer"] .interspan-avatar-mark:has(> img[data-loaded]) {
+  -webkit-text-fill-color: transparent;
 }
 .interspan-avatar-stack-more {
   margin-inline-start: var(--interspan-space-4);

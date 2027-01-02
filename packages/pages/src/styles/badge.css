@@ -97,8 +97,8 @@
   display: inline-block;
   color: var(--interspan-color-text-tertiary);
 }
-/* In the sidebar it stands in an icon's place, which has no line of words to centre on. */
-.interspan-nav-icon > .interspan-status-mark-box {
+/* In the sidebar and in search it stands in an icon's place, which has no line of words to centre on. */
+:is(.interspan-nav-icon, .interspan-command-icon) > .interspan-status-mark-box {
   display: flex;
 }
 .interspan-status-mark-box[data-tone="success"] {
