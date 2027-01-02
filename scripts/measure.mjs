@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "page-actions", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "page-actions", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "profile-header", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -190,7 +190,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
-  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
+  for (const path of [...pages, ...["line-chart", "area-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), "/demos/lab/", "/demos/docs/", "/demos/release/", ...blockViews]) {
     await p.goto(base + path);
     const demo = path.startsWith("/demos/") || blockViews.includes(path);
     const bad = await p.evaluate((demo) =>
@@ -353,7 +353,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
   const p = await ctx.newPage();
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await p.setViewportSize({ width, height });
-    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "heatmap", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
+    for (const path of [...pages, "/pages/changelog/", ...["line-chart", "area-chart", "bar-chart", "heatmap", "radar-chart", "sparkline", "stat", "meter", "progress"].map((n) => `/pages/${n}/`), ...blockViews]) {
       await p.goto(base + path);
       // On slow CPUs fonts can settle before React mounts the scrollbar.
       // Wait for the measurement hook to attach, independently of whether

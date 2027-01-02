@@ -11,6 +11,7 @@
 @import "./styles/compare.css";
 @import "./styles/chart.css";
 @import "./styles/heatmap.css";
+@import "./styles/radar-chart.css";
 @import "./styles/chart-panel.css";
 @import "./styles/choice.css";
 @import "./styles/switch.css";
@@ -95,6 +96,7 @@
 @import "./styles/pixels.css";
 @import "./styles/award.css";
 @import "./styles/profile-banner.css";
+@import "./styles/profile-header.css";
 @import "./styles/decoration-picker.css";
 @import "./styles/empty-state.css";
 @import "./styles/prompt-box.css";
