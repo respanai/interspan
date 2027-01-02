@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
-import { Badge, type BadgeTone } from "./badge";
+import { Badge, StatusMark, type BadgeTone, type StatusTone } from "./badge";
 import { BeforeTitle, type Issue } from "./issue-key";
 import { useHoldPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
@@ -10,6 +10,7 @@ import { say } from "./words";
 import { reopen } from "./dialog-place";
 import { isSpent } from "./press";
 import { flag } from "./flag";
+import type { StatusIconName } from "./status-icons";
 import { keysOf } from "./keys";
 import { dragSheet } from "./long-press";
 import { FOOT_LIST, hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
@@ -69,13 +70,15 @@ function watchInspector(panel: HTMLElement) {
 }
 
 /** The selected thing's state, once, beside the line under the title. A word or two. */
-export type InspectorStatus = { label: string; tone: BadgeTone };
+export type InspectorStatus = { label: string; tone: BadgeTone; /** How it stands, drawn before the words. */ mark?: StatusIconName };
 
 type Shared = {
   /** The selected thing's name. Left empty only while it loads. */
   title: string;
   /** The issue it is about, before the title: how urgent it is and its key. */
   issue?: Issue;
+  /** How it stands, as a mark alone before the title, where its words stand elsewhere in the panel: the head keeps its height when it changes. */
+  mark?: { mark: StatusIconName; tone: StatusTone; label: string };
   /** One line under the title: when, where, who, an id to copy. Never a sentence. */
   description?: ReactNode;
   /** @deprecated Use `description`. */
@@ -156,7 +159,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
       <header className="interspan-inspector-head" data-back={flag(Boolean(props.onBack))} data-tools={flag(Boolean(props.tools))}>
                 {props.onBack ? <button className="interspan-inspector-control" data-mark="back" type="button" aria-label={say("Back")} onClick={props.onBack} /> : null}
         <Text as="h2" size="heading" id={props.id}>
-          {props.tools ? <span title={props.title}><BeforeTitle issue={props.issue} />{props.title}</span> : <><BeforeTitle issue={props.issue} />{props.title}</>}
+          {props.tools ? <span title={props.title}><BeforeTitle issue={props.issue} />{props.mark ? <><StatusMark {...props.mark} />{" "}</> : null}{props.title}</span> : <><BeforeTitle issue={props.issue} />{props.mark ? <><StatusMark {...props.mark} />{" "}</> : null}{props.title}</>}
         </Text>
         {props.tools || hasSteps || props.onClose ? (
           <div className="interspan-inspector-controls">
@@ -173,7 +176,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
         {states.length || description ? (
           <div className="interspan-inspector-meta">
             {states.map((state) => (
-              <Badge key={state.label} tone={state.tone}>
+              <Badge key={state.label} tone={state.tone} mark={state.mark}>
                 {state.label}
               </Badge>
             ))}
