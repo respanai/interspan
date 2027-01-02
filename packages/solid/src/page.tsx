@@ -703,6 +703,11 @@ export function Header(props: {
     if (e.target instanceof Element && e.target.closest('a[href], [role="menuitem"]:not([data-keep-nav-open])')) close(false);
   };
 
+  // The main action at the menu's foot leads somewhere else, unless it opens a list of its own.
+  const closeForMain = (e: MouseEvent) => {
+    if (e.target instanceof Element && e.target.closest("button:not([aria-haspopup])")) close(false);
+  };
+
   // A header whose row does not fit the window takes its phone form at any width: the links, search and switches move into
   // the menu instead of running past the window's edge. The width the full row needs is kept from when it was shown, so
   // the header turns back only once that much room is there.
@@ -842,7 +847,7 @@ export function Header(props: {
             <div class="interspan-menu-brand"><HomeMark brand={menuBrand()} home={props.home} name={props.name} maker={props.maker} scope={props.scope} /></div>
           </Show>
           <Show when={props.apps}>{(apps) => <AppRows apps={apps()} />}</Show>
-          <Show when={"search" in props}>
+          <Show when={!isAtStart() && "search" in props}>
             <div class="interspan-menu-phone">{props.search}</div>
           </Show>
           <nav class="interspan-nav" aria-label={say("Menu")}>
@@ -881,6 +886,16 @@ export function Header(props: {
           <Show when={props.modeSwitch}>
             <div class="interspan-menu-phone">
               <ModeSwitch />
+            </div>
+          </Show>
+          <Show when={isAtStart() && ("actions" in props || "search" in props)}>
+            <div class="interspan-menu-foot">
+              <Show when={"actions" in props}>
+                <div class="interspan-menu-main" onClick={closeForMain}>{props.actions}</div>
+              </Show>
+              <Show when={"search" in props}>
+                <div class="interspan-menu-tools">{props.search}</div>
+              </Show>
             </div>
           </Show>
         </div>
@@ -1101,11 +1116,11 @@ type PageShape =
       /** The apps one sign-in reaches (a console and a gateway): beside the logo, the app you are in by name, opening a menu
        * of the others, which open in place. At the top of the menu under the desktop width. */
       apps?: AppSwitch;
-      /** Put the Command icon at the end of the brand line in a desktop sidebar, and with phoneHeader title in a phone's open menu. The default is a full search row. */
+      /** Put the Command icon at the end of the brand line in a desktop sidebar. The default is a full search row. */
       sidebarSearch?: "row" | "brand";
       /** Where the header stands on a phone. bar (the default): over the page, with the logo. title: in the row of the page's
-       * title, for an app: the menu's button stands before the title and the main action, as its icon, at the line's end, and
-       * both hold there while the work scrolls; the logo is in the open menu. From a tablet down the menu comes in from the start, by its
+       * title, for an app: the menu's button stands before the title and holds there while the work scrolls. The open menu has
+       * the logo at its head, and the main action and the search at its foot, where a thumb is, while the places scroll. From a tablet down the menu comes in from the start, by its
        * button or a finger drawn across the page, and goes back the same way. Each page then names itself with a Heading, straight in the Page or
        * as a workspace's toolbar. */
       phoneHeader?: "bar" | "title";

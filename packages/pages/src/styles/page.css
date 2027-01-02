@@ -1011,6 +1011,17 @@
 .interspan-menu-phone {
   display: none;
 }
+/* The main action and the search at the foot of a menu at the start: on a phone under no bar (phone-header.css), and where a
+   crowded row let the search go. */
+.interspan-menu-foot {
+  display: none;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot:has(> .interspan-menu-tools) {
+  display: flex;
+}
+.interspan-menu[data-crowded] > .interspan-menu-foot > .interspan-menu-main {
+  display: none;
+}
 @media (max-width: 639px) {
   .interspan-menu[data-open] {
     display: flex;

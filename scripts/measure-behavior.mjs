@@ -43,7 +43,7 @@ const uses = {
     await p.setViewportSize({ width: 390, height: 800 });
     const middle = (selector) => p.locator(selector).evaluate((e) => { const b = e.getBoundingClientRect(); return Math.round(b.top + b.height / 2); });
     const row = 32;
-    for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["action", ".interspan-header-actions > .interspan-button"], ["menu", ".interspan-header-menu"]]) {
+    for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["menu", ".interspan-header-menu"]]) {
       const at = await middle(selector);
       await is(`The ${name} stands on the row's middle`, ([at, row]) => Math.abs(at - row) <= 1, true, [at, row]);
     }
@@ -51,13 +51,12 @@ const uses = {
       const left = (selector) => document.querySelector(selector).getBoundingClientRect().left;
       return left(".interspan-header-menu") < left(".interspan-page-main .interspan-heading-back") && left(".interspan-page-main .interspan-heading-back") < left(".interspan-heading-title");
     }, true);
-    await is("The title ends before the action, on one line", () => {
-      const title = document.querySelector(".interspan-heading-title").getBoundingClientRect(), action = document.querySelector(".interspan-header-actions > .interspan-button").getBoundingClientRect();
-      return title.right <= action.left && title.height < 40;
+    await is("The title is one line, and ends on the margin at the latest", () => {
+      const title = document.querySelector(".interspan-heading-title").getBoundingClientRect(), menu = document.querySelector(".interspan-page-main").getBoundingClientRect();
+      return title.right <= menu.right && title.height < 40;
     }, true);
     await is("Actions with words stand under the words of the title", () => document.querySelector(".interspan-heading-actions").getBoundingClientRect().top >= document.querySelector(".interspan-heading-description").getBoundingClientRect().bottom, true);
-    await p.getByRole("button", { name: "New chat", exact: true }).click();
-    await is("The icon still says its words, and works", () => window.told.join(), "new");
+    await is("Over the work there is no main action", (n) => n, 0, await p.getByRole("button", { name: "New chat", exact: true }).count());
     const logo = () => [...document.querySelectorAll(":is(.interspan-header, .interspan-menu-brand) > .interspan-header-home")].some((e) => e.checkVisibility());
     await is("There is no logo over the work", logo, false);
     const shown = () => getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility;
@@ -147,9 +146,9 @@ const uses = {
     await phone.goto(p.url());
     await phone.evaluate(() => window.show("phoneHeaderIcons"));
     await phone.waitForTimeout(250);
-    const at = await phone.evaluate(() => [...document.querySelectorAll(".interspan-heading-actions .interspan-button svg, .interspan-header-actions svg")].map((e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b));
+    const at = await phone.evaluate(() => [...document.querySelectorAll(".interspan-heading-actions .interspan-button svg")].map((e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b));
     await phone.close();
-    await is("The page's icons and the main action stand one target apart", (at) => at.slice(1).map((x, i) => Math.round(x - at[i])).join(), "44,44", at);
+    await is("The page's icons stand one target apart, with no room left for an action", (at) => at.map((x, i) => Math.round(x - (at[i - 1] ?? 0))).slice(1).join(), "44", at);
   },
   async primaryAction(p, is) {
     await p.setViewportSize({ width: 1300, height: 800 });
@@ -160,10 +159,18 @@ const uses = {
       return [button.left - row.left, button.right - row.right, icon.left - place.left].map(Math.round).join();
     }, "0,0,0");
     await p.setViewportSize({ width: 390, height: 800 });
-    await is("On a phone its icon is in ink, as the menu is", () => {
-      const ink = (selector) => getComputedStyle(document.querySelector(selector)).color;
-      return ink(".interspan-header-actions > .interspan-button") === ink(".interspan-heading-title");
-    }, true);
+    await p.getByRole("button", { name: "Menu" }).click();
+    const action = p.getByRole("button", { name: "New chat", exact: true });
+    await is("On a phone the open menu has one", (n) => n, 1, await action.count());
+    await p.waitForFunction(() => document.querySelector(".interspan-menu").getAnimations().length === 0);
+    const foot = () => { const b = document.querySelector(".interspan-menu-main > .interspan-button").getBoundingClientRect(); return [b.left, b.height, innerHeight - b.bottom].map(Math.round).join(); };
+    await is("at its foot, on the margin, a target high", foot, "24,44,16");
+    await p.evaluate(() => { const list = document.querySelector(".interspan-menu .interspan-nav ul:last-of-type"); for (let i = 0; i < 40; i++) list.append(list.lastElementChild.cloneNode(true)); });
+    await is("where it holds while the places scroll", foot, "24,44,16");
+    await p.evaluate(() => { const menu = document.querySelector(".interspan-menu"); menu.scrollTop = menu.scrollHeight; });
+    await is("and the last place scrolls clear of it", () => [...document.querySelectorAll(".interspan-menu .interspan-nav a")].pop().getBoundingClientRect().bottom < document.querySelector(".interspan-menu-main > .interspan-button").getBoundingClientRect().top, true);
+    await action.click();
+    await is("It closes the menu as it works", () => document.querySelector(".interspan-menu").hasAttribute("data-open"), false);
   },
   async phoneSearch(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
@@ -171,11 +178,12 @@ const uses = {
     await is("Over the work there is no search", (n) => n, 0, await search.count());
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has one search", (n) => n, 1, await search.count());
-    await is("It stands in the top line, one target before the main action", () => {
-      const box = (selector) => document.querySelector(`.interspan-header ${selector}`).getBoundingClientRect();
-      const from = box(".interspan-command-trigger"), to = box(".interspan-header-actions > .interspan-button");
-      return [from.width, from.height, to.left - from.left, to.top - from.top].map(Math.round).join();
-    }, "44,44,44,0");
+    await p.waitForFunction(() => document.querySelector(".interspan-menu").getAnimations().length === 0);
+    await is("It stands at the menu's foot, across from the main action and as high", () => {
+      const box = (selector) => document.querySelector(`.interspan-menu-foot ${selector}`).getBoundingClientRect();
+      const search = box(".interspan-command-trigger"), action = box(".interspan-button");
+      return [search.width, search.height, innerWidth - search.right - action.left, search.top - action.top].map(Math.round).join();
+    }, "44,44,0,0");
     await is("The first place has the keyboard", () => document.activeElement.textContent, "Inbox");
     await search.click();
     await p.getByRole("option", { name: "Logs" }).click();

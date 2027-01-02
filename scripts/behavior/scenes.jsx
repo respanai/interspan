@@ -57,7 +57,7 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
-  // The page's own icons before the main action, the last with a tooltip.
+  // The page's own icons at the end of its title's row, the last with a tooltip.
   phoneHeaderIcons: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
@@ -65,7 +65,7 @@ const scenes = {
       <Heading title="Work" actions={<><Button variant="plain" label="Search" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /><Button variant="plain" label="More" icon={<svg viewBox="0 0 16 16" />} onClick={nothing} /></>} />
     </Page>
   ),
-  // A primary action alone over the places: a filled row on a desk, an icon in ink on a phone.
+  // A primary action alone over the places: a filled row on a desk, at the foot of the open menu on a phone.
   primaryAction: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
       actions={<Button variant="primary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
@@ -74,7 +74,7 @@ const scenes = {
       <Heading title="Work" />
     </Page>
   ),
-  // The search beside the logo: in the sidebar on a desk, in the open menu's top line on a phone.
+  // The search: beside the logo in the sidebar on a desk, at the foot of the open menu on a phone.
   phoneSearch: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" sidebarSearch="brand"
       search={<Command icon={<svg viewBox="0 0 16 16" />} placeholder="Jump to…" items={[{ group: "Pages", title: "Logs", href: "#logs" }]} />}

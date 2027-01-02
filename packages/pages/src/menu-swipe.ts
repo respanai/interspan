@@ -15,7 +15,7 @@ const OWN = "input[type='range'], [role='slider'], dialog, [popover], [role='dia
 /** The page you are on is in view when the menu opens. */
 export function showCurrent(sheet: HTMLElement) {
   const here = Array.from(sheet.querySelectorAll<HTMLElement>('[aria-current="page"]')).pop();
-  if (here && here.getBoundingClientRect().bottom > sheet.getBoundingClientRect().bottom) sheet.scrollTop = here.offsetTop - sheet.clientHeight / 2;
+  if (here && here.getBoundingClientRect().bottom > sheet.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(sheet).scrollPaddingBottom) || 0)) sheet.scrollTop = here.offsetTop - sheet.clientHeight / 2;
 }
 
 /** Whether something between the finger and the page takes the drag: it scrolls that way still, or keeps every drag. */
