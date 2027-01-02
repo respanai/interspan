@@ -26,6 +26,9 @@ export default function Page() {
       <Section name="Tag">
         <Example name="link/tag" />
       </Section>
+      <Section name="Mention">
+        <Example name="link/mention" />
+      </Section>
       <Section name="Data attributes">
         <Example name="link/data" />
       </Section>
@@ -44,6 +47,13 @@ export default function Page() {
           ["prefetch", "Passed to the LinkProvider component, for one Next.js Link’s prefetch.", "The component’s own"],
           ["data-*", "Passed on as given, for analytics."],
           ["aria-*", "label, describedby, controls, expanded, haspopup, current."],
+        ]}
+      />
+        <Props
+        of="Mention"
+        rows={[
+          ["icon", "Before the name: a small Avatar or a mark. Not read out."],
+          ["you", "It names the reader, alone or in a group: in blue."],
         ]}
       />
         <Props
