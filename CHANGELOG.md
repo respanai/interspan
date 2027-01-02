@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.203.0 (2027-01-02)
+
+Every row of a sidebar ends in one column
+
+- Page: in a sidebar and in a menu, a group's buttons, a row's menu, its unread mark and a folder's share one middle, on every screen and with a mouse or a finger. Words such as a tag end on that column's edge.
+- With a mouse, a row's badge and its menu take turns there. A row inside another no longer shows the menu of the one over it.
+- A name in a phone's menu keeps the tail of its p, g and y in Safari when the rows over it fold.
+- The same in `@interspan/solid`.
+- `Command` items take a `status`: how each one stands, as a mark before its icon, the same mark `Rows` lead with.
+- `Heading` takes an `avatar` before the title, for a page about a person.
+
 ## 0.202.0 (2027-01-02)
 
 A main place says how much is new there
