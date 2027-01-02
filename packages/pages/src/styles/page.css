@@ -1292,6 +1292,19 @@
 .interspan-nav a[data-holds] {
   color: var(--interspan-color-text);
 }
+/* In the menu, as in the sidebar: under an icon they start on its page's name, with a hairline down the icon's middle. */
+.interspan-menu .interspan-nav-sub[data-icon] > ul {
+  position: relative;
+  padding-inline-start: calc(var(--interspan-size-icon) + var(--interspan-space-8));
+}
+.interspan-menu .interspan-nav-sub[data-icon] > ul::before {
+  content: "";
+  position: absolute;
+  inset-block: calc((1cap - var(--interspan-size-target)) / 2);
+  inset-inline-start: calc((var(--interspan-size-icon) - var(--interspan-size-line)) / 2);
+  inline-size: var(--interspan-size-line);
+  background: var(--interspan-color-border);
+}
 
 @media (hover: hover) {
   .interspan-nav a:hover {
