@@ -1189,6 +1189,8 @@
 .interspan-nav-actions {
   grid-area: 1 / 1;
 }
+/* A row with no menu leaves the same room after its mark, so all marks stand in one column. */
+.interspan-nav:has(li[data-actions]) ul > li > a[data-badge],
 .interspan-nav ul > li[data-actions] > a,
 .interspan-sidebar .interspan-nav li[data-actions] > a {
   padding-inline-end: calc(var(--nav-action, var(--interspan-size-target)) + var(--interspan-space-8));
@@ -1198,6 +1200,7 @@
 }
 /* No button stands there where a resting finger opens the menu. */
 @media (hover: none), (pointer: coarse) {
+  .interspan-nav:has(li[data-actions]) ul > li > a[data-badge],
   .interspan-nav ul > li[data-actions] > a,
   .interspan-sidebar .interspan-nav li[data-actions] > a {
     padding-inline-end: var(--interspan-space-8);
@@ -1747,5 +1750,7 @@
   font-weight: var(--interspan-font-weight-unread);
 }
 /* The badge takes no height of its own, so a row with one is as tall as a row without. */
-.interspan-nav-badge { display: inline-flex; flex: none; margin-block: -1lh; margin-inline-start: auto; }
+.interspan-nav-badge { display: inline-flex; align-items: center; gap: var(--interspan-space-8); flex: none; margin-block: -1lh; margin-inline-start: auto; }
+/* How much is new: quieter than the name it follows, before the mark, so the marks of all rows stay in one column. */
+.interspan-nav-count { color: var(--interspan-color-text-secondary); font-weight: var(--interspan-font-weight-regular); font-variant-numeric: tabular-nums; }
 }
