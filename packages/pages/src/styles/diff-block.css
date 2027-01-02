@@ -65,7 +65,10 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-/* Under a number it stands alone: no column to keep, so it starts on the number's edge. */
+/* Under a number it has a line of its own, or its counts read on from the change. No column to keep, so it starts on the number's edge. */
+.interspan-stat-foot > span:has(> .interspan-diff-stat) {
+  flex-basis: 100%;
+}
 .interspan-stat-foot .interspan-diff-stat {
   grid-template-columns: repeat(3, auto);
 }
