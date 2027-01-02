@@ -69,6 +69,14 @@
   width: var(--interspan-control-small-height);
   height: var(--interspan-control-small-height);
 }
+/* Among icons it is one of them: their size, so a column of marks keeps one edge and the words after it another. */
+.interspan-avatar[data-size="icon"] .interspan-avatar-mark {
+  width: var(--interspan-size-icon);
+  height: var(--interspan-size-icon);
+}
+.interspan-avatar[data-size="icon"] .interspan-avatar-decoration {
+  --interspan-avatar-frame: calc(4 * var(--interspan-size-icon) / 3);
+}
 /* A small one is still, and moves a pixel at a time while it is pointed at: some hop, some glint. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(.interspan-avatar:hover, .interspan-message-run:has(.interspan-message-run-author:hover) > .interspan-message-run-avatar) .interspan-avatar-decoration:not([data-art="laurel"], [data-art="bolts"], [data-art="stars"]) {

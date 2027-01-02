@@ -10,6 +10,7 @@ import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
 import avatar_decorations from "./avatar/decorations";
+import avatar_icon from "./avatar/icon";
 import avatar_marks from "./avatar/marks";
 import avatar_place from "./avatar/place";
 import avatar_presence from "./avatar/presence";
@@ -346,6 +347,7 @@ export const examples = {
   "artifactframe/basic": artifactframe_basic,
   "avatar/basic": avatar_basic,
   "avatar/decorations": avatar_decorations,
+  "avatar/icon": avatar_icon,
   "avatar/marks": avatar_marks,
   "avatar/place": avatar_place,
   "avatar/presence": avatar_presence,

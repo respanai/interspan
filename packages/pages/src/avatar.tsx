@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { decorationPaths, type AvatarDecoration } from "./decoration-art";
-import { initialsOf } from "./initials";
+import { initialOf, initialsOf } from "./initials";
 import { PixelCanvas } from "./pixel-canvas";
 import { DECORATION_CELLS } from "./pixel-brush";
 import { decorations } from "./pixel-decorations";
@@ -26,8 +26,8 @@ export function Avatar(props: {
   src?: string;
   /** A person, an agent or the system. */
   kind?: AvatarKind;
-  /** small in a line of words, large beside a name, profile at the head of a person's page or card. "medium" is the old name of large, kept for now. */
-  size?: "small" | "large" | "profile" | "medium";
+  /** icon in a column of icons, as large as they are and with one letter; small in a line of words, large beside a name, profile at the head of a person's page or card. "medium" is the old name of large, kept for now. */
+  size?: "icon" | "small" | "large" | "profile" | "medium";
   /** A circle, for a face among round ones. Square otherwise. */
   round?: boolean;
   /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer. */
@@ -52,7 +52,7 @@ export function Avatar(props: {
   const isNamed = Boolean(props.marks && (description || size === "profile"));
   const mark = (
     <span className="interspan-avatar-mark" aria-hidden="true">
-      {initialsOf(props.name)}
+      {props.size === "icon" ? initialOf(props.name) : initialsOf(props.name)}
       {props.src && (
         <img key={props.src} ref={syncPhoto} src={props.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
           onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />

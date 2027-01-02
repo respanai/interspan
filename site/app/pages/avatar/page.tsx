@@ -9,6 +9,7 @@ export const metadata = docMetadata("Avatar", LEAD, "/pages/avatar/");
 export default function Page() {
   return <Doc path="/pages/avatar/" name="Avatar" lead={LEAD}>
     <Section name="People and agents"><Example name="avatar/basic" /></Section>
+    <Section name="Among icons"><Example name="avatar/icon" /></Section>
     <Section name="Round"><Example name="avatar/round" /></Section>
     <Section name="Stack"><Example name="avatar/stack" /></Section>
     <Section name="Presence"><Example name="avatar/presence" /></Section>
@@ -23,7 +24,7 @@ export default function Page() {
           ["name", "Gives the initials, and the name read out."],
           ["src", "A picture. The initials stay if it can’t load."],
           ["kind", "person, agent or system. Agents wear inverse ink."],
-          ["size", "small in a line of text, large beside a name and its description, profile at the head of a person’s page or card."],
+          ["size", "icon among icons, with one letter, small in a line of text, large beside a name and its description, profile at the head of a person’s page or card."],
           ["round", "A circle, for a face among round ones."],
           ["presence", "Whether they are here now, as a dot on the corner: active, away or offline. The word is read out."],
           ["place", "Where they are, as a small flag on the corner: { flag, name }. flag is its emoji, name is read out. It takes no room."],
