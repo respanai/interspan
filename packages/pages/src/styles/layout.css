@@ -362,6 +362,16 @@
   flex: 1;
   border-top: var(--interspan-size-line) solid var(--interspan-color-border);
 }
+/* Where the unread starts: strong enough to find in a page full of words, in the color of the unread mark. */
+.interspan-separator[data-tone="unread"],
+.interspan-separator[data-tone="unread"]::before,
+.interspan-separator[data-tone="unread"]::after {
+  border-color: var(--interspan-color-blue);
+}
+.interspan-separator[data-tone="unread"] {
+  color: var(--interspan-color-blue);
+  font-weight: var(--interspan-font-weight-unread);
+}
 /* Dock: the work, and beside it at its end a panel about what is selected in it (an Inspector). From 1100 the panel
    takes its own column and the work narrows. Under 1100 it lies over the end of the work, and on a phone over the whole
    screen, until it is closed. It never moves in: it is opened and switched many times a minute. The dock fills the

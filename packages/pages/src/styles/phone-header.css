@@ -89,6 +89,13 @@
     inset-block-start: 0;
     padding-block-start: 0;
     border-block-start: 0;
+    scroll-padding-block-start: var(--interspan-size-header);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-nav {
+    --nav-unseen-above: calc(var(--interspan-size-header) + var(--interspan-space-16));
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu:has(> .interspan-menu-foot) > .interspan-nav {
+    --nav-unseen-below: calc(var(--interspan-size-target) + var(--interspan-space-24) + var(--interspan-menu-foot));
   }
   .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-brand {
     position: sticky;

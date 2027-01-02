@@ -790,6 +790,7 @@
         "scope-picker.tsx",
         "scope-rows.ts",
         "menu-swipe.ts",
+        "unread-rows.ts",
         "page-scroll.ts",
         "keyboard.ts",
         "sticky-row-place.ts",
