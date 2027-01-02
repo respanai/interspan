@@ -12,6 +12,7 @@ A calendar for a thumb
 - YearCalendar: `onYear` does the same for years, and shows all twelve months at once on a phone.
 - AppFrame: `fit="window"` keeps the screen as tall as a phone's window, with its status line at the foot.
 - Inspector: `foot` brings it up from the foot of a phone's window, as tall as what it holds. A drag down closes it.
+- Charts by the hour and the Heatmap's week of hours say 2:00 PM in place of 14:00, and 2 PM on an axis, as Time and Picker do. A language that counts to 24 keeps 14:00.
 - The same in `@interspan/solid`.
 
 ## 0.200.0 (2027-01-02)
