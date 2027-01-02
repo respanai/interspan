@@ -55,6 +55,11 @@ export function moveFocus(el: HTMLElement | null | undefined) {
   if (!isTyping() || isWords(el)) el?.focus({ preventScroll: true });
 }
 
+/** Gives the focus back to what had it before a panel opened. On touch a field stays as it is: its keyboard would come up with nobody writing. */
+export function giveBack(el: HTMLElement | null | undefined) {
+  if (el?.isConnected && !(isTouch() && isWords(el))) el.focus({ preventScroll: true });
+}
+
 const scrolls = (el: Element) => /auto|scroll/.test(getComputedStyle(el).overflowY);
 
 function screenOf(field: HTMLElement): Screen | null {

@@ -1,5 +1,5 @@
 {
-  "version": "0.227.0",
+  "version": "0.228.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -583,6 +583,7 @@
       "files": [
         "month-calendar.tsx",
         "month.ts",
+        "endless.ts",
         "long-press.ts",
         "styles/month-calendar.css"
       ],
@@ -712,6 +713,8 @@
     "agent-workspace": {
       "files": [
         "agent-workspace.tsx",
+        "keyboard.ts",
+        "long-press.ts",
         "styles/agent-workspace.css"
       ],
       "needs": [
@@ -1290,5 +1293,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.227.0/interspan-solid-0.227.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.228.0/interspan-solid-0.228.0.tgz"
 }

@@ -1,6 +1,7 @@
 import { children, createEffect, createSignal, Show, untrack, type JSX } from "solid-js";
 import { AppFrame } from "./app-frame";
 import { Button } from "./button";
+import { giveBack } from "./keyboard";
 import { CommentsRoom } from "./message-comments";
 import { say } from "./words";
 
@@ -51,7 +52,7 @@ export function AgentWorkspace(props: AgentWorkspaceProps) {
       if (target) target.focus({ preventScroll: true });
       else if (panel) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
     } else {
-      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      giveBack(opener);
       opener = null;
     }
   });
