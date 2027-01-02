@@ -1,5 +1,6 @@
 import { createOnPage } from "./on-page";
 import { children, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { BeforeTitle, type Issue } from "./issue-key";
 import { flag } from "./flag";
 import { Keyed } from "./keyed";
 import { dragSheet } from "./long-press";
@@ -73,6 +74,8 @@ export type InspectorStatus = { label: string; tone: BadgeTone };
 type Shared = {
   /** The selected thing's name. Left empty only while it loads. */
   title: string;
+  /** The issue it is about, before the title: how urgent it is and its key. */
+  issue?: Issue;
   /** One line under the title: when, where, who, an id to copy. Never a sentence. */
   description?: JSX.Element;
   /** @deprecated Use `description`. */
@@ -154,8 +157,8 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
           <button class="interspan-inspector-control" data-mark="back" type="button" aria-label={say("Back")} onClick={() => props.onBack?.()} />
         </Show>
         <Text as="h2" size="heading" id={props.id}>
-          <Show when={props.tools} fallback={props.title}>
-            <span title={props.title}>{props.title}</span>
+          <Show when={props.tools} fallback={<><BeforeTitle issue={props.issue} />{props.title}</>}>
+            <span title={props.title}><BeforeTitle issue={props.issue} />{props.title}</span>
           </Show>
         </Text>
         <Show when={props.tools || hasSteps() || props.onClose}>
@@ -244,6 +247,7 @@ function OverInspector(props: Over) {
   const hold = <T,>(read: () => T) => createMemo<T>((last) => (props.open ? read() : (last as T)));
   const nodes = (read: () => JSX.Element) => hold(children(read));
   const title = hold(() => props.title);
+  const issue = hold(() => props.issue);
   const description = nodes(() => props.description ?? props.meta);
   const status = hold(() => props.status);
   const onPrevious = hold(() => props.onPrevious);
@@ -314,6 +318,7 @@ function OverInspector(props: Over) {
         <Parts
           id={id}
           title={title() ?? ""}
+          issue={issue()}
           description={description()}
           status={status()}
           onPrevious={onPrevious()}

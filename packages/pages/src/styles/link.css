@@ -12,21 +12,35 @@
     text-decoration-color var(--interspan-duration-fast),
     color var(--interspan-duration-fast);
 }
-/* What an inline link leads to, before its words: centered on their capitals, without the underline, never alone at a line's end. */
-.interspan-link-icon {
+/* A tag stands in a sentence for one thing, by its name: on one line, cut when it is long, and a little lower than the line, so
+   two over each other do not touch. Its fill is made of the text color, so it shows on a page and on a message's wash. */
+.interspan-link[data-variant="tag"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--interspan-space-4);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 24ch);
+  padding-inline: var(--interspan-space-4);
+  border-radius: var(--interspan-radius-mark);
+  background: color-mix(in oklab, var(--interspan-color-text) 8%, transparent);
+  line-height: calc(1lh - var(--interspan-space-4));
+  text-decoration: none;
   white-space: nowrap;
+  transition: background var(--interspan-duration-fast);
 }
-.interspan-link-icon > * {
-  margin-inline-end: var(--interspan-space-4);
+.interspan-link-icon {
+  display: inline-flex;
+  flex: none;
 }
-.interspan-link-icon > svg {
-  display: inline-block;
+.interspan-link-icon :is(svg, .interspan-avatar-mark) {
   inline-size: var(--interspan-size-icon);
   block-size: var(--interspan-size-icon);
-  vertical-align: calc((1cap - var(--interspan-size-icon)) / 2);
 }
-.interspan-link-icon::after {
-  content: "\2060";
+.interspan-link-words {
+  align-self: baseline;
+  min-inline-size: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
 }
 .interspan-link:is([data-variant="standalone"], [data-variant="subtle"]) {
   position: relative;
@@ -64,6 +78,9 @@
   }
   .interspan-link:hover {
     text-decoration-color: currentColor;
+  }
+  .interspan-link[data-variant="tag"]:hover {
+    background: color-mix(in oklab, var(--interspan-color-text) 14%, transparent);
   }
   .interspan-link[data-variant="subtle"]:hover {
     color: var(--interspan-color-text);

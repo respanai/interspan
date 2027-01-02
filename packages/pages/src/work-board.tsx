@@ -3,13 +3,15 @@ import type { CSSProperties } from "react";
 import { flag } from "./flag";
 import { Avatar } from "./avatar";
 import { Button } from "./button";
+import { IssueKey, PriorityDrawing } from "./issue-key";
 import { Menu } from "./menu";
 import { isAgent } from "./provider-art";
 import { ProviderLogo } from "./provider-logo";
 import { ScrollArea } from "./scroll-area";
-import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workIcons, workLabel,
+import { endWorkDrag, startWorkDrag, workColor, workDrop, workKey, workIcons, workLabel,
   type WorkBoardProps, type WorkGroup, type WorkItem, type WorkStatusProps, type WorkTagProps } from "./work";
 import { StatusDrawing } from "./status-icon";
+import { priorities } from "./priorities";
 import { say } from "./words";
 
 /** A workspace label. The color is data, the type and contrast come from the theme. */
@@ -29,14 +31,7 @@ export function WorkStatus(props: WorkStatusProps) {
 
 function Priority({ value }: { value?: number }) {
   return <span className="interspan-work-priority" title={say(priorities[value ?? 0] ?? "No priority")} data-priority={value} aria-hidden="true">
-    <svg viewBox="0 0 16 16" fill="currentColor">
-      {value === 1 ? <path fillRule="evenodd" d="M1 1h14v14H1zM7 3h2v6H7zm0 8h2v2H7z" /> :
-        value ? <>
-          <path d="M2 9h3v5H2z" />
-          <path d="M6.5 6h3v8h-3z" opacity={value <= 3 ? 1 : 0.25} />
-          <path d="M11 2h3v12h-3z" opacity={value <= 2 ? 1 : 0.25} />
-        </> : <path d="M2 7h3v2H2zm4.5 0h3v2h-3zm4.5 0h3v2h-3z" />}
-    </svg>
+    <PriorityDrawing value={value} />
   </span>;
 }
 
@@ -49,7 +44,7 @@ function Card({ item, group, board }: { item: WorkItem; group: WorkGroup; board:
       onClick={() => board.onOpen(item.id)} onKeyDown={e => workKey(e.currentTarget, e)}
       draggable={movable} onDragStart={e => startWorkDrag(e.currentTarget, e.dataTransfer)} onDragEnd={e => endWorkDrag(e.currentTarget)}>
       <Priority value={item.priority} />
-      <span className="interspan-work-id">{item.identifier}</span>
+      <span className="interspan-work-id">{item.identifier ? <IssueKey issueKey={item.identifier} /> : null}</span>
       <WorkStatus state={group.state} progress={group.progress} color={group.color} />
       <span className="interspan-work-title">{item.title}</span>
       {!!item.tags?.length && <span className="interspan-work-tags">

@@ -1,0 +1,30 @@
+{
+  "name": "interspan-issue-key",
+  "type": "registry:component",
+  "title": "Interspan issue-key",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/issue-key.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/issue-key.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/issue-key.tsx",
+      "content": "import { priorities } from \"./priorities\";\nimport { say } from \"./words\";\n\n/** An issue of a tracker: its key, and how urgent it is from 1 (urgent) to 4 (low), 0 for none. */\nexport type Issue = { key: string; priority?: number };\n\n/** How urgent an issue is, as bars. */\nexport const PriorityDrawing = (props: { value?: number }) => (\n    <svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\">\n      {props.value === 1 ? <path fillRule=\"evenodd\" d=\"M1 1h14v14H1zM7 3h2v6H7zm0 8h2v2H7z\" /> : props.value ? (\n        <>\n          <path d=\"M2 9h3v5H2z\" />\n          <path d=\"M6.5 6h3v8h-3z\" opacity={props.value <= 3 ? 1 : 0.25} />\n          <path d=\"M11 2h3v12h-3z\" opacity={props.value <= 2 ? 1 : 0.25} />\n        </>\n      ) : (\n        <path d=\"M2 7h3v2H2zm4.5 0h3v2h-3zm4.5 0h3v2h-3z\" />\n      )}\n    </svg>\n);\n\n/** An issue's key before its title, as trackers write it: how urgent it is as bars, then the key in mono. It is never cut\n * and makes no line taller. In Rows, a page's nav, Command and a Heading give `issue` instead, so the title stays the title. */\nexport function IssueKey(props: {\n  /** As the tracker writes it: \"ENG-12\". */\n  issueKey: string;\n  /** 1 urgent, 2 high, 3 medium, 4 low, 0 none. Left out, no mark shows. */\n  priority?: number;\n}) {\n  const label = () => say(priorities[props.priority ?? 0] ?? \"No priority\");\n  return (\n    <span className=\"interspan-issue-key\">\n      {props.priority === undefined ? null : (\n        <span className=\"interspan-issue-priority\" data-priority={props.priority} role={props.priority ? \"img\" : undefined} aria-label={props.priority ? label() : undefined} title={label()}>\n          <PriorityDrawing value={props.priority} />\n        </span>\n      )}\n      {props.issueKey}\n    </span>\n  );\n}\n\n/** What stands before a title that has an issue. */\nexport const BeforeTitle = (props: { issue?: Issue }) => props.issue ? <><span className=\"interspan-issue-lead\"><IssueKey issueKey={props.issue.key} priority={props.issue.priority} /></span>{\" \"}</> : null;\n"
+    },
+    {
+      "path": "packages/pages/src/priorities.ts",
+      "type": "registry:file",
+      "target": "components/interspan/priorities.ts",
+      "content": "import type { Word } from \"./words\";\n\n/** How urgent an issue is, by its number. */\nexport const priorities: Word[] = [\"No priority\", \"Urgent\", \"High priority\", \"Medium priority\", \"Low priority\"];\n"
+    },
+    {
+      "path": "packages/pages/src/styles/issue-key.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/issue-key.css",
+      "content": "/* IssueKey: how urgent an issue is and its key, in the line of the title after it. The words step back, so the title leads, and\n   the key is drawn in mono at the size around it. The mark centers on the capitals and takes no height of its own. */\n@layer interspan.components {\n.interspan-issue-key {\n  font-family: var(--interspan-font-family-mono);\n  font-weight: var(--interspan-font-weight-regular);\n  line-height: 1;\n  letter-spacing: var(--interspan-tracking-code);\n  color: var(--interspan-color-text-secondary);\n  white-space: nowrap;\n}\n.interspan-issue-lead {\n  margin-inline-end: var(--interspan-space-4);\n}\n/* In a sentence the key is the link. */\n.interspan-link > .interspan-issue-key {\n  color: inherit;\n}\n.interspan-issue-priority {\n  display: inline-flex;\n  align-items: center;\n  block-size: 1cap;\n  margin-inline-end: var(--interspan-space-4);\n}\n/* An unseen letter gives the mark the words' line. */\n.interspan-issue-priority::before {\n  content: \"\\200b\";\n  inline-size: 0;\n  text-box: trim-both cap alphabetic;\n}\n.interspan-issue-priority > svg {\n  flex: none;\n  inline-size: var(--interspan-size-icon);\n  block-size: var(--interspan-size-icon);\n}\n.interspan-issue-priority[data-priority=\"1\"] {\n  color: var(--interspan-color-warning);\n}\n}\n"
+    }
+  ]
+}

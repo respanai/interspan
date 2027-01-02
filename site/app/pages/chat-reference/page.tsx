@@ -14,6 +14,7 @@ export default function Page() {
         rows={[
           ["href", "The referenced page, through the app’s LinkProvider."],
           ["title", "The link’s name."],
+          ["issue", "The issue it is about, before the title: its key and how urgent it is."],
           ["kind", "Optional type, such as Thread or Artifact."],
           ["detail", "Optional context, such as a version or file size."],
           ["logo", "A provider’s logo in place of the link mark, for the agent of a thread."],

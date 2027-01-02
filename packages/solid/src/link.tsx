@@ -3,7 +3,7 @@ import { Dynamic } from "solid-js/web";
 import { passThrough, type PassThroughProps } from "./flag";
 import { opening, safeHref, type LinkOpening } from "./link-opening";
 
-export type LinkVariant = "inline" | "standalone" | "subtle";
+export type LinkVariant = "inline" | "tag" | "standalone" | "subtle";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (a router's link may take it); a plain <a> never gets it. */
@@ -40,6 +40,7 @@ export function Anchor(props: AnchorProps) {
 
 /**
  * inline: inside a sentence, on a hairline underline.
+ * tag: inside a sentence, the name of one thing on a quiet fill, such as a chat or a file. One line, cut when it is long.
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
@@ -47,7 +48,7 @@ export function Link(props: {
   href: string;
   /** How it looks. See the note over the component. */
   variant: LinkVariant;
-  /** Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out. */
+  /** Before the name in a tag: a mark or a small Avatar. Not read out. */
   icon?: JSX.Element;
   children: JSX.Element;
 } & LinkOpening & PassThroughProps) {
@@ -61,8 +62,8 @@ export function Link(props: {
       {...opening({ href: own.href, download: props.download, prefetch: props.prefetch, newTab: props.newTab })}
       href={own.href}
     >
-      <Show when={own.variant === "inline" && own.icon}>{(icon) => <span class="interspan-link-icon" aria-hidden="true">{icon()}</span>}</Show>
-      {own.children}
+      <Show when={own.variant === "tag" && own.icon}>{(icon) => <span class="interspan-link-icon" aria-hidden="true">{icon()}</span>}</Show>
+      <Show when={own.variant === "tag"} fallback={own.children}><span class="interspan-link-words">{own.children}</span></Show>
       {own.variant === "standalone" || (external() && own.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>
   );

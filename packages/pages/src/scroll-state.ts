@@ -29,8 +29,16 @@ export function measureOverflow(box: HTMLElement, axis: "x" | "y") {
 
 /** Whether every box in it ends inside it, whatever the line boxes of trimmed text below them do. */
 function boxesFit(box: HTMLElement) {
-  const edge = box.getBoundingClientRect().top + box.clientHeight + 1;
-  return Array.from(box.children).every((child) => child.getBoundingClientRect().bottom + box.scrollTop <= edge);
+  return endInside(box, box.getBoundingClientRect().top + box.clientHeight + 1 - box.scrollTop);
+}
+
+/** A box as tall as its parent can hold more than its height: where its own content runs past it, what it holds is asked too. */
+function endInside(box: Element, edge: number): boolean {
+  return Array.from(box.children).every(
+    (child) =>
+      child.getBoundingClientRect().bottom <= edge &&
+      (child.scrollHeight - child.clientHeight <= 1 || getComputedStyle(child).overflowY !== "visible" || endInside(child, edge)),
+  );
 }
 
 /**

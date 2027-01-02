@@ -39,6 +39,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "DecorationPicker", also: "avatar frame decoration badge cosmetic profile" },
       { name: "ThemePicker", also: "theme skin color cat otter pixel" },
       { name: "Dropzone", also: "upload drag drop file loading" },
+      { name: "PictureCrop", also: "crop photo image avatar profile drag zoom pinch" },
     ],
   },
   {
@@ -85,6 +86,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "Avatar", also: "person agent initials picture image group stack facepile decoration frame" },
       { name: "ProfileCard", also: "press card popover person user mini profile player click PressCard" },
       { name: "ProfileHeader", also: "player card user header person title level streak stats" },
+      { name: "Recap", also: "report card summary daily weekly monthly wrapped digest versus compare" },
       { name: "ProfileBanner", also: "cover header scene pixel animated profile person card" },
       { name: "Award", also: "badge achievement medal trophy earned profile" },
       { name: "EmptyState", also: "blank first run zero 404 not found error" },
@@ -97,6 +99,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
       { name: "WorkBoard", also: "kanban list issues cards workflow status worktag priority labels" },
       { name: "MonthCalendar", also: "calendar month events schedule holidays launches time off agenda drag move" },
       { name: "YearCalendar", also: "calendar year overview months events" },
+      { name: "IssueKey", also: "issue id identifier priority linear ticket mono" },
       { name: "OrgChart", also: "organization team hierarchy reports manager tree people" },
       { name: "WorkStatus", also: "issue state icon progress triage backlog done" },
       { name: "WorkTag", also: "label chip issue color" },
