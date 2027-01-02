@@ -4996,6 +4996,11 @@
    "doc": "A row for each day. One left out counts as 0. Left out while loading: the chart keeps its box and shows nothing.",
    "type": ""
   },
+  "year": {
+   "required": false,
+   "doc": "A calendar year, January to December, in place of the last year. `data` can hold more than one.",
+   "type": ""
+  },
   "partial": {
    "required": false,
    "doc": "The latest day is still running: it is outlined, and called so far.",
@@ -5003,7 +5008,7 @@
   },
   "onSelect": {
    "required": false,
-   "doc": "A cell pressed, or Enter on the one in focus. A cell with no row chooses nothing.",
+   "doc": "A cell clicked, or Enter on the one in focus. A cell with no row chooses nothing, and a finger only shows its numbers.",
    "type": ""
   }
  },

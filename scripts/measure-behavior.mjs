@@ -1351,9 +1351,67 @@ const uses = {
     await p.keyboard.press("Home");
     const cell = () => { const d = document.querySelector(".interspan-chart-heat").getAttribute("d"); return Number(/h([\d.]+)/.exec(d)[1]) >= 10; };
     await is("On a phone the cells keep their size", cell, true);
+    await is("Home scrolls to the first day", () => document.querySelector(".interspan-chart-scroller").scrollLeft, 0);
     await is("And a new year takes the place of a December too close to it", heads, "Aug Sep Oct Nov 2027");
     await p.keyboard.press("End");
     await is("And the latest day stands at the end", () => { const ring = document.querySelector(".interspan-chart-ring").getBoundingClientRect(); return Math.round(document.querySelector(".interspan-chart-plot").getBoundingClientRect().right - ring.right + 2) <= 1; }, true);
+  },
+  async heatYears(p, is) {
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("heatYears"));
+    const same = (it) => it;
+    const plot = phone.locator(".interspan-chart-plot");
+    const heads = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tick")].map((e) => e.textContent).filter((label) => !/^(Mon|Wed|Fri)$/.test(label)).join(" "));
+    const tip = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join());
+    const squares = () => phone.evaluate(() => [...document.querySelectorAll(".interspan-chart-heat:not([data-band])")].reduce((sum, e) => sum + e.getAttribute("d").split("M").length - 1, 0));
+    const narrow = await heads();
+    await is("On a phone a finished year ends with its December", same, true, narrow.endsWith("Dec") && !narrow.includes("20"));
+    await plot.focus();
+    await phone.keyboard.press("End");
+    await is("The last day of a finished year is not still running", same, "Dec 31, 2026: 4", await tip());
+    await phone.evaluate(() => window.showYear(2027));
+    await phone.waitForTimeout(250);
+    await is("A new year starts with its January, and the months to come have their room", same, true, (await heads()).startsWith("2027 Feb Mar"));
+    // The best day is drawn in bands, so it is not among the squares.
+    await is("A year has all its days", same, 365, await squares() + 1);
+    await phone.keyboard.press("Home");
+    await is("Home goes to January 1", same, "Jan 1, 2027: 5", await tip());
+    await phone.keyboard.press("End");
+    await is("The day still running is called so far", same, "Jan 2, 2027, so far: 6", await tip());
+    await phone.evaluate(() => { document.activeElement.blur(); document.querySelector("#heat").style.width = "1000px"; });
+    await phone.waitForTimeout(250);
+    await phone.evaluate(() => { window.showYear(2026); document.querySelector("#heat").style.width = "342px"; });
+    await phone.waitForTimeout(250);
+    const box = await plot.boundingBox();
+    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const cdp = await phone.context().newCDPSession(phone);
+    const drag = async (dx, dy) => {
+      const touch = (type, points) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points });
+      await touch("touchStart", [at]);
+      const seen = [await tip()];
+      for (let i = 1; i <= 8; i++) {
+        await touch("touchMove", [{ x: at.x + (dx * i) / 8, y: at.y + (dy * i) / 8 }]);
+        seen.push(await tip());
+      }
+      await touch("touchEnd", []);
+      await phone.waitForTimeout(400);
+      return [...seen, await tip()].join("");
+    };
+    await is("A finger dragged across marks nothing", same, "", await drag(150, 0));
+    await is("And scrolls to earlier months, with their names over them", same, true, (await heads()) !== narrow && await phone.evaluate(() => { const e = document.querySelector(".interspan-chart-scroller"); return e.scrollLeft < e.scrollWidth - e.clientWidth - 50; }));
+    for (let i = 0; i < 4; i++) await drag(150, 0);
+    await is("To the first of the year", same, true, (await heads()).startsWith("2026 Feb"));
+    await is("Nor one that scrolls", same, "", await drag(0, -60));
+    await is("And the page has scrolled", same, true, await phone.evaluate(() => scrollY > 20));
+    await phone.evaluate(() => scrollTo(0, 0));
+    await phone.touchscreen.tap(at.x, at.y);
+    await phone.waitForTimeout(250);
+    await is("A tap shows the day, and it stays", same, true, /^(Jan|Feb|Mar|Apr) \d+, 2026: \d$/.test(await tip()));
+    await is("But chooses nothing", same, "", await phone.evaluate(() => window.told.join()));
+    await is("The next touch puts it away", same, "", await drag(0, -60));
+    await is("No words are marked by a finger", same, "none", await phone.evaluate(() => getComputedStyle(document.querySelector(".interspan-chart-tick")).userSelect));
+    await phone.close();
   },
   async topLists(p, is) {
     const places = () => [...document.querySelectorAll(".interspan-top-list")].map((e) => Math.round(e.getBoundingClientRect().left - document.querySelector("#lists").getBoundingClientRect().left)).join();

@@ -417,7 +417,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
-            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list, .interspan-attachments > *")) return false;
+            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list, .interspan-chart-scroller > *, .interspan-attachments > *")) return false;
             // Words cut with an ellipsis measure their whole length: the box that cuts them is the one to judge.
             if (getComputedStyle(e.parentElement).textOverflow === "ellipsis") return false;
             const r = e.getBoundingClientRect();
