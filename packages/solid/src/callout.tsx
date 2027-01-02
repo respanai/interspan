@@ -2,8 +2,8 @@ import { children, Show, type JSX } from "solid-js";
 import { passThrough, type DataProps } from "./flag";
 import { say } from "./words";
 
-export type CalloutTone = "note" | "tip" | "warning" | "error" | "success";
-const CALLOUT_KIND: Record<CalloutTone, "Note" | "Tip" | "Warning" | "Error" | "Good to know"> = { note: "Note", tip: "Tip", warning: "Warning", error: "Error", success: "Good to know" };
+export type CalloutTone = "note" | "tip" | "attention" | "warning" | "error" | "success";
+const CALLOUT_KIND: Record<CalloutTone, "Note" | "Tip" | "Needs you" | "Warning" | "Error" | "Good to know"> = { note: "Note", tip: "Tip", attention: "Needs you", warning: "Warning", error: "Error", success: "Good to know" };
 
 /** A note beside the text. One word says what kind it is, in the color of its meaning. It is a note, not a landmark: role="note".
  * `action`: one Button that answers the note, such as Reload or Restore, after the words. Any data-* attribute is passed on

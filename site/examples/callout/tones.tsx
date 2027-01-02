@@ -9,6 +9,9 @@ export default function CalloutTones() {
       <Callout tone="tip">
         <Text size="body">A quicker way to do it.</Text>
       </Callout>
+      <Callout tone="attention">
+        <Text size="body">Something that waits for your answer.</Text>
+      </Callout>
       <Callout tone="warning">
         <Text size="body">Something that may go wrong.</Text>
       </Callout>

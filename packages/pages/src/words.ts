@@ -86,6 +86,7 @@ export const WORDS = [
   "Forecast",
   "From",
   "Good to know",
+  "Needs you",
   "{count}h",
   "{name}, high",
   "High priority",

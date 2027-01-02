@@ -26,7 +26,7 @@ export default function Page() {
         <Props
         of="Callout"
         rows={[
-          ["tone", "note, tip, warning, error, success"],
+          ["tone", "note, tip, attention, warning, error, success"],
           ["kind", "The word above: the matter in a few words, or false for none when the words say it all", "The tone’s word"],
           ["icon", "A mark before the word, in the tone’s color, read by no one. Not with kind false"],
           ["action", "One Button that answers the note"],
