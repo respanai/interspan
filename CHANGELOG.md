@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.196.0 (2027-01-02)
+
+Status as a mark
+
+- StatusMark: how a thing stands as a ring, from idle and working to waiting on you, ready for review and done.
+- Rows: `status` takes a `mark` and then shows it alone, so titles start sooner.
+- Badge: `mark` draws how a thing stands before its words.
+- The same in `@interspan/solid`.
+
 ## 0.195.0 (2027-01-02)
 
 Rest a finger on a message or a row
