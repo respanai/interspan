@@ -31,8 +31,9 @@ export function AppFrame({ canvasRef: outerRef, ...props }: {
   inspector?: ReactNode;
   /** The canvas itself, to scroll it from code (back to now). */
   canvasRef?: RefObject<HTMLDivElement | null>;
-  /** The work draws itself for any width, as a list or a timeline with a phone's form. Without it the canvas keeps a working width under 1100 and scrolls sideways. */
-  fit?: boolean;
+  /** The work draws itself for any width, as a list or a timeline with a phone's form. Without it the canvas keeps a working width under 1100 and scrolls sideways.
+   * window: on a phone too the screen is as tall as the window and its status line holds at the foot, for work that fills what it is given. */
+  fit?: boolean | "window";
   children: ReactNode;
 }) {
   const canvas = useRef<HTMLDivElement>(null);
@@ -59,7 +60,7 @@ export function AppFrame({ canvasRef: outerRef, ...props }: {
     };
   }, [outerRef]);
   return (
-    <div className="interspan-app-frame" data-inspector={flag(!!props.inspector)} data-fit={flag(props.fit)}>
+    <div className="interspan-app-frame" data-inspector={flag(!!props.inspector)} data-fit={props.fit === "window" ? "window" : flag(props.fit)}>
       <div className="interspan-app-frame-bar">{props.toolbar}</div>
       <div className="interspan-app-frame-body">
         <div className="interspan-scroll-frame interspan-app-frame-canvas">
