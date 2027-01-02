@@ -48,7 +48,7 @@ export default function Page() {
           rows={[
             ["children", "One message, attachment or tool call"],
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
-            ["floatingActions", "A toolbar over the message’s top edge on hover or focus, at the end of the name’s line. It takes no room. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest, or with longPress none."],
+            ["floatingActions", "Under a pointer the message’s whole line fills and its buttons show on that line, past the end of the column: one place for every message, over no words. Without room there, they stand before a bubble or at the end of a line. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest, or with longPress none."],
             ["thread", "The MessageThread that hangs from it"],
             ["comments", "What people say about it: a function that hears whether they stand beside the message or under it. See ChatWorkspace."],
             ["reactions", "MessageReactions, on the footer’s line"],

@@ -1,0 +1,9 @@
+"use client";
+import { useEffect } from "react";
+import { watchMessages } from "./message-hover";
+
+/** In a message with floating actions: they show as a pointer comes over its line. It draws nothing. */
+export function MessageWatch() {
+  useEffect(watchMessages, []);
+  return null;
+}

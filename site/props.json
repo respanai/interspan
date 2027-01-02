@@ -4848,7 +4848,7 @@
   },
   "floatingActions": {
    "required": false,
-   "doc": "Reveal a raised toolbar over this message’s top edge on hover or keyboard focus. Touch keeps them in flow.",
+   "doc": "Under a pointer the message's whole line fills, and its buttons show on that line, past the end of the column: the same place for every message, over no words. Keyboard focus shows them too. Touch keeps them in flow.",
    "type": "boolean"
   },
   "plain": {

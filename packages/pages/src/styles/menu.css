@@ -180,7 +180,7 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: var(--interspan-message-pressed);
+    inset: var(--interspan-message-filled);
     margin-block: calc(var(--interspan-space-8) * -1);
     background: var(--interspan-color-bg-selected);
     pointer-events: none;
