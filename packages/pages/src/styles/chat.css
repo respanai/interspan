@@ -328,6 +328,27 @@ a.interspan-message-run-author {
   padding: var(--interspan-space-12) var(--interspan-space-16);
   border-radius: var(--interspan-radius-surface);
 }
+/* Pictures stand on their own, and only the words under them have the wash. Words that are not there leave no empty box. */
+.interspan-message-run-body[data-media] { gap: var(--interspan-space-4); }
+.interspan-message-run:not([data-variant="bubble"]) .interspan-message-run-body[data-media] { gap: var(--interspan-space-8); }
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-body[data-media] {
+  align-items: flex-end;
+  padding: 0;
+  background: none;
+}
+.interspan-message-run-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.interspan-message-run-words:empty { display: none; }
+.interspan-message-run[data-variant="bubble"] .interspan-message-run-words {
+  padding: var(--interspan-space-12) var(--interspan-space-16);
+  border-radius: var(--interspan-radius-surface);
+  background: var(--interspan-color-bg-subtle-hover);
+}
 /* Keep the thread link visible when the action strip is at rest. */
 .interspan-message-run-foot:has(> .interspan-message-run-thread) {
   container-type: inline-size;

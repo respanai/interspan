@@ -47,6 +47,7 @@ export default function Page() {
             ["thread", "The MessageThread that hangs from it"],
             ["reactions", "MessageReactions, on the footer’s line"],
             ["meta", "A time, or other short context"],
+            ["media", "Its pictures and videos, a MessageMedia, over the words and outside the bubble"],
             ["plain", "No bubble, for an attachment or a card"],
           ]}
         />

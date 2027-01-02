@@ -43,7 +43,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const blockNames = ["dashboard", "review", "settings", "sign-in", "verify", "pricing", "article", "assistant", "changelog", "reference"];
 const blockViews = blockNames.map((n) => `/blocks/${n}/view/`);
-const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
+const pages = ["/", "/blocks/", "/create/", ...["app", "account", "marketing", "content", ...blockNames].map((n) => `/blocks/${n}/`), "/skills/", ...["typography", "emphasis", "motion", "interaction", "stability"].map((n) => `/skills/${n}/`), "/pages/", ...["install", "color", "type", "space", "layout", "motion", "mode", "agent-workspace", "chat-workspace", "message-run", "message-media", "work-board", "month-calendar", "year-calendar", "chat-reference", "accordion", "button", "callout", "code", "contents", "dialog", "field", "figure", "figures", "link", "list", "page", "prose", "quote", "rows", "sidenote", "table", "tabs", "tooltip", "tiles", "steps", "code-group", "select", "picker", "filters", "toolbar", "checkbox", "radio-group", "segmented", "slider", "switch", "pager", "breadcrumb", "clauses", "compare", "scroll-area", "call-to-action", "link-card", "link-row", "menu", "context-menu", "popover", "toast", "split-button", "badge", "heading", "video", "award", "profile-banner", "diff-block"].map((n) => `/pages/${n}/`)];
 const fails = [];
 let checks = 0;
 const eq = (what, got, want, tol = 0.51) => {
@@ -413,7 +413,7 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
         for (const stage of document.querySelectorAll(".example-stage")) {
           const box = stage.getBoundingClientRect();
           const off = [...stage.querySelectorAll("*")].find((e) => {
-            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list")) return false;
+            if (!shown(e) || e.closest("[popover], dialog, .interspan-visually-hidden, .interspan-scroll, .interspan-tabs-list, .interspan-attachments > *")) return false;
             // Words cut with an ellipsis measure their whole length: the box that cuts them is the one to judge.
             if (getComputedStyle(e.parentElement).textOverflow === "ellipsis") return false;
             const r = e.getBoundingClientRect();
@@ -678,6 +678,8 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   p.on("pageerror", (error) => pageErrors.push(error.message));
   await p.goto(base + "/demos/agent-workspace/");
   await p.evaluate(() => document.fonts.ready);
+  // That nothing overflows is not enough: a canvas that may scroll sideways leaves it to the browser whether a finger moves it.
+  eq(`${at} canvas held sideways`, Number(await p.locator("[data-interspan-canvas]").evaluate((el) => getComputedStyle(el).overflowX === "hidden")), Number(width < 1100));
   const sizes = () => p.evaluate(() => {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
     const canvas = document.querySelector("[data-interspan-canvas]");
@@ -976,6 +978,14 @@ for (const width of [1100, 1440, 1920]) {
   });
   eq("A row's links start under its title", line.start, 0);
   eq("A row's actions stay off its links", Number(line.over >= 0), 1);
+  eq("A part's links start under its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-links[data-level])').evaluate((row) => {
+    const at = (name) => row.querySelector(name).getBoundingClientRect();
+    return at(".interspan-rows-links").left + parseFloat(getComputedStyle(row.querySelector(".interspan-rows-links")).paddingLeft) - at(".interspan-rows-title").left;
+  }), 0);
+  eq("A part's line turns at the middle of its title", await p.locator('.interspan-rows[aria-label="Tasks"] li:has(.interspan-rows-rail)').evaluateAll((rows) => Math.max(...rows.map((row) => {
+    const title = row.querySelector(".interspan-rows-title").getBoundingClientRect();
+    return Math.abs(row.querySelector(".interspan-rows-turn").getBoundingClientRect().bottom - (title.top + title.height / 2));
+  }))), 0, 1);
   const unread = await p.getByRole("option", { name: /Sam Ortiz/ }).evaluate((row) => {
     const title = getComputedStyle(row.querySelector(".interspan-rows-title"));
     const badge = row.querySelector('.interspan-badge[data-tone="unread"]');
@@ -1344,6 +1354,28 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " theme cell", await themes.locator("canvas").first().evaluate((el) => el.getBoundingClientRect().height / el.height), 2, 0.01);
   await themes.locator("input").first().check();
   eq(at + " no theme is the plain page", Number((await ground()) === plain), 1);
+  // A message's pictures keep their place before they load, two are never cut, the fourth of many counts the rest, and only words have a bubble.
+  await p.route("**/sample-*.jpg", (route) => route.abort());
+  await p.goto(base + "/pages/message-media/");
+  await p.locator(".interspan-message-media [data-gone]").first().waitFor();
+  const kept = await p.evaluate(() => [...document.querySelectorAll('.interspan-message-media[data-layout="one"] > [data-sized]')].slice(0, 1).map((el) => el.getBoundingClientRect()).map((box) => box.width / box.height));
+  eq(at + " a picture's place before it loads", kept[0], 1.5, 0.01);
+  await p.unroute("**/sample-*.jpg");
+  await p.goto(base + "/pages/message-media/");
+  await p.evaluate(() => document.fonts.ready);
+  const media = await p.evaluate(() => {
+    const row = [...document.querySelectorAll('.interspan-message-media[data-layout="row"] > *')].map((el) => el.getBoundingClientRect());
+    const sent = [...document.querySelectorAll('.interspan-message-run[data-variant="bubble"] .interspan-message-run-words')];
+    return { ratios: row.map((box) => box.width / box.height), heights: row.map((box) => box.height), tiles: document.querySelectorAll('.interspan-message-media[data-count="4"] > *').length,
+      rest: document.querySelector(".interspan-message-media-rest").textContent, empty: sent[0].getBoundingClientRect().height,
+      over: [...document.querySelectorAll(".interspan-message-media")].filter((el) => el.scrollWidth > el.clientWidth).length };
+  });
+  for (const ratio of media.ratios) eq(at + " two upright pictures whole", ratio, 0.75, 0.01);
+  eq(at + " two upright pictures share a height", media.heights[0], media.heights[1]);
+  eq(at + " tiles of six pictures", media.tiles, 4);
+  eq(at + " the last tile counts the rest", Number(media.rest), 2);
+  eq(at + " no bubble without words", media.empty, 0);
+  eq(at + " pictures stay in the column", media.over, 0);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);

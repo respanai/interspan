@@ -1868,6 +1868,33 @@
       ]
     },
     {
+      "name": "interspan-message-media",
+      "type": "registry:component",
+      "title": "Interspan message-media",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/message-media.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/message-media.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/message-media.tsx"
+        },
+        {
+          "path": "packages/pages/src/video-time.ts",
+          "type": "registry:file",
+          "target": "components/interspan/video-time.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/message-media.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/message-media.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-chat-reference",
       "type": "registry:component",
       "title": "Interspan chat-reference",

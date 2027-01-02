@@ -36,7 +36,7 @@ Strict styling is optional: `npx interspan lint` fails where a stylesheet restyl
 | Navigation | Breadcrumb, Command, Contents, LinkRow, ModeSwitch, Page, Pager, StickyRow, Tabs |
 | Text | Accordion, Amount, Badge, Callout, Clauses, Code, CodeGroup, Compare, Heading, List, Name, Prose, Quote, Sidenote, Steps, Text, Time |
 | Data and media | AppFrame, Avatar, Award, BrandMark, Diagram, EmptyState, Figure, Figures, FileGrid, Inspector, MonthCalendar, ProfileBanner, ProviderLogo, Rows, ScrollArea, SidePanel, Table, Tiles, Video, WorkBoard, WorkStatus, WorkTag, YearCalendar |
-| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
+| Chat and agents | AgentWorkspace, ArtifactFrame, ChatReference, ChatWorkspace, Comment, DiffBlock, Message, MessageMedia, MessageRun, PromptBar, PromptBox, TerminalFrame, ToolChain |
 | Overlays | Dialog, Popover, Toast, Tooltip |
 | Charts | AreaChart, BarChart, ChartPanel, Heatmap, LineChart, Meter, Progress, Sparkline, Stat, Summary, TopLists, from `interspan/charts` |
 | Code colors | `highlight` from `interspan/highlight`, with `shiki` |

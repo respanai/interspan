@@ -158,6 +158,9 @@ import menu_reactions from "./menu/reactions";
 import menu_settings from "./menu/settings";
 import menu_states from "./menu/states";
 import message_basic from "./message/basic";
+import messagemedia_attachments from "./messagemedia/attachments";
+import messagemedia_basic from "./messagemedia/basic";
+import messagemedia_video from "./messagemedia/video";
 import messagerun_basic from "./messagerun/basic";
 import messagerun_honors from "./messagerun/honors";
 import messagerun_preview from "./messagerun/preview";
@@ -464,6 +467,9 @@ export const examples = {
   "menu/settings": menu_settings,
   "menu/states": menu_states,
   "message/basic": message_basic,
+  "messagemedia/attachments": messagemedia_attachments,
+  "messagemedia/basic": messagemedia_basic,
+  "messagemedia/video": messagemedia_video,
   "messagerun/basic": messagerun_basic,
   "messagerun/honors": messagerun_honors,
   "messagerun/preview": messagerun_preview,
