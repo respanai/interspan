@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.236.0 (2027-01-02)
+
+A week of hours as wide as a year
+
+- Heatmap: hours fill their width with cells wider than tall, as far as a year of days goes, so both end at the same edge. Every line on a page is still as tall.
+- The same in `@interspan/solid`.
+
 ## 0.235.0 (2027-01-02)
 
 Heatmaps with squares of one size
