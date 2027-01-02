@@ -7,20 +7,22 @@ import { say } from "./words";
 /**
  * How much happened when, a square for each day of the last year or each hour of the week. From none through teal, purple and
  * pink to bands of all three, which only the best twentieth take. Where a year has no room, the latest weeks show.
+ * A finger that drags across it scrolls the page, and a tap shows a cell's numbers.
  */
 export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapProps<D, H>) {
   const format = () => props.format ?? "count";
   const around = useTimeZone();
   const [plotRef, box] = createPlotSize();
-  const cells = createMemo(() => heatCells(props.by, props.data ?? []));
+  const cells = createMemo(() => heatCells(props.by, props.data ?? [], props.year));
   const rows = createMemo(() => heatRows(cells()));
-  const grid = createMemo(() => heatGrid(props.by, cells(), box().width, box().height));
+  const grid = createMemo(() => heatGrid(props.by, cells(), box().width, box().height, props.year));
   const { active, on } = createActive(() => cells().length, {
     aim: (x, y) => {
       const row = grid().cellAt(x, y);
       return row === null ? null : { row };
     },
     move: (key, now) => grid().move(key, now),
+    taps: true,
     onPick: (i) => {
       const row = cells()[i]?.row;
       if (row) (props.onSelect as ((row: HeatDay | HeatHour) => void) | undefined)?.(row);
@@ -28,12 +30,13 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
     onZoom: () => undefined,
   });
   const nameOf = (cell: HeatCell) => heatName(cell, clockOf(props.timeZone, around()), props.timeZone ?? around());
-  const today = () => (props.partial && cells().length ? grid().placeOf(cells().length - 1) : undefined);
+  const isRunning = () => Boolean(props.partial && cells().at(-1)?.isLatest);
+  const today = () => (isRunning() ? grid().placeOf(cells().length - 1) : undefined);
   const aimed = createMemo(() => {
     const at = active();
     const cell = at === null ? undefined : cells()[at];
     if (at === null || !cell || at < grid().first || !box().width) return undefined;
-    const isPartial = props.partial && at === cells().length - 1;
+    const isPartial = isRunning() && at === cells().length - 1;
     return { ...grid().placeOf(at), title: heatTitle(isPartial ? say("{date}, so far", { date: nameOf(cell) }) : nameOf(cell), cell), rows: heatTip(cell, props.parts, format()) };
   });
 

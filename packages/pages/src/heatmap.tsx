@@ -8,6 +8,7 @@ import { say } from "./words";
 /**
  * How much happened when, a square for each day of the last year or each hour of the week. From none through teal, purple and
  * pink to bands of all three, which only the best twentieth take. Where a year has no room, the latest weeks show.
+ * A finger that drags across it scrolls the page, and a tap shows a cell's numbers.
  */
 export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapProps<D, H>) {
   const { by, data, parts } = props;
@@ -15,15 +16,16 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
   const around = useTimeZone();
   const clock = clockOf(props.timeZone, around);
   const [plotRef, { width, height }] = usePlotSize();
-  const cells = useMemo(() => heatCells(by, data ?? []), [by, data]);
+  const cells = useMemo(() => heatCells(by, data ?? [], props.year), [by, data, props.year]);
   const rows = useMemo(() => heatRows(cells), [cells]);
-  const grid = useMemo(() => heatGrid(by, cells, width, height), [by, cells, width, height]);
+  const grid = useMemo(() => heatGrid(by, cells, width, height, props.year), [by, cells, width, height, props.year]);
   const { active, on } = useActive(cells.length, {
     aim: (x, y) => {
       const row = grid.cellAt(x, y);
       return row === null ? null : { row };
     },
     move: grid.move,
+    taps: true,
     onPick: (i) => {
       const row = cells[i]?.row;
       if (row) (props.onSelect as ((row: HeatDay | HeatHour) => void) | undefined)?.(row);
@@ -36,7 +38,8 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
   };
   const at = active !== null && active >= grid.first ? active : null;
   const place = at === null ? null : grid.placeOf(at);
-  const today = props.partial && cells.length ? grid.placeOf(last) : null;
+  const isRunning = Boolean(props.partial && cells[last]?.isLatest);
+  const today = isRunning ? grid.placeOf(last) : null;
 
   return (
     <ChartFrame
@@ -53,7 +56,7 @@ export function Heatmap<D extends HeatDay, H extends HeatHour>(props: HeatmapPro
       tip={
         at !== null && place && width ? (
           <ChartTip
-            title={heatTitle(props.partial && at === last ? say("{date}, so far", { date: nameOf(at) }) : nameOf(at), cells[at])}
+            title={heatTitle(isRunning && at === last ? say("{date}, so far", { date: nameOf(at) }) : nameOf(at), cells[at])}
             rows={heatTip(cells[at], parts, format)}
             at={(place.x + grid.size / 2) / width}
             down={(place.y + grid.tall / 2) / height}

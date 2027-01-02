@@ -18,6 +18,10 @@
   font: var(--interspan-font-label);
   letter-spacing: var(--interspan-tracking-label);
   color: var(--interspan-color-text-tertiary);
+  /* A finger held on it or dragged across marks no words. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .interspan-chart[data-size="small"] {
   block-size: var(--interspan-size-chart-small);
@@ -110,10 +114,9 @@
 .interspan-chart-plot[data-selectable] {
   cursor: pointer;
 }
-/* Dragging across chooses a range, so it never selects words. */
+/* Dragging across chooses a range. */
 .interspan-chart-plot[data-zooms] {
   cursor: crosshair;
-  user-select: none;
 }
 .interspan-chart-plot:focus-visible {
   outline: var(--interspan-size-focus) solid var(--interspan-color-focus-ring);

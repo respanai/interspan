@@ -17,11 +17,18 @@ export default function Page() {
           The year up to the latest row, with January named by its year. Give today a row even at 0. Where a year has no room, the latest weeks show. In a Section with <Code>wide</Code> all of it does.
         </Text>
       </Section>
+      <Section name="A calendar year">
+        <Example name="heatmap/year" />
+        <Text size="body">
+          January to December, with the days to come drawn bare. The last year stays the first choice, so a new year never opens on an empty chart.
+        </Text>
+      </Section>
       <Section name="Hours of the week">
         <Example name="heatmap/hours" />
       </Section>
       <Section name="A day to open">
         <Example name="heatmap/select" />
+        <Text size="body">A finger picks nothing: a drag scrolls the page, and a tap shows the day’s numbers.</Text>
       </Section>
       <Section name="More than one thing">
         <Example name="heatmap/parts" />
@@ -45,8 +52,9 @@ export default function Page() {
             ["parts", "What a value adds up: key, name. The tooltip lists those above 0 in place of the sum"],
             ["loading", "Other rows are on their way: the ones drawn go faint and keep their place"],
             ["timeZone", "Where the rows are counted, such as \"UTC\". An hour is read with its zone, and a day where the TimeZone around it is another", "The TimeZone around it"],
+            ["year", "By day: a calendar year, such as 2026, in place of the last year. data can hold more than one"],
             ["partial", "By day: the latest day is still running. It is outlined, and called so far"],
-            ["onSelect", "A cell pressed, or Enter on the one in focus. Given its row"],
+            ["onSelect", "A cell clicked, or Enter on the one in focus. Given its row. A finger only shows its numbers"],
           ]}
         />
       </Section>
