@@ -11,6 +11,18 @@
   border: var(--interspan-size-line) solid var(--interspan-color-border-raised);
   border-radius: var(--interspan-radius-surface);
 }
+/* In a dialog, the dialog is the card. */
+.interspan-dialog .interspan-recap {
+  max-inline-size: none;
+  background: none;
+  border: 0;
+}
+.interspan-dialog .interspan-recap-head {
+  padding-inline: 0;
+}
+.interspan-dialog .interspan-recap-part {
+  margin-inline: 0;
+}
 .interspan-recap-scene {
   block-size: calc(64 * var(--interspan-pixel));
   overflow: hidden;
@@ -50,6 +62,8 @@
   overflow-wrap: anywhere;
 }
 .interspan-recap-part {
+  /* Holds a chart's hidden table, which would else lengthen whatever scrolls around the card. */
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--interspan-space-24);
@@ -153,6 +167,16 @@
 /* A Picker at the end of a part's name ends at the part's edge, as the lines under it do. */
 .interspan-recap-part .interspan-heading-actions .interspan-picker[data-variant="plain"] {
   padding-inline-end: 0;
+}
+/* Reactions are in the open on a phone too: no message's menu stands in for them here. */
+.interspan-recap .interspan-emoji-quick {
+  display: flex;
+}
+@media (pointer: coarse) {
+  .interspan-recap .interspan-emoji-quick button {
+    min-inline-size: var(--interspan-size-target);
+    block-size: var(--interspan-size-target);
+  }
 }
 /* RecapList: marks on one line, titles on the next. A row's touch area reaches into the gaps around it. */
 .interspan-recap-list {
