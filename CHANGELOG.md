@@ -2,6 +2,10 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.237.2 (2027-01-02)
+
+- Bracket: with two or three rounds and whoever won over the final, it ends after its last match, with no empty place under it.
+
 ## 0.237.1 (2027-01-02)
 
 Sunday has its name on a heatmap
