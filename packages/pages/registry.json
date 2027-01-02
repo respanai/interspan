@@ -346,6 +346,8 @@
     "badge": {
       "files": [
         "badge.tsx",
+        "status-icon.tsx",
+        "status-icons.ts",
         "styles/badge.css"
       ]
     },
@@ -560,6 +562,7 @@
       ],
       "needs": [
         "avatar",
+        "badge",
         "button",
         "menu",
         "provider-logo",

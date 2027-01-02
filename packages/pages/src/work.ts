@@ -1,6 +1,7 @@
 // Shared by React, Solid and the copyable registry item.
 import type { AvatarDecoration } from "./decoration-art";
 import type { ProviderName } from "./provider-art";
+import type { StatusIconName } from "./status-icons";
 import { say, type Word } from "./words";
 export type WorkTagProps = {
   /** What it is, in a few words. Read out where it is not shown. */
@@ -66,22 +67,13 @@ export type WorkBoardProps = {
 export const workColor = (value?: string) =>
   value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? { "--interspan-work-color": value } : undefined;
 
-const disc = "M8 1.25a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5z";
-const canceled = disc + "M4.737 4.737a.808.808 0 0 1 1.142 0L8 6.858l2.121-2.121a.808.808 0 0 1 1.142 1.142L9.142 8l2.121 2.121a.808.808 0 0 1-1.142 1.142L8 9.142l-2.121 2.121a.808.808 0 0 1-1.142-1.142L6.858 8 4.737 5.879a.808.808 0 0 1 0-1.142z";
-/** The closed marks are a disc with the sign cut out, so the page shows through in any mode. */
-export const workMarks: Readonly<Record<string, string>> = {
-  triage: disc + "M9.013 8.982v1.526c0 .421.51.647.838.37l2.975-2.507a.485.485 0 0 0 0-.742L9.851 5.121c-.328-.276-.838-.05-.838.371v1.526H6.987V5.492c0-.421-.51-.647-.838-.371L3.174 7.629a.485.485 0 0 0 0 .742l2.975 2.507c.328.277.838.051.838-.37V8.982z",
-  completed: disc + "M11.951 5.249a.85.85 0 0 1 0 1.202l-5 5a.85.85 0 0 1-1.202 0l-2-2a.85.85 0 0 1 1.202-1.202L6.35 9.648l4.399-4.399a.85.85 0 0 1 1.202 0z",
-  canceled,
-  duplicate: canceled,
-};
-
-/** The filled part of a started mark, as a slice from the top. A path, not a dash along a circle: a dash's length is only near its angle, so three quarters ended past 270°. */
-export const workShare = (progress = 0.5) => {
-  const share = Math.min(1, Math.max(0, progress)), angle = share * 2 * Math.PI;
-  if (share === 1) return "M8 4a4 4 0 0 1 0 8 4 4 0 0 1 0-8z";
-  const at = (value: number) => Number((8 + 4 * value).toFixed(4));
-  return `M8 8V4A4 4 0 ${share > 0.5 ? 1 : 0} 1 ${at(Math.sin(angle))} ${at(-Math.cos(angle))}z`;
+/** The icon of each kind of status. `started` is a circle filled as far as it is. */
+export const workIcons: Readonly<Record<string, StatusIconName>> = {
+  triage: "circle-arrows",
+  backlog: "circle-dotted",
+  completed: "circle-check",
+  canceled: "circle-x",
+  duplicate: "circle-x",
 };
 
 export const priorities: Word[] = ["No priority", "Urgent", "High priority", "Medium priority", "Low priority"];

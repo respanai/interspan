@@ -37,7 +37,7 @@ export default function Page() {
           rows={[
             ["tone", "neutral, success, attention, warning, error, unread"],
             ["mono", "For codes and versions"],
-            ["mark", "idle, working, waiting, review, done, failed, off: how it stands, drawn before the words"],
+            ["mark", "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows: how it stands, drawn before the words"],
           ]}
         />
         <Text size="body">
@@ -56,9 +56,19 @@ export default function Page() {
         <Props
           of="StatusMark"
           rows={[
-            ["mark", "idle, working, waiting, review, done, failed, off"],
+            ["mark", "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"],
             ["tone", "neutral, success, attention, warning, error"],
             ["label", "The state, read out and shown when the pointer rests on it"],
+          ]}
+        />
+        <Text size="body">
+          <Code copy>StatusIcon</Code> is the icon alone, in the color of the text around it.
+        </Text>
+        <Props
+          of="StatusIcon"
+          rows={[
+            ["name", "circle, circle-dotted, circle-loading, circle-half, circle-three-quarters, circle-check, circle-alert, circle-slash, circle-x, circle-arrows"],
+            ["progress", "Fills a circle from the top, from 0 to 1"],
           ]}
         />
         <Text size="body">

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { flag } from "./flag";
-import { Badge, StatusMark, type BadgeTone, type StatusMarkName, type StatusTone } from "./badge";
+import { Badge, StatusMark, type BadgeTone, type StatusTone } from "./badge";
+import type { StatusIconName } from "./status-icons";
 import { Avatar } from "./avatar";
 import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
@@ -32,7 +33,7 @@ type RowLine = {
   /** How it stands, as a small tag before the title: Working, Offline. The tags of a list share a column, so its titles
    * start on one edge. With `mark` it is that mark alone, and the label is read out: for a list whose groups or second lines
    * say how each stands. An `across` list, which has columns of its own, shows it by the trail. */
-  status?: { tone: StatusTone; label: string; mark?: StatusMarkName };
+  status?: { tone: StatusTone; label: string; mark?: StatusIconName };
   /** A second line under the title: a handle, a place, a short status. */
   description?: string;
   /** @deprecated Use `description`. */
@@ -44,6 +45,9 @@ type RowLine = {
   /** How much of a limit is used, from 0 to 1, as a percent and a small bar at the end of the line: `label` names the limit.
    * `isOver` turns it orange before 80 percent: it will be used up before it starts over. */
   meter?: { label: string; value: number; isOver?: boolean };
+  /** What it is or what does it, as a small mark right after the title, before the tag: the agent of a chat, the network of a post.
+   * For a list that leads with `status`. The label is read out, and shows when the pointer rests on it. */
+  kind?: { icon: ReactNode; label: string };
   /** A tag right after the title, for what to know of it before opening it: Out of office, Private. An `across` list, which has
    * columns of its own, shows it by the trail. */
   tag?: { tone: StatusTone; label: string };
@@ -130,8 +134,8 @@ function useStacked(list: RefObject<HTMLUListElement | null>) {
       const needs = Array.from(ul.querySelectorAll<HTMLElement>(".interspan-rows-body")).some((body) => {
         const end = body.querySelector<HTMLElement>(".interspan-rows-end");
         if (!end) return false;
-        const tag = body.querySelector<HTMLElement>('.interspan-rows-head > .interspan-badge:not([data-tone="unread"])');
-        const beside = tag ? tag.offsetWidth + (parseFloat(getComputedStyle(tag.parentElement!).columnGap) || 0) : 0;
+        const beside = Array.from(body.querySelectorAll<HTMLElement>('.interspan-rows-kind, .interspan-rows-head > .interspan-badge:not([data-tone="unread"])'))
+          .reduce((sum, el) => sum + el.offsetWidth + (parseFloat(getComputedStyle(el.parentElement!).columnGap) || 0), 0);
         const words = Math.max(...Array.from(body.querySelectorAll(wordsSelector), (el) => width(el) + (el.matches(".interspan-rows-title") ? beside : 0)));
         const gap = parseFloat(getComputedStyle(body).columnGap) || 0;
         const line = body.getBoundingClientRect().width + 0.5;
@@ -262,9 +266,10 @@ function Line(props: { item: RowLine; rails: Rail[]; hasBrands: boolean; hasStat
       <span className="interspan-rows-body" data-level={lead === "body" ? item.level : undefined}>
         <Turn level={lead === "body" ? item.level : undefined} />
         <span className="interspan-rows-text">
-          {unread || item.tag ? (
+          {unread || item.tag || item.kind ? (
             <span className="interspan-rows-head">
               <span className="interspan-rows-title">{item.title}</span>
+              {item.kind ? <span className="interspan-rows-kind" role="img" aria-label={item.kind.label} title={item.kind.label}>{item.kind.icon}</span> : null}
               {item.tag ? <Badge tone={item.tag.tone}>{item.tag.label}</Badge> : null}
               {unread ? <Badge tone="unread">{unread.label}</Badge> : null}
             </span>

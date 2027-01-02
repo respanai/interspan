@@ -1072,6 +1072,16 @@
           "target": "components/interspan/badge.tsx"
         },
         {
+          "path": "packages/pages/src/status-icon.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/status-icon.tsx"
+        },
+        {
+          "path": "packages/pages/src/status-icons.ts",
+          "type": "registry:file",
+          "target": "components/interspan/status-icons.ts"
+        },
+        {
           "path": "packages/pages/src/styles/badge.css",
           "type": "registry:file",
           "target": "components/interspan/styles/badge.css"
@@ -1671,6 +1681,7 @@
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
         "https://interspan.respan.ai/r/avatar.json",
+        "https://interspan.respan.ai/r/badge.json",
         "https://interspan.respan.ai/r/button.json",
         "https://interspan.respan.ai/r/menu.json",
         "https://interspan.respan.ai/r/provider-logo.json",

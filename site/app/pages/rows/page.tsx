@@ -31,7 +31,7 @@ export default function Page() {
       </Section>
       <Section name="Status marks">
         <Example name="rows/marks" />
-        <p>Give each <Code>status</Code> a <Code>mark</Code> where the list&apos;s groups or second lines say how each stands.</p>
+        <p>Give each <Code>status</Code> a <Code>mark</Code> where the list&apos;s groups or second lines say how each stands. A <Code>kind</Code> then says what each is, after its title.</p>
       </Section>
       <Section name="Limits">
         <Example name="rows/limits" />
@@ -95,6 +95,7 @@ export default function Page() {
             ["badge", "Choose and open: a mark at the end, such as Unread, with tone and label"],
             ["avatar", "Choose and open: a person in place of a brand, with name, src, decoration, and preview: more on them, in a HoverCard over the picture and the title"],
             ["brand", "Choose and open: a BrandMark’s name, leading the row, such as the channel it came from"],
+            ["kind", "Choose and open: what the row is, as a small mark right after the title, with icon and label"],
             ["icon", "Choose and open: a mark of the page’s own in place of a brand"],
             ["actions", "Open: what acts on the row without opening it, each with label, icon and onSelect. The first is the one done most"],
             ["menu", "Open: everything that can be done to the row, behind a mark after its actions, as a Menu’s items"],

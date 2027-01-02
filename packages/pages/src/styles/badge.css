@@ -95,7 +95,7 @@
 .interspan-nav-icon > .interspan-status-mark-box {
   display: flex;
 }
-.interspan-status-mark {
+.interspan-status-icon {
   display: inline-block;
   flex: none;
   inline-size: var(--interspan-size-icon);
@@ -115,10 +115,10 @@
   color: var(--interspan-color-error);
 }
 /* It turns with less motion asked for too: it is the only sign of work. */
-.interspan-status-mark[data-mark="working"] {
-  animation: interspan-status-mark-spin calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-follow) infinite;
+.interspan-status-icon[data-icon="circle-loading"] {
+  animation: interspan-status-icon-spin calc(var(--interspan-duration-spin) * 2) var(--interspan-ease-follow) infinite;
 }
-@keyframes interspan-status-mark-spin {
+@keyframes interspan-status-icon-spin {
   to {
     rotate: 1turn;
   }

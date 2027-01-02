@@ -373,6 +373,31 @@
 .interspan-rows-head > .interspan-badge {
   flex: none;
 }
+/* A phone has no room to scan along a line, so unread stands in the page's edge, as in Mail and Messages: one column down
+   every list, and the titles don't move. */
+@media (max-width: 639px) {
+  .interspan-rows[data-open]:not([data-across]) .interspan-rows-head > .interspan-badge[data-tone="unread"] {
+    position: absolute;
+    inset-inline-start: calc(var(--interspan-rows-edge) - var(--interspan-space-16));
+  }
+  /* A status stands on the title's line and unread with it. An icon and a face center on the row, so unread does too. */
+  .interspan-rows[data-open]:not([data-across], [data-status]) .interspan-rows-head > .interspan-badge[data-tone="unread"] {
+    inset-block: 0;
+    block-size: fit-content;
+    margin-block: auto;
+  }
+}
+/* What a row is, as small as a tag beside its title. */
+.interspan-rows-kind {
+  flex: none;
+  display: flex;
+  color: var(--interspan-color-text-secondary);
+}
+.interspan-rows-kind > * {
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  flex: none;
+}
 /* A mark of the page's own draws at the icon size. */
 .interspan-rows-brand[data-icon] > svg {
   inline-size: var(--interspan-size-icon);
@@ -696,7 +721,8 @@
    takes it, then to open or closed when it lets go. Each action is a full target. */
 @media (hover: none) {
   .interspan-rows[data-open] li[data-actions] {
-    overflow-x: clip;
+    /* As overflow: clip, with the page's edge left open for the unread square. */
+    clip-path: inset(-100vmax 0 -100vmax calc(var(--interspan-space-16) * -1));
   }
   .interspan-rows[data-open] li[data-actions] > button {
     position: relative;

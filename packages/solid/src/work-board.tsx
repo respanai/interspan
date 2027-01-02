@@ -7,8 +7,9 @@ import { Menu } from "./menu";
 import { isAgent } from "./provider-art";
 import { ProviderLogo } from "./provider-logo";
 import { ScrollArea } from "./scroll-area";
-import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workLabel, workMarks, workShare,
+import { endWorkDrag, priorities, startWorkDrag, workColor, workDrop, workKey, workIcons, workLabel,
   type WorkBoardProps, type WorkGroup, type WorkItem, type WorkStatusProps, type WorkTagProps } from "./work";
+import { StatusDrawing } from "./status-icon";
 import { say } from "./words";
 
 /** A workspace label. The color is data, the type and contrast come from the theme. */
@@ -19,15 +20,10 @@ export function WorkTag(props: WorkTagProps) {
   </span>;
 }
 
-/** A status as issue trackers draw it: dashed, open, filled as far as it is, or closed. Decorative, so name the status beside it. */
+/** An issue's status, in the icons every status shares: dotted, open, filled as far as it is, or closed. Decorative, so name the status beside it. */
 export function WorkStatus(props: WorkStatusProps) {
-  const mark = () => workMarks[props.state ?? ""];
-  return <svg class="interspan-work-status" data-state={props.state} style={workColor(props.color)}
-    viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none">
-    {mark()
-      ? <path d={mark()} fill="currentColor" fill-rule="evenodd" stroke="none" />
-      : <circle cx="8" cy="8" r="6" stroke-dasharray={props.state === "backlog" ? "1.4 1.74" : undefined} stroke-dashoffset={props.state === "backlog" ? 0.65 : undefined} />}
-    {props.state === "started" && <path d={workShare(props.progress)} fill="currentColor" stroke="none" />}
+  return <svg class="interspan-work-status" data-state={props.state} style={workColor(props.color)} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <StatusDrawing name={workIcons[props.state ?? ""] ?? "circle"} progress={props.state === "started" ? props.progress ?? 0.5 : undefined} />
   </svg>;
 }
 
