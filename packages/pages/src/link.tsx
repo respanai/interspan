@@ -50,7 +50,7 @@ const TagWords = (props: { icon?: ReactNode; children: ReactNode }) => (
 
 /**
  * inline: inside a sentence, on a hairline underline.
- * tag: inside a sentence, the name of one thing on a quiet fill, such as a chat or a file. One line, cut when it is long.
+ * tag: inside a sentence, the name of one thing on a soft blue fill, such as a chat or a file. One line, cut when it is long.
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
@@ -73,15 +73,13 @@ export function Link(props: {
 
 /** Someone or a group named in a sentence, in the look of a link that is a tag. It leads nowhere by itself: what stands around it opens more about them. */
 export function Mention(props: {
-  /** Before the name: a small Avatar or a mark. Not read out. */
-  icon?: ReactNode;
-  /** It names the reader, alone or in a group: in blue, so it is found among the others. */
+  /** It names the reader, alone or in a group: filled, so it is found among the others. */
   you?: boolean;
   children: ReactNode;
 }) {
   return (
     <span className="interspan-mention" data-you={props.you ? "" : undefined}>
-      <TagWords icon={props.icon}>{props.children}</TagWords>
+      <TagWords>{props.children}</TagWords>
     </span>
   );
 }

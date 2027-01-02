@@ -140,6 +140,7 @@ import layout_controls from "./layout/controls";
 import layout_grid from "./layout/grid";
 import layout_section from "./layout/section";
 import layout_separator from "./layout/separator";
+import layout_service from "./layout/service";
 import layout_stack from "./layout/stack";
 import layout_wide from "./layout/wide";
 import linechart_basic from "./linechart/basic";
@@ -471,6 +472,7 @@ export const examples = {
   "layout/grid": layout_grid,
   "layout/section": layout_section,
   "layout/separator": layout_separator,
+  "layout/service": layout_service,
   "layout/stack": layout_stack,
   "layout/wide": layout_wide,
   "linechart/basic": linechart_basic,

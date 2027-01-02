@@ -30,7 +30,7 @@ import { LineChart } from "interspan/charts";
 SolidJS 1.9 has the same components and props:
 
 ```tsx
-// npm i https://github.com/respanai/interspan/releases/download/v0.215.0/interspan-solid-0.215.0.tgz
+// npm i https://github.com/respanai/interspan/releases/download/v0.216.0/interspan-solid-0.216.0.tgz
 import "@interspan/solid/style.css";
 import { Button, Page, Stack, Text } from "@interspan/solid";
 ```
@@ -113,7 +113,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [AppFrame](https://interspan.respan.ai/pages/app-frame.md): A screen to work in: toolbar, scrolling canvas, status line, details beside it.
 - [Avatar](https://interspan.respan.ai/pages/avatar.md): The square mark of a person, an agent or the system.
 - [Award](https://interspan.respan.ai/pages/award.md): Something earned, on a profile, a board or after a name.
-- [BrandMark](https://interspan.respan.ai/pages/brand-mark.md): The mark of a site people sign in with or follow you on.
+- [BrandMark](https://interspan.respan.ai/pages/brand-mark.md): The mark of a site people sign in with, connect or follow you on.
 - [Diagram](https://interspan.respan.ai/pages/diagram.md): A drawing from Mermaid text, in the page’s own type and colors.
 - [EmptyState](https://interspan.respan.ai/pages/empty-state.md): An empty screen with one clear next step.
 - [Figure](https://interspan.respan.ai/pages/figure.md): A picture or a silent loop, with its caption.

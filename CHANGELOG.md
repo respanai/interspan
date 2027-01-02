@@ -2,6 +2,14 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.216.0 (2027-01-02)
+
+Blue tags
+
+- Link: `variant="tag"` is blue, on a soft blue fill, in place of gray.
+- Mention: blue too, and filled when it names the reader (`you`). It has no `icon` any more: remove the prop.
+- The same in `@interspan/solid`.
+
 ## 0.215.0 (2027-01-02)
 
 Comments beside a conversation

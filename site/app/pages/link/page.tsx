@@ -52,8 +52,7 @@ export default function Page() {
         <Props
         of="Mention"
         rows={[
-          ["icon", "Before the name: a small Avatar or a mark. Not read out."],
-          ["you", "It names the reader, alone or in a group: in blue."],
+          ["you", "It names the reader, alone or in a group: filled."],
         ]}
       />
         <Props

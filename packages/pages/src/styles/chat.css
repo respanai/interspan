@@ -17,6 +17,30 @@
   min-inline-size: 0;
   justify-content: center;
 }
+/* What is said runs down to the message box and fades out on the way, with no strip between them. At its end it stands clear
+   of the fade, which needs no scroll to tell it so. What fits the screen, as a terminal does, keeps its last line whole. */
+.interspan-chat-workspace .interspan-agent-workspace:not([data-fit="screen"]) {
+  .interspan-app-frame-status {
+    padding-block-start: 0;
+  }
+  .interspan-app-frame-canvas:has(~ .interspan-app-frame-status) {
+    > .interspan-scroll {
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black var(--interspan-scroll-before),
+        black calc(100% - var(--interspan-space-24)),
+        transparent
+      );
+    }
+    .interspan-agent-workspace-content {
+      padding-block-end: calc(var(--interspan-space-24) + var(--interspan-space-8));
+    }
+    .interspan-agent-workspace-latest {
+      inset-block-end: var(--interspan-space-24);
+    }
+  }
+}
 /* The title and its actions hold the page's edges, where every other page has them, so nothing in the bar moves when a
    panel or a terminal opens. Only what is read keeps the reading column. */
 .interspan-chat-workspace :is(.interspan-agent-workspace-content, .interspan-agent-workspace-unseen, .interspan-agent-workspace-latest, .interspan-agent-workspace-foot) {
