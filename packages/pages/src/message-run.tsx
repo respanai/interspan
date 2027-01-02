@@ -4,6 +4,7 @@ import { Avatar } from "./avatar";
 import { Badge, type BadgeTone } from "./badge";
 import type { AvatarDecoration } from "./decoration-art";
 import type { MessageRole } from "./message";
+import { flag } from "./flag";
 import { PartCard } from "./tooltip";
 import { say } from "./words";
 
@@ -113,7 +114,9 @@ export type MessageRunItemProps = {
   floatingActions?: boolean;
   /** The words are plain text, so their line breaks are kept. */
   plain?: boolean;
-  children: ReactNode;
+  /** Its pictures and videos, a MessageMedia. They stand over the words, outside the bubble. */
+  media?: ReactNode;
+  children?: ReactNode;
 };
 
 /** A message body inside a run. Optional time and actions belong to this message rather than the whole speaker group. */
@@ -121,7 +124,9 @@ export function MessageRunItem(props: MessageRunItemProps) {
   const inlineActions = !props.floatingActions && props.actions;
   return (
     <div className="interspan-message-run-item" data-floating-actions={props.floatingActions && props.actions ? "" : undefined}>
-      <div className="interspan-message-run-body" data-plain={props.plain ? "true" : undefined}>{props.children}</div>
+      <div className="interspan-message-run-body" data-plain={props.plain ? "true" : undefined} data-media={flag(!!props.media)}>
+        {props.media ? <>{props.media}<div className="interspan-message-run-words">{props.children}</div></> : props.children}
+      </div>
       {props.meta || props.thread || props.reactions || inlineActions ? <div className="interspan-message-run-foot">
         {props.thread ? <span className="interspan-message-run-thread">{props.thread}</span> : null}
         {props.reactions ? <span className="interspan-message-run-reactions">{props.reactions}</span> : null}
