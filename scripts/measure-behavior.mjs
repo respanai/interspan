@@ -155,6 +155,29 @@ const uses = {
     await is("At its start it lets the swipe through", same, "true true", await isOpen());
     await phone.close();
   },
+  async pageActions(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const line = () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), middle = (t.top + t.bottom) / 2; return [...document.querySelectorAll(".interspan-page-actions .interspan-button, .interspan-page-actions .interspan-segmented, .interspan-page-actions .interspan-field")].every((e) => { const b = e.getBoundingClientRect(); return b.left > t.left && Math.abs((b.top + b.bottom) / 2 - middle) < 2; }); };
+    await is("On a desktop everything stands on the title's line", line, true);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.waitForSelector(".interspan-page-actions-icons");
+    await is("On a phone its icons do", () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), icons = [...document.querySelectorAll(".interspan-page-actions-icons .interspan-button")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return [icons.length, icons.every((b, i) => b.left >= (i ? icons[i - 1].right : t.right) - 1 && Math.abs((b.top + b.bottom - t.top - t.bottom) / 2) < 2)].join(); }, "3,true");
+    await is("the last of them ending on the page's edge", () => { const icon = [...document.querySelectorAll(".interspan-page-actions-icons svg")].at(-1).getBoundingClientRect(), line = document.querySelector(".interspan-page-actions-line").getBoundingClientRect(); return Math.abs(icon.right - line.right) < 1; }, true);
+    await is("its target 8 past it, as far as a workspace's bar holds", () => Math.round(document.querySelector(".interspan-page-actions-icons").getBoundingClientRect().right - document.querySelector(".interspan-heading").getBoundingClientRect().right), 8);
+    await is("and nothing is wider than the phone", () => document.documentElement.scrollWidth, 390);
+    await is("A filter that is set marks its icon", () => document.querySelector(".interspan-page-actions-filter").dataset.set, "");
+    await p.getByRole("button", { name: "Filters" }).click();
+    await p.getByRole("menuitemradio", { name: "Everyone" }).first().click();
+    await is("and is chosen from its menu", () => window.told.join(), "owner all");
+    await p.getByRole("button", { name: "Search work" }).click();
+    await p.keyboard.type("a");
+    await is("The search opens under the title, ready to type in", () => window.told.at(-1), "query a");
+    await p.getByRole("button", { name: "Close search" }).click();
+    await is("and closes", () => document.querySelectorAll(".interspan-page-actions .interspan-field").length, 0);
+    await p.getByRole("button", { name: "More" }).click();
+    await p.getByRole("menuitem", { name: "New plan" }).click();
+    await is("Buttons without an icon are in one menu", () => window.told.at(-1), "new");
+  },
   async menuMark(p, is) {
     for (const width of [390, 800]) {
       await p.setViewportSize({ width, height: 800 });

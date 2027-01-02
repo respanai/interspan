@@ -969,6 +969,20 @@
         "link"
       ]
     },
+    "page-actions": {
+      "files": [
+        "page-actions.tsx",
+        "styles/page-actions.css"
+      ],
+      "needs": [
+        "button",
+        "field",
+        "heading",
+        "menu",
+        "picker",
+        "segmented"
+      ]
+    },
     "video": {
       "files": [
         "video.tsx",

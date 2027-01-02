@@ -44,6 +44,7 @@ const GROUPS_AS_WRITTEN: { name: string; items: Item[] }[] = [
   {
     name: "Navigation",
     items: [
+      { name: "PageActions", also: "title header buttons filters search toolbar actions" },
       { name: "Page", also: "header footer navbar navigation sidebar side nav layout shell app responsive mobile phone skip link" },
       { name: "Breadcrumb", also: "path trail" },
       { name: "Contents", also: "table of contents toc" },
