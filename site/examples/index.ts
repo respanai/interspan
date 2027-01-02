@@ -10,6 +10,7 @@ import areachart_stacked from "./areachart/stacked";
 import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
 import avatar_decorations from "./avatar/decorations";
+import avatar_icon from "./avatar/icon";
 import avatar_marks from "./avatar/marks";
 import avatar_presence from "./avatar/presence";
 import avatar_profile from "./avatar/profile";
@@ -197,6 +198,7 @@ import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
 import orgchart_basic from "./orgchart/basic";
+import orgchart_together from "./orgchart/together";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
 import page_header from "./page/header";
@@ -344,6 +346,7 @@ export const examples = {
   "artifactframe/basic": artifactframe_basic,
   "avatar/basic": avatar_basic,
   "avatar/decorations": avatar_decorations,
+  "avatar/icon": avatar_icon,
   "avatar/marks": avatar_marks,
   "avatar/presence": avatar_presence,
   "avatar/profile": avatar_profile,
@@ -531,6 +534,7 @@ export const examples = {
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
   "orgchart/basic": orgchart_basic,
+  "orgchart/together": orgchart_together,
   "page/actions": page_actions,
   "page/footer": page_footer,
   "page/header": page_header,

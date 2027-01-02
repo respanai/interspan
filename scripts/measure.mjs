@@ -1029,6 +1029,9 @@ for (const width of [1100, 1440, 1920]) {
   const height = (await row.boundingBox()).height;
   await row.hover();
   eq("floating actions do not shift the message", (await row.boundingBox()).height, height);
+  eq("a message under the pointer shows its actions", Number(await row.getAttribute("data-shown") !== null), 1);
+  await p.mouse.move(0, 0);
+  eq("nothing stays filled once the pointer is gone", await p.locator("[data-hovered], [data-shown]").count(), 0);
   await trigger.focus();
   eq("toolbar visible on keyboard focus", await row.locator(".interspan-message-run-actions").evaluate(el => Number(getComputedStyle(el).opacity)), 1);
   await trigger.click();
@@ -1043,9 +1046,52 @@ for (const width of [1100, 1440, 1920]) {
   eq("picker reflects selected reaction", Number(await rocket.getAttribute("aria-pressed") === "true"), 1);
   await rocket.click();
   eq("picker leaves a reaction selected", await p.getByRole("button", { name: "Rocket, 1, You" }).count(), 1);
+  await row.hover();
   await trigger.click();
   await p.keyboard.press("Escape");
   eq("picker restores keyboard focus", await trigger.evaluate(el => Number(el === document.activeElement)), 1);
+  // Where there is room past the column, every message has its actions at the same place, on its own line.
+  await p.setViewportSize({ width: 1440, height: 800 });
+  await p.evaluate(() => {
+    const run = document.querySelector(".interspan-message-run:has([data-floating-actions])");
+    const canvas = Object.assign(document.createElement("div"), { id: "canvas" });
+    canvas.style.cssText = "position: fixed; inset: 0; overflow: auto; z-index: 9; padding: 80px 400px; background: white";
+    for (const [variant, words] of [["plain", "Short"], ["bubble", "ok"], ["plain", "Long words. ".repeat(40)], ["bubble", "Long words. ".repeat(40)]]) {
+      const copy = run.cloneNode(true);
+      copy.dataset.variant = variant;
+      copy.querySelector(".interspan-message-run-body").textContent = words;
+      canvas.append(copy);
+    }
+    document.body.append(canvas);
+  });
+  const places = [];
+  for (const item of await p.locator("#canvas .interspan-message-run-item[data-floating-actions]").all()) {
+    await item.locator(":scope > .interspan-message-run-body").hover();
+    eq("the whole line under the pointer is filled", await item.evaluate(el => getComputedStyle(el.closest(".interspan-message-run"), "::after").width === document.getElementById("canvas").clientWidth + "px" ? 1 : 0), 1);
+    places.push(await item.evaluate(el => {
+      const bar = el.querySelector(":scope > .interspan-message-run-actions").getBoundingClientRect(), run = el.closest(".interspan-message-run").getBoundingClientRect();
+      return { left: bar.left - run.right, own: bar.top >= run.top - 8 && bar.bottom <= run.bottom + 8 };
+    }));
+  }
+  // A reaction on any of them, and on one with a line for its time, moves nothing.
+  const moved = await p.evaluate(() => {
+    const canvas = document.getElementById("canvas"), items = [...canvas.querySelectorAll(".interspan-message-run-item[data-floating-actions]")];
+    const reaction = document.querySelector(".interspan-message-reaction").closest(".interspan-message-run-reactions, span").outerHTML;
+    return items.flatMap((item) => ["", '<span class="interspan-message-run-meta">Now</span>'].map((meta) => {
+      item.querySelector(":scope > .interspan-message-run-foot")?.remove();
+      const foot = Object.assign(document.createElement("div"), { className: "interspan-message-run-foot", innerHTML: meta });
+      if (meta) item.append(foot);
+      const before = canvas.scrollHeight, tops = items.map((el) => el.getBoundingClientRect().top);
+      foot.innerHTML = `${meta}<span class="interspan-message-run-reactions">${reaction}</span>`;
+      item.append(foot);
+      const by = Math.max(Math.abs(canvas.scrollHeight - before), ...items.map((el, at) => Math.abs(el.getBoundingClientRect().top - tops[at])));
+      foot.remove();
+      return by;
+    }));
+  });
+  eq("a reaction moves nothing", Math.max(...moved), 0);
+  eq("every message has its actions at one place", new Set(places.map(at => Math.round(at.left))).size, 1);
+  eq("that place is past the column, on the message's own line", Number(places.length > 3 && places.every(at => at.left >= 0 && at.own)), 1);
   await p.close();
 }
 // A narrow list must be able to unstack without remounting. A compact list may truncate the
@@ -1527,6 +1573,19 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) for (const colorScheme of
   eq(at + " org chart indent", chart.indent, 16);
   eq(at + " org chart row", chart.tops, chart.room >= 900 ? 1 : chart.row);
   eq(at + " org chart fits", chart.over, 0);
+  // Those who lead together share a top where there is room, and the line from one ends by the next one's picture, on its middle.
+  const together = await p.evaluate(() => {
+    const roots = [...document.querySelectorAll(".interspan-org-chart")].filter((el) => el.checkVisibility()), root = roots.find((el) => el.querySelectorAll(".interspan-scroll > ul > li").length > 1), leads = [...root.querySelectorAll(".interspan-scroll > ul > li")];
+    const mark = (li) => li.querySelector(".interspan-avatar-mark").getBoundingClientRect(), person = leads[0].querySelector(".interspan-org-chart-person"), line = getComputedStyle(person, "::before"), isWide = root.clientWidth >= 900;
+    return { isWide, tops: new Set(leads.map((li) => Math.round(mark(li).top))).size, lefts: new Set(leads.map((li) => Math.round(mark(li).left))).size, count: leads.length, gap: mark(leads[1]).left - person.getBoundingClientRect().right, middle: mark(leads[0]).top + mark(leads[0]).height / 2 - person.getBoundingClientRect().top - parseFloat(line.marginTop), over: root.querySelector(".interspan-scroll").scrollWidth - root.querySelector(".interspan-scroll").clientWidth };
+  });
+  eq(at + " org chart leads share a top", together.tops, together.isWide ? 1 : together.count);
+  eq(at + " org chart leads share an edge", together.lefts, together.isWide ? together.count : 1);
+  if (together.isWide) {
+    eq(at + " org chart line to the next lead", together.gap, 8);
+    eq(at + " org chart line on the middle", together.middle, 0);
+  }
+  eq(at + " org chart leads fit", together.over, 0);
   // What stands after a speaker's name is 12 from it whichever side they speak from, and an honor's plate is on the name's middle.
   await p.goto(base + "/pages/message-run/");
   await p.evaluate(() => document.fonts.ready);

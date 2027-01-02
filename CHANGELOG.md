@@ -2,6 +2,34 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.220.0 (2027-01-02)
+
+Tags that say how a thing stands, and two more marks
+
+- MessageRun: under a pointer the whole line of a message with `floatingActions` fills, from edge to edge of what it scrolls in.
+- MessageRun: its actions stand on that line, past the end of the column, at one place for every message. They no longer hang over the message before.
+- MessageRun: without room there, they stand before a bubble, or at the end of a line that leaves them room, over no words.
+- MessageReaction: a reaction moves nothing. It is as tall as the line under a message, and where there is no such line it stands in the gap to the next message, which keeps room for it.
+- Link: `tone` on `variant="tag"`, in the colors of a Badge, such as green for a pull request that is merged. Without it a tag stays blue.
+- BrandMark: `notion` and `figma`.
+- The same in `@interspan/solid`.
+
+## 0.219.0 (2027-01-02)
+
+Those who lead together share the first row
+
+- OrgChart: several `people` stand in one row, each with their own people under them, and a quiet line to the right joins one to the next. On a phone each starts at the edge.
+- The same in `@interspan/solid`.
+
+## 0.218.0 (2027-01-02)
+
+Who a person is opens on a press, in a smaller card
+
+- ProfileCard: a person in little, 288 wide: their scene, their picture over its edge, where it leads beside it, who they are, what it is given more, and ways to reach them.
+- PressCard: opens a card under a name or a picture when it is pressed, and never under a pointer that passes over. With Command or Control a link in it still opens in a new tab.
+- MessageRun: `authorPreview` opens on a press too, no longer under the pointer.
+- The same in `@interspan/solid`.
+
 ## 0.217.0 (2027-01-02)
 
 A part of a page can show whose it is

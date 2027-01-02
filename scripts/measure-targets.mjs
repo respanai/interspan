@@ -40,7 +40,7 @@ export async function measureTargets(browser, base, eq) {
       if (hasTouch) continue;
       await page.goto(base + "/pages/message-run/");
       const row = page.locator(".interspan-message-run-item[data-floating-actions]").first();
-      const fits = await row.evaluate(el => {
+      await row.evaluate(el => {
         el.style.inlineSize = "220px";
         const actions = el.querySelector(".interspan-message-run-actions");
         const foot = document.createElement("div");
@@ -49,10 +49,16 @@ export async function measureTargets(browser, base, eq) {
         el.querySelector(".interspan-message-run-foot")?.remove();
         actions.before(foot);
         actions.innerHTML = '<button class="interspan-button" data-size="small" data-icon-only></button>'.repeat(8);
-        const label = foot.querySelector(".interspan-button-label");
-        const bar = actions.getBoundingClientRect(), body = el.querySelector(".interspan-message-run-body").getBoundingClientRect();
-        return Number(label.clientWidth > 0 && label.scrollWidth <= label.clientWidth + 1 &&
-          bar.bottom <= body.top + 1 && bar.right <= el.getBoundingClientRect().right + 1);
+      });
+      await row.locator(":scope > .interspan-message-run-body").hover();
+      const fits = await row.evaluate(el => {
+        const label = el.querySelector(".interspan-message-run-foot .interspan-button-label"), range = document.createRange();
+        range.selectNodeContents(el.querySelector(".interspan-message-run-body"));
+        const bar = el.querySelector(":scope > .interspan-message-run-actions").getBoundingClientRect(), own = (el.closest(".interspan-message-run") ?? el).getBoundingClientRect();
+        // A line's leading may lie under it, its letters may not.
+        const over = r => r.right > bar.left && r.left < bar.right && r.bottom - 4 > bar.top && r.top + 4 < bar.bottom;
+        return Number(label.clientWidth > 0 && label.scrollWidth <= label.clientWidth + 1 && ![...range.getClientRects(), label.getBoundingClientRect()].some(over) &&
+          bar.left >= 0 && bar.right <= innerWidth && bar.top >= own.top - 8 && bar.bottom <= own.bottom + 8);
       });
       // A sent message is a received one mirrored: each part stands as far from its own edge.
       const sides = await page.evaluate(() => {

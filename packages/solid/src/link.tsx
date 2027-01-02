@@ -4,6 +4,8 @@ import { passThrough, type PassThroughProps } from "./flag";
 import { opening, safeHref, type LinkOpening } from "./link-opening";
 
 export type LinkVariant = "inline" | "tag" | "standalone" | "subtle";
+/** The tones of a Badge, without its blue, which a tag has by itself. */
+export type LinkTone = "neutral" | "success" | "warning" | "error";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (a router's link may take it); a plain <a> never gets it. */
@@ -57,15 +59,18 @@ export function Link(props: {
   variant: LinkVariant;
   /** Before the name in a tag: a mark or a small Avatar. Not read out. */
   icon?: JSX.Element;
+  /** How what a tag names stands, such as a pull request that is merged. Left out, the tag is blue. Say it in the words too. */
+  tone?: LinkTone;
   children: JSX.Element;
 } & LinkOpening & PassThroughProps) {
-  const [own] = splitProps(props, ["href", "variant", "icon", "children"]);
+  const [own] = splitProps(props, ["href", "variant", "icon", "tone", "children"]);
   const external = () => /^https?:\/\//.test(own.href);
   return (
     <Anchor
       {...passThrough(props)}
       class="interspan-link"
       data-variant={own.variant}
+      data-tone={own.variant === "tag" ? own.tone : undefined}
       {...opening({ href: own.href, download: props.download, prefetch: props.prefetch, newTab: props.newTab })}
       href={own.href}
     >

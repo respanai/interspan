@@ -411,6 +411,11 @@
    "doc": "Before the name in a tag: a mark or a small Avatar. Not read out.",
    "type": ""
   },
+  "tone": {
+   "required": false,
+   "doc": "How what a tag names stands, such as a pull request that is merged. Left out, the tag is blue. Say it in the words too.",
+   "type": "error, warning, success, neutral"
+  },
   "children": {
    "required": true,
    "doc": "",
@@ -755,7 +760,7 @@
   },
   "people": {
    "required": true,
-   "doc": "Who reports to nobody: most often one person.",
+   "doc": "Who stands at the top, in order: one person, or those who lead together.",
    "type": ""
   }
  },
@@ -1523,7 +1528,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, unread, attention, neutral"
+   "type": "error, warning, success, unread, neutral, attention"
   },
   "mono": {
    "required": false,
@@ -1557,7 +1562,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral"
+   "type": "error, warning, success, neutral, attention"
   },
   "children": {
    "required": true,
@@ -1574,7 +1579,7 @@
   "tone": {
    "required": true,
    "doc": "What it means, which picks its color.",
-   "type": "error, warning, success, attention, neutral"
+   "type": "error, warning, success, neutral, attention"
   },
   "color": {
    "required": false,
@@ -3282,7 +3287,7 @@
   "name": {
    "required": true,
    "doc": "One of the set.",
-   "type": "x, google, gmail, google-calendar, claude, github, linkedin, youtube, reddit, instagram, slack, discord, linear"
+   "type": "x, google, gmail, google-calendar, claude, github, linkedin, youtube, reddit, instagram, slack, discord, linear, notion, figma"
   },
   "decorative": {
    "required": false,
@@ -3996,8 +4001,8 @@
   },
   "size": {
    "required": false,
-   "doc": "small in a line of words, large beside a name, profile at the head of a person's page or card. \"medium\" is the old name of large, kept for now.",
-   "type": "small, large, profile, medium"
+   "doc": "icon in a column of icons, as large as they are and with one letter; small in a line of words, large beside a name, profile at the head of a person's page or card. \"medium\" is the old name of large, kept for now.",
+   "type": "small, large, icon, profile, medium"
   },
   "round": {
    "required": false,
@@ -4853,7 +4858,7 @@
   },
   "floatingActions": {
    "required": false,
-   "doc": "Reveal a raised toolbar over this message’s top edge on hover or keyboard focus. Touch keeps them in flow.",
+   "doc": "Under a pointer the message's whole line fills, and its buttons show on that line, past the end of the column: the same place for every message, over no words. Keyboard focus shows them too. Touch keeps them in flow.",
    "type": "boolean"
   },
   "plain": {
