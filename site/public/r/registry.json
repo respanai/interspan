@@ -835,6 +835,30 @@
       ]
     },
     {
+      "name": "interspan-bracket",
+      "type": "registry:component",
+      "title": "Interspan bracket",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/layout.json",
+        "https://interspan.respan.ai/r/scroll-area.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/bracket.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/bracket.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/bracket.tsx"
+        },
+        {
+          "path": "packages/pages/src/styles/bracket.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/bracket.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-calendar",
       "type": "registry:component",
       "title": "Interspan calendar",

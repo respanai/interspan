@@ -1,0 +1,106 @@
+/* Bracket: every match of a round has a place of one height, so a match stands on the middle of the two that lead to it, and
+   the lines between them meet. */
+@layer interspan.components {
+.interspan-bracket {
+  container-type: inline-size;
+  --interspan-bracket-side: var(--interspan-space-40);
+  --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-bracket-rounds {
+  display: grid;
+  grid-auto-flow: column;
+  /* On a phone two whole rounds show, with half a gap past each: the fade at an edge lies over that, not over a name. */
+  grid-auto-columns: minmax(clamp(calc(var(--interspan-space-104) + var(--interspan-space-40)), calc((100cqi - 2 * var(--interspan-space-24)) / 2), calc(var(--interspan-space-168) + var(--interspan-space-8))), 1fr);
+  column-gap: var(--interspan-space-24);
+}
+.interspan-bracket-round {
+  display: flex;
+  flex-direction: column;
+  gap: var(--interspan-space-12);
+  min-inline-size: 0;
+}
+.interspan-bracket-head {
+  font: var(--interspan-font-body);
+  white-space: nowrap;
+}
+.interspan-bracket-note {
+  font: var(--interspan-font-label);
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-bracket ol {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
+  list-style: none;
+}
+.interspan-bracket li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: var(--interspan-space-8);
+}
+.interspan-bracket-match {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: calc(2 * var(--interspan-bracket-side));
+  border: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+/* On a whole pixel in the middle with three, too. */
+.interspan-bracket-match:has(> :nth-child(3)) { min-block-size: calc(3 * var(--interspan-bracket-side)); }
+/* Two lines fill the place exactly, whatever the border and the hairline between them take. */
+.interspan-bracket-side {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--interspan-space-8);
+  min-inline-size: 0;
+  block-size: calc(var(--interspan-bracket-side) - var(--interspan-size-line));
+  padding-inline: var(--interspan-space-8);
+  font: var(--interspan-font-label);
+}
+.interspan-bracket-side + .interspan-bracket-side { border-block-start: var(--interspan-size-line) solid var(--interspan-color-border); }
+/* Alone, they stand in the middle of the place. */
+.interspan-bracket-side:only-child { block-size: calc(2 * (var(--interspan-bracket-side) - var(--interspan-size-line))); }
+.interspan-bracket-side[data-out],
+.interspan-bracket-side[data-out] :is(.interspan-avatar-name, .interspan-text) { color: var(--interspan-color-text-tertiary); }
+.interspan-bracket-value {
+  margin-inline-start: auto;
+  font-family: var(--interspan-font-family-mono);
+  color: var(--interspan-color-text-secondary);
+}
+/* From a match half way over, then to the height of the next: down from the first of two, up from the second. */
+.interspan-bracket-round:not(:last-child) li::after,
+.interspan-bracket-round:not(:first-child) li::before {
+  content: "";
+  position: absolute;
+  inline-size: calc(var(--interspan-space-24) / 2);
+  pointer-events: none;
+}
+.interspan-bracket-round:not(:last-child) li::after {
+  inset-inline-start: 100%;
+  border-inline-end: var(--interspan-bracket-line);
+}
+.interspan-bracket-round:not(:last-child) li:nth-child(odd)::after {
+  inset-block: 50% 0;
+  border-block-start: var(--interspan-bracket-line);
+}
+.interspan-bracket-round:not(:last-child) li:nth-child(even)::after {
+  inset-block: 0 calc(50% - var(--interspan-size-line));
+  border-block-end: var(--interspan-bracket-line);
+}
+.interspan-bracket-round:not(:first-child) li::before {
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  border-block-start: var(--interspan-bracket-line);
+}
+/* Stronger once someone has gone that way. */
+.interspan-bracket li[data-decided]::after,
+.interspan-bracket li:has(.interspan-bracket-side)::before { --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-border-strong); }
+/* The reader's way, over the lines it shares. */
+.interspan-bracket li[data-decided][data-own-won]::after,
+.interspan-bracket li[data-own]:has(.interspan-bracket-side)::before {
+  --interspan-bracket-line: var(--interspan-size-line) solid var(--interspan-color-blue);
+  z-index: 1;
+}
+.interspan-bracket li[data-own] > .interspan-bracket-match { border-color: var(--interspan-color-blue); }
+}

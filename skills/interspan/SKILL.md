@@ -113,6 +113,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [AppFrame](https://interspan.respan.ai/pages/app-frame.md): A screen to work in: toolbar, scrolling canvas, status line, details beside it.
 - [Avatar](https://interspan.respan.ai/pages/avatar.md): The square mark of a person, an agent or the system.
 - [Award](https://interspan.respan.ai/pages/award.md): Something earned, on a profile, a board or after a name.
+- [Bracket](https://interspan.respan.ai/pages/bracket.md): A knockout: who met whom, who went on, and the way to the final.
 - [BrandMark](https://interspan.respan.ai/pages/brand-mark.md): The mark of a site people sign in with, connect or follow you on.
 - [CountryFlag](https://interspan.respan.ai/pages/country-flag.md): A country’s flag, for where someone or something is.
 - [Diagram](https://interspan.respan.ai/pages/diagram.md): A drawing from Mermaid text, in the page’s own type and colors.
