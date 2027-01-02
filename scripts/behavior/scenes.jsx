@@ -70,6 +70,22 @@ const scenes = {
       {Array.from({ length: 80 }, (_, i) => <Text>{`Step ${i + 1}`}</Text>)}
     </Page>
   ),
+  // Everything a page can do beside its title: words on a desktop, icons on a phone.
+  pageActions: () => {
+    const all = [{ value: "all", label: "Everyone" }, { value: "me", label: "Me" }];
+    return (
+      <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title"
+        actions={<Button variant="secondary" leftIcon={<svg viewBox="0 0 16 16" />} onClick={nothing}>New chat</Button>}
+        nav={{ groups: [{ name: "Work", items: [{ name: "Logs", href: "/logs" }] }], current: "/logs" }}>
+        <Heading title="Work" actions={<I.PageActions
+          views={{ label: "Shown", value: "all", options: all, onChange: tell("view") }}
+          filters={[{ label: "Owner", value: "me", options: all, onChange: tell("owner") }, { label: "Box", value: "all", options: all, onChange: tell("box") }]}
+          search={{ label: "Search work", placeholder: "Search", value: "", onChange: tell("query") }}
+          actions={[{ name: "Upload", onSelect: tell("upload") }, { name: "New plan", primary: true, onSelect: tell("new") }]} />} />
+        <Text>Rows</Text>
+      </Page>
+    );
+  },
   // Something waits in the menu, and its button says so.
   menuMark: () => (
     <Page brand={{ logo: "A", label: "Acme", href: "#" }} name="Acme" home="#" layout="app" header="side" phoneHeader="title" attention="2 need attention"
