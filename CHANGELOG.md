@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.224.0 (2027-01-02)
+
+A sidebar that closes by its edge
+
+- Page: `sidebar`, `{ open, onOpenChange }`, for header side. From 1100 px a handle stands at the sidebar's edge and closes it, then opens it again from the window's edge. Under a pointer it turns into an arrow, and nothing on the page moves.
+- The same in `@interspan/solid`.
+
 ## 0.223.0 (2027-01-02)
 
 One week as a line of days
