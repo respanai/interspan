@@ -5,7 +5,7 @@ import { flag } from "./flag";
 import { holdPage } from "./hold";
 import { watchKeyboard } from "./keyboard";
 import { scrollState } from "./scroll-state";
-import { Avatar } from "./avatar";
+import { Avatar, type Presence } from "./avatar";
 import { Anchor, Link } from "./link";
 import type { ModeName } from "./tokens";
 import { Text } from "./text";
@@ -26,10 +26,10 @@ import { say } from "./words";
 /** A page in the contents, or a folder of them that opens and closes. An endpoint's page takes its `method`, shown after the name.
  * A page with `items` holds pages under it, shown while you are on it or one of them, or always with `open`, as a channel's
  * threads. An `icon` (16, drawn in currentColor) leads the name; in an app's sidebar every row of a list keeps the icon's room once one has it. A `tag` stands
- * right after the name and says what to know of whose page it is, as OOO; an `issue` stands before it, how urgent it is and its key; a `badge` ends the row. */
+ * right after the name and says what to know of whose page it is, as OOO; an `issue` stands before it, how urgent it is and its key; `trail`, a word or two such as how long ago, and a `badge` end the row. */
 export type NavItem =
-  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; issue?: Issue; tag?: NameTag; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
-  | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never };
+  | { name: string; href: string; actions?: MenuItem[]; onRename?: () => void; rename?: RenameOptions; method?: HttpMethod; icon?: JSX.Element; issue?: Issue; tag?: NameTag; trail?: string; badge?: { label: string; tone: BadgeTone }; items?: NavItem[]; open?: true }
+  | { name: string; items: NavItem[]; icon?: JSX.Element; badge?: { label: string; tone: BadgeTone }; href?: never; method?: never; tag?: never; trail?: never };
 /** A named group of the contents. With `href` its name is a link too, to the group's own page. With `open` and
  * `onOpenChange` its name opens and closes it, and the page keeps which. Closed, it still shows the page you are on and the
  * pages that wait for you: a badge with the tone unread, warning or error. */
@@ -89,7 +89,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; /** Their own page, such as their profile: the picture and name lead there, and in a phone's menu they are its first row. */ href?: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
+export type Account = { name: string; /** Their own page, such as their profile: the picture and name lead there, and in a phone's menu they are its first row. */ href?: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string; /** Whether they are here now, as on an Avatar. */ presence?: Presence }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -305,7 +305,7 @@ function AccountRows(props: { account: Account }) {
           {(href) => (
             <li class="interspan-menu-me">
               <Anchor href={href()} data-icon={flag(!!props.account.avatar)} data-tag={props.account.tag ? "" : undefined}>
-                <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.account.name} src={avatar().src} /></span>}</Show>
+                <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon" aria-hidden="true"><Avatar name={props.account.name} {...avatar()} /></span>}</Show>
                 <span>{props.account.name}</span>
                 <AfterName tag={props.account.tag} />
               </Anchor>
@@ -568,17 +568,22 @@ function NavPage(props: { item: Extract<NavItem, { href: string }>; here: string
         }}
         data-icon={flag(!!props.item.icon)}
         data-method={props.item.method ? "" : undefined}
-        data-badge={props.item.badge ? "" : undefined}
+        data-badge={props.item.badge || props.item.trail ? "" : undefined}
         data-tag={props.item.tag ? "" : undefined}
         data-holds={holdsHere() && props.item.href !== props.here ? "" : undefined}
       >
         {icon()}
-        <Show when={props.item.method || props.item.icon || props.item.tag || props.item.badge || props.item.issue} fallback={props.item.name}>
+        <Show when={props.item.method || props.item.icon || props.item.tag || props.item.trail || props.item.badge || props.item.issue} fallback={props.item.name}>
           <span><BeforeTitle issue={props.item.issue} />{props.item.name}</span>
         </Show>
         <Show when={props.item.method}>{(method) => <Method method={method()} />}</Show>
         <AfterName tag={props.item.tag} />
-        <Show when={props.item.badge}>{(badge) => <span class="interspan-nav-badge"><Badge tone={badge().tone}>{badge().label}</Badge></span>}</Show>
+        <Show when={props.item.badge || props.item.trail}>
+          <span class="interspan-nav-badge">
+            <Show when={props.item.trail}><span class="interspan-nav-count">{props.item.trail}</span></Show>
+            <Show when={props.item.badge}>{(badge) => <Badge tone={badge().tone}>{badge().label}</Badge>}</Show>
+          </span>
+        </Show>
       </Anchor>
       <Show when={actions().length}>
         <NavActions name={props.item.name} items={actions()} />
@@ -883,7 +888,7 @@ export function Header(props: {
               <div class="interspan-menu-account">
                 <Show when={!account().href}>
                   <Text as="div" size="label" tone="tertiary">
-                    <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={account().name} src={avatar().src} /></span>}</Show>
+                    <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon" aria-hidden="true"><Avatar name={account().name} {...avatar()} /></span>}</Show>
                     {account().name}
                     <AfterName tag={account().tag} />
                   </Text>
@@ -906,7 +911,7 @@ export function Header(props: {
                 <div class="interspan-menu-tools">
                   {props.search}
                   <Show when={props.account?.href}>
-                    {(href) => <Anchor class="interspan-menu-self" href={href()} aria-label={props.account?.name}><Avatar name={props.account?.name ?? ""} src={props.account?.avatar?.src} /></Anchor>}
+                    {(href) => <Anchor class="interspan-menu-self" href={href()} aria-label={props.account?.name}><Avatar name={props.account?.name ?? ""} {...props.account?.avatar} /></Anchor>}
                   </Show>
                 </div>
               </Show>

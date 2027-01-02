@@ -4,7 +4,7 @@ import { Keyed } from "./keyed";
 import { flag } from "./flag";
 import { AfterName, Badge, StatusMark, type BadgeTone, type NameTag, type StatusTone } from "./badge";
 import type { StatusIconName } from "./status-icons";
-import { Avatar } from "./avatar";
+import { Avatar, type Presence } from "./avatar";
 import { AvatarFaces, type AvatarStackPerson } from "./avatar-stack";
 import type { AvatarDecoration } from "./decoration-art";
 import { BrandMark, type BrandName } from "./brand-mark";
@@ -23,6 +23,8 @@ type RowLine = {
     name: string;
     src?: string;
     decoration?: AvatarDecoration;
+    /** Whether they are here now, as on an Avatar. */
+    presence?: Presence;
     /** More on them, in a HoverCard over the picture and the title. */
     preview?: JSX.Element;
   };

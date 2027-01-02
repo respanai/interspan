@@ -78,6 +78,46 @@
     animation: interspan-decoration-glint calc(4 * var(--interspan-duration-arrive)) step-end infinite;
   }
 }
+/* Whether they are here: a dot on the corner. The picture is cut away around it, so the two part on any ground: a page, a
+   sidebar, a row under the pointer. Away is half full and offline a ring, so the three read apart without their colors.
+   The mask is three times the picture, so what hangs over its edge stays whole. */
+.interspan-avatar-seat {
+  --interspan-avatar-dot: var(--interspan-size-square);
+  --interspan-avatar-dot-x: calc(200% / 3 - var(--interspan-avatar-dot) / 4);
+  --interspan-avatar-dot-y: calc(200% / 3 - var(--interspan-avatar-dot) / 4);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.interspan-avatar-seat:dir(rtl) {
+  --interspan-avatar-dot-x: calc(100% / 3 + var(--interspan-avatar-dot) / 4);
+}
+.interspan-avatar[data-size="profile"] .interspan-avatar-seat {
+  --interspan-avatar-dot: var(--interspan-size-icon);
+}
+.interspan-avatar-seat > .interspan-avatar-mark {
+  mask: radial-gradient(circle calc(var(--interspan-avatar-dot) / 2 + var(--interspan-size-outline)) at var(--interspan-avatar-dot-x) var(--interspan-avatar-dot-y), transparent 98%, currentColor) center / 300% 300% no-repeat;
+  mask-clip: no-clip;
+}
+.interspan-avatar-presence {
+  position: absolute;
+  inset-block-end: calc(var(--interspan-avatar-dot) / -4);
+  inset-inline-end: calc(var(--interspan-avatar-dot) / -4);
+  box-sizing: border-box;
+  inline-size: var(--interspan-avatar-dot);
+  block-size: var(--interspan-avatar-dot);
+  border: var(--interspan-size-stroke) solid currentColor;
+  border-radius: 50%;
+  color: var(--interspan-color-text-tertiary);
+}
+.interspan-avatar-presence[data-presence="active"] {
+  background: currentColor;
+  color: var(--interspan-color-success);
+}
+.interspan-avatar-presence[data-presence="away"] {
+  background: linear-gradient(to right, currentColor 50%, transparent 50%);
+  color: var(--interspan-color-warning);
+}
 /* What a person wears after their name. The gaps are theirs too, so all of it is one thing to point at and to press. */
 .interspan-avatar-marks {
   display: inline-flex;

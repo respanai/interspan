@@ -1,5 +1,5 @@
 {
-  "version": "0.206.0",
+  "version": "0.207.0",
   "site": "https://interspan.respan.ai",
   "target": "components/interspan",
   "items": {
@@ -267,6 +267,17 @@
         "figure",
         "link",
         "badge"
+      ]
+    },
+    "org-chart": {
+      "files": [
+        "org-chart.tsx",
+        "styles/org-chart.css"
+      ],
+      "needs": [
+        "avatar",
+        "link",
+        "scroll-area"
       ]
     },
     "calendar": {
@@ -1199,5 +1210,5 @@
     "verify"
   ],
   "blockTarget": "components/blocks",
-  "solid": "https://github.com/respanai/interspan/releases/download/v0.206.0/interspan-solid-0.206.0.tgz"
+  "solid": "https://github.com/respanai/interspan/releases/download/v0.207.0/interspan-solid-0.207.0.tgz"
 }

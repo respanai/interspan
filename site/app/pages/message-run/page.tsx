@@ -15,6 +15,7 @@ export default function Page() {
     <Section name="Honors"><Example name="messagerun/honors" /></Section>
     <Section name="A thread"><Example name="messagerun/thread" /></Section>
     <Section name="A reply"><Text>The quote stands over the name, so a message with one starts a run of its own. While the reply is written, the same quote is the first line of the PromptBox.</Text><Example name="messagerun/quote" /></Section>
+    <Section name="A mention"><Text>A message that names the reader, or everyone they are among, is found at a glance. Give it a run of its own.</Text><Example name="messagerun/mentioned" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
     <Section name="Long press"><Text>On touch, give the message one Menu with longPress. Its button steps out of sight, and a finger that rests on the message opens the menu from the window’s foot. Put Copy text in it: a resting finger no longer selects words.</Text><Example name="messagerun/long-press" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
@@ -36,6 +37,7 @@ export default function Page() {
           ["avatarSrc", "The speaker’s picture"],
           ["avatarDecoration", "Something earned, hung over the picture’s edge: { art, tier }, as on an Avatar"],
           ["authorPreview", "More on who speaks, such as what they earned, in a HoverCard over the picture and the name"],
+          ["mentioned", "It names the reader: a blue wash with a rule at its start"],
           ["dimmed", "Sets it back, for a message that is not sent yet"],
           ["children", "MessageRunItems, one for each message"],
         ]}
