@@ -506,7 +506,7 @@ function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; is
             }}
           />
         ))}
-        {item.menu?.length ? <Menu longPress icon={MORE} label={say("More")} align="end" items={item.menu} /> : null}
+        {item.menu?.length ? <Menu longPress={item.title} icon={MORE} label={say("More")} align="end" items={item.menu} /> : null}
       </span>
       {item.avatar?.preview ? <PartCard over={PERSON} focus="button">{item.avatar.preview}</PartCard> : null}
       <RowLinks links={item.links} level={item.level} rails={props.rails} hasBrands={props.hasBrands} hasStatus={props.hasStatus} />

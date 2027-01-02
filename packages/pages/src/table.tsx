@@ -152,6 +152,7 @@ const Row = memo(function Row(own: RowProps) {
     <tr
       ref={at}
       data-key={line.key}
+      data-long-press-area={flag(!!row?.menu)}
       data-press={flag(opens || isFolding(row))}
       data-selected={flag(isChosen)}
       data-current={flag(row?.current || own.isPointed)}
@@ -313,7 +314,7 @@ export function Table(props: {
   const right = useRightClick((target) => {
     const over = target.closest<HTMLElement>("tr");
     const line = body.current && over?.parentElement === body.current && !isOver(target, body.current) ? rowOf(over?.dataset.key) : undefined;
-    return over && line?.row?.menu ? { over, label: line.label, items: line.row.menu } : null;
+    return over && line?.row?.menu ? { over, label: line.label, title: line.label, items: line.row.menu } : null;
   });
   const isLive = lines.some((line) => line.kind === "row" && line.row && (line.row.menu || line.row.href || line.row.onOpen || isFolding(line.row)));
 

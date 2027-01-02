@@ -532,7 +532,7 @@ function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; is
           )}
         </For>
         <Show when={props.item.menu?.length}>
-          <Menu longPress icon={more()} label={say("More")} align="end" items={props.item.menu ?? []} />
+          <Menu longPress={props.item.title} icon={more()} label={say("More")} align="end" items={props.item.menu ?? []} />
         </Show>
       </span>
       <Show when={props.item.avatar?.preview}>{(preview) => <PartCard over={PERSON} focus="button">{preview()}</PartCard>}</Show>
