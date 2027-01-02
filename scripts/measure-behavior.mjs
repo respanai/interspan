@@ -712,7 +712,7 @@ const uses = {
     await is("New data keeps what was typed in a tab", () => document.querySelector("[name=note]").value + document.activeElement.name, "typednote");
   },
   async wrappedNames(p, is) {
-    // Each row's height, how far its words stand past it, and how far its figure is from their first line.
+    // Each row's height inside its lines, how far its words stand past it, and how far its figure is from their first line.
     const measure = () => [...document.querySelectorAll("tbody tr")].map((row) => {
       const linesOf = (node) => {
         const range = document.createRange();
@@ -720,7 +720,7 @@ const uses = {
         return [...range.getClientRects()];
       };
       const box = row.getBoundingClientRect(), words = linesOf(row.querySelector(".interspan-avatar-name") ?? row.querySelector(".interspan-table-open"));
-      return { height: Math.round(box.height), over: Math.round(Math.max(0, box.top - words[0].top, words.at(-1).bottom - box.bottom)), drop: Math.round(linesOf(row.cells[1])[0].top - words[0].top), lines: words.length };
+      return { height: row.cells[0].clientHeight, over: Math.round(Math.max(0, box.top - words[0].top, words.at(-1).bottom - box.bottom)), drop: Math.round(linesOf(row.cells[1])[0].top - words[0].top), lines: words.length };
     });
     await p.evaluate((text) => (window.measure = new Function(`return (${text})()`)), String(measure));
     await is("A wrapped name stays in its row, opened by a link or a press", () => window.measure().map((row) => row.lines > 1 && row.over === 0).join(), "true,true,true,true");

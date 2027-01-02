@@ -126,7 +126,11 @@ for (const width of [1920, 1440, 1100, 768, 390, 320]) {
           return { size: appDefault ? "small" : holder.dataset.size ?? "large", phoneRow: !!el.closest(".interspan-sized") || appDefault, height: r(el).height };
         }),
         tabs: [...document.querySelectorAll(".interspan-tab")].filter((el) => el.getClientRects().length).map((el) => r(el).height),
-        rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => parseFloat(cs(el).borderTopWidth) || parseFloat(cs(el.parentElement).borderTopWidth)),
+        rules: [...document.querySelectorAll(".interspan-table tbody td")].slice(0, 6).map((el) => {
+          // The line over the first row is the column names' own.
+          const names = el.parentElement.matches(":first-child") ? el.closest("table").tHead?.rows[0]?.cells[0] : undefined;
+          return parseFloat(cs(el).borderTopWidth) || parseFloat(cs(el.parentElement).borderTopWidth) || (names ? parseFloat(cs(names).borderBottomWidth) : 0);
+        }),
       };
     });
     eq(`${at} sideways overflow${m.overflow ? ` (${m.past.join(", ") || "nothing named"})` : ""}`, m.overflow, 0);
