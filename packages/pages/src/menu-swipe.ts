@@ -10,7 +10,7 @@ const SHARE = 0.35;
 const FLICK = 0.4;
 /** What a finger draws on sideways itself, or that lies over the page. A row that stands open is closed first, and one that swipes
  * both ways (data-swipes="both") keeps both. */
-const OWN = "input[type='range'], [role='slider'], dialog, [popover], [role='dialog'], [data-swiped], [data-swipes='both']";
+const OWN = "input[type='range'], [role='slider'], [role='application'], dialog, [popover], [role='dialog'], [data-swiped], [data-swipes='both']";
 
 /** The page you are on is in view when the menu opens. */
 export function showCurrent(sheet: HTMLElement) {

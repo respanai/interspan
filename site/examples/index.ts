@@ -150,8 +150,8 @@ import linechart_series from "./linechart/series";
 import linechart_zone from "./linechart/zone";
 import linechart_zoom from "./linechart/zoom";
 import link_data from "./link/data";
-import link_icon from "./link/icon";
 import link_provider from "./link/provider";
+import link_tag from "./link/tag";
 import link_variants from "./link/variants";
 import linkcard_basic from "./linkcard/basic";
 import linkcard_names from "./linkcard/names";
@@ -211,6 +211,7 @@ import picker_icons from "./picker/icons";
 import picker_load from "./picker/load";
 import picker_range from "./picker/range";
 import picker_search from "./picker/search";
+import picturecrop_basic from "./picturecrop/basic";
 import popover_basic from "./popover/basic";
 import popover_dialog from "./popover/dialog";
 import popover_inline from "./popover/inline";
@@ -476,8 +477,8 @@ export const examples = {
   "linechart/zone": linechart_zone,
   "linechart/zoom": linechart_zoom,
   "link/data": link_data,
-  "link/icon": link_icon,
   "link/provider": link_provider,
+  "link/tag": link_tag,
   "link/variants": link_variants,
   "linkcard/basic": linkcard_basic,
   "linkcard/names": linkcard_names,
@@ -537,6 +538,7 @@ export const examples = {
   "picker/load": picker_load,
   "picker/range": picker_range,
   "picker/search": picker_search,
+  "picturecrop/basic": picturecrop_basic,
   "popover/basic": popover_basic,
   "popover/dialog": popover_dialog,
   "popover/inline": popover_inline,

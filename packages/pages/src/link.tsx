@@ -3,7 +3,7 @@ import { passThrough, type PassThroughProps } from "./flag";
 import { createContext, createElement, useContext, type AnchorHTMLAttributes, type ComponentType, type ReactNode, type Ref } from "react";
 import { opening, type LinkOpening } from "./link-opening";
 
-export type LinkVariant = "inline" | "standalone" | "subtle";
+export type LinkVariant = "inline" | "tag" | "standalone" | "subtle";
 
 /** What every component hands its link: an href and the attributes of an <a>. `prefetch` is for the provider's link
  * (Next.js Link takes it); a plain <a> never gets it. */
@@ -43,6 +43,7 @@ export function Anchor(props: AnchorProps) {
 
 /**
  * inline: inside a sentence, on a hairline underline.
+ * tag: inside a sentence, the name of one thing on a quiet fill, such as a chat or a file. One line, cut when it is long.
  * standalone: on its own line, the action of a section. It always ends in an arrow, which the page never types.
  * subtle: on its own line, soft, for navigation. It ends in an arrow when it leaves the site.
  */
@@ -50,15 +51,15 @@ export function Link(props: {
   href: string;
   /** How it looks. See the note over the component. */
   variant: LinkVariant;
-  /** Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out. */
+  /** Before the name in a tag: a mark or a small Avatar. Not read out. */
   icon?: ReactNode;
   children: ReactNode;
 } & LinkOpening & PassThroughProps) {
   const external = /^https?:\/\//.test(props.href);
   return (
     <Anchor {...passThrough(props)} {...opening(props)} className="interspan-link" data-variant={props.variant} href={props.href}>
-      {props.icon && props.variant === "inline" ? <span className="interspan-link-icon" aria-hidden="true">{props.icon}</span> : null}
-      {props.children}
+      {props.variant === "tag" && props.icon ? <span className="interspan-link-icon" aria-hidden="true">{props.icon}</span> : null}
+      {props.variant === "tag" ? <span className="interspan-link-words">{props.children}</span> : props.children}
       {props.variant === "standalone" || (external && props.variant === "subtle") ? <span aria-hidden="true"> ↗</span> : null}
     </Anchor>
   );

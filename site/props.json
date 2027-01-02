@@ -399,11 +399,11 @@
   "variant": {
    "required": true,
    "doc": "How it looks. See the note over the component.",
-   "type": "inline, standalone, subtle"
+   "type": "inline, tag, standalone, subtle"
   },
   "icon": {
    "required": false,
-   "doc": "Before the words of an inline link: what it leads to, a mark or a small Avatar. It stays on the line of the first word, and is not read out.",
+   "doc": "Before the name in a tag: a mark or a small Avatar. Not read out.",
    "type": ""
   },
   "children": {
@@ -3378,6 +3378,23 @@
   "children": {
    "required": true,
    "doc": "",
+   "type": ""
+  }
+ },
+ "PictureCrop": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a few words. Read out.",
+   "type": ""
+  },
+  "src": {
+   "required": true,
+   "doc": "The picture.",
+   "type": ""
+  },
+  "onChange": {
+   "required": true,
+   "doc": "Runs with the square that shows, in the picture's own pixels.",
    "type": ""
   }
  },
