@@ -210,7 +210,7 @@ export function Table(props: {
   const right = createRightClick((target) => {
     const over = target.closest<HTMLElement>("tr");
     const line = body && over?.parentElement === body && !isOver(target, body) ? lines().find((one) => one.kind === "row" && one.key === over?.dataset.key) : undefined;
-    return over && line?.kind === "row" && line.row?.menu ? { over, label: line.label, items: line.row.menu } : null;
+    return over && line?.kind === "row" && line.row?.menu ? { over, label: line.label, title: line.label, items: line.row.menu } : null;
   });
 
   const isBlank = () => props.loading === true && (props.state !== undefined || rows().length === 0);
@@ -287,6 +287,7 @@ export function Table(props: {
       <tr
         ref={line}
         data-key={own.line.key}
+        data-long-press-area={flag(!!row()?.menu)}
         data-press={flag(opens() || isFolding(row()))}
         data-selected={flag(isChosen())}
         data-current={flag(row()?.current || right.over()?.dataset.key === own.line.key)}

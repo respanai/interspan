@@ -384,6 +384,9 @@ a.interspan-message-run-author {
   inset: calc(-1 * var(--interspan-space-12)) calc(-1 * var(--interspan-message-bleed, var(--interspan-space-16)));
   border-inline-start: var(--interspan-size-outline) solid var(--interspan-color-blue);
   background: color-mix(in oklab, var(--interspan-color-blue) 10%, transparent);
+}
+/* With a long press the wash is also what the finger rests on (menu.css). */
+.interspan-message-run[data-mentioned]:not([data-long-press-area])::before {
   pointer-events: none;
 }
 .interspan-message-run[data-variant="bubble"] > .interspan-message-run-avatar {

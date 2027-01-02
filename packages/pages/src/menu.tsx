@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { flag, passThrough, type ControlPassThroughProps } from "./flag";
 import { EmojiPanel, type EmojiChoice, type EmojiGroup } from "./emoji-picker";
@@ -9,7 +9,7 @@ import { AfterName, type NameTag } from "./badge";
 import { Anchor } from "./link";
 import type { ButtonSize } from "./button";
 import { Kbd } from "./kbd";
-import { isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick } from "./long-press";
+import { hasSlipped, isTouch, LONG_PRESS, onLongPress, raiseSheet, spendClick, WRITTEN_IN } from "./long-press";
 import { CopyLabel, useCopy } from "./copy-button";
 import { spendPress } from "./press";
 import { readingKey } from "./tab-stops";
@@ -178,7 +178,7 @@ type MenuState = ReturnType<typeof useMenuState>;
  * back, Tab closes and moves on. A disabled row is reached, so it is read out, and does nothing.
  * It is made when the menu opens and gone when it closes.
  */
-function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string; point?: { x: number; y: number }; reactions?: MenuReactions; onMoreReactions?: () => void; isSheet?: boolean }) {
+function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; alignEnd?: boolean; side?: "top" | "bottom"; current?: string; point?: { x: number; y: number }; reactions?: MenuReactions; onMoreReactions?: () => void; isSheet?: boolean; title?: string }) {
   const { state, point, isSheet } = props;
   const reactions = reactionsOf(props.reactions, () => props.onMoreReactions?.());
   const actions = rowsOf(props.items);
@@ -188,7 +188,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
   const [active, setActive] = useState(state.start === "last" ? rows.length - 1 : 0);
   const panel = usePlacement(!isSheet, state.anchor, props.side ?? "bottom", !point, props.alignEnd, point);
   useLayoutEffect(() => {
-    if (isSheet && panel.current) return raiseSheet(panel.current, () => state.close(false));
+    if (isSheet && panel.current) return raiseSheet(panel.current, () => state.close(false), state.anchor);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- raised once, when it opens
   }, []);
   // The row that is active has focus, so the keys and a screen reader are always on the same row.
@@ -253,6 +253,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
     // A press in the menu is not a press on the row it opened from, though React hands it on.
     <div ref={panel} popover="manual" className="interspan interspan-picker-panel" data-sheet={flag(!!isSheet)} data-mode={mode} onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
       <div className="interspan-picker-list interspan-scroll" data-axis="y" id={state.id} role="menu" aria-label={props.label} onKeyDown={onKeyDown}>
+        {isSheet && props.title ? <div className="interspan-menu-title" aria-hidden="true"><span>{props.title}</span></div> : null}
         {reactions.length ? (
           <div className="interspan-menu-reactions" role="none">
             {reactions.map((row, index) => (
@@ -338,7 +339,7 @@ function MenuList(props: { state: MenuState; items: MenuItem[]; label: string; a
 }
 
 /** What a right click found: what the menu opens over, and what it holds. */
-type RightClicked = { over: HTMLElement; label: string; items: MenuItem[] };
+type RightClicked = { over: HTMLElement; label: string; title?: string; items: MenuItem[] };
 
 /**
  * A right click's menu for whatever `find` answers for under the pointer or the focus: the listeners for what wraps it all,
@@ -348,6 +349,7 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
   const menu = useMenuState();
   const [opened, setOpened] = useState<{ at: RightClicked; point: { x: number; y: number }; isSheet: boolean } | null>(null);
   const press = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const finger = useRef<{ x: number; y: number }>(undefined);
   useEffect(() => () => clearTimeout(press.current), []);
 
   const openAt = (wrap: HTMLElement, found: RightClicked, at: { x: number; y: number } | "focus", isSheet = false) => {
@@ -380,25 +382,29 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
       openAt(e.currentTarget, found, "focus");
     },
     onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
-      if (e.pointerType !== "touch") return;
+      clearTimeout(press.current);
+      finger.current = undefined;
+      if (e.pointerType !== "touch" || !e.isPrimary || (e.target as Element).closest(WRITTEN_IN)) return;
       const found = find(e.target as Element);
       if (!found) return;
       const wrap = e.currentTarget;
       const at = { x: e.clientX, y: e.clientY };
-      clearTimeout(press.current);
+      finger.current = at;
       press.current = setTimeout(() => {
         openAt(wrap, found, at, true);
       }, LONG_PRESS);
     },
     onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
-      if (Math.abs(e.movementX) > 2 || Math.abs(e.movementY) > 2) clearTimeout(press.current);
+      if (finger.current && hasSlipped(finger.current, e)) clearTimeout(press.current);
     },
+    // A resting finger also lifts a link or a picture, to be dropped elsewhere.
+    onDragStart: (e: DragEvent<HTMLElement>) => finger.current && e.preventDefault(),
     onPointerUp: () => clearTimeout(press.current),
     onPointerCancel: () => clearTimeout(press.current),
   };
   const list =
-    menu.isOpen && opened ? <MenuList key={`${opened.point.x} ${opened.point.y}`} state={menu} items={opened.at.items} label={opened.at.label} point={opened.point} isSheet={opened.isSheet} /> : null;
-  return { listeners, list, over: menu.isOpen ? opened?.at.over : undefined };
+    menu.isOpen && opened ? <MenuList key={`${opened.point.x} ${opened.point.y}`} state={menu} items={opened.at.items} label={opened.at.label} point={opened.point} isSheet={opened.isSheet} title={opened.at.title} /> : null;
+  return { listeners, list, over: menu.isOpen ? opened?.at.over : undefined, isSheetOpen: menu.isOpen && !!opened?.isSheet };
 }
 
 /**
@@ -409,19 +415,21 @@ export function useRightClick(find: (target: Element) => RightClicked | null) {
 export function ContextMenu(props: {
   /** What it is, in a few words. Read out where it is not shown. */
   label: string;
+  /** The name of what it acts on, over the actions where a long press opens them: the sheet may cover the thing itself. */
+  title?: string;
   /** What it holds, in order. */
   items: MenuItem[];
   /** Leaves the right click to the browser, as a menu with no items does. */ disabled?: boolean;
   children: ReactNode;
 }) {
   const wrap = useRef<HTMLSpanElement>(null);
-  const { listeners, list } = useRightClick(() => {
+  const { listeners, list, isSheetOpen } = useRightClick(() => {
     const over = wrap.current?.firstElementChild;
-    return over && !props.disabled && props.items.length ? { over: over as HTMLElement, label: props.label, items: props.items } : null;
+    return over && !props.disabled && props.items.length ? { over: over as HTMLElement, label: props.label, title: props.title, items: props.items } : null;
   });
   return (
     <>
-      <span ref={wrap} className="interspan-floating-anchor" {...listeners}>
+      <span ref={wrap} className="interspan-floating-anchor" data-long-press-area={flag(!props.disabled && props.items.length > 0)} data-sheet-open={flag(isSheetOpen)} {...listeners}>
         {props.children}
       </span>
       {list}
@@ -452,19 +460,21 @@ export function Menu(props: {
   /** Shown, not opened. A menu with no items is held the same way. */
   disabled?: boolean;
   /** For a message's `actions`. On touch the button steps out of sight, and a finger that rests on the message opens the menu as a sheet
-   * from the window's foot. A screen reader still finds the button. Rows and a sidebar's rows do this on their own. */
-  longPress?: boolean;
+   * from the window's foot. A screen reader still finds the button. Rows and a sidebar's rows do this on their own.
+   * As words it is the name of what the menu acts on, over the actions: the sheet may cover the thing itself. */
+  longPress?: boolean | string;
 } & ControlPassThroughProps) {
   const menu = useMenuState();
   const { reactions, longPress } = props;
   const { anchor, open } = menu;
+  const isPressed = !!longPress;
   const openNow = useRef(open);
   useEffect(() => {
     openNow.current = open;
   });
   useEffect(() => {
-    if (longPress && anchor) return onLongPress(anchor, () => openNow.current("first"));
-  }, [longPress, anchor]);
+    if (isPressed && anchor) return onLongPress(anchor, () => openNow.current("first"));
+  }, [isPressed, anchor]);
   const [isReacting, setReacting] = useState(false);
   const emojiId = useId();
   const host = floatingHost(menu.anchor, isReacting);
@@ -491,7 +501,7 @@ export function Menu(props: {
           <span className="interspan-picker-arrow" aria-hidden="true" />
         </>}
       </button>
-      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd={props.align === "end"} reactions={reactions} onMoreReactions={() => setReacting(true)} isSheet={longPress && isTouch()} /> : null}
+      {menu.isOpen ? <MenuList state={menu} items={props.items} label={props.label} alignEnd={props.align === "end"} reactions={reactions} onMoreReactions={() => setReacting(true)} isSheet={!!longPress && isTouch()} title={typeof longPress === "string" ? longPress : undefined} /> : null}
       {reactions && isReacting && menu.anchor && host.container ? createPortal(
         <EmojiPanel
           label={say("More reactions")} groups={reactions.groups} quick={reactions.quick} selected={reactions.selected} anchor={menu.anchor} id={emojiId} mode={host.mode}
