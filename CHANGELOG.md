@@ -2,6 +2,17 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.207.0 (2027-01-02)
+
+A team as a chart
+
+- Page: the header's paper and its fade reach the window's edges, and the held title's reach a gutter past the column, so what hangs out of the column passes under them: an Avatar's decoration showed beside the bar while a profile scrolled.
+- PageActions: a page's views, filters, search and buttons in a Heading's `actions`, in one order on every page. On a phone they are icons on the title's line, and the search opens a field under it.
+- OrgChart: who reports to whom, joined by lines. Side by side where there is room, one list with each level set in on a phone.
+- The same in `@interspan/solid`.
+- Heatmap: `standard`, one number for what a strong cell holds. Each step begins at half of the next, and from it on a cell takes the bands. Without it a chart's cells are still ranked among themselves.
+- Heatmap: one more color, blue between teal and purple, so a chart of light days still shows which were lighter.
+
 ## 0.206.0 (2027-01-02)
 
 A streak keeps its number
