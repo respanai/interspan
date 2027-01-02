@@ -1284,6 +1284,10 @@ const uses = {
       const row = document.querySelector("tbody tr"), fill = getComputedStyle(row, "::before"), wrap = document.querySelector(".interspan-table-wrap"), line = parseFloat(getComputedStyle(row).borderTopWidth);
       return [Math.abs(parseFloat(fill.height) - row.offsetHeight) <= line, Math.abs(parseFloat(fill.width) - wrap.clientWidth) <= 1, fill.backgroundColor !== "rgba(0, 0, 0, 0)"].join();
     }, "true,true,true");
+    await is("It lies over the line above it and the one below", () => {
+      const row = document.querySelector("tbody tr"), fill = getComputedStyle(row, "::before");
+      return [fill.top, fill.bottom, getComputedStyle(row).zIndex].join();
+    }, "-1px,-1px,1");
     await is("And its cells draw nothing of their own", () => [...document.querySelectorAll("tbody tr:first-child td")].filter((cell) => getComputedStyle(cell).backgroundColor !== "rgba(0, 0, 0, 0)").length, 0);
     await p.mouse.up();
   },
