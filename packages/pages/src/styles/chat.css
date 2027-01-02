@@ -59,7 +59,8 @@
   padding-inline-start: var(--interspan-space-16);
 }
 @media (max-width: 639px) {
-  .interspan-chat-workspace > .interspan-agent-workspace {
+  .interspan-chat-workspace > .interspan-agent-workspace,
+  .interspan-chat-workspace > .interspan-agent-workspace > .interspan-app-frame {
     padding-inline: var(--interspan-layout-margin);
     margin-inline: calc(var(--interspan-layout-margin) * -1);
   }
