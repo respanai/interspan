@@ -2,6 +2,13 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.238.0 (2027-01-02)
+
+PresenceMap shows one thing
+
+- PresenceMap shows when someone was active and leaves the rest gray: a stretch is its start and end, without `presence`.
+- A stretch fades in and out at its ends.
+
 ## 0.237.2 (2027-01-02)
 
 - Bracket: with two or three rounds and whoever won over the final, it ends after its last match, with no empty place under it.
