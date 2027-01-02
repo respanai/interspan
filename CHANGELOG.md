@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.234.0 (2027-01-02)
+
+A knockout, drawn
+
+- Bracket: who met whom, who went on and the way to the final, with the reader's own way in blue.
+- The same in `@interspan/solid`.
+- The tail of a p, g, y, j or q is never cut or left undrawn where words end in dots: a chart's labels and keys, names, links, buttons, menus, breadcrumbs, an app's name and account, lists and titles. Safari left it out when it painted a part of the page again. No line is taller.
+- `--interspan-size-ink`: the room such words need, for a rule of your own that cuts words.
+
 ## 0.233.1 (2027-01-02)
 
 A tap on a message's words leaves its reactions alone
