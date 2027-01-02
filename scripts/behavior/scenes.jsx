@@ -206,6 +206,13 @@ const scenes = {
     </div>;
   },
   // Two years of days, and one of them at a time.
+  heatStandard: () => {
+    const week = (best) => [0, best / 4, best / 3, best / 2, (best * 2) / 3, best * 0.9, best].map((value, i) => ({ day: `2026-11-0${i + 1}`, value }));
+    return <div id="heat" style={{ width: "900px" }}>
+      <div id="low"><Heatmap label="Low" by="day" data={week(1)} standard={3} /></div>
+      <div id="high"><Heatmap label="High" by="day" data={week(3)} standard={3} /></div>
+    </div>;
+  },
   heatYears: () => {
     const [year, setYear] = useValue(2026);
     window.showYear = (next) => setYear(() => next);

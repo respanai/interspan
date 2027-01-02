@@ -4919,6 +4919,11 @@
    "doc": "What a value adds up, when it is more than one thing. The tooltip then lists those above 0 by name in place of the sum.",
    "type": ""
   },
+  "standard": {
+   "required": false,
+   "doc": "What a strong cell holds: one number, the same for every chart people compare. From it on a cell is the best, and each third below it is a step. Left out, a chart's cells are ranked among themselves.",
+   "type": ""
+  },
   "loading": {
    "required": false,
    "doc": "Other rows are on their way. The ones shown go faint and keep their place.",
