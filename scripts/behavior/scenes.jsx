@@ -744,6 +744,23 @@ const scenes = {
     return <Menu label="Actions" items={[{ name: "Reply", onSelect: tell("reply") }, { name: "Copy", onSelect: tell("copy") }]}
       reactions={{ quick, groups: [{ label: "All", icon: "a", items: [...quick, { emoji: "c", name: "Cat" }] }], selected: mine(), onChange: (emoji, on) => { tell(emoji)(on); setMine((now) => on ? [...now, emoji] : now.filter((e) => e !== emoji)); } }} />;
   },
+  whoReacted: () => {
+    const [shown, setShown] = useValue("Ant"), [open, setOpen] = useValue(false);
+    const people = { Ant: ["Ada", "Bo", "Cy", "Di"], Bee: ["Ada"] };
+    const show = (name) => () => { tell("show")(name); setShown(name); setOpen(true); };
+    const list = (names) => <I.InspectorSection><I.List variant="plain" items={names.map((name) => <I.Avatar key={name} name={name} size="small" showName />)} /></I.InspectorSection>;
+    return <>
+      <I.MessageRun role="user" author="Ada">
+        <I.MessageRunItem floatingActions actions={<Menu longPress label="Actions" icon={<svg viewBox="0 0 16 16" />} items={[{ name: "Copy", onSelect: tell("copy") }]} />}
+          reactions={<>
+            <I.MessageReaction emoji="a" name="Ant" users={people.Ant} pressed={false} onChange={tell("ant")} onShowPeople={show("Ant")} />
+            <I.MessageReaction emoji="b" name="Bee" users={people.Bee} pressed={false} disabled onChange={tell("bee")} onShowPeople={show("Bee")} />
+          </>}>Words</I.MessageRunItem>
+      </I.MessageRun>
+      <I.Inspector open={open()} foot title="Reactions" onClose={() => setOpen(false)} views={{ label: "Reactions", value: shown(), onChange: setShown, tabs: [
+        { name: "All", count: 4, content: list(people.Ant) }, { name: "Ant", icon: "a", count: 4, content: list(people.Ant) }, { name: "Bee", icon: "b", count: 1, content: list(people.Bee) }] }} />
+    </>;
+  },
   emptyMenu: () => <Menu label="Actions" items={[]} />,
   fingerInList: () => <div style={{ height: "3000px" }}><Picker kind="one" label="Person" hideLabel options={Array.from({ length: 20 }, (_, i) => ({ value: String(i), label: `Person ${i}` }))} value="0" onChange={tell("picked")} /></div>,
   composing: () => <Stack><Picker kind="one" label="City" searchFor="Name" options={["Kyoto", "Osaka", "Nara", "Kobe", "Nagoya", "Sapporo", "Sendai", "Fukuoka", "Naha", "Otsu"].map((label) => ({ value: label, label }))} value="Kyoto" onChange={tell("picked")} /></Stack>,
