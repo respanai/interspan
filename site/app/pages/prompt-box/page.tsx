@@ -20,6 +20,9 @@ export default function Page() {
       <Section name="On one line">
         <Example name="promptbox/line" />
       </Section>
+      <Section name="Nobody can write">
+        <Example name="promptbox/closed" />
+      </Section>
       <Section name="Not sent">
         <Example name="promptbox/error" />
       </Section>
@@ -36,6 +39,7 @@ export default function Page() {
             ["quote", "What it answers, a MessageQuote with cancel, as the first line of the box"],
             ["attachments", "Files over the words"],
             ["context", "One quiet line over the controls"],
+            ["closed", "What stands in its place while nobody can write here, at the same height"],
             ["error", "Why the message did not go, in place of the hint"],
             ["hint", "Keys, hidden on touch"],
             ["variant", "default, hero for an empty screen, or line for a messenger on a phone: a mark or two each side of the words", "default"],

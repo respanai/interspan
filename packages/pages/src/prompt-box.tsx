@@ -80,6 +80,9 @@ export type PromptBoxProps = {
   leading?: ReactNode;
   /** Bottom-right actions (steer, stop, primary send). */
   trailing?: ReactNode;
+  /** What stands in place of the box while nobody can write here: why, and the way to write again. The box keeps its height and its
+   * words under it, so nothing moves when it is back. */
+  closed?: ReactNode;
   /** Why the message did not go and what to do, in place of the hint, so the composer never moves for it. */
   error?: string;
   /** Quiet keyboard hint below the frame; hidden automatically on coarse pointers. */
@@ -135,8 +138,8 @@ export function PromptBox({ textareaRef: outerRef, ...props }: PromptBoxProps) {
   }, [props.value, autoGrow, rows]);
 
   return (
-    <div className="interspan-promptbox-wrap" data-variant={variant} data-fill={flag(props.fill)}>
-      {props.popover}
+    <div className="interspan-promptbox-wrap" data-variant={variant} data-fill={flag(props.fill)} data-closed={flag(!!props.closed)}>
+      {props.closed ? <div className="interspan-promptbox-closed">{props.closed}</div> : props.popover}
       <div
         className="interspan-promptbox"
         data-variant={variant}

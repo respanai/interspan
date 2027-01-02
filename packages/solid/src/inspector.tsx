@@ -2,10 +2,11 @@ import { createOnPage } from "./on-page";
 import { children, createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { BeforeTitle, type Issue } from "./issue-key";
 import { flag } from "./flag";
+import type { StatusIconName } from "./status-icons";
 import { Keyed } from "./keyed";
 import { dragSheet } from "./long-press";
 import { FOOT_LIST, hasRoomBeside, keepFocus, openSheet, startOver, stepSheet, watchRoomBeside } from "./sheet-beside";
-import { Badge, type BadgeTone } from "./badge";
+import { Badge, StatusMark, type BadgeTone, type StatusTone } from "./badge";
 import { holdPage } from "./hold";
 import { ScrollArea } from "./scroll-area";
 import { Tabs, type TabsProps } from "./tabs";
@@ -69,13 +70,15 @@ function watchInspector(panel: HTMLElement) {
 }
 
 /** The selected thing's state, once, beside the line under the title. A word or two. */
-export type InspectorStatus = { label: string; tone: BadgeTone };
+export type InspectorStatus = { label: string; tone: BadgeTone; /** How it stands, drawn before the words. */ mark?: StatusIconName };
 
 type Shared = {
   /** The selected thing's name. Left empty only while it loads. */
   title: string;
   /** The issue it is about, before the title: how urgent it is and its key. */
   issue?: Issue;
+  /** How it stands, as a mark alone before the title, where its words stand elsewhere in the panel: the head keeps its height when it changes. */
+  mark?: { mark: StatusIconName; tone: StatusTone; label: string };
   /** One line under the title: when, where, who, an id to copy. Never a sentence. */
   description?: JSX.Element;
   /** @deprecated Use `description`. */
@@ -159,8 +162,8 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
           <button class="interspan-inspector-control" data-mark="back" type="button" aria-label={say("Back")} onClick={() => props.onBack?.()} />
         </Show>
         <Text as="h2" size="heading" id={props.id}>
-          <Show when={props.tools} fallback={<><BeforeTitle issue={props.issue} />{props.title}</>}>
-            <span title={props.title}><BeforeTitle issue={props.issue} />{props.title}</span>
+          <Show when={props.tools} fallback={<><BeforeTitle issue={props.issue} /><Show when={props.mark}>{(mark) => <><StatusMark {...mark()} />{" "}</>}</Show>{props.title}</>}>
+            <span title={props.title}><BeforeTitle issue={props.issue} /><Show when={props.mark}>{(mark) => <><StatusMark {...mark()} />{" "}</>}</Show>{props.title}</span>
           </Show>
         </Text>
         <Show when={props.tools || hasSteps() || props.onClose}>
@@ -179,7 +182,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
         </Show>
         <Show when={states().length || description()}>
           <div class="interspan-inspector-meta">
-            <For each={states()}>{(state) => <Badge tone={state.tone}>{state.label}</Badge>}</For>
+            <For each={states()}>{(state) => <Badge tone={state.tone} mark={state.mark}>{state.label}</Badge>}</For>
             <Show when={description()}>
               <span>{description()}</span>
             </Show>
@@ -250,6 +253,7 @@ function OverInspector(props: Over) {
   const nodes = (read: () => JSX.Element) => hold(children(read));
   const title = hold(() => props.title);
   const issue = hold(() => props.issue);
+  const mark = hold(() => props.mark);
   const description = nodes(() => props.description ?? props.meta);
   const status = hold(() => props.status);
   const onPrevious = hold(() => props.onPrevious);
@@ -322,6 +326,7 @@ function OverInspector(props: Over) {
           id={id}
           title={title() ?? ""}
           issue={issue()}
+          mark={mark()}
           description={description()}
           status={status()}
           onPrevious={onPrevious()}

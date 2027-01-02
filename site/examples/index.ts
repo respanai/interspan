@@ -238,6 +238,7 @@ import profileheader_plain from "./profileheader/plain";
 import progress_basic from "./progress/basic";
 import promptbar_basic from "./promptbar/basic";
 import promptbox_basic from "./promptbox/basic";
+import promptbox_closed from "./promptbox/closed";
 import promptbox_error from "./promptbox/error";
 import promptbox_hero from "./promptbox/hero";
 import promptbox_line from "./promptbox/line";
@@ -583,6 +584,7 @@ export const examples = {
   "progress/basic": progress_basic,
   "promptbar/basic": promptbar_basic,
   "promptbox/basic": promptbox_basic,
+  "promptbox/closed": promptbox_closed,
   "promptbox/error": promptbox_error,
   "promptbox/hero": promptbox_hero,
   "promptbox/line": promptbox_line,

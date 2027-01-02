@@ -1295,7 +1295,6 @@ export function Page(props: PageShape & {
   // A fixed footer stays at the window's foot, and the side ends where it starts. The footer's height is read here, so the
   // side's room is the window less the header and the footer, whatever the footer holds.
   let page!: HTMLDivElement;
-  const [back, setBack] = createSignal<{ name: string; href: string } | null>(null);
   const isFootFixed = () => props.footer?.position === "fixed";
   createEffect(() => {
     const foot = page.querySelector<HTMLElement>(":scope > .interspan-page-foot");
@@ -1315,7 +1314,7 @@ export function Page(props: PageShape & {
   });
   createEffect(() => {
     if (props.layout !== "app") return;
-    const stop = observeAppScroll(page, setBack);
+    const stop = observeAppScroll(page);
     if (stop) onCleanup(stop);
   });
   onMount(() => onCleanup(watchKeyboard()));
@@ -1394,7 +1393,6 @@ export function Page(props: PageShape & {
         attention={props.attention}
         menuSide={props.phoneHeader === "title" ? "start" : undefined}
       >
-        <Show when={props.layout === "app" && back()}>{(to) => <Anchor class="interspan-heading-back interspan-header-back" href={to().href} aria-label={to().name}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12" /></svg></Anchor>}</Show>
       </Header>
       <Show when={isUnderBar()}>
         <PageSidebar

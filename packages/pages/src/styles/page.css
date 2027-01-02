@@ -1029,6 +1029,45 @@
     transition: none;
   }
 }
+/* A detail drawn away by a finger, over the page it goes back to (swipe-back.ts). The header's buttons hold: they stand on both. */
+.interspan-page[data-going-back] {
+  overflow-x: clip;
+}
+.interspan-page[data-going-back] [data-drawn]:not(.interspan-menu),
+.interspan-page[data-going-back] > .interspan-header::before {
+  translate: var(--interspan-back-drawn) 0;
+  transition: none;
+}
+.interspan-page[data-going-back] [data-drawn][data-let-go] {
+  transition: translate var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+}
+.interspan-page[data-going-back]:has([data-let-go]) > .interspan-header::before {
+  transition: translate var(--interspan-duration-arrive) var(--interspan-ease-arrive);
+}
+.interspan-page[data-going-back] .interspan-page-main[data-drawn] {
+  position: relative;
+  z-index: 1;
+}
+.interspan-page[data-going-back] .interspan-page-main[data-drawn]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: calc(var(--interspan-size-header) * -1) 0;
+  min-block-size: 100dvh;
+  inset-inline: calc(var(--interspan-layout-margin) * -1);
+  background: var(--interspan-color-bg);
+  outline: var(--interspan-size-line) solid var(--interspan-color-border);
+}
+.interspan-page-main[data-under] {
+  position: absolute;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .interspan-page[data-going-back] [data-drawn][data-let-go],
+  .interspan-page[data-going-back]:has([data-let-go]) > .interspan-header::before {
+    transition: none;
+  }
+}
 /* Its own logo is for a header that leaves it to the menu (phone-header.css). */
 .interspan-menu-brand {
   display: none;

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Avatar } from "./avatar";
 import { AfterName, Badge, type BadgeTone, type NameTag } from "./badge";
+import type { StatusIconName } from "./status-icons";
 import { say } from "./words";
 
 export type CommentReply = {
@@ -25,7 +26,7 @@ export function Comment(props: {
   /** Quiet words after the name: a time, a cost. */
   meta?: ReactNode;
   /** A state after the name. */
-  badge?: { tone: BadgeTone; label: string };
+  badge?: { tone: BadgeTone; label: string; /** How it stands, drawn before the words. */ mark?: StatusIconName };
   /** The words it is about. */
   quote?: string;
   /** The answers under it. */
@@ -41,7 +42,7 @@ export function Comment(props: {
         <span className="interspan-comment-author">{props.author}</span>
         <AfterName tag={props.tag} />
         {props.meta && <span className="interspan-comment-meta">{props.meta}</span>}
-        {props.badge && <Badge tone={props.badge.tone}>{props.badge.label}</Badge>}
+        {props.badge && <Badge tone={props.badge.tone} mark={props.badge.mark}>{props.badge.label}</Badge>}
       </header>
       {props.quote && <p className="interspan-comment-quote">“{props.quote}”</p>}
       <div className="interspan-comment-body">{props.children}</div>
