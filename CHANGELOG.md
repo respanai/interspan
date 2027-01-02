@@ -12,6 +12,7 @@ Every row of a sidebar ends in one column
 - The same in `@interspan/solid`.
 - `Command` items take a `status`: how each one stands, as a mark before its icon, the same mark `Rows` lead with.
 - `Heading` takes an `avatar` before the title, for a page about a person.
+- Page `account` takes `href`: the picture and name at the sidebar's foot lead there, and the arrow beside them opens the menu. In a phone's menu they are the account's first row, in place of a name that did nothing.
 
 ## 0.202.0 (2027-01-02)
 

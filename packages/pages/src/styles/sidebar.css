@@ -656,7 +656,7 @@ button.interspan-scope[aria-expanded="true"] {
   padding-inline: calc(var(--interspan-sidebar-inset) * 2);
 }
 /* Alone on its line, it ends where the rows do, its arrow under theirs. */
-.interspan-account:last-child {
+.interspan-sidebar-foot > :is(.interspan-account, .interspan-account-row):last-child {
   margin-inline-end: calc(var(--interspan-sidebar-inset) * -1);
 }
 /* Who is signed in: the last row, its words on the rows' edge, the arrow at its end turned up toward the menu it opens
@@ -681,7 +681,11 @@ button.interspan-scope[aria-expanded="true"] {
   transition-property: color, background-color;
   transition-duration: var(--interspan-duration-fast);
 }
-.interspan-account:focus-visible {
+a.interspan-account {
+  text-decoration: none;
+}
+.interspan-account:focus-visible,
+.interspan-account-more:focus-visible {
   outline-offset: calc(var(--interspan-size-focus) * -1);
 }
 .interspan-account[aria-expanded="true"] {
@@ -691,6 +695,37 @@ button.interspan-scope[aria-expanded="true"] {
 @media (hover: hover) {
   .interspan-account:hover {
     color: var(--interspan-color-text);
+  }
+}
+/* The name as a link to its person's page, and beside it the arrow, a button of its own on the same edge. */
+.interspan-account-row {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin-inline-start: calc(var(--interspan-sidebar-inset) * -1);
+}
+.interspan-account-row > .interspan-account {
+  margin-inline: 0;
+}
+.interspan-account-more {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: end;
+  min-inline-size: var(--interspan-sidebar-row);
+  block-size: var(--interspan-sidebar-row);
+  padding: 0 var(--interspan-sidebar-inset);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--interspan-duration-fast);
+}
+.interspan-account-more[aria-expanded="true"] {
+  background: var(--interspan-color-bg-subtle-hover);
+}
+@media (hover: hover) {
+  .interspan-account-more:hover {
+    background: var(--interspan-color-bg-subtle-hover);
   }
 }
 .interspan-account-name {
@@ -709,11 +744,11 @@ button.interspan-scope[aria-expanded="true"] {
   margin-inline-end: auto;
 }
 /* On the rows' own edge, under the search mark and the counts. */
-.interspan-account > .interspan-picker-arrow {
+:is(.interspan-account, .interspan-account-more) > .interspan-picker-arrow {
   margin-inline-end: 0;
   rotate: 180deg;
 }
-.interspan-account[aria-expanded="true"] > .interspan-picker-arrow {
+:is(.interspan-account, .interspan-account-more)[aria-expanded="true"] > .interspan-picker-arrow {
   rotate: 0deg;
 }
 }

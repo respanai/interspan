@@ -86,7 +86,7 @@ export type SidebarCard = {
 
 /** Who is signed in (`name`, often the email) and what the account does: Settings, Sign out. Sign out that posts to the
  * server is `{ name: "Sign out", form: "<id of its form>" }`. */
-export type Account = { name: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
+export type Account = { name: string; /** Their own page, such as their profile: the picture and name lead there, and in a phone's menu they are its first row. */ href?: string; /** Their picture before the name. Without `src`, their initials. */ avatar?: { src?: string }; /** Right after the name: what to know of them, as OOO. */ tag?: NameTag; items: MenuAction[] };
 
 /** The logo and where it leads: usually the owner's main site. The logo, an svg or img, sits at the header's logo height and on the name's baseline. */
 export type Brand = {
@@ -286,8 +286,9 @@ function AppRows(props: { apps: AppSwitch }) {
   );
 }
 
-/** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. */
-function AccountRows(props: { items: MenuAction[] }) {
+/** What the account does, as the menu's rows: a place is a link, a step done here a button, Sign out a form's submit. With
+ * an `href`, whose account it is comes first, as the link to their own page. */
+function AccountRows(props: { account: Account }) {
   const words = (i: MenuAction) => (
     <Show when={i.icon} fallback={i.name}>
       <span class="interspan-nav-icon" aria-hidden="true">{i.icon}</span>
@@ -297,7 +298,18 @@ function AccountRows(props: { items: MenuAction[] }) {
   return (
     <nav class="interspan-nav" aria-label={say("Account")}>
       <ul>
-        <Keyed each={props.items} by={(i) => i.name}>
+        <Show when={props.account.href}>
+          {(href) => (
+            <li>
+              <Anchor href={href()} data-icon={flag(!!props.account.avatar)} data-tag={props.account.tag ? "" : undefined}>
+                <Show when={props.account.avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={props.account.name} src={avatar().src} /></span>}</Show>
+                <span>{props.account.name}</span>
+                <AfterName tag={props.account.tag} />
+              </Anchor>
+            </li>
+          )}
+        </Show>
+        <Keyed each={props.account.items} by={(i) => i.name}>
           {(i) => (
             <li>
               {i().href ? (
@@ -455,7 +467,7 @@ function PageSidebar(props: {
       <Show when={props.card}>{(card) => <CardRows card={card()} />}</Show>
       <Show when={props.account || props.social?.length}>
         <div class="interspan-sidebar-foot">
-          <Show when={props.account}>{(account) => <AccountMenu name={account().name} avatar={account().avatar} tag={account().tag} items={account().items} />}</Show>
+          <Show when={props.account}>{(account) => <AccountMenu name={account().name} href={account().href} avatar={account().avatar} tag={account().tag} items={account().items} />}</Show>
           <Show when={props.social?.length}>
             <SocialList class="interspan-header-social" items={props.social ?? []} />
           </Show>
@@ -834,12 +846,14 @@ export function Header(props: {
           <Show when={props.account}>
             {(account) => (
               <div class="interspan-menu-account">
-                <Text as="div" size="label" tone="tertiary">
-                  <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={account().name} src={avatar().src} /></span>}</Show>
-                  {account().name}
-                  <AfterName tag={account().tag} />
-                </Text>
-                <AccountRows items={account().items} />
+                <Show when={!account().href}>
+                  <Text as="div" size="label" tone="tertiary">
+                    <Show when={account().avatar}>{(avatar) => <span class="interspan-nav-icon"><Avatar name={account().name} src={avatar().src} /></span>}</Show>
+                    {account().name}
+                    <AfterName tag={account().tag} />
+                  </Text>
+                </Show>
+                <AccountRows account={account()} />
               </div>
             )}
           </Show>
