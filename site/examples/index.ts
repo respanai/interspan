@@ -81,6 +81,7 @@ import contents_columns from "./contents/columns";
 import contents_rail from "./contents/rail";
 import contextmenu_basic from "./contextmenu/basic";
 import decorationpicker_basic from "./decorationpicker/basic";
+import decorationpicker_parts from "./decorationpicker/parts";
 import dialog_basic from "./dialog/basic";
 import dialog_brief from "./dialog/brief";
 import dialog_changes from "./dialog/changes";
@@ -389,6 +390,7 @@ export const examples = {
   "contents/rail": contents_rail,
   "contextmenu/basic": contextmenu_basic,
   "decorationpicker/basic": decorationpicker_basic,
+  "decorationpicker/parts": decorationpicker_parts,
   "dialog/basic": dialog_basic,
   "dialog/brief": dialog_brief,
   "dialog/changes": dialog_changes,

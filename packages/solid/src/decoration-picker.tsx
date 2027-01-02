@@ -24,6 +24,10 @@ export type DecorationChoice = AvatarDecoration & {
 export function DecorationPicker(props: {
   /** What it is, in a few words. */
   label: string;
+  /** The label is read out but not shown, where a tab or a title over the choices already says it. */
+  hideLabel?: boolean;
+  /** What is picked: the decoration on the face, the banner behind it, or both as one when left out. Use one picker for each to let people mix them. */
+  part?: "face" | "banner";
   /** Whose face it is. */
   name: string;
   /** Their picture. */
@@ -32,8 +36,8 @@ export function DecorationPicker(props: {
   round?: boolean;
   /** What can be earned, in order. */
   items: DecorationChoice[];
-  /** The one worn. null is none. */
-  value: DecorationArt | null;
+  /** The one worn. null is none. undefined picks no tile: what they wear is none of these. */
+  value: DecorationArt | null | undefined;
   /** Runs with the one picked. */
   onChange: (value: DecorationArt | null) => void;
 }) {
@@ -51,12 +55,12 @@ export function DecorationPicker(props: {
         onChange={() => {
           props.onChange(option.item?.art ?? null);
           // The page may not take a change: the choice shown is the one it holds.
-          group.querySelectorAll("input").forEach((input) => (input.checked = input.value === (props.value ?? "")));
+          group.querySelectorAll("input").forEach((input) => (input.checked = props.value !== undefined && input.value === (props.value ?? "")));
         }}
       />
       <PixelsOpen.Provider value={() => option.item !== undefined && props.value === option.item.art}>
-        <Show when={option.item}>{(item) => <ProfileBanner decoration={item()} />}</Show>
-        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={option.item} />
+        <Show when={props.part !== "face" && option.item}>{(item) => <ProfileBanner decoration={item()} />}</Show>
+        <Avatar name={props.name} src={props.src} round={props.round} size="profile" decoration={props.part === "banner" ? undefined : option.item} />
       </PixelsOpen.Provider>
       <span class="interspan-decoration-name">{option.item ? option.item.name : say("None")}</span>
       <Show when={option.item?.description}>
@@ -65,8 +69,8 @@ export function DecorationPicker(props: {
     </label>
   );
   return (
-    <fieldset ref={group} class="interspan-decorations" role="radiogroup">
-      <legend>{props.label}</legend>
+    <fieldset ref={group} class="interspan-decorations" data-part={props.part} role="radiogroup">
+      <legend class={props.hideLabel ? "interspan-visually-hidden" : undefined}>{props.label}</legend>
       <Option />
       <Keyed each={props.items.filter((item) => item.earned)} by={(item) => item.art}>{(item) => <Option item={item()} />}</Keyed>
       <Show when={toEarn().length > 0}>
