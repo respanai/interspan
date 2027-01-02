@@ -14,7 +14,7 @@ export default function Page() {
       <Text>Put it in an <Link href="/pages/app-frame/" variant="inline">AppFrame</Link> with <Code>fit</Code> to fill the window. Every month is six weeks of one height. Fewer events in a week have more lines each, and what a day has no room for is behind its <Code>+3</Code>. An <Link href="/pages/inspector/" variant="inline">Inspector</Link> beside it holds what is open.</Text>
       <Text>An event with <Code>drag</Code> is moved to another day by mouse, or with <Code>Alt</Code> and an arrow. It stands where it was put until the promise of <Code>onMove</Code> has settled, and goes back if that fails. Offer Undo in a <Link href="/pages/toast/" variant="inline">Toast</Link>. A finger rests on it first.</Text>
       <Text>For a whole year, use a <Link href="/pages/year-calendar/" variant="inline">YearCalendar</Link>.</Text>
-      <Text>On a phone the titles stand small in the days. Give it <Code>onMonth</Code>, and a finger turns to the next month, and <Code>onDay</Code>, and a tap anywhere on a day opens it: an event there is too small to hit. Show the day in an <Link href="/pages/inspector/" variant="inline">Inspector</Link> with <Code>foot</Code>. Set <Code>fit="window"</Code> on the AppFrame, so the month ends at the window’s foot with the controls under it.</Text>
+      <Text>On a phone the titles stand small in the days. Give it <Code>onMonth</Code>, and the weeks scroll on without an end, and <Code>onDay</Code>, and a tap anywhere on a day opens it: an event there is too small to hit. Show the day in an <Link href="/pages/inspector/" variant="inline">Inspector</Link> with <Code>foot</Code>. Set <Code>fit="window"</Code> on the AppFrame, so the month ends at the window’s foot with the controls under it.</Text>
       <Text>To pick a day, use a <Link href="/pages/field/" variant="inline">Field</Link> of type date.</Text>
     </Section>
     <Section name="Props">
@@ -30,7 +30,8 @@ export default function Page() {
           ["onAdd", "Lets a day be pressed, or several drawn over by mouse or by a finger that rested. Gets the first and the last"],
           ["onMove", "Lets an event with drag be moved. Gets its id and its new first and last day"],
           ["onDay", "On a phone, opens the day that was tapped, yyyy-mm-dd"],
-          ["onMonth", "On a phone, lets a finger turn to the month before or after. Gets the month, yyyy-mm"],
+          ["onMonth", "On a phone, lets the weeks scroll on without an end. Gets the month that came into view, yyyy-mm, to give back as month"],
+          ["returns", "Count it up to bring month back to its first week, as Today does"],
         ]}
       />
       <Part name="An event">

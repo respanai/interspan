@@ -798,7 +798,7 @@ for (const width of [320, 1440]) {
   eq(at + " open", await month.locator('[aria-current="true"]').count(), 1);
   eq(at + " bars", await month.getByRole("button", { name: /^Pat, / }).count(), 2);
   const [day, bar] = await month.evaluate((el) => [".interspan-month-day", '[aria-label^="Winter break"]'].map((s) => el.querySelector(s).getBoundingClientRect().width));
-  eq(at + " bar over its days", Math.round(bar / day), 3);
+  eq(at + " bar over its days", Math.round(bar / day), 4);
   eq(at + " viewport", await p.evaluate(() => document.documentElement.scrollWidth), width);
   const heights = (of) => p.evaluate((of) => [...document.querySelectorAll(of)].map((el) => el.getBoundingClientRect().height), of);
   const weeks = await heights(".interspan-month-week");

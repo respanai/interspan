@@ -1,4 +1,5 @@
 // What a month's grid is made of, in plain functions the React and the Solid build share. A day is yyyy-mm-dd, worked out in UTC.
+import type { EndlessRows } from "./endless";
 import { LONG_PRESS } from "./long-press";
 import { sayDate } from "./words";
 
@@ -35,12 +36,14 @@ export type MonthCalendarProps<Icon> = {
   onMove?: (id: string, first: string, last: string) => unknown;
   /** On a phone, opens a day: a tap anywhere on it, what stands there included, which is too small for a finger. */
   onDay?: (day: string) => void;
-  /** On a phone, lets a finger turn to the month before or after, which follow under it. Gets the month to show, yyyy-mm. */
+  /** On a phone, lets the weeks scroll on without an end. Gets the month that came into view, yyyy-mm, to give back as `month`. */
   onMonth?: (month: string) => void;
+  /** Counted up, it brings `month` back to its first week, as Today does after a scroll that stayed in the month. */
+  returns?: number;
 };
 
 export type YearCalendarProps<Icon> = {
-  /** Names the year for a screen reader. */
+  /** Names the calendar for a screen reader: the year, or with `onYear` all of them, such as "Years". */
   label: string;
   /** The year shown, yyyy. */
   year: string;
@@ -50,8 +53,10 @@ export type YearCalendarProps<Icon> = {
   events: MonthEvent<Icon>[];
   /** Opens a month, yyyy-mm. */
   onOpen: (month: string) => void;
-  /** On a phone, lets a finger turn to the year before or after. Gets the year to show, yyyy. */
+  /** Lets the years scroll on without an end, in the height it is given. Gets the year that came into view, yyyy, to give back as `year`. */
   onYear?: (year: string) => void;
+  /** Counted up, it brings `year` back to its first month, as Today does after a scroll that stayed in the year. */
+  returns?: number;
 };
 
 /** An event in one week: its columns, 1 to 7, the line it stands on, and whether it goes on in the week before or after. */
@@ -62,12 +67,36 @@ const DAY = 86_400_000;
 const at = (day: string) => Date.parse(`${day}T00:00:00Z`);
 const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-/** Six weeks, Sunday to Saturday, whatever the month needs, so that every month is as tall as the next. In each, longer events stand over shorter ones and share a line where they can. */
-export function monthWeeks<Icon>(month: string, events: MonthEvent<Icon>[]): MonthWeek<Icon>[] {
-  const first = at(`${month}-01`);
+/** As far as a calendar scrolls: 1970 to 2099, from the Monday before. */
+const FIRST_YEAR = 1970;
+const YEARS = 130;
+const FIRST_MONDAY = at("1969-12-29");
+const weekOfMonth = (month: string) => Math.floor((at(`${month}-01`) - FIRST_MONDAY) / (7 * DAY));
+/** What MonthCalendar and YearCalendar scroll through: weeks and years, each by its number, and which month or year is in view. */
+export const WEEKS: EndlessRows = {
+  size: weekOfMonth(`${FIRST_YEAR + YEARS}-01`),
+  drawn: 36,
+  row: weekOfMonth,
+  // The week in the middle of the view says which month it is.
+  seen: (top, rows) => dayOf(FIRST_MONDAY + (Math.floor(top + rows / 2) * 7 + 3) * DAY).slice(0, 7),
+};
+export const YEARS_ROWS: EndlessRows = {
+  size: YEARS,
+  drawn: 5,
+  row: (year) => Number(year) - FIRST_YEAR,
+  // A year's own name stands over it, until the page's title takes it over.
+  seen: (top) => yearOfRow(Math.floor(top)),
+};
+export const yearOfRow = (row: number) => String(FIRST_YEAR + row);
+
+/** Six weeks, whatever the month needs, so that every month is as tall as the next. */
+export const monthWeeks = <Icon>(month: string, events: MonthEvent<Icon>[]) => weeksFrom(weekOfMonth(month), 6, events);
+
+/** Weeks, Monday to Sunday, counted from the first a calendar scrolls to. In each, longer events stand over shorter ones and share a line where they can. */
+export function weeksFrom<Icon>(week: number, count: number, events: MonthEvent<Icon>[]): MonthWeek<Icon>[] {
   const weeks: MonthWeek<Icon>[] = [];
   const ordered = events.toSorted((a, b) => a.first.localeCompare(b.first) || b.last.localeCompare(a.last));
-  for (let from = first - new Date(first).getUTCDay() * DAY; weeks.length < 6; from += 7 * DAY) {
+  for (let from = FIRST_MONDAY + week * 7 * DAY; weeks.length < count; from += 7 * DAY) {
     const days = [0, 1, 2, 3, 4, 5, 6].map((n) => dayOf(from + n * DAY));
     const start = dayOf(from);
     const end = dayOf(from + 6 * DAY);
@@ -284,7 +313,7 @@ export function yearMonths<Icon>(year: string, events: MonthEvent<Icon>[]): Year
       month: first.slice(0, 7),
       name,
       label: [name, ...held.map((event) => event.title)].join(", "),
-      offset: new Date(at(first)).getUTCDay(),
+      offset: (new Date(at(first)).getUTCDay() + 6) % 7,
       days: [...Array(apart(first, next)).keys()].map((i) => {
         const day = shift(first, i);
         const tones = held.filter((event) => event.first <= day && event.last >= day).map((event) => event.tone ?? "neutral");
@@ -296,8 +325,8 @@ export function yearMonths<Icon>(year: string, events: MonthEvent<Icon>[]): Year
 
 /** The day's number, and on the first of a month its name too. */
 export const monthNumber = (day: string) => (day.endsWith("-01") ? sayDate(at(day), { month: "short", day: "numeric", timeZone: "UTC" }) : String(Number(day.slice(8))));
-/** Sunday to Saturday, as one letter on a phone. Jan 2, 2000 was a Sunday. */
-export const monthDays = (isPhone = false) => [2, 3, 4, 5, 6, 7, 8].map((date) => sayDate(Date.UTC(2000, 0, date), { weekday: isPhone ? "narrow" : "short", timeZone: "UTC" }));
+/** Monday to Sunday, as one letter on a phone. Jan 3, 2000 was a Monday. */
+export const monthDays = (isPhone = false) => [3, 4, 5, 6, 7, 8, 9].map((date) => sayDate(Date.UTC(2000, 0, date), { weekday: isPhone ? "narrow" : "short", timeZone: "UTC" }));
 export const monthDay = (day: string) => sayDate(at(day), { month: "long", day: "numeric", timeZone: "UTC" });
 export const monthEventName = <Icon>({ title, detail, first, last }: MonthEvent<Icon>) =>
   [title, detail, first === last ? monthDay(first) : `${monthDay(first)} – ${monthDay(last)}`].filter(Boolean).join(", ");
@@ -308,45 +337,4 @@ export function watchPhone(tell: () => void) {
   const query = matchMedia(PHONE);
   query.addEventListener("change", tell);
   return () => query.removeEventListener("change", tell);
-}
-/** The month before or after. */
-export const besideMonth = (month: string, by: number) => new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)) - 1 + by, 1)).toISOString().slice(0, 7);
-export const besideYear = (year: string, by: number) => String(Number(year) + by);
-
-/** How long a scroll is still before it counts as settled: not every browser says when it is. */
-const SETTLED = 80;
-/** The middle of three pages back in view, at once. */
-export const centerPage = (el: HTMLElement) => el.scrollTo({ top: el.clientHeight, behavior: "instant" });
-/** Three pages over each other, the middle one in view. The browser scrolls and snaps; once it rests on another, `turn` makes that the middle one. */
-export function turnPages(el: HTMLElement, turn: (by: number) => void): () => void {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  let isHeld = false;
-  const settle = () => {
-    const by = Math.round(el.scrollTop / Math.max(1, el.clientHeight)) - 1;
-    if (!isHeld && by) turn(by);
-  };
-  const wait = () => {
-    clearTimeout(timer);
-    timer = setTimeout(settle, SETTLED);
-  };
-  const hold = () => (isHeld = true);
-  const free = (e: TouchEvent) => {
-    isHeld = e.touches.length > 0;
-    wait();
-  };
-  // A phone's bars come and go, and the page in view stays the middle one.
-  const observer = new ResizeObserver(() => centerPage(el));
-  observer.observe(el);
-  el.addEventListener("scroll", wait, { passive: true });
-  el.addEventListener("touchstart", hold, { passive: true });
-  el.addEventListener("touchend", free);
-  el.addEventListener("touchcancel", free);
-  return () => {
-    clearTimeout(timer);
-    observer.disconnect();
-    el.removeEventListener("scroll", wait);
-    el.removeEventListener("touchstart", hold);
-    el.removeEventListener("touchend", free);
-    el.removeEventListener("touchcancel", free);
-  };
 }

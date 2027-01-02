@@ -2,6 +2,29 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.228.0 (2027-01-02)
+
+Calendars that scroll on
+
+- YearCalendar: with `onYear` the years scroll on without an end, each under its name, on a laptop too. Give it an AppFrame with `fit="window"`.
+- MonthCalendar: on a phone, `onMonth` lets the weeks scroll on without an end, where it turned one month at a time.
+- Both: `returns`, counted up, brings the month or year back into place, as Today does.
+- MonthCalendar: on a phone, a day's words go on under a person's picture, so OOO stays in one piece.
+- MonthCalendar and YearCalendar: a week runs Monday to Sunday.
+- AppFrame: `fit="window"` holds under 1100 px too, not only on a phone.
+- The same in `@interspan/solid`.
+
+## 0.227.0 (2027-01-02)
+
+A profile's picture says whether someone is here
+
+- ProfileHeader: `presence`, the same dot that Avatar has.
+- The same in `@interspan/solid`.
+- A row under a finger fills at once, and stays filled while its sheet is open: the same box and the same color as under a pointer.
+- Rows of a sidebar and of its menu on a phone fill from edge to edge under a pointer too. Nested rows share the outer rows' edges.
+- The same for group names, `Rows`, tables with a `menu`, `ContextMenu` and messages.
+- `Tiles` items take `menu`: a right click opens it, and a long press on a phone.
+
 ## 0.226.0 (2027-01-02)
 
 Weeks start on Monday
