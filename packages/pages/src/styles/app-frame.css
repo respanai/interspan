@@ -147,14 +147,16 @@
   .interspan-app-frame-side {
     position: fixed;
     z-index: 10;
-    inset-block: var(--interspan-size-header) 0;
+    inset-block: calc(var(--interspan-size-header) + var(--interspan-window-top, 0%)) auto;
+    block-size: calc(var(--interspan-window-height, 100dvh) - var(--interspan-size-header));
     inset-inline-end: 0;
     inline-size: min(var(--interspan-size-inspector), 100%);
   }
 }
 @media (max-width: 639px) {
   .interspan-app-frame-side {
-    inset: 0;
+    inset: var(--interspan-window-top, 0) 0 auto;
+    block-size: var(--interspan-window-height, 100dvh);
     inline-size: auto;
     border: 0;
   }

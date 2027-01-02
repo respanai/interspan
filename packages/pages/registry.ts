@@ -90,7 +90,7 @@ export const registry = {
   "link-card": { files: ["link-card.tsx", "styles/link-card.css"], needs: ["link"] },
   "provider-logo": { files: ["provider-logo.tsx", "provider-art.ts", "provider-picture.tsx", "styles/provider-logo.css"] },
   "brand-mark": { files: ["brand-mark.tsx", "styles/brand-mark.css"] },
-  page: { files: ["page.tsx", "scope-picker.tsx", "scope-rows.ts", "page-scroll.ts", "sticky-row-place.ts", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/page.css", "styles/sidebar.css", "styles/phone-header.css"], needs: ["text", "link", "mode", "theme", "badge", "menu", "picker", "avatar"] },
+  page: { files: ["page.tsx", "scope-picker.tsx", "scope-rows.ts", "page-scroll.ts", "keyboard.ts", "sticky-row-place.ts", "rename.ts", "rename-input.tsx", "styles/rename.css", "styles/page.css", "styles/sidebar.css", "styles/phone-header.css"], needs: ["text", "link", "mode", "theme", "badge", "menu", "picker", "avatar"] },
   chart: { files: ["chart.tsx", "chart-format.ts", "chart-time.ts", "chart-forecast.ts", "styles/chart.css"], needs: ["avatar", "provider-logo", "link", "time-zone"] },
   "line-chart": { files: ["line-chart.tsx"], needs: ["chart"] },
   "bar-chart": { files: ["bar-chart.tsx"], needs: ["chart", "line-chart"] },
@@ -121,7 +121,7 @@ export const registry = {
   "terminal-frame": { files: ["terminal-frame.tsx", "styles/terminal-frame.css"] },
   "artifact-frame": { files: ["artifact-frame.tsx", "styles/artifact-frame.css"] },
   comment: { files: ["comment.tsx", "styles/comment.css"], needs: ["avatar", "badge"] },
-  "prompt-box": { files: ["prompt-box.tsx", "textarea.tsx", "styles/prompt-box.css"] },
+  "prompt-box": { files: ["prompt-box.tsx", "textarea.tsx", "long-press.ts", "styles/prompt-box.css"] },
   "diff-block": { files: ["diff-block.tsx", "diff-lines.ts", "styles/diff-block.css"], needs: ["code", "chart"] },
 } as const satisfies Record<string, RegistryItem>;
 

@@ -112,9 +112,11 @@
   color: var(--interspan-color-text-tertiary);
 }
 /* Only a screen containing this new composition opts into a fixed viewport below desktop. Existing Page and AppFrame
-   users keep their current behavior, including timelines that need a wide, horizontally scrolling canvas. */
+   users keep their current behavior, including timelines that need a wide, horizontally scrolling canvas.
+   Over a phone's keyboard it is as tall as the room that is left, so the prompt stands on the keyboard (keyboard.ts). */
 .interspan-page[data-layout="screen"]:has(.interspan-agent-workspace) {
-  block-size: 100dvh;
+  block-size: var(--interspan-window-height, 100dvh);
+  margin-block-start: var(--interspan-window-scroll, 0);
   min-block-size: 0;
   overflow: hidden;
 }

@@ -947,6 +947,40 @@ const uses = {
     await p.setViewportSize({ width: 1440, height: 800 });
     await is("Wider again, the page is back in use", () => document.querySelector(".interspan-side-panel").matches(":modal"), false);
   },
+  // No browser here has a phone's keyboard, so the window says what one tells it: less room, moved down by the browser.
+  async keyboard(p, is) {
+    await p.setViewportSize({ width: 390, height: 800 });
+    const keyboard = (height, top, scale = 1) => p.evaluate(([height, top, scale]) => {
+      const view = window.visualViewport;
+      for (const [name, value] of Object.entries({ height, offsetTop: top, pageTop: top, scale })) Object.defineProperty(view, name, { configurable: true, value });
+      view.dispatchEvent(new Event("resize"));
+    }, [height, top, scale]);
+    const box = (label) => { const at = (e) => Math.round(e.getBoundingClientRect().bottom); return at(document.querySelector(`[aria-label="${label}"]`).closest(".interspan-promptbox")); };
+    const title = () => Math.round(document.querySelector(".interspan-heading-title").getBoundingClientRect().top);
+    const [low, high] = [await p.evaluate(box, "Message"), await p.evaluate(title)];
+    await keyboard(460, 0);
+    await is("The prompt stands on the keyboard", box, low - 340, "Message");
+    await is("The title stays where it was", title, high);
+    await keyboard(460, 200);
+    await is("It follows the room the browser moved", box, low - 140, "Message");
+    await is("And so does the title", title, high + 200);
+    await keyboard(776, 0);
+    await is("A few pixels left behind are no keyboard", box, low, "Message");
+    await keyboard(400, 100, 2);
+    await is("Pinching in is no keyboard", box, low, "Message");
+    await keyboard(800, 0);
+    await p.evaluate(() => window.openThread());
+    await is("A panel fills the window", () => { const b = document.querySelector(".interspan-side-panel").getBoundingClientRect(); return `${b.top} ${b.bottom}`; }, "0 800");
+    await keyboard(460, 200);
+    await is("And only the room over the keyboard", () => { const b = document.querySelector(".interspan-side-panel").getBoundingClientRect(); return `${b.top} ${b.bottom}`; }, "200 660");
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("keyboard"));
+    await phone.getByLabel("Message", { exact: true }).tap();
+    await phone.getByRole("button", { name: "Send" }).first().tap();
+    await is("Send by touch keeps the keyboard", (read) => read, "send Message", await phone.evaluate(() => `${window.told.join()} ${document.activeElement.getAttribute("aria-label")}`));
+    await phone.close();
+  },
   // On a phone every row, the names and the totals stand on the same columns, whatever each one says.
   async underTable(p, is) {
     // Where each column's words start, or end when they are set to the end: one place each.
