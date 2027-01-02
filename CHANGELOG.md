@@ -2,6 +2,31 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.210.0 (2027-01-02)
+
+A long press marks the row it is for, and names it
+
+- Page: the row a long press opened a sheet for is filled at its own height, also with pages under it, and a group's name too.
+- Page: `links` take `actions`, opened when a finger rests on the row.
+- Menu, Rows, Table, Page: the sheet of a long press starts with the name of what it acts on. `longPress` takes it as words, ContextMenu as `title`.
+- Menu: the picked option of a choice no longer looks pressed when a sheet opens.
+- ContextMenu, Table: a thumb that trembles still opens the sheet, and the phone no longer selects words or lifts a link under it.
+- MessageRun: the whole line of a message answers a long press, from edge to edge, with its name, its picture and the space under it, and is filled while its sheet is open.
+- The same in `@interspan/solid`.
+
+## 0.209.0 (2027-01-02)
+
+Unread rows are found, wherever they are in the list
+
+- Table: the fill of a row that is pressed, under a pointer, chosen or open lies over the line above it and the one below, out to both edges. The line below stuck out under it before, and was shorter than it.
+- Toaster: below 640 pixels, toasts rise above an AppFrame's foot, so the controls or the prompt there stay in view and in reach.
+- Page: while unread rows are out of sight in the sidebar or the phone's menu, a small button at that edge says how many ("3 unread") and goes to the nearest. It lies over the rows and moves none.
+- Page: `strong` on a page in the contents sets its name in bold ink without a badge, for one whose icon already says that it waits for you.
+- Separator: `tone="unread"` draws the line and its words in the unread mark's color, for where new messages start.
+- Table: a column's `icon` stands level with the other names, keeps its size in a narrow column, and the sort's arrow goes before it.
+- Stat: a DiffStat in its `note` has a line of its own, from the number's edge.
+- The same in `@interspan/solid`.
+
 ## 0.208.0 (2027-01-02)
 
 A frame and a background seen together while picking

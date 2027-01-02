@@ -12,6 +12,22 @@
     text-decoration-color var(--interspan-duration-fast),
     color var(--interspan-duration-fast);
 }
+/* What an inline link leads to, before its words: centered on their capitals, without the underline, never alone at a line's end. */
+.interspan-link-icon {
+  white-space: nowrap;
+}
+.interspan-link-icon > * {
+  margin-inline-end: var(--interspan-space-4);
+}
+.interspan-link-icon > svg {
+  display: inline-block;
+  inline-size: var(--interspan-size-icon);
+  block-size: var(--interspan-size-icon);
+  vertical-align: calc((1cap - var(--interspan-size-icon)) / 2);
+}
+.interspan-link-icon::after {
+  content: "\2060";
+}
 .interspan-link:is([data-variant="standalone"], [data-variant="subtle"]) {
   position: relative;
   display: block;

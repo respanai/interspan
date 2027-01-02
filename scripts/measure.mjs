@@ -945,6 +945,15 @@ for (const width of [320, 1440]) {
   await sheet.getByRole("menuitemcheckbox", { name: "Thumbs up" }).tap();
   await message.getByRole("button", { name: "Thumbs up, 1, You" }).waitFor();
   eq("long press: picking closes the sheet", await sheet.count(), 0);
+  // The whole line of a message is its own: also under its picture, and beside its words. It is filled while its sheet stands.
+  const run = p.locator(".interspan-message-run[data-long-press-area]").first(), whole = await run.boundingBox(), last = await run.locator(".interspan-message-run-item:has([data-long-press])").first().boundingBox();
+  await rest([whole.x + 4, last.y + last.height - 4]);
+  await sheet.waitFor();
+  eq("long press: the message under the finger is filled", await run.evaluate((el) => Number(el.hasAttribute("data-pressed"))), 1);
+  eq("long press: a sheet's first action is not lit", await sheet.locator(".interspan-menu-item").first().evaluate((el) => Number(getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)")), 1);
+  await p.keyboard.press("Escape");
+  await sheet.waitFor({ state: "detached" });
+  eq("long press: and no longer once it has gone", await run.evaluate((el) => Number(el.hasAttribute("data-pressed"))), 0);
   // Rows do it on their own: no button in view, and the row stays unopened.
   await p.goto(base + "/pages/rows/");
   await p.evaluate(() => document.fonts.ready);
@@ -955,6 +964,7 @@ for (const width of [320, 1440]) {
   await sheet.waitFor();
   await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   eq("long press: a row's sheet stands on the foot", await sheet.evaluate((el) => el.getBoundingClientRect().bottom), 844);
+  eq("long press: a row's sheet says what it is for", Number(!!(await sheet.locator(".interspan-menu-title").innerText()).trim()), 1);
   // What wraps its own thing does too. A finger that lifts as the sheet comes up under it picks nothing there.
   await p.goto(base + "/pages/context-menu/");
   await p.evaluate(() => document.fonts.ready);
