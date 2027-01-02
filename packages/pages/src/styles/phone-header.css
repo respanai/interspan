@@ -134,7 +134,7 @@
     flex: none;
     align-items: center;
     justify-content: space-between;
-    gap: var(--interspan-space-16);
+    gap: var(--interspan-space-8);
     margin-block-start: auto;
     margin-inline: calc(var(--interspan-layout-margin) * -1);
     padding: var(--interspan-space-24) var(--interspan-layout-margin) var(--interspan-menu-foot);
@@ -146,6 +146,7 @@
   }
   .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-foot > .interspan-menu-main {
     display: flex;
+    flex: 1 1 auto;
     min-inline-size: 0;
   }
   /* One action, the same a bar keeps: the first secondary, or the primary. The others are rows of the menu. */
@@ -157,19 +158,28 @@
     display: none;
   }
   .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > .interspan-button[data-size] {
+    flex: 1 1 auto;
     block-size: var(--interspan-size-target);
     padding-inline: var(--interspan-space-16);
-    background: var(--interspan-color-blue);
-    color: var(--interspan-color-text-inverse);
+    background: var(--interspan-color-bg-raised);
+    color: var(--interspan-color-text);
+    box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-border-raised);
     font: var(--interspan-font-body);
     font-weight: var(--interspan-font-weight-strong);
     letter-spacing: var(--interspan-tracking-body);
   }
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > .interspan-button[data-size]:active {
+    background: var(--interspan-color-bg-subtle);
+  }
+  .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-main > .interspan-button[data-size]:focus-visible {
+    outline-color: var(--interspan-color-text);
+  }
   .interspan-page[data-phone-header="title"] > .interspan-menu > .interspan-menu-foot > .interspan-menu-tools {
     display: flex;
     flex: none;
-    background: var(--interspan-color-bg-subtle);
+    background: var(--interspan-color-bg-raised);
     border-radius: var(--interspan-radius);
+    box-shadow: inset 0 0 0 var(--interspan-size-line) var(--interspan-color-border-raised);
   }
   /* Whose account it is stands there too, as their picture, in place of their row in the menu. */
   .interspan-page[data-phone-header="title"] > .interspan-menu .interspan-menu-me {
