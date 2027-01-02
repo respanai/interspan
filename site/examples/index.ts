@@ -11,6 +11,7 @@ import artifactframe_basic from "./artifactframe/basic";
 import avatar_basic from "./avatar/basic";
 import avatar_decorations from "./avatar/decorations";
 import avatar_marks from "./avatar/marks";
+import avatar_presence from "./avatar/presence";
 import avatar_profile from "./avatar/profile";
 import avatar_profiles from "./avatar/profiles";
 import avatar_round from "./avatar/round";
@@ -188,11 +189,13 @@ import name_sentence from "./name/sentence";
 import onetimecode_basic from "./onetimecode/basic";
 import onetimecode_error from "./onetimecode/error";
 import onetimecode_letters from "./onetimecode/letters";
+import orgchart_basic from "./orgchart/basic";
 import page_actions from "./page/actions";
 import page_footer from "./page/footer";
 import page_header from "./page/header";
 import page_logo from "./page/logo";
 import page_navigation from "./page/navigation";
+import pageactions_basic from "./pageactions/basic";
 import pager_basic from "./pager/basic";
 import pager_next from "./pager/next";
 import picker_basic from "./picker/basic";
@@ -330,6 +333,7 @@ export const examples = {
   "avatar/basic": avatar_basic,
   "avatar/decorations": avatar_decorations,
   "avatar/marks": avatar_marks,
+  "avatar/presence": avatar_presence,
   "avatar/profile": avatar_profile,
   "avatar/profiles": avatar_profiles,
   "avatar/round": avatar_round,
@@ -507,11 +511,13 @@ export const examples = {
   "onetimecode/basic": onetimecode_basic,
   "onetimecode/error": onetimecode_error,
   "onetimecode/letters": onetimecode_letters,
+  "orgchart/basic": orgchart_basic,
   "page/actions": page_actions,
   "page/footer": page_footer,
   "page/header": page_header,
   "page/logo": page_logo,
   "page/navigation": page_navigation,
+  "pageactions/basic": pageactions_basic,
   "pager/basic": pager_basic,
   "pager/next": pager_next,
   "picker/basic": picker_basic,

@@ -5,8 +5,13 @@ import { initialsOf } from "./initials";
 import { PixelCanvas } from "./pixel-canvas";
 import { DECORATION_CELLS } from "./pixel-brush";
 import { decorations } from "./pixel-decorations";
+import { say } from "./words";
 
 export type AvatarKind = "person" | "agent" | "system";
+/** Whether a person is here: doing something now, gone quiet, or not here at all. */
+export type Presence = "active" | "away" | "offline";
+/** The word read out for each. */
+const presenceWord = (presence: Presence) => say(presence === "active" ? "Active" : presence === "away" ? "Away" : "Offline");
 
 // The load or error event can precede hydration. Check the mounted image too.
 function syncPhoto(image: HTMLImageElement | null) {
@@ -27,6 +32,8 @@ export function Avatar(props: {
   round?: boolean;
   /** Something earned, hung over the picture's edge: what it is and its tier. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer. */
   decoration?: AvatarDecoration;
+  /** Whether they are here now, as a dot on the picture's corner: active is green, away orange, offline a gray ring. */
+  presence?: Presence;
   /** The name stands beside it. */
   showName?: boolean;
   /** More on it, beside the name: a role, a handle. */
@@ -38,29 +45,34 @@ export function Avatar(props: {
 }) {
   // With more under the name, what follows the name stays on its line.
   const isNamed = () => Boolean(props.marks && (props.description || props.detail || props.size === "profile"));
+  const mark = () => (
+    <span class="interspan-avatar-mark" aria-hidden="true">
+      {initialsOf(props.name)}
+      <Show when={props.src} keyed>
+        {src => <img ref={syncPhoto} src={src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+          onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />}
+      </Show>
+      <Show when={props.decoration}>
+        {(decoration) => (
+          <Show
+            when={props.size === "profile"}
+            fallback={
+              <svg class="interspan-avatar-decoration interspan-pixels" data-art={decoration().art} data-tier={decoration().tier} viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <For each={decorationPaths(decoration())}>{({ shade, band, fill, d }) => <path fill={fill} data-shade={shade} data-band={band} d={d} />}</For>
+              </svg>
+            }
+          >
+            <PixelCanvas class="interspan-avatar-decoration" picture={decorations[decoration().art]} tier={decoration().tier} cells={DECORATION_CELLS} />
+          </Show>
+        )}
+      </Show>
+    </span>
+  );
   return (
     <span class="interspan-avatar" data-kind={props.kind ?? "person"} data-size={props.size === "medium" ? "large" : (props.size ?? "small")} data-round={props.round ? "" : undefined}>
-      <span class="interspan-avatar-mark" aria-hidden="true">
-        {initialsOf(props.name)}
-        <Show when={props.src} keyed>
-          {src => <img ref={syncPhoto} src={src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-            onLoad={e => syncPhoto(e.currentTarget)} onError={e => syncPhoto(e.currentTarget)} />}
-        </Show>
-        <Show when={props.decoration}>
-          {(decoration) => (
-            <Show
-              when={props.size === "profile"}
-              fallback={
-                <svg class="interspan-avatar-decoration interspan-pixels" data-art={decoration().art} data-tier={decoration().tier} viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <For each={decorationPaths(decoration())}>{({ shade, band, fill, d }) => <path fill={fill} data-shade={shade} data-band={band} d={d} />}</For>
-                </svg>
-              }
-            >
-              <PixelCanvas class="interspan-avatar-decoration" picture={decorations[decoration().art]} tier={decoration().tier} cells={DECORATION_CELLS} />
-            </Show>
-          )}
-        </Show>
-      </span>
+      <Show when={props.presence} fallback={mark()}>
+        {(presence) => <span class="interspan-avatar-seat">{mark()}<span class="interspan-avatar-presence" data-presence={presence()} /></span>}
+      </Show>
       <Show when={props.showName}>
         <span class="interspan-avatar-text">
           <Show when={isNamed()} fallback={<span class="interspan-avatar-name">{props.name}</span>}>
@@ -74,6 +86,7 @@ export function Avatar(props: {
           <span class="interspan-avatar-marks">{props.marks}</span>
         </Show>
       </Show>
+      <Show when={props.presence}>{(presence) => <span class="interspan-visually-hidden" role="img" aria-label={presenceWord(presence())} />}</Show>
     </span>
   );
 }

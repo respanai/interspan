@@ -40,7 +40,7 @@
   cursor: default;
 }
 /* With no banner over the face, only what hangs on it needs room. */
-.interspan-decorations[data-part="face"] .interspan-decoration-option {
+.interspan-decorations[data-part="face"]:not(:has(.interspan-profile-banner)) .interspan-decoration-option {
   padding-block-start: var(--interspan-space-24);
 }
 /* The whole tile is the radio: pressed, focused and read as one. */

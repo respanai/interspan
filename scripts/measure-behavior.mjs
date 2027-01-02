@@ -155,6 +155,29 @@ const uses = {
     await is("At its start it lets the swipe through", same, "true true", await isOpen());
     await phone.close();
   },
+  async pageActions(p, is) {
+    await p.setViewportSize({ width: 1300, height: 800 });
+    const line = () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), middle = (t.top + t.bottom) / 2; return [...document.querySelectorAll(".interspan-page-actions .interspan-button, .interspan-page-actions .interspan-segmented, .interspan-page-actions .interspan-field")].every((e) => { const b = e.getBoundingClientRect(); return b.left > t.left && Math.abs((b.top + b.bottom) / 2 - middle) < 2; }); };
+    await is("On a desktop everything stands on the title's line", line, true);
+    await p.setViewportSize({ width: 390, height: 800 });
+    await p.waitForSelector(".interspan-page-actions-icons");
+    await is("On a phone its icons do", () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), icons = [...document.querySelectorAll(".interspan-page-actions-icons .interspan-button")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return [icons.length, icons.every((b, i) => b.left >= (i ? icons[i - 1].right : t.right) - 1 && Math.abs((b.top + b.bottom - t.top - t.bottom) / 2) < 2)].join(); }, "3,true");
+    await is("the last of them ending on the page's edge", () => { const icon = [...document.querySelectorAll(".interspan-page-actions-icons svg")].at(-1).getBoundingClientRect(), line = document.querySelector(".interspan-page-actions-line").getBoundingClientRect(); return Math.abs(icon.right - line.right) < 1; }, true);
+    await is("its target 8 past it, as far as a workspace's bar holds", () => Math.round(document.querySelector(".interspan-page-actions-icons").getBoundingClientRect().right - document.querySelector(".interspan-heading").getBoundingClientRect().right), 8);
+    await is("and nothing is wider than the phone", () => document.documentElement.scrollWidth, 390);
+    await is("A filter that is set marks its icon", () => document.querySelector(".interspan-page-actions-filter").dataset.set, "");
+    await p.getByRole("button", { name: "Filters" }).click();
+    await p.getByRole("menuitemradio", { name: "Everyone" }).first().click();
+    await is("and is chosen from its menu", () => window.told.join(), "owner all");
+    await p.getByRole("button", { name: "Search work" }).click();
+    await p.keyboard.type("a");
+    await is("The search opens under the title, ready to type in", () => window.told.at(-1), "query a");
+    await p.getByRole("button", { name: "Close search" }).click();
+    await is("and closes", () => document.querySelectorAll(".interspan-page-actions .interspan-field").length, 0);
+    await p.getByRole("button", { name: "More" }).click();
+    await p.getByRole("menuitem", { name: "New plan" }).click();
+    await is("Buttons without an icon are in one menu", () => window.told.at(-1), "new");
+  },
   async menuMark(p, is) {
     for (const width of [390, 800]) {
       await p.setViewportSize({ width, height: 800 });
@@ -416,6 +439,8 @@ const uses = {
     const parts = (id) => `${["input:checked", ".interspan-profile-banner", ".interspan-avatar-decoration"].map((part) => document.querySelectorAll(`#${id} ${part}`).length).join()} ${document.querySelector(`#${id} legend`).className}`;
     await is("A picker of the face has no banner, and no tile is picked for a mix", `(${parts})("face")`, "0,0,1 interspan-visually-hidden");
     await is("A picker of the banner leaves the face bare", `(${parts})("banner")`, "1,1,0 interspan-visually-hidden");
+    await is("With the other part, every face stands on the background they have", `(${parts})("face-on")`, "1,2,1 interspan-visually-hidden");
+    await is("And every background is behind the frame they have", `(${parts})("banner-behind")`, "1,1,2 interspan-visually-hidden");
     await p.evaluate(() => window.poll());
     await crown.click();
     await is("Once earned it can be picked", held, "crown");
@@ -1511,7 +1536,7 @@ const uses = {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);
     const tip = () => [...document.querySelectorAll(".interspan-chart-tip")].map((e) => [...e.children].map((part) => part.textContent).join(": ")).join();
     const steps = (i) => [...document.querySelectorAll("figure")[i].querySelectorAll(".interspan-chart-heat:not([data-band])")].map((e) => `${e.dataset.step}×${e.getAttribute("d").split("M").length - 1}`).join(" ");
-    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×184 2×72 3×72", 0);
+    await is("A huge day is of the best few and leaves the rest as they were", steps, "0×40 1×111 2×73 3×72 4×72", 0);
     await is("The best are drawn in three bands", () => [...document.querySelectorAll("figure")[0].querySelectorAll("[data-band]")].map((e) => e.dataset.band).join(), "0,1,2");
     await is("Days all alike are all the first step", steps, "0×367 1×2", 1);
     await is("A chart that loads is as tall as one that is drawn", () => [3, 4].map((i) => document.querySelectorAll(".interspan-chart-plot")[i].offsetHeight - document.querySelector(".interspan-chart-plot").offsetHeight).join(), "0,0");
@@ -1562,8 +1587,8 @@ const uses = {
   },
   async heatStandard(p, is) {
     const steps = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .interspan-chart-heat`)].map((e) => `${e.dataset.step}${e.dataset.band ? "" : ":" + (e.getAttribute("d").split("M").length - 1)}`).filter((step) => !step.startsWith("0")).join(" "), id);
-    await is("Against a standard, someone's own best day is no more than it is", (it) => it, "1:5 2:1", await steps("low"));
-    await is("A step begins at each third of the standard, and the bands at all of it", (it) => it, "1:1 2:2 3:2 4 4 4", await steps("high"));
+    await is("Against a standard, someone's own best day is no more than it is", (it) => it, "1:4 2:1 3:1", await steps("low"));
+    await is("Each step begins at half of the next, and the bands at all of the standard", (it) => it, "1:1 2:1 3:2 4:1 5 5 5", await steps("high"));
   },
   async heatYears(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });

@@ -36,6 +36,7 @@
 @import "./styles/link.css";
 @import "./styles/list.css";
 @import "./styles/one-time-code.css";
+@import "./styles/org-chart.css";
 @import "./styles/rename.css";
 @import "./styles/page.css";
 @import "./styles/theme.css";
@@ -83,6 +84,7 @@
 @import "./styles/dropzone.css";
 @import "./styles/file-button.css";
 @import "./styles/heading.css";
+@import "./styles/page-actions.css";
 @import "./styles/video.css";
 @import "./styles/message.css";
 @import "./styles/tool-chain.css";
