@@ -15,8 +15,10 @@ export type RadarChartProps = {
   data: RadarParts;
   /** What the chart is, for screen readers. */
   label: string;
-  /** Whose shape it is, and what the dashed hexagon halfway out stands for. */
+  /** Whose shape it is, and what the dashed hexagon halfway out stands for. With `against`, `middle` is whose shape that is. */
   names: { own: string; middle: string };
+  /** Someone else's six, in the same order: their shape is a line in ink, in place of the dashed hexagon. The numbers at the corners stay those of `data`. */
+  against?: RadarParts;
   /** The name of the one chosen. */
   value?: string;
   /** Given, each name is a button. */

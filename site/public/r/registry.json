@@ -2671,6 +2671,34 @@
       ]
     },
     {
+      "name": "interspan-presence-map",
+      "type": "registry:component",
+      "title": "Interspan presence-map",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/chart.json"
+      ],
+      "docs": "Import once, in the root layout: @/components/interspan/styles/presence-map.css.",
+      "files": [
+        {
+          "path": "packages/pages/src/presence-map.tsx",
+          "type": "registry:file",
+          "target": "components/interspan/presence-map.tsx"
+        },
+        {
+          "path": "packages/pages/src/presence-lines.ts",
+          "type": "registry:file",
+          "target": "components/interspan/presence-lines.ts"
+        },
+        {
+          "path": "packages/pages/src/styles/presence-map.css",
+          "type": "registry:file",
+          "target": "components/interspan/styles/presence-map.css"
+        }
+      ]
+    },
+    {
       "name": "interspan-radar-chart",
       "type": "registry:component",
       "title": "Interspan radar-chart",
@@ -2870,6 +2898,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://interspan.respan.ai/r/base.json",
+        "https://interspan.respan.ai/r/avatar.json",
         "https://interspan.respan.ai/r/chart.json"
       ],
       "docs": "Import once, in the root layout: .",

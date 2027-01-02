@@ -3004,7 +3004,7 @@
   "logo": {
    "required": false,
    "doc": "Whose it is, by its logo in place of the square: the agent at work on an item.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   }
  },
  "Rows": {
@@ -3275,7 +3275,7 @@
   "name": {
    "required": false,
    "doc": "One of the set.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   },
   "colored": {
    "required": false,
@@ -5020,6 +5020,11 @@
    "required": true,
    "doc": "Runs with whether you reacted.",
    "type": ""
+  },
+  "onShowPeople": {
+   "required": false,
+   "doc": "Opens who reacted, such as an Inspector with a view for each emoji. It runs when a finger rests on the reaction, on a right click and on the menu key. With `disabled` a press runs it too, as there is nothing else to do.",
+   "type": ""
   }
  },
  "MessageMedia": {
@@ -5075,7 +5080,7 @@
   "logo": {
    "required": false,
    "doc": "Whose it is, by its logo in place of the link mark: the agent of a thread.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   }
  },
  "LineChart": {
@@ -5381,6 +5386,33 @@
    "type": ""
   }
  },
+ "PresenceMap": {
+  "data": {
+   "required": true,
+   "doc": "When someone was there, in order, no two at once. It may run past midnight. Left out while loading: the chart keeps its box and shows nothing.",
+   "type": ""
+  },
+  "first": {
+   "required": true,
+   "doc": "The first day and the last, written \"2026-12-28\". The first is a Monday.",
+   "type": ""
+  },
+  "last": {
+   "required": true,
+   "doc": "",
+   "type": ""
+  },
+  "label": {
+   "required": true,
+   "doc": "What it shows, for screen readers and the data table behind it.",
+   "type": ""
+  },
+  "timeZone": {
+   "required": false,
+   "doc": "The time zone the days are counted in. Left out, it is the TimeZone around it, or where the reader is. Times are read with its name.",
+   "type": ""
+  }
+ },
  "ChartPanel": {
   "id": {
    "required": false,
@@ -5476,7 +5508,12 @@
   },
   "names": {
    "required": true,
-   "doc": "Whose shape it is, and what the dashed hexagon halfway out stands for.",
+   "doc": "Whose shape it is, and what the dashed hexagon halfway out stands for. With `against`, `middle` is whose shape that is.",
+   "type": ""
+  },
+  "against": {
+   "required": false,
+   "doc": "Someone else's six, in the same order: their shape is a line in ink, in place of the dashed hexagon. The numbers at the corners stay those of `data`.",
    "type": ""
   },
   "value": {
@@ -5504,7 +5541,7 @@
   "brand": {
    "required": false,
    "doc": "Drawn in this provider's own color.",
-   "type": "claude-code, codex, antigravity, openai, anthropic, google, mistral, meta, deepseek, xai, vercel"
+   "type": "meta, claude-code, codex, antigravity, openai, anthropic, google, mistral, deepseek, xai, vercel"
   },
   "label": {
    "required": false,
@@ -5722,6 +5759,28 @@
    "type": ""
   }
  },
+ "NextLevel": {
+  "label": {
+   "required": true,
+   "doc": "What it is, in a word or two.",
+   "type": ""
+  },
+  "value": {
+   "required": true,
+   "doc": "Where it stands.",
+   "type": ""
+  },
+  "next": {
+   "required": true,
+   "doc": "The next level.",
+   "type": ""
+  },
+  "how": {
+   "required": true,
+   "doc": "What takes it there, in a few words, with the amount now and then.",
+   "type": ""
+  }
+ },
  "Share": {
   "value": {
    "required": true,
@@ -5737,6 +5796,28 @@
    "required": false,
    "doc": "The whole is a goal: it can go past 100%.",
    "type": "boolean"
+  }
+ },
+ "Versus": {
+  "label": {
+   "required": true,
+   "doc": "What is compared, for screen readers.",
+   "type": ""
+  },
+  "own": {
+   "required": true,
+   "doc": "Who stands at the start, in blue.",
+   "type": ""
+  },
+  "other": {
+   "required": true,
+   "doc": "Who stands at the end, in ink.",
+   "type": ""
+  },
+  "rows": {
+   "required": true,
+   "doc": "A line each, in order.",
+   "type": ""
   }
  },
  "Progress": {

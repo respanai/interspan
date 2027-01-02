@@ -822,6 +822,14 @@ const uses = {
       return Math.abs(middle(".interspan-rows-brand > *") - middle(".interspan-rows-text")) <= 1;
     }), true);
   },
+  async stackedLimits(p, is) {
+    await is("Limits without room go under the titles", () => document.querySelectorAll(".interspan-rows[data-stacked]").length, 1);
+    await is("Their bars start on the titles' edge", () => [...document.querySelectorAll(".interspan-rows-meter-bar")].map((bar) => Math.round(bar.getBoundingClientRect().left - bar.closest("li").querySelector(".interspan-rows-title").getBoundingClientRect().left)).join(), "0,0,0");
+    await is("A row without a limit is as high as the others", () => new Set([...document.querySelectorAll(".interspan-rows li")].map((li) => Math.round(li.getBoundingClientRect().height))).size, 1);
+    await p.evaluate(() => { document.querySelector(".interspan-rows").parentElement.style.width = "900px"; });
+    await p.waitForFunction(() => !document.querySelector(".interspan-rows[data-stacked]"));
+    await is("With room they stand at the rows' end again", () => [...document.querySelectorAll(".interspan-rows-meter")].every((meter) => Math.abs(meter.getBoundingClientRect().right - meter.closest(".interspan-rows-body").getBoundingClientRect().right) < 0.5), true);
+  },
   async tabLinks(p, is) {
     const isWhole = () => {
       const row = document.querySelector(".interspan-tabs-list").getBoundingClientRect();
@@ -1136,6 +1144,44 @@ const uses = {
     await p.getByRole("menuitem", { name: "More reactions" }).click();
     await p.getByRole("button", { name: "Cat" }).click();
     await is("All the others open from its end", () => [window.told.at(-1), document.activeElement.textContent].join(), "c true,Actions");
+  },
+  async whoReacted(p, is) {
+    const seen = () => { const sheet = document.querySelector(".interspan-inspector-sheet"); return [window.told.join(), sheet.open ? sheet.querySelector('[aria-selected="true"]').textContent : "closed", document.querySelectorAll("[role=menu]").length].join(); };
+    await p.getByRole("button", { name: /^Ant/ }).click();
+    await is("A press on a reaction gives your own, and opens nothing", seen, "ant true,closed,0");
+    await p.getByRole("button", { name: /^Ant/ }).click({ button: "right" });
+    await is("A right click opens who reacted", seen, "ant true,show Ant,aAnt4,0");
+    await p.keyboard.press("Escape");
+    await p.getByRole("button", { name: /^Bee/ }).click();
+    await is("Where you can't react, a press opens it", seen, "ant true,show Ant,show Bee,bBee1,0");
+
+    const phone = await (await p.context().browser().newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true })).newPage();
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("whoReacted"));
+    const cdp = await phone.context().newCDPSession(phone);
+    const rest = async (on, ms) => {
+      const box = await on.boundingBox();
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
+      await phone.waitForTimeout(ms);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await phone.waitForTimeout(450);
+    };
+    await rest(phone.getByRole("button", { name: /^Ant/ }), 700);
+    await is("A finger that rests on a reaction opens who reacted, not the message's menu, and gives nothing", (it) => it, "show Ant,aAnt4,0", await phone.evaluate(seen));
+    await is("and selects no words", (it) => it, "", await phone.evaluate(() => getSelection().toString()));
+    const top = () => phone.evaluate(() => { const sheet = document.querySelector(".interspan-inspector-sheet").getBoundingClientRect(); return [Math.round(sheet.top), Math.round(innerHeight - sheet.bottom), sheet.top > 400].join(); });
+    const before = await top();
+    await is("It stands on the window's foot, as tall as it needs", (it) => it, "0,true", before.split(",").slice(1).join());
+    await phone.getByRole("tab", { name: /^Bee/ }).tap();
+    await is("A view with fewer people leaves the sheet as tall", (it) => it, before, await top());
+    await phone.touchscreen.tap(200, 100);
+    await phone.waitForTimeout(450);
+    await is("A tap beside it closes it", (it) => it, "show Ant,closed,0", await phone.evaluate(seen));
+    await rest(phone.getByRole("button", { name: /^Ant/ }), 60);
+    await is("A short tap still gives your own", (it) => it, "show Ant,ant true,closed,0", await phone.evaluate(seen));
+    await rest(phone.locator(".interspan-message-run-body"), 700);
+    await is("The message's own menu opens beside the reactions", (it) => it, "show Ant,ant true,closed,1", await phone.evaluate(seen));
+    await phone.context().close();
   },
   async emptyMenu(p, is) {
     const button = p.getByRole("button", { name: "Actions" });
@@ -1887,6 +1933,28 @@ const uses = {
     await is("And a word is never broken", () => { const range = document.createRange(); range.selectNodeContents(document.querySelector("dialog tbody tr").firstElementChild); return range.getClientRects().length; }, 1);
     await is("The table swipes for the rest", () => { const wrap = document.querySelector("dialog .interspan-table-wrap"); return wrap.scrollWidth > wrap.clientWidth; }, true);
   },
+  async presenceMap(p, is) {
+    const plot = p.locator(".interspan-chart-plot").first(), box = await plot.boundingBox();
+    const tip = () => document.querySelector(".interspan-chart-tip")?.textContent ?? "";
+    const at = async (hour, line) => { await p.mouse.move(box.x + (hour / 24) * box.width, box.y + line * 12 + Math.floor(line / 7) * 6 + 5); };
+    await is("A day has a line, and none to come has one", () => document.querySelector(".interspan-presence-day").getAttribute("d").split("M").length - 1, 10);
+    await is("A chart that loads is as tall as one that is drawn", () => new Set([...document.querySelectorAll(".interspan-chart-plot")].map((e) => e.offsetHeight)).size, 1);
+    await is("What runs past midnight is on both days", () => document.querySelector('[data-presence="active"]').getAttribute("d").split("M").length - 1, 5);
+    await is("However short, a stretch is a pixel wide", () => Math.min(...document.querySelector('[data-presence="active"]').getAttribute("d").match(/(?<=h)[\d.]+/g).map(Number)) >= 1, true);
+    await at(11, 1);
+    await is("A stretch says its times and where they are counted", tip, "Tue, Oct 27Active10:55 AM – 11:05 AM PDT");
+    await at(0.2, 2);
+    await is("One from the day before says all of it", tip, "Wed, Oct 28Active11:30 PM – 12:30 AM PDT");
+    await at(15, 1);
+    await is("Empty time says nothing", tip, "");
+    await plot.focus();
+    await p.keyboard.press("Home");
+    await p.keyboard.press("ArrowRight");
+    await is("The arrow keys go from one to the next", tip, "Tue, Oct 27Away11:05 AM – 12:00 PM PDT");
+    await p.keyboard.press("ArrowDown");
+    await is("And to the nearest on another day", tip, "Wed, Oct 28Active11:30 PM – 12:30 AM PDT");
+    await is("A table has how long each day was", () => document.querySelector("figure > .interspan-visually-hidden table").rows[2].textContent, "Tue, Oct 2740m55m");
+  },
   async radar(p, is) {
     const d = ([i, part]) => document.querySelectorAll(".interspan-radar")[i].querySelector(`.interspan-radar-${part}`)?.getAttribute("d");
     await is("A value is as far out as it is large, and none is past the edge", d, "M86.6 0L129.9 75L86.6 100L86.6 200L34.6 130L52 80Z", [0, "field"]);
@@ -1896,6 +1964,12 @@ const uses = {
     await is("A name at a side stands level with its corner", () => { const box = (e) => e.getBoundingClientRect(), svg = box(document.querySelector(".interspan-radar-svg")), part = box(document.querySelectorAll(".interspan-radar-part")[1]); return Math.abs(svg.top + svg.height / 4 - (part.top + part.bottom) / 2) < 8; }, true);
     await p.getByRole("button", { name: "C" }).click();
     await is("A name pressed is the one chosen", () => [...document.querySelectorAll('.interspan-radar-part[aria-pressed="true"]')].map((e) => e.textContent).join(), "C0");
+    await is("Someone else's shape takes the place of the dashed hexagon, open where it has no corner", () => { const line = [...document.querySelectorAll(".interspan-radar")].at(-1).querySelector(".interspan-radar-middle"); return `${line.getAttribute("d").split("M").length - 1} ${getComputedStyle(line).strokeDasharray}`; }, "4 none");
+    await is("And the corners keep their own numbers", () => { const numbers = (e) => [...e.querySelectorAll(".interspan-radar-value")].map((v) => v.textContent).join(); const all = [...document.querySelectorAll(".interspan-radar")]; return numbers(all.at(-1)) === numbers(all[0]); }, true);
+    await is("Two bars meet in the middle and are as long as their numbers", (row) => { const [[a, af], [b, bf]] = [...document.querySelectorAll(".interspan-versus-row")[row].querySelectorAll(".interspan-versus-track")].map((e) => [e.getBoundingClientRect(), e.firstElementChild.getBoundingClientRect()]); return [Math.round(b.left - a.right), a.top === b.top, Math.round(a.right - af.right), Math.round(bf.left - b.left), Math.round((100 * af.width) / a.width), Math.round((100 * bf.width) / b.width)].join(); }, "2,true,0,0,80,40", 0);
+    await is("The lower number steps back", () => [...document.querySelectorAll(".interspan-versus-value[data-behind]")].map((e) => e.textContent).join(), "40,—");
+    await is("A screen reader hears both by name", () => document.querySelectorAll(".interspan-versus-rows .interspan-visually-hidden")[1].textContent, "B: You 50, Ken 50");
+    await is("A next level reaches past the one now", () => { const w = (part) => document.querySelector(`.interspan-next-level-${part}`).getBoundingClientRect().width, all = document.querySelector(".interspan-next-level").offsetWidth; return [Math.round((100 * w("fill")) / all), Math.round((100 * w("step")) / all)].join(); }, "50,60");
   },
   async heat(p, is) {
     const plot = (i) => p.locator(".interspan-chart-plot").nth(i);

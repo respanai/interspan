@@ -123,8 +123,10 @@ type Viewed = {
 };
 
 /** A sheet from the side, over the page. */
-type Over = Shared & {
-  views?: never;
+type Over = (
+  | (Shared & { views?: never })
+  | ({ [K in keyof Omit<Shared, "title">]?: never } & Pick<Viewed, "title" | "views">)
+) & {
   /** Given, the inspector is a sheet over the page, and this says whether it is open. */
   open: boolean;
   /** Asks to close, for the page to set `open` to false: on the cross, Escape, or a press on the page behind. A page that
@@ -197,7 +199,7 @@ function Parts(props: Shared & { id: string; onClose?: () => void }) {
 }
 
 /** The names in the head, with the cross at their end, over the open view. */
-function Views(props: Viewed & { id: string }) {
+function Views(props: Pick<Viewed, "title" | "views" | "onClose"> & { id: string }) {
   return (
     <>
       <header class="interspan-inspector-head">
@@ -257,6 +259,7 @@ function OverInspector(props: Over) {
   const tools = nodes(() => props.tools);
   const onBack = hold(() => props.onBack);
   const body = nodes(() => props.children);
+  const views = hold(() => props.views);
   let isAsking = false;
   const ask = () => {
     if (!sheet.open) return;
@@ -314,8 +317,8 @@ function OverInspector(props: Over) {
       }}
       onKeyDown={(e) => stepSheet(e, e.currentTarget, props.onPrevious, props.onNext)}
     >
-      <div class="interspan-inspector">
-        <Parts
+      <div class="interspan-inspector" data-views={flag(views() !== undefined)}>
+        <Show when={views()} fallback={<Parts
           id={id}
           title={title() ?? ""}
           issue={issue()}
@@ -330,7 +333,9 @@ function OverInspector(props: Over) {
           onClose={ask}
         >
           {body()}
-        </Parts>
+        </Parts>}>
+          {(shown) => <Views title={title() ?? ""} views={shown()} id={id} onClose={ask} />}
+        </Show>
       </div>
     </dialog>
   );
@@ -342,7 +347,8 @@ function OverInspector(props: Over) {
  * The title, its line and the actions stay put; the sections scroll between them in their own box.
  * Sections part by a hairline and equal space, so no section sets its own gaps. Escape closes it while focus is inside.
  * On a sheet, Up and Down go to the thing before and after.
- * With `views` it is one panel for several things about the work, such as a chat's details and its threads, a tab for each.
+ * With `views` it is one panel for several things about the work, such as a chat's details and its threads, a tab for each. On a
+ * sheet they are lists of one kind, such as who reacted with each emoji.
  */
 export function Inspector(props: InspectorProps) {
   return (

@@ -11,6 +11,7 @@
 @import "./styles/compare.css";
 @import "./styles/chart.css";
 @import "./styles/heatmap.css";
+@import "./styles/presence-map.css";
 @import "./styles/radar-chart.css";
 @import "./styles/chart-panel.css";
 @import "./styles/choice.css";

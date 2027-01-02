@@ -184,10 +184,13 @@ import messagerun_quote from "./messagerun/quote";
 import messagerun_reactions from "./messagerun/reactions";
 import messagerun_stamps from "./messagerun/stamps";
 import messagerun_thread from "./messagerun/thread";
+import messagerun_who_reacted from "./messagerun/who-reacted";
 import meter_basic from "./meter/basic";
 import meter_goal from "./meter/goal";
+import meter_next_level from "./meter/next-level";
 import meter_pace from "./meter/pace";
 import meter_share from "./meter/share";
+import meter_versus from "./meter/versus";
 import mode_setting from "./mode/setting";
 import modeswitch_basic from "./modeswitch/basic";
 import monthcalendar_basic from "./monthcalendar/basic";
@@ -224,6 +227,7 @@ import picturecrop_basic from "./picturecrop/basic";
 import popover_basic from "./popover/basic";
 import popover_dialog from "./popover/dialog";
 import popover_inline from "./popover/inline";
+import presencemap_basic from "./presencemap/basic";
 import profilebanner_basic from "./profilebanner/basic";
 import profilebanner_card from "./profilebanner/card";
 import profilebanner_scenes from "./profilebanner/scenes";
@@ -242,6 +246,7 @@ import providerlogo_all from "./providerlogo/all";
 import providerlogo_inline from "./providerlogo/inline";
 import providerlogo_pictures from "./providerlogo/pictures";
 import quote_basic from "./quote/basic";
+import radarchart_against from "./radarchart/against";
 import radarchart_basic from "./radarchart/basic";
 import radarchart_choose from "./radarchart/choose";
 import radiogroup_basic from "./radiogroup/basic";
@@ -524,10 +529,13 @@ export const examples = {
   "messagerun/reactions": messagerun_reactions,
   "messagerun/stamps": messagerun_stamps,
   "messagerun/thread": messagerun_thread,
+  "messagerun/who-reacted": messagerun_who_reacted,
   "meter/basic": meter_basic,
   "meter/goal": meter_goal,
+  "meter/next-level": meter_next_level,
   "meter/pace": meter_pace,
   "meter/share": meter_share,
+  "meter/versus": meter_versus,
   "mode/setting": mode_setting,
   "modeswitch/basic": modeswitch_basic,
   "monthcalendar/basic": monthcalendar_basic,
@@ -564,6 +572,7 @@ export const examples = {
   "popover/basic": popover_basic,
   "popover/dialog": popover_dialog,
   "popover/inline": popover_inline,
+  "presencemap/basic": presencemap_basic,
   "profilebanner/basic": profilebanner_basic,
   "profilebanner/card": profilebanner_card,
   "profilebanner/scenes": profilebanner_scenes,
@@ -582,6 +591,7 @@ export const examples = {
   "providerlogo/inline": providerlogo_inline,
   "providerlogo/pictures": providerlogo_pictures,
   "quote/basic": quote_basic,
+  "radarchart/against": radarchart_against,
   "radarchart/basic": radarchart_basic,
   "radarchart/choose": radarchart_choose,
   "radiogroup/basic": radiogroup_basic,
