@@ -518,6 +518,13 @@
   .interspan-table-wrap {
     --interspan-table-edge: var(--interspan-layout-margin);
   }
+  /* In a message it ends where a bubble or a panel does. */
+  .interspan-message-run .interspan-table-wrap {
+    --interspan-table-edge: var(--interspan-message-bleed, var(--interspan-space-16));
+  }
+  .interspan-message-run[data-variant="bubble"] .interspan-table-wrap {
+    --interspan-table-edge: var(--interspan-space-16);
+  }
   .interspan-table :is(th, td):not(:first-child) {
     padding-inline-start: var(--interspan-space-12);
   }

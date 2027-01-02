@@ -42,7 +42,7 @@ const uses = {
   async phoneHeader(p, is) {
     await p.setViewportSize({ width: 390, height: 800 });
     const middle = (selector) => p.locator(selector).evaluate((e) => { const b = e.getBoundingClientRect(); return Math.round(b.top + b.height / 2); });
-    const row = 32;
+    const row = 23;
     for (const [name, selector] of [["title", ".interspan-heading-title"], ["way back", ".interspan-page-main .interspan-heading-back"], ["menu", ".interspan-header-menu"]]) {
       const at = await middle(selector);
       await is(`The ${name} stands on the row's middle`, ([at, row]) => Math.abs(at - row) <= 1, true, [at, row]);
@@ -69,12 +69,38 @@ const uses = {
       const header = document.querySelector(".interspan-header"), box = header.getBoundingClientRect(), reaches = (part) => { const s = getComputedStyle(header, part); return parseFloat(s.left) === -box.left && parseFloat(s.right) === -box.left; };
       return [box.left > 0, reaches("::before"), reaches("::after"), document.documentElement.scrollWidth <= window.innerWidth].join();
     }, "true,true,true,true");
-    await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 64].join(); }, "true,true");
+    await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 45].join(); }, "true,true");
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has the logo at its head", logo, true);
     await p.keyboard.press("Escape");
     await p.setViewportSize({ width: 800, height: 800 });
     await is("From a tablet up the header is the bar", () => [document.querySelector(".interspan-header > .interspan-header-home").checkVisibility(), document.querySelector(".interspan-heading-title").getBoundingClientRect().height > 0].join(), "true,true");
+  },
+  async phoneBar(p, is) {
+    const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("phoneBar"));
+    await phone.getByLabel("Message", { exact: true }).tap();
+    const same = (it) => it;
+    /** The bar's foot, its title's middle and size, its last mark's middle and end, and the words' two edges. */
+    const bar = (title, last, body) => phone.evaluate(([title, last, body]) => {
+      const box = (s) => [...document.querySelectorAll(s)].at(-1).getBoundingClientRect(), middle = (r) => Math.round(r.top + r.height / 2);
+      const mark = box(last), at = box(title), b = box(body);
+      return `title ${middle(at)} ${getComputedStyle(document.querySelector(title)).fontSize}, mark ${middle(mark)}, edges ${Math.round(b.left)} ${Math.round(b.right)}`;
+    }, [title, last, body]);
+    const page = await bar(".interspan-heading-title", ".interspan-heading-actions .interspan-button", ".interspan-agent-workspace-prompt .interspan-promptbox");
+    await is("A page's edges on a phone", same, "title 23 18px, mark 23, edges 16 374", page);
+    await phone.evaluate(() => window.openThread());
+    await phone.locator(".interspan-inspector").waitFor();
+    const thread = await bar(".interspan-inspector-head h2", ".interspan-inspector-close", ".interspan-inspector .interspan-promptbox");
+    await is("The thread's are the same", same, page.replace(/23/g, "22"), thread.replace(/23/g, "22"));
+    await is("and its bar is as high", same, 45, await phone.evaluate(() => Math.round(document.querySelector(".interspan-inspector-head").getBoundingClientRect().height)));
+    await phone.getByLabel("Reply", { exact: true }).tap();
+    await phone.locator(".interspan-inspector-close").tap();
+    await phone.locator(".interspan-inspector").waitFor({ state: "detached" });
+    await is("Leaving it leaves the chat's field alone, or a keyboard would come up", same, false, await phone.evaluate(() => document.activeElement.matches("textarea")));
+    await is("and its bar where it was", same, page, await bar(".interspan-heading-title", ".interspan-heading-actions .interspan-button", ".interspan-agent-workspace-prompt .interspan-promptbox"));
+    await phone.close();
   },
   async profileHeader(p, is) {
     const width = (selector) => p.locator(selector).first().evaluate((e) => e.getBoundingClientRect().width), face = ".interspan-profile-header .interspan-avatar-mark";
@@ -330,7 +356,7 @@ const uses = {
     await is("It says its word, and stands after the title, at the row's end", () => {
       const box = (selector) => document.querySelector(selector).getBoundingClientRect();
       const b = box(".interspan-header .interspan-update"), title = box(".interspan-heading-title"), row = box(".interspan-page-main");
-      return [document.querySelector(".interspan-header .interspan-update-name").checkVisibility(), title.right <= b.left, Math.abs(b.right - row.right) <= 1, Math.abs(b.top + b.height / 2 - 32) <= 1].join();
+      return [document.querySelector(".interspan-header .interspan-update-name").checkVisibility(), title.right <= b.left, Math.abs(b.right - row.right) <= 1, Math.abs(b.top + b.height / 2 - 23) <= 1].join();
     }, "true,true,true,true");
     await is("The page's icons end before it, targets and all", () => getComputedStyle(document.querySelector(".interspan-page")).getPropertyValue("--interspan-page-hang").trim(), "0%");
     await p.getByRole("button", { name: "Menu" }).click();
@@ -357,9 +383,9 @@ const uses = {
     await is("On a phone the open menu has one", (n) => n, 1, await action.count());
     await p.waitForFunction(() => document.querySelector(".interspan-menu").getAnimations().length === 0);
     const foot = () => { const b = document.querySelector(".interspan-menu-main > .interspan-button").getBoundingClientRect(); return [b.left, b.height, innerHeight - b.bottom].map(Math.round).join(); };
-    await is("at its foot, on the margin, a target high", foot, "24,44,16");
+    await is("at its foot, on the margin, a target high", foot, "16,44,16");
     await p.evaluate(() => { const list = document.querySelector(".interspan-menu .interspan-nav ul:last-of-type"); for (let i = 0; i < 40; i++) list.append(list.lastElementChild.cloneNode(true)); });
-    await is("where it holds while the places scroll", foot, "24,44,16");
+    await is("where it holds while the places scroll", foot, "16,44,16");
     await p.evaluate(() => { const menu = document.querySelector(".interspan-menu"); menu.scrollTop = menu.scrollHeight; });
     await is("and the last place scrolls clear of it", () => [...document.querySelectorAll(".interspan-menu .interspan-nav a")].pop().getBoundingClientRect().bottom < document.querySelector(".interspan-menu-main > .interspan-button").getBoundingClientRect().top, true);
     await action.click();
@@ -1621,6 +1647,21 @@ const uses = {
     await is("The last name comes into view", () => { const tab = document.activeElement.getBoundingClientRect(); return `${document.activeElement.textContent} ${tab.right <= document.querySelector(".interspan-inspector-close").getBoundingClientRect().left + 8}`; }, "Activity true");
     await p.getByRole("button", { name: "Close", exact: true }).click();
     await is("The cross closes it", () => window.told, "closed");
+  },
+  // On a phone nothing of a message reaches past the margin beside it, so what scrolls the messages never slides sideways.
+  async panelMessages(p, is) {
+    const same = (it) => it;
+    const phone = await p.context().browser().newPage({ viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("panelMessages"));
+    await phone.locator(".interspan-message-run[data-long-press-area]").nth(1).waitFor();
+    const seen = await phone.evaluate(() => {
+      const log = document.querySelector("#log"), tables = [...log.querySelectorAll(".interspan-table-wrap")];
+      return { over: log.scrollWidth - log.clientWidth, swipes: tables.every((table) => table.scrollWidth > table.clientWidth) };
+    });
+    await is("Messages in a panel are no wider than it", same, 0, seen.over);
+    await is("A wide table in a message scrolls in itself", same, true, seen.swipes);
+    await phone.close();
   },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
