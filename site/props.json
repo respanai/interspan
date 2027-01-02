@@ -207,6 +207,11 @@
    "required": true,
    "doc": "",
    "type": ""
+  },
+  "icon": {
+   "required": false,
+   "doc": "Before the name, for a service the part is about: its BrandMark.",
+   "type": ""
   }
  },
  "Separator": {
@@ -3272,7 +3277,7 @@
   "name": {
    "required": true,
    "doc": "One of the set.",
-   "type": "x, google, github, linkedin, youtube, reddit, instagram, slack, discord"
+   "type": "x, google, gmail, google-calendar, claude, github, linkedin, youtube, reddit, instagram, slack, discord, linear"
   },
   "decorative": {
    "required": false,
@@ -3513,6 +3518,11 @@
   "avatar": {
    "required": false,
    "doc": "Before the title, for a page about a person: their Avatar, so that picture and name are one.",
+   "type": ""
+  },
+  "icon": {
+   "required": false,
+   "doc": "Before the title, for a part about a brand or a service: its BrandMark.",
    "type": ""
   },
   "rename": {

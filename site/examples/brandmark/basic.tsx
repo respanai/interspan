@@ -1,4 +1,4 @@
-import { BrandMark, Button, Row, Stack } from "interspan/pages";
+import { BrandMark, Button, Row, Stack, Text } from "interspan/pages";
 
 export default function BrandMarkBasic() {
   return (
@@ -14,6 +14,11 @@ export default function BrandMarkBasic() {
       <Row>
         {([["x", "X"], ["linkedin", "LinkedIn"], ["youtube", "YouTube"], ["reddit", "Reddit"], ["instagram", "Instagram"]] as const).map(([name, label]) => (
           <Button key={name} size="small" variant="plain" icon={<BrandMark name={name} decorative />} label={label} href={`https://example.com/${name}`} />
+        ))}
+      </Row>
+      <Row gap={16}>
+        {(["linear", "google-calendar", "gmail", "claude"] as const).map((name) => (
+          <Text key={name}><BrandMark name={name} /></Text>
         ))}
       </Row>
     </Stack>

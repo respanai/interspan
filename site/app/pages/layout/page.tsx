@@ -36,6 +36,7 @@ export default function Page() {
       </Section>
       <Section name="Wide section">
         <Example name="layout/wide" />
+        <Example name="layout/service" />
         <Text size="body">
           For a table or a chart on a data page. With no action, a Toolbar it opens with shares the name’s line. A Heading
           inside is read out one level under the name.
@@ -91,6 +92,7 @@ export default function Page() {
             rows={[
               ["name", "Heads column 1. The part fills columns 2 to 4."],
               ["wide", "The name over the part, at the whole width"],
+              ["icon", "Before the name, for a service: its BrandMark. With wide"],
               ["count", "How many it holds, after the name. With wide"],
               ["badge", "What it stands at, after the name. With wide"],
               ["action", "One button at the end of the name’s line. With wide"],
