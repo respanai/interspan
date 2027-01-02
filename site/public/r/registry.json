@@ -1101,6 +1101,11 @@
           "target": "components/interspan/menu.tsx"
         },
         {
+          "path": "packages/pages/src/long-press.ts",
+          "type": "registry:file",
+          "target": "components/interspan/long-press.ts"
+        },
+        {
           "path": "packages/pages/src/tab-stops.ts",
           "type": "registry:file",
           "target": "components/interspan/tab-stops.ts"

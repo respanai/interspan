@@ -1196,6 +1196,13 @@
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
+/* No button stands there where a resting finger opens the menu. */
+@media (hover: none), (pointer: coarse) {
+  .interspan-nav ul > li[data-actions] > a,
+  .interspan-sidebar .interspan-nav li[data-actions] > a {
+    padding-inline-end: var(--interspan-space-8);
+  }
+}
 .interspan-nav-actions {
   position: relative;
   justify-self: end;

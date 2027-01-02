@@ -15,6 +15,7 @@ export default function Page() {
     <Section name="Honors"><Example name="messagerun/honors" /></Section>
     <Section name="A thread"><Example name="messagerun/thread" /></Section>
     <Section name="Reactions"><Text>Give EmojiPicker the groups your app supports. Pass quick reactions and the current person’s selections. Choosing the same reaction twice leaves it selected.</Text><Example name="messagerun/reactions" /></Section>
+    <Section name="Long press"><Text>On touch, give the message one Menu with longPress. Its button steps out of sight, and a finger that rests on the message opens the menu from the window’s foot. Put Copy text in it: a resting finger no longer selects words.</Text><Example name="messagerun/long-press" /></Section>
     <Section name="Identity"><Text>Keep the displayed author separate from the avatar identity. A turn labelled “You” still uses the person’s name or email for its initials. Put agent and model information in the quiet tag.</Text></Section>
     <Section name="Props"><Props
         of="MessageRun"
@@ -43,7 +44,7 @@ export default function Page() {
           rows={[
             ["children", "One message, attachment or tool call"],
             ["actions", "Controls on the message, shown on hover and focus, always on touch"],
-            ["floatingActions", "A toolbar over the message’s top edge on hover or focus, at the end of the name’s line. It takes no room. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest."],
+            ["floatingActions", "A toolbar over the message’s top edge on hover or focus, at the end of the name’s line. It takes no room. On touch it stands beside the message’s first line, so give it one mark: a Menu with its reactions and the rest, or with longPress none."],
             ["thread", "The MessageThread that hangs from it"],
             ["reactions", "MessageReactions, on the footer’s line"],
             ["meta", "A time, or other short context"],

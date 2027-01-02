@@ -424,7 +424,7 @@ function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; is
   });
   const onPointerDown = (e: PointerEvent) => {
     swiped = false;
-    if (e.pointerType !== "touch") return;
+    if (e.pointerType !== "touch" || !props.item.actions?.length) return;
     const open = row.hasAttribute("data-swiped") ? -actionsWidth() : 0;
     drag = { x: e.clientX, y: e.clientY, at: open, open, moved: false };
   };
@@ -497,7 +497,7 @@ function ActingRow(props: { item: RowOpen; rails: Rail[]; isCurrent: boolean; is
           )}
         </For>
         <Show when={props.item.menu?.length}>
-          <Menu icon={more()} label={say("More")} align="end" items={props.item.menu ?? []} />
+          <Menu longPress icon={more()} label={say("More")} align="end" items={props.item.menu ?? []} />
         </Show>
       </span>
       <Show when={props.item.avatar?.preview}>{(preview) => <PartCard over={PERSON} focus="button">{preview()}</PartCard>}</Show>

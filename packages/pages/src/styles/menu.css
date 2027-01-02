@@ -124,4 +124,71 @@
     block-size: var(--interspan-size-target);
   }
 }
+/* What a resting finger opens: the browser's own answers to it, selected words, a link's preview and a lifted picture, would cover the
+   sheet. In a row the button is only there for a screen reader. */
+@media (hover: none), (pointer: coarse) {
+  [data-long-press-area] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :is(.interspan-nav-actions, .interspan-rows-actions) > .interspan-menu-opener[data-long-press] {
+    position: absolute;
+    min-inline-size: 0;
+    min-block-size: 0;
+    inline-size: var(--interspan-size-line);
+    block-size: var(--interspan-size-line);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .interspan-nav li:has(> .interspan-nav-actions > [data-long-press][aria-expanded="true"]) {
+    background: var(--interspan-color-bg-selected);
+  }
+  .interspan-rows li:has(> .interspan-rows-actions > [data-long-press][aria-expanded="true"]) {
+    --interspan-rows-rest: var(--interspan-color-bg-selected);
+  }
+}
+/* A long press opens the menu as a sheet on the window's foot, a thumb away, over a dialog's veil. */
+.interspan-picker-panel[data-sheet] {
+  inset: auto 0 0;
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: calc(var(--interspan-space-168) * 3);
+  max-block-size: 80dvh;
+  border-width: var(--interspan-size-line) 0 0;
+  padding-block-end: env(safe-area-inset-bottom);
+  --interspan-from: 0 100%;
+}
+.interspan-picker-panel[data-sheet]::backdrop {
+  background: var(--interspan-color-bg-overlay);
+  opacity: var(--interspan-opacity-veil);
+}
+/* What a finger drags it away by. */
+.interspan-picker-panel[data-sheet]::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  inline-size: var(--interspan-space-40);
+  block-size: var(--interspan-space-4);
+  margin-block: var(--interspan-space-8) var(--interspan-space-4);
+  background: var(--interspan-color-border-strong);
+}
+.interspan-picker-panel[data-sheet] > .interspan-picker-list {
+  max-block-size: none;
+}
+.interspan-picker-panel[data-sheet] .interspan-menu-item {
+  min-block-size: var(--interspan-size-target);
+  padding-inline: var(--interspan-layout-margin);
+}
+/* A finger has picked nothing yet, so no row starts lit. Keys light theirs. */
+:root:not([data-input="keyboard"]) .interspan-picker-panel[data-sheet] :is(.interspan-menu-item, .interspan-menu-reactions > button):not(:active, [aria-checked="true"]):focus-visible {
+  background: none;
+  outline: none;
+}
+.interspan-picker-panel[data-sheet] .interspan-menu-heading {
+  padding-inline: var(--interspan-layout-margin);
+}
+.interspan-picker-panel[data-sheet] .interspan-menu-reactions {
+  padding: 0 var(--interspan-space-8) var(--interspan-space-8);
+}
 }

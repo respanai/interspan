@@ -40,6 +40,7 @@ export default function Page() {
           ["items[].disabled", "Shown and read out, not pressed.", "false"],
           ["items[].keys", "The keys that do the same, by name. The page listens for them."],
           ["reactions", "quick, groups, selected and onChange: a row of emoji over a message’s actions, with all the others at its end. Five fit a phone."],
+          ["longPress", "For a message. On touch no button is in view, and a finger that rests on the message opens the menu as a sheet from the window’s foot."],
           ["align", "start, or end for a menu at the end of a row, such as a header’s.", "start"],
           ["items[].danger", "Use for destructive actions that open a confirmation.", "false"],
           ["size", "small, large", "small"],
