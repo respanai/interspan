@@ -139,6 +139,7 @@ const uses = {
     await p.setViewportSize({ width: 390, height: 800 });
     await p.waitForSelector(".interspan-page-actions-icons");
     await is("On a phone its icons do", () => { const t = document.querySelector(".interspan-heading-title").getBoundingClientRect(), icons = [...document.querySelectorAll(".interspan-page-actions-icons .interspan-button")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return [icons.length, icons.every((b, i) => b.left >= (i ? icons[i - 1].right : t.right) - 1 && Math.abs((b.top + b.bottom - t.top - t.bottom) / 2) < 2)].join(); }, "3,true");
+    await is("the last of them ending on the page's edge", () => { const icon = [...document.querySelectorAll(".interspan-page-actions-icons svg")].at(-1).getBoundingClientRect(), line = document.querySelector(".interspan-page-actions-line").getBoundingClientRect(); return Math.abs(icon.right - line.right) < 1; }, true);
     await is("and nothing is wider than the phone", () => document.documentElement.scrollWidth, 390);
     await is("A filter that is set marks its icon", () => document.querySelector(".interspan-page-actions-filter").dataset.set, "");
     await p.getByRole("button", { name: "Filters" }).click();

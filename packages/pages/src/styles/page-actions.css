@@ -18,7 +18,8 @@
     align-self: center;
     display: flex;
     margin-block: calc((1cap - var(--interspan-size-target)) / 2);
-    margin-inline-end: var(--interspan-page-tools, 0%);
+    /* The last icon, not its target, ends on the page's edge. What the header keeps at the line's end stands clear of it. */
+    margin-inline-end: calc(var(--interspan-page-tools, 0%) - var(--interspan-page-hang, calc((var(--interspan-size-target) - var(--interspan-size-icon)) / 2)));
   }
   .interspan-page:is([data-layout="app"], [data-layout="screen"]) .interspan-page-actions-icons .interspan-button[data-icon-only] {
     justify-content: center;
@@ -31,9 +32,10 @@
     grid-column: 1 / -1;
     margin-block-start: var(--interspan-space-16);
   }
-  /* Something is left out: the mark is filled, as a chosen option is. */
-  .interspan-page-actions-filter[data-set] .interspan-button[data-icon-only] {
-    background: var(--interspan-color-bg-selected);
+  /* Something is left out: the mark is filled, as a chosen option is, close around the icon so it stays off the one beside it. */
+  .interspan-page-actions .interspan-page-actions-icons .interspan-page-actions-filter[data-set] .interspan-button[data-icon-only] {
+    padding: var(--interspan-space-8);
+    background: var(--interspan-color-bg-selected) content-box;
   }
 }
 }
