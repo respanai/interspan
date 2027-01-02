@@ -1648,6 +1648,21 @@ const uses = {
     await p.getByRole("button", { name: "Close", exact: true }).click();
     await is("The cross closes it", () => window.told, "closed");
   },
+  // On a phone nothing of a message reaches past the margin beside it, so what scrolls the messages never slides sideways.
+  async panelMessages(p, is) {
+    const same = (it) => it;
+    const phone = await p.context().browser().newPage({ viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true });
+    await phone.goto(p.url());
+    await phone.evaluate(() => window.show("panelMessages"));
+    await phone.locator(".interspan-message-run[data-long-press-area]").nth(1).waitFor();
+    const seen = await phone.evaluate(() => {
+      const log = document.querySelector("#log"), tables = [...log.querySelectorAll(".interspan-table-wrap")];
+      return { over: log.scrollWidth - log.clientWidth, swipes: tables.every((table) => table.scrollWidth > table.clientWidth) };
+    });
+    await is("Messages in a panel are no wider than it", same, 0, seen.over);
+    await is("A wide table in a message scrolls in itself", same, true, seen.swipes);
+    await phone.close();
+  },
   // In a Dialog on a phone: no word is broken, a time never is, and the table swipes.
   async phoneGaps(p, is) {
     const phone = await p.context().browser().newPage({ viewport: { width: 390, height: 1600 }, hasTouch: true });

@@ -146,7 +146,8 @@
     -webkit-user-select: text;
     user-select: text;
   }
-  /* A message's whole line answers a finger, also under the picture, in the page's margin and halfway to the next one. */
+  /* A message's whole line answers a finger, also under the picture, in the margin beside it and halfway to the next one. It
+     stays inside that margin: past it, what scrolls the messages would also slide sideways. */
   .interspan-message-run[data-long-press-area] {
     position: relative;
     isolation: isolate;
@@ -155,7 +156,7 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: calc(var(--interspan-space-12) * -1) calc(var(--interspan-layout-margin) * -1);
+    inset: calc(var(--interspan-space-12) * -1) calc(-1 * var(--interspan-message-bleed, var(--interspan-space-16)));
   }
   /* What a finger rests on, and what the open sheet is for, is filled as under a pointer. */
   [data-sheet-open] > :first-child,

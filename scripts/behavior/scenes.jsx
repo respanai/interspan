@@ -874,6 +874,16 @@ const scenes = {
     );
   },
   // More facts than a panel with tabs is tall, and a tab whose facts fit.
+  // Messages in a panel whose margin is narrower than the page's, with a table wider than a phone.
+  panelMessages: () => (
+    <div id="log" style={{ padding: "16px", overflowY: "auto", height: "600px" }}>
+      {["bubble", "plain"].map((variant) => (
+        <I.MessageRun role="user" author="Mara" variant={variant} actions={<I.Menu label="Actions" longPress items={[{ name: "Reply", onSelect: nothing }]} />}>
+          <I.Table label="Wide" columns={Array.from({ length: 9 }, (_, at) => `Column ${at}`)} rows={[Array.from({ length: 9 }, (_, at) => `some value ${at}`)]} />
+        </I.MessageRun>
+      ))}
+    </div>
+  ),
   panelViews() {
     const [view, set] = useValue("Details");
     const facts = (count) => Array.from({ length: count }, (_, i) => <I.InspectorSection name={`Part ${i + 1}`}><Button size="small" onClick={nothing}>{`Change ${i + 1}`}</Button></I.InspectorSection>);
