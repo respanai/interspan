@@ -114,6 +114,7 @@ Read a component's page before using it, for its props and examples: https://int
 - [Avatar](https://interspan.respan.ai/pages/avatar.md): The square mark of a person, an agent or the system.
 - [Award](https://interspan.respan.ai/pages/award.md): Something earned, on a profile, a board or after a name.
 - [BrandMark](https://interspan.respan.ai/pages/brand-mark.md): The mark of a site people sign in with, connect or follow you on.
+- [CountryFlag](https://interspan.respan.ai/pages/country-flag.md): A country’s flag, for where someone or something is.
 - [Diagram](https://interspan.respan.ai/pages/diagram.md): A drawing from Mermaid text, in the page’s own type and colors.
 - [EmptyState](https://interspan.respan.ai/pages/empty-state.md): An empty screen with one clear next step.
 - [Figure](https://interspan.respan.ai/pages/figure.md): A picture or a silent loop, with its caption.

@@ -27,7 +27,7 @@ export default function Page() {
           ["size", "icon among icons, with one letter, small in a line of text, large beside a name and its description, profile at the head of a person’s page or card."],
           ["round", "A circle, for a face among round ones."],
           ["presence", "Whether they are here now, as a dot on the corner: active, away or offline. The word is read out."],
-          ["place", "Where they are, as a small flag on the corner: { flag, name }. flag is its emoji, name is read out. It takes no room."],
+          ["place", "Where they are, as a CountryFlag after the name: { country, label }. The flag never stands alone on a line."],
           ["decoration", "Something earned, hung over the edge: { art, tier }. art is laurel, crown, flame, leaves, bolts or stars in the colors of its tier, an Award’s, or harvest, blossom, fireflies, snowfall, neon, drones, orbit, code, drip, arcade, dragon, train, daylight, cat, ribbon, critters or otter in colors of its own. It takes no room. At size profile it moves for five seconds, then under a pointer; smaller, only under a pointer."],
           ["showName", "Sets the name beside the mark."],
           ["description", "More on it, beside the name: a role, a handle."],

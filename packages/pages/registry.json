@@ -1072,6 +1072,14 @@
         "button"
       ]
     },
+    "country-flag": {
+      "files": [
+        "country-flag.tsx",
+        "flag-art.ts",
+        "pixels.ts",
+        "styles/country-flag.css"
+      ]
+    },
     "avatar": {
       "files": [
         "avatar.tsx",
@@ -1092,6 +1100,9 @@
         "pixels.ts",
         "styles/avatar.css",
         "styles/pixels.css"
+      ],
+      "needs": [
+        "country-flag"
       ]
     },
     "avatar-stack": {

@@ -1,0 +1,36 @@
+{
+  "name": "interspan-country-flag",
+  "type": "registry:component",
+  "title": "Interspan country-flag",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://interspan.respan.ai/r/base.json"
+  ],
+  "docs": "Import once, in the root layout: @/components/interspan/styles/country-flag.css.",
+  "files": [
+    {
+      "path": "packages/pages/src/country-flag.tsx",
+      "type": "registry:file",
+      "target": "components/interspan/country-flag.tsx",
+      "content": "import { flagPaths, type FlagCountry } from \"./flag-art\";\n\n/**\n * A country's flag, for where someone or something is. All are drawn in one set, pixel by pixel, with a hairline around\n * them, so they look the same on every device. A country outside the set is a type error.\n */\nexport function CountryFlag(props: {\n  country: FlagCountry;\n  /** The place, read out and under the pointer: a city or the country. */\n  label: string;\n}) {\n  return (\n    <svg className=\"interspan-country-flag\" viewBox=\"0 0 13 9\" shapeRendering=\"crispEdges\" role=\"img\" aria-label={props.label}>\n      <title>{props.label}</title>\n      {flagPaths(props.country).map(({ fill, d }) => <path key={fill} fill={fill} d={d} />)}\n    </svg>\n  );\n}\n"
+    },
+    {
+      "path": "packages/pages/src/flag-art.ts",
+      "type": "registry:file",
+      "target": "components/interspan/flag-art.ts",
+      "content": "// Flags, 13 by 9, one letter a pixel. Their own colors, calmed, so a page full of them stays quiet beside faces and words.\nimport { paintedPaths } from \"./pixels\";\n\nconst COLORS = { r: \"#b5524b\", b: \"#46557f\", w: \"#f4f2ec\", o: \"#dd9a5b\", g: \"#5f8f68\", y: \"#e6c269\" };\n\nconst ROWS = {\n  cn: [\n    \"rrrrrrrrrrrrr\",\n    \"rrryrryrrrrrr\",\n    \"rryyyrrrrrrrr\",\n    \"rrryrrryrrrrr\",\n    \"rrrrrrrrrrrrr\",\n    \"rrrrrryrrrrrr\",\n    \"rrrrrrrrrrrrr\",\n    \"rrrrrrrrrrrrr\",\n    \"rrrrrrrrrrrrr\",\n  ],\n  in: [\n    \"ooooooooooooo\",\n    \"ooooooooooooo\",\n    \"ooooooooooooo\",\n    \"wwwwwwbwwwwww\",\n    \"wwwwwbwbwwwww\",\n    \"wwwwwwbwwwwww\",\n    \"ggggggggggggg\",\n    \"ggggggggggggg\",\n    \"ggggggggggggg\",\n  ],\n  us: [\n    \"bbbbbbrrrrrrr\",\n    \"bwbwbbwwwwwww\",\n    \"bbwbwbrrrrrrr\",\n    \"bwbwbbwwwwwww\",\n    \"bbbbbbrrrrrrr\",\n    \"wwwwwwwwwwwww\",\n    \"rrrrrrrrrrrrr\",\n    \"wwwwwwwwwwwww\",\n    \"rrrrrrrrrrrrr\",\n  ],\n} as const;\n\n/** The countries there is a flag for, by their two letters. */\nexport type FlagCountry = keyof typeof ROWS;\n/** A flag as one path a color. */\nexport const flagPaths = (country: FlagCountry) => paintedPaths(ROWS[country] as unknown as string[], COLORS);\n"
+    },
+    {
+      "path": "packages/pages/src/pixels.ts",
+      "type": "registry:file",
+      "target": "components/interspan/pixels.ts",
+      "content": "// Pixel pictures, 16 by 16: an Award's, and what hangs on an Avatar. d the edge, b the body, l the light, a dot nothing.\n\nconst shades = { d: \"edge\", b: \"body\", l: \"light\" } as const;\n\n/** How hard it was to earn, which is its color. Each is plainly worth more than the last: common a dull brown, rare blue, epic purple over pink, legendary all of them and teal in bands. */\nexport type AwardTier = \"common\" | \"rare\" | \"epic\" | \"legendary\";\n\n/** One path: a shade and, in a picture of many colors, which of them. */\nexport type PixelPath = { shade: (typeof shades)[keyof typeof shades]; band?: number; d: string };\n\n/** The three bands of what is legendary, corner to corner: 0 pink, 1 purple, 2 teal. A Heatmap's best cells take them too. */\nexport const legendaryBand = (x: number, y: number) => Math.floor((x + y) / 3) % 3;\n\n/** Which of its tier's colors a pixel takes. A legendary edge is ink all round, so the shape holds at the smallest size. */\nfunction bandOf(rows: string[], tier: AwardTier | undefined, key: string, x: number, y: number) {\n  if (tier === \"epic\") {\n    const drawn = rows.flatMap((row, i) => (/[dbl]/.test(row) ? [i] : []));\n    return y * 2 < drawn[0]! + drawn.at(-1)! + 1 ? 0 : 1;\n  }\n  return tier === \"legendary\" && key !== \"d\" ? legendaryBand(x, y) : undefined;\n}\n\nconst drawn = new Map<string[], Map<AwardTier | undefined, PixelPath[]>>();\n/** A picture as one path a shade and color, each run of equal pixels a bar of its own. A picture is worked out once. */\nexport function pixelPaths(rows: string[], tier?: AwardTier) {\n  const known = drawn.get(rows) ?? new Map<AwardTier | undefined, PixelPath[]>();\n  drawn.set(rows, known);\n  const made = known.get(tier);\n  if (made) return made;\n  const paths = new Map<string, PixelPath>();\n  rows.forEach((row, y) => {\n    for (let x = 0; x < row.length; ) {\n      const key = row[x] as keyof typeof shades;\n      const band = bandOf(rows, tier, key, x, y);\n      const start = x;\n      while (x < row.length && row[x] === key && bandOf(rows, tier, key, x, y) === band) x++;\n      if (!shades[key]) continue;\n      const name = `${key}${band ?? \"\"}`;\n      const path = paths.get(name) ?? { shade: shades[key], band, d: \"\" };\n      path.d += `M${start} ${y}h${x - start}v1h-${x - start}z`;\n      paths.set(name, path);\n    }\n  });\n  const all = [...paths.values()];\n  known.set(tier, all);\n  return all;\n}\n\nconst painted = new Map<string[], { fill: string; d: string }[]>();\n/** A picture in colors of its own as one path a color. `colors` says which each letter is. */\nexport function paintedPaths(rows: string[], colors: Record<string, string>) {\n  const known = painted.get(rows);\n  if (known) return known;\n  const made = Object.entries(colors).map(([key, fill]) => ({\n    fill,\n    d: rows.flatMap((row, y) => [...row.matchAll(new RegExp(`${key}+`, \"g\"))].map((run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`)).join(\"\"),\n  }));\n  painted.set(rows, made);\n  return made;\n}\n\n/** How many times each level takes. */\nconst LEVELS = [1, 5, 15];\n/** The level a count is at, 0 before the first, and the count that takes the next. At the top it is the top's own. */\nexport function awardLevel(count: number) {\n  const level = LEVELS.filter((n) => count >= n).length;\n  const goal = LEVELS[Math.max(level, 1)] ?? LEVELS[LEVELS.length - 1]!;\n  return { level, goal, filled: Math.min(count, goal), top: level === LEVELS.length };\n}\n"
+    },
+    {
+      "path": "packages/pages/src/styles/country-flag.css",
+      "type": "registry:file",
+      "target": "components/interspan/styles/country-flag.css",
+      "content": "/* Country flag: 13 by 9 whole pixels and a hairline, the one around an Avatar. Its middle is on a capital's. */\n@layer interspan.components {\n.interspan-country-flag {\n  display: inline-block;\n  flex: none;\n  box-sizing: content-box;\n  inline-size: calc(13 * var(--interspan-size-line));\n  block-size: calc(9 * var(--interspan-size-line));\n  border: var(--interspan-size-line) solid var(--interspan-color-border-raised);\n  vertical-align: round(calc((1cap - 11 * var(--interspan-size-line)) / 2), var(--interspan-size-line));\n}\n}\n"
+    }
+  ]
+}

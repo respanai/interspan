@@ -3290,6 +3290,18 @@
    "type": "boolean"
   }
  },
+ "CountryFlag": {
+  "country": {
+   "required": true,
+   "doc": "",
+   "type": "cn, in, us"
+  },
+  "label": {
+   "required": true,
+   "doc": "The place, read out and under the pointer: a city or the country.",
+   "type": ""
+  }
+ },
  "LinkRow": {
   "label": {
    "required": true,
@@ -4016,7 +4028,7 @@
   },
   "place": {
    "required": false,
-   "doc": "Where they are, as a small flag on the picture's corner: the flag's emoji, and the place read out. It takes no room.",
+   "doc": "With the name: where they are, as a CountryFlag after it. `label` is the place, read out.",
    "type": ""
   },
   "showName": {
