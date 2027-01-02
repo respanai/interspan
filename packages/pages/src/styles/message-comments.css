@@ -24,7 +24,7 @@
 .interspan-message-comments {
   display: flex;
   flex-direction: column;
-  gap: var(--interspan-space-12);
+  gap: var(--interspan-space-16);
   min-inline-size: 0;
   --interspan-thread-block: var(--interspan-space-64);
 }
