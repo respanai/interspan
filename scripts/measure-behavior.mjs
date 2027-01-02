@@ -116,6 +116,9 @@ const uses = {
       await phone.waitForTimeout(400);
     };
     const same = (it) => it;
+    // A drag the page holds is not the browser's: no swipe back or forward, and nothing bounces.
+    await phone.evaluate(() => { document.addEventListener("touchstart", () => { window.held = false; }); window.addEventListener("touchmove", (e) => { window.held = e.defaultPrevented; }); });
+    const isHeld = () => phone.evaluate(() => window.held);
     const isOpen = () => phone.evaluate(() => `${document.querySelector(".interspan-menu").hasAttribute("data-open")} ${document.querySelector(".interspan-menu").checkVisibility()}`);
     const edge = () => phone.evaluate(() => Math.round(document.querySelector(".interspan-menu").getBoundingClientRect().right));
     await draw(150, 700, 120);
@@ -127,13 +130,18 @@ const uses = {
     await is("A swipe toward the end opens it", same, "true true", await isOpen());
     await is("It fills the window", same, 390, await edge());
     await swipe(200, 400, 150);
-    await is("Open, the same way does nothing", same, "true true", await isOpen());
+    await is("Open, the same way does nothing", same, "true true 390 true", `${await isOpen()} ${await edge()} ${await isHeld()}`);
+    await draw(2, 400, 200);
+    await is("nor from the window's edge, with the finger still down", same, "390 true", `${await edge()} ${await isHeld()}`);
+    await touch("touchEnd");
+    await swipe(200, 300, 5, 150);
+    await is("It still scrolls up and down", same, "true true false", `${await isOpen()} ${await isHeld()}`);
     await swipe(300, 400, -200);
     await is("A swipe back closes it", same, "false false", await isOpen());
     await swipe(100, 300, 60, 200);
     await is("A drag down the page scrolls", same, "false false", await isOpen());
     await swipe(300, 700, -200);
-    await is("A swipe toward the start does nothing on the page", same, "false false", await isOpen());
+    await is("A swipe toward the start does nothing on the page", same, "false false true", `${await isOpen()} ${await isHeld()}`);
     const row = await phone.locator(".interspan-rows li").first().boundingBox();
     await swipe(300, row.y + row.height / 2, -90);
     await is("It still shows a row's actions", same, "1 false false", `${await phone.locator("li[data-swiped]").count()} ${await isOpen()}`);
@@ -151,6 +159,12 @@ const uses = {
     await swipe(100, wide.y + 10, 200);
     await is("What swipes both ways keeps its swipe", same, "false false", await isOpen());
     await phone.evaluate(() => document.querySelector("#wide").removeAttribute("data-swipes"));
+    await phone.evaluate(() => document.querySelector("#wide").setAttribute("role", "dialog"));
+    await swipe(100, wide.y + 10, 200);
+    await is("Under what lies over the page it stays away", same, "false false true", `${await isOpen()} ${await isHeld()}`);
+    await swipe(300, wide.y + 10, -100);
+    await is("and a part of that still scrolls", same, true, await phone.evaluate(() => document.querySelector("#wide").scrollLeft > 50));
+    await phone.evaluate(() => { const wide = document.querySelector("#wide"); wide.removeAttribute("role"); wide.scrollLeft = 0; });
     await swipe(100, wide.y + 10, 200);
     await is("At its start it lets the swipe through", same, "true true", await isOpen());
     await phone.close();
@@ -286,7 +300,7 @@ const uses = {
       await p.locator(`${side} .interspan-nav-unseen button`).click();
       await p.waitForTimeout(600);
       await is("A press brings the nearest one into view", seen(30), true);
-      await is("and the rest stay counted, on both sides", said, "above: 1 new,below: 2 new");
+      await is("and the rest stay counted, on both sides, without the site's own places", said, "above: 1 new,below: 2 new");
       await is("The buttons move no row", tops, before);
       await is("They stand inside the list, clear of its ends", (side) => {
         const room = document.querySelector(side).getBoundingClientRect();

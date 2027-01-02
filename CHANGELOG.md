@@ -2,6 +2,15 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.221.1 (2027-01-02)
+
+On a phone a swipe sideways opens and closes the menu, and nothing else
+
+- Page: a main place with `unread`, such as an inbox, no longer counts in the button to unread rows out of sight, where it would stand for as long as the inbox holds anything.
+- Page `phoneHeader="title"`: with the menu open, a swipe toward the end holds still. Before, the browser took it and could go back a page.
+- A swipe over a dialog or a panel that covers the page moves nothing under it. What scrolls or is swiped itself keeps its own.
+- The same in `@interspan/solid`.
+
 ## 0.221.0 (2027-01-02)
 
 A person's picture as one of the icons
