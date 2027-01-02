@@ -61,9 +61,14 @@ const uses = {
     await is("There is no logo over the work", logo, false);
     const shown = () => getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility;
     await is("At the top the title is the page's own", shown, "hidden");
+    await is("and no paper lies over it", () => getComputedStyle(document.querySelector(".interspan-header")).borderImageSource, "none");
     await p.evaluate(() => window.scrollTo(0, 600));
     await p.waitForFunction(() => document.querySelector(".interspan-header").hasAttribute("data-scrolled"));
     await is("Scrolled, the row holds the title", () => [getComputedStyle(document.querySelector(".interspan-header"), "::before").visibility, document.querySelector(".interspan-header").dataset.title].join(), "visible,Recall on the very longest calls");
+    await is("Its paper and its fade reach the window's edges, over what hangs out of the column", () => {
+      const header = document.querySelector(".interspan-header"), box = header.getBoundingClientRect(), reaches = (part) => { const s = getComputedStyle(header, part); return parseFloat(s.left) === -box.left && parseFloat(s.right) === -box.left; };
+      return [box.left > 0, reaches("::before"), reaches("::after"), document.documentElement.scrollWidth <= window.innerWidth].join();
+    }, "true,true,true,true");
     await is("and its way back, where it stood", () => { const b = document.querySelector(".interspan-header-back").getBoundingClientRect(); return [b.left === document.querySelector(".interspan-page-main .interspan-heading-back").getBoundingClientRect().left, b.top >= 0 && b.bottom <= 64].join(); }, "true,true");
     await p.getByRole("button", { name: "Menu" }).click();
     await is("The open menu has the logo at its head", logo, true);
@@ -1240,6 +1245,7 @@ const uses = {
     for (const [width, want] of [[1000, "1,1,1,1,1,1"], [390, "1,1,1,1,1"], [320, "1,1,1,1,1"]]) {
       await p.setViewportSize({ width, height: 900 });
       await is(`Each column of a table is one line at ${width}`, columns, want);
+      if (width < 640) await is(`A row draws its lines once at ${width}, the last one too`, () => [...document.querySelectorAll("table[data-under] :is(tbody, tfoot) > tr > *")].filter((cell) => { const { borderTopWidth, borderBottomWidth } = getComputedStyle(cell); return parseFloat(borderTopWidth) || parseFloat(borderBottomWidth); }).length, 0);
       await is(`What crosses the table is as wide as it at ${width}`, () => { const wide = document.querySelector("table").getBoundingClientRect().width; return [...document.querySelectorAll(innerWidth < 640 ? "[data-under]:not(table, :empty), [colspan]" : "[colspan]")].filter((e) => Math.abs(e.getBoundingClientRect().width - wide) > 1).length; }, 0);
     }
   },

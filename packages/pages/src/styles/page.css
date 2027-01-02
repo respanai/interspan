@@ -120,12 +120,14 @@
     padding-block-end: var(--interspan-space-16);
     margin-block-end: calc(var(--interspan-space-16) * -1);
     background: var(--interspan-color-bg);
+    /* Its paper reaches a gutter past the column, over what hangs out of it: an Avatar's decoration, a row's tint. */
+    border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-gutter);
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before,
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::after {
     content: "";
     position: absolute;
-    inset-inline: 0;
+    inset-inline: calc(var(--interspan-layout-gutter) * -1);
     pointer-events: none;
   }
   .interspan-page[data-layout="app"] .interspan-page-main > .interspan-heading[data-size="display"]::before {
@@ -585,6 +587,14 @@
   flex: none;
   min-block-size: var(--interspan-size-header);
   background: var(--interspan-color-bg);
+}
+/* A page's header: its paper and its fade reach the window's edges, over what hangs out of the column, such as an Avatar's
+   decoration or a row's tint. */
+.interspan-page > .interspan-header {
+  border-image: linear-gradient(var(--interspan-color-bg), var(--interspan-color-bg)) 0 fill / 0 / 0 var(--interspan-layout-margin);
+}
+.interspan-page > .interspan-header::after {
+  inset-inline: calc(var(--interspan-layout-margin) * -1);
 }
 /* Safari has clip without its margin, and cuts what hangs past the row: the menu's mark of what waits, and half of a target. */
 @supports not (overflow-clip-margin: var(--interspan-layout-margin)) {
