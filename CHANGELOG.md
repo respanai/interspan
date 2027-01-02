@@ -2,6 +2,18 @@
 
 Semantic versions. Before 1.0, a minor can break.
 
+## 0.199.0 (2027-01-02)
+
+What a message answers, on one line
+
+- Table: a table wider than its room fades out on each side that holds more, over 40 pixels and in every browser, and on neither once it fits. Nothing to turn on.
+- Table: beside a pinned column the other columns fade out as they pass under it, where they were cut.
+- Table: the lines of a pinned column are as thick as the rest at every screen density and zoom.
+- MessageRun: `quote` takes a MessageQuote and shows it over the name, outside the bubble, joined to the picture by a line. Give a message with a quote a run of its own.
+- PromptBox: `quote` takes the same one with `cancel`, as the first line of the box.
+- MessageQuote: one line with the picture (`avatarSrc`, `kind`), the name and the first words, at every width. The arrow and the blue edge are gone.
+- The same in `@interspan/solid`.
+
 ## 0.198.0 (2027-01-02)
 
 Threads under a channel in the sidebar
